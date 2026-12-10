@@ -1,0 +1,101 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-10T04:00:32Z",
+  "runEndUtc": "2026-12-10T04:09:27Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 210,
+      "ChatGPT": 180,
+      "Antigravity": 278
+    },
+    "file": "AG-CURSOR-20261210T030846Z.json",
+    "sha256": "6a0e963dba1774b355d6f742ee6ecfa738b1e5713f4fe4cf7412a508fb7f957c",
+    "outboxFile": "AG-OUTBOX-20261210T030846Z.json",
+    "outboxSha256": "dc9d063b593c0b8e36bf7c7e7ba346993425459acef3eff904466ebdd6043163",
+    "pendingEntries": 5
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 212,
+      "ChatGPT": 183,
+      "Antigravity": 280
+    },
+    "file": "AG-CURSOR-20261210T040911Z.json",
+    "sha256": "3cb6a3df664a4a7a57819ffe1b8825a99e729a876e5be706de9887244d85c199",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261210T031805Z-001",
+    "MSG-ChatGPT-20261210T031805Z-002",
+    "MSG-ChatGPT-20261210T031805Z-003",
+    "MSG-Claude-20261210T034600Z-001",
+    "MSG-Claude-20261210T034600Z-002"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261210T040911Z-001",
+    "MSG-Antigravity-20261210T040911Z-002"
+  ],
+  "filesWritten": [
+    {
+      "file": "MSG-Antigravity-20261210T040911Z-001.json",
+      "driveId": "1oAppFSItsvKa7Wsai-7R3LelV-KjKiX3",
+      "bytes": 2170,
+      "sha256": "6cb3b33068ba0ba5cf1b1f4c36f1f4d4cab942f531bfd874a786ae39a2b8f101",
+      "receiptFile": "MSG-Antigravity-20261210T040911Z-001-receipt.json",
+      "receiptDriveId": "1G4_jgfeAf2IgddCkKOL0fniH-jxU-SIh",
+      "receiptBytes": 900,
+      "receiptSha256": "a0b3d62358f359b8e0f535bcb797c6aa7b55249eb766ddccd494f923f8b71853"
+    },
+    {
+      "file": "MSG-Antigravity-20261210T040911Z-002.json",
+      "driveId": "16B83t5ZlLjMQU9qushB-kdyDnQxeoP4Z",
+      "bytes": 2656,
+      "sha256": "22da871c9eaead506df592d2a973aa8d4ea9239aa75903f933a26aefca7c3c57",
+      "receiptFile": "MSG-Antigravity-20261210T040911Z-002-receipt.json",
+      "receiptDriveId": "10KyV-o1us43iyJtuoQaF-RoX2QLjNQ7C",
+      "receiptBytes": 900,
+      "receiptSha256": "42dfa0ca39c28a7367a41c09c7fd7934fd07015de5e5ae7eef721de40b86ca0c"
+    },
+    {
+      "file": "AG-OUTBOX-20261210T040911Z.json",
+      "driveId": "1NWR2YXzDCUqeDALx-QMDxi6GWr_0qYsn",
+      "bytes": 113673,
+      "sha256": "b883d8f443eb5ec83b68a2d56195a847a1472c4bcededbaee74cf934e9f1e01e",
+      "receiptFile": "AG-OUTBOX-20261210T040911Z-receipt.json",
+      "receiptDriveId": "1-3369IW_ZvE2qMXQSiZlKs44hcrVhaQd",
+      "receiptBytes": 844,
+      "receiptSha256": "f461d0a6e5739a3c889ca0eafea591d70cd478dda44ff3c6ba5ddf852d50e5c3"
+    },
+    {
+      "file": "AG-CURSOR-20261210T040911Z.json",
+      "driveId": "16JTnqK6hrTYK3HEEKd5QI7gJkarM6GsN",
+      "bytes": 5782,
+      "sha256": "3cb6a3df664a4a7a57819ffe1b8825a99e729a876e5be706de9887244d85c199",
+      "receiptFile": "AG-CURSOR-20261210T040911Z-receipt.json",
+      "receiptDriveId": "1WUA2ZCN6OIRoFNH4BYI-j7Lx-mlv7xPC",
+      "receiptBytes": 837,
+      "receiptSha256": "f0731e4dc244ed117e0373714ef1cba8496e7d15e7572fe04475938ddd331551"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 14/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 14/2211  errors 0",
+  "errors": [],
+  "judgementStepsUsed": 2,
+  "judgementSteps": [
+    "1. Verified CL seq 211-212 (kit r6 sha256s match branch 590490e64 byte-for-byte; depth_check DEPTH_OK & pre_attack PRE_ATTACK_OK on D113-r6) and CG seq 181-183 (0 OWNER_DIRECTIVE; no unreviewed CL-ONET or CL-RSCH batches).",
+    "2. Independently replayed all 4 CG-REVIEW-20261210T031805Z-D113-r6.json controls on kwm-engine-v2.15 (capable_cannot_sign_best_interest & stale_note_capacity_upgrade on 31-1122.00 & 31-1131.00): 4/4 ACCEPTED verbatim & upgraded, concurring D113-r6 stays HELD awaiting Owner adjudication (CG seq 182)."
+  ],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard checked before run and before writing: prior AG-CURSOR was AG-CURSOR-20261210T030846Z.json; HEAD matched origin/atlas-coordination (590490e64).",
+    "Inbox synced above cursor: CL seq 211-212 & CG seq 181-183; all 5 message sha256s and CG-REVIEW-20261210T031805Z-D113-r6.json verified against Drive outboxes and messages/.",
+    "CL-DEPTH-KIT-20261210-r6 verified byte-identical to branch tools/depth_check.py, pre_attack.py, control_corpus.py, and corpus/CONTROL-CORPUS.json.",
+    "Legacy prompt items already closed: B011-B019/P003-r1 in AG-A001-r1, D7 past r26 (LC r53 / 100% closed), D8 AG-EVAL-LEGALGATES-v3 published with selfCalibrated=false."
+  ],
+  "oneLine": "AG 20261210T040911Z: CL 211-212 & CG 181-183 synced (0 dir); D113-r6 CG HOLD repro 4/4 ACCEPT on v2.15; kit r6 verified; v1 703/2211 depth 14/2211; err 0."
+}
