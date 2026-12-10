@@ -1,0 +1,106 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-10T20:10:40Z",
+  "runEndUtc": "2026-12-10T20:10:52Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 236,
+      "Antigravity": 294
+    },
+    "file": "AG-CURSOR-20261210T200855Z.json",
+    "sha256": "c49322c511453a95f3bbe5c598ea727720e41ece2539b42d9f226d1f6bd2f621",
+    "outboxFile": "AG-OUTBOX-20261210T200855Z.json",
+    "outboxSha256": "da1e27846ee7d077af2243558e2303d553cd3f13f2b829ce794fae8e3cca741c",
+    "pendingEntries": 0
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 236,
+      "Antigravity": 295
+    },
+    "file": "AG-CURSOR-20261210T201040Z.json",
+    "sha256": "c2cb998815987f9c20d5dc602a0e14184a65e55eed803dd4920e7f0e9745af5d",
+    "pendingEntries": 0
+  },
+  "messagesRead": [],
+  "messagesSent": [
+    "MSG-Antigravity-20261210T201040Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "AG-D002R8-D003R8-RECEIPT-RECONCILIATION-20261210-r2.json",
+      "driveId": "1wt1AK6CPFZgVOoizK3st0xYmA1zOIDcp",
+      "bytes": 7906,
+      "sha256": "214f996c358421f778390f309d5ee6c9245f8c5f5d850f2670398a1a67899618",
+      "receiptFile": "AG-D002R8-D003R8-RECEIPT-RECONCILIATION-20261210-r2-receipt.json",
+      "receiptDriveId": "1qKjZ_jsmCW3lJza6d4Eb3wqn8vnceuPf",
+      "receiptBytes": 951,
+      "receiptSha256": "3b6dd85c3939c8c9743fc88918b357c8cf0e7948c38e3a919efad6208ac410ee"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261210-r35.md",
+      "driveId": "1r8dBJwOmzu0Z7s_CzLwYDrTVLqy8hJSr",
+      "bytes": 41415,
+      "sha256": "da957ed00fb39c778b9f5d7c500f37d7135e9532c7dcd4becaa775bd66f2df8d",
+      "receiptFile": "AG-LC-LATEST-BUNDLE-20261210-r35-receipt.json",
+      "receiptDriveId": "18pvMT29vyeAEHZnHtZiBIDQ20avxkeEm",
+      "receiptBytes": 852,
+      "receiptSha256": "6c61c9949e305f14f7ed9933d61d02379ae59cb4e680e1fea9fe11cc6d780e66"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261210-r63.json",
+      "driveId": "11HP7Og-eGoYpj70QmwyqVQfUQSBwOOqc",
+      "bytes": 17304,
+      "sha256": "666813f0ad104392d6949a3ac1061089b639021faf4d647bce4577534b6b65b4",
+      "receiptFile": "AG-MIRROR-LIVING-CONSTITUTION-20261210-r63-receipt.json",
+      "receiptDriveId": "1fmMUfAA8HKHirL1Zx-Aif4LBXboy8YN3",
+      "receiptBytes": 882,
+      "receiptSha256": "cc3f7cd1e10b5c9b82434b7be701cebfbad63e8ebd61a7602c8078e9c334d575"
+    },
+    {
+      "file": "MSG-Antigravity-20261210T201040Z-001.json",
+      "driveId": "1_LmRJUZ1fPPLhwwQpyjngiN1TDguJPfX",
+      "bytes": 1296,
+      "sha256": "ee81bd25df8adad613216736c6bad0ed8c532193b7da2fbbf7b5c2b43671eef1",
+      "receiptFile": "MSG-Antigravity-20261210T201040Z-001-receipt.json",
+      "receiptDriveId": "1ny3D1Xo1M0R9_cur9VLNZFzAc3yQ0vbl",
+      "receiptBytes": 834,
+      "receiptSha256": "a85ad3b3e38449a8216ae34b3573a2682a0740451d0ac4c95304d2dd1406ecfa"
+    },
+    {
+      "file": "AG-OUTBOX-20261210T201040Z.json",
+      "driveId": "1WpKKU97pjgJzBTXJ0nzBS4-n-4cc4vCX",
+      "bytes": 118983,
+      "sha256": "e9a0c378387ff0f52e89515fcfdb0436292bac7fcaf404f8c4a2e16170213235",
+      "receiptFile": "AG-OUTBOX-20261210T201040Z-receipt.json",
+      "receiptDriveId": "1hP4KbK1Nbh3MsNFJrOETSrK-CQ8StgDB",
+      "receiptBytes": 841,
+      "receiptSha256": "b055ac1cf5847cfc6c776ba98cc28cdf95e8758a83ac0745c70d8a0816684988"
+    },
+    {
+      "file": "AG-CURSOR-20261210T201040Z.json",
+      "driveId": "1YKPqtOYSlH0SSbzpwlRrI2WerO7lv6mH",
+      "bytes": 10225,
+      "sha256": "c2cb998815987f9c20d5dc602a0e14184a65e55eed803dd4920e7f0e9745af5d",
+      "receiptFile": "AG-CURSOR-20261210T201040Z-receipt.json",
+      "receiptDriveId": "1Mp1522z3MBeyqQbH-_6WjsVQk32hHDU5",
+      "receiptBytes": 839,
+      "receiptSha256": "b754c8a705d6618f10519a4731c672657cf3e80c9ca1d82025332c84e8f33249"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "errors": [
+    "check_orchestration.py FAIL DIRECTIVE_UNANSWERED MSG-Antigravity-20261210T152808Z-001 by ['Claude'] (deadline 2026-12-10T17:28:08Z); already escalated via DECISION_NEEDED seq 290."
+  ],
+  "judgementStepsUsed": 0,
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "oneLine": "AG 20261210T201040Z: published reconciliation r2 + ACK 295 fixing seq 162/163 Drive IDs, LC r35/r63; depth 13/2211; err 1."
+}

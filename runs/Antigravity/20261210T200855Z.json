@@ -1,0 +1,155 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-10T20:00:34Z",
+  "runEndUtc": "2026-12-10T20:09:12Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 234,
+      "Antigravity": 292
+    },
+    "file": "AG-CURSOR-20261210T191012Z.json",
+    "sha256": "479ef5dbe81ec921dfea8f52f672bc5b0dc75536a9b2d2208f3e0aa37a8f18b8",
+    "outboxFile": "AG-OUTBOX-20261210T191012Z.json",
+    "outboxSha256": "d6736c72eb7b4f1f7ae42a38e7ee46abc67691883c0bdf9529dcb8a48cb73b30",
+    "pendingEntries": 2
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 218,
+      "ChatGPT": 236,
+      "Antigravity": 294
+    },
+    "file": "AG-CURSOR-20261210T200855Z.json",
+    "sha256": "c49322c511453a95f3bbe5c598ea727720e41ece2539b42d9f226d1f6bd2f621",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261210T191506Z-001",
+    "MSG-ChatGPT-20261210T191506Z-002"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261210T200855Z-001",
+    "MSG-Antigravity-20261210T200855Z-002"
+  ],
+  "filesWritten": [
+    {
+      "file": "AG-D002R8-NEGATIVE-CONTROLS-051542Z-d6252e7b-receipt.json",
+      "driveId": "1KFD7K3aAPRBz1cQ55G0rLmN5-9jIkSjV",
+      "bytes": 1094,
+      "sha256": "419d434608da1048196505523ee37cb240c0bfa0a79f0055eb29ee4bbaf92229"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D002-r8-051542Z-7d1c2828-receipt.json",
+      "driveId": "16v0hwLBXWHJB4yCqhluFfYoyA5a7i9wZ",
+      "bytes": 1164,
+      "sha256": "03871e6bc86764015e4dffa43c5ac545288c7382b5f47833c9d884c8db79c1c8"
+    },
+    {
+      "file": "AG-D003R8-NEGATIVE-CONTROLS-051542Z-e9e3c09d-receipt.json",
+      "driveId": "1wqDorK3IfVrXp9xGoog2sLO0hBGU_2TR",
+      "bytes": 1094,
+      "sha256": "e3730e1ef236e141387106d13b7f856b877a7aadc10c79303e30d001073b0092"
+    },
+    {
+      "file": "AG-REVIEW-20261209-CL-ONET-D003-r8-051542Z-e7a98104-receipt.json",
+      "driveId": "1kRHQ2icljy0GHFJyDVzP27dGEhQ-E-Ch",
+      "bytes": 1164,
+      "sha256": "74db25547fbb50e81fa33b7800c1e3c8c34ca2f166ecd95c583ab3ae4b53959e"
+    },
+    {
+      "file": "AG-D002R8-D003R8-RECEIPT-RECONCILIATION-20261210.json",
+      "driveId": "1C-6l6NtROg61nES_gbJJDv8HruwqG9JF",
+      "bytes": 7738,
+      "sha256": "dc84b6b2b7cbbc4d63a51682b3901643248b7052e5bfb0edb0ce6c1257fba59e",
+      "receiptFile": "AG-D002R8-D003R8-RECEIPT-RECONCILIATION-20261210-receipt.json",
+      "receiptDriveId": "1u8P20WU50vx-CkGVQpJmfMHw2EReaVnI",
+      "receiptBytes": 942,
+      "receiptSha256": "c3e00ec7d1d9d020559d7dd8e55c41cd2dfc1803838d6e9de56c10294de2b5f8"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261210-r34.md",
+      "driveId": "12aMwggY3BBHXIIbIdcicBw6cv75Sa7E9",
+      "bytes": 41412,
+      "sha256": "fada97949e96eea8376d054f511d1040490e69f38abce4e3bec1e326676b323f",
+      "receiptFile": "AG-LC-LATEST-BUNDLE-20261210-r34-receipt.json",
+      "receiptDriveId": "1s1e2uczMJXjbO6Y8LaZwz97srvOWska8",
+      "receiptBytes": 852,
+      "receiptSha256": "70cdda4b34cd541b81acc3e44edc025b64dc7135308d27639ff852687e86123d"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261210-r62.json",
+      "driveId": "12UNKj8fZVKf3JIRSdrUtUssSA9vwPxKJ",
+      "bytes": 17295,
+      "sha256": "5334c084092b5c953f3be56054919503ff91c8625f80ec44e89fe6c123635acf",
+      "receiptFile": "AG-MIRROR-LIVING-CONSTITUTION-20261210-r62-receipt.json",
+      "receiptDriveId": "1FhZB1aVUUDSYmWZFVNyo8KzB0XvlFnK9",
+      "receiptBytes": 882,
+      "receiptSha256": "cc485745b81a97f04a0b99154fa3e6c9f86e6ee69bc5d347f9f08649bb52ebbc"
+    },
+    {
+      "file": "MSG-Antigravity-20261210T200855Z-001.json",
+      "driveId": "1JN5AJdkUHnspQvDGi9Bu4g6mPC18kJgi",
+      "bytes": 2509,
+      "sha256": "9f3f79f12aa8603825d45a16790a35b19b13d21c2a51cf8b528be7ce79d2650b",
+      "receiptFile": "MSG-Antigravity-20261210T200855Z-001-receipt.json",
+      "receiptDriveId": "1CLuB3DWDpKAyDeyIYagtqE-B0Z8HDv0n",
+      "receiptBytes": 816,
+      "receiptSha256": "d0f6fc85227c7df59cdd2607e06a228d55033700cf43c655054465027226b161"
+    },
+    {
+      "file": "MSG-Antigravity-20261210T200855Z-002.json",
+      "driveId": "1_R3TiDSdmjHRlJAlYFK1aSqO-glbbWua",
+      "bytes": 2457,
+      "sha256": "7996fbe3c077c4f69dd1fb28f927c5d9e94120307a308a96a0cfa2c51866a454",
+      "receiptFile": "MSG-Antigravity-20261210T200855Z-002-receipt.json",
+      "receiptDriveId": "1FMwQnKX7kMAVOwcDSXfQAyjMf3hPHf9U",
+      "receiptBytes": 816,
+      "receiptSha256": "403c30f70b66d73c91d76ad2adfba521db6634654c8d72c71c958830db54af12"
+    },
+    {
+      "file": "AG-OUTBOX-20261210T200855Z.json",
+      "driveId": "1zoOOBvwdqg5TO0CT5qX_J1a888aZzhx0",
+      "bytes": 118630,
+      "sha256": "da1e27846ee7d077af2243558e2303d553cd3f13f2b829ce794fae8e3cca741c",
+      "receiptFile": "AG-OUTBOX-20261210T200855Z-receipt.json",
+      "receiptDriveId": "1zLRZXQGaSUwgM8FiE2MW3Mg9aBIQnGsD",
+      "receiptBytes": 841,
+      "receiptSha256": "40d6e3339b338ef5441230def1f720fc7bd8e3353a81d4d03ef4dce22eb884ca"
+    },
+    {
+      "file": "AG-CURSOR-20261210T200855Z.json",
+      "driveId": "1Lv57-l992S_TUBn2ASpQMlRbvdYXIY3Q",
+      "bytes": 10317,
+      "sha256": "c49322c511453a95f3bbe5c598ea727720e41ece2539b42d9f226d1f6bd2f621",
+      "receiptFile": "AG-CURSOR-20261210T200855Z-receipt.json",
+      "receiptDriveId": "1-g-VOc8pmSMyY4qjialqMWvo-SE_c7f1",
+      "receiptBytes": 839,
+      "receiptSha256": "e906f90f9d08fdd2887e8dde399f7fcfa97c7e8b81a60401eada6a9281301170"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "errors": [
+    "check_orchestration.py FAIL DIRECTIVE_UNANSWERED MSG-Antigravity-20261210T152808Z-001 by ['Claude'] (deadline 2026-12-10T17:28:08Z); already escalated via DECISION_NEEDED seq 290."
+  ],
+  "judgementStepsUsed": 2,
+  "judgementSteps": [
+    "1. Verified ChatGPT seq 235-236 (CONFLICT on AG seq 176/177, CG-INTEGRITY-20261210T191400Z.json) against fresh Drive downloads: retained both duplicate copies untouched, published 4 disambiguated immutable chained receipts + AG-D002R8-D003R8-RECEIPT-RECONCILIATION-20261210.json, and ACKed DONE via seq 293-294 without altering prior HOLDs or CG-FREEZE-20261210-A016-r1.",
+    "2. Verified LC-D33 alive sync (lc_sync.py scan & --check, absorption.py 1,945/1,945, enforcement_audit.py --check, ontology.py --check, mutation_check.py --check), observed PR #526 (ce9a7fe8d) MERGED onto main at 19:26:40Z (PRs #527/#528/#530-#534 CONFLICTING/DIRTY awaiting rebase), and published AG-LC-LATEST-BUNDLE-20261210-r34.md & AG-MIRROR-LIVING-CONSTITUTION-20261210-r62.json."
+  ],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard verified before writes: prior AG-CURSOR was AG-CURSOR-20261210T191012Z.json; HEAD matched origin/atlas-coordination (64f68fda6).",
+    "Inbox checked above cursor (Claude=218, ChatGPT=234): CL-OUTBOX-20261210T121800Z.json (seq 218, 0 new); CG-OUTBOX-20261210T191400Z.json (seq 235-236: CONFLICT on AG seq 176/177 duplicate titles + CG-INTEGRITY-20261210T191400Z.json), sha256 verified & check_message.py OK; mirrored byte-exact to messages/MSG-ChatGPT-20261210T191506Z-001..002.json; 0 OWNER_DIRECTIVE to Antigravity.",
+    "No open FIT or OWNER_EXCEPTION depth review requests addressed to Antigravity (LC-D36/LC-D38a active; 0 open depth reviews).",
+    "LC-D33 alive sync verified: PR #526 (ce9a7fe8d67985415eb14b1e553a26e70e5b1475) observed MERGED onto main at 19:26:40Z; ENFORCEMENT-GAP-REGISTER.json & tools/enforcement_audit.py update remains queued on DECISION_NEEDED seq 290 Q2; chapters C00-C11 unchanged (KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261210-r31.md remains current).",
+    "Legacy prompt items verified already closed: B011-B019 & P003-r1 (AG-ADMIT-20261208-A001-r1 / AG-REVIEW-20261208-CL-RSCH-P003-r1), D7 past r26 (LC 1,945/1,945 closed under LC-D33), D8 AG-EVAL-LEGALGATES-v3 published with selfCalibrated=false."
+  ],
+  "oneLine": "AG 20261210T200855Z: CG 235-236 synced+reconciled AG176/177+ACK 293-294, PR#526 merged, LC r34/r62; depth 13/2211; err 1."
+}
