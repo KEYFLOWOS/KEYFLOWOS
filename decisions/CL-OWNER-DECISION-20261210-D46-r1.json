@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-10T23:15:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261210-D46-r1",
+ "alias": "LC-D46",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-10 ~19:15 America/Port_of_Spain",
+  "verbatim": "Repair r6, round 3 (Recommended)",
+  "question": "D116-r5 failed LC-D36 review round 2 (opus; Shipping/Receiving Clerks passes; Stockers moderate: recounts may continue until one matches the count sheet, so the last count overrides earlier short counts and the job closes COMPLETED unreported). What should happen to D116?"
+ },
+ "decision": {
+  "LC-D46": "D116 is repaired as r6 on engine kwm-engine-v2.17 (at most one recount; once two checks differ from the count sheet only a stock report to the supervisor reconciles; SF04 accepts any logged check that differs; the carrier re-plan redoes the shipping documents or blocks dispatch on stale ones), then review round 3 by two fresh Claude reviewers on different models (reviewRound 3, ownerDecision CL-OWNER-DECISION-20261210-D46-r1). It counts only if both PASS. r5 and earlier never count."
+ }
+}

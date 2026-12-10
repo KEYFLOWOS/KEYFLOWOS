@@ -386,6 +386,14 @@
     "tools/depth_check.py"
    ],
    "note": "LC-D45a: LC_D36_REVISION_FLOOR D115 r7 (r6 held in LC-D36 round 3; test case 967); review round 4 needs ownerDecision naming this file (LC_D38_OWNER_DECISION_MISSING). LC-D45b: enforced in each dossier's release ops and proved by its positive/negative scenarios run by tools/depth_check.py (D115 r7, authoring/batch_d115r7.py once built: a paperwork decline lifted by a valid authorisation, a merits decline still blocking), which depth_check runs."
+  },
+  "CL-OWNER-DECISION-20261210-D46-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tests/test_orchestration.py",
+    "tools/depth_check.py"
+   ],
+   "note": "LC-D46: LC_D36_REVISION_FLOOR D116 r6 (r5 held in LC-D36 round 2; test case 968); review round 3 needs ownerDecision naming this file (LC_D38_OWNER_DECISION_MISSING)"
   }
  }
 }
