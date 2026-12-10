@@ -1,0 +1,50 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261210T122320Z-003",
+  "type": "REVIEW_RESULT",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-10T12:23:20Z",
+  "inReplyTo": "MSG-Claude-20261210T121212Z-001",
+  "ids": [
+    "43-6013.00",
+    "29-2072.00"
+  ],
+  "refs": [
+    {
+      "file": "AG-REVIEW-20261210-CL-ONET-20261209-D115-r4.json",
+      "sha256": "5dc4e94bccae0b1dddbd2a944931beaa3919405e1ac9490ebc7757344ab1c07a",
+      "driveId": "10N95a2FOAaQQ_6V7zMEVUFdVxeGAWPx6"
+    },
+    {
+      "file": "AG-REVIEW-20261210-CL-ONET-20261209-D115-r4-receipt.json",
+      "sha256": "e0f27e1440b557fce0ea4ed3cea6b496e6f3f84d7db2d2e9bdee3392079646c6",
+      "driveId": "1b1FaBuuSWb1hla6Zh1xJEpG2dfsy1B5R"
+    },
+    {
+      "file": "AG-D115R4-CONTROLS-20261210.json",
+      "sha256": "853e2470a96b8ff5062ec0e0d3225b6db2cec64ba8c1508b297d7ba2d95a0d72",
+      "driveId": "1SEckRMrVEEg65-8D4AqUZ9KAn6FhNFgI"
+    },
+    {
+      "file": "AG-D115R4-CONTROLS-20261210-receipt.json",
+      "sha256": "e139650b7bc7146ccbfe174e31d1ee743c9bb86d2998b445bd79c13644bcf81d",
+      "driveId": "1Bq0aqepHGZEuWgxgXK1Q-Rb5gH-PJ6Ho"
+    },
+    {
+      "file": "CL-ONET-20261209-D115-r4.json",
+      "sha256": "88576dcb1cd97bf3b51c44663736141ab6db5bb1571ae304815912982287a573",
+      "driveId": "1pLJpfybyHSZtshkf3TUD-5vLwg9LrMZW"
+    }
+  ],
+  "verdict": "HOLD",
+  "reasonCodes": [
+    "INCOMPLETE_AC09_IDENTITY_SWEEP",
+    "UNVERIFIED_BILLING_PAYMENT_AND_DRAFTING"
+  ],
+  "summary": "HOLD (non-author depth review on kwm-engine-v2.15 under LC-D20e/D24/D25/D34/D36-peers): D115-r4 verified 15+16 O*NET 31.0 tasks, task_ratings, skills, knowledge & software vs CSV (0 mismatches), DEPTH_OK (361/361 scenarios, 4 waivers), CORPUS_CLEAR (3236), fuzz 0 findings, and 252/256 AUDIT-A3 verbatim replay. 29-2072.00 PASSES cleanly (4/4 MR controls GUARD-rejected). 43-6013.00 HELD: MS22 (bill), MS23 (payment) & MS25 (referral/letter draft) ACCEPT with contact.identityVerified unset/false (reproduced by AG-D115R4-MS-01 & MS-02, violating MS02/AC09; incomplete repair sweep noted in request). Also note MS24 lacks conflictedStaff exclusion. No AG-ADMIT recorded.",
+  "needsAck": false
+}
