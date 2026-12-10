@@ -51,6 +51,7 @@ import {
   type PrincipalAuthority,
 } from './control-clearance';
 import { compareWithLegacy, type ShadowComparison } from './shadow-parity';
+import { evaluateConstitutionalEthicsGate } from './constitutional-ethics-guard';
 
 /**
  * The KEY action boundary (KF-EXEC-ACTION-001), first adoption:
@@ -358,6 +359,33 @@ export class KeyActionBoundaryService {
       });
       this.logger.warn(`[boundary] ${capability.name} refused on ${surface}: ${requirement.reason}`);
       return { actionId: null, capability: capability.name, fingerprint: null, requirement, disposition: 'DENIED', shadow: null, resumable: false };
+    }
+
+    // LC-D41 (EG-021 & EG-022 / D-336): Deterministic constitutional ethics & genome
+    // auto-apply ban pre-check before any proposal row or domain write.
+    const ethicsVerdict = evaluateConstitutionalEthicsGate(capability.name, rawArgs);
+    if (!ethicsVerdict.allowed) {
+      const requirement = deriveControlRequirement({
+        capability,
+        surface,
+        principal: null,
+        autonomy: {
+          ...UNEVALUATED_AUTONOMY,
+          reason: ethicsVerdict.reason ?? 'Denied by constitutional ethics gate',
+        },
+      });
+      this.logger.warn(
+        `[boundary] ${capability.name} denied by constitutional ethics gate (${ethicsVerdict.ruleRef ?? 'EG-021'} / ${ethicsVerdict.violatedValue ?? 'safety'}): ${ethicsVerdict.reason}`,
+      );
+      return {
+        actionId: null,
+        capability: capability.name,
+        fingerprint: null,
+        requirement,
+        disposition: 'DENIED',
+        shadow: null,
+        resumable: false,
+      };
     }
 
     // KEY-TOOL-DOMAIN-HIDE: a capability in a module this business does not see in v1 (or sees read-only) is
