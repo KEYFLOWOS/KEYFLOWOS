@@ -720,13 +720,19 @@ def state(d):
 
 
 def prefreeze(d):
-    """The LC-D28 cases below need the D108-r6 certificate live. Real depth-freeze ledgers (CG-FREEZE-20261209-A012 on)
-    are in the manifest, so each case first takes them out of its sandbox copy and replays. Only the sandbox changes;
-    the real manifest and the checks themselves are untouched, and `atlas_state.py --check` in CI covers the real ledgers."""
-    m, keep = manifest(d), []
+    """The LC-D28 cases below need the D108-r6 certificate live and unfrozen. The real manifest holds a depth freeze of
+    it (CG-FREEZE-20261209-A012) and, once recorded, the ledger that lifts that freeze with a newer revision. So each
+    case rewinds its sandbox copy to just before the first real freeze of the D108 IDs: that ledger and every ledger
+    after it leave the sandbox manifest, as does any other freeze ledger. Only the sandbox changes; the real manifest
+    and the checks themselves are untouched, and `atlas_state.py --check` in CI covers the real ledgers."""
+    m, keep, cut = manifest(d), [], False
     for e in m["order"]:
         p = os.path.join(d, "ledgers", e["file"])
-        if json.load(open(p)).get("schema") == "peopleworks.atlas.depth-freeze-ledger.v1":
+        led = json.load(open(p))
+        is_freeze = led.get("schema") == "peopleworks.atlas.depth-freeze-ledger.v1"
+        if is_freeze and set(D108_IDS) & set(led.get("exactIdList") or []):
+            cut = True
+        if cut or is_freeze:
             os.remove(p)
         else:
             keep.append(e)
@@ -756,7 +762,8 @@ def t_freeze_ok(d):
 @case("LC-D28: freezing an ID that is not depth-certified is refused")
 def t_freeze_uncertified(d):
     prefreeze(d)
-    b = manifest(d)["baseline"]["ids"]["canonical"][0]
+    certified = set(state(d)["depthCertifiedIds"])
+    b = next(i for i in manifest(d)["baseline"]["ids"]["canonical"] if i not in certified)
     add_ledger(d, "CG-FREEZE-TEST-A991-r1.json", freeze(ids=[b]))
     out = replay_errors(d)
     return "FREEZE_OF_UNCERTIFIED" in out and not state(d)["depthFrozen"], "FREEZE_OF_UNCERTIFIED raised, nothing frozen"
