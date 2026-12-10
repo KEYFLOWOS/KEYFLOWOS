@@ -68,7 +68,7 @@ def load_manifest():
 
 LC_D36_FROM = "2026-12-10T12:00:00Z"
 # LC-D37 (owner 2026-12-10 ~08:20 AST): D114-r4 held by both LC-D36 reviewers; repair r5 and re-review, r4 never counts
-LC_D36_REVISION_FLOOR = {"D114": 5, "D116": 4}  # LC-D38b: D116 repaired once (r4) after its round-3 NOT_FIT
+LC_D36_REVISION_FLOOR = {"D114": 6, "D116": 4}  # LC-D39: D114 r5 held in round 2; r6 on engine v2.16, review round 3
 
 
 def lc_d36_errors(fname, d, x):

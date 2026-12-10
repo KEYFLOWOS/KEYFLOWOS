@@ -314,6 +314,14 @@
     "PROTOCOL.md"
    ],
    "note": "LC-D38a: runbook 7b no longer raises DECISION_NEEDED for peer silence; PROTOCOL 20.5 (principle; peers' ledgers still replay as before). LC-D38b: LC_D36_REVISION_FLOOR D116 r4. LC-D38c: atlas_state lc_d36_errors - reviewRound 2 needs priorHold {file, sha256} and no critical (LC_D38_PRIOR_HOLD_MISSING, LC_D38_CRITICAL_NEEDS_OWNER); reviewRound >= 3 needs ownerDecision naming a decision file on the branch (LC_D38_OWNER_DECISION_MISSING). Test 'LC-D36: ...' cases 959-963."
+  },
+  "CL-OWNER-DECISION-20261210-D39-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tests/test_orchestration.py",
+    "tools/depth_check.py"
+   ],
+   "note": "LC-D39: LC_D36_REVISION_FLOOR D114 r6 (LC_D37_REVISION refuses r5, test case 964); review round 3 needs ownerDecision naming this file (LC_D38_OWNER_DECISION_MISSING); r6 is stamped after D15_FROM so depth_check refuses bare string params."
   }
  }
 }
