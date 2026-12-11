@@ -299,3 +299,6 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
    or `[CRITICAL]`; anything else goes to `backlogFindings`, is declared as a KL in the next revision and does not hold
    (`tools/check_review.py`). (c) No owner question until round 6 or a critical finding. (d) Each recurring class becomes
    a tool check run before review.
+9. **Pre-program audits and the research hold (LC-D51).** Three attack audits run before LC-D36 (A3 of D114, D115,
+   D116) may record `auditorModel: "UNRECORDED (pre-LC-D36 audit)"`; they are pinned by sha256 in `atlas_state.py`.
+   Batches from D118 are not admitted until the owner rules on research packet RP-DOSSIER-PURPOSE (`LC_D51_*`).

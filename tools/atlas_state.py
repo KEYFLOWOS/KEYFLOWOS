@@ -73,6 +73,25 @@ LC_D36_REVISION_FLOOR = {"D114": 9, "D115": 8, "D116": 7}  # LC-D39: D114 r5 hel
 
 _SEV = re.compile(r"\((minor|moderate|major|serious|critical|high|medium|low)\b", re.I)
 
+# LC-D51a (owner 2026-12-11 live): attack audits run before the LC-D36 program never recorded the attacker's model.
+# Only these audits, pinned by sha256 and present under reviews/attacks, may carry this marker as auditorModel.
+UNRECORDED_MODEL = "UNRECORDED (pre-LC-D36 audit)"
+PRE_LC_D36_AUDITS = {
+    "5ae7a72df36b92f5ff51738bc6361cd70bd6cbeef07cf8f0d947e2bad865279d": "AUDIT-A3-D114-r3.json",
+    "54e1b25580644eae577a55ddcd2438b75b6cd0ecbfaa2177bb5e4233833b549b": "AUDIT-A3-D115-r3.json",
+    "91f05a04d5ce72333ab70698cdf6e79f3930fb16a5fec8c1995efc3fa009c452": "AUDIT-A3-D116-r3.json",
+}
+
+
+def lc_d51_audit_errors(fname, i, atk):
+    if atk.get("auditorModel") != UNRECORDED_MODEL:
+        return []
+    want = PRE_LC_D36_AUDITS.get(atk.get("sha256"))
+    p = os.path.join(ROOT, "reviews", "attacks", want or "-")
+    if not want or os.path.basename(str(atk.get("file") or "")) != want or not os.path.exists(p) or sha(open(p, "rb").read()) != atk["sha256"]:
+        return [f"LC_D51_UNRECORDED_MODEL {fname}: {i} the unrecorded-model marker is allowed only for the pinned pre-LC-D36 audits on the branch"]
+    return []
+
 
 def lc_d47_delta_errors(fname, i, r, batch=None):
     """LC-D47/LC-D50 (owner 2026-12-10/11 live): the same reviewer stays with a batch and re-checks only the change.
@@ -122,6 +141,7 @@ def lc_d36_errors(fname, d, x):
     rec = d.get("recorderSession")
     if not au or not rec or not atk.get("auditorSession") or not atk.get("sha256") or not atk.get("auditorModel"):
         return [f"LC_D36_FIELDS_MISSING {fname}: {i} needs authorSession, recorderSession and attackAudit with auditorSession, auditorModel, sha256"]
+    errs.extend(lc_d51_audit_errors(fname, i, atk))
     if len(revs) < 2 or any(r.get("result") != "PASS" or not r.get("session") or not r.get("model") or not r.get("sha256") for r in revs):
         errs.append(f"LC_D36_REVIEWS {fname}: {i} needs two PASS reviews, each with session, model and sha256")
         return errs
@@ -152,6 +172,8 @@ def lc_d36_errors(fname, d, x):
         if not od or not os.path.exists(os.path.join(ROOT, "decisions", od + ".json")):
             errs.append(f"LC_D38_OWNER_DECISION_MISSING {fname}: {i} review round {rr} needs an owner decision recorded on the branch")
     m = re.search(r"-(D\d+)-r(\d+)", str(x.get("authorBatch") or ""))
+    if m and int(m.group(1)[1:]) >= 118:
+        errs.append(f"LC_D51_NEW_BATCH_HOLD {fname}: {i} batches from D118 wait for the owner's ruling on research packet RP-DOSSIER-PURPOSE (LC-D51b)")
     if m and m.group(1) in LC_D36_REVISION_FLOOR and int(m.group(2)) < LC_D36_REVISION_FLOOR[m.group(1)]:
         errs.append(f"LC_D37_REVISION {fname}: {i} {m.group(1)} counts under LC-D36 only from r{LC_D36_REVISION_FLOOR[m.group(1)]} (owner decision LC-D37/LC-D38b)")
     return errs

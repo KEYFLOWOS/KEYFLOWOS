@@ -424,6 +424,13 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D50a: atlas_state lc_d47_delta_errors follows each delta key's chain to the same session's full review of an earlier revision of the same batch (LC_D47_*, LC_D50_DELTA_OTHER_BATCH; test t_d47_delta 970-975). LC-D50b: tools/check_review.py refuses a round-3+ HOLD reason without [REGRESSION]/[SWEEP:file]/[CRITICAL] (test t_d50_review_tags; run in CI and tools/prepush.sh). LC-D50c: atlas_state needs ownerDecision only from review round 6 (LC_D38_OWNER_DECISION_MISSING; test 962/978). LC-D50d: tools/review_lint.py classes RL1-RL4 run before review, extended per recurring class. LC-D50e: LC_D36_REVISION_FLOOR D114 r9 (tests 958/969)."
+  },
+  "CL-OWNER-DECISION-20261211-D51-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "LC-D51a: atlas_state lc_d51_audit_errors accepts auditorModel 'UNRECORDED (pre-LC-D36 audit)' only for the three sha256-pinned audits in PRE_LC_D36_AUDITS present under reviews/attacks (LC_D51_UNRECORDED_MODEL; test t_d51_unrecorded 980-982). LC-D51b: atlas_state refuses an LC-D36 admission of a batch numbered D118 or above (LC_D51_NEW_BATCH_HOLD; test 983) until the owner rules on RP-DOSSIER-PURPOSE."
   }
  }
 }

@@ -776,6 +776,9 @@ def t_d36_all_claude(d):
     d47_r7 = try_(969, rec(i, authorBatch="CL-ONET-20261209-D114-r8"))
     d48_r7 = try_(976, rec(i, authorBatch="CL-ONET-20261209-D115-r7"))
     d49_r6 = try_(977, rec(i, authorBatch="CL-ONET-20261209-D116-r6"))
+    d51_new = try_(983, rec(i, authorBatch="CL-ONET-20261212-D118-r1"))
+    if "LC_D51_NEW_BATCH_HOLD" not in d51_new or "LC_D51" in d37_new:
+        return False, "LC-D51b: D118+ held until the owner rules on RP-DOSSIER-PURPOSE; D114 r9 unaffected"
     d39_r5 = try_(964, rec(i, authorBatch="CL-ONET-20261209-D114-r5"))
     d44_r6 = try_(965, rec(i, authorBatch="CL-ONET-20261209-D114-r6"))
     d43_r5 = try_(966, rec(i, authorBatch="CL-ONET-20261209-D115-r5"))
@@ -843,6 +846,31 @@ def t_d47_delta(d):
             and "LC_D47_DELTA_AFTER_CRITICAL" in crit and "LC_D50_DELTA_OTHER_BATCH" in oth_b and "LC_D47_DELTA_PRIOR_HASH" in bad_hash
             and "LC_D47_DELTA_PRIOR_MISSING" in broken)
     return good, f"chain ok={'LC_D47' not in chain and 'LC_D50' not in chain}; refusals: other reviewer, critical, other batch, hash, broken chain"
+
+
+@case("LC-D51a: the unrecorded-model marker is accepted only for a pinned pre-LC-D36 audit on the branch")
+def t_d51_unrecorded(d):
+    import hashlib
+    raw = open(os.path.join(ROOT, "reviews", "attacks", "AUDIT-A3-D114-r3.json"), "rb").read()
+    os.makedirs(os.path.join(d, "reviews", "attacks"), exist_ok=True)
+    open(os.path.join(d, "reviews", "attacks", "AUDIT-A3-D114-r3.json"), "wb").write(raw)
+    h = hashlib.sha256(raw).hexdigest()
+    def rec(n, atk):
+        x = {"id": admitted_ids(d)[0], "authorWorker": "Claude", "program": "LC-D36", "depthCheck": "DEPTH_OK", "authorSession": "S-author",
+             "attackAudit": atk, "keys": {"depthReviews": [{"session": "S-rev1", "model": "opus", "result": "PASS", "sha256": "b" * 64},
+                                                          {"session": "S-rev2", "model": "sonnet", "result": "PASS", "sha256": "c" * 64}]}}
+        name = f"CL-ADMIT-TEST-A{n}-r1.json"
+        add_ledger(d, name, {"workerName": "Claude", "timestampUtc": "2026-12-11T12:00:00Z", "recorderSession": "S-recorder", "depthCertified": [x]})
+        out = replay_errors(d)
+        man = manifest(d); man["order"] = [e for e in man["order"] if e["file"] != name]; save_manifest(d, man)
+        os.remove(os.path.join(d, "ledgers", name))
+        return out
+    m = "UNRECORDED (pre-LC-D36 audit)"
+    ok = rec(980, {"file": "AUDIT-A3-D114-r3.json", "sha256": h, "auditorSession": "D114-R3-attacker", "auditorModel": m})
+    other = rec(981, {"file": "AUDIT-X.json", "sha256": "e" * 64, "auditorSession": "S-attack", "auditorModel": m})
+    wrong_name = rec(982, {"file": "AUDIT-A3-D115-r3.json", "sha256": h, "auditorSession": "D114-R3-attacker", "auditorModel": m})
+    good = "LC_D51" not in ok and "LC_D36" not in ok and "LC_D51_UNRECORDED_MODEL" in other and "LC_D51_UNRECORDED_MODEL" in wrong_name
+    return good, f"pinned ok={'LC_D51' not in ok}; unpinned refused, wrong name refused"
 
 
 @case("LC-D50: from round 3 a HOLD rests only on [REGRESSION], [SWEEP:earlier review] or [CRITICAL]; anything else is refused")
