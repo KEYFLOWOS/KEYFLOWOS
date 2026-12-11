@@ -16,6 +16,7 @@ import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member
 import { LEVEL_RANK, type AccessLevel } from '../../core/authority/module-vocabulary';
 import { resolveCrmAccess } from '../crm/crm-permissions.helper';
 import { CreateWebhookDto, ToggleWebhookDto } from './dto/webhook-management.dto';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 /** The member a webhook route acts for (AuthMiddleware attaches it; AuthGuard requires it). */
 type WebhookActorRequest = { user?: { id?: string; role?: string } };
@@ -327,8 +328,9 @@ export class WebhooksController {
    * is a 400 with nothing written (it was a 201 carrying an `error`). The answer is the only one
    * that carries the new webhook's signing secret.
    */
-  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
   @RequireModuleScope('settings', 'write')
+  @RequirePlanLimit('webhooks')
   @Post('businesses/:businessId/webhooks')
   async create(
     @Param('businessId') businessId: string,

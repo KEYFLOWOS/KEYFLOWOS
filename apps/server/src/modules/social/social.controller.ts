@@ -14,6 +14,7 @@ import { WebhookIngressLoggerService } from '../../core/connectors/webhook-ingre
 import { oauthRedirect } from '../../core/config/runtime-urls';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { CreateSocialDraftDto, ManualSocialConnectDto, PublishExistingSocialPostDto, PublishSocialPostDto, ScheduleSocialPostDto, SharedSocialWebhookDto, SocialOAuthExchangeDto, UpdateSocialPostDto } from './dto/social-actions.dto';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 /** The social networks a social connection may name (the OAuth starts and the publishers handle these). */
 const SOCIAL_PLATFORMS = ['FACEBOOK', 'INSTAGRAM', 'LINKEDIN', 'TWITTER', 'TIKTOK'] as const;
@@ -327,7 +328,8 @@ export class SocialController {
     });
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, PlanLimitGuard)
+  @RequirePlanLimit('social_posts')
   @Post('businesses/:businessId/posts/now')
   async postNow(
     @Param('businessId') businessId: string,
@@ -341,7 +343,8 @@ export class SocialController {
     return result;
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, PlanLimitGuard)
+  @RequirePlanLimit('social_posts')
   @Post('businesses/:businessId/posts/schedule')
   async schedulePost(
     @Param('businessId') businessId: string,
@@ -369,7 +372,8 @@ export class SocialController {
     return this.social.fetchRecentExternalPosts(businessId, platform);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, PlanLimitGuard)
+  @RequirePlanLimit('social_posts')
   @Post('businesses/:businessId/posts')
   createPost(
     @Param('businessId') businessId: string,

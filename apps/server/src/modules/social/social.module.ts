@@ -10,9 +10,11 @@ import { MetaSocialIngestionService } from './meta-social-ingestion.service';
 import { KeyInboxModule } from '../key-inbox/key-inbox.module';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
+import { PlanLimitGuard } from '../subscriptions/plan-limit.guard';
 
 @Module({
-  imports: [KeyInboxModule],
+  imports: [KeyInboxModule, SubscriptionsModule],
   controllers: [SocialController],
   providers: [
     SocialService,
@@ -24,6 +26,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
     MetaSocialIngestionService,
     EntityResolutionService,
     PrismaService,
+    PlanLimitGuard,
   ],
   exports: [
     SocialService,

@@ -187,6 +187,8 @@ beforeAll(async () => {
   const { PrismaService } = await import('../src/core/prisma/prisma.service');
   const { AuthGuard } = await import('../src/core/auth/auth.guard');
   const { BusinessGuard } = await import('../src/core/auth/business.guard');
+  const { PlanLimitGuard } = await import('../src/modules/subscriptions/plan-limit.guard');
+  const { SubscriptionsService } = await import('../src/modules/subscriptions/subscriptions.service');
   const { ModuleScopeGuard } = await import('../src/core/auth/module-scope.guard');
   const { BusinessMemberGuard } = await import('../src/core/auth/business-member.guard');
   const { TeamAuditInterceptor } = await import('../src/core/interceptors/team-audit.interceptor');
@@ -206,6 +208,8 @@ beforeAll(async () => {
       PrismaService,
       AuthGuard,
       BusinessGuard,
+      PlanLimitGuard,
+      { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
       ModuleScopeGuard,
       BusinessMemberGuard,
       TeamAuditInterceptor,

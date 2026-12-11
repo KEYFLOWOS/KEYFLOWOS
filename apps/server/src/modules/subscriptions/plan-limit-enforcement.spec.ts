@@ -66,14 +66,11 @@ const SRC = join(__dirname, '..', '..');
 const UNENFORCED_ACKNOWLEDGED = new Set<string>([
   // checkLimit implements these; nothing calls it for them yet. contacts,
   // invoicesPerMonth, automations, staffMembers, recurringInvoices,
-  // leadForms, emailCampaigns, and reports were on this list until gated
-  // on their routes via @RequirePlanLimit.
-  'socialPosts',
+  // leadForms, emailCampaigns, reports, socialPosts, expenses, and webhooks
+  // were on this list until gated on their routes via @RequirePlanLimit.
   'marketplaceListings',
   'warehouses',
-  'expenses',
-  'webhooks',
-  // Boolean entitlements — checkLimit now implements all of these;
+  // Boolean entitlements — checkLimit implements all of these;
   // educationAccess and advancedAnalytics are gated via @RequirePlanLimit.
   'aiSuggestions',
   'customBranding',
