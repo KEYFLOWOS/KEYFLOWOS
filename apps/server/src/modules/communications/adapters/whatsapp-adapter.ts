@@ -166,9 +166,13 @@ export class WhatsAppAdapter implements ChannelAdapter {
   }
 
   async listPhoneNumbers(accessToken: string, waBusinessAccountId: string): Promise<Array<{ id: string; displayPhoneNumber: string; verifiedName: string }>> {
+    if (typeof waBusinessAccountId !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(waBusinessAccountId)) {
+      return [];
+    }
     try {
+      const safeAccountId = encodeURIComponent(waBusinessAccountId);
       const response = await fetch(
-        `https://graph.facebook.com/v19.0/${waBusinessAccountId}/phone_numbers?fields=id,display_phone_number,verified_name`,
+        `https://graph.facebook.com/v19.0/${safeAccountId}/phone_numbers?fields=id,display_phone_number,verified_name`,
         { headers: { Authorization: `Bearer ${accessToken}` } },
       );
       if (!response.ok) return [];

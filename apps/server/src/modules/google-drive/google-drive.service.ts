@@ -457,11 +457,24 @@ export class GoogleDriveService {
     };
   }
 
+  private sanitizeDriveFileId(fileId: string): string {
+    if (
+      typeof fileId !== 'string' ||
+      !/^[A-Za-z0-9._-]{1,256}$/.test(fileId) ||
+      fileId === '.' ||
+      fileId === '..'
+    ) {
+      throw new BadRequestException('Invalid Google Drive file ID');
+    }
+    return encodeURIComponent(fileId);
+  }
+
   async getFile(businessId: string, fileId: string): Promise<DriveFile> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
 
     const res = await fetch(
-      `https://www.googleapis.com/drive/v3/files/${fileId}?fields=id,name,mimeType,iconLink,thumbnailLink,webViewLink,modifiedTime,createdTime,size,owners,shared,starred`,
+      `https://www.googleapis.com/drive/v3/files/${safeFileId}?fields=id,name,mimeType,iconLink,thumbnailLink,webViewLink,modifiedTime,createdTime,size,owners,shared,starred`,
       { headers: { Authorization: `Bearer ${accessToken}` } },
     );
 
@@ -477,9 +490,10 @@ export class GoogleDriveService {
     fileId: string,
     newName: string,
   ): Promise<DriveFile> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
     const res = await fetch(
-      `https://www.googleapis.com/drive/v3/files/${fileId}?fields=id,name,mimeType,webViewLink,modifiedTime`,
+      `https://www.googleapis.com/drive/v3/files/${safeFileId}?fields=id,name,mimeType,webViewLink,modifiedTime`,
       {
         method: 'PATCH',
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
@@ -496,6 +510,7 @@ export class GoogleDriveService {
     addParents: string[] = [],
     removeParents: string[] = [],
   ): Promise<DriveFile> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
     const params = new URLSearchParams({
       fields: 'id,name,parents,webViewLink',
@@ -503,7 +518,7 @@ export class GoogleDriveService {
     if (addParents.length) params.set('addParents', addParents.join(','));
     if (removeParents.length) params.set('removeParents', removeParents.join(','));
     const res = await fetch(
-      `https://www.googleapis.com/drive/v3/files/${fileId}?${params.toString()}`,
+      `https://www.googleapis.com/drive/v3/files/${safeFileId}?${params.toString()}`,
       {
         method: 'PATCH',
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
@@ -515,8 +530,9 @@ export class GoogleDriveService {
   }
 
   async trashFile(businessId: string, fileId: string): Promise<void> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}`, {
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${safeFileId}`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ trashed: true }),
@@ -525,8 +541,9 @@ export class GoogleDriveService {
   }
 
   async untrashFile(businessId: string, fileId: string): Promise<void> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}`, {
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${safeFileId}`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ trashed: false }),
@@ -535,8 +552,9 @@ export class GoogleDriveService {
   }
 
   async deleteFile(businessId: string, fileId: string): Promise<void> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
-    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}`, {
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${safeFileId}`, {
       method: 'DELETE',
       headers: { Authorization: `Bearer ${accessToken}` },
     });
@@ -556,11 +574,12 @@ export class GoogleDriveService {
       sendNotification?: boolean;
     },
   ) {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
     const params = new URLSearchParams();
     if (opts.sendNotification === false) params.set('sendNotificationEmail', 'false');
     const res = await fetch(
-      `https://www.googleapis.com/drive/v3/files/${fileId}/permissions?${params.toString()}`,
+      `https://www.googleapis.com/drive/v3/files/${safeFileId}/permissions?${params.toString()}`,
       {
         method: 'POST',
         headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
@@ -920,11 +939,12 @@ export class GoogleDriveService {
     businessId: string,
     fileId: string,
   ): Promise<{ base64: string; mimeType: string; name: string }> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
     const meta = await this.getFile(businessId, fileId);
 
     const res = await fetch(
-      `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+      `https://www.googleapis.com/drive/v3/files/${safeFileId}?alt=media`,
       { headers: { Authorization: `Bearer ${accessToken}` } },
     );
     if (!res.ok) {
@@ -942,6 +962,7 @@ export class GoogleDriveService {
     businessId: string,
     fileId: string,
   ): Promise<{ html: string; mimeType: string; name: string }> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
 
     const meta = await this.getFile(businessId, fileId);
@@ -949,7 +970,7 @@ export class GoogleDriveService {
 
     if (mimeType === 'application/vnd.google-apps.document') {
       const res = await fetch(
-        `https://www.googleapis.com/drive/v3/files/${fileId}/export?mimeType=text/html`,
+        `https://www.googleapis.com/drive/v3/files/${safeFileId}/export?mimeType=text/html`,
         { headers: { Authorization: `Bearer ${accessToken}` } },
       );
       if (!res.ok) {
@@ -963,7 +984,7 @@ export class GoogleDriveService {
 
     if (mimeType === 'text/html' || mimeType === 'text/plain') {
       const res = await fetch(
-        `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+        `https://www.googleapis.com/drive/v3/files/${safeFileId}?alt=media`,
         { headers: { Authorization: `Bearer ${accessToken}` } },
       );
       if (!res.ok) {
@@ -979,7 +1000,7 @@ export class GoogleDriveService {
 
     if (mimeType === DOCX_MIME) {
       const res = await fetch(
-        `https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`,
+        `https://www.googleapis.com/drive/v3/files/${safeFileId}?alt=media`,
         { headers: { Authorization: `Bearer ${accessToken}` } },
       );
       if (!res.ok) {
@@ -1024,6 +1045,7 @@ export class GoogleDriveService {
     fileId: string,
     html: string,
   ): Promise<{ fileId: string; webViewLink?: string; modifiedTime?: string }> {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     const accessToken = await this.getValidAccessToken(businessId);
 
     const meta = await this.getFile(businessId, fileId);
@@ -1048,7 +1070,7 @@ export class GoogleDriveService {
       ].join('\r\n');
 
       const upgradeRes = await fetch(
-        `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=multipart&fields=id,webViewLink,modifiedTime,mimeType`,
+        `https://www.googleapis.com/upload/drive/v3/files/${safeFileId}?uploadType=multipart&fields=id,webViewLink,modifiedTime,mimeType`,
         {
           method: 'PATCH',
           headers: {
@@ -1088,7 +1110,7 @@ export class GoogleDriveService {
         : html;
 
     const res = await fetch(
-      `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=media&fields=id,webViewLink,modifiedTime`,
+      `https://www.googleapis.com/upload/drive/v3/files/${safeFileId}?uploadType=media&fields=id,webViewLink,modifiedTime`,
       {
         method: 'PATCH',
         headers: {
@@ -1113,13 +1135,63 @@ export class GoogleDriveService {
     };
   }
 
+  private stripHtmlBlockTag(html: string, tagName: string): string {
+    const lower = html.toLowerCase();
+    const openToken = `<${tagName}`;
+    const closeToken = `</${tagName}>`;
+    let out = '';
+    let i = 0;
+    while (i < html.length) {
+      const start = lower.indexOf(openToken, i);
+      if (start === -1) {
+        out += html.slice(i);
+        break;
+      }
+      const end = lower.indexOf(closeToken, start + openToken.length);
+      if (end === -1) {
+        out += html.slice(i);
+        break;
+      }
+      out += html.slice(i, start);
+      i = end + closeToken.length;
+    }
+    return out;
+  }
+
+  private stripRemainingHtmlTags(raw: string): string {
+    let out = '';
+    let i = 0;
+    while (i < raw.length) {
+      const lt = raw.indexOf('<', i);
+      if (lt === -1) {
+        out += raw.slice(i);
+        break;
+      }
+      const gt = raw.indexOf('>', lt + 1);
+      if (gt === -1) {
+        out += raw.slice(i);
+        break;
+      }
+      if (gt === lt + 1) {
+        out += '<>';
+        i = gt + 1;
+        continue;
+      }
+      out += raw.slice(i, lt);
+      i = gt + 1;
+    }
+    return out;
+  }
+
   private htmlToPlainText(html: string): string {
-    return html
-      .replace(/<style[\s\S]*?<\/style>/gi, '')
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
+    const withoutBlocks = this.stripHtmlBlockTag(
+      this.stripHtmlBlockTag(html, 'style'),
+      'script',
+    )
       .replace(/<\/(p|div|h[1-6]|li|tr)>/gi, '\n')
-      .replace(/<br\s*\/?>(?!\n)/gi, '\n')
-      .replace(/<[^>]+>/g, '')
+      .replace(/<br\s*\/?>(?!\n)/gi, '\n');
+
+    return this.stripRemainingHtmlTags(withoutBlocks)
       .replace(/&nbsp;/g, ' ')
       .replace(/&amp;/g, '&')
       .replace(/&lt;/g, '<')
@@ -1130,14 +1202,15 @@ export class GoogleDriveService {
   }
 
   getEmbedUrl(fileId: string, mimeType: string): string {
+    const safeFileId = this.sanitizeDriveFileId(fileId);
     if (mimeType === 'application/vnd.google-apps.document') {
-      return `https://docs.google.com/document/d/${fileId}/preview`;
+      return `https://docs.google.com/document/d/${safeFileId}/preview`;
     } else if (mimeType === 'application/vnd.google-apps.spreadsheet') {
-      return `https://docs.google.com/spreadsheets/d/${fileId}/preview`;
+      return `https://docs.google.com/spreadsheets/d/${safeFileId}/preview`;
     } else if (mimeType === 'application/vnd.google-apps.presentation') {
-      return `https://docs.google.com/presentation/d/${fileId}/preview`;
+      return `https://docs.google.com/presentation/d/${safeFileId}/preview`;
     } else {
-      return `https://drive.google.com/file/d/${fileId}/preview`;
+      return `https://drive.google.com/file/d/${safeFileId}/preview`;
     }
   }
 

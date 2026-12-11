@@ -770,8 +770,13 @@ export class ChannelConnectionService {
       return;
     }
 
+    if (typeof wabaId !== 'string' || !/^[A-Za-z0-9_-]{1,64}$/.test(wabaId)) {
+      this.logger.warn('WhatsApp phone number discovery skipped: invalid wabaId');
+      return;
+    }
+
     try {
-      const url = `https://graph.facebook.com/v19.0/${wabaId}/phone_numbers`;
+      const url = `https://graph.facebook.com/v19.0/${encodeURIComponent(wabaId)}/phone_numbers`;
       const res = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
       });

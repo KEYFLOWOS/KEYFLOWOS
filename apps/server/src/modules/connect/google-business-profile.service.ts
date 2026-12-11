@@ -105,10 +105,34 @@ export class GoogleBusinessProfileService {
     return res.json();
   }
 
+  private sanitizeLocationPath(locationName: string): string {
+    const full = /^accounts\/([A-Za-z0-9_-]{1,128})\/locations\/([A-Za-z0-9_-]{1,128})$/.exec(locationName);
+    if (full) {
+      return `accounts/${encodeURIComponent(full[1])}/locations/${encodeURIComponent(full[2])}`;
+    }
+    const short = /^locations\/([A-Za-z0-9_-]{1,128})$/.exec(locationName);
+    if (short) {
+      return `locations/${encodeURIComponent(short[1])}`;
+    }
+    throw new BadRequestException('Invalid Google Business Profile location name');
+  }
+
+  private sanitizeReviewPath(reviewName: string): string {
+    const match =
+      /^accounts\/([A-Za-z0-9_-]{1,128})\/locations\/([A-Za-z0-9_-]{1,128})\/reviews\/([A-Za-z0-9_-]{1,128})$/.exec(
+        reviewName,
+      );
+    if (!match) {
+      throw new BadRequestException('Invalid Google Business Profile review name');
+    }
+    return `accounts/${encodeURIComponent(match[1])}/locations/${encodeURIComponent(match[2])}/reviews/${encodeURIComponent(match[3])}`;
+  }
+
   async listPosts(businessId: string, locationName: string) {
+    const safeLocation = this.sanitizeLocationPath(locationName);
     const token = await this.accessToken(businessId);
     const res = await fetch(
-      `https://mybusiness.googleapis.com/v4/${locationName}/localPosts`,
+      `https://mybusiness.googleapis.com/v4/${safeLocation}/localPosts`,
       { headers: { Authorization: `Bearer ${token}` } },
     );
     if (!res.ok) throw providerFailure('google_business_profile', res.status, await readProviderFailureBody(res), `Business Profile API error ${res.status}`);
@@ -120,9 +144,10 @@ export class GoogleBusinessProfileService {
     locationName: string,
     post: { summary: string; callToAction?: { actionType: string; url: string } },
   ) {
+    const safeLocation = this.sanitizeLocationPath(locationName);
     const token = await this.accessToken(businessId);
     const res = await fetch(
-      `https://mybusiness.googleapis.com/v4/${locationName}/localPosts`,
+      `https://mybusiness.googleapis.com/v4/${safeLocation}/localPosts`,
       {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
@@ -139,9 +164,10 @@ export class GoogleBusinessProfileService {
   }
 
   async listReviews(businessId: string, locationName: string) {
+    const safeLocation = this.sanitizeLocationPath(locationName);
     const token = await this.accessToken(businessId);
     const res = await fetch(
-      `https://mybusiness.googleapis.com/v4/${locationName}/reviews`,
+      `https://mybusiness.googleapis.com/v4/${safeLocation}/reviews`,
       { headers: { Authorization: `Bearer ${token}` } },
     );
     if (!res.ok) throw providerFailure('google_business_profile', res.status, await readProviderFailureBody(res), `Business Profile API error ${res.status}`);
@@ -153,9 +179,10 @@ export class GoogleBusinessProfileService {
     reviewName: string,
     comment: string,
   ) {
+    const safeReview = this.sanitizeReviewPath(reviewName);
     const token = await this.accessToken(businessId);
     const res = await fetch(
-      `https://mybusiness.googleapis.com/v4/${reviewName}/reply`,
+      `https://mybusiness.googleapis.com/v4/${safeReview}/reply`,
       {
         method: 'PUT',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },

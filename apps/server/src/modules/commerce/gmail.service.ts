@@ -1159,11 +1159,7 @@ export class GmailService {
       '',
       `--${boundary}--`,
     ];
-    const raw = Buffer.from([...headers, ...body].join('\r\n'))
-      .toString('base64')
-      .replace(/\+/g, '-')
-      .replace(/\//g, '_')
-      .replace(/=+$/, '');
+    const raw = Buffer.from([...headers, ...body].join('\r\n')).toString('base64url');
 
     const res = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
       method: 'POST',
