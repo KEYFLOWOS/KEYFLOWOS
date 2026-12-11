@@ -3,7 +3,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { resolveKeyToolSight } from './key-tool-sight';
 import { BusinessGraphService } from './business-graph.service';
 import { AiMemoryService } from './ai-memory.service';
-import type { GatewayMessage }} from './model-gateway.service';
+import type { GatewayMessage } from './model-gateway.service';
 import { AiUsageService } from './ai-usage.service';
 
 export interface ParsedIntent {
