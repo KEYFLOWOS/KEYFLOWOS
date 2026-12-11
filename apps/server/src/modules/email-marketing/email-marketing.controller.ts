@@ -5,6 +5,7 @@ import { CampaignIntelligenceService } from './campaign-intelligence.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { CreateEmailCampaignDto, ScheduleEmailCampaignDto, UpdateEmailCampaignDto } from './dto/email-marketing.dto';
 
 @HiddenModuleWrites('marketing', 'content')
 @Controller()
@@ -33,13 +34,7 @@ export class EmailMarketingController {
   @Post('businesses/:businessId/campaigns')
   createCampaign(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      name: string;
-      subject: string;
-      body: string;
-      segmentFilter?: any;
-      scheduledAt?: string;
-    },
+    @Body() body: CreateEmailCampaignDto,
   ) {
     return this.emailMarketing.createCampaign({ ...body, businessId });
   }
@@ -49,13 +44,7 @@ export class EmailMarketingController {
   updateCampaign(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: {
-      name?: string;
-      subject?: string;
-      body?: string;
-      segmentFilter?: any;
-      scheduledAt?: string;
-    },
+    @Body() body: UpdateEmailCampaignDto,
   ) {
     return this.emailMarketing.updateCampaign({ ...body, businessId, id });
   }
@@ -83,7 +72,7 @@ export class EmailMarketingController {
   scheduleCampaign(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { scheduledAt: string },
+    @Body() body: ScheduleEmailCampaignDto,
   ) {
     return this.emailMarketing.scheduleCampaign(businessId, id, body.scheduledAt);
   }

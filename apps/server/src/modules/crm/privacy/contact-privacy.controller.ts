@@ -23,6 +23,7 @@ import {
 } from '../../../core/auth/module-scope.guard';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { assertContactVisible, type CrmAccess } from '../crm-permissions.helper';
+import { ForgetContactDto, UpdatePrivacySettingsDto } from './dto/contact-privacy.dto';
 import { ContactAuditService } from './contact-audit.service';
 import { ContactPrivacyService } from './contact-privacy.service';
 
@@ -148,7 +149,7 @@ export class ContactPrivacyController {
   async forget(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { reason?: string } | undefined,
+    @Body() body: ForgetContactDto | undefined,
     @Req() req: Request & { user?: { id?: string; email?: string } },
   ) {
     const actor = actorUserId(req);
@@ -209,7 +210,7 @@ export class ContactPrivacyController {
   @Patch('businesses/:businessId/privacy-settings')
   updateSettings(
     @Param('businessId') businessId: string,
-    @Body() body: { forgetGraceDays?: number; defaultForgetReason?: string | null },
+    @Body() body: UpdatePrivacySettingsDto,
   ) {
     return this.privacy.updateSettings({
       businessId,

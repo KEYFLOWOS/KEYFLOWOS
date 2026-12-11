@@ -24,6 +24,7 @@ import { CreateAssetDto } from './dto/create-asset.dto';
 import { UpdateAssetDto } from './dto/update-asset.dto';
 import { ListAssetsQueryDto } from './dto/list-assets-query.dto';
 import { TrackUsageDto } from './dto/track-usage.dto';
+import { AssetTagsDto } from './dto/asset-tags.dto';
 
 @Controller()
 @UseGuards(AuthGuard, BusinessGuard, RateLimitGuard, ModuleScopeGuard)
@@ -84,7 +85,7 @@ export class AssetController {
   @RequireModuleScope('content', 'write')
   async tag(
     @Param('assetId') assetId: string,
-    @Body() body: { tags: string[] },
+    @Body() body: AssetTagsDto,
   ) {
     return this.assets.tagAsset(assetId, body.tags);
   }
@@ -94,7 +95,7 @@ export class AssetController {
   @RequireModuleScope('content', 'write')
   async untag(
     @Param('assetId') assetId: string,
-    @Body() body: { tags: string[] },
+    @Body() body: AssetTagsDto,
   ) {
     return this.assets.untagAsset(assetId, body.tags);
   }

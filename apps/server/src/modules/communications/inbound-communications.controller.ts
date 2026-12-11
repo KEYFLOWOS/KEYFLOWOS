@@ -2,6 +2,7 @@ import { Body, Controller, ForbiddenException, Inject, Post, Req } from '@nestjs
 import { Request } from 'express';
 import { createHmac, timingSafeEqual } from 'crypto';
 import { InboundCommunicationsService } from './inbound-communications.service';
+import { InboundEmailWebhookDto, InboundSmsWebhookDto } from './dto/inbound-communications.dto';
 import { securitySignals } from '../../core/observability/security-signals';
 
 interface RawBodyRequest extends Request {
@@ -26,17 +27,7 @@ export class InboundCommunicationsController {
   @Post('email')
   async email(
     @Req() req: RawBodyRequest,
-    @Body()
-    body: {
-      businessId?: string;
-      from: string;
-      to?: string;
-      subject?: string;
-      body?: string;
-      externalId?: string;
-      senderName?: string;
-      receivedAt?: string;
-    },
+    @Body() body: InboundEmailWebhookDto,
   ) {
     this.assertValidSignature(req);
     if (!body?.from) throw new ForbiddenException('from is required');
@@ -55,16 +46,7 @@ export class InboundCommunicationsController {
   @Post('sms')
   async sms(
     @Req() req: RawBodyRequest,
-    @Body()
-    body: {
-      businessId?: string;
-      from: string;
-      to?: string;
-      body?: string;
-      externalId?: string;
-      senderName?: string;
-      receivedAt?: string;
-    },
+    @Body() body: InboundSmsWebhookDto,
   ) {
     this.assertValidSignature(req);
     if (!body?.from) throw new ForbiddenException('from is required');

@@ -57,6 +57,7 @@ import { GenomeRecommendationRankerService } from './genome-recommendation-ranke
 import { GenomeOpportunityDetectorService } from './genome-opportunity-detector.service';
 import { GenomeAutonomyGateService } from './genome-autonomy-gate.service';
 import { GenomeRecommendationOutcomeService } from './genome-recommendation-outcome.service';
+import { GenomeLearningWindowDto, GenomeRecommendationReasonDto } from './dto/genome-actions.dto';
 import type {
   CheckGenomeAutonomyGateInput,
   CloseGenomeRecommendationObservationInput,
@@ -342,7 +343,7 @@ export class KeyGenomeController {
   async dismissRecommendation(
     @Param('businessId') businessId: string,
     @Param('recommendationId') recommendationId: string,
-    @Body() body: { reason?: string },
+    @Body() body: GenomeRecommendationReasonDto,
     @Req() req?: GenomeRequest,
   ) {
     await this.requireRecommendationAction(businessId, recommendationId, req); // D-128
@@ -370,7 +371,7 @@ export class KeyGenomeController {
   async ignoreRecommendation(
     @Param('businessId') businessId: string,
     @Param('recommendationId') recommendationId: string,
-    @Body() body: { reason?: string },
+    @Body() body: GenomeRecommendationReasonDto,
     @Req() req?: GenomeRequest,
   ) {
     await this.requireRecommendationAction(businessId, recommendationId, req); // D-128
@@ -513,7 +514,7 @@ export class KeyGenomeController {
   async setOutcomeLearningWindow(
     @Param('businessId') businessId: string,
     @Param('domain') domain: string,
-    @Body() body: { windowDays: number },
+    @Body() body: GenomeLearningWindowDto,
   ) {
     return this.outcomeService.setLearningWindow({
       businessId,

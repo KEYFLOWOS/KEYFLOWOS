@@ -7,6 +7,7 @@ import { BusinessMemberGuard } from '../../core/auth/business-member.guard';
 import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-audit.interceptor';
 import { Response } from 'express';
 import { DocumentIntelligenceService } from '../ai/document-intelligence.service';
+import { CreateExpenseCategoryDto, CreateExpenseDto, ScanExpenseReceiptDto, UpdateExpenseDto, UpsertExpenseBudgetDto } from './dto/expenses.dto';
 
 @Controller('expenses')
 export class ExpensesController {
@@ -165,24 +166,7 @@ export class ExpensesController {
   @Post('businesses/:businessId/expenses')
   createExpense(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      description: string;
-      amount: number;
-      currency?: string;
-      date?: string;
-      vendor?: string;
-      receiptUrl?: string | null;
-      notes?: string;
-      paymentMethod?: string;
-      tags?: string[];
-      isRecurring?: boolean;
-      recurringFrequency?: string;
-      categoryId?: string;
-      projectId?: string;
-      contactId?: string;
-      serviceId?: string;
-      items?: Array<{ amount: number; categoryId?: string | null; description?: string; taxRateId?: string | null }>;
-    },
+    @Body() body: CreateExpenseDto,
   ) {
     return this.expenses.createExpense({ ...body, businessId });
   }
@@ -195,24 +179,7 @@ export class ExpensesController {
   updateExpense(
     @Param('businessId') businessId: string,
     @Param('expenseId') expenseId: string,
-    @Body() body: {
-      description?: string;
-      amount?: number;
-      currency?: string;
-      date?: string;
-      vendor?: string;
-      receiptUrl?: string | null;
-      notes?: string;
-      paymentMethod?: string;
-      tags?: string[];
-      isRecurring?: boolean;
-      recurringFrequency?: string;
-      categoryId?: string | null;
-      projectId?: string | null;
-      contactId?: string | null;
-      serviceId?: string | null;
-      items?: Array<{ amount: number; categoryId?: string | null; description?: string; taxRateId?: string | null }> | null;
-    },
+    @Body() body: UpdateExpenseDto,
   ) {
     return this.expenses.updateExpense({ ...body, businessId, expenseId });
   }
@@ -241,7 +208,7 @@ export class ExpensesController {
   @Post('businesses/:businessId/expense-categories')
   createCategory(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; icon?: string; color?: string },
+    @Body() body: CreateExpenseCategoryDto,
   ) {
     return this.expenses.createCategory({ ...body, businessId });
   }
@@ -276,14 +243,7 @@ export class ExpensesController {
   @Post('businesses/:businessId/expense-budgets')
   upsertBudget(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      categoryId?: string;
-      amount: number;
-      month: number;
-      year: number;
-      alertAt?: number;
-      rollover?: boolean;
-    },
+    @Body() body: UpsertExpenseBudgetDto,
   ) {
     return this.expenses.upsertBudget({ ...body, businessId });
   }
@@ -303,7 +263,7 @@ export class ExpensesController {
   @Post('businesses/:businessId/expenses/extract-receipt')
   async extractReceipt(
     @Param('businessId') businessId: string,
-    @Body() body: { url: string; filename?: string },
+    @Body() body: ScanExpenseReceiptDto,
   ) {
     const result = await this.docIntel.extractFromDocument({
       businessId,

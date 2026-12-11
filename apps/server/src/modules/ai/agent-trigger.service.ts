@@ -183,7 +183,7 @@ export async function updateAgentTrigger(
   const row = await prisma.client.agentTrigger.findFirst({ where: { id: triggerId, businessId } });
   if (!row) throw new NotFoundException('Agent trigger not found');
   const body: AgentTriggerWrite = data && typeof data === 'object' ? data : {};
-  const filter = 'condition' in body ? clientTriggerFilter(body.condition) : conditionWithoutWriter(row.condition);
+  const filter = body.condition !== undefined ? clientTriggerFilter(body.condition) : conditionWithoutWriter(row.condition);
 
   if (!(await isBusinessOwner(prisma, businessId, writerId))) {
     if (ownerRunDefaultTrigger(row)) {

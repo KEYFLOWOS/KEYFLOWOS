@@ -12,6 +12,7 @@ import { ListCommandItemsDto } from './dto/list-command-items.dto';
 import { ListDueObligationsDto } from './dto/list-due-obligations.dto';
 import { DischargeObligationDto } from './dto/discharge-obligation.dto';
 import { BulkCommandItemsDto } from './dto/bulk-command-items.dto';
+import { AssignCommandItemDto, ExecuteCommandItemDto, SnoozeCommandItemDto } from './dto/command-item-actions.dto';
 
 type ActorRequest = { user?: { id?: string } };
 
@@ -188,7 +189,7 @@ export class CommandController {
   async snooze(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { until: string },
+    @Body() body: SnoozeCommandItemDto,
     @Req() req: ActorRequest,
   ) {
     return this.commandService.snooze(businessId, id, new Date(body.until), actorOf(req));
@@ -209,7 +210,7 @@ export class CommandController {
   async execute(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { result?: Record<string, unknown> },
+    @Body() body: ExecuteCommandItemDto,
     @Req() req: ActorRequest,
   ) {
     return this.commandService.execute(businessId, id, body.result, actorOf(req));
@@ -253,7 +254,7 @@ export class CommandController {
   async assign(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { ownerType: string; ownerId: string },
+    @Body() body: AssignCommandItemDto,
     @Req() req: ActorRequest,
   ) {
     return this.commandService.assign(businessId, id, body.ownerType, body.ownerId, actorOf(req));

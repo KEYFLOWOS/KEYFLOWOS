@@ -14,6 +14,7 @@ import {
 import { BlueprintReaderInterceptor } from './blueprint-reader.interceptor';
 import { BlueprintService } from './blueprint.service';
 import { BlueprintPatch, DnaSectionKey } from './blueprint.types';
+import { InferBlueprintOnboardingDto, UpdateBlueprintDnaSectionDto } from './dto/blueprint-actions.dto';
 
 type BlueprintRequest = { user?: { id?: string; role?: string } };
 
@@ -53,7 +54,7 @@ export class BlueprintController {
   @Post('infer/onboarding')
   async inferFromOnboarding(
     @Param('businessId') businessId: string,
-    @Body() body: { answers: Record<string, unknown> },
+    @Body() body: InferBlueprintOnboardingDto,
   ) {
     return this.blueprint.inferFromOnboarding(businessId, body.answers || {});
   }
@@ -153,7 +154,7 @@ export class BlueprintController {
   async updateDnaSection(
     @Param('businessId') businessId: string,
     @Param('section') section: DnaSectionKey,
-    @Body() body: { data?: Record<string, unknown> },
+    @Body() body: UpdateBlueprintDnaSectionDto,
   ) {
     return this.blueprint.updateDnaSection(businessId, section, body.data || {});
   }

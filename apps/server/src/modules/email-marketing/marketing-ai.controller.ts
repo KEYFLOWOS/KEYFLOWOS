@@ -7,6 +7,7 @@ import { CrmRateLimitGuard, CrmRateLimit } from '../crm/guards/rate-limit.guard'
 import { FeatureFlagGuard, RequireFeature } from '../crm/guards/feature-flag.guard';
 import { checkAiRateLimit } from '../crm/ai-rate-limit.util';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { MarketingAiQueryDto, MarketingAiStrategyDto } from './dto/marketing-ai.dto';
 
 @HiddenModuleWrites('marketing', 'content')
 @Controller('marketing')
@@ -23,7 +24,7 @@ export class MarketingAiController {
   @Post('businesses/:businessId/marketing/ai-search')
   aiSearch(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: MarketingAiQueryDto,
   ) {
     if (!body.query || typeof body.query !== 'string') {
       throw new BadRequestException('query is required');
@@ -41,7 +42,7 @@ export class MarketingAiController {
   @Post('businesses/:businessId/marketing/ai-campaign-content')
   aiCampaignContent(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: MarketingAiQueryDto,
   ) {
     if (!body.query || typeof body.query !== 'string') {
       throw new BadRequestException('query is required');
@@ -59,7 +60,7 @@ export class MarketingAiController {
   @Post('businesses/:businessId/marketing/ai-performance')
   aiPerformance(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: MarketingAiQueryDto,
   ) {
     if (!body.query || typeof body.query !== 'string') {
       throw new BadRequestException('query is required');
@@ -77,7 +78,7 @@ export class MarketingAiController {
   @Post('businesses/:businessId/marketing/ai-audience')
   aiAudience(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: MarketingAiQueryDto,
   ) {
     if (!body.query || typeof body.query !== 'string') {
       throw new BadRequestException('query is required');
@@ -95,7 +96,7 @@ export class MarketingAiController {
   @Post('businesses/:businessId/marketing/ai-subject-lines')
   aiSubjectLines(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: MarketingAiQueryDto,
   ) {
     if (!body.query || typeof body.query !== 'string') {
       throw new BadRequestException('query is required');
@@ -113,7 +114,7 @@ export class MarketingAiController {
   @Post('businesses/:businessId/marketing/ai-form-optimizer')
   aiFormOptimizer(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: MarketingAiQueryDto,
   ) {
     if (!body.query || typeof body.query !== 'string') {
       throw new BadRequestException('query is required');
@@ -131,16 +132,7 @@ export class MarketingAiController {
   @Post('businesses/:businessId/marketing/ai-strategy')
   aiStrategy(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      industry: string;
-      monthlyRevenue?: string;
-      targetAudience?: string;
-      currentChannels?: string[];
-      budget?: string;
-      goals?: string[];
-      competitiveLandscape?: string;
-      businessStage?: string;
-    },
+    @Body() body: MarketingAiStrategyDto,
   ) {
     if (!body.industry || typeof body.industry !== 'string') {
       throw new BadRequestException('industry is required');
@@ -149,7 +141,7 @@ export class MarketingAiController {
       throw new BadRequestException('industry must be 200 characters or less');
     }
     checkAiRateLimit(businessId);
-    return this.marketingStrategy.generateMarketingStrategy(businessId, body);
+    return this.marketingStrategy.generateMarketingStrategy(businessId, { ...body, industry: body.industry });
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
