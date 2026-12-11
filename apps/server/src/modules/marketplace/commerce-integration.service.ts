@@ -2,6 +2,7 @@ import { Injectable, Inject, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { randomBytes } from 'crypto';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { mergeOrderMetadataObject, removeOrderMetadataKeyIf, replaceOrderMetadataKeyIf, setOrderMetadataKeyOnce } from './order-metadata';
 import { memberMayRecordPayments } from '../site/store-order.service';
 import { roundMoney } from '../commerce/money';
@@ -162,6 +163,8 @@ export class CommerceIntegrationService {
 
   @OnEvent('store_order.created')
   async handleOrderCreated(payload: StoreOrderCreatedPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       const order = payload.order;
       if (!order.customerEmail && !order.customerPhone) return;
@@ -205,6 +208,7 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] store_order.created handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   /**
@@ -236,6 +240,8 @@ export class CommerceIntegrationService {
    */
   @OnEvent('store_order.paid')
   async handleOrderPaid(payload: StoreOrderPaidPayload & { invoiceId?: string | null }) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       const order = payload.order;
       if (!order?.id) return;
@@ -340,6 +346,7 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] store_order.paid handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   /**
@@ -528,6 +535,8 @@ export class CommerceIntegrationService {
 
   @OnEvent('store_order.shipped')
   async handleOrderShipped(payload: StoreOrderShippedPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       const order = payload.order;
       const contactId = await this.resolveContactId(payload.businessId, order);
@@ -564,6 +573,7 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] store_order.shipped handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   /**
@@ -684,6 +694,8 @@ export class CommerceIntegrationService {
 
   @OnEvent('store_order.delivered')
   async handleOrderDelivered(payload: StoreOrderDeliveredPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       const order = payload.order;
       const contactId = await this.resolveContactId(payload.businessId, order);
@@ -718,6 +730,7 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] store_order.delivered handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   private async scheduleReorderPrompt(businessId: string, order: any, contactId: string | null) {
@@ -802,6 +815,8 @@ export class CommerceIntegrationService {
 
   @OnEvent('store_order.cancelled')
   async handleOrderCancelled(payload: StoreOrderCancelledPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       const order = payload.order;
       const contactId = await this.resolveContactId(payload.businessId, order);
@@ -827,10 +842,13 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] store_order.cancelled handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   @OnEvent('store_order.refunded')
   async handleOrderRefunded(payload: StoreOrderRefundedPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       const order = payload.order;
       const contactId = await this.resolveContactId(payload.businessId, order);
@@ -877,10 +895,13 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] store_order.refunded handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   @OnEvent('inventory.low')
   async handleInventoryLow(payload: InventoryLowPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       await this.createNotification({
         businessId: payload.businessId,
@@ -898,10 +919,13 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] inventory.low handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   @OnEvent('inventory.out')
   async handleInventoryOut(payload: InventoryOutPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       await this.createNotification({
         businessId: payload.businessId,
@@ -917,10 +941,13 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] inventory.out handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   @OnEvent('purchaseOrder.received')
   async handlePurchaseOrderReceived(payload: PurchaseOrderReceivedPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       if (payload.total > 0) {
         await this.expenses.createExpense({
@@ -949,10 +976,13 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] purchaseOrder.received handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   @OnEvent('preorder.delayed')
   async handlePreorderDelayed(payload: PreorderDelayedPayload) {
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
     try {
       if (payload.customerEmail) {
         await this.sendPreorderDelayNotice(payload).catch((err) =>
@@ -976,6 +1006,7 @@ export class CommerceIntegrationService {
     } catch (e) {
       this.logger.error(`[CommerceIntegration] preorder.delayed handler failed: ${(e as Error).message}`);
     }
+    });
   }
 
   private async sendPreorderDelayNotice(payload: PreorderDelayedPayload) {

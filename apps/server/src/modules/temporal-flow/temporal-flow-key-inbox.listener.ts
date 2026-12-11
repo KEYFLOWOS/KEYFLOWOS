@@ -1,6 +1,7 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { TemporalFlowService } from './temporal-flow.service';
 import type { TemporalFlowEventInput, TemporalFlowImportance } from './temporal-flow.types';
 
@@ -65,7 +66,7 @@ export class TemporalFlowKeyInboxListener {
 
   @OnEvent('key_inbox.message_received')
   async onMessageReceived(payload: KeyInboxMessageReceivedPayload): Promise<void> {
-    const thread = await this.getThread(payload.threadId);
+    const thread = await this.getThread(payload.businessId, payload.threadId);
     const source = this.normalizeSource(payload.channel);
     const title = `${source} message ${payload.direction?.toLowerCase() === 'outbound' ? 'sent' : 'received'}`;
 
@@ -90,7 +91,7 @@ export class TemporalFlowKeyInboxListener {
 
   @OnEvent('key_inbox.message_analyzed')
   async onMessageAnalyzed(payload: KeyInboxMessageAnalyzedPayload): Promise<void> {
-    const thread = await this.getThread(payload.threadId);
+    const thread = await this.getThread(payload.businessId, payload.threadId);
     const source = this.normalizeSource(thread?.channel);
 
     await this.emit({
@@ -115,7 +116,7 @@ export class TemporalFlowKeyInboxListener {
 
   @OnEvent('key_inbox.actions_suggested')
   async onActionsSuggested(payload: KeyInboxActionsSuggestedPayload): Promise<void> {
-    const thread = await this.getThread(payload.threadId);
+    const thread = await this.getThread(payload.businessId, payload.threadId);
     const source = this.normalizeSource(thread?.channel);
 
     await this.emit({
@@ -233,15 +234,22 @@ export class TemporalFlowKeyInboxListener {
   }
 
   private async emit(input: TemporalFlowEventInput & { externalId?: string }): Promise<void> {
-    try {
-      await this.temporalFlow.emit({
-        ...input,
-        externalId: input.externalId ?? this.externalId(input),
-        module: 'key_inbox',
-      });
-    } catch (err: any) {
-      this.logger.warn(`Failed to emit temporal flow event: ${(err as Error).message}`);
+    const run = async () => {
+      try {
+        await this.temporalFlow.emit({
+          ...input,
+          externalId: input.externalId ?? this.externalId(input),
+          module: 'key_inbox',
+        });
+      } catch (err: any) {
+        this.logger.warn(`Failed to emit temporal flow event: ${(err as Error).message}`);
+      }
+    };
+    if (input.businessId) {
+      await runForTenant(input.businessId, run);
+      return;
     }
+    await run();
   }
 
   private externalId(input: TemporalFlowEventInput): string {
@@ -249,11 +257,13 @@ export class TemporalFlowKeyInboxListener {
     return parts.join(':');
   }
 
-  private async getThread(threadId: string) {
-    return this.prisma.client.keyInboxThread.findUnique({
-      where: { id: threadId },
-      select: { id: true, channel: true, contactId: true },
-    });
+  private async getThread(businessId: string | undefined, threadId: string) {
+    const query = () =>
+      this.prisma.client.keyInboxThread.findUnique({
+        where: { id: threadId },
+        select: { id: true, channel: true, contactId: true },
+      });
+    return businessId ? runForTenant(businessId, query) : query();
   }
 
   private normalizeSource(channel?: string | null): string {

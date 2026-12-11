@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { NotificationsService } from './notifications.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 type InvoiceStatusPayload = {
   invoice?: {
@@ -114,29 +115,31 @@ export class NotificationsRevenueListener {
     data?: Record<string, unknown>;
   }) {
     if (!input.businessId) return;
-    try {
-      const existing = await this.prisma.client.notification.findFirst({
-        where: {
+    return runForTenant(input.businessId, async () => {
+      try {
+        const existing = await this.prisma.client.notification.findFirst({
+          where: {
+            businessId: input.businessId,
+            type: input.type,
+            createdAt: { gte: new Date(Date.now() - 24 * 60 * 60_000) },
+          },
+          orderBy: { createdAt: 'desc' },
+        });
+        if (existing && (existing.data as Record<string, unknown> | null)?.dedupeKey === input.dedupeKey) {
+          return;
+        }
+        await this.notifications.create({
           businessId: input.businessId,
           type: input.type,
-          createdAt: { gte: new Date(Date.now() - 24 * 60 * 60_000) },
-        },
-        orderBy: { createdAt: 'desc' },
-      });
-      if (existing && (existing.data as Record<string, unknown> | null)?.dedupeKey === input.dedupeKey) {
-        return;
+          title: input.title,
+          body: input.body,
+          data: { ...(input.data ?? {}), dedupeKey: input.dedupeKey },
+        });
+      } catch (err: any) {
+        this.logger.warn(
+          `notifications-revenue write failed for ${input.type}: ${(err as Error).message}`,
+        );
       }
-      await this.notifications.create({
-        businessId: input.businessId,
-        type: input.type,
-        title: input.title,
-        body: input.body,
-        data: { ...(input.data ?? {}), dedupeKey: input.dedupeKey },
-      });
-    } catch (err: any) {
-      this.logger.warn(
-        `notifications-revenue write failed for ${input.type}: ${(err as Error).message}`,
-      );
-    }
+    });
   }
 }

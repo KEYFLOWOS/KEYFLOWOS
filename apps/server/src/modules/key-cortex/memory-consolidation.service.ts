@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { KeyCortexCircadianService } from './key-cortex-circadian.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { keyCronsDisabled } from '../../core/config/env';
 import { deleteAiMemoriesWithCopies, upsertAiMemoryDroppingStaleCopies } from '../ai/ai-memory.service';
 import { classifyAiMemoryWrite, modulesFromIdentifiers } from '../ai/memory-classification';
@@ -130,7 +131,7 @@ export class MemoryConsolidationService {
       if (this.consolidatedOn.get(business.id) === localDay) continue;
 
       try {
-        const result = await this.run(business.id);
+        const result = await runForTenant(business.id, () => this.run(business.id));
         this.consolidatedOn.set(business.id, localDay);
         this.logger.log(
           `[consolidation] ${business.id}: promoted ${result.promoted}, ` +

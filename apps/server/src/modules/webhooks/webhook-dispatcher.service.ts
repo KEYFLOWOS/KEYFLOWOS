@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { createHmac } from 'crypto';
 import { CheckedAddress, PinnedDispatcher } from '../../core/security/outbound-address';
 import { checkWebhookUrl, WebhookUrlRefusedError } from './webhook-url';
@@ -289,6 +290,8 @@ export class WebhookDispatcherService {
     data: Record<string, unknown>,
     subscribedVia: string[] = [event],
   ) {
+    if (!businessId) return;
+    await runForTenant(businessId, async () => {
     try {
       const webhooks = await this.prisma.client.webhook.findMany({
         where: {
@@ -315,6 +318,7 @@ export class WebhookDispatcherService {
     } catch (err: any) {
       this.logger.error(`Webhook dispatch error for ${event}: ${(err as Error).message}`);
     }
+    });
   }
 
   private static readonly MAX_RETRIES = 3;

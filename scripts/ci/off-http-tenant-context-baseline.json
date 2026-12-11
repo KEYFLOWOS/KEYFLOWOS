@@ -3,17 +3,6 @@
   "ownerDecision": "LC-D41",
   "rule": "EG-024 (R4): shrink-only baseline of @OnEvent/@Cron/@Interval files accessing Prisma outside runForTenant/runWithTenant/withTenantRlsContext",
   "unscopedOffHttpPrismaFiles": [
-    "apps/server/src/modules/key-cortex/memory-consolidation.service.ts",
-    "apps/server/src/modules/marketplace/commerce-integration.service.ts",
-    "apps/server/src/modules/marketplace/store-order-routing.listener.ts",
-    "apps/server/src/modules/notifications/notifications-revenue.listener.ts",
-    "apps/server/src/modules/notifications/owner-alerts.listener.ts",
-    "apps/server/src/modules/projects/project-revenue.listener.ts",
-    "apps/server/src/modules/risc/risc-retention.service.ts",
-    "apps/server/src/modules/seo/seo.listener.ts",
-    "apps/server/src/modules/temporal-flow/temporal-flow-genome-bridge.service.ts",
-    "apps/server/src/modules/temporal-flow/temporal-flow-key-inbox.listener.ts",
-    "apps/server/src/modules/webhooks/webhook-dispatcher.service.ts",
-    "apps/server/src/modules/whatsapp/whatsapp.service.ts"
+    "apps/server/src/modules/risc/risc-retention.service.ts"
   ]
 }

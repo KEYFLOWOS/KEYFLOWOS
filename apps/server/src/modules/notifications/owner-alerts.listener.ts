@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { PushNotificationService } from '../push-notifications/push-notification.service';
 import { SystemEmailService } from './system-email.service';
 import { ownerAlertTemplate } from './email-templates';
@@ -179,15 +180,15 @@ export class OwnerAlertsListener {
 
   @OnEvent('booking.created', { async: true })
   async onBookingCreated(payload: BookingCreatedPayload): Promise<void> {
+    const businessId = sanitizeLine(payload?.businessId);
+    const booking = payload?.booking as
+      | (BookingCreatedPayload['booking'] & { service?: { name?: string | null } | null })
+      | undefined;
+    const bookingId = sanitizeLine(booking?.id);
+    if (!businessId || !bookingId) return;
+    if (booking?.businessId && booking.businessId !== businessId) return;
+    await runForTenant(businessId, async () => {
     try {
-      const businessId = sanitizeLine(payload?.businessId);
-      const booking = payload?.booking as
-        | (BookingCreatedPayload['booking'] & { service?: { name?: string | null } | null })
-        | undefined;
-      const bookingId = sanitizeLine(booking?.id);
-      if (!businessId || !bookingId) return;
-      if (booking?.businessId && booking.businessId !== businessId) return;
-
       const target = await this.resolveOwnerTarget(businessId, 'bookings');
       if (!target) return;
 
@@ -231,17 +232,18 @@ export class OwnerAlertsListener {
     } catch (err: unknown) {
       this.logger.warn(`Owner alert failed for booking.created: ${redactAddresses(err instanceof Error ? err.message : String(err))}`);
     }
+    });
   }
 
   @OnEvent('invoice.paid', { async: true })
   async onInvoicePaid(payload: InvoicePaidPayload): Promise<void> {
+    const businessId = sanitizeLine(payload?.businessId);
+    const invoice = payload?.invoice;
+    const invoiceId = sanitizeLine(invoice?.id);
+    if (!businessId || !invoiceId) return;
+    if (invoice?.businessId && invoice.businessId !== businessId) return;
+    await runForTenant(businessId, async () => {
     try {
-      const businessId = sanitizeLine(payload?.businessId);
-      const invoice = payload?.invoice;
-      const invoiceId = sanitizeLine(invoice?.id);
-      if (!businessId || !invoiceId) return;
-      if (invoice?.businessId && invoice.businessId !== businessId) return;
-
       const target = await this.resolveOwnerTarget(businessId, 'payments');
       if (!target) return;
 
@@ -279,16 +281,17 @@ export class OwnerAlertsListener {
     } catch (err: unknown) {
       this.logger.warn(`Owner alert failed for invoice.paid: ${redactAddresses(err instanceof Error ? err.message : String(err))}`);
     }
+    });
   }
 
   @OnEvent('invoice.payment_claimed', { async: true })
   async onInvoicePaymentClaimed(payload: InvoicePaymentClaimedPayload): Promise<void> {
+    const businessId = sanitizeLine(payload?.businessId);
+    const invoiceId = sanitizeLine(payload?.invoiceId ?? payload?.invoice?.id);
+    if (!businessId || !invoiceId) return;
+    if (payload?.invoice?.businessId && payload.invoice.businessId !== businessId) return;
+    await runForTenant(businessId, async () => {
     try {
-      const businessId = sanitizeLine(payload?.businessId);
-      const invoiceId = sanitizeLine(payload?.invoiceId ?? payload?.invoice?.id);
-      if (!businessId || !invoiceId) return;
-      if (payload?.invoice?.businessId && payload.invoice.businessId !== businessId) return;
-
       const target = await this.resolveOwnerTarget(businessId, 'claims');
       if (!target) return;
 
@@ -357,6 +360,7 @@ export class OwnerAlertsListener {
         `Owner alert failed for invoice.payment_claimed: ${redactAddresses(err instanceof Error ? err.message : String(err))}`,
       );
     }
+    });
   }
 
   /**

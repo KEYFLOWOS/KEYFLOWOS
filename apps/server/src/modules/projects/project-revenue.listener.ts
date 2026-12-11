@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 type ProjectStageProgressionConfig = {
   enabled?: boolean;
@@ -54,7 +55,8 @@ export class ProjectRevenueListener {
   @OnEvent('invoice.paid', { async: true })
   async onInvoicePaid(payload: { invoice?: { id?: string }; businessId: string }) {
     const invoiceId = payload.invoice?.id;
-    if (!invoiceId) return;
+    if (!invoiceId || !payload?.businessId) return;
+    await runForTenant(payload.businessId, async () => {
     const cfg = await this.resolveConfig(payload.businessId);
     if (!cfg.enabled) return;
     try {
@@ -75,6 +77,7 @@ export class ProjectRevenueListener {
     } catch (err: any) {
       this.logger.warn(`project advance from invoice failed: ${(err as Error).message}`);
     }
+    });
   }
 
   /**
@@ -93,6 +96,7 @@ export class ProjectRevenueListener {
     const invoiceId = payload?.invoice?.id;
     const businessId = payload?.businessId;
     if (!invoiceId || !businessId) return;
+    await runForTenant(businessId, async () => {
     try {
       const status = await this.invoiceStatus(businessId, invoiceId);
       if (status == null || status === 'PAID') return;
@@ -103,6 +107,7 @@ export class ProjectRevenueListener {
     } catch (err) {
       this.logger.warn(`project step-back on invoice reopen failed: ${(err as Error).message}`);
     }
+    });
   }
 
   /**
