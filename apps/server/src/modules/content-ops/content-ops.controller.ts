@@ -27,6 +27,7 @@ import { UpdateContentRequestDto } from './dto/update-content-request.dto';
 import { ContentReviewDto } from './dto/content-review.dto';
 import { UploadDeliverablesDto } from './dto/upload-deliverables.dto';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { AssignContentRequestDto, MoveContentFolderDto, RenameContentItemDto, SubmitContentReviewDto } from './dto/content-ops-actions.dto';
 
 @HiddenModuleWrites('content', 'content')
 @Controller()
@@ -114,7 +115,7 @@ export class ContentOpsController {
   @RateLimit(20, 60_000)
   async assign(
     @Param('requestId') requestId: string,
-    @Body() body: { teamMemberIds: string[] },
+    @Body() body: AssignContentRequestDto,
     @Request() req: ExpressRequest & { user?: { id: string } },
   ) {
     return this.contentRequests.assignRequest(requestId, body.teamMemberIds, req.user?.id ?? 'system');
@@ -134,7 +135,7 @@ export class ContentOpsController {
   async submitForReview(
     @Param('requestId') requestId: string,
     @Request() req: ExpressRequest & { user?: { id: string } },
-    @Body() body: { comment?: string },
+    @Body() body: SubmitContentReviewDto,
   ) {
     return this.contentRequests.submitForReview(requestId, req.user?.id ?? 'system', body.comment);
   }
@@ -207,7 +208,7 @@ export class ContentOpsController {
   async createDriveFolder(
     @Param('businessId') businessId: string,
     @Param('requestId') requestId: string,
-    @Body() body: { parentFolderId?: string },
+    @Body() body: MoveContentFolderDto,
   ) {
     const request = await this.contentRequests.getById(requestId);
     return this.delivery.createFolder(businessId, requestId, request.businessGoal, body.parentFolderId);
@@ -218,7 +219,7 @@ export class ContentOpsController {
   async createDriveDoc(
     @Param('businessId') businessId: string,
     @Param('requestId') requestId: string,
-    @Body() body: { title: string },
+    @Body() body: RenameContentItemDto,
   ) {
     return this.delivery.createDoc(businessId, requestId, body.title);
   }

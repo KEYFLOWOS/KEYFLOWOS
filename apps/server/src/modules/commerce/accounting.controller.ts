@@ -9,6 +9,7 @@ import { CONNECTOR_EXPORT_READS, exportAudience } from '../../core/connectors/co
 import { QuickbooksConnector } from '../../core/connectors/implementations/quickbooks.connector';
 import { XeroConnector } from '../../core/connectors/implementations/xero.connector';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { PushAccountingCustomersDto, PushAccountingInvoicesDto } from './dto/accounting-push.dto';
 
 type AccountingProvider = 'quickbooks' | 'xero';
 type AccountingRequest = { user?: ModuleLevelActor };
@@ -99,7 +100,7 @@ export class AccountingController {
 
   @RequireModuleScope('revenue', 'write')
   @Post('businesses/:businessId/invoices/push')
-  async pushInvoice(@Param('businessId') businessId: string, @Body() body: { invoiceIds: string[] }, @Req() req?: AccountingRequest) {
+  async pushInvoice(@Param('businessId') businessId: string, @Body() body: PushAccountingInvoicesDto, @Req() req?: AccountingRequest) {
     await assertMemberModuleLevel(this.prisma, businessId, req?.user, 'settings', 'admin');
     const ids = (body?.invoiceIds ?? []).filter((id): id is string => typeof id === 'string' && id.length > 0);
     if (ids.length === 0) throw new BadRequestException('invoiceIds required');
@@ -131,7 +132,7 @@ export class AccountingController {
 
   @RequireModuleScope('revenue', 'write')
   @Post('businesses/:businessId/customers/push')
-  async pushCustomers(@Param('businessId') businessId: string, @Body() body: { contactIds?: string[] }, @Req() req?: AccountingRequest) {
+  async pushCustomers(@Param('businessId') businessId: string, @Body() body: PushAccountingCustomersDto, @Req() req?: AccountingRequest) {
     await assertMemberModuleLevel(this.prisma, businessId, req?.user, 'settings', 'admin');
     const resolved = await this.resolveProvider(businessId);
     if (!resolved) throw new ForbiddenException('No accounting provider is connected');

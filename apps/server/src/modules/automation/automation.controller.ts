@@ -8,6 +8,7 @@ import { ActivityService } from '../flow/activity.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { AutomationExecutorService } from '../flow/automation-executor.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { AutomationIntentDto, AutomationPromptDto, AutomationProposedFlowDto, CreatePlaybookDto, ExecuteAutomationIntentDto, TestAutomationFlowDto, UpdatePlaybookDto } from './dto/automation.dto';
 
 @HiddenModuleWrites('automations', 'automations')
 @Controller('automation')
@@ -52,7 +53,7 @@ export class AutomationController {
   @Post('businesses/:businessId/playbooks')
   async createPlaybook(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; triggerEvent?: string; trigger?: string; actions?: any; actionData?: any; condition?: string | null },
+    @Body() body: CreatePlaybookDto,
   ) {
     const row = await this.prisma.client.automation.create({
       data: {
@@ -82,7 +83,7 @@ export class AutomationController {
   async updatePlaybook(
     @Param('businessId') businessId: string,
     @Param('playbookId') playbookId: string,
-    @Body() body: { name?: string; triggerEvent?: string; trigger?: string; actions?: any; actionData?: any; condition?: string | null; enabled?: boolean },
+    @Body() body: UpdatePlaybookDto,
   ) {
     const updateData: any = {};
     if (body.name !== undefined) updateData.name = body.name;
@@ -161,7 +162,7 @@ export class AutomationController {
   @Post('businesses/:businessId/ai/generate-flow')
   async aiGenerateFlow(
     @Param('businessId') businessId: string,
-    @Body() body: { prompt: string },
+    @Body() body: AutomationPromptDto,
   ) {
     if (!body.prompt?.trim()) {
       return { success: false, error: 'Prompt is required' };
@@ -239,7 +240,7 @@ Always pick the most relevant trigger. Include 1-3 actions in logical order. Add
   @Post('businesses/:businessId/key/interpret')
   async keyInterpretFlow(
     @Param('businessId') businessId: string,
-    @Body() body: { intent: string },
+    @Body() body: AutomationIntentDto,
   ) {
     if (!body.intent?.trim()) {
       return { success: false, error: 'Intent is required' };
@@ -313,7 +314,7 @@ Return ONLY valid JSON in this exact format:
   @Post('businesses/:businessId/key/build')
   async keyBuildFlow(
     @Param('businessId') businessId: string,
-    @Body() body: { proposedFlow: any },
+    @Body() body: AutomationProposedFlowDto,
   ) {
     try {
       const flow = body.proposedFlow;
@@ -348,7 +349,7 @@ Return ONLY valid JSON in this exact format:
   @Post('businesses/:businessId/key/execute')
   async keyExecuteFlow(
     @Param('businessId') businessId: string,
-    @Body() body: { flowId: string; testContext?: Record<string, any> },
+    @Body() body: TestAutomationFlowDto,
   ) {
     try {
       const playbook = await this.prisma.client.automation.findFirst({
@@ -388,7 +389,7 @@ Return ONLY valid JSON in this exact format:
   @Post('businesses/:businessId/key/talk')
   async keyTalkFlow(
     @Param('businessId') businessId: string,
-    @Body() body: { intent: string; autoExecute?: boolean },
+    @Body() body: ExecuteAutomationIntentDto,
   ) {
     const interpretResult = await this.keyInterpretFlow(businessId, body);
     if (!interpretResult.success || !interpretResult.proposedFlow) {

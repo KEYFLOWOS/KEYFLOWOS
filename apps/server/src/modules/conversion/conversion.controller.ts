@@ -13,6 +13,7 @@ import { SalesTeamService } from './sales-team.service';
 import { LeadMagnetService } from './lead-magnet.service';
 import { MerchantSubscriptionService } from './merchant-subscription.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { AssignSalesRepDto, ClaimLeadMagnetDto, CreateLeadMagnetDto, SetCommissionRateDto, SetProductUpsellsDto, UpsertMerchantSubscriptionConfigDto } from './dto/conversion.dto';
 
 @HiddenModuleWrites('referrals', 'crm')
 @Controller('conversion')
@@ -37,7 +38,7 @@ export class ConversionController {
   async setUpsells(
     @Param('businessId') businessId: string,
     @Param('productId') productId: string,
-    @Body() body: { upsellIds: string[] },
+    @Body() body: SetProductUpsellsDto,
   ) {
     await this.upsell.setUpsellProducts(businessId, productId, body.upsellIds);
     return { updated: true };
@@ -81,7 +82,7 @@ export class ConversionController {
   async setCommission(
     @Param('businessId') businessId: string,
     @Param('repId') repId: string,
-    @Body() body: { rate: number },
+    @Body() body: SetCommissionRateDto,
   ) {
     await this.salesTeam.setCommissionRate(businessId, repId, body.rate);
     return { updated: true };
@@ -117,7 +118,7 @@ export class ConversionController {
   async assignSalesRep(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { salesRepId: string | null },
+    @Body() body: AssignSalesRepDto,
     @Req() req: { user: { id: string } },
   ) {
     const actorUserId = req.user.id;
@@ -150,14 +151,7 @@ export class ConversionController {
   @Post('businesses/:businessId/lead-magnets')
   async createLeadMagnet(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      title: string;
-      description?: string;
-      contentUrl?: string;
-      contentType: 'pdf' | 'video' | 'guide' | 'checklist';
-      sequenceId?: string;
-      publicSlug: string;
-    },
+    @Body() body: CreateLeadMagnetDto,
   ) {
     return this.leadMagnet.createLeadMagnet(businessId, { ...body, isActive: true });
   }
@@ -167,7 +161,7 @@ export class ConversionController {
   async convertLeadMagnet(
     @Param('businessId') businessId: string,
     @Param('slug') slug: string,
-    @Body() body: { name: string; email: string; phone?: string },
+    @Body() body: ClaimLeadMagnetDto,
   ) {
     return this.leadMagnet.recordLeadMagnetConversion(businessId, slug, body);
   }
@@ -187,14 +181,7 @@ export class ConversionController {
   async setSubConfig(
     @Param('businessId') businessId: string,
     @Param('productId') productId: string,
-    @Body() body: {
-      enabled: boolean;
-      billingInterval: 'week' | 'month' | 'year';
-      intervalCount: number;
-      trialDays: number;
-      setupFee: number;
-      cancellationPolicy: 'anytime' | 'end_of_period' | 'minimum_term';
-    },
+    @Body() body: UpsertMerchantSubscriptionConfigDto,
   ) {
     await this.merchantSub.setSubscriptionConfig(businessId, productId, body);
     return { updated: true };

@@ -7,6 +7,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { CrmRateLimitGuard, CrmRateLimit } from '../crm/guards/rate-limit.guard';
 import { FeatureFlagGuard, RequireFeature } from '../crm/guards/feature-flag.guard';
 import { checkAiRateLimit } from '../crm/ai-rate-limit.util';
+import { CommerceAiActionDto, CommerceAiCommandDto, CommerceAiContactDto, CommerceAiConversationDto, CommerceAiSearchDto } from './dto/commerce-ai.dto';
 
 /**
  * V1-37b (V1-37 review ST-V37-2): every business-scoped route here reads
@@ -111,7 +112,7 @@ export class CommerceAiController {
   @Post('businesses/:businessId/ai-search')
   aiSearch(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: CommerceAiSearchDto,
   ) {
     if (!body.query || typeof body.query !== 'string') {
       throw new BadRequestException('query is required');
@@ -140,7 +141,7 @@ export class CommerceAiController {
   @Post('businesses/:businessId/ai-client-intelligence')
   aiClientIntelligence(
     @Param('businessId') businessId: string,
-    @Body() body: { contactId: string },
+    @Body() body: CommerceAiContactDto,
   ) {
     if (!body.contactId || typeof body.contactId !== 'string') {
       throw new BadRequestException('contactId is required');
@@ -166,7 +167,7 @@ export class CommerceAiController {
   @Post('businesses/:businessId/ai-command')
   aiCommand(
     @Param('businessId') businessId: string,
-    @Body() body: { command: string },
+    @Body() body: CommerceAiCommandDto,
   ) {
     if (!body.command || typeof body.command !== 'string') {
       throw new BadRequestException('command is required');
@@ -203,7 +204,7 @@ export class CommerceAiController {
   @Post('businesses/:businessId/ai-execute')
   aiExecute(
     @Param('businessId') businessId: string,
-    @Body() body: { action: string; params?: Record<string, any> },
+    @Body() body: CommerceAiActionDto,
     @Req() req: { user?: { id?: string } },
   ) {
     if (!body.action || typeof body.action !== 'string') {
@@ -276,7 +277,7 @@ export class CommerceAiController {
   @Post('businesses/:businessId/ai-quote-from-conversation')
   aiQuoteFromConversation(
     @Param('businessId') businessId: string,
-    @Body() body: { conversationText: string },
+    @Body() body: CommerceAiConversationDto,
   ) {
     if (!body.conversationText || typeof body.conversationText !== 'string') {
       throw new BadRequestException('conversationText is required');

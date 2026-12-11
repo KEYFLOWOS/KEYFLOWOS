@@ -23,6 +23,7 @@ import { IntentParserService } from './intent-parser.service';
 import { PlannerService } from './planner.service';
 import { AiOversightService } from './ai-oversight.service';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
+import { ExecuteGraphActionDto, NaturalLanguageGraphActionDto } from './dto/agent-actions.dto';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { WorkspaceRecommendationsService } from './workspace-recommendations.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -1002,7 +1003,7 @@ export class GraphActionsController {
   @Post('actions/businesses/:businessId/plan')
   async planAction(
     @Param('businessId') businessId: string,
-    @Body() body: { input: string },
+    @Body() body: NaturalLanguageGraphActionDto,
     @Req() req: AuthenticatedRequest,
   ) {
     if (!body.input?.trim()) {
@@ -1062,7 +1063,7 @@ export class GraphActionsController {
   @Post('actions/businesses/:businessId/execute')
   async executeAction(
     @Param('businessId') businessId: string,
-    @Body() body: { planId?: unknown; planStepId?: unknown; toolName?: unknown; args?: unknown },
+    @Body() body: ExecuteGraphActionDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const user = req?.user;

@@ -13,6 +13,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { DeviceService } from './device.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { CreateContactFromCardDto, CreateDeviceCaptureDto, SaveVoicePreferenceDto } from './dto/device-actions.dto';
 
 @HiddenModuleWrites('capture', 'crm')
 @Controller('api/device/businesses/:businessId')
@@ -26,20 +27,7 @@ export class DeviceController {
   async createCapture(
     @Param('businessId') businessId: string,
     @Request() req: { user?: { sub?: string } },
-    @Body() body: {
-      objectPath: string;
-      publicUrl?: string;
-      fileName?: string;
-      contentType: string;
-      sizeBytes?: number;
-      mediaType: 'image' | 'video' | 'audio' | 'document';
-      source?: string;
-      captureMode?: string;
-      extractedText?: string;
-      linkedEntityType?: string;
-      linkedEntityId?: string;
-      contactId?: string;
-    },
+    @Body() body: CreateDeviceCaptureDto,
   ) {
     const userId = req.user?.sub ?? null;
     return this.device.createCapture(businessId, userId, body);
@@ -125,15 +113,7 @@ export class DeviceController {
   async createContactFromCard(
     @Param('businessId') businessId: string,
     @Request() req: { user?: { sub?: string } },
-    @Body() body: {
-      visualIntakeId: string;
-      name?: string;
-      phone?: string;
-      email?: string;
-      company?: string;
-      title?: string;
-      website?: string;
-    },
+    @Body() body: CreateContactFromCardDto,
   ) {
     const userId = req.user?.sub ?? null;
     return this.device.createContactFromCard(businessId, userId, body);
@@ -188,18 +168,7 @@ export class DeviceController {
   async saveVoicePreference(
     @Param('businessId') businessId: string,
     @Request() req: { user?: { sub?: string } },
-    @Body() body: {
-      voiceKey: string;
-      displayName: string;
-      provider: string;
-      language?: string;
-      accent?: string;
-      speakingRate?: number;
-      pitch?: number;
-      personality?: string;
-      isDefault?: boolean;
-      settings?: Record<string, unknown>;
-    },
+    @Body() body: SaveVoicePreferenceDto,
   ) {
     const userId = req.user?.sub ?? null;
     return this.device.saveVoicePreference(businessId, userId, body);

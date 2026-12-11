@@ -12,6 +12,7 @@ import { FeatureFlagGuard, RequireFeature } from './guards/feature-flag.guard';
 import { checkAiRateLimit } from './ai-rate-limit.util';
 import { assertContactVisible, contactVisibilityFilter, resolveCrmAccess, visibilityClause } from './crm-permissions.helper';
 import { contactWhereBase, contactWhereWithId } from './crm.helpers';
+import { CrmAiActionDto, CrmAiCommandDto, CrmAiExecuteTasksDto, CrmAiGuidelinesDto, CrmAiNoteDto, CrmAiPromptDto, CrmAiQueryDto } from './dto/crm-ai.dto';
 
 /**
  * The ai-execute actions that rewrite the contact row's own fields: status
@@ -171,7 +172,7 @@ export class CrmAiController {
   @Post('businesses/:businessId/ai-command')
   async aiCommand(
     @Param('businessId') businessId: string,
-    @Body() body: { command: string },
+    @Body() body: CrmAiCommandDto,
     @Req() req: { user: { id: string } },
   ) {
     if (!body.command || typeof body.command !== 'string') {
@@ -192,7 +193,7 @@ export class CrmAiController {
   @Post('businesses/:businessId/ai-analyze')
   async aiAnalyze(
     @Param('businessId') businessId: string,
-    @Body() body: { prompt: string; contactIds?: string[] },
+    @Body() body: CrmAiPromptDto,
     @Req() req: { user: { id: string } },
   ) {
     if (!body.prompt || typeof body.prompt !== 'string') {
@@ -219,7 +220,7 @@ export class CrmAiController {
   async aiExecuteTasks(
     @Param('businessId') businessId: string,
     @Req() req: any,
-    @Body() body: { tasks: Array<{ contactId: string; contactName?: string; title: string; dueDate: string; priority: 'HIGH' | 'NORMAL' | 'LOW' }> },
+    @Body() body: CrmAiExecuteTasksDto,
   ) {
     if (!Array.isArray(body.tasks) || body.tasks.length === 0) {
       throw new BadRequestException('tasks array is required');
@@ -255,7 +256,7 @@ export class CrmAiController {
   @Post('businesses/:businessId/ai-guidelines')
   saveAiGuidelines(
     @Param('businessId') businessId: string,
-    @Body() body: { guidelines: string[] },
+    @Body() body: CrmAiGuidelinesDto,
   ) {
     if (!Array.isArray(body.guidelines)) {
       throw new BadRequestException('guidelines array is required');
@@ -301,7 +302,7 @@ export class CrmAiController {
   async aiNoteAnalysis(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { noteBody: string; noteId?: string },
+    @Body() body: CrmAiNoteDto,
     @Req() req: { user: { id: string } },
   ) {
     if (!body.noteBody || typeof body.noteBody !== 'string') {
@@ -333,7 +334,7 @@ export class CrmAiController {
   @Post('businesses/:businessId/ai-search')
   async aiNaturalLanguageSearch(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: CrmAiQueryDto,
     @Req() req: { user: { id: string } },
   ) {
     if (!body.query || typeof body.query !== 'string') {
@@ -356,7 +357,7 @@ export class CrmAiController {
   async aiExecuteCommand(
     @Param('businessId') businessId: string,
     @Req() req: any,
-    @Body() body: { action: string; contactId?: string; params?: Record<string, unknown> },
+    @Body() body: CrmAiActionDto,
   ) {
     if (!body.action || typeof body.action !== 'string') {
       throw new BadRequestException('action is required');

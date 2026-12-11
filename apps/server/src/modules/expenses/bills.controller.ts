@@ -5,6 +5,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { BusinessMemberGuard } from '../../core/auth/business-member.guard';
 import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-audit.interceptor';
+import { CreateBillDto, PayBillDto, VoidBillDto } from './dto/bills.dto';
 
 /**
  * FIN3 — Bills, payables aging and vendor balances live under the
@@ -29,19 +30,7 @@ export class BillsController {
   @Post('businesses/:businessId/bills')
   createBill(
     @Param('businessId') businessId: string,
-    @Body()
-    body: {
-      description: string;
-      amount: number;
-      currency?: string;
-      date?: string;
-      dueDate?: string;
-      vendor?: string;
-      notes?: string;
-      categoryId?: string;
-      contactId?: string;
-      paymentMethod?: string;
-    },
+    @Body() body: CreateBillDto,
   ) {
     return this.expenses.createExpense({
       businessId,
@@ -67,7 +56,7 @@ export class BillsController {
   payBill(
     @Param('businessId') businessId: string,
     @Param('billId') billId: string,
-    @Body() body: { paymentMethod?: unknown; paidAt?: unknown; paymentAccountId?: unknown },
+    @Body() body: PayBillDto,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
     let paymentAccountId: string | undefined;
@@ -113,7 +102,7 @@ export class BillsController {
   voidBill(
     @Param('businessId') businessId: string,
     @Param('billId') billId: string,
-    @Body() body: { reason?: string },
+    @Body() body: VoidBillDto,
   ) {
     return this.expenses.voidExpense({ businessId, expenseId: billId, reason: body?.reason });
   }

@@ -13,6 +13,7 @@ import { SemanticMemoryService } from './semantic-memory.service';
 import { readerSearchOptions } from './semantic-memory-sight';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { createAgentTrigger, updateAgentTrigger } from './agent-trigger.service';
+import { CreateAgentTriggerDto, ProcessAgentDocumentDto, UpdateAgentTriggerDto } from './dto/agent-actions.dto';
 import { readersModuleSight } from '../key-cortex/key-cortex-prompt-context.service';
 import {
   buildDbMemoryClassPreFilter,
@@ -224,14 +225,7 @@ export class AgentController {
   @Post('businesses/:businessId/agent/triggers')
   async createAgentTrigger(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      name: string;
-      eventPattern: string;
-      condition?: Record<string, any>;
-      objective: string;
-      autoExecute?: boolean;
-      maxRiskTier?: number;
-    },
+    @Body() body: CreateAgentTriggerDto,
     @Req() req: AuthenticatedRequest,
   ) {
     // W5-AGENT-TRIGGERS-AUTHORITY (D-73, D-93; CV-08m): the rule records the member who created it,
@@ -245,16 +239,7 @@ export class AgentController {
   async updateAgentTrigger(
     @Param('businessId') businessId: string,
     @Param('triggerId') triggerId: string,
-    @Body() body: Partial<{
-      name: string;
-      eventPattern: string;
-      condition: Record<string, any> | null;
-      objective: string;
-      enabled: boolean;
-      autoExecute: boolean;
-      maxRiskTier: number;
-      schedule: string | null;
-    }>,
+    @Body() body: UpdateAgentTriggerDto,
     @Req() req: AuthenticatedRequest,
   ) {
     // W5-AGENT-TRIGGERS-AUTHORITY (D-93, D-73; CV-08m; review SEC-W5AT-1..3, CR-W5AT-1): only the
@@ -355,12 +340,7 @@ export class AgentController {
   @Post('businesses/:businessId/agent/documents/process')
   async processDocument(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      filename: string;
-      mimeType: string;
-      base64Content?: string;
-      url?: string;
-    },
+    @Body() body: ProcessAgentDocumentDto,
   ) {
     if (!body.base64Content && !body.url) {
       throw new BadRequestException('Either base64Content or url is required');

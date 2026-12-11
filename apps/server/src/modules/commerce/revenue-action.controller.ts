@@ -12,6 +12,7 @@ import { contactWhereBase } from '../crm/crm.helpers';
 import { resolveTimelineViewer, type TimelineViewer } from '../timeline/timeline-visibility';
 import { briefingContactRule } from './revenue-intelligence.controller';
 import { RevenueActionService } from './revenue-action.service';
+import { ResolveRevenueActionDto, SnoozeRevenueActionDto } from './dto/revenue-action.dto';
 
 /**
  * W8-REVENUE-ACTIONS-SCOPE (TS-22, D-63): how many queued actions a list or the overview's top
@@ -225,7 +226,7 @@ export class RevenueActionController {
   async complete(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { resolution?: string } | undefined,
+    @Body() body: ResolveRevenueActionDto | undefined,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -242,7 +243,7 @@ export class RevenueActionController {
   async dismiss(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { resolution?: string } | undefined,
+    @Body() body: ResolveRevenueActionDto | undefined,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -259,7 +260,7 @@ export class RevenueActionController {
   async snooze(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { until?: string; hours?: number } | undefined,
+    @Body() body: SnoozeRevenueActionDto | undefined,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
