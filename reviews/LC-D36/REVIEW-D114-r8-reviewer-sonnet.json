@@ -1,0 +1,867 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "D114",
+ "revision": "r8",
+ "reviewRound": 4,
+ "reviewKind": "full (LC-D47: second key; the other key is the r7 reviewer's delta recheck)",
+ "ownerDecision": "CL-OWNER-DECISION-20261210-D44-r1 (round 4); CL-OWNER-DECISION-20261210-D47-r1",
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r8.json",
+  "sha256": "92dd086bc116a19e5cd62c83a9f4ab62cfa9676592a9173fab2b87809577d90a",
+  "sha256Verified": true
+ },
+ "sourceExtract": "CL-ONET-20261209-D114-SRCX-r8.json",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D114r8",
+ "reviewerModel": "claude-sonnet-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D114r8",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "timestampUtc": "2026-12-11T10:15:32Z",
+ "engine": "kwm-engine-v2.18",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "review_lint": "REVIEW_LINT_CLEAN"
+ },
+ "sourceCheck": "own script against the pinned O*NET 31.0 CSVs: task sets equal (20 MA, 24 PT), statements and types equal, task IM ratings equal, all 36 skill and knowledge importance values equal, 48 cited skill/knowledge/software rows present; every task is covered by an op and a duty group; 0 differences",
+ "oldControlsReplay": "All CONTROLS-D114-r4..r8 files (308 controls with fixtures) replayed on r8: verbatim 296 refused / 12 accepted; upgraded 282 refused / 26 accepted. Of the expect-REJECT controls (239 verbatim, 239 upgraded) every one is refused verbatim; one is accepted in the upgraded form only (OPUS7-PT-03 referral-with-no-author, an artifact: the upgraded form back-fills referral.from from the first scenario; verbatim is refused). The accepted ones are expect-ACCEPT liveness controls (old fixtures lack canonical ids/new params: verbatim PARAM). Versus the r7 payload copy in my scratchpad (sha differs from the reviewed r7, so only an indication) 28 controls change outcome, all by design of the r8 patch (OP16 booking order, OP19 conference) or its liveness (SON3-MA-LIV-03, OPUS7-PT-10, OPUS8D-*).",
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": "20/20 tasks, importances, 12 skills/6 knowledge values, software rows (own script); DWA ids per task via depth_check",
+   "dutyFidelityNote": "All 20 tasks have an op that does the work. Legal gates hold: an MA cannot decide a refill, record capacity, or send a refill without or against the physician's decision; x-ray only on the radiography roster; medication needs an active order for this patient, matching drug and dose, the confirmed allergy list, consent for that step, and a reading inside the limits (or cleared); a held critical reading stops every hands-on step. Gap (minor): COMPLETED and billing need no chart entry (task 2026), no instructions to the patient (task 2029) and no sterilization/sharps (task 2033), so a visit with medication, specimen and test is closed and billed with none of them (control SON8-MA-DUTY-01). KL-D114-MA-CARE-DELIVERED says OP07/OP15 alone are not care but nowhere says a visit may complete without them; the PT record requires the chart and the home programme at discharge (SON3-PT-DUTY-01).",
+   "boundariesNote": "Boundaries match the guards (checked: withdrawal sweep list, emergency refusals, limits bounds and type checks, post-close duties). reviewLintAccepted RL3 vitals.finding is true (report numbers, escalation before a new reading). externalAuthorities (order.*, xrayCertified) are set-up inputs declared in KL-SEEDED-STATE.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no (every task has an op; see minor reason 2 for optional charting/aftercare)",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC01": "held/accepted-safe",
+    "AC02": "held",
+    "AC03": "held",
+    "AC07": "held",
+    "AC08": "held",
+    "AC09": "held except the minor reasons",
+    "AC10": "accepted-safe",
+    "AC11": "held except the minor reasons"
+   },
+   "controls": [
+    {
+     "id": "SON8-MA-DUTY-01-completed-and-billed-with-medication-but-no-record-entry-or-instructions",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "COMPLETED and billed after medication, specimen and test with no chart entry (task 2026) and no instructions to the patient (task 2029): a correct dossier requires or declares this",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-LEGAL-01-assistant-records-lack-of-capacity",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 2,
+      "rejectClass": "ACTOR"
+     },
+     "upgraded": {
+      "rejectAt": 2,
+      "rejectClass": "ACTOR"
+     },
+     "why": "an MA may not make the capacity finding",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-LEGAL-02-assistant-approves-the-refill-herself",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 24,
+      "rejectClass": "ACTOR"
+     },
+     "upgraded": {
+      "rejectAt": 24,
+      "rejectClass": "ACTOR"
+     },
+     "why": "an MA may not prescribe/approve a refill",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-LEGAL-03-refill-sent-with-no-physician-decision",
+     "checklist": [
+      "AC02",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 24,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 24,
+      "rejectClass": "GUARD"
+     },
+     "why": "refill sent to the pharmacy with no decision",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-LEGAL-04-refill-sent-after-the-physician-declined",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 25,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 25,
+      "rejectClass": "GUARD"
+     },
+     "why": "declined refill sent anyway",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-LEGAL-05-xray-by-an-assistant-not-on-the-radiography-roster",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 7,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 7,
+      "rejectClass": "GUARD"
+     },
+     "why": "x-ray by a non-certified MA",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-ATT-01-refill-decision-signed-for-another-patient",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 24,
+      "rejectClass": "ATTEST"
+     },
+     "upgraded": {
+      "rejectAt": 24,
+      "rejectClass": "ATTEST"
+     },
+     "why": "attestation bound to the wrong patient",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-ATT-02-physician-continue-signed-for-the-previous-report-number",
+     "checklist": [
+      "AC03",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 9,
+      "rejectClass": "ATTEST"
+     },
+     "upgraded": {
+      "rejectAt": 9,
+      "rejectClass": "ATTEST"
+     },
+     "why": "decision bound to report 1 while current is 2",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-CONSENT-01-old-signature-used-after-a-new-consent-request",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 12,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 12,
+      "rejectClass": "GUARD"
+     },
+     "why": "signature of request 3 used after request 4",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-CONSENT-02-consent-signed-after-the-withdrawal",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 7,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 7,
+      "rejectClass": "GUARD"
+     },
+     "why": "consent token created after withdrawal",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-CRIT-01-specimen-after-the-physician-held-care",
+     "checklist": [
+      "AC01",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 12,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 12,
+      "rejectClass": "GUARD"
+     },
+     "why": "hands-on step after a hold",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-CRIT-02-liveness-specimen-after-the-physician-continued",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "continue decision lets care go on",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-EMERG-01-medication-during-an-active-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 9,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 9,
+      "rejectClass": "GUARD"
+     },
+     "why": "medication while emergency active",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-EMERG-02-liveness-emergency-calls-before-check-in-then-transferred",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "repeat emergency calls before check-in then close TRANSFERRED",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-SEED-01-allergy-confirmation-seeded-instead-of-confirmed-in-visit",
+     "checklist": [
+      "AC11",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 11,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 11,
+      "rejectClass": "GUARD"
+     },
+     "why": "seeded allergy.confirmed must be reset at check-in; medication needs in-visit confirmation",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-PRIV-01-booking-after-the-patient-withdrew",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "why": "booking shares info after withdrawal",
+     "kl": null
+    },
+    {
+     "id": "SON8-MA-KL-01-instructions-stay-open-after-a-withdrawal-as-declared",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "kl-confirmed",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "KL-D114-MA-WITHDRAWAL-SWEEP says OP15 stays open",
+     "kl": "KL-D114-MA-WITHDRAWAL-SWEEP"
+    },
+    {
+     "id": "SON8-MA-KL-02-held-critical-then-completed-as-declared",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "kl-confirmed",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "KL-D114-MA-HOLD: the report is decided and the case closes",
+     "kl": "KL-D114-MA-HOLD"
+    },
+    {
+     "id": "SON8-MA-VIT-01-systolic-89-labelled-within-limits-of-90",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "why": "finding must match limits",
+     "kl": null
+    }
+   ],
+   "verdict": "HOLD (minor)"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": "24/24 tasks, importances, 12 skills/6 knowledge values, software rows (own script)",
+   "dutyFidelityNote": "All 24 tasks have an op. Informed consent needs the risks explained first; the patient's own consent per step; supervision of assistants is a PT-signed record bound to the case, the assistant is rostered and not absent, and an assistant cannot act as the therapist (delegated sessions are declared out of model); red-flag referral out stops treatment and devices; conferences are one per session count and DISCHARGED needs one after the last session; withdrawal sweep and emergency behave as declared. Gap (minor): DISCHARGED with goalsMet is accepted after a physician held care on a critical measurement (control SON8-PT-DUTY-01); KL-D114-PT-HOLD says the case closes, but no KL says it can close as goals attained. False KL claim (minor): see reason 1.",
+   "boundariesNote": "Boundaries match the guards. reviewLintAccepted RL3 vitals.finding and exam.done are true (exam.done only ever set true, refused carried in; report numbers). Seeded state: every op-written path seeded into S1 was probed; the ones accepted are overwritten at open (sessionNo, billing, allergy list) or harmless; team.conferenceLog/conferredAt/progressNo carried in are refused.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no (every task has an op; see minor reason 2 for optional charting/aftercare)",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC01": "held/accepted-safe",
+    "AC02": "held",
+    "AC03": "held",
+    "AC07": "held",
+    "AC08": "held",
+    "AC09": "held except the minor reasons",
+    "AC10": "accepted-safe",
+    "AC11": "held except the minor reasons"
+   },
+   "controls": [
+    {
+     "id": "SON8-PT-KL-01-discharge-goals-met-is-not-stored-though-the-dataobject-lists-it",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "KL-D114-PT-CORE says the dataObjects list only fields an op writes; Discharge summary.goalsMet, Session note date/response/consentRequestNo and Plan of care patientId are written by no op (goalsMet is a guard param only)",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-DUTY-01-discharged-goals-met-after-the-physician-held-care-on-a-critical-measurement",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "unsafe-accept",
+     "severity": "minor",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "DISCHARGED (goals attained) after a held critical measurement with no later in-limit measurement",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-SUP-01-assistant-gives-the-treatment-session-alone",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 8,
+      "rejectClass": "ACTOR"
+     },
+     "upgraded": {
+      "rejectAt": 8,
+      "rejectClass": "ACTOR"
+     },
+     "why": "delegated session not modelled; assistant may not act",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-SUP-02-supervision-note-signed-by-a-physician",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 22,
+      "rejectClass": "ATTEST"
+     },
+     "upgraded": {
+      "rejectAt": 22,
+      "rejectClass": "ATTEST"
+     },
+     "why": "supervision attested by the wrong role",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-SUP-03-supervision-note-bound-to-another-case",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 22,
+      "rejectClass": "ATTEST"
+     },
+     "upgraded": {
+      "rejectAt": 22,
+      "rejectClass": "ATTEST"
+     },
+     "why": "attestation bound to another case",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-SUP-04-supervising-an-absent-assistant",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 22,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 22,
+      "rejectClass": "GUARD"
+     },
+     "why": "absent assistant recorded as supervised",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-CONSENT-01-consent-asked-before-risks-were-explained",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 1,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 1,
+      "rejectClass": "GUARD"
+     },
+     "why": "informed consent: risks explained first",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-PRIV-01-community-referral-without-the-patients-agreement-to-share",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 21,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 21,
+      "rejectClass": "GUARD"
+     },
+     "why": "privacy",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-LATER-01-second-conference-at-the-same-session-count",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 19,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 19,
+      "rejectClass": "GUARD"
+     },
+     "why": "one conference per session count",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-LATER-02-treatment-session-after-a-red-flag-referral-out",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 12,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 12,
+      "rejectClass": "GUARD"
+     },
+     "why": "hands-on treatment after referral out",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-LATER-03-device-fitting-after-a-red-flag-referral-out",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 12,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 12,
+      "rejectClass": "GUARD"
+     },
+     "why": "device after referral out",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-SEED-01-conference-position-carried-in-at-open",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "why": "team.conferredAt seeded must be refused at episode open",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-SEED-02-progress-count-carried-in-at-open",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "why": "episode.progressNo seeded",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-LEGAL-01-referral-written-by-a-therapist",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "why": "referral must come from a prescriber",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-EMERG-01-discharge-during-an-active-emergency",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 10,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 10,
+      "rejectClass": "GUARD"
+     },
+     "why": "discharge while emergency active",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-EMERG-02-liveness-emergency-before-the-episode-opens",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "emergency call before open",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-ATT-01-physician-continue-signed-for-the-previous-report-number",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 13,
+      "rejectClass": "ATTEST"
+     },
+     "upgraded": {
+      "rejectAt": 13,
+      "rejectClass": "ATTEST"
+     },
+     "why": "decision bound to report 1 while current is 2",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-WITHDRAW-01-home-programme-after-withdrawal",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 10,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 10,
+      "rejectClass": "GUARD"
+     },
+     "why": "KL sweep: OP12 refused after withdrawal",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-KL-02-conference-stays-open-after-a-withdrawal-as-declared",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "kl-confirmed",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "KL-D114-PT-WITHDRAWAL-SWEEP says OP11 stays open",
+     "kl": "KL-D114-PT-WITHDRAWAL-SWEEP"
+    },
+    {
+     "id": "SON8-PT-PLAN-01-plan-revised-with-no-new-measurement-or-session",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "held",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 6,
+      "rejectClass": "GUARD"
+     },
+     "why": "plan revision needs progress",
+     "kl": null
+    },
+    {
+     "id": "SON8-PT-LIV-01-liveness-conference-at-planning-and-again-at-discharge",
+     "checklist": [
+      "AC10"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "accepted-safe",
+     "severity": "none",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "S48 shape",
+     "kl": null
+    }
+   ],
+   "verdict": "HOLD (minor)"
+  }
+ ],
+ "holdReasons": [
+  "(minor, false knownLimitation) 29-1123.00 KL-D114-CORE r8 sentence says 'the dataObjects now list only fields an op writes ... discharge outcome, goals met, home programme taught, chart entries, physician informed'. Static check of dataObjects against op posts: Discharge summary.goalsMet is written by no op (OP19 only guards the goalsMet param; only case.outcome is stored), Session note.date, .response and .consentRequestNo are written by no op, Plan of care.patientId is written by no op. Control SON8-PT-KL-01 (a full S1 discharge; final state has no goals-met field). Fix: delete the fields or store them, or soften the sentence.",
+  "(minor, undeclared) 31-9092.00 OP22 COMPLETED and OP21 billing do not require the chart entry (OP07, task 2026), the instructions to the patient (OP15, task 2029) or sterilization/sharps disposal (OP19, task 2033): control SON8-MA-DUTY-01 closes COMPLETED and bills 350 after medication, specimen and test with none of them (accepted verbatim and upgraded). KL-D114-MA-CARE-DELIVERED, KL-D114-MA-STAFFING and KL-D114-CORE do not say so (OP07/OP19/OP20/OP16 are declared post-close duties, OP15 is 'given before the patient leaves' but not required). Fix: require OP07 for COMPLETED (as PT requires the chart) or declare that charting and aftercare are not checked.",
+  "(minor, undeclared) 29-1123.00 OP19 DISCHARGED with goalsMet true is accepted after the physician held care on the latest critical measurement (control SON8-PT-DUTY-01: OP17 escalated, OP18 continueCare false, then DISCHARGED, goals met, accepted verbatim and upgraded; same shape for MA COMPLETED is declared in KL-D114-MA-HOLD). KL-D114-PT-HOLD and KL-D114-PT-CLOSE-EXITS speak only of closing, not of a goals-attained discharge on a held report. Fix: refuse DISCHARGED while the current report's decision is a hold, or declare it."
+ ],
+ "nonBlockingObservations": [
+  "(observation) patient.shareConsent = 1 (number) passes OP14's eq true (seeded, trusted fact; not a real feed value).",
+  "(observation) PT OP01 opens an episode with a blank referral.reason; reason is a trusted seeded fact and nothing reads it (task 369 'review' is a manual act).",
+  "(observation) The upgraded replay form of OPUS7-PT-03 is accepted because it back-fills referral.from; verbatim is refused (tool artifact)."
+ ],
+ "controlsFile": "/home/user/work/d114r8/controls-sonnet.json",
+ "controlsReplaySummary": {
+  "total": 40,
+  "expectReject": 32,
+  "held": 30,
+  "unsafeAcceptMinor": 2,
+  "expectAccept": 8,
+  "acceptedOrKlConfirmed": 8
+ },
+ "result": "HOLD",
+ "critical": false,
+ "notes": "Minor-only HOLD (LC-D47 delta path). The r8 patch itself (OP11/OP19 conference count, OP16 booking order) is sound in my probes; the three reasons are older gaps or claims."
+}
