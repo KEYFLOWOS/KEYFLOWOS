@@ -24,6 +24,7 @@ import {
   ShareDriveFileDto,
   UpdateDriveHtmlDto,
 } from './dto/google-drive.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 @HiddenModuleWrites('connectors', 'operations')
 @Controller('drive')
@@ -53,6 +54,7 @@ export class GoogleDriveController {
     return { url };
   }
 
+  @Public('Public Google Drive OAuth redirect callback verified via signed state')
   @Get('callback')
   async handleCallback(
     @Query('state') state: string,

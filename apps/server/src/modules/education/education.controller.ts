@@ -5,6 +5,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { UpdateEducationProgressDto } from './dto/update-education-progress.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
+import { Public } from '../../core/auth/public.decorator';
 
 @HiddenModuleWrites('community', 'content')
 @Controller()
@@ -13,6 +14,7 @@ export class EducationController {
     @Inject(EducationService) private readonly education: EducationService,
   ) {}
 
+  @Public('Public education courses catalog listing')
   @Get('education/courses')
   listCourses(
     @Query('category') category?: string,
@@ -21,6 +23,7 @@ export class EducationController {
     return this.education.listCourses({ category, difficulty });
   }
 
+  @Public('Public education course detail lookup')
   @Get('education/courses/:id')
   getCourse(@Param('id') id: string) {
     return this.education.getCourse(id);

@@ -57,6 +57,7 @@ import { GoogleCalendarTemporalSyncService } from './connectors/google-calendar-
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { assertGoogleConnectOwner } from '../../core/connectors/google-suite.controller';
 import { assertCalendarNamesReader } from '../bookings/calendar.service';
+import { Public } from '../../core/auth/public.decorator';
 
 interface AuthedRequest {
   user?: { id?: string; role?: string };
@@ -236,6 +237,7 @@ export class CalendarController {
    * so the connection lives under CalendarModule. The `state` param is
    * signed in CalendarSyncService.getAuthUrl and carries the businessId.
    */
+  @Public('Public Google Calendar sync OAuth callback verified via signed state')
   @Get('sync/google/callback')
   async syncOauthCallback(
     @Query('code') code: string,

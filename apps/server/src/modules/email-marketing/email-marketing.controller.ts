@@ -7,6 +7,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { CreateEmailCampaignDto, ScheduleEmailCampaignDto, UpdateEmailCampaignDto } from './dto/email-marketing.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
+import { Public } from '../../core/auth/public.decorator';
 
 @HiddenModuleWrites('marketing', 'content')
 @Controller()
@@ -106,6 +107,7 @@ export class EmailMarketingController {
     return this.emailMarketing.getCampaignRecipients(businessId, id);
   }
 
+  @Public('Public signed email campaign open-tracking pixel')
   @Get('marketing/track/open/:campaignId/:contactId/:token.gif')
   async trackCampaignOpen(
     @Param('campaignId') campaignId: string,
@@ -130,6 +132,7 @@ export class EmailMarketingController {
     res.send(pixel);
   }
 
+  @Public('Public signed email campaign click-tracking redirect')
   @Get('marketing/track/click/:campaignId/:contactId/:token')
   async trackCampaignClick(
     @Param('campaignId') campaignId: string,
@@ -210,6 +213,7 @@ export class EmailMarketingController {
     return this.intelligence.getSendTimeRecommendations(businessId);
   }
 
+  @Public('Public signed email campaign unsubscribe endpoint')
   @Get('marketing/unsubscribe/:token')
   async handlePublicUnsubscribe(
     @Param('token') token: string,

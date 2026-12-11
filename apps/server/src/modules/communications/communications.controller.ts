@@ -35,6 +35,7 @@ import {
   ScheduleContentDeliveryDto,
   ToggleDestinationActiveDto,
 } from './dto/communications.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 /** The member a route acts for (AuthMiddleware attaches it; AuthGuard requires it). */
 type MemberRequest = { user?: { id?: string; role?: string } };
@@ -66,6 +67,7 @@ export class CommunicationsController {
     @Inject(PrismaService) private readonly prisma: PrismaService,
   ) {}
 
+  @Public('Public communications module health probe endpoint')
   @Get('health')
   health() {
     return { status: 'ok', module: 'communications' };
@@ -278,6 +280,7 @@ export class CommunicationsController {
     return this.connections.getAudienceHealth(businessId);
   }
 
+  @Public('Public signed email delivery open-tracking pixel')
   @Get('deliveries/:deliveryId/track-open')
   async trackOpen(
     @Param('deliveryId') deliveryId: string,
@@ -293,6 +296,7 @@ export class CommunicationsController {
     return res.send(pixel);
   }
 
+  @Public('Public signed email delivery click-tracking redirect')
   @Get('deliveries/:deliveryId/track-click')
   async trackClick(
     @Param('deliveryId') deliveryId: string,
