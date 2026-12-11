@@ -169,4 +169,21 @@ describe('the enc:v1: scheme', () => {
         'refuse to run in production without a real key.',
     ).toEqual(NO_PRODUCTION_GUARD.sort());
   });
+
+  it('every implementation supports TOKEN_ENCRYPTION_KEY_RING enc:v2 with GCM AAD binding (EG-016)', () => {
+    const missingV2: string[] = [];
+    for (const file of Object.keys(IMPLEMENTATIONS)) {
+      const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+      const hasV2 =
+        src.includes('TOKEN_ENCRYPTION_KEY_RING') &&
+        src.includes('TOKEN_ENCRYPTION_ACTIVE_KEY_ID') &&
+        src.includes("'enc:v2:'") &&
+        src.includes('setAAD(');
+      if (!hasV2) missingV2.push(file);
+    }
+    expect(
+      missingV2,
+      'every credential/token encryption implementation must support TOKEN_ENCRYPTION_KEY_RING enc:v2 with GCM AAD binding (EG-016)',
+    ).toEqual([]);
+  });
 });
