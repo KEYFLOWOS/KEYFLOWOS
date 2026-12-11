@@ -20,6 +20,7 @@ import { AssignTaskDto } from './dto/assign-task.dto';
 import { BulkAssignDto } from './dto/bulk-assign.dto';
 import { TransferAssignmentsDto } from './dto/transfer-assignments.dto';
 import { UnassignTaskDto } from './dto/unassign-task.dto';
+import { RecommendTaskAssignmentDto } from './dto/recommend-task-assignment.dto';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
 @HiddenModuleWrites('projects', 'team')
@@ -120,7 +121,7 @@ export class TaskAssignmentController {
   @RateLimit(30, 60_000)
   async recommend(
     @Param('businessId') businessId: string,
-    @Body() body: { taskType: TaskType; taskId?: string; taskTitle?: string },
+    @Body() body: RecommendTaskAssignmentDto,
   ) {
     return this.recommender.recommend(businessId, body);
   }

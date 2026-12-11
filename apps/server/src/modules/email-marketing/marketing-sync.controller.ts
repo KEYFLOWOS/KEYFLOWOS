@@ -9,6 +9,7 @@ import { CONNECTOR_EXPORT_READS, exportAudience } from '../../core/connectors/co
 import { MailchimpConnector } from '../../core/connectors/implementations/mailchimp.connector';
 import { KlaviyoConnector } from '../../core/connectors/implementations/klaviyo.connector';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { PushMarketingContactsDto } from './dto/push-marketing-contacts.dto';
 
 type MarketingProvider = 'mailchimp' | 'klaviyo';
 type MarketingRequest = { user?: ModuleLevelActor };
@@ -75,13 +76,7 @@ export class MarketingSyncController {
   @Post('businesses/:businessId/lists/push-contacts')
   async pushContacts(
     @Param('businessId') businessId: string,
-    @Body()
-    body: {
-      provider: MarketingProvider;
-      listId: string;
-      contactIds?: string[];
-      segment?: { tag?: string; status?: string; marketingOptIn?: boolean };
-    },
+    @Body() body: PushMarketingContactsDto,
     @Req() req?: MarketingRequest,
   ) {
     await assertMemberModuleLevel(this.prisma, businessId, req?.user, 'settings', 'admin');

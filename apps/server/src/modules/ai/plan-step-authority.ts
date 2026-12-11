@@ -396,7 +396,7 @@ export function ownerScopeMapUnmappedRefusal(toolName: string): string {
 export function keyRevenueWriteLevel(toolName: string, args?: unknown): 'write' | 'admin' | null {
   const level = revenueWriteLevelOfTool(toolName);
   if (!level) return null;
-  if (args !== undefined && Object.prototype.hasOwnProperty.call(REVENUE_WRITE_ARGUMENTS, toolName) && !REVENUE_WRITE_ARGUMENTS[toolName](args)) {
+  if (args !== undefined && hasConditionalRevenueWrite(toolName) && !isConditionalRevenueWrite(toolName, args)) {
     return null;
   }
   return level;
@@ -410,10 +410,18 @@ export function keyRevenueWriteLevel(toolName: string, args?: unknown): 'write' 
  * (flow-orchestrator.service.ts, `entityType === 'contact'`), read the other way round, so anything but
  * the contact branch counts as money (fail closed; an unknown entity type is refused there anyway).
  */
-const REVENUE_WRITE_ARGUMENTS: Readonly<Record<string, (args: unknown) => boolean>> = {
-  update_status_with_confirmation: (args) =>
-    !(args && typeof args === 'object' && (args as { entityType?: unknown }).entityType === 'contact'),
-};
+function hasConditionalRevenueWrite(toolName: string): boolean {
+  return toolName === 'update_status_with_confirmation';
+}
+
+function isConditionalRevenueWrite(toolName: string, args: unknown): boolean {
+  switch (toolName) {
+    case 'update_status_with_confirmation':
+      return !(args && typeof args === 'object' && (args as { entityType?: unknown }).entityType === 'contact');
+    default:
+      return true;
+  }
+}
 
 /**
  * W8-KEY-REVENUE-GATE review (CR-W8KRG-1; D-98): the revenue level a member needs to be offered
@@ -423,7 +431,7 @@ const REVENUE_WRITE_ARGUMENTS: Readonly<Record<string, (args: unknown) => boolea
  * contact statuses with update_status_with_confirmation, as PATCH crm contacts/bulk lets them.
  */
 export function keyRevenueMenuLevel(toolName: string): 'write' | 'admin' | null {
-  if (Object.prototype.hasOwnProperty.call(REVENUE_WRITE_ARGUMENTS, toolName)) return null;
+  if (hasConditionalRevenueWrite(toolName)) return null;
   return keyRevenueWriteLevel(toolName);
 }
 
@@ -548,7 +556,7 @@ export async function memberRevenueWriteRefusal(
  * with no member for the same reason). `args` omitted (the menu) reads every such tool as a money write.
  */
 export function noMemberMoneyWriteRefusal(toolName: string, args?: unknown, surface = 'KEY'): string | null {
-  const argumentBound = Object.prototype.hasOwnProperty.call(REVENUE_WRITE_ARGUMENTS, toolName);
+  const argumentBound = hasConditionalRevenueWrite(toolName);
   // An extra scope at write level (payroll_mark_paid's expenses write); a read beside the module (a money read's
   // revenue or expenses read, SEC-P195KG-1) is no write.
   let money =
@@ -680,7 +688,7 @@ function memberToolScopes(toolName: string, args: unknown, mode: 'call' | 'menu'
     if (requirement && !('refused' in requirement)) add(requirement.scopes[0]);
   }
   for (const extra of graphActionExtraScopes(toolName)) add(extra);
-  if (Object.prototype.hasOwnProperty.call(REVENUE_WRITE_ARGUMENTS, toolName)) {
+  if (hasConditionalRevenueWrite(toolName)) {
     // update_status_with_confirmation does one of two routes' work, chosen by its arguments: an invoice move is
     // PATCH commerce invoices/bulk's (revenue write), a contact move PATCH crm contacts/bulk's (crm write). The call
     // needs the scope of the branch it takes; omitted arguments need both (fail closed). The menu offers the tool
@@ -688,7 +696,7 @@ function memberToolScopes(toolName: string, args: unknown, mode: 'call' | 'menu'
     if (mode === 'menu') return [];
     if (args === undefined) return scopes;
     const isMoney = (s: GraphActionScope) => s.module === 'revenue' && LEVEL_RANK[s.minLevel] >= LEVEL_RANK.write;
-    return REVENUE_WRITE_ARGUMENTS[toolName](args) ? scopes.filter(isMoney) : scopes.filter((s) => !isMoney(s));
+    return isConditionalRevenueWrite(toolName, args) ? scopes.filter(isMoney) : scopes.filter((s) => !isMoney(s));
   }
   return scopes;
 }

@@ -16,6 +16,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
+import { CreateLivekitVoiceSessionDto } from './dto/create-voice-session.dto';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
 import { LivekitService } from './livekit.service';
@@ -95,7 +96,7 @@ export class LivekitController {
   createVoiceSession(
     @Param('businessId') businessId: string,
     @Req() req: { user?: { id?: string } },
-    @Body() body: { identity?: string; roomName?: string },
+    @Body() body: CreateLivekitVoiceSessionDto,
   ) {
     return this.livekit.createVoiceSession(businessId, req.user?.id, body ?? {});
   }

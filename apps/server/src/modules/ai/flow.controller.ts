@@ -6,6 +6,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { FlowOrchestratorService, type FlowPageContext } from './flow-orchestrator.service';
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { FlowChatDto, FlowChatStreamDto } from './dto/flow-chat.dto';
+import { ConfirmFlowActionDto } from './dto/confirm-flow-action.dto';
 
 /**
  * The page context as a member's client may send it: never a position envelope (V1-21b review 7
@@ -130,15 +131,7 @@ export class AiFlowController {
   @Post('businesses/:businessId/flow/confirm')
   async confirmAction(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      toolCallId: string;
-      toolName?: string;
-      toolArgs?: Record<string, any>;
-      confirmed: boolean;
-      message?: string;
-      /** Server-issued id of the action being confirmed (KF-EXEC-ACTION-001). */
-      confirmationId?: string;
-    },
+    @Body() body: ConfirmFlowActionDto,
     @CurrentUser() user: AuthenticatedUser | undefined,
   ) {
     const result = await this.flow.chat(

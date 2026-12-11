@@ -16,6 +16,7 @@ import twilio from 'twilio';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { GuardedBusinessId } from '../../core/auth/request-business-id';
+import { OutboundPhoneCallDto } from './dto/outbound-phone-call.dto';
 import { mintPhoneStreamToken, PHONE_STREAM_TOKEN_PARAM } from './phone-voice.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
@@ -86,7 +87,7 @@ export class PhoneVoiceController {
   @Post('outbound')
   @UseGuards(AuthGuard, BusinessGuard)
   async outbound(
-    @Body() dto: { to?: unknown; purpose?: string; businessId?: unknown },
+    @Body() dto: OutboundPhoneCallDto,
     @GuardedBusinessId() businessId: string | undefined,
   ) {
     const sid = process.env.TWILIO_ACCOUNT_SID;

@@ -6,6 +6,7 @@ import { ShopifyService } from './shopify.service';
 import { ConnectorCredentialsService } from '../../core/connectors/connector-credentials.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { ConnectShopifyDto } from './dto/connect-shopify.dto';
 
 @HiddenModuleWrites('connectors', 'settings')
 @Controller('shopify')
@@ -27,7 +28,7 @@ export class ShopifyController {
   @Post('businesses/:businessId/connect')
   async connect(
     @Param('businessId') businessId: string,
-    @Body() body: { shopDomain: string; accessToken: string },
+    @Body() body: ConnectShopifyDto,
   ) {
     const shopDomain = body.shopDomain.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
