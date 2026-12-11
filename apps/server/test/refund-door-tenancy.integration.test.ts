@@ -486,6 +486,7 @@ beforeAll(async () => {
   const { PrismaService } = await import('../src/core/prisma/prisma.service');
   const { AuthGuard } = await import('../src/core/auth/auth.guard');
   const { BusinessGuard } = await import('../src/core/auth/business.guard');
+  const { PlanLimitGuard } = await import('../src/modules/subscriptions/plan-limit.guard');
   const { REDIS_CLIENT } = await import('../src/core/redis/redis.constants');
   const { KEY_SYSTEM_ACTOR_ID } = await import('../src/core/auth/system-actor');
   const { SubscriptionsService } = await import('../src/modules/subscriptions/subscriptions.service');
@@ -537,6 +538,7 @@ beforeAll(async () => {
       PrismaService,
       AuthGuard,
       BusinessGuard,
+      PlanLimitGuard,
       { provide: REDIS_CLIENT, useValue: redis },
       CommerceService,
       workflowMod.InvoiceWorkflowService,

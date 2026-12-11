@@ -338,6 +338,7 @@ beforeAll(async () => {
   const { PrismaService } = await import('../src/core/prisma/prisma.service');
   const { AuthGuard } = await import('../src/core/auth/auth.guard');
   const { BusinessGuard } = await import('../src/core/auth/business.guard');
+  const { PlanLimitGuard } = await import('../src/modules/subscriptions/plan-limit.guard');
   const { ModuleScopeGuard } = await import('../src/core/auth/module-scope.guard');
   const { PublicRateLimitGuard } = await import('../src/core/guards/public-rate-limit.guard');
   const { HoneypotGuard } = await import('../src/core/guards/honeypot.guard');
@@ -395,6 +396,7 @@ beforeAll(async () => {
       PrismaService,
       AuthGuard,
       BusinessGuard,
+      PlanLimitGuard,
       ModuleScopeGuard,
       PublicRateLimitGuard,
       HoneypotGuard,

@@ -8,6 +8,7 @@ import { TeamAuditInterceptor, AuditAction } from '../../core/interceptors/team-
 import { Response } from 'express';
 import { DocumentIntelligenceService } from '../ai/document-intelligence.service';
 import { CreateExpenseCategoryDto, CreateExpenseDto, ScanExpenseReceiptDto, UpdateExpenseDto, UpsertExpenseBudgetDto } from './dto/expenses.dto';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 @Controller('expenses')
 export class ExpensesController {
@@ -159,8 +160,9 @@ export class ExpensesController {
     return this.expenses.getExpense(businessId, expenseId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, BusinessMemberGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, BusinessMemberGuard, PlanLimitGuard)
   @RequireModuleScope('expenses', 'write')
+  @RequirePlanLimit('expenses')
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('expenses', 'expense_created', 'expense')
   @Post('businesses/:businessId/expenses')

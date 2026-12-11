@@ -180,6 +180,8 @@ beforeAll(async () => {
   const { GlobalHttpExceptionFilter } = await import('../src/core/filters/http-exception.filter');
   const { AuthGuard } = await import('../src/core/auth/auth.guard');
   const { BusinessGuard } = await import('../src/core/auth/business.guard');
+  const { PlanLimitGuard } = await import('../src/modules/subscriptions/plan-limit.guard');
+  const { SubscriptionsService } = await import('../src/modules/subscriptions/subscriptions.service');
   const scopeMod = await import('../src/core/auth/module-scope.guard');
   MODULE_SCOPE_KEY = scopeMod.MODULE_SCOPE_KEY;
   const { CommunicationsController } = await import('../src/modules/communications/communications.controller');
@@ -205,6 +207,8 @@ beforeAll(async () => {
       PrismaService,
       AuthGuard,
       BusinessGuard,
+      PlanLimitGuard,
+      { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
       scopeMod.ModuleScopeGuard,
       ChannelConnectionService,
       SocialConnectionsService,

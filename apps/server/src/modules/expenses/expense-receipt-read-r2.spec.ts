@@ -29,6 +29,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard } from '../../core/auth/module-scope.guard';
 import { BusinessMemberGuard } from '../../core/auth/business-member.guard';
+import { PlanLimitGuard } from '../subscriptions/plan-limit.guard';
 import { TeamAuditInterceptor } from '../../core/interceptors/team-audit.interceptor';
 import { ExpensesController } from './expenses.controller';
 import { ExpensesService } from './expenses.service';
@@ -128,6 +129,7 @@ beforeAll(async () => {
     .overrideGuard(BusinessGuard).useValue(allowGuard)
     .overrideGuard(ModuleScopeGuard).useValue(allowGuard)
     .overrideGuard(BusinessMemberGuard).useValue(allowGuard)
+    .overrideGuard(PlanLimitGuard).useValue(allowGuard)
     .overrideInterceptor(TeamAuditInterceptor).useValue({ intercept: (_ctx: any, next: any) => next.handle() })
     .compile();
 

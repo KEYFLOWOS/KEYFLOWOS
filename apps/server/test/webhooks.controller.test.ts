@@ -34,6 +34,8 @@ import { PrismaService } from '../src/core/prisma/prisma.service';
 import { WebhookDispatcherService } from '../src/modules/webhooks/webhook-dispatcher.service';
 import { AuthGuard } from '../src/core/auth/auth.guard';
 import { BusinessGuard } from '../src/core/auth/business.guard';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
+import { SubscriptionsService } from '../src/modules/subscriptions/subscriptions.service';
 import { StripeConnector } from '../src/core/connectors/implementations/stripe.connector';
 
 interface BusinessAccess {
@@ -159,6 +161,8 @@ describe('WebhooksController', () => {
       providers: [
         AuthGuard,
         BusinessGuard,
+        PlanLimitGuard,
+        { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
         { provide: CommerceService, useValue: { markInvoicePaid } },
         { provide: PaymentsService, useValue: { handleStripeWebhook } },
         { provide: PrismaService, useValue: prismaMock },

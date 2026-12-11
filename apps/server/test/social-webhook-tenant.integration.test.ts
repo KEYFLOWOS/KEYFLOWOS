@@ -129,6 +129,8 @@ beforeAll(async () => {
   const { PrismaService } = await import('../src/core/prisma/prisma.service');
   const { AuthGuard } = await import('../src/core/auth/auth.guard');
   const { BusinessGuard } = await import('../src/core/auth/business.guard');
+  const { PlanLimitGuard } = await import('../src/modules/subscriptions/plan-limit.guard');
+  const { SubscriptionsService } = await import('../src/modules/subscriptions/subscriptions.service');
   const { ModuleScopeGuard } = await import('../src/core/auth/module-scope.guard');
   const { WebhookIngressLoggerService } = await import('../src/core/connectors/webhook-ingress-logger.service');
   const { EntityResolutionService } = await import('../src/core/connectors/entity-resolution.service');
@@ -211,6 +213,14 @@ beforeAll(async () => {
       {
         provide: BusinessGuard,
         useValue: { canActivate: () => true },
+      },
+      {
+        provide: PlanLimitGuard,
+        useValue: { canActivate: () => true },
+      },
+      {
+        provide: SubscriptionsService,
+        useValue: { checkLimit: async () => ({ allowed: true }) },
       },
       {
         provide: ModuleScopeGuard,

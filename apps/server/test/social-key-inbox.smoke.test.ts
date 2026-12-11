@@ -11,6 +11,8 @@ import { SocialConnectionsService } from '../src/modules/social/social-connectio
 import { SocialAnalyticsService } from '../src/modules/social/social-analytics.service';
 import { AuthGuard } from '../src/core/auth/auth.guard';
 import { BusinessGuard } from '../src/core/auth/business.guard';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
+import { SubscriptionsService } from '../src/modules/subscriptions/subscriptions.service';
 import { PrismaService } from '../src/core/prisma/prisma.service';
 import { WebhookIngressLoggerService } from '../src/core/connectors/webhook-ingress-logger.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -62,6 +64,8 @@ describe('Social KEYInbox webhook smoke (B.6)', () => {
         },
         AuthGuard,
         BusinessGuard,
+        PlanLimitGuard,
+        { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
         {
           provide: PrismaService,
           useValue: {
