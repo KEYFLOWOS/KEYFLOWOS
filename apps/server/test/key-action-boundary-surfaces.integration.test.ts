@@ -226,8 +226,8 @@ describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P7 
       const { ConversationalAIService } = await import('../src/modules/ai/conversational-ai.service');
       const stubs = Array.from({ length: 14 }, () => ({}) as any);
       stubs[0] = fx.prisma;
-      stubs[3] = orchestrator;
-      stubs[4] = fx.oversight;
+      stubs[2] = orchestrator;
+      stubs[3] = fx.oversight;
       const convo: any = new (ConversationalAIService as any)(...stubs);
       convo.logger = quiet;
 

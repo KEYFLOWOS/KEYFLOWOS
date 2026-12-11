@@ -2274,7 +2274,7 @@ describe('V1-31c SB: client code is not executed (the cortex sandbox is not boun
   it('SB-03 (proof) the sandbox puts host intrinsics in scope: code that passes its audit reaches the host process, while the context\'s own realm has none', async () => {
     const { KeyCortexSandboxService } = await import('../src/modules/key-cortex/key-cortex-sandbox.service');
     const prisma = { client: { sandboxExecutionLog: { create: async () => ({}) } } };
-    const sandbox = new (KeyCortexSandboxService as any)({}, {}, prisma, {});
+    const sandbox = new (KeyCortexSandboxService as any)({}, prisma, {});
     const host = await sandbox.executeCode({ code: "return Object['constr' + 'uctor']('return typeof process')();", language: 'javascript', context: { businessId: ID.cxBiz } });
     expect(host).toMatchObject({ success: true, output: 'object' });
     // Control: the same reach from an object the context itself created finds no process.
@@ -2284,7 +2284,7 @@ describe('V1-31c SB: client code is not executed (the cortex sandbox is not boun
 
   it('SB-04 (proof) sandbox/apply substitutes a client parameter the template does not declare into code, outside any string literal', async () => {
     const { KeyCortexSandboxService } = await import('../src/modules/key-cortex/key-cortex-sandbox.service');
-    const sandbox: any = new (KeyCortexSandboxService as any)({}, {}, { client: {} }, {});
+    const sandbox: any = new (KeyCortexSandboxService as any)({}, { client: {} }, {});
     let ran = '';
     sandbox.executeCode = async (req: any) => { ran = req.code; return { success: true, output: '' }; };
     await sandbox.applyTemplate('bulk-personalized-emails', { contacts: '[]', subject: 's', body: 'b', firstName: 'v31c_code' }, { businessId: ID.cxBiz });
@@ -2312,7 +2312,7 @@ describe('V1-31c SB: client code is not executed (the cortex sandbox is not boun
   it('SB-06 (proof) sandbox.auto runs the code it generates in the same unbounded sandbox: generated code reaches the host process', async () => {
     const { KeyCortexSandboxService } = await import('../src/modules/key-cortex/key-cortex-sandbox.service');
     const prisma = { client: { sandboxExecutionLog: { create: async () => ({}) } } };
-    const sandbox: any = new (KeyCortexSandboxService as any)({}, {}, prisma, {});
+    const sandbox: any = new (KeyCortexSandboxService as any)({}, prisma, {});
     // The generation step (an LLM call) is not run: it answers what a member could steer it to write.
     sandbox.generate = async () => ({ code: "return Object['constr' + 'uctor']('return typeof process')();", language: 'javascript', explanation: 'v31c' });
     const out = await sandbox.auto('return typeof process', { businessId: ID.cxBiz });
