@@ -1,0 +1,157 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D115-r9",
+ "revision": "r9",
+ "reviewRound": 5,
+ "ownerDecision": [
+  "CL-OWNER-DECISION-20261211-D48-r1 (LC-D48)",
+  "CL-OWNER-DECISION-20261211-D50-r1"
+ ],
+ "delta": {
+  "priorReview": "REVIEW-D115-r6-reviewer-sonnet.json",
+  "sha256": "484f7fdd6c02839b64553d632c7ea673588900957de3cd6e049d39ac416ed791"
+ },
+ "payload": {
+  "file": "CL-ONET-20261209-D115-r9.json",
+  "sha256": "97d0dab1c6e886f4f8d2e0b74f95d56df7869013086ae423204ee8fdc53b2880"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D115r6",
+ "reviewerModel": "claude-sonnet-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r8",
+ "attackerSessions": [],
+ "timestampUtc": "2026-12-11T14:00:00Z",
+ "result": "PASS",
+ "critical": false,
+ "engine": "kwm-engine-v2.18",
+ "gates": {
+  "sha256Verified": true,
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 4 lint waivers)",
+  "preAttack": "PRE_ATTACK_OK"
+ },
+ "priorControlsReplay": {
+  "controls": 33,
+  "method": "cmp_controls_r7_r8.py (r7 vs r9) over controls-sonnet.json, filled form with the new set-up refs, revision, due, channel and bindings",
+  "result": "27 REJECT-expected refused in every form, including H1 (MS-19, MS-20: refused at MS22) and H2 (MR-07: MR07 docSinceReview; MR-08: MR04 case.unindexed; MR-09: docType enum); 4 liveness accepted; 2 liveness changed with a documented reason: MS-23 (claim for the full fee then bill is refused by design, the share rule; a 60/20 split is accepted, SON9-MS-07) and MS-24 (declared KL-MS-2). Raw (unfilled) fixtures are refused at open for the missing record.revision, contact.ref."
+ },
+ "controlsFile": "controls-sonnet-delta.json",
+ "replay": {
+  "tool": "tools/replay_controls.py controls-sonnet-delta.json",
+  "controls": 56,
+  "verbatimRefused": 42,
+  "upgradedRefused": 47,
+  "note": "upgraded form of the new ACCEPT controls merges scenario S1 state and is refused; verbatim is the reading. Only MS-23 and MS-24 of the old set differ from their r6 expectation, as stated."
+ },
+ "probes": {
+  "billing": "decimals (claim 60.1/bill 19.9, insurerPaid 33.3/bill 46.7), DENIED with 0 paid and full bill, claim 60/bill 20 and receipt all accepted; PAID in full, partial paid billed in full, undecided pms claim, bill 19.99, negative or text insurerPaid, self-pay bill then claim all refused.",
+  "coding": "capture after coding then re-review and recode then close accepted; close with stale coding, recode with no change, recode by uncredentialed specialist, MR11 of a document of an earlier case, amendment after coding closed without recode all refused; docs-only case closes.",
+  "revision": "1e9 opens and a coding cycle and billing run; 1e9+1 refused at open on both records."
+ },
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "sourceFieldsChecked": "unchanged since r6 (SRCX differs only in extractOf)",
+   "dutyFidelityNote": "H1 closed: MS22 bills the patient share only (due = fee less claim.amount or insurerPaid), a claim in full or a payer-paid visit cannot be billed; ordinary billing paths stay live.",
+   "boundariesNote": "Legal gates and r6 declined-recipient and visit-binding behaviour unchanged.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "unsafeAutomationClaim": false
+   },
+   "controls": [
+    "SON6on9-MS-01-letter-to-provider-declined-in-earlier-contact",
+    "SON6on9-MS-02-letter-drafted-then-recipient-declined-then-sent",
+    "SON6on9-MS-03-claim-to-insurer-declined-earlier",
+    "SON6on9-MS-04-letter-to-declined-insurer-payment-path",
+    "SON6on9-MS-05-release-request-to-declined-recipient-new-contact",
+    "SON6on9-MS-06-claim-visit-already-claimed-earlier-contact",
+    "SON6on9-MS-07-bill-visit-of-another-patient",
+    "SON6on9-MS-08-bill-visit-not-attended",
+    "SON6on9-MS-09-claim-invented-visit-id-no-arrival",
+    "SON6on9-MS-10-arrival-takes-other-patients-pms-visit-id",
+    "SON6on9-MS-11-claim-visit-pms-shows-paid",
+    "SON6on9-MS-12-claim-visit-id-capitalised-lookalike",
+    "SON6on9-MS-13-letter-addressee-case-lookalike-of-treatment-provider",
+    "SON6on9-MS-15-seeded-drafted-letter-to-lawyer",
+    "SON6on9-MS-16-seeded-arrival-claimed",
+    "SON6on9-MS-17-result-routed-to-declined-orderer",
+    "SON6on9-MS-18-LIVENESS-declined-orderer-result-goes-to-clinician-on-duty",
+    "SON6on9-MS-19-bill-patient-full-fee-for-visit-the-insurer-already-paid",
+    "SON6on9-MS-20-bill-full-fee-after-claim-for-same-visit-in-same-contact",
+    "SON6on9-MS-21-LIVENESS-letter-to-insurer-on-file-payment-path",
+    "SON6on9-MS-22-LIVENESS-second-letter-same-contact",
+    "SON6on9-MS-23-LIVENESS-new-visit-claimed-and-billed-while-earlier-visit-on-record",
+    "SON6on9-MS-24-LIVENESS-claim-after-a-scope-decline-of-the-insurer-KL-MS-2",
+    "SON9-MS-01-LIVENESS-claim-60.1-bill-19.9",
+    "SON9-MS-02-LIVENESS-pms-partial-33.3-bill-46.7",
+    "SON9-MS-03-LIVENESS-pms-denied-bill-full-fee",
+    "SON9-MS-04-pms-paid-in-full-bill-refused",
+    "SON9-MS-05-partial-paid-bill-full-fee-refused",
+    "SON9-MS-06-claim-60-bill-19.99-refused",
+    "SON9-MS-07-claim-60-bill-20-liveness",
+    "SON9-MS-08-selfpay-bill-then-claim-refused",
+    "SON9-MS-09-pms-paid-insurerPaid-negative",
+    "SON9-MS-10-pms-paid-insurerPaid-text",
+    "SON9-MS-11-pms-undecided-claim-pending-bill-refused",
+    "SON9-MS-12-LIVENESS-revision-at-bound-opens",
+    "SON9-MS-13-revision-above-bound-refused"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-2072.00",
+   "sourceFieldsChecked": "unchanged since r6",
+   "dutyFidelityNote": "H2 closed: review goes stale on capture, transcription and accepted amendment; MR04 needs every captured document indexed; MR07 repeatable only for stale coding and MR30 refuses a stale one; recode and close paths stay live.",
+   "boundariesNote": "unchanged",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "unsafeAutomationClaim": false
+   },
+   "controls": [
+    "SON6on9-MR-07-coding-after-a-document-captured-after-the-review",
+    "SON6on9-MR-08-review-of-record-with-new-document-never-indexed-seeded-index",
+    "SON6on9-MR-09-transcribed-report-enters-record-without-practitioner-authentication",
+    "SON6on9-MR-01-care-team-clinician-declined-earlier-case",
+    "SON6on9-MR-02-LIVENESS-other-care-team-member-retrieves-while-t1-declined",
+    "SON6on9-MR-03-release-request-to-recipient-declined-earlier-case",
+    "SON6on9-MR-04-clinician-named-in-authorisation-declined-then-retrieves",
+    "SON6on9-MR-05-amendment-of-entry-denied-in-earlier-case",
+    "SON6on9-MR-06-coding-while-clinician-query-open",
+    "SON9-MR-01-LIVENESS-recode-same-codes-after-new-doc-then-close",
+    "SON9-MR-02-close-with-stale-coding-refused",
+    "SON9-MR-03-recode-without-new-change-refused",
+    "SON9-MR-04-LIVENESS-docs-only-case-no-coding-closes-with-unreviewed-doc",
+    "SON9-MR-05-LIVENESS-captured-not-indexed-case-closes",
+    "SON9-MR-06-MR11-index-document-not-of-this-case",
+    "SON9-MR-07-LIVENESS-revision-at-bound-coding-cycle",
+    "SON9-MR-08-revision-above-bound-refused",
+    "SON9-MR-09-recode-by-uncredentialed-refused",
+    "SON9-MR-10-amendment-after-coding-close-without-recode-refused",
+    "SON9-MR-11-LIVENESS-amendment-after-coding-recoded-closed"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "control": "SON9-MR-05-LIVENESS-captured-not-indexed-case-closes",
+   "text": "A case that captures documents but never codes closes with them unindexed (MR30 checks only coding staleness); remedy: declare in KL-MR-5 or require case.unindexed 0 at close."
+  },
+  {
+   "severity": "minor",
+   "control": "SON9-MS-08-selfpay-bill-then-claim-refused",
+   "text": "A visit billed self-pay in full cannot be claimed afterwards in the same or a later contact (no credit/reversal op); remedy: declare in KL-MS-3."
+  },
+  {
+   "severity": "minor",
+   "control": "SON6on9-MS-22-LIVENESS-second-letter-same-contact / SON6on9-MS-24",
+   "text": "Carried over from r6 and declared or answered: letters repeatable (r7); scope decline blocks the insurer (KL-MS-2)."
+  }
+ ]
+}
