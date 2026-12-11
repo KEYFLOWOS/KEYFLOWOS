@@ -42,6 +42,7 @@ import {
   normalizeStorefrontMethod,
   storefrontMethodUnsupported,
 } from '../payments/storefront-checkout-methods';
+import { Public } from '../../core/auth/public.decorator';
 
 /** Postgres int4's upper bound: Service.duration is an Int column. */
 const INT4_MAX = 2147483647;
@@ -241,6 +242,7 @@ export class BookingsController {
    */
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront booking services catalog lookup')
   @Get('public/businesses/:businessId/services')
   async publicListServices(@Param('businessId') businessId: string) {
     await this.catalog.assertPublicStore(businessId);
@@ -256,6 +258,7 @@ export class BookingsController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront booking staff catalog lookup')
   @Get('public/businesses/:businessId/staff')
   async publicListStaff(@Param('businessId') businessId: string) {
     await this.catalog.assertPublicStore(businessId);
@@ -284,6 +287,7 @@ export class BookingsController {
    */
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(60, 60_000)
+  @Public('Public storefront available booking slots lookup')
   @Get('public/businesses/:businessId/slots')
   async publicAvailableSlots(
     @Param('businessId') businessId: string,
@@ -321,6 +325,7 @@ export class BookingsController {
   @UseGuards(PublicRateLimitGuard, HoneypotGuard)
   @PublicRateLimit(10, 60_000)
   @Honeypot()
+  @Public('Public customer storefront booking creation endpoint')
   @Post('public/businesses/:businessId')
   async publicCreateBooking(
     @Param('businessId') businessId: string,
@@ -729,6 +734,7 @@ export class BookingsController {
     return { url };
   }
 
+  @Public('Public Google Calendar OAuth redirect callback verified via signed state')
   @Get('calendar/callback')
   async handleCalendarCallback(
     @Query('code') code: string,

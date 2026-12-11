@@ -16,6 +16,7 @@ import {
   UpdateDocumentStatusDto,
   UpsertDocumentPolicyRuleDto,
 } from './dto/documents.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 @HiddenModuleWrites('legal', 'operations')
 @Controller('documents')
@@ -25,6 +26,7 @@ export class DocumentsController {
   // V1-AR-ACCESS-2 (C-9): the public catalogue takes no business id and carries
   // no per-business counts; a member reads its business's counts on the
   // guarded route below.
+  @Public('Public document categories reference catalog')
   @Get('categories')
   getCategories() {
     return this.documentsService.getCategories();
@@ -37,11 +39,13 @@ export class DocumentsController {
     return this.documentsService.getCategoriesForBusiness(businessId);
   }
 
+  @Public('Public document types reference catalog')
   @Get('types')
   getDocumentTypes(@Query('category') categorySlug?: string) {
     return this.documentsService.getDocumentTypes(categorySlug);
   }
 
+  @Public('Public document type definition lookup by slug')
   @Get('types/:slug')
   getDocumentType(@Param('slug') slug: string) {
     return this.documentsService.getDocumentType(slug);

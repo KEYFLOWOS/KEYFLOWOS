@@ -101,6 +101,7 @@ import {
   TIMELINE_SCAN_LIMIT,
   type TimelineViewer,
 } from '../timeline/timeline-visibility';
+import { Public } from '../../core/auth/public.decorator';
 
 
 const RESERVED_MEMORY_CATEGORIES = new Set(['settings']);
@@ -285,6 +286,7 @@ export class AiController {
     private readonly approvalOrchestrator: KeyCortexApprovalOrchestratorService,
   ) {}
 
+  @Public('Public AI module health probe endpoint')
   @Get('health')
   health() {
     return { status: 'ok', module: 'ai' };

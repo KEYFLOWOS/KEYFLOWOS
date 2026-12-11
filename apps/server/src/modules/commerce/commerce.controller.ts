@@ -62,6 +62,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { SKIP_BUSINESS_EVENT_KEY, auditOnClaim } from '../business-events/business-event.interceptor';
 import { SubscriptionsService } from '../subscriptions/subscriptions.service';
 import { BUSINESS_PROFILE_OWNER_ONLY, FinanceSettingsService } from '../finance/finance-settings.service';
+import { Public } from '../../core/auth/public.decorator';
 
 /** R0-09g (owner ruling D-11): the refusal a non-owner's document-templates PATCH answers. */
 const DOCUMENT_TEMPLATES_OWNER_ONLY_MESSAGE = 'Only the business owner can change the document templates.';
@@ -334,6 +335,7 @@ export class CommerceController {
    */
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront product catalog listing')
   @Get('public/businesses/:businessId/products')
   listPublicProducts(@Param('businessId') businessId: string) {
     return this.commerce.listPublicProducts(businessId);
@@ -1050,6 +1052,7 @@ export class CommerceController {
   // integration harness does not install the global express limiter.
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(20, 60_000)
+  @Public('Legacy unauthenticated invoice lookup endpoint (returns 404/410 fail-closed)')
   @Get('invoices/:invoiceId')
   async getInvoice(@Param('invoiceId') invoiceId: string, @Req() req: { user?: { id?: string; role?: string } }) {
     const view = await this.commerce.getInvoiceForViewer(invoiceId, req?.user);
@@ -1227,6 +1230,7 @@ export class CommerceController {
   // reads. Still public (no AuthGuard): the public-surface ledger counts it.
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(20, 60_000)
+  @Public('Legacy unauthenticated quote lookup endpoint (returns 410 Gone fail-closed)')
   @Get('quotes/:quoteId')
   getQuote(): never {
     throw new NotFoundException('Quote not found');
@@ -1236,6 +1240,7 @@ export class CommerceController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(60, 60_000)
+  @Public('Public capability-token quote viewer')
   @Get('public/quotes/:token')
   async getPublicQuote(@Param('token') token: string, @Req() req: Request) {
     const visitorId = readVisitorIdFromRequest(req);
@@ -1251,6 +1256,7 @@ export class CommerceController {
   // without one, 409 quote_terms_changed when the quote was edited since).
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(20, 60_000)
+  @Public('Public capability-token quote acceptance endpoint')
   @Post('public/quotes/:token/accept')
   acceptPublicQuote(
     @Param('token') token: string,
@@ -1265,6 +1271,7 @@ export class CommerceController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(20, 60_000)
+  @Public('Public capability-token quote rejection endpoint')
   @Post('public/quotes/:token/reject')
   rejectPublicQuote(
     @Param('token') token: string,
@@ -1437,6 +1444,7 @@ export class CommerceController {
    * browser is sent to gmail=pending with the pending id, which the same user
    * must confirm from a signed-in request. Nothing is linked here.
    */
+  @Public('Public Gmail OAuth redirect callback verified via signed state')
   @Get('gmail/callback')
   async handleGmailCallback(
     @Query('code') code: string,
@@ -1920,6 +1928,7 @@ export class CommerceController {
   // stored subtotal, tax and discount, so the page shows how the total is made.
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(60, 60_000)
+  @Public('Public capability-token invoice viewer')
   @Get('public/invoice-link/:token')
   async getPublicInvoiceByToken(@Param('token') token: string) {
     const link = await this.commerce.getPaymentLinkByToken(token);
@@ -1993,6 +2002,7 @@ export class CommerceController {
   // no token rotation, no write.
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public capability-token payment receipt viewer')
   @Get('public/invoice-link/:token/receipt')
   async getPublicReceiptByToken(@Param('token') token: string) {
     const link = await this.commerce.getPaymentLinkByToken(token);
@@ -2380,6 +2390,7 @@ export class CommerceController {
   // The pay page's read: the public projection (getInvoicePublicView), less the invoice id.
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public capability-token invoice payment page')
   @Get('public/invoice-link/:token/pay')
   async getPayPageByToken(@Param('token') token: string) {
     const view = await this.commerce.getPayPageByToken(token);
@@ -2391,6 +2402,7 @@ export class CommerceController {
   // the R0-22 contract, reachable only through a live link.
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(10, 60_000)
+  @Public('Public capability-token customer offline payment intent submission')
   @Post('public/invoice-link/:token/payment-intent')
   recordPaymentIntentByToken(
     @Param('token') token: string,

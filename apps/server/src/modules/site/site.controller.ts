@@ -38,6 +38,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
 import { HoneypotGuard, Honeypot } from '../../core/guards/honeypot.guard';
 import { sanitize, sanitizeObject } from '../../core/utils/sanitize';
+import { Public } from '../../core/auth/public.decorator';
 
 /** The member a request acts for, as AuthMiddleware attaches it (read by the revenue-read checks below). */
 function requestActor(req: Request): { id?: string; role?: string } | undefined {
@@ -98,6 +99,7 @@ export class SiteController {
     return this.conversionService.detectAbandonedCarts(businessId);
   }
 
+  @Public('Public site module health probe endpoint')
   @Get('health')
   health() {
     return { status: 'ok', module: 'site' };
@@ -121,6 +123,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront site configuration lookup by slug')
   @Get('storefront/public/:slug')
   getPublicStorefront(@Param('slug') slug: string) {
     return this.siteService.getPublicStorefront(slug);
@@ -128,6 +131,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(60, 60_000)
+  @Public('Public storefront visitor analytics event ingestion')
   @Post('businesses/:businessId/analytics/event')
   trackEvent(
     @Param('businessId') businessId: string,
@@ -183,6 +187,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(10, 60_000)
+  @Public('Public customer storefront checkout endpoint')
   @Post('storefront/public/:slug/checkout')
   async publicCheckout(
     @Param('slug') slug: string,
@@ -322,6 +327,7 @@ export class SiteController {
    */
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront payment gateways lookup')
   @Get('storefront/public/:slug/gateways')
   async getPublicGateways(@Param('slug') slug: string, @Query('currency') currency?: string) {
     const storefront = await this.siteService.getPublicStorefront(slug);
@@ -333,6 +339,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(15, 60_000)
+  @Public('Public storefront promo code validation endpoint')
   @Post('storefront/public/:slug/validate-promo')
   async validatePromoCode(
     @Param('slug') slug: string,
@@ -360,6 +367,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront order confirmation lookup by order token')
   @Get('storefront/public/order/:orderId')
   getPublicOrder(
     @Param('orderId') orderId: string,
@@ -517,6 +525,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(5, 60_000)
+  @Public('Public storefront customer review submission')
   @Post('storefront/public/:slug/reviews')
   submitReview(
     @Param('slug') slug: string,
@@ -534,6 +543,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront product reviews listing')
   @Get('storefront/public/:slug/products/:productId/reviews')
   getProductReviews(
     @Param('slug') slug: string,
@@ -544,6 +554,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront product review aggregates lookup')
   @Get('storefront/public/:slug/review-aggregates')
   getReviewAggregates(@Param('slug') slug: string) {
     return this.siteService.getReviewAggregates(slug);
@@ -576,6 +587,7 @@ export class SiteController {
   @UseGuards(PublicRateLimitGuard, HoneypotGuard)
   @PublicRateLimit(5, 60_000)
   @Honeypot('_hp', 'website_url', 'company_url')
+  @Public('Public storefront customer intake submission')
   @Post('storefront/public/:slug/intake')
   submitIntake(
     @Param('slug') slug: string,
@@ -653,6 +665,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront qualification flow lookup')
   @Get('storefront/public/:slug/qualification-flow')
   getPublicQualificationFlow(@Param('slug') slug: string) {
     return this.qualificationService.getPublicQualificationFlow(slug);
@@ -660,6 +673,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(10, 60_000)
+  @Public('Public storefront qualification recommendation endpoint')
   @Post('storefront/public/:slug/qualification-recommend')
   qualificationRecommend(
     @Param('slug') slug: string,
@@ -677,6 +691,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(10, 60_000)
+  @Public('Public storefront qualification journey selection endpoint')
   @Post('storefront/public/qualification/:journeyId/select')
   qualificationSelect(
     @Param('journeyId') journeyId: string,
@@ -698,6 +713,7 @@ export class SiteController {
   @UseGuards(PublicRateLimitGuard, HoneypotGuard)
   @PublicRateLimit(5, 60_000)
   @Honeypot('_hp', 'website_url', 'company_url')
+  @Public('Public storefront qualification journey intake endpoint')
   @Post('storefront/public/qualification/:journeyId/intake')
   qualificationIntake(
     @Param('journeyId') journeyId: string,
@@ -715,6 +731,7 @@ export class SiteController {
   // -------------------------------------------------------------------------
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(10, 60_000)
+  @Public('Public storefront customer referral submission')
   @Post('storefront/public/:slug/customer-referral')
   customerReferral(
     @Param('slug') slug: string,
@@ -771,6 +788,7 @@ export class SiteController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(60, 60_000)
+  @Public('Public storefront published case studies listing')
   @Get('storefront/public/:slug/case-studies')
   publicCaseStudies(@Param('slug') slug: string) {
     return this.caseStudyService.listPublic(slug);

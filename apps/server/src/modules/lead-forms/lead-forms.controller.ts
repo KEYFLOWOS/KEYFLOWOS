@@ -8,6 +8,7 @@ import { HoneypotGuard, Honeypot } from '../../core/guards/honeypot.guard';
 import { sanitizeObject } from '../../core/utils/sanitize';
 import { CreateLeadFormDto, SubmitLeadFormDto, UpdateLeadFormDto } from './dto/lead-forms.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
+import { Public } from '../../core/auth/public.decorator';
 
 @Controller()
 export class LeadFormsController {
@@ -75,6 +76,7 @@ export class LeadFormsController {
   @UseGuards(PublicRateLimitGuard, HoneypotGuard)
   @PublicRateLimit(5, 60_000)
   @Honeypot('_hp', 'website_url', 'company_url')
+  @Public('Public customer lead-form submission endpoint')
   @Post('public/lead-forms/:formId/submit')
   submitForm(
     @Param('formId') formId: string,
