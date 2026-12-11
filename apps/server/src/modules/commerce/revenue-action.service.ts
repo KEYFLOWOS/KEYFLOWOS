@@ -19,6 +19,7 @@ import type {
   StoreOrderRoutingFailedPayload,
 } from '../../core/event-bus/events.types';
 import { schedulersDisabled } from '../../core/config/env';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 const TICK_MS = 5 * 60 * 1000;
 
@@ -94,38 +95,56 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
 
   @OnEvent('invoice.overdue', { async: true })
   async onInvoiceOverdue(payload: InvoiceStatusPayload) {
-    await this.generateForOverdueInvoice(payload.businessId, payload.invoice.id);
+    if (!payload?.businessId) return;
+    await runForTenant(payload.businessId, () =>
+      this.generateForOverdueInvoice(payload.businessId, payload.invoice.id),
+    );
   }
 
   @OnEvent('quote.stale', { async: true })
   async onQuoteStale(payload: QuoteStalePayload) {
-    await this.generateForStaleQuote(payload.businessId, payload.quote.id);
+    if (!payload?.businessId) return;
+    await runForTenant(payload.businessId, () =>
+      this.generateForStaleQuote(payload.businessId, payload.quote.id),
+    );
   }
 
   @OnEvent('quote.sent', { async: true })
   async onQuoteSent(payload: QuoteSentPayload) {
-    await this.generateQuoteSentFollowUp(payload.businessId, payload.quote.id);
+    if (!payload?.businessId) return;
+    await runForTenant(payload.businessId, () =>
+      this.generateQuoteSentFollowUp(payload.businessId, payload.quote.id),
+    );
   }
 
   @OnEvent('store_order.routing_failed', { async: true })
   async onStoreOrderRoutingFailed(payload: StoreOrderRoutingFailedPayload) {
-    await this.generateForRoutingFailure(
-      payload.businessId,
-      payload.orderId,
-      payload.contactId ?? null,
-      payload.error,
+    if (!payload?.businessId) return;
+    await runForTenant(payload.businessId, () =>
+      this.generateForRoutingFailure(
+        payload.businessId,
+        payload.orderId,
+        payload.contactId ?? null,
+        payload.error,
+      ),
     );
   }
 
   @OnEvent('quote.accepted', { async: true })
   async onQuoteAccepted(payload: QuoteAcceptedPayload) {
+    if (!payload?.businessId) return;
     // Slight delay isn't necessary; we already check invoiceId at gen time.
-    await this.generateForAcceptedQuote(payload.businessId, payload.quote.id);
+    await runForTenant(payload.businessId, () =>
+      this.generateForAcceptedQuote(payload.businessId, payload.quote.id),
+    );
   }
 
   @OnEvent('invoice.paid', { async: true })
   async onInvoicePaid(payload: InvoicePaidPayload) {
-    await this.generateForPaidInvoiceMissingReceipt(payload.businessId, payload.invoice.id);
+    if (!payload?.businessId) return;
+    await runForTenant(payload.businessId, () =>
+      this.generateForPaidInvoiceMissingReceipt(payload.businessId, payload.invoice.id),
+    );
   }
 
   /**
@@ -146,16 +165,18 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
     const businessId = payload?.businessId;
     const invoiceId = payload?.invoice?.id;
     if (!businessId || !invoiceId) return;
-    try {
-      const status = await this.invoiceStatus(businessId, invoiceId);
-      if (status == null || status === 'PAID') return;
-      await this.removeOpenReceiptActions(businessId, [invoiceId]);
-      if ((await this.invoiceStatus(businessId, invoiceId)) === 'PAID') {
-        await this.generateForPaidInvoiceMissingReceipt(businessId, invoiceId);
+    await runForTenant(businessId, async () => {
+      try {
+        const status = await this.invoiceStatus(businessId, invoiceId);
+        if (status == null || status === 'PAID') return;
+        await this.removeOpenReceiptActions(businessId, [invoiceId]);
+        if ((await this.invoiceStatus(businessId, invoiceId)) === 'PAID') {
+          await this.generateForPaidInvoiceMissingReceipt(businessId, invoiceId);
+        }
+      } catch (e) {
+        this.logger.warn(`invoice.reopened action cleanup failed for ${invoiceId}: ${(e as Error).message}`);
       }
-    } catch (e) {
-      this.logger.warn(`invoice.reopened action cleanup failed for ${invoiceId}: ${(e as Error).message}`);
-    }
+    });
   }
 
   /** The invoice's status in this business, or null when it is not this business's invoice. */
@@ -188,16 +209,18 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
 
   @OnEvent('payment.failed', { async: true })
   async onPaymentFailed(payload: PaymentFailedPayload) {
-    if (!payload.invoiceId) return;
-    // Only fire RECURRING_FAILURE when the invoice is actually tied to a
-    // recurring schedule — one-off failed payments are handled by other
-    // surfaces (overdue invoice action, payment retries).
-    const inv = await this.prisma.client.invoice.findFirst({
-      where: { id: payload.invoiceId, businessId: payload.businessId, deletedAt: null },
-      select: { recurringInvoiceId: true },
+    if (!payload?.invoiceId || !payload?.businessId) return;
+    await runForTenant(payload.businessId, async () => {
+      // Only fire RECURRING_FAILURE when the invoice is actually tied to a
+      // recurring schedule — one-off failed payments are handled by other
+      // surfaces (overdue invoice action, payment retries).
+      const inv = await this.prisma.client.invoice.findFirst({
+        where: { id: payload.invoiceId!, businessId: payload.businessId, deletedAt: null },
+        select: { recurringInvoiceId: true },
+      });
+      if (!inv?.recurringInvoiceId) return;
+      await this.generateForRecurringFailure(payload.businessId, inv.recurringInvoiceId, 'recurring');
     });
-    if (!inv?.recurringInvoiceId) return;
-    await this.generateForRecurringFailure(payload.businessId, inv.recurringInvoiceId, 'recurring');
   }
 
   // ---------- Reconciler (5-min sweep) ----------
@@ -225,7 +248,7 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
     let created = 0;
     for (const { id: businessId } of businesses) {
       try {
-        created += await this.reconcileBusiness(businessId);
+        created += await runForTenant(businessId, () => this.reconcileBusiness(businessId));
       } catch (e) {
         this.logger.warn(`reconcile failed for ${businessId}: ${(e as Error).message}`);
       }

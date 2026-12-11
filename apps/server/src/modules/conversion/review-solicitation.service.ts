@@ -4,6 +4,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
 import { BookingCompletedPayload, InvoicePaidPayload, InvoiceStatusPayload } from '../../core/event-bus/events.types';
 import { schedulersDisabled } from '../../core/config/env';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 @Injectable()
 export class ReviewSolicitationService implements OnModuleInit, OnModuleDestroy {
@@ -36,7 +37,10 @@ export class ReviewSolicitationService implements OnModuleInit, OnModuleDestroy 
 
   @OnEvent('booking.completed')
   async onBookingCompleted(payload: BookingCompletedPayload) {
-    await this.scheduleReviewRequest(payload.businessId, payload.booking.id, 'booking', payload.contact);
+    if (!payload?.businessId) return;
+    await runForTenant(payload.businessId, () =>
+      this.scheduleReviewRequest(payload.businessId, payload.booking.id, 'booking', payload.contact),
+    );
   }
 
   /**
@@ -52,11 +56,13 @@ export class ReviewSolicitationService implements OnModuleInit, OnModuleDestroy 
     const businessId = payload?.businessId;
     const invoiceId = payload?.invoice?.id;
     if (!businessId || !invoiceId) return;
-    if ((await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') return;
-    const written = await this.scheduleReviewRequest(businessId, invoiceId, 'invoice', payload.invoice.contact);
-    if (written && (await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') {
-      await this.cancelUnsentInvoiceRequest(businessId, invoiceId);
-    }
+    await runForTenant(businessId, async () => {
+      if ((await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') return;
+      const written = await this.scheduleReviewRequest(businessId, invoiceId, 'invoice', payload.invoice.contact);
+      if (written && (await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') {
+        await this.cancelUnsentInvoiceRequest(businessId, invoiceId);
+      }
+    });
   }
 
   /**
@@ -74,18 +80,20 @@ export class ReviewSolicitationService implements OnModuleInit, OnModuleDestroy 
     const businessId = payload?.businessId;
     const invoiceId = payload?.invoice?.id;
     if (!businessId || !invoiceId) return;
-    try {
-      const status = await this.invoiceStatus(businessId, invoiceId);
-      if (status == null || status === 'PAID') return;
-      if (!(await this.cancelUnsentInvoiceRequest(businessId, invoiceId))) return;
-      const now = await this.invoiceNow(businessId, invoiceId);
-      if (now?.status === 'PAID') {
-        // Review repair SEC-W10RR-2: re-armed for the invoice's contact now (read here), not the reopen payload's.
-        await this.scheduleReviewRequest(businessId, invoiceId, 'invoice', now.contact ?? undefined);
+    await runForTenant(businessId, async () => {
+      try {
+        const status = await this.invoiceStatus(businessId, invoiceId);
+        if (status == null || status === 'PAID') return;
+        if (!(await this.cancelUnsentInvoiceRequest(businessId, invoiceId))) return;
+        const now = await this.invoiceNow(businessId, invoiceId);
+        if (now?.status === 'PAID') {
+          // Review repair SEC-W10RR-2: re-armed for the invoice's contact now (read here), not the reopen payload's.
+          await this.scheduleReviewRequest(businessId, invoiceId, 'invoice', now.contact ?? undefined);
+        }
+      } catch (e) {
+        this.logger.warn(`D-102 review request cancel failed for invoice ${invoiceId}: ${(e as Error).message}`);
       }
-    } catch (e) {
-      this.logger.warn(`D-102 review request cancel failed for invoice ${invoiceId}: ${(e as Error).message}`);
-    }
+    });
   }
 
   /**
@@ -196,38 +204,40 @@ export class ReviewSolicitationService implements OnModuleInit, OnModuleDestroy 
     });
 
     for (const job of jobs) {
-      const claimedAt = new Date();
-      const claim = await this.prisma.client.scheduledAgentJob.updateMany({
-        where: { id: job.id, status: 'PENDING', updatedAt: job.updatedAt, scheduledFor: { lte: claimedAt } },
-        data: { status: 'COMPLETED', executedAt: claimedAt },
-      });
-      if (claim.count !== 1) continue; // taken by another claimant, cancelled, or re-armed after the read
-      try {
-        const p = job.payload as Record<string, any>;
-        const dedupeKey = await this.reviewDedupeKey(job.businessId, job.entityId, p.entityType);
-        await this.transactionalEmail.send({
-          businessId: job.businessId,
-          type: 'review_request',
-          recipientEmail: p.contactEmail,
-          recipientName: p.contactName,
-          contactId: p.contactId,
-          templateData: {
-            orderNumber: p.entityType === 'invoice' ? job.entityId.slice(-8).toUpperCase() : undefined,
-            productNames: p.entityType === 'booking' ? ['your service'] : undefined,
-          },
-          dedupeKey,
+      await runForTenant(job.businessId, async () => {
+        const claimedAt = new Date();
+        const claim = await this.prisma.client.scheduledAgentJob.updateMany({
+          where: { id: job.id, status: 'PENDING', updatedAt: job.updatedAt, scheduledFor: { lte: claimedAt } },
+          data: { status: 'COMPLETED', executedAt: claimedAt },
         });
-      } catch (e) {
-        this.logger.error(`Review solicitation failed for job ${job.id}: ${(e as Error).message}`);
-        // Fenced to this claim: a row its writer re-armed during the execution keeps its new run.
-        const failed = await this.prisma.client.scheduledAgentJob.updateMany({
-          where: { id: job.id, status: 'COMPLETED', executedAt: claimedAt },
-          data: { status: 'FAILED' },
-        }).catch(() => null);
-        if (failed && failed.count !== 1) {
-          this.logger.warn(`Review solicitation job ${job.id} changed during its failed execution; left as its writer set it`);
+        if (claim.count !== 1) return; // taken by another claimant, cancelled, or re-armed after the read
+        try {
+          const p = job.payload as Record<string, any>;
+          const dedupeKey = await this.reviewDedupeKey(job.businessId, job.entityId, p.entityType);
+          await this.transactionalEmail.send({
+            businessId: job.businessId,
+            type: 'review_request',
+            recipientEmail: p.contactEmail,
+            recipientName: p.contactName,
+            contactId: p.contactId,
+            templateData: {
+              orderNumber: p.entityType === 'invoice' ? job.entityId.slice(-8).toUpperCase() : undefined,
+              productNames: p.entityType === 'booking' ? ['your service'] : undefined,
+            },
+            dedupeKey,
+          });
+        } catch (e) {
+          this.logger.error(`Review solicitation failed for job ${job.id}: ${(e as Error).message}`);
+          // Fenced to this claim: a row its writer re-armed during the execution keeps its new run.
+          const failed = await this.prisma.client.scheduledAgentJob.updateMany({
+            where: { id: job.id, status: 'COMPLETED', executedAt: claimedAt },
+            data: { status: 'FAILED' },
+          }).catch(() => null);
+          if (failed && failed.count !== 1) {
+            this.logger.warn(`Review solicitation job ${job.id} changed during its failed execution; left as its writer set it`);
+          }
         }
-      }
+      });
     }
   }
 

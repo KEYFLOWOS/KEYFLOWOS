@@ -37,6 +37,7 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { GoogleDriveService } from '../google-drive/google-drive.service';
 import { GmailService } from '../commerce/gmail.service';
 import { BankImportService, type BankImportResult } from './bank-import.service';
@@ -407,14 +408,14 @@ export class StatementSourceService {
     for (const a of accounts) {
       try {
         if (a.sources?.driveFolderId) {
-          const r = await this.sweepDrive(a.businessId, a.id);
+          const r = await runForTenant(a.businessId, () => this.sweepDrive(a.businessId, a.id));
           imported += r.imported;
           if (r.results.some((x) => x.exactDedupe === false)) {
             this.logger.log(`[sweep] ${a.name}: imported via heuristic dedupe — a duplicate is possible`);
           }
         }
         if (a.sources?.gmailQuery) {
-          const r = await this.sweepGmail(a.businessId, a.id);
+          const r = await runForTenant(a.businessId, () => this.sweepGmail(a.businessId, a.id));
           imported += r.imported;
         }
       } catch (err: any) {

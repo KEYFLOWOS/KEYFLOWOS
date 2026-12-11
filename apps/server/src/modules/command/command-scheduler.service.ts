@@ -3,6 +3,7 @@ import { Inject } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 import { CommandGeneratorService } from './command-generator.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { runGuarded } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
 
@@ -37,7 +38,7 @@ export class CommandSchedulerService {
 
       for (const business of businesses) {
         try {
-          const result = await this.generator.generateForBusiness(business.id);
+          const result = await runForTenant(business.id, () => this.generator.generateForBusiness(business.id));
           if (result.created > 0 || result.skipped > 0) {
             this.logger.debug(`Business ${business.id}: created ${result.created}, skipped ${result.skipped}`);
           }

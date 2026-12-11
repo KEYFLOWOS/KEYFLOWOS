@@ -1,6 +1,7 @@
 import { Injectable, Inject, Logger, OnModuleInit } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { RulesService, SYSTEM_RULES } from './rules.service';
 import { SignalsService } from './signals.service';
 import { CommandBridgeService } from './command-bridge.service';
@@ -47,7 +48,7 @@ export class ScheduledScansService implements OnModuleInit {
 
     for (const b of businesses) {
       try {
-        await this.scanBusiness(b.id);
+        await runForTenant(b.id, () => this.scanBusiness(b.id));
       } catch (err: any) {
         this.logger.error(`Scan failed for business ${b.id}: ${(err as Error).message}`);
       }

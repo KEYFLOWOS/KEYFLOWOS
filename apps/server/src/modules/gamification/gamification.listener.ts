@@ -3,6 +3,7 @@ import { OnEvent } from '@nestjs/event-emitter';
 import { BookingCreatedPayload, InvoicePaidPayload, PostPublishedPayload, ProductCreatedPayload } from '../../core/event-bus/events.types';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 type GamificationFlag = 'firstSaleMade' | 'firstPostPublished' | 'firstBooking' | 'firstProductCreated';
 
@@ -36,73 +37,85 @@ export class GamificationListener {
    */
   @OnEvent('invoice.paid')
   async handleInvoicePaid(payload: InvoicePaidPayload) {
-    this.logger.debug(`Gamification observed invoice.paid`, payload as any);
-    if (!(await this.needsFlag(payload.businessId, 'firstSaleMade'))) return;
-    const marked = await this.prisma.client.$transaction(async (tx) => {
-      const business = await lockBusinessMeta(tx, payload.businessId);
-      if (!business) return false;
-      const metaData = (business.metaData as Record<string, unknown>) || {};
-      if (metaData.firstSaleMade) return false;
-      await tx.business.update({
-        where: { id: payload.businessId },
-        data: { metaData: { ...metaData, firstSaleMade: true } },
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
+      this.logger.debug(`Gamification observed invoice.paid`, payload as any);
+      if (!(await this.needsFlag(payload.businessId, 'firstSaleMade'))) return;
+      const marked = await this.prisma.client.$transaction(async (tx) => {
+        const business = await lockBusinessMeta(tx, payload.businessId);
+        if (!business) return false;
+        const metaData = (business.metaData as Record<string, unknown>) || {};
+        if (metaData.firstSaleMade) return false;
+        await tx.business.update({
+          where: { id: payload.businessId },
+          data: { metaData: { ...metaData, firstSaleMade: true } },
+        });
+        return true;
       });
-      return true;
+      if (marked) this.logger.debug(`Gamification: marked firstSaleMade for business ${payload.businessId}`);
     });
-    if (marked) this.logger.debug(`Gamification: marked firstSaleMade for business ${payload.businessId}`);
   }
 
   @OnEvent('post.published')
   async handlePostPublished(payload: PostPublishedPayload) {
-    this.logger.debug(`Gamification observed post.published`, payload as any);
-    if (!(await this.needsFlag(payload.businessId, 'firstPostPublished'))) return;
-    const marked = await this.prisma.client.$transaction(async (tx) => {
-      const business = await lockBusinessMeta(tx, payload.businessId);
-      if (!business) return false;
-      const metaData = (business.metaData as Record<string, unknown>) || {};
-      if (metaData.firstPostPublished) return false;
-      await tx.business.update({
-        where: { id: payload.businessId },
-        data: { metaData: { ...metaData, firstPostPublished: true } },
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
+      this.logger.debug(`Gamification observed post.published`, payload as any);
+      if (!(await this.needsFlag(payload.businessId, 'firstPostPublished'))) return;
+      const marked = await this.prisma.client.$transaction(async (tx) => {
+        const business = await lockBusinessMeta(tx, payload.businessId);
+        if (!business) return false;
+        const metaData = (business.metaData as Record<string, unknown>) || {};
+        if (metaData.firstPostPublished) return false;
+        await tx.business.update({
+          where: { id: payload.businessId },
+          data: { metaData: { ...metaData, firstPostPublished: true } },
+        });
+        return true;
       });
-      return true;
+      if (marked) this.logger.debug(`Gamification: marked firstPostPublished for business ${payload.businessId}`);
     });
-    if (marked) this.logger.debug(`Gamification: marked firstPostPublished for business ${payload.businessId}`);
   }
 
   @OnEvent('booking.created')
   async handleFirstBooking(payload: BookingCreatedPayload) {
-    this.logger.debug(`Gamification observed booking.created`, payload as any);
-    if (!(await this.needsFlag(payload.businessId, 'firstBooking'))) return;
-    const marked = await this.prisma.client.$transaction(async (tx) => {
-      const business = await lockBusinessMeta(tx, payload.businessId);
-      if (!business) return false;
-      const metaData = (business.metaData as Record<string, unknown>) || {};
-      if (metaData.firstBooking) return false;
-      await tx.business.update({
-        where: { id: payload.businessId },
-        data: { metaData: { ...metaData, firstBooking: true } },
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
+      this.logger.debug(`Gamification observed booking.created`, payload as any);
+      if (!(await this.needsFlag(payload.businessId, 'firstBooking'))) return;
+      const marked = await this.prisma.client.$transaction(async (tx) => {
+        const business = await lockBusinessMeta(tx, payload.businessId);
+        if (!business) return false;
+        const metaData = (business.metaData as Record<string, unknown>) || {};
+        if (metaData.firstBooking) return false;
+        await tx.business.update({
+          where: { id: payload.businessId },
+          data: { metaData: { ...metaData, firstBooking: true } },
+        });
+        return true;
       });
-      return true;
+      if (marked) this.logger.debug(`Gamification: marked firstBooking for business ${payload.businessId}`);
     });
-    if (marked) this.logger.debug(`Gamification: marked firstBooking for business ${payload.businessId}`);
   }
 
   @OnEvent('product.created')
   async handleProductCreated(payload: ProductCreatedPayload) {
-    this.logger.debug(`Gamification observed product.created`, payload as any);
-    if (!(await this.needsFlag(payload.businessId, 'firstProductCreated'))) return;
-    const marked = await this.prisma.client.$transaction(async (tx) => {
-      const business = await lockBusinessMeta(tx, payload.businessId);
-      if (!business) return false;
-      const metaData = (business.metaData as Record<string, unknown>) || {};
-      if (metaData.firstProductCreated) return false;
-      await tx.business.update({
-        where: { id: payload.businessId },
-        data: { metaData: { ...metaData, firstProductCreated: true } },
+    if (!payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
+      this.logger.debug(`Gamification observed product.created`, payload as any);
+      if (!(await this.needsFlag(payload.businessId, 'firstProductCreated'))) return;
+      const marked = await this.prisma.client.$transaction(async (tx) => {
+        const business = await lockBusinessMeta(tx, payload.businessId);
+        if (!business) return false;
+        const metaData = (business.metaData as Record<string, unknown>) || {};
+        if (metaData.firstProductCreated) return false;
+        await tx.business.update({
+          where: { id: payload.businessId },
+          data: { metaData: { ...metaData, firstProductCreated: true } },
+        });
+        return true;
       });
-      return true;
+      if (marked) this.logger.debug(`Gamification: marked firstProductCreated for business ${payload.businessId}`);
     });
-    if (marked) this.logger.debug(`Gamification: marked firstProductCreated for business ${payload.businessId}`);
   }
 }

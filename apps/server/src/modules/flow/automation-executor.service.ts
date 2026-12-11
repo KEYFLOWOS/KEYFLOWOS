@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger, Optional, forwardRef } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { channelRecipients } from '../communications/channel-audience';
 import { ActivityService } from './activity.service';
 import { CrmService } from '../crm/crm.service';
@@ -87,6 +88,8 @@ export class AutomationExecutorService {
   }
 
   private async executePlaybooks(businessId: string, triggerEvent: string, context: Record<string, any>) {
+    if (!businessId) return;
+    await runForTenant(businessId, async () => {
     const playbooks = await this.prisma.client.automation.findMany({
       where: {
         businessId,
@@ -166,10 +169,12 @@ export class AutomationExecutorService {
         });
       }
     }
+    });
   }
 
   private async executeFlows(businessId: string, triggerEvent: string, context: Record<string, any>) {
-    if (!this.flowRunner) return;
+    if (!this.flowRunner || !businessId) return;
+    await runForTenant(businessId, async () => {
     try {
       const flows = await this.prisma.client.automationFlow.findMany({
         where: { businessId, status: 'ACTIVE', deletedAt: null },
@@ -209,6 +214,7 @@ export class AutomationExecutorService {
     } catch (e) {
       this.logger.error(`executeFlows failed: ${(e as Error).message}`);
     }
+    });
   }
 
   private async executeAction(businessId: string, playbookName: string, action: any, context: Record<string, any>) {

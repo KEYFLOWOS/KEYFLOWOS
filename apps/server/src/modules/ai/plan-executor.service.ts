@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject, forwardRef, ForbiddenException } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { AiOversightService } from './ai-oversight.service';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
@@ -72,12 +73,15 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
    */
   @OnEvent('plan.approved', { async: true })
   async onPlanApproved(payload: { planId: string; businessId: string }): Promise<void> {
+    if (!payload?.businessId) return;
     this.logger.log(`Plan ${payload.planId} approved — immediate execution triggered`);
-    try {
-      await this.enqueuePlanSteps(payload.planId, payload.businessId);
-    } catch (err: any) {
-      this.logger.error(`Immediate execution failed for plan ${payload.planId}: ${(err as Error).message}`);
-    }
+    await runForTenant(payload.businessId, async () => {
+      try {
+        await this.enqueuePlanSteps(payload.planId, payload.businessId);
+      } catch (err: any) {
+        this.logger.error(`Immediate execution failed for plan ${payload.planId}: ${(err as Error).message}`);
+      }
+    });
   }
 
   onModuleDestroy() {
@@ -472,17 +476,19 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     proposal: { planId?: string | null; planStepId?: string | null };
   }): Promise<void> {
     const { planId, planStepId } = payload.proposal;
-    if (!planId || !planStepId) return;
+    if (!planId || !planStepId || !payload?.businessId) return;
     this.logger.log(`Proposal ${payload.proposalId} approved — resuming plan ${planId} step ${planStepId}`);
-    try {
-      await this.prisma.client.aiPlanStep.update({
-        where: { id: planStepId },
-        data: { status: 'pending', errorMessage: null },
-      });
-      await this.enqueuePlanSteps(planId, payload.businessId);
-    } catch (err: any) {
-      this.logger.error(`Failed to resume plan ${planId}: ${(err as Error).message}`);
-    }
+    await runForTenant(payload.businessId, async () => {
+      try {
+        await this.prisma.client.aiPlanStep.update({
+          where: { id: planStepId },
+          data: { status: 'pending', errorMessage: null },
+        });
+        await this.enqueuePlanSteps(planId, payload.businessId);
+      } catch (err: any) {
+        this.logger.error(`Failed to resume plan ${planId}: ${(err as Error).message}`);
+      }
+    });
   }
 
   @OnEvent('key.action.rejected', { async: true })
@@ -493,16 +499,18 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
     reason?: string;
   }): Promise<void> {
     const { planId, planStepId } = payload.proposal;
-    if (!planId || !planStepId) return;
+    if (!planId || !planStepId || !payload?.businessId) return;
     this.logger.log(`Proposal ${payload.proposalId} rejected — failing plan ${planId} step ${planStepId}`);
-    try {
-      await this.prisma.client.aiPlanStep.update({
-        where: { id: planStepId },
-        data: { status: 'failed', errorMessage: payload.reason || 'Approval rejected' },
-      });
-      await this.enqueuePlanSteps(planId, payload.businessId);
-    } catch (err: any) {
-      this.logger.error(`Failed to fail plan step ${planStepId}: ${(err as Error).message}`);
-    }
+    await runForTenant(payload.businessId, async () => {
+      try {
+        await this.prisma.client.aiPlanStep.update({
+          where: { id: planStepId },
+          data: { status: 'failed', errorMessage: payload.reason || 'Approval rejected' },
+        });
+        await this.enqueuePlanSteps(planId, payload.businessId);
+      } catch (err: any) {
+        this.logger.error(`Failed to fail plan step ${planStepId}: ${(err as Error).message}`);
+      }
+    });
   }
 }

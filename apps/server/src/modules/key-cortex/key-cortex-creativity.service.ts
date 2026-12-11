@@ -28,6 +28,7 @@ import { Cron, CronExpression } from '@nestjs/schedule';
 import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import {
   filterOutSecretRows,
   projectKeyCortexMemoryRowsForReader,
@@ -541,22 +542,24 @@ Return JSON:
         // It now sparks from what the intuition layer actually found overnight.
         // Weak signals are the right input for creative exploration: they are
         // the things nobody has explained yet.
-        const signals = await this.recentWeakSignals(businessId);
-        if (signals.length === 0) continue;
+        await runForTenant(businessId, async () => {
+          const signals = await this.recentWeakSignals(businessId);
+          if (signals.length === 0) return;
 
-        const top = signals[0];
-        const prompt = `KEY's intuition layer detected this weak signal in the business: "${top.description}"
+          const top = signals[0];
+          const prompt = `KEY's intuition layer detected this weak signal in the business: "${top.description}"
 
 It has not yet been explained. Generate creative, concrete opportunities or
 explanations this signal suggests. Ground every idea in the business's own data.`;
 
-        // brainstorm() already calls persistIdeas internally, so the result is
-        // durable as soon as it returns. Logged here so the daily job's effect
-        // is observable rather than inferred.
-        const result = await this.brainstorm(prompt, businessId, { count: 3, wildcards: false });
-        this.logger.log(
-          `[Creativity] ${result.ideas.length} ideas from weak signal "${top.description.slice(0, 60)}"`,
-        );
+          // brainstorm() already calls persistIdeas internally, so the result is
+          // durable as soon as it returns. Logged here so the daily job's effect
+          // is observable rather than inferred.
+          const result = await this.brainstorm(prompt, businessId, { count: 3, wildcards: false });
+          this.logger.log(
+            `[Creativity] ${result.ideas.length} ideas from weak signal "${top.description.slice(0, 60)}"`,
+          );
+        });
       } catch (err) {
         this.logger.error(`Creative exploration failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
       }

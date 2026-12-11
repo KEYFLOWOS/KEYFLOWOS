@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { LandedCostEngine } from './landed-cost-engine.service';
 
 /**
@@ -46,15 +47,17 @@ export class MarginOnPaymentListener {
     const invoiceId = payload.invoice?.id;
     const businessId = payload.businessId;
     if (!invoiceId || !businessId) return;
-    try {
-      if ((await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') return;
-      const { captured } = await this.captureForInvoice(businessId, invoiceId);
-      if (captured > 0 && (await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') {
-        await this.markReversed(businessId, invoiceId);
+    return runForTenant(businessId, async () => {
+      try {
+        if ((await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') return;
+        const { captured } = await this.captureForInvoice(businessId, invoiceId);
+        if (captured > 0 && (await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') {
+          await this.markReversed(businessId, invoiceId);
+        }
+      } catch (err: any) {
+        this.logger.warn(`margin-on-payment failed invoice=${invoiceId}: ${(err as Error).message}`);
       }
-    } catch (err: any) {
-      this.logger.warn(`margin-on-payment failed invoice=${invoiceId}: ${(err as Error).message}`);
-    }
+    });
   }
 
   /**
@@ -70,16 +73,18 @@ export class MarginOnPaymentListener {
     const invoiceId = payload?.invoice?.id;
     const businessId = payload?.businessId;
     if (!invoiceId || !businessId) return;
-    try {
-      const status = await this.invoiceStatus(businessId, invoiceId);
-      if (status == null || status === 'PAID') return;
-      const marked = await this.markReversed(businessId, invoiceId);
-      if (marked > 0 && (await this.invoiceStatus(businessId, invoiceId)) === 'PAID') {
-        await this.captureForInvoice(businessId, invoiceId);
+    return runForTenant(businessId, async () => {
+      try {
+        const status = await this.invoiceStatus(businessId, invoiceId);
+        if (status == null || status === 'PAID') return;
+        const marked = await this.markReversed(businessId, invoiceId);
+        if (marked > 0 && (await this.invoiceStatus(businessId, invoiceId)) === 'PAID') {
+          await this.captureForInvoice(businessId, invoiceId);
+        }
+      } catch (err) {
+        this.logger.warn(`margin reversal failed invoice=${invoiceId}: ${(err as Error).message}`);
       }
-    } catch (err) {
-      this.logger.warn(`margin reversal failed invoice=${invoiceId}: ${(err as Error).message}`);
-    }
+    });
   }
 
   /** W10-REOPEN-REVERSALS (D-102): marks the invoice's invoice_paid snapshots (this business's products) reversed; returns how many. */

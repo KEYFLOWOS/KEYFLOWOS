@@ -18,6 +18,7 @@ import {
 } from '../../core/event-bus/events.types';
 import { schedulersDisabled } from '../../core/config/env';
 import { isConvertedQuote } from '../commerce/quote-workflow';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 /** The stored statuses of a quote still open to the customer (sent, not decided, not expired). */
 const FOLLOW_UP_OPEN_QUOTE_STATUSES: ReadonlySet<string> = new Set(['SENT', 'VIEWED']);
@@ -282,32 +283,34 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     });
 
     for (const job of dueJobs) {
-      // The claim is a compare-and-set on the version read (review SEC-V35-1):
-      // still PENDING, the same updatedAt, still due. A row re-armed after the
-      // read (quote re-sent: PENDING again, new scheduledFor and payload) is a
-      // new version and is left for the tick that reads it, never run now with
-      // the stale payload. A claim that throws leaves the row PENDING and ends
-      // this tick (logged by the interval).
-      const claimedAt = new Date();
-      const claim = await this.prisma.client.scheduledAgentJob.updateMany({
-        where: { id: job.id, status: 'PENDING', updatedAt: job.updatedAt, scheduledFor: { lte: claimedAt } },
-        data: { status: 'COMPLETED', executedAt: claimedAt },
-      });
-      if (claim.count !== 1) continue; // taken by another claimant, cancelled, or re-armed after the read
-      try {
-        await this.executeScheduledJob(job);
-      } catch (e) {
-        this.logger.error(`[CrossModule] Failed to execute job ${job.id}: ${(e as Error).message}`);
-        // Fenced to this claim (review SEC-V35-2): a row its writer re-armed
-        // during the execution (PENDING, executedAt null) keeps its new run.
-        const failed = await this.prisma.client.scheduledAgentJob.updateMany({
-          where: { id: job.id, status: 'COMPLETED', executedAt: claimedAt },
-          data: { status: 'FAILED' },
-        }).catch(() => null);
-        if (failed && failed.count !== 1) {
-          this.logger.warn(`[CrossModule] Job ${job.id} changed during its failed execution; left as its writer set it`);
+      await runForTenant(job.businessId, async () => {
+        // The claim is a compare-and-set on the version read (review SEC-V35-1):
+        // still PENDING, the same updatedAt, still due. A row re-armed after the
+        // read (quote re-sent: PENDING again, new scheduledFor and payload) is a
+        // new version and is left for the tick that reads it, never run now with
+        // the stale payload. A claim that throws leaves the row PENDING and ends
+        // this tick (logged by the interval).
+        const claimedAt = new Date();
+        const claim = await this.prisma.client.scheduledAgentJob.updateMany({
+          where: { id: job.id, status: 'PENDING', updatedAt: job.updatedAt, scheduledFor: { lte: claimedAt } },
+          data: { status: 'COMPLETED', executedAt: claimedAt },
+        });
+        if (claim.count !== 1) return; // taken by another claimant, cancelled, or re-armed after the read
+        try {
+          await this.executeScheduledJob(job);
+        } catch (e) {
+          this.logger.error(`[CrossModule] Failed to execute job ${job.id}: ${(e as Error).message}`);
+          // Fenced to this claim (review SEC-V35-2): a row its writer re-armed
+          // during the execution (PENDING, executedAt null) keeps its new run.
+          const failed = await this.prisma.client.scheduledAgentJob.updateMany({
+            where: { id: job.id, status: 'COMPLETED', executedAt: claimedAt },
+            data: { status: 'FAILED' },
+          }).catch(() => null);
+          if (failed && failed.count !== 1) {
+            this.logger.warn(`[CrossModule] Job ${job.id} changed during its failed execution; left as its writer set it`);
+          }
         }
-      }
+      });
     }
   }
 

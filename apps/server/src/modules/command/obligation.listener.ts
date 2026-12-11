@@ -44,6 +44,7 @@ import {
   type ObligationSettledPayload,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 @Injectable()
 export class ObligationListener {
@@ -81,6 +82,7 @@ export class ObligationListener {
       requiresApproval: payload.requiresApproval ?? false,
     };
 
+    await runForTenant(payload.businessId, async () => {
     try {
       await this.prisma.client.commandItem.upsert({
         where: {
@@ -113,6 +115,7 @@ export class ObligationListener {
         `obligation.raised failed for ${payload.sourceModule}/${payload.sourceType}/${payload.sourceId}/${payload.actionType}: ${(err as Error).message}`,
       );
     }
+    });
   }
 
   /**
@@ -146,6 +149,7 @@ export class ObligationListener {
     // The businessId in the where is load-bearing and not decorative: this
     // runs on the event bus, off the HTTP path, where activeBusinessId() is
     // undefined and the tenant extension is inert. Nothing else scopes this.
+    await runForTenant(payload.businessId, async () => {
     try {
       const now = new Date();
       await this.prisma.client.commandItem.updateMany({
@@ -168,6 +172,7 @@ export class ObligationListener {
     } catch (err) {
       this.logger.error(`obligation.settled failed: ${(err as Error).message}`);
     }
+    });
   }
 
   /**
@@ -193,6 +198,7 @@ export class ObligationListener {
    */
   private async onSettledForParty(payload: ObligationSettledPayload): Promise<void> {
     if (!payload.businessId || !payload.owedToId || !payload.actionType) return;
+    await runForTenant(payload.businessId, async () => {
     try {
       const now = new Date();
       await this.prisma.client.commandItem.updateMany({
@@ -214,6 +220,7 @@ export class ObligationListener {
     } catch (err) {
       this.logger.error(`obligation.settled (by party) failed: ${(err as Error).message}`);
     }
+    });
   }
 
   /** Every field of the identity tuple, plus the clock that makes it an obligation. */

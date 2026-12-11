@@ -1,6 +1,7 @@
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { AiMemoryService } from '../ai/ai-memory.service';
 import { modulesFromIdentifiers, unionModuleScopes } from '../ai/memory-classification';
 import { keyCronsDisabled } from '../../core/config/env';
@@ -122,7 +123,7 @@ export class KeyCortexCerebellumService {
     const businesses = await this.findAllActiveBusinesses();
     for (const businessId of businesses) {
       try {
-        await this.consolidate(businessId);
+        await runForTenant(businessId, () => this.consolidate(businessId));
       } catch (err: unknown) {
         this.logger.warn(
           `[cerebellum] ${businessId} failed: ${err instanceof Error ? err.message : String(err)}`,

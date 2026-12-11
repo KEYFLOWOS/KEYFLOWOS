@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import type { ContactEventType } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { CrmTimelineService } from './crm-timeline.service';
 import { ContactInsightService } from './contact-insight.service';
 import { CrmService } from './crm.service';
@@ -249,21 +250,23 @@ export class RevenueEventListener {
    */
   private async advanceLifecycleOnPaid(businessId: string, invoiceId: string | null) {
     if (!businessId || !invoiceId) return;
-    try {
-      const invoice = await this.prisma.client.invoice.findFirst({
-        where: { id: invoiceId, businessId },
-        select: { contactId: true, invoiceNumber: true },
-      });
-      if (!invoice?.contactId) return;
-      await this.crm.advanceToClientOnInvoicePaid({
-        businessId,
-        contactId: invoice.contactId,
-        invoiceId,
-        invoiceNumber: invoice.invoiceNumber,
-      });
-    } catch (err) {
-      this.logger.warn(`D-81 lifecycle advance failed for invoice=${invoiceId}: ${(err as Error).message}`);
-    }
+    return runForTenant(businessId, async () => {
+      try {
+        const invoice = await this.prisma.client.invoice.findFirst({
+          where: { id: invoiceId, businessId },
+          select: { contactId: true, invoiceNumber: true },
+        });
+        if (!invoice?.contactId) return;
+        await this.crm.advanceToClientOnInvoicePaid({
+          businessId,
+          contactId: invoice.contactId,
+          invoiceId,
+          invoiceNumber: invoice.invoiceNumber,
+        });
+      } catch (err) {
+        this.logger.warn(`D-81 lifecycle advance failed for invoice=${invoiceId}: ${(err as Error).message}`);
+      }
+    });
   }
 
   /**
@@ -435,33 +438,37 @@ export class RevenueEventListener {
    */
   private async isStoredOrderPaid(businessId: string, orderId: string): Promise<boolean> {
     if (!businessId || typeof orderId !== 'string') return false;
-    try {
-      const stored = await this.prisma.client.marketplaceOrder.findFirst({
-        where: { id: orderId, businessId },
-        select: { paymentStatus: true },
-      });
-      if ((stored?.paymentStatus ?? '').toUpperCase() === 'PAID') return true;
-      this.logger.warn(
-        `store_order.paid for order ${orderId} not stored PAID in business ${businessId} (${stored ? stored.paymentStatus : 'not found'}); no timeline entry`,
-      );
-      return false;
-    } catch (err) {
-      this.logger.warn(`store_order.paid stored-order read failed for ${orderId}: ${(err as Error).message}`);
-      return false;
-    }
+    return runForTenant(businessId, async () => {
+      try {
+        const stored = await this.prisma.client.marketplaceOrder.findFirst({
+          where: { id: orderId, businessId },
+          select: { paymentStatus: true },
+        });
+        if ((stored?.paymentStatus ?? '').toUpperCase() === 'PAID') return true;
+        this.logger.warn(
+          `store_order.paid for order ${orderId} not stored PAID in business ${businessId} (${stored ? stored.paymentStatus : 'not found'}); no timeline entry`,
+        );
+        return false;
+      } catch (err) {
+        this.logger.warn(`store_order.paid stored-order read failed for ${orderId}: ${(err as Error).message}`);
+        return false;
+      }
+    });
   }
 
   private async contactFromOrderEmail(businessId: string, email: string | null) {
-    if (!email) return null;
-    try {
-      const contact = await this.prisma.client.contact.findFirst({
-        where: { businessId, email, deletedAt: null },
-        select: { id: true },
-      });
-      return contact?.id ?? null;
-    } catch {
-      return null;
-    }
+    if (!businessId || !email) return null;
+    return runForTenant(businessId, async () => {
+      try {
+        const contact = await this.prisma.client.contact.findFirst({
+          where: { businessId, email, deletedAt: null },
+          select: { id: true },
+        });
+        return contact?.id ?? null;
+      } catch {
+        return null;
+      }
+    });
   }
 
   // -----------------------------------------------------------------
@@ -475,105 +482,109 @@ export class RevenueEventListener {
     data: Record<string, unknown>,
   ) {
     if (!businessId || !contactId) return;
-    const entityId =
-      data.invoiceId ??
-      data.quoteId ??
-      data.recurringInvoiceId ??
-      data.orderId ??
-      data.externalId ??
-      `${type}:${Date.now()}`;
-    const dedupeKey = `rev:${type}:${entityId}`;
-    try {
-      // W9-CRM-RESIDUALS (crm-lifecycle-paid-invoice L-12): the entry is written
-      // only for a contact of the payload's business, so a payload naming
-      // another tenant's contact writes nothing on it (as D-81's move reads the
-      // contact in the invoice's business). A forgotten contact in its grace
-      // period still counts: aggregate is the Contact read the soft-delete
-      // extension leaves as written.
-      const inBusiness = await this.prisma.client.contact.aggregate({ where: { id: contactId, businessId }, _count: { _all: true } });
-      if (inBusiness._count._all === 0) return;
-      // Content-based dedupe: any same-type event for this contact in the
-      // last 10 minutes that references the same entity (by dedupeKey, or by
-      // matching id field in legacy rows that were written directly by
-      // commerce/bookings before the central listener took over) is treated
-      // as a duplicate. This keeps us idempotent against both event-bus
-      // re-emits AND direct-write callers we have not yet migrated.
-      //
-      // FOLLOW3-A9 review (SEC-A9-2 / CR-A9-1): invoice.paid and
-      // invoice.reopened are status transitions, and the reconcile writes
-      // each one compare-and-set, so pay -> full refund -> pay again inside
-      // the window is three real moves. A same-type row of the invoice is a
-      // duplicate only when it is this transition: no counter-transition
-      // (invoice.reopened for a paid, invoice.paid for a reopen) of the
-      // invoice was logged after it, and its transition time (paidAt /
-      // reopenedAt) is this event's when both carry one.
-      const transition = INVOICE_TRANSITIONS[type];
-      const recents = await this.prisma.client.contactEvent.findMany({
-        where: {
+    return runForTenant(businessId, async () => {
+      const entityId =
+        data.invoiceId ??
+        data.quoteId ??
+        data.recurringInvoiceId ??
+        data.orderId ??
+        data.externalId ??
+        `${type}:${Date.now()}`;
+      const dedupeKey = `rev:${type}:${entityId}`;
+      try {
+        // W9-CRM-RESIDUALS (crm-lifecycle-paid-invoice L-12): the entry is written
+        // only for a contact of the payload's business, so a payload naming
+        // another tenant's contact writes nothing on it (as D-81's move reads the
+        // contact in the invoice's business). A forgotten contact in its grace
+        // period still counts: aggregate is the Contact read the soft-delete
+        // extension leaves as written.
+        const inBusiness = await this.prisma.client.contact.aggregate({ where: { id: contactId, businessId }, _count: { _all: true } });
+        if (inBusiness._count._all === 0) return;
+        // Content-based dedupe: any same-type event for this contact in the
+        // last 10 minutes that references the same entity (by dedupeKey, or by
+        // matching id field in legacy rows that were written directly by
+        // commerce/bookings before the central listener took over) is treated
+        // as a duplicate. This keeps us idempotent against both event-bus
+        // re-emits AND direct-write callers we have not yet migrated.
+        //
+        // FOLLOW3-A9 review (SEC-A9-2 / CR-A9-1): invoice.paid and
+        // invoice.reopened are status transitions, and the reconcile writes
+        // each one compare-and-set, so pay -> full refund -> pay again inside
+        // the window is three real moves. A same-type row of the invoice is a
+        // duplicate only when it is this transition: no counter-transition
+        // (invoice.reopened for a paid, invoice.paid for a reopen) of the
+        // invoice was logged after it, and its transition time (paidAt /
+        // reopenedAt) is this event's when both carry one.
+        const transition = INVOICE_TRANSITIONS[type];
+        const recents = await this.prisma.client.contactEvent.findMany({
+          where: {
+            businessId,
+            contactId,
+            type: transition ? { in: [type, transition.counter] } : type,
+            createdAt: { gte: new Date(Date.now() - 10 * 60_000) },
+          },
+          orderBy: { createdAt: 'desc' },
+          take: transition ? 50 : 25,
+        });
+        const matchingId = String(entityId);
+        const sameEntity = (rd: Record<string, unknown>) => {
+          if (rd.dedupeKey === dedupeKey) return true;
+          for (const k of ['invoiceId', 'quoteId', 'recurringInvoiceId', 'orderId', 'externalId']) {
+            if (rd[k] != null && String(rd[k]) === matchingId) return true;
+          }
+          return false;
+        };
+        const dataOf = (row: { data?: unknown }) => (row.data ?? null) as Record<string, unknown> | null;
+        let isDup: boolean;
+        if (!transition) {
+          isDup = recents.some((row) => {
+            const rd = dataOf(row);
+            return rd ? sameEntity(rd) : false;
+          });
+        } else {
+          // Newest first: the latest counter-transition of this invoice, if any.
+          const lastCounter = recents.find((row) => {
+            const rd = dataOf(row);
+            return row.type === transition.counter && rd != null && sameEntity(rd);
+          });
+          const at = transitionTime(data[transition.mark]);
+          isDup = recents.some((row) => {
+            const rd = dataOf(row);
+            if (row.type !== type || !rd || !sameEntity(rd)) return false;
+            if (lastCounter && !(new Date(row.createdAt).getTime() > new Date(lastCounter.createdAt).getTime())) return false;
+            const rowAt = transitionTime(rd[transition.mark]);
+            return at == null || rowAt == null || at === rowAt;
+          });
+        }
+        if (isDup) return;
+        await this.timeline.logEvent(
           businessId,
           contactId,
-          type: transition ? { in: [type, transition.counter] } : type,
-          createdAt: { gte: new Date(Date.now() - 10 * 60_000) },
-        },
-        orderBy: { createdAt: 'desc' },
-        take: transition ? 50 : 25,
-      });
-      const matchingId = String(entityId);
-      const sameEntity = (rd: Record<string, unknown>) => {
-        if (rd.dedupeKey === dedupeKey) return true;
-        for (const k of ['invoiceId', 'quoteId', 'recurringInvoiceId', 'orderId', 'externalId']) {
-          if (rd[k] != null && String(rd[k]) === matchingId) return true;
-        }
-        return false;
-      };
-      const dataOf = (row: { data?: unknown }) => (row.data ?? null) as Record<string, unknown> | null;
-      let isDup: boolean;
-      if (!transition) {
-        isDup = recents.some((row) => {
-          const rd = dataOf(row);
-          return rd ? sameEntity(rd) : false;
-        });
-      } else {
-        // Newest first: the latest counter-transition of this invoice, if any.
-        const lastCounter = recents.find((row) => {
-          const rd = dataOf(row);
-          return row.type === transition.counter && rd != null && sameEntity(rd);
-        });
-        const at = transitionTime(data[transition.mark]);
-        isDup = recents.some((row) => {
-          const rd = dataOf(row);
-          if (row.type !== type || !rd || !sameEntity(rd)) return false;
-          if (lastCounter && !(new Date(row.createdAt).getTime() > new Date(lastCounter.createdAt).getTime())) return false;
-          const rowAt = transitionTime(rd[transition.mark]);
-          return at == null || rowAt == null || at === rowAt;
-        });
+          type,
+          { ...data, dedupeKey },
+          { actorType: 'SYSTEM', source: 'event-bus', ...(FEED_ROW_BY_ACTIVITY_LISTENER.has(type) ? { feedCopy: false } : {}) },
+        );
+        await this.insights.markStale(businessId, contactId);
+      } catch (err: any) {
+        this.logger.warn(
+          `revenue-event log failed for ${type} contact=${contactId}: ${(err as Error).message}`,
+        );
       }
-      if (isDup) return;
-      await this.timeline.logEvent(
-        businessId,
-        contactId,
-        type,
-        { ...data, dedupeKey },
-        { actorType: 'SYSTEM', source: 'event-bus', ...(FEED_ROW_BY_ACTIVITY_LISTENER.has(type) ? { feedCopy: false } : {}) },
-      );
-      await this.insights.markStale(businessId, contactId);
-    } catch (err: any) {
-      this.logger.warn(
-        `revenue-event log failed for ${type} contact=${contactId}: ${(err as Error).message}`,
-      );
-    }
+    });
   }
 
   private async contactFromInvoice(businessId: string, invoiceId?: string | null) {
-    if (!invoiceId) return null;
-    try {
-      const inv = await this.prisma.client.invoice.findFirst({
-        where: { id: invoiceId, businessId },
-        select: { contactId: true },
-      });
-      return inv?.contactId ?? null;
-    } catch {
-      return null;
-    }
+    if (!businessId || !invoiceId) return null;
+    return runForTenant(businessId, async () => {
+      try {
+        const inv = await this.prisma.client.invoice.findFirst({
+          where: { id: invoiceId, businessId },
+          select: { contactId: true },
+        });
+        return inv?.contactId ?? null;
+      } catch {
+        return null;
+      }
+    });
   }
 }

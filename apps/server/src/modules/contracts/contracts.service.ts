@@ -4,6 +4,7 @@ import type { ContractStatus, ContractAlertType, Prisma } from '@prisma/client';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { WORK_OBLIGATION_SETTLED, type ObligationSettledPayload } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { DocumentIntelligenceService, DocumentExtractionResult, documentExtractionFailed, DocumentExtractionFailedError } from '../ai/document-intelligence.service';
 import type { CreateContractDto } from './dto/create-contract.dto';
 import type { UpdateContractDto } from './dto/update-contract.dto';
@@ -518,8 +519,9 @@ export class ContractsService {
 
     // Auto-create a contract record if none is linked by source.
     const sourceId = payload.result.sourceId;
-    if (!sourceId) return;
+    if (!sourceId || !payload.businessId) return;
 
+    await runForTenant(payload.businessId, async () => {
     const existing = await this.prisma.client.contract.findFirst({
       where: {
         businessId: payload.businessId,
@@ -553,6 +555,7 @@ export class ContractsService {
     });
 
     await this.applyExtractionResult(payload.businessId, contract.id, payload.result);
+    });
   }
 
   async regenerateAlerts(businessId: string, contractId: string) {

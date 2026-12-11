@@ -25,6 +25,7 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { KeyCortexEventService } from './key-cortex-event.service';
 import { NotificationsAdapterService } from './adapters/notifications-adapter.service';
 import { KeyCortexContextV2Service } from './key-cortex-context-v2.service';
@@ -573,19 +574,20 @@ export class KeyCortexIntuitionService {
     let failed = 0;
 
     for (const businessId of businesses) {
-      await this.detectWeakSignals(businessId)
-        // The whole point of the scan. This previously DISCARDED its return
-        // value: every ten minutes, for every active business, KEY computed
-        // weak signals at real database cost and told nobody. 1,887 lines of
-        // detection with no output is not intuition, it is a load generator.
-        .then(async (signals) => {
-          await this.recordSignals(businessId, signals);
-          recorded += signals.length;
-        })
-        .catch((err) => {
-          failed += 1;
-          this.logger.error(`Scheduled intuition scan failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
-        });
+      await runForTenant(businessId, () =>
+        this.detectWeakSignals(businessId)
+          // The whole point of the scan. This previously DISCARDED its return
+          // value: every ten minutes, for every active business, KEY computed
+          // weak signals at real database cost and told nobody. 1,887 lines of
+          // detection with no output is not intuition, it is a load generator.
+          .then(async (signals) => {
+            await this.recordSignals(businessId, signals);
+            recorded += signals.length;
+          }),
+      ).catch((err) => {
+        failed += 1;
+        this.logger.error(`Scheduled intuition scan failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`);
+      });
     }
 
     this.logger.log(
@@ -801,14 +803,15 @@ export class KeyCortexIntuitionService {
     if (!(await claimOccurrence(this.redis, 'key-intuition-churn', utcDateSlot(), 23 * 60 * 60 * 1000))) return;
     const businesses = await this.findAllActiveBusinesses();
     for (const businessId of businesses) {
-      await this.detectChurnPrecursors(businessId)
-        // Also previously discarded. A customer predicted to churn is the most
-        // actionable thing this service produces, and it was computed daily and
-        // thrown away.
-        .then((matches) => this.recordChurnRisk(businessId, matches))
-        .catch((err) =>
-          this.logger.error(`Scheduled churn analysis failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`),
-        );
+      await runForTenant(businessId, () =>
+        this.detectChurnPrecursors(businessId)
+          // Also previously discarded. A customer predicted to churn is the most
+          // actionable thing this service produces, and it was computed daily and
+          // thrown away.
+          .then((matches) => this.recordChurnRisk(businessId, matches)),
+      ).catch((err) =>
+        this.logger.error(`Scheduled churn analysis failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`),
+      );
     }
   }
 

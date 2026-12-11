@@ -7,6 +7,7 @@ import {
   type ContactRelationshipEdgeType,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { contactWhereWithId } from './crm.helpers';
 import { CrmTimelineService } from './crm-timeline.service';
 import { ReputationService } from '../community/reputation.service';
@@ -420,11 +421,12 @@ export class CrmNetworkService {
    */
   @OnEvent('invoice.paid')
   async onInvoicePaid(payload: InvoicePaidPayload) {
+    const businessId = payload?.businessId;
+    const contactId = payload?.invoice?.contactId;
+    const invoiceId = payload?.invoice?.id;
+    if (!businessId || !contactId || !invoiceId) return;
+    await runForTenant(businessId, async () => {
     try {
-      const businessId = payload?.businessId;
-      const contactId = payload?.invoice?.contactId;
-      const invoiceId = payload?.invoice?.id;
-      if (!businessId || !contactId || !invoiceId) return;
       if ((await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') return;
       const { edges, bumped } = await this.bumpReferrersOf(businessId, contactId, invoiceId, payload?.invoice?.total);
       if (bumped > 0 && (await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') {
@@ -443,6 +445,7 @@ export class CrmNetworkService {
     } catch (err: any) {
       this.logger.warn(`onInvoicePaid handler failed: ${(err as Error).message}`);
     }
+    });
   }
 
   /**
@@ -469,6 +472,7 @@ export class CrmNetworkService {
     const businessId = payload?.businessId;
     const invoiceId = payload?.invoice?.id;
     if (!businessId || !invoiceId) return;
+    await runForTenant(businessId, async () => {
     try {
       const status = await this.invoiceStatus(businessId, invoiceId);
       if (status == null || status === 'PAID') return;
@@ -493,6 +497,7 @@ export class CrmNetworkService {
     } catch (err) {
       this.logger.warn(`onInvoiceReopened handler failed: ${(err as Error).message}`);
     }
+    });
   }
 
   /** The invoice's status in this business, or null when it is not this business's invoice. */

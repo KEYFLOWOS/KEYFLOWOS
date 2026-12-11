@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { businessOwnerRecipient } from '../../core/auth/business.guard';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
 import { appUrl } from '../../core/config/runtime-urls';
@@ -45,53 +46,58 @@ export class QuoteNotificationsListener {
     email: string;
     name: string;
   } | null> {
-    const business = await this.prisma.client.business.findUnique({
-      where: { id: businessId },
-      select: { name: true, email: true, ownerId: true },
+    if (!businessId) return null;
+    return runForTenant(businessId, async () => {
+      const business = await this.prisma.client.business.findUnique({
+        where: { id: businessId },
+        select: { name: true, email: true, ownerId: true },
+      });
+      if (!business) return null;
+      if (business.email && business.email.trim()) {
+        return { email: business.email.trim(), name: business.name };
+      }
+      // Owner ruling D-104 (W10-OWNER-MEMBERSHIP; review SEC-W10OM-6): the
+      // fallback is the owner only while they hold a Membership in the business.
+      const owner = await businessOwnerRecipient(this.prisma, businessId, business.ownerId);
+      if (owner?.email) {
+        return { email: owner.email, name: owner.name || business.name };
+      }
+      return null;
     });
-    if (!business) return null;
-    if (business.email && business.email.trim()) {
-      return { email: business.email.trim(), name: business.name };
-    }
-    // Owner ruling D-104 (W10-OWNER-MEMBERSHIP; review SEC-W10OM-6): the
-    // fallback is the owner only while they hold a Membership in the business.
-    const owner = await businessOwnerRecipient(this.prisma, businessId, business.ownerId);
-    if (owner?.email) {
-      return { email: owner.email, name: owner.name || business.name };
-    }
-    return null;
   }
 
   @OnEvent('quote.viewed', { async: true })
   async onQuoteViewed(payload: QuoteViewedPayload): Promise<void> {
-    if (!payload || payload.source !== 'public') return;
+    if (!payload || payload.source !== 'public' || !payload.businessId) return;
     const { quote, businessId, viewedAt } = payload;
-    try {
-      const owner = await this.resolveOwnerEmail(businessId);
-      if (!owner) {
-        this.logger.debug(`No owner email resolvable for business ${businessId}; skipping quote.viewed alert`);
-        return;
+    return runForTenant(businessId, async () => {
+      try {
+        const owner = await this.resolveOwnerEmail(businessId);
+        if (!owner) {
+          this.logger.debug(`No owner email resolvable for business ${businessId}; skipping quote.viewed alert`);
+          return;
+        }
+        await this.email.send({
+          businessId,
+          type: 'quote_viewed_owner',
+          recipientEmail: owner.email,
+          recipientName: owner.name,
+          dedupeKey: `quote-viewed-owner:${quote.id}`,
+          templateData: {
+            quoteNumber: quote.quoteNumber,
+            contactDisplayName: this.contactDisplayName(quote.contact),
+            total: quote.total,
+            currency: quote.currency,
+            viewedAt,
+            quoteUrl: this.buildQuoteUrl(quote.viewToken),
+          },
+        });
+      } catch (err: any) {
+        this.logger.warn(
+          `quote.viewed notification failed for quote=${quote.id}: ${(err as Error).message}`,
+        );
       }
-      await this.email.send({
-        businessId,
-        type: 'quote_viewed_owner',
-        recipientEmail: owner.email,
-        recipientName: owner.name,
-        dedupeKey: `quote-viewed-owner:${quote.id}`,
-        templateData: {
-          quoteNumber: quote.quoteNumber,
-          contactDisplayName: this.contactDisplayName(quote.contact),
-          total: quote.total,
-          currency: quote.currency,
-          viewedAt,
-          quoteUrl: this.buildQuoteUrl(quote.viewToken),
-        },
-      });
-    } catch (err: any) {
-      this.logger.warn(
-        `quote.viewed notification failed for quote=${quote.id}: ${(err as Error).message}`,
-      );
-    }
+    });
   }
 
   @OnEvent('quote.accepted', { async: true })

@@ -15,6 +15,7 @@ import {
   type SequenceNode,
 } from './crm-sequence-graph.util';
 import { schedulersDisabled } from '../../core/config/env';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 const MAX_RETRIES = 3;
 const BRANCH_RECHECK_INTERVAL_MS = 60 * 60 * 1000; // re-poll branch nodes hourly
@@ -115,7 +116,12 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
 
     for (const enrollment of dueEnrollments) {
       try {
-        await this.processEnrollmentWithRetry(enrollment);
+        const tenantId: string | undefined = enrollment.businessId ?? enrollment.sequence?.businessId;
+        if (tenantId) {
+          await runForTenant(tenantId, () => this.processEnrollmentWithRetry(enrollment));
+        } else {
+          await this.processEnrollmentWithRetry(enrollment);
+        }
       } catch (err: any) {
         this.logger.error(`Failed to process enrollment ${enrollment.id}`, err);
       }
@@ -535,12 +541,20 @@ export class CrmSequenceSchedulerService implements OnModuleInit, OnModuleDestro
    */
   @OnEvent('delivery.opened', { async: true })
   async onDeliveryOpened(payload: { deliveryId: string; businessId?: string }) {
-    await this.markEngagementForLatestSend(payload, 'openedAt');
+    if (payload?.businessId) {
+      await runForTenant(payload.businessId, () => this.markEngagementForLatestSend(payload, 'openedAt'));
+    } else {
+      await this.markEngagementForLatestSend(payload, 'openedAt');
+    }
   }
 
   @OnEvent('delivery.clicked', { async: true })
   async onDeliveryClicked(payload: { deliveryId: string; businessId?: string }) {
-    await this.markEngagementForLatestSend(payload, 'clickedAt');
+    if (payload?.businessId) {
+      await runForTenant(payload.businessId, () => this.markEngagementForLatestSend(payload, 'clickedAt'));
+    } else {
+      await this.markEngagementForLatestSend(payload, 'clickedAt');
+    }
   }
 
   /**
