@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T21:30:20Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 558,
+  "prTitle": "LC-D41 Wave 41a (EG-017): Tenant TOTP MFA enrollment, encrypted secrets & recovery codes",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/558",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave41a-tenant-totp-mfa-enrollment-eg017",
+  "headRefOid": "050b48d26336c02af68810acc3cc1f26520dd56f",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
