@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T21:47:16Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 562,
+  "prTitle": "LC-D41 Wave 40c2 (EG-012): Annotate final 2 public controllers (Social & Webhooks) with @Public(reason)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/562",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave40c2-default-deny-final-2-public-controllers-eg012",
+  "headRefOid": "825d611f8c28221720b248efe1985de49ef70277",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
