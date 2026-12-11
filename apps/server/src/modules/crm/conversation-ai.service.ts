@@ -536,7 +536,8 @@ ${fencedTranscript}`;
   @OnEvent('message.received')
   async onInbound(payload: MessageReceivedPayload) {
     if (!payload?.businessId || !payload?.contactId) return;
-    await runForTenant(payload.businessId, async () => {
+    const { businessId, contactId } = payload;
+    await runForTenant(businessId, async () => {
     try {
       const channel = String(payload.channel ?? 'message');
       const body = sanitize(payload.body ?? '', 1500);
@@ -554,8 +555,8 @@ ${fencedTranscript}`;
       }
 
       const analysis = await this.analyzeMessage({
-        businessId: payload.businessId,
-        contactId: payload.contactId,
+        businessId,
+        contactId,
         messageRef,
         channel,
         body,
@@ -563,8 +564,8 @@ ${fencedTranscript}`;
 
       if (analysis) {
         this.events.emit('crm.conversation.analyzed', {
-          businessId: payload.businessId,
-          contactId: payload.contactId,
+          businessId,
+          contactId,
           messageRef,
           channel,
           sentiment: analysis.sentiment,

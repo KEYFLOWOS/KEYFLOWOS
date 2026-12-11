@@ -174,6 +174,7 @@ export class AutomationExecutorService {
 
   private async executeFlows(businessId: string, triggerEvent: string, context: Record<string, any>) {
     if (!this.flowRunner || !businessId) return;
+    const flowRunner = this.flowRunner;
     await runForTenant(businessId, async () => {
     try {
       const flows = await this.prisma.client.automationFlow.findMany({
@@ -200,7 +201,7 @@ export class AutomationExecutorService {
         if (nodeTriggerEvent !== triggerEvent) continue;
 
         try {
-          await this.flowRunner.runFlow(businessId, flow.id, {
+          await flowRunner.runFlow(businessId, flow.id, {
             ...context,
             sourceEventId: context.sourceEventId ?? null,
             contactId: context.contactId ?? null,

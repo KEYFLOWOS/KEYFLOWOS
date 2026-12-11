@@ -521,6 +521,7 @@ export class ContractsService {
     const sourceId = payload.result.sourceId;
     if (!sourceId || !payload.businessId) return;
 
+    const contractData = payload.result.contractData;
     await runForTenant(payload.businessId, async () => {
     const existing = await this.prisma.client.contract.findFirst({
       where: {
@@ -537,19 +538,19 @@ export class ContractsService {
       return;
     }
 
-    await this.assertPartyContactsInBusiness(payload.businessId, payload.result.contractData.parties);
+    await this.assertPartyContactsInBusiness(payload.businessId, contractData.parties);
 
     const contract = await this.prisma.client.contract.create({
       data: {
         businessId: payload.businessId,
         title: payload.filename,
         status: 'DRAFT',
-        ...(payload.result.contractData.sourceAssetId && { sourceAssetId: payload.result.contractData.sourceAssetId }),
-        ...(payload.result.contractData.sourceDocumentInstanceId && {
-          sourceDocumentInstanceId: payload.result.contractData.sourceDocumentInstanceId,
+        ...(contractData.sourceAssetId && { sourceAssetId: contractData.sourceAssetId }),
+        ...(contractData.sourceDocumentInstanceId && {
+          sourceDocumentInstanceId: contractData.sourceDocumentInstanceId,
         }),
-        ...(payload.result.contractData.sourceDriveFileId && {
-          sourceDriveFileId: payload.result.contractData.sourceDriveFileId,
+        ...(contractData.sourceDriveFileId && {
+          sourceDriveFileId: contractData.sourceDriveFileId,
         }),
       },
     });
