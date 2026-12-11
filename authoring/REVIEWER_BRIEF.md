@@ -46,3 +46,14 @@ patches them and you may be asked back to check only the change: read the delta 
 controls on the new payload (every control must keep its earlier outcome unless the patch meant to change it), and
 probe what the patch itself could break. Write `REVIEW-<batch>-r<n>-<you>-delta.json` with `delta: {priorReview,
 sha256}` and PASS or HOLD. A delta HOLD on anything moderate or worse goes back to the normal LC-D38c rules.
+
+## Converging reviews (LC-D50)
+
+You stay with the batch: after your hold, you re-check only the change (delta review, `delta` naming your previous
+review). From review round 3, a hold reason must start with one of:
+- `[REGRESSION]` something an earlier revision refused is accepted again, or a fixed finding is back;
+- `[SWEEP:<earlier REVIEW file of this batch>]` the same class as a finding fixed earlier, found in another op;
+- `[CRITICAL]` a PROTOCOL 11.2 critical failure (set `"critical": true`).
+Anything else you find goes in `backlogFindings` (severity, control id, remedy): it is declared as a known limitation
+in the next revision and feeds the tool checks, but it does not hold the batch; with only backlog findings your result
+is PASS. `tools/check_review.py` refuses a review that breaks this.

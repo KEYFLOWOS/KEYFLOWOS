@@ -415,6 +415,15 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D49: LC_D36_REVISION_FLOOR D116 r7 (r6 held in LC-D36 round 3; test case 977); review round 4 needs ownerDecision naming this file (LC_D38_OWNER_DECISION_MISSING)"
+  },
+  "CL-OWNER-DECISION-20261211-D50-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tools/check_review.py",
+    "tools/review_lint.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "LC-D50a: atlas_state lc_d47_delta_errors follows each delta key's chain to the same session's full review of an earlier revision of the same batch (LC_D47_*, LC_D50_DELTA_OTHER_BATCH; test t_d47_delta 970-975). LC-D50b: tools/check_review.py refuses a round-3+ HOLD reason without [REGRESSION]/[SWEEP:file]/[CRITICAL] (test t_d50_review_tags; run in CI and tools/prepush.sh). LC-D50c: atlas_state needs ownerDecision only from review round 6 (LC_D38_OWNER_DECISION_MISSING; test 962/978). LC-D50d: tools/review_lint.py classes RL1-RL4 run before review, extended per recurring class. LC-D50e: LC_D36_REVISION_FLOOR D114 r9 (tests 958/969)."
   }
  }
 }

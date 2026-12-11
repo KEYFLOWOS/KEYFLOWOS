@@ -68,40 +68,43 @@ def load_manifest():
 
 LC_D36_FROM = "2026-12-10T12:00:00Z"
 # LC-D37 (owner 2026-12-10 ~08:20 AST): D114-r4 held by both LC-D36 reviewers; repair r5 and re-review, r4 never counts
-LC_D36_REVISION_FLOOR = {"D114": 8, "D115": 8, "D116": 7}  # LC-D39: D114 r5 held in round 2; r6 on engine v2.16, review round 3; LC-D38c: D115 r4 held in round 1, automatic r5; LC-D43: D115 r5 held in round 2, r6 round 3; LC-D44: D114 r6 held in round 3, r7 round 4; LC-D38c: D116 r4 held in round 1, automatic r5; LC-D45: D115 r6 held in round 3, r7 round 4; LC-D46: D116 r5 held in round 2, r6 round 3; LC-D47: D114 r7 held on minors only, patch r8 + delta recheck; LC-D48: D115 r7 held in round 4, r8 round 5; LC-D49: D116 r6 held in round 3, r7 round 4
+LC_D36_REVISION_FLOOR = {"D114": 9, "D115": 8, "D116": 7}  # LC-D39: D114 r5 held in round 2; r6 on engine v2.16, review round 3; LC-D38c: D115 r4 held in round 1, automatic r5; LC-D43: D115 r5 held in round 2, r6 round 3; LC-D44: D114 r6 held in round 3, r7 round 4; LC-D38c: D116 r4 held in round 1, automatic r5; LC-D45: D115 r6 held in round 3, r7 round 4; LC-D46: D116 r5 held in round 2, r6 round 3; LC-D47: D114 r7 held on minors only, patch r8 + delta recheck; LC-D48: D115 r7 held in round 4, r8 round 5; LC-D49: D116 r6 held in round 3, r7 round 4; LC-D50b: D114 r9 by chained deltas
 
 
 _SEV = re.compile(r"\((minor|moderate|major|serious|critical|high|medium|low)\b", re.I)
 
 
-def lc_d47_delta_errors(fname, i, r):
-    """LC-D47 (owner 2026-12-10 live): a HOLD on minor findings only is fixed by a patch, and the same reviewer re-checks
-    only the change. Such a key carries delta {priorReview, sha256}: the prior review must be on the branch under
-    reviews/LC-D36 with that sha256, be a HOLD by this same session, not be critical, and every hold reason must be
-    marked minor (a reason with no severity, or any worse one, fails closed)."""
-    dl = r.get("delta") or {}
-    fn, want = str(dl.get("priorReview") or ""), dl.get("sha256")
-    p = os.path.join(ROOT, "reviews", "LC-D36", os.path.basename(fn))
-    if not fn or not want or not os.path.exists(p):
-        return [f"LC_D47_DELTA_PRIOR_MISSING {fname}: {i} delta key needs priorReview on the branch (reviews/LC-D36) and its sha256"]
-    raw = open(p, "rb").read()
-    if sha(raw) != want:
-        return [f"LC_D47_DELTA_PRIOR_HASH {fname}: {i} {fn} sha256 differs"]
-    pr = json.loads(raw)
-    errs = []
-    if pr.get("reviewerSession") != r.get("session"):
-        errs.append(f"LC_D47_DELTA_OTHER_REVIEWER {fname}: {i} only the reviewer who held may delta-check ({pr.get('reviewerSession')})")
-    sev = []
-    for h in pr.get("holdReasons") or []:
-        if isinstance(h, dict):
-            sev.append([str(h.get("severity") or "").lower()])
-        else:
-            sev.append([m.lower() for m in _SEV.findall(str(h))])
-    if (pr.get("result") != "HOLD" or pr.get("critical") or not sev
-            or any(not s or any(v != "minor" for v in s) for s in sev)):
-        errs.append(f"LC_D47_DELTA_NOT_MINOR {fname}: {i} delta recheck only follows a HOLD whose every finding is minor")
-    return errs
-
+def lc_d47_delta_errors(fname, i, r, batch=None):
+    """LC-D47/LC-D50 (owner 2026-12-10/11 live): the same reviewer stays with a batch and re-checks only the change.
+    A key with delta {priorReview, sha256} is valid if the prior review is on the branch under reviews/LC-D36 with that
+    sha256, was written by this same session for the same batch (Dnnn) at an earlier revision, is not critical, and its
+    own chain of delta links ends at a full review by this same session. (LC-D47's minor-only limit is widened by
+    LC-D50a to any non-critical hold.)"""
+    errs, seen, cur, rev_now = [], set(), r.get("delta") or {}, None
+    m = re.search(r"-(D\d+)-r(\d+)", str(batch or ""))
+    want_b, rev_now = (m.group(1), int(m.group(2))) if m else (None, None)
+    first = True
+    while True:
+        fn, want = str(cur.get("priorReview") or ""), cur.get("sha256")
+        p = os.path.join(ROOT, "reviews", "LC-D36", os.path.basename(fn))
+        if not fn or not want or not os.path.exists(p) or fn in seen:
+            return errs + [f"LC_D47_DELTA_PRIOR_MISSING {fname}: {i} delta key needs priorReview on the branch (reviews/LC-D36) and its sha256"]
+        seen.add(fn)
+        raw = open(p, "rb").read()
+        if sha(raw) != want:
+            return errs + [f"LC_D47_DELTA_PRIOR_HASH {fname}: {i} {fn} sha256 differs"]
+        pr = json.loads(raw)
+        if pr.get("reviewerSession") != r.get("session"):
+            errs.append(f"LC_D47_DELTA_OTHER_REVIEWER {fname}: {i} only the reviewer who reviewed before may delta-check ({pr.get('reviewerSession')})")
+        if first and pr.get("critical") and not r.get("ownerDecision"):
+            errs.append(f"LC_D47_DELTA_AFTER_CRITICAL {fname}: {i} a critical hold goes to the owner")
+        pb = re.search(r"(D\d+)-r(\d+)", str(pr.get("batch") or fn))
+        if want_b and pb and (pb.group(1) != want_b or int(pb.group(2)) >= rev_now):
+            errs.append(f"LC_D50_DELTA_OTHER_BATCH {fname}: {i} {fn} is not an earlier revision of {want_b}")
+        first = False
+        if not pr.get("delta"):
+            return errs
+        cur = pr["delta"]
 
 def lc_d36_errors(fname, d, x):
     """LC-D36 (owner 2026-12-10 ~08:00 AST): the all-Claude dossier program. Independence is checked by session id and
@@ -122,11 +125,8 @@ def lc_d36_errors(fname, d, x):
     if len(revs) < 2 or any(r.get("result") != "PASS" or not r.get("session") or not r.get("model") or not r.get("sha256") for r in revs):
         errs.append(f"LC_D36_REVIEWS {fname}: {i} needs two PASS reviews, each with session, model and sha256")
         return errs
-    deltas = [r for r in revs if r.get("delta")]
-    if deltas and len(revs) - len(deltas) < 1:
-        errs.append(f"LC_D47_NO_FULL_REVIEW {fname}: {i} at least one key must be a full review of the final payload")
-    for r in deltas:
-        errs.extend(lc_d47_delta_errors(fname, i, r))
+    for r in [r for r in revs if r.get("delta")]:
+        errs.extend(lc_d47_delta_errors(fname, i, r, x.get("authorBatch")))
     rs = [r["session"] for r in revs]
     if len(set(rs)) != len(rs):
         errs.append(f"LC_D36_SAME_REVIEWER {fname}: {i}")
@@ -147,7 +147,7 @@ def lc_d36_errors(fname, d, x):
             errs.append(f"LC_D38_PRIOR_HOLD_MISSING {fname}: {i} review round 2 must cite the held review (priorHold file, sha256)")
         elif ph.get("critical"):
             errs.append(f"LC_D38_CRITICAL_NEEDS_OWNER {fname}: {i} a critical finding goes to the owner, not to an automatic repair")
-    elif rr not in (1, 2):
+    elif rr not in (1, 2, 3, 4, 5):  # LC-D50c: repairs run without the owner up to round 5
         od = str(x.get("ownerDecision") or "")
         if not od or not os.path.exists(os.path.join(ROOT, "decisions", od + ".json")):
             errs.append(f"LC_D38_OWNER_DECISION_MISSING {fname}: {i} review round {rr} needs an owner decision recorded on the branch")

@@ -26,6 +26,8 @@ jobs:
           if [ ${#files[@]} -gt 0 ]; then python3 tools/check_message.py "${files[@]}"; fi
       - name: Orchestration structure (blocking)
         run: python3 tools/check_orchestration.py
+      - name: LC-D50 review files
+        run: python3 tools/check_review.py
       - name: Coordination failure tests (blocking)
         run: python3 tests/test_orchestration.py
       - name: Living Constitution absorption ledger (blocking)

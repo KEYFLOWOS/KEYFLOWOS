@@ -772,8 +772,8 @@ def t_d36_all_claude(d):
     self_recd = try_(954, rec(i), recorder="S-author")
     early = try_(955, rec(i), ts="2026-12-10T11:00:00Z")
     d37_old = try_(957, rec(i, authorBatch="CL-ONET-20261209-D114-r4"))
-    d37_new = try_(958, rec(i, authorBatch="CL-ONET-20261209-D114-r8"))
-    d47_r7 = try_(969, rec(i, authorBatch="CL-ONET-20261209-D114-r7"))
+    d37_new = try_(958, rec(i, authorBatch="CL-ONET-20261209-D114-r9"))
+    d47_r7 = try_(969, rec(i, authorBatch="CL-ONET-20261209-D114-r8"))
     d48_r7 = try_(976, rec(i, authorBatch="CL-ONET-20261209-D115-r7"))
     d49_r6 = try_(977, rec(i, authorBatch="CL-ONET-20261209-D116-r6"))
     d39_r5 = try_(964, rec(i, authorBatch="CL-ONET-20261209-D114-r5"))
@@ -788,11 +788,12 @@ def t_d36_all_claude(d):
     r2_bare = try_(959, rec(i, reviewRound=2))
     r2_ok = try_(960, rec(i, reviewRound=2, priorHold={"file": "REVIEW-X.json", "sha256": "d" * 64}))
     r2_crit = try_(961, rec(i, reviewRound=2, priorHold={"file": "REVIEW-X.json", "sha256": "d" * 64, "critical": True}))
-    r3_bare = try_(962, rec(i, reviewRound=3))
+    r3_bare = try_(962, rec(i, reviewRound=6))
+    r5_bare = try_(978, rec(i, reviewRound=5))
     r3_ok = try_(963, rec(i, reviewRound=3, ownerDecision="CL-OWNER-DECISION-20261210-D37-r1"))
     if not ("LC_D38_PRIOR_HOLD_MISSING" in r2_bare and "LC_D38" not in r2_ok and "LC_D38_CRITICAL_NEEDS_OWNER" in r2_crit
-            and "LC_D38_OWNER_DECISION_MISSING" in r3_bare and "LC_D38" not in r3_ok):
-        return False, "LC-D38c: review round 2 needs priorHold without critical; round 3+ needs an owner decision on the branch"
+            and "LC_D38_OWNER_DECISION_MISSING" in r3_bare and "LC_D38" not in r3_ok and "LC_D38" not in r5_bare):
+        return False, "LC-D38c: review round 2 needs priorHold without critical; rounds 3-5 run without the owner (LC-D50c); round 6+ needs an owner decision on the branch"
     one_rev = try_(956, rec(i, keys={"depthReviews": [{"session": "S-rev1", "model": "opus", "result": "PASS", "sha256": "b" * 64}]}))
     good = ("ERROR" not in ok and "LC_D36" not in ok and "LC_D36_SAME_MODEL" in same_model and "LC_D36_SELF_REVIEW" in self_rev
             and "LC_D36_ATTACKER_REVIEWED" in atk_rev and "LC_D36_SELF_RECORDED" in self_recd and "LC_D36_BEFORE_DECISION" in early
@@ -800,41 +801,69 @@ def t_d36_all_claude(d):
     return good, f"valid ok={'LC_D36' not in ok}; refusals: model, self, attacker, recorder, early, one review"
 
 
-@case("LC-D47: a minor-only HOLD may be cleared by the same reviewer's delta recheck; other reviewer, worse findings, bad hash or no full review refused")
+@case("LC-D47/LC-D50: a reviewer's delta key chains to its own full review of an earlier revision; other reviewer, other batch, critical, bad hash or broken chain refused")
 def t_d47_delta(d):
     import hashlib
-    def prior(name, session, reasons, result="HOLD"):
+    def prior(name, session, batch, delta=None, critical=False):
         p = os.path.join(d, "reviews", "LC-D36"); os.makedirs(p, exist_ok=True)
-        raw = json.dumps({"reviewerSession": session, "result": result, "critical": False, "holdReasons": reasons}).encode()
+        rv = {"batch": batch, "reviewerSession": session, "result": "HOLD", "critical": critical, "holdReasons": ["x (moderate, y)"]}
+        if delta:
+            rv["delta"] = delta
+        raw = json.dumps(rv).encode()
         open(os.path.join(p, name), "wb").write(raw)
         return hashlib.sha256(raw).hexdigest()
-    h_min = prior("R-MIN.json", "S-rev1", ["A (minor, x) and B (minor, y)", {"severity": "minor", "text": "C"}])
-    h_mod = prior("R-MOD.json", "S-rev1", ["A (minor, x)", "B (moderate, y)"])
-    h_none = prior("R-NONE.json", "S-rev1", ["A with no severity"])
-    def rec(n, delta, second=None):
-        k1 = {"session": "S-rev1", "model": "opus", "result": "PASS", "file": "D.json", "sha256": "b" * 64, "delta": delta}
-        k2 = second or {"session": "S-rev2", "model": "sonnet", "result": "PASS", "file": "R2.json", "sha256": "c" * 64}
+    h_full = prior("REVIEW-D900-r1-a.json", "S-rev1", "CL-ONET-X-D900-r1")
+    h_d2 = prior("REVIEW-D900-r2-a-delta.json", "S-rev1", "CL-ONET-X-D900-r2", {"priorReview": "REVIEW-D900-r1-a.json", "sha256": h_full})
+    h_b = prior("REVIEW-D900-r2-b.json", "S-rev2", "CL-ONET-X-D900-r2")
+    h_crit = prior("REVIEW-D900-r2-c.json", "S-rev1", "CL-ONET-X-D900-r2", critical=True)
+    h_oth = prior("REVIEW-D901-r1-a.json", "S-rev1", "CL-ONET-X-D901-r1")
+    h_loop = prior("REVIEW-D900-r2-l.json", "S-rev1", "CL-ONET-X-D900-r2", {"priorReview": "REVIEW-D900-r9-gone.json", "sha256": "0" * 64})
+    def rec(n, d1, d2=None):
+        k1 = {"session": "S-rev1", "model": "opus", "result": "PASS", "file": "D.json", "sha256": "b" * 64, "delta": d1}
+        k2 = {"session": "S-rev2", "model": "sonnet", "result": "PASS", "file": "R2.json", "sha256": "c" * 64}
+        if d2:
+            k2["delta"] = d2
         x = {"id": admitted_ids(d)[0], "authorWorker": "Claude", "program": "LC-D36", "depthCheck": "DEPTH_OK", "authorSession": "S-author",
+             "authorBatch": "CL-ONET-X-D900-r3",
              "attackAudit": {"file": "AUDIT.json", "sha256": "a" * 64, "auditorSession": "S-attack", "auditorModel": "sonnet"},
              "keys": {"depthReviews": [k1, k2]}}
-        f = os.path.join(d, "ledgers", f"CL-ADMIT-TEST-A{n}-r1.json")
-        add_ledger(d, f"CL-ADMIT-TEST-A{n}-r1.json", {"workerName": "Claude", "timestampUtc": "2026-12-10T23:30:00Z", "recorderSession": "S-recorder", "depthCertified": [x]})
+        name = f"CL-ADMIT-TEST-A{n}-r1.json"
+        add_ledger(d, name, {"workerName": "Claude", "timestampUtc": "2026-12-11T11:00:00Z", "recorderSession": "S-recorder", "depthCertified": [x]})
         out = replay_errors(d)
-        man = manifest(d)
-        man["order"] = [e for e in man["order"] if e["file"] != f"CL-ADMIT-TEST-A{n}-r1.json"]
-        save_manifest(d, man)
-        os.remove(f)
+        man = manifest(d); man["order"] = [e for e in man["order"] if e["file"] != name]; save_manifest(d, man)
+        os.remove(os.path.join(d, "ledgers", name))
         return out
-    ok = rec(970, {"priorReview": "R-MIN.json", "sha256": h_min})
-    other = rec(971, {"priorReview": "R-MIN.json", "sha256": h_min}, {"session": "S-rev2", "model": "sonnet", "result": "PASS", "sha256": "c" * 64, "delta": {"priorReview": "R-MIN.json", "sha256": h_min}})
-    mod = rec(972, {"priorReview": "R-MOD.json", "sha256": h_mod})
-    none_ = rec(973, {"priorReview": "R-NONE.json", "sha256": h_none})
-    bad_hash = rec(974, {"priorReview": "R-MIN.json", "sha256": "0" * 64})
-    missing = rec(975, {"priorReview": "R-GONE.json", "sha256": h_min})
-    good = ("LC_D47" not in ok and "LC_D36" not in ok and "LC_D47_NO_FULL_REVIEW" in other and "LC_D47_DELTA_OTHER_REVIEWER" in other
-            and "LC_D47_DELTA_NOT_MINOR" in mod and "LC_D47_DELTA_NOT_MINOR" in none_ and "LC_D47_DELTA_PRIOR_HASH" in bad_hash
-            and "LC_D47_DELTA_PRIOR_MISSING" in missing)
-    return good, f"ok={'LC_D47' not in ok}; refusals: two deltas/other reviewer, moderate, no severity, hash, missing"
+    chain = rec(970, {"priorReview": "REVIEW-D900-r2-a-delta.json", "sha256": h_d2}, {"priorReview": "REVIEW-D900-r2-b.json", "sha256": h_b})
+    other = rec(971, {"priorReview": "REVIEW-D900-r2-b.json", "sha256": h_b})
+    crit = rec(972, {"priorReview": "REVIEW-D900-r2-c.json", "sha256": h_crit})
+    oth_b = rec(973, {"priorReview": "REVIEW-D901-r1-a.json", "sha256": h_oth})
+    bad_hash = rec(974, {"priorReview": "REVIEW-D900-r1-a.json", "sha256": "0" * 64})
+    broken = rec(975, {"priorReview": "REVIEW-D900-r2-l.json", "sha256": h_loop})
+    good = ("LC_D47" not in chain and "LC_D50" not in chain and "LC_D36" not in chain and "LC_D47_DELTA_OTHER_REVIEWER" in other
+            and "LC_D47_DELTA_AFTER_CRITICAL" in crit and "LC_D50_DELTA_OTHER_BATCH" in oth_b and "LC_D47_DELTA_PRIOR_HASH" in bad_hash
+            and "LC_D47_DELTA_PRIOR_MISSING" in broken)
+    return good, f"chain ok={'LC_D47' not in chain and 'LC_D50' not in chain}; refusals: other reviewer, critical, other batch, hash, broken chain"
+
+
+@case("LC-D50: from round 3 a HOLD rests only on [REGRESSION], [SWEEP:earlier review] or [CRITICAL]; anything else is refused")
+def t_d50_review_tags(d):
+    sys.path.insert(0, os.path.join(d, "tools"))
+    import importlib, check_review as cr
+    importlib.reload(cr)
+    p = os.path.join(d, "reviews", "LC-D36"); os.makedirs(p, exist_ok=True)
+    open(os.path.join(p, "REVIEW-D900-r1-a.json"), "w").write("{}")
+    def mk(name, **kw):
+        rv = {"batch": "CL-ONET-X-D900-r3", "reviewRound": 3, "timestampUtc": "2026-12-11T12:00:00Z", "result": "HOLD"}
+        rv.update(kw)
+        f = os.path.join(p, name); json.dump(rv, open(f, "w")); return cr.problems(f)
+    untagged = mk("R1.json", holdReasons=["new moderate thing (moderate)"])
+    ok = mk("R2.json", holdReasons=["[REGRESSION] x", "[SWEEP:REVIEW-D900-r1-a.json] y", "[CRITICAL] z"], critical=True)
+    crit_flag = mk("R3.json", holdReasons=["[CRITICAL] z"])
+    bad_sweep = mk("R4.json", holdReasons=["[SWEEP:REVIEW-D901-r1-a.json] y"])
+    early = mk("R5.json", reviewRound=2, holdReasons=["anything"])
+    sys.path.pop(0)
+    good = bool(untagged) and not ok and bool(crit_flag) and bool(bad_sweep) and not early
+    return good, f"untagged {bool(untagged)}, tagged ok {not ok}, critical flag {bool(crit_flag)}, bad sweep {bool(bad_sweep)}, round 2 free {not early}"
 
 
 @case("Depth certified for a record never admitted: rejected in replay")

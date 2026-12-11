@@ -293,3 +293,9 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
    patched, or the finding declared as a known limitation, and the reviewer who held re-checks only the change. That key
    carries `delta: {priorReview, sha256}` naming the held review in `reviews/LC-D36`; no new round, no owner question.
    The other key stays a full review of the final payload. `atlas_state.py` refuses anything else (`LC_D47_*`).
+8. **Converging reviews (LC-D50, supersedes 7's limits).** (a) The same two reviewers stay with a batch; after any
+   non-critical hold each re-checks only the change, and each key's delta chain ends at that reviewer's own full review
+   of an earlier revision of the batch. (b) From round 3 a HOLD rests only on `[REGRESSION]`, `[SWEEP:<earlier review>]`
+   or `[CRITICAL]`; anything else goes to `backlogFindings`, is declared as a KL in the next revision and does not hold
+   (`tools/check_review.py`). (c) No owner question until round 6 or a critical finding. (d) Each recurring class becomes
+   a tool check run before review.

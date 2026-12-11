@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-11T10:40:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261211-D50-r1",
+ "alias": "LC-D50",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-11 ~06:40 America/Port_of_Spain",
+   "verbatim": "Adopt all four (Recommended)",
+   "question": "Stalls come from fresh reviewers finding new things each round. Adopt: (1) the same two reviewers stay with a batch and delta-check repairs; (2) from round 3 a round may hold only on a broken fix, a class on a fixed checklist, or anything critical, other findings become declared known limitations plus a backlog item; (3) repairs proceed without asking the owner up to round 5, owner asked only on critical findings or at the limit; (4) recurring classes become tool checks before review."
+  },
+  {
+   "time": "2026-12-11 ~06:40 America/Port_of_Spain",
+   "verbatim": "Chained deltas OK (Recommended)",
+   "question": "D114: after the r9 patch both keys are delta rechecks chained over full reviews (Opus: full r7 + delta r8; Sonnet: full r8 + delta r9). May D114 be admitted if each key's chain ends on r9 with a PASS, instead of a third fresh full review?"
+  }
+ ],
+ "decision": {
+  "LC-D50a": "The same two reviewers stay with a batch: after any non-critical hold the reviewer re-checks only the change (delta key). A key's chain of deltas must end at that reviewer's own full review of an earlier revision of the same batch. Supersedes LC-D47's minor-only limit and its 'other key is a full review of the final payload' clause. A batch that never had a reviewer on one model gets one fresh full review on that model, who then stays.",
+  "LC-D50b": "From review round 3 a HOLD may rest only on [REGRESSION] (an earlier refusal accepted again or a fixed finding back), [SWEEP:<earlier review of this batch>] (the same class as a fixed finding, in another op) or [CRITICAL] (PROTOCOL 11.2). Every other finding is listed in backlogFindings, declared as a known limitation in the next revision, and does not hold the batch.",
+  "LC-D50c": "Repairs and review rounds proceed without asking the owner up to round 5; the owner is asked only on a critical finding or when a batch would need round 6.",
+  "LC-D50d": "Each recurring finding class becomes a tool check (engine, depth_check, pre_attack or review_lint) run before review, so it is caught before a reviewer sees it.",
+  "LC-D50e": "D114 is admitted at r9 if both keys' chains end on r9 with PASS (Opus: full r7, delta r8, delta r9; Sonnet: full r8, delta r9). r8 and earlier never count."
+ }
+}

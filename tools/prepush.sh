@@ -13,7 +13,7 @@ for pass in 1 2 3 4; do
   python3 tools/atlas_state.py >/dev/null
   [ "$before" = "$(cat constitution/*.json constitution/*.jsonl state/*.json 2>/dev/null | sha256sum)" ] && break
 done
-for c in "tools/atlas_state.py --check" "evals/run_evals.py --split dev" "tools/check_orchestration.py" "tests/test_orchestration.py" \
+for c in "tools/atlas_state.py --check" "tools/check_review.py" "evals/run_evals.py --split dev" "tools/check_orchestration.py" "tests/test_orchestration.py" \
          "tools/absorption.py" "tools/lc_sync.py --check --deltas-only" "tests/test_lc_sync.py" "tools/ontology.py --check" \
          "tests/test_ontology.py" "tools/mechanism_map.py --check" "tools/lc_sync.py --check" "tools/clause_extractor.py --check" \
          "tools/enforcement_audit.py --check" "tools/mutation_check.py --check" "tools/switchboard.py --check-config" "tests/test_switchboard.py"; do

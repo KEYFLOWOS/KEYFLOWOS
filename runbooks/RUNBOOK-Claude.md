@@ -175,3 +175,6 @@ D001-r6 was withdrawn (MSG-Claude-20261209T042249Z-002): an independent round (A
 - Minor-only holds (LC-D47): if every finding of a HOLD is minor, patch it (or declare a KL) and send the same reviewer
   back for a delta check of only the change (key with `delta` {priorReview, sha256}); the other key stays a full review.
   No new round, no owner question.
+- Converging reviews (LC-D50): keep the same two reviewers per batch (delta keys after any non-critical hold); from round 3
+  holds rest only on [REGRESSION]/[SWEEP:file]/[CRITICAL], the rest is backlog + KL; repair without asking up to round 5;
+  turn each recurring class into a tool check. Run tools/prepush.sh before every push.
