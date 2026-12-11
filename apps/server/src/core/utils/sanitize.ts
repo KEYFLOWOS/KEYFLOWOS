@@ -139,7 +139,7 @@ export function sanitize(input: string | null | undefined, maxLength = 5000): st
   if (input === null || input === undefined) return null;
   let value = stripHtmlTags(String(input));
   value = stripScriptTags(value);
-  value = value.replace(/javascript:/gi, '');
+  value = value.replace(/(?:javascript|data|vbscript):/gi, '');
   value = stripInlineEventHandlers(value);
   for (const pat of SIMPLE_SQL_PATTERNS) value = value.replace(pat, '');
   value = stripSqlSpan(value, 'select', 'from');
