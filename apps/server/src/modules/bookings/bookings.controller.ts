@@ -800,7 +800,7 @@ export class BookingsController {
     const tz = body.timeZone || business?.timezone || 'America/Port_of_Spain';
     const attendees = (body.attendees ?? [])
       .map((a) => (typeof a === 'string' ? { email: a.trim() } : { email: a.email?.trim() ?? '', displayName: a.displayName }))
-      .filter((a) => a.email && /.+@.+\..+/.test(a.email));
+      .filter((a) => a.email && a.email.length <= 254 && /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(a.email));
 
     const dateOnlyRe = /^\d{4}-\d{2}-\d{2}$/;
     let startSpec: { dateTime: string; timeZone: string } | { date: string };
@@ -916,7 +916,7 @@ export class BookingsController {
             ? { email: a.trim() }
             : { email: a.email?.trim() ?? '', displayName: a.displayName },
         )
-        .filter((a) => a.email && /.+@.+\..+/.test(a.email));
+        .filter((a) => a.email && a.email.length <= 254 && /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(a.email));
       patch.attendees = attendees;
     }
 

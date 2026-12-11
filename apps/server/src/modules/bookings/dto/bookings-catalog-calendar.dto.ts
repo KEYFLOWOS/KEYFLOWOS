@@ -1,4 +1,5 @@
 import {
+  Allow,
   IsArray,
   IsBoolean,
   IsIn,
@@ -33,8 +34,7 @@ export class CreateBookingServiceDto {
   description?: string | null;
 
   @IsOptional()
-  @IsString()
-  @MaxLength(128)
+  @Allow()
   sourceProductId?: string | null;
 
   @IsOptional()
@@ -82,6 +82,10 @@ export class UpdateBookingServiceDto {
   @IsOptional()
   @IsNumber()
   leadTimeMins?: number;
+
+  @IsOptional()
+  @Allow()
+  sourceProductId?: string | null;
 
   @IsOptional()
   @IsBoolean()

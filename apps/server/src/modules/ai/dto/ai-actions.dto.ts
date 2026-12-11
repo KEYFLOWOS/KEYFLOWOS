@@ -175,8 +175,13 @@ export class AiProviderSettingsDto {
 }
 
 export class AiKeyCommandInputDto {
+  @IsOptional()
   @IsString()
   rawInput!: string;
+
+  @IsOptional()
+  @IsString()
+  prompt?: string;
 
   @IsOptional()
   @IsIn(KEY_INPUT_MODES)

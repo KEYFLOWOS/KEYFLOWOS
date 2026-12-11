@@ -1,4 +1,4 @@
-import { IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Allow, IsIn, IsOptional, IsString, MaxLength } from 'class-validator';
 
 export const PURCHASE_ORDER_ADVANCE_STATUSES = [
   'SUBMITTED',
@@ -14,7 +14,44 @@ export class FulfillMarketplaceOrderDto {
   @MaxLength(64)
   action!: string;
 
-  [key: string]: any;
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  note?: string;
+
+  @IsOptional()
+  @Allow()
+  refundAmount?: unknown;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  carrier?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(200)
+  trackingNumber?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  trackingUrl?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  paymentMethod?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  paymentRef?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(2000)
+  reason?: string;
 }
 
 export class AdvancePurchaseOrderStatusDto {

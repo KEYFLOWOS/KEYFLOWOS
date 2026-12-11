@@ -72,20 +72,22 @@ export class CommerceDocumentTemplatesDto {
 }
 
 export class BulkInvoiceActionDto {
-  @IsArray()
-  @IsString({ each: true })
+  @IsOptional()
+  @Allow()
   ids!: string[];
 
-  @IsIn(BULK_INVOICE_ACTIONS)
+  @IsOptional()
+  @Allow()
   action!: (typeof BULK_INVOICE_ACTIONS)[number];
 }
 
 export class BulkQuoteActionDto {
-  @IsArray()
-  @IsString({ each: true })
+  @IsOptional()
+  @Allow()
   ids!: string[];
 
-  @IsIn(BULK_QUOTE_ACTIONS)
+  @IsOptional()
+  @Allow()
   action!: (typeof BULK_QUOTE_ACTIONS)[number];
 }
 
