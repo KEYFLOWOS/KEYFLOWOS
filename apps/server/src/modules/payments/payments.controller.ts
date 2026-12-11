@@ -64,7 +64,7 @@ export class PaymentsController {
     @Body() body: CreateCheckoutByTokenDto,
   ) {
     return this.payments.createCheckoutByToken(token, {
-      gateway: body?.gateway,
+      gateway: body?.gateway as 'stripe' | 'paypal' | 'wipay',
       returnUrl: body?.returnUrl,
       successUrl: body?.successUrl,
       cancelUrl: body?.cancelUrl,
