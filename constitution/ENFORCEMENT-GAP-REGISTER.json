@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 18,
-   "PARTIALLY_ENFORCED": 9,
+   "ENFORCED_IN_CODE": 19,
+   "PARTIALLY_ENFORCED": 8,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 11,
-    "PARTIALLY_ENFORCED": 7
+    "ENFORCED_IN_CODE": 12,
+    "PARTIALLY_ENFORCED": 6
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -294,12 +294,12 @@
    "id": "EG-025",
    "plane": "production-main",
    "severity": "P2",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C05.9",
    "ruleRef": "LIB-01228 / LC-D41",
    "title": "Eliminate Inline `@Body() body: { ... }` Handlers Bypassing NestJS ValidationPipe",
-   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; MERGED PR #535 (2b627528c), PR #536 (6e6889717), PR #539 (95b852359), PR #541 (99017142b), PR #548 (1bd4839cd), & PR #550 (4f44815cd, receipt AG-PR-MERGE-550-20261211T150636Z.json) shrink inlineBodyControllers 94 -> 19 on main; final Wave 33 eliminates the last 19 controllers (19 -> 0) with full status-patch-census parity.",
-   "fixToEnforceInCode": "Merge final Wave 33 onto main to shrink inlineBodyControllers 19 -> 0 and close EG-025."
+   "evidence": "MERGED onto origin/main across PR #526 (lock 94 controllers), PR #527, PR #535 (2b627528c), PR #536 (6e6889717), PR #539 (95b852359), PR #541 (99017142b), PR #548 (1bd4839cd), PR #550 (4f44815cd), PR #554 (c036f6632, CodeQL hardening), and PR #553 (2c2f232d9, receipt AG-PR-MERGE-553-20261211T193105Z.json): eliminated ALL 94/94 inline @Body() object-literal controllers (94 -> 0) with full class-validator DTOs, ValidationPipe enforcement, and blocking CI ratchet scripts/ci/constitution-ratchets.spec.mjs locked at 0.",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #526..#554 + #553 merged, 94/94 controllers migrated, 0 inline @Body() object literals remaining)."
   },
   {
    "id": "EG-026",
