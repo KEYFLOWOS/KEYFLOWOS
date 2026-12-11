@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T00:08:09Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 528,
+  "prTitle": "feat(deterministic): LC-D41 Phase 4 \u2014 M03/M05/M06 zero-AI core engines & constitutional ethics write-deny gate",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/528",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/phase4-deterministic-core-engines",
+  "headRefOid": "2fdbacd89fe5039bfdc9bd2d7c036597f2ce652d",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

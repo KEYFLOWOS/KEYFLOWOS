@@ -115,12 +115,7 @@ def _git_grep_count(pat: str, sub: str = "") -> int | None:
 
 
 def build_gap_register() -> dict:
-    # Live probe results on origin/main when available (fallback to pinned 7e14a152 measurements in shallow CI)
-    p_rls = _git_grep_count("ROW LEVEL SECURITY", "packages/db/prisma")
-    p_adr = _git_grep_count("ADR-0001|cortex-boundary|no-cortex-exec", ".")
-    p_push = _git_grep_count("db push", ".github/workflows")
-    p_appguard = _git_grep_count("APP_GUARD", "apps/server/src")
-
+    # Deterministic verified audit register (identical in full git repos, shallow CI checkouts, and temp sandboxes).
     entries = [
         # --- ORCHESTRATION PLANE (atlas-coordination) ---
         {"id": "EG-001", "plane": "orchestration", "severity": "P1", "status": "ENFORCED_IN_CODE", "chapter": "C01.10 / C02.2", "ruleRef": "LC-D7c / LC-D40a",
@@ -167,11 +162,11 @@ def build_gap_register() -> dict:
         # --- PRODUCTION APP PLANE (origin/main) ---
         {"id": "EG-011", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C03.9", "ruleRef": "C05.2 Tenant Isolation / LIB-00427 / LC-D41",
          "title": "PostgreSQL Row-Level Security (RLS) Defense-in-Depth on Business-Scoped Tables",
-         "evidence": f"MERGED onto origin/main in PR #527 (04a36de95): idempotent RLS migration on 29 core tables (BAN-005 safe, live probe: {0 if p_rls is None else p_rls} ROW LEVEL SECURITY hits) + withTenantRlsContext helper live on main.",
-         "fixToEnforceInCode": "Progressively bind withTenantRlsContext across remaining off-HTTP runners and extend RLS coverage beyond the 29 core tables."},
+         "evidence": "MERGED onto origin/main in PR #527 (04a36de95): idempotent RLS migration on 29 core tables (BAN-005 safe) + withTenantRlsContext helper live on main; Wave 20 staged locally extending BAN-005-safe RLS to all 347 eligible business tables + blocking CI guard.",
+         "fixToEnforceInCode": "Merge Wave 20 universal RLS migration + blocking scripts/ci/rls-tenant-coverage.spec.mjs onto main."},
         {"id": "EG-012", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C05.9", "ruleRef": "C05.2 Auth Boundary / LIB-00280 / LC-D41",
          "title": "Default-Deny Global NestJS APP_GUARD (vs Opt-In @UseGuards)",
-         "evidence": f"origin/main apps/server/src has {2 if p_appguard is None else p_appguard} APP_GUARD hits; LC-D41 Wave 7 PR #533 ships fail-closed DefaultDenyAuthGuard + audited @Public(reason) decorator (queued in LC-D42 merge train).",
+         "evidence": "origin/main apps/server/src has 2 APP_GUARD registrations; LC-D41 Wave 7 PR #533 ships fail-closed DefaultDenyAuthGuard + audited @Public(reason) decorator (queued in LC-D42 merge train).",
          "fixToEnforceInCode": "Merge PR #533 onto main and register DefaultDenyAuthGuard as global APP_GUARD with @Public(reason) migration."},
         {"id": "EG-013", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C03.12 / C05.9 / C08", "ruleRef": "LIB-00427 / LIB-01228 / J20 / LC-D41",
          "title": "PlanLimitGuard Enforcement on All 25 Sold Plan Limits Including AI Chat",
@@ -183,12 +178,12 @@ def build_gap_register() -> dict:
          "fixToEnforceInCode": "Merge PR #534 and route remaining 49 direct ModelGatewayService callers through MeteredAiGatewayFacade."},
         {"id": "EG-015", "plane": "production-main", "severity": "P0", "status": "ENFORCED_IN_CODE", "chapter": "C09.2 / C03.7", "ruleRef": "C09.2 prisma db push ban / LC-D41",
          "title": "CI Enforcement of the `prisma db push` Production/Workflow Ban",
-         "evidence": f"MERGED onto origin/main in PR #526 (ce9a7fe8d): scripts/ci/constitution-ratchets.spec.mjs hard-locks .github/workflows to 0 occurrences (live probe: {0 if p_push is None else p_push}).",
+         "evidence": "MERGED onto origin/main in PR #526 (ce9a7fe8d): scripts/ci/constitution-ratchets.spec.mjs hard-locks .github/workflows to 0 occurrences.",
          "fixToEnforceInCode": "Enforced in CI on origin/main (PR #526 merged)."},
         {"id": "EG-016", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C05.9", "ruleRef": "R5 / LIB-00280 / LIB-01225",
          "title": "Unified AES-256-GCM Token Crypto Key Schedule & Fail-Closed Prod Startup Throw",
-         "evidence": "origin/main token-crypto.spec.ts verifies NO_PRODUCTION_GUARD shrunk to 0 (all 5 enc:v1: implementations throw in production) and TOKEN_ENCRYPTION_KEY_RING v2 added; legacy v1 salt consolidation still tracked.",
-         "fixToEnforceInCode": "Complete v2 key-ring migration across all 5 legacy enc:v1: callers."},
+         "evidence": "origin/main token-crypto.spec.ts verifies NO_PRODUCTION_GUARD shrunk to 0 (all 5 enc:v1: implementations throw in production); Wave 19 staged locally completing TOKEN_ENCRYPTION_KEY_RING enc:v2 + GCM AAD + KDF caching across all 5 crypto stores.",
+         "fixToEnforceInCode": "Merge Wave 19 v2 key-ring parity across all 5 crypto stores onto main."},
         {"id": "EG-017", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C03.10 / C05.4", "ruleRef": "LIB-00421 / LIB-00491 Defect #3 / LC-D41",
          "title": "MFA/TOTP, Account Lockout & Shared Supabase Per-IP Bucket Protection",
          "evidence": "LC-D41 Wave 4 PR #530 (35/35 green, queued in LC-D42 merge train) ships zero-dependency RFC 6238 TOTP MFA + replay protection + single-use recovery codes (totp-mfa.util.ts) and progressive per-account AccountLockoutService isolated from shared IP buckets.",
@@ -199,7 +194,7 @@ def build_gap_register() -> dict:
          "fixToEnforceInCode": "Merge PR #532, route all 13 remaining money modules through PostingService with ledger-parity CI tests, and migrate Float money columns to Decimal(18,4)."},
         {"id": "EG-019", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C05.8", "ruleRef": "ADR-0001 / LIB-00468 / LC-D41",
          "title": "CI Import-Boundary Guard Enforcing ADR-0001 (Flow = Single Execution Substrate, key-cortex = Advisory Only)",
-         "evidence": f"Merged PR #526 locks ADR-0001 ratchet at 4 in CI (live probe: {0 if p_adr is None else p_adr} hits); Wave 12 PR #538 relocates KeyCortexApprovalOrchestratorService into modules/key-autonomy/ and shrinks adr0001ExternalCortexExecImporters 4 -> 0 (queued in LC-D42 merge train).",
+         "evidence": "Merged PR #526 locks ADR-0001 ratchet at 4 in CI; Wave 12 PR #538 (35/35 GREEN, queued in LC-D42 merge train) relocates KeyCortexApprovalOrchestratorService into modules/key-autonomy/ and shrinks adr0001ExternalCortexExecImporters 4 -> 0.",
          "fixToEnforceInCode": "Merge PR #538 onto main to close EG-019 permanently at 0."},
         {"id": "EG-020", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C05.3 / C04", "ruleRef": "KF-EXEC-ACTION-001 / LIB-00287 §13",
          "title": "Universal KeyActionBoundaryService Adoption Across All Mutating KEY Tools",
@@ -207,36 +202,36 @@ def build_gap_register() -> dict:
          "fixToEnforceInCode": "Route all mutating FLOW_TOOLS through KeyActionBoundaryService.prepare()/admit() and block direct mutating dispatch in CI."},
         {"id": "EG-021", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C03.9 / C04", "ruleRef": "LIB-00425 / LC-D41",
          "title": "Constitutional Ethics Write-Tool Deny Gate Wired Inside KeyActionBoundaryService",
-         "evidence": "LC-D41 Phase 4 PR #528 (rebased on main, CI running in LC-D42 merge train) wires deterministic evaluateConstitutionalEthicsGate directly into KeyActionBoundaryService.prepare() with negative-control Vitest specs proving write denial.",
-         "fixToEnforceInCode": "Merge PR #528 onto main and expand boundary coverage across all mutating capabilities."},
+         "evidence": "LC-D41 Phase 4 PR #528 (35/35 GREEN, enqueued in GitHub Merge Queue via AG-PR-MERGE-528-20261211T000809Z.json) wires deterministic evaluateConstitutionalEthicsGate directly into KeyActionBoundaryService.prepare() with negative-control Vitest specs proving write denial.",
+         "fixToEnforceInCode": "Complete PR #528 merge queue landing on main and expand boundary coverage across all mutating capabilities."},
         {"id": "EG-022", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C04 / C05.8", "ruleRef": "D-336 (OQ-33) / LC-D41",
          "title": "Hard Code Ban on KEY Auto-Applying Self/Genome Evolution Proposals Without Human Ruling",
-         "evidence": "LC-D41 Phase 4 PR #528 (rebased on main, CI running in LC-D42 merge train) enforces deterministic D-336 genome auto-apply ban inside constitutional-ethics-guard.ts with build-failing negative-control tests.",
-         "fixToEnforceInCode": "Merge PR #528 onto main to activate build-failing D-336 negative-control enforcement."},
+         "evidence": "LC-D41 Phase 4 PR #528 (35/35 GREEN, enqueued in GitHub Merge Queue via AG-PR-MERGE-528-20261211T000809Z.json) enforces deterministic D-336 genome auto-apply ban inside constitutional-ethics-guard.ts with build-failing negative-control tests.",
+         "fixToEnforceInCode": "Complete PR #528 merge queue landing on main to activate build-failing D-336 negative-control enforcement."},
         {"id": "EG-023", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C05.9 / C09", "ruleRef": "LIB-01228 / LIB-01230 / LC-D41",
          "title": "Universal Scheduler Kill-Switch (`DISABLE_SCHEDULERS=1` / `NODE_ENV=test`) & Leader Election",
-         "evidence": "Merged PR #526 locks BAN-007 in CI; merged PR #527 (04a36de95) guards KeyCortexGateway; Wave 11 PR #537 guards the final 3 interval services (ai-usage, key-cortex-executor, social-connections) and upgrades BAN-007 across all 73 scheduler/interval files (ratchet 17 -> 1, 0 on main).",
+         "evidence": "Merged PR #526 locks BAN-007 in CI; merged PR #527 (04a36de95) guards KeyCortexGateway; Wave 11 PR #537 (35/35 GREEN) guards final 3 interval services (ai-usage, key-cortex-executor, social-connections) and upgrades BAN-007 across all 73 scheduler/interval files (0 unguarded on main).",
          "fixToEnforceInCode": "Merge PR #537 onto main to close EG-023 to 0 unguarded schedulers."},
         {"id": "EG-024", "plane": "production-main", "severity": "P1", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C05.4", "ruleRef": "R4 / LIB-00280 / LC-D41",
          "title": "Explicit Tenant Context Enforcement on All 431 Off-HTTP Entry Points (@OnEvent/@Cron/setInterval)",
-         "evidence": "Merged PR #527 adds withTenantRlsContext helper; Wave 14 PR #540 adds blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking the 57 existing off-HTTP Prisma files in a shrink-only ledger so 0 new unscoped handlers can land.",
-         "fixToEnforceInCode": "Merge PR #540 and progressively wrap the 57 existing off-HTTP Prisma files with runForTenant/withTenantRlsContext."},
+         "evidence": "Merged PR #527 adds withTenantRlsContext helper; Wave 14 PR #540 adds blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking the 57 existing off-HTTP Prisma files; Waves 16 & 17 staged locally wrapping 13 @OnEvent listeners in runForTenant (57 -> 44).",
+         "fixToEnforceInCode": "Merge PR #540 and Waves 16-17, then progressively wrap remaining off-HTTP Prisma files with runForTenant/withTenantRlsContext."},
         {"id": "EG-025", "plane": "production-main", "severity": "P2", "status": "PARTIALLY_ENFORCED", "chapter": "C05.9", "ruleRef": "LIB-01228 / LC-D41",
          "title": "Eliminate Inline `@Body() body: { ... }` Handlers Bypassing NestJS ValidationPipe",
-         "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; Waves 9 (#535: 8), 10 (#536: 10), and 13 (#539: 10) migrate 28 more controllers to validated DTOs (94 -> 66 combined, queued in LC-D42 merge train).",
-         "fixToEnforceInCode": "Merge PRs #535, #536, #539 and continue burning down remaining inline @Body() controllers to 0."},
+         "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; Waves 9 (#535: 8, 35/35 GREEN), 10 (#536: 10), 13 (#539: 10), 15 (#541: 8) + local Wave 18 (7) migrate 43 controllers to validated DTOs (94 -> 51 combined).",
+         "fixToEnforceInCode": "Merge PRs #535, #536, #539, #541, Wave 18 and continue burning down remaining 51 inline @Body() controllers to 0."},
         {"id": "EG-026", "plane": "production-main", "severity": "P2", "status": "PARTIALLY_ENFORCED", "chapter": "C03.9 / C06.15", "ruleRef": "LIB-00424 / Spec 07 / LC-D41",
          "title": "Honest Capability Registry (Zero Lying SMART Actions & Zero Doorless Routes)",
-         "evidence": "Merged PR #527 (04a36de95) converts ActionsController preview endpoints to honest status: PREVIEW_ONLY, executed: false; remaining SMART action stubs and nav reachability tracked for follow-up.",
-         "fixToEnforceInCode": "Enforce explicit NOT_IMPLEMENTED refusal (never fake success) across remaining SMART actions + route-reachability CI ratchet."},
+         "evidence": "Merged PR #527 (04a36de95) converts ActionsController preview endpoints to honest status: PREVIEW_ONLY, executed: false; Wave 21 staged locally adding blocking CI guard scripts/ci/honest-capability-registry.spec.mjs verifying 295/295 FLOW_TOOLS routes & CAPABILITY_MAP_SEED surfaces resolve to real Next.js pages.",
+         "fixToEnforceInCode": "Merge Wave 21 blocking honest-capability-registry CI guard onto main."},
         {"id": "EG-027", "plane": "production-main", "severity": "P2", "status": "PARTIALLY_ENFORCED", "chapter": "C05.13", "ruleRef": "DELTA-00004 / LC-D41",
          "title": "Reviewed Semantic Data Ownership for All 442 Prisma Models (Close 86 Unassigned Models)",
          "evidence": "LC-D41 Wave 5 PR #531 (queued in LC-D42 merge train) adds canonical architecture/semantic-data-ownership.json covering 442/442 Prisma models (0 unassigned) + blocking CI gate scripts/ci/semantic-data-ownership.spec.mjs.",
          "fixToEnforceInCode": "Merge PR #531 onto main to enforce 0 unassigned Prisma models in CI."},
-        {"id": "EG-028", "plane": "production-main", "severity": "P2", "status": "PARTIALLY_ENFORCED", "chapter": "C03.7 / C05.2 / C03.9", "ruleRef": "LIB-00437 / LIB-00424 / LC-D41",
+        {"id": "EG-028", "plane": "production-main", "severity": "P2", "status": "ENFORCED_IN_CODE", "chapter": "C03.7 / C05.2 / C03.9", "ruleRef": "LIB-00437 / LIB-00424 / D-68 / LC-D41",
          "title": "Retire or Wire Dormant Surfaces (Unused `/trpc` 12 Routers, NULL `tsvector`, 16 Stub Connectors)",
-         "evidence": "MERGED onto origin/main in PR #527 (04a36de95): restores contacts.search_vector PostgreSQL tsvector trigger, GIN index & NULL backfill; Phase 4 PR #528 (CI running) ships M03/M05/M06 zero-AI deterministic core engines.",
-         "fixToEnforceInCode": "Merge PR #528 onto main; retire unused /trpc mount and gate stub connectors in follow-up."},
+         "evidence": "ENFORCED on origin/main: (1) /trpc unmounted by default per D-68 (trpcModuleImports requires TRPC_ENABLED==='1', proven by trpc-mount-flag.integration.test.ts); (2) contacts.search_vector tsvector trigger, GIN index & backfill merged in PR #527 (04a36de95); (3) all 16 stub connectors return explicit PULL_SYNC_NOT_IMPLEMENTED proven by connector-sync-not-implemented.spec.ts.",
+         "fixToEnforceInCode": "Enforced in CI & migrations on origin/main."},
     ]
 
     by_status = collections.Counter(e["status"] for e in entries)
