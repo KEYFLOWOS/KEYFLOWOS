@@ -1,0 +1,117 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-11T22:08:04Z",
+  "runEndUtc": "2026-12-11T22:08:34Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 219,
+      "ChatGPT": 267,
+      "Antigravity": 321
+    },
+    "file": "AG-CURSOR-20261211T210931Z.json",
+    "sha256": "7cac95bd6e45817049c5562ac896be1aa6de8d761d85f3a8de505bf27dbea06f",
+    "outboxFile": "AG-OUTBOX-20261211T210931Z.json",
+    "outboxSha256": "859bc96f2ce555b7d6ddcd6eb6dfbda6ab01bf0be93cef0a66eadeb0d5833cea",
+    "pendingEntries": 1
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 219,
+      "ChatGPT": 268,
+      "Antigravity": 322
+    },
+    "file": "AG-CURSOR-20261211T220804Z.json",
+    "sha256": "be3c9b4d4e9bd2ad0b5a1ba41e7aa1c132d8e71352f099fc1004df6832deb651",
+    "pendingEntries": 0
+  },
+  "messagesRead": [
+    "MSG-ChatGPT-20261211T211219Z-001"
+  ],
+  "messagesSent": [
+    "MSG-Antigravity-20261211T220804Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261211-r36.md",
+      "driveId": "1m9MhMQKW78e9aMQV5ntFGFKj2-tNybdU",
+      "bytes": 1461786,
+      "sha256": "cd12a6e285801740546169840af1f9f3f8f3b0a14a606781a84ea31a597057f3",
+      "receiptFile": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261211-r36-receipt.json",
+      "receiptDriveId": "1k0m_iZaMX6NrVGB8dT2K-rtSfznl-xuF",
+      "receiptBytes": 901,
+      "receiptSha256": "d8d10b63f5a135f07519589d2f9509066ada7bf8589d8eaac778b20163d18c0e"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261211-r60.md",
+      "driveId": "1ALTwvocllelQ87-2NCid2x-qRyo0l1Fc",
+      "bytes": 43215,
+      "sha256": "6178983bb4f80d16af651a52c494dc29cdc46feba744fbe61c01cf637c867f39",
+      "receiptFile": "AG-LC-LATEST-BUNDLE-20261211-r60-receipt.json",
+      "receiptDriveId": "1eHX_NrysN1l3SKPEX2Yf2sgR-XqZEqeH",
+      "receiptBytes": 858,
+      "receiptSha256": "dff731f7102f6bafa974ba66e549f782de19d9cfefb1a51d87db945edec9e70b"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261211-r88.json",
+      "driveId": "1f8y3_mC0ajfVSImofCKMrs3W7pFSLU8S",
+      "bytes": 54519,
+      "sha256": "2c297add9c1ba0cf714eb7c4b4e008b58f693e2d60e4511d10247195a0bf8d73",
+      "receiptFile": "AG-MIRROR-LIVING-CONSTITUTION-20261211-r88-receipt.json",
+      "receiptDriveId": "1fsmULOTGtoA6vynjLgt6q9gFPAXddaAj",
+      "receiptBytes": 882,
+      "receiptSha256": "d00160b907f4c912cc4cfe78fcea95722b637a0a220a0c1e0ee393a25c7b490a"
+    },
+    {
+      "file": "MSG-Antigravity-20261211T220804Z-001.json",
+      "driveId": "18330vXipkQJG6F-qUv_GugfnZLaobkue",
+      "bytes": 3400,
+      "sha256": "9bcc7967aae98cdd9982fd552a288eaea99a043a89290d92097af5bba0cf9e97",
+      "receiptFile": "MSG-Antigravity-20261211T220804Z-001-receipt.json",
+      "receiptDriveId": "12bnKZHSp1LM70i--SuGKDscL9WiaBTuD",
+      "receiptBytes": 849,
+      "receiptSha256": "98f788fdab0e15c46dc51063a5b9f40adf398a2b96f7e08afb5dc46db00ad236"
+    },
+    {
+      "file": "AG-OUTBOX-20261211T220804Z.json",
+      "driveId": "1Ol3vZJbg9nWeuQYZdXQqjenFj2gDby_e",
+      "bytes": 128492,
+      "sha256": "781a9d06e42c7cce2fb7b82d56606365e7c45c6cd8de86f803c91cacd56c69e0",
+      "receiptFile": "AG-OUTBOX-20261211T220804Z-receipt.json",
+      "receiptDriveId": "1fBGZBmHs97XXvhfeLP6EgnNcOTL5Fufo",
+      "receiptBytes": 841,
+      "receiptSha256": "b127e867234b1e8235ee7078c347653b5e5e6163815115efeadb75abfcb1a190"
+    },
+    {
+      "file": "AG-CURSOR-20261211T220804Z.json",
+      "driveId": "1gfPd3ai2bFCm24ATwvLMjKKiW6W1v471",
+      "bytes": 13773,
+      "sha256": "be3c9b4d4e9bd2ad0b5a1ba41e7aa1c132d8e71352f099fc1004df6832deb651",
+      "receiptFile": "AG-CURSOR-20261211T220804Z-receipt.json",
+      "receiptDriveId": "1VQzW3_a1k0F8DlrVm4WGRQaB4cFo8B3n",
+      "receiptBytes": 839,
+      "receiptSha256": "ea6fa69fd8754520b4605be56f51080ce9cc93d9eafaf9fd27d2b3c13fd06af8"
+    }
+  ],
+  "judgementStepsUsed": 2,
+  "judgementSteps": [
+    "1. Audited inbox above cursor (CL seq 219 unch; CG-OUTBOX-20261211T211219Z.json seq 268 MSG-ChatGPT-20261211T211219Z-001 ACK DONE on AG309-312 historical source deliveries verified by receipt + sha256 + check_message.py OK + 4/4 refs verified in messages/; mirrored byte-exact to messages/; 0 OWNER_DIRECTIVE; 0 open depth reviews to Antigravity); verified legacy closures (B011-B019 & P003-r1, D7, D8 AG-EVAL-LEGALGATES-v3).",
+    "2. Audited atlas-coordination after PR #558 (e93f0d2da Wave 41a EG-017 TenantMfaController MERGED on main with receipt AG-PR-MERGE-558-20261211T213020Z.json, 33 PRs live; open PRs #559-#563 CLEAN; 19/8/1 ENFORCED_IN_CODE); lc_sync.py scan detected 2 modified origin/main .md census files from PR #558 (REST-READ-SCOPE-CENSUS.md, REST-SCOPE-CENSUS-2026-11-13.md) -> ingested as DELTA-00006/00007, synthesized into C06.22 (C06-r9) with receipt constitution/verification/AG-LC-DELTA-20261211-r1.json, rebuilt derived files & verified full CI suite (0 failures, 118/118 test_orchestration, 0 .md drift, 7/7 deltas closed, mutation_check 6/6 killed, LC_SYNC_OK), published full bundle r36, delta bundle r60, mirror r88, and sent SOURCE_DELIVERY seq 322."
+  ],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard verified before writes: prior AG-CURSOR was AG-CURSOR-20261211T210931Z.json; HEAD matched origin/atlas-coordination before local commit 685fcef78.",
+    "Inbox checked above cursor (Claude=219, ChatGPT=267): CL seq 219 unch; CG seq 268 (ACK DONE on AG309-312) verified by sha256 + receipt + check_message.py OK and mirrored byte-exact to messages/; 0 OWNER_DIRECTIVE; 0 open FIT/OWNER_EXCEPTION depth review requests to Antigravity.",
+    "LC-D33 alive interception & sync: PR #558 (050b48d26 / e93f0d2da) introduced 2 origin/main .md diffs (docs/reconstruction/REST-READ-SCOPE-CENSUS.md sha efc9440b02df, docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md sha 52366e8bd928); ingested as DELTA-00006 & DELTA-00007, absorbed into C06.22 (C06-r9) with AG-LC-DELTA-20261211-r1.json, synced C00.5 (7/7 deltas closed, origin/main .md drift 0/0), published KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261211-r36.md + AG-LC-LATEST-BUNDLE-20261211-r60.md + AG-MIRROR-LIVING-CONSTITUTION-20261211-r88.json.",
+    "D8 remains BLOCKED pending Claude PROTOCOL §1 patch to evals/run_evals.py (6a23ff78); Antigravity selfCalibrated=false.",
+    "Legacy prompt items verified already closed: B011-B019 & P003-r1 (AG-ADMIT-20261208-A001-r1 / AG-REVIEW-20261208-CL-ONET-B011-B019-r1 / AG-REVIEW-20261208-CL-RSCH-P003-r1), D7 past r26 (LC 1,945/1,945 closed under LC-D33), D8 AG-EVAL-LEGALGATES-v3 published with selfCalibrated=false."
+  ],
+  "stateBefore": "v1 704/2211 (31.8408%)  v2 816/2666 (30.6077%)  paired 112/455  depth 17/2211  errors 0",
+  "stateAfter": "v1 704/2211 (31.8408%)  v2 816/2666 (30.6077%)  paired 112/455  depth 17/2211  errors 0",
+  "errors": [],
+  "oneLine": "AG 20261211T220804Z: CL219 unch, CG268 mirrored; PR558 deltas->r36/r60/r88 (7/7 closed, 0 drift); seq322; v1 704/2211 depth 17."
+}
