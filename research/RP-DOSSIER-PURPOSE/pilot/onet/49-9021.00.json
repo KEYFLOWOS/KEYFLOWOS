@@ -1,0 +1,723 @@
+{
+ "code": "49-9021.00",
+ "source": "O*NET 31.0 pinned CSVs /tmp/claude-0/onet31/db_31_0_csv",
+ "title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+ "tasks": [
+  {
+   "taskId": "23554",
+   "type": "Core",
+   "task": "Discuss heating or cooling system malfunctions with users to isolate problems or to verify that repairs corrected malfunctions.",
+   "row": "task_statements.csv:15368",
+   "importance": 4.4,
+   "importanceRow": "task_ratings.csv:134901",
+   "dwas": [
+    {
+     "dwa": "4.A.4.a.2.j.4",
+     "name": "Confer with customers or users to assess problems.",
+     "row": "tasks_to_dwas.csv:19579"
+    }
+   ]
+  },
+  {
+   "taskId": "23552",
+   "type": "Core",
+   "task": "Test electrical circuits or components for continuity, using electrical test equipment.",
+   "row": "task_statements.csv:15369",
+   "importance": 4.32,
+   "importanceRow": "task_ratings.csv:134910",
+   "dwas": [
+    {
+     "dwa": "4.A.1.b.2.l.9",
+     "name": "Test electrical circuits or components for proper functioning.",
+     "row": "tasks_to_dwas.csv:19575"
+    }
+   ]
+  },
+  {
+   "taskId": "23553",
+   "type": "Core",
+   "task": "Repair or replace defective equipment, components, or wiring.",
+   "row": "task_statements.csv:15370",
+   "importance": 4.24,
+   "importanceRow": "task_ratings.csv:134919",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.4.a.6",
+     "name": "Service heating, ventilation or air-conditioning (HVAC) systems or components.",
+     "row": "tasks_to_dwas.csv:19576"
+    },
+    {
+     "dwa": "4.A.3.b.4.c.3",
+     "name": "Replace worn, damaged, or defective mechanical parts.",
+     "row": "tasks_to_dwas.csv:19577"
+    },
+    {
+     "dwa": "4.A.3.b.4.c.5",
+     "name": "Repair worn, damaged, or defective mechanical parts.",
+     "row": "tasks_to_dwas.csv:19578"
+    }
+   ]
+  },
+  {
+   "taskId": "23561",
+   "type": "Core",
+   "task": "Lay out and connect electrical wiring between controls and equipment, according to wiring diagrams, using electrician's hand tools.",
+   "row": "task_statements.csv:15371",
+   "importance": 4.24,
+   "importanceRow": "task_ratings.csv:134928",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ah.7",
+     "name": "Connect electrical components or equipment.",
+     "row": "tasks_to_dwas.csv:19587"
+    }
+   ]
+  },
+  {
+   "taskId": "23575",
+   "type": "Core",
+   "task": "Schedule work with customers and initiate work orders, house requisitions, and orders from stock.",
+   "row": "task_statements.csv:15372",
+   "importance": 4.2,
+   "importanceRow": "task_ratings.csv:134937",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.5.b.6",
+     "name": "Schedule repair, installation or maintenance activities.",
+     "row": "tasks_to_dwas.csv:19605"
+    }
+   ]
+  },
+  {
+   "taskId": "23574",
+   "type": "Core",
+   "task": "Estimate, order, pick up, deliver, and install materials and supplies needed to maintain equipment in good working condition.",
+   "row": "task_statements.csv:15373",
+   "importance": 4.19,
+   "importanceRow": "task_ratings.csv:134946",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.t.7",
+     "name": "Install home appliances.",
+     "row": "tasks_to_dwas.csv:19602"
+    },
+    {
+     "dwa": "4.A.3.a.4.a.5",
+     "name": "Travel to work sites to perform installation, repair or maintenance work.",
+     "row": "tasks_to_dwas.csv:19603"
+    },
+    {
+     "dwa": "4.A.4.c.3.e.1",
+     "name": "Order materials, supplies, or equipment.",
+     "row": "tasks_to_dwas.csv:19604"
+    }
+   ]
+  },
+  {
+   "taskId": "23556",
+   "type": "Core",
+   "task": "Install, connect, or adjust thermostats, humidistats, or timers.",
+   "row": "task_statements.csv:15374",
+   "importance": 4.17,
+   "importanceRow": "task_ratings.csv:134955",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.i.5",
+     "name": "Adjust equipment to ensure optimal performance.",
+     "row": "tasks_to_dwas.csv:19581"
+    },
+    {
+     "dwa": "4.A.3.a.2.p.3",
+     "name": "Install heating, ventilation, or air conditioning (HVAC) equipment.",
+     "row": "tasks_to_dwas.csv:19582"
+    }
+   ]
+  },
+  {
+   "taskId": "23557",
+   "type": "Core",
+   "task": "Comply with all applicable standards, policies, or procedures, such as safety procedures or the maintenance of a clean work area.",
+   "row": "task_statements.csv:15375",
+   "importance": 4.15,
+   "importanceRow": "task_ratings.csv:134964",
+   "dwas": [
+    {
+     "dwa": "4.A.1.a.2.k.10",
+     "name": "Determine operational compliance with regulations or standards.",
+     "row": "tasks_to_dwas.csv:19583"
+    }
+   ]
+  },
+  {
+   "taskId": "23580",
+   "type": "Core",
+   "task": "Repair or service heating, ventilating, and air conditioning (HVAC) systems to improve efficiency, such as by changing filters, cleaning ducts, and refilling non-toxic refrigerants.",
+   "row": "task_statements.csv:15376",
+   "importance": 4.12,
+   "importanceRow": "task_ratings.csv:134973",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.4.a.6",
+     "name": "Service heating, ventilation or air-conditioning (HVAC) systems or components.",
+     "row": "tasks_to_dwas.csv:19612"
+    },
+    {
+     "dwa": "4.A.3.b.4.c.5",
+     "name": "Repair worn, damaged, or defective mechanical parts.",
+     "row": "tasks_to_dwas.csv:19613"
+    }
+   ]
+  },
+  {
+   "taskId": "23581",
+   "type": "Core",
+   "task": "Test pipes, lines, components, and connections for leaks.",
+   "row": "task_statements.csv:15377",
+   "importance": 4.12,
+   "importanceRow": "task_ratings.csv:134982",
+   "dwas": [
+    {
+     "dwa": "4.A.1.b.2.l.7",
+     "name": "Test mechanical systems to ensure proper functioning.",
+     "row": "tasks_to_dwas.csv:19614"
+    }
+   ]
+  },
+  {
+   "taskId": "23560",
+   "type": "Core",
+   "task": "Braze or solder parts to repair defective joints and leaks.",
+   "row": "task_statements.csv:15378",
+   "importance": 4.1,
+   "importanceRow": "task_ratings.csv:134991",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ai.4",
+     "name": "Braze metal parts or components.",
+     "row": "tasks_to_dwas.csv:19586"
+    }
+   ]
+  },
+  {
+   "taskId": "23568",
+   "type": "Core",
+   "task": "Recommend, develop, or perform preventive or general maintenance procedures, such as cleaning, power-washing, or vacuuming equipment, oiling parts, or changing filters.",
+   "row": "task_statements.csv:15379",
+   "importance": 4.09,
+   "importanceRow": "task_ratings.csv:135000",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.6.e.6",
+     "name": "Advise others on issues related to repairs, installation, or equipment design.",
+     "row": "tasks_to_dwas.csv:19594"
+    }
+   ]
+  },
+  {
+   "taskId": "23572",
+   "type": "Core",
+   "task": "Keep records of repairs and replacements made and causes of malfunctions.",
+   "row": "task_statements.csv:15380",
+   "importance": 4.09,
+   "importanceRow": "task_ratings.csv:135009",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.h.24",
+     "name": "Maintain repair or maintenance records.",
+     "row": "tasks_to_dwas.csv:19599"
+    }
+   ]
+  },
+  {
+   "taskId": "23563",
+   "type": "Core",
+   "task": "Record and report time, materials, faults, deficiencies, or other unusual occurrences on work orders.",
+   "row": "task_statements.csv:15381",
+   "importance": 4.07,
+   "importanceRow": "task_ratings.csv:135018",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.h.11",
+     "name": "Document operational activities.",
+     "row": "tasks_to_dwas.csv:19589"
+    }
+   ]
+  },
+  {
+   "taskId": "23565",
+   "type": "Core",
+   "task": "Adjust system controls to settings recommended by manufacturer to balance system.",
+   "row": "task_statements.csv:15382",
+   "importance": 4.04,
+   "importanceRow": "task_ratings.csv:135027",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.i.5",
+     "name": "Adjust equipment to ensure optimal performance.",
+     "row": "tasks_to_dwas.csv:19591"
+    }
+   ]
+  },
+  {
+   "taskId": "23564",
+   "type": "Core",
+   "task": "Perform mechanical overhauls and refrigerant reclaiming.",
+   "row": "task_statements.csv:15383",
+   "importance": 4.02,
+   "importanceRow": "task_ratings.csv:135036",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.4.c.5",
+     "name": "Repair worn, damaged, or defective mechanical parts.",
+     "row": "tasks_to_dwas.csv:19590"
+    }
+   ]
+  },
+  {
+   "taskId": "23566",
+   "type": "Core",
+   "task": "Install expansion and control valves, using acetylene torches and wrenches.",
+   "row": "task_statements.csv:15384",
+   "importance": 3.99,
+   "importanceRow": "task_ratings.csv:135045",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.d.8",
+     "name": "Install machine or equipment replacement parts.",
+     "row": "tasks_to_dwas.csv:19592"
+    }
+   ]
+  },
+  {
+   "taskId": "23562",
+   "type": "Core",
+   "task": "Inspect and test systems to verify system compliance with plans and specifications or to detect and locate malfunctions.",
+   "row": "task_statements.csv:15385",
+   "importance": 3.99,
+   "importanceRow": "task_ratings.csv:135054",
+   "dwas": [
+    {
+     "dwa": "4.A.1.b.2.g.3",
+     "name": "Inspect systems to determine if they are operating properly.",
+     "row": "tasks_to_dwas.csv:19588"
+    }
+   ]
+  },
+  {
+   "taskId": "23555",
+   "type": "Core",
+   "task": "Connect heating or air conditioning equipment to fuel, water, or refrigerant source to form complete circuit.",
+   "row": "task_statements.csv:15386",
+   "importance": 3.95,
+   "importanceRow": "task_ratings.csv:135063",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.p.3",
+     "name": "Install heating, ventilation, or air conditioning (HVAC) equipment.",
+     "row": "tasks_to_dwas.csv:19580"
+    }
+   ]
+  },
+  {
+   "taskId": "23570",
+   "type": "Core",
+   "task": "Mount compressor, condenser, and other components in specified locations on frames, using hand tools and acetylene welding equipment.",
+   "row": "task_statements.csv:15387",
+   "importance": 3.9,
+   "importanceRow": "task_ratings.csv:135072",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.p.3",
+     "name": "Install heating, ventilation, or air conditioning (HVAC) equipment.",
+     "row": "tasks_to_dwas.csv:19596"
+    }
+   ]
+  },
+  {
+   "taskId": "23558",
+   "type": "Core",
+   "task": "Study blueprints, design specifications, or manufacturers' recommendations to ascertain the configuration of heating or cooling equipment components and to ensure the proper installation of components.",
+   "row": "task_statements.csv:15388",
+   "importance": 3.89,
+   "importanceRow": "task_ratings.csv:135081",
+   "dwas": [
+    {
+     "dwa": "4.A.1.a.1.b.14",
+     "name": "Interpret blueprints, specifications, or diagrams to inform installation, development or operation activities.",
+     "row": "tasks_to_dwas.csv:19584"
+    }
+   ]
+  },
+  {
+   "taskId": "23559",
+   "type": "Core",
+   "task": "Install auxiliary components to heating or cooling equipment, such as expansion or discharge valves, air ducts, pipes, blowers, dampers, flues, or stokers.",
+   "row": "task_statements.csv:15389",
+   "importance": 3.86,
+   "importanceRow": "task_ratings.csv:135090",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.p.3",
+     "name": "Install heating, ventilation, or air conditioning (HVAC) equipment.",
+     "row": "tasks_to_dwas.csv:19585"
+    }
+   ]
+  },
+  {
+   "taskId": "23579",
+   "type": "Core",
+   "task": "Install or repair self-contained ground source heat pumps or hybrid ground or air source heat pumps to minimize carbon-based energy consumption and reduce carbon emissions.",
+   "row": "task_statements.csv:15390",
+   "importance": 3.85,
+   "importanceRow": "task_ratings.csv:135099",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.p.1",
+     "name": "Install energy-efficient heating, ventilation, or air conditioning (HVAC) equipment.",
+     "row": "tasks_to_dwas.csv:19610"
+    },
+    {
+     "dwa": "4.A.3.b.4.a.6",
+     "name": "Service heating, ventilation or air-conditioning (HVAC) systems or components.",
+     "row": "tasks_to_dwas.csv:19611"
+    }
+   ]
+  },
+  {
+   "taskId": "23573",
+   "type": "Core",
+   "task": "Install or repair air purification systems, such as specialized filters or ultraviolet (UV) light purification systems.",
+   "row": "task_statements.csv:15391",
+   "importance": 3.83,
+   "importanceRow": "task_ratings.csv:135108",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.p.1",
+     "name": "Install energy-efficient heating, ventilation, or air conditioning (HVAC) equipment.",
+     "row": "tasks_to_dwas.csv:19600"
+    },
+    {
+     "dwa": "4.A.3.b.4.a.6",
+     "name": "Service heating, ventilation or air-conditioning (HVAC) systems or components.",
+     "row": "tasks_to_dwas.csv:19601"
+    }
+   ]
+  },
+  {
+   "taskId": "23576",
+   "type": "Core",
+   "task": "Supervise and instruct assistants.",
+   "row": "task_statements.csv:15392",
+   "importance": 3.81,
+   "importanceRow": "task_ratings.csv:135117",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.d.3",
+     "name": "Train others in operational procedures.",
+     "row": "tasks_to_dwas.csv:19606"
+    },
+    {
+     "dwa": "4.A.4.b.4.a.13",
+     "name": "Supervise employees.",
+     "row": "tasks_to_dwas.csv:19607"
+    }
+   ]
+  },
+  {
+   "taskId": "23577",
+   "type": "Core",
+   "task": "Lay out reference points for installation of structural and functional components, using measuring instruments.",
+   "row": "task_statements.csv:15393",
+   "importance": 3.8,
+   "importanceRow": "task_ratings.csv:135126",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ao.6",
+     "name": "Lay out work according to specifications.",
+     "row": "tasks_to_dwas.csv:19608"
+    }
+   ]
+  },
+  {
+   "taskId": "23571",
+   "type": "Core",
+   "task": "Measure, cut, thread, or bend pipe or tubing, using pipe fitter's tools.",
+   "row": "task_statements.csv:15394",
+   "importance": 3.71,
+   "importanceRow": "task_ratings.csv:135135",
+   "dwas": [
+    {
+     "dwa": "4.A.1.b.3.a.6",
+     "name": "Measure distances or dimensions.",
+     "row": "tasks_to_dwas.csv:19597"
+    },
+    {
+     "dwa": "4.A.3.a.2.l.3",
+     "name": "Cut materials according to specifications or needs.",
+     "row": "tasks_to_dwas.csv:19598"
+    }
+   ]
+  },
+  {
+   "taskId": "23567",
+   "type": "Core",
+   "task": "Install dehumidifiers or related equipment for spaces that require cool, dry air to operate efficiently, such as computer rooms.",
+   "row": "task_statements.csv:15395",
+   "importance": 3.64,
+   "importanceRow": "task_ratings.csv:135144",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.p.1",
+     "name": "Install energy-efficient heating, ventilation, or air conditioning (HVAC) equipment.",
+     "row": "tasks_to_dwas.csv:19593"
+    }
+   ]
+  },
+  {
+   "taskId": "23578",
+   "type": "Core",
+   "task": "Lift and align components into position, using hoist or block and tackle.",
+   "row": "task_statements.csv:15396",
+   "importance": 3.6,
+   "importanceRow": "task_ratings.csv:135153",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.3.h.3",
+     "name": "Operate cranes, hoists, or other moving or lifting equipment.",
+     "row": "tasks_to_dwas.csv:19609"
+    }
+   ]
+  },
+  {
+   "taskId": "23569",
+   "type": "Core",
+   "task": "Cut or drill holes in floors, walls, or roof to install equipment, using power saws or drills.",
+   "row": "task_statements.csv:15397",
+   "importance": 3.57,
+   "importanceRow": "task_ratings.csv:135162",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ad.3",
+     "name": "Drill holes in parts, equipment, or materials.",
+     "row": "tasks_to_dwas.csv:19595"
+    }
+   ]
+  }
+ ],
+ "software": [
+  {
+   "example": "Adobe Acrobat",
+   "category": "Document management software",
+   "hot": "Y",
+   "row": "software_skills.csv:29774"
+  },
+  {
+   "example": "Alerton Ascent Compass",
+   "category": "Industrial control software",
+   "hot": "N",
+   "row": "software_skills.csv:29775"
+  },
+  {
+   "example": "Atlas Construction Business Forms",
+   "category": "Word processing software",
+   "hot": "N",
+   "row": "software_skills.csv:29776"
+  },
+  {
+   "example": "Autodesk AutoCAD",
+   "category": "Computer aided design CAD software",
+   "hot": "Y",
+   "row": "software_skills.csv:29777"
+  },
+  {
+   "example": "Building automation software",
+   "category": "Industrial control software",
+   "hot": "N",
+   "row": "software_skills.csv:29778"
+  },
+  {
+   "example": "Computerized maintenance management system CMMS",
+   "category": "Facilities management software",
+   "hot": "N",
+   "row": "software_skills.csv:29779"
+  },
+  {
+   "example": "Contact management systems",
+   "category": "Customer relationship management CRM software",
+   "hot": "N",
+   "row": "software_skills.csv:29780"
+  },
+  {
+   "example": "Cworks CMMS",
+   "category": "Facilities management software",
+   "hot": "N",
+   "row": "software_skills.csv:29781"
+  },
+  {
+   "example": "Data logging software",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:29782"
+  },
+  {
+   "example": "Database software",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:29783"
+  },
+  {
+   "example": "Delta Controls inteliWEB",
+   "category": "Industrial control software",
+   "hot": "N",
+   "row": "software_skills.csv:29784"
+  },
+  {
+   "example": "Facility energy management software",
+   "category": "Facilities management software",
+   "hot": "N",
+   "row": "software_skills.csv:29785"
+  },
+  {
+   "example": "Graphics software",
+   "category": "Graphics or photo imaging software",
+   "hot": "N",
+   "row": "software_skills.csv:29786"
+  },
+  {
+   "example": "Honeywell WEBs-N4",
+   "category": "Industrial control software",
+   "hot": "N",
+   "row": "software_skills.csv:29787"
+  },
+  {
+   "example": "HVAC tools software",
+   "category": "Computer aided design CAD software",
+   "hot": "N",
+   "row": "software_skills.csv:29788"
+  },
+  {
+   "example": "IBM Maximo Asset Management",
+   "category": "Facilities management software",
+   "hot": "N",
+   "row": "software_skills.csv:29789"
+  },
+  {
+   "example": "IBM Notes",
+   "category": "Electronic mail software",
+   "hot": "N",
+   "row": "software_skills.csv:29790"
+  },
+  {
+   "example": "Johnson Controls Metasys",
+   "category": "Facilities management software",
+   "hot": "N",
+   "row": "software_skills.csv:29791"
+  },
+  {
+   "example": "ManagerPlus",
+   "category": "Facilities management software",
+   "hot": "N",
+   "row": "software_skills.csv:29792"
+  },
+  {
+   "example": "Microsoft Excel",
+   "category": "Spreadsheet software",
+   "hot": "Y",
+   "row": "software_skills.csv:29793"
+  },
+  {
+   "example": "Microsoft Exchange",
+   "category": "Electronic mail software",
+   "hot": "N",
+   "row": "software_skills.csv:29794"
+  },
+  {
+   "example": "Microsoft Office software",
+   "category": "Office suite software",
+   "hot": "Y",
+   "row": "software_skills.csv:29795"
+  },
+  {
+   "example": "Microsoft Outlook",
+   "category": "Electronic mail software",
+   "hot": "Y",
+   "row": "software_skills.csv:29796"
+  },
+  {
+   "example": "Microsoft PowerPoint",
+   "category": "Presentation software",
+   "hot": "Y",
+   "row": "software_skills.csv:29797"
+  },
+  {
+   "example": "Microsoft Word",
+   "category": "Word processing software",
+   "hot": "Y",
+   "row": "software_skills.csv:29798"
+  },
+  {
+   "example": "SAP software",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "Y",
+   "row": "software_skills.csv:29799"
+  },
+  {
+   "example": "Siemens APOGEE Building Automation Software",
+   "category": "Industrial control software",
+   "hot": "N",
+   "row": "software_skills.csv:29800"
+  }
+ ],
+ "topWorkActivities": [
+  {
+   "name": "Controlling Machines and Processes",
+   "importance": 4.85,
+   "row": "work_activities.csv:59978"
+  },
+  {
+   "name": "Getting Information",
+   "importance": 4.57,
+   "row": "work_activities.csv:59944"
+  },
+  {
+   "name": "Repairing and Maintaining Mechanical Equipment",
+   "importance": 4.55,
+   "row": "work_activities.csv:59986"
+  },
+  {
+   "name": "Processing Information",
+   "importance": 4.51,
+   "row": "work_activities.csv:59956"
+  },
+  {
+   "name": "Making Decisions and Solving Problems",
+   "importance": 4.47,
+   "row": "work_activities.csv:59962"
+  },
+  {
+   "name": "Identifying Objects, Actions, and Events",
+   "importance": 4.42,
+   "row": "work_activities.csv:59948"
+  },
+  {
+   "name": "Inspecting Equipment, Structures, or Materials",
+   "importance": 4.37,
+   "row": "work_activities.csv:59950"
+  },
+  {
+   "name": "Scheduling Work and Activities",
+   "importance": 4.35,
+   "row": "work_activities.csv:59970"
+  },
+  {
+   "name": "Communicating with Supervisors, Peers, or Subordinates",
+   "importance": 4.34,
+   "row": "work_activities.csv:59994"
+  },
+  {
+   "name": "Updating and Using Relevant Knowledge",
+   "importance": 4.22,
+   "row": "work_activities.csv:59966"
+  }
+ ]
+}

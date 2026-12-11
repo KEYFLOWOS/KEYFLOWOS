@@ -1,0 +1,241 @@
+{
+ "schema": "rp-dossier-purpose.lean-dossier.v0 (pilot, not an atlas schema)",
+ "occupationId": "27-4021.00",
+ "title": "Photographers",
+ "relevance": {
+  "score": 61.2,
+  "tier": "A",
+  "source": "relevance.csv"
+ },
+ "timing": {
+  "startUtc": "2026-12-11T11:06:34Z",
+  "endUtc": "2026-12-11T11:06:56Z"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; rows cited per fact",
+  "product": "KEYFLOWOS origin/main 04a36de9 (cited files unchanged from 7e14a15)"
+ },
+ "coreDuties": [
+  {
+   "id": "T9355",
+   "duty": "Determine project goals, locations, and equipment needs by studying assignments and consulting with clients ...",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:8249",
+    "task_ratings.csv:72162"
+   ]
+  },
+  {
+   "id": "T9354",
+   "duty": "Perform general office duties, such as scheduling appointments, keeping books, and ordering supplies.",
+   "importance": 4.5,
+   "rows": [
+    "task_statements.csv:8246",
+    "task_ratings.csv:72135"
+   ]
+  },
+  {
+   "id": "T20558",
+   "duty": "Transfer photographs to computers for editing, archiving, and electronic transmission.",
+   "importance": 4.82,
+   "rows": [
+    "task_statements.csv:8239",
+    "task_ratings.csv:72072"
+   ]
+  },
+  {
+   "id": "T9350",
+   "duty": "Review sets of photographs to select the best work.",
+   "importance": 4.45,
+   "rows": [
+    "task_statements.csv:8247",
+    "task_ratings.csv:72144"
+   ]
+  },
+  {
+   "id": "T9343",
+   "duty": "Take pictures of individuals, families, and small groups, either in studio or on location.",
+   "importance": 4.68,
+   "rows": [
+    "task_statements.csv:8242",
+    "task_ratings.csv:72099"
+   ]
+  },
+  {
+   "id": "T9367",
+   "duty": "License the use of photographs through stock photo agencies. (Supplemental)",
+   "importance": 2.56,
+   "rows": [
+    "task_statements.csv:8262",
+    "task_ratings.csv:72279"
+   ]
+  }
+ ],
+ "craftDutiesOutOfProductScope": [
+  "T9344 exposure (8236)",
+  "T9346 lighting (8237)",
+  "T9347 composition (8238)",
+  "T9352/T9357 editing and retouching (8241, 8243) - done in specialist editors",
+  "T9349/T9353 equipment care (8244, 8250)"
+ ],
+ "tools": [
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Genbook",
+   "row": "software_skills.csv:22159"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Blinkbid (bidding/estimates); Intuit QuickBooks",
+   "rows": [
+    "software_skills.csv:22155",
+    "software_skills.csv:22162"
+   ]
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Facebook; WordPress",
+   "rows": [
+    "software_skills.csv:22158",
+    "software_skills.csv:22179"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "name": "Enquiry / booking",
+   "fields": [
+    "client",
+    "shoot type",
+    "date",
+    "location",
+    "package",
+    "deposit"
+   ],
+   "basis": "T9354, T9355"
+  },
+  {
+   "name": "Shoot brief",
+   "fields": [
+    "goals",
+    "shot list",
+    "location",
+    "equipment",
+    "people"
+   ],
+   "basis": "T9355"
+  },
+  {
+   "name": "Contract with usage rights and model release",
+   "fields": [
+    "client",
+    "deliverables",
+    "usage licence",
+    "release signed by subjects",
+    "cancellation terms"
+   ],
+   "basis": "T9367 (licensing); model release is trade practice (unverified)"
+  },
+  {
+   "name": "Gallery / deliverable",
+   "fields": [
+    "project",
+    "files link",
+    "selected images",
+    "delivered at",
+    "accepted"
+   ],
+   "basis": "T20558, T9350"
+  },
+  {
+   "name": "Invoice and balance",
+   "fields": [
+    "deposit",
+    "balance due date",
+    "paid"
+   ],
+   "basis": "T9354 ('keeping books')"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Enquiry from social/WhatsApp/site; check date availability",
+   "duty": "T9354"
+  },
+  {
+   "step": "Consult, send package quote",
+   "duty": "T9355",
+   "decision": "client accepts?",
+   "branches": {
+    "yes": "contract + deposit invoice",
+    "no": "follow up / close"
+   }
+  },
+  {
+   "step": "Contract signed and deposit paid",
+   "decision": "deposit paid by deadline?",
+   "branches": {
+    "yes": "date confirmed",
+    "no": "release the date"
+   }
+  },
+  {
+   "step": "Shoot (physical); collect model releases if images will be used commercially"
+  },
+  {
+   "step": "Cull, edit (outside the product), deliver gallery",
+   "duty": "T9350/T20558",
+   "decision": "client requests changes?",
+   "branches": {
+    "yes": "revision round",
+    "no": "accepted"
+   }
+  },
+  {
+   "step": "Balance invoice; ask for a review; reuse images in marketing only if the release allows",
+   "duty": "T9354"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Copyright in commissioned photographs and the need for releases for commercial use under Trinidad and Tobago's Copyright Act were not checked against primary text in this session. The product's business-level checklist applies (trinidad-compliance-rules.ts:17-58)."
+ },
+ "productGaps": [
+  {
+   "duty": "T9354 booking and deposits",
+   "product": "Booking/Service with deposit settings and deposit invoice (schema.prisma:3815-3817,3877-3880); photography industry template (apps/server/src/modules/onboarding-concierge/industry-templates.ts:101-109)",
+   "status": "covered",
+   "followUp": null
+  },
+  {
+   "duty": "T9355 package quote",
+   "product": "Quote and quote workflow (schema.prisma:3543), quote follow-up automations (automation-constants.ts:319,410)",
+   "status": "covered",
+   "followUp": null
+  },
+  {
+   "duty": "Contract with usage rights",
+   "product": "Contracts module with parties and clause extraction incl. licence clauses (schema.prisma:865,912; apps/server/src/modules/contracts/contract-clause.service.ts:23-25); document drafting (documents module)",
+   "status": "partial",
+   "followUp": "No client e-signature on a contract (grep signature in documents/contracts: drafting guidance only). Shared with the HVAC sign-off and fitness waiver gaps (FU-PILOT-ESIGN)."
+  },
+  {
+   "duty": "Model release (decision before commercial reuse)",
+   "product": "ConsentRecord consentType list has no image/likeness consent (schema.prisma:11396)",
+   "status": "missing",
+   "followUp": "Likeness/usage consent per contact, checked before a social post uses their image (FU-PILOT-IMAGE-CONSENT). Social posting exists (SocialPost model), so the check has a consumer."
+  },
+  {
+   "duty": "T20558/T9350 deliver gallery",
+   "product": "ProjectDeliverable with url and status PENDING/DELIVERED/ACCEPTED (schema.prisma:10722,10734-10736); client portal access with documents/projects toggles (schema.prisma:10801,10810)",
+   "status": "covered (link-based)",
+   "followUp": "No proofing/selection by the client inside the portal. Low priority."
+  },
+  {
+   "duty": "T9354 keep books",
+   "product": "Finance module (see pilot 43-3031.00)",
+   "status": "covered",
+   "followUp": null
+  }
+ ]
+}

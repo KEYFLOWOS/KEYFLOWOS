@@ -1,0 +1,295 @@
+{
+ "schema": "rp-dossier-purpose.lean-dossier.v0 (pilot, not an atlas schema)",
+ "occupationId": "49-9021.00",
+ "title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+ "relevance": {
+  "score": 61.8,
+  "tier": "A",
+  "source": "relevance.csv"
+ },
+ "atlasStatus": "in the 134 baseline (breadth); depth claimed in D103 (scope/DEPTH-CLAIMS.json), mapped by atlas research/WP8 (13 partial, 13 missing ops), not depth-certified",
+ "timing": {
+  "startUtc": "2026-12-11T11:05:50Z",
+  "endUtc": "2026-12-11T11:06:31Z"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; rows cited per fact",
+  "product": "KEYFLOWOS origin/main 04a36de9 (cited files unchanged from 7e14a15)"
+ },
+ "coreDuties": [
+  {
+   "id": "T23575",
+   "duty": "Schedule work with customers and initiate work orders, house requisitions, and orders from stock.",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:15372",
+    "task_ratings.csv:134937"
+   ]
+  },
+  {
+   "id": "T23554",
+   "duty": "Discuss heating or cooling system malfunctions with users to isolate problems or to verify that repairs corrected malfunctions.",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:15368",
+    "task_ratings.csv:134901"
+   ]
+  },
+  {
+   "id": "T23574",
+   "duty": "Estimate, order, pick up, deliver, and install materials and supplies needed ...",
+   "importance": 4.19,
+   "rows": [
+    "task_statements.csv:15373",
+    "task_ratings.csv:134946"
+   ]
+  },
+  {
+   "id": "T23572",
+   "duty": "Keep records of repairs and replacements made and causes of malfunctions.",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:15380",
+    "task_ratings.csv:135009"
+   ]
+  },
+  {
+   "id": "T23563",
+   "duty": "Record and report time, materials, faults, deficiencies, or other unusual occurrences on work orders.",
+   "importance": 4.07,
+   "rows": [
+    "task_statements.csv:15381",
+    "task_ratings.csv:135018"
+   ]
+  },
+  {
+   "id": "T23568",
+   "duty": "Recommend, develop, or perform preventive or general maintenance procedures ...",
+   "importance": 4.09,
+   "rows": [
+    "task_statements.csv:15379",
+    "task_ratings.csv:135000"
+   ]
+  },
+  {
+   "id": "T23564",
+   "duty": "Perform mechanical overhauls and refrigerant reclaiming.",
+   "importance": 4.02,
+   "rows": [
+    "task_statements.csv:15383",
+    "task_ratings.csv:135036"
+   ]
+  },
+  {
+   "id": "T23557",
+   "duty": "Comply with all applicable standards, policies, or procedures, such as safety procedures ...",
+   "importance": 4.15,
+   "rows": [
+    "task_statements.csv:15375",
+    "task_ratings.csv:134964"
+   ]
+  }
+ ],
+ "physicalDutiesOutOfProductScope": [
+  "T23552 test circuits (15369)",
+  "T23553 repair/replace (15370)",
+  "T23561 wiring (15371)",
+  "T23581 leak test (15377)",
+  "T23560 braze (15378)",
+  "T23566 valves (15384)",
+  "and the other install/mount tasks"
+ ],
+ "tools": [
+  {
+   "category": "Facilities management software",
+   "example": "Computerized maintenance management system CMMS",
+   "row": "software_skills.csv:29779"
+  },
+  {
+   "category": "Customer relationship management CRM software",
+   "example": "Contact management systems",
+   "row": "software_skills.csv:29780"
+  },
+  {
+   "category": "Word processing software",
+   "example": "Atlas Construction Business Forms",
+   "row": "software_skills.csv:29776"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Data logging software",
+   "row": "software_skills.csv:29782"
+  }
+ ],
+ "records": [
+  {
+   "name": "Work order / job",
+   "fields": [
+    "customer",
+    "site",
+    "equipment",
+    "fault reported",
+    "technician",
+    "scheduled slot",
+    "status",
+    "time on site",
+    "materials used",
+    "findings",
+    "customer sign-off"
+   ],
+   "basis": "T23575, T23563"
+  },
+  {
+   "name": "Customer equipment register",
+   "fields": [
+    "customer",
+    "site",
+    "make/model",
+    "serial",
+    "install date",
+    "warranty",
+    "service history"
+   ],
+   "basis": "T23572"
+  },
+  {
+   "name": "Quote / estimate",
+   "fields": [
+    "customer",
+    "labour",
+    "materials",
+    "price",
+    "validity",
+    "accepted"
+   ],
+   "basis": "T23574 (estimate)"
+  },
+  {
+   "name": "Refrigerant log",
+   "fields": [
+    "equipment",
+    "refrigerant type",
+    "recovered kg",
+    "charged kg",
+    "technician",
+    "certificate no."
+   ],
+   "basis": "T23564; certificate field is regulatory practice (unverified for T&T)"
+  },
+  {
+   "name": "Maintenance plan",
+   "fields": [
+    "customer",
+    "equipment",
+    "interval",
+    "next due",
+    "price"
+   ],
+   "basis": "T23568"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Customer calls / WhatsApps with a fault or wants an install",
+   "duty": "T23554"
+  },
+  {
+   "step": "Triage and schedule",
+   "duty": "T23575",
+   "decision": "repair visit or install/quote first?",
+   "branches": {
+    "repair": "book a slot, assign technician",
+    "install": "site survey then quote"
+   }
+  },
+  {
+   "step": "Quote",
+   "duty": "T23574",
+   "decision": "customer accepts?",
+   "branches": {
+    "yes": "deposit, order materials, schedule",
+    "no": "close or follow up"
+   }
+  },
+  {
+   "step": "On site: diagnose and fix (physical); record time, materials, findings, photos; customer signs off",
+   "duty": "T23563/T23572",
+   "decision": "fixed on this visit?",
+   "branches": {
+    "yes": "complete",
+    "no": "mark incomplete; order part; reschedule"
+   }
+  },
+  {
+   "step": "Refrigerant handled?",
+   "duty": "T23564",
+   "decision": "recovered or charged refrigerant?",
+   "branches": {
+    "yes": "refrigerant log entry by a certified technician (unverified for T&T)",
+    "no": "none"
+   }
+  },
+  {
+   "step": "Invoice from the job's time and materials; take payment",
+   "duty": "T23563"
+  },
+  {
+   "step": "Offer a maintenance plan; schedule the next preventive visit",
+   "duty": "T23568"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago is a Montreal Protocol party; whether a refrigerant-handling certificate is legally required for technicians, and which body issues it, was not checked against primary text in this session. Electrical work may need a licensed electrician (unverified). The product's business-level checklist (trinidad-compliance-rules.ts:17-74) applies, including premises permits when there is a physical location."
+ },
+ "productGaps": [
+  {
+   "duty": "T23575 schedule work and work orders",
+   "product": "Dispatch jobs: create, assign crew (role TECHNICIAN), complete with proof photos, mark incomplete and reschedule (apps/server/src/modules/continental-ops/dispatch-qr.controller.ts:158-198; types dispatch-qr.types.ts:1-25,172-182). Jobs are stored inside Business.metaData JSON (dispatch-qr.service.ts:709-725), not in a table. Also Bookings for slots (schema.prisma:3857)",
+   "status": "partial",
+   "followUp": "A real work-order record (table) linking customer, site, equipment, booking, time, materials and invoice (FU-PILOT-WORK-ORDER). The JSON store limits reporting and KEY sight."
+  },
+  {
+   "duty": "T23563 record time and materials on the work order",
+   "product": "Completion input is completionNotes + proofPhotos only (dispatch-qr.types.ts:172-175); TimeEntry exists for projects (schema.prisma:4441); stock moves only via delivery notes, goods receipts, stock counts (continental-ops/*.service.ts)",
+   "status": "missing",
+   "followUp": "Time and parts on the job, decrementing van/stock and feeding the invoice (part of FU-PILOT-WORK-ORDER)."
+  },
+  {
+   "duty": "T23574 estimate and quote",
+   "product": "Quote + quote workflow with frozen converted quotes (schema.prisma:3543; atlas WP8 \u00a74 cites quote-workflow.spec.ts QW-01..QW-12); deposits on services (schema.prisma:3815-3817); change orders (schema.prisma:10825)",
+   "status": "covered",
+   "followUp": null
+  },
+  {
+   "duty": "T23572 equipment register and history",
+   "product": "serial registration and warranties with claims (apps/server/src/modules/continental-ops/serial-warranty.controller.ts:109-135; serial-warranty.types.ts:102-113 carries serialNumber, customerId, customerSignedConfirmed)",
+   "status": "partial",
+   "followUp": "Warranty serials are a start; no per-equipment service history joined to jobs (with FU-PILOT-WORK-ORDER)."
+  },
+  {
+   "duty": "T23564 refrigerant log",
+   "product": "grep 'refrigerant' in apps/server/src: no hits",
+   "status": "missing",
+   "followUp": "Refrigerant log (FU-PILOT-REFRIGERANT-LOG); needs a T&T legal check first. Also atlas WP8 gap ('refrigerant log (5)')."
+  },
+  {
+   "duty": "T23568 maintenance plans",
+   "product": "RetainerAgreement/RetainerPeriod (schema.prisma:10751,10778), RecurringInvoice (schema.prisma:5175)",
+   "status": "partial",
+   "followUp": "Recurring billing exists; no recurring preventive-visit scheduling tied to equipment (FU-PILOT-MAINTENANCE-PLAN)."
+  },
+  {
+   "duty": "Customer sign-off on completion",
+   "product": "Evidence types include 'signature' (schema.prisma:10475); warranty registration carries customerSignedConfirmed (serial-warranty.types.ts:53,113); dispatch completion has none (dispatch-qr.types.ts:172-175)",
+   "status": "partial",
+   "followUp": "Bind a customer signature to job completion (atlas WP8 gap #3 'counterparty signature')."
+  },
+  {
+   "duty": "Technician access",
+   "product": "dispatch complete requires bookings write (dispatch-qr.controller.ts:184); team presets have no 'Technician' choice (apps/web/src/app/app/settings/team/page.tsx:150-167)",
+   "status": "partial",
+   "followUp": "Field technician preset (own jobs, bookings write, no money). Feeds FU-ATLAS-PRESET-SCOPES."
+  }
+ ]
+}

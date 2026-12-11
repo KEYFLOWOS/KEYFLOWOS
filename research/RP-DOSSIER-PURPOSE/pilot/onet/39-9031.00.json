@@ -1,0 +1,533 @@
+{
+ "code": "39-9031.00",
+ "source": "O*NET 31.0 pinned CSVs /tmp/claude-0/onet31/db_31_0_csv",
+ "title": "Exercise Trainers and Group Fitness Instructors",
+ "tasks": [
+  {
+   "taskId": "4559",
+   "type": "Core",
+   "task": "Observe participants and inform them of corrective measures necessary for skill improvement.",
+   "row": "task_statements.csv:11929",
+   "importance": 4.9,
+   "importanceRow": "task_ratings.csv:104265",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.1.d.5",
+     "name": "Evaluate capabilities or training needs.",
+     "row": "tasks_to_dwas.csv:15195"
+    },
+    {
+     "dwa": "4.A.4.b.3.f.1",
+     "name": "Teach exercise or fitness techniques.",
+     "row": "tasks_to_dwas.csv:15196"
+    }
+   ]
+  },
+  {
+   "taskId": "4557",
+   "type": "Core",
+   "task": "Offer alternatives during classes to accommodate different levels of fitness.",
+   "row": "task_statements.csv:11930",
+   "importance": 4.81,
+   "importanceRow": "task_ratings.csv:104274",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.f.1",
+     "name": "Teach exercise or fitness techniques.",
+     "row": "tasks_to_dwas.csv:15193"
+    }
+   ]
+  },
+  {
+   "taskId": "4565",
+   "type": "Core",
+   "task": "Monitor participants' progress and adapt programs as needed.",
+   "row": "task_statements.csv:11931",
+   "importance": 4.76,
+   "importanceRow": "task_ratings.csv:104283",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.f.1",
+     "name": "Teach exercise or fitness techniques.",
+     "row": "tasks_to_dwas.csv:15203"
+    }
+   ]
+  },
+  {
+   "taskId": "4558",
+   "type": "Core",
+   "task": "Plan routines, choose appropriate music, and choose different movements for each set of muscles, depending on participants' capabilities and limitations.",
+   "row": "task_statements.csv:11932",
+   "importance": 4.76,
+   "importanceRow": "task_ratings.csv:104292",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.2.l.9",
+     "name": "Develop educational or training programs.",
+     "row": "tasks_to_dwas.csv:15194"
+    }
+   ]
+  },
+  {
+   "taskId": "4566",
+   "type": "Core",
+   "task": "Evaluate individuals' abilities, needs, and physical conditions, and develop suitable training programs to meet any special requirements.",
+   "row": "task_statements.csv:11933",
+   "importance": 4.55,
+   "importanceRow": "task_ratings.csv:104301",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.1.d.5",
+     "name": "Evaluate capabilities or training needs.",
+     "row": "tasks_to_dwas.csv:15204"
+    },
+    {
+     "dwa": "4.A.2.b.2.l.9",
+     "name": "Develop educational or training programs.",
+     "row": "tasks_to_dwas.csv:15205"
+    }
+   ]
+  },
+  {
+   "taskId": "4561",
+   "type": "Core",
+   "task": "Instruct participants in maintaining exertion levels to maximize benefits from exercise routines.",
+   "row": "task_statements.csv:11934",
+   "importance": 4.52,
+   "importanceRow": "task_ratings.csv:104310",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.f.1",
+     "name": "Teach exercise or fitness techniques.",
+     "row": "tasks_to_dwas.csv:15198"
+    }
+   ]
+  },
+  {
+   "taskId": "4562",
+   "type": "Core",
+   "task": "Teach and demonstrate use of gymnastic and training equipment, such as trampolines and weights.",
+   "row": "task_statements.csv:11935",
+   "importance": 4.47,
+   "importanceRow": "task_ratings.csv:104319",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.e.6",
+     "name": "Demonstrate activity techniques or equipment use.",
+     "row": "tasks_to_dwas.csv:15199"
+    },
+    {
+     "dwa": "4.A.4.b.3.f.1",
+     "name": "Teach exercise or fitness techniques.",
+     "row": "tasks_to_dwas.csv:15200"
+    }
+   ]
+  },
+  {
+   "taskId": "4556",
+   "type": "Core",
+   "task": "Explain and enforce safety rules and regulations governing sports, recreational activities, and the use of exercise equipment.",
+   "row": "task_statements.csv:11936",
+   "importance": 4.38,
+   "importanceRow": "task_ratings.csv:104328",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.1.k.10",
+     "name": "Enforce rules or regulations.",
+     "row": "tasks_to_dwas.csv:15191"
+    },
+    {
+     "dwa": "4.A.4.a.1.b.4",
+     "name": "Explain regulations, policies, or procedures.",
+     "row": "tasks_to_dwas.csv:15192"
+    }
+   ]
+  },
+  {
+   "taskId": "4560",
+   "type": "Core",
+   "task": "Teach proper breathing techniques used during physical exertion.",
+   "row": "task_statements.csv:11937",
+   "importance": 4.24,
+   "importanceRow": "task_ratings.csv:104337",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.f.1",
+     "name": "Teach exercise or fitness techniques.",
+     "row": "tasks_to_dwas.csv:15197"
+    }
+   ]
+  },
+  {
+   "taskId": "4563",
+   "type": "Core",
+   "task": "Maintain fitness equipment.",
+   "row": "task_statements.csv:11938",
+   "importance": 4.11,
+   "importanceRow": "task_ratings.csv:104346",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.4.a.2",
+     "name": "Perform basic equipment maintenance.",
+     "row": "tasks_to_dwas.csv:15201"
+    }
+   ]
+  },
+  {
+   "taskId": "4568",
+   "type": "Core",
+   "task": "Provide students with information and resources regarding nutrition, weight control, and lifestyle issues.",
+   "row": "task_statements.csv:11939",
+   "importance": 3.84,
+   "importanceRow": "task_ratings.csv:104355",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.f.7",
+     "name": "Teach health or hygiene practices.",
+     "row": "tasks_to_dwas.csv:15207"
+    }
+   ]
+  },
+  {
+   "taskId": "4564",
+   "type": "Supplemental",
+   "task": "Conduct therapeutic, recreational, or athletic activities.",
+   "row": "task_statements.csv:11943",
+   "importance": 3.83,
+   "importanceRow": "task_ratings.csv:104391",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.1.e.1",
+     "name": "Organize recreational activities or events.",
+     "row": "tasks_to_dwas.csv:15202"
+    }
+   ]
+  },
+  {
+   "taskId": "4567",
+   "type": "Supplemental",
+   "task": "Plan physical education programs to promote development of participants' physical attributes and social skills.",
+   "row": "task_statements.csv:11944",
+   "importance": 3.77,
+   "importanceRow": "task_ratings.csv:104400",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.2.l.9",
+     "name": "Develop educational or training programs.",
+     "row": "tasks_to_dwas.csv:15206"
+    }
+   ]
+  },
+  {
+   "taskId": "4569",
+   "type": "Core",
+   "task": "Administer emergency first aid, wrap injuries, treat minor chronic disabilities, or refer injured persons to physicians.",
+   "row": "task_statements.csv:11940",
+   "importance": 3.72,
+   "importanceRow": "task_ratings.csv:104364",
+   "dwas": [
+    {
+     "dwa": "4.A.4.a.5.g.2",
+     "name": "Administer first aid.",
+     "row": "tasks_to_dwas.csv:15208"
+    }
+   ]
+  },
+  {
+   "taskId": "4575",
+   "type": "Core",
+   "task": "Maintain equipment inventories, and select, store, or issue equipment as needed.",
+   "row": "task_statements.csv:11941",
+   "importance": 3.71,
+   "importanceRow": "task_ratings.csv:104373",
+   "dwas": [
+    {
+     "dwa": "4.A.4.c.3.a.4",
+     "name": "Maintain supply or equipment inventories.",
+     "row": "tasks_to_dwas.csv:15215"
+    },
+    {
+     "dwa": "4.A.4.c.3.c.5",
+     "name": "Distribute resources to patrons or employees.",
+     "row": "tasks_to_dwas.csv:15216"
+    }
+   ]
+  },
+  {
+   "taskId": "4570",
+   "type": "Core",
+   "task": "Advise clients about proper clothing and shoes.",
+   "row": "task_statements.csv:11942",
+   "importance": 3.29,
+   "importanceRow": "task_ratings.csv:104382",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.6.b.3",
+     "name": "Advise customers on the use of products or services.",
+     "row": "tasks_to_dwas.csv:15209"
+    }
+   ]
+  },
+  {
+   "taskId": "4572",
+   "type": "Supplemental",
+   "task": "Teach individual and team sports to participants through instruction and demonstration, using knowledge of sports techniques and of participants' physical capabilities.",
+   "row": "task_statements.csv:11945",
+   "importance": 3.2,
+   "importanceRow": "task_ratings.csv:104409",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.e.6",
+     "name": "Demonstrate activity techniques or equipment use.",
+     "row": "tasks_to_dwas.csv:15210"
+    },
+    {
+     "dwa": "4.A.4.b.3.f.1",
+     "name": "Teach exercise or fitness techniques.",
+     "row": "tasks_to_dwas.csv:15211"
+    }
+   ]
+  },
+  {
+   "taskId": "4573",
+   "type": "Supplemental",
+   "task": "Promote health clubs through membership sales, and record member information.",
+   "row": "task_statements.csv:11946",
+   "importance": 3.11,
+   "importanceRow": "task_ratings.csv:104418",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.h.6",
+     "name": "Maintain client information or service records.",
+     "row": "tasks_to_dwas.csv:15212"
+    },
+    {
+     "dwa": "4.A.4.a.6.b.5",
+     "name": "Sell products or services.",
+     "row": "tasks_to_dwas.csv:15213"
+    },
+    {
+     "dwa": "4.A.4.a.6.c.12",
+     "name": "Promote products, services, or programs.",
+     "row": "tasks_to_dwas.csv:15214"
+    }
+   ]
+  },
+  {
+   "taskId": "4576",
+   "type": "Supplemental",
+   "task": "Organize and conduct competitions and tournaments.",
+   "row": "task_statements.csv:11947",
+   "importance": 2.36,
+   "importanceRow": "task_ratings.csv:104427",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.1.e.1",
+     "name": "Organize recreational activities or events.",
+     "row": "tasks_to_dwas.csv:15217"
+    }
+   ]
+  },
+  {
+   "taskId": "4577",
+   "type": "Supplemental",
+   "task": "Advise participants in use of heat or ultraviolet treatments and hot baths.",
+   "row": "task_statements.csv:11948",
+   "importance": 2.17,
+   "importanceRow": "task_ratings.csv:104436",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.6.a.3",
+     "name": "Provide medical or cosmetic advice for clients.",
+     "row": "tasks_to_dwas.csv:15218"
+    }
+   ]
+  }
+ ],
+ "software": [
+  {
+   "example": "Appointment scheduling software",
+   "category": "Calendar and scheduling software",
+   "hot": "N",
+   "row": "software_skills.csv:25679"
+  },
+  {
+   "example": "BioEx Systems Exercise Expert",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:25680"
+  },
+  {
+   "example": "BioEx Systems Fitness Maker",
+   "category": "Project management software",
+   "hot": "N",
+   "row": "software_skills.csv:25681"
+  },
+  {
+   "example": "BioEx Systems Nutrition Maker Plus",
+   "category": "Medical software",
+   "hot": "N",
+   "row": "software_skills.csv:25682"
+  },
+  {
+   "example": "Blink",
+   "category": "Instant messaging software",
+   "hot": "N",
+   "row": "software_skills.csv:25683"
+  },
+  {
+   "example": "DaySmart Software Appointment-Plus",
+   "category": "Calendar and scheduling software",
+   "hot": "N",
+   "row": "software_skills.csv:25684"
+  },
+  {
+   "example": "DietMaster Systems DietMaster",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:25685"
+  },
+  {
+   "example": "Email software",
+   "category": "Electronic mail software",
+   "hot": "N",
+   "row": "software_skills.csv:25686"
+  },
+  {
+   "example": "EZFacility Trainer Management System",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:25687"
+  },
+  {
+   "example": "ICTraining",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:25688"
+  },
+  {
+   "example": "Intuit QuickBooks",
+   "category": "Accounting software",
+   "hot": "Y",
+   "row": "software_skills.csv:25689"
+  },
+  {
+   "example": "Microsoft Excel",
+   "category": "Spreadsheet software",
+   "hot": "Y",
+   "row": "software_skills.csv:25690"
+  },
+  {
+   "example": "Microsoft Office software",
+   "category": "Office suite software",
+   "hot": "Y",
+   "row": "software_skills.csv:25691"
+  },
+  {
+   "example": "Microsoft Outlook",
+   "category": "Electronic mail software",
+   "hot": "Y",
+   "row": "software_skills.csv:25692"
+  },
+  {
+   "example": "Microsoft PowerPoint",
+   "category": "Presentation software",
+   "hot": "Y",
+   "row": "software_skills.csv:25693"
+  },
+  {
+   "example": "Microsoft Word",
+   "category": "Word processing software",
+   "hot": "Y",
+   "row": "software_skills.csv:25694"
+  },
+  {
+   "example": "MYOB BusinessEssentials",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:25695"
+  },
+  {
+   "example": "Online River Software Personal Trainer Pro",
+   "category": "Project management software",
+   "hot": "N",
+   "row": "software_skills.csv:25696"
+  },
+  {
+   "example": "Sage 50 Accounting",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:25697"
+  },
+  {
+   "example": "Sage Simply Accounting",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:25698"
+  },
+  {
+   "example": "Visual Health Information The Trainer's Exercise Toolbox",
+   "category": "Desktop publishing software",
+   "hot": "N",
+   "row": "software_skills.csv:25699"
+  },
+  {
+   "example": "Web browser software",
+   "category": "Internet browser software",
+   "hot": "N",
+   "row": "software_skills.csv:25700"
+  }
+ ],
+ "topWorkActivities": [
+  {
+   "name": "Performing General Physical Activities",
+   "importance": 4.52,
+   "row": "work_activities.csv:45460"
+  },
+  {
+   "name": "Updating and Using Relevant Knowledge",
+   "importance": 4.24,
+   "row": "work_activities.csv:45452"
+  },
+  {
+   "name": "Establishing and Maintaining Interpersonal Relationships",
+   "importance": 4.14,
+   "row": "work_activities.csv:45484"
+  },
+  {
+   "name": "Thinking Creatively",
+   "importance": 4.1,
+   "row": "work_activities.csv:45450"
+  },
+  {
+   "name": "Performing for or Working Directly with the Public",
+   "importance": 4.1,
+   "row": "work_activities.csv:45492"
+  },
+  {
+   "name": "Training and Teaching Others",
+   "importance": 4.0,
+   "row": "work_activities.csv:45498"
+  },
+  {
+   "name": "Getting Information",
+   "importance": 3.95,
+   "row": "work_activities.csv:45430"
+  },
+  {
+   "name": "Assisting and Caring for Others",
+   "importance": 3.9,
+   "row": "work_activities.csv:45486"
+  },
+  {
+   "name": "Coaching and Developing Others",
+   "importance": 3.86,
+   "row": "work_activities.csv:45502"
+  },
+  {
+   "name": "Organizing, Planning, and Prioritizing Work",
+   "importance": 3.81,
+   "row": "work_activities.csv:45458"
+  }
+ ]
+}

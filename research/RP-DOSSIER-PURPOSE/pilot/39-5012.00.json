@@ -1,0 +1,289 @@
+{
+ "schema": "rp-dossier-purpose.lean-dossier.v0 (pilot, not an atlas schema)",
+ "occupationId": "39-5012.00",
+ "title": "Hairdressers, Hairstylists, and Cosmetologists",
+ "relevance": {
+  "score": 97.4,
+  "tier": "A",
+  "source": "relevance.csv"
+ },
+ "timing": {
+  "startUtc": "2026-12-11T11:03:27Z",
+  "endUtc": "2026-12-11T11:04:16Z",
+  "authoringMinutes": 0.8,
+  "productLookupNote": "the salon-specific product greps (Booking/Service/ConsentRecord/StockMovement/commission/tip/store-order) ran 2026-12-11 ~10:59-11:03Z, before the start stamp, as part of the NEEDS survey; they are not separately timestamped. Honest estimate for this dossier: ~6 min total.",
+  "estimatedTotalMinutes": 6
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs (/tmp/claude-0/onet31/db_31_0_csv, occupation_data.csv sha256 a09eae1d...); rows cited per fact",
+  "product": "KEYFLOWOS origin/main 04a36de9 (files cited are unchanged from 7e14a15, the checked-out tree)"
+ },
+ "coreDuties": [
+  {
+   "id": "T638",
+   "duty": "Schedule client appointments.",
+   "importance": 4.62,
+   "rows": [
+    "task_statements.csv:11734",
+    "task_ratings.csv:102510"
+   ]
+  },
+  {
+   "id": "T640",
+   "duty": "Update and maintain customer information records, such as beauty services provided.",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:11738",
+    "task_ratings.csv:102546"
+   ]
+  },
+  {
+   "id": "T637",
+   "duty": "Analyze patrons' hair and other physical features to determine and recommend beauty treatment or suggest hair styles.",
+   "importance": 4.44,
+   "rows": [
+    "task_statements.csv:11739",
+    "task_ratings.csv:102555"
+   ]
+  },
+  {
+   "id": "T639",
+   "duty": "Bleach, dye, or tint hair, using applicator or brush.",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:11735",
+    "task_ratings.csv:102519"
+   ]
+  },
+  {
+   "id": "T635",
+   "duty": "Keep work stations clean and sanitize tools, such as scissors and combs.",
+   "importance": 4.8,
+   "rows": [
+    "task_statements.csv:11733",
+    "task_ratings.csv:102501"
+   ]
+  },
+  {
+   "id": "T642",
+   "duty": "Operate cash registers to receive payments from patrons. (Supplemental)",
+   "importance": 4.23,
+   "rows": [
+    "task_statements.csv:11747",
+    "task_ratings.csv:102627"
+   ]
+  },
+  {
+   "id": "T643",
+   "duty": "Demonstrate and sell hair care products and cosmetics.",
+   "importance": 4.04,
+   "rows": [
+    "task_statements.csv:11745",
+    "task_ratings.csv:102609"
+   ]
+  },
+  {
+   "id": "T20899",
+   "duty": "Order, display, and maintain supplies.",
+   "importance": 3.82,
+   "rows": [
+    "task_statements.csv:11746",
+    "task_ratings.csv:102618"
+   ]
+  },
+  {
+   "id": "T651",
+   "duty": "Train or supervise other hairstylists, hairdressers, and assistants. (Supplemental)",
+   "importance": 3.66,
+   "rows": [
+    "task_statements.csv:11751",
+    "task_ratings.csv:102663"
+   ]
+  }
+ ],
+ "physicalDutiesOutOfProductScope": [
+  "T636 cut/trim (task_statements.csv:11736)",
+  "T641 shampoo (11737)",
+  "T649 scalp treatment (11740)",
+  "T645 setting/waving (11741)",
+  "T650 beards (11742)",
+  "T646 styling (11743)"
+ ],
+ "tools": [
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Appointment scheduling software",
+   "row": "software_skills.csv:25561"
+  },
+  {
+   "category": "Data base user interface and query software",
+   "example": "Customer information databases",
+   "row": "software_skills.csv:25562"
+  },
+  {
+   "category": "Point of sale POS software",
+   "example": "Sale processing software",
+   "row": "software_skills.csv:25568"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:25564"
+  },
+  {
+   "category": "Web page creation and editing software",
+   "example": "Facebook",
+   "row": "software_skills.csv:25563"
+  }
+ ],
+ "records": [
+  {
+   "name": "Appointment",
+   "fields": [
+    "client",
+    "service",
+    "stylist",
+    "start",
+    "duration",
+    "status",
+    "deposit"
+   ],
+   "basis": "T638"
+  },
+  {
+   "name": "Client service record",
+   "fields": [
+    "client",
+    "date",
+    "service",
+    "products/colour formula used",
+    "patch-test result and date",
+    "notes",
+    "before/after photo"
+   ],
+   "basis": "T640 ('records, such as beauty services provided'); the formula and patch-test fields are trade practice, not O*NET text (unverified)"
+  },
+  {
+   "name": "Sale / receipt",
+   "fields": [
+    "client",
+    "services",
+    "retail items",
+    "tip",
+    "payment method",
+    "stylist"
+   ],
+   "basis": "T642, T643; tip is trade practice (unverified)"
+  },
+  {
+   "name": "Supply stock",
+   "fields": [
+    "item",
+    "on hand",
+    "reorder point",
+    "supplier"
+   ],
+   "basis": "T20899"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Client books (online, phone, WhatsApp, walk-in)",
+   "duty": "T638"
+  },
+  {
+   "step": "Consultation: analyse hair, agree service and price",
+   "duty": "T637",
+   "decision": "chemical service (colour/bleach/relaxer)?",
+   "branches": {
+    "yes": "check patch test on file and in date; if none, do test and rebook (trade practice, unverified)",
+    "no": "proceed"
+   }
+  },
+  {
+   "step": "Perform service (physical; out of product scope) and record what was used",
+   "duty": "T639/T640"
+  },
+  {
+   "step": "Checkout: services + retail products, tip, payment",
+   "duty": "T642/T643",
+   "decision": "client pays now or on account / deposit already paid?",
+   "branches": {
+    "now": "take payment, receipt",
+    "deposit": "net the deposit"
+   }
+  },
+  {
+   "step": "Rebook next visit and follow-up message",
+   "duty": "T638",
+   "decision": "client rebooks at chair?",
+   "branches": {
+    "yes": "book",
+    "no": "reminder in N weeks"
+   }
+  },
+  {
+   "step": "End of day: clean and sanitise stations; count and reorder supplies",
+   "duty": "T635/T20899"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "Trinidad and Tobago: no cosmetology licensing statute was confirmed in this session (not checked against primary text). Business-level duties the product already lists apply (Companies Registry name, BIR tax file, NIS as employer, VAT above the threshold: apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:17-58). Chair-rental vs employee status of stylists affects NIS/PAYE and is a legal question for counsel. Public-health premises rules for salons: unknown."
+ },
+ "productGaps": [
+  {
+   "duty": "T638 schedule appointments",
+   "product": "Booking/Service/Availability models (packages/db/prisma/schema.prisma:3793,3828,3857), Booking status incl. NO_SHOW (schema.prisma:3861 comment), service deposits (schema.prisma:3815-3817, 3877-3880), waitlist (schema.prisma:3900), one overlap guard for all booking paths (apps/server/src/modules/bookings/booking-overlap.spec.ts per atlas research/WP8 \u00a74), public page /book/[slug] (KEYFLOWOS-PRODUCT-AUDIT.md:46), reminder automations (apps/web/src/app/app/automations/components/automation-constants.ts:202,371)",
+   "status": "covered",
+   "followUp": null
+  },
+  {
+   "duty": "T640 client service record",
+   "product": "Contact + ContactNote + ContactMedia (schema.prisma:2507,3278,3363), custom fields (schema.prisma:2689)",
+   "status": "partial",
+   "followUp": "No structured per-visit service record (formula, products used, photos tied to the booking). Custom fields are per contact, not per visit. Suggest: a 'service record' attached to a completed Booking (FU-PILOT-SERVICE-RECORD)."
+  },
+  {
+   "duty": "T637 chemical-service safety check (decision)",
+   "product": "ConsentRecord consentType is marketing|transactional|call_recording|whatsapp|sms|email only (schema.prisma:11396)",
+   "status": "missing",
+   "followUp": "No service-safety consent or test-result gate before a booked chemical service (FU-PILOT-SERVICE-PRECHECK)."
+  },
+  {
+   "duty": "T642/T643 checkout with services + retail + tip",
+   "product": "Invoice/Payment (schema.prisma:3608,3688), online store orders (apps/server/src/modules/site/store-order.service.ts:755), 'Walk-in Client' label in bookings (apps/server/src/modules/bookings/calendar.service.ts:759)",
+   "status": "partial",
+   "followUp": "No counter checkout that closes a booking with service + retail lines and a tip in one step; no tip field found (grep 'tip|gratuity' in schema: none). FU-PILOT-COUNTER-CHECKOUT."
+  },
+  {
+   "duty": "Stylist commission / chair rent (trade practice, not O*NET)",
+   "product": "StaffMember.hourlyRate only (schema.prisma:3777); PayRate periodType hourly|monthly (schema.prisma:2388,2397); grep 'commission' in payroll/staff-performance/bookings: none",
+   "status": "missing",
+   "followUp": "Commission on services/retail per stylist (FU-PILOT-COMMISSION). Owner ruling OQ-ALB-03 / D-399 limits payroll to inputs + export, so this would be a pay input, not statutory payroll."
+  },
+  {
+   "duty": "T20899 order and maintain supplies",
+   "product": "InventoryStock, StockMovement, PurchaseOrder (schema.prisma:5843,5865,6058); stock writes only from marketplace, store orders and continental-ops (grep stockMovement.create/inventoryStock.update), none from bookings",
+   "status": "partial",
+   "followUp": "Back-bar products used in a service do not reduce stock; reorder is manual (FU-PILOT-SERVICE-CONSUMPTION)."
+  },
+  {
+   "duty": "T635 sanitise stations (daily checklist)",
+   "product": "SopDocument (schema.prisma:10958), Evidence type 'checklist' (schema.prisma:10475)",
+   "status": "partial",
+   "followUp": "No recurring checklist template; could be an automation 'schedule.daily' + create_task (automation-constants.ts:59, executor create_task apps/server/src/modules/flow/automation-executor.service.ts:218). Low priority."
+  },
+  {
+   "duty": "T651 supervise assistants; invite a stylist",
+   "product": "Team invite choices Staff/Admin/Front desk/Bookkeeper (apps/web/src/app/app/settings/team/page.tsx:150-167)",
+   "status": "partial",
+   "followUp": "No 'Stylist / service provider' preset (own bookings write, crm read own clients, no revenue). Feeds FU-ATLAS-PRESET-SCOPES."
+  }
+ ],
+ "whatThisFormatDoesNotCarry": [
+  "guards and state machine for booking/payment edge cases",
+  "negative scenarios",
+  "attestation rules"
+ ]
+}

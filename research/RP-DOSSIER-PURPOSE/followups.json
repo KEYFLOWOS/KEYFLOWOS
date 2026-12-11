@@ -1,0 +1,212 @@
+{
+ "schema": "draft follow-up rows in the shape of docs/reconstruction/WORK-LEDGER.json FU-ATLAS-* rows",
+ "writtenOnlyHere": true,
+ "rows": [
+  {
+   "id": "FU-ATLAS-MEMBERSHIPS",
+   "title": "Customer memberships and session credits: the fitness onboarding template sells 'Monthly Membership' and '10-Class Pack' (apps/server/src/modules/onboarding-concierge/industry-templates.ts:88,90) but nothing tracks a customer's entitlement; Subscription is the business's own KEYFLOW plan (packages/db/prisma/schema.prisma:4795) and RecurringInvoice counts no sessions",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 39-9031.00",
+   "note": "entitlement, decrement on check-in (idempotent), expiry, renewal, refund; the state machine belongs in this capability packet, not in an occupation dossier",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-GROUP-CLASSES",
+   "title": "Recurring group sessions with capacity, roster, check-in and waitlist promotion: Booking/Service carry no capacity (schema.prisma:3793-3900); Events have ticket quantity and check-in (schema.prisma:776-822) but no recurrence",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 39-9031.00",
+   "note": "reuse Event check-in or BookingWaitlistEntry (schema.prisma:3900); decide one model",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-WORK-ORDER",
+   "title": "Field work order as a table: dispatch jobs live in Business.metaData JSON (apps/server/src/modules/continental-ops/dispatch-qr.service.ts:709-725) and completion records only notes and photos (dispatch-qr.types.ts:172-175); no time, parts, equipment or invoice link",
+   "lane": "server",
+   "size": "L",
+   "priority": "P2",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 49-9021.00",
+   "note": "joins customer, site, equipment (serial-warranty), booking, TimeEntry, stock movement and invoice; Continental HVAC is the owner's pilot domain (atlas PROTOCOL.md section 10)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-COUNTER-CHECKOUT",
+   "title": "Counter checkout that closes a booking with service and retail lines, a tip and the payment in one step; no tip field exists (schema grep 'tip|gratuity': none); store orders are online only (apps/server/src/modules/site/store-order.service.ts:755)",
+   "lane": "web",
+   "size": "M",
+   "priority": "P2",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 39-5012.00",
+   "note": "salons, barbers, spas; check against the commerce module's invoice workflow",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-ESIGN",
+   "title": "Client signature bound to a document or act: contracts and documents have drafting guidance only (apps/server/src/modules/documents/document-blueprints.ts:22,71); dispatch completion has no sign-off; Evidence has a 'signature' type (schema.prisma:10475) not used by these flows",
+   "lane": "server",
+   "size": "M",
+   "priority": "P2",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 27-4021.00, 39-9031.00, 49-9021.00",
+   "note": "one capability serves contracts (photographers), waivers (fitness), job sign-off (HVAC); matches atlas research/WP8 gap #3",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-SERVICE-CONSENT",
+   "title": "Consent types beyond messaging: ConsentRecord.consentType is marketing|transactional|call_recording|whatsapp|sms|email (schema.prisma:11396); no image/likeness release (checked before a social post uses a client's photo) and no service-safety acknowledgement (patch test, health clearance)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 27-4021.00, 39-5012.00, 39-9031.00",
+   "note": "image consent has a consumer today (SocialPost); health clearance should block booking",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-SERVICE-RECORD",
+   "title": "Per-visit service record on a completed booking (products/formula used, notes, before/after photos); today only per-contact notes, media and custom fields (schema.prisma:3278,3363,2689)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 39-5012.00, 39-9031.00",
+   "note": "salon colour formula, trainer progress log, HVAC findings share the shape",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-SERVICE-CONSUMPTION",
+   "title": "Stock used in a service: bookings never move stock (stockMovement/inventoryStock writes are only in marketplace, store orders and continental-ops); back-bar and van stock are invisible",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 39-5012.00, 49-9021.00",
+   "note": "depends on FU-ATLAS-WORK-ORDER for field jobs",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-COMMISSION",
+   "title": "Commission or chair-rent pay inputs per service provider: StaffMember has hourlyRate only (schema.prisma:3777), PayRate is hourly|monthly (schema.prisma:2397), no commission anywhere in payroll, staff-performance or bookings",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 39-5012.00",
+   "note": "pay inputs only, within owner ruling D-399 (no statutory payroll)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-CASH-UP",
+   "title": "Cash-up and deposit preparation with a second-person check; no deposit-slip or cash-count record in finance",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 43-3031.00",
+   "note": "O*NET 43-3031 T2499/T2500; segregation of duties",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-CHEQUE-REGISTER",
+   "title": "Cheque number and register on bill payments: 'cheque' is mapped to a plain bank payment (apps/server/src/modules/finance/expense-posting.service.ts:35)",
+   "lane": "server",
+   "size": "XS",
+   "priority": "P3",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 43-3031.00",
+   "note": "matches atlas research/WP8 gap #11",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-MAINTENANCE-PLAN",
+   "title": "Recurring preventive visits tied to customer equipment; RetainerAgreement and RecurringInvoice bill on a schedule (schema.prisma:10751,5175) but schedule no visit",
+   "lane": "server",
+   "size": "M",
+   "priority": "P3",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 49-9021.00",
+   "note": "after FU-ATLAS-WORK-ORDER",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-REFRIGERANT-LOG",
+   "title": "Refrigerant recovered/charged log per equipment and technician; no code mentions refrigerant",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 49-9021.00",
+   "note": "needs a Trinidad and Tobago legal check first (unverified whether certification and logs are required)",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-INCIDENT",
+   "title": "Incident record (injury, damage) linked to a booking/job and contact; SupportTicket/HelpdeskTicket are customer-support tickets",
+   "lane": "server",
+   "size": "S",
+   "priority": "P3",
+   "source": "RP-DOSSIER-PURPOSE lean pilot (owner decision LC-D51b), Claude research session, 2026-12-11; draft only, not in WORK-LEDGER; pilot 39-9031.00, 49-9021.00",
+   "note": "",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  }
+ ],
+ "amendmentsToExistingRows": [
+  {
+   "id": "FU-ATLAS-PRESET-SCOPES",
+   "amendment": "note only, for the existing row: the pilot re-derived it from duties (Bookkeeper cannot reconcile: apps/server/src/modules/finance/finance.controller.ts:65-73 vs apps/web/src/app/app/settings/team/page.tsx:159-165) and found two more missing presets: Service provider (stylist/trainer: own bookings write, own clients read, no money) and Field technician (own jobs, bookings write for dispatch complete, apps/server/src/modules/continental-ops/dispatch-qr.controller.ts:184)"
+  }
+ ],
+ "reDerivedExisting": [
+  "FU-ATLAS-PRESET-SCOPES",
+  "FU-ATLAS-FINANCE-JOURNEY"
+ ]
+}

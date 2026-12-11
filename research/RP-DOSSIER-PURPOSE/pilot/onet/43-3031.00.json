@@ -1,0 +1,1209 @@
+{
+ "code": "43-3031.00",
+ "source": "O*NET 31.0 pinned CSVs /tmp/claude-0/onet31/db_31_0_csv",
+ "title": "Bookkeeping, Accounting, and Auditing Clerks",
+ "tasks": [
+  {
+   "taskId": "2487",
+   "type": "Core",
+   "task": "Operate computers programmed with accounting software to record, store, and analyze information.",
+   "row": "task_statements.csv:12532",
+   "importance": 4.76,
+   "importanceRow": "task_ratings.csv:109656",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.1.e.1",
+     "name": "Operate computers or computerized equipment.",
+     "row": "tasks_to_dwas.csv:15957"
+    }
+   ]
+  },
+  {
+   "taskId": "18561",
+   "type": "Supplemental",
+   "task": "Prepare and process payroll information.",
+   "row": "task_statements.csv:12545",
+   "importance": 4.71,
+   "importanceRow": "task_ratings.csv:109773",
+   "dwas": [
+    {
+     "dwa": "4.A.4.c.1.c.4",
+     "name": "Execute sales or other financial transactions.",
+     "row": "tasks_to_dwas.csv:15955"
+    }
+   ]
+  },
+  {
+   "taskId": "2486",
+   "type": "Core",
+   "task": "Check figures, postings, and documents for correct entry, mathematical accuracy, and proper codes.",
+   "row": "task_statements.csv:12533",
+   "importance": 4.68,
+   "importanceRow": "task_ratings.csv:109665",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.2.a.9",
+     "name": "Verify accuracy of financial or transactional data.",
+     "row": "tasks_to_dwas.csv:15956"
+    }
+   ]
+  },
+  {
+   "taskId": "2499",
+   "type": "Supplemental",
+   "task": "Prepare bank deposits by compiling data from cashiers, verifying and balancing receipts, and sending cash, checks, or other forms of payment to banks.",
+   "row": "task_statements.csv:12546",
+   "importance": 4.61,
+   "importanceRow": "task_ratings.csv:109782",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.2.a.9",
+     "name": "Verify accuracy of financial or transactional data.",
+     "row": "tasks_to_dwas.csv:15971"
+    },
+    {
+     "dwa": "4.A.2.a.2.c.3",
+     "name": "Compile data or documentation.",
+     "row": "tasks_to_dwas.csv:15972"
+    },
+    {
+     "dwa": "4.A.2.a.2.d.3",
+     "name": "Prepare cash for deposit or disbursement.",
+     "row": "tasks_to_dwas.csv:15973"
+    }
+   ]
+  },
+  {
+   "taskId": "2488",
+   "type": "Core",
+   "task": "Comply with federal, state, and company policies, procedures, and regulations.",
+   "row": "task_statements.csv:12534",
+   "importance": 4.57,
+   "importanceRow": "task_ratings.csv:109674",
+   "dwas": [
+    {
+     "dwa": "4.A.1.a.2.k.4",
+     "name": "Monitor organizational compliance with regulations.",
+     "row": "tasks_to_dwas.csv:15958"
+    }
+   ]
+  },
+  {
+   "taskId": "2495",
+   "type": "Core",
+   "task": "Operate 10-key calculators, typewriters, and copy machines to perform calculations and produce documents.",
+   "row": "task_statements.csv:12535",
+   "importance": 4.47,
+   "importanceRow": "task_ratings.csv:109683",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.3.a.1",
+     "name": "Operate office equipment.",
+     "row": "tasks_to_dwas.csv:15966"
+    }
+   ]
+  },
+  {
+   "taskId": "2500",
+   "type": "Core",
+   "task": "Receive, record, and bank cash, checks, and vouchers.",
+   "row": "task_statements.csv:12536",
+   "importance": 4.46,
+   "importanceRow": "task_ratings.csv:109692",
+   "dwas": [
+    {
+     "dwa": "4.A.4.c.3.d.1",
+     "name": "Collect deposits, payments or fees.",
+     "row": "tasks_to_dwas.csv:15974"
+    }
+   ]
+  },
+  {
+   "taskId": "2501",
+   "type": "Supplemental",
+   "task": "Calculate and prepare checks for utilities, taxes, and other payments.",
+   "row": "task_statements.csv:12547",
+   "importance": 4.44,
+   "importanceRow": "task_ratings.csv:109791",
+   "dwas": [
+    {
+     "dwa": "4.A.1.b.3.c.1",
+     "name": "Calculate financial data.",
+     "row": "tasks_to_dwas.csv:15975"
+    }
+   ]
+  },
+  {
+   "taskId": "2505",
+   "type": "Supplemental",
+   "task": "Monitor status of loans and accounts to ensure that payments are up to date.",
+   "row": "task_statements.csv:12548",
+   "importance": 4.4,
+   "importanceRow": "task_ratings.csv:109800",
+   "dwas": [
+    {
+     "dwa": "4.A.1.a.2.c.1",
+     "name": "Monitor financial information.",
+     "row": "tasks_to_dwas.csv:15979"
+    }
+   ]
+  },
+  {
+   "taskId": "2503",
+   "type": "Supplemental",
+   "task": "Reconcile records of bank transactions.",
+   "row": "task_statements.csv:12549",
+   "importance": 4.38,
+   "importanceRow": "task_ratings.csv:109809",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.2.d.1",
+     "name": "Reconcile records of sales or other financial transactions.",
+     "row": "tasks_to_dwas.csv:15977"
+    }
+   ]
+  },
+  {
+   "taskId": "2507",
+   "type": "Supplemental",
+   "task": "Compile budget data and documents, based on estimated revenues and expenses and previous budgets.",
+   "row": "task_statements.csv:12550",
+   "importance": 4.33,
+   "importanceRow": "task_ratings.csv:109818",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.2.c.3",
+     "name": "Compile data or documentation.",
+     "row": "tasks_to_dwas.csv:15981"
+    }
+   ]
+  },
+  {
+   "taskId": "2493",
+   "type": "Core",
+   "task": "Code documents according to company procedures.",
+   "row": "task_statements.csv:12537",
+   "importance": 4.32,
+   "importanceRow": "task_ratings.csv:109701",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.1.f.8",
+     "name": "Code data or other information.",
+     "row": "tasks_to_dwas.csv:15964"
+    }
+   ]
+  },
+  {
+   "taskId": "2497",
+   "type": "Core",
+   "task": "Perform financial calculations, such as amounts due, interest charges, balances, discounts, equity, and principal.",
+   "row": "task_statements.csv:12538",
+   "importance": 4.32,
+   "importanceRow": "task_ratings.csv:109710",
+   "dwas": [
+    {
+     "dwa": "4.A.1.b.3.c.1",
+     "name": "Calculate financial data.",
+     "row": "tasks_to_dwas.csv:15968"
+    }
+   ]
+  },
+  {
+   "taskId": "2496",
+   "type": "Core",
+   "task": "Reconcile or note and report discrepancies found in records.",
+   "row": "task_statements.csv:12539",
+   "importance": 4.29,
+   "importanceRow": "task_ratings.csv:109719",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.2.d.1",
+     "name": "Reconcile records of sales or other financial transactions.",
+     "row": "tasks_to_dwas.csv:15967"
+    }
+   ]
+  },
+  {
+   "taskId": "2498",
+   "type": "Core",
+   "task": "Perform general office duties, such as filing, answering telephones, and handling routine correspondence.",
+   "row": "task_statements.csv:12540",
+   "importance": 4.24,
+   "importanceRow": "task_ratings.csv:109728",
+   "dwas": [
+    {
+     "dwa": "4.A.4.a.3.c.11",
+     "name": "Answer telephones to direct calls or provide information.",
+     "row": "tasks_to_dwas.csv:15969"
+    },
+    {
+     "dwa": "4.A.4.c.1.a.2",
+     "name": "File documents or records.",
+     "row": "tasks_to_dwas.csv:15970"
+    }
+   ]
+  },
+  {
+   "taskId": "2502",
+   "type": "Supplemental",
+   "task": "Compare computer printouts to manually maintained journals to determine if they match.",
+   "row": "task_statements.csv:12551",
+   "importance": 4.23,
+   "importanceRow": "task_ratings.csv:109827",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.2.a.9",
+     "name": "Verify accuracy of financial or transactional data.",
+     "row": "tasks_to_dwas.csv:15976"
+    }
+   ]
+  },
+  {
+   "taskId": "2506",
+   "type": "Supplemental",
+   "task": "Transfer details from separate journals to general ledgers or data processing sheets.",
+   "row": "task_statements.csv:12552",
+   "importance": 4.2,
+   "importanceRow": "task_ratings.csv:109836",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.1.f.11",
+     "name": "Convert data among multiple digital or analog formats.",
+     "row": "tasks_to_dwas.csv:15980"
+    }
+   ]
+  },
+  {
+   "taskId": "2494",
+   "type": "Core",
+   "task": "Access computerized financial information to answer general questions as well as those related to specific accounts.",
+   "row": "task_statements.csv:12541",
+   "importance": 4.19,
+   "importanceRow": "task_ratings.csv:109737",
+   "dwas": [
+    {
+     "dwa": "4.A.1.a.1.d.7",
+     "name": "Search files, databases or reference materials to obtain needed information.",
+     "row": "tasks_to_dwas.csv:15965"
+    }
+   ]
+  },
+  {
+   "taskId": "2490",
+   "type": "Core",
+   "task": "Classify, record, and summarize numerical and financial data to compile and keep financial records, using journals and ledgers or computers.",
+   "row": "task_statements.csv:12542",
+   "importance": 4.17,
+   "importanceRow": "task_ratings.csv:109746",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.j.3",
+     "name": "Maintain financial or account records.",
+     "row": "tasks_to_dwas.csv:15961"
+    }
+   ]
+  },
+  {
+   "taskId": "2510",
+   "type": "Supplemental",
+   "task": "Complete and submit tax forms and returns, workers' compensation forms, pension contribution forms, and other government documents.",
+   "row": "task_statements.csv:12553",
+   "importance": 4.17,
+   "importanceRow": "task_ratings.csv:109845",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.m.5",
+     "name": "Prepare documentation for contracts, transactions, or regulatory compliance.",
+     "row": "tasks_to_dwas.csv:15984"
+    }
+   ]
+  },
+  {
+   "taskId": "2491",
+   "type": "Supplemental",
+   "task": "Calculate, prepare, and issue bills, invoices, account statements, and other financial statements according to established procedures.",
+   "row": "task_statements.csv:12554",
+   "importance": 4.16,
+   "importanceRow": "task_ratings.csv:109854",
+   "dwas": [
+    {
+     "dwa": "4.A.1.b.3.c.1",
+     "name": "Calculate financial data.",
+     "row": "tasks_to_dwas.csv:15962"
+    }
+   ]
+  },
+  {
+   "taskId": "2489",
+   "type": "Core",
+   "task": "Debit, credit, and total accounts on computer spreadsheets and databases, using specialized accounting software.",
+   "row": "task_statements.csv:12543",
+   "importance": 4.15,
+   "importanceRow": "task_ratings.csv:109755",
+   "dwas": [
+    {
+     "dwa": "4.A.1.b.3.c.1",
+     "name": "Calculate financial data.",
+     "row": "tasks_to_dwas.csv:15959"
+    },
+    {
+     "dwa": "4.A.3.b.6.j.3",
+     "name": "Maintain financial or account records.",
+     "row": "tasks_to_dwas.csv:15960"
+    }
+   ]
+  },
+  {
+   "taskId": "2508",
+   "type": "Supplemental",
+   "task": "Calculate costs of materials, overhead, and other expenses, based on estimates, quotations and price lists.",
+   "row": "task_statements.csv:12555",
+   "importance": 4.14,
+   "importanceRow": "task_ratings.csv:109863",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.1.a.7",
+     "name": "Calculate costs of goods or services.",
+     "row": "tasks_to_dwas.csv:15982"
+    }
+   ]
+  },
+  {
+   "taskId": "2509",
+   "type": "Core",
+   "task": "Match order forms with invoices, and record the necessary information.",
+   "row": "task_statements.csv:12544",
+   "importance": 4.12,
+   "importanceRow": "task_ratings.csv:109764",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.2.a.9",
+     "name": "Verify accuracy of financial or transactional data.",
+     "row": "tasks_to_dwas.csv:15983"
+    }
+   ]
+  },
+  {
+   "taskId": "2514",
+   "type": "Supplemental",
+   "task": "Prepare purchase orders and expense reports.",
+   "row": "task_statements.csv:12556",
+   "importance": 4.11,
+   "importanceRow": "task_ratings.csv:109872",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.m.5",
+     "name": "Prepare documentation for contracts, transactions, or regulatory compliance.",
+     "row": "tasks_to_dwas.csv:15986"
+    }
+   ]
+  },
+  {
+   "taskId": "2504",
+   "type": "Supplemental",
+   "task": "Prepare trial balances of books.",
+   "row": "task_statements.csv:12557",
+   "importance": 4.08,
+   "importanceRow": "task_ratings.csv:109881",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.j.3",
+     "name": "Maintain financial or account records.",
+     "row": "tasks_to_dwas.csv:15978"
+    }
+   ]
+  },
+  {
+   "taskId": "2492",
+   "type": "Supplemental",
+   "task": "Compile statistical, financial, accounting, or auditing reports and tables pertaining to such matters as cash receipts, expenditures, accounts payable and receivable, and profits and losses.",
+   "row": "task_statements.csv:12558",
+   "importance": 3.97,
+   "importanceRow": "task_ratings.csv:109890",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.2.c.3",
+     "name": "Compile data or documentation.",
+     "row": "tasks_to_dwas.csv:15963"
+    }
+   ]
+  },
+  {
+   "taskId": "2511",
+   "type": "Supplemental",
+   "task": "Maintain inventory records.",
+   "row": "task_statements.csv:12559",
+   "importance": 3.57,
+   "importanceRow": "task_ratings.csv:109899",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.h.7",
+     "name": "Maintain inventory records.",
+     "row": "tasks_to_dwas.csv:15985"
+    }
+   ]
+  }
+ ],
+ "software": [
+  {
+   "example": "Accounts payable software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26862"
+  },
+  {
+   "example": "Accounts receivable software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26863"
+  },
+  {
+   "example": "Accurate NXG",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26864"
+  },
+  {
+   "example": "AcornSystems Corporate Performance Management",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26865"
+  },
+  {
+   "example": "ACS Technologies ACS Financial Suite",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26866"
+  },
+  {
+   "example": "Act!",
+   "category": "Customer relationship management CRM software",
+   "hot": "N",
+   "row": "software_skills.csv:26867"
+  },
+  {
+   "example": "Activant Solutions Activant Prophet 21",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26868"
+  },
+  {
+   "example": "AdaptaSoft CyberPay",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26869"
+  },
+  {
+   "example": "Adobe Acrobat",
+   "category": "Document management software",
+   "hot": "Y",
+   "row": "software_skills.csv:26870"
+  },
+  {
+   "example": "ADP Pay eXpert",
+   "category": "Time accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26871"
+  },
+  {
+   "example": "ADP Workforce Now",
+   "category": "Human resources software",
+   "hot": "N",
+   "row": "software_skills.csv:26872"
+  },
+  {
+   "example": "Advanced Management Systems Software for Wineries",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26873"
+  },
+  {
+   "example": "American HealthTech Financial",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26874"
+  },
+  {
+   "example": "AMS Services AMS Sagitta",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26875"
+  },
+  {
+   "example": "Asset management software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26876"
+  },
+  {
+   "example": "ATX Total Accounting Office",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26877"
+  },
+  {
+   "example": "ATX Total Engagement Office",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26878"
+  },
+  {
+   "example": "Auditing software",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26879"
+  },
+  {
+   "example": "AuditWare financial reporting and auditing software",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26880"
+  },
+  {
+   "example": "Automation Counselors municiPAL",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26881"
+  },
+  {
+   "example": "Best MIP Fund Accounting",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26882"
+  },
+  {
+   "example": "Blackbaud The Financial Edge",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26883"
+  },
+  {
+   "example": "Blackbaud The Raiser's Edge",
+   "category": "Customer relationship management CRM software",
+   "hot": "N",
+   "row": "software_skills.csv:26884"
+  },
+  {
+   "example": "BLS Software Invoice!",
+   "category": "Billing and invoicing software",
+   "hot": "N",
+   "row": "software_skills.csv:26885"
+  },
+  {
+   "example": "Business performance management BPM software",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26886"
+  },
+  {
+   "example": "Cartesis ES Magnitude",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26887"
+  },
+  {
+   "example": "CCIS AccountAbility",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26888"
+  },
+  {
+   "example": "ComputerEase construction accounting software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26889"
+  },
+  {
+   "example": "Corporate Responsibility System Technologies Limited CRSTL Compliance Positioning System",
+   "category": "Compliance software",
+   "hot": "N",
+   "row": "software_skills.csv:26890"
+  },
+  {
+   "example": "Cost accounting software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26891"
+  },
+  {
+   "example": "Customer information control system CICS",
+   "category": "Transaction server software",
+   "hot": "N",
+   "row": "software_skills.csv:26892"
+  },
+  {
+   "example": "CYMA IV Accounting for Windows",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26893"
+  },
+  {
+   "example": "Data entry software",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:26894"
+  },
+  {
+   "example": "Database software",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:26895"
+  },
+  {
+   "example": "Delphi Technology",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26896"
+  },
+  {
+   "example": "Document management system software",
+   "category": "Document management software",
+   "hot": "N",
+   "row": "software_skills.csv:26897"
+  },
+  {
+   "example": "Dropbox",
+   "category": "Cloud-based data access and sharing software",
+   "hot": "N",
+   "row": "software_skills.csv:26898"
+  },
+  {
+   "example": "Epic Systems",
+   "category": "Medical software",
+   "hot": "Y",
+   "row": "software_skills.csv:26899"
+  },
+  {
+   "example": "FaceTime",
+   "category": "Video conferencing software",
+   "hot": "N",
+   "row": "software_skills.csv:26900"
+  },
+  {
+   "example": "Fifth Walk BillingTracker",
+   "category": "Billing and invoicing software",
+   "hot": "N",
+   "row": "software_skills.csv:26901"
+  },
+  {
+   "example": "FileMaker Pro",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:26902"
+  },
+  {
+   "example": "Financial compliance software",
+   "category": "Compliance software",
+   "hot": "N",
+   "row": "software_skills.csv:26903"
+  },
+  {
+   "example": "Financial reporting software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26904"
+  },
+  {
+   "example": "Financial statement software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26905"
+  },
+  {
+   "example": "FlexiFinancials FlexiLedger",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26906"
+  },
+  {
+   "example": "Fund accounting software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26907"
+  },
+  {
+   "example": "General ledger software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26908"
+  },
+  {
+   "example": "Google Docs",
+   "category": "Word processing software",
+   "hot": "Y",
+   "row": "software_skills.csv:26909"
+  },
+  {
+   "example": "Google Drive",
+   "category": "Cloud-based data access and sharing software",
+   "hot": "N",
+   "row": "software_skills.csv:26910"
+  },
+  {
+   "example": "HCSS HeavyBid",
+   "category": "Project management software",
+   "hot": "N",
+   "row": "software_skills.csv:26911"
+  },
+  {
+   "example": "HCSS HeavyJob",
+   "category": "Project management software",
+   "hot": "N",
+   "row": "software_skills.csv:26912"
+  },
+  {
+   "example": "Healthcare common procedure coding system HCPCS",
+   "category": "Medical software",
+   "hot": "N",
+   "row": "software_skills.csv:26913"
+  },
+  {
+   "example": "Heron CrossTie General Ledger",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26914"
+  },
+  {
+   "example": "HMS",
+   "category": "Time accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26915"
+  },
+  {
+   "example": "Human resource management software HRMS",
+   "category": "Human resources software",
+   "hot": "N",
+   "row": "software_skills.csv:26916"
+  },
+  {
+   "example": "IBM Cognos Impromptu",
+   "category": "Business intelligence and data analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26917"
+  },
+  {
+   "example": "IBM Notes",
+   "category": "Electronic mail software",
+   "hot": "N",
+   "row": "software_skills.csv:26918"
+  },
+  {
+   "example": "Infor Global Solutions Starbuilder",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26919"
+  },
+  {
+   "example": "Intrax ProcedureNet",
+   "category": "Compliance software",
+   "hot": "N",
+   "row": "software_skills.csv:26920"
+  },
+  {
+   "example": "Intuit QuickBooks",
+   "category": "Accounting software",
+   "hot": "Y",
+   "row": "software_skills.csv:26921"
+  },
+  {
+   "example": "Iron Mountain Accutrac records management software",
+   "category": "Document management software",
+   "hot": "N",
+   "row": "software_skills.csv:26922"
+  },
+  {
+   "example": "LexisNexis",
+   "category": "Information retrieval or search software",
+   "hot": "N",
+   "row": "software_skills.csv:26923"
+  },
+  {
+   "example": "Medical condition coding software",
+   "category": "Medical software",
+   "hot": "N",
+   "row": "software_skills.csv:26924"
+  },
+  {
+   "example": "Medical procedure coding software",
+   "category": "Medical software",
+   "hot": "N",
+   "row": "software_skills.csv:26925"
+  },
+  {
+   "example": "MEDITECH software",
+   "category": "Medical software",
+   "hot": "Y",
+   "row": "software_skills.csv:26926"
+  },
+  {
+   "example": "MethodWare ProAudit Advisor",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26927"
+  },
+  {
+   "example": "Microsoft Access",
+   "category": "Data base user interface and query software",
+   "hot": "Y",
+   "row": "software_skills.csv:26928"
+  },
+  {
+   "example": "Microsoft Dynamics",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26929"
+  },
+  {
+   "example": "Microsoft Dynamics GP",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26930"
+  },
+  {
+   "example": "Microsoft Excel",
+   "category": "Spreadsheet software",
+   "hot": "Y",
+   "row": "software_skills.csv:26931"
+  },
+  {
+   "example": "Microsoft Exchange",
+   "category": "Electronic mail software",
+   "hot": "N",
+   "row": "software_skills.csv:26932"
+  },
+  {
+   "example": "Microsoft Internet Explorer",
+   "category": "Internet browser software",
+   "hot": "N",
+   "row": "software_skills.csv:26933"
+  },
+  {
+   "example": "Microsoft Office software",
+   "category": "Office suite software",
+   "hot": "Y",
+   "row": "software_skills.csv:26934"
+  },
+  {
+   "example": "Microsoft Outlook",
+   "category": "Electronic mail software",
+   "hot": "Y",
+   "row": "software_skills.csv:26935"
+  },
+  {
+   "example": "Microsoft PowerPoint",
+   "category": "Presentation software",
+   "hot": "Y",
+   "row": "software_skills.csv:26936"
+  },
+  {
+   "example": "Microsoft Project",
+   "category": "Project management software",
+   "hot": "Y",
+   "row": "software_skills.csv:26937"
+  },
+  {
+   "example": "Microsoft Publisher",
+   "category": "Desktop publishing software",
+   "hot": "N",
+   "row": "software_skills.csv:26938"
+  },
+  {
+   "example": "Microsoft SharePoint",
+   "category": "Document management software",
+   "hot": "Y",
+   "row": "software_skills.csv:26939"
+  },
+  {
+   "example": "Microsoft Windows",
+   "category": "Operating system software",
+   "hot": "Y",
+   "row": "software_skills.csv:26940"
+  },
+  {
+   "example": "Microsoft Word",
+   "category": "Word processing software",
+   "hot": "Y",
+   "row": "software_skills.csv:26941"
+  },
+  {
+   "example": "NetSuite ERP",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26942"
+  },
+  {
+   "example": "New Millennium Communications Genesis Accounting",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26943"
+  },
+  {
+   "example": "OmniRIM Records Management Suite",
+   "category": "Document management software",
+   "hot": "N",
+   "row": "software_skills.csv:26944"
+  },
+  {
+   "example": "Oracle Database",
+   "category": "Data base user interface and query software",
+   "hot": "Y",
+   "row": "software_skills.csv:26945"
+  },
+  {
+   "example": "Oracle E-Business Suite Financials",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26946"
+  },
+  {
+   "example": "Oracle Fusion Applications",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26947"
+  },
+  {
+   "example": "Oracle Hyperion",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26948"
+  },
+  {
+   "example": "Oracle JD Edwards EnterpriseOne",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26949"
+  },
+  {
+   "example": "Oracle PeopleSoft",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "Y",
+   "row": "software_skills.csv:26950"
+  },
+  {
+   "example": "Oracle PeopleSoft Financials",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26951"
+  },
+  {
+   "example": "Paisley AutoAudit",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26952"
+  },
+  {
+   "example": "Paisley Cardmap",
+   "category": "Compliance software",
+   "hot": "N",
+   "row": "software_skills.csv:26953"
+  },
+  {
+   "example": "Paisley Focus Control Assurance",
+   "category": "Compliance software",
+   "hot": "N",
+   "row": "software_skills.csv:26954"
+  },
+  {
+   "example": "Paisley IssueTrack",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26955"
+  },
+  {
+   "example": "Paisley RiskNavigator",
+   "category": "Compliance software",
+   "hot": "N",
+   "row": "software_skills.csv:26956"
+  },
+  {
+   "example": "Payroll software",
+   "category": "Time accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26957"
+  },
+  {
+   "example": "Pentana audit work system PAWS",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26958"
+  },
+  {
+   "example": "PROPHIX Enterprise",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26959"
+  },
+  {
+   "example": "Quicken",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26960"
+  },
+  {
+   "example": "Records management software",
+   "category": "Document management software",
+   "hot": "N",
+   "row": "software_skills.csv:26961"
+  },
+  {
+   "example": "Roundtable Software Advantage Accounting System",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26962"
+  },
+  {
+   "example": "RSM McGladrey Advanced Practice Solutions Paperless Audit",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26963"
+  },
+  {
+   "example": "RSM McGladrey Auditor Assistant",
+   "category": "Financial analysis software",
+   "hot": "N",
+   "row": "software_skills.csv:26964"
+  },
+  {
+   "example": "Sage 100 Contractor",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:26965"
+  },
+  {
+   "example": "Sage 100 ERP",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26966"
+  },
+  {
+   "example": "Sage 50 Accounting",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26967"
+  },
+  {
+   "example": "Sage EDP Payroll Tax",
+   "category": "Compliance software",
+   "hot": "N",
+   "row": "software_skills.csv:26968"
+  },
+  {
+   "example": "SAP Business Objects",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "N",
+   "row": "software_skills.csv:26969"
+  },
+  {
+   "example": "SAP BusinessObjects Data Integrator",
+   "category": "Enterprise application integration software",
+   "hot": "N",
+   "row": "software_skills.csv:26970"
+  },
+  {
+   "example": "SAP Concur",
+   "category": "Accounting software",
+   "hot": "Y",
+   "row": "software_skills.csv:26971"
+  },
+  {
+   "example": "SAP Crystal Reports",
+   "category": "Data base reporting software",
+   "hot": "N",
+   "row": "software_skills.csv:26972"
+  },
+  {
+   "example": "SAP software",
+   "category": "Enterprise resource planning ERP software",
+   "hot": "Y",
+   "row": "software_skills.csv:26973"
+  },
+  {
+   "example": "Skype",
+   "category": "Desktop communications software",
+   "hot": "N",
+   "row": "software_skills.csv:26974"
+  },
+  {
+   "example": "Softrax Revenue Management",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26975"
+  },
+  {
+   "example": "Tax software",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26976"
+  },
+  {
+   "example": "Tumbleweed SecureTransport",
+   "category": "Transaction server software",
+   "hot": "N",
+   "row": "software_skills.csv:26977"
+  },
+  {
+   "example": "UA Business Software Professional Edition",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:26978"
+  },
+  {
+   "example": "Yardi software",
+   "category": "Data base user interface and query software",
+   "hot": "Y",
+   "row": "software_skills.csv:26979"
+  }
+ ],
+ "topWorkActivities": [
+  {
+   "name": "Working with Computers",
+   "importance": 4.46,
+   "row": "work_activities.csv:47928"
+  },
+  {
+   "name": "Getting Information",
+   "importance": 4.26,
+   "row": "work_activities.csv:47890"
+  },
+  {
+   "name": "Documenting/Recording Information",
+   "importance": 4.05,
+   "row": "work_activities.csv:47936"
+  },
+  {
+   "name": "Establishing and Maintaining Interpersonal Relationships",
+   "importance": 3.97,
+   "row": "work_activities.csv:47944"
+  },
+  {
+   "name": "Communicating with Supervisors, Peers, or Subordinates",
+   "importance": 3.82,
+   "row": "work_activities.csv:47940"
+  },
+  {
+   "name": "Processing Information",
+   "importance": 3.72,
+   "row": "work_activities.csv:47902"
+  },
+  {
+   "name": "Organizing, Planning, and Prioritizing Work",
+   "importance": 3.71,
+   "row": "work_activities.csv:47918"
+  },
+  {
+   "name": "Identifying Objects, Actions, and Events",
+   "importance": 3.7,
+   "row": "work_activities.csv:47894"
+  },
+  {
+   "name": "Performing Administrative Activities",
+   "importance": 3.68,
+   "row": "work_activities.csv:47966"
+  },
+  {
+   "name": "Communicating with People Outside the Organization",
+   "importance": 3.57,
+   "row": "work_activities.csv:47942"
+  }
+ ]
+}

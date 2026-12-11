@@ -1,0 +1,4329 @@
+[
+ {
+  "id": "PW-DISC-3a5aa3f9b83aff20",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Drainage worker",
+  "canonicalCandidate": "47-2151.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3a5e887417984773",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Maritime instructor",
+  "canonicalCandidate": "25-1194.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3a6e23bbfb50d202",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Textile dyeing technician",
+  "canonicalCandidate": "51-6061.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-3ae1e06682ad4720",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Gas compression operator",
+  "canonicalCandidate": "53-7071.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-3ae6bf5afd2b1e6c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Process server",
+  "canonicalCandidate": "43-5021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3b039cf4b923e458",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "School admissions clerk",
+  "canonicalCandidate": "43-4171.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3b98ab027f72b05c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Seaport customs clearance officer",
+  "canonicalCandidate": "13-1041.08",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3bc5649ace801b2a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Demolition worker",
+  "canonicalCandidate": "47-2061.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3be535481b0a20d4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Border services officer",
+  "canonicalCandidate": "33-3051.04",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-3bf133b761381544",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Manufacturing test engineer",
+  "canonicalCandidate": "17-2112.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3bfed6f6b03567f0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Data governance specialist",
+  "canonicalCandidate": "15-1211.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3d3616b894ae0cf5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Credit union officer",
+  "canonicalCandidate": "13-2072.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3d4b8525b7728d75",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Chief actuary",
+  "canonicalCandidate": "15-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3d5b63ef04f75b19",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Cold chain coordinator",
+  "canonicalCandidate": "13-1081.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3da0ca96aefc5f61",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "User experience writer",
+  "canonicalCandidate": "27-3042.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3e0defb23b9e5592",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Restorative justice facilitator",
+  "canonicalCandidate": "23-1022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3e1a48cc5a138712",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Battery storage technician",
+  "canonicalCandidate": "49-2094.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3e72074dcbab8d98",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Biosafety officer",
+  "canonicalCandidate": "19-5011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3eea9edec7a1731e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Marine claims adjuster",
+  "canonicalCandidate": "13-1031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3efa9f4d32808bb3",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Rolling mill operator",
+  "canonicalCandidate": "51-4023.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-3f064fe63b8e8c2e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Spacecraft integration technician",
+  "canonicalCandidate": "17-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3f3a8ebd2ab92c1b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Dental technician",
+  "canonicalCandidate": "51-9081.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-3f3fbcb769da52ff",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Academic adviser",
+  "canonicalCandidate": "21-1012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3f6b49db3923332d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Aquaculture feed technician",
+  "canonicalCandidate": "45-2093.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3f8a8ae943bd7f54",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Educational accessibility specialist",
+  "canonicalCandidate": "25-9031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3f9bd9387dfef4d0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Underwater inspection technician",
+  "canonicalCandidate": "49-9092.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3fc0c04eaeaf19bb",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Managing director",
+  "canonicalCandidate": "11-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3fcfaaea6f6bf4e8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Trade finance officer",
+  "canonicalCandidate": "13-2051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-3fd8406c60896511",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Firefighter",
+  "canonicalCandidate": "33-2011.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-3ff7b3ab35dba3c2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Land survey technician",
+  "canonicalCandidate": "17-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4073cb8f63d5fd1c",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Treasury dealer",
+  "canonicalCandidate": "41-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-409859b77266151f",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Coconut grower",
+  "canonicalCandidate": "11-9013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-410beba930f919e8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Film colourist",
+  "canonicalCandidate": "27-4032.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4122429e98cfb007",
+  "sources": [
+   "evals/rereview-candidates.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Employee benefits broker",
+  "canonicalCandidate": "41-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-412f81c60e2670d6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Ambulance driver",
+  "canonicalCandidate": "53-3011.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-41593c7dfed929f5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Marketplace seller",
+  "canonicalCandidate": "13-1199.06",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-41b756d351e78267",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Battery recycling technician",
+  "canonicalCandidate": "47-4041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-41da6ed71944254f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Agricultural technical aide",
+  "canonicalCandidate": "19-4012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-41f2ccea150ee6cd",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Investment operations analyst",
+  "canonicalCandidate": "13-2051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-422cce243a02f086",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Meat vendor",
+  "canonicalCandidate": "51-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-42447e2555f79e30",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Food packaging technologist",
+  "canonicalCandidate": "19-1012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-42a90af6cf522dc1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Paediatrician",
+  "canonicalCandidate": "29-1221.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-42abf9c429f559e1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Construction labourer",
+  "canonicalCandidate": "47-2061.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-42cc848a9f5ec37a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Composer",
+  "canonicalCandidate": "27-2041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-438329091a727a30",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Operating theatre technician",
+  "canonicalCandidate": "29-2055.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-440293adade87a8d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Hydropower technician",
+  "canonicalCandidate": "51-8013.04",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-444d3daa895f6e90",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Business process analyst",
+  "canonicalCandidate": "13-1111.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-44e6e63e66aa4b94",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Insurance fraud analyst",
+  "canonicalCandidate": "13-2099.04",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-44e9cf2326ab2934",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Subscription billing operations specialist",
+  "canonicalCandidate": "43-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-452082293a0b2b83",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Parliamentary researcher",
+  "canonicalCandidate": "19-3094.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-45768aa3da9be124",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Emergency management officer",
+  "canonicalCandidate": "11-9161.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-45beae6d3a96fb88",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Education programme evaluator",
+  "canonicalCandidate": "25-9031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4607b4176b5d8679",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "AI safety researcher",
+  "canonicalCandidate": "15-1221.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-465eb93108f2e0fb",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Insurance compliance specialist",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-46c8e037a65f6804",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Weaving machine operator",
+  "canonicalCandidate": "51-6063.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-46d7600bd78ff9a0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "IT service desk manager",
+  "canonicalCandidate": "11-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-46f4eedc072e9f75",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Marine refrigeration technician",
+  "canonicalCandidate": "49-9021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-472de1493fc9f9ed",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "AI evaluation specialist",
+  "canonicalCandidate": "15-1253.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-473de4c451287805",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Oncologist",
+  "canonicalCandidate": "29-1216.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-474fc02c270b6502",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Steelpan performer",
+  "canonicalCandidate": "27-2042.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4799ac443e8712ff",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Geotechnical engineer",
+  "canonicalCandidate": "17-2051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-479a8613186bd99f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Programme director",
+  "canonicalCandidate": "13-1082.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-47ddf2166dbb7926",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Equal opportunity investigator",
+  "canonicalCandidate": "13-1041.03",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-480e2f1c6c2a1ad7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Arbitration case manager",
+  "canonicalCandidate": "23-1022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-480ef98d99134886",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Marina attendant",
+  "canonicalCandidate": "53-6031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4838af84c0e2d406",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Public information officer",
+  "canonicalCandidate": "27-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-483b6b6354b3da50",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Product manager",
+  "canonicalCandidate": "11-2021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-485702fda1dae412",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Municipal licensing officer",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-496845a05893fd75",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Customs and excise collector",
+  "canonicalCandidate": "13-2081.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4978726ccd44a4d1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Dental therapist",
+  "canonicalCandidate": "29-1021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-49a7ef552db1dbe4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Oilfield production technician",
+  "canonicalCandidate": "51-8093.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4a76ceb7235b0245",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Entomologist",
+  "canonicalCandidate": "19-1029.04",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4b0214cc9ad875e6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Bookstore manager",
+  "canonicalCandidate": "41-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4b990150dd3ff49d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Public sector monitoring and evaluation officer",
+  "canonicalCandidate": "13-1111.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4bb124deeaad02a6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Casting director",
+  "canonicalCandidate": "27-2012.04",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-4bd540e5762bf1e7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "E-learning content producer",
+  "canonicalCandidate": "25-9031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4bdcf49213e2e372",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Aquaculture technician",
+  "canonicalCandidate": "45-2093.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4c0a504c6c22131d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Building inspector",
+  "canonicalCandidate": "47-4011.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-4c412e58ecc3c25a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Prop maker",
+  "canonicalCandidate": "27-1027.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4c99b107c90af2e9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Dispensary assistant",
+  "canonicalCandidate": "29-2052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4c99b41bf65869f8",
+  "sources": [
+   "evals/rereview-candidates.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Claims handler",
+  "canonicalCandidate": "13-1031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4cdcae11320d0364",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Diagnostic medical sonographer",
+  "canonicalCandidate": "29-2032.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-4cfefc69a8c947a1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Veterinary technician",
+  "canonicalCandidate": "29-2056.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-4d5276474d7cc142",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Religious officiant",
+  "canonicalCandidate": "21-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4d6a00c1f2877ce0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Food bank coordinator",
+  "canonicalCandidate": "11-9151.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4da98ca6d12a5f9d",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Fish hatchery manager",
+  "canonicalCandidate": "11-9013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4df1893ea0ff1cdc",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Import agent",
+  "canonicalCandidate": "13-1041.08",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4dff89a72bc291d5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Vice principal",
+  "canonicalCandidate": "11-9032.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4e182a70b0ecd2de",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Database administrator",
+  "canonicalCandidate": "15-1242.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-4e7131e85ae1002d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Property leasing agent",
+  "canonicalCandidate": "41-9022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4e747f1b14e5684d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Order fulfilment coordinator",
+  "canonicalCandidate": "43-5071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4ea4d6aecc32a668",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Research ethics coordinator",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4ec72728c7b5c5b0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "LNG terminal operator",
+  "canonicalCandidate": "51-8092.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4f4c176fb4db3045",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Biomedical laboratory scientist",
+  "canonicalCandidate": "29-2011.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-4f597e849c1b6b31",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Substance use counsellor",
+  "canonicalCandidate": "21-1011.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-4fb38c8189ef20be",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Artisanal fisher",
+  "canonicalCandidate": "45-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4fc10007e4ebe32c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Leather goods repairer",
+  "canonicalCandidate": "51-6041.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-4fd1c176fd2f8763",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Data annotator",
+  "canonicalCandidate": "43-9021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-4fe93ea1609db1da",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Rubber processing operator",
+  "canonicalCandidate": "51-9041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-503c46efd49d03b1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Financial planning adviser",
+  "canonicalCandidate": "13-2052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-50c9c4aeb40b5b20",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Actor",
+  "canonicalCandidate": "27-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-50cfb41a0595a84e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Foreign exchange teller",
+  "canonicalCandidate": "43-3071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-510a03f62164d2f6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Management accountant",
+  "canonicalCandidate": "13-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-511f9f12528802be",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Low-code developer",
+  "canonicalCandidate": "15-1252.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5152072551dac660",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Building caretaker",
+  "canonicalCandidate": "37-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-516c8e109728ab6a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Art teacher",
+  "canonicalCandidate": "25-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-51c43dbfb9381bbb",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Sommelier",
+  "canonicalCandidate": "35-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-51e736bbd0ca1de2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Photonics engineer",
+  "canonicalCandidate": "17-2199.07",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5224be6f5ff96308",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Physicist",
+  "canonicalCandidate": "19-2012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-52337548885a17ce",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Animal control officer",
+  "canonicalCandidate": "33-9011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-52a469e4d8e95cc9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Veterinarian",
+  "canonicalCandidate": "29-1131.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-52cf4df716048b6f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Elder care assistant",
+  "canonicalCandidate": "31-1122.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5317df9c3b7c9e85",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Data centre facilities engineer",
+  "canonicalCandidate": "11-3013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-53612ce53eff839b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Driving examiner",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-53b3e3435d8fc9ca",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Pest control technician",
+  "canonicalCandidate": "37-2021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-53ffb4fd7b884ca6",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Forest fire lookout",
+  "canonicalCandidate": "33-2022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-540aa43c01c9323e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Insurance loss adjuster",
+  "canonicalCandidate": "13-1031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5415daec2f2de367",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Steelpan instrument repairer",
+  "canonicalCandidate": "49-9063.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-54522b652506bc38",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Freight forwarder",
+  "canonicalCandidate": "43-5011.01",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5456843a3d1ab3db",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Motor damage appraiser",
+  "canonicalCandidate": "13-1032.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-551414eb467f374b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Village craft producer",
+  "canonicalCandidate": "27-1012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-556d4b6db58b86b7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Optical retail assistant",
+  "canonicalCandidate": "29-2081.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-55814c784214fdca",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Pension administration officer",
+  "canonicalCandidate": "13-1141.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-55874adc561dbc71",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Bankruptcy administrator",
+  "canonicalCandidate": "23-1011.00",
+  "semanticRelation": "related"
+ },
+ {
+  "id": "PW-DISC-55a684f61a72a1df",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Sports grounds manager",
+  "canonicalCandidate": "37-1012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-55f3aecf0e5dcd0e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Sports field maintenance worker",
+  "canonicalCandidate": "37-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-562b5755a009d385",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Community manager",
+  "canonicalCandidate": "11-2032.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-564e9e3118074a26",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Land surveyor",
+  "canonicalCandidate": "17-1022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-566ee82fb79a620b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Seaweed farmer",
+  "canonicalCandidate": "11-9013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-56bcd10a27de1e45",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Municipal inspector",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-56f4e1e53515ebca",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Tour excursion operator",
+  "canonicalCandidate": "39-7011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5735d2a1bef2115a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Import compliance specialist",
+  "canonicalCandidate": "13-1041.08",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-573e0f9a29222c0b",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Research software engineer",
+  "canonicalCandidate": "15-1252.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5741c9b90becfece",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Agronomist",
+  "canonicalCandidate": "19-1013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-577b2086c6465df9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Retail store supervisor",
+  "canonicalCandidate": "41-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-578b356a74b21988",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Mail carrier",
+  "canonicalCandidate": "43-5052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-579dd52d6c694616",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Cinematographer",
+  "canonicalCandidate": "27-4031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-57bec1806e513767",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Event producer",
+  "canonicalCandidate": "13-1121.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-586a171ba04e69f1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Embalmer",
+  "canonicalCandidate": "39-4011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-58c4f7a136b63d19",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "UI designer",
+  "canonicalCandidate": "15-1255.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-59458508a0827cff",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Founder",
+  "canonicalCandidate": "11-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-599d43abb7a92ab9",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Slaughterhouse worker",
+  "canonicalCandidate": "51-3023.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-59ca7b43de6355f5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Traffic engineer",
+  "canonicalCandidate": "17-2051.01",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-59f7a7a26e893526",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Foreign exchange trader",
+  "canonicalCandidate": "41-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5a2291b634d0f376",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Sports event coordinator",
+  "canonicalCandidate": "13-1121.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5a8cd4e2daa52e61",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Nurse educator",
+  "canonicalCandidate": "25-1072.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5abf7d4f036678b6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Subrogation specialist",
+  "canonicalCandidate": "13-1031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5aded0bdf91e2da3",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Hydrologist",
+  "canonicalCandidate": "19-2043.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5b195f92fb0f63c4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Childminder",
+  "canonicalCandidate": "39-9011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5b8e37d748fcd10b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Branch manager",
+  "canonicalCandidate": "11-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5bb7a2fcd0a46a86",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Destination management specialist",
+  "canonicalCandidate": "13-1121.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5c456522e6aa9eb1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Transport planner",
+  "canonicalCandidate": "19-3051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5cf30a5e7cd99d76",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Driller",
+  "canonicalCandidate": "47-5012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5d159b0e63daa602",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Last-mile delivery planner",
+  "canonicalCandidate": "13-1081.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5d31bc11608adb26",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Cocoa farmer",
+  "canonicalCandidate": "11-9013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5d38e5e8ff6119fa",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Semiconductor technician",
+  "canonicalCandidate": "51-9141.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5da94256a72d9fbd",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Solicitor",
+  "canonicalCandidate": "23-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5df5a972128e915d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Cash management specialist",
+  "canonicalCandidate": "13-2051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5dffe5ae92d3f92e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Guest relations officer",
+  "canonicalCandidate": "43-4081.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5e0dcd396e5d7846",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Energy efficiency assessor",
+  "canonicalCandidate": "47-4011.01",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5e0e2ac0c07c8213",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Order picker",
+  "canonicalCandidate": "53-7065.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5e6917ccc4423440",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "Livestream producer",
+  "canonicalCandidate": "27-2012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5ea495fc2d58b6a0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Community kitchen worker",
+  "canonicalCandidate": "35-2021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5ea4e32caf206dda",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "API integration specialist",
+  "canonicalCandidate": "15-1252.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5ee47f99fa89302e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Handyperson",
+  "canonicalCandidate": "49-9071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5f08194e4eb19a3c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Glass furnace operator",
+  "canonicalCandidate": "51-9051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5f2d0c8752904088",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Furnace operator",
+  "canonicalCandidate": "51-4051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5f61a35301dc8fc6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Accounting teacher",
+  "canonicalCandidate": "25-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-5f66d73ab6c0ad62",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Academic programme coordinator",
+  "canonicalCandidate": "11-9033.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-600edc8c0371d7bd",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Building automation technician",
+  "canonicalCandidate": "49-9021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6011674d520726b5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Medical receptionist",
+  "canonicalCandidate": "43-6013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6033c0c26659be45",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Stage rigging technician",
+  "canonicalCandidate": "49-9096.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-607116a89f4f8f34",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Banqueting coordinator",
+  "canonicalCandidate": "13-1121.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-60ecc50303e7391a",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "AI operations specialist",
+  "canonicalCandidate": "15-1244.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-613c1ab10b04010d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Legal aid officer",
+  "canonicalCandidate": "23-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-614af9f934d6d699",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "Wholesale trader",
+  "canonicalCandidate": "41-4012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6158d69464fee7d9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Fish processing worker",
+  "canonicalCandidate": "51-3022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-617aeec3b378f60d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Mortgage adviser",
+  "canonicalCandidate": "13-2072.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-61808d6c76a65bf4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Climate risk analyst",
+  "canonicalCandidate": "13-2054.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-61a98be6d51e08b8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Pathologist",
+  "canonicalCandidate": "29-1222.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-61b6e68fa7f11593",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Rail driver",
+  "canonicalCandidate": "53-4011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-61e4f9b147e5ab6c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Drama teacher",
+  "canonicalCandidate": "25-1121.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-621ed4b06c9d79da",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Medical equipment technician",
+  "canonicalCandidate": "49-9062.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-626045e8d98a8968",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Drilling fluids technician",
+  "canonicalCandidate": "19-4043.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-628ad2c465688100",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Business analyst",
+  "canonicalCandidate": "13-1111.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-62d7b4a953bddc24",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Content creator",
+  "canonicalCandidate": "27-3043.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-63634b8173eb3843",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Food microbiologist",
+  "canonicalCandidate": "19-1012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-637be5c8a3bbb3d1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Road traffic enforcement officer",
+  "canonicalCandidate": "33-3051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-63c8fd411814d58d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "University provost",
+  "canonicalCandidate": "11-9033.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-63dbabfe11679ae0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Credit risk modeller",
+  "canonicalCandidate": "13-2054.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-63ed1047c84d70d4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Insurance account executive",
+  "canonicalCandidate": "41-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-640c634f764bc396",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Nonprofit programme officer",
+  "canonicalCandidate": "11-9151.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-64397b2ce6c58f3a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Television producer",
+  "canonicalCandidate": "27-2012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6484d8a183774d61",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Costume maker",
+  "canonicalCandidate": "51-6052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6498e079d2e6247b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Anti-money laundering analyst",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-64c993239f4330a4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Nail technician",
+  "canonicalCandidate": "39-5092.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-64e760672d1d9a84",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Branch operations officer",
+  "canonicalCandidate": "43-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-64e9b3cf4e74eac8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Customer relationship management administrator",
+  "canonicalCandidate": "15-1242.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-652672a326e57f96",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Sports scout",
+  "canonicalCandidate": "27-2022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-65590b905935ab4e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Demand planner",
+  "canonicalCandidate": "13-1081.02",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-65728fbf8a092506",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Fisheries observer",
+  "canonicalCandidate": "19-4021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-659dd53f7719523c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Distance learning tutor",
+  "canonicalCandidate": "25-3041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-65c9ac8291da9a80",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Personal trainer",
+  "canonicalCandidate": "39-9031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-65cc9ccfdcb9a2d0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Internal controls analyst",
+  "canonicalCandidate": "13-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-65f1ffc06e828eab",
+  "sources": [
+   "evals/rereview-candidates.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Custody officer",
+  "canonicalCandidate": "33-3012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-66018085ede426b9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Aircraft avionics technician",
+  "canonicalCandidate": "49-2091.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-664e818d7b4b2248",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Apprenticeship assessor",
+  "canonicalCandidate": "25-1194.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-66835bc239a73ac6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "School principal",
+  "canonicalCandidate": "11-9032.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-66b2d3cde2c0aeef",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Crematorium operator",
+  "canonicalCandidate": "39-4031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-67182921d21a1363",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Itinerant trader",
+  "canonicalCandidate": "41-9091.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6760c40da06117a3",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Sales operations analyst",
+  "canonicalCandidate": "13-1161.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-67824fc1cf9ba04f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Robotic process automation developer",
+  "canonicalCandidate": "15-1252.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-688b322377f5e5aa",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "English language teacher",
+  "canonicalCandidate": "25-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-689823f1d9f1ade5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Remittance agent",
+  "canonicalCandidate": "43-3071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-689e3396271e66ed",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Aviation insurance underwriter",
+  "canonicalCandidate": "13-2053.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-68cce4d5832113ce",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Meat processing worker",
+  "canonicalCandidate": "51-3023.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-68ec3668b3affaaa",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Cardiologist",
+  "canonicalCandidate": "29-1212.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-69171a41ee83eb56",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Collections specialist",
+  "canonicalCandidate": "43-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6966dc51d01bff35",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Systems administrator",
+  "canonicalCandidate": "15-1244.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-69b916d42eceed0d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Glazier",
+  "canonicalCandidate": "47-2121.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-69be696fd1494ada",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Motor insurance underwriter",
+  "canonicalCandidate": "13-2053.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-69cf1146a5fa602a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Building commissioning engineer",
+  "canonicalCandidate": "17-2141.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6a15568a4817d5e5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Steelpan tuner",
+  "canonicalCandidate": "49-9063.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6a79b51fec89db97",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Cashier",
+  "canonicalCandidate": "41-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6b0061928be01e88",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Medical simulation instructor",
+  "canonicalCandidate": "25-1071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6b60acf286cb272d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "Roti vendor",
+  "canonicalCandidate": "35-2015.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6bd0b63309944f95",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Kindergarten teacher",
+  "canonicalCandidate": "25-2012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6c052ce9b95977cb",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Customer support agent",
+  "canonicalCandidate": "43-4051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6c270abda840f044",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Histotechnologist",
+  "canonicalCandidate": "29-2011.04",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6c3a255ab5d47855",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Airworthiness engineer",
+  "canonicalCandidate": "17-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6c446bd3c5153d79",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Utility meter reader",
+  "canonicalCandidate": "43-5041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6c79779a43015d98",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Haematologist",
+  "canonicalCandidate": "29-1216.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6ce7b172203a3a5b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Patent agent",
+  "canonicalCandidate": "23-1011.00",
+  "semanticRelation": "related"
+ },
+ {
+  "id": "PW-DISC-6cf4903d2148f92a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "Inside sales representative",
+  "canonicalCandidate": "41-4012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6d8e6628594ebfaa",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Gastroenterologist",
+  "canonicalCandidate": "29-1216.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6da23db71e49bae1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Bank reconciliation officer",
+  "canonicalCandidate": "43-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6dbd0f28d0d97656",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Buyer",
+  "canonicalCandidate": "13-1022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6e2216765f9915d2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Dairy processing technician",
+  "canonicalCandidate": "51-3092.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6e2714cc9e924301",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Foster care coordinator",
+  "canonicalCandidate": "21-1021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6e4cdf202b459391",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Job coach",
+  "canonicalCandidate": "21-1015.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6e64e38edc472fef",
+  "sources": [
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Adjunct lecturer",
+  "canonicalCandidate": "25-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6e71ab7a8e77fafd",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Seamstress",
+  "canonicalCandidate": "51-6052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6f1ce0063326d9d3",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Rail conductor",
+  "canonicalCandidate": "53-4031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6f245adca35ec9c1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Physical education teacher",
+  "canonicalCandidate": "25-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6f4f07071652ebad",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Teaching assistant",
+  "canonicalCandidate": "25-9042.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6fb30db52e5dbd02",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Electricity system operator",
+  "canonicalCandidate": "51-8012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6fc21ab072df31b4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Nonprofit director",
+  "canonicalCandidate": "11-9151.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-6fcb4d45f479e4ca",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Security architect",
+  "canonicalCandidate": "15-1299.05",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-7003ca14f0144181",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Academic department head",
+  "canonicalCandidate": "11-9033.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-700cdff237581baf",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Process engineer",
+  "canonicalCandidate": "17-2112.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7031b0c83f912d54",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Academic department chair",
+  "canonicalCandidate": "11-9033.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-706011408dfd2851",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "E-commerce fulfilment coordinator",
+  "canonicalCandidate": "13-1081.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-70a065b34c4538f8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Driving instructor",
+  "canonicalCandidate": "25-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-70bd2b45a81ee408",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Loan collections specialist",
+  "canonicalCandidate": "43-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-71322d2c9a749e34",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Delivery rider",
+  "canonicalCandidate": "43-5021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7134e52e9236f8c6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "Legislative drafter",
+  "canonicalCandidate": "23-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-713a8ebbb88b2aef",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Power line worker",
+  "canonicalCandidate": "49-9051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7175d41e052114d7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Painter",
+  "canonicalCandidate": "47-2141.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-719a5876e792f3aa",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Farm labourer",
+  "canonicalCandidate": "45-2092.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-71e3a7e96ea1e963",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Domestic cleaner",
+  "canonicalCandidate": "37-2012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-72423d45601fcb79",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Customs documentation specialist",
+  "canonicalCandidate": "43-5011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7292c7de8686f4ec",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Mobile phone repairer",
+  "canonicalCandidate": "49-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-72d7649b9c7dbe55",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Retail pharmacy assistant",
+  "canonicalCandidate": "31-9095.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-72f597141fe5a629",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Greenhouse grower",
+  "canonicalCandidate": "11-9013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-72f84d9f025e6ff2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Pension fund investment analyst",
+  "canonicalCandidate": "13-2051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7311e92b04d96337",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Search engine optimization specialist",
+  "canonicalCandidate": "13-1161.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7314a954196a2974",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Bioprocess technician",
+  "canonicalCandidate": "51-9011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-73315111f415025c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "Merchandiser",
+  "canonicalCandidate": "27-1026.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-73742087dec8ef93",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Insurance customer service representative",
+  "canonicalCandidate": "43-9041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-73cb803f874aa495",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Theatre nurse",
+  "canonicalCandidate": "29-1141.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-745d32ff61e2dd2d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Botanist",
+  "canonicalCandidate": "19-1029.04",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-74733b28a3d8d588",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Permit-to-work coordinator",
+  "canonicalCandidate": "19-5011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-748eb7782fdd31cf",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "AI infrastructure engineer",
+  "canonicalCandidate": "15-1244.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-74f97c7a9afb31e0",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "English as a second language teacher",
+  "canonicalCandidate": "25-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-752bcc7b157b96fc",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Instrumentation calibrator",
+  "canonicalCandidate": "17-3028.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-752d3cecaed6cdee",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Exam administrator",
+  "canonicalCandidate": "43-9061.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7536cd105b7f8f51",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Geographic information systems developer",
+  "canonicalCandidate": "15-1299.02",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7561c7f78ed29bb6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Sugar mill operator",
+  "canonicalCandidate": "51-9012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7564c2a3100a57de",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Storage administrator",
+  "canonicalCandidate": "15-1244.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-758d1690f5485e65",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Community outreach worker",
+  "canonicalCandidate": "21-1094.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-759668477bc24e28",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Reinsurance underwriter",
+  "canonicalCandidate": "13-2053.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-759cbd717402978b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Payment operations analyst",
+  "canonicalCandidate": "43-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-75a3526f5fae0f9d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Optical engineer",
+  "canonicalCandidate": "17-2199.07",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-75a790474530d62a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Banana plantation worker",
+  "canonicalCandidate": "45-2092.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-75e96f2cbbdb99e7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Cargo tally clerk",
+  "canonicalCandidate": "43-5011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7617488c0d7c879e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Academic skills tutor",
+  "canonicalCandidate": "25-3041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-765b69fc0626b839",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Furniture maker",
+  "canonicalCandidate": "51-7011.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-768f10dcfadb8c7d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Supermarket department manager",
+  "canonicalCandidate": "41-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-76a4db5a3dc2dec5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Policy processing clerk",
+  "canonicalCandidate": "43-9041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-77030afe3baec542",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Primary school teacher",
+  "canonicalCandidate": "25-2021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-774ff4312a85eaf1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Senior teacher",
+  "canonicalCandidate": "25-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7775ffb38c19627b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Offshore installation manager",
+  "canonicalCandidate": "11-3051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-779764e6a5eed08c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Brick kiln operator",
+  "canonicalCandidate": "51-9051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-77bc6198b44be028",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Solar farm operations technician",
+  "canonicalCandidate": "47-2231.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-77c74fc99e97545f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Supermarket shelf stocker",
+  "canonicalCandidate": "53-7065.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-77cb6ffaf6f707bc",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Workplace trainer",
+  "canonicalCandidate": "13-1151.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7803a31cae60b6d0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Valuation officer",
+  "canonicalCandidate": "13-2023.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7827e8eb2cb3b95f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Playwright",
+  "canonicalCandidate": "27-3043.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-782cf01cd511ce47",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Virtual assistant",
+  "canonicalCandidate": "43-6014.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-78759051a829f515",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Labour inspector",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-78a158f513595b79",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Fruit and vegetable market vendor",
+  "canonicalCandidate": "41-9091.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-78b718f931a3ed98",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Produce grader",
+  "canonicalCandidate": "45-2041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-78d26d869bd2d54b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Bindery worker",
+  "canonicalCandidate": "51-5113.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-78e46446099219c9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Materials recovery facility supervisor",
+  "canonicalCandidate": "11-3051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7916d320cfb537ee",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Civil registry clerk",
+  "canonicalCandidate": "43-4031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-798e29d9dde2282c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Reinsurance technician",
+  "canonicalCandidate": "43-9041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-79c071a1ea8dfe43",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Drone operator",
+  "canonicalCandidate": "19-4099.03",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-79decd37ad766e4a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "School transport coordinator",
+  "canonicalCandidate": "11-3071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-79e9589666999524",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Theatre set carpenter",
+  "canonicalCandidate": "47-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-79fcae45e3cac4e9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "School IT technician",
+  "canonicalCandidate": "15-1232.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7a02a67a8f78317f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Funeral director",
+  "canonicalCandidate": "11-9171.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7a3bda0176155bc2",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "AI red-team evaluator",
+  "canonicalCandidate": "15-1212.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7a7bd4b3600c8dc2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Power plant maintenance mechanic",
+  "canonicalCandidate": "49-9041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7a8e46ee655b71a6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Automotive electrician",
+  "canonicalCandidate": "49-2096.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7b184623803a2c0d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Palliative care nurse",
+  "canonicalCandidate": "29-1141.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7b708002edd2bec9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "School attendance officer",
+  "canonicalCandidate": "21-1021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7b85d644f9504751",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Public works supervisor",
+  "canonicalCandidate": "47-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7c05f88039abb13a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Air traffic controller",
+  "canonicalCandidate": "53-2021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7c1ed69d53f15fc9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Numeracy coach",
+  "canonicalCandidate": "25-3041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7c254740a05d88a7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Fibre optic splicer",
+  "canonicalCandidate": "49-9052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7c5ddfa032b21b13",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Clinical trial data manager",
+  "canonicalCandidate": "15-2051.02",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7c8633ff02806c81",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Fishing vessel skipper",
+  "canonicalCandidate": "53-5021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7d7096ae243aaa77",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Theatre director",
+  "canonicalCandidate": "27-2012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7d781d2bfebe7136",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Occupational safety inspector",
+  "canonicalCandidate": "19-5011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7db4e1328285db9b",
+  "sources": [
+   "evals/rereview-candidates.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Safeguarding officer",
+  "canonicalCandidate": "21-1021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7dc0a3a88be4b4e9",
+  "sources": [
+   "evals/rereview-candidates.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Mortuary assistant",
+  "canonicalCandidate": "39-4021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7dc2710f06f2aaf2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Building information modelling coordinator",
+  "canonicalCandidate": "17-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7e21958fb457ab27",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Political scientist",
+  "canonicalCandidate": "19-3094.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7e28f4ec5719f11a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Clinical perfusionist",
+  "canonicalCandidate": "29-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7e5f7a7de31efb35",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Learning management system administrator",
+  "canonicalCandidate": "15-1244.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7e7da408482e6b12",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Insurance premium auditor",
+  "canonicalCandidate": "13-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7e87bfa60d6d38b6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Trade compliance analyst",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7ec45a75cd62cbd7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Space systems engineer",
+  "canonicalCandidate": "17-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7f1b82c693bc2b2a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Health insurance underwriter",
+  "canonicalCandidate": "13-2053.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7f1e77c9978270b5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Machine assembler",
+  "canonicalCandidate": "51-2031.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-7f2ab59538811bdf",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Ombudsman caseworker",
+  "canonicalCandidate": "21-1093.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7f67edd250f3d4bf",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Well integrity engineer",
+  "canonicalCandidate": "17-2171.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7f6be7544c58fcee",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Fleet manager",
+  "canonicalCandidate": "11-3071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7f749025db4a387b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Personal care attendant",
+  "canonicalCandidate": "31-1122.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7fd07b7f541b4837",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Warehouse worker",
+  "canonicalCandidate": "53-7062.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7ff0bf262cea05cf",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "District heating engineer",
+  "canonicalCandidate": "17-2141.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7ff8c6557a465df4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Sports analyst",
+  "canonicalCandidate": "27-3023.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-7ffe74f60fc9eac5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Renewable energy project developer",
+  "canonicalCandidate": "13-1082.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-807d8ada96638fd6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Structural engineer",
+  "canonicalCandidate": "17-2051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-80e1999a9b38bcf1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Excavator operator",
+  "canonicalCandidate": "47-5022.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-80e2b16f9518ce76",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Fibre optic installer",
+  "canonicalCandidate": "49-9052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-810dd67b51706dc3",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Building conservation craftsperson",
+  "canonicalCandidate": "47-2022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-81b70341d3d89f6f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Social studies teacher",
+  "canonicalCandidate": "25-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8200669e46828ca7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Visual merchandiser",
+  "canonicalCandidate": "27-1026.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8258c061d99b5884",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Seafood department supervisor",
+  "canonicalCandidate": "41-1011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-826ef8ffb24a8e83",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Database developer",
+  "canonicalCandidate": "15-1243.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8297b366a057da26",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Disability employment adviser",
+  "canonicalCandidate": "21-1015.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-83285b22666ea309",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Emergency medical technician",
+  "canonicalCandidate": "29-2042.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8385a4221d6d40ee",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Education inspector",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-83eaab8e6c6c2191",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Water distribution technician",
+  "canonicalCandidate": "51-8031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-844431e5974e6e79",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Recreation programme leader",
+  "canonicalCandidate": "39-9032.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-84502ec6b22a9b2b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Water meter technician",
+  "canonicalCandidate": "49-9012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-84892755de06a9f2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Independent taxi operator",
+  "canonicalCandidate": "53-3054.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-851db5cebfd761bf",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Aquaculture hatchery technician",
+  "canonicalCandidate": "45-2093.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-85e06b73a3e72de8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Water resources regulator",
+  "canonicalCandidate": "11-9121.02",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-860a38b835e615e8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "School meal coordinator",
+  "canonicalCandidate": "11-9051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-863246f57e59c3dc",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Medical device salesperson",
+  "canonicalCandidate": "41-4011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-86351cbe41107947",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Site engineer",
+  "canonicalCandidate": "17-2051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-864315d474c93b72",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Family support worker",
+  "canonicalCandidate": "21-1021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8661d8fc3cde696b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Snow cone vendor",
+  "canonicalCandidate": "41-9091.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8709863e2f00d6b0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Constituency office assistant",
+  "canonicalCandidate": "43-6014.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-87c445db6e4a0ff0",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "SaaS support specialist",
+  "canonicalCandidate": "15-1232.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-886e4a40895d94c5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Solar photovoltaic designer",
+  "canonicalCandidate": "17-2071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-895d9e40df0143e2",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Waste transfer station operator",
+  "canonicalCandidate": "53-7081.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-898adbb99b5169fe",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Pastry cook",
+  "canonicalCandidate": "51-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-89dc2d86c3f76306",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Admissions officer",
+  "canonicalCandidate": "43-4111.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8a17f52b1ef6a232",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Survey field interviewer",
+  "canonicalCandidate": "43-4111.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8a56c37e4fb46e83",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Renewable energy operations technician",
+  "canonicalCandidate": "51-8013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8a65c0ff6c93d79b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Vocational qualifications verifier",
+  "canonicalCandidate": "13-1151.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8a6bf955cc83d2d6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Paper mill operator",
+  "canonicalCandidate": "51-9196.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8a81ed7bae0b97a5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Claims settlement officer",
+  "canonicalCandidate": "13-1031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8a901593d1c45f8e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Aviation safety inspector",
+  "canonicalCandidate": "53-6051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8afec503a9fcbfe5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Seed technician",
+  "canonicalCandidate": "19-4012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8b0e02721bd891ca",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Hospice volunteer coordinator",
+  "canonicalCandidate": "21-1093.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8b133a3868993176",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Miner",
+  "canonicalCandidate": "47-5041.00",
+  "semanticRelation": "broader"
+ },
+ {
+  "id": "PW-DISC-8b6f99c8066b843d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Language tutor",
+  "canonicalCandidate": "25-3041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8b81808b23920e59",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Education quality assurance officer",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8b894c93c80d91bd",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Festival logistics coordinator",
+  "canonicalCandidate": "13-1121.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8bd5743c36a96c64",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Community garden coordinator",
+  "canonicalCandidate": "37-1012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8c2975d9d868615a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Actuarial analyst",
+  "canonicalCandidate": "15-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8cda6bf40a9bd237",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Land registry officer",
+  "canonicalCandidate": "43-4031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8d2cfc3802ee2e37",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Immigration case officer",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8d32bb3151f5a813",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Toolmaker",
+  "canonicalCandidate": "51-4111.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8d78490be07e6fb8",
+  "sources": [
+   "evals/rereview-candidates.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Retail category manager",
+  "canonicalCandidate": "13-1022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8dfc12d55e494e36",
+  "sources": [
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Coconut vendor",
+  "canonicalCandidate": "41-9091.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-8ece4c993d73d992",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Stock replenishment assistant",
+  "canonicalCandidate": "53-7065.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9088251ae18e3fc5",
+  "sources": [
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Telecommunications provisioning specialist",
+  "canonicalCandidate": "49-9052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-90e6925f5cd9b853",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Locksmith apprentice",
+  "canonicalCandidate": "49-9094.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-919169eb25919d5b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Geophysicist",
+  "canonicalCandidate": "19-2042.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-91af87415d60be7f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Biogas technician",
+  "canonicalCandidate": "51-8099.01",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-91ee18a884e7bb3d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Occupational health and safety adviser",
+  "canonicalCandidate": "19-5011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-92776c8a55fde17b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Music teacher",
+  "canonicalCandidate": "25-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9299ffde9f6d5b02",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Telecommunications technician",
+  "canonicalCandidate": "49-2022.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-92d74bb8bddbbb9c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Singer",
+  "canonicalCandidate": "27-2042.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-92db58660d5758ba",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Radiation therapist",
+  "canonicalCandidate": "29-1124.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-932d1c1d89c0f298",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Dive instructor",
+  "canonicalCandidate": "25-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9337be5c6ff79ab5",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Aircraft maintenance planner",
+  "canonicalCandidate": "49-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9364b087b54be753",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Hospital pharmacy assistant",
+  "canonicalCandidate": "29-2052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-93b127ce727293af",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Control room operator",
+  "canonicalCandidate": "51-8013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-93ef44dbe5be7f64",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Property conveyancing assistant",
+  "canonicalCandidate": "23-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-943a92cebc5db350",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Domestic violence advocate",
+  "canonicalCandidate": "21-1093.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-943d1a3932493054",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Restaurant manager",
+  "canonicalCandidate": "11-9051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-945e5315b093b96a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Charity fundraising officer",
+  "canonicalCandidate": "13-1131.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-946c386062f4788a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Floral designer",
+  "canonicalCandidate": "27-1023.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-94ed5efba77f84fb",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "HR information systems analyst",
+  "canonicalCandidate": "13-1071.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-94f7fc497faeba6c",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Cybersecurity analyst",
+  "canonicalCandidate": "15-1212.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9503bf02c6ef3d4c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Conversational interface designer",
+  "canonicalCandidate": "15-1255.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9554f19c85028e41",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Festival producer",
+  "canonicalCandidate": "27-2012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-95bcae1e3e88c50e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Smallholder farmer",
+  "canonicalCandidate": "11-9013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-95c384c09e561131",
+  "sources": [
+   "evals/rereview-candidates.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Religious minister",
+  "canonicalCandidate": "21-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-95d422fca4e2295d",
+  "sources": [
+   "ledgers/CG-ADMIT-20261207-A002-r1.json"
+  ],
+  "title": "Claims assessor",
+  "canonicalCandidate": "13-1031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-95e92b9f7ff40dd8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Franchise operator",
+  "canonicalCandidate": "11-1021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-961511b4a1e39e51",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "Monitoring and evaluation specialist",
+  "canonicalCandidate": "13-1111.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-96261252e70840ba",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Inspector of weights and measures",
+  "canonicalCandidate": "13-1041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-962c5926dc850e14",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Virtual event technician",
+  "canonicalCandidate": "27-4011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-963c5fc906497d5b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Medical underwriter",
+  "canonicalCandidate": "13-2053.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-96dba33bafea8692",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json",
+   "ledgers/CL-ADMIT-20261208-A008-r1.json"
+  ],
+  "title": "Religious education teacher",
+  "canonicalCandidate": "25-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-96eaff298ca28af1",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Police officer",
+  "canonicalCandidate": "33-3051.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-976af1cb807fb10a",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Radio presenter",
+  "canonicalCandidate": "27-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-97979285f3d539c9",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Tyre repairer",
+  "canonicalCandidate": "49-3093.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-97b0585fd2a1d719",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Computer repair technician",
+  "canonicalCandidate": "49-2011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-98ebb86df5f68bfd",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Nature reserve manager",
+  "canonicalCandidate": "19-1031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-98f3430c05d990a6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Electronics repair technician",
+  "canonicalCandidate": "49-2094.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-990944486cd99b6f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Software release manager",
+  "canonicalCandidate": "15-1299.09",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-994b13a056ee0664",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Forester",
+  "canonicalCandidate": "19-1032.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-99b3db3fe7537707",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Refugee resettlement worker",
+  "canonicalCandidate": "21-1021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-99c6b249ebfd85ee",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Cardiac physiologist",
+  "canonicalCandidate": "29-2031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-99d527ce71353e51",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Fiduciary administrator",
+  "canonicalCandidate": "13-2052.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-99f2c6b2d13d8779",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Special education assistant",
+  "canonicalCandidate": "25-9043.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-9a587e90ec052133",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Crop protection technician",
+  "canonicalCandidate": "37-3012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9a5ddf451d364207",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Patient access officer",
+  "canonicalCandidate": "43-4171.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9a7977e786e48a68",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Patient transport attendant",
+  "canonicalCandidate": "31-1132.00",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-9a7f9d2a0a2fb3e7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Arborist",
+  "canonicalCandidate": "37-3013.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9a9cc45ff7af5b00",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Laboratory quality manager",
+  "canonicalCandidate": "11-9121.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9ada8e63a092b268",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Commercial insurance broker",
+  "canonicalCandidate": "41-3021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9b0ab4d7fcf47972",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Accounts payable clerk",
+  "canonicalCandidate": "43-3031.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9b4fae926ee805f2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Heat network technician",
+  "canonicalCandidate": "49-9021.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9b5629b02256fa1c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A009-r1.json"
+  ],
+  "title": "Learning support specialist",
+  "canonicalCandidate": "25-3041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9b95467446337be5",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Ceramics technician",
+  "canonicalCandidate": "51-9195.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9bcdf90cf8a7b51c",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Additive manufacturing technician",
+  "canonicalCandidate": "51-4041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9bf579c75782e0b8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Network operations centre technician",
+  "canonicalCandidate": "15-1244.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9c0dbd8d86f7b386",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Student services adviser",
+  "canonicalCandidate": "21-1012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9c30501dd1e0d4d2",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A005-r1.json"
+  ],
+  "title": "Environmental impact assessor",
+  "canonicalCandidate": "19-2041.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9c6a1f47bf0fd27b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Municipal administrator",
+  "canonicalCandidate": "11-3012.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9c735eb7031b0e53",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Building maintenance electrician",
+  "canonicalCandidate": "47-2111.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9c93f19b3ca9f267",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Community arts coordinator",
+  "canonicalCandidate": "11-9151.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9c98bd1bbec6422d",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Customs and excise guard",
+  "canonicalCandidate": "33-3051.04",
+  "semanticRelation": "exact"
+ },
+ {
+  "id": "PW-DISC-9c9a1f0476157253",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Soca artist",
+  "canonicalCandidate": "27-2042.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9c9b7af9a81290b3",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A001-r1.json"
+  ],
+  "title": "Contracts administrator",
+  "canonicalCandidate": "13-1023.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9cde7dd490c4fc16",
+  "sources": [
+   "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+   "ledgers/CG-REVERSAL-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261207-A001-r1.json",
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "DJ",
+  "canonicalCandidate": "27-3011.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-9d2884d68a5db49c",
+  "sources": [
+   "ledgers/CL-ADMIT-20261208-A007-r1.json"
+  ],
+  "title": "Plastic surgeon",
+  "canonicalCandidate": "29-1249.00",
+  "semanticRelation": "narrower"
+ },
+ {
+  "id": "PW-DISC-a1ad39746c00bf20",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Vehicle sales consultant",
+  "canonicalCandidate": "41-2031.00"
+ },
+ {
+  "id": "PW-DISC-a1dc033551e335b8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "General insurance agent",
+  "canonicalCandidate": "41-3021.00"
+ },
+ {
+  "id": "PW-DISC-a34b5830cbd48c4b",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Agricultural supplies salesperson",
+  "canonicalCandidate": "41-4012.00"
+ },
+ {
+  "id": "PW-DISC-a3812d9ec69a1aa4",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Pharmacy counter assistant",
+  "canonicalCandidate": "31-9095.00"
+ },
+ {
+  "id": "PW-DISC-a3f2351b42edd9aa",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Real estate valuer",
+  "canonicalCandidate": "13-2023.00"
+ },
+ {
+  "id": "PW-DISC-a45d49f7c9f64065",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Building supplies salesperson",
+  "canonicalCandidate": "41-4012.00"
+ },
+ {
+  "id": "PW-DISC-a4829ae04fe7b2c7",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "School psychologist",
+  "canonicalCandidate": "19-3034.00"
+ },
+ {
+  "id": "PW-DISC-a504cd5eb08b9fb3",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Plasterer",
+  "canonicalCandidate": "47-2161.00"
+ },
+ {
+  "id": "PW-DISC-a62beed7c97b42f8",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Sewer maintenance worker",
+  "canonicalCandidate": "47-4071.00"
+ },
+ {
+  "id": "PW-DISC-a6790d9b14ec5592",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Assessment moderator",
+  "canonicalCandidate": "25-9031.00"
+ },
+ {
+  "id": "PW-DISC-a772fe2de30f615e",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Debt collection officer",
+  "canonicalCandidate": "43-3011.00"
+ },
+ {
+  "id": "PW-DISC-a8507566c58cb8ad",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Public sector human resources specialist",
+  "canonicalCandidate": "13-1071.00"
+ },
+ {
+  "id": "PW-DISC-a85191a9620a015f",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Residential care manager",
+  "canonicalCandidate": "11-9111.00"
+ },
+ {
+  "id": "PW-DISC-a86e31a4ebc00a74",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Literary translator",
+  "canonicalCandidate": "27-3091.00"
+ },
+ {
+  "id": "PW-DISC-a87b5062a10415e3",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Industrial hygienist",
+  "canonicalCandidate": "19-5011.00"
+ },
+ {
+  "id": "PW-DISC-a96d82f392b1c037",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Fresh produce buyer",
+  "canonicalCandidate": "13-1021.00"
+ },
+ {
+  "id": "PW-DISC-a9b92097dfe568d6",
+  "sources": [
+   "ledgers/CL-ADMIT-20261207-A003-r1.json"
+  ],
+  "title": "Freight rate analyst",
+  "canonicalCandidate": "13-1081.00"
+ }
+]

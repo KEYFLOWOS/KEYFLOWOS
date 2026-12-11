@@ -1,0 +1,461 @@
+{
+ "code": "39-5012.00",
+ "source": "O*NET 31.0 pinned CSVs /tmp/claude-0/onet31/db_31_0_csv",
+ "title": "Hairdressers, Hairstylists, and Cosmetologists",
+ "tasks": [
+  {
+   "taskId": "635",
+   "type": "Core",
+   "task": "Keep work stations clean and sanitize tools, such as scissors and combs.",
+   "row": "task_statements.csv:11733",
+   "importance": 4.8,
+   "importanceRow": "task_ratings.csv:102501",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.1.c.9",
+     "name": "Clean facilities or work areas.",
+     "row": "tasks_to_dwas.csv:14959"
+    },
+    {
+     "dwa": "4.A.3.a.1.c.15",
+     "name": "Clean tools or equipment.",
+     "row": "tasks_to_dwas.csv:14960"
+    }
+   ]
+  },
+  {
+   "taskId": "638",
+   "type": "Core",
+   "task": "Schedule client appointments.",
+   "row": "task_statements.csv:11734",
+   "importance": 4.62,
+   "importanceRow": "task_ratings.csv:102510",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.5.c.1",
+     "name": "Schedule appointments.",
+     "row": "tasks_to_dwas.csv:14964"
+    }
+   ]
+  },
+  {
+   "taskId": "639",
+   "type": "Core",
+   "task": "Bleach, dye, or tint hair, using applicator or brush.",
+   "row": "task_statements.csv:11735",
+   "importance": 4.61,
+   "importanceRow": "task_ratings.csv:102519",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.u.3",
+     "name": "Apply solutions to hair for therapeutic or cosmetic purposes.",
+     "row": "tasks_to_dwas.csv:14965"
+    }
+   ]
+  },
+  {
+   "taskId": "636",
+   "type": "Core",
+   "task": "Cut, trim and shape hair or hairpieces, based on customers' instructions, hair type, and facial features, using clippers, scissors, trimmers and razors.",
+   "row": "task_statements.csv:11736",
+   "importance": 4.5,
+   "importanceRow": "task_ratings.csv:102528",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ae.1",
+     "name": "Groom wigs or hairpieces.",
+     "row": "tasks_to_dwas.csv:14961"
+    },
+    {
+     "dwa": "4.A.3.a.2.ae.2",
+     "name": "Trim client hair.",
+     "row": "tasks_to_dwas.csv:14962"
+    }
+   ]
+  },
+  {
+   "taskId": "641",
+   "type": "Core",
+   "task": "Shampoo, rinse, condition, and dry hair and scalp or hairpieces with water, liquid soap, or other solutions.",
+   "row": "task_statements.csv:11737",
+   "importance": 4.5,
+   "importanceRow": "task_ratings.csv:102537",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.u.2",
+     "name": "Apply cleansing or conditioning agents to client hair, scalp, or skin.",
+     "row": "tasks_to_dwas.csv:14967"
+    },
+    {
+     "dwa": "4.A.3.a.2.ae.1",
+     "name": "Groom wigs or hairpieces.",
+     "row": "tasks_to_dwas.csv:14968"
+    }
+   ]
+  },
+  {
+   "taskId": "640",
+   "type": "Core",
+   "task": "Update and maintain customer information records, such as beauty services provided.",
+   "row": "task_statements.csv:11738",
+   "importance": 4.46,
+   "importanceRow": "task_ratings.csv:102546",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.h.6",
+     "name": "Maintain client information or service records.",
+     "row": "tasks_to_dwas.csv:14966"
+    }
+   ]
+  },
+  {
+   "taskId": "637",
+   "type": "Core",
+   "task": "Analyze patrons' hair and other physical features to determine and recommend beauty treatment or suggest hair styles.",
+   "row": "task_statements.csv:11739",
+   "importance": 4.44,
+   "importanceRow": "task_ratings.csv:102555",
+   "dwas": [
+    {
+     "dwa": "4.A.2.a.1.f.5",
+     "name": "Assess skin or hair conditions.",
+     "row": "tasks_to_dwas.csv:14963"
+    }
+   ]
+  },
+  {
+   "taskId": "649",
+   "type": "Core",
+   "task": "Massage and treat scalp for hygienic and remedial purposes, using hands, fingers, or vibrating equipment.",
+   "row": "task_statements.csv:11740",
+   "importance": 4.34,
+   "importanceRow": "task_ratings.csv:102564",
+   "dwas": [
+    {
+     "dwa": "4.A.4.a.5.b.4",
+     "name": "Administer therapeutic massages.",
+     "row": "tasks_to_dwas.csv:14979"
+    }
+   ]
+  },
+  {
+   "taskId": "645",
+   "type": "Core",
+   "task": "Apply water or setting, straightening or waving solutions to hair, and use curlers, rollers, hot combs and curling irons to press and curl hair.",
+   "row": "task_statements.csv:11741",
+   "importance": 4.29,
+   "importanceRow": "task_ratings.csv:102573",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.u.3",
+     "name": "Apply solutions to hair for therapeutic or cosmetic purposes.",
+     "row": "tasks_to_dwas.csv:14974"
+    }
+   ]
+  },
+  {
+   "taskId": "650",
+   "type": "Core",
+   "task": "Shave, trim, and shape beards and moustaches.",
+   "row": "task_statements.csv:11742",
+   "importance": 4.26,
+   "importanceRow": "task_ratings.csv:102582",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ae.2",
+     "name": "Trim client hair.",
+     "row": "tasks_to_dwas.csv:14980"
+    }
+   ]
+  },
+  {
+   "taskId": "642",
+   "type": "Supplemental",
+   "task": "Operate cash registers to receive payments from patrons.",
+   "row": "task_statements.csv:11747",
+   "importance": 4.23,
+   "importanceRow": "task_ratings.csv:102627",
+   "dwas": [
+    {
+     "dwa": "4.A.4.c.1.c.1",
+     "name": "Operate cash registers.",
+     "row": "tasks_to_dwas.csv:14969"
+    }
+   ]
+  },
+  {
+   "taskId": "646",
+   "type": "Core",
+   "task": "Comb, brush, and spray hair or wigs to set style.",
+   "row": "task_statements.csv:11743",
+   "importance": 4.15,
+   "importanceRow": "task_ratings.csv:102591",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ae.1",
+     "name": "Groom wigs or hairpieces.",
+     "row": "tasks_to_dwas.csv:14975"
+    }
+   ]
+  },
+  {
+   "taskId": "644",
+   "type": "Core",
+   "task": "Develop new styles and techniques.",
+   "row": "task_statements.csv:11744",
+   "importance": 4.07,
+   "importanceRow": "task_ratings.csv:102600",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.2.t.2",
+     "name": "Design costumes or cosmetic effects for characters.",
+     "row": "tasks_to_dwas.csv:14973"
+    }
+   ]
+  },
+  {
+   "taskId": "643",
+   "type": "Core",
+   "task": "Demonstrate and sell hair care products and cosmetics.",
+   "row": "task_statements.csv:11745",
+   "importance": 4.04,
+   "importanceRow": "task_ratings.csv:102609",
+   "dwas": [
+    {
+     "dwa": "4.A.4.a.6.b.5",
+     "name": "Sell products or services.",
+     "row": "tasks_to_dwas.csv:14970"
+    },
+    {
+     "dwa": "4.A.4.a.6.c.12",
+     "name": "Promote products, services, or programs.",
+     "row": "tasks_to_dwas.csv:14971"
+    },
+    {
+     "dwa": "4.A.4.b.3.e.6",
+     "name": "Demonstrate activity techniques or equipment use.",
+     "row": "tasks_to_dwas.csv:14972"
+    }
+   ]
+  },
+  {
+   "taskId": "647",
+   "type": "Supplemental",
+   "task": "Shape eyebrows and remove facial hair, using depilatory cream, tweezers, electrolysis or wax.",
+   "row": "task_statements.csv:11748",
+   "importance": 4.01,
+   "importanceRow": "task_ratings.csv:102636",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ae.2",
+     "name": "Trim client hair.",
+     "row": "tasks_to_dwas.csv:14976"
+    }
+   ]
+  },
+  {
+   "taskId": "648",
+   "type": "Supplemental",
+   "task": "Administer therapeutic medication and advise patron to seek medical treatment for chronic or contagious scalp conditions.",
+   "row": "task_statements.csv:11749",
+   "importance": 3.96,
+   "importanceRow": "task_ratings.csv:102645",
+   "dwas": [
+    {
+     "dwa": "4.A.4.a.5.c.2",
+     "name": "Administer basic health care or medical treatments.",
+     "row": "tasks_to_dwas.csv:14977"
+    },
+    {
+     "dwa": "4.A.4.b.6.a.3",
+     "name": "Provide medical or cosmetic advice for clients.",
+     "row": "tasks_to_dwas.csv:14978"
+    }
+   ]
+  },
+  {
+   "taskId": "652",
+   "type": "Supplemental",
+   "task": "Recommend and explain the use of cosmetics, lotions, and creams to soften and lubricate skin and enhance and restore natural appearance.",
+   "row": "task_statements.csv:11750",
+   "importance": 3.86,
+   "importanceRow": "task_ratings.csv:102654",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.6.a.3",
+     "name": "Provide medical or cosmetic advice for clients.",
+     "row": "tasks_to_dwas.csv:14983"
+    }
+   ]
+  },
+  {
+   "taskId": "20899",
+   "type": "Core",
+   "task": "Order, display, and maintain supplies.",
+   "row": "task_statements.csv:11746",
+   "importance": 3.82,
+   "importanceRow": "task_ratings.csv:102618",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.h.2",
+     "name": "Set up merchandise displays.",
+     "row": "tasks_to_dwas.csv:14957"
+    },
+    {
+     "dwa": "4.A.4.c.3.e.1",
+     "name": "Order materials, supplies, or equipment.",
+     "row": "tasks_to_dwas.csv:14958"
+    }
+   ]
+  },
+  {
+   "taskId": "651",
+   "type": "Supplemental",
+   "task": "Train or supervise other hairstylists, hairdressers, and assistants.",
+   "row": "task_statements.csv:11751",
+   "importance": 3.66,
+   "importanceRow": "task_ratings.csv:102663",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.3.d.20",
+     "name": "Train service staff.",
+     "row": "tasks_to_dwas.csv:14981"
+    },
+    {
+     "dwa": "4.A.4.b.4.a.4",
+     "name": "Supervise service workers.",
+     "row": "tasks_to_dwas.csv:14982"
+    }
+   ]
+  },
+  {
+   "taskId": "656",
+   "type": "Supplemental",
+   "task": "Attach wigs or hairpieces to model heads and dress wigs and hairpieces according to instructions, samples, sketches or photographs.",
+   "row": "task_statements.csv:11752",
+   "importance": 2.91,
+   "importanceRow": "task_ratings.csv:102672",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ae.1",
+     "name": "Groom wigs or hairpieces.",
+     "row": "tasks_to_dwas.csv:14984"
+    }
+   ]
+  }
+ ],
+ "software": [
+  {
+   "example": "Apple iOS",
+   "category": "Operating system software",
+   "hot": "Y",
+   "row": "software_skills.csv:25560"
+  },
+  {
+   "example": "Appointment scheduling software",
+   "category": "Calendar and scheduling software",
+   "hot": "N",
+   "row": "software_skills.csv:25561"
+  },
+  {
+   "example": "Customer information databases",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:25562"
+  },
+  {
+   "example": "Facebook",
+   "category": "Web page creation and editing software",
+   "hot": "Y",
+   "row": "software_skills.csv:25563"
+  },
+  {
+   "example": "Intuit QuickBooks",
+   "category": "Accounting software",
+   "hot": "Y",
+   "row": "software_skills.csv:25564"
+  },
+  {
+   "example": "Microsoft Excel",
+   "category": "Spreadsheet software",
+   "hot": "Y",
+   "row": "software_skills.csv:25565"
+  },
+  {
+   "example": "Microsoft Office software",
+   "category": "Office suite software",
+   "hot": "Y",
+   "row": "software_skills.csv:25566"
+  },
+  {
+   "example": "Microsoft Word",
+   "category": "Word processing software",
+   "hot": "Y",
+   "row": "software_skills.csv:25567"
+  },
+  {
+   "example": "Sale processing software",
+   "category": "Point of sale POS software",
+   "hot": "N",
+   "row": "software_skills.csv:25568"
+  },
+  {
+   "example": "YouTube",
+   "category": "Video creation and editing software",
+   "hot": "N",
+   "row": "software_skills.csv:25569"
+  }
+ ],
+ "topWorkActivities": [
+  {
+   "name": "Performing for or Working Directly with the Public",
+   "importance": 4.27,
+   "row": "work_activities.csv:44590"
+  },
+  {
+   "name": "Selling or Influencing Others",
+   "importance": 3.99,
+   "row": "work_activities.csv:44586"
+  },
+  {
+   "name": "Establishing and Maintaining Interpersonal Relationships",
+   "importance": 3.98,
+   "row": "work_activities.csv:44582"
+  },
+  {
+   "name": "Assisting and Caring for Others",
+   "importance": 3.93,
+   "row": "work_activities.csv:44584"
+  },
+  {
+   "name": "Updating and Using Relevant Knowledge",
+   "importance": 3.9,
+   "row": "work_activities.csv:44550"
+  },
+  {
+   "name": "Thinking Creatively",
+   "importance": 3.83,
+   "row": "work_activities.csv:44548"
+  },
+  {
+   "name": "Making Decisions and Solving Problems",
+   "importance": 3.79,
+   "row": "work_activities.csv:44546"
+  },
+  {
+   "name": "Resolving Conflicts and Negotiating with Others",
+   "importance": 3.62,
+   "row": "work_activities.csv:44588"
+  },
+  {
+   "name": "Getting Information",
+   "importance": 3.59,
+   "row": "work_activities.csv:44528"
+  },
+  {
+   "name": "Organizing, Planning, and Prioritizing Work",
+   "importance": 3.56,
+   "row": "work_activities.csv:44556"
+  }
+ ]
+}

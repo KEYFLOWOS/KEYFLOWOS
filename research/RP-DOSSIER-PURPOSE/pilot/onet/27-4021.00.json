@@ -1,0 +1,711 @@
+{
+ "code": "27-4021.00",
+ "source": "O*NET 31.0 pinned CSVs /tmp/claude-0/onet31/db_31_0_csv",
+ "title": "Photographers",
+ "tasks": [
+  {
+   "taskId": "9344",
+   "type": "Core",
+   "task": "Adjust apertures, shutter speeds, and camera focus according to a combination of factors, such as lighting, field depth, subject motion, film type, and film speed.",
+   "row": "task_statements.csv:8236",
+   "importance": 4.91,
+   "importanceRow": "task_ratings.csv:72045",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.at.6",
+     "name": "Set up still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10393"
+    }
+   ]
+  },
+  {
+   "taskId": "9346",
+   "type": "Core",
+   "task": "Create artificial light, using flashes and reflectors.",
+   "row": "task_statements.csv:8237",
+   "importance": 4.86,
+   "importanceRow": "task_ratings.csv:72054",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.at.6",
+     "name": "Set up still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10395"
+    }
+   ]
+  },
+  {
+   "taskId": "9347",
+   "type": "Core",
+   "task": "Determine desired images and picture composition, selecting and adjusting subjects, equipment, and lighting to achieve desired effects.",
+   "row": "task_statements.csv:8238",
+   "importance": 4.82,
+   "importanceRow": "task_ratings.csv:72063",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.1.d.13",
+     "name": "Determine technical requirements of productions or projects.",
+     "row": "tasks_to_dwas.csv:10396"
+    }
+   ]
+  },
+  {
+   "taskId": "20558",
+   "type": "Core",
+   "task": "Transfer photographs to computers for editing, archiving, and electronic transmission.",
+   "row": "task_statements.csv:8239",
+   "importance": 4.82,
+   "importanceRow": "task_ratings.csv:72072",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.1.f.11",
+     "name": "Convert data among multiple digital or analog formats.",
+     "row": "tasks_to_dwas.csv:10386"
+    }
+   ]
+  },
+  {
+   "taskId": "9345",
+   "type": "Core",
+   "task": "Use traditional or digital cameras, along with a variety of equipment, such as tripods, filters, and flash attachments.",
+   "row": "task_statements.csv:8240",
+   "importance": 4.81,
+   "importanceRow": "task_ratings.csv:72081",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.3.e.4",
+     "name": "Operate still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10394"
+    }
+   ]
+  },
+  {
+   "taskId": "9352",
+   "type": "Core",
+   "task": "Manipulate and enhance scanned or digital images to create desired effects, using computers and specialized software.",
+   "row": "task_statements.csv:8241",
+   "importance": 4.68,
+   "importanceRow": "task_ratings.csv:72090",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.2.o.17",
+     "name": "Create computer-generated graphics or animation.",
+     "row": "tasks_to_dwas.csv:10400"
+    }
+   ]
+  },
+  {
+   "taskId": "9343",
+   "type": "Core",
+   "task": "Take pictures of individuals, families, and small groups, either in studio or on location.",
+   "row": "task_statements.csv:8242",
+   "importance": 4.68,
+   "importanceRow": "task_ratings.csv:72099",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.3.e.4",
+     "name": "Operate still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10392"
+    }
+   ]
+  },
+  {
+   "taskId": "9357",
+   "type": "Core",
+   "task": "Enhance, retouch, and resize photographs and negatives, using airbrushing and other techniques.",
+   "row": "task_statements.csv:8243",
+   "importance": 4.57,
+   "importanceRow": "task_ratings.csv:72108",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.as.2",
+     "name": "Apply finishes to artwork, crafts, or displays.",
+     "row": "tasks_to_dwas.csv:10407"
+    }
+   ]
+  },
+  {
+   "taskId": "9349",
+   "type": "Core",
+   "task": "Test equipment prior to use to ensure that it is in good working order.",
+   "row": "task_statements.csv:8244",
+   "importance": 4.57,
+   "importanceRow": "task_ratings.csv:72117",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.at.6",
+     "name": "Set up still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10397"
+    }
+   ]
+  },
+  {
+   "taskId": "9351",
+   "type": "Core",
+   "task": "Estimate or measure light levels, distances, and numbers of exposures needed, using measuring devices and formulas.",
+   "row": "task_statements.csv:8245",
+   "importance": 4.52,
+   "importanceRow": "task_ratings.csv:72126",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.1.d.13",
+     "name": "Determine technical requirements of productions or projects.",
+     "row": "tasks_to_dwas.csv:10399"
+    }
+   ]
+  },
+  {
+   "taskId": "9354",
+   "type": "Core",
+   "task": "Perform general office duties, such as scheduling appointments, keeping books, and ordering supplies.",
+   "row": "task_statements.csv:8246",
+   "importance": 4.5,
+   "importanceRow": "task_ratings.csv:72135",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.h.9",
+     "name": "Maintain records, documents, or other files.",
+     "row": "tasks_to_dwas.csv:10402"
+    },
+    {
+     "dwa": "4.A.4.c.3.a.5",
+     "name": "Maintain inventories of materials, equipment, or products.",
+     "row": "tasks_to_dwas.csv:10403"
+    }
+   ]
+  },
+  {
+   "taskId": "9350",
+   "type": "Core",
+   "task": "Review sets of photographs to select the best work.",
+   "row": "task_statements.csv:8247",
+   "importance": 4.45,
+   "importanceRow": "task_ratings.csv:72144",
+   "dwas": [
+    {
+     "dwa": "4.A.1.a.1.a.1",
+     "name": "Review art or design materials.",
+     "row": "tasks_to_dwas.csv:10398"
+    }
+   ]
+  },
+  {
+   "taskId": "9358",
+   "type": "Core",
+   "task": "Set up, mount, or install photographic equipment and cameras.",
+   "row": "task_statements.csv:8248",
+   "importance": 4.45,
+   "importanceRow": "task_ratings.csv:72153",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.at.6",
+     "name": "Set up still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10408"
+    }
+   ]
+  },
+  {
+   "taskId": "9355",
+   "type": "Core",
+   "task": "Determine project goals, locations, and equipment needs by studying assignments and consulting with clients or advertising staff.",
+   "row": "task_statements.csv:8249",
+   "importance": 4.38,
+   "importanceRow": "task_ratings.csv:72162",
+   "dwas": [
+    {
+     "dwa": "4.A.4.a.2.j.3",
+     "name": "Confer with clients to determine needs.",
+     "row": "tasks_to_dwas.csv:10404"
+    }
+   ]
+  },
+  {
+   "taskId": "9353",
+   "type": "Core",
+   "task": "Perform maintenance tasks necessary to keep equipment working properly.",
+   "row": "task_statements.csv:8250",
+   "importance": 4.21,
+   "importanceRow": "task_ratings.csv:72171",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.5.c.3",
+     "name": "Maintain recording or broadcasting equipment.",
+     "row": "tasks_to_dwas.csv:10401"
+    }
+   ]
+  },
+  {
+   "taskId": "9356",
+   "type": "Core",
+   "task": "Select and assemble equipment and required background properties, according to subjects, materials, and conditions.",
+   "row": "task_statements.csv:8251",
+   "importance": 4.18,
+   "importanceRow": "task_ratings.csv:72180",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.1.j.3",
+     "name": "Select materials or props.",
+     "row": "tasks_to_dwas.csv:10405"
+    },
+    {
+     "dwa": "4.A.3.a.2.at.6",
+     "name": "Set up still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10406"
+    }
+   ]
+  },
+  {
+   "taskId": "9361",
+   "type": "Core",
+   "task": "Direct activities of workers setting up photographic equipment.",
+   "row": "task_statements.csv:8252",
+   "importance": 3.89,
+   "importanceRow": "task_ratings.csv:72189",
+   "dwas": [
+    {
+     "dwa": "4.A.4.b.4.j.19",
+     "name": "Coordinate activities of production personnel.",
+     "row": "tasks_to_dwas.csv:10410"
+    }
+   ]
+  },
+  {
+   "taskId": "20561",
+   "type": "Supplemental",
+   "task": "Send film to photofinishing laboratories for processing.",
+   "row": "task_statements.csv:8255",
+   "importance": 3.83,
+   "importanceRow": "task_ratings.csv:72216",
+   "dwas": [
+    {
+     "dwa": "4.A.4.c.1.e.3",
+     "name": "Send information, materials or documentation.",
+     "row": "tasks_to_dwas.csv:10390"
+    },
+    {
+     "dwa": "4.A.4.c.1.e.5",
+     "name": "Prepare outgoing shipments.",
+     "row": "tasks_to_dwas.csv:10391"
+    }
+   ]
+  },
+  {
+   "taskId": "9366",
+   "type": "Supplemental",
+   "task": "Develop visual aids and charts for use in lectures or to present evidence in court.",
+   "row": "task_statements.csv:8256",
+   "importance": 3.67,
+   "importanceRow": "task_ratings.csv:72225",
+   "dwas": [
+    {
+     "dwa": "4.A.2.b.1.j.3",
+     "name": "Select materials or props.",
+     "row": "tasks_to_dwas.csv:10415"
+    }
+   ]
+  },
+  {
+   "taskId": "9365",
+   "type": "Supplemental",
+   "task": "Load and unload film.",
+   "row": "task_statements.csv:8257",
+   "importance": 3.62,
+   "importanceRow": "task_ratings.csv:72234",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.at.6",
+     "name": "Set up still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10414"
+    }
+   ]
+  },
+  {
+   "taskId": "9363",
+   "type": "Core",
+   "task": "Engage in research to develop new photographic procedures and materials.",
+   "row": "task_statements.csv:8253",
+   "importance": 3.56,
+   "importanceRow": "task_ratings.csv:72198",
+   "dwas": [
+    {
+     "dwa": "4.A.1.a.1.t.8",
+     "name": "Research new technologies.",
+     "row": "tasks_to_dwas.csv:10412"
+    }
+   ]
+  },
+  {
+   "taskId": "9368",
+   "type": "Core",
+   "task": "Mount, frame, laminate, or lacquer finished photographs.",
+   "row": "task_statements.csv:8254",
+   "importance": 3.14,
+   "importanceRow": "task_ratings.csv:72207",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.ab.2",
+     "name": "Construct distinctive physical objects for artistic, functional, or commercial purposes.",
+     "row": "tasks_to_dwas.csv:10417"
+    }
+   ]
+  },
+  {
+   "taskId": "20560",
+   "type": "Supplemental",
+   "task": "Write photograph captions.",
+   "row": "task_statements.csv:8258",
+   "importance": 2.94,
+   "importanceRow": "task_ratings.csv:72243",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.6.l.5",
+     "name": "Write informational material.",
+     "row": "tasks_to_dwas.csv:10389"
+    }
+   ]
+  },
+  {
+   "taskId": "9364",
+   "type": "Supplemental",
+   "task": "Set up photographic exhibitions for the purpose of displaying and selling work.",
+   "row": "task_statements.csv:8259",
+   "importance": 2.89,
+   "importanceRow": "task_ratings.csv:72252",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.h.1",
+     "name": "Arrange artwork, products, or props.",
+     "row": "tasks_to_dwas.csv:10413"
+    }
+   ]
+  },
+  {
+   "taskId": "9360",
+   "type": "Supplemental",
+   "task": "Produce computer-readable, digital images from film, using flatbed scanners and photofinishing laboratories.",
+   "row": "task_statements.csv:8260",
+   "importance": 2.85,
+   "importanceRow": "task_ratings.csv:72261",
+   "dwas": [
+    {
+     "dwa": "4.A.3.b.1.f.11",
+     "name": "Convert data among multiple digital or analog formats.",
+     "row": "tasks_to_dwas.csv:10409"
+    }
+   ]
+  },
+  {
+   "taskId": "9362",
+   "type": "Supplemental",
+   "task": "Employ a variety of specialized photographic materials and techniques, including infrared and ultraviolet films, macro photography, photogrammetry and sensitometry.",
+   "row": "task_statements.csv:8261",
+   "importance": 2.75,
+   "importanceRow": "task_ratings.csv:72270",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.at.6",
+     "name": "Set up still or video cameras or related equipment.",
+     "row": "tasks_to_dwas.csv:10411"
+    }
+   ]
+  },
+  {
+   "taskId": "9367",
+   "type": "Supplemental",
+   "task": "License the use of photographs through stock photo agencies.",
+   "row": "task_statements.csv:8262",
+   "importance": 2.56,
+   "importanceRow": "task_ratings.csv:72279",
+   "dwas": [
+    {
+     "dwa": "4.A.1.a.1.q.2",
+     "name": "Obtain copyrights or other legal permissions.",
+     "row": "tasks_to_dwas.csv:10416"
+    }
+   ]
+  },
+  {
+   "taskId": "20559",
+   "type": "Supplemental",
+   "task": "Develop and print exposed film, using chemicals, touch-up tools, and developing and printing equipment.",
+   "row": "task_statements.csv:8263",
+   "importance": 2.11,
+   "importanceRow": "task_ratings.csv:72288",
+   "dwas": [
+    {
+     "dwa": "4.A.3.a.2.at.4",
+     "name": "Prepare film for distribution or use.",
+     "row": "tasks_to_dwas.csv:10387"
+    },
+    {
+     "dwa": "4.A.3.a.3.f.10",
+     "name": "Operate photographic developing or print production equipment.",
+     "row": "tasks_to_dwas.csv:10388"
+    }
+   ]
+  }
+ ],
+ "software": [
+  {
+   "example": "Adobe Acrobat",
+   "category": "Document management software",
+   "hot": "Y",
+   "row": "software_skills.csv:22146"
+  },
+  {
+   "example": "Adobe After Effects",
+   "category": "Video creation and editing software",
+   "hot": "Y",
+   "row": "software_skills.csv:22147"
+  },
+  {
+   "example": "Adobe Creative Cloud software",
+   "category": "Graphics or photo imaging software",
+   "hot": "Y",
+   "row": "software_skills.csv:22148"
+  },
+  {
+   "example": "Adobe Illustrator",
+   "category": "Graphics or photo imaging software",
+   "hot": "Y",
+   "row": "software_skills.csv:22149"
+  },
+  {
+   "example": "Adobe InDesign",
+   "category": "Desktop publishing software",
+   "hot": "Y",
+   "row": "software_skills.csv:22150"
+  },
+  {
+   "example": "Adobe Photoshop",
+   "category": "Graphics or photo imaging software",
+   "hot": "Y",
+   "row": "software_skills.csv:22151"
+  },
+  {
+   "example": "Adobe Photoshop Lightroom",
+   "category": "Graphics or photo imaging software",
+   "hot": "N",
+   "row": "software_skills.csv:22152"
+  },
+  {
+   "example": "Apple Final Cut Pro",
+   "category": "Video creation and editing software",
+   "hot": "N",
+   "row": "software_skills.csv:22153"
+  },
+  {
+   "example": "Apple macOS",
+   "category": "Operating system software",
+   "hot": "Y",
+   "row": "software_skills.csv:22154"
+  },
+  {
+   "example": "Blinkbid",
+   "category": "Accounting software",
+   "hot": "N",
+   "row": "software_skills.csv:22155"
+  },
+  {
+   "example": "Cradoc fotoBiz",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22156"
+  },
+  {
+   "example": "Email software",
+   "category": "Electronic mail software",
+   "hot": "N",
+   "row": "software_skills.csv:22157"
+  },
+  {
+   "example": "Facebook",
+   "category": "Web page creation and editing software",
+   "hot": "Y",
+   "row": "software_skills.csv:22158"
+  },
+  {
+   "example": "Genbook",
+   "category": "Calendar and scheduling software",
+   "hot": "N",
+   "row": "software_skills.csv:22159"
+  },
+  {
+   "example": "Google Drive",
+   "category": "Cloud-based data access and sharing software",
+   "hot": "N",
+   "row": "software_skills.csv:22160"
+  },
+  {
+   "example": "HindSight InView",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22161"
+  },
+  {
+   "example": "Intuit QuickBooks",
+   "category": "Accounting software",
+   "hot": "Y",
+   "row": "software_skills.csv:22162"
+  },
+  {
+   "example": "Light Blue Software Light Blue",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22163"
+  },
+  {
+   "example": "Microsoft Access",
+   "category": "Data base user interface and query software",
+   "hot": "Y",
+   "row": "software_skills.csv:22164"
+  },
+  {
+   "example": "Microsoft Excel",
+   "category": "Spreadsheet software",
+   "hot": "Y",
+   "row": "software_skills.csv:22165"
+  },
+  {
+   "example": "Microsoft Word",
+   "category": "Word processing software",
+   "hot": "Y",
+   "row": "software_skills.csv:22166"
+  },
+  {
+   "example": "ShootQ photography studio management software",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22167"
+  },
+  {
+   "example": "ShootZilla",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22168"
+  },
+  {
+   "example": "Simplifi pixifi",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22169"
+  },
+  {
+   "example": "Simply Studio System",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22170"
+  },
+  {
+   "example": "SmugMug Flickr",
+   "category": "Graphics or photo imaging software",
+   "hot": "N",
+   "row": "software_skills.csv:22171"
+  },
+  {
+   "example": "StudioCloud",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22172"
+  },
+  {
+   "example": "StudioPlus Spectra",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22173"
+  },
+  {
+   "example": "SuccessWare service management software",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22174"
+  },
+  {
+   "example": "Tave Studio Manager",
+   "category": "Data base user interface and query software",
+   "hot": "N",
+   "row": "software_skills.csv:22175"
+  },
+  {
+   "example": "Twitter",
+   "category": "Instant messaging software",
+   "hot": "N",
+   "row": "software_skills.csv:22176"
+  },
+  {
+   "example": "Web browser software",
+   "category": "Internet browser software",
+   "hot": "N",
+   "row": "software_skills.csv:22177"
+  },
+  {
+   "example": "WeVideo",
+   "category": "Video creation and editing software",
+   "hot": "N",
+   "row": "software_skills.csv:22178"
+  },
+  {
+   "example": "WordPress",
+   "category": "Web page creation and editing software",
+   "hot": "Y",
+   "row": "software_skills.csv:22179"
+  },
+  {
+   "example": "YouTube",
+   "category": "Video creation and editing software",
+   "hot": "N",
+   "row": "software_skills.csv:22180"
+  }
+ ],
+ "topWorkActivities": [
+  {
+   "name": "Working with Computers",
+   "importance": 4.68,
+   "row": "work_activities.csv:30462"
+  },
+  {
+   "name": "Thinking Creatively",
+   "importance": 4.59,
+   "row": "work_activities.csv:30444"
+  },
+  {
+   "name": "Performing for or Working Directly with the Public",
+   "importance": 4.45,
+   "row": "work_activities.csv:30486"
+  },
+  {
+   "name": "Establishing and Maintaining Interpersonal Relationships",
+   "importance": 4.32,
+   "row": "work_activities.csv:30478"
+  },
+  {
+   "name": "Selling or Influencing Others",
+   "importance": 4.27,
+   "row": "work_activities.csv:30482"
+  },
+  {
+   "name": "Updating and Using Relevant Knowledge",
+   "importance": 4.18,
+   "row": "work_activities.csv:30446"
+  },
+  {
+   "name": "Scheduling Work and Activities",
+   "importance": 4.09,
+   "row": "work_activities.csv:30450"
+  },
+  {
+   "name": "Making Decisions and Solving Problems",
+   "importance": 4.09,
+   "row": "work_activities.csv:30442"
+  },
+  {
+   "name": "Communicating with People Outside the Organization",
+   "importance": 4.09,
+   "row": "work_activities.csv:30476"
+  },
+  {
+   "name": "Performing Administrative Activities",
+   "importance": 4.05,
+   "row": "work_activities.csv:30500"
+  }
+ ]
+}

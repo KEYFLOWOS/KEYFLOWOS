@@ -1,0 +1,304 @@
+{
+ "schema": "rp-dossier-purpose.lean-dossier.v0 (pilot, not an atlas schema)",
+ "occupationId": "43-3031.00",
+ "title": "Bookkeeping, Accounting, and Auditing Clerks",
+ "relevance": {
+  "score": 83.2,
+  "tier": "A",
+  "source": "relevance.csv"
+ },
+ "atlasStatus": "in the 134 baseline (breadth admitted, state/ATLAS-STATE.json baseline.ids.canonical); depth claimed earlier in D104 (scope/DEPTH-CLAIMS.json) but not depth-certified",
+ "timing": {
+  "startUtc": "2026-12-11T11:04:31Z",
+  "endUtc": "2026-12-11T11:05:10Z"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; rows cited per fact",
+  "product": "KEYFLOWOS origin/main 04a36de9 (cited files unchanged from 7e14a15)"
+ },
+ "coreDuties": [
+  {
+   "id": "T2487",
+   "duty": "Operate computers programmed with accounting software to record, store, and analyze information.",
+   "importance": 4.76,
+   "rows": [
+    "task_statements.csv:12532",
+    "task_ratings.csv:109656"
+   ]
+  },
+  {
+   "id": "T2486",
+   "duty": "Check figures, postings, and documents for correct entry, mathematical accuracy, and proper codes.",
+   "importance": 4.68,
+   "rows": [
+    "task_statements.csv:12533",
+    "task_ratings.csv:109665"
+   ]
+  },
+  {
+   "id": "T2500",
+   "duty": "Receive, record, and bank cash, checks, and vouchers.",
+   "importance": 4.46,
+   "rows": [
+    "task_statements.csv:12536",
+    "task_ratings.csv:109692"
+   ]
+  },
+  {
+   "id": "T2499",
+   "duty": "Prepare bank deposits ... verifying and balancing receipts. (Supplemental)",
+   "importance": 4.61,
+   "rows": [
+    "task_statements.csv:12546",
+    "task_ratings.csv:109782"
+   ]
+  },
+  {
+   "id": "T2503",
+   "duty": "Reconcile records of bank transactions. (Supplemental)",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:12549",
+    "task_ratings.csv:109809"
+   ]
+  },
+  {
+   "id": "T2496",
+   "duty": "Reconcile or note and report discrepancies found in records.",
+   "importance": 4.29,
+   "rows": [
+    "task_statements.csv:12539",
+    "task_ratings.csv:109719"
+   ]
+  },
+  {
+   "id": "T2493",
+   "duty": "Code documents according to company procedures.",
+   "importance": 4.32,
+   "rows": [
+    "task_statements.csv:12537",
+    "task_ratings.csv:109701"
+   ]
+  },
+  {
+   "id": "T2501",
+   "duty": "Calculate and prepare checks for utilities, taxes, and other payments. (Supplemental)",
+   "importance": 4.44,
+   "rows": [
+    "task_statements.csv:12547",
+    "task_ratings.csv:109791"
+   ]
+  },
+  {
+   "id": "T2505",
+   "duty": "Monitor status of loans and accounts to ensure that payments are up to date. (Supplemental)",
+   "importance": 4.4,
+   "rows": [
+    "task_statements.csv:12548",
+    "task_ratings.csv:109800"
+   ]
+  },
+  {
+   "id": "T18561",
+   "duty": "Prepare and process payroll information. (Supplemental)",
+   "importance": 4.71,
+   "rows": [
+    "task_statements.csv:12545",
+    "task_ratings.csv:109773"
+   ]
+  },
+  {
+   "id": "T2507",
+   "duty": "Compile budget data and documents ... (Supplemental)",
+   "importance": 4.33,
+   "rows": [
+    "task_statements.csv:12550",
+    "task_ratings.csv:109818"
+   ]
+  },
+  {
+   "id": "T2506",
+   "duty": "Transfer details from separate journals to general ledgers. (Supplemental)",
+   "importance": 4.2,
+   "rows": [
+    "task_statements.csv:12552",
+    "task_ratings.csv:109836"
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "category": "Accounting software",
+   "example": "Accounts payable software",
+   "row": "software_skills.csv:26862"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Accounts receivable software",
+   "row": "software_skills.csv:26863"
+  },
+  {
+   "category": "Accounting software",
+   "example": "Financial reporting software",
+   "row": "software_skills.csv:26904"
+  },
+  {
+   "note": "34 accounting, 16 ERP, 10 financial-analysis rows in software_skills.csv for this code (pilot/onet/43-3031.00.json)"
+  }
+ ],
+ "records": [
+  {
+   "name": "Journal entry / ledger posting",
+   "fields": [
+    "date",
+    "account",
+    "debit",
+    "credit",
+    "source document",
+    "period"
+   ],
+   "basis": "T2487, T2506"
+  },
+  {
+   "name": "Bank statement line and its match",
+   "fields": [
+    "date",
+    "amount",
+    "payee",
+    "matched posting",
+    "status"
+   ],
+   "basis": "T2503"
+  },
+  {
+   "name": "Deposit slip / cash count",
+   "fields": [
+    "date",
+    "cash",
+    "cheques",
+    "total",
+    "prepared by",
+    "verified by"
+   ],
+   "basis": "T2499, T2500"
+  },
+  {
+   "name": "Bill (payable) and payment",
+   "fields": [
+    "vendor",
+    "due date",
+    "amount",
+    "VAT",
+    "paid date",
+    "method",
+    "cheque no."
+   ],
+   "basis": "T2501"
+  },
+  {
+   "name": "Receivables ageing",
+   "fields": [
+    "customer",
+    "invoice",
+    "due",
+    "days overdue"
+   ],
+   "basis": "T2505"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Collect source documents (receipts, invoices, bank statements)",
+   "duty": "T2500"
+  },
+  {
+   "step": "Code and post them",
+   "duty": "T2493/T2487",
+   "decision": "document matches a known rule/category?",
+   "branches": {
+    "yes": "post with the rule",
+    "no": "code manually or ask the owner"
+   }
+  },
+  {
+   "step": "Import the bank statement and match lines",
+   "duty": "T2503",
+   "decision": "every line matched?",
+   "branches": {
+    "yes": "complete reconciliation (locks the period's lines)",
+    "no": "investigate; report discrepancy to the owner (T2496)"
+   }
+  },
+  {
+   "step": "Pay bills due; chase overdue receivables",
+   "duty": "T2501/T2505",
+   "decision": "payment above the clerk's authority?",
+   "branches": {
+    "yes": "owner approves",
+    "no": "pay"
+   }
+  },
+  {
+   "step": "Payroll inputs, VAT and statutory filings prepared for the accountant/owner",
+   "duty": "T18561"
+  },
+  {
+   "step": "Month end: check figures, close the period, send the accountant pack",
+   "duty": "T2486"
+  }
+ ],
+ "ttNote": {
+  "status": "PARTLY_VERIFIED_IN_PRODUCT_ONLY",
+  "text": "Product encodes BIR tax file, NIS employer registration and a VAT threshold check (apps/server/src/modules/business-genesis/trinidad-compliance-rules.ts:26-58). Owner ruling D-399 (answer to OQ-MD-07, cited in docs/reconstruction/WORK-LEDGER.json OQ-ALB-03) keeps payroll to approved inputs and one export format; PAYE/NIS/health-surcharge computation is not in product scope. Filing deadlines and rates were not checked against primary text in this session (unverified)."
+ },
+ "productGaps": [
+  {
+   "duty": "T2487/T2506 record and post",
+   "product": "/app/finance/journal, ledger, accounts (apps/web/src/app/app/finance/*), posting.service.ts balanced-entries spec (apps/server/src/modules/finance/posting.service.spec.ts), revenue and expense posting services",
+   "status": "covered",
+   "followUp": null
+  },
+  {
+   "duty": "T2503 bank reconciliation",
+   "product": "bank-import.service.ts, bank-matching.service.ts, bank-rule.service.ts, reconciliation.service.ts (apps/server/src/modules/finance/); /app/finance/reconciliation",
+   "status": "covered for the owner; MISSING for a bookkeeper preset",
+   "followUp": "Every Books write needs revenue write (apps/server/src/modules/finance/finance.controller.ts:65-73); the Bookkeeper preset is revenue read + expenses read (apps/web/src/app/app/settings/team/page.tsx:159-165), so a bookkeeper cannot import, match or reconcile. Already filed as FU-ATLAS-PRESET-SCOPES; this pilot re-derived it from the duty list."
+  },
+  {
+   "duty": "T2501 pay bills (incl. cheques)",
+   "product": "bills list/create/pay/void and payables ageing (apps/server/src/modules/expenses/bills.controller.ts:20,29,66,112,123); 'cheque' maps to BANK (apps/server/src/modules/finance/expense-posting.service.ts:35)",
+   "status": "partial",
+   "followUp": "No cheque number/register or printed cheque; a cheque is just a bank payment (FU-PILOT-CHEQUE-REGISTER; matches atlas WP8 gap #11 'cheque handling')."
+  },
+  {
+   "duty": "T2499/T2500 deposits and cash count",
+   "product": "no deposit-slip or cash-count record found (grep 'deposit' in finance services only finds bank-import column names, bank-import.service.ts:183)",
+   "status": "missing",
+   "followUp": "Cash-up / deposit preparation with a second-person check (FU-PILOT-CASH-UP)."
+  },
+  {
+   "duty": "T2505 monitor accounts",
+   "product": "receivables ageing (apps/server/src/modules/finance/receivables.service.ts:9-27), overdue automations (automation-constants.ts:215 'overdue-followup')",
+   "status": "covered",
+   "followUp": null
+  },
+  {
+   "duty": "T18561 payroll information",
+   "product": "payroll runs approve/mark-paid/discard (apps/server/src/modules/payroll/*.controller.ts:31-98), PayRate/PayrollItem (schema.prisma:2388,2434)",
+   "status": "partial (by ruling)",
+   "followUp": "Inputs + export only by owner ruling (D-399); no change proposed."
+  },
+  {
+   "duty": "T2507 budget",
+   "product": "ExpenseBudget (schema.prisma:5150), /app/budgeting",
+   "status": "partial",
+   "followUp": "Expense budgets only; no revenue budget. Low priority."
+  },
+  {
+   "duty": "T2486 check and close",
+   "product": "accounting periods close/reopen (finance.controller.ts:79-80 comment), trial balance page /app/finance/trial-balance, accountant export (apps/server/src/modules/finance/accountant-export.service.ts:117)",
+   "status": "covered in code, no live journey proof",
+   "followUp": "FU-ATLAS-FINANCE-JOURNEY (no journey step opens /app/finance) already filed; re-derived here."
+  }
+ ]
+}

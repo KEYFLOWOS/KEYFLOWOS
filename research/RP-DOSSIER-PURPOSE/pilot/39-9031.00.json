@@ -1,0 +1,295 @@
+{
+ "schema": "rp-dossier-purpose.lean-dossier.v0 (pilot, not an atlas schema)",
+ "occupationId": "39-9031.00",
+ "title": "Exercise Trainers and Group Fitness Instructors",
+ "relevance": {
+  "score": 94.7,
+  "tier": "A",
+  "source": "relevance.csv"
+ },
+ "timing": {
+  "startUtc": "2026-12-11T11:05:15Z",
+  "endUtc": "2026-12-11T11:05:47Z",
+  "note": "one citation fix (Asset -> FixedAsset) made at ~11:06:00Z during pilot 4"
+ },
+ "sources": {
+  "onet": "O*NET 31.0 pinned CSVs; rows cited per fact",
+  "product": "KEYFLOWOS origin/main 04a36de9 (cited files unchanged from 7e14a15)"
+ },
+ "coreDuties": [
+  {
+   "id": "T4566",
+   "duty": "Evaluate individuals' abilities, needs, and physical conditions, and develop suitable training programs to meet any special requirements.",
+   "importance": 4.55,
+   "rows": [
+    "task_statements.csv:11933",
+    "task_ratings.csv:104301"
+   ]
+  },
+  {
+   "id": "T4565",
+   "duty": "Monitor participants' progress and adapt programs as needed.",
+   "importance": 4.76,
+   "rows": [
+    "task_statements.csv:11931",
+    "task_ratings.csv:104283"
+   ]
+  },
+  {
+   "id": "T4558",
+   "duty": "Plan routines ... depending on participants' capabilities.",
+   "importance": 4.76,
+   "rows": [
+    "task_statements.csv:11932",
+    "task_ratings.csv:104292"
+   ]
+  },
+  {
+   "id": "T4556",
+   "duty": "Explain and enforce safety rules and regulations governing ... the use of exercise equipment.",
+   "importance": 4.38,
+   "rows": [
+    "task_statements.csv:11936",
+    "task_ratings.csv:104328"
+   ]
+  },
+  {
+   "id": "T4569",
+   "duty": "Administer emergency first aid ... or refer injured persons to physicians.",
+   "importance": 3.72,
+   "rows": [
+    "task_statements.csv:11940",
+    "task_ratings.csv:104364"
+   ]
+  },
+  {
+   "id": "T4575",
+   "duty": "Maintain equipment inventories, and select, store, or issue equipment as needed.",
+   "importance": 3.71,
+   "rows": [
+    "task_statements.csv:11941",
+    "task_ratings.csv:104373"
+   ]
+  },
+  {
+   "id": "T4563",
+   "duty": "Maintain fitness equipment.",
+   "importance": 4.11,
+   "rows": [
+    "task_statements.csv:11938",
+    "task_ratings.csv:104346"
+   ]
+  },
+  {
+   "id": "T4573",
+   "duty": "Promote health clubs through membership sales, and record member information. (Supplemental)",
+   "importance": 3.11,
+   "rows": [
+    "task_statements.csv:11946",
+    "task_ratings.csv:104418"
+   ]
+  }
+ ],
+ "deliveryDutiesOutOfProductScope": [
+  "T4559 observe and correct (task_statements.csv:11929)",
+  "T4557 offer alternatives in class (11930)",
+  "T4561 exertion (11934)",
+  "T4562 demonstrate equipment (11935)",
+  "T4560 breathing (11937)"
+ ],
+ "tools": [
+  {
+   "category": "Calendar and scheduling software",
+   "example": "Appointment scheduling software; DaySmart Appointment-Plus",
+   "rows": [
+    "software_skills.csv:25679",
+    "software_skills.csv:25684"
+   ]
+  },
+  {
+   "category": "Enterprise resource planning ERP software",
+   "example": "EZFacility Trainer Management System",
+   "row": "software_skills.csv:25687"
+  },
+  {
+   "category": "Project management software",
+   "example": "BioEx Fitness Maker; Personal Trainer Pro (program builders)",
+   "rows": [
+    "software_skills.csv:25681",
+    "software_skills.csv:25696"
+   ]
+  },
+  {
+   "category": "Accounting software",
+   "example": "Intuit QuickBooks",
+   "row": "software_skills.csv:25689"
+  }
+ ],
+ "records": [
+  {
+   "name": "Client intake / health screening",
+   "fields": [
+    "client",
+    "conditions and limits",
+    "goals",
+    "physician clearance needed?",
+    "signed waiver"
+   ],
+   "basis": "T4566 (evaluate physical conditions); waiver and screening form are trade practice (unverified)"
+  },
+  {
+   "name": "Training program and progress log",
+   "fields": [
+    "client",
+    "program",
+    "session date",
+    "measures (weight, reps, times)",
+    "adaptations"
+   ],
+   "basis": "T4558, T4565"
+  },
+  {
+   "name": "Membership / class pack",
+   "fields": [
+    "client",
+    "plan",
+    "start",
+    "end or sessions remaining",
+    "status",
+    "renewal"
+   ],
+   "basis": "T4573; KEYFLOW's own fitness template sells these (apps/server/src/modules/onboarding-concierge/industry-templates.ts:88,90)"
+  },
+  {
+   "name": "Class session roster",
+   "fields": [
+    "class",
+    "time",
+    "capacity",
+    "booked",
+    "checked in",
+    "waitlist"
+   ],
+   "basis": "group instruction (occupation title); capacity/roster are trade practice"
+  },
+  {
+   "name": "Incident report",
+   "fields": [
+    "date",
+    "person",
+    "what happened",
+    "first aid given",
+    "referral"
+   ],
+   "basis": "T4569"
+  },
+  {
+   "name": "Equipment inventory and maintenance log",
+   "fields": [
+    "item",
+    "location",
+    "condition",
+    "last serviced"
+   ],
+   "basis": "T4575, T4563"
+  }
+ ],
+ "journey": [
+  {
+   "step": "Prospect enquires (social, WhatsApp, walk-in) and books a trial",
+   "duty": "T4573"
+  },
+  {
+   "step": "Intake: screening and goals",
+   "duty": "T4566",
+   "decision": "health condition needs physician clearance?",
+   "branches": {
+    "yes": "hold training until clearance is recorded",
+    "no": "proceed"
+   }
+  },
+  {
+   "step": "Sell a plan: single session, class pack or monthly membership",
+   "duty": "T4573",
+   "decision": "which plan?",
+   "branches": {
+    "pack": "credits decrement per attended class",
+    "membership": "recurring charge; access while active",
+    "single": "pay per session"
+   }
+  },
+  {
+   "step": "Client books a class or 1:1 session",
+   "decision": "class full?",
+   "branches": {
+    "no": "book",
+    "yes": "waitlist; promote on a cancellation"
+   }
+  },
+  {
+   "step": "Deliver session (physical); check in attendance; log progress",
+   "duty": "T4565"
+  },
+  {
+   "step": "Incident during session",
+   "duty": "T4569",
+   "decision": "injury?",
+   "branches": {
+    "yes": "first aid, incident report, referral",
+    "no": "none"
+   }
+  },
+  {
+   "step": "Renewal / win-back when pack runs out or membership lapses",
+   "duty": "T4573"
+  }
+ ],
+ "ttNote": {
+  "status": "UNVERIFIED",
+  "text": "No Trinidad and Tobago licensing requirement for fitness instructors was confirmed in this session (not checked against primary text). Liability waivers: KEYFLOW's document taxonomy already flags a 'Liability Waiver' as legal- and jurisdiction-sensitive, risk tier RED (apps/server/src/modules/documents/document-taxonomy.ts:283). Health data in the intake is sensitive personal data; the product's healthcare-privacy consent work (governance/healthcare-privacy, atlas research/WP8 \u00a74) is the nearest mechanism. Data Protection Act 2011 status of commencement: unverified."
+ },
+ "productGaps": [
+  {
+   "duty": "1:1 session booking",
+   "product": "Booking/Service/Availability (schema.prisma:3793,3828,3857), recurring reminders (automation-constants.ts:202,371)",
+   "status": "covered",
+   "followUp": null
+  },
+  {
+   "duty": "Group class with capacity, roster and waitlist",
+   "product": "Booking has no capacity field (grep capacity in schema: no Booking/Service hit); BookingWaitlistEntry exists (schema.prisma:3900); Events have ticket quantity and check-in (schema.prisma:776-822) but no recurring schedule (grep recurr in events.service.ts: none)",
+   "status": "partial",
+   "followUp": "Recurring class sessions with capacity, roster, check-in and waitlist promotion (FU-PILOT-GROUP-CLASSES)."
+  },
+  {
+   "duty": "T4573 memberships and class packs",
+   "product": "The fitness industry template seeds 'Monthly Membership' and '10-Class Pack' as PACKAGE products (apps/server/src/modules/onboarding-concierge/industry-templates.ts:88,90). There is no customer entitlement: Subscription is the business's own KEYFLOW plan (schema.prisma:4795-4801), RecurringInvoice bills on a schedule (schema.prisma:5175,5179) but tracks no sessions; grep for sessionsRemaining/credits/classPack: none outside AI usage and platform subscriptions",
+   "status": "missing",
+   "followUp": "Customer memberships and session credits: entitlement, decrement on check-in, expiry, renewal (FU-PILOT-MEMBERSHIPS). The product's own onboarding sells something the data model cannot track."
+  },
+  {
+   "duty": "T4566 intake / health screening, waiver",
+   "product": "Lead forms and submissions (schema.prisma:5294,5339); Liability Waiver document type (document-taxonomy.ts:283); no e-signature found (grep signedAt/signature in documents/contracts: drafting guidance only, document-blueprints.ts:22,71)",
+   "status": "partial",
+   "followUp": "Intake form \u2192 contact record with a signed waiver and a 'clearance required' flag that blocks booking (FU-PILOT-INTAKE-WAIVER)."
+  },
+  {
+   "duty": "T4565 progress log",
+   "product": "ContactNote, ContactMedia (schema.prisma:3278,3363)",
+   "status": "partial",
+   "followUp": "No structured measures per session; notes only. Low priority."
+  },
+  {
+   "duty": "T4569 incident report",
+   "product": "SupportTicket/HelpdeskTicket (schema.prisma:4600,12890) are customer-support tickets; Evidence (schema.prisma:10470)",
+   "status": "missing",
+   "followUp": "Simple incident record linked to booking/contact (shared with HVAC/site work: FU-PILOT-INCIDENT)."
+  },
+  {
+   "duty": "T4575/T4563 equipment inventory and maintenance",
+   "product": "FixedAsset in finance (packages/db/prisma/schema.prisma:10294; apps/server/src/modules/finance/fixed-asset.service.ts) for owned equipment; note 'Asset' (schema.prisma:10662) is a media asset, not equipment",
+   "status": "partial",
+   "followUp": "No maintenance schedule on assets. Low priority."
+  }
+ ]
+}
