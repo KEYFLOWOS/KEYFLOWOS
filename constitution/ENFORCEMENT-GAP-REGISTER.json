@@ -155,8 +155,8 @@
    "chapter": "C05.2 / C05.9",
    "ruleRef": "C05.2 Auth Boundary / LIB-00280 / LC-D41",
    "title": "Default-Deny Global NestJS APP_GUARD (vs Opt-In @UseGuards)",
-   "evidence": "origin/main apps/server/src has 2 APP_GUARD registrations; LC-D41 Wave 7 PR #533 ships fail-closed DefaultDenyAuthGuard + audited @Public(reason) decorator (queued in LC-D42 merge train).",
-   "fixToEnforceInCode": "Merge PR #533 onto main and register DefaultDenyAuthGuard as global APP_GUARD with @Public(reason) migration."
+   "evidence": "MERGED onto origin/main in PR #533 (3bf2c0ade, receipt AG-PR-MERGE-533-20261211T052656Z.json): fail-closed DefaultDenyAuthGuard + audited @Public(reason) decorator live on main; global APP_GUARD registration & public-route @Public(reason) migration next.",
+   "fixToEnforceInCode": "Register DefaultDenyAuthGuard as global APP_GUARD in AppModule and annotate audited public routes with @Public(reason)."
   },
   {
    "id": "EG-013",
