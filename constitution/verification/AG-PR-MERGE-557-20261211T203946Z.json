@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T20:39:46Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 557,
+  "prTitle": "feat(lc-d41/wave38b): enforce expenses, webhooks, and socialPosts plan limits via PlanLimitGuard (EG-013 12->9)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/557",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave38b-plan-limit-guard-batch2-eg013",
+  "headRefOid": "ec4e657e50a7cea42708a6d993b85216a73a2fff",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
