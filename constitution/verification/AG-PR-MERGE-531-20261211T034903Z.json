@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T03:49:03Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 531,
+  "prTitle": "feat(architecture): LC-D41 Wave 5 (EG-027) \u2014 100% canonical semantic data ownership across all 442 Prisma models",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/531",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/phase4b-semantic-data-ownership",
+  "headRefOid": "78b6413dcad533383970f0fa83d207a9a25ebb63",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
