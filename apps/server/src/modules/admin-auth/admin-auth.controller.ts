@@ -1,10 +1,24 @@
-import { Controller, Post, Get, Body, ForbiddenException, UnauthorizedException, Inject, UseGuards } from '@nestjs/common';
+import {
+  Controller,
+  Post,
+  Get,
+  Body,
+  ForbiddenException,
+  HttpException,
+  HttpStatus,
+  Optional,
+  UnauthorizedException,
+  Inject,
+  UseGuards,
+} from '@nestjs/common';
 import { AdminAuthService } from './admin-auth.service';
 import { CurrentUser } from '../../core/decorators/current-user.decorator';
 import type { AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
-import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
+import { AccountLockoutService } from '../../core/auth/account-lockout.service';
+import { verifyTotpCode } from '../../core/auth/totp-mfa.util';
+import { IsEmail, IsNotEmpty, IsOptional, IsString, Matches } from 'class-validator';
 
 /**
  * Admin login credentials.
@@ -18,7 +32,7 @@ import { IsEmail, IsNotEmpty, IsString } from 'class-validator';
  * @IsEmail rather than @IsString on email: the field is looked up against the
  * admin table, and rejecting malformed input here keeps it out of that query.
  */
-class AdminLoginDto {
+export class AdminLoginDto {
   @IsEmail()
   @IsNotEmpty()
   email!: string;
@@ -26,20 +40,76 @@ class AdminLoginDto {
   @IsString()
   @IsNotEmpty()
   password!: string;
+
+  @IsOptional()
+  @IsString()
+  @Matches(/^\d{6}$/, { message: 'totpCode must be a 6-digit code' })
+  totpCode?: string;
 }
 
 @Controller('api/admin/auth')
 export class AdminAuthController {
-  constructor(@Inject(AdminAuthService) private readonly adminAuth: AdminAuthService) {}
+  private readonly lastAcceptedTotpStep = new Map<string, number>();
+
+  constructor(
+    @Inject(AdminAuthService) private readonly adminAuth: AdminAuthService,
+    @Optional()
+    @Inject(AccountLockoutService)
+    private readonly accountLockout?: AccountLockoutService,
+  ) {}
 
   @Post('login')
   @UseGuards(RateLimitGuard)
   @RateLimit(5, 60_000)
   async login(@Body() body: AdminLoginDto) {
+    const accountKey = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+
+    // LC-D41 Wave 36 (EG-017): Enforce progressive per-account lockout before
+    // running password scrypt so brute-force attempts against one account cannot
+    // exhaust CPU or lock out unrelated accounts sharing an IP/NAT bucket.
+    if (accountKey && this.accountLockout) {
+      const lockStatus = this.accountLockout.checkStatus(accountKey);
+      if (lockStatus.locked) {
+        throw new HttpException(
+          {
+            statusCode: HttpStatus.TOO_MANY_REQUESTS,
+            error: 'ACCOUNT_LOCKED',
+            message: 'Account is temporarily locked due to repeated failed login attempts.',
+            retryAfterSeconds: lockStatus.retryAfterSeconds,
+          },
+          HttpStatus.TOO_MANY_REQUESTS,
+        );
+      }
+    }
+
     const user = await this.adminAuth.validateCredentials(body.email, body.password);
     if (!user) {
+      if (accountKey) this.accountLockout?.recordFailure(accountKey);
       throw new UnauthorizedException('Invalid credentials');
     }
+
+    // LC-D41 Wave 36 (EG-017): When ADMIN_TOTP_SECRET is configured, require a
+    // valid RFC 6238 TOTP code with monotonic anti-replay protection.
+    const adminTotpSecret = process.env.ADMIN_TOTP_SECRET?.trim();
+    if (adminTotpSecret) {
+      const lastAcceptedStep = accountKey ? (this.lastAcceptedTotpStep.get(accountKey) ?? null) : null;
+      const totpResult = verifyTotpCode(adminTotpSecret, body.totpCode ?? '', {
+        lastAcceptedStep,
+      });
+      if (!totpResult.valid || totpResult.acceptedStep === null) {
+        if (accountKey) this.accountLockout?.recordFailure(accountKey);
+        throw new UnauthorizedException('Invalid or missing MFA code');
+      }
+      if (accountKey) {
+        if (this.lastAcceptedTotpStep.size >= 1000 && !this.lastAcceptedTotpStep.has(accountKey)) {
+          const oldest = this.lastAcceptedTotpStep.keys().next().value;
+          if (oldest !== undefined) this.lastAcceptedTotpStep.delete(oldest);
+        }
+        this.lastAcceptedTotpStep.set(accountKey, totpResult.acceptedStep);
+      }
+    }
+
+    if (accountKey) this.accountLockout?.recordSuccess(accountKey);
 
     const token = this.adminAuth.generateToken(user);
 
