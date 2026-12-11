@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
 import { IdentityController } from './identity.controller';
+import { TenantMfaController } from './tenant-mfa.controller';
 import { IdentityService } from './identity.service';
 import { IdentitySignupService } from './identity-signup.service';
 import { BusinessContextService } from './business-context.service';
 import { AuthSecurityService } from './auth-security.service';
+import { TenantMfaService } from './tenant-mfa.service';
 import { IdentityPasswordService } from './identity-password.service';
 import { PasswordPolicyService } from './password-policy.service';
 import { FoundingMembershipService } from './founding-membership.service';
@@ -15,8 +17,8 @@ import { PrismaModule } from '../../core/prisma/prisma.module';
 
 @Module({
   imports: [AiModule, NotificationsModule, BlueprintModule, PrismaModule],
-  controllers: [IdentityController],
-  providers: [IdentityPasswordService, IdentityService, IdentitySignupService, BusinessContextService, AuthSecurityService, PasswordPolicyService, FoundingMembershipService, LegacyModulesService],
-  exports: [IdentityService, IdentitySignupService, BusinessContextService, AuthSecurityService, PasswordPolicyService, FoundingMembershipService, LegacyModulesService],
+  controllers: [IdentityController, TenantMfaController],
+  providers: [IdentityPasswordService, IdentityService, IdentitySignupService, BusinessContextService, AuthSecurityService, TenantMfaService, PasswordPolicyService, FoundingMembershipService, LegacyModulesService],
+  exports: [IdentityService, IdentitySignupService, BusinessContextService, AuthSecurityService, TenantMfaService, PasswordPolicyService, FoundingMembershipService, LegacyModulesService],
 })
 export class IdentityModule {}
