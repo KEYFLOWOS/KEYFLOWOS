@@ -1,4 +1,5 @@
 // @keyflow:dormant — UI surface gated by featureFlags (KEY-9 cleanup target).
+import 'multer';
 import { Controller, Get, Post, Put, Patch, Delete, Param, Body, Query, Req, Res, Headers, UseGuards, Inject, UploadedFile, UseInterceptors, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { Response } from 'express';

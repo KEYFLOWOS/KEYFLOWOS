@@ -18,6 +18,7 @@
  *   Self-Evolution (adaptive learning & tuning).
  */
 
+import 'multer';
 import {
   Controller,
   Post,
