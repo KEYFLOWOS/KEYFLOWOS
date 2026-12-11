@@ -6,6 +6,7 @@ import { AuthGuard } from '../../../core/auth/auth.guard';
 import { BusinessGuard } from '../../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../../core/auth/module-scope.guard';
 import { PublicRateLimitGuard, PublicRateLimit } from '../../../core/guards/public-rate-limit.guard';
+import { SavePresenceDraftDto } from './dto/save-presence-draft.dto';
 
 /** The authenticated caller AuthMiddleware attached (id and platform role), or undefined. */
 function presenceActor(req: { user?: { id?: unknown; role?: unknown } } | undefined): PresenceActor | undefined {
@@ -39,7 +40,7 @@ export class PresenceController {
   @Put('businesses/:businessId/draft')
   saveDraft(
     @Param('businessId') businessId: string,
-    @Body() body: { payload: unknown },
+    @Body() body: SavePresenceDraftDto,
     @Req() req: any,
   ) {
     return this.presence.saveDraft(businessId, body?.payload, presenceActor(req));

@@ -16,6 +16,7 @@ import { UpdateInboxConfigDto } from '../../modules/ingestion/dto/ingestion-item
 import { resolveGmailService } from './google-suite.service';
 import { assertGoogleConnectOwner } from './google-suite.controller';
 import { assertMayBindExport } from './connector-exports';
+import { SaveConnectorCredentialsDto } from './dto/save-connector-credentials.dto';
 import { CONNECTORS_BINDING_ON_CHECK } from './connector-binding';
 
 type ConnectorRequest = { user?: { id: string; role?: string } };
@@ -401,7 +402,7 @@ export class ConnectorController {
   async saveCredentials(
     @Param('businessId') businessId: string,
     @Param('type') type: string,
-    @Body() body: { values?: Record<string, string>; accountLabel?: string },
+    @Body() body: SaveConnectorCredentialsDto,
     @Req() req: ConnectorRequest,
   ) {
     const connector = this.registry.get(type as ConnectorType);

@@ -6,6 +6,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { PublicRateLimit, PublicRateLimitGuard } from '../../core/guards/public-rate-limit.guard';
 import { PresenceStatsService } from './presence-stats.service';
 import { PublicEventsIngestService, type IngestEventInput } from './public-events.ingest.service';
+import { AggregatePresenceDayDto } from './dto/aggregate-presence-day.dto';
 
 const VISITOR_COOKIE = 'kf_vid';
 const SESSION_COOKIE = 'kf_sid';
@@ -201,7 +202,7 @@ export class PublicPresenceController {
   @Post('businesses/:businessId/presence/aggregate')
   async runAggregator(
     @Param('businessId') businessId: string,
-    @Body() body: { day?: string },
+    @Body() body: AggregatePresenceDayDto,
   ) {
     const day = body?.day ? new Date(body.day) : new Date();
     return this.stats.aggregateDay(businessId, day);

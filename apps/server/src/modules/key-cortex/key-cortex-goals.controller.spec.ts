@@ -215,7 +215,7 @@ describe('KeyCortexGoalsController', () => {
       }).toEqual({
         createPlanFromGoal: ['String', 'CreatePlanFromGoalDto', 'String', 'Object'],
         createPlanFromCommand: ['CreatePlanFromCommandDto', 'String', 'Object'],
-        executePlan: ['String', 'Object', 'String', 'Object'],
+        executePlan: ['String', 'ExecuteGoalPlanOptionsDto', 'String', 'Object'],
       });
     });
   });
