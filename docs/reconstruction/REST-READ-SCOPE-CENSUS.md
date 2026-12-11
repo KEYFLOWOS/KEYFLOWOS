@@ -820,6 +820,12 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | `IdentityController.listBusinesses` | GET | `/identity/businesses` | exempt-own | caller's own business memberships; `sanitizeBusiness` strips credentials and `withholdBusinessFinanceSettings` withholds finance columns below `revenue:read` (D-205) |
 | `IdentityController.myModuleAccess` | GET | `/identity/businesses/:businessId/my-access` | exempt-own | caller's own resolved module scope map (`memberModuleLevels`) for navigation and UI capability gating |
 
+### `modules/identity/tenant-mfa.controller.ts` (1)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `TenantMfaController.getStatus` | GET | `/identity/mfa/status` | exempt-own | LC-D41 Wave 41a (EG-017): caller's own TOTP MFA enrollment status scoped strictly to `user.id` |
+
 ### `modules/intelligence/business-intelligence.controller.ts` (1)
 
 | route | verb | path | disposition | reason |

@@ -2164,6 +2164,15 @@ Every other route is applied (above).
 | `TemporalFlowController.detectPatterns` | POST | `/temporal-flow/businesses/:businessId/memory/detect-patterns` | applied | `bookings:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('flow_hubs', 'bookings') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: bookings write) |
 | `TemporalFlowController.resolve` | PATCH | `/temporal-flow/businesses/:businessId/:eventId/resolve` | applied | `bookings:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('flow_hubs', 'bookings') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: bookings write) |
 
+### TenantMfaController (`identity/tenant-mfa.controller.ts`)
+
+| route | verb | path | disposition | reason |
+| --- | --- | --- | --- | --- |
+| `TenantMfaController.beginEnrollment` | POST | `/identity/mfa/enroll` | exempt-own | LC-D41 Wave 41a (EG-017): caller's own TOTP MFA enrollment scoped strictly to `user.id` |
+| `TenantMfaController.confirmEnrollment` | POST | `/identity/mfa/verify` | exempt-own | LC-D41 Wave 41a (EG-017): caller's own TOTP MFA verification scoped strictly to `user.id` |
+| `TenantMfaController.disable` | POST | `/identity/mfa/disable` | exempt-own | LC-D41 Wave 41a (EG-017): caller's own TOTP MFA disablement scoped strictly to `user.id` |
+| `TenantMfaController.regenerateRecoveryCodes` | POST | `/identity/mfa/recovery-codes/regenerate` | exempt-own | LC-D41 Wave 41a (EG-017): caller's own TOTP MFA recovery-code rotation scoped strictly to `user.id` |
+
 ### TimeEntryController (`time-tracking/time-entry.controller.ts`)
 
 | route | verb | path | disposition | reason |
