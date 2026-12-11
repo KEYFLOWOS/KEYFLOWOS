@@ -37,6 +37,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -409,7 +410,7 @@ beforeAll(async () => {
     ],
   })
     .useMocker((token: any) => (OFF_ROUTE.has(typeof token === 'function' ? token.name : String(token)) ? {} : undefined))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   http = testing.createNestApplication();
   http.getHttpAdapter().getInstance().set('trust proxy', true);
   http.use(async (req: any, _res: any, next: any) => {
@@ -709,7 +710,7 @@ describe('MEM-DOC-EXTRACTION-SIGHT orchestrator review: the profile interview an
         { provide: KeyCortexLearningService, useValue: new KeyCortexLearningService(prisma) },
         { provide: PrismaService, useValue: prisma },
       ],
-    }).compile();
+    }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     const service = mod.get(KeyCortexPromptContextService);
     await clearExtractions();
     try {

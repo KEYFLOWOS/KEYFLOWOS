@@ -79,6 +79,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 // Load repo-root .env BEFORE importing anything that reads DATABASE_URL (the
 // shell / CI env wins because dotenv never overrides an existing variable).
@@ -388,7 +389,7 @@ beforeAll(async () => {
       { provide: PublicEventsService, useValue: { logStorefrontEvent: async () => undefined, backstitchVisitor: async () => undefined } },
       { provide: TimelineService, useValue: { recordEvent: async () => null } },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   // Identity attachment only. No guard is overridden.

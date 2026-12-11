@@ -75,6 +75,7 @@ import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { ForbiddenException } from '@nestjs/common';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 60_000 });
 
@@ -344,7 +345,7 @@ beforeAll(async () => {
       const name = typeof token === 'function' ? token.name : String(token);
       return OFF_BOUNDARY.has(name) ? {} : undefined;
     })
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   // Identity attachment only, for seeded v97x_ users. No guard is overridden.
@@ -394,7 +395,7 @@ beforeAll(async () => {
         inject: [PrismaService, KeyCortexExecutorService, KeyCortexSagaService],
       },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   await plannerModule.init();
   planner = plannerModule.get(KeyCortexPlannerService);
   executor = plannerModule.get(KeyCortexExecutorService);
@@ -938,7 +939,7 @@ describe('TOF-GRAPH-SCOPE-ARRAY (D-71, D-119, D-125): a JSON-array permissionSco
         { provide: WorkspaceRecommendationsService, useValue: {} },
         { provide: APP_INTERCEPTOR, useClass: TenantInterceptor },
       ],
-    }).compile();
+    }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     graphApp = graphRef.createNestApplication();
     graphApp.use(async (req: any, _res: any, next: any) => {
       const header = req.headers[HEADER];
@@ -1301,7 +1302,7 @@ describe('TOF-GRAPH-SCOPE-ARRAY review repair (D-71, D-114, D-140, D-57): a JSON
     })
       // Every collaborator no case reaches is inert.
       .useMocker(() => ({}))
-      .compile();
+      .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     rvApp = rvRef.createNestApplication();
     rvApp.use(async (req: any, _res: any, next: any) => {
       const header = req.headers[HEADER];
@@ -1704,7 +1705,7 @@ describe('W11-OWNER-MAP-UNMAPPED-TOOLS (D-140): an OWNER membership with an expl
     })
       // Every collaborator no case reaches is inert (the executor's genome and constitution services).
       .useMocker(() => ({}))
-      .compile();
+      .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     // The real plugin, registered as its onModuleInit registers it, over the recording KEY cortex registry; it reads
     // the PrismaService through the module, as in production.
     const plugin = new KeyCortexActionExecutorPlugin(propRef.get(KeyActionExecutorRegistryService), cortexRegistry as any, propRef as any);
@@ -2084,7 +2085,7 @@ describe('W11-OWNER-MAP-UNMAPPED-TOOLS review repair (SEC-W11OMU-1, COR-W11OMU-1
     })
       // The trigger service and every other collaborator no case reaches are inert.
       .useMocker(() => ({}))
-      .compile();
+      .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     planApp = planRef.createNestApplication();
     planApp.use(async (req: any, _res: any, next: any) => {
       const header = req.headers[HEADER];

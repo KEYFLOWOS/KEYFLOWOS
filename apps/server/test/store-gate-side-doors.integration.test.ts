@@ -38,6 +38,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 120_000 });
 
@@ -187,7 +188,7 @@ beforeAll(async () => {
     .useValue(allowAll)
     .overrideGuard(HoneypotGuard)
     .useValue(allowAll)
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   legacyModulesService = mod.get(LegacyModulesService);
   paymentsService = mod.get(PaymentsService);

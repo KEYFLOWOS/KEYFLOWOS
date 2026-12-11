@@ -110,6 +110,7 @@ vi.mock('@keyflow/shared', async (importOriginal) => {
 import { ForbiddenException } from '@nestjs/common';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 import { withoutIds } from './helpers/without-ids.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -389,7 +390,7 @@ beforeAll(async () => {
       { provide: WorkspaceRecommendationsService, useValue: {} },
       { provide: EventEmitter2, useValue: events },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = testing.createNestApplication();
   app.getHttpAdapter().getInstance().set('trust proxy', true);
@@ -1240,7 +1241,7 @@ describe('W5-EXEC-LOGS-VISIBILITY (D-74, D-93): GET ai/execution-logs serves a m
         ],
       })
         .useMocker(() => ({}))
-        .compile();
+        .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       logsApp = ref.createNestApplication();
       logsApp.getHttpAdapter().getInstance().set('trust proxy', true);
       logsApp.use(attachTestUser);
@@ -1873,7 +1874,7 @@ describe('W5-JOURNEY-ROUTES (D-73, D-74, D-93): the journey routes pass the view
       ],
     })
       .useMocker(() => ({}))
-      .compile();
+      .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     const started = ref.createNestApplication();
     started.getHttpAdapter().getInstance().set('trust proxy', true);
     started.use(attachTestUser);

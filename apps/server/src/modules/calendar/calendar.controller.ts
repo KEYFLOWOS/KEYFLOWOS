@@ -26,6 +26,7 @@ import {
 } from './dto/calendar.dto';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import {
   ModuleScopeGuard,
   RequireModuleScope,
@@ -183,7 +184,8 @@ export class CalendarController {
    * and settings reads stay open to members (the calendar-list read is the
    * owner's and ADMINs', D-120).
    */
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, PlanLimitGuard)
+  @RequirePlanLimit('calendar_sync')
   @Post('businesses/:businessId/sync/google/connect')
   async syncConnect(
     @Param('businessId') businessId: string,

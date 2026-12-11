@@ -806,7 +806,8 @@ export class CommerceController {
    * scope admits no one the owner rule refuses.
    * GET .../document-templates above stays open to every member.
    */
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, PlanLimitGuard)
+  @RequirePlanLimit('custom_branding')
   @Patch('businesses/:businessId/document-templates')
   async setDocumentTemplate(
     @Param('businessId') businessId: string,
@@ -1288,8 +1289,9 @@ export class CommerceController {
   // header is forwarded with the acting member, as on invoice create, and the
   // route is audited like the invoice route: one quote_created row per quote,
   // none for a replay.
-  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
   @RequireModuleScope('revenue', 'write')
+  @RequirePlanLimit('quotes')
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('revenue', 'quote_created', 'quote')
   @AuditOncePerEntity()

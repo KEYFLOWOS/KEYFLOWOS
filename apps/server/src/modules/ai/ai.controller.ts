@@ -54,6 +54,7 @@ import { ModelGatewayService, AiMode, BudgetCaps, AiProvider } from './model-gat
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { isAdminSignIn, type AdminRequestLike } from '../../core/auth/admin.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { Request } from 'express';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -684,8 +685,9 @@ export class AiController {
     return this.suggestions.getPendingSuggestions(businessId, { reader, sight });
   }
 
-  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
   @RequireModuleScope('ai', 'write')
+  @RequirePlanLimit('ai_suggestions')
   @Post('businesses/:businessId/ai/suggestions/refresh')
   async refreshSuggestions(
     @Param('businessId') businessId: string,

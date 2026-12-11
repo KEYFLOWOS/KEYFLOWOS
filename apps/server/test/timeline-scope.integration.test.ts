@@ -126,6 +126,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 120_000 });
 
@@ -337,7 +338,7 @@ beforeAll(async () => {
       { provide: FlowRunnerService, useValue: {} },
       { provide: FlowTemplateService, useValue: {} },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   // Identity attachment only. No guard is overridden.
@@ -1020,7 +1021,7 @@ describe('W10-ADVISOR-TIMELINE (D-63): the AI advisor chat reads only the timeli
         ],
       })
         .useMocker(() => ({}))
-        .compile();
+        .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       chatApp = ref.createNestApplication();
       // Identity attachment only, as the suite's app does. No guard is overridden.
       chatApp.use(async (req: any, _res: any, next: any) => {
@@ -1271,7 +1272,7 @@ describe('W11-AI-CASHFLOW-REVENUE (D-57, D-100): the AI cash-flow forecast needs
         ],
       })
         .useMocker(() => ({}))
-        .compile();
+        .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       forecastApp = ref.createNestApplication();
       // Identity attachment only, as the suite's app does. No guard is overridden.
       forecastApp.use(async (req: any, _res: any, next: any) => {
@@ -1461,7 +1462,7 @@ describe('W11-AI-SIMULATE-VIEWER (D-63, D-100): the AI simulation reads only wha
         ],
       })
         .useMocker(() => ({}))
-        .compile();
+        .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       simApp = ref.createNestApplication();
       // Identity attachment only, as the suite's app does. No guard is overridden.
       simApp.use(async (req: any, _res: any, next: any) => {
@@ -1760,7 +1761,7 @@ describe('W5-BRIEFING-SCOPE (D-63): the morning briefing follows the timeline ru
         ],
       })
         .useMocker(() => ({}))
-        .compile();
+        .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       briefingApp = ref.createNestApplication();
       // Identity attachment only, as the suite's app does. No guard is overridden.
       briefingApp.use(async (req: any, _res: any, next: any) => {
@@ -1952,7 +1953,7 @@ describe('W6-BRIEFINGS-SCOPE (D-63): the end-of-day and daily briefings follow t
         ],
       })
         .useMocker(() => ({}))
-        .compile();
+        .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       briefingApp = ref.createNestApplication();
       // Identity attachment only, as the suite's app does. No guard is overridden.
       briefingApp.use(async (req: any, _res: any, next: any) => {
@@ -2394,7 +2395,7 @@ describe('W7-BRIEFINGS-REST (D-63, D-73): the advisor, weekly and revenue-intell
         ],
       })
         .useMocker(() => ({}))
-        .compile();
+        .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       restApp = ref.createNestApplication();
       // Identity attachment only, as the suite's app does. No guard is overridden.
       restApp.use(async (req: any, _res: any, next: any) => {
@@ -2960,7 +2961,7 @@ describe('W8-REVENUE-ACTIONS-SCOPE (D-63): the revenue-actions routes and the st
         ],
       })
         .useMocker(() => ({}))
-        .compile();
+        .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       scopeApp = ref.createNestApplication();
       // Identity attachment only, as the suite's app does. No guard is overridden.
       scopeApp.use(async (req: any, _res: any, next: any) => {
@@ -3483,7 +3484,7 @@ describe('W8-REVENUE-ACTIONS-SCOPE (D-63): the revenue-actions routes and the st
         RedisService,
         ...stubs.map((token) => ({ provide: token, useValue: {} })),
       ],
-    }).compile();
+    }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     financeApp = ref.createNestApplication();
     // Identity attachment only, as the suite's app does. No guard is overridden.
     financeApp.use(async (req: any, _res: any, next: any) => {

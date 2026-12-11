@@ -18,6 +18,7 @@ import { ModuleScopeGuard } from '../../core/auth/module-scope.guard';
 import { Reflector } from '@nestjs/core';
 import { CalendarSyncService } from './calendar-sync.service';
 import { AiUsageService } from '../ai/ai-usage.service';
+import { PlanLimitGuard } from '../subscriptions/plan-limit.guard';
 
 interface DbEvent {
   id: string;
@@ -301,7 +302,7 @@ describe('CalendarController', () => {
         },
         { provide: PrismaService, useValue: prismaMock },
       ],
-    }).compile();
+    }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
     app = moduleRef.createNestApplication();
     app.use((req: any, _res: any, next: any) => {

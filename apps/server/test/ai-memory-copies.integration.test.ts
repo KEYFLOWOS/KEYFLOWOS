@@ -64,6 +64,7 @@ import * as ts from 'typescript';
 import { config as loadEnv } from 'dotenv';
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -117,7 +118,7 @@ beforeAll(async () => {
   dbMod.setTenantContextProvider({ getCurrentBusinessId: tenant.getCurrentBusinessId });
   const { Test } = await import('@nestjs/testing');
   const { PrismaService } = await import('../src/core/prisma/prisma.service');
-  moduleRef = await Test.createTestingModule({ providers: [PrismaService] }).compile();
+  moduleRef = await Test.createTestingModule({ providers: [PrismaService] }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   await moduleRef.init();
   prisma = moduleRef.get(PrismaService);
 
@@ -262,7 +263,7 @@ async function memoryApp() {
     ],
   })
     .useMocker((token: any) => (OFF_ROUTE.has(typeof token === 'function' ? token.name : String(token)) ? {} : undefined))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   const http = ref.createNestApplication();
   http.use(async (req: any, _res: any, next: any) => {
     const id = req.headers['x-v70b-user'];

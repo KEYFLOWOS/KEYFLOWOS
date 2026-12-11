@@ -52,6 +52,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -161,7 +162,7 @@ beforeAll(async () => {
         const name = typeof token === 'function' ? token.name : String(token);
         return OFF_BOUNDARY.has(name) ? {} : undefined;
       })
-      .compile();
+      .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
     const nest = moduleRef.createNestApplication();
     nest.use(async (req: any, _res: any, next: any) => {

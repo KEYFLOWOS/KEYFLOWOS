@@ -48,6 +48,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -283,7 +284,7 @@ beforeAll(async () => {
     providers: [...guards, { provide: EventEmitter2, useValue: new EventEmitter2() }, plannerProvider],
   })
     .useMocker(() => ({}))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   aiApp = aiRef.createNestApplication();
   aiApp.use(identity());
   await aiApp.init();
@@ -304,7 +305,7 @@ beforeAll(async () => {
     ],
   })
     .useMocker(() => ({}))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   graphApp = graphRef.createNestApplication();
   graphApp.use(identity());
   await graphApp.init();
@@ -323,7 +324,7 @@ beforeAll(async () => {
     ],
   })
     .useMocker(() => ({}))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   cortexApp = cortexRef.createNestApplication();
   cortexApp.use(identity());
   await cortexApp.init();
@@ -343,7 +344,7 @@ beforeAll(async () => {
     ],
   })
     .useMocker(() => ({}))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   crmApp = crmRef.createNestApplication();
   crmApp.use(identity());
   await crmApp.init();

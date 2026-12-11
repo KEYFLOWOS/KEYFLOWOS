@@ -97,6 +97,7 @@ import request from 'supertest';
 import * as ts from 'typescript';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -484,7 +485,7 @@ beforeAll(async () => {
       { provide: AutopilotAiService, useValue: {} },
       { provide: DelegationLoopService, useValue: {} },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   app.use(async (req: any, _res: any, next: any) => {
@@ -800,7 +801,7 @@ beforeAll(async () => {
       const name = typeof token === 'function' ? token.name : String(token);
       return CORTEX_OFF_BOUNDARY.has(name) ? {} : undefined;
     })
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   cortexExecutor = moduleRef.get(KeyCortexExecutorService);
 
   cortexApp = moduleRef.createNestApplication();
@@ -928,7 +929,7 @@ beforeAll(async () => {
     ],
   })
     .useMocker(() => ({}))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   aiApp = moduleRef.createNestApplication();
   aiApp.use(async (req: any, _res: any, next: any) => {
     const header = req.headers['x-test-user'];
@@ -990,7 +991,7 @@ beforeAll(async () => {
     ],
   })
     .useMocker(() => ({}))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   crmApp = moduleRef.createNestApplication();
   crmApp.use(async (req: any, _res: any, next: any) => {
     const header = req.headers['x-test-user'];
