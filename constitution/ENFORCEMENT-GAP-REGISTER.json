@@ -166,8 +166,8 @@
    "chapter": "C03.12 / C05.9 / C08",
    "ruleRef": "LIB-00427 / LIB-01228 / J20 / LC-D41",
    "title": "PlanLimitGuard Enforcement on All 25 Sold Plan Limits Including AI Chat",
-   "evidence": "plan-limit-enforcement.spec.ts tracks 17 remaining sold plan limits; LC-D41 Wave 8 PR #534 ships MeteredAiGatewayFacade enforcing pre-call credit quota checks + mandatory >=20-char M11 llmJustification (queued in LC-D42 merge train).",
-   "fixToEnforceInCode": "Merge PR #534 and attach PlanLimitGuard to remaining limit-bearing endpoints; tighten plan-limit-enforcement.spec.ts debt to 0."
+   "evidence": "MERGED onto origin/main in PR #534 (a16d85ab2, receipt AG-PR-MERGE-534-20261211T061502Z.json): MeteredAiGatewayFacade enforcing pre-call credit quota checks + mandatory >=20-char M11 llmJustification live on main; plan-limit-enforcement.spec.ts tracks 17 remaining sold plan limits.",
+   "fixToEnforceInCode": "Attach PlanLimitGuard to remaining limit-bearing endpoints and tighten plan-limit-enforcement.spec.ts debt to 0."
   },
   {
    "id": "EG-014",
@@ -177,8 +177,8 @@
    "chapter": "C06.19",
    "ruleRef": "RND-P / LIB-01204 / LC-D41",
    "title": "Single Metered AI Gateway Door (Eliminate Direct ModelGatewayService Callers)",
-   "evidence": "Merged PR #526 locks direct ModelGatewayService referencing files at shrink-only cap 49 in CI; Wave 8 PR #534 introduces port-inverted MeteredAiGatewayFacade (queued in LC-D42 merge train); Wave 35 staged locally removing 11 dead unused ModelGatewayService injections (49 -> 38).",
-   "fixToEnforceInCode": "Merge PR #534 and Wave 35, then route remaining live ModelGatewayService callers through MeteredAiGatewayFacade."
+   "evidence": "Merged PR #526 locks direct ModelGatewayService referencing files at shrink-only cap 49 in CI; MERGED PR #534 (a16d85ab2, receipt AG-PR-MERGE-534-20261211T061502Z.json) ships port-inverted MeteredAiGatewayFacade live on main; Wave 35 staged locally removing 11 dead unused ModelGatewayService injections (49 -> 38).",
+   "fixToEnforceInCode": "Merge Wave 35 (49 -> 38), then route remaining live ModelGatewayService callers through MeteredAiGatewayFacade."
   },
   {
    "id": "EG-015",
@@ -210,8 +210,8 @@
    "chapter": "C03.10 / C05.4",
    "ruleRef": "LIB-00421 / LIB-00491 Defect #3 / LC-D41",
    "title": "MFA/TOTP, Account Lockout & Shared Supabase Per-IP Bucket Protection",
-   "evidence": "MERGED onto origin/main in PR #530 (4b639714a, receipt AG-PR-MERGE-530-20261211T030251Z.json): zero-dependency RFC 6238 TOTP MFA + replay protection + single-use recovery codes (totp-mfa.util.ts) and progressive per-account AccountLockoutService isolated from shared IP buckets live on main.",
-   "fixToEnforceInCode": "Wire TOTP enrollment UI + Supabase login controller hook to complete end-to-end MFA enforcement."
+   "evidence": "MERGED onto origin/main in PR #530 (4b639714a, receipt AG-PR-MERGE-530-20261211T030251Z.json): zero-dependency RFC 6238 TOTP MFA + replay protection + single-use recovery codes (totp-mfa.util.ts) and progressive per-account AccountLockoutService isolated from shared IP buckets live on main; Wave 36 staged locally wiring AccountLockoutService + replay-protected TOTP MFA directly into AdminAuthController.login.",
+   "fixToEnforceInCode": "Merge Wave 36 onto main and wire tenant TOTP enrollment UI + Supabase login hook to complete end-to-end MFA enforcement."
   },
   {
    "id": "EG-018",
@@ -221,8 +221,8 @@
    "chapter": "C03.9 / C05.9 / C06.15",
    "ruleRef": "LIB-00424 / LIB-01230 / Spec 02 / LC-D41",
    "title": "Double-Entry Ledger Completeness Across All 18 Money-Touching Modules & Decimal Precision",
-   "evidence": "MERGED onto origin/main in PR #532 (c567cb602, receipt AG-PR-MERGE-532-20261211T043205Z.json): exact fixed-scale (10^4) BigInt money-ledger.util.ts + double-entry balance verifier + largest-remainder allocation live on main; 13 remaining money modules still to post via PostingService.",
-   "fixToEnforceInCode": "Route all 13 remaining money modules through PostingService with ledger-parity CI tests, and migrate Float money columns to Decimal(18,4)."
+   "evidence": "MERGED onto origin/main in PR #532 (c567cb602, receipt AG-PR-MERGE-532-20261211T043205Z.json): exact fixed-scale (10^4) BigInt money-ledger.util.ts + double-entry balance verifier + largest-remainder allocation live on main; Wave 37 staged locally adding blocking shrink-only CI ratchet forbidding new Float money columns in schema.prisma (locking 121 legacy columns); 13 remaining money modules still to post via PostingService.",
+   "fixToEnforceInCode": "Merge Wave 37 Float-money ratchet onto main, route all 13 remaining money modules through PostingService with ledger-parity CI tests, and migrate Float money columns to Decimal(18,4)."
   },
   {
    "id": "EG-019",

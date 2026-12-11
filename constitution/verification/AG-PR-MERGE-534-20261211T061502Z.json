@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T06:15:02Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 534,
+  "prTitle": "feat(ai): LC-D41 Wave 8 (EG-013/EG-014/LC-D40a) \u2014 centralized MeteredAiGatewayFacade",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/534",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave8-metered-ai-gateway-facade",
+  "headRefOid": "8df3fe43d26d5f1441ee9252b461f8711cab4d4b",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
