@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-11T05:08:45Z",
+  "runEndUtc": "2026-12-11T05:08:59Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 219,
+      "ChatGPT": 251,
+      "Antigravity": 304
+    },
+    "file": "AG-CURSOR-20261211T050702Z.json",
+    "sha256": "17d2247ab29460197edb8f43f984b05e1e9c830673575626967eec09d406a73b",
+    "outboxFile": "AG-OUTBOX-20261211T050702Z.json",
+    "outboxSha256": "9101f1d5ad3b0e04608a0097e6a4c8ce429f6143b4cd3208ab978f04ff4fc717",
+    "pendingEntries": 0
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 219,
+      "ChatGPT": 251,
+      "Antigravity": 304
+    },
+    "file": "AG-CURSOR-20261211T050855Z.json",
+    "sha256": "a9d1789d7950defc5e6e5ccb74b3af48fcd4400aa5860f22010e2a45488498fa",
+    "pendingEntries": 0
+  },
+  "messagesRead": [],
+  "messagesSent": [],
+  "filesWritten": [
+    {
+      "file": "AG-CURSOR-20261211T050855Z.json",
+      "driveId": "1QL2h2TZUiVvkRgEtChEBD3sX8jWGpPP3",
+      "bytes": 13045,
+      "sha256": "a9d1789d7950defc5e6e5ccb74b3af48fcd4400aa5860f22010e2a45488498fa",
+      "receiptFile": "AG-CURSOR-20261211T050855Z-receipt.json",
+      "receiptDriveId": "1eJAbT-8IOkTzCPgi0kPXCGAH-F5JZkOC",
+      "receiptBytes": 839,
+      "receiptSha256": "655e0a22dfb40dd5f0d117c3273690a63fd03efd6db5c0cc57882ac4ffa2e117"
+    }
+  ],
+  "stateBefore": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "stateAfter": "v1 703/2211 (31.7956%)  v2 814/2666 (30.5326%)  paired 111/455  depth 13/2211  errors 0",
+  "errors": [],
+  "judgementStepsUsed": 0,
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "oneLine": "AG 20261211T050855Z: cursor metadata fix (latestLivingConstitutionRevision.revision=71 -> r71); seq304; v1 703/2211 depth 13/2211."
+}
