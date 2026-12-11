@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-11T10:15:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261211-D48-r1",
+ "alias": "LC-D48",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-11 ~06:15 America/Port_of_Spain",
+  "verbatim": "Repair r8, round 5 (Recommended)",
+  "question": "D115-r7 was held in LC-D36 review round 4 (opus): 2 moderate (a physician's letter signature can send another patient's letter with the same letter number; a bill can exceed the fee when the insurer payment is negative) plus 1 minor (capture after coding). What should happen to D115?"
+ },
+ "decision": {
+  "LC-D48": "D115 is repaired as r8 (MS26/MR22/MR06 signatures bound to patient and record revision; MS22 refuses negative insurerPaid and bounds due by the fee; capture after coding refused or forces recoding, or declared), then review round 5 by two fresh Claude reviewers on different models (reviewRound 5, ownerDecision CL-OWNER-DECISION-20261211-D48-r1). It counts only if both PASS. r7 and earlier never count."
+ }
+}

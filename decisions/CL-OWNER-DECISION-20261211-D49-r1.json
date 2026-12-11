@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-11T10:15:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261211-D49-r1",
+ "alias": "LC-D49",
+ "answers": [],
+ "ownerAnswer": {
+  "time": "2026-12-11 ~06:15 America/Port_of_Spain",
+  "verbatim": "Repair r7, round 4 (Recommended)",
+  "question": "D116-r6 was held in LC-D36 review round 3 (opus; Stockers passes; Shipping/Receiving moderate: reassigning a lapsed inspector lets recounts continue until one matches, so earlier shortages vanish; minor: a re-plan can replay the old bill of lading). What should happen to D116?"
+ },
+ "decision": {
+  "LC-D49": "D116 is repaired as r7 (an inbound COMPLETED needs a vendor contact for every discrepancy inspection in the case; a re-plan needs a new document ref and a declaration bound to the plan number), then review round 4 by two fresh Claude reviewers on different models (reviewRound 4, ownerDecision CL-OWNER-DECISION-20261211-D49-r1). It counts only if both PASS. r6 and earlier never count."
+ }
+}
