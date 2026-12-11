@@ -66,6 +66,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 30_000 });
 
@@ -271,7 +272,7 @@ beforeAll(async () => {
       // with the controller; no route this suite sends reaches it.
       { provide: REDIS_CLIENT, useValue: {} },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   app.use(async (req: any, _res: any, next: any) => {

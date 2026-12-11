@@ -6,6 +6,7 @@ import { Response } from 'express';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { MarketplaceService } from './marketplace.service';
 import { CreateQuickSaleDto } from './dto/quick-sale.dto';
 import {
@@ -57,6 +58,8 @@ export class MarketplaceController {
     return this.marketplaceService.getListings(businessId, { marketReach }, page ? parseInt(page, 10) : 1, pageSize ? parseInt(pageSize, 10) : 50);
   }
 
+  @UseGuards(PlanLimitGuard)
+  @RequirePlanLimit('marketplace_listings')
   @CrmRateLimit(20, 60_000)
   @RequireModuleScope('storefront', 'write')
   @Post('businesses/:businessId/listings')
@@ -119,6 +122,8 @@ export class MarketplaceController {
     return this.marketplaceService.getWarehouses(businessId);
   }
 
+  @UseGuards(PlanLimitGuard)
+  @RequirePlanLimit('warehouses')
   @CrmRateLimit(10, 60_000)
   @RequireModuleScope('storefront', 'write')
   @Post('businesses/:businessId/warehouses')

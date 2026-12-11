@@ -10,9 +10,10 @@ import { NetworkActivityService } from './network-activity.service';
 import { NetworkAnalyticsService } from './network-analytics.service';
 import { AiModule } from '../ai/ai.module';
 import { NotificationsModule } from '../notifications/notifications.module';
+import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 
 @Module({
-  imports: [forwardRef(() => AiModule), NotificationsModule],
+  imports: [forwardRef(() => AiModule), NotificationsModule, SubscriptionsModule],
   controllers: [CommunityController],
   providers: [
     CommunityService,

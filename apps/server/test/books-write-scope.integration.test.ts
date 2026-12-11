@@ -55,6 +55,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -456,7 +457,7 @@ beforeAll(async () => {
       { provide: CommerceIntegrationService, useValue: {} },
       ...stubs.map((token) => ({ provide: token, useValue: {} })),
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   const coa = moduleRef.get(ChartOfAccountsSeederService);
   posting = moduleRef.get(PostingService);
 
