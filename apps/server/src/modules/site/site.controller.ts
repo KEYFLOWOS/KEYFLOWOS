@@ -440,7 +440,7 @@ export class SiteController {
       orderId,
       body.status,
       businessId,
-      body,
+      body as unknown as Record<string, unknown>,
       req?.user,
     );
   }
