@@ -298,8 +298,8 @@
    "chapter": "C05.9",
    "ruleRef": "LIB-01228 / LC-D41",
    "title": "Eliminate Inline `@Body() body: { ... }` Handlers Bypassing NestJS ValidationPipe",
-   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; MERGED PR #535 (2b627528c), PR #536 (6e6889717), PR #539 (95b852359), & PR #541 (99017142b, receipt AG-PR-MERGE-541-20261211T083456Z.json) shrink inlineBodyControllers 94 -> 58 on main; local consolidated Waves 18 (39) & 33 (final 19) complete 94/94 (100%) elimination with full status-patch-census parity.",
-   "fixToEnforceInCode": "Merge Waves 18 & 33 onto main to shrink inlineBodyControllers 58 -> 0 and close EG-025."
+   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; MERGED PR #535 (2b627528c), PR #536 (6e6889717), PR #539 (95b852359), PR #541 (99017142b), & PR #548 (1bd4839cd, receipt AG-PR-MERGE-548-20261211T131719Z.json) shrink inlineBodyControllers 94 -> 38 on main; staged Waves 18b (19) & 33 (final 19) complete 94/94 (100%) elimination with full status-patch-census parity.",
+   "fixToEnforceInCode": "Merge Waves 18b & 33 onto main to shrink inlineBodyControllers 38 -> 0 and close EG-025."
   },
   {
    "id": "EG-026",
