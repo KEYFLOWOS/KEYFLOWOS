@@ -338,7 +338,7 @@ beforeAll(async () => {
   };
   emitGoalsHandler('createPlanFromGoal', [String, goalsModule.CreatePlanFromGoalDto, String, Object]);
   emitGoalsHandler('createPlanFromCommand', [goalsModule.CreatePlanFromCommandDto, String, Object]);
-  emitGoalsHandler('executePlan', [String, Object, String, Object]);
+  emitGoalsHandler('executePlan', [String, goalsModule.ExecuteGoalPlanOptionsDto, String, Object]);
 
   // Stand-ins (see the header).
   const autonomy = {

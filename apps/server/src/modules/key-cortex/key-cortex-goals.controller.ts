@@ -16,7 +16,6 @@ import {
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
-import { ExecuteGoalPlanOptionsDto } from './dto/execute-goal-plan-options.dto';
 import { GuardedBusinessId } from '../../core/auth/request-business-id';
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { KeyCortexPlannerService, CreateGoalInput } from './key-cortex-planner.service';
@@ -31,6 +30,7 @@ import {
   IsInt,
   IsOptional,
   IsString,
+  MaxLength,
 } from 'class-validator';
 
 /*
@@ -44,9 +44,21 @@ import {
  * stripped value and rejected the request itself.
  */
 
-// The four body DTOs below are exported only so
-// test/key-cortex-tenant-binding.integration.test.ts can write the parameter
+// The body DTOs below are exported so
+// test/key-cortex-tenant-binding.integration.test.ts and
+// test/key-cortex-actor-binding.integration.test.ts can write the parameter
 // types tsc emits (vitest's transform emits none).
+export class ExecuteGoalPlanOptionsDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(128)
+  traceId?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  skipApproval?: boolean;
+}
+
 export class CreateGoalDto implements CreateGoalInput {
   @IsString()
   title: string;
