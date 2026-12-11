@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { GoogleContactsSyncService } from './google-contacts-sync.service';
 import { OutlookContactsSyncService } from './outlook-contacts-sync.service';
 
@@ -90,15 +91,17 @@ export class ContactSyncService {
     const businessId = payload?.businessId;
     const contactId = payload?.contact?.id ?? payload?.contactId;
     if (!businessId || !contactId) return;
-    try {
-      await this.pushLocalChange(businessId, contactId);
-    } catch (err: any) {
-      this.logger.warn(
-        `pushLocalChange failed for ${contactId}: ${
-          err instanceof Error ? err.message : String(err)
-        }`,
-      );
-    }
+    await runForTenant(businessId, async () => {
+      try {
+        await this.pushLocalChange(businessId, contactId);
+      } catch (err: any) {
+        this.logger.warn(
+          `pushLocalChange failed for ${contactId}: ${
+            err instanceof Error ? err.message : String(err)
+          }`,
+        );
+      }
+    });
   }
 
   /** List contact-sync audit entries for a business (UI: System Health page). */

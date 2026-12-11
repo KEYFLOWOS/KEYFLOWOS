@@ -26,6 +26,7 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import {
   filterOutSecretRows,
   projectKeyCortexMemoryRowsForReader,
@@ -730,7 +731,7 @@ export class KeyCortexReflectionService {
     const idleBusinesses = await this.findIdleBusinesses();
     for (const businessId of idleBusinesses) {
       if (!this.activeSessions.has(businessId)) {
-        await this.runReflection(businessId).catch((err) =>
+        await runForTenant(businessId, () => this.runReflection(businessId)).catch((err) =>
           this.logger.error(`Scheduled reflection failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`),
         );
       }

@@ -1,6 +1,7 @@
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { KeyCortexEndocrineService } from './key-cortex-endocrine.service';
 import { keyCronsDisabled } from '../../core/config/env';
 import { RedisService } from '../../core/redis/redis.service';
@@ -187,7 +188,7 @@ export class KeyCortexSalienceService {
     const businesses = await this.findAllActiveBusinesses();
     for (const businessId of businesses) {
       try {
-        await this.appraise(businessId);
+        await runForTenant(businessId, () => this.appraise(businessId));
       } catch (err: unknown) {
         this.logger.warn(
           `[salience] ${businessId} failed: ${err instanceof Error ? err.message : String(err)}`,

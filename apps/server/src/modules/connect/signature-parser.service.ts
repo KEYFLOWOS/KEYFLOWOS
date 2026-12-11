@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 export interface ParsedSignature {
   name?: string | null;
@@ -270,19 +271,23 @@ export class SignatureParserService {
   @OnEvent('email.received')
   async onEmailReceived(payload: { businessId?: string; body?: string }) {
     if (!payload?.businessId || !payload?.body) return;
-    const business = await this.prisma.client.business
-      .findUnique({
-        where: { id: payload.businessId },
-        select: { signatureParsingEnabled: true },
-      })
-      .catch(() => null);
-    if (!business?.signatureParsingEnabled) return;
-    try {
-      await this.parseAndApply(payload.businessId, payload.body);
-    } catch (err: any) {
-      this.logger.warn(
-        `signature parse failed: ${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
+    const businessId = payload.businessId;
+    const body = payload.body;
+    await runForTenant(businessId, async () => {
+      const business = await this.prisma.client.business
+        .findUnique({
+          where: { id: businessId },
+          select: { signatureParsingEnabled: true },
+        })
+        .catch(() => null);
+      if (!business?.signatureParsingEnabled) return;
+      try {
+        await this.parseAndApply(businessId, body);
+      } catch (err: any) {
+        this.logger.warn(
+          `signature parse failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+    });
   }
 }

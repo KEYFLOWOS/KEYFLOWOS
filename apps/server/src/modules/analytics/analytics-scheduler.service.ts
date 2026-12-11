@@ -5,6 +5,7 @@ import { ProjectionService } from './projection.service';
 import { GrowthInsightGeneratorService } from './growth-insight-generator.service';
 import { MaturityAssessmentService } from './maturity-assessment.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { analyticsSchedulerDisabled, schedulersDisabled } from '../../core/config/env';
 import { RedisService } from '../../core/redis/redis.service';
 import { claimOccurrence, utcDateSlot, utcMonthSlot } from '../../core/scheduling/occurrence-claim';
@@ -74,7 +75,7 @@ export class AnalyticsSchedulerService {
       let count = 0;
       for (const business of businesses) {
         try {
-          await this.projection.generateRevenueProjection(business.id);
+          await runForTenant(business.id, () => this.projection.generateRevenueProjection(business.id));
           count++;
         } catch (error: any) {
           this.logger.error(`Failed projection for ${business.id}`, error);
@@ -99,7 +100,7 @@ export class AnalyticsSchedulerService {
       let count = 0;
       for (const business of businesses) {
         try {
-          const result = await this.intelligence.generateInsights(business.id);
+          const result = await runForTenant(business.id, () => this.intelligence.generateInsights(business.id));
           count += result.generated;
         } catch (error: any) {
           this.logger.error(`Failed insights for ${business.id}`, error);
@@ -124,7 +125,7 @@ export class AnalyticsSchedulerService {
       let count = 0;
       for (const business of businesses) {
         try {
-          await this.maturity.assessBusiness(business.id);
+          await runForTenant(business.id, () => this.maturity.assessBusiness(business.id));
           count++;
         } catch (error: any) {
           this.logger.error(`Failed maturity for ${business.id}`, error);

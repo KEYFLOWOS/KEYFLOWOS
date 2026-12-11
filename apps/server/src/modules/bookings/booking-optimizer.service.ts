@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { BookingCompletedPayload } from '../../core/event-bus/events.types';
 import { readBusinessDayHours } from './business-hours.util';
 
@@ -526,12 +527,12 @@ export class BookingOptimizerService {
 
   @OnEvent('booking.completed')
   async handleBookingCompleted(payload: BookingCompletedPayload) {
+    if (!payload?.businessId || !payload.booking?.contactId || !payload.booking?.serviceId) return;
+    const contactId = payload.booking.contactId;
+    const serviceId = payload.booking.serviceId;
+    const businessId = payload.businessId;
+    await runForTenant(businessId, async () => {
     try {
-      if (!payload.booking.contactId || !payload.booking.serviceId) return;
-
-      const contactId = payload.booking.contactId;
-      const serviceId = payload.booking.serviceId;
-      const businessId = payload.businessId;
 
       const completedBookings = await this.prisma.client.booking.findMany({
         where: {
@@ -591,6 +592,7 @@ export class BookingOptimizerService {
     } catch (err: any) {
       this.logger.error(`Failed to generate rebooking suggestion: ${(err as Error).message}`);
     }
+    });
   }
 
   private generateRecommendations(

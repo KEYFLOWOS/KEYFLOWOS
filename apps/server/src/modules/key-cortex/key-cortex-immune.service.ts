@@ -60,6 +60,7 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { filterOutSecretRows } from './memory-class-read-projection';
 import { KeyCortexEndocrineService } from './key-cortex-endocrine.service';
 
@@ -173,20 +174,23 @@ export class KeyCortexImmuneService {
     anomalyType: string;
     details?: Record<string, unknown>;
   }): Promise<void> {
-    try {
-      await this.record(
-        payload.businessId,
-        payload.actorId,
-        payload.anomalyType,
-        payload.details ?? {},
-      );
-    } catch (err) {
-      this.logger.error(
-        `[immune] failed to record ${payload?.anomalyType} for ${payload?.businessId}: ${
-          err instanceof Error ? err.message : String(err)
-        }`,
-      );
-    }
+    if (!payload?.businessId) return;
+    await runForTenant(payload.businessId, async () => {
+      try {
+        await this.record(
+          payload.businessId,
+          payload.actorId,
+          payload.anomalyType,
+          payload.details ?? {},
+        );
+      } catch (err) {
+        this.logger.error(
+          `[immune] failed to record ${payload?.anomalyType} for ${payload?.businessId}: ${
+            err instanceof Error ? err.message : String(err)
+          }`,
+        );
+      }
+    });
   }
 
   /**

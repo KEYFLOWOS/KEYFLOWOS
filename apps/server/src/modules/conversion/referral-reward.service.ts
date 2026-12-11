@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import type { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { InvoicePaidPayload, BookingCompletedPayload, InvoiceStatusPayload } from '../../core/event-bus/events.types';
 
 /**
@@ -63,8 +64,9 @@ export class ReferralRewardService {
   @OnEvent('invoice.paid')
   async onInvoicePaid(payload: InvoicePaidPayload) {
     const inv = payload.invoice as any;
-    if (!inv?.contactId || !inv?.id) return;
+    if (!inv?.contactId || !inv?.id || !payload?.businessId) return;
     const businessId = payload.businessId;
+    await runForTenant(businessId, async () => {
     try {
       if ((await this.invoiceStatus(businessId, inv.id)) !== 'PAID') return;
       const awarded = await this.checkAndAwardReward(businessId, inv.contactId, inv.total ?? 0, inv.id);
@@ -74,6 +76,7 @@ export class ReferralRewardService {
     } catch (err) {
       this.logger.warn(`referral reward award failed for invoice ${inv.id}: ${(err as Error).message}`);
     }
+    });
   }
 
   private async invoiceStatus(businessId: string, invoiceId: string): Promise<string | null> {
@@ -121,6 +124,7 @@ export class ReferralRewardService {
     const businessId = payload?.businessId;
     const invoiceId = payload?.invoice?.id;
     if (!businessId || !invoiceId) return;
+    await runForTenant(businessId, async () => {
     try {
       const reversed = await this.reverseRewardOfInvoice(businessId, invoiceId);
       if (!reversed) return;
@@ -134,6 +138,7 @@ export class ReferralRewardService {
     } catch (err) {
       this.logger.warn(`D-102 referral reward reversal failed for invoice ${invoiceId}: ${(err as Error).message}`);
     }
+    });
   }
 
   /**
@@ -190,13 +195,15 @@ export class ReferralRewardService {
   @OnEvent('booking.completed')
   async onBookingCompleted(payload: BookingCompletedPayload) {
     const booking = payload.booking as any;
-    if (!booking.contactId) return;
-    // Use service price as proxy for order value
-    const service = await this.prisma.client.service.findUnique({
-      where: { id: booking.serviceId },
-      select: { price: true },
-    }).catch(() => null);
-    await this.checkAndAwardReward(payload.businessId, booking.contactId, service?.price ?? 0);
+    if (!booking.contactId || !payload?.businessId) return;
+    await runForTenant(payload.businessId, async () => {
+      // Use service price as proxy for order value
+      const service = await this.prisma.client.service.findUnique({
+        where: { id: booking.serviceId },
+        select: { price: true },
+      }).catch(() => null);
+      await this.checkAndAwardReward(payload.businessId, booking.contactId, service?.price ?? 0);
+    });
   }
 
   /**

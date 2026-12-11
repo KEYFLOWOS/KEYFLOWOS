@@ -22,6 +22,7 @@ import {
 } from '../../core/event-bus/events.types';
 import { CustomerJourneyService, type Channel, type JourneyStage } from './customer-journey.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 interface RecordHint {
   channel: Channel;
@@ -48,29 +49,33 @@ export class JourneyListenerService {
   /** W10-STORE-ORDER-PAID (V18-T2b; D-112): the order, read in the event's business, is stored PAID. */
   private async isStoredOrderPaid(businessId: string | undefined | null, orderId: unknown): Promise<boolean> {
     if (!businessId || typeof orderId !== 'string') return false;
-    try {
-      const stored = await this.prisma.client.marketplaceOrder.findFirst({
-        where: { id: orderId, businessId },
-        select: { paymentStatus: true },
-      });
-      if ((stored?.paymentStatus ?? '').toUpperCase() === 'PAID') return true;
-      this.logger.warn(
-        `store_order.paid for order ${orderId} not stored PAID in business ${businessId} (${stored ? stored.paymentStatus : 'not found'}); no touchpoint`,
-      );
-      return false;
-    } catch (err) {
-      this.logger.warn(`store_order.paid stored-order read failed for ${orderId}: ${(err as Error).message}`);
-      return false;
-    }
+    return runForTenant(businessId, async () => {
+      try {
+        const stored = await this.prisma.client.marketplaceOrder.findFirst({
+          where: { id: orderId, businessId },
+          select: { paymentStatus: true },
+        });
+        if ((stored?.paymentStatus ?? '').toUpperCase() === 'PAID') return true;
+        this.logger.warn(
+          `store_order.paid for order ${orderId} not stored PAID in business ${businessId} (${stored ? stored.paymentStatus : 'not found'}); no touchpoint`,
+        );
+        return false;
+      } catch (err) {
+        this.logger.warn(`store_order.paid stored-order read failed for ${orderId}: ${(err as Error).message}`);
+        return false;
+      }
+    });
   }
 
   private async record(businessId: string | undefined | null, contactId: string | undefined | null, hint: RecordHint) {
     if (!businessId || !contactId) return;
-    try {
-      await this.journeys.recordTouchpoint({ businessId, contactId, ...hint });
-    } catch (err: any) {
-      this.logger.warn(`Failed to record journey touchpoint: ${(err as Error).message}`);
-    }
+    await runForTenant(businessId, async () => {
+      try {
+        await this.journeys.recordTouchpoint({ businessId, contactId, ...hint });
+      } catch (err: any) {
+        this.logger.warn(`Failed to record journey touchpoint: ${(err as Error).message}`);
+      }
+    });
   }
 
   // -------- Contact lifecycle --------

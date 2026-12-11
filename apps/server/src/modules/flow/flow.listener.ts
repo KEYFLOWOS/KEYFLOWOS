@@ -29,6 +29,7 @@ import { CommerceService } from '../commerce/commerce.service';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
 import { schedulersDisabled } from '../../core/config/env';
 import { RetryableConflictException } from '../../core/utils/retryable-conflict';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 @Injectable()
 export class FlowListener implements OnModuleInit, OnModuleDestroy {
@@ -599,34 +600,36 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
 
       for (const booking of upcomingBookings) {
         if (!booking.contact?.email) continue;
-        const dedupeKey = `reminder_${booking.id}`;
-        const alreadySent = await this.prisma.client.customerNotificationLog.findFirst({
-          where: {
-            businessId: booking.businessId,
-            type: 'booking_reminder',
-            messageId: dedupeKey,
-            status: { in: ['SENT', 'QUEUED'] },
-          },
+        await runForTenant(booking.businessId, async () => {
+          const dedupeKey = `reminder_${booking.id}`;
+          const alreadySent = await this.prisma.client.customerNotificationLog.findFirst({
+            where: {
+              businessId: booking.businessId,
+              type: 'booking_reminder',
+              messageId: dedupeKey,
+              status: { in: ['SENT', 'QUEUED'] },
+            },
+          });
+          if (alreadySent) return;
+
+          await this.sendCustomerNotification(booking.businessId, 'booking_reminder', booking.contact, {
+            serviceName: booking.service?.name ?? 'Appointment',
+            startTime: booking.startTime,
+            endTime: booking.endTime,
+            staffName: booking.staff?.name,
+            bookingId: booking.id,
+            location: (booking as any).location ?? null,
+            locationPlaceId: (booking as any).locationPlaceId ?? null,
+            locationLatLng: (booking as any).locationLatLng ?? null,
+          }, dedupeKey);
+
+          await this.prisma.client.booking
+            .updateMany({
+              where: { id: booking.id, businessId: booking.businessId, deletedAt: null, reminderSentAt: null },
+              data: { reminderSentAt: now },
+            })
+            .catch(() => undefined);
         });
-        if (alreadySent) continue;
-
-        await this.sendCustomerNotification(booking.businessId, 'booking_reminder', booking.contact, {
-          serviceName: booking.service?.name ?? 'Appointment',
-          startTime: booking.startTime,
-          endTime: booking.endTime,
-          staffName: booking.staff?.name,
-          bookingId: booking.id,
-          location: (booking as any).location ?? null,
-          locationPlaceId: (booking as any).locationPlaceId ?? null,
-          locationLatLng: (booking as any).locationLatLng ?? null,
-        }, dedupeKey);
-
-        await this.prisma.client.booking
-          .updateMany({
-            where: { id: booking.id, businessId: booking.businessId, deletedAt: null, reminderSentAt: null },
-            data: { reminderSentAt: now },
-          })
-          .catch(() => undefined);
       }
 
       if (upcomingBookings.length > 0) {
@@ -656,37 +659,39 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       });
 
       for (const inv of invoices) {
-        const dedupeKey = `due-soon_${inv.id}`;
-        const alreadySent = await this.prisma.client.customerNotificationLog.findFirst({
-          where: {
-            businessId: inv.businessId,
-            type: 'invoice_due_soon',
-            messageId: dedupeKey,
-            status: { in: ['SENT', 'QUEUED'] },
-          },
-        });
-        if (alreadySent) continue;
-        // V1-46b review (CR-V46B-01): no email, no reminder, so no pay link is touched.
-        if (!inv.contact?.email) continue;
+        await runForTenant(inv.businessId, async () => {
+          const dedupeKey = `due-soon_${inv.id}`;
+          const alreadySent = await this.prisma.client.customerNotificationLog.findFirst({
+            where: {
+              businessId: inv.businessId,
+              type: 'invoice_due_soon',
+              messageId: dedupeKey,
+              status: { in: ['SENT', 'QUEUED'] },
+            },
+          });
+          if (alreadySent) return;
+          // V1-46b review (CR-V46B-01): no email, no reminder, so no pay link is touched.
+          if (!inv.contact?.email) return;
 
-        let invoiceUrl: string | undefined;
-        try {
-          invoiceUrl = await this.customerInvoiceUrl(inv.id, inv.businessId);
-        } catch (e) {
-          if (e instanceof RetryableConflictException) {
-            this.logger.warn(`Deferring due-soon reminder for invoice ${inv.id}: ${e.message}`);
-            continue;
+          let invoiceUrl: string | undefined;
+          try {
+            invoiceUrl = await this.customerInvoiceUrl(inv.id, inv.businessId);
+          } catch (e) {
+            if (e instanceof RetryableConflictException) {
+              this.logger.warn(`Deferring due-soon reminder for invoice ${inv.id}: ${e.message}`);
+              return;
+            }
+            throw e;
           }
-          throw e;
-        }
 
-        await this.sendCustomerNotification(inv.businessId, 'invoice_due_soon', inv.contact, {
-          invoiceNumber: inv.invoiceNumber ?? inv.id.slice(-6).toUpperCase(),
-          total: inv.total,
-          currency: inv.currency,
-          dueDate: inv.dueDate,
-          invoiceUrl,
-        }, dedupeKey);
+          await this.sendCustomerNotification(inv.businessId, 'invoice_due_soon', inv.contact, {
+            invoiceNumber: inv.invoiceNumber ?? inv.id.slice(-6).toUpperCase(),
+            total: inv.total,
+            currency: inv.currency,
+            dueDate: inv.dueDate,
+            invoiceUrl,
+          }, dedupeKey);
+        });
       }
 
       if (invoices.length > 0) {

@@ -38,6 +38,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { schedulersDisabled } from '../../core/config/env';
 import { RedisService } from '../../core/redis/redis.service';
 import { claimOccurrence, utcDateSlot } from '../../core/scheduling/occurrence-claim';
+import { runForTenant } from '../../core/tenant/tenant-context';
 
 /**
  * Used when a contract has no `renewalNoticeDays`. 30 is the extractor's own
@@ -156,7 +157,9 @@ export class ContractRenewalSweep {
         priority: autoRenews ? 75 : 60,
       };
 
-      this.events.emit(WORK_OBLIGATION_RAISED, payload);
+      runForTenant(c.businessId, () => {
+        this.events.emit(WORK_OBLIGATION_RAISED, payload);
+      });
       raised += 1;
     }
 

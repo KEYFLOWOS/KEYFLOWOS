@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import type { InvoicePaidPayload } from '../../core/event-bus/events.types';
 import { balanceOfStoredRows, readStoredPayments } from '../commerce/invoice-workflow.service';
 
@@ -253,12 +254,15 @@ export class BookingPaymentStatusListener {
 
   @OnEvent('invoice.paid', { async: true })
   async onInvoicePaid(payload: InvoicePaidPayload): Promise<BookingPaymentStatusOutcome> {
-    try {
-      return await this.apply(payload);
-    } catch (err) {
-      this.logger.error(`Booking paymentStatus not updated for invoice ${payload?.invoice?.id ?? '?'}: ${(err as Error).message}`);
-      return NOTHING;
-    }
+    const run = async () => {
+      try {
+        return await this.apply(payload);
+      } catch (err) {
+        this.logger.error(`Booking paymentStatus not updated for invoice ${payload?.invoice?.id ?? '?'}: ${(err as Error).message}`);
+        return NOTHING;
+      }
+    };
+    return payload?.businessId ? runForTenant(payload.businessId, run) : run();
   }
 
   /**
@@ -277,12 +281,15 @@ export class BookingPaymentStatusListener {
   @OnEvent('invoice.reopened', { async: true })
   @OnEvent('invoice.payment_recorded', { async: true })
   async onInvoiceRefundMoved(payload: Pick<InvoicePaidPayload, 'invoice' | 'businessId'>): Promise<BookingPaymentStatusOutcome> {
-    try {
-      return await this.rederive(payload);
-    } catch (err) {
-      this.logger.error(`Booking paymentStatus not re-derived for invoice ${payload?.invoice?.id ?? '?'}: ${(err as Error).message}`);
-      return NOTHING;
-    }
+    const run = async () => {
+      try {
+        return await this.rederive(payload);
+      } catch (err) {
+        this.logger.error(`Booking paymentStatus not re-derived for invoice ${payload?.invoice?.id ?? '?'}: ${(err as Error).message}`);
+        return NOTHING;
+      }
+    };
+    return payload?.businessId ? runForTenant(payload.businessId, run) : run();
   }
 
   private rederive(payload: Pick<InvoicePaidPayload, 'invoice' | 'businessId'>): Promise<BookingPaymentStatusOutcome> {

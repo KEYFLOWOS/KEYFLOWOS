@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../../core/prisma/prisma.service';
+import { runForTenant } from '../../../core/tenant/tenant-context';
 import { CalendarProjectionService } from '../calendar-projection.service';
 import { mapMarketplaceOrder, SourceMarketplaceOrder } from '../projection-mappers';
 
@@ -30,7 +31,9 @@ export class CalendarOrdersListener {
     const order = payload?.order;
     const businessId = payload?.businessId ?? (order as { businessId?: string })?.businessId;
     if (!businessId || !order) return;
-    await this.project(order, businessId);
+    return runForTenant(businessId, async () => {
+      await this.project(order, businessId);
+    });
   }
 
   /**
@@ -48,22 +51,24 @@ export class CalendarOrdersListener {
     const orderId = payload?.order?.id;
     const businessId = payload?.businessId;
     if (!businessId || typeof orderId !== 'string') return;
-    const stored = (await this.prisma.client.marketplaceOrder
-      .findFirst({
-        where: { id: orderId, businessId },
-        select: { id: true, orderNumber: true, status: true, paymentStatus: true, total: true, currency: true, metadata: true },
-      })
-      .catch((err: unknown) => {
-        this.logger.warn(`store_order.paid stored-order read failed for ${orderId}: ${(err as Error).message}`);
-        return null;
-      })) as SourceMarketplaceOrder | null;
-    if ((stored?.paymentStatus ?? '').toUpperCase() !== 'PAID') {
-      this.logger.warn(
-        `store_order.paid for order ${orderId} not stored PAID in business ${businessId} (${stored ? stored.paymentStatus : 'not found'}); not projected`,
-      );
-      return;
-    }
-    await this.project(stored as SourceMarketplaceOrder, businessId);
+    return runForTenant(businessId, async () => {
+      const stored = (await this.prisma.client.marketplaceOrder
+        .findFirst({
+          where: { id: orderId, businessId },
+          select: { id: true, orderNumber: true, status: true, paymentStatus: true, total: true, currency: true, metadata: true },
+        })
+        .catch((err: unknown) => {
+          this.logger.warn(`store_order.paid stored-order read failed for ${orderId}: ${(err as Error).message}`);
+          return null;
+        })) as SourceMarketplaceOrder | null;
+      if ((stored?.paymentStatus ?? '').toUpperCase() !== 'PAID') {
+        this.logger.warn(
+          `store_order.paid for order ${orderId} not stored PAID in business ${businessId} (${stored ? stored.paymentStatus : 'not found'}); not projected`,
+        );
+        return;
+      }
+      await this.project(stored as SourceMarketplaceOrder, businessId);
+    });
   }
 
   private async project(order: SourceMarketplaceOrder, businessId: string): Promise<void> {

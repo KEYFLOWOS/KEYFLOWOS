@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { ActivityService, type CreateActivityInput } from './activity.service';
 import {
   InvoiceCreatedPayload,
@@ -53,13 +54,15 @@ export class ActivityEventListener {
    */
   private async contactOfBusiness(businessId: string, contactId: string | null | undefined): Promise<string | undefined> {
     if (!businessId || !contactId) return undefined;
-    try {
-      const found = await this.prisma.client.contact.aggregate({ where: { id: contactId, businessId }, _count: { _all: true } });
-      return found._count._all > 0 ? contactId : undefined;
-    } catch (err) {
-      this.logger.warn(`contact lookup failed for business=${businessId}: ${(err as Error).message}`);
-      return undefined;
-    }
+    return runForTenant(businessId, async () => {
+      try {
+        const found = await this.prisma.client.contact.aggregate({ where: { id: contactId, businessId }, _count: { _all: true } });
+        return found._count._all > 0 ? contactId : undefined;
+      } catch (err) {
+        this.logger.warn(`contact lookup failed for business=${businessId}: ${(err as Error).message}`);
+        return undefined;
+      }
+    });
   }
 
   // -- Commerce: Invoices --

@@ -4,6 +4,7 @@ import { OnEvent } from '@nestjs/event-emitter';
 import { createHash } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { fenceUntrusted, withUntrustedContentRule } from '../ai/untrusted-content';
 import type { MessageReceivedPayload } from '../../core/event-bus/events.types';
@@ -534,8 +535,10 @@ ${fencedTranscript}`;
 
   @OnEvent('message.received')
   async onInbound(payload: MessageReceivedPayload) {
+    if (!payload?.businessId || !payload?.contactId) return;
+    const { businessId, contactId } = payload;
+    await runForTenant(businessId, async () => {
     try {
-      if (!payload?.businessId || !payload?.contactId) return;
       const channel = String(payload.channel ?? 'message');
       const body = sanitize(payload.body ?? '', 1500);
       if (!body) return;
@@ -552,8 +555,8 @@ ${fencedTranscript}`;
       }
 
       const analysis = await this.analyzeMessage({
-        businessId: payload.businessId,
-        contactId: payload.contactId,
+        businessId,
+        contactId,
         messageRef,
         channel,
         body,
@@ -561,8 +564,8 @@ ${fencedTranscript}`;
 
       if (analysis) {
         this.events.emit('crm.conversation.analyzed', {
-          businessId: payload.businessId,
-          contactId: payload.contactId,
+          businessId,
+          contactId,
           messageRef,
           channel,
           sentiment: analysis.sentiment,
@@ -574,5 +577,6 @@ ${fencedTranscript}`;
     } catch (err: any) {
       this.logger.warn(`onInbound analyze failed: ${(err as Error).message}`);
     }
+    });
   }
 }

@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { schedulersDisabled } from '../../../core/config/env';
+import { runForTenant } from '../../../core/tenant/tenant-context';
 
 /**
  * Facts older than this (without re-verification) are marked STALE so the
@@ -22,15 +23,30 @@ export class GenomeDecayService {
     if (schedulersDisabled()) return;
     const cutoff = new Date(Date.now() - STALE_AFTER_DAYS * 24 * 60 * 60 * 1000);
     try {
-      const result = await this.prisma.client.genomeFact.updateMany({
+      const tenants = await this.prisma.client.genomeFact.findMany({
         where: {
           verificationStatus: { in: ACTIVE_STATUSES },
           updatedAt: { lt: cutoff },
         },
-        data: { verificationStatus: 'STALE' },
+        select: { businessId: true },
+        distinct: ['businessId'],
       });
-      if (result.count > 0) {
-        this.logger.log(`Marked ${result.count} genome facts as STALE (idle > ${STALE_AFTER_DAYS}d)`);
+      let total = 0;
+      for (const { businessId } of tenants) {
+        const result = await runForTenant(businessId, () =>
+          this.prisma.client.genomeFact.updateMany({
+            where: {
+              businessId,
+              verificationStatus: { in: ACTIVE_STATUSES },
+              updatedAt: { lt: cutoff },
+            },
+            data: { verificationStatus: 'STALE' },
+          }),
+        );
+        total += result.count;
+      }
+      if (total > 0) {
+        this.logger.log(`Marked ${total} genome facts as STALE (idle > ${STALE_AFTER_DAYS}d)`);
       }
     } catch (err) {
       this.logger.error(

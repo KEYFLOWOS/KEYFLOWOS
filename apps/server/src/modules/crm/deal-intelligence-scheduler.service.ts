@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { AutopilotService } from '../autopilot/autopilot.service';
 import { DealHealthService } from './deal-health.service';
 import { DealVelocityService } from './deal-velocity.service';
@@ -77,7 +78,7 @@ export class DealIntelligenceSchedulerService implements OnModuleInit, OnModuleD
       let totalBottlenecks = 0;
       for (const b of businesses) {
         try {
-          const r = await this.runForBusiness(b.id);
+          const r = await runForTenant(b.id, () => this.runForBusiness(b.id));
           totalUpdated += r.healthUpdated;
           totalBottlenecks += r.bottlenecksFlagged;
         } catch (err: any) {
@@ -195,6 +196,7 @@ export class DealIntelligenceSchedulerService implements OnModuleInit, OnModuleD
   @OnEvent('crm.deal.stage_changed', { async: true })
   async onDealStageChanged(payload: DealStageChangedPayload) {
     if (!payload?.businessId || !payload?.dealId) return;
+    await runForTenant(payload.businessId, async () => {
     try {
       await this.health.recomputeDeal({ businessId: payload.businessId, dealId: payload.dealId });
       // Stage just changed — clear any stale bottleneck flag.
@@ -205,16 +207,19 @@ export class DealIntelligenceSchedulerService implements OnModuleInit, OnModuleD
     } catch (err: any) {
       this.logger.warn(`onDealStageChanged failed for deal=${payload.dealId}: ${(err as Error).message}`);
     }
+    });
   }
 
   @OnEvent('crm.deal.created', { async: true })
   async onDealCreated(payload: DealStageChangedPayload) {
     if (!payload?.businessId || !payload?.dealId) return;
-    try {
-      await this.health.recomputeDeal({ businessId: payload.businessId, dealId: payload.dealId });
-    } catch (err: any) {
-      this.logger.warn(`onDealCreated health recompute failed for deal=${payload.dealId}: ${(err as Error).message}`);
-    }
+    await runForTenant(payload.businessId, async () => {
+      try {
+        await this.health.recomputeDeal({ businessId: payload.businessId, dealId: payload.dealId });
+      } catch (err: any) {
+        this.logger.warn(`onDealCreated health recompute failed for deal=${payload.dealId}: ${(err as Error).message}`);
+      }
+    });
   }
 
   @OnEvent('crm.contact_event.logged', { async: true })
@@ -224,6 +229,7 @@ export class DealIntelligenceSchedulerService implements OnModuleInit, OnModuleD
     if (!payload.type?.startsWith('communication.') && payload.type !== 'email.sent' && payload.type !== 'whatsapp.sent' && payload.type !== 'sms.sent') {
       return;
     }
+    await runForTenant(payload.businessId, async () => {
     try {
       const openDeals = await this.prisma.client.deal.findMany({
         where: { businessId: payload.businessId, contactId: payload.contactId, status: 'OPEN', deletedAt: null },
@@ -235,5 +241,6 @@ export class DealIntelligenceSchedulerService implements OnModuleInit, OnModuleD
     } catch (err: any) {
       this.logger.warn(`onContactEvent health refresh failed: ${(err as Error).message}`);
     }
+    });
   }
 }

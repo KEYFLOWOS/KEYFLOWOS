@@ -1,6 +1,7 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { ConstitutionVersionService } from './constitution-version.service';
 
 export interface GenomeIntegrityChangedPayload {
@@ -25,34 +26,36 @@ export class GenomeIntegrityChangeListener {
     const { businessId, previousIntegrity, currentIntegrity } = payload;
     const delta = currentIntegrity - previousIntegrity;
 
-    if (Math.abs(delta) < 1) {
+    if (!businessId || Math.abs(delta) < 1) {
       return;
     }
 
-    this.logger.log(
-      `Genome integrity changed by ${delta >= 0 ? '+' : ''}${Math.round(delta)} points for ${businessId}; auto-versioning constitution.`,
-    );
-
-    try {
-      const version = await this.constitution.generate(
-        businessId,
-        {
-          changeNotes: `Auto-versioned: genome integrity changed from ${previousIntegrity}% to ${currentIntegrity}% (${delta >= 0 ? '+' : ''}${Math.round(delta)}).`,
-        },
-        'system',
+    return runForTenant(businessId, async () => {
+      this.logger.log(
+        `Genome integrity changed by ${delta >= 0 ? '+' : ''}${Math.round(delta)} points for ${businessId}; auto-versioning constitution.`,
       );
 
-      await this.prisma.client.businessBlueprint.update({
-        where: { businessId },
-        data: {
-          constitutionVersion: version.version,
-          constitutionGeneratedAt: new Date(),
-        },
-      });
-    } catch (err) {
-      this.logger.warn(
-        `Auto-constitution versioning failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
-      );
-    }
+      try {
+        const version = await this.constitution.generate(
+          businessId,
+          {
+            changeNotes: `Auto-versioned: genome integrity changed from ${previousIntegrity}% to ${currentIntegrity}% (${delta >= 0 ? '+' : ''}${Math.round(delta)}).`,
+          },
+          'system',
+        );
+
+        await this.prisma.client.businessBlueprint.update({
+          where: { businessId },
+          data: {
+            constitutionVersion: version.version,
+            constitutionGeneratedAt: new Date(),
+          },
+        });
+      } catch (err) {
+        this.logger.warn(
+          `Auto-constitution versioning failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+    });
   }
 }

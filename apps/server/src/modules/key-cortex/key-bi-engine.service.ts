@@ -16,6 +16,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { Cron } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { RedisService } from '../../core/redis/redis.service';
 import { claimOccurrence, utcIntervalSlot } from '../../core/scheduling/occurrence-claim';
 import { InvoiceStatus, DealStatus } from '@prisma/client';
@@ -101,7 +102,7 @@ export class KeyBiEngineService {
 
     for (const businessId of businessIds) {
       try {
-        await this.refreshBusiness(businessId);
+        await runForTenant(businessId, () => this.refreshBusiness(businessId));
         refreshed++;
       } catch (err: unknown) {
         failed++;

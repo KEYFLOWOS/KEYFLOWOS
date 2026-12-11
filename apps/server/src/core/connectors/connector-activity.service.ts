@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../prisma/prisma.service';
+import { runForTenant } from '../tenant/tenant-context';
 import { ConnectorType } from './connector.interface';
 
 export type ConnectorActivityAction =
@@ -32,6 +33,8 @@ export class ConnectorActivityService {
   constructor(private readonly prisma: PrismaService) {}
 
   async record(opts: RecordActivityOptions) {
+    if (!opts.businessId) return;
+    await runForTenant(opts.businessId, async () => {
     try {
       await this.prisma.client.connectorActivityLog.create({
         data: {
@@ -50,6 +53,7 @@ export class ConnectorActivityService {
         `Failed to record connector activity: ${err instanceof Error ? err.message : String(err)}`,
       );
     }
+    });
   }
 
   async list(

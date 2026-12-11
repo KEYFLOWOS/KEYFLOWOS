@@ -10,6 +10,7 @@
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { InvoiceStatus } from '@prisma/client';
 import { KeyCortexContextService } from './key-cortex-context.service';
 import {
@@ -132,7 +133,7 @@ export class KeyProactiveEngineService {
       : await this.getActiveBusinesses();
     for (const businessId of activeBusinesses) {
       try {
-        await this.digestService?.deliverWeeklyDigest(businessId, 'email');
+        await runForTenant(businessId, async () => { await this.digestService?.deliverWeeklyDigest(businessId, 'email'); });
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
         this.logger.warn(`[weeklyDigest] failed for ${businessId}: ${msg}`);
@@ -167,8 +168,10 @@ export class KeyProactiveEngineService {
       : await this.getActiveBusinesses();
     for (const businessId of activeBusinesses) {
       try {
-        await this.createTrigger(businessId, 'end_of_day_report', 'medium');
-        await this.digestService?.deliverDailyDigest(businessId, 'email');
+        await runForTenant(businessId, async () => {
+          await this.createTrigger(businessId, 'end_of_day_report', 'medium');
+          await this.digestService?.deliverDailyDigest(businessId, 'email');
+        });
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
         this.logger.warn(`[endOfDay] failed for ${businessId}: ${msg}`);
@@ -194,8 +197,10 @@ export class KeyProactiveEngineService {
 
     for (const businessId of activeBusinesses) {
       try {
-        const signals = await this.gatherSignals(businessId);
-        const triggers = await this.decideActions(businessId, signals);
+        const triggers = await runForTenant(businessId, async () => {
+          const signals = await this.gatherSignals(businessId);
+          return this.decideActions(businessId, signals);
+        });
         allTriggers.push(...triggers);
       } catch (err: unknown) {
         const msg = err instanceof Error ? err.message : String(err);
