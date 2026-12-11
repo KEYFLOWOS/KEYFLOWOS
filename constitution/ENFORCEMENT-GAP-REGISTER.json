@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 17,
-   "PARTIALLY_ENFORCED": 10,
+   "ENFORCED_IN_CODE": 18,
+   "PARTIALLY_ENFORCED": 9,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 10,
-    "PARTIALLY_ENFORCED": 8
+    "ENFORCED_IN_CODE": 11,
+    "PARTIALLY_ENFORCED": 7
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -283,12 +283,12 @@
    "id": "EG-024",
    "plane": "production-main",
    "severity": "P1",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C05.2 / C05.4",
    "ruleRef": "R4 / LIB-00280 / LC-D41",
    "title": "Explicit Tenant Context Enforcement on All 431 Off-HTTP Entry Points (@OnEvent/@Cron/setInterval)",
-   "evidence": "Merged PR #527 adds withTenantRlsContext helper; MERGED PR #540 (b9dc19346, receipt AG-PR-MERGE-540-20261211T074640Z.json) activates blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking 57 off-HTTP Prisma files; MERGED PR #544 (22dc1467f, receipt AG-PR-MERGE-544-20261211T110535Z.json) wraps 45/56 per-tenant off-HTTP services in runForTenant/runWithTenant ALS isolation (shrinking baseline 57 -> 12 on main); Wave 16b wraps the final 11 per-tenant services (12 -> 1, leaving only global RiscRetentionService).",
-   "fixToEnforceInCode": "Merge Wave 16b onto main to shrink off-http-tenant-context-baseline.json 12 -> 1 (global RiscRetentionService only) and close EG-024."
+   "evidence": "MERGED onto origin/main across PR #527 (withTenantRlsContext helper), PR #540 (b9dc19346, blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking 57 files), PR #544 (22dc1467f, shrinking 57 -> 12), and PR #547 (84efc2201, receipt AG-PR-MERGE-547-20261211T122236Z.json): wraps 56/56 (100%) of all per-tenant off-HTTP @OnEvent/@Cron/@Interval Prisma services in runForTenant/runWithTenant ALS isolation (shrinking off-http-tenant-context-baseline.json 57 -> 1, leaving only global non-tenant RiscRetentionService).",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #540 + #544 + #547 merged; 56/56 per-tenant off-HTTP services isolated, 1 global-only baseline entry)."
   },
   {
    "id": "EG-025",

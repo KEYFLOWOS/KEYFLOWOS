@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T12:22:36Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 547,
+  "prTitle": "feat(tenancy): wrap final 11 per-tenant off-HTTP services in runForTenant & close EG-024 (LC-D41 Wave 16b)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/547",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave16b-final-11-off-http-run-for-tenant-eg024",
+  "headRefOid": "accd8b14d11b642c1bf698d4b11b19ab4e6fe593",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
