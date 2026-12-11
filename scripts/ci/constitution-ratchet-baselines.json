@@ -68,26 +68,5 @@
   "unguardedSchedulerFiles": [
     "apps/server/src/modules/key-cortex/key-cortex.gateway.ts"
   ],
-  "inlineBodyControllers": [
-    "apps/server/src/modules/actions/actions.controller.ts",
-    "apps/server/src/modules/ai/ai.controller.ts",
-    "apps/server/src/modules/autopilot/autopilot.controller.ts",
-    "apps/server/src/modules/bookings/bookings.controller.ts",
-    "apps/server/src/modules/calendar/calendar.controller.ts",
-    "apps/server/src/modules/commerce/commerce.controller.ts",
-    "apps/server/src/modules/commerce/revenue-intelligence.controller.ts",
-    "apps/server/src/modules/communications/communications.controller.ts",
-    "apps/server/src/modules/community/community.controller.ts",
-    "apps/server/src/modules/connect/connect.controller.ts",
-    "apps/server/src/modules/crm/crm-sequence.controller.ts",
-    "apps/server/src/modules/crm/crm.controller.ts",
-    "apps/server/src/modules/documents/documents.controller.ts",
-    "apps/server/src/modules/finance/finance.controller.ts",
-    "apps/server/src/modules/google-drive/google-drive.controller.ts",
-    "apps/server/src/modules/helpdesk/helpdesk.controller.ts",
-    "apps/server/src/modules/marketplace/marketplace.controller.ts",
-    "apps/server/src/modules/projects/projects.controller.ts",
-    "apps/server/src/modules/seo/seo.controller.ts",
-    "apps/server/src/modules/site/site.controller.ts"
-  ]
+  "inlineBodyControllers": []
 }

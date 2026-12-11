@@ -15,6 +15,18 @@ import { UpdateBookingStatusDto } from './dto/update-booking-status.dto';
 import { CreateWaitlistEntryDto } from './dto/create-waitlist-entry.dto';
 import { OfferWaitlistSlotDto } from './dto/offer-waitlist-slot.dto';
 import { WaitlistQueryDto } from './dto/waitlist-query.dto';
+import {
+  CreateBookingServiceDto,
+  CreateBookingStaffDto,
+  CreateExternalCalendarEventDto,
+  ResolveCalendarConflictDto,
+  SetStaffAvailabilityDto,
+  SyncBookingServicesDto,
+  UpdateBookingReminderSettingsDto,
+  UpdateBookingServiceDto,
+  UpdateCalendarSyncSettingsDto,
+  UpdateExternalCalendarEventDto,
+} from './dto/bookings-catalog-calendar.dto';
 import { PlanLimitGuard, RequirePlanLimit, planLimitDenialException } from '../subscriptions/plan-limit.guard';
 import { MAX_PUBLIC_RELEASE_BOOKING_IDS, PublicCreateBookingDto } from './dto/public-create-booking.dto';
 import { appUrl } from '../../core/config/runtime-urls';
@@ -448,18 +460,7 @@ export class BookingsController {
   @Post('businesses/:businessId/services')
   createService(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      name: string;
-      duration: number;
-      price: number;
-      description?: string | null;
-      sourceProductId?: string | null;
-      depositRequired?: boolean;
-      depositType?: string | null;
-      depositValue?: number | null;
-      /** CATALOG-GAPS (journey B2): checked by CatalogService (a list of this business's live staff ids). */
-      staffIds?: string[];
-    },
+    @Body() body: CreateBookingServiceDto,
   ) {
     assertServiceCreateBody(body);
     return this.catalog.createService({
@@ -484,19 +485,7 @@ export class BookingsController {
   async updateService(
     @Param('businessId') businessId: string,
     @Param('serviceId') serviceId: string,
-    @Body() body: {
-      name?: string;
-      duration?: number;
-      price?: number;
-      description?: string;
-      bufferMins?: number;
-      leadTimeMins?: number;
-      depositRequired?: boolean;
-      depositType?: string | null;
-      depositValue?: number | null;
-      /** CATALOG-GAPS (journey B2): replaces the service's staff; checked by CatalogService. */
-      staffIds?: string[];
-    },
+    @Body() body: UpdateBookingServiceDto,
   ) {
     return this.catalog.updateService({ ...body, businessId, serviceId });
   }
@@ -518,7 +507,7 @@ export class BookingsController {
   @Post('businesses/:businessId/services/batch')
   async batchServices(
     @Param('businessId') businessId: string,
-    @Body() body: { add?: { name: string; duration: number; price: number; description?: string }[]; remove?: string[] },
+    @Body() body: SyncBookingServicesDto,
   ) {
     return this.catalog.batchServices(businessId, {
       add: body.add?.map(s => ({
@@ -547,7 +536,7 @@ export class BookingsController {
   @Post('businesses/:businessId/staff')
   async createStaff(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string },
+    @Body() body: CreateBookingStaffDto,
   ) {
     // V1-66 (PLAN-TABLE review SEC-PT-2): serialize concurrent staff-seat
     // creation per business so parallel requests cannot race past the plan
@@ -603,7 +592,7 @@ export class BookingsController {
   async setStaffAvailability(
     @Param('businessId') businessId: string,
     @Param('staffId') staffId: string,
-    @Body() body: { slots: { dayOfWeek: number; startTime: string; endTime: string }[] },
+    @Body() body: SetStaffAvailabilityDto,
   ) {
     const staff = await this.prisma.client.staffMember.findFirst({
       where: { id: staffId, businessId, deletedAt: null },
@@ -799,17 +788,7 @@ export class BookingsController {
   @Post('businesses/:businessId/calendar/events')
   async createExternalCalendarEvent(
     @Param('businessId') businessId: string,
-    @Body()
-    body: {
-      summary?: string;
-      description?: string;
-      location?: string;
-      start: string;
-      end: string;
-      allDay?: boolean;
-      attendees?: Array<string | { email: string; displayName?: string }>;
-      timeZone?: string;
-    },
+    @Body() body: CreateExternalCalendarEventDto,
   ) {
     if (!body?.start || !body?.end) {
       throw new BadRequestException('start and end are required');
@@ -868,17 +847,7 @@ export class BookingsController {
   async updateExternalCalendarEvent(
     @Param('businessId') businessId: string,
     @Param('eventId') eventId: string,
-    @Body()
-    body: {
-      summary?: string;
-      description?: string;
-      location?: string;
-      start?: string;
-      end?: string;
-      allDay?: boolean;
-      attendees?: Array<string | { email: string; displayName?: string }>;
-      timeZone?: string;
-    },
+    @Body() body: UpdateExternalCalendarEventDto,
   ) {
     if (!eventId) throw new BadRequestException('eventId is required');
     const business = await this.prisma.client.business.findUnique({
@@ -1005,7 +974,7 @@ export class BookingsController {
   @Patch('businesses/:businessId/calendar/settings')
   async updateCalendarSettings(
     @Param('businessId') businessId: string,
-    @Body() body: { calendarId?: string | null; syncDirection?: string; syncEnabled?: boolean },
+    @Body() body: UpdateCalendarSyncSettingsDto,
     @Req() req: { user?: GoogleConnectActor },
   ) {
     await assertGoogleConnectOwner(this.prisma, businessId, req.user);
@@ -1034,7 +1003,7 @@ export class BookingsController {
   async resolveCalendarConflict(
     @Param('businessId') businessId: string,
     @Param('conflictId') conflictId: string,
-    @Body() body: { resolution: 'keep_keyflow' | 'keep_external' | 'dismissed' },
+    @Body() body: ResolveCalendarConflictDto,
   ) {
     if (!body?.resolution || !['keep_keyflow', 'keep_external', 'dismissed'].includes(body.resolution)) {
       throw new BadRequestException('Invalid resolution');
@@ -1088,7 +1057,7 @@ export class BookingsController {
   @Patch('businesses/:businessId/reminder-settings')
   async updateReminderSettings(
     @Param('businessId') businessId: string,
-    @Body() body: { bookingReminderMins: number },
+    @Body() body: UpdateBookingReminderSettingsDto,
   ) {
     return this.bookings.updateReminderSettings(businessId, body.bookingReminderMins);
   }

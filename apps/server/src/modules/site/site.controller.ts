@@ -2,6 +2,22 @@ import { BadRequestException, ForbiddenException, Controller, Get, Put, Post, Pa
 import type { Request } from 'express';
 import { readVisitorIdFromRequest } from '../../core/utils/visitor-cookie';
 import { SiteService } from './site.service';
+import {
+  CreatePromoCodeDto,
+  SiteAnalyticsDayDto,
+  SiteCheckoutDto,
+  SiteConsentDto,
+  SiteCustomerEmailDto,
+  SiteTrackEventDto,
+  StartStorefrontCheckoutActionDto,
+  SubmitProductReviewDto,
+  SubmitQualificationAnswersDto,
+  SubmitSiteIntakeDto,
+  UpdateIntakeStatusDto,
+  UpdateProductReviewModerationDto,
+  UpdateStoreOrderStatusDto,
+  ValidatePromoCodeDto,
+} from './dto/site.dto';
 import { CHECKOUT_IN_FLIGHT_RETRY_AFTER_S, CheckoutInFlightException, StoreOrderService } from './store-order.service';
 import { PromoCodeService } from './promo-code.service';
 import { IntakeService } from './intake.service';
@@ -68,7 +84,7 @@ export class SiteController {
   @Post('businesses/:businessId/conversion-funnel/aggregate')
   async aggregateConversionFunnel(
     @Param('businessId') businessId: string,
-    @Body() body: { day?: string },
+    @Body() body: SiteAnalyticsDayDto,
   ) {
     const day = body?.day ? new Date(body.day) : new Date();
     const upserts = await this.conversionService.aggregateDay(businessId, day);
@@ -115,7 +131,7 @@ export class SiteController {
   @Post('businesses/:businessId/analytics/event')
   trackEvent(
     @Param('businessId') businessId: string,
-    @Body() body: { type: string; itemId?: string },
+    @Body() body: SiteTrackEventDto,
   ) {
     return this.siteService.trackEvent(businessId, body.type, body.itemId);
   }
@@ -170,19 +186,7 @@ export class SiteController {
   @Post('storefront/public/:slug/checkout')
   async publicCheckout(
     @Param('slug') slug: string,
-    @Body() body: {
-      items: { productId: string; quantity: number }[];
-      customer: { name: string; email?: string; phone?: string; country?: string };
-      promoCode?: string;
-      shipping?: { zoneId?: string; address?: Record<string, any> };
-      paymentMethod?: string;
-      returnUrl?: string;
-      notes?: string;
-      visitorId?: string;
-      referralCode?: string;
-      /** The checkout's retry key, when the Idempotency-Key header cannot be sent (see checkoutIdempotencyKey). */
-      idempotencyKey?: string;
-    },
+    @Body() body: SiteCheckoutDto,
     @Req() req: Request,
   ) {
     // WEDGE-HIDE-STORE-SERVER (P233; D-263, D-300, D-304): refuse public store
@@ -332,10 +336,7 @@ export class SiteController {
   @Post('storefront/public/:slug/validate-promo')
   async validatePromoCode(
     @Param('slug') slug: string,
-    @Body() body: {
-      code: string;
-      items: { productId: string; quantity: number }[];
-    },
+    @Body() body: ValidatePromoCodeDto,
   ) {
     const storefront = await this.siteService.getPublicStorefront(slug);
     SiteController.assertStoreCheckoutOffered(storefront);
@@ -432,7 +433,7 @@ export class SiteController {
   updateOrderStatus(
     @Param('businessId') businessId: string,
     @Param('orderId') orderId: string,
-    @Body() body: { status: string; paymentStatus?: unknown; paymentMethod?: unknown; paymentRef?: unknown },
+    @Body() body: UpdateStoreOrderStatusDto,
     @Req() req: { user?: { id?: string; role?: string } },
   ) {
     return this.storeOrderService.updateOrderStatusForReader(
@@ -482,16 +483,7 @@ export class SiteController {
   @Post('businesses/:businessId/promo-codes')
   createPromoCode(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      code: string;
-      type: 'PERCENT' | 'FIXED' | 'FREE_SHIPPING';
-      value: number;
-      minOrderValue?: number;
-      maxUses?: number;
-      validFrom?: string;
-      validTo?: string;
-      active?: boolean;
-    },
+    @Body() body: CreatePromoCodeDto,
   ) {
     return this.promoCodeService.create({ ...body, businessId });
   }
@@ -528,14 +520,7 @@ export class SiteController {
   @Post('storefront/public/:slug/reviews')
   submitReview(
     @Param('slug') slug: string,
-    @Body() body: {
-      productId: string;
-      customerName: string;
-      customerEmail?: string;
-      rating: number;
-      reviewText?: string;
-      orderReference?: string;
-    },
+    @Body() body: SubmitProductReviewDto,
   ) {
     const cleanBody = {
       ...body,
@@ -583,7 +568,7 @@ export class SiteController {
   moderateReview(
     @Param('businessId') businessId: string,
     @Param('reviewId') reviewId: string,
-    @Body() body: { status?: string; sellerResponse?: string },
+    @Body() body: UpdateProductReviewModerationDto,
   ) {
     return this.siteService.moderateReview(businessId, reviewId, body);
   }
@@ -594,19 +579,7 @@ export class SiteController {
   @Post('storefront/public/:slug/intake')
   submitIntake(
     @Param('slug') slug: string,
-    @Body() body: {
-      name: string;
-      email: string;
-      phone?: string;
-      category: string;
-      description: string;
-      budget?: string;
-      urgency?: string;
-      visitorId?: string;
-      referralCode?: string;
-      _hp?: string;
-      _t?: number;
-    },
+    @Body() body: SubmitSiteIntakeDto,
     @Req() req: Request,
   ) {
     const allowedUrgency = new Set(['low', 'normal', 'high', 'urgent']);
@@ -651,7 +624,7 @@ export class SiteController {
   updateIntakeStatus(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { status: string; notes?: string },
+    @Body() body: UpdateIntakeStatusDto,
   ) {
     return this.intakeService.updateStatus(id, businessId, body.status, body.notes);
   }
@@ -690,7 +663,7 @@ export class SiteController {
   @Post('storefront/public/:slug/qualification-recommend')
   qualificationRecommend(
     @Param('slug') slug: string,
-    @Body() body: { answers: { questionId: string; answer: string; tags?: string[] }[] },
+    @Body() body: SubmitQualificationAnswersDto,
   ) {
     const cleanAnswers = (body.answers ?? []).slice(0, 50).map((a) => ({
       questionId: sanitize(a.questionId ?? '', 100) ?? '',
@@ -707,7 +680,7 @@ export class SiteController {
   @Post('storefront/public/qualification/:journeyId/select')
   qualificationSelect(
     @Param('journeyId') journeyId: string,
-    @Body() body: { productId: string; executionModel?: string; customer?: { name?: string; email?: string; visitorId?: string; referralCode?: string } },
+    @Body() body: StartStorefrontCheckoutActionDto,
   ) {
     const cleanProductId = sanitize(body.productId ?? '', 100) ?? '';
     const cleanExec = body.executionModel ? sanitize(body.executionModel, 100) ?? undefined : undefined;
@@ -745,7 +718,7 @@ export class SiteController {
   @Post('storefront/public/:slug/customer-referral')
   customerReferral(
     @Param('slug') slug: string,
-    @Body() body: { email: string },
+    @Body() body: SiteCustomerEmailDto,
   ) {
     const cleanEmail = sanitize(body?.email ?? '', 320) ?? '';
     return this.customerReferralService.getReferralForCustomer(slug, cleanEmail);
@@ -776,7 +749,7 @@ export class SiteController {
   publishCaseStudy(
     @Param('businessId') businessId: string,
     @Param('caseStudyId') caseStudyId: string,
-    @Body() body: { consent: boolean },
+    @Body() body: SiteConsentDto,
     @Req() req: Request,
   ) {
     return this.caseStudyService.publishForReader(businessId, caseStudyId, {

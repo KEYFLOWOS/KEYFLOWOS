@@ -3,6 +3,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { HelpdeskService } from './helpdesk.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { CreateHelpdeskTicketDto, UpdateHelpdeskTicketDto } from './dto/helpdesk-ticket.dto';
 
 @HiddenModuleWrites('helpdesk', 'operations')
 @Controller('helpdesk')
@@ -29,15 +30,7 @@ export class HelpdeskController {
   @Post('businesses/:businessId/tickets')
   createTicket(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      title: string;
-      description?: string;
-      status?: string;
-      priority?: string;
-      contactId?: string;
-      assignedToId?: string;
-      orgUnitId?: string;
-    },
+    @Body() body: CreateHelpdeskTicketDto,
   ) {
     return this.helpdesk.createTicket(businessId, body);
   }
@@ -46,15 +39,7 @@ export class HelpdeskController {
   updateTicket(
     @Param('businessId') businessId: string,
     @Param('ticketId') ticketId: string,
-    @Body() body: {
-      title?: string;
-      description?: string;
-      status?: string;
-      priority?: string;
-      contactId?: string | null;
-      assignedToId?: string | null;
-      orgUnitId?: string | null;
-    },
+    @Body() body: UpdateHelpdeskTicketDto,
   ) {
     return this.helpdesk.updateTicket(businessId, ticketId, body);
   }

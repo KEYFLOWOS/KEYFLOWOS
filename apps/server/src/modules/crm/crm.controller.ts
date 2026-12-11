@@ -23,6 +23,31 @@ import { CrmService, withoutListMoney, withoutStoredMoney, type AuditContext } f
 import { resolveTimelineViewer } from '../timeline/timeline-visibility';
 import { CrmSavedViewsService } from './crm-saved-views.service';
 import {
+  BulkReassignContactsDto,
+  CreateContactRelationshipDto,
+  CreateCrmListDto,
+  CreateSavedViewDto,
+  CrmCheckDuplicatesDto,
+  CrmContactIdsDto,
+  CrmDataQualityIssueIdsDto,
+  CrmEvidenceIdsDto,
+  CrmGenerateOutreachBatchDto,
+  CrmImportPayloadDto,
+  CrmLogOutreachDto,
+  CrmMergeOverrideDto,
+  CrmScanContactInputDto,
+  CrmSendQuickMessageDto,
+  CrmStaleDaysDto,
+  LogContactReferralDto,
+  MergeContactFieldOverridesDto,
+  SetRelationshipHealthDto,
+  SnoozeCrmItemDto,
+  UpdateCrmListDto,
+  UpdateCrmNoteDto,
+  UpdateCrmTaskDto,
+  UpdateSavedViewDto,
+} from './dto/crm-actions.dto';
+import {
   CONTACT_RELATIONSHIP_HEALTH_VALUES,
   ContactRelationshipHealth,
   RelationshipHealthThresholds,
@@ -374,7 +399,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Req() req: { user?: { id?: string } },
-    @Body() body: { toContactId: string; type: string; since?: string | null; note?: string | null },
+    @Body() body: CreateContactRelationshipDto,
   ) {
     if (!body?.toContactId || typeof body.toContactId !== 'string' || !body?.type) {
       throw new BadRequestException('toContactId and type are required');
@@ -433,14 +458,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Req() req: { user?: { id?: string } },
-    @Body() body: {
-      contactId?: string;
-      firstName?: string;
-      lastName?: string;
-      email?: string;
-      phone?: string;
-      note?: string | null;
-    },
+    @Body() body: LogContactReferralDto,
   ) {
     if (!body?.contactId && !body?.firstName && !body?.lastName && !body?.email && !body?.phone) {
       throw new BadRequestException('Provide an existing contactId or referral details (name/email/phone)');
@@ -744,7 +762,7 @@ export class CrmController {
   @Post('businesses/:businessId/contacts/bulk/reassign')
   bulkReassignContacts(
     @Param('businessId') businessId: string,
-    @Body() body: { contactIds: string[]; newOwnerId: string },
+    @Body() body: BulkReassignContactsDto,
     @Req() req: any,
   ) {
     if (!Array.isArray(body.contactIds) || body.contactIds.length === 0 || body.contactIds.length > 200) {
@@ -767,7 +785,7 @@ export class CrmController {
   @Delete('businesses/:businessId/contacts/bulk')
   bulkDeleteContacts(
     @Param('businessId') businessId: string,
-    @Body() body: { contactIds: string[] },
+    @Body() body: CrmContactIdsDto,
     @Req() req: any,
   ) {
     if (!Array.isArray(body.contactIds) || body.contactIds.length > 100) {
@@ -800,7 +818,7 @@ export class CrmController {
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
     @Param('duplicateId') duplicateId: string,
-    @Body() body: { fieldOverrides?: Record<string, unknown> } | undefined,
+    @Body() body: MergeContactFieldOverridesDto | undefined,
     @Req() req: any,
   ) {
     // Both contacts: a merge reads the duplicate into the primary and deletes it.
@@ -959,7 +977,7 @@ export class CrmController {
   dqApply(
     @Param('businessId') businessId: string,
     @Param('issueId') issueId: string,
-    @Body() body: { override?: Record<string, unknown> } | undefined,
+    @Body() body: CrmMergeOverrideDto | undefined,
     @Req() req: { user?: { id?: string } },
   ) {
     // FU-DATAQUALITY-MASS-ASSIGN: the fix is applied as the member, on a
@@ -985,7 +1003,7 @@ export class CrmController {
   @Post('businesses/:businessId/data-quality/bulk-apply')
   dqBulkApply(
     @Param('businessId') businessId: string,
-    @Body() body: { issueIds: unknown[] },
+    @Body() body: CrmDataQualityIssueIdsDto,
     @Req() req: { user?: { id?: string } },
   ) {
     if (!body?.issueIds || !Array.isArray(body.issueIds)) {
@@ -1001,7 +1019,7 @@ export class CrmController {
   @Patch('businesses/:businessId/data-quality/settings')
   dqUpdateSettings(
     @Param('businessId') businessId: string,
-    @Body() body: { staleDays?: number },
+    @Body() body: CrmStaleDaysDto,
   ) {
     return this.dataQuality.updateSettings({ businessId, staleDays: body?.staleDays });
   }
@@ -1173,7 +1191,7 @@ export class CrmController {
   async setRelationshipHealthOverride(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { value: ContactRelationshipHealth | null },
+    @Body() body: SetRelationshipHealthDto,
     @Req() req: any,
   ) {
     if (
@@ -1336,7 +1354,7 @@ export class CrmController {
   async snoozeContactNextAction(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { snoozeUntil?: string; days?: number },
+    @Body() body: SnoozeCrmItemDto,
     @Req() req: any,
   ) {
     await this.assertVisibleContact(businessId, contactId, req);
@@ -1359,7 +1377,7 @@ export class CrmController {
   async completeTask(
     @Param('businessId') businessId: string,
     @Param('taskId') taskId: string,
-    @Body() body: { evidenceIds?: string[] },
+    @Body() body: CrmEvidenceIdsDto,
     @Req() req: { user?: { id?: string } },
   ) {
     await this.assertVisibleChildRow(businessId, 'task', taskId, req);
@@ -1389,7 +1407,7 @@ export class CrmController {
   async updateNote(
     @Param('businessId') businessId: string,
     @Param('noteId') noteId: string,
-    @Body() body: { body?: string; source?: string },
+    @Body() body: UpdateCrmNoteDto,
     @Req() req: { user?: { id?: string } },
   ) {
     await this.assertVisibleChildRow(businessId, 'note', noteId, req);
@@ -1419,7 +1437,7 @@ export class CrmController {
   async updateTask(
     @Param('businessId') businessId: string,
     @Param('taskId') taskId: string,
-    @Body() body: { title?: string; dueDate?: string; priority?: string; remindAt?: string },
+    @Body() body: UpdateCrmTaskDto,
     @Req() req: { user?: { id?: string } },
   ) {
     await this.assertVisibleChildRow(businessId, 'task', taskId, req);
@@ -1525,7 +1543,7 @@ export class CrmController {
   @Post('businesses/:businessId/import/image/ocr')
   async createContactFromOcr(
     @Param('businessId') businessId: string,
-    @Body() body: { ocrText?: string; url?: string; type?: string },
+    @Body() body: CrmScanContactInputDto,
     @Req() req: { user?: { id?: string } },
   ) {
     const actorUserId = this.requireActorUserId(req);
@@ -1592,7 +1610,7 @@ export class CrmController {
   @Post('businesses/:businessId/contacts/check-duplicates')
   checkImportDuplicates(
     @Param('businessId') businessId: string,
-    @Body() body: { contacts: Array<{ email?: string; phone?: string; firstName?: string; lastName?: string }> },
+    @Body() body: CrmCheckDuplicatesDto,
     @Req() req: { user?: { id?: string } },
   ) {
     // The answer names each matched contact, so it is bound to what this member may open (M7).
@@ -1661,7 +1679,7 @@ export class CrmController {
   async logCommunication(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { channelType: string; outcome: string; duration?: number; notes?: string },
+    @Body() body: CrmLogOutreachDto,
     @Req() req: any,
   ) {
     if (!body.channelType || !body.outcome) {
@@ -1821,7 +1839,7 @@ export class CrmController {
   async updatePlaybook(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { data: any; type?: string },
+    @Body() body: CrmImportPayloadDto,
     @Req() req: { user?: { id?: string } },
   ) {
     await this.assertVisibleContact(businessId, contactId, req);
@@ -1847,7 +1865,7 @@ export class CrmController {
   @Post('businesses/:businessId/lists')
   createContactList(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; description?: string; color?: string; type?: string; filters?: any; rules?: any; contactIds?: string[] },
+    @Body() body: CreateCrmListDto,
   ) {
     return this.crm.createContactList({ ...body, businessId });
   }
@@ -1873,7 +1891,7 @@ export class CrmController {
   @Post('businesses/:businessId/saved-views')
   createSavedView(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; filterState: Record<string, unknown>; sort?: { sortBy?: string; sortOrder?: 'asc' | 'desc' } | null; visibleColumns?: string[] },
+    @Body() body: CreateSavedViewDto,
     @Req() req: any,
   ) {
     const userId = req?.user?.id;
@@ -1888,7 +1906,7 @@ export class CrmController {
   updateSavedView(
     @Param('businessId') businessId: string,
     @Param('viewId') viewId: string,
-    @Body() body: { name?: string; filterState?: Record<string, unknown>; sort?: { sortBy?: string; sortOrder?: 'asc' | 'desc' } | null; visibleColumns?: string[] },
+    @Body() body: UpdateSavedViewDto,
     @Req() req: any,
   ) {
     const userId = req?.user?.id;
@@ -1917,7 +1935,7 @@ export class CrmController {
   updateContactList(
     @Param('businessId') businessId: string,
     @Param('listId') listId: string,
-    @Body() body: { name?: string; description?: string; color?: string; type?: string; filters?: any; rules?: any; contactIds?: string[] },
+    @Body() body: UpdateCrmListDto,
   ) {
     return this.crm.updateContactList({ ...body, businessId, listId });
   }
@@ -1960,7 +1978,7 @@ export class CrmController {
   addContactsToList(
     @Param('businessId') businessId: string,
     @Param('listId') listId: string,
-    @Body() body: { contactIds: string[] },
+    @Body() body: CrmContactIdsDto,
   ) {
     return this.crm.addContactsToList({ businessId, listId, contactIds: body.contactIds });
   }
@@ -2270,7 +2288,7 @@ export class CrmController {
   async replyConversation(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { channel?: string; body?: string },
+    @Body() body: CrmSendQuickMessageDto,
     @Req() req: any,
   ) {
     const validChannels: ConversationChannel[] = ['whatsapp', 'email', 'sms', 'call', 'meeting', 'note'];
@@ -2332,7 +2350,7 @@ export class CrmController {
   async suggestReplies(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { count?: number; preferredChannel?: string; tone?: string },
+    @Body() body: CrmGenerateOutreachBatchDto,
     @Req() req: { user?: { id?: string } },
   ) {
     await this.assertVisibleContact(businessId, contactId, req);

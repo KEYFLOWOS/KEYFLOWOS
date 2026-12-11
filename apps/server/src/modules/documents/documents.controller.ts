@@ -5,6 +5,17 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { DocumentsService } from './documents.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import {
+  DetectDocumentImpactDto,
+  GenerateDocumentDto,
+  ImportDocumentFromDriveDto,
+  LinkDocumentDriveFileDto,
+  RefineDocumentSectionDto,
+  UpdateDocumentContentDto,
+  UpdateDocumentReviewResolutionDto,
+  UpdateDocumentStatusDto,
+  UpsertDocumentPolicyRuleDto,
+} from './dto/documents.dto';
 
 @HiddenModuleWrites('legal', 'operations')
 @Controller('documents')
@@ -57,12 +68,7 @@ export class DocumentsController {
   @Post('businesses/:businessId/generate')
   generateDocument(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      documentTypeSlug: string;
-      title?: string;
-      contextInputs?: Record<string, string>;
-      toneSettings?: { style?: string; riskAppetite?: string; length?: string; formality?: string };
-    },
+    @Body() body: GenerateDocumentDto,
     @Req() req: { user?: { id?: string } },
   ) {
     return this.documentsService.generateDocument(businessId, body, req.user?.id);
@@ -83,7 +89,7 @@ export class DocumentsController {
   tweakDocument(
     @Param('businessId') businessId: string,
     @Param('instanceId') instanceId: string,
-    @Body() body: { instruction: string; sectionKey?: string },
+    @Body() body: RefineDocumentSectionDto,
   ) {
     return this.documentsService.tweakDocument(businessId, instanceId, body);
   }
@@ -94,7 +100,7 @@ export class DocumentsController {
     @Param('businessId') businessId: string,
     @Param('instanceId') instanceId: string,
     @Param('sectionKey') sectionKey: string,
-    @Body() body: { content: string; changedBy?: string },
+    @Body() body: UpdateDocumentContentDto,
   ) {
     return this.documentsService.updateSection(businessId, instanceId, sectionKey, body);
   }
@@ -104,7 +110,7 @@ export class DocumentsController {
   linkDriveFile(
     @Param('businessId') businessId: string,
     @Param('instanceId') instanceId: string,
-    @Body() body: { driveFileId: string | null; driveFileName?: string | null; driveFileMimeType?: string | null },
+    @Body() body: LinkDocumentDriveFileDto,
     @Req() req: { user?: { id?: string } },
   ) {
     return this.documentsService.linkDriveFile(businessId, instanceId, body, req.user?.id);
@@ -115,7 +121,7 @@ export class DocumentsController {
   importFromDrive(
     @Param('businessId') businessId: string,
     @Param('instanceId') instanceId: string,
-    @Body() body: { driveFileId: string; driveFileName: string; driveFileMimeType: string; content: string; contentFormat?: 'HTML' | 'PLAIN' },
+    @Body() body: ImportDocumentFromDriveDto,
     @Req() req: { user?: { id?: string } },
   ) {
     return this.documentsService.importBodyFromDrive(businessId, instanceId, body, req.user?.id);
@@ -154,7 +160,7 @@ export class DocumentsController {
   updateStatus(
     @Param('businessId') businessId: string,
     @Param('instanceId') instanceId: string,
-    @Body() body: { status: string },
+    @Body() body: UpdateDocumentStatusDto,
   ) {
     return this.documentsService.updateStatus(businessId, instanceId, body.status);
   }
@@ -175,7 +181,7 @@ export class DocumentsController {
   @Post('businesses/:businessId/detect-impact')
   detectImpact(
     @Param('businessId') businessId: string,
-    @Body() body: { changedFields: string[] },
+    @Body() body: DetectDocumentImpactDto,
   ) {
     return this.documentsService.detectImpact(businessId, body.changedFields);
   }
@@ -196,7 +202,7 @@ export class DocumentsController {
   resolveReview(
     @Param('businessId') businessId: string,
     @Param('reviewId') reviewId: string,
-    @Body() body: { status: string; notes?: string; resolvedBy?: string },
+    @Body() body: UpdateDocumentReviewResolutionDto,
   ) {
     return this.documentsService.resolveReview(businessId, reviewId, body);
   }
@@ -211,7 +217,7 @@ export class DocumentsController {
   @Post('businesses/:businessId/standards')
   upsertOrgStandard(
     @Param('businessId') businessId: string,
-    @Body() body: { id?: string; category: string; rule: string },
+    @Body() body: UpsertDocumentPolicyRuleDto,
   ) {
     return this.documentsService.upsertOrgStandard(businessId, body);
   }

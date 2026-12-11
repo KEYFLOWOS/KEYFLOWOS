@@ -8,6 +8,11 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { MarketplaceService } from './marketplace.service';
 import { CreateQuickSaleDto } from './dto/quick-sale.dto';
+import {
+  AdvancePurchaseOrderStatusDto,
+  CreateBundleOrderProjectDto,
+  FulfillMarketplaceOrderDto,
+} from './dto/marketplace-actions.dto';
 import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
 import { CommerceIntegrationService } from './commerce-integration.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -360,7 +365,7 @@ export class MarketplaceController {
   fulfillOrder(
     @Param('businessId') businessId: string,
     @Param('orderId') orderId: string,
-    @Body() body: { action: string; [key: string]: any },
+    @Body() body: FulfillMarketplaceOrderDto,
     @Req() req: { user?: { id?: string } },
   ) {
     const { action, ...data } = body;
@@ -406,7 +411,7 @@ export class MarketplaceController {
   async advancePurchaseOrderStatus(
     @Param('businessId') businessId: string,
     @Param('poId') poId: string,
-    @Body() body: { status: 'SUBMITTED' | 'ACKNOWLEDGED' | 'SHIPPED' | 'RECEIVED' },
+    @Body() body: AdvancePurchaseOrderStatusDto,
     @Req() req: { user?: { id?: string } },
   ) {
     await this.assertPurchaseOrderMember(req, businessId);
@@ -494,7 +499,7 @@ export class MarketplaceController {
   createProjectForBundleOrder(
     @Param('businessId') businessId: string,
     @Param('orderId') orderId: string,
-    @Body() body: { name?: string; description?: string; contactId?: string },
+    @Body() body: CreateBundleOrderProjectDto,
   ) {
     return this.commerceIntegration.createProjectForBundleOrder(businessId, orderId, body);
   }

@@ -2,6 +2,36 @@
 import { Body, Controller, Delete, Get, Inject, NotFoundException, Param, Patch, Post, Query, Req, UseGuards, ValidationPipe } from '@nestjs/common';
 import { CommunityService } from './community.service';
 import { CreatePostDto, CreateCommentDto } from './dto';
+import {
+  ApplyToOpportunityDto,
+  CommunityConnectionDto,
+  CreateCollabRequestDto,
+  CreateCollaborationDto,
+  CreateCommunityReviewDto,
+  CreateEndorsementDto,
+  CreateQuoteRequestDto,
+  CreateReferralDto,
+  DismissRelationshipInsightDto,
+  DraftIntroMessageDto,
+  MatchProvidersForNeedDto,
+  OptionalNoteDto,
+  OptionalSourceDto,
+  RecordAiSuggestionEventDto,
+  RecordProfileViewDto,
+  RecordReferralOutcomeDto,
+  RemoveEndorsementDto,
+  SaveCommunityBusinessDto,
+  SendCommunityMessageDto,
+  SubmitMatchFeedbackDto,
+  UpdateCollabRequestResponseDto,
+  UpdateCollaborationResponseDto,
+  UpdateCommunityPostDto,
+  UpdateEndorsementDto,
+  UpdateOpportunityApplicationResponseDto,
+  UpdatePartnerProgramResponseDto,
+  UpdateQuoteRequestResponseDto,
+  UpdateReferralStatusDto,
+} from './dto/community-actions.dto';
 import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
 import { ReputationService } from './reputation.service';
 import { OpportunityService } from './opportunity.service';
@@ -94,7 +124,7 @@ export class CommunityController {
   updatePost(
     @Param('businessId') businessId: string,
     @Param('postId') postId: string,
-    @Body() body: { title?: string; content?: string; type?: string; tags?: string[] },
+    @Body() body: UpdateCommunityPostDto,
   ) {
     return this.community.updatePost(businessId, postId, body);
   }
@@ -216,7 +246,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/connections')
   createConnection(
     @Param('businessId') businessId: string,
-    @Body() body: { toBusinessId: string; type?: 'FOLLOW' | 'SAVE' },
+    @Body() body: CommunityConnectionDto,
   ) {
     const connectionType = body.type === 'SAVE' ? 'SAVE' : 'FOLLOW';
     return this.community.createConnection(businessId, body.toBusinessId, connectionType);
@@ -226,7 +256,7 @@ export class CommunityController {
   @Delete('businesses/:businessId/community/connections')
   removeConnection(
     @Param('businessId') businessId: string,
-    @Body() body: { toBusinessId: string; type?: 'FOLLOW' | 'SAVE' },
+    @Body() body: CommunityConnectionDto,
   ) {
     const connectionType = body.type === 'SAVE' ? 'SAVE' : 'FOLLOW';
     return this.community.removeConnection(businessId, body.toBusinessId, connectionType);
@@ -292,7 +322,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/endorsements')
   createEndorsement(
     @Param('businessId') businessId: string,
-    @Body() body: { toBusinessId: string; skill: string; message?: string },
+    @Body() body: CreateEndorsementDto,
   ) {
     return this.community.createEndorsement(businessId, body.toBusinessId, body.skill, body.message);
   }
@@ -301,7 +331,7 @@ export class CommunityController {
   @Patch('businesses/:businessId/community/endorsements')
   updateEndorsement(
     @Param('businessId') businessId: string,
-    @Body() body: { toBusinessId: string; skill: string; message: string },
+    @Body() body: UpdateEndorsementDto,
   ) {
     return this.community.updateEndorsement(businessId, body.toBusinessId, body.skill, body.message);
   }
@@ -310,7 +340,7 @@ export class CommunityController {
   @Delete('businesses/:businessId/community/endorsements')
   removeEndorsement(
     @Param('businessId') businessId: string,
-    @Body() body: { toBusinessId: string; skill: string },
+    @Body() body: RemoveEndorsementDto,
   ) {
     return this.community.removeEndorsement(businessId, body.toBusinessId, body.skill);
   }
@@ -325,7 +355,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/intro-draft')
   draftIntroMessage(
     @Param('businessId') businessId: string,
-    @Body() body: { toBusinessId: string; context?: string; goal?: 'introduce' | 'collaborate' | 'quote' | 'referral'; source?: string },
+    @Body() body: DraftIntroMessageDto,
   ) {
     return this.matching.draftIntroMessage(businessId, body.toBusinessId, {
       context: body.context,
@@ -338,16 +368,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/need-matches')
   matchProvidersForNeed(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      title?: string;
-      description: string;
-      budgetMin?: number;
-      budgetMax?: number;
-      timeline?: string;
-      projectType?: string;
-      categoryHint?: string;
-      limit?: number;
-    },
+    @Body() body: MatchProvidersForNeedDto,
   ) {
     const { limit, ...need } = body;
     return this.matching.matchProvidersForNeed(businessId, need, limit ?? 5);
@@ -363,7 +384,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/relationship-insights/dismiss')
   dismissRelationshipInsight(
     @Param('businessId') businessId: string,
-    @Body() body: { targetBusinessId: string; snoozeDays?: number },
+    @Body() body: DismissRelationshipInsightDto,
   ) {
     return this.matching.dismissRelationshipInsight(businessId, body.targetBusinessId, body.snoozeDays);
   }
@@ -386,18 +407,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/quote-requests')
   createQuoteRequest(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      toBusinessId: string;
-      title: string;
-      description: string;
-      budgetMin?: number;
-      budgetMax?: number;
-      currency?: string;
-      timeline?: string;
-      attachments?: string[];
-      aiSuggestionSource?: string;
-      aiSuggestionScore?: number;
-    },
+    @Body() body: CreateQuoteRequestDto,
   ) {
     return this.community.createQuoteRequest(businessId, body);
   }
@@ -416,7 +426,7 @@ export class CommunityController {
   respondToQuoteRequest(
     @Param('businessId') businessId: string,
     @Param('requestId') requestId: string,
-    @Body() body: { status: 'RESPONDED' | 'DECLINED'; responseNote?: string },
+    @Body() body: UpdateQuoteRequestResponseDto,
   ) {
     return this.community.respondToQuoteRequest(businessId, requestId, body);
   }
@@ -430,14 +440,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/referrals')
   createReferral(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      toBusinessId: string;
-      referredToName: string;
-      referredToEmail?: string;
-      referredToPhone?: string;
-      opportunity: string;
-      context?: string;
-    },
+    @Body() body: CreateReferralDto,
   ) {
     return this.community.createReferral(businessId, body);
   }
@@ -456,7 +459,7 @@ export class CommunityController {
   updateReferralStatus(
     @Param('businessId') businessId: string,
     @Param('referralId') referralId: string,
-    @Body() body: { status: 'VIEWED' | 'ACCEPTED' | 'COMPLETED' | 'DECLINED'; statusNote?: string },
+    @Body() body: UpdateReferralStatusDto,
   ) {
     return this.community.updateReferralStatus(businessId, referralId, body);
   }
@@ -470,14 +473,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/collaborations')
   createCollaboration(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      toBusinessId: string;
-      type?: string;
-      title: string;
-      scope: string;
-      proposedTerms?: string;
-      timeline?: string;
-    },
+    @Body() body: CreateCollaborationDto,
   ) {
     return this.community.createCollaboration(businessId, body);
   }
@@ -496,7 +492,7 @@ export class CommunityController {
   respondToCollaboration(
     @Param('businessId') businessId: string,
     @Param('collabId') collabId: string,
-    @Body() body: { status: 'ACCEPTED' | 'DECLINED'; responseNote?: string },
+    @Body() body: UpdateCollaborationResponseDto,
   ) {
     return this.community.respondToCollaboration(businessId, collabId, body);
   }
@@ -510,7 +506,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/messages')
   sendMessage(
     @Param('businessId') businessId: string,
-    @Body() body: { toBusinessId: string; content: string; aiDraftUsed?: boolean; aiSuggestionSource?: string },
+    @Body() body: SendCommunityMessageDto,
   ) {
     return this.community.sendMessage(businessId, body);
   }
@@ -548,7 +544,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/collab-requests')
   createCollabRequest(
     @Param('businessId') businessId: string,
-    @Body() body: { toBusinessId: string; type?: string; title: string; message?: string; aiSuggestionSource?: string },
+    @Body() body: CreateCollabRequestDto,
   ) {
     return this.community.createCollabRequest(businessId, body.toBusinessId, {
       type: body.type,
@@ -563,7 +559,7 @@ export class CommunityController {
   respondToCollabRequest(
     @Param('businessId') businessId: string,
     @Param('requestId') requestId: string,
-    @Body() body: { status: 'ACCEPTED' | 'DECLINED' },
+    @Body() body: UpdateCollabRequestResponseDto,
   ) {
     return this.community.respondToCollabRequest(businessId, requestId, body.status);
   }
@@ -621,7 +617,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/match-feedback')
   submitMatchFeedback(
     @Param('businessId') businessId: string,
-    @Body() body: { targetBusinessId: string; feedback: 'HELPFUL' | 'DISMISSED'; matchScore?: number; matchType?: string },
+    @Body() body: SubmitMatchFeedbackDto,
   ) {
     return this.matching.submitFeedback(businessId, body.targetBusinessId, body.feedback, body.matchScore, body.matchType);
   }
@@ -640,14 +636,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/ai-suggestion-events')
   recordAiSuggestionEvent(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      eventType: string;
-      source: string;
-      targetBusinessId?: string;
-      score?: number;
-      matchType?: string;
-      metadata?: Record<string, unknown>;
-    },
+    @Body() body: RecordAiSuggestionEventDto,
   ) {
     return this.matching.recordSuggestionEvent(businessId, {
       eventType: body.eventType,
@@ -688,7 +677,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/saved')
   saveBusiness(
     @Param('businessId') businessId: string,
-    @Body() body: { savedBusinessId: string; note?: string },
+    @Body() body: SaveCommunityBusinessDto,
   ) {
     return this.community.saveBusiness(businessId, body.savedBusinessId, body.note);
   }
@@ -774,18 +763,7 @@ export class CommunityController {
   @Post('businesses/:businessId/community/reviews')
   createReview(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      revieweeBusinessId: string;
-      transactionType: 'QUOTE_REQUEST' | 'COLLABORATION' | 'REFERRAL';
-      transactionId: string;
-      rating: number;
-      title?: string;
-      body?: string;
-      qualityRating?: number;
-      communicationRating?: number;
-      timelinessRating?: number;
-      isPublic?: boolean;
-    },
+    @Body() body: CreateCommunityReviewDto,
   ) {
     return this.reputation.createReview(businessId, body);
   }
@@ -804,7 +782,7 @@ export class CommunityController {
   markReferralOutcome(
     @Param('businessId') businessId: string,
     @Param('referralId') referralId: string,
-    @Body() body: { outcome: 'CONVERTED' | 'NOT_CONVERTED'; note?: string },
+    @Body() body: RecordReferralOutcomeDto,
   ) {
     return this.reputation.markReferralOutcome(businessId, referralId, body.outcome, body.note);
   }
@@ -885,7 +863,7 @@ export class CommunityController {
   applyToOpportunity(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { message: string; proposedBudget?: number; proposedTimeline?: string; attachments?: string[] },
+    @Body() body: ApplyToOpportunityDto,
   ) {
     return this.opportunities.apply(businessId, id, body);
   }
@@ -901,7 +879,7 @@ export class CommunityController {
   respondToOpportunityApplication(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { status: 'SHORTLISTED' | 'AWARDED' | 'DECLINED'; responseNote?: string },
+    @Body() body: UpdateOpportunityApplicationResponseDto,
   ) {
     return this.opportunities.respondToApplication(businessId, id, body);
   }
@@ -957,7 +935,7 @@ export class CommunityController {
   respondToPartnerProgram(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { status: 'ACTIVE' | 'DECLINED'; responseNote?: string },
+    @Body() body: UpdatePartnerProgramResponseDto,
   ) {
     return this.partners.respond(businessId, id, body);
   }
@@ -967,7 +945,7 @@ export class CommunityController {
   terminatePartnerProgram(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { note?: string },
+    @Body() body: OptionalNoteDto,
   ) {
     return this.partners.terminate(businessId, id, body?.note);
   }
@@ -1025,7 +1003,7 @@ export class CommunityController {
   recordResourceDownload(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { source?: string },
+    @Body() body: OptionalSourceDto,
   ) {
     return this.resources.recordDownload(businessId, id, body?.source);
   }
@@ -1085,7 +1063,7 @@ export class CommunityController {
   @Post('community/profile-views/:viewedBusinessId')
   async recordProfileView(
     @Param('viewedBusinessId') viewedBusinessId: string,
-    @Body() body: { viewerBusinessId?: string; source?: string },
+    @Body() body: RecordProfileViewDto,
     @Req() req: any,
   ) {
     // Derive viewer business from authenticated session, never trust body alone.
