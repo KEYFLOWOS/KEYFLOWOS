@@ -15,9 +15,29 @@ export function sanitizeString(input: string | null | undefined, maxLength = 500
   return sanitize(input, maxLength);
 }
 
+function stripHtmlTags(raw: string): string {
+  let out = '';
+  let i = 0;
+  while (i < raw.length) {
+    const lt = raw.indexOf('<', i);
+    if (lt === -1) {
+      out += raw.slice(i);
+      break;
+    }
+    const gt = raw.indexOf('>', lt + 1);
+    if (gt === -1) {
+      out += raw.slice(i);
+      break;
+    }
+    out += raw.slice(i, lt);
+    i = gt + 1;
+  }
+  return out;
+}
+
 export function sanitize(input: string | null | undefined, maxLength = 5000): string | null {
   if (input === null || input === undefined) return null;
-  let value = String(input).replace(/<[^>]*>/g, '');
+  let value = stripHtmlTags(String(input));
   for (const pat of SCRIPT_PATTERNS) value = value.replace(pat, '');
   for (const pat of SQL_INJECTION_PATTERNS) value = value.replace(pat, '');
   value = value.trim();

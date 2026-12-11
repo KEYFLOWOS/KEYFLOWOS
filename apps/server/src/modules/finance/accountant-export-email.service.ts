@@ -27,7 +27,7 @@ export interface SendAccountantExportResult {
   savedAsDefault: boolean;
 }
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/;
 
 /**
  * FIN7 — Email an Accountant Export ZIP directly to a recipient via Resend.

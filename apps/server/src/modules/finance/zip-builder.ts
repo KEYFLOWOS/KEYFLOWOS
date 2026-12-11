@@ -25,8 +25,12 @@ const CRC_TABLE = (() => {
 })();
 
 function crc32(buf: Buffer): number {
+  if (!Buffer.isBuffer(buf)) {
+    throw new TypeError('crc32 expects a Buffer');
+  }
   let c = 0xffffffff;
-  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  const len = buf.byteLength;
+  for (let i = 0; i < len; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
   return (c ^ 0xffffffff) >>> 0;
 }
 
@@ -43,15 +47,21 @@ function dosDateTime(date: Date): { time: number; date: number } {
 }
 
 export function buildZip(entries: ZipEntry[], date = new Date()): Buffer {
+  if (!Array.isArray(entries)) {
+    throw new TypeError('buildZip expects an array of entries');
+  }
   const { time, date: ddate } = dosDateTime(date);
   const localChunks: Buffer[] = [];
   const centralChunks: Buffer[] = [];
   let offset = 0;
 
   for (const e of entries) {
+    if (!Buffer.isBuffer(e.data)) {
+      throw new TypeError('ZipEntry.data must be a Buffer');
+    }
     const nameBuf = Buffer.from(e.name, 'utf8');
     const crc = crc32(e.data);
-    const uncompressed = e.data.length;
+    const uncompressed = e.data.byteLength;
     const compressed = deflateRawSync(e.data);
     const compressedLen = compressed.length;
 

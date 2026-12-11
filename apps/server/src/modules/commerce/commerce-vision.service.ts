@@ -41,6 +41,11 @@ export class CommerceVisionService {
         ? imageBase64
         : `data:image/jpeg;base64,${imageBase64}`;
 
+      const normalizedCurrency =
+        typeof businessCurrency === 'string' && /^[A-Za-z]{3}$/.test(businessCurrency.trim())
+          ? businessCurrency.trim().toUpperCase()
+          : 'TTD';
+
       const response = await this.aiUsage.trackVision(
         businessId,
         undefined,
@@ -54,7 +59,7 @@ For each item found, return a JSON object with:
 - name: string (required — the product/service name)
 - description: string or null
 - price: number or null (numeric value only, no currency symbols)
-- currency: string or null (ISO 4217 code like "TTD", "USD", "EUR"; default "${businessCurrency || 'TTD'}" if not specified)
+- currency: string or null (ISO 4217 code like "TTD", "USD", "EUR"; use the default currency specified in the user request if not visible in the image)
 - category: "SERVICE" | "PRODUCT" | "PACKAGE" (infer from context)
 - duration: number or null (in minutes, for services only)
 - sku: string or null (if visible)
@@ -71,7 +76,7 @@ Only return the JSON array, no markdown or explanation.`,
               },
               {
                 type: 'text',
-                text: 'Extract all products, services, or packages from this image. This could be a menu, price list, catalog, business card, flyer, or any document listing items for sale.',
+                text: `Extract all products, services, or packages from this image. This could be a menu, price list, catalog, business card, flyer, or any document listing items for sale. Default currency if not specified in the image: ${normalizedCurrency}.`,
               },
             ],
           },

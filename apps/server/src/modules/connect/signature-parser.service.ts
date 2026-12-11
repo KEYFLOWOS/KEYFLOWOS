@@ -14,7 +14,6 @@ export interface ParsedSignature {
   socialUrls?: string[];
 }
 
-const EMAIL_RX = /[\w.+-]+@[\w-]+\.[\w.-]+/g;
 const PHONE_RX =
   /(\+?\d{1,3}[\s\-.]?)?(?:\(?\d{2,4}\)?[\s\-.]?)?\d{3}[\s\-.]?\d{3,4}/g;
 const URL_RX = /https?:\/\/[^\s<>"']+/g;
@@ -71,7 +70,14 @@ export class SignatureParserService {
     const block = this.extractSignatureBlock(body);
     if (!block.trim()) return {};
 
-    const emails = Array.from(block.matchAll(EMAIL_RX)).map((m) => m[0]);
+    const emails = block
+      .split(/[\s<>()"';,]+/)
+      .filter(
+        (token) =>
+          token.length > 0 &&
+          token.length <= 254 &&
+          /^[\w.+-]+@[\w-]+(?:\.[\w-]+)+$/.test(token),
+      );
     const phones = Array.from(block.matchAll(PHONE_RX))
       .map((m) => m[0])
       .filter((p) => p.replace(/\D/g, '').length >= 7);
@@ -96,10 +102,13 @@ export class SignatureParserService {
       if (!title && TITLE_KEYWORDS.some((k) => new RegExp(`\\b${k}\\b`, 'i').test(l))) {
         title = l;
         // company often appears as "Title, Company" or "Title at Company"
-        const at = l.match(/(?:,|\bat\b)\s+(.+)$/i);
-        if (at) {
-          title = l.slice(0, at.index).trim();
-          company = at[1].trim();
+        const sep = /(?:,|\bat\b)\s+/i.exec(l);
+        if (sep) {
+          const rest = l.slice(sep.index + sep[0].length).trim();
+          if (rest) {
+            title = l.slice(0, sep.index).trim();
+            company = rest;
+          }
         }
         continue;
       }

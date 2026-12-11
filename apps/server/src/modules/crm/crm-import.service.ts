@@ -1057,12 +1057,19 @@ Only return the JSON object, no markdown or explanation.`,
     const nameLine = lines[0] ?? '';
     const [firstName, ...rest] = nameLine.split(' ');
     const lastName = rest.join(' ');
-    const emailMatch = text.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+    const email = text
+      .split(/[\s<>()"',;:]+/)
+      .find(
+        (token) =>
+          token.length > 0 &&
+          token.length <= 254 &&
+          /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,}$/.test(token),
+      );
     const phoneMatch = text.match(/(?:\+?\d[\d -]{8,}\d)/);
     return {
       firstName,
       lastName: lastName || undefined,
-      email: emailMatch?.[0],
+      email,
       phone: phoneMatch?.[0],
     };
   }
