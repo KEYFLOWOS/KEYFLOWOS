@@ -120,7 +120,7 @@ export class PaymentsController {
     @Req() req: OptionalUserRequest,
   ) {
     // D-379: the invoice payables are the operator's; the storefront order stays public.
-    return this.payments.createGenericCheckout(body, req?.user);
+    return this.payments.createGenericCheckout(body as Parameters<PaymentsService['createGenericCheckout']>[0], req?.user);
   }
 
   @PublicRateLimit(60, 60_000)

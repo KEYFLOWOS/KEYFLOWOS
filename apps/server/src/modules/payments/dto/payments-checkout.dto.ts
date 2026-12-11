@@ -1,14 +1,13 @@
 import { IsIn, IsNotEmpty, IsOptional, IsString, MaxLength } from 'class-validator';
 
-export const PAYMENT_GATEWAYS = ['stripe', 'paypal', 'wipay'] as const;
-export type PaymentGatewayKind = (typeof PAYMENT_GATEWAYS)[number];
-
 export const PAYABLE_TYPES = ['invoice', 'storefront_order', 'event_ticket', 'mass_comm'] as const;
 export type PayableTypeKind = (typeof PAYABLE_TYPES)[number];
 
 export class CreateCheckoutByTokenDto {
-  @IsIn(PAYMENT_GATEWAYS)
-  gateway!: PaymentGatewayKind;
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(64)
+  gateway!: string;
 
   @IsOptional()
   @IsString()
@@ -35,8 +34,15 @@ export class CreateGenericCheckoutDto {
   @MaxLength(128)
   payableId!: string;
 
-  @IsIn(PAYMENT_GATEWAYS)
-  gateway!: PaymentGatewayKind;
+  /**
+   * Non-empty bounded gateway string (e.g. stripe, paypal, wipay, cash, manual)
+   * so PaymentsService runs its legacy store gate and offline-gateway 400 checks
+   * (V33-28 / SGSD-05).
+   */
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(64)
+  gateway!: string;
 
   @IsOptional()
   @IsString()
