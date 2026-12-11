@@ -2,7 +2,6 @@ import { Injectable, Logger, Inject } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { ModelGatewayService } from './model-gateway.service';
 import { CrmService } from '../crm/crm.service';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
 import { AiOversightService } from './ai-oversight.service';
@@ -73,7 +72,6 @@ export class ConversationalAIService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(FlowOrchestratorService) private readonly flowOrchestrator: FlowOrchestratorService,
     @Inject(AiOversightService) private readonly governance: AiOversightService,
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
