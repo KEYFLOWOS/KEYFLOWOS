@@ -2,12 +2,7 @@
   "schema": "keyflowos.constitution.ratchet-baselines.v1",
   "ownerDecision": "LC-D40 / LC-D41",
   "rule": "Shrink-only baselines locked at origin/main@7e14a152. Counts may only decrease as Phase 3-4 PRs close gaps; adding a new file or raising any count fails CI.",
-  "adr0001ExternalCortexExecImporters": [
-    "apps/server/src/modules/ai/ai.controller.ts",
-    "apps/server/src/modules/ai/pro-auto-monitor.service.ts",
-    "apps/server/src/modules/approvals/approval-request.service.ts",
-    "apps/server/src/modules/key-autonomy/key-action-proposal.controller.ts"
-  ],
+  "adr0001ExternalCortexExecImporters": [],
   "directModelGatewayCallers": [
     "apps/server/src/modules/ai/ai-output-contracts.ts",
     "apps/server/src/modules/ai/ai-usage.service.ts",

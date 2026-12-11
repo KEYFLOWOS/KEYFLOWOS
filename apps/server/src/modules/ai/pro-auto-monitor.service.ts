@@ -4,7 +4,7 @@ import { BusinessGraphService, BusinessGraphSnapshot } from './business-graph.se
 import { AiOversightService, type AutonomySettings } from './ai-oversight.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
-import { KeyCortexApprovalOrchestratorService } from '../key-cortex/key-cortex-approval-orchestrator.service';
+import { KeyCortexApprovalOrchestratorService } from '../key-autonomy/key-approval-orchestrator.service';
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import {
   MONEY_PRO_AUTO_CATEGORIES,
