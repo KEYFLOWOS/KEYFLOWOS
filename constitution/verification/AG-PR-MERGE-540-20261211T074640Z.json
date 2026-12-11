@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T07:46:40Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 540,
+  "prTitle": "feat(tenancy): LC-D41 Wave 14 (EG-024 / R4) \u2014 blocking off-HTTP tenant-context CI ratchet",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/540",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave14-off-http-tenant-context-ratchet-eg024",
+  "headRefOid": "eb304b348360330ae33afea8c2fb5c97a656bf34",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
