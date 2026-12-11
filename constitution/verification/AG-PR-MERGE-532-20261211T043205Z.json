@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T04:32:05Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 532,
+  "prTitle": "feat(finance): LC-D41 Wave 6 (EG-018) \u2014 exact fixed-scale money math & double-entry ledger verifier",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/532",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave6-ledger-parity-and-money-math",
+  "headRefOid": "6ee364c46cbec8fec115e278700ff0eb63a809b0",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
