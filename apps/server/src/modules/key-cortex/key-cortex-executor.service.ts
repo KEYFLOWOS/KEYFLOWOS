@@ -43,6 +43,7 @@ import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrat
 import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.service';
 import { KeyCortexApprovalOrchestratorService } from './key-cortex-approval-orchestrator.service';
 import { safeInterval } from '../../core/scheduling/safe-interval';
+import { schedulersDisabled } from '../../core/config/env';
 
 // ─── Constants ──────────────────────────────────────────────────────────────────
 const EXECUTION_TIMEOUT_MS = 30000;
@@ -203,7 +204,16 @@ export class KeyCortexExecutorService {
     @Optional() @Inject(forwardRef(() => KeyCortexApprovalOrchestratorService)) private readonly approvalOrchestrator?: KeyCortexApprovalOrchestratorService,
   ) {
     // Start periodic cleanup of stale pending approvals (Fix 2)
-    this.approvalCleanupInterval = safeInterval('KeyCortexExecutorService', APPROVAL_CLEANUP_INTERVAL_MS, () => this.cleanupStaleApprovals(), this.logger);
+    if (!schedulersDisabled()) {
+      this.approvalCleanupInterval = safeInterval('KeyCortexExecutorService', APPROVAL_CLEANUP_INTERVAL_MS, () => this.cleanupStaleApprovals(), this.logger);
+    }
+  }
+
+  onModuleDestroy(): void {
+    if (this.approvalCleanupInterval) {
+      clearInterval(this.approvalCleanupInterval);
+      this.approvalCleanupInterval = undefined;
+    }
   }
 
   /**

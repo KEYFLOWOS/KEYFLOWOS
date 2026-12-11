@@ -3,6 +3,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
 import { isTokenEncrypted } from '../../core/crypto/token-crypto';
 import { safeInterval } from '../../core/scheduling/safe-interval';
+import { schedulersDisabled } from '../../core/config/env';
 
 const SOCIAL_OAUTH_STATE_PREFIX = 'oauth:social:state:';
 const SOCIAL_OAUTH_TTL_SECONDS = 10 * 60;
@@ -51,7 +52,9 @@ export class SocialConnectionsService implements OnModuleDestroy {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Optional() @Inject(RedisService) private readonly redis?: RedisService,
   ) {
-    this.sessionCleanupInterval = safeInterval('SocialConnectionsService', 5 * 60 * 1000, () => this.cleanExpiredSessions(), this.logger);
+    if (!schedulersDisabled()) {
+      this.sessionCleanupInterval = safeInterval('SocialConnectionsService', 5 * 60 * 1000, () => this.cleanExpiredSessions(), this.logger);
+    }
   }
 
   onModuleDestroy() {
