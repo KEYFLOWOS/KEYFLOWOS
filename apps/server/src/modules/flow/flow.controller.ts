@@ -19,6 +19,7 @@ import { ActivityService } from './activity.service';
 import { UpdateCrossModuleWorkflowDto } from './dto/update-cross-module-workflow.dto';
 import { CrossModuleAgentService } from './cross-module-agent.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
+import { Public } from '../../core/auth/public.decorator';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { memberModuleLevel } from '../../core/auth/member-module-level';
@@ -47,6 +48,7 @@ export class FlowController {
 
   // ─── Health ───
 
+  @Public('Flow module liveness probe')
   @Get('health')
   health() {
     return { status: 'ok', module: 'flow' };
@@ -189,7 +191,7 @@ export class FlowController {
   // ─── Automation Flow Studio ───
 
   @Get('businesses/:businessId/templates')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'read')
   async listTemplates() {
     const [items, total] = await Promise.all([
@@ -200,7 +202,7 @@ export class FlowController {
   }
 
   @Post('businesses/:businessId/templates/:templateId/clone')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'write')
   @UsePipes(new ValidationPipe({ transform: true, whitelist: true }))
   async cloneTemplate(
@@ -213,7 +215,7 @@ export class FlowController {
   }
 
   @Get('businesses/:businessId/flows')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'read')
   async listFlows(
     @Param('businessId') businessId: string,
@@ -231,7 +233,7 @@ export class FlowController {
   }
 
   @Post('businesses/:businessId/flows')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'write')
   @UsePipes(new ValidationPipe({ transform: true, whitelist: true }))
   async createFlow(
@@ -244,7 +246,7 @@ export class FlowController {
   }
 
   @Get('businesses/:businessId/flows/:flowId')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'read')
   async getFlow(
     @Param('businessId') businessId: string,
@@ -254,7 +256,7 @@ export class FlowController {
   }
 
   @Get('businesses/:businessId/flows/:flowId/versions')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'read')
   async getFlowVersions(
     @Param('businessId') businessId: string,
@@ -264,7 +266,7 @@ export class FlowController {
   }
 
   @Patch('businesses/:businessId/flows/:flowId')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'write')
   @UsePipes(new ValidationPipe({ transform: true, whitelist: true }))
   async updateFlow(
@@ -276,7 +278,7 @@ export class FlowController {
   }
 
   @Post('businesses/:businessId/flows/:flowId/publish')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'write')
   async publishFlow(
     @Param('businessId') businessId: string,
@@ -286,7 +288,7 @@ export class FlowController {
   }
 
   @Post('businesses/:businessId/flows/:flowId/test')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'write')
   @UsePipes(new ValidationPipe({ transform: true, whitelist: true }))
   async testFlow(
@@ -302,7 +304,7 @@ export class FlowController {
   }
 
   @Get('businesses/:businessId/flows/:flowId/runs')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'read')
   async listRuns(
     @Param('businessId') businessId: string,
@@ -319,7 +321,7 @@ export class FlowController {
   }
 
   @Get('businesses/:businessId/flows/:flowId/runs/:runId/steps')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'read')
   async getRunSteps(
     @Param('businessId') businessId: string,
@@ -331,7 +333,7 @@ export class FlowController {
   }
 
   @Delete('businesses/:businessId/flows/:flowId')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('automations', 'write')
   async deleteFlow(
     @Param('businessId') businessId: string,

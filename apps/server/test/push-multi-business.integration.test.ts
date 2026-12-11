@@ -32,6 +32,7 @@ import * as webpush from 'web-push';
 import IORedis from 'ioredis';
 import { db } from '@keyflow/db';
 import { PrismaService } from '../src/core/prisma/prisma.service';
+import { AuthGuard } from '../src/core/auth/auth.guard';
 import { BusinessGuard } from '../src/core/auth/business.guard';
 import { RateLimitGuard } from '../src/core/guards/rate-limit.guard';
 import { REDIS_CLIENT } from '../src/core/redis/redis.constants';
@@ -118,6 +119,7 @@ describe('P242 FU-PUSH-MULTI-BUSINESS (D-319 / Q45)', () => {
       providers: [
         { provide: PrismaService, useValue: prismaStub },
         { provide: REDIS_CLIENT, useValue: redis },
+        AuthGuard,
         BusinessGuard,
         RateLimitGuard,
         PushNotificationService,

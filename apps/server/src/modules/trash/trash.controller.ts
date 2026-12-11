@@ -309,7 +309,7 @@ function readRefusal(access: ReadAccess, model: TrashableModel): string | null {
 }
 
 @Controller('api/businesses/:businessId/trash')
-@UseGuards(BusinessGuard)
+@UseGuards(AuthGuard, BusinessGuard)
 export class TrashController {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,

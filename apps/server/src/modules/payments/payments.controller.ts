@@ -3,6 +3,7 @@ import type { Request } from 'express';
 import { PaymentsService } from './payments.service';
 import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
 import { CreateCheckoutByTokenDto, CreateGenericCheckoutDto } from './dto/payments-checkout.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 /** Public routes: AuthMiddleware attaches req.user when the caller sent a valid token, and nothing otherwise. */
 type OptionalUserRequest = { user?: { id?: string; role?: string } };
@@ -46,18 +47,21 @@ export class PaymentsController {
   // V1-46b: unknown and closed ids answer one 404 (it was a plain Error, 500, for an unknown id).
   // D-379: closed to every anonymous or non-member caller; the pay page uses the token route below.
   @PublicRateLimit(20, 60_000)
+  @Public('Public invoice payment gateway lookup (optional auth)')
   @Get('invoice/:invoiceId/gateways')
   async getGateways(@Param('invoiceId') invoiceId: string, @Req() req: OptionalUserRequest) {
     return this.payments.getGatewaysForInvoice(invoiceId, req?.user);
   }
 
   @PublicRateLimit(20, 60_000)
+  @Public('Public invoice pay-link gateway lookup via crypto token')
   @Get('public/invoice-link/:token/gateways')
   async getGatewaysByToken(@Param('token') token: string) {
     return this.payments.getGatewaysByToken(token);
   }
 
   @PublicRateLimit(5, 60_000)
+  @Public('Public invoice pay-link checkout via crypto token')
   @Post('public/invoice-link/:token/checkout')
   async createCheckoutByToken(
     @Param('token') token: string,
@@ -77,12 +81,14 @@ export class PaymentsController {
   // key configured, is a 400 and writes nothing; a failure, hashed or not, is
   // answered { success: false } and writes nothing (PaymentsService.handleWipayCallback).
   @PublicRateLimit(20, 60_000)
+  @Public('WiPay payment gateway redirect callback (hash verified)')
   @Get('wipay/callback')
   async handleWipayCallback(@Query() queryParams: Record<string, string>) {
     return this.payments.handleWipayCallback(queryParams);
   }
 
   @PublicRateLimit(5, 60_000)
+  @Public('Public PayPal capture verified via pay-link token')
   @Post('public/invoice-link/:token/paypal/capture/:orderId')
   async capturePaypalOrderByToken(
     @Param('token') token: string,
@@ -91,6 +97,7 @@ export class PaymentsController {
     return this.payments.capturePaypalOrderByToken(token, orderId);
   }
 
+  @Public('Public PayPal client SDK setup metadata')
   @Get('paypal/setup')
   async getPaypalSetup() {
     return this.payments.getPaypalClientToken();
@@ -102,18 +109,21 @@ export class PaymentsController {
   // instead of raw Payment rows. D-379: closed (the unknown-id 404) to every
   // anonymous or non-member caller; the pay page polls the token route below.
   @PublicRateLimit(20, 60_000)
+  @Public('Public invoice payment status lookup (optional auth)')
   @Get('invoice/:invoiceId/status')
   async getInvoicePaymentStatus(@Param('invoiceId') invoiceId: string, @Req() req: OptionalUserRequest) {
     return this.payments.getInvoicePaymentStatus(invoiceId, req?.user);
   }
 
   @PublicRateLimit(20, 60_000)
+  @Public('Public invoice pay-link status lookup via crypto token')
   @Get('public/invoice-link/:token/status')
   async getPaymentStatusByToken(@Param('token') token: string) {
     return this.payments.getInvoicePaymentStatusByToken(token);
   }
 
   @PublicRateLimit(5, 60_000)
+  @Public('Public invoice checkout session creation (rate-limited)')
   @Post('create-checkout')
   async createCheckout(
     @Body() body: CreateGenericCheckoutDto,
@@ -124,6 +134,7 @@ export class PaymentsController {
   }
 
   @PublicRateLimit(60, 60_000)
+  @Public('Stripe payment webhook (HMAC-SHA256 signature verified)')
   @Post('stripe/webhook')
   async handleStripeWebhook(
     @Req() req: RawBodyRequest<Request>,
@@ -134,6 +145,7 @@ export class PaymentsController {
   }
 
   @PublicRateLimit(60, 60_000)
+  @Public('PayPal payment webhook (cryptographic signature verified)')
   @Post('paypal/webhook')
   async handlePaypalWebhook(
     @Req() req: RawBodyRequest<Request>,
