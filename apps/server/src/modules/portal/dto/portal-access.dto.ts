@@ -1,10 +1,14 @@
-import { IsNotEmpty, IsObject, IsOptional, IsString, MaxLength } from 'class-validator';
+import { Allow, IsObject, IsOptional } from 'class-validator';
 
 export class CreatePortalAccessDto {
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(128)
-  contactId!: string;
+  /**
+   * portal-grant-tenant anti-enumeration invariant: missing or non-string
+   * contactId must reach PortalService.createAccess so it responds with a
+   * byte-identical 404 (not 400).
+   */
+  @IsOptional()
+  @Allow()
+  contactId?: unknown;
 
   @IsOptional()
   @IsObject()

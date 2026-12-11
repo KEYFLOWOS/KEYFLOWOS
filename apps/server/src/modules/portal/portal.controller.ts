@@ -33,7 +33,7 @@ export class PortalController {
     @Param('businessId') businessId: string,
     @Body() body: CreatePortalAccessDto,
   ) {
-    return this.service.createAccess(businessId, body.contactId, body.settings);
+    return this.service.createAccess(businessId, body.contactId as string, body.settings);
   }
 
   @Get('businesses/:businessId/access')
