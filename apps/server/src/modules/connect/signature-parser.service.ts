@@ -102,10 +102,13 @@ export class SignatureParserService {
       if (!title && TITLE_KEYWORDS.some((k) => new RegExp(`\\b${k}\\b`, 'i').test(l))) {
         title = l;
         // company often appears as "Title, Company" or "Title at Company"
-        const at = l.match(/(?:,|\bat\b)\s+(\S.*)$/i);
-        if (at) {
-          title = l.slice(0, at.index).trim();
-          company = at[1].trim();
+        const sep = /(?:,|\bat\b)\s+/i.exec(l);
+        if (sep) {
+          const rest = l.slice(sep.index + sep[0].length).trim();
+          if (rest) {
+            title = l.slice(0, sep.index).trim();
+            company = rest;
+          }
         }
         continue;
       }

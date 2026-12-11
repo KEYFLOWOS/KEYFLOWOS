@@ -1191,12 +1191,16 @@ export class GoogleDriveService {
       .replace(/<\/(p|div|h[1-6]|li|tr)>/gi, '\n')
       .replace(/<br\s*\/?>(?!\n)/gi, '\n');
 
+    const entityMap: Record<string, string> = {
+      '&nbsp;': ' ',
+      '&amp;': '&',
+      '&lt;': '<',
+      '&gt;': '>',
+      '&quot;': '"',
+    };
+
     return this.stripRemainingHtmlTags(withoutBlocks)
-      .replace(/&nbsp;/g, ' ')
-      .replace(/&amp;/g, '&')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&quot;/g, '"')
+      .replace(/&(?:nbsp|amp|lt|gt|quot);/g, (m) => entityMap[m] ?? m)
       .replace(/\n{3,}/g, '\n\n')
       .trim();
   }
