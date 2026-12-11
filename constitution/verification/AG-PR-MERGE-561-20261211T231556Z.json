@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T23:15:56Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 561,
+  "prTitle": "LC-D41 Wave 40c (EG-012): Annotate 48 audited public handlers across 11 controllers with @Public(reason)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/561",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave40c-default-deny-public-annotations-batch3-eg012",
+  "headRefOid": "3cd662c9da1260404cdfbfff2c40b55c6699cbb4",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
