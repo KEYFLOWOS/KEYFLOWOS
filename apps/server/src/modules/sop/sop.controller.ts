@@ -3,6 +3,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { SopService } from './sop.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { CreateSopDto } from './dto/create-sop.dto';
 
 @HiddenModuleWrites('operations', 'operations')
 @Controller('sop/businesses/:businessId')
@@ -16,7 +17,7 @@ export class SopController {
   }
 
   @Post('sops')
-  async create(@Param('businessId') businessId: string, @Body() body: { title: string; department?: string; body: string }) {
+  async create(@Param('businessId') businessId: string, @Body() body: CreateSopDto) {
     return this.sop.create(businessId, body);
   }
 

@@ -13,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { Request as ExpressRequest } from 'express';
 import { AuthGuard } from '../../core/auth/auth.guard';
+import { EscalateApprovalDto } from './dto/escalate-approval.dto';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
@@ -206,7 +207,7 @@ export class ApprovalController {
   async escalate(
     @Param('businessId') businessId: string,
     @Param('approvalId') approvalId: string,
-    @Body() body: { reason?: string },
+    @Body() body: EscalateApprovalDto,
     @Request() req: PrincipalRequest,
   ) {
     // Escalation records no actor (escalateRequest takes none), but it moves
