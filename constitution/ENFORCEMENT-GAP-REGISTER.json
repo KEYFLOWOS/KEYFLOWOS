@@ -199,8 +199,8 @@
    "chapter": "C05.2 / C05.9",
    "ruleRef": "R5 / LIB-00280 / LIB-01225",
    "title": "Unified AES-256-GCM Token Crypto Key Schedule & Fail-Closed Prod Startup Throw",
-   "evidence": "origin/main token-crypto.spec.ts verifies NO_PRODUCTION_GUARD shrunk to 0 (all 5 enc:v1: implementations throw in production); Wave 19 staged locally completing TOKEN_ENCRYPTION_KEY_RING enc:v2 + GCM AAD + KDF caching across all 5 crypto stores.",
-   "fixToEnforceInCode": "Merge Wave 19 v2 key-ring parity across all 5 crypto stores onto main."
+   "evidence": "origin/main token-crypto.spec.ts verifies NO_PRODUCTION_GUARD shrunk to 0 (all 5 enc:v1: implementations throw in production); Wave 19 PR #542 (active in LC-D42 merge train) completes TOKEN_ENCRYPTION_KEY_RING enc:v2 + GCM AAD + KDF caching across all 5 crypto stores.",
+   "fixToEnforceInCode": "Merge PR #542 v2 key-ring parity across all 5 crypto stores onto main to close EG-016."
   },
   {
    "id": "EG-017",
@@ -287,7 +287,7 @@
    "chapter": "C05.2 / C05.4",
    "ruleRef": "R4 / LIB-00280 / LC-D41",
    "title": "Explicit Tenant Context Enforcement on All 431 Off-HTTP Entry Points (@OnEvent/@Cron/setInterval)",
-   "evidence": "Merged PR #527 adds withTenantRlsContext helper; MERGED PR #540 (b9dc19346, receipt AG-PR-MERGE-540-20261211T074640Z.json) activates blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking the 57 existing off-HTTP Prisma files on main; consolidated local Wave 16 wraps 100% (56/56) of all per-tenant off-HTTP services in runForTenant ALS isolation (leaving only global RiscRetentionService).",
+   "evidence": "Merged PR #527 adds withTenantRlsContext helper; MERGED PR #540 (b9dc19346, receipt AG-PR-MERGE-540-20261211T074640Z.json) activates blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking the 57 existing off-HTTP Prisma files on main; consolidated local Wave 16 wraps 100% (56/56) of all per-tenant off-HTTP services in runForTenant ALS isolation (shrinking baseline 57 -> 1, leaving only global RiscRetentionService).",
    "fixToEnforceInCode": "Merge consolidated Wave 16 onto main to shrink off-http-tenant-context-baseline.json 57 -> 1 (global RiscRetentionService only) and close EG-024."
   },
   {
@@ -298,8 +298,8 @@
    "chapter": "C05.9",
    "ruleRef": "LIB-01228 / LC-D41",
    "title": "Eliminate Inline `@Body() body: { ... }` Handlers Bypassing NestJS ValidationPipe",
-   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; MERGED PR #535 (2b627528c), PR #536 (6e6889717), & PR #539 (95b852359, receipt AG-PR-MERGE-539-20261211T070517Z.json) shrink inlineBodyControllers 94 -> 66 on main; open PR #541 (8 controllers) + local consolidated Waves 18 (39) & 33 (final 19) complete 94/94 (100%) elimination with full status-patch-census parity.",
-   "fixToEnforceInCode": "Merge #541 and Waves 18 & 33 onto main to shrink inlineBodyControllers 66 -> 0."
+   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; MERGED PR #535 (2b627528c), PR #536 (6e6889717), PR #539 (95b852359), & PR #541 (99017142b, receipt AG-PR-MERGE-541-20261211T083456Z.json) shrink inlineBodyControllers 94 -> 58 on main; local consolidated Waves 18 (39) & 33 (final 19) complete 94/94 (100%) elimination with full status-patch-census parity.",
+   "fixToEnforceInCode": "Merge Waves 18 & 33 onto main to shrink inlineBodyControllers 58 -> 0 and close EG-025."
   },
   {
    "id": "EG-026",
