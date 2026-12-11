@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T12:05:56Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 546,
+  "prTitle": "feat(auth): wire AccountLockoutService + replay-protected TOTP MFA into AdminAuthController (LC-D41 Wave 36 / EG-017)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/546",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave36-admin-lockout-and-totp-wiring-eg017",
+  "headRefOid": "6e6b9197158fe4b65d829026692fa583e23aa52d",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
