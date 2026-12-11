@@ -14,6 +14,7 @@ import {
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 function parseRange(start?: string, end?: string): { from: Date; to: Date } {
   const now = new Date();
@@ -54,7 +55,9 @@ export class ReportsController {
 
   // ---------- Legacy AI report (frontend back-compat) ----------
   @Get('businesses/:businessId/reports/generate')
+  @UseGuards(PlanLimitGuard)
   @RequireModuleScope('revenue', 'read')
+  @RequirePlanLimit('reports')
   async generateReport(
     @Param('businessId') businessId: string,
     @Query('type') type: string = 'executive',

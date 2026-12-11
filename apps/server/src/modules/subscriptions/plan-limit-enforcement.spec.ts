@@ -64,28 +64,24 @@ const SRC = join(__dirname, '..', '..');
  * different layer.
  */
 const UNENFORCED_ACKNOWLEDGED = new Set<string>([
-  // checkLimit implements these; nothing calls it for them. contacts,
-  // invoicesPerMonth, automations, staffMembers and recurringInvoices were on
-  // this list until gated on their routes via @RequirePlanLimit.
+  // checkLimit implements these; nothing calls it for them yet. contacts,
+  // invoicesPerMonth, automations, staffMembers, recurringInvoices,
+  // leadForms, emailCampaigns, and reports were on this list until gated
+  // on their routes via @RequirePlanLimit.
   'socialPosts',
   'marketplaceListings',
   'warehouses',
-  'emailCampaigns',
-  'leadForms',
   'expenses',
-  'reports',
   'webhooks',
-  // Boolean entitlements — enforced, if ever, by hiding a surface rather than
-  // by counting rows.
+  // Boolean entitlements — checkLimit now implements all of these;
+  // educationAccess and advancedAnalytics are gated via @RequirePlanLimit.
   'aiSuggestions',
   'customBranding',
   'prioritySupport',
   'quotesEnabled',
   'onlineStore',
   'communityAccess',
-  'educationAccess',
   'calendarSync',
-  'advancedAnalytics',
 ]);
 
 function declaredLimits(): string[] {

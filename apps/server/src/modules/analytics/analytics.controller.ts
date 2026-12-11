@@ -15,6 +15,7 @@ import { MaturityAssessmentService } from './maturity-assessment.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 /**
  * SWEEP-P0-SCOPES (REST scope census): every handler here declared @RequireModuleScope('analytics')
@@ -25,7 +26,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
  * (each writes: projections, insights and their read/dismissed state, a maturity assessment).
  */
 @Controller('api/businesses/:businessId/analytics')
-@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
 export class AnalyticsController {
   constructor(
     private readonly engine: AnalyticsEngineService,
@@ -71,6 +72,7 @@ export class AnalyticsController {
 
   @Post('projections/revenue')
   @RequireModuleScope('analytics', 'write')
+  @RequirePlanLimit('advanced_analytics')
   async generateRevenueProjection(
     @Param('businessId') businessId: string,
     @Query('months', new DefaultValuePipe(3), ParseIntPipe) months: number,
@@ -80,6 +82,7 @@ export class AnalyticsController {
 
   @Post('projections/contacts')
   @RequireModuleScope('analytics', 'write')
+  @RequirePlanLimit('advanced_analytics')
   async generateContactProjection(
     @Param('businessId') businessId: string,
     @Query('months', new DefaultValuePipe(3), ParseIntPipe) months: number,
@@ -95,6 +98,7 @@ export class AnalyticsController {
 
   @Post('insights/generate')
   @RequireModuleScope('analytics', 'write')
+  @RequirePlanLimit('advanced_analytics')
   async generateInsights(@Param('businessId') businessId: string) {
     return this.intelligence.generateInsights(businessId);
   }
@@ -132,6 +136,7 @@ export class AnalyticsController {
 
   @Post('maturity/assess')
   @RequireModuleScope('analytics', 'write')
+  @RequirePlanLimit('advanced_analytics')
   async assessMaturity(@Param('businessId') businessId: string) {
     return this.maturity.assessBusiness(businessId);
   }

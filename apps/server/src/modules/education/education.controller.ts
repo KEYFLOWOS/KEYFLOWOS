@@ -4,6 +4,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { UpdateEducationProgressDto } from './dto/update-education-progress.dto';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 @HiddenModuleWrites('community', 'content')
 @Controller()
@@ -25,7 +26,8 @@ export class EducationController {
     return this.education.getCourse(id);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, PlanLimitGuard)
+  @RequirePlanLimit('education_access')
   @Post('businesses/:businessId/education/enroll/:courseId')
   enrollInCourse(
     @Param('businessId') businessId: string,

@@ -6,6 +6,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { CreateEmailCampaignDto, ScheduleEmailCampaignDto, UpdateEmailCampaignDto } from './dto/email-marketing.dto';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 @HiddenModuleWrites('marketing', 'content')
 @Controller()
@@ -30,7 +31,8 @@ export class EmailMarketingController {
     return this.emailMarketing.getCampaign(businessId, id);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, PlanLimitGuard)
+  @RequirePlanLimit('email_campaigns')
   @Post('businesses/:businessId/campaigns')
   createCampaign(
     @Param('businessId') businessId: string,

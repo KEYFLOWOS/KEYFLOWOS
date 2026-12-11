@@ -5,6 +5,7 @@ import { LedgerReportingService } from './ledger-reporting.service';
 import { PrismaModule } from '../../core/prisma/prisma.module';
 import { AiModule } from '../ai/ai.module';
 import { FinanceModule } from '../finance/finance.module';
+import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 
 /**
  * FIN4 — Reports module owns the read-only report query layer
@@ -14,7 +15,7 @@ import { FinanceModule } from '../finance/finance.module';
  * `ReceivablesService`, instead of summing source rows.
  */
 @Module({
-  imports: [PrismaModule, AiModule, FinanceModule],
+  imports: [PrismaModule, AiModule, FinanceModule, SubscriptionsModule],
   controllers: [ReportsController],
   providers: [ReportsService, LedgerReportingService],
   exports: [LedgerReportingService],

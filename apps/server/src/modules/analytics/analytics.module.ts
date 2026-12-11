@@ -6,9 +6,10 @@ import { GrowthInsightGeneratorService } from './growth-insight-generator.servic
 import { MaturityAssessmentService } from './maturity-assessment.service';
 import { AnalyticsSchedulerService } from './analytics-scheduler.service';
 import { PrismaModule } from '../../core/prisma/prisma.module';
+import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 
 @Module({
-  imports: [PrismaModule],
+  imports: [PrismaModule, SubscriptionsModule],
   controllers: [AnalyticsController],
   providers: [
     AnalyticsEngineService,
