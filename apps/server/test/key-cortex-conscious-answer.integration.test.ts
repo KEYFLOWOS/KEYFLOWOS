@@ -493,7 +493,6 @@ beforeAll(async () => {
       new KeyCortexTemporalReasoningService(prisma, context),
       context,
       genomeBridge,
-      modelGateway,
       new KeyCortexPersonalityService(),
       events,
       prisma,

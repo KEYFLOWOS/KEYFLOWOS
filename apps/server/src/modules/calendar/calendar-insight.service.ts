@@ -1,6 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import {
   DailyPlanContract,
@@ -30,7 +29,6 @@ export class CalendarInsightService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(CalendarQueryService) private readonly query: CalendarQueryService,
     @Inject(CalendarConflictService)
     private readonly conflicts: CalendarConflictService,

@@ -3,7 +3,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { resolveKeyToolSight } from './key-tool-sight';
 import { BusinessGraphService } from './business-graph.service';
 import { AiMemoryService } from './ai-memory.service';
-import { ModelGatewayService, GatewayMessage } from './model-gateway.service';
+import type { GatewayMessage } from './model-gateway.service';
 import { AiUsageService } from './ai-usage.service';
 
 export interface ParsedIntent {
@@ -137,7 +137,6 @@ export class IntentParserService {
   constructor(
     @Inject(BusinessGraphService) private readonly businessGraph: BusinessGraphService,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
     // Appended (specs construct this positionally). Without it the sight is the fail-closed one: no hidden-module tool.
     @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,

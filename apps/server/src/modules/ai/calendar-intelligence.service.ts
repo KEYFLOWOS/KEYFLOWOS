@@ -1,7 +1,6 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { ModelGatewayService } from './model-gateway.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiUsageService } from './ai-usage.service';
 
@@ -25,7 +24,6 @@ export class CalendarIntelligenceService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}

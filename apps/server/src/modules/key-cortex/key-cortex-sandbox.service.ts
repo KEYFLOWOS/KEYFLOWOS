@@ -17,7 +17,6 @@ import { spawn } from 'child_process';
 import { runInNewContext } from 'vm';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import {
   SandboxLanguage,
@@ -106,8 +105,6 @@ export class KeyCortexSandboxService {
   private readonly logger = new Logger(KeyCortexSandboxService.name);
 
   constructor(
-    @Inject(ModelGatewayService)
-    private readonly modelGateway: ModelGatewayService,
     @Inject(AiUsageService)
     private readonly aiUsage: AiUsageService,
     @Inject(PrismaService)

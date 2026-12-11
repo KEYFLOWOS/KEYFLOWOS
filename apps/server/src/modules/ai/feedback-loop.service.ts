@@ -1,7 +1,6 @@
 import { Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { ModelGatewayService } from './model-gateway.service';
 import { AiMemoryService } from './ai-memory.service';
 import { modulesFromIdentifiers } from './memory-classification';
 import { AiExecutionLogService } from './ai-execution-log.service';
@@ -45,7 +44,6 @@ export class FeedbackLoopService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
     @Inject(AiExecutionLogService) private readonly executionLog: AiExecutionLogService,
     @Inject(forwardRef(() => PlannerService)) private readonly planner: PlannerService,

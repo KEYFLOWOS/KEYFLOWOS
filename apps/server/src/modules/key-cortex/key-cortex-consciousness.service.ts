@@ -32,7 +32,6 @@
 import { Injectable, Logger, OnModuleInit, forwardRef, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { KeyCortexEventService } from './key-cortex-event.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 
 // ── Layer services (L1-L8) ──────────────────────────────────────────────────
 // These services implement individual consciousness layers.
@@ -264,7 +263,6 @@ export class KeyCortexConsciousnessService implements OnModuleInit {
     // ── Supporting services ────────────────────────────────────
     private readonly context: KeyCortexContextV2Service,
     private readonly genomeBridge: KeyCortexGenomeBridgeService,
-    private readonly modelGateway: ModelGatewayService,
     private readonly personality: KeyCortexPersonalityService,
     private readonly eventService: KeyCortexEventService,
     private readonly prisma: PrismaService,
