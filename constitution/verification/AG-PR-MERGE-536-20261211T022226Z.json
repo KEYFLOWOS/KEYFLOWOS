@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T02:22:26Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 536,
+  "prTitle": "refactor(validation): LC-D41 Wave 10 (EG-025) \u2014 migrate 10 controllers to validated DTOs (ratchet 94 -> 84)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/536",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave10-burn-down-inline-body-dtos-batch2",
+  "headRefOid": "68c584c7f8cb16535340690ac24d52ecc0d97ee1",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

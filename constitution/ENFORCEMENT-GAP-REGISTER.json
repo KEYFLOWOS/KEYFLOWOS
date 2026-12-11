@@ -210,7 +210,7 @@
    "chapter": "C03.10 / C05.4",
    "ruleRef": "LIB-00421 / LIB-00491 Defect #3 / LC-D41",
    "title": "MFA/TOTP, Account Lockout & Shared Supabase Per-IP Bucket Protection",
-   "evidence": "LC-D41 Wave 4 PR #530 (35/35 green, queued in LC-D42 merge train) ships zero-dependency RFC 6238 TOTP MFA + replay protection + single-use recovery codes (totp-mfa.util.ts) and progressive per-account AccountLockoutService isolated from shared IP buckets.",
+   "evidence": "LC-D41 Wave 4 PR #530 (rebased on 6e6889717, active head of LC-D42 merge train) ships zero-dependency RFC 6238 TOTP MFA + replay protection + single-use recovery codes (totp-mfa.util.ts) and progressive per-account AccountLockoutService isolated from shared IP buckets.",
    "fixToEnforceInCode": "Merge PR #530 onto main and wire TOTP enrollment UI + Supabase login controller hook."
   },
   {
@@ -298,8 +298,8 @@
    "chapter": "C05.9",
    "ruleRef": "LIB-01228 / LC-D41",
    "title": "Eliminate Inline `@Body() body: { ... }` Handlers Bypassing NestJS ValidationPipe",
-   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; MERGED PR #535 (2b627528c, receipt AG-PR-MERGE-535-20261211T013440Z.json) shrinks inlineBodyControllers 94 -> 86 on main; open PRs #536/#539/#541 (28 controllers) + local consolidated Waves 18 (39) & 33 (final 19) complete 94/94 (100%) elimination with full status-patch-census parity.",
-   "fixToEnforceInCode": "Merge #536/#539/#541 and Waves 18 & 33 onto main to shrink inlineBodyControllers 86 -> 0."
+   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; MERGED PR #535 (2b627528c) & PR #536 (6e6889717, receipt AG-PR-MERGE-536-20261211T022226Z.json) shrink inlineBodyControllers 94 -> 76 on main; open PRs #539/#541 (18 controllers) + local consolidated Waves 18 (39) & 33 (final 19) complete 94/94 (100%) elimination with full status-patch-census parity.",
+   "fixToEnforceInCode": "Merge #539/#541 and Waves 18 & 33 onto main to shrink inlineBodyControllers 76 -> 0."
   },
   {
    "id": "EG-026",
