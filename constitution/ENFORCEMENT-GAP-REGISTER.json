@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 9,
-   "PARTIALLY_ENFORCED": 18,
+   "ENFORCED_IN_CODE": 11,
+   "PARTIALLY_ENFORCED": 16,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 2,
-    "PARTIALLY_ENFORCED": 16
+    "ENFORCED_IN_CODE": 4,
+    "PARTIALLY_ENFORCED": 14
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -250,23 +250,23 @@
    "id": "EG-021",
    "plane": "production-main",
    "severity": "P1",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C03.9 / C04",
    "ruleRef": "LIB-00425 / LC-D41",
    "title": "Constitutional Ethics Write-Tool Deny Gate Wired Inside KeyActionBoundaryService",
-   "evidence": "LC-D41 Phase 4 PR #528 (35/35 GREEN, enqueued in GitHub Merge Queue via AG-PR-MERGE-528-20261211T000809Z.json) wires deterministic evaluateConstitutionalEthicsGate directly into KeyActionBoundaryService.prepare() with negative-control Vitest specs proving write denial.",
-   "fixToEnforceInCode": "Complete PR #528 merge queue landing on main and expand boundary coverage across all mutating capabilities."
+   "evidence": "MERGED onto origin/main in PR #528 (b20bbda25, receipt AG-PR-MERGE-528-20261211T000809Z.json): deterministic evaluateConstitutionalEthicsGate wired directly into KeyActionBoundaryService.prepare() with negative-control Vitest specs proving write denial.",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #528 merged)."
   },
   {
    "id": "EG-022",
    "plane": "production-main",
    "severity": "P1",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C04 / C05.8",
    "ruleRef": "D-336 (OQ-33) / LC-D41",
    "title": "Hard Code Ban on KEY Auto-Applying Self/Genome Evolution Proposals Without Human Ruling",
-   "evidence": "LC-D41 Phase 4 PR #528 (35/35 GREEN, enqueued in GitHub Merge Queue via AG-PR-MERGE-528-20261211T000809Z.json) enforces deterministic D-336 genome auto-apply ban inside constitutional-ethics-guard.ts with build-failing negative-control tests.",
-   "fixToEnforceInCode": "Complete PR #528 merge queue landing on main to activate build-failing D-336 negative-control enforcement."
+   "evidence": "MERGED onto origin/main in PR #528 (b20bbda25, receipt AG-PR-MERGE-528-20261211T000809Z.json): deterministic D-336 genome auto-apply ban & M03/M05/M06 zero-AI core engines live in @keyflow/shared and constitutional-ethics-guard.ts with build-failing negative-control tests.",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #528 merged)."
   },
   {
    "id": "EG-023",
@@ -276,8 +276,8 @@
    "chapter": "C05.9 / C09",
    "ruleRef": "LIB-01228 / LIB-01230 / LC-D41",
    "title": "Universal Scheduler Kill-Switch (`DISABLE_SCHEDULERS=1` / `NODE_ENV=test`) & Leader Election",
-   "evidence": "Merged PR #526 locks BAN-007 in CI; merged PR #527 (04a36de95) guards KeyCortexGateway; Wave 11 PR #537 (35/35 GREEN) guards final 3 interval services (ai-usage, key-cortex-executor, social-connections) and upgrades BAN-007 across all 73 scheduler/interval files (0 unguarded on main).",
-   "fixToEnforceInCode": "Merge PR #537 onto main to close EG-023 to 0 unguarded schedulers."
+   "evidence": "Merged PR #526 locks BAN-007 in CI; merged PR #527 (04a36de95) guards KeyCortexGateway; Wave 11 PR #537 (rebased on b20bbda25, active head of LC-D42 merge train) guards final 3 interval services and upgrades BAN-007 across all 73 scheduler/interval files (0 unguarded on main).",
+   "fixToEnforceInCode": "Complete PR #537 merge onto main to close EG-023 to 0 unguarded schedulers."
   },
   {
    "id": "EG-024",
@@ -287,8 +287,8 @@
    "chapter": "C05.2 / C05.4",
    "ruleRef": "R4 / LIB-00280 / LC-D41",
    "title": "Explicit Tenant Context Enforcement on All 431 Off-HTTP Entry Points (@OnEvent/@Cron/setInterval)",
-   "evidence": "Merged PR #527 adds withTenantRlsContext helper; Wave 14 PR #540 adds blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking the 57 existing off-HTTP Prisma files; Waves 16 & 17 staged locally wrapping 13 @OnEvent listeners in runForTenant (57 -> 44).",
-   "fixToEnforceInCode": "Merge PR #540 and Waves 16-17, then progressively wrap remaining off-HTTP Prisma files with runForTenant/withTenantRlsContext."
+   "evidence": "Merged PR #527 adds withTenantRlsContext helper; Wave 14 PR #540 (35/35 GREEN) adds blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking the 57 existing off-HTTP Prisma files; local Waves 16, 17, 23, 27, 28, 29 wrap 100% (34/34) of pure @OnEvent services in runForTenant (57 -> 23).",
+   "fixToEnforceInCode": "Merge PR #540 and Waves 16/17/23/27/28/29, then wrap remaining 23 @Cron/interval files."
   },
   {
    "id": "EG-025",
@@ -298,8 +298,8 @@
    "chapter": "C05.9",
    "ruleRef": "LIB-01228 / LC-D41",
    "title": "Eliminate Inline `@Body() body: { ... }` Handlers Bypassing NestJS ValidationPipe",
-   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; Waves 9 (#535: 8, 35/35 GREEN), 10 (#536: 10), 13 (#539: 10), 15 (#541: 8) + local Wave 18 (7) migrate 43 controllers to validated DTOs (94 -> 51 combined).",
-   "fixToEnforceInCode": "Merge PRs #535, #536, #539, #541, Wave 18 and continue burning down remaining 51 inline @Body() controllers to 0."
+   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; PRs #535/#536/#539/#541 + local Waves 18/22/24/25/26 migrate 71 controllers to class-validator DTOs (94 -> 23 combined, 76% eliminated; PR #539 CodeQL 0 alerts).",
+   "fixToEnforceInCode": "Merge #535/#536/#539/#541 and Waves 18/22/24/25/26, then burn down final 23 controllers to 0."
   },
   {
    "id": "EG-026",
