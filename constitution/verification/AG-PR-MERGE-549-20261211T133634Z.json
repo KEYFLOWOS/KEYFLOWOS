@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T13:36:34Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 549,
+  "prTitle": "feat(ci): add blocking shrink-only Float money column ratchet in schema.prisma (LC-D41 Wave 37 / EG-018)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/549",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave37-float-money-schema-ratchet-eg018",
+  "headRefOid": "7d3a84bbbdaa897dac35a856ddb2e61870495632",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

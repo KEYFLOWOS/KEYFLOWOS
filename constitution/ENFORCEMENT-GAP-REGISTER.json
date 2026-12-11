@@ -221,8 +221,8 @@
    "chapter": "C03.9 / C05.9 / C06.15",
    "ruleRef": "LIB-00424 / LIB-01230 / Spec 02 / LC-D41",
    "title": "Double-Entry Ledger Completeness Across All 18 Money-Touching Modules & Decimal Precision",
-   "evidence": "MERGED onto origin/main in PR #532 (c567cb602, receipt AG-PR-MERGE-532-20261211T043205Z.json): exact fixed-scale (10^4) BigInt money-ledger.util.ts + double-entry balance verifier + largest-remainder allocation live on main; Wave 37 staged locally adding blocking shrink-only CI ratchet forbidding new Float money columns in schema.prisma (locking 121 legacy columns); 13 remaining money modules still to post via PostingService.",
-   "fixToEnforceInCode": "Merge Wave 37 Float-money ratchet onto main, route all 13 remaining money modules through PostingService with ledger-parity CI tests, and migrate Float money columns to Decimal(18,4)."
+   "evidence": "MERGED onto origin/main in PR #532 (c567cb602, receipt AG-PR-MERGE-532-20261211T043205Z.json: exact fixed-scale 10^4 BigInt money-ledger.util.ts + double-entry balance verifier + largest-remainder allocation) and PR #549 (0eb326cbb, receipt AG-PR-MERGE-549-20261211T133634Z.json: blocking shrink-only CI ratchet scripts/ci/float-money-columns.spec.mjs locking 121 legacy Float money columns in schema.prisma and forbidding any new Float money column); 13 remaining money modules still to post via PostingService.",
+   "fixToEnforceInCode": "Route all 13 remaining money modules through PostingService with ledger-parity CI tests, and migrate the 121 locked Float money columns to Decimal(18,4)."
   },
   {
    "id": "EG-019",
