@@ -160,10 +160,10 @@ def build_gap_register() -> dict:
          "fixToEnforceInCode": "Enforced in CI on origin/main (PR #526 merged)."},
 
         # --- PRODUCTION APP PLANE (origin/main) ---
-        {"id": "EG-011", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C03.9", "ruleRef": "C05.2 Tenant Isolation / LIB-00427 / LC-D41",
+        {"id": "EG-011", "plane": "production-main", "severity": "P0", "status": "ENFORCED_IN_CODE", "chapter": "C05.2 / C03.9", "ruleRef": "C05.2 Tenant Isolation / LIB-00427 / LC-D41",
          "title": "PostgreSQL Row-Level Security (RLS) Defense-in-Depth on Business-Scoped Tables",
-         "evidence": "MERGED onto origin/main in PR #527 (04a36de95): idempotent RLS migration on 29 core tables (BAN-005 safe) + withTenantRlsContext helper live on main; Wave 20 PR #543 (35/35 GREEN, active in LC-D42 merge train) extends BAN-005-safe RLS to all 347 eligible business tables + blocking CI guard.",
-         "fixToEnforceInCode": "Merge PR #543 universal RLS migration + blocking scripts/ci/rls-tenant-coverage.spec.mjs onto main to close EG-011."},
+         "evidence": "MERGED onto origin/main in PR #527 (04a36de95, 29 core tables + withTenantRlsContext) & PR #543 (8a76b3b38, receipt AG-PR-MERGE-543-20261211T094256Z.json): idempotent BAN-005-safe PostgreSQL RLS migration covers 100% of eligible tenant-scoped base tables (347 Prisma models) enforced by blocking CI guard scripts/ci/rls-tenant-coverage.spec.mjs.",
+         "fixToEnforceInCode": "Enforced in PostgreSQL migrations & CI on origin/main (PR #527 & PR #543 merged, 347/347 eligible business tables protected)."},
         {"id": "EG-012", "plane": "production-main", "severity": "P0", "status": "PARTIALLY_ENFORCED", "chapter": "C05.2 / C05.9", "ruleRef": "C05.2 Auth Boundary / LIB-00280 / LC-D41",
          "title": "Default-Deny Global NestJS APP_GUARD (vs Opt-In @UseGuards)",
          "evidence": "MERGED onto origin/main in PR #533 (3bf2c0ade, receipt AG-PR-MERGE-533-20261211T052656Z.json): fail-closed DefaultDenyAuthGuard + audited @Public(reason) decorator live on main; global APP_GUARD registration & public-route @Public(reason) migration next.",
