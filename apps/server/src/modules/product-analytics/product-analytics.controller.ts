@@ -12,6 +12,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { ProductAnalyticsService } from './product-analytics.service';
+import { IngestAnalyticsEventDto, IngestAnalyticsEventsBatchDto, RecordQualitySignalDto, SubmitProductFeedbackDto } from './dto/product-analytics.dto';
 
 @Controller('analytics/businesses/:businessId')
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -22,15 +23,7 @@ export class ProductAnalyticsController {
   @RequireModuleScope('settings', 'read')
   async ingestEvent(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      eventName: string;
-      userId?: string;
-      sessionId?: string;
-      module?: string;
-      entityType?: string;
-      entityId?: string;
-      properties?: Record<string, unknown>;
-    },
+    @Body() body: IngestAnalyticsEventDto,
   ) {
     return this.analytics.ingestEvent({ ...body, businessId });
   }
@@ -39,7 +32,7 @@ export class ProductAnalyticsController {
   @RequireModuleScope('settings', 'read')
   async ingestEventsBatch(
     @Param('businessId') businessId: string,
-    @Body() body: { events: Array<{ eventName: string; userId?: string; sessionId?: string; module?: string; entityType?: string; entityId?: string; properties?: Record<string, unknown> }> },
+    @Body() body: IngestAnalyticsEventsBatchDto,
   ) {
     return this.analytics.ingestEventsBatch(body.events.map((e) => ({ ...e, businessId })));
   }
@@ -48,15 +41,7 @@ export class ProductAnalyticsController {
   @RequireModuleScope('settings', 'read')
   async createFeedback(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      userId?: string;
-      module?: string;
-      page?: string;
-      feedbackType: string;
-      rating?: number;
-      message?: string;
-      context?: Record<string, unknown>;
-    },
+    @Body() body: SubmitProductFeedbackDto,
   ) {
     return this.analytics.createFeedback({ ...body, businessId });
   }
@@ -85,15 +70,7 @@ export class ProductAnalyticsController {
   @RequireModuleScope('settings', 'read')
   async createAiQualitySignal(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      userId?: string;
-      commandId?: string;
-      module?: string;
-      signalType: string;
-      rating?: number;
-      comment?: string;
-      context?: Record<string, unknown>;
-    },
+    @Body() body: RecordQualitySignalDto,
   ) {
     return this.analytics.createAiQualitySignal({ ...body, businessId });
   }

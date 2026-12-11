@@ -160,6 +160,7 @@ import { KeyCortexApprovalOrchestratorService } from './key-cortex-approval-orch
 import { isFinancialProposal, proposalViewForReader, redactedProposalView } from '../business-genome/key-genome/genome-finance-scope';
 import { KeyAutonomySafetyService } from '../key-autonomy/key-autonomy-safety.service';
 import { AutonomyOrchestratorService } from '../key-autonomy/autonomy-orchestrator.service';
+import { CortexFlowInputsDto } from './dto/cortex-flow-inputs.dto';
 import {
   KeyCortexOperationalSelfModelService,
   type OperationalSelfModel,
@@ -3568,7 +3569,7 @@ export class KeyCortexController {
   @UseGuards(CortexMemberAuthorityGuard)
   async flowExecute(
     @Param('id') flowId: string,
-    @Body() body: { inputs?: unknown },
+    @Body() body: CortexFlowInputsDto,
     // The tenant the guard checked: the body's businessId when it names one, else the query's.
     @GuardedBusinessId() businessId?: string,
     @CurrentUser() user?: AuthenticatedUser,

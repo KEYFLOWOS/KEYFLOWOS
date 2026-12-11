@@ -6,6 +6,7 @@ import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard'
 import { ProcurementService } from './procurement.service';
 import { CreateProcurementRequestDto } from './dto/create-procurement-request.dto';
 import { UpdateProcurementRequestDto } from './dto/update-procurement-request.dto';
+import { RejectProcurementRequestDto, SelectProcurementVendorDto } from './dto/procurement-actions.dto';
 
 /** The authenticated member AuthGuard attached: who moved the request (W7-OPS-AUDIT-ACTOR). */
 type ActorRequest = { user?: { id?: string } };
@@ -104,7 +105,7 @@ export class ProcurementController {
   @Post('businesses/:businessId/:id/reject')
   @UseGuards(BusinessGuard, ModuleScopeGuard)
   @CrmRateLimit(30, 60_000)
-  async reject(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any, @Body() body: { reason?: string }) {
+  async reject(@Param('businessId') businessId: string, @Param('id') id: string, @Req() req: any, @Body() body: RejectProcurementRequestDto) {
     return this.service.updateStatus(businessId, id, 'REJECTED', req.user?.id, body.reason);
   }
 
@@ -112,7 +113,7 @@ export class ProcurementController {
   @Post('businesses/:businessId/:id/vendor')
   @UseGuards(BusinessGuard, ModuleScopeGuard)
   @CrmRateLimit(30, 60_000)
-  async selectVendor(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: { supplierConnectionId?: string | null }) {
+  async selectVendor(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: SelectProcurementVendorDto) {
     return this.service.selectVendor(businessId, id, body.supplierConnectionId ?? null);
   }
 

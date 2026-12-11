@@ -168,6 +168,14 @@ export const STATUS_PATCH_CENSUS: readonly StatusPatchCensusEntry[] = [
       'Inherits @IsIn([DRAFT, PUBLISHED, CANCELLED, COMPLETED]) status via PartialType(CreateEventDto) on hidden-in-v1 events (@HiddenModuleWrites); no transition guard today, tracked outside v1.',
   },
   {
+    file: 'apps/server/src/modules/growth-intelligence/dto/growth-intelligence.dto.ts',
+    dtoName: 'UpdateGrowthInsightStatusDto',
+    fields: ['status'],
+    mode: 'FREE_LABEL',
+    reason:
+      'Growth intelligence insight triage label (acknowledged/dismissed/applied) validated via @IsIn(GROWTH_INSIGHT_STATUSES); reversible operator triage state with no financial or approval side effects.',
+  },
+  {
     file: 'apps/server/src/modules/intelligence/dto/create-signal.dto.ts',
     dtoName: 'UpdateBusinessSignalDto',
     fields: ['status'],

@@ -15,6 +15,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PushNotificationService } from './push-notification.service';
+import { SendTestPushDto, SubscribePushDto, UnsubscribePushDto } from './dto/push-notification.dto';
 
 interface PushSubscriptionInput {
   endpoint: string;
@@ -49,7 +50,7 @@ export class PushNotificationController {
   @Post('subscribe')
   async subscribe(
     @Param('businessId') businessId: string,
-    @Body() body: { userId?: string; subscription?: PushSubscriptionInput },
+    @Body() body: SubscribePushDto,
     @Req() req: MemberRequest,
   ) {
     if (
@@ -69,7 +70,7 @@ export class PushNotificationController {
   }
 
   @Post('unsubscribe')
-  async unsubscribe(@Body() body: { endpoint?: string }, @Req() req: MemberRequest) {
+  async unsubscribe(@Body() body: UnsubscribePushDto, @Req() req: MemberRequest) {
     if (typeof body?.endpoint !== 'string' || !body.endpoint.trim()) {
       throw new BadRequestException('Endpoint required');
     }
@@ -81,7 +82,7 @@ export class PushNotificationController {
   @RateLimit(5, 60_000)
   async sendTest(
     @Param('businessId') businessId: string,
-    @Body() body: { title?: string; body?: string },
+    @Body() body: SendTestPushDto,
     @Req() req: MemberRequest,
   ) {
     const title =
@@ -126,7 +127,7 @@ export class PushUserController {
   ) {}
 
   @Post('unsubscribe')
-  async unsubscribe(@Body() body: { endpoint?: string }, @Req() req: MemberRequest) {
+  async unsubscribe(@Body() body: UnsubscribePushDto, @Req() req: MemberRequest) {
     if (typeof body?.endpoint !== 'string' || !body.endpoint.trim()) {
       throw new BadRequestException('Endpoint required');
     }

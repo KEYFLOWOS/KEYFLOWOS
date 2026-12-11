@@ -15,6 +15,7 @@ import { maskWebhookUrl, webhookEventModule, webhookEventReads } from './webhook
 import { memberModuleLevel, type ModuleLevelActor } from '../../core/auth/member-module-level';
 import { LEVEL_RANK, type AccessLevel } from '../../core/authority/module-vocabulary';
 import { resolveCrmAccess } from '../crm/crm-permissions.helper';
+import { CreateWebhookDto, ToggleWebhookDto } from './dto/webhook-management.dto';
 
 /** The member a webhook route acts for (AuthMiddleware attaches it; AuthGuard requires it). */
 type WebhookActorRequest = { user?: { id?: string; role?: string } };
@@ -331,7 +332,7 @@ export class WebhooksController {
   @Post('businesses/:businessId/webhooks')
   async create(
     @Param('businessId') businessId: string,
-    @Body() body: { url: string; events: string[]; name?: string },
+    @Body() body: CreateWebhookDto,
     @Req() req?: WebhookActorRequest,
   ) {
     let checkedUrl: string;
@@ -419,7 +420,7 @@ export class WebhooksController {
   async toggleWebhook(
     @Param('businessId') businessId: string,
     @Param('webhookId') webhookId: string,
-    @Body() body: { isActive: boolean },
+    @Body() body: ToggleWebhookDto,
     @Req() req?: WebhookActorRequest,
   ) {
     // Review repair SEC-2: turning a webhook back on starts its deliveries again, so it needs the

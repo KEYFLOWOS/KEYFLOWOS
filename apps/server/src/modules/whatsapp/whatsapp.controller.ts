@@ -12,6 +12,7 @@ import { EffectiveAuthorityResolver } from '../../core/authority/effective-autho
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { WebhookIngressLoggerService } from '../../core/connectors/webhook-ingress-logger.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { SendWhatsAppDrawerMessageDto, SendWhatsAppMessageDto } from './dto/whatsapp-send.dto';
 
 /**
  * ModuleScopeGuard for the WhatsApp send and inbox routes, plus the config
@@ -139,7 +140,7 @@ export class WhatsAppController {
   @Post('businesses/:businessId/send')
   async sendMessage(
     @Param('businessId') businessId: string,
-    @Body() body: { to: string; message: string },
+    @Body() body: SendWhatsAppMessageDto,
   ) {
     const result = await this.service.sendMessage(businessId, { to: body.to, body: body.message });
     return result;
@@ -206,16 +207,7 @@ export class WhatsAppController {
   @Post('businesses/:businessId/messages')
   async sendFromDrawer(
     @Param('businessId') businessId: string,
-    @Body()
-    body: {
-      toPhone?: string;
-      contactId?: string;
-      body?: string;
-      templateName?: string;
-      templateLanguage?: string;
-      templateParams?: string[];
-      scheduledAt?: string;
-    },
+    @Body() body: SendWhatsAppDrawerMessageDto,
   ) {
     if (!body?.toPhone) throw new BadRequestException('toPhone is required');
     return this.service.sendFromDrawer(businessId, { ...body, toPhone: body.toPhone });

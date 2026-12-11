@@ -9,6 +9,7 @@ import type { ModuleLevelActor } from '../../core/auth/member-module-level';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PortalService } from './portal.service';
+import { CreatePortalAccessDto, UpdatePortalSettingsDto } from './dto/portal-access.dto';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
 /** Authenticated caller attached by AuthMiddleware, or null so downstream checks fail closed. */
@@ -30,7 +31,7 @@ export class PortalController {
   @RateLimit(20, 60_000)
   async createAccess(
     @Param('businessId') businessId: string,
-    @Body() body: { contactId: string; settings?: Record<string, boolean> },
+    @Body() body: CreatePortalAccessDto,
   ) {
     return this.service.createAccess(businessId, body.contactId, body.settings);
   }
@@ -52,7 +53,7 @@ export class PortalController {
   async updateSettings(
     @Param('id') id: string,
     @Param('businessId') businessId: string,
-    @Body() body: { settings: Record<string, boolean> },
+    @Body() body: UpdatePortalSettingsDto,
   ) {
     return this.service.updateSettings(id, businessId, body.settings);
   }

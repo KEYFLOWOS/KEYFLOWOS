@@ -18,6 +18,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { GatewayId, PaymentsOpsService } from './payments-ops.service';
+import { CreatePaymentLinkDto, RefundChargeDto } from './dto/payments-ops.dto';
 
 const VALID_GATEWAYS: GatewayId[] = ['stripe', 'paypal', 'wipay'];
 
@@ -109,14 +110,14 @@ export class PaymentsOpsController {
   async createLink(
     @Req() req: ActorRequest,
     @Param('businessId') businessId: string,
-    @Body() body: { gateway: string; amount: number; currency: string; description: string; customerEmail?: string },
+    @Body() body: CreatePaymentLinkDto,
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId);
-    const gw = assertGateway(body.gateway);
+    const gw = assertGateway(body.gateway ?? '');
     return this.ops.createPaymentLink(businessId, gw, {
       amount: Number(body.amount),
       currency: body.currency || 'USD',
-      description: body.description,
+      description: body.description ?? '',
       customerEmail: body.customerEmail,
     });
   }
@@ -156,17 +157,17 @@ export class PaymentsOpsController {
   async refund(
     @Req() req: ActorRequest,
     @Param('businessId') businessId: string,
-    @Body() body: { gateway: string; chargeId: string; amount?: number; reason?: string },
+    @Body() body: RefundChargeDto,
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId);
-    const gw = assertGateway(body.gateway);
+    const gw = assertGateway(body.gateway ?? '');
     // W10-REFUND-CHARGE-DOOR review SEC-RCD-1 (R0-PL-07): the refunder is the
     // authenticated user, never a body field.
     return this.ops.refundCharge(
       businessId,
       gw,
       {
-        chargeId: body.chargeId,
+        chargeId: body.chargeId ?? '',
         amount: body.amount !== undefined ? Number(body.amount) : undefined,
         reason: body.reason,
       },

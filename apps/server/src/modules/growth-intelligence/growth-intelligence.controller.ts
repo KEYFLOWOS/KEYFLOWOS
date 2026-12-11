@@ -5,6 +5,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { CustomerJourneyService, type JourneyStage } from './customer-journey.service';
 import { AttributionService, type AttributionDimension, type AttributionModel } from './attribution.service';
 import { GrowthIntelligenceService } from './growth-intelligence.service';
+import { RecomputeAttributionDto, UpdateGrowthInsightStatusDto } from './dto/growth-intelligence.dto';
 
 @Controller('growth-intelligence')
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -60,7 +61,7 @@ export class GrowthIntelligenceController {
 
   @RequireModuleScope('analytics', 'write')
   @Post('businesses/:businessId/attribution/recompute')
-  recomputeAttribution(@Param('businessId') businessId: string, @Body() body: { periodStart?: string; periodEnd?: string }) {
+  recomputeAttribution(@Param('businessId') businessId: string, @Body() body: RecomputeAttributionDto) {
     return this.attribution.compute({
       businessId,
       periodStart: body?.periodStart ? new Date(body.periodStart) : undefined,
@@ -84,7 +85,7 @@ export class GrowthIntelligenceController {
   updateInsight(
     @Param('businessId') businessId: string,
     @Param('insightId') insightId: string,
-    @Body() body: { status: 'acknowledged' | 'dismissed' | 'applied' },
+    @Body() body: UpdateGrowthInsightStatusDto,
   ) {
     if (!body?.status) throw new BadRequestException('status required');
     return this.growth.acknowledgeInsight(businessId, insightId, body.status);
