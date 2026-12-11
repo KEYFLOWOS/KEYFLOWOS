@@ -80,8 +80,8 @@ describe('IdentityController.login per-account lockout + tenant MFA (LC-D41 Wave
 
     lockout = new AccountLockoutService({
       ...DEFAULT_LOCKOUT_POLICY,
-      maxAttemptsBeforeLockout: 3,
-      baseLockoutMs: 60_000,
+      tier1Threshold: 3,
+      tier1DurationMs: 60_000,
     });
     tenantMfa = new TenantMfaService(prisma, authSec);
 
@@ -164,7 +164,7 @@ describe('IdentityController.login per-account lockout + tenant MFA (LC-D41 Wave
         req,
       ),
     ).rejects.toThrow(UnauthorizedException);
-    expect(lockout.checkStatus('alice@keyflow.test').consecutiveFailures).toBe(1);
+    expect(lockout.checkStatus('alice@keyflow.test').failures).toBe(1);
 
     // Valid single-use recovery code -> succeeds & resets lockout failures to 0
     const recovery = enrolled.recoveryCodes[0];
@@ -173,7 +173,7 @@ describe('IdentityController.login per-account lockout + tenant MFA (LC-D41 Wave
       req,
     );
     expect(ok.status).toBe('authenticated');
-    expect(lockout.checkStatus('alice@keyflow.test').consecutiveFailures).toBe(0);
+    expect(lockout.checkStatus('alice@keyflow.test').failures).toBe(0);
 
     // Reusing the consumed recovery code -> rejected
     await expect(
