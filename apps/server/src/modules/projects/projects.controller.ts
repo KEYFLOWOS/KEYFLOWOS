@@ -6,6 +6,22 @@ import { ProjectsService } from './projects.service';
 import { ProjectPlannerService } from './project-planner.service';
 import { ProjectPlanExecutorService } from './project-plan-executor.service';
 import { GeneratePlanDto, UpdatePlanEventDto, ReorderEventsDto, AnalyzeImpactDto } from './dto/generate-plan.dto';
+import {
+  CompleteProjectStepEvidenceDto,
+  CreateProjectDeliverableDto,
+  CreateProjectDto,
+  CreateProjectFromTemplateDto,
+  CreateProjectMilestoneDto,
+  CreateProjectTaskDto,
+  CreateProjectTemplateDto,
+  ReorderProjectTasksDto,
+  UpdateProjectDeliverableDto,
+  UpdateProjectDto,
+  UpdateProjectMilestoneDto,
+  UpdateProjectPlanDto,
+  UpdateProjectTaskDto,
+  UpdateProjectTaskStatusDto,
+} from './dto/projects.dto';
 
 /** The authenticated member a write acts for (AuthMiddleware attaches it; AuthGuard requires it). */
 type ActorRequest = { user?: { id?: string } };
@@ -58,19 +74,7 @@ export class ProjectsController {
   @Post('businesses/:businessId')
   createProject(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      name: string;
-      description?: string;
-      status?: string;
-      priority?: string;
-      color?: string;
-      hourlyRate?: number;
-      contactId?: string;
-      invoiceId?: string;
-      bookingId?: string;
-      dueDate?: string;
-      goalId?: string;
-    },
+    @Body() body: CreateProjectDto,
   ) {
     return this.projects.createProject(businessId, body);
   }
@@ -80,19 +84,7 @@ export class ProjectsController {
   updateProject(
     @Param('businessId') businessId: string,
     @Param('projectId') projectId: string,
-    @Body() body: {
-      name?: string;
-      description?: string;
-      status?: string;
-      priority?: string;
-      color?: string;
-      hourlyRate?: number | null;
-      contactId?: string;
-      invoiceId?: string;
-      bookingId?: string;
-      dueDate?: string | null;
-      goalId?: string | null;
-    },
+    @Body() body: UpdateProjectDto,
   ) {
     return this.projects.updateProject(businessId, projectId, body);
   }
@@ -111,15 +103,7 @@ export class ProjectsController {
   addTask(
     @Param('businessId') businessId: string,
     @Param('projectId') projectId: string,
-    @Body() body: {
-      title: string;
-      description?: string;
-      priority?: string;
-      dueDate?: string;
-      assigneeId?: string;
-      estimatedHours?: number;
-      trackedHours?: number;
-    },
+    @Body() body: CreateProjectTaskDto,
     @Req() req: ActorRequest,
   ) {
     // PR196-PROJECTS-SERVER: the assignment names the member (WPD-09).
@@ -131,20 +115,7 @@ export class ProjectsController {
   updateTask(
     @Param('businessId') businessId: string,
     @Param('taskId') taskId: string,
-    @Body() body: {
-      title?: string;
-      description?: string;
-      isCompleted?: boolean;
-      priority?: string;
-      dueDate?: string | null;
-      sortOrder?: number;
-      assigneeId?: string | null;
-      estimatedHours?: number | null;
-      trackedHours?: number;
-      evidenceIds?: string[];
-      status?: string;
-      position?: number;
-    },
+    @Body() body: UpdateProjectTaskDto,
     @Req() req: ActorRequest,
   ) {
     return this.projects.updateTask(businessId, taskId, body, req?.user?.id ?? null);
@@ -164,7 +135,7 @@ export class ProjectsController {
   updateTaskStatus(
     @Param('businessId') businessId: string,
     @Param('taskId') taskId: string,
-    @Body() body: { status: string; position?: number },
+    @Body() body: UpdateProjectTaskStatusDto,
     @Req() req: ActorRequest,
   ) {
     // PR196-PROJECTS-SERVER (WPD-08): updateTask's door, as the member.
@@ -176,7 +147,7 @@ export class ProjectsController {
   reorderTasks(
     @Param('businessId') businessId: string,
     @Param('projectId') projectId: string,
-    @Body() body: { updates: { taskId: string; status: string; position: number }[] },
+    @Body() body: ReorderProjectTasksDto,
     @Req() req: ActorRequest,
   ) {
     return this.projects.reorderTasks(businessId, projectId, body?.updates, req?.user?.id ?? null);
@@ -221,7 +192,7 @@ export class ProjectsController {
   createDeliverable(
     @Param('businessId') businessId: string,
     @Param('projectId') projectId: string,
-    @Body() body: { title: string; description?: string; url?: string; kind?: string; dueDate?: string },
+    @Body() body: CreateProjectDeliverableDto,
   ) {
     return this.projects.createDeliverable(projectId, businessId, body);
   }
@@ -232,7 +203,7 @@ export class ProjectsController {
     @Param('businessId') businessId: string,
     @Param('projectId') projectId: string,
     @Param('deliverableId') deliverableId: string,
-    @Body() body: { title?: string; description?: string; url?: string; kind?: string; status?: string; dueDate?: string | null },
+    @Body() body: UpdateProjectDeliverableDto,
   ) {
     return this.projects.updateDeliverable(deliverableId, projectId, businessId, body);
   }
@@ -252,7 +223,7 @@ export class ProjectsController {
   createMilestone(
     @Param('businessId') businessId: string,
     @Param('projectId') projectId: string,
-    @Body() body: { title: string; description?: string; amount?: number; dueDate?: string },
+    @Body() body: CreateProjectMilestoneDto,
   ) {
     return this.projects.createMilestone(projectId, businessId, body);
   }
@@ -263,7 +234,7 @@ export class ProjectsController {
     @Param('businessId') businessId: string,
     @Param('projectId') projectId: string,
     @Param('milestoneId') milestoneId: string,
-    @Body() body: { title?: string; description?: string; amount?: number; dueDate?: string | null; completedAt?: string | null; invoiceId?: string | null },
+    @Body() body: UpdateProjectMilestoneDto,
   ) {
     return this.projects.updateMilestone(milestoneId, projectId, businessId, body);
   }
@@ -288,7 +259,7 @@ export class ProjectsController {
   @Post('businesses/:businessId/templates')
   createTemplate(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; taskTitles: string[]; productId?: string },
+    @Body() body: CreateProjectTemplateDto,
   ) {
     return this.projects.createTemplate(businessId, body);
   }
@@ -307,7 +278,7 @@ export class ProjectsController {
   createFromTemplate(
     @Param('businessId') businessId: string,
     @Param('templateId') templateId: string,
-    @Body() body: { name?: string; contactId?: string; invoiceId?: string; bookingId?: string },
+    @Body() body: CreateProjectFromTemplateDto,
   ) {
     return this.projects.createFromTemplate(businessId, templateId, body);
   }
@@ -343,16 +314,7 @@ export class ProjectsController {
   async updatePlan(
     @Param('businessId') businessId: string,
     @Param('planId') planId: string,
-    @Body() body: {
-      status?: string;
-      strategySummary?: string;
-      estimatedTotalHours?: number;
-      estimatedBudget?: number;
-      estimatedPeople?: number;
-      estimatedDurationDays?: number;
-      riskAnalysis?: Record<string, unknown>;
-      swotAnalysis?: Record<string, unknown>;
-    },
+    @Body() body: UpdateProjectPlanDto,
   ) {
     // 'approved' and 'materialized' are written only by the approve door (WPD-12, D-85).
     const { status, ...fields } = body ?? {};
@@ -448,7 +410,7 @@ export class ProjectsController {
     @Param('businessId') businessId: string,
     @Param('planId') planId: string,
     @Param('eventId') eventId: string,
-    @Body() body: { evidence?: string },
+    @Body() body: CompleteProjectStepEvidenceDto,
     @Req() req: ActorRequest,
   ) {
     // Review SEC-V88C-3: the event's task completes through updateTask's door (the evidence gate,

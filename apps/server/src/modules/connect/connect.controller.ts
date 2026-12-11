@@ -22,6 +22,17 @@ import { assertGoogleConnectOwner } from '../../core/connectors/google-suite.con
 import { contactVisibilityFilter, resolveCrmAccess } from '../crm/crm-permissions.helper';
 import { GoogleFormsService } from './google-forms.service';
 import {
+  CreateBusinessProfilePostDto,
+  CreateGoogleFormDto,
+  ParseEmailSignatureDto,
+  ReplyBusinessProfileReviewDto,
+  SaveConnectorFormMappingDto,
+  SaveGoogleFormMappingDto,
+  ScheduleBusinessProfilePostDto,
+  SetActiveBusinessProfileLocationDto,
+  SetSignatureParsingEnabledDto,
+} from './dto/connect.dto';
+import {
   GoogleFormsMappingService,
   FieldMappingEntry,
   OpportunityDefaults,
@@ -112,7 +123,7 @@ export class ConnectController {
   @Post('businesses/:businessId/forms')
   createForm(
     @Param('businessId') businessId: string,
-    @Body() body: { title: string; description?: string },
+    @Body() body: CreateGoogleFormDto,
   ) {
     return this.forms.createForm(businessId, body.title, body.description);
   }
@@ -154,13 +165,7 @@ export class ConnectController {
   saveFormMapping(
     @Param('businessId') businessId: string,
     @Param('formId') formId: string,
-    @Body()
-    body: {
-      formTitle?: string;
-      fieldMappings: FieldMappingEntry[];
-      opportunityDefaults?: OpportunityDefaults | null;
-      autoCreate?: boolean;
-    },
+    @Body() body: SaveGoogleFormMappingDto,
     @Req() req: { user?: { id?: string } },
   ) {
     if (!Array.isArray(body?.fieldMappings)) {
@@ -261,14 +266,7 @@ export class ConnectController {
     @Param('businessId') businessId: string,
     @Param('source') source: string,
     @Param('externalFormId') externalFormId: string,
-    @Body()
-    body: {
-      formTitle?: string;
-      fieldMappings: FieldMappingEntry[];
-      defaultTags?: string[];
-      defaultStatus?: string | null;
-      autoCreate?: boolean;
-    },
+    @Body() body: SaveConnectorFormMappingDto,
   ) {
     return this.connectorForms.saveMapping(businessId, ensureSource(source), externalFormId, body);
   }
@@ -436,7 +434,7 @@ export class ConnectController {
   @Put('businesses/:businessId/contact-sources/signature-parsing')
   setSignatureParsing(
     @Param('businessId') businessId: string,
-    @Body() body: { enabled: boolean },
+    @Body() body: SetSignatureParsingEnabledDto,
   ) {
     return this.contactSync.setSignatureParsingEnabled(businessId, !!body?.enabled);
   }
@@ -486,7 +484,7 @@ export class ConnectController {
   @Post('businesses/:businessId/contact-sources/parse-signature')
   parseSignature(
     @Param('businessId') businessId: string,
-    @Body() body: { emailBody: string },
+    @Body() body: ParseEmailSignatureDto,
   ) {
     if (!body?.emailBody) throw new BadRequestException('emailBody required');
     return this.signatures.parseAndApply(businessId, body.emailBody);
@@ -516,7 +514,7 @@ export class ConnectController {
   @Post('businesses/:businessId/business-profile/active-location')
   async setBpActiveLocation(
     @Param('businessId') businessId: string,
-    @Body() body: { accountId: string; locationId: string },
+    @Body() body: SetActiveBusinessProfileLocationDto,
     @Req() req?: { user?: { id: string; role?: string } },
   ) {
     await assertGoogleConnectOwner(this.prisma, businessId, req?.user);
@@ -544,12 +542,7 @@ export class ConnectController {
   @Post('businesses/:businessId/business-profile/posts')
   createBpPost(
     @Param('businessId') businessId: string,
-    @Body()
-    body: {
-      location: string;
-      summary: string;
-      callToAction?: { actionType: string; url: string };
-    },
+    @Body() body: CreateBusinessProfilePostDto,
   ) {
     if (!body.location) throw new BadRequestException('location is required');
     return this.bp.createPost(businessId, body.location, body);
@@ -558,7 +551,7 @@ export class ConnectController {
   @Post('businesses/:businessId/business-profile/reviews/reply')
   replyBpReview(
     @Param('businessId') businessId: string,
-    @Body() body: { reviewName: string; comment: string },
+    @Body() body: ReplyBusinessProfileReviewDto,
   ) {
     return this.bp.replyToReview(businessId, body.reviewName, body.comment);
   }
@@ -581,13 +574,7 @@ export class ConnectController {
   @Post('businesses/:businessId/business-profile/scheduled-posts')
   scheduleBpPost(
     @Param('businessId') businessId: string,
-    @Body()
-    body: {
-      location: string;
-      summary: string;
-      callToAction?: { actionType: string; url: string };
-      scheduledFor: string;
-    },
+    @Body() body: ScheduleBusinessProfilePostDto,
   ) {
     return this.bp.schedulePost(businessId, body);
   }

@@ -5,6 +5,13 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { CrmRateLimitGuard, CrmRateLimit } from './guards/rate-limit.guard';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import {
+  CreateCrmSequenceDto,
+  EnrollSequenceContactsDto,
+  PromoteSequenceVariantDto,
+  UpdateCrmSequenceDto,
+  UpdateSequenceAttributionSettingsDto,
+} from './dto/crm-sequence.dto';
 
 function parseRange(from?: string, to?: string): AnalyticsRange {
   const range: AnalyticsRange = {};
@@ -40,7 +47,7 @@ export class CrmSequenceController {
   @Post('businesses/:businessId/sequences')
   createSequence(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; description?: string; steps?: unknown; graph?: unknown; status?: string },
+    @Body() body: CreateCrmSequenceDto,
   ) {
     return this.sequences.createSequence(businessId, body);
   }
@@ -61,7 +68,7 @@ export class CrmSequenceController {
   updateSequence(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { name?: string; description?: string; steps?: unknown; graph?: unknown; status?: string },
+    @Body() body: UpdateCrmSequenceDto,
   ) {
     return this.sequences.updateSequence(businessId, id, body);
   }
@@ -92,7 +99,7 @@ export class CrmSequenceController {
   enrollContacts(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { contactIds: string[] },
+    @Body() body: EnrollSequenceContactsDto,
   ) {
     return this.sequences.enrollContacts(businessId, id, body.contactIds);
   }
@@ -131,7 +138,7 @@ export class CrmSequenceController {
     @Param('businessId') businessId: string,
     @Param('id') id: string,
     @Param('nodeId') nodeId: string,
-    @Body() body: { variantId: string },
+    @Body() body: PromoteSequenceVariantDto,
   ) {
     return this.sequences.promoteVariant(businessId, id, nodeId, body.variantId);
   }
@@ -197,7 +204,7 @@ export class CrmSequenceController {
   @Patch('businesses/:businessId/sequences/settings/attribution')
   async updateAttributionSettings(
     @Param('businessId') businessId: string,
-    @Body() body: { attributionWindowDays?: number | null },
+    @Body() body: UpdateSequenceAttributionSettingsDto,
   ) {
     const days = await this.analytics.setAttributionWindowDays(
       businessId,

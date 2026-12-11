@@ -13,6 +13,28 @@ import { assertMayBindExport } from '../../core/connectors/connector-exports';
 import { assertMemberModuleLevel } from '../../core/auth/member-module-level';
 import { CHANNEL_EXPORT_TYPE, isMessagingProvider } from './channel-audience';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import {
+  AiAdaptContentDto,
+  AiDraftContentDto,
+  AiGenerateSubjectsDto,
+  AiImproveContentDto,
+  AiRecommendChannelsDto,
+  AiRewriteLengthDto,
+  AiScoreEmailDto,
+  AiSuggestHashtagsDto,
+  AiSuggestIdeasDto,
+  AiSuggestSegmentsDto,
+  AiSuggestSendTimeDto,
+  ConnectMetaTokenDto,
+  ConnectWhatsAppDto,
+  DiscoverWhatsAppTemplatesDto,
+  PreviewAudienceDto,
+  PreviewChannelDeliveriesDto,
+  PublishContentDestinationsDto,
+  RescheduleDeliveryDto,
+  ScheduleContentDeliveryDto,
+  ToggleDestinationActiveDto,
+} from './dto/communications.dto';
 
 /** The member a route acts for (AuthMiddleware attaches it; AuthGuard requires it). */
 type MemberRequest = { user?: { id?: string; role?: string } };
@@ -161,7 +183,7 @@ export class CommunicationsController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
   @Patch('businesses/:businessId/destinations/:destId/toggle')
-  toggleDestination(@Param('businessId') businessId: string, @Param('destId') destId: string, @Body() body: { isActive: boolean }) {
+  toggleDestination(@Param('businessId') businessId: string, @Param('destId') destId: string, @Body() body: ToggleDestinationActiveDto) {
     return this.connections.toggleDestination(businessId, destId, body.isActive);
   }
 
@@ -192,7 +214,7 @@ export class CommunicationsController {
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/email/validate-send')
-  validateEmailSend(@Param('businessId') businessId: string, @Body() body: { subject?: string; destinationIds?: string[]; segmentTags?: string[]; ageGroups?: string[] }) {
+  validateEmailSend(@Param('businessId') businessId: string, @Body() body: PreviewChannelDeliveriesDto) {
     return this.connections.validateEmailSend(businessId, body);
   }
 
@@ -206,7 +228,7 @@ export class CommunicationsController {
   @Post('businesses/:businessId/audience/expand')
   async expandAudience(
     @Param('businessId') businessId: string,
-    @Body() body: { segmentTags?: string[]; ageGroups?: string[]; limit?: number; channel?: string },
+    @Body() body: PreviewAudienceDto,
     @Req() req: MemberRequest,
   ) {
     await assertMemberModuleLevel(this.prisma, businessId, req.user, 'crm', 'read');
@@ -223,7 +245,7 @@ export class CommunicationsController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
   @Post('businesses/:businessId/whatsapp/verify-connection')
-  async verifyWhatsAppConnection(@Param('businessId') businessId: string, @Body() body: { accessToken: string }) {
+  async verifyWhatsAppConnection(@Param('businessId') businessId: string, @Body() body: ConnectMetaTokenDto) {
     const adapter = new WhatsAppAdapter();
     return adapter.validateConnection({ token: body.accessToken });
   }
@@ -231,7 +253,7 @@ export class CommunicationsController {
   @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
   @Post('businesses/:businessId/whatsapp/list-phones')
-  async listWhatsAppPhones(@Param('businessId') businessId: string, @Body() body: { accessToken: string; waBusinessAccountId: string }) {
+  async listWhatsAppPhones(@Param('businessId') businessId: string, @Body() body: DiscoverWhatsAppTemplatesDto) {
     const adapter = new WhatsAppAdapter();
     return adapter.listPhoneNumbers(body.accessToken, body.waBusinessAccountId);
   }
@@ -242,7 +264,7 @@ export class CommunicationsController {
   @Post('businesses/:businessId/whatsapp/connect')
   async connectWhatsApp(
     @Param('businessId') businessId: string,
-    @Body() body: { accessToken: string; waBusinessAccountId: string; label?: string },
+    @Body() body: ConnectWhatsAppDto,
     @Req() req: MemberRequest,
   ) {
     // SWEEP-P0-FOLLOWUP (WH3-1): a WhatsApp business account is an export account (see createConnection).
@@ -354,7 +376,7 @@ export class CommunicationsController {
   async publishNow(
     @Param('businessId') businessId: string,
     @Param('id') contentId: string,
-    @Body() body: { destinationIds: string[] },
+    @Body() body: PublishContentDestinationsDto,
     @Req() req: MemberRequest,
   ) {
     await assertMemberModuleLevel(this.prisma, businessId, req.user, 'content', 'write');
@@ -367,7 +389,7 @@ export class CommunicationsController {
   async schedule(
     @Param('businessId') businessId: string,
     @Param('id') contentId: string,
-    @Body() body: { destinationIds: string[]; scheduledAt: string; timezone?: string },
+    @Body() body: ScheduleContentDeliveryDto,
     @Req() req: MemberRequest,
   ) {
     await assertMemberModuleLevel(this.prisma, businessId, req.user, 'content', 'write');
@@ -379,7 +401,7 @@ export class CommunicationsController {
   reschedule(
     @Param('businessId') businessId: string,
     @Param('deliveryId') deliveryId: string,
-    @Body() body: { scheduledAt: string; timezone?: string },
+    @Body() body: RescheduleDeliveryDto,
   ) {
     return this.delivery.reschedule(businessId, deliveryId, body.scheduledAt, body.timezone);
   }
@@ -449,67 +471,67 @@ export class CommunicationsController {
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/generate-draft')
-  async aiGenerateDraft(@Param('businessId') businessId: string, @Body() body: { contentType: string; objective?: string; tone?: string; audience?: string; topic?: string; existingBody?: string }) {
+  async aiGenerateDraft(@Param('businessId') businessId: string, @Body() body: AiDraftContentDto) {
     return this.contentAi.generateDraft(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/rewrite')
-  async aiRewrite(@Param('businessId') businessId: string, @Body() body: { body: string; targetChannel: string; tone?: string; objective?: string }) {
+  async aiRewrite(@Param('businessId') businessId: string, @Body() body: AiAdaptContentDto) {
     return this.contentAi.rewriteForChannel(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/suggest-subjects')
-  async aiSuggestSubjects(@Param('businessId') businessId: string, @Body() body: { body: string; objective?: string; tone?: string; audience?: string }) {
+  async aiSuggestSubjects(@Param('businessId') businessId: string, @Body() body: AiImproveContentDto) {
     return this.contentAi.suggestSubjects(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/suggest-cta')
-  async aiSuggestCta(@Param('businessId') businessId: string, @Body() body: { body: string; objective?: string; contentType?: string }) {
+  async aiSuggestCta(@Param('businessId') businessId: string, @Body() body: AiGenerateSubjectsDto) {
     return this.contentAi.suggestCta(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/suggest-hashtags')
-  async aiSuggestHashtags(@Param('businessId') businessId: string, @Body() body: { body: string; industry?: string }) {
+  async aiSuggestHashtags(@Param('businessId') businessId: string, @Body() body: AiSuggestHashtagsDto) {
     return this.contentAi.suggestHashtags(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/shorten-expand')
-  async aiShortenExpand(@Param('businessId') businessId: string, @Body() body: { body: string; action: 'shorten' | 'expand'; targetChannel?: string }) {
+  async aiShortenExpand(@Param('businessId') businessId: string, @Body() body: AiRewriteLengthDto) {
     return this.contentAi.shortenOrExpand(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/suggest-channels')
-  async aiSuggestChannels(@Param('businessId') businessId: string, @Body() body: { body: string; objective?: string; audience?: string; availableChannels: string[] }) {
+  async aiSuggestChannels(@Param('businessId') businessId: string, @Body() body: AiRecommendChannelsDto) {
     return this.contentAi.suggestChannels(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/suggest-time')
-  async aiSuggestTime(@Param('businessId') businessId: string, @Body() body: { contentType: string; audience?: string; timezone?: string }) {
+  async aiSuggestTime(@Param('businessId') businessId: string, @Body() body: AiSuggestSendTimeDto) {
     return this.contentAi.suggestSendTime(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/suggest-preview-text')
-  async aiSuggestPreviewText(@Param('businessId') businessId: string, @Body() body: { subject: string; body: string; objective?: string }) {
+  async aiSuggestPreviewText(@Param('businessId') businessId: string, @Body() body: AiScoreEmailDto) {
     return this.contentAi.suggestPreviewText(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/suggest-audience-segments')
-  async aiSuggestAudienceSegments(@Param('businessId') businessId: string, @Body() body: { body: string; contentType?: string; objective?: string; existingSegments?: string[] }) {
+  async aiSuggestAudienceSegments(@Param('businessId') businessId: string, @Body() body: AiSuggestSegmentsDto) {
     return this.contentAi.suggestAudienceSegments(businessId, body);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
   @Post('businesses/:businessId/content-ai/suggest-content-ideas')
-  async aiSuggestContentIdeas(@Param('businessId') businessId: string, @Body() body: { objective?: string; audience?: string; recentTopics?: string[]; contentType?: string }) {
+  async aiSuggestContentIdeas(@Param('businessId') businessId: string, @Body() body: AiSuggestIdeasDto) {
     return this.contentAi.suggestContentIdeas(businessId, body);
   }
 }

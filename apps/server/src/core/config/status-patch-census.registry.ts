@@ -239,116 +239,116 @@ export const STATUS_PATCH_CENSUS: readonly StatusPatchCensusEntry[] = [
 
   // ── Inline @Patch / @Put @Body() object types accepting status or stage ──
   {
-    file: 'apps/server/src/modules/ai/ai.controller.ts',
-    dtoName: 'AiController.updateGoal@Body',
+    file: 'apps/server/src/modules/ai/dto/ai-actions.dto.ts',
+    dtoName: 'UpdateBusinessGoalDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PUT body for BusinessGoal.status on hidden-in-v1 /app/goals; reversible KPI goal state label.',
+      'Validated PUT DTO for BusinessGoal.status on hidden-in-v1 /app/goals; reversible KPI goal state label (migrated from inline @Body() in LC-D41 Wave 34).',
   },
   {
-    file: 'apps/server/src/modules/autopilot/autopilot.controller.ts',
-    dtoName: 'AutopilotController.updateTaskStatus@Body',
+    file: 'apps/server/src/modules/autopilot/dto/autopilot.dto.ts',
+    dtoName: 'UpdateAutopilotTaskStatusDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for autopilot task triage status on hidden-in-v1 autopilot; reversible operator task state.',
+      'Validated PATCH DTO for autopilot task triage status on hidden-in-v1 autopilot; reversible operator task state (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/calendar/calendar.controller.ts',
-    dtoName: 'CalendarController.patch@Body',
+    file: 'apps/server/src/modules/calendar/dto/calendar.dto.ts',
+    dtoName: 'UpdateCalendarEventDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Live-v1 unified calendar PATCH (@RequireModuleScope bookings:write): CalendarQueryService.patchEvent validates status against CALENDAR_EVENT_STATUSES and projects to source rows (bookings via withBookingSlotLock + assertBookingSlotFree, contact_task, project_task; read-only sources refused).',
+      'Live-v1 unified calendar PATCH (@RequireModuleScope bookings:write): UpdateCalendarEventDto validates status via @IsIn(CALENDAR_EVENT_STATUSES) and projects to source rows (bookings via withBookingSlotLock + assertBookingSlotFree, contact_task, project_task; read-only sources refused).',
   },
   {
-    file: 'apps/server/src/modules/community/community.controller.ts',
-    dtoName: 'CommunityController.respondToCollabRequest@Body',
+    file: 'apps/server/src/modules/community/dto/community-actions.dto.ts',
+    dtoName: 'UpdateCollabRequestResponseDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for community collab-request response status on hidden-in-v1 community module.',
+      'Validated PATCH DTO for community collab-request response status on hidden-in-v1 community module (migrated from inline @Body() in LC-D41 Wave 34).',
   },
   {
-    file: 'apps/server/src/modules/community/community.controller.ts',
-    dtoName: 'CommunityController.respondToCollaboration@Body',
+    file: 'apps/server/src/modules/community/dto/community-actions.dto.ts',
+    dtoName: 'UpdateCollaborationResponseDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for community collaboration response status on hidden-in-v1 community module.',
+      'Validated PATCH DTO for community collaboration response status on hidden-in-v1 community module (migrated from inline @Body() in LC-D41 Wave 34).',
   },
   {
-    file: 'apps/server/src/modules/community/community.controller.ts',
-    dtoName: 'CommunityController.respondToOpportunityApplication@Body',
+    file: 'apps/server/src/modules/community/dto/community-actions.dto.ts',
+    dtoName: 'UpdateOpportunityApplicationResponseDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for community opportunity-application response status on hidden-in-v1 community module.',
+      'Validated PATCH DTO for community opportunity-application response status on hidden-in-v1 community module (migrated from inline @Body() in LC-D41 Wave 34).',
   },
   {
-    file: 'apps/server/src/modules/community/community.controller.ts',
-    dtoName: 'CommunityController.respondToPartnerProgram@Body',
+    file: 'apps/server/src/modules/community/dto/community-actions.dto.ts',
+    dtoName: 'UpdatePartnerProgramResponseDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for community partner-program response status on hidden-in-v1 community module.',
+      'Validated PATCH DTO for community partner-program response status on hidden-in-v1 community module (migrated from inline @Body() in LC-D41 Wave 34).',
   },
   {
-    file: 'apps/server/src/modules/community/community.controller.ts',
-    dtoName: 'CommunityController.respondToQuoteRequest@Body',
+    file: 'apps/server/src/modules/community/dto/community-actions.dto.ts',
+    dtoName: 'UpdateQuoteRequestResponseDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for community quote-request response status on hidden-in-v1 community module.',
+      'Validated PATCH DTO for community quote-request response status on hidden-in-v1 community module (migrated from inline @Body() in LC-D41 Wave 34).',
   },
   {
-    file: 'apps/server/src/modules/community/community.controller.ts',
-    dtoName: 'CommunityController.updateReferralStatus@Body',
+    file: 'apps/server/src/modules/community/dto/community-actions.dto.ts',
+    dtoName: 'UpdateReferralStatusDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for community referral status on hidden-in-v1 community module.',
+      'Validated PATCH DTO for community referral status on hidden-in-v1 community module (migrated from inline @Body() in LC-D41 Wave 34).',
   },
   {
-    file: 'apps/server/src/modules/crm/crm-sequence.controller.ts',
-    dtoName: 'CrmSequenceController.updateSequence@Body',
+    file: 'apps/server/src/modules/crm/dto/crm-sequence.dto.ts',
+    dtoName: 'UpdateCrmSequenceDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for CRM sequence active/paused/archived label; reversible automation toggle.',
+      'Validated PATCH DTO for CRM sequence active/paused/archived label; reversible automation toggle (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/documents/documents.controller.ts',
-    dtoName: 'DocumentsController.resolveReview@Body',
+    file: 'apps/server/src/modules/documents/dto/documents.dto.ts',
+    dtoName: 'UpdateDocumentReviewResolutionDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for document review resolution status (carries inline resolvedBy) on hidden-in-v1 documents module; tracked outside v1.',
+      'Validated PATCH DTO for document review resolution status (carries inline resolvedBy) on hidden-in-v1 documents module; tracked outside v1 (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/documents/documents.controller.ts',
-    dtoName: 'DocumentsController.updateStatus@Body',
+    file: 'apps/server/src/modules/documents/dto/documents.dto.ts',
+    dtoName: 'UpdateDocumentStatusDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for document instance workflow status on hidden-in-v1 documents module.',
+      'Validated PATCH DTO for document instance workflow status on hidden-in-v1 documents module (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/finance/finance.controller.ts',
-    dtoName: 'FinanceController.updateReserve@Body',
+    file: 'apps/server/src/modules/finance/dto/finance.dto.ts',
+    dtoName: 'UpdateCashReserveDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Live-v1 cash-reserve bucket status label (/app/financial-flow); reversible operator organization tag that does not move ledger funds.',
+      'Live-v1 cash-reserve bucket status label (/app/financial-flow); reversible operator organization tag that does not move ledger funds (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/helpdesk/helpdesk.controller.ts',
-    dtoName: 'HelpdeskController.updateTicket@Body',
+    file: 'apps/server/src/modules/helpdesk/dto/helpdesk-ticket.dto.ts',
+    dtoName: 'UpdateHelpdeskTicketDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for support ticket triage status on hidden-in-v1 helpdesk module.',
+      'Validated PATCH DTO for support ticket triage status on hidden-in-v1 helpdesk module (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
     file: 'apps/server/src/modules/marketing/dto/marketing-campaign.dto.ts',
@@ -359,76 +359,76 @@ export const STATUS_PATCH_CENSUS: readonly StatusPatchCensusEntry[] = [
       'Validated PATCH DTO for marketing campaign status label on hidden-in-v1 marketing module (migrated from inline @Body() in LC-D41 Wave 10).',
   },
   {
-    file: 'apps/server/src/modules/projects/projects.controller.ts',
-    dtoName: 'ProjectsController.updateDeliverable@Body',
+    file: 'apps/server/src/modules/projects/dto/projects.dto.ts',
+    dtoName: 'UpdateProjectDeliverableDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for project deliverable status label on hidden-in-v1 projects module.',
+      'Validated PATCH DTO for project deliverable status label on hidden-in-v1 projects module (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/projects/projects.controller.ts',
-    dtoName: 'ProjectsController.updatePlan@Body',
+    file: 'apps/server/src/modules/projects/dto/projects.dto.ts',
+    dtoName: 'UpdateProjectPlanDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for project plan status label on hidden-in-v1 projects module.',
+      'Validated PATCH DTO for project plan status label on hidden-in-v1 projects module (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/projects/projects.controller.ts',
-    dtoName: 'ProjectsController.updateProject@Body',
+    file: 'apps/server/src/modules/projects/dto/projects.dto.ts',
+    dtoName: 'UpdateProjectDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for project status label on hidden-in-v1 projects module.',
+      'Validated PATCH DTO for project status label on hidden-in-v1 projects module (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/projects/projects.controller.ts',
-    dtoName: 'ProjectsController.updateTask@Body',
+    file: 'apps/server/src/modules/projects/dto/projects.dto.ts',
+    dtoName: 'UpdateProjectTaskDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for project task status label on hidden-in-v1 projects module.',
+      'Validated PATCH DTO for project task status label on hidden-in-v1 projects module (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/projects/projects.controller.ts',
-    dtoName: 'ProjectsController.updateTaskStatus@Body',
+    file: 'apps/server/src/modules/projects/dto/projects.dto.ts',
+    dtoName: 'UpdateProjectTaskStatusDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for project task status toggle on hidden-in-v1 projects module.',
+      'Validated PATCH DTO for project task status toggle on hidden-in-v1 projects module (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/seo/seo.controller.ts',
-    dtoName: 'SeoController.updateBriefStatus@Body',
+    file: 'apps/server/src/modules/seo/dto/seo.dto.ts',
+    dtoName: 'UpdateSeoBriefStatusDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for SEO brief status (carries inline approvedBy) on hidden-in-v1 SEO module; tracked outside v1.',
+      'Validated PATCH DTO for SEO brief status (carries inline approvedBy) on hidden-in-v1 SEO module; tracked outside v1 (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/site/site.controller.ts',
-    dtoName: 'SiteController.moderateReview@Body',
+    file: 'apps/server/src/modules/site/dto/site.dto.ts',
+    dtoName: 'UpdateProductReviewModerationDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for storefront product review moderation status editable freely by storefront moderators.',
+      'Validated PATCH DTO for storefront product review moderation status editable freely by storefront moderators (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/site/site.controller.ts',
-    dtoName: 'SiteController.updateIntakeStatus@Body',
+    file: 'apps/server/src/modules/site/dto/site.dto.ts',
+    dtoName: 'UpdateIntakeStatusDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for storefront intake submission triage status editable freely by operators.',
+      'Validated PATCH DTO for storefront intake submission triage status editable freely by operators (migrated from inline @Body() in LC-D41 Wave 33).',
   },
   {
-    file: 'apps/server/src/modules/site/site.controller.ts',
-    dtoName: 'SiteController.updateOrderStatus@Body',
+    file: 'apps/server/src/modules/site/dto/site.dto.ts',
+    dtoName: 'UpdateStoreOrderStatusDto',
     fields: ['status'],
     mode: 'TRANSITION_CHECKED',
     reason:
-      'W1F-ORDER-TRANSITIONS: PATCH /site orders/:orderId/status enforces forward-only order status transitions, blocks reopening terminal CANCELLED/REFUNDED orders, and uses compare-and-set concurrency guards.',
+      'W1F-ORDER-TRANSITIONS: PATCH /site orders/:orderId/status enforces forward-only order status transitions, blocks reopening terminal CANCELLED/REFUNDED orders, and uses compare-and-set concurrency guards (migrated to UpdateStoreOrderStatusDto in LC-D41 Wave 33).',
     specFile: 'apps/server/test/order-transitions.integration.test.ts',
     specCaseTitle:
       'OT-03 PATCH /site refuses moving a SHIPPED, DELIVERED, or COMPLETED order backwards (case-insensitive stored status); idempotent & forward moves stay valid',

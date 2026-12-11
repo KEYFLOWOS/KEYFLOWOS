@@ -11,6 +11,15 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { SeoAdminGuard } from './seo-admin.guard';
+import {
+  AddSeoKeywordDto,
+  AutoGenerateSeoBriefsDto,
+  GenerateSeoBriefDto,
+  SaveGa4ConnectionDto,
+  SaveGscConnectionDto,
+  SyncSeoDaysDto,
+  UpdateSeoBriefStatusDto,
+} from './dto/seo.dto';
 
 /**
  * W4-D94-SEO-OWNER (owner ruling D-94): only the business owner may connect,
@@ -92,7 +101,7 @@ export class SeoController {
   @Post('businesses/:businessId/keywords')
   addKeyword(
     @Param('businessId') businessId: string,
-    @Body() body: { keyword: string; pageId?: string; isPrimary?: boolean },
+    @Body() body: AddSeoKeywordDto,
   ) {
     return this.seo.addKeyword(businessId, body);
   }
@@ -157,7 +166,7 @@ export class SeoController {
   updateBriefStatus(
     @Param('businessId') businessId: string,
     @Param('briefId') briefId: string,
-    @Body() body: { status: string; approvedBy?: string },
+    @Body() body: UpdateSeoBriefStatusDto,
   ) {
     return this.seo.updateContentBriefStatus(businessId, briefId, body.status, body.approvedBy);
   }
@@ -165,7 +174,7 @@ export class SeoController {
   @Post('businesses/:businessId/briefs/generate')
   generateBrief(
     @Param('businessId') businessId: string,
-    @Body() body: { targetKeyword: string; targetPath?: string; contentType?: string; notes?: string },
+    @Body() body: GenerateSeoBriefDto,
   ) {
     return this.content.generateBrief(businessId, body);
   }
@@ -173,7 +182,7 @@ export class SeoController {
   @Post('businesses/:businessId/briefs/auto-generate')
   autoGenerateBriefs(
     @Param('businessId') businessId: string,
-    @Body() body: { limit?: number },
+    @Body() body: AutoGenerateSeoBriefsDto,
   ) {
     return this.content.generateBriefsForGaps(businessId, body.limit ?? 3);
   }
@@ -200,7 +209,7 @@ export class SeoController {
   @Post('businesses/:businessId/connectors/gsc')
   async connectGsc(
     @Param('businessId') businessId: string,
-    @Body() body: { siteUrl: string; accessToken?: string; refreshToken?: string },
+    @Body() body: SaveGscConnectionDto,
     @Req() req: { user?: SeoConnectorActor },
   ) {
     await this.assertConnectorOwner(businessId, req.user);
@@ -216,7 +225,7 @@ export class SeoController {
   @Post('businesses/:businessId/connectors/gsc/sync')
   async syncGsc(
     @Param('businessId') businessId: string,
-    @Body() body: { days?: number },
+    @Body() body: SyncSeoDaysDto,
     @Req() req: { user?: SeoConnectorActor },
   ) {
     await this.assertConnectorOwner(businessId, req.user);
@@ -231,7 +240,7 @@ export class SeoController {
   @Post('businesses/:businessId/connectors/ga4')
   async connectGa4(
     @Param('businessId') businessId: string,
-    @Body() body: { propertyId: string; accessToken?: string; refreshToken?: string },
+    @Body() body: SaveGa4ConnectionDto,
     @Req() req: { user?: SeoConnectorActor },
   ) {
     await this.assertConnectorOwner(businessId, req.user);
@@ -247,7 +256,7 @@ export class SeoController {
   @Post('businesses/:businessId/connectors/ga4/sync')
   async syncGa4(
     @Param('businessId') businessId: string,
-    @Body() body: { days?: number },
+    @Body() body: SyncSeoDaysDto,
     @Req() req: { user?: SeoConnectorActor },
   ) {
     await this.assertConnectorOwner(businessId, req.user);

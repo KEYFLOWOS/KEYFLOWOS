@@ -14,6 +14,7 @@ import { SlowPayerDetector, SlowPayerReport } from './slow-payer-detector.servic
 import { PricingSignalsService } from './pricing-signals.service';
 import { RevenueBriefingService, RevenueBriefingChase, RevenueBriefingSnapshot } from './revenue-briefing.service';
 import { OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
+import { CreateBriefingChaseTaskDto } from './dto/revenue-briefing-chase.dto';
 
 /**
  * W7-BRIEFINGS-REST (review SEC-W6BS-1; owner ruling D-63, as W5/W6 applied it to the morning and
@@ -198,7 +199,7 @@ export class RevenueIntelligenceController {
   @RequireModuleScope('revenue', 'read')
   async delegateChase(
     @Param('businessId') businessId: string,
-    @Body() body: { chase: RevenueBriefingChase },
+    @Body() body: CreateBriefingChaseTaskDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);

@@ -10,6 +10,20 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { assertGoogleConnectOwner, type GoogleConnectActor } from '../../core/connectors/google-suite.controller';
 import { assertMayExport, receiverReadRefusal } from '../../core/auth/receiver-reads';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import {
+  CreateDriveFolderDto,
+  CreateGoogleDocOrSheetDto,
+  ExportPdfDocumentDto,
+  ExportSheetRowsDto,
+  ExportStructuredDocumentDto,
+  ImportGoogleSheetDto,
+  MoveDriveFileDto,
+  OptionalDriveTitleDto,
+  RenameDriveFileDto,
+  SaveGeneratedDriveDocumentDto,
+  ShareDriveFileDto,
+  UpdateDriveHtmlDto,
+} from './dto/google-drive.dto';
 
 @HiddenModuleWrites('connectors', 'operations')
 @Controller('drive')
@@ -123,7 +137,7 @@ export class GoogleDriveController {
   rename(
     @Param('businessId') businessId: string,
     @Param('fileId') fileId: string,
-    @Body() body: { name: string },
+    @Body() body: RenameDriveFileDto,
   ) {
     return this.driveService.renameFile(businessId, fileId, body.name);
   }
@@ -133,7 +147,7 @@ export class GoogleDriveController {
   move(
     @Param('businessId') businessId: string,
     @Param('fileId') fileId: string,
-    @Body() body: { addParents?: string[]; removeParents?: string[] },
+    @Body() body: MoveDriveFileDto,
   ) {
     return this.driveService.moveFile(businessId, fileId, body.addParents, body.removeParents);
   }
@@ -170,14 +184,7 @@ export class GoogleDriveController {
     @Param('businessId') businessId: string,
     @Param('fileId') fileId: string,
     @Req() req: { user?: GoogleConnectActor },
-    @Body()
-    body: {
-      type: 'user' | 'group' | 'domain' | 'anyone';
-      role: 'reader' | 'commenter' | 'writer' | 'owner';
-      emailAddress?: string;
-      domain?: string;
-      sendNotification?: boolean;
-    },
+    @Body() body: ShareDriveFileDto,
   ) {
     await assertGoogleConnectOwner(this.prisma, businessId, req.user);
     return this.driveService.shareFile(businessId, fileId, body);
@@ -187,7 +194,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/docs')
   createDoc(
     @Param('businessId') businessId: string,
-    @Body() body: { title: string; parentId?: string },
+    @Body() body: CreateGoogleDocOrSheetDto,
   ) {
     return this.driveService.createDoc(businessId, body.title, body.parentId);
   }
@@ -196,7 +203,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/sheets')
   createSheet(
     @Param('businessId') businessId: string,
-    @Body() body: { title: string; parentId?: string },
+    @Body() body: CreateGoogleDocOrSheetDto,
   ) {
     return this.driveService.createSheet(businessId, body.title, body.parentId);
   }
@@ -205,7 +212,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/folders')
   createFolder(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; parentId?: string },
+    @Body() body: CreateDriveFolderDto,
   ) {
     return this.driveService.createFolder(businessId, body.name, body.parentId);
   }
@@ -227,7 +234,7 @@ export class GoogleDriveController {
   updateFileContent(
     @Param('businessId') businessId: string,
     @Param('fileId') fileId: string,
-    @Body() body: { html: string },
+    @Body() body: UpdateDriveHtmlDto,
   ) {
     return this.driveService.updateFileContent(businessId, fileId, body.html || '');
   }
@@ -247,13 +254,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/save-document')
   saveDocument(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      title: string;
-      sections: Array<{ sectionName: string; content: string; contentFormat?: string }>;
-      documentType: string;
-      category: string;
-      version: number;
-    },
+    @Body() body: ExportStructuredDocumentDto,
   ) {
     return this.driveService.saveDocumentToDrive(businessId, body);
   }
@@ -262,13 +263,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/export-html')
   exportHtml(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      title: string;
-      sections: Array<{ sectionName: string; content: string; contentFormat?: string }>;
-      documentType: string;
-      category: string;
-      version: number;
-    },
+    @Body() body: ExportStructuredDocumentDto,
   ) {
     const html = this.driveService.buildDocumentHtml(body);
     return { html };
@@ -292,7 +287,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/inventory-sheet/create')
   async createInventorySheet(
     @Param('businessId') businessId: string,
-    @Body() body: { title?: string },
+    @Body() body: OptionalDriveTitleDto,
     @Req() req: { user?: GoogleConnectActor },
   ) {
     await assertGoogleConnectOwner(this.prisma, businessId, req.user);
@@ -305,7 +300,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/inventory-sheet/link')
   async linkInventorySheet(
     @Param('businessId') businessId: string,
-    @Body() body: { sheetId: string; sheetName: string },
+    @Body() body: ImportGoogleSheetDto,
     @Req() req: { user?: GoogleConnectActor },
   ) {
     await assertGoogleConnectOwner(this.prisma, businessId, req.user);
@@ -341,7 +336,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/inventory-sheet/apply')
   applyPulledInventory(
     @Param('businessId') businessId: string,
-    @Body() body: { rows: Record<string, string>[] },
+    @Body() body: ExportSheetRowsDto,
     @Req() req: { user?: { id?: string } },
   ) {
     return this.driveService.applyPulledInventory(businessId, body.rows || [], req.user?.id);
@@ -357,14 +352,7 @@ export class GoogleDriveController {
   @Post('businesses/:businessId/generated-documents')
   async uploadGeneratedDocument(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      entityType: string;
-      entityId: string;
-      fileName: string;
-      mimeType: string;
-      contentBase64: string;
-      contentFormat: 'binary' | 'html';
-    },
+    @Body() body: SaveGeneratedDriveDocumentDto,
   ) {
     const content = body.contentFormat === 'binary'
       ? Buffer.from(body.contentBase64, 'base64')
@@ -419,13 +407,7 @@ export class GoogleDriveController {
   async emailContent(
     @Param('businessId') businessId: string,
     @Req() req: { user?: { id?: string } },
-    @Body() body: {
-      title: string;
-      sections: Array<{ sectionName: string; content: string }>;
-      documentType: string;
-      category: string;
-      version: number;
-    },
+    @Body() body: ExportPdfDocumentDto,
   ) {
     let user: { email: string | null; name: string | null; firstName: string | null } | null = null;
 

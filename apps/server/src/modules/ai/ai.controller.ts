@@ -7,6 +7,31 @@ import { AiAdvisorService } from './ai-advisor.service';
 import { AiUsageService } from './ai-usage.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiOversightService, RiskTier } from './ai-oversight.service';
+import {
+  AiActionContextDto,
+  AiBulkResolveApprovalsDto,
+  AiBulkUpsertMemoryDto,
+  AiBusinessModelDraftDto,
+  AiChatMessageDto,
+  AiCoachMessageDto,
+  AiConfirmMemoryKeysDto,
+  AiGovernanceConfigDto,
+  AiKeyCommandInputDto,
+  AiKnowledgeArtifactDto,
+  AiOptionalPayloadDto,
+  AiProviderSettingsDto,
+  AiResolveApprovalDto,
+  AiSaveBusinessModelDto,
+  AiSetRoleDto,
+  AiSimpleMessageDto,
+  AiSimulateScenarioDto,
+  AiTextInputDto,
+  AiToggleEnabledDto,
+  AiUndoActionDto,
+  AiUpsertMemoryEntryDto,
+  CreateBusinessGoalDto,
+  UpdateBusinessGoalDto,
+} from './dto/ai-actions.dto';
 import { BusinessGraphService } from './business-graph.service';
 import { IntentParserService } from './intent-parser.service';
 import { PlannerService } from './planner.service';
@@ -276,7 +301,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/chat')
   async chat(
     @Param('businessId') businessId: string,
-    @Body() body: { message: string; history?: Array<{ role: string; content: string }> },
+    @Body() body: AiChatMessageDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const viewer = await resolveTimelineViewer(this.prisma, businessId, this.planViewer(req).id);
@@ -326,7 +351,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/simulate')
   async simulate(
     @Param('businessId') businessId: string,
-    @Body() body: { scenario: string; variables?: Record<string, any> },
+    @Body() body: AiSimulateScenarioDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const viewer = await resolveTimelineViewer(this.prisma, businessId, this.planViewer(req).id);
@@ -339,25 +364,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/business-model')
   async generateBusinessModel(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      businessIdea: string;
-      targetMarket?: string;
-      valueProposition?: string;
-      revenueModel?: string;
-      goals?: string;
-      stage?: string;
-      challenges?: string;
-      budget?: string;
-      timeline?: string;
-      teamSize?: string;
-      location?: string;
-      legalStructure?: string;
-      industry?: string;
-      problemSolved?: string;
-      assets?: string;
-      competitiveContext?: string;
-      interactionMode?: string;
-    },
+    @Body() body: AiBusinessModelDraftDto,
   ) {
     const result = await this.advisor.generateBusinessModel(businessId, body);
     if (result.success && result.model) {
@@ -412,7 +419,7 @@ export class AiController {
   async updateBusinessPlan(
     @Param('businessId') businessId: string,
     @Param('planId') planId: string,
-    @Body() body: { model?: Record<string, unknown>; name?: string },
+    @Body() body: AiSaveBusinessModelDto,
   ) {
     const plan = await this.prisma.client.businessPlan.findFirst({
       where: { id: planId, businessId },
@@ -434,7 +441,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/seo-score')
   async seoScore(
     @Param('businessId') businessId: string,
-    @Body() body: { title?: string; description?: string; content?: string; url?: string },
+    @Body() body: AiKnowledgeArtifactDto,
   ) {
     return this.advisor.scoreSEO(body);
   }
@@ -487,7 +494,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/intent')
   async parseIntent(
     @Param('businessId') businessId: string,
-    @Body() body: { input: string },
+    @Body() body: AiTextInputDto,
   ) {
     return this.intentParser.parse(businessId, body.input);
   }
@@ -498,7 +505,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/plan')
   async createPlan(
     @Param('businessId') businessId: string,
-    @Body() body: { input: string },
+    @Body() body: AiTextInputDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const userId = req?.user?.id;
@@ -608,7 +615,7 @@ export class AiController {
     @Param('businessId') businessId: string,
     @Param('planId') planId: string,
     @Param('stepId') stepId: string,
-    @Body() body: { undoId?: string },
+    @Body() body: AiUndoActionDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const step = await this.prisma.client.aiPlanStep.findFirst({
@@ -658,7 +665,7 @@ export class AiController {
     @Param('businessId') businessId: string,
     @Param('templateKey') templateKey: string,
     @Req() req: AuthenticatedRequest,
-    @Body() body: { contactId?: string; projectId?: string; amount?: number },
+    @Body() body: AiActionContextDto,
   ) {
     const result = await this.workflows.instantiateWorkflow(businessId, templateKey, req.user?.id, body);
     return result;
@@ -831,7 +838,7 @@ export class AiController {
   async resolveApproval(
     @Param('businessId') businessId: string,
     @Param('approvalId') approvalId: string,
-    @Body() body: { resolution: 'approved' | 'rejected' | 'deferred' },
+    @Body() body: AiResolveApprovalDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const userId = req?.user?.id;
@@ -844,7 +851,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/approvals/batch-resolve')
   async resolveApprovalsBatch(
     @Param('businessId') businessId: string,
-    @Body() body: { approvalIds: string[]; resolution: 'approved' | 'rejected' },
+    @Body() body: AiBulkResolveApprovalsDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const userId = req?.user?.id;
@@ -1033,7 +1040,7 @@ export class AiController {
   @Put('businesses/:businessId/ai/governance')
   async updateGovernanceSettings(
     @Param('businessId') businessId: string,
-    @Body() body: { mode?: 'advisory' | 'assisted' | 'pro_auto' | 'restricted'; maxAutoTier?: RiskTier; blockedTools?: string[]; blockedModules?: string[] },
+    @Body() body: AiGovernanceConfigDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const userId = req?.user?.id;
@@ -1076,7 +1083,7 @@ export class AiController {
   @Put('businesses/:businessId/ai/memory')
   async upsertMemory(
     @Param('businessId') businessId: string,
-    @Body() body: { category: MemoryCategory; key: string; value: string; confidence?: number },
+    @Body() body: AiUpsertMemoryEntryDto,
   ) {
     assertMemoryCategoryAllowed(body.category);
     const entry = await this.memory.upsert(businessId, {
@@ -1094,7 +1101,7 @@ export class AiController {
   @Put('businesses/:businessId/ai/memory/bulk')
   async upsertMemoryBulk(
     @Param('businessId') businessId: string,
-    @Body() body: { entries: Array<{ category: MemoryCategory; key: string; value: string; confidence?: number }> },
+    @Body() body: AiBulkUpsertMemoryDto,
   ) {
     for (const e of body.entries) {
       assertMemoryCategoryAllowed(e.category);
@@ -1496,7 +1503,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/profile/chat')
   async profileChat(
     @Param('businessId') businessId: string,
-    @Body() body: { message: string },
+    @Body() body: AiSimpleMessageDto,
     @Req() req?: AuthenticatedRequest,
   ) {
     if (!body.message?.trim()) throw new BadRequestException('Message is required');
@@ -1520,7 +1527,7 @@ export class AiController {
   @Post('businesses/:businessId/ai/profile/confirm')
   async profileConfirm(
     @Param('businessId') businessId: string,
-    @Body() body: { confirmedKeys?: string[] },
+    @Body() body: AiConfirmMemoryKeysDto,
     @Req() req?: AuthenticatedRequest,
   ) {
     const userId = profileMember(req);
@@ -1586,16 +1593,7 @@ export class AiController {
   async updateAiPreferences(
     @Param('businessId') businessId: string,
     @Req() req: { user?: { id?: string; role?: string } },
-    @Body() body: {
-      mode?: AiMode;
-      /** Null clears the preference and returns routing to the default chain. */
-      preferredProvider?: AiProvider | null;
-      writingStyle?: string;
-      byokOpenai?: string | null;
-      byokAnthropic?: string | null;
-      byokXai?: string | null;
-      budgetCaps?: BudgetCaps | null;
-    },
+    @Body() body: AiProviderSettingsDto,
   ) {
     if (body.byokOpenai !== undefined || body.byokAnthropic !== undefined || body.byokXai !== undefined) {
       await assertBusinessOwnerMember(this.prisma, businessId, req.user, BYOK_OWNER_ONLY);
@@ -1686,7 +1684,7 @@ export class AiController {
   async executeKeyCommand(
     @Param('businessId') businessId: string,
     @Req() req: AuthenticatedRequest,
-    @Body() body: { rawInput: string; inputMode?: 'TEXT' | 'VOICE'; mode?: 'ask' | 'do' | 'plan' | 'draft' | 'auto' },
+    @Body() body: AiKeyCommandInputDto,
   ) {
     const mode = body.mode ?? 'do';
     const cmd = await this.keyCommand.receiveCommand(businessId, req.user?.id, body.rawInput, body.inputMode ?? 'TEXT', mode as any);
@@ -1928,7 +1926,7 @@ export class AiController {
   async updateAutopilotRule(
     @Param('businessId') businessId: string,
     @Param('ruleId') ruleId: string,
-    @Body() body: { enabled: boolean },
+    @Body() body: AiToggleEnabledDto,
   ) {
     return this.autopilot.updateRule(businessId, ruleId, body.enabled);
   }
@@ -1980,7 +1978,7 @@ export class AiController {
   async triggerJourney(
     @Param('businessId') businessId: string,
     @Param('key') key: string,
-    @Body() body: { payload?: Record<string, any> },
+    @Body() body: AiOptionalPayloadDto,
     @Req() req: AuthenticatedRequest,
   ) {
     const member = this.planViewer(req);
@@ -2130,7 +2128,7 @@ export class AiController {
   async replyToThread(
     @Param('businessId') businessId: string,
     @Param('threadId') threadId: string,
-    @Body() body: { body: string; role?: string },
+    @Body() body: AiCoachMessageDto,
   ) {
     return this.inbox.recordOutboundMessage(threadId, body.body, { role: body.role });
   }
@@ -2153,7 +2151,7 @@ export class AiController {
   async assignThreadRole(
     @Param('businessId') businessId: string,
     @Param('threadId') threadId: string,
-    @Body() body: { role: string },
+    @Body() body: AiSetRoleDto,
   ) {
     return this.inbox.assignRole(threadId, body.role);
   }
@@ -2178,16 +2176,7 @@ export class AiController {
   @CrmRateLimit(30, 60_000)
   async createGoal(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      title: string;
-      description?: string;
-      category: string;
-      targetValue?: number;
-      unit?: string;
-      deadline?: string;
-      role?: string;
-      autoActions?: boolean;
-    },
+    @Body() body: CreateBusinessGoalDto,
   ) {
     return this.goalTracker.createGoal(businessId, {
       ...body,
@@ -2213,17 +2202,7 @@ export class AiController {
   async updateGoal(
     @Param('businessId') businessId: string,
     @Param('goalId') goalId: string,
-    @Body() body: Partial<{
-      title: string;
-      description: string;
-      targetValue: number;
-      unit: string;
-      deadline: string;
-      status: string;
-      priority: number;
-      role: string;
-      autoActions: boolean;
-    }>,
+    @Body() body: UpdateBusinessGoalDto,
   ) {
     return this.goalTracker.updateGoal(businessId, goalId, {
       ...body,

@@ -16,6 +16,14 @@ import {
 } from '@nestjs/common';
 import type { Response } from 'express';
 import { appUrl } from '../../core/config/runtime-urls';
+import {
+  CreateCalendarEventDto,
+  KeyBuildCalendarEventDto,
+  KeyCalendarIntentDto,
+  KeyCalendarOrchestrateDto,
+  KeyExecuteCalendarEventDto,
+  UpdateCalendarEventDto,
+} from './dto/calendar.dto';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import {
@@ -439,23 +447,7 @@ export class CalendarController {
   async create(
     @Param('businessId') businessId: string,
     @Req() req: AuthedRequest,
-    @Body()
-    body: {
-      title: string;
-      description?: string | null;
-      type: CalendarEventType;
-      module?: CalendarEventModule;
-      startAt: string;
-      endAt?: string | null;
-      allDay?: boolean;
-      timezone?: string | null;
-      priority?: 'LOW' | 'NORMAL' | 'HIGH' | 'URGENT';
-      visibility?: 'PRIVATE' | 'TEAM' | 'PUBLIC';
-      color?: string | null;
-      contactId?: string | null;
-      assigneeId?: string | null;
-      meta?: Record<string, unknown> | null;
-    },
+    @Body() body: CreateCalendarEventDto,
   ) {
     const userId = requireUser(req);
     if (!body?.title || !body.startAt || !body.type) {
@@ -471,14 +463,7 @@ export class CalendarController {
     @Param('businessId') businessId: string,
     @Param('eventId') eventId: string,
     @Req() req: AuthedRequest,
-    @Body()
-    body: {
-      startAt?: string;
-      endAt?: string | null;
-      status?: CalendarEventStatus;
-      title?: string;
-      description?: string | null;
-    },
+    @Body() body: UpdateCalendarEventDto,
   ) {
     const userId = requireUser(req);
     return this.query.patchEvent(
@@ -515,7 +500,7 @@ export class CalendarController {
   async keyInterpretCalendar(
     @Param('businessId') businessId: string,
     @Req() req: AuthedRequest,
-    @Body() body: { intent: string },
+    @Body() body: KeyCalendarIntentDto,
   ) {
     if (!body.intent?.trim()) {
       return { success: false, error: 'Intent is required' };
@@ -597,7 +582,7 @@ Return ONLY valid JSON in this exact format:
   async keyBuildCalendar(
     @Param('businessId') businessId: string,
     @Req() req: AuthedRequest,
-    @Body() body: { proposedEvent: any },
+    @Body() body: KeyBuildCalendarEventDto,
   ) {
     const userId = requireUser(req);
     try {
@@ -633,7 +618,7 @@ Return ONLY valid JSON in this exact format:
   @Post('businesses/:businessId/key/execute')
   async keyExecuteCalendar(
     @Param('businessId') businessId: string,
-    @Body() body: { eventId: string },
+    @Body() body: KeyExecuteCalendarEventDto,
   ) {
     try {
       const event = await this.query.getEvent(businessId, body.eventId);
@@ -662,7 +647,7 @@ Return ONLY valid JSON in this exact format:
   async keyTalkCalendar(
     @Param('businessId') businessId: string,
     @Req() req: AuthedRequest,
-    @Body() body: { intent: string; autoExecute?: boolean },
+    @Body() body: KeyCalendarOrchestrateDto,
   ) {
     const interpretResult = await this.keyInterpretCalendar(businessId, req, { intent: body.intent });
     if (!interpretResult.success || !interpretResult.proposedEvent) {

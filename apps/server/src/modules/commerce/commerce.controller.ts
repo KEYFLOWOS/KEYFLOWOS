@@ -26,6 +26,27 @@ import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-
 import { sanitizeString } from '../../core/utils/sanitize';
 import { readVisitorIdFromRequest } from '../../core/utils/visitor-cookie';
 import { BulkProductsDto } from './dto/bulk-products.dto';
+import {
+  AttachPaymentEvidenceDto,
+  BulkCreateProductsDto,
+  BulkInvoiceActionDto,
+  BulkQuoteActionDto,
+  CommerceDocumentTemplatesDto,
+  CreateInvoicePayLinkDto,
+  OptionalCurrencyDto,
+  OptionalReasonDto,
+  OptionalRecipientEmailDto,
+  ProductCostProfileDto,
+  PublicInvoiceCheckoutDto,
+  PublicQuoteAcceptDto,
+  PublicQuoteRejectDto,
+  ReplyGmailMessageDto,
+  SendCommerceEmailOptionalDto,
+  SendCommerceEmailRequiredDto,
+  SendGmailMessageDto,
+  SendInvoiceChannelDto,
+  SubmitManualPaymentProofDto,
+} from './dto/commerce-actions.dto';
 import { InvoiceReceiptBuilderService, isSettledForReceiptEmail, ownTenantReceiptBalance } from './invoice-receipt-builder.service';
 import { GmailService } from './gmail.service';
 import { UpdateInvoiceStatusDto } from './dto/update-invoice-status.dto';
@@ -502,14 +523,7 @@ export class CommerceController {
   async upsertProductCostProfile(
     @Param('businessId') businessId: string,
     @Param('productId') productId: string,
-    @Body() body: {
-      sourceCost?: number;
-      shippingEstimate?: number;
-      dutiesEstimate?: number;
-      packagingCost?: number;
-      transactionCost?: number;
-      currency?: string;
-    },
+    @Body() body: ProductCostProfileDto,
   ) {
     const product = await this.prisma.client.product.findFirst({
       where: { id: productId, businessId },
@@ -576,7 +590,7 @@ export class CommerceController {
   async scanProductImage(
     @Param('businessId') businessId: string,
     @UploadedFile() file: Express.Multer.File,
-    @Body() body: { currency?: string },
+    @Body() body: OptionalCurrencyDto,
   ) {
     if (!file) throw new ForbiddenException('Image file is required');
     const base64 = `data:${file.mimetype};base64,${file.buffer.toString('base64')}`;
@@ -603,7 +617,7 @@ export class CommerceController {
   @Post('businesses/:businessId/products/import/confirm')
   async confirmImportedProducts(
     @Param('businessId') businessId: string,
-    @Body() body: { products: CreateProductDto[] },
+    @Body() body: BulkCreateProductsDto,
   ) {
     if (!body.products || !Array.isArray(body.products) || body.products.length === 0) {
       throw new ForbiddenException('At least one product is required');
@@ -710,7 +724,7 @@ export class CommerceController {
     @GuardedBusinessId() businessId: string | undefined,
     @Param('invoiceId') invoiceId: string,
     @Req() req: any,
-    @Body() body: { reason?: string },
+    @Body() body: OptionalReasonDto,
   ) {
     return toInvoiceWriteResponse(
       await this.commerce.markInvoicePaymentFailed(invoiceId, req?.user?.id, body?.reason, this.requireGuardedTenant(businessId)),
@@ -794,7 +808,7 @@ export class CommerceController {
   @Patch('businesses/:businessId/document-templates')
   async setDocumentTemplate(
     @Param('businessId') businessId: string,
-    @Body() body: { invoiceTemplate?: 'classic' | 'modern' | 'minimal'; quoteTemplate?: 'classic' | 'modern' | 'minimal' },
+    @Body() body: CommerceDocumentTemplatesDto,
     @Req() req: { user?: { id?: string; role?: string } },
   ) {
     const owners = this.profileOwners;
@@ -1048,7 +1062,7 @@ export class CommerceController {
   @Patch('businesses/:businessId/invoices/bulk')
   async bulkUpdateInvoices(
     @Param('businessId') businessId: string,
-    @Body() body: { ids: string[]; action: 'send' | 'void' | 'delete' },
+    @Body() body: BulkInvoiceActionDto,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -1062,7 +1076,7 @@ export class CommerceController {
   @Patch('businesses/:businessId/quotes/bulk')
   async bulkUpdateQuotes(
     @Param('businessId') businessId: string,
-    @Body() body: { ids: string[]; action: 'send' | 'reject' | 'delete' },
+    @Body() body: BulkQuoteActionDto,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'quote');
@@ -1240,7 +1254,7 @@ export class CommerceController {
   @Post('public/quotes/:token/accept')
   acceptPublicQuote(
     @Param('token') token: string,
-    @Body() body: { visitorId?: string; termsVersion?: unknown } | undefined,
+    @Body() body: PublicQuoteAcceptDto | undefined,
     @Req() req: Request,
   ) {
     const visitorId =
@@ -1254,7 +1268,7 @@ export class CommerceController {
   @Post('public/quotes/:token/reject')
   rejectPublicQuote(
     @Param('token') token: string,
-    @Body() body: { reason?: string; visitorId?: string },
+    @Body() body: PublicQuoteRejectDto,
     @Req() req: Request,
   ) {
     const visitorId =
@@ -1567,7 +1581,7 @@ export class CommerceController {
   @Post('businesses/:businessId/gmail/messages/send')
   sendGmailMessage(
     @Param('businessId') businessId: string,
-    @Body() body: { to: string; subject: string; htmlBody: string },
+    @Body() body: SendGmailMessageDto,
   ) {
     return this.gmail.sendEmail({
       businessId,
@@ -1583,7 +1597,7 @@ export class CommerceController {
   replyGmailThread(
     @Param('businessId') businessId: string,
     @Param('threadId') threadId: string,
-    @Body() body: { inReplyTo: string; to: string; subject: string; htmlBody: string },
+    @Body() body: ReplyGmailMessageDto,
   ) {
     return this.gmail.sendReply({
       businessId,
@@ -1601,7 +1615,7 @@ export class CommerceController {
   async sendQuoteEmail(
     @Param('businessId') businessId: string,
     @Param('quoteId') quoteId: string,
-    @Body() body: { recipientEmail: string; message?: string },
+    @Body() body: SendCommerceEmailRequiredDto,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'quote');
@@ -1760,7 +1774,7 @@ export class CommerceController {
   async sendInvoiceEmail(
     @Param('businessId') businessId: string,
     @Param('invoiceId') invoiceId: string,
-    @Body() body: { recipientEmail?: string; message?: string },
+    @Body() body: SendCommerceEmailOptionalDto,
     @Req() req: any,
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -1806,7 +1820,7 @@ export class CommerceController {
   async sendInvoiceReminder(
     @Param('businessId') businessId: string,
     @Param('invoiceId') invoiceId: string,
-    @Body() body: { recipientEmail?: string; message?: string; channel?: 'email' | 'whatsapp' | 'manual' } | undefined,
+    @Body() body: SendInvoiceChannelDto | undefined,
     @Req() req: any,
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -1839,7 +1853,7 @@ export class CommerceController {
   async resendInvoiceReceipt(
     @Param('businessId') businessId: string,
     @Param('invoiceId') invoiceId: string,
-    @Body() body: { recipientEmail?: string },
+    @Body() body: OptionalRecipientEmailDto,
     @Req() req: any,
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -2032,13 +2046,7 @@ export class CommerceController {
   async recordPaymentFromEvidence(
     @Param('businessId') businessId: string,
     @Param('invoiceId') invoiceId: string,
-    @Body() body: {
-      evidenceUrl: string;
-      evidenceMimeType: string;
-      filename: string;
-      source: 'drive' | 'upload';
-      driveFileId?: string;
-    },
+    @Body() body: AttachPaymentEvidenceDto,
     @Req() req: { user?: { id?: string; role?: string } },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -2090,13 +2098,7 @@ export class CommerceController {
   @Post('businesses/:businessId/payments/extract-evidence')
   async extractPaymentEvidence(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      evidenceUrl: string;
-      evidenceMimeType: string;
-      filename: string;
-      source: 'drive' | 'upload';
-      driveFileId?: string;
-    },
+    @Body() body: AttachPaymentEvidenceDto,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -2220,7 +2222,7 @@ export class CommerceController {
   async refundPayment(
     @Param('businessId') businessId: string,
     @Param('paymentId') paymentId: string,
-    @Body() body: { reason?: string },
+    @Body() body: OptionalReasonDto,
     @Req() req: { user?: { id?: string; role?: string } },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -2267,7 +2269,7 @@ export class CommerceController {
   async confirmPaymentClaim(
     @Param('businessId') businessId: string,
     @Param('claimId') claimId: string,
-    @Body() body: { amount?: unknown; reference?: string; notes?: string },
+    @Body() body: SubmitManualPaymentProofDto,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -2299,7 +2301,7 @@ export class CommerceController {
   async createPaymentLink(
     @Param('businessId') businessId: string,
     @Param('invoiceId') invoiceId: string,
-    @Body() body: { expiresInDays?: number },
+    @Body() body: CreateInvoicePayLinkDto,
     @Req() req?: { user?: { id?: string; role?: string } },
   ) {
     await this.assertSuperAdminMayWriteRevenue(req, businessId, 'invoice');
@@ -2392,7 +2394,7 @@ export class CommerceController {
   @Post('public/invoice-link/:token/payment-intent')
   recordPaymentIntentByToken(
     @Param('token') token: string,
-    @Body() body: { method: string; amount?: unknown },
+    @Body() body: PublicInvoiceCheckoutDto,
   ) {
     const method = sanitizeString(body?.method ?? '', 50) ?? '';
     // R0-22: the amount is passed through as sent. It used to be dropped when

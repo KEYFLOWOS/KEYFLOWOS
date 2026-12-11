@@ -21,6 +21,24 @@ import {
   looksDateOnly,
 } from './ledger-balance.service';
 import { FinanceOverviewService } from './finance-overview.service';
+import {
+  BulkCreateExchangeRatesDto,
+  CategorizeBankTransactionsDto,
+  CreateBankReconciliationDto,
+  CreateCashReserveDto,
+  CreateJournalEntryDto,
+  DisposeFixedAssetDto,
+  EmailAccountantPackDto,
+  ExportAccountantPackDto,
+  FinanceDateRangeDto,
+  MatchBankTransactionDto,
+  ResolveFinanceDiscrepancyDto,
+  RunDepreciationAsOfDto,
+  SyncBankFeedCursorDto,
+  TaxFilingDueDateDto,
+  TaxFilingPaymentDto,
+  UpdateCashReserveDto,
+} from './dto/finance.dto';
 import { FinanceAccountsService, type CreateAccountInput, type UpdateAccountInput } from './finance-accounts.service';
 import { FinanceCoaService, type CreateCoaInput, type UpdateCoaInput } from './finance-coa.service';
 import { FinanceTaxRateService, type UpsertTaxRateInput } from './finance-tax-rate.service';
@@ -137,14 +155,7 @@ export class FinanceController {
   @Post('journal-entries')
   async createJournalEntry(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      date: string;
-      description: string;
-      reference?: string;
-      notes?: string;
-      currency?: string;
-      entries: Array<{ accountId: string; debit?: number; credit?: number; memo?: string }>;
-    },
+    @Body() body: CreateJournalEntryDto,
     @Req() req: Request,
   ) {
     const userId = (req as any).user?.id as string | undefined;
@@ -493,7 +504,7 @@ export class FinanceController {
   async resolveIntelAction(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { resolution?: string | null },
+    @Body() body: ResolveFinanceDiscrepancyDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -808,7 +819,7 @@ export class FinanceController {
   @Post('bank-rules/apply')
   async applyBankRules(
     @Param('businessId') businessId: string,
-    @Body() body: { bankTransactionIds: string[] },
+    @Body() body: CategorizeBankTransactionsDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -821,7 +832,7 @@ export class FinanceController {
   async applyBankRulesToAccount(
     @Param('businessId') businessId: string,
     @Param('accountId') accountId: string,
-    @Body() body: { since?: string; until?: string },
+    @Body() body: FinanceDateRangeDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1066,7 +1077,7 @@ export class FinanceController {
   async manualMatch(
     @Param('businessId') businessId: string,
     @Param('bankTransactionId') bankTransactionId: string,
-    @Body() body: { transactionId: string },
+    @Body() body: MatchBankTransactionDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1116,7 +1127,7 @@ export class FinanceController {
   @Post('reconciliations')
   async createReconciliation(
     @Param('businessId') businessId: string,
-    @Body() body: { accountId: string; periodStart: string; periodEnd: string; statementBalance: number | string; notes?: string | null },
+    @Body() body: CreateBankReconciliationDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1246,7 +1257,7 @@ export class FinanceController {
   async fileTaxLiability(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { dueDate?: string | null; notes?: string | null },
+    @Body() body: TaxFilingDueDateDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1264,7 +1275,7 @@ export class FinanceController {
   async payTaxLiability(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { paymentDate?: string; notes?: string | null },
+    @Body() body: TaxFilingPaymentDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1320,7 +1331,7 @@ export class FinanceController {
   fileTaxLiabilityAlias(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { dueDate?: string | null; notes?: string | null },
+    @Body() body: TaxFilingDueDateDto,
     @Req() req: any,
   ) { return this.fileTaxLiability(businessId, id, body, req); }
 
@@ -1330,7 +1341,7 @@ export class FinanceController {
   payTaxLiabilityAlias(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { paymentDate?: string; notes?: string | null },
+    @Body() body: TaxFilingPaymentDto,
     @Req() req: any,
   ) { return this.payTaxLiability(businessId, id, body, req); }
 
@@ -1379,11 +1390,7 @@ export class FinanceController {
   @Post('accountant-export')
   async accountantExportSigned(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      periodStart?: string; periodEnd?: string;
-      start?: string; end?: string;
-      basis?: 'CASH' | 'ACCRUAL'; expiresIn?: number;
-    },
+    @Body() body: ExportAccountantPackDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1478,14 +1485,7 @@ export class FinanceController {
   @Post('accountant-export/email')
   async accountantExportEmailSend(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      periodStart?: string; periodEnd?: string;
-      start?: string; end?: string;
-      basis?: 'CASH' | 'ACCRUAL';
-      to?: string | null;
-      message?: string | null;
-      saveRecipient?: boolean;
-    },
+    @Body() body: EmailAccountantPackDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1542,7 +1542,7 @@ export class FinanceController {
   @Post('reserves')
   async createReserve(
     @Param('businessId') businessId: string,
-    @Body() body: { name: string; purpose: string; targetAmount?: number; currentAmount?: number; currency?: string },
+    @Body() body: CreateCashReserveDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1556,7 +1556,7 @@ export class FinanceController {
   async updateReserve(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: Partial<{ name: string; purpose: string; targetAmount: number; currentAmount: number; status: string }>,
+    @Body() body: UpdateCashReserveDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);
@@ -1781,7 +1781,7 @@ export class FinanceController {
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('settings', 'admin')
   @Post('bank-connections/:id/sync')
-  async syncBankConnection(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: { cursor?: string }, @Req() req: any) {
+  async syncBankConnection(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: SyncBankFeedCursorDto, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.bankConnections.recordSync(businessId, id, body.cursor);
   }
@@ -1821,7 +1821,7 @@ export class FinanceController {
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
   @Post('exchange-rates/bulk')
-  async bulkCreateExchangeRates(@Param('businessId') businessId: string, @Body() body: { rates: CreateExchangeRateInput[] }, @Req() req: any) {
+  async bulkCreateExchangeRates(@Param('businessId') businessId: string, @Body() body: BulkCreateExchangeRatesDto, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     return this.exchangeRates.bulkCreate(businessId, body.rates);
   }
@@ -1883,7 +1883,7 @@ export class FinanceController {
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('revenue', 'write')
   @Post('fixed-assets/:id/depreciate')
-  async depreciateFixedAsset(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: { asOf?: string }, @Req() req: any) {
+  async depreciateFixedAsset(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: RunDepreciationAsOfDto, @Req() req: any) {
     await this.ensureAccess(req.user.id, businessId);
     if (body.asOf) {
       const asOfDate = new Date(body.asOf);
@@ -1911,7 +1911,7 @@ export class FinanceController {
   async disposeFixedAsset(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { proceeds: number; disposalDate?: string },
+    @Body() body: DisposeFixedAssetDto,
     @Req() req: any,
   ) {
     await this.ensureAccess(req.user.id, businessId);

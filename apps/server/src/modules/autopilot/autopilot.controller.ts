@@ -8,6 +8,16 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { AiUsageService } from '../ai/ai-usage.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import {
+  CreateAutopilotTaskDto,
+  ExecuteAutopilotActionDto,
+  KeyBuildDelegationLoopDto,
+  KeyDelegationIntentDto,
+  KeyExecuteDelegationLoopDto,
+  KeyOrchestrateDelegationDto,
+  UpdateAutopilotTaskStatusDto,
+  UpdateDelegationLoopDto,
+} from './dto/autopilot.dto';
 
 /** The authenticated member resolving an approval (V1-31b); 401 without one. */
 function resolvingUserId(req: { user?: { id?: string } } | undefined): string {
@@ -67,19 +77,7 @@ export class AutopilotController {
   @Post('tasks')
   async createTask(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      title: string;
-      description?: string;
-      category: string;
-      priority?: string;
-      autoExecutable?: boolean;
-      requiresApproval?: boolean;
-      approvalData?: Record<string, unknown>;
-      scheduledFor?: string;
-      dueDate?: string;
-      relatedType?: string;
-      relatedId?: string;
-    }
+    @Body() body: CreateAutopilotTaskDto
   ) {
     return this.autopilotService.createTask({
       businessId,
@@ -108,7 +106,7 @@ export class AutopilotController {
   async updateTaskStatus(
     @Param('businessId') businessId: string,
     @Param('taskId') taskId: string,
-    @Body() body: { status: string },
+    @Body() body: UpdateAutopilotTaskStatusDto,
     @Req() req: { user?: { id?: string } },
   ) {
     const userId = resolvingUserId(req);
@@ -172,12 +170,7 @@ export class AutopilotController {
   async generateDraft(
     @Param('businessId') businessId: string,
     @Param('actionId') actionId: string,
-    @Body() body: {
-      type: 'follow_up' | 'birthday' | 'payment_reminder' | 'check_in' | 'offer' | 'review_request' | 'referral_request' | 'thank_you' | 're_engage';
-      contactId: string;
-      contactName: string;
-      description: string;
-    }
+    @Body() body: ExecuteAutopilotActionDto
   ) {
     return this.autopilotAiService.generateDraft(businessId, {
       id: actionId,
@@ -230,7 +223,7 @@ export class AutopilotController {
   async updateLoop(
     @Param('businessId') businessId: string,
     @Param('loopId') loopId: string,
-    @Body() body: { enabled?: boolean; config?: Record<string, unknown>; intervalMin?: number },
+    @Body() body: UpdateDelegationLoopDto,
   ) {
     return this.delegationLoopService.updateLoop(businessId, loopId, body);
   }
@@ -257,7 +250,7 @@ export class AutopilotController {
   @Post('key/interpret')
   async keyInterpretDelegation(
     @Param('businessId') businessId: string,
-    @Body() body: { intent: string },
+    @Body() body: KeyDelegationIntentDto,
   ) {
     if (!body.intent?.trim()) {
       return { success: false, error: 'Intent is required' };
@@ -327,7 +320,7 @@ Return ONLY valid JSON in this exact format:
   @Post('key/build')
   async keyBuildDelegation(
     @Param('businessId') businessId: string,
-    @Body() body: { recommendedLoopType: string; proposedConfig?: Record<string, unknown>; enabled?: boolean },
+    @Body() body: KeyBuildDelegationLoopDto,
   ) {
     try {
       const loop = await this.prisma.client.delegationLoop.findFirst({
@@ -367,7 +360,7 @@ Return ONLY valid JSON in this exact format:
   @Post('key/execute')
   async keyExecuteDelegation(
     @Param('businessId') businessId: string,
-    @Body() body: { loopId: string },
+    @Body() body: KeyExecuteDelegationLoopDto,
   ) {
     try {
       const result = await this.delegationLoopService.runLoop(businessId, body.loopId);
@@ -396,7 +389,7 @@ Return ONLY valid JSON in this exact format:
   @Post('key/talk')
   async keyTalkDelegation(
     @Param('businessId') businessId: string,
-    @Body() body: { intent: string; autoExecute?: boolean },
+    @Body() body: KeyOrchestrateDelegationDto,
   ) {
     const interpretResult = await this.keyInterpretDelegation(businessId, body);
     if (!interpretResult.success || !interpretResult.recommendedLoopType) {
