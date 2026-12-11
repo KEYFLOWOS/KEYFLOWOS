@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T18:38:57Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 556,
+  "prTitle": "security(lc-d41/wave40a): enforce AuthGuard on Omnichannel/Device (-31 open routes) and annotate 26 public controllers with @Public(reason) (EG-012)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/556",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave40a-default-deny-public-annotations-batch1-eg012",
+  "headRefOid": "ddcf5ee91d3a7994d21803782c8df3fa3c8b71da",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
