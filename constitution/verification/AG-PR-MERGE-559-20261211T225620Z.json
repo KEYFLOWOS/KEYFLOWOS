@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T22:56:20Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 559,
+  "prTitle": "LC-D41 Wave 40b (EG-012): Close -19 open routes (Flow/Push/Trash) + @Public annotations on Identity/Payments",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/559",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave40b-default-deny-public-annotations-batch2-eg012",
+  "headRefOid": "d34e1e3eede3f7b3211b7878d188af9fd9adb3f3",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
