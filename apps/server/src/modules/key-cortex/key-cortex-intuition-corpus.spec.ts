@@ -48,9 +48,7 @@ function makeService(prisma: PrismaStub) {
   return new KeyCortexIntuitionService(
     prisma as never,
     noop as never,
-    noop as never,
-    noop as never,
-    noop as never,
+    noop as never,    noop as never,
   );
 }
 

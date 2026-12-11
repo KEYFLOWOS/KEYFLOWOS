@@ -457,9 +457,7 @@ beforeAll(async () => {
   };
   const docIntel = new DocumentIntelligenceService(
     prisma,
-    events,
-    {} as any,
-    { log: async () => undefined } as any,
+    events,    { log: async () => undefined } as any,
     {} as any,
     { trackAndComplete: async () => ({ content: JSON.stringify(extraction), toolCalls: [], usage }) } as any,
     { get: () => undefined } as any,

@@ -1,5 +1,4 @@
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
 import { KeyCortexGenomeBridgeService } from './key-cortex-genome-bridge.service';
@@ -18,8 +17,6 @@ export class KeyCortexInteractionService {
   private readonly logger = new Logger(KeyCortexInteractionService.name);
 
   constructor(
-    @Inject(ModelGatewayService)
-    private readonly modelGateway: ModelGatewayService,
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
     private readonly genomeContextService: KeyCortexGenomeContextService,

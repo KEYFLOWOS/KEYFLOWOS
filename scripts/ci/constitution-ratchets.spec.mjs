@@ -78,8 +78,8 @@ test("EG-014 (BAN-003): RND-P shrink-only allowlist on direct ModelGatewayServic
   for (const f of SERVER_SRC_FILES) {
     const rel = path.relative(ROOT, f).replace(/\\/g, "/");
     if (rel.includes("model-gateway")) continue;
-    const txt = fs.readFileSync(f, "utf8");
-    if (/\bModelGatewayService\b/.test(txt) && !allowed.has(rel)) {
+    const code = stripJsComments(fs.readFileSync(f, "utf8"));
+    if (/\bModelGatewayService\b/.test(code) && !allowed.has(rel)) {
       newOffenders.push(rel);
     }
   }

@@ -485,10 +485,10 @@ beforeAll(async () => {
     return new (KeyCortexConsciousnessService as any)(
       new KeyCortexEmotionService(prisma, aiUsage as any),
       new KeyCortexReasoningEngineService(aiUsage as any, context),
-      new KeyCortexReflectionService(prisma, events, noInsights as any, genomeBridge, modelGateway as any, aiUsage as any),
-      new KeyCortexIntuitionService(prisma, events, context, modelGateway as any, aiUsage as any),
+      new KeyCortexReflectionService(prisma, events, noInsights as any, genomeBridge, aiUsage as any),
+      new KeyCortexIntuitionService(prisma, events, context, aiUsage as any),
       new KeyCortexMetacognitionService(prisma, events, evidence),
-      new KeyCortexCreativityService(prisma, modelGateway as any, aiUsage as any, context, noInsights as any),
+      new KeyCortexCreativityService(prisma, aiUsage as any, context, noInsights as any),
       new KeyCortexEthicsService(prisma, events),
       new KeyCortexTemporalReasoningService(prisma, context),
       context,

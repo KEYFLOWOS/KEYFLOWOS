@@ -61,9 +61,7 @@ function makeService() {
     prisma as never,
     eventService as never,
     insightService as never,
-    genomeBridge as never,
-    modelGateway as never,
-    aiUsage as never,
+    genomeBridge as never,    aiUsage as never,
   );
   return { service, prisma, eventService };
 }
@@ -151,9 +149,7 @@ describe('KeyCortexReflectionService', () => {
         prisma as never,
         { getEvents: vi.fn().mockRejectedValue(new Error('x')), logDecision: vi.fn(), logInsight: vi.fn() } as never,
         { generateRecommendations: vi.fn().mockRejectedValue(new Error('x')) } as never,
-        { getGenomeIntelligence: vi.fn().mockRejectedValue(new Error('x')), updateDnaScore: vi.fn(), getRankedRecommendations: vi.fn().mockResolvedValue([]) } as never,
-        { complete: vi.fn().mockRejectedValue(new Error('x')) } as never,
-        { trackAndComplete: vi.fn().mockRejectedValue(new Error('x')) } as never,
+        { getGenomeIntelligence: vi.fn().mockRejectedValue(new Error('x')), updateDnaScore: vi.fn(), getRankedRecommendations: vi.fn().mockResolvedValue([]) } as never,        { trackAndComplete: vi.fn().mockRejectedValue(new Error('x')) } as never,
       );
       await expect(svc.reflect('biz_1', 'reflection')).resolves.toBeDefined();
     });

@@ -877,7 +877,7 @@ describe('V1-86 (FU-UNTRUSTED-INBOUND-FENCE): inbound customer messages & storef
           }),
         };
 
-        const svc = new StorefrontIntelligenceService(prisma, {} as any, aiUsage as any);
+        const svc = new StorefrontIntelligenceService(prisma, aiUsage as any);
         await svc.regenerate(ID.biz, 30);
 
         expect(captured).toHaveLength(1);

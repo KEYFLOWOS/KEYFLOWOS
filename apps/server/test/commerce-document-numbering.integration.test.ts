@@ -347,9 +347,7 @@ beforeAll(async () => {
   // result), governance auto-approves, and the AI services it never reaches are stubs.
   intake = new DocumentIntelligenceService(
     prismaService,
-    eventStub as any,
-    stub(),
-    stub(),
+    eventStub as any,    stub(),
     { evaluateAutoApproval: async () => ({ autoApproved: true }) } as any,
     stub(),
     { get: (token: unknown) => (token === CommerceService ? commerce : stub()) } as any,

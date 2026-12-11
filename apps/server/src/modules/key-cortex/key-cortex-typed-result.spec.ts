@@ -289,9 +289,7 @@ function createReasoningService(
     modelGateway as any,
     prisma as any,
   );
-  const interactionService = new KeyCortexInteractionService(
-    modelGateway as any,
-    prisma as any,
+  const interactionService = new KeyCortexInteractionService(    prisma as any,
     redis as any,
     genomeContextService,
   );
@@ -316,9 +314,7 @@ function createReasoningService(
     moodDetectionService,
   );
 
-  return new KeyCortexReasoningService(
-    modelGateway as any,
-    prisma as any,
+  return new KeyCortexReasoningService(    prisma as any,
     redis as any,
     personalityService as any,
     contextService as any,
