@@ -21,7 +21,15 @@ export type AuthEvent =
   // Recorded on failure as well as success: repeated failures here mean
   // something is guessing the CURRENT password while holding a valid session
   // token, which is a materially different signal from a failed login.
-  | 'password_changed';
+  | 'password_changed'
+  // LC-D41 (EG-017): tenant MFA lifecycle + per-account lockout audit trail.
+  | 'mfa_enroll_started'
+  | 'mfa_enabled'
+  | 'mfa_disabled'
+  | 'mfa_challenge_failed'
+  | 'mfa_recovery_used'
+  | 'mfa_recovery_regenerated'
+  | 'account_locked';
 
 export type AuthOutcome = 'success' | 'failure' | 'rate_limited' | 'error';
 
@@ -119,6 +127,7 @@ export class AuthSecurityService {
     // the current-password check from a rotating address, and would punish an
     // office where several people change passwords the same afternoon.
     CHANGE_PASSWORD_USER: { scope: 'change_password:user', limit: 5, windowMs: 60 * 60_000 },
+    MFA_VERIFY_USER: { scope: 'mfa_verify:user', limit: 10, windowMs: 15 * 60_000 },
   } as const satisfies Record<string, RateLimitRule>;
 
   private lastPruneAt = 0;
