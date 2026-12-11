@@ -222,7 +222,7 @@ export class AiSetRoleDto {
 export class CreateBusinessGoalDto {
   @IsString() @MaxLength(300) title!: string;
   @IsOptional() @IsString() @MaxLength(5000) description?: string;
-  @IsString() @MaxLength(128) category!: string;
+  @IsOptional() @IsString() @MaxLength(128) category!: string;
   @IsOptional() @IsNumber() targetValue?: number;
   @IsOptional() @IsString() @MaxLength(64) unit?: string;
   @IsOptional() @IsString() @MaxLength(64) deadline?: string;
