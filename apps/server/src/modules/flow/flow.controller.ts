@@ -16,6 +16,7 @@ import {
 } from '@nestjs/common';
 import { FlowService } from './flow.service';
 import { ActivityService } from './activity.service';
+import { UpdateCrossModuleWorkflowDto } from './dto/update-cross-module-workflow.dto';
 import { CrossModuleAgentService } from './cross-module-agent.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
@@ -92,7 +93,7 @@ export class FlowController {
   async updateCrossModuleWorkflow(
     @Param('businessId') businessId: string,
     @Param('workflowKey') workflowKey: string,
-    @Body() body: { enabled?: boolean; config?: any },
+    @Body() body: UpdateCrossModuleWorkflowDto,
   ) {
     return this.crossModuleAgent.updateWorkflow(businessId, workflowKey, body);
   }

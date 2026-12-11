@@ -6,6 +6,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { CrmRateLimitGuard, CrmRateLimit } from './guards/rate-limit.guard';
 import { CrmDealsService } from './crm-deals.service';
+import { MoveDealStageDto } from './dto/move-deal-stage.dto';
 import {
   BulkMoveStageDto,
   CreateDealDto,
@@ -333,7 +334,7 @@ export class CrmDealsController {
   moveStage(
     @Param('businessId') businessId: string,
     @Param('dealId') dealId: string,
-    @Body() body: { stageId: string },
+    @Body() body: MoveDealStageDto,
     @Req() req: any,
   ) {
     return this.deals.moveStage({ businessId, dealId, stageId: body.stageId, actorId: req?.user?.id });

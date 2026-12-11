@@ -16,6 +16,7 @@ import {
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { ExecuteGoalPlanOptionsDto } from './dto/execute-goal-plan-options.dto';
 import { GuardedBusinessId } from '../../core/auth/request-business-id';
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { KeyCortexPlannerService, CreateGoalInput } from './key-cortex-planner.service';
@@ -320,7 +321,7 @@ export class KeyCortexGoalsController {
   @RequireModuleScope('ai', 'write')
   async executePlan(
     @Param('planId') planId: string,
-    @Body() options: { traceId?: string; skipApproval?: boolean },
+    @Body() options: ExecuteGoalPlanOptionsDto,
     @GuardedBusinessId() businessId: string,
     @CurrentUser() user?: AuthenticatedUser,
   ) {

@@ -16,6 +16,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { InteractionClassifierService } from './interaction-classifier.service';
 import { ProfitTrajectoryService } from './profit-trajectory.service';
 import { ResponseDraftService } from './response-draft.service';
+import { CreateOmnichannelTriggerDto } from './dto/create-omnichannel-trigger.dto';
 import { ConsentService } from './consent.service';
 import { TriggerDefinitionService } from './trigger-definition.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
@@ -282,7 +283,7 @@ export class OmnichannelController {
   @Post('triggers')
   async createTrigger(
     @Param('businessId') businessId: string,
-    @Body() body: { channel: string; eventType: string; name: string; condition: Record<string, unknown>; actions: Record<string, unknown>[]; enabled?: boolean },
+    @Body() body: CreateOmnichannelTriggerDto,
   ) {
     return this.triggers.createTrigger(businessId, body);
   }

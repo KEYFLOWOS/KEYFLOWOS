@@ -16,6 +16,7 @@ import { EvalHarnessService, runIsGreen } from './eval-harness.service';
 import { SelfAssessmentService } from './self-assessment.service';
 import { DigitalEmployeeAcceptanceService } from './digital-employee-acceptance.service';
 import { ValueLearningService } from './value-learning.service';
+import { RunKeyCortexEvalDto } from './dto/run-key-cortex-eval.dto';
 import { ComplianceMapService } from '../key-autonomy/compliance-map.service';
 
 /**
@@ -123,7 +124,7 @@ export class KeyCortexAuditController {
   @Post('eval/run')
   @UseGuards(ModuleScopeGuard)
   @RequireModuleScope('ai', 'write')
-  async runEval(@Body() body: { suite?: string }) {
+  async runEval(@Body() body: RunKeyCortexEvalDto) {
     const results = body.suite
       ? [await this.evalHarness.runSuite(body.suite)]
       : await this.evalHarness.runAll();
