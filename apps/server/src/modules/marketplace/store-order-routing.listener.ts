@@ -1,6 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent, EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { FulfillmentRoutingService } from './fulfillment-routing.service';
 import type { StoreOrderRoutingFailedPayload } from '../../core/event-bus/events.types';
 
@@ -46,48 +47,23 @@ export class StoreOrderRoutingListener {
   @OnEvent('store_order.paid', { async: true })
   async onStoreOrderPaid(payload: StoreOrderPaidPayload) {
     const orderId = payload?.order?.id;
-    if (!orderId) return;
-    if (!(await this.isStoredOrderPaid(payload.businessId, orderId))) return;
-    try {
-      const routes = (await this.routing.routeOrder(payload.businessId, orderId)) as
-        | FulfillmentRoute[]
-        | null
-        | undefined;
-      const strategies = Array.from(
-        new Set((routes ?? []).map((r) => r?.strategy).filter((s): s is string => Boolean(s))),
-      );
-
-      const order = await this.prisma.client.marketplaceOrder.findFirst({
-        where: { id: orderId, businessId: payload.businessId },
-        select: { customerEmail: true, customerName: true },
-      });
-      let contactId: string | null = null;
-      if (order?.customerEmail) {
-        const contact = await this.prisma.client.contact.findFirst({
-          where: { businessId: payload.businessId, email: order.customerEmail, deletedAt: null },
-          select: { id: true },
-        });
-        contactId = contact?.id ?? null;
-      }
-
-      this.events.emit('store_order.fulfillment_routed', {
-        orderId,
-        businessId: payload.businessId,
-        contactId,
-        strategies,
-        routeCount: routes?.length ?? 0,
-      });
-    } catch (err: any) {
-      const errMsg = (err as Error).message;
-      this.logger.warn(
-        `store_order.paid → routeOrder failed for ${orderId}: ${errMsg}`,
-      );
-      let contactId: string | null = null;
+    if (!orderId || !payload?.businessId) return;
+    return runForTenant(payload.businessId, async () => {
+      if (!(await this.isStoredOrderPaid(payload.businessId, orderId))) return;
       try {
+        const routes = (await this.routing.routeOrder(payload.businessId, orderId)) as
+          | FulfillmentRoute[]
+          | null
+          | undefined;
+        const strategies = Array.from(
+          new Set((routes ?? []).map((r) => r?.strategy).filter((s): s is string => Boolean(s))),
+        );
+
         const order = await this.prisma.client.marketplaceOrder.findFirst({
           where: { id: orderId, businessId: payload.businessId },
-          select: { customerEmail: true },
+          select: { customerEmail: true, customerName: true },
         });
+        let contactId: string | null = null;
         if (order?.customerEmail) {
           const contact = await this.prisma.client.contact.findFirst({
             where: { businessId: payload.businessId, email: order.customerEmail, deletedAt: null },
@@ -95,17 +71,44 @@ export class StoreOrderRoutingListener {
           });
           contactId = contact?.id ?? null;
         }
+
+        this.events.emit('store_order.fulfillment_routed', {
+          orderId,
+          businessId: payload.businessId,
+          contactId,
+          strategies,
+          routeCount: routes?.length ?? 0,
+        });
       } catch (err: any) {
-          this.logger.warn(`; do not block the failure event: ${err instanceof Error ? err.message : err}`);
-        }
-      const failurePayload: StoreOrderRoutingFailedPayload = {
-        businessId: payload.businessId,
-        orderId,
-        contactId,
-        error: errMsg.slice(0, 500),
-      };
-      this.events.emit('store_order.routing_failed', failurePayload);
-    }
+        const errMsg = (err as Error).message;
+        this.logger.warn(
+          `store_order.paid → routeOrder failed for ${orderId}: ${errMsg}`,
+        );
+        let contactId: string | null = null;
+        try {
+          const order = await this.prisma.client.marketplaceOrder.findFirst({
+            where: { id: orderId, businessId: payload.businessId },
+            select: { customerEmail: true },
+          });
+          if (order?.customerEmail) {
+            const contact = await this.prisma.client.contact.findFirst({
+              where: { businessId: payload.businessId, email: order.customerEmail, deletedAt: null },
+              select: { id: true },
+            });
+            contactId = contact?.id ?? null;
+          }
+        } catch (err: any) {
+            this.logger.warn(`; do not block the failure event: ${err instanceof Error ? err.message : err}`);
+          }
+        const failurePayload: StoreOrderRoutingFailedPayload = {
+          businessId: payload.businessId,
+          orderId,
+          contactId,
+          error: errMsg.slice(0, 500),
+        };
+        this.events.emit('store_order.routing_failed', failurePayload);
+      }
+    });
   }
 
   /** W9-STORE-PAID-LISTENERS (V18-T2; D-18): the order, read in the event's business, is stored PAID. */

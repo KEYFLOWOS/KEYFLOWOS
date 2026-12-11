@@ -1,6 +1,7 @@
 import { BadRequestException, ConflictException, ForbiddenException, Injectable, Logger, Inject, forwardRef } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { lockBusinessMeta } from '../../core/prisma/business-meta';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -899,12 +900,14 @@ export class WhatsAppService {
       // here (bad stored data, provider error, config lookup) is caught, the row
       // is marked FAILED, and the loop moves on to the other tenants' messages.
       try {
-        await this.deliverRow(msg.businessId, msg.id, msg.whatsappContact.phoneNumber, {
-          to: msg.whatsappContact.phoneNumber,
-          body: msg.body ?? '',
-          templateName: msg.templateName ?? undefined,
-          templateData: toTemplateData(msg.templateParams as string[] | null),
-        });
+        await runForTenant(msg.businessId, () =>
+          this.deliverRow(msg.businessId, msg.id, msg.whatsappContact.phoneNumber, {
+            to: msg.whatsappContact.phoneNumber,
+            body: msg.body ?? '',
+            templateName: msg.templateName ?? undefined,
+            templateData: toTemplateData(msg.templateParams as string[] | null),
+          }),
+        );
       } catch (e) {
         this.logger.error(`Scheduled WhatsApp ${msg.id} failed to dispatch: ${(e as Error).message}`);
         await this.prisma.client.whatsAppMessage

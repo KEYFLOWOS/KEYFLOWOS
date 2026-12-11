@@ -1,6 +1,7 @@
 import { Injectable, Logger, Inject, OnModuleInit } from '@nestjs/common';
 import { Interval } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { GenomeSignalService } from '../business-genome/key-genome/genome-signal.service';
 import { runGuarded } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
@@ -169,7 +170,7 @@ export class TemporalFlowGenomeBridgeService implements OnModuleInit {
 
       for (const row of rows) {
         try {
-          await this.detectPatterns(row.businessId);
+          await runForTenant(row.businessId, () => this.detectPatterns(row.businessId));
         } catch (err: unknown) {
           this.logger.warn(`Pattern detection failed for ${row.businessId}: ${err instanceof Error ? err.message : String(err)}`);
         }
