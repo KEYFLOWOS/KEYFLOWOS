@@ -9,7 +9,7 @@ RESULTS = []
 
 def sandbox():
     d = tempfile.mkdtemp(prefix="orch-")
-    for sub in ("tools", "ledgers", "state", "scope", "schemas", "outbox", "messages", "runs", "decisions", "evals", "library", "constitution", "runbooks", "tests"):
+    for sub in ("tools", "ledgers", "state", "scope", "schemas", "outbox", "messages", "runs", "decisions", "reviews", "evals", "library", "constitution", "runbooks", "tests"):
         if os.path.isdir(os.path.join(ROOT, sub)):
             shutil.copytree(os.path.join(ROOT, sub), os.path.join(d, sub))
     for f in ("PROTOCOL.md", "README.md"):
