@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 14,
-   "PARTIALLY_ENFORCED": 13,
+   "ENFORCED_IN_CODE": 15,
+   "PARTIALLY_ENFORCED": 12,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 7,
-    "PARTIALLY_ENFORCED": 11
+    "ENFORCED_IN_CODE": 8,
+    "PARTIALLY_ENFORCED": 10
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -144,8 +144,8 @@
    "chapter": "C05.2 / C03.9",
    "ruleRef": "C05.2 Tenant Isolation / LIB-00427 / LC-D41",
    "title": "PostgreSQL Row-Level Security (RLS) Defense-in-Depth on Business-Scoped Tables",
-   "evidence": "MERGED onto origin/main in PR #527 (04a36de95): idempotent RLS migration on 29 core tables (BAN-005 safe) + withTenantRlsContext helper live on main; Wave 20 staged locally extending BAN-005-safe RLS to all 347 eligible business tables + blocking CI guard.",
-   "fixToEnforceInCode": "Merge Wave 20 universal RLS migration + blocking scripts/ci/rls-tenant-coverage.spec.mjs onto main."
+   "evidence": "MERGED onto origin/main in PR #527 (04a36de95): idempotent RLS migration on 29 core tables (BAN-005 safe) + withTenantRlsContext helper live on main; Wave 20 PR #543 (35/35 GREEN, active in LC-D42 merge train) extends BAN-005-safe RLS to all 347 eligible business tables + blocking CI guard.",
+   "fixToEnforceInCode": "Merge PR #543 universal RLS migration + blocking scripts/ci/rls-tenant-coverage.spec.mjs onto main to close EG-011."
   },
   {
    "id": "EG-012",
@@ -195,12 +195,12 @@
    "id": "EG-016",
    "plane": "production-main",
    "severity": "P0",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C05.2 / C05.9",
-   "ruleRef": "R5 / LIB-00280 / LIB-01225",
+   "ruleRef": "R5 / LIB-00280 / LIB-01225 / LC-D41",
    "title": "Unified AES-256-GCM Token Crypto Key Schedule & Fail-Closed Prod Startup Throw",
-   "evidence": "origin/main token-crypto.spec.ts verifies NO_PRODUCTION_GUARD shrunk to 0 (all 5 enc:v1: implementations throw in production); Wave 19 PR #542 (active in LC-D42 merge train) completes TOKEN_ENCRYPTION_KEY_RING enc:v2 + GCM AAD + KDF caching across all 5 crypto stores.",
-   "fixToEnforceInCode": "Merge PR #542 v2 key-ring parity across all 5 crypto stores onto main to close EG-016."
+   "evidence": "MERGED onto origin/main in PR #542 (30597628a, receipt AG-PR-MERGE-542-20261211T091349Z.json): all 5 token credential stores unified on TOKEN_ENCRYPTION_KEY_RING enc:v2:<kid>:<payload> + GCM AAD binding + bounded KDF key caching + enc:v1 fallback + fail-closed prod throws (NO_PRODUCTION_GUARD = 0), enforced by token-crypto.spec.ts & token-crypto-v2-keyring-parity.spec.ts.",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #542 merged, 5/5 token stores on enc:v2 key-ring parity)."
   },
   {
    "id": "EG-017",

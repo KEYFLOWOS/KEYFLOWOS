@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T09:13:49Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 542,
+  "prTitle": "feat(crypto): LC-D41 Wave 19 (EG-016) \u2014 unify TOKEN_ENCRYPTION_KEY_RING enc:v2 + GCM AAD + KDF caching across all 5 token stores",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/542",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave19-token-crypto-v2-keyring-eg016",
+  "headRefOid": "2aea6e07ccdb5af53760c498af06ac9834d335e3",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
