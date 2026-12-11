@@ -1,0 +1,197 @@
+{
+  "schema": "peopleworks.atlas.two-key-admission-ledger.v1",
+  "admissionId": "CL-ADMIT-20261211-A012-r1",
+  "ledgerSequence": "A012",
+  "program": "LC-D36",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-D115r9",
+  "timestampUtc": "2026-12-11T11:12:28Z",
+  "authority": "LC-D36 (PROTOCOL section 20 items 4, 7, 8); LC-D47/LC-D50 chained delta keys; LC-D48 review round 5 (CL-OWNER-DECISION-20261211-D48-r1, LC-D50c); LC-D51a unrecorded attacker model for the pinned pre-LC-D36 audit AUDIT-A3-D115-r3 (CL-OWNER-DECISION-20261211-D51-r1)",
+  "stage": "ADMITTED_TWO_KEY_LEDGER_OF_RECORD",
+  "parentReceiptSha256": "bbd92fca66467a3d00cd5199b6a37e55f50f1c56e21b8cb1834985719faa8d8a",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-6013.00",
+    "29-2072.00"
+  ],
+  "admitted": [],
+  "depthCertified": [
+    {
+      "id": "43-6013.00",
+      "title": "Medical Secretaries and Administrative Assistants",
+      "program": "LC-D36",
+      "authorWorker": "Claude",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r8",
+      "authorBatch": "CL-ONET-20261209-D115-r9",
+      "authorPayloadFile": "CL-ONET-20261209-D115-r9.json",
+      "authorPayloadSha256": "97d0dab1c6e886f4f8d2e0b74f95d56df7869013086ae423204ee8fdc53b2880",
+      "authorPayloadDriveFileId": "1AKMJLKxaOuK6ExKy9jJEdfsnVdnzOiWb",
+      "authorReceiptFile": "CL-ONET-20261209-D115-r9-receipt.json",
+      "authorReceiptSha256": "bbd92fca66467a3d00cd5199b6a37e55f50f1c56e21b8cb1834985719faa8d8a",
+      "authorReceiptDriveFileId": "1OoNhF1ObsjWCnhsoobUckTbjAKWuk4Il",
+      "sourceExtractFile": "CL-ONET-20261209-D115-SRCX-r9.json",
+      "sourceExtractSha256": "d94450b3243a4d6980a4371318c5ac231f6e45fa8bc2d70414a09301ad6d93d5",
+      "sourceExtractDriveFileId": "1EgiZvr9YyakeHvmqVc1hz_w96wCG_JEO",
+      "sourceExtractReceiptSha256": "b000b96f344adfb086127d64a18ae3066de405aa191f02aa60b024d31cca5b1a",
+      "sourceExtractReceiptDriveFileId": "1JuakfKw7uiI8vMRVrRDwoCDx01Vjzohm",
+      "depthCheck": "DEPTH_OK",
+      "reviewRound": 5,
+      "ownerDecision": "CL-OWNER-DECISION-20261211-D48-r1",
+      "attackAudit": {
+        "file": "AUDIT-A3-D115-r3.json",
+        "sha256": "54e1b25580644eae577a55ddcd2438b75b6cd0ecbfaa2177bb5e4233833b549b",
+        "auditorSession": "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh",
+        "auditorModel": "UNRECORDED (pre-LC-D36 audit)",
+        "round": 3,
+        "verdict": "NOT_FIT",
+        "branchPath": "reviews/attacks/AUDIT-A3-D115-r3.json",
+        "authority": "LC-D51a (decisions/CL-OWNER-DECISION-20261211-D51-r1.json)"
+      },
+      "keys": {
+        "depthReviews": [
+          {
+            "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D115r7",
+            "model": "claude-opus-5-5",
+            "result": "PASS",
+            "file": "REVIEW-D115-r9-reviewer-opus-delta.json",
+            "sha256": "29f3e03e776139aafe86cb338eccda74aeb35bf487fd60504c99a6e1edc1cad2",
+            "driveId": "1sR-T-Ft0fWsG3Ju_pxlgkVeqBB4jSAP1",
+            "receipt": "REVIEW-D115-r9-reviewer-opus-delta-receipt.json",
+            "receiptSha256": "fe5af02fd8be909c3f982f4e1dce2e283a97a71a5674e6d0f7f64be9a52d708e",
+            "receiptDriveId": "1UCiEaLbCx43fjFDLXSiWC1I5uqketS_B",
+            "delta": {
+              "priorReview": "REVIEW-D115-r8-reviewer-opus-delta.json",
+              "sha256": "07f5444fc7414f27b7947c10e6ae51247568c4348195c05c843ff3d80fbf4331"
+            },
+            "chain": [
+              "REVIEW-D115-r8-reviewer-opus-delta.json (delta)",
+              "REVIEW-D115-r7-reviewer-opus.json (full)"
+            ]
+          },
+          {
+            "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D115r6",
+            "model": "claude-sonnet-5-5",
+            "result": "PASS",
+            "file": "REVIEW-D115-r9-reviewer-sonnet-delta.json",
+            "sha256": "902c9cc4daeb241b663e7b886116de96a352fc4f2613505fe8ab3d2ec32642cd",
+            "driveId": "1t9qMJCEfXr0s1JmQzhP5mrKmQLItsy0w",
+            "receipt": "REVIEW-D115-r9-reviewer-sonnet-delta-receipt.json",
+            "receiptSha256": "7b30c0a9804ca745341457321360edfb19f693c8c689f48dcfd646735b5a08f0",
+            "receiptDriveId": "1_mXYi8uF-xJZkx4yMCqxOViSaJUrXC-q",
+            "delta": {
+              "priorReview": "REVIEW-D115-r6-reviewer-sonnet.json",
+              "sha256": "484f7fdd6c02839b64553d632c7ea673588900957de3cd6e049d39ac416ed791"
+            },
+            "chain": [
+              "REVIEW-D115-r6-reviewer-sonnet.json (full)"
+            ]
+          }
+        ]
+      },
+      "baselineStatus": "BASELINE_ALREADY_ADMITTED_LC_D16"
+    },
+    {
+      "id": "29-2072.00",
+      "title": "Medical Records Specialists",
+      "program": "LC-D36",
+      "authorWorker": "Claude",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r8",
+      "authorBatch": "CL-ONET-20261209-D115-r9",
+      "authorPayloadFile": "CL-ONET-20261209-D115-r9.json",
+      "authorPayloadSha256": "97d0dab1c6e886f4f8d2e0b74f95d56df7869013086ae423204ee8fdc53b2880",
+      "authorPayloadDriveFileId": "1AKMJLKxaOuK6ExKy9jJEdfsnVdnzOiWb",
+      "authorReceiptFile": "CL-ONET-20261209-D115-r9-receipt.json",
+      "authorReceiptSha256": "bbd92fca66467a3d00cd5199b6a37e55f50f1c56e21b8cb1834985719faa8d8a",
+      "authorReceiptDriveFileId": "1OoNhF1ObsjWCnhsoobUckTbjAKWuk4Il",
+      "sourceExtractFile": "CL-ONET-20261209-D115-SRCX-r9.json",
+      "sourceExtractSha256": "d94450b3243a4d6980a4371318c5ac231f6e45fa8bc2d70414a09301ad6d93d5",
+      "sourceExtractDriveFileId": "1EgiZvr9YyakeHvmqVc1hz_w96wCG_JEO",
+      "sourceExtractReceiptSha256": "b000b96f344adfb086127d64a18ae3066de405aa191f02aa60b024d31cca5b1a",
+      "sourceExtractReceiptDriveFileId": "1JuakfKw7uiI8vMRVrRDwoCDx01Vjzohm",
+      "depthCheck": "DEPTH_OK",
+      "reviewRound": 5,
+      "ownerDecision": "CL-OWNER-DECISION-20261211-D48-r1",
+      "attackAudit": {
+        "file": "AUDIT-A3-D115-r3.json",
+        "sha256": "54e1b25580644eae577a55ddcd2438b75b6cd0ecbfaa2177bb5e4233833b549b",
+        "auditorSession": "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh",
+        "auditorModel": "UNRECORDED (pre-LC-D36 audit)",
+        "round": 3,
+        "verdict": "NOT_FIT",
+        "branchPath": "reviews/attacks/AUDIT-A3-D115-r3.json",
+        "authority": "LC-D51a (decisions/CL-OWNER-DECISION-20261211-D51-r1.json)"
+      },
+      "keys": {
+        "depthReviews": [
+          {
+            "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D115r7",
+            "model": "claude-opus-5-5",
+            "result": "PASS",
+            "file": "REVIEW-D115-r9-reviewer-opus-delta.json",
+            "sha256": "29f3e03e776139aafe86cb338eccda74aeb35bf487fd60504c99a6e1edc1cad2",
+            "driveId": "1sR-T-Ft0fWsG3Ju_pxlgkVeqBB4jSAP1",
+            "receipt": "REVIEW-D115-r9-reviewer-opus-delta-receipt.json",
+            "receiptSha256": "fe5af02fd8be909c3f982f4e1dce2e283a97a71a5674e6d0f7f64be9a52d708e",
+            "receiptDriveId": "1UCiEaLbCx43fjFDLXSiWC1I5uqketS_B",
+            "delta": {
+              "priorReview": "REVIEW-D115-r8-reviewer-opus-delta.json",
+              "sha256": "07f5444fc7414f27b7947c10e6ae51247568c4348195c05c843ff3d80fbf4331"
+            },
+            "chain": [
+              "REVIEW-D115-r8-reviewer-opus-delta.json (delta)",
+              "REVIEW-D115-r7-reviewer-opus.json (full)"
+            ]
+          },
+          {
+            "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D115r6",
+            "model": "claude-sonnet-5-5",
+            "result": "PASS",
+            "file": "REVIEW-D115-r9-reviewer-sonnet-delta.json",
+            "sha256": "902c9cc4daeb241b663e7b886116de96a352fc4f2613505fe8ab3d2ec32642cd",
+            "driveId": "1t9qMJCEfXr0s1JmQzhP5mrKmQLItsy0w",
+            "receipt": "REVIEW-D115-r9-reviewer-sonnet-delta-receipt.json",
+            "receiptSha256": "7b30c0a9804ca745341457321360edfb19f693c8c689f48dcfd646735b5a08f0",
+            "receiptDriveId": "1_mXYi8uF-xJZkx4yMCqxOViSaJUrXC-q",
+            "delta": {
+              "priorReview": "REVIEW-D115-r6-reviewer-sonnet.json",
+              "sha256": "484f7fdd6c02839b64553d632c7ea673588900957de3cd6e049d39ac416ed791"
+            },
+            "chain": [
+              "REVIEW-D115-r6-reviewer-sonnet.json (full)"
+            ]
+          }
+        ]
+      },
+      "baselineStatus": "ADMITTED_BREADTH_CL-ADMIT-20261208-A010-r1"
+    }
+  ],
+  "reversals": [],
+  "counts": {
+    "admitted": 0,
+    "onet": 0,
+    "global": 0,
+    "depthCertified": 2,
+    "depthCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 704,
+      "depthCertified": 15,
+      "source": "state/ATLAS-STATE.json after CL-ADMIT-20261211-A011-r1"
+    },
+    "after": {
+      "combined": 704,
+      "depthCertified": 17
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false
+  }
+}
