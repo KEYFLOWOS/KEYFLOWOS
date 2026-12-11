@@ -4,7 +4,7 @@ import { Prisma } from '@keyflow/db';
 import { QuoteStatus } from '@prisma/client';
 import { LEVEL_RANK, defaultScopesForRole, rankOf } from '../../core/authority/module-vocabulary';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { runForTenant } from '../../core/tenant/tenant-context';
+import { getTenantContext, runWithTenant } from '../../core/tenant/tenant-context';
 import { GoogleFormsService } from './google-forms.service';
 import { CrmService } from '../crm/crm.service';
 import { configuringMember, syncPrincipals, type SyncPrincipals } from './google-contacts-sync.service';
@@ -653,7 +653,9 @@ export class GoogleFormsMappingService {
   @OnEvent('connector.synced')
   async onConnectorSynced(payload: { connectorType: string; businessId: string }) {
     if (payload.connectorType !== 'google_forms' || !payload?.businessId) return;
-    await runForTenant(payload.businessId, async () => {
+    const existingCtx = getTenantContext();
+    const callerUserId = existingCtx?.businessId === payload.businessId ? existingCtx.userId : undefined;
+    await runWithTenant(payload.businessId, callerUserId, async () => {
     const mappings = await this.prisma.client.googleFormMapping.findMany({
       where: { businessId: payload.businessId, autoCreate: true },
     });
