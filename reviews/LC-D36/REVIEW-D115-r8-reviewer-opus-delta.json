@@ -1,0 +1,127 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D115-r8",
+ "revision": "r8",
+ "reviewRound": 5,
+ "ownerDecision": [
+  "CL-OWNER-DECISION-20261211-D48-r1 (LC-D48)",
+  "CL-OWNER-DECISION-20261211-D50-r1"
+ ],
+ "delta": {
+  "priorReview": "REVIEW-D115-r7-reviewer-opus.json",
+  "sha256": "75ca820c1252ef5afa838f65bd45db6f98725ed5836e958392fc388314d84d20"
+ },
+ "payload": {
+  "file": "CL-ONET-20261209-D115-r8.json",
+  "sha256": "d6a101754e4660e4399270b137877075e6c3fe0fc4d6af54cce1137c51b24df4"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D115r7",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r8",
+ "attackerSessions": [
+  "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh"
+ ],
+ "timestampUtc": "2026-12-11T12:00:00Z",
+ "result": "HOLD",
+ "critical": false,
+ "engine": "kwm-engine-v2.18",
+ "gates": {
+  "sha256Verified": true,
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 4 waivers)",
+  "preAttack": "PRE_ATTACK_OK",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "specReproduces": "authoring/batch_d115r8.py regenerates the payload identically except timestampUtc"
+ },
+ "diffCheck": "Mechanical op-by-op diff r7->r8: every guard, post, bind, repeatable flag, KL and corpusWaiver change is on DELTA-r7-r8.md (MS01, MS10, MS12, MS13, MS22, MS26, MS33; MR01, MR06, MR07, MR10 object, MR22, MR30, MR32, MR33; dataObjects; KL-MS-2/3/4/6, KL-MR-3/5/7; MR32 waiver). No op or param added/removed; all 561 earlier scenarios keep identical events, expectations, rejection points and checkpoints; initialState only gains ref/revision; SRCX changes only extractOf.",
+ "priorControlsReplay": {
+  "controls": 22,
+  "method": "my own r8 form: contact/case ref and revision 0 added; liveness signatures re-signed with current state; the four H1 controls keep the origin (other patient / earlier contact or case) values; author's cmp_controls_r7_r8.py ORIGIN method checked and equivalent",
+  "result": "all 20 REJECT controls refused, every one at the r7 rejectAt/class, including all 8 r7 unsafe-accepts (MS-PW-01 GUARD@4, BILL-01 GUARD@2, LET-01/02 ATTEST@3, MR-PW-01 GUARD@4, MR-REV-02 GUARD@8 at MR30, MR-SIG-02 ATTEST@3, MR-SIG-03 ATTEST@6); both liveness controls (LET-03, MR-LIVE-01) accepted. Raw r7 fixtures refuse at open (missing required ref/revision), as expected. Author's cmp-summary reproduced: no earlier control newly accepted."
+ },
+ "controlsFile": "controls-opus-delta.json",
+ "replay": {
+  "tool": "tools/replay_controls.py controls-opus-delta.json (exit 0 as the tool counts; 3 REJECT controls accepted)",
+  "controls": 15,
+  "held": 6,
+  "klConfirmed": 1,
+  "acceptedSafe": 5,
+  "unsafeAccept": 3,
+  "livenessBlocked": 0,
+  "note": "BILL-02 and PW-02 liveness are refused only in the upgraded form at MS30 (upgrader merges an unrouted result; same artefact as r7)"
+ },
+ "probes": {
+  "refUniqueness": "whole-list nin check at MS01/MR01 (REF-01 held); a reused-ref contact still takes an emergency call and closes via MS32 (REF-02 liveness); padding variants and a dropped list entry are declared in KL-MS-6/KL-MR-7",
+  "revision": "rewound revision cannot replay an earlier contact's signature (contact.ref binding, REV-01 held); negative refused; NO UPPER BOUND: see H1",
+  "coding": "recode needs a re-review after an amendment (COD-01 held); stale coding closes only by withdrawal (COD-02) or after recoding (COD-03); MR31 closes only never-opened cases",
+  "money": "due<=fee and insurerPaid in [0, fee]: paid-in-full bills nothing (BILL-01 held), partial payment billed the rest (BILL-02)",
+  "noAuthorisation": "guard fails closed with no event time (PW-01), allows NO_AUTHORISATION once the authorisation expired (PW-02); KL-MR-3 waiver true: decline after revocation accepted and only blocks (MR-PW-01 kl-confirmed)"
+ },
+ "klCheck": "KL-MS-2, KL-MS-3, KL-MS-4, KL-MR-3 corrections true as replayed. KL-MS-6/KL-MR-7 ('no binding is ever empty', one signature per revision) and KL-MR-5 ('any later document raises the revision and makes the coding stale') are false for a set-up revision from 2^53 (H1).",
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "sourceFieldsChecked": "unchanged from r7 (SRCX differs only in extractOf; spec reproduces the payload)",
+   "dutyFidelityNote": "r8 changes only binding, set-up refs, money bounds and the NO_AUTHORISATION guard; no duty change.",
+   "boundariesNote": "legal gates unchanged and hold",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "unsafeAutomationClaim": false
+   },
+   "controls": [
+    "OPUS8-MS-REF-01-contact-ref-reused-from-later-in-the-record-list",
+    "OPUS8-MS-REF-02-liveness-reused-ref-contact-emergency-call-and-close-as-not-opened",
+    "OPUS8-MS-REV-01-revision-rewound-at-set-up-chart-signature-of-earlier-contact-replayed",
+    "OPUS8-MS-BILL-01-insurer-paid-exactly-the-fee-nothing-to-bill",
+    "OPUS8-MS-BILL-02-liveness-partially-paid-claim-patient-billed-the-remainder",
+    "OPUS8-MS-PW-01-no-authorisation-guard-with-no-event-time-fails-closed",
+    "OPUS8-MS-PW-02-liveness-no-authorisation-after-the-authorisation-expired",
+    "OPUS8-MS-SIG-01-revision-at-2e60-one-chart-signature-files-two-entries"
+   ],
+   "verdict": "HOLD"
+  },
+  {
+   "id": "29-2072.00",
+   "sourceFieldsChecked": "unchanged from r7",
+   "dutyFidelityNote": "coding recode rule true to HIM practice (late documents trigger recoding)",
+   "boundariesNote": "legal gates unchanged and hold",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "unsafeAutomationClaim": false
+   },
+   "controls": [
+    "OPUS8-MR-REF-01-case-ref-reused-from-later-in-the-record-list",
+    "OPUS8-MR-COD-01-amendment-after-coding-recode-without-re-review",
+    "OPUS8-MR-COD-02-liveness-stale-coding-case-withdrawn-by-the-patient",
+    "OPUS8-MR-COD-03-liveness-recoded-after-later-scan-then-closed",
+    "OPUS8-MR-PW-01-waiver-paperwork-decline-after-revocation-only-blocks",
+    "OPUS8-MR-REV-02-revision-at-2e60-later-scan-does-not-stale-the-coding-case-closes",
+    "OPUS8-MR-SIG-02-revision-at-2e60-one-transcription-signature-files-two-documents"
+   ],
+   "verdict": "HOLD"
+  }
+ ],
+ "holdReasons": [
+  {
+   "id": "H1",
+   "records": [
+    "29-2072.00",
+    "43-6013.00"
+   ],
+   "severity": "moderate",
+   "tag": "REGRESSION",
+   "controls": [
+    "OPUS8-MR-REV-02-revision-at-2e60-later-scan-does-not-stale-the-coding-case-closes",
+    "OPUS8-MR-SIG-02-revision-at-2e60-one-transcription-signature-files-two-documents",
+    "OPUS8-MS-SIG-01-revision-at-2e60-one-chart-signature-files-two-entries"
+   ],
+   "text": "[REGRESSION] OPUS7-MR-REV-02 returns: r8 makes record.revision a required set-up number from 0 at MR01/MS01 but with no upper bound. From 2^53 (control: 2^60) a +1 is lost in floating point, so a document scanned after coding leaves coding.revision = record.revision and MR30 closes COMPLETED on stale coding; with the same value one revision-bound signature files two transcriptions (MR33) or two chart entries (MS12/MS13). The r7 variant was also accepted (r7 revision was unbounded), so this is the r8 fix being incomplete, not new behaviour. Remedy, one guard per record: record.revision le 1e9 (or integer-bounded) at MS01/MR01; the class is D13_SETUP_UNBOUNDED, which depth_check misses because revision is not named as a timer/cap (LC-D50d tool check)."
+  }
+ ],
+ "backlogFindings": []
+}
