@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-11T22:05:30Z",
+ "repoMainCommit": "e93f0d2da364c9684f6cfa3fef5b34409f1269aa",
+ "notes": "Absorbed 2 post-cutoff origin/main .md census updates landed via delegated PR #558 (Wave 41a EG-017 TenantMfaController, commit 050b48d26 / merge e93f0d2da) into C06.22 with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00006",
+   "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+   "format": "md",
+   "sha256": "efc9440b02dfc166e546115831638dfa1123179800108a01c83d479b63e2438d",
+   "bytes": 138836,
+   "sections": [
+    "C06.22"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r9",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00007",
+   "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+   "format": "md",
+   "sha256": "52366e8bd9289e4d9ba2e68d856fa3c0f95a4afbad4e516ed0e791ed4a0a81b6",
+   "bytes": 329560,
+   "sections": [
+    "C06.22"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r9",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}

@@ -572,3 +572,14 @@ Every material statement carries a truth class (§C01.6). `[LC]` marks rules gov
 
 3. **Historical Wave 10 Archive (`docs/reconstruction/wave10-wip/README.md`, `LIB-01214`, 2026-11-12):**
    - Historical archive only (`nothing open; do not use as current state`): all **`22/22` Wave-10 (`FOLLOW11`) packets** implementing owner rulings `D-102..D-115` landed in PR `#197` (`f5d58ef7`, 2026-11-12), with explicit pre-merge repair commits on all `4` packets that drew WIP review findings (`W10-CLAIM-LEASE` `c13351a0`, `W10-REOPEN-REVERSALS` `416696dc`, `W10-RISC-RESET` `2376af18`, `W10-CORTEX-CHAT-SCOPE` `bde7f02d`). `[HISTORICAL]` (`LIB-01214`)
+
+---
+
+## C06.22 Post-Cutoff Intercepted Deltas: PR #558 `TenantMfaController` REST Scope Censuses (`DELTA-00006`, `DELTA-00007`) `[IMPLEMENTED]` / `[PROVEN]`
+
+1. **Source provenance (`origin/main@e93f0d2da`, PR `#558`, commit `050b48d26`, merged `2026-12-11T21:47:01Z`):**
+   - Intercepted under `LC-D33` via `tools/lc_sync.py` following delegated merge of PR `#558` (`lc-d41/wave41a-tenant-totp-mfa-enrollment-eg017`, `constitution/verification/AG-PR-MERGE-558-20261211T213020Z.json`), extending the `LIB-01135`/`LIB-01136` censuses summarized in `C06.16`:
+     - **`DELTA-00006` (`docs/reconstruction/REST-READ-SCOPE-CENSUS.md`, `138,836 B`, sha `efc9440b02df`):** Adds `modules/identity/tenant-mfa.controller.ts (1)` row `TenantMfaController.getStatus` (`GET /identity/mfa/status`, disposition `exempt-own`: `LC-D41 Wave 41a (EG-017): caller's own TOTP MFA enrollment status scoped strictly to user.id`). `[IMPLEMENTED]` / `[PROVEN]` (`DELTA-00006`)
+     - **`DELTA-00007` (`docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md`, `329,560 B`, sha `52366e8bd928`):** Adds `TenantMfaController (identity/tenant-mfa.controller.ts)` (`4` routes under `## Census by controller`): `beginEnrollment` (`POST /identity/mfa/enroll`), `confirmEnrollment` (`POST /identity/mfa/verify`), `disable` (`POST /identity/mfa/disable`), and `regenerateRecoveryCodes` (`POST /identity/mfa/recovery-codes/regenerate`), all `exempt-own` scoped strictly to `user.id`. `[IMPLEMENTED]` / `[PROVEN]` (`DELTA-00007`)
+   - **Summary-header arithmetic note (`[OPEN]`):** PR `#558` appended the pinned controller tables above without incrementing the top-level summary counters in either census header (still reading `606` pinned read rows / `1,945` baseline notes in `C06.16` `@7e14a152`), while `rest-read-scope-census.spec.ts` (`RCEN-01..06`) and `rest-scope-census.spec.ts` (`CEN-01..12e`) passed CI on PR `#558`. `[PROVEN]` / `[OPEN]` (`DELTA-00006`, `DELTA-00007`)
+
