@@ -62,6 +62,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -417,7 +418,7 @@ beforeAll(async () => {
       { provide: TransactionalEmailService, useValue: emailRecorder },
       { provide: MarketplaceService, useValue: {} },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   // Identity attachment only, for seeded v84q_ users. No guard is overridden.

@@ -68,16 +68,12 @@ const UNENFORCED_ACKNOWLEDGED = new Set<string>([
   // invoicesPerMonth, automations, staffMembers, recurringInvoices,
   // leadForms, emailCampaigns, reports, socialPosts, expenses, and webhooks
   // were on this list until gated on their routes via @RequirePlanLimit.
-  'marketplaceListings',
-  'warehouses',
   // Boolean entitlements — checkLimit implements all of these;
   // educationAccess and advancedAnalytics are gated via @RequirePlanLimit.
   'aiSuggestions',
   'customBranding',
-  'prioritySupport',
   'quotesEnabled',
   'onlineStore',
-  'communityAccess',
   'calendarSync',
 ]);
 

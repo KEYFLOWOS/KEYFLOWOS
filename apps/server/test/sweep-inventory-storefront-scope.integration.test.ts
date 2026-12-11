@@ -46,6 +46,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { RequestMethod } from '@nestjs/common';
 import { GUARDS_METADATA, METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 30_000, hookTimeout: 120_000 });
 
@@ -219,7 +220,7 @@ beforeAll(async () => {
       { provide: TransactionalEmailService, useValue: {} },
       { provide: ExpensePostingService, useValue: {} },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   app.getHttpAdapter().getInstance().set('trust proxy', true);

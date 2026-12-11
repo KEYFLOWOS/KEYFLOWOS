@@ -1,6 +1,8 @@
 import { Body, Controller, Delete, Get, Inject, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard } from '../../core/auth/module-scope.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { HelpdeskService } from './helpdesk.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { CreateHelpdeskTicketDto, UpdateHelpdeskTicketDto } from './dto/helpdesk-ticket.dto';
@@ -27,6 +29,8 @@ export class HelpdeskController {
     return this.helpdesk.getTicket(businessId, ticketId);
   }
 
+  @UseGuards(ModuleScopeGuard, PlanLimitGuard)
+  @RequirePlanLimit('priority_support')
   @Post('businesses/:businessId/tickets')
   createTicket(
     @Param('businessId') businessId: string,

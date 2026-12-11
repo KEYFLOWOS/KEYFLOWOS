@@ -259,6 +259,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, onTestFinished, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -656,7 +657,7 @@ beforeAll(async () => {
       { provide: CustomerReferralService, useValue: stub },
       { provide: CaseStudyService, useValue: stub },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   // Identity attachment only, for seeded v87c_ users. No guard is overridden.

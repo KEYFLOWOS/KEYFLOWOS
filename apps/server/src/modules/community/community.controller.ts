@@ -42,6 +42,8 @@ import { NetworkAnalyticsService } from './network-analytics.service';
 import { BusinessMatchingService } from '../ai/business-matching.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard } from '../../core/auth/module-scope.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { LISTED_BUSINESS } from './community-listing';
@@ -109,7 +111,8 @@ export class CommunityController {
     return this.community.getPost(id);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
+  @RequirePlanLimit('community_access')
   @CrmRateLimit(10, 60_000)
   @Post('businesses/:businessId/community/posts')
   createPost(

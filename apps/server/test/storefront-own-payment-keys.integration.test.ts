@@ -174,6 +174,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi, type MockInstance } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -845,7 +846,7 @@ beforeAll(async () => {
       { provide: CustomerReferralService, useValue: stub },
       { provide: CaseStudyService, useValue: stub },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   // The PayPal webhook reads the raw body, as in production (app-bootstrap.ts).
   app = moduleRef.createNestApplication({ rawBody: true });

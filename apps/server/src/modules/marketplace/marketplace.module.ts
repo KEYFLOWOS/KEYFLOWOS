@@ -12,9 +12,10 @@ import { NotificationsModule } from '../notifications/notifications.module';
 import { CrmModule } from '../crm/crm.module';
 import { ExpensesModule } from '../expenses/expenses.module';
 import { FinanceModule } from '../finance/finance.module';
+import { SubscriptionsModule } from '../subscriptions/subscriptions.module';
 
 @Module({
-  imports: [PrismaModule, NotificationsModule, forwardRef(() => CrmModule), ExpensesModule, FinanceModule],
+  imports: [PrismaModule, NotificationsModule, forwardRef(() => CrmModule), ExpensesModule, FinanceModule, SubscriptionsModule],
   controllers: [MarketplaceController, MarketplacePublicController],
   providers: [MarketplaceService, QuickSaleService, FulfillmentRoutingService, CommerceIntegrationService, StoreOrderRoutingListener],
   exports: [MarketplaceService, QuickSaleService, FulfillmentRoutingService, CommerceIntegrationService],

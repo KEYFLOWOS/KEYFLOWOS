@@ -327,6 +327,7 @@ import { config as loadEnv } from 'dotenv';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 import { raceBudget } from './helpers/pg-lock-probe.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -506,7 +507,7 @@ beforeAll(async () => {
       GoodsReceiptService,
       StockCountService,
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   await app.init();
