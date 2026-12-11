@@ -1,6 +1,7 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ScheduleModule } from '@nestjs/schedule';
-import { APP_INTERCEPTOR } from '@nestjs/core';
+import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
+import { DefaultDenyAuthGuard } from './core/auth/default-deny-auth.guard';
 import { TenantInterceptor } from './core/tenant/tenant.interceptor';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -267,6 +268,10 @@ import { RiscModule } from './modules/risc/risc.module';
   providers: [
     AppService,
     AuthMiddleware,
+    // LC-D41 Wave 40d (EG-012 / C05.2): Default-deny global HTTP auth guard.
+    // Every HTTP route requires authentication unless explicitly annotated with
+    // an audited @Public('<reason>') justification.
+    { provide: APP_GUARD, useClass: DefaultDenyAuthGuard },
     { provide: APP_INTERCEPTOR, useClass: LoggingInterceptor },
     { provide: APP_INTERCEPTOR, useClass: BusinessEventInterceptor },
     // Establishes the AsyncLocalStorage tenant scope for every authenticated

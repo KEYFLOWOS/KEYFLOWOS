@@ -21,6 +21,12 @@ export class DefaultDenyAuthGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
+    // Non-HTTP contexts (e.g., WebSocket gateways like KeyCortexGateway) carry their
+    // own dedicated connection/frame authenticators (KeyCortexWsAuthService).
+    if (typeof context.getType === 'function' && context.getType() !== 'http') {
+      return true;
+    }
+
     const meta = this.reflector.getAllAndOverride<PublicRouteMetadata | undefined>(
       PUBLIC_ROUTE_METADATA_KEY,
       [context.getHandler(), context.getClass()],
