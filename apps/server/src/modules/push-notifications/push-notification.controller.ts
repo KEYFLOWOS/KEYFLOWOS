@@ -41,7 +41,7 @@ const callerOf = (req: MemberRequest): string => {
  * own, and the test push goes to the caller's own devices in `:businessId` under a rate limit (P71 / MIN-4).
  */
 @Controller('api/businesses/:businessId/push')
-@UseGuards(BusinessGuard)
+@UseGuards(AuthGuard, BusinessGuard)
 export class PushNotificationController {
   constructor(
     @Inject(PushNotificationService) private readonly push: PushNotificationService,

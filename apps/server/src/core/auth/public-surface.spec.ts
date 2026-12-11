@@ -310,7 +310,7 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   'modules/education/education.controller.ts': 2,
   'modules/email-marketing/email-marketing.controller.ts': 3,
   'modules/flow-signal/flow-signal-role.controller.ts': 1,
-  'modules/flow/flow.controller.ts': 13,
+  'modules/flow/flow.controller.ts': 1,
   'modules/gamification/gamification.controller.ts': 1,
   'modules/google-drive/google-drive.controller.ts': 1,
   // 9 -> 11: forgot-password and reset-password. Both are necessarily
@@ -340,7 +340,6 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   'modules/portal/portal.controller.ts': 1,
   'modules/public-events/presence.controller.ts': 1,
   'modules/public-events/public-events.controller.ts': 1,
-  'modules/push-notifications/push-notification.controller.ts': 4,
   'modules/risc/risc.controller.ts': 1,
   'modules/site/presence/presence.controller.ts': 3,
   // 16 -> 17: GET storefront/public/:slug/gateways (G6PUB-R3-STORE-ORDER-DOORS). The storefront's
@@ -350,7 +349,6 @@ const ACKNOWLEDGED_PUBLIC: Record<string, number> = {
   'modules/social/social.controller.ts': 5,
   'modules/subscriptions/subscriptions.controller.ts': 2,
   'modules/templates/templates.controller.ts': 2,
-  'modules/trash/trash.controller.ts': 3,
   'modules/webhooks/webhooks.controller.ts': 2,
   'modules/whatsapp/whatsapp.controller.ts': 4,
 };

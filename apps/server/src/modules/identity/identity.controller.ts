@@ -36,6 +36,7 @@ import { RefreshTokenDto } from './dto/refresh-token.dto';
 import { ChangePasswordDto } from './dto/change-password.dto';
 import { BusinessContextService } from './business-context.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
+import { Public } from '../../core/auth/public.decorator';
 import { AdminGuard } from '../../core/auth/admin.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
@@ -332,6 +333,7 @@ export class IdentityController {
    * the confirmation email through Resend and tells the client to show the
    * "check your email" screen.
    */
+  @Public('User account signup bootstrap endpoint (rate-limited)')
   @Post('signup')
   async signup(
     @Body() body: SignupDto,
@@ -402,6 +404,7 @@ export class IdentityController {
    * call Supabase directly — that flow has been retired in favour of
    * this endpoint as part of Tier 2 auth hardening.
    */
+  @Public('User authentication sign-in endpoint (rate-limited)')
   @Post('login')
   async login(@Body() body: LoginDto, @Req() req: Request) {
     const ip = this.clientIp(req);
@@ -481,6 +484,7 @@ export class IdentityController {
    * returns success (regardless of whether the email exists / is already
    * confirmed) to avoid leaking account existence; throttled per-email.
    */
+  @Public('Email verification resend bootstrap endpoint (rate-limited)')
   @Post('resend-verification')
   async resendVerification(
     @Body() body: ResendVerificationDto,
@@ -590,6 +594,7 @@ export class IdentityController {
    * would drown the ledger; a failure is an expired, spent, or revoked token
    * being presented, which is what a replayed one looks like.
    */
+  @Public('Token refresh endpoint verified via refresh token')
   @Post('refresh')
   async refresh(@Body() body: RefreshTokenDto, @Req() req: Request) {
     const ip = this.clientIp(req);
@@ -641,6 +646,7 @@ export class IdentityController {
    * browser called Supabase directly, so this was the one unmetered door on an
    * otherwise metered surface.
    */
+  @Public('Password recovery request (anti-enumeration, rate-limited)')
   @Post('forgot-password')
   async forgotPassword(
     @Body() body: ForgotPasswordDto,
@@ -697,6 +703,7 @@ export class IdentityController {
    * replaces enforced a length check and nothing else, so a password rejected
    * at signup as breached could be adopted by resetting to it.
    */
+  @Public('Password reset verified via single-use recovery token')
   @Post('reset-password')
   async resetPassword(@Body() body: ResetPasswordDto, @Req() req: Request) {
     const ip = this.clientIp(req);
@@ -903,6 +910,7 @@ export class IdentityController {
    * Returns public-safe business fields (name, logo, contact info, social links, etc.).
    * Used when a visitor navigates to a business's public URL by its human-readable slug.
    */
+  @Public('Public storefront business profile lookup by slug')
   @Get('businesses/slug/:slug')
   getBusinessBySlug(@Param('slug') slug: string) {
     return this.identity.getPublicBusiness(slug);
@@ -935,6 +943,7 @@ export class IdentityController {
    * are at most 1/240 of the limiter's own writes. The memory is per process,
    * so N instances write at most N rows per client per window.
    */
+  @Public('Public username availability check during signup')
   @Get('check-username')
   async checkUsernameAvailability(@Req() req: Request, @Query('username') username?: string) {
     const ip = this.clientIp(req);
@@ -972,6 +981,7 @@ export class IdentityController {
    * Returns the same public-safe fields as the slug endpoint.
    * Used for deep-links or integrations that reference a business by its stable UUID.
    */
+  @Public('Public storefront business profile projection')
   @Get('businesses/public/:businessId')
   getPublicBusiness(@Param('businessId') businessId: string) {
     return this.identity.getPublicBusinessById(businessId);
@@ -1170,6 +1180,7 @@ export class IdentityController {
    * interests, profileCompleteness, and engagement counts (posts, cohorts).
    * Distinct from the public storefront endpoint — this is for the entrepreneur community directory.
    */
+  @Public('Public community business profile projection')
   @Get('businesses/community-profile/:businessId')
   async getCommunityProfile(@Param('businessId') businessId: string) {
     return this.identity.getBusinessCommunityProfile(businessId);
@@ -1195,11 +1206,13 @@ export class IdentityController {
     return this.legacyModules.getLegacyModules(businessId);
   }
 
+  @Public('Static profile completeness schema metadata')
   @Get('profile-completeness-fields')
   getProfileCompletenessFields() {
     return { fields: PROFILE_COMPLETENESS_FIELDS };
   }
 
+  @Public('Static profile completeness tier definitions')
   @Get('completeness-tiers')
   getCompletenessTiers() {
     return { tiers: COMPLETENESS_TIERS };
