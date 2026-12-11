@@ -508,6 +508,42 @@ export class SubscriptionsService {
         const limit = (limits as any).reports ?? 2;
         return { allowed: limit === -1 || count < limit, limit, current: count, upgradeTo };
       }
+      case 'ai_suggestions': {
+        const enabled = Boolean(limits.aiSuggestions);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
+      case 'custom_branding': {
+        const enabled = Boolean(limits.customBranding);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
+      case 'priority_support': {
+        const enabled = Boolean(limits.prioritySupport);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
+      case 'quotes': {
+        const enabled = Boolean(limits.quotesEnabled);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
+      case 'online_store': {
+        const enabled = Boolean(limits.onlineStore);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
+      case 'community_access': {
+        const enabled = Boolean(limits.communityAccess);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
+      case 'education_access': {
+        const enabled = Boolean(limits.educationAccess);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
+      case 'calendar_sync': {
+        const enabled = Boolean(limits.calendarSync);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
+      case 'advanced_analytics': {
+        const enabled = Boolean(limits.advancedAnalytics);
+        return { allowed: enabled, limit: enabled ? -1 : 0, current: 0, upgradeTo };
+      }
       default:
         return { allowed: true, limit: -1, current: 0, upgradeTo };
     }

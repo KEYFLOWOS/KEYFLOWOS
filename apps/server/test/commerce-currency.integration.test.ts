@@ -569,6 +569,8 @@ beforeAll(async () => {
       AuthGuard,
       BusinessGuard,
       ModuleScopeGuard,
+      PlanLimitGuard,
+      { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
       { provide: LedgerReportingService, useValue: reporting },
       { provide: ReportsService, useValue: {} },
       { provide: RevenueReportingService, useValue: revenueReporting },

@@ -283,12 +283,16 @@ beforeAll(async () => {
   await financeApp.init();
 
   // ---- reports app: the real balance-sheet and P&L routes over the real trial balance ----
+  const { PlanLimitGuard } = await import('../src/modules/subscriptions/plan-limit.guard');
+  const { SubscriptionsService } = await import('../src/modules/subscriptions/subscriptions.service');
   const reportsRef = await Test.createTestingModule({
     controllers: [ReportsController],
     providers: [
       PrismaService,
       AuthGuard,
       BusinessGuard,
+      PlanLimitGuard,
+      { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
       LedgerBalanceService,
       LedgerReportingService,
       // Off the balance-sheet and accrual P&L path.

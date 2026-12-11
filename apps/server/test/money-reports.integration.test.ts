@@ -340,6 +340,8 @@ beforeAll(async () => {
       AuthGuard,
       BusinessGuard,
       ModuleScopeGuard,
+      PlanLimitGuard,
+      { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
       { provide: LedgerReportingService, useValue: recording('ledger', ledgerReporting, LEDGER_READS) },
       { provide: ReportsService, useValue: recording('reports', reportsSvc, ['generateReport']) },
       { provide: RevenueReportingService, useValue: recording('revenueReporting', revenueReportingSvc, ['generate']) },

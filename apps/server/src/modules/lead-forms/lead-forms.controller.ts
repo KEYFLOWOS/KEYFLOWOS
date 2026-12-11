@@ -7,6 +7,7 @@ import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-
 import { HoneypotGuard, Honeypot } from '../../core/guards/honeypot.guard';
 import { sanitizeObject } from '../../core/utils/sanitize';
 import { CreateLeadFormDto, SubmitLeadFormDto, UpdateLeadFormDto } from './dto/lead-forms.dto';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 
 @Controller()
 export class LeadFormsController {
@@ -29,8 +30,9 @@ export class LeadFormsController {
     return this.leadForms.getForm(businessId, id);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
   @RequireModuleScope('crm', 'write')
+  @RequirePlanLimit('lead_forms')
   @Post('businesses/:businessId/lead-forms')
   createForm(
     @Param('businessId') businessId: string,
