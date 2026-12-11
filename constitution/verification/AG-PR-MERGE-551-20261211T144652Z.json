@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T14:46:52Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 551,
+  "prTitle": "feat(ci): add blocking shrink-only KeyActionBoundaryService adoption ratchet (LC-D41 Wave 31 / EG-020)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/551",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave31-mutating-tool-boundary-ratchet-eg020",
+  "headRefOid": "3d76dabe27ec8a20508a53849cac4bef929d197a",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

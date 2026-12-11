@@ -243,8 +243,8 @@
    "chapter": "C05.3 / C04",
    "ruleRef": "KF-EXEC-ACTION-001 / LIB-00287 §13",
    "title": "Universal KeyActionBoundaryService Adoption Across All Mutating KEY Tools",
-   "evidence": "KeyActionBoundaryService exists with atomic IdempotencyKey + fingerprint + FOR SHARE clearance (adopted on helpdesk_create_ticket); Wave 31 staged locally adding blocking shrink-only CI ratchet scripts/ci/action-boundary-adoption.spec.mjs + ledger-sizes.mjs telemetry locking all 114 remaining mutating execute/crud FLOW_TOOLS (42/42 CI specs pass).",
-   "fixToEnforceInCode": "Merge Wave 31 blocking ratchet onto main, then migrate remaining 114 mutating FLOW_TOOLS through KeyActionBoundaryService."
+   "evidence": "MERGED onto origin/main in PR #551 (d617d151c, receipt AG-PR-MERGE-551-20261211T144652Z.json): blocking shrink-only CI ratchet scripts/ci/action-boundary-adoption.spec.mjs + ledger-sizes.mjs telemetry lock all 114 remaining mutating execute/crud FLOW_TOOLS and forbid any new unmigrated mutating KEY tool without KeyActionBoundaryService (atomic IdempotencyKey + fingerprint + FOR SHARE clearance).",
+   "fixToEnforceInCode": "Migrate the 114 locked legacy mutating FLOW_TOOLS through KeyActionBoundaryService and shrink action-boundary-baseline.json 114 -> 0."
   },
   {
    "id": "EG-021",
