@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T16:04:12Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 552,
+  "prTitle": "refactor(ai): remove 11 dead unused ModelGatewayService injections (49 -> 38, LC-D41 Wave 35 / EG-014)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/552",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave35-remove-9-dead-model-gateway-injections-eg014",
+  "headRefOid": "42a35d2077bf460ea6d6ea8c282f08a281aa3a59",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
