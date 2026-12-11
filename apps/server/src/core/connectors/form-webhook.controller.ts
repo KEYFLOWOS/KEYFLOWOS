@@ -18,6 +18,7 @@ import { WebhookIngressLoggerService } from './webhook-ingress-logger.service';
 import { TypeformConnector, JotformConnector, WebhookFormConnector } from './implementations';
 import type { ConnectorType } from './connector.interface';
 import type { FormPlatformConnector } from './implementations/form-platform.base';
+import { Public } from '../auth/public.decorator';
 
 const ALLOWED: ConnectorType[] = ['typeform', 'jotform', 'webhook_form'];
 
@@ -54,6 +55,7 @@ export class FormWebhookController {
     @Inject(WebhookIngressLoggerService) private readonly webhookLogger: WebhookIngressLoggerService,
   ) {}
 
+  @Public('HMAC-signed external form webhook ingress')
   @Post(':businessId/:type')
   async ingest(
     @Param('businessId') businessId: string,

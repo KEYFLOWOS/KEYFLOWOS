@@ -7,6 +7,7 @@ import { PublicRateLimit, PublicRateLimitGuard } from '../../core/guards/public-
 import { PresenceStatsService } from './presence-stats.service';
 import { PublicEventsIngestService, type IngestEventInput } from './public-events.ingest.service';
 import { AggregatePresenceDayDto } from './dto/aggregate-presence-day.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 const VISITOR_COOKIE = 'kf_vid';
 const SESSION_COOKIE = 'kf_sid';
@@ -102,6 +103,7 @@ export class PublicPresenceController {
    */
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(180, 60_000)
+  @Public('Anonymous storefront presence telemetry (rate-limited)')
   @Post('public/events')
   async batch(
     @Body() body: BatchBody,

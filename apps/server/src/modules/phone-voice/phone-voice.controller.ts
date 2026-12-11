@@ -19,6 +19,7 @@ import { GuardedBusinessId } from '../../core/auth/request-business-id';
 import { OutboundPhoneCallDto } from './dto/outbound-phone-call.dto';
 import { mintPhoneStreamToken, PHONE_STREAM_TOKEN_PARAM } from './phone-voice.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { Public } from '../../core/auth/public.decorator';
 
 const STREAM_PATH = '/api/v1/cortex/phone/stream';
 const INBOUND_PATH = '/api/v1/cortex/phone/inbound';
@@ -48,6 +49,7 @@ export class PhoneVoiceController {
    * query string on the stream URL); the stream binds the tenant from that
    * token only.
    */
+  @Public('Twilio-signature verified inbound voice webhook')
   @Post('inbound')
   inbound(@Query('businessId') businessId: string, @Req() req: Request, @Res() res: Response) {
     if (!businessId) {

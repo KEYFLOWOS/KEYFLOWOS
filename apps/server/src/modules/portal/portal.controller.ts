@@ -11,6 +11,7 @@ import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PortalService } from './portal.service';
 import { CreatePortalAccessDto, UpdatePortalSettingsDto } from './dto/portal-access.dto';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { Public } from '../../core/auth/public.decorator';
 
 /** Authenticated caller attached by AuthMiddleware, or null so downstream checks fail closed. */
 function requestActor(req: { user?: { id?: unknown; role?: unknown } } | undefined): ModuleLevelActor {
@@ -82,6 +83,7 @@ export class PortalController {
    * token; anything else answers { valid: false } like an unknown one, instead
    * of reaching Prisma and surfacing as a 500.
    */
+  @Public('Customer portal magic-link token validation')
   @Get('validate')
   @UseGuards(RateLimitGuard)
   @RateLimit(60, 60_000)

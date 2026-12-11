@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import type { Request, Response } from 'express';
 import { PublicEventsService } from './public-events.service';
 import { PublicRateLimit, PublicRateLimitGuard } from '../../core/guards/public-rate-limit.guard';
+import { Public } from '../../core/auth/public.decorator';
 
 const VISITOR_COOKIE = 'kf_vid';
 const COOKIE_MAX_AGE_DAYS = 365;
@@ -66,6 +67,7 @@ export class PublicEventsController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(120, 60_000)
+  @Public('Anonymous storefront event tracking (rate-limited)')
   @Post('businesses/:businessId/track')
   async track(
     @Param('businessId') businessId: string,

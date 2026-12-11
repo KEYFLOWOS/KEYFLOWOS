@@ -3,6 +3,7 @@ import { TemplatesService } from './templates.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
+import { Public } from '../../core/auth/public.decorator';
 
 @Controller()
 export class TemplatesController {
@@ -10,11 +11,13 @@ export class TemplatesController {
     @Inject(TemplatesService) private readonly templates: TemplatesService,
   ) {}
 
+  @Public('Public business template catalog')
   @Get('templates')
   listTemplates() {
     return this.templates.listTemplates();
   }
 
+  @Public('Public business template detail')
   @Get('templates/:id')
   getTemplate(@Param('id') id: string) {
     return this.templates.getTemplate(id);

@@ -26,6 +26,7 @@ import { assertContactVisible, type CrmAccess } from '../crm-permissions.helper'
 import { ForgetContactDto, UpdatePrivacySettingsDto } from './dto/contact-privacy.dto';
 import { ContactAuditService } from './contact-audit.service';
 import { ContactPrivacyService } from './contact-privacy.service';
+import { Public } from '../../../core/auth/public.decorator';
 
 function clientMeta(req: Request) {
   const ip =
@@ -122,6 +123,7 @@ export class ContactPrivacyController {
   }
 
   // Public download — token in URL acts as auth.
+  @Public('Cryptographic export-token verified GDPR download')
   @Get('contact-exports/:token/download')
   async download(
     @Param('token') token: string,

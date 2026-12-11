@@ -1,6 +1,7 @@
 import { Body, Controller, Headers, HttpCode, Post } from '@nestjs/common';
 import { CodeExecutorService } from './code-executor.service';
 import { CodeExecutorToolBridgeDto } from './dto/code-executor.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 /**
  * Tool bridge for the E2B code-execution backend. Public by necessity (E2B
@@ -12,6 +13,7 @@ import { CodeExecutorToolBridgeDto } from './dto/code-executor.dto';
 export class CodeExecutorController {
   constructor(private readonly executor: CodeExecutorService) {}
 
+  @Public('Sandbox tool bridge verified via bridge token')
   @Post('tool-bridge')
   @HttpCode(200)
   toolBridge(

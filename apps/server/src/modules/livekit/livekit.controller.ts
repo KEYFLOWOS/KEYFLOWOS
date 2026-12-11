@@ -20,6 +20,7 @@ import { CreateLivekitVoiceSessionDto } from './dto/create-voice-session.dto';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { CrmRateLimit, CrmRateLimitGuard } from '../crm/guards/rate-limit.guard';
 import { LivekitService } from './livekit.service';
+import { Public } from '../../core/auth/public.decorator';
 
 /**
  * W9-LIVEKIT-VOICE review repair (SEC-W9LK-1, on SEC-PR196V-1): the per-member
@@ -123,6 +124,7 @@ export class LivekitController {
   }
 
   /** LiveKit server webhooks — public, but every call is signature-verified. */
+  @Public('LiveKit webhook verified via JWT signature')
   @Post('webhook')
   async webhook(
     @Req() req: { rawBody?: Buffer | string; body?: unknown },
