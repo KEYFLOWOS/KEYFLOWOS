@@ -146,6 +146,7 @@ export const LEDGERS = [
   { name: 'constitution.unguarded_schedulers', file: 'scripts/ci/constitution-ratchet-baselines.json', property: 'unguardedSchedulerFiles', kind: 'json-array', direction: 'shrink' },
   { name: 'constitution.off_http_unscoped_prisma', file: 'scripts/ci/off-http-tenant-context-baseline.json', property: 'unscopedOffHttpPrismaFiles', kind: 'json-array', direction: 'shrink' },
   { name: 'constitution.float_money_columns', file: 'scripts/ci/float-money-columns-baseline.json', property: 'floatMoneyColumns', kind: 'json-array', direction: 'shrink' },
+  { name: 'constitution.unmigrated_mutating_flow_tools', file: 'scripts/ci/action-boundary-baseline.json', property: 'unmigratedMutatingFlowTools', kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

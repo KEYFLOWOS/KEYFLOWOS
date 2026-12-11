@@ -83,6 +83,8 @@ export const EXEMPT = Object.freeze({
     'Gate spec verifying v1.g_alias_5_acknowledged is registered in ledger-sizes.mjs and that the guard rejects stale entries (not a debt ledger itself).',
   'scripts/agent-memory/tests/journey-step-census.spec.mjs':
     'Gate spec verifying journeys.census_* registered in ledger-sizes.mjs and enforced by gate-ledger-monotonic (not a debt ledger itself).',
+  'scripts/ci/action-boundary-adoption.spec.mjs':
+    'LC-D41 Wave 31 (EG-020) gate spec enforcing scripts/ci/action-boundary-baseline.json (already measured by constitution.unmigrated_mutating_flow_tools in ledger-sizes.mjs).',
   'scripts/ci/ci-misc-hardening.spec.mjs':
     'P300 hardening spec embedding a synthetic *_ALLOWLIST fixture string in its negative control.',
   'scripts/ci/constitution-ratchets.spec.mjs':
