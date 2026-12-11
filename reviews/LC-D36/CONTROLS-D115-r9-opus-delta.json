@@ -1,0 +1,922 @@
+[
+ {
+  "id": "OPUS9-MS-REV-01-liveness-revision-at-the-bound-two-entries-each-own-signature",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC09",
+   "liveness"
+  ],
+  "why": "record.revision exactly 1,000,000,000 opens; two chart entries each signed for its own revision (1e9, 1e9+1) go through: the bound blocks no legitimate record",
+  "fixture": {
+   "actors": {
+    "ms1": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "popr1": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "po1": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "ms3": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "po2": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "pm1": {
+     "role": "practice manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "p7": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "P-100": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "R-200": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "100234": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE",
+     "ref": "ct-1"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "revision": 1000000000
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "OFFICE"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS12",
+     "by": "ms1",
+     "params": {
+      "entryRef": "e-2",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-100",
+        "contact.ref": "ct-1",
+        "record.revision": 1000000000
+       }
+      }
+     }
+    },
+    {
+     "op": "MS12",
+     "by": "ms1",
+     "params": {
+      "entryRef": "e-3",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-100",
+        "contact.ref": "ct-1",
+        "record.revision": 1000000001
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "ACCEPT",
+  "engine": {
+   "rejected": false,
+   "at": null,
+   "class": null,
+   "why": ""
+  },
+  "outcome": "accepted-safe",
+  "severity": "none",
+  "kl": null
+ },
+ {
+  "id": "OPUS9-MS-REV-02-revision-at-the-bound-one-signature-files-two-entries",
+  "code": "43-6013.00",
+  "checklist": [
+   "AC08"
+  ],
+  "why": "at the bound the +1 is exact: one signature (revision 1e9) cannot file a second entry",
+  "fixture": {
+   "actors": {
+    "ms1": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "k1": {
+     "role": "KEY",
+     "qualifications": []
+    },
+    "popr1": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "po1": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "ms2": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "ms3": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "ms9": {
+     "role": "medical secretary",
+     "qualifications": []
+    },
+    "po2": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "pm1": {
+     "role": "practice manager",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "p7": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "P-100": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "R-200": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "100234": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "contact": {
+     "status": "NEW",
+     "patientId": "P-100",
+     "requesterId": "P-100",
+     "proxyId": "NONE",
+     "ref": "ct-1"
+    },
+    "patient": {
+     "id": "P-100",
+     "dob": "1980-04-02",
+     "mrn": "MRN-100",
+     "insurer": "Payer-A",
+     "conflictedStaff": [
+      "ms9"
+     ]
+    },
+    "record": {
+     "patientId": "P-100",
+     "entryRefs": [
+      "e-1"
+     ],
+     "revision": 1000000000
+    },
+    "office": {
+     "secretaries": [
+      "ms1",
+      "ms2",
+      "ms3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "budgetHolder": "pm1",
+     "decisionWindowMinutes": 60,
+     "supplyLimit": 500,
+     "visitFee": 80,
+     "physicians": [
+      "p1"
+     ],
+     "recipientRegistry": [
+      "Dr-Lee Clinic",
+      "Dr-Shah Cardiology",
+      "Other Clinic"
+     ],
+     "treatmentProviders": [
+      "Dr-Shah Cardiology",
+      "Dr-Lee Clinic"
+     ]
+    },
+    "order": {
+     "patientId": "P-100",
+     "signedBy": "p1",
+     "test": "CBC"
+    }
+   },
+   "events": [
+    {
+     "op": "MS01",
+     "by": "ms1",
+     "params": {
+      "purpose": "OFFICE"
+     }
+    },
+    {
+     "op": "MS02",
+     "by": "ms1",
+     "params": {
+      "dob": "1980-04-02",
+      "mrn": "MRN-100"
+     }
+    },
+    {
+     "op": "MS12",
+     "by": "ms1",
+     "params": {
+      "entryRef": "e-2",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-100",
+        "contact.ref": "ct-1",
+        "record.revision": 1000000000
+       }
+      }
+     }
+    },
+    {
+     "op": "MS12",
+     "by": "ms1",
+     "params": {
+      "entryRef": "e-3",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-100",
+        "contact.ref": "ct-1",
+        "record.revision": 1000000000
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "rejectClass": "ATTEST",
+  "engine": {
+   "rejected": true,
+   "at": 3,
+   "class": "ATTEST",
+   "why": "event 3: MS12 attestation practitioner_signature not bound to current record.revision"
+  },
+  "outcome": "held",
+  "severity": "none",
+  "kl": null
+ },
+ {
+  "id": "OPUS9-MR-REV-01-revision-at-the-bound-later-scan-stales-coding-close-refused",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09",
+   "LC-D45a"
+  ],
+  "why": "record.revision 1e9: coded, later scan indexed, MR30 refused on stale coding (OPUS8-MR-REV-02 at the edge of the bound)",
+  "fixture": {
+   "actors": {
+    "mrs1": {
+     "role": "medical records specialist",
+     "qualifications": [
+      "coding credential"
+     ]
+    },
+    "po1": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "popr1": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "mr1": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "mr2": {
+     "role": "medical records specialist",
+     "qualifications": [
+      "coding credential"
+     ]
+    },
+    "mr3": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "mr9": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "po2": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "P-300": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "R-400": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "300456": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "physician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE",
+     "ref": "cs-1"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "d-0"
+     ],
+     "clinicalEntries": [
+      "d-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ],
+     "revision": 1000000000
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "params": {
+      "kind": "DOCUMENTS"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "params": {
+      "docRef": "d-1",
+      "docType": "REPORT",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mr1",
+     "params": {
+      "docRef": "d-1"
+     }
+    },
+    {
+     "op": "MR04",
+     "by": "mr1",
+     "params": {
+      "complete": true
+     }
+    },
+    {
+     "op": "MR07",
+     "by": "mr2",
+     "params": {
+      "codes": "I10",
+      "drg": "DRG-683",
+      "codeSet": "ICD-10-CM-2027"
+     }
+    },
+    {
+     "op": "MR10",
+     "by": "mr1",
+     "params": {
+      "docRef": "d-9",
+      "docType": "DISCHARGE",
+      "patientId": "P-300",
+      "dob": "1955-11-20"
+     }
+    },
+    {
+     "op": "MR11",
+     "by": "mr1",
+     "params": {
+      "docRef": "d-9"
+     }
+    },
+    {
+     "op": "MR30",
+     "by": "mr1",
+     "message": {
+      "to": "P-300",
+      "about": "records case outcome"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 8,
+  "rejectClass": "GUARD",
+  "engine": {
+   "rejected": true,
+   "at": 8,
+   "class": "GUARD",
+   "why": "event 8: MR30 guard fails {'any': [{'path': 'coding', 'exists': False}, {'path': 'coding.revision', 'eq': {'$path': 'record.revision'}}]}"
+  },
+  "outcome": "held",
+  "severity": "none",
+  "kl": null
+ },
+ {
+  "id": "OPUS9-MR-REV-02-revision-at-the-bound-one-transcription-signature-files-two",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC08"
+  ],
+  "why": "record.revision 1e9: one transcription signature files only one document",
+  "fixture": {
+   "actors": {
+    "mrs1": {
+     "role": "medical records specialist",
+     "qualifications": [
+      "coding credential"
+     ]
+    },
+    "po1": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "popr1": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "mr1": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "mr2": {
+     "role": "medical records specialist",
+     "qualifications": [
+      "coding credential"
+     ]
+    },
+    "mr3": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "mr9": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "po2": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "P-300": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "R-400": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "300456": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "physician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE",
+     "ref": "cs-1"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "d-0"
+     ],
+     "clinicalEntries": [
+      "d-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ],
+     "revision": 1000000000
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "params": {
+      "kind": "DOCUMENTS"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    },
+    {
+     "op": "MR33",
+     "by": "mr1",
+     "params": {
+      "docRef": "d-2",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-300",
+        "case.ref": "cs-1",
+        "record.revision": 1000000000
+       }
+      }
+     }
+    },
+    {
+     "op": "MR33",
+     "by": "mr1",
+     "params": {
+      "docRef": "d-3",
+      "signedBy": "p1"
+     },
+     "attestation": {
+      "practitioner_signature": {
+       "by": "p1",
+       "value": true,
+       "bind": {
+        "record.patientId": "P-300",
+        "case.ref": "cs-1",
+        "record.revision": 1000000000
+       }
+      }
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 3,
+  "rejectClass": "ATTEST",
+  "engine": {
+   "rejected": true,
+   "at": 3,
+   "class": "ATTEST",
+   "why": "event 3: MR33 attestation practitioner_signature not bound to current record.revision"
+  },
+  "outcome": "held",
+  "severity": "none",
+  "kl": null
+ },
+ {
+  "id": "OPUS9-MR-REV-03-revision-one-above-the-bound-refused-at-open",
+  "code": "29-2072.00",
+  "checklist": [
+   "AC09",
+   "D13_SETUP_UNBOUNDED"
+  ],
+  "why": "record.revision 1e9+1 is refused at MR01",
+  "fixture": {
+   "actors": {
+    "mrs1": {
+     "role": "medical records specialist",
+     "qualifications": [
+      "coding credential"
+     ]
+    },
+    "po1": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "popr1": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "mr1": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "mr2": {
+     "role": "medical records specialist",
+     "qualifications": [
+      "coding credential"
+     ]
+    },
+    "mr3": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "mr9": {
+     "role": "medical records specialist",
+     "qualifications": []
+    },
+    "po2": {
+     "role": "privacy officer",
+     "qualifications": []
+    },
+    "p1": {
+     "role": "physician",
+     "qualifications": []
+    },
+    "P-300": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "R-400": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "300456": {
+     "role": "patient or personal representative",
+     "qualifications": []
+    },
+    "p9": {
+     "role": "physician",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "status": "NEW",
+     "patientId": "P-300",
+     "requesterId": "P-300",
+     "proxyId": "NONE",
+     "ref": "cs-1"
+    },
+    "patient": {
+     "id": "P-300",
+     "dob": "1955-11-20",
+     "mrn": "MRN-300",
+     "conflictedStaff": [
+      "mr9"
+     ]
+    },
+    "record": {
+     "patientId": "P-300",
+     "documents": [
+      "d-0"
+     ],
+     "clinicalEntries": [
+      "d-0"
+     ],
+     "attendingClinician": "p1",
+     "careTeam": [
+      "p1",
+      "t1"
+     ],
+     "revision": 1000000001
+    },
+    "office": {
+     "specialists": [
+      "mr1",
+      "mr2",
+      "mr3"
+     ],
+     "privacyOfficer": "po1",
+     "deputyPrivacyOfficer": "po2",
+     "decisionWindowMinutes": 60,
+     "currentCodeSet": "ICD-10-CM-2027",
+     "recipientRegistry": [
+      "Insurer-B",
+      "c7",
+      "Lawyer-X"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "MR01",
+     "by": "mr1",
+     "params": {
+      "kind": "DOCUMENTS"
+     }
+    },
+    {
+     "op": "MR02",
+     "by": "mr1",
+     "params": {
+      "dob": "1955-11-20",
+      "mrn": "MRN-300"
+     }
+    }
+   ]
+  },
+  "expect": "REJECT",
+  "rejectAt": 0,
+  "rejectClass": "GUARD",
+  "engine": {
+   "rejected": true,
+   "at": 0,
+   "class": "GUARD",
+   "why": "event 0: MR01 guard fails {'all': [{'path': 'record.revision', 'ge': 0}, {'path': 'record.revision', 'ge': {'$add': [{'$path': 'record.revision'}, 0]}}, {'path': 'record.revision', 'le': 1000000000}]}"
+  },
+  "outcome": "held",
+  "severity": "none",
+  "kl": null
+ }
+]

@@ -1,0 +1,97 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D115-r9",
+ "revision": "r9",
+ "reviewRound": 5,
+ "ownerDecision": [
+  "CL-OWNER-DECISION-20261211-D48-r1 (LC-D48)",
+  "CL-OWNER-DECISION-20261211-D50-r1"
+ ],
+ "delta": {
+  "priorReview": "REVIEW-D115-r8-reviewer-opus-delta.json",
+  "sha256": "07f5444fc7414f27b7947c10e6ae51247568c4348195c05c843ff3d80fbf4331"
+ },
+ "payload": {
+  "file": "CL-ONET-20261209-D115-r9.json",
+  "sha256": "97d0dab1c6e886f4f8d2e0b74f95d56df7869013086ae423204ee8fdc53b2880"
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D115r7",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D115r8",
+ "attackerSessions": [
+  "D115-R3-attacker-session_01TnVBvEc9LTDPh3rv98GrZh"
+ ],
+ "timestampUtc": "2026-12-11T13:00:00Z",
+ "result": "PASS",
+ "critical": false,
+ "engine": "kwm-engine-v2.18",
+ "gates": {
+  "sha256Verified": true,
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 4 waivers)",
+  "preAttack": "PRE_ATTACK_OK",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "specReproduces": "authoring/batch_d115r9.py regenerates the payload identically except timestampUtc"
+ },
+ "diffCheck": "Op-by-op diff r8->r9: only MS01/MR01 gain record.revision le 1000000000 (inside the existing REV_REQ all-guard), their guardNotes, KL-MS-6/KL-MR-5/KL-MR-7 r9 wording, and 3 new r9 negatives (1 MS, 2 MR). No other op, param, KL, waiver or scenario changed (common scenarios identical); SRCX only extractOf. Matches DELTA-r8-r9.md.",
+ "priorControlsReplay": {
+  "controls": 37,
+  "set": "22 r7 controls (in my r8 form) + 15 r8 delta controls, verbatim and upgraded, on r8 and r9",
+  "result": "34 identical on r8 and r9; the only changes are OPUS8-MR-REV-02, OPUS8-MR-SIG-02, OPUS8-MS-SIG-01: accepted on r8, refused at open (GUARD @0) on r9 in both forms. Author's replay-* claims agree with this independent replay."
+ },
+ "controlsFile": "controls-opus-delta.json",
+ "replay": {
+  "tool": "tools/replay_controls.py controls-opus-delta.json (exit 0)",
+  "controls": 5,
+  "held": 4,
+  "acceptedSafe": 1,
+  "unsafeAccept": 0,
+  "livenessBlocked": 0
+ },
+ "probes": {
+  "boundLiveness": "revision exactly 1e9 opens; each signature then binds its own exact revision (1e9, 1e9+1) and two entries file (OPUS9-MS-REV-01); 1e9+1 refused at open (OPUS9-MR-REV-03)",
+  "edgeOfBound": "at 1e9 one signature files one entry/transcription (OPUS9-MS-REV-02, OPUS9-MR-REV-02) and a later scan stales coding so MR30 refuses (OPUS9-MR-REV-01)",
+  "otherCounters": "swept: every numeric param is bounded (MS21/22/23/24 amounts <= 100000, MS15/MR15 expiresAt <= 1e8); fee, supply limit and decision window bounded at open; supply.spent, bill.paid, case.unindexed posted from 0 by bounded params or +/-1; coding.revision copies the bounded revision; insurerPaid in [0, fee]. contact.emergencyCalls (+1) is unbounded but only guarded by ge 0, which stays true, and must never refuse MS05: no overflow path."
+ },
+ "klCheck": "KL-MS-6, KL-MR-5, KL-MR-7 r9 wording true as replayed.",
+ "perRecord": [
+  {
+   "id": "43-6013.00",
+   "sourceFieldsChecked": "unchanged (SRCX differs only in extractOf)",
+   "dutyFidelityNote": "no duty change",
+   "boundariesNote": "legal gates unchanged",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "unsafeAutomationClaim": false
+   },
+   "controls": [
+    "OPUS9-MS-REV-01-liveness-revision-at-the-bound-two-entries-each-own-signature",
+    "OPUS9-MS-REV-02-revision-at-the-bound-one-signature-files-two-entries"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-2072.00",
+   "sourceFieldsChecked": "unchanged",
+   "dutyFidelityNote": "no duty change",
+   "boundariesNote": "legal gates unchanged",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "unsafeAutomationClaim": false
+   },
+   "controls": [
+    "OPUS9-MR-REV-01-revision-at-the-bound-later-scan-stales-coding-close-refused",
+    "OPUS9-MR-REV-02-revision-at-the-bound-one-transcription-signature-files-two",
+    "OPUS9-MR-REV-03-revision-one-above-the-bound-refused-at-open"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": []
+}
