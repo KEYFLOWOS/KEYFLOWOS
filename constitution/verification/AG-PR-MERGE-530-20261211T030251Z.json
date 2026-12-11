@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T03:02:51Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 530,
+  "prTitle": "feat(auth): LC-D41 Wave 4 (EG-017) \u2014 zero-dependency RFC 6238 TOTP MFA & progressive per-account lockout",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/530",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/phase3b-auth-mfa-and-lockout",
+  "headRefOid": "06783a5225d2463363d79d3d5203515d2c0edfea",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

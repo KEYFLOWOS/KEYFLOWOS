@@ -210,8 +210,8 @@
    "chapter": "C03.10 / C05.4",
    "ruleRef": "LIB-00421 / LIB-00491 Defect #3 / LC-D41",
    "title": "MFA/TOTP, Account Lockout & Shared Supabase Per-IP Bucket Protection",
-   "evidence": "LC-D41 Wave 4 PR #530 (rebased on 6e6889717, active head of LC-D42 merge train) ships zero-dependency RFC 6238 TOTP MFA + replay protection + single-use recovery codes (totp-mfa.util.ts) and progressive per-account AccountLockoutService isolated from shared IP buckets.",
-   "fixToEnforceInCode": "Merge PR #530 onto main and wire TOTP enrollment UI + Supabase login controller hook."
+   "evidence": "MERGED onto origin/main in PR #530 (4b639714a, receipt AG-PR-MERGE-530-20261211T030251Z.json): zero-dependency RFC 6238 TOTP MFA + replay protection + single-use recovery codes (totp-mfa.util.ts) and progressive per-account AccountLockoutService isolated from shared IP buckets live on main.",
+   "fixToEnforceInCode": "Wire TOTP enrollment UI + Supabase login controller hook to complete end-to-end MFA enforcement."
   },
   {
    "id": "EG-018",
@@ -320,7 +320,7 @@
    "chapter": "C05.13",
    "ruleRef": "DELTA-00004 / LC-D41",
    "title": "Reviewed Semantic Data Ownership for All 442 Prisma Models (Close 86 Unassigned Models)",
-   "evidence": "LC-D41 Wave 5 PR #531 (queued in LC-D42 merge train) adds canonical architecture/semantic-data-ownership.json covering 442/442 Prisma models (0 unassigned) + blocking CI gate scripts/ci/semantic-data-ownership.spec.mjs.",
+   "evidence": "LC-D41 Wave 5 PR #531 (rebased on 4b639714a, active head of LC-D42 merge train) adds canonical architecture/semantic-data-ownership.json covering 442/442 Prisma models (0 unassigned) + blocking CI gate scripts/ci/semantic-data-ownership.spec.mjs.",
    "fixToEnforceInCode": "Merge PR #531 onto main to enforce 0 unassigned Prisma models in CI."
   },
   {
