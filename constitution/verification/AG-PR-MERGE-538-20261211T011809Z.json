@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T01:18:09Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 538,
+  "prTitle": "refactor(autonomy): LC-D41 Wave 12 (EG-019 / ADR-0001) \u2014 relocate approval orchestrator to key-autonomy (ratchet 4 -> 0)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/538",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave12-close-adr0001-eg019-to-zero",
+  "headRefOid": "2bb566fc6743b7734a2211e2c158135055c4e2c9",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 12,
-   "PARTIALLY_ENFORCED": 15,
+   "ENFORCED_IN_CODE": 13,
+   "PARTIALLY_ENFORCED": 14,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 5,
-    "PARTIALLY_ENFORCED": 13
+    "ENFORCED_IN_CODE": 6,
+    "PARTIALLY_ENFORCED": 12
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -228,12 +228,12 @@
    "id": "EG-019",
    "plane": "production-main",
    "severity": "P1",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C05.8",
    "ruleRef": "ADR-0001 / LIB-00468 / LC-D41",
    "title": "CI Import-Boundary Guard Enforcing ADR-0001 (Flow = Single Execution Substrate, key-cortex = Advisory Only)",
-   "evidence": "Merged PR #526 locks ADR-0001 ratchet at 4 in CI; Wave 12 PR #538 (active head of LC-D42 merge train) relocates KeyCortexApprovalOrchestratorService into modules/key-autonomy/ and shrinks adr0001ExternalCortexExecImporters 4 -> 0.",
-   "fixToEnforceInCode": "Merge PR #538 onto main to close EG-019 permanently at 0."
+   "evidence": "MERGED onto origin/main in PR #538 (a05ab2647, receipt AG-PR-MERGE-538-20261211T011809Z.json): KeyCortexApprovalOrchestratorService relocated into modules/key-autonomy/, all 4 external importers updated, and BAN-002 CI ratchet adr0001ExternalCortexExecImporters closed permanently 4 -> 0 on main.",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #538 merged, 0 external key-cortex exec/approval importers)."
   },
   {
    "id": "EG-020",
