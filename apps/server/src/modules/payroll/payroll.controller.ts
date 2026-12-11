@@ -13,6 +13,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { PayrollService } from './payroll.service';
+import { DiscardPayrollRunDto, MarkPayrollRunPaidDto } from './dto/payroll-run-action.dto';
 
 @Controller('payroll/businesses/:businessId')
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
@@ -78,7 +79,7 @@ export class PayrollController {
   async markRunPaid(
     @Param('businessId') businessId: string,
     @Param('runId') runId: string,
-    @Body() body: { paymentAccountId?: string; paymentMethod?: string } | undefined,
+    @Body() body: MarkPayrollRunPaidDto | undefined,
     @Req() req: { user?: { id?: string } },
   ) {
     return this.payroll.markRunPaid(businessId, runId, {
@@ -100,7 +101,7 @@ export class PayrollController {
   async discardRun(
     @Param('businessId') businessId: string,
     @Param('runId') runId: string,
-    @Body() body: { reason?: unknown } | undefined,
+    @Body() body: DiscardPayrollRunDto | undefined,
     @Req() req: { user?: { id?: string } },
   ) {
     return this.payroll.discardRun(businessId, runId, {

@@ -13,6 +13,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { IntegrationHubService } from './integration-hub.service';
+import { ConnectIntegrationProviderDto, RecordIntegrationSyncDto } from './dto/integration-hub.dto';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 @Controller('integration-hub/businesses/:businessId')
@@ -57,7 +58,7 @@ export class IntegrationHubController {
   async connect(
     @Param('businessId') businessId: string,
     @Param('providerKey') providerKey: string,
-    @Body() body: { authDataRef?: string; scopes?: string[]; settings?: Record<string, unknown> },
+    @Body() body: ConnectIntegrationProviderDto,
   ) {
     return this.hub.createConnection(businessId, providerKey, body);
   }
@@ -87,16 +88,7 @@ export class IntegrationHubController {
   async recordSync(
     @Param('businessId') businessId: string,
     @Param('providerKey') providerKey: string,
-    @Body()
-    body: {
-      connectionId: string;
-      status: string;
-      recordsRead?: number;
-      recordsCreated?: number;
-      recordsUpdated?: number;
-      error?: string;
-      meta?: Record<string, unknown>;
-    },
+    @Body() body: RecordIntegrationSyncDto,
   ) {
     return this.hub.recordSyncRun(businessId, body.connectionId, providerKey, body);
   }

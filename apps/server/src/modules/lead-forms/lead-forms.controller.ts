@@ -6,6 +6,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
 import { HoneypotGuard, Honeypot } from '../../core/guards/honeypot.guard';
 import { sanitizeObject } from '../../core/utils/sanitize';
+import { CreateLeadFormDto, SubmitLeadFormDto, UpdateLeadFormDto } from './dto/lead-forms.dto';
 
 @Controller()
 export class LeadFormsController {
@@ -33,12 +34,7 @@ export class LeadFormsController {
   @Post('businesses/:businessId/lead-forms')
   createForm(
     @Param('businessId') businessId: string,
-    @Body() body: {
-      name: string;
-      description?: string;
-      fields: any;
-      settings?: any;
-    },
+    @Body() body: CreateLeadFormDto,
   ) {
     return this.leadForms.createForm({ ...body, businessId });
   }
@@ -49,12 +45,7 @@ export class LeadFormsController {
   updateForm(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: {
-      name?: string;
-      description?: string;
-      fields?: any;
-      settings?: any;
-    },
+    @Body() body: UpdateLeadFormDto,
   ) {
     return this.leadForms.updateForm({ ...body, businessId, id });
   }
@@ -85,7 +76,7 @@ export class LeadFormsController {
   @Post('public/lead-forms/:formId/submit')
   submitForm(
     @Param('formId') formId: string,
-    @Body() body: { data: Record<string, any>; source?: string; _hp?: string; _t?: number },
+    @Body() body: SubmitLeadFormDto,
     @Req() req: any,
   ) {
     const ipAddress = req.headers['x-forwarded-for'] || req.ip;

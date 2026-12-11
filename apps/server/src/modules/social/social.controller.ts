@@ -13,6 +13,7 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { WebhookIngressLoggerService } from '../../core/connectors/webhook-ingress-logger.service';
 import { oauthRedirect } from '../../core/config/runtime-urls';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { CreateSocialDraftDto, ManualSocialConnectDto, PublishExistingSocialPostDto, PublishSocialPostDto, ScheduleSocialPostDto, SharedSocialWebhookDto, SocialOAuthExchangeDto, UpdateSocialPostDto } from './dto/social-actions.dto';
 
 /** The social networks a social connection may name (the OAuth starts and the publishers handle these). */
 const SOCIAL_PLATFORMS = ['FACEBOOK', 'INSTAGRAM', 'LINKEDIN', 'TWITTER', 'TIKTOK'] as const;
@@ -69,12 +70,7 @@ export class SocialController {
 
   @Post('webhook')
   async sharedSocialWebhook(
-    @Body() body: {
-      entry?: Array<{
-        id?: string | number;
-        messaging?: Array<{ recipient?: { id?: string | number } }>;
-      }>;
-    },
+    @Body() body: SharedSocialWebhookDto,
     @Query('hub.mode') hubMode?: string,
     @Query('hub.verify_token') hubVerifyToken?: string,
     @Query('hub.challenge') hubChallenge?: string,
@@ -335,7 +331,7 @@ export class SocialController {
   @Post('businesses/:businessId/posts/now')
   async postNow(
     @Param('businessId') businessId: string,
-    @Body() body: { content: string; mediaUrls?: string[]; channelIds?: string[] },
+    @Body() body: PublishSocialPostDto,
   ) {
     if (!body.content || !body.content.trim()) {
       throw new BadRequestException('Post content is required');
@@ -349,7 +345,7 @@ export class SocialController {
   @Post('businesses/:businessId/posts/schedule')
   async schedulePost(
     @Param('businessId') businessId: string,
-    @Body() body: { content: string; mediaUrls?: string[]; channelIds?: string[]; scheduleAt: string },
+    @Body() body: ScheduleSocialPostDto,
   ) {
     if (!body.content || !body.content.trim()) {
       throw new BadRequestException('Post content is required');
@@ -377,7 +373,7 @@ export class SocialController {
   @Post('businesses/:businessId/posts')
   createPost(
     @Param('businessId') businessId: string,
-    @Body() body: { content: string; mediaUrls?: string[]; scheduledFor?: string; channelIds?: string[] },
+    @Body() body: CreateSocialDraftDto,
   ) {
     return this.social.createDraft(businessId, body.content, body.mediaUrls ?? [], body.scheduledFor, body.channelIds);
   }
@@ -387,7 +383,7 @@ export class SocialController {
   updatePost(
     @Param('businessId') businessId: string,
     @Param('postId') postId: string,
-    @Body() body: { content?: string; scheduledAt?: string | null; channelIds?: string[]; mediaUrls?: string[] },
+    @Body() body: UpdateSocialPostDto,
   ) {
     return this.social.updatePost(businessId, postId, body);
   }
@@ -403,7 +399,7 @@ export class SocialController {
   publish(
     @Param('businessId') businessId: string,
     @Param('postId') postId: string,
-    @Body() body: { channelIds?: string[] },
+    @Body() body: PublishExistingSocialPostDto,
   ) {
     return this.social.publishPost(businessId, postId, body?.channelIds);
   }
@@ -504,7 +500,7 @@ export class SocialController {
   async oauthCallback(
     @Param('businessId') businessId: string,
     @Param('platform') platform: string,
-    @Body() body: { code: string; state: string },
+    @Body() body: SocialOAuthExchangeDto,
   ) {
     if (!body.code) {
       throw new BadRequestException('Authorization code is required');
@@ -828,14 +824,7 @@ export class SocialController {
   async manualConnect(
     @Param('businessId') businessId: string,
     @Param('platform') platform: string,
-    @Body() body: {
-      token: string;
-      platformId?: string;
-      accountName?: string;
-      refreshToken?: string;
-      expiresAt?: string;
-      scopes?: string;
-    },
+    @Body() body: ManualSocialConnectDto,
   ) {
     // SWP-CENSUS-HIDDEN (SWEEP-P0-FOLLOWUP wave-2 note): a social connection is a social network's account.
     // The route took any platform string, so a settings admin could store an EMAIL, GOOGLE or WHATSAPP row here,

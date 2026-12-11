@@ -23,6 +23,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { KeyflowCommandService } from './keyflow-command.service';
 import { KeyflowNotesService } from './keyflow-notes.service';
 import { KeyflowVoiceService } from './keyflow-voice.service';
+import { CreateKeyflowNoteDto, SynthesizeKeyflowVoiceDto, UpdateKeyflowNoteDto } from './dto/keyflow-command.dto';
 
 @Controller('keyflow')
 export class KeyflowCommandController {
@@ -63,14 +64,7 @@ export class KeyflowCommandController {
   async createNote(
     @Param('businessId') businessId: string,
     @Req() req: Request,
-    @Body()
-    body: {
-      targetType: string;
-      targetId: string;
-      targetLabel?: string | null;
-      body?: string;
-      pinned?: boolean;
-    },
+    @Body() body: CreateKeyflowNoteDto,
   ) {
     const userId = (req as any).user?.id;
     return this.notes.create(businessId, body, userId);
@@ -82,7 +76,7 @@ export class KeyflowCommandController {
   async updateNote(
     @Param('businessId') businessId: string,
     @Param('noteId') noteId: string,
-    @Body() body: { body?: string; pinned?: boolean; targetLabel?: string | null },
+    @Body() body: UpdateKeyflowNoteDto,
   ) {
     return this.notes.update(businessId, noteId, body);
   }
@@ -112,7 +106,7 @@ export class KeyflowCommandController {
   @Post('businesses/:businessId/voice/tts')
   async tts(
     @Param('businessId') businessId: string,
-    @Body() body: { text: string; voice?: any; format?: any },
+    @Body() body: SynthesizeKeyflowVoiceDto,
     @Res() res: Response,
   ) {
     const { buffer, format } = await this.voice.synthesize(businessId, {

@@ -3,6 +3,7 @@ import { SubscriptionsService } from './subscriptions.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
+import { ActivateSubscriptionDto, CheckoutSubscriptionDto, ManualPaymentSubscriptionDto, UpgradeSubscriptionDto } from './dto/subscriptions.dto';
 
 /**
  * R0-08 / R0-08c-SUBSCRIPTION-AUTHORITY: every POST here changes the plan
@@ -42,7 +43,7 @@ export class SubscriptionsController {
   @Post('businesses/:businessId/trial')
   async startTrial(
     @Param('businessId') businessId: string,
-    @Body() body: { plan: string; currency?: string },
+    @Body() body: UpgradeSubscriptionDto,
     @CurrentUser() user: AuthenticatedUser | undefined,
   ) {
     return this.subs.startTrial(businessId, user, body.plan, body.currency);
@@ -52,7 +53,7 @@ export class SubscriptionsController {
   @Post('businesses/:businessId/activate')
   async activateSubscription(
     @Param('businessId') businessId: string,
-    @Body() body: { plan: string; currency: string; gateway: string; gatewaySubId?: string },
+    @Body() body: ActivateSubscriptionDto,
     @CurrentUser() user: AuthenticatedUser | undefined,
   ) {
     return this.subs.activateSubscription(businessId, user, body.plan, body.currency, body.gateway, body.gatewaySubId);
@@ -86,7 +87,7 @@ export class SubscriptionsController {
   @Post('businesses/:businessId/checkout')
   async createCheckout(
     @Param('businessId') businessId: string,
-    @Body() body: { plan: string; currency: string; gateway: string },
+    @Body() body: CheckoutSubscriptionDto,
     @CurrentUser() user: AuthenticatedUser | undefined,
   ) {
     return this.subs.createCheckout(businessId, user, body.plan, body.currency, body.gateway);
@@ -96,7 +97,7 @@ export class SubscriptionsController {
   @Post('businesses/:businessId/record-payment')
   async recordSubscriptionPayment(
     @Param('businessId') businessId: string,
-    @Body() body: { plan: string; currency: string; method: string; reference?: string; notes?: string },
+    @Body() body: ManualPaymentSubscriptionDto,
     @CurrentUser() user: AuthenticatedUser | undefined,
   ) {
     return this.subs.recordManualPayment(businessId, user, body.plan, body.currency, body.method, body.reference, body.notes);

@@ -2,6 +2,7 @@ import { Body, Controller, Get, Headers, Inject, Logger, Param, Post, Query, Raw
 import type { Request } from 'express';
 import { PaymentsService } from './payments.service';
 import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
+import { CreateCheckoutByTokenDto, CreateGenericCheckoutDto } from './dto/payments-checkout.dto';
 
 /** Public routes: AuthMiddleware attaches req.user when the caller sent a valid token, and nothing otherwise. */
 type OptionalUserRequest = { user?: { id?: string; role?: string } };
@@ -60,10 +61,10 @@ export class PaymentsController {
   @Post('public/invoice-link/:token/checkout')
   async createCheckoutByToken(
     @Param('token') token: string,
-    @Body() body: { gateway: 'stripe' | 'paypal' | 'wipay'; returnUrl?: string; successUrl?: string; cancelUrl?: string },
+    @Body() body: CreateCheckoutByTokenDto,
   ) {
     return this.payments.createCheckoutByToken(token, {
-      gateway: body?.gateway,
+      gateway: body?.gateway as 'stripe' | 'paypal' | 'wipay',
       returnUrl: body?.returnUrl,
       successUrl: body?.successUrl,
       cancelUrl: body?.cancelUrl,
@@ -115,19 +116,11 @@ export class PaymentsController {
   @PublicRateLimit(5, 60_000)
   @Post('create-checkout')
   async createCheckout(
-    @Body()
-    body: {
-      payableType: 'invoice' | 'storefront_order' | 'event_ticket' | 'mass_comm';
-      payableId: string;
-      gateway: 'stripe' | 'paypal' | 'wipay';
-      returnUrl?: string;
-      successUrl?: string;
-      cancelUrl?: string;
-    },
+    @Body() body: CreateGenericCheckoutDto,
     @Req() req: OptionalUserRequest,
   ) {
     // D-379: the invoice payables are the operator's; the storefront order stays public.
-    return this.payments.createGenericCheckout(body, req?.user);
+    return this.payments.createGenericCheckout(body as Parameters<PaymentsService['createGenericCheckout']>[0], req?.user);
   }
 
   @PublicRateLimit(60, 60_000)

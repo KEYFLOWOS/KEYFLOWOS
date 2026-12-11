@@ -2,6 +2,7 @@ import { Controller, Get, Post, Param, Body, Query, Req, UseGuards, Inject, NotF
 import type { Prisma } from '@prisma/client';
 import { ClientMomentumService } from './client-momentum.service';
 import { MomentumAiService } from './momentum-ai.service';
+import { GenerateMomentumDraftDto, SnoozeRecommendationDto } from './dto/momentum-actions.dto';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
@@ -91,7 +92,7 @@ export class MomentumController {
   async snoozeRecommendation(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { days?: number },
+    @Body() body: SnoozeRecommendationDto,
     @Req() req: { user: { id: string } },
   ) {
     await this.assertRecommendationVisible(businessId, id, req.user.id);
@@ -121,13 +122,7 @@ export class MomentumController {
   async generateDraft(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: {
-      contactId: string;
-      contactName: string;
-      type: string;
-      description: string;
-      momentumScore?: number;
-    },
+    @Body() body: GenerateMomentumDraftDto,
     @Req() req: { user: { id: string } },
   ) {
     await this.assertRecommendationVisible(businessId, id, req.user.id);
@@ -138,9 +133,9 @@ export class MomentumController {
     return this.momentumAi.generateDraft(businessId, {
       recommendationId: id,
       contactId: body.contactId,
-      contactName: body.contactName,
-      type: body.type,
-      description: body.description,
+      contactName: body.contactName ?? '',
+      type: body.type ?? '',
+      description: body.description ?? '',
       momentumScore: body.momentumScore,
     });
   }

@@ -60,6 +60,7 @@ import { AiUsageService } from '../ai/ai-usage.service';
 import { CurrentUser, AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { generateDocumentRecommendations } from './document-guidance.util';
 import { PROFILE_COMPLETENESS_FIELDS, COMPLETENESS_TIERS } from './profile-completeness.constants';
+import { InviteBusinessMemberDto, UpdateBusinessMemberRoleDto, UpdateBusinessMemberScopesDto } from './dto/identity-team.dto';
 
 /**
  * Throttle for GET /identity/check-username (V1-56-AUTH-USERNAME-THROTTLE).
@@ -1250,7 +1251,7 @@ export class IdentityController {
   @Post('businesses/:businessId/team')
   inviteTeamMember(
     @Param('businessId') businessId: string,
-    @Body() body: { email: string; role: string; scopes?: Record<string, string>; maxApprovalTier?: number },
+    @Body() body: InviteBusinessMemberDto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
     if (!user?.id) throw new UnauthorizedException('Missing authenticated user');
@@ -1266,7 +1267,7 @@ export class IdentityController {
   updateMemberRole(
     @Param('businessId') businessId: string,
     @Param('membershipId') membershipId: string,
-    @Body() body: { role: string },
+    @Body() body: UpdateBusinessMemberRoleDto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
     if (!user?.id) throw new UnauthorizedException('Missing authenticated user');
@@ -1279,7 +1280,7 @@ export class IdentityController {
   updateMemberPermissions(
     @Param('businessId') businessId: string,
     @Param('membershipId') membershipId: string,
-    @Body() body: { scopes: Record<string, string>; maxApprovalTier: number },
+    @Body() body: UpdateBusinessMemberScopesDto,
     @CurrentUser() user: AuthenticatedUser,
   ) {
     if (!user?.id) throw new UnauthorizedException('Missing authenticated user');
