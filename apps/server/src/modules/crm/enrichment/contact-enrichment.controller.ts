@@ -4,6 +4,7 @@ import { BusinessGuard } from '../../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../../core/auth/module-scope.guard';
 import { CrmRateLimitGuard, CrmRateLimit } from '../guards/rate-limit.guard';
 import { ContactEnrichmentService } from './contact-enrichment.service';
+import { EnrichContactDto } from './dto/enrich-contact.dto';
 
 /**
  * Manual "enrich this contact" action. Sits under the same `crm` prefix and the
@@ -27,7 +28,7 @@ export class ContactEnrichmentController {
   enrich(
     @Param('businessId') businessId: string,
     @Param('contactId') contactId: string,
-    @Body() body: { force?: boolean } | undefined,
+    @Body() body: EnrichContactDto | undefined,
     @Req() req: { user?: { id?: string } },
   ) {
     return this.enrichment.enrichContact({

@@ -343,12 +343,12 @@ export const STATUS_PATCH_CENSUS: readonly StatusPatchCensusEntry[] = [
       'Inline PATCH body for support ticket triage status on hidden-in-v1 helpdesk module.',
   },
   {
-    file: 'apps/server/src/modules/marketing/marketing.controller.ts',
-    dtoName: 'MarketingController.updateCampaign@Body',
+    file: 'apps/server/src/modules/marketing/dto/marketing-campaign.dto.ts',
+    dtoName: 'UpdateMarketingCampaignDto',
     fields: ['status'],
     mode: 'FREE_LABEL',
     reason:
-      'Inline PATCH body for marketing campaign status label on hidden-in-v1 marketing module.',
+      'Validated PATCH DTO for marketing campaign status label on hidden-in-v1 marketing module (migrated from inline @Body() in LC-D41 Wave 10).',
   },
   {
     file: 'apps/server/src/modules/projects/projects.controller.ts',

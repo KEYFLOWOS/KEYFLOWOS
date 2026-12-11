@@ -11,6 +11,7 @@ import { SourceRiskService } from './source-risk.service';
 import { InventoryRiskService } from './inventory-risk.service';
 import { CommerceIntelligenceService } from './commerce-intelligence.service';
 import { MarginSnapshotSchedulerService } from './margin-snapshot-scheduler.service';
+import { CaptureMarginSnapshotDto } from './dto/capture-margin-snapshot.dto';
 
 @Controller('commerce')
 @UseGuards(CrmRateLimitGuard)
@@ -158,7 +159,7 @@ export class CommerceInsightsController {
   async captureMarginSnapshot(
     @Param('businessId') businessId: string,
     @Param('productId') productId: string,
-    @Body() body: { reason?: string },
+    @Body() body: CaptureMarginSnapshotDto,
   ) {
     await this.snapshotScheduler.captureSnapshotForProduct(productId, body?.reason ?? 'manual');
     return { success: true, message: 'Margin snapshot captured' };

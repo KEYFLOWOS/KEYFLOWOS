@@ -18,6 +18,7 @@ import { EvidenceService } from './evidence.service';
 import { EvidencePredictionService } from './evidence-prediction.service';
 import { SubmitEvidenceDto } from './dto/submit-evidence.dto';
 import { ListEvidenceQueryDto } from './dto/list-evidence-query.dto';
+import { PredictEvidenceRequirementDto } from './dto/predict-evidence-requirement.dto';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 
 @HiddenModuleWrites('evidence', 'operations')
@@ -114,7 +115,7 @@ export class EvidenceController {
   @RateLimit(30, 60_000)
   async predictRequirement(
     @Param('businessId') businessId: string,
-    @Body() body: { taskType: 'ContactTask' | 'ProjectTask'; title: string },
+    @Body() body: PredictEvidenceRequirementDto,
   ) {
     return this.prediction.predict(businessId, body);
   }

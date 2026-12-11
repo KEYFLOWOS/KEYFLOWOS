@@ -3,6 +3,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { DeliveryNoteService, type CreateDeliveryNoteInput, type UpdateDeliveryNoteInput } from './delivery-note.service';
+import { FulfillDeliveryNoteDto } from './dto/fulfill-delivery-note.dto';
 
 /**
  * SWEEP-P0-SCOPES (REST scope census, browser sweep BUG-015 family): a delivery note's fulfil writes InventoryStock,
@@ -42,7 +43,7 @@ export class DeliveryNoteController {
   fulfill(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: { delivererName?: string; delivererSignature?: string; receiverName?: string; receiverSignature?: string },
+    @Body() body: FulfillDeliveryNoteDto,
   ) {
     return this.svc.fulfill(businessId, id, body);
   }

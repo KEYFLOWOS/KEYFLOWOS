@@ -13,6 +13,7 @@ import { Request } from 'express';
 import { FeatureFlagsService } from './feature-flags.service';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { AdminGuard, isAdminSignIn, type AdminRequestLike } from '../../core/auth/admin.guard';
+import { UpdateFeatureFlagDto } from './dto/update-feature-flag.dto';
 
 @Controller('api/feature-flags')
 export class FeatureFlagsController {
@@ -55,13 +56,7 @@ export class AdminFeatureFlagsController {
   async update(
     @Req() req: Request,
     @Param('key') key: string,
-    @Body()
-    body: {
-      comingSoon?: boolean;
-      bypassEmails?: string[];
-      label?: string;
-      category?: string | null;
-    },
+    @Body() body: UpdateFeatureFlagDto,
   ) {
     this.assertSuperAdmin(req);
     const flag = await this.service.update(decodeURIComponent(key), body ?? {});

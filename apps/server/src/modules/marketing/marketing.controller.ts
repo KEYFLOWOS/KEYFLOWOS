@@ -3,6 +3,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { MarketingCampaignService } from './marketing-campaign.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
+import { CreateMarketingCampaignDto, UpdateMarketingCampaignDto } from './dto/marketing-campaign.dto';
 
 @HiddenModuleWrites('marketing', 'content')
 @Controller('marketing/businesses/:businessId')
@@ -16,12 +17,12 @@ export class MarketingController {
   }
 
   @Post('campaigns')
-  async createCampaign(@Param('businessId') businessId: string, @Body() body: { name: string; goal?: string; audience?: string; offer?: string; channel?: string; budget?: number; expectedRevenue?: number; startsAt?: string; endsAt?: string }) {
+  async createCampaign(@Param('businessId') businessId: string, @Body() body: CreateMarketingCampaignDto) {
     return this.campaigns.create(businessId, body);
   }
 
   @Patch('campaigns/:id')
-  async updateCampaign(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: Partial<{ name: string; goal: string; audience: string; offer: string; channel: string; status: string; budget: number; expectedRevenue: number; startsAt: string; endsAt: string }>) {
+  async updateCampaign(@Param('businessId') businessId: string, @Param('id') id: string, @Body() body: UpdateMarketingCampaignDto) {
     return this.campaigns.update(businessId, id, body);
   }
 

@@ -6,6 +6,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { CrmRateLimitGuard, CrmRateLimit } from '../crm/guards/rate-limit.guard';
 import { FeatureFlagGuard, RequireFeature } from '../crm/guards/feature-flag.guard';
 import { checkAiRateLimit } from '../crm/ai-rate-limit.util';
+import { BookingsAiSearchDto } from './dto/bookings-ai-search.dto';
 
 @Controller('bookings')
 @UseGuards(CrmRateLimitGuard)
@@ -21,7 +22,7 @@ export class BookingsAiController {
   @Post('businesses/:businessId/ai-search')
   aiSearch(
     @Param('businessId') businessId: string,
-    @Body() body: { query: string },
+    @Body() body: BookingsAiSearchDto,
   ) {
     if (!body.query || typeof body.query !== 'string') {
       throw new BadRequestException('query is required');
