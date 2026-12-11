@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 16,
-   "PARTIALLY_ENFORCED": 11,
+   "ENFORCED_IN_CODE": 17,
+   "PARTIALLY_ENFORCED": 10,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 9,
-    "PARTIALLY_ENFORCED": 9
+    "ENFORCED_IN_CODE": 10,
+    "PARTIALLY_ENFORCED": 8
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -305,12 +305,12 @@
    "id": "EG-026",
    "plane": "production-main",
    "severity": "P2",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C03.9 / C06.15",
    "ruleRef": "LIB-00424 / Spec 07 / LC-D41",
    "title": "Honest Capability Registry (Zero Lying SMART Actions & Zero Doorless Routes)",
-   "evidence": "Merged PR #527 (04a36de95) converts ActionsController preview endpoints to honest status: PREVIEW_ONLY, executed: false; Wave 21 staged locally adding blocking CI guard scripts/ci/honest-capability-registry.spec.mjs verifying 295/295 FLOW_TOOLS routes & CAPABILITY_MAP_SEED surfaces resolve to real Next.js pages.",
-   "fixToEnforceInCode": "Merge Wave 21 blocking honest-capability-registry CI guard onto main."
+   "evidence": "MERGED onto origin/main in PR #527 (04a36de95, converting ActionsController preview endpoints to honest status: PREVIEW_ONLY, executed: false) and PR #545 (9c7b74d01, receipt AG-PR-MERGE-545-20261211T104335Z.json): blocking CI guard scripts/ci/honest-capability-registry.spec.mjs verifies 295/295 FLOW_TOOLS routes & CAPABILITY_MAP_SEED surfaces resolve to real Next.js pages.",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #527 + PR #545 merged, 0 doorless routes / lying preview actions)."
   },
   {
    "id": "EG-027",

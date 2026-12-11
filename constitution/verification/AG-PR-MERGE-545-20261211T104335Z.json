@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T10:43:35Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 545,
+  "prTitle": "feat(ci): LC-D41 Wave 21 (EG-026) \u2014 blocking honest capability registry & zero-doorless-route CI guard",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/545",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave21-honest-capability-registry-guard-eg026",
+  "headRefOid": "2d344a1c411c4deb3b485dd1409dc561f66a85c9",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
