@@ -1,0 +1,136 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D116-r7",
+ "revision": 7,
+ "reviewRound": 4,
+ "ownerDecision": "CL-OWNER-DECISION-20261211-D50-r1 (LC-D50; repair under LC-D49)",
+ "delta": {
+  "priorReview": "REVIEW-D116-r6-reviewer-opus.json",
+  "sha256": "4bdb82bb6d483daa61ece718a958d82d79f657d6d970448d467099671f878aa1"
+ },
+ "payload": {
+  "file": "/home/user/work/d116r7/CL-ONET-20261209-D116-r7.json",
+  "sha256": "8d33fee37a6da4aea9828fda9dca34f05a8cf45c3c8e677f07caeff6682d2b31",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D116r6",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D116r7 (per DELTA-r6-r7.md; r6 author-D116r6)",
+ "attackerSessions": [
+  "D116-R3-attacker-session_01TnVBvEpYD5R2sEESmEoRRn (AUDIT-A3-D116-r3); none is this session"
+ ],
+ "timestampUtc": "2026-12-11T11:30:00Z",
+ "result": "PASS",
+ "critical": false,
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "gates": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "preAttack": "PRE_ATTACK_OK, 1 HIT WAIVED(KL-SF-CRITICAL) as in r6; skipped classes identical to r6",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "scenarios": "674/674 PASS (SR 323, SF 351)",
+  "rebuild": "authoring/batch_d116r7.py (sha256 f7dc98d7..., commit a0fbec6995) on the pinned O*NET 31.0 CSVs reproduces the payload exactly except timestampUtc",
+  "source": "SRCX r7 differs from r6 only in extractOf; payload source fields re-checked against the CSVs: 0 mismatches",
+  "manifest": "MANIFEST.sha256: all OK except pre-attack-CL-ONET-20261209-D116-r7.json, regenerated after the manifest; my own rerun differs from it only in probe timings (process note, not a dossier finding)"
+ },
+ "diffCheck": "r6->r7 op diff (guards/post/attestation/params) is exactly the DELTA-r6-r7.md list: SR01 refuses the 10 new paths carried in; SR02 logs + VENDOR_FIRST guard; SR03 record.log; SR04 discrepancy.log/refs + unique ref; SR11 docRef nin docs.log + bind route.planNo; SR27 decisionLog; SR28 staffId in staff.dgTrained; SR29 decisions cap + actionLog; SF08 bind forklift.inspNo; SF16 bind pick.no. No op/param added or renamed. KL changes: KL-SR-CRITICAL/LAPSE/MEMORY/RECORD/DRIVER, KL-SF-CRITICAL/ORDERS; externalAuthorities training.lapsed added; reviewLintAccepted RL3 inspect.finding rewritten. Scenarios: 23 added; of 159 changed, all but 3 differ only by the new bind keys; the 3 (S11, R3-2-DG-inbound-short..., R3-2-general-outbound...) changed as the delta states, expect/rejectAt/rejectClass unchanged.",
+ "priorControlsReplay": {
+  "file": "/home/user/work/d116r6/controls-opus.json (= reviews/LC-D36/CONTROLS-D116-r6-opus.json, 25)",
+  "verbatim": "OPUS3-SR-RL3-08 GUARD@4; OPUS3-SR-DOC-01 ATTEST@2; 10 SR controls carrying SR11 and RL3-12 (SF08) stop ATTEST at their first re-bound signature, the rest keep their r6 result",
+  "rebind": "rebind form (my own implementation: at each SR11/SF08/SF16 event the new bind path is added with the value the state holds at that event, i.e. what the signer signs then; nothing else changed): DOC-01 GUARD@7, RL3-08 GUARD@4, all 18 held controls at the same event and class as r6, DOC-02 kl-confirmed GUARD@3, LIVE-05/LIVE-07/RPT-01/DG-10 accepted. The author's rebind form is honest: it only adds the new bind at its current value, which cannot make a stale signature pass (DOC-10 below: a declaration bound to another plan is ATTEST-refused).",
+  "authorReplays": "cmp_controls_r6_r7.py claims match my replay for these 25; sweep-last-wins-r7.txt reproduced byte for byte by rerunning sweep_last_wins.py"
+ },
+ "controlsFile": {
+  "file": "/home/user/work/d116r7/controls-opus-delta.json",
+  "sha256": "00abcf5b5a7e6efa3433a86efcd16dcdbec1a02c5a308d4cbc8075f3aaf4d4f2",
+  "count": 11,
+  "counts": {
+   "held": 6,
+   "accepted-safe": 5
+  }
+ },
+ "probes": {
+  "VENDOR_FIRST": "every inbound difference needs its own contact before a new inspection (VF-01 held at the third inspection after an uncontacted second shortage; VF-03 contact reference reuse refused); legitimate receiving not blocked: two contacted shortages then matching re-inspection completes (VF-02), third lapse HOLD closes HELD (VF-04), outbound discrepancy repack unaffected (VF-07), general inbound short contacted completes (VF-11). inspect.log/qtyLog/byLog keep every finding.",
+  "SR28 register": "staffId off staff.dgTrained refused (REG-05); a lapsed supervisor cannot decide her own lapse (REG-06); a false report on a trained colleague now only removes them from DG work (declared KL-SR-LAPSE r7, external authority training.lapsed)",
+  "planBinding": "declaration pre-signed for a future plan refused ATTEST (DOC-10); a third-plan redo re-presenting the first plan's reference refused (DOC-08); third-plan redo with new reference dispatches (DOC-09); SR15 still requires docs.planNo = route.planNo. No stale-document dispatch found.",
+  "lastWinsSweep": "reran sweep_last_wins.py: same output; I agree with the author's per-field judgement (inspect/record/critical/lapse now logged; req.status, disp.status, forklift.*, recv.* safe as in my r6 rl3 probes; flags are current state)"
+ },
+ "perRecord": [
+  {
+   "id": "43-5071.00",
+   "sourceFieldsChecked": "unchanged (SRCX differs only in extractOf; re-checked 0 mismatches)",
+   "dutyFidelityNote": "no duty change; task 4741 (confer with vendor on shortages) now holds for every inbound difference",
+   "boundariesNote": "KL-SR-LAPSE/MEMORY/DRIVER r7 sentences behave as declared (VF-02, REG-05, DOC-08/09)",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    "OPUS3D-SR-VF-01-second-trained-shortage-not-contacted-before-the-third-inspection",
+    "OPUS3D-SR-VF-02-both-shortages-contacted-third-inspection-matches-delivered-completed",
+    "OPUS3D-SR-VF-03-second-shortage-answered-with-the-first-contacts-reference",
+    "OPUS3D-SR-VF-04-three-shortages-each-contacted-third-lapse-held-closed-held",
+    "OPUS3D-SR-REG-05-lapse-reported-for-a-clerk-off-the-dg-register",
+    "OPUS3D-SR-REG-06-lapsed-supervisor-decides-own-lapse",
+    "OPUS3D-SR-VF-07-outbound-count-discrepancy-repacked-rechecked-dispatched",
+    "OPUS3D-SR-DOC-08-third-plan-redo-presents-the-first-plans-reference",
+    "OPUS3D-SR-DOC-09-third-plan-documents-redone-dispatched-completed",
+    "OPUS3D-SR-DOC-10-declaration-signed-for-a-plan-not-yet-made",
+    "OPUS3D-SR-VF-11-general-inbound-short-contacted-delivered-completed"
+   ],
+   "verdict": "PASS",
+   "controlsPriorReplayed": [
+    "OPUS3-SR-DOC-01-first-carriers-bill-of-lading-replayed-as-the-redo-after-a-road-to-air-re-plan",
+    "OPUS3-SR-DOC-02-mode-change-road-to-air-with-the-same-carrier-refused-declared",
+    "OPUS3-SR-DOC-03-dg-shipment-re-planned-to-an-air-carrier-not-dg-approved",
+    "OPUS3-SR-DOC-04-third-plan-dispatched-on-the-second-plans-documents",
+    "OPUS3-SR-LIVE-05-owner-lapsed-reassigned-handed-over-re-planned-documents-and-pack-redone-dispatched",
+    "OPUS3-SR-EM-06-absent-clerk-calls-emergency-mid-re-plan-desk-steps-go-on-dispatch-stopped",
+    "OPUS3-SR-LIVE-07-general-shipment-re-planned-to-courier-documents-redone-dispatched-completed",
+    "OPUS3-SR-RL3-08-two-trained-inspectors-shortages-discarded-by-two-lapse-reports-third-inspection-matches-completed-no-vendor-contact",
+    "OPUS3-SR-SOD-09-reinspecting-clerk-reports-the-colleague-lapsed-and-overwrites-her-shortage-before-any-decision",
+    "OPUS3-SR-SOD-10-re-plan-declaration-made-by-the-owner-signed-by-a-colleague"
+   ]
+  },
+  {
+   "id": "53-7065.00",
+   "sourceFieldsChecked": "unchanged",
+   "dutyFidelityNote": "no duty change (SF08/SF16 signatures now bound to their numbers)",
+   "boundariesNote": "KL-SF-CRITICAL/ORDERS r7 as declared; my r6 SF controls keep their outcomes",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none"
+   },
+   "controls": [
+    "OPUS3-SF-RPT-01-counter-reports-the-checkers-shortage-against-her-own-count-sheet-completed",
+    "OPUS3-SF-RPT-02-stock-report-filed-by-an-absent-stocker",
+    "OPUS3-SF-RPT-03-stock-report-filed-by-the-supervisor-it-is-addressed-to",
+    "OPUS3-SF-RPT-04-stock-report-on-a-single-check-that-agreed",
+    "OPUS3-SF-RC-05-recount-after-the-stock-report-refused",
+    "OPUS3-SF-RC-06-recount-until-the-invoice-matches-when-check-and-count-sheet-agree-short",
+    "OPUS3-SF-RC-06b-agreed-short-delivery-shelved-completed-without-report",
+    "OPUS3-SF-RC-07-the-checker-recounts-her-own-check",
+    "OPUS3-SF-RC-08-the-counter-recounts-against-the-checker",
+    "OPUS3-SF-RC-09-third-count-sneaked-in-as-a-new-count-sheet-after-a-hand-over",
+    "OPUS3-SF-DG-10-refrigerant-delivery-short-report-by-an-untrained-stocker-then-trained-steps-completed",
+    "OPUS3-SF-EM-11-absent-stocker-calls-emergency-during-the-count-dispute-report-goes-recount-stopped",
+    "OPUS3-SF-RL3-12-truck-fault-found-after-a-pass-then-passed-again-without-escalation",
+    "OPUS3-SF-RL3-13-failed-truck-escalated-undecided-floor-job-closed-completed",
+    "OPUS3-SF-RPT-15-stock-report-by-a-stocker-not-on-the-roster"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "notes": [
+  "LC-D50d: sweep_last_wins.py (RL3 including repeatable ops that also append) is a good candidate tool check for review_lint; the author lists it as backlog, tools are outside both our scopes."
+ ]
+}
