@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T16:51:25Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 554,
+  "prTitle": "security(lc-d41/wave33a): harden 11 services against ReDoS, SSRF, prompt injection & loop-bound issues",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/554",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave33a-codeql-redos-ssrf-hardening",
+  "headRefOid": "80a3ffcfab933a53a2db097009773f8a1f429372",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
