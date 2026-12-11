@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T17:42:53Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 555,
+  "prTitle": "feat(lc-d41/wave38a): enforce 5 plan limits via PlanLimitGuard and add all 9 boolean checkLimit cases (EG-013 17->12)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/555",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave38a-plan-limit-guard-batch1-eg013",
+  "headRefOid": "d4daedf19e92552b073e099017181d6f9ee841a5",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
