@@ -337,7 +337,7 @@ export class CrmSequenceService {
         source: 'sequence',
       });
     } catch (err: any) {
-      console.warn(`[CrmSequenceService] Failed to log event ${type} for contact ${contactId}:`, err);
+      console.warn('[CrmSequenceService] Failed to log event %s for contact %s:', String(type), String(contactId), err);
     }
   }
 
