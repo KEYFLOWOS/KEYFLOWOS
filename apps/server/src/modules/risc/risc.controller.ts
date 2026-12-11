@@ -1,6 +1,7 @@
 import { Controller, Post, Req, BadRequestException, Headers, Inject, Logger } from '@nestjs/common';
 import type { Request } from 'express';
 import { RiscService } from './risc.service';
+import { Public } from '../../core/auth/public.decorator';
 
 /**
  * Google Cross-Account Protection (RISC) event receiver.
@@ -15,6 +16,7 @@ export class RiscController {
 
   constructor(@Inject(RiscService) private readonly risc: RiscService) {}
 
+  @Public('Google RISC security event receiver (JWT verified)')
   @Post()
   async receiveEvent(
     @Req() req: Request,

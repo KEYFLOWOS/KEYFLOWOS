@@ -4,6 +4,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/current-user.decorator';
 import { ActivateSubscriptionDto, CheckoutSubscriptionDto, ManualPaymentSubscriptionDto, UpgradeSubscriptionDto } from './dto/subscriptions.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 /**
  * R0-08 / R0-08c-SUBSCRIPTION-AUTHORITY: every POST here changes the plan
@@ -17,11 +18,13 @@ import { ActivateSubscriptionDto, CheckoutSubscriptionDto, ManualPaymentSubscrip
 export class SubscriptionsController {
   constructor(@Inject(SubscriptionsService) private readonly subs: SubscriptionsService) {}
 
+  @Public('Public subscription plan catalog')
   @Get('plans')
   getPlans() {
     return this.subs.getPlans();
   }
 
+  @Public('Public feature tier comparison registry')
   @Get('feature-registry')
   getFeatureRegistry() {
     return this.subs.getFeatureRegistry();

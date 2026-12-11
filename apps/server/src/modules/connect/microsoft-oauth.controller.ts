@@ -16,6 +16,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { assertMayBindExport } from '../../core/connectors/connector-exports';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { MicrosoftOAuthService } from './microsoft-oauth.service';
+import { Public } from '../../core/auth/public.decorator';
 
 @Controller('connect/microsoft')
 export class MicrosoftOAuthController {
@@ -56,6 +57,7 @@ export class MicrosoftOAuthController {
     return { authUrl: this.svc.buildAuthUrl(businessId, req.user?.id ?? '') };
   }
 
+  @Public('Microsoft OAuth callback verified via signed state')
   @Get('callback')
   async callback(
     @Query('code') code: string,

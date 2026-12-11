@@ -3,6 +3,7 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { getAllRoleDefinitions } from './flow-role-subscriptions.config';
 import { RoleFlowService } from './role-flow.service';
+import { Public } from '../../core/auth/public.decorator';
 
 @Controller('flow-signals')
 export class FlowSignalRoleController {
@@ -11,6 +12,7 @@ export class FlowSignalRoleController {
   /**
    * Static directory of all KEY FLOWS roles and their subscriptions.
    */
+  @Public('Static KEY FLOWS role vocabulary directory')
   @Get('roles')
   getRoles() {
     return getAllRoleDefinitions().map((role) => ({

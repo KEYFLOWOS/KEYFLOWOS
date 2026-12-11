@@ -6,6 +6,7 @@ import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-sco
 import { CrmRateLimitGuard, CrmRateLimit } from './guards/rate-limit.guard';
 import type { Response } from 'express';
 import { ImportGoogleContactsDto } from './dto/import-google-contacts.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 @Controller('crm')
 @UseGuards(CrmRateLimitGuard)
@@ -43,6 +44,7 @@ export class CrmGoogleController {
     return { url };
   }
 
+  @Public('Google Contacts OAuth callback verified via signed state')
   @Get('google/callback')
   async handleGoogleCallback(
     @Query('code') code: string,

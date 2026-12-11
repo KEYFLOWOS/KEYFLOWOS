@@ -19,6 +19,7 @@ import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { AccountLockoutService } from '../../core/auth/account-lockout.service';
 import { verifyTotpCode } from '../../core/auth/totp-mfa.util';
 import { IsEmail, IsNotEmpty, IsOptional, IsString, Matches } from 'class-validator';
+import { Public } from '../../core/auth/public.decorator';
 
 /**
  * Admin login credentials.
@@ -58,6 +59,7 @@ export class AdminAuthController {
     private readonly accountLockout?: AccountLockoutService,
   ) {}
 
+  @Public('Admin sign-in bootstrap endpoint (rate-limited)')
   @Post('login')
   @UseGuards(RateLimitGuard)
   @RateLimit(5, 60_000)
@@ -123,6 +125,7 @@ export class AdminAuthController {
     };
   }
 
+  @Public('Admin session logout endpoint')
   @Post('logout')
   async logout(@CurrentUser() user: AuthenticatedUser | undefined) {
     if (!user) {
@@ -136,6 +139,7 @@ export class AdminAuthController {
     return { success: true };
   }
 
+  @Public('Admin session introspection endpoint')
   @Get('me')
   async me(@CurrentUser() user: AuthenticatedUser | undefined) {
     if (!user) {

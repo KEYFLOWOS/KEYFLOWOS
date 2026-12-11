@@ -3,6 +3,7 @@ import { AppService } from './app.service';
 import { PrismaService } from './core/prisma/prisma.service';
 import { BusinessEventQueueService } from './modules/business-events/business-event.queue';
 import { getReleaseVersion } from '@keyflow/shared/release-version';
+import { Public } from './core/auth/public.decorator';
 
 const BOOT_TIME_MS = Date.now();
 
@@ -18,6 +19,7 @@ export class AppController {
     @Inject(BusinessEventQueueService) private readonly eventQueue: BusinessEventQueueService,
   ) {}
 
+  @Public('Root API greeting probe')
   @Get()
   getHello(): string {
     return this.appService.getHello();
@@ -27,6 +29,7 @@ export class AppController {
    * Cheap liveness check. Returns 200 as long as the process is alive.
    * Bypasses auth + rate-limit middleware (see app.module.ts).
    */
+  @Public('Liveness health probe')
   @Get('healthz')
   async healthz() {
     return {
@@ -43,6 +46,7 @@ export class AppController {
    * Returns 503 if the DB is unreachable so load balancers / waitForPort
    * can hold traffic until the app is truly ready to serve.
    */
+  @Public('Readiness dependency probe')
   @Get('readyz')
   async readyz() {
     const { ok, latencyMs } = await this.prisma.isHealthy();
@@ -61,6 +65,7 @@ export class AppController {
     return body;
   }
 
+  @Public('Event bus liveness probe')
   @Get('healthz/events')
   async eventHealth() {
     const queueHealth = await this.eventQueue.getHealth();

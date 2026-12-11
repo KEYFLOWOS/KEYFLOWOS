@@ -9,6 +9,7 @@ import {
   UseGuards,
   Request,
 } from '@nestjs/common';
+import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { DeviceService } from './device.service';
@@ -17,7 +18,7 @@ import { CreateContactFromCardDto, CreateDeviceCaptureDto, SaveVoicePreferenceDt
 
 @HiddenModuleWrites('capture', 'crm')
 @Controller('api/device/businesses/:businessId')
-@UseGuards(BusinessGuard, ModuleScopeGuard)
+@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
 export class DeviceController {
   constructor(private readonly device: DeviceService) {}
 

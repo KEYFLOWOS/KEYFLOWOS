@@ -9,6 +9,7 @@ import { AiUsageService } from '../ai/ai-usage.service';
 import { AutomationExecutorService } from '../flow/automation-executor.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { AutomationIntentDto, AutomationPromptDto, AutomationProposedFlowDto, CreatePlaybookDto, ExecuteAutomationIntentDto, TestAutomationFlowDto, UpdatePlaybookDto } from './dto/automation.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 @HiddenModuleWrites('automations', 'automations')
 @Controller('automation')
@@ -22,6 +23,7 @@ export class AutomationController {
     @Inject(AutomationExecutorService) private readonly executor: AutomationExecutorService,
   ) {}
 
+  @Public('Automation module liveness probe')
   @Get('health')
   health() {
     return this.automation.health();

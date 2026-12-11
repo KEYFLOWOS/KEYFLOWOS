@@ -4,6 +4,7 @@ import { createHmac, timingSafeEqual } from 'crypto';
 import { InboundCommunicationsService } from './inbound-communications.service';
 import { InboundEmailWebhookDto, InboundSmsWebhookDto } from './dto/inbound-communications.dto';
 import { securitySignals } from '../../core/observability/security-signals';
+import { Public } from '../../core/auth/public.decorator';
 
 interface RawBodyRequest extends Request {
   rawBody?: Buffer;
@@ -24,6 +25,7 @@ export class InboundCommunicationsController {
     @Inject(InboundCommunicationsService) private readonly inbound: InboundCommunicationsService,
   ) {}
 
+  @Public('Signed inbound email provider webhook')
   @Post('email')
   async email(
     @Req() req: RawBodyRequest,
@@ -43,6 +45,7 @@ export class InboundCommunicationsController {
     });
   }
 
+  @Public('Signed inbound SMS provider webhook')
   @Post('sms')
   async sms(
     @Req() req: RawBodyRequest,

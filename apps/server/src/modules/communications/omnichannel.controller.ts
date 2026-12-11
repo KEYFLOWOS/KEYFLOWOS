@@ -10,6 +10,7 @@ import {
   Request,
   Inject,
 } from '@nestjs/common';
+import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard } from '../../core/auth/module-scope.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -23,7 +24,7 @@ import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorat
 
 @HiddenModuleWrites('key_inbox', 'crm')
 @Controller('api/communications/businesses/:businessId')
-@UseGuards(BusinessGuard, ModuleScopeGuard)
+@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
 export class OmnichannelController {
   constructor(
     @Inject(InteractionClassifierService) private readonly classifier: InteractionClassifierService,

@@ -8,6 +8,7 @@ import { CrmRateLimitGuard, CrmRateLimit } from '../crm/guards/rate-limit.guard'
 import { FeatureFlagGuard, RequireFeature } from '../crm/guards/feature-flag.guard';
 import { checkAiRateLimit } from '../crm/ai-rate-limit.util';
 import { CommerceAiActionDto, CommerceAiCommandDto, CommerceAiContactDto, CommerceAiConversationDto, CommerceAiSearchDto } from './dto/commerce-ai.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 /**
  * V1-37b (V1-37 review ST-V37-2): every business-scoped route here reads
@@ -45,6 +46,7 @@ export class CommerceAiController {
     return this.stats.getCommerceStats(businessId);
   }
 
+  @Public('Commerce AI module liveness probe')
   @Get('health')
   async healthCheck() {
     const start = Date.now();

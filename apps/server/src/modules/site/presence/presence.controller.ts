@@ -7,6 +7,7 @@ import { BusinessGuard } from '../../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../../core/auth/module-scope.guard';
 import { PublicRateLimitGuard, PublicRateLimit } from '../../../core/guards/public-rate-limit.guard';
 import { SavePresenceDraftDto } from './dto/save-presence-draft.dto';
+import { Public } from '../../../core/auth/public.decorator';
 
 /** The authenticated caller AuthMiddleware attached (id and platform role), or undefined. */
 function presenceActor(req: { user?: { id?: unknown; role?: unknown } } | undefined): PresenceActor | undefined {
@@ -180,6 +181,7 @@ export class PresenceController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(60, 60_000)
+  @Public('Draft site preview verified via preview token')
   @Get('preview/:token')
   getPreview(@Param('token') token: string) {
     return this.presence.getByPreviewToken(token);
@@ -187,6 +189,7 @@ export class PresenceController {
 
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(120, 60_000)
+  @Public('Public business storefront page by slug')
   @Get('public/:slug')
   getPublic(@Param('slug') slug: string) {
     return this.presence.getPublishedBySlug(slug);
@@ -194,6 +197,7 @@ export class PresenceController {
 
     @UseGuards(PublicRateLimitGuard)
     @PublicRateLimit(120, 60_000)
+    @Public('Public business directory listing')
     @Get('directory')
     getDirectory(
       @Query('industry') industry?: string,

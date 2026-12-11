@@ -13,6 +13,7 @@ import { CurrentUser, type AuthenticatedUser } from '../../core/decorators/curre
 import { WebhookIngressLoggerService } from '../../core/connectors/webhook-ingress-logger.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { SendWhatsAppDrawerMessageDto, SendWhatsAppMessageDto } from './dto/whatsapp-send.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 /**
  * ModuleScopeGuard for the WhatsApp send and inbox routes, plus the config
@@ -223,6 +224,7 @@ export class WhatsAppController {
    * business whose config owns the payload's phone_number_id. The scoped
    * /webhook/:businessId route remains for direct/legacy use.
    */
+  @Public('Meta WhatsApp shared webhook verification challenge')
   @Get('webhook')
   verifySharedWebhook(
     @Query('hub.mode') hubMode?: string,
@@ -239,6 +241,7 @@ export class WhatsAppController {
     throw new ForbiddenException('Invalid verify token');
   }
 
+  @Public('Meta WhatsApp shared webhook (HMAC-SHA256 verified)')
   @Post('webhook')
   async sharedWebhook(
     @Body() body: WhatsAppWebhookBody,
@@ -310,6 +313,7 @@ export class WhatsAppController {
    * hub.verify_token and hub.challenge before delivering any messages.
    * Fails closed when WHATSAPP_VERIFY_TOKEN is not configured.
    */
+  @Public('Meta WhatsApp tenant webhook verification challenge')
   @Get('webhook/:businessId')
   verifyWebhook(
     @Param('businessId') businessId: string,
@@ -327,6 +331,7 @@ export class WhatsAppController {
     throw new ForbiddenException('Invalid verify token');
   }
 
+  @Public('Meta WhatsApp tenant webhook (HMAC-SHA256 verified)')
   @Post('webhook/:businessId')
   async webhook(
     @Param('businessId') businessId: string,

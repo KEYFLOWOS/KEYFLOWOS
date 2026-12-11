@@ -21,6 +21,7 @@ import { isBusinessOwnerMember } from '../auth/business-owner';
 import { PrismaService } from '../prisma/prisma.service';
 import { GoogleSuiteService, ALL_SERVICES } from './google-suite.service';
 import type { GoogleService } from './google-suite.service';
+import { Public } from '../auth/public.decorator';
 
 /**
  * W8-GOOGLE-CONSENT-OWNER (owner ruling D-99): every Google connection of a
@@ -98,6 +99,7 @@ export class GoogleSuiteController {
     return { authUrl: this.suite.buildAuthUrl(businessId, services, req.user?.id), services };
   }
 
+  @Public('Google OAuth callback verified via signed state')
   @Get('callback')
   async callback(
     @Query('code') code: string,

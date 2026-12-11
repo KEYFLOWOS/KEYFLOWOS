@@ -1,5 +1,6 @@
 import { Body, Controller, HttpCode, Param, Post } from '@nestjs/common';
 import { ChatwootService } from './chatwoot.service';
+import { Public } from '../../core/auth/public.decorator';
 
 @Controller('chatwoot')
 export class ChatwootController {
@@ -11,6 +12,7 @@ export class ChatwootController {
    * fail-closed in the service. Responds immediately and processes async so
    * slow LLM replies never time out Chatwoot's webhook retry.
    */
+  @Public('Chatwoot webhook verified via shared path secret')
   @Post('webhook/:secret')
   @HttpCode(202)
   async webhook(@Param('secret') secret: string, @Body() payload: Record<string, unknown>) {

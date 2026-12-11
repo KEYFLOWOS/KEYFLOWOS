@@ -8,6 +8,7 @@ import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.gu
 import { CreateProductDto } from '../commerce/dto/create-product.dto';
 import { BulkProductsDto } from '../commerce/dto/bulk-products.dto';
 import { CreateCatalogServiceDto, UpdateCatalogServiceDto, BatchCatalogServicesDto } from './dto/catalog-service.dto';
+import { Public } from '../../core/auth/public.decorator';
 
 /**
  * Canonical Catalog HTTP surface. Store/Commerce/Bookings continue to
@@ -26,6 +27,7 @@ export class CatalogController {
    */
   @UseGuards(PublicRateLimitGuard)
   @PublicRateLimit(30, 60_000)
+  @Public('Public storefront product catalog (rate-limited)')
   @Get('public/businesses/:businessId/products')
   listPublicProducts(@Param('businessId') businessId: string) {
     return this.catalog.listPublicProducts(businessId);
