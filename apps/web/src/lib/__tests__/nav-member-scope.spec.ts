@@ -552,18 +552,19 @@ describe("NAV-A1 acceptance M1: every nav entry needs what its page's server rea
       CrmRateLimit: "modules/crm/guards/rate-limit.guard",
       RequireFeature: "modules/crm/guards/feature-flag.guard",
       RequirePlanLimit: "modules/subscriptions/plan-limit.guard",
+      Public: "core/auth/public.decorator",
       HiddenModuleWrites: "core/auth/hidden-module-writes.decorator",
       forwardRef: NEST,
       PickType: "@nestjs/mapped-types", OmitType: "@nestjs/mapped-types", PartialType: "@nestjs/mapped-types", IntersectionType: "@nestjs/mapped-types",
     };
     /** The decorators a cited GET handler may carry: every name found on a GET handler in the server today. */
-    const KNOWN_DECORATORS = new Set(["Get", "UseGuards", "RequireModuleScope", "RateLimit", "CrmRateLimit", "PublicRateLimit", "ShadowEffectiveAuthority", "Header", "HttpCode", "RequireFeature", "RequirePlanLimit"]);
+    const KNOWN_DECORATORS = new Set(["Get", "UseGuards", "RequireModuleScope", "RateLimit", "CrmRateLimit", "PublicRateLimit", "ShadowEffectiveAuthority", "Header", "HttpCode", "RequireFeature", "RequirePlanLimit", "Public"]);
     /**
      * The decorators a cited controller class may carry. HiddenModuleWrites writes the module scope key onto
      * handlers, but only write verbs (core/auth/hidden-module-writes.decorator.ts, held by the read census); a GET
      * claim is unaffected while that holds.
      */
-    const CLASS_DECORATORS = new Set(["Controller", "UseGuards", "HiddenModuleWrites"]);
+    const CLASS_DECORATORS = new Set(["Controller", "UseGuards", "HiddenModuleWrites", "Public"]);
     /** What can set the module scope when called: allowed only as a decorator call, never called any other way. */
     const SCOPE_CAPABLE = new Set(["RequireModuleScope", "SetMetadata", "applyDecorators"]);
     /**
