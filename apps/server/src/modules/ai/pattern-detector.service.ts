@@ -1,7 +1,6 @@
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
-import { ModelGatewayService } from './model-gateway.service';
 import { AiMemoryService } from './ai-memory.service';
 import { modulesFromIdentifiers } from './memory-classification';
 import { AiUsageService } from './ai-usage.service';
@@ -36,7 +35,6 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}

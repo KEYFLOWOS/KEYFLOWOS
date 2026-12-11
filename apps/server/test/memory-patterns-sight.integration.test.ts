@@ -289,7 +289,7 @@ beforeAll(async () => {
   prisma = new PrismaService();
   memory = new AiMemoryService(prisma, {} as any, { getBlueprint: async () => null } as any);
   // The model gateway and usage are never reached: detectAiPatterns needs two tickets or bookings, and none exist.
-  detector = new PatternDetectorService(prisma, new EventEmitter2(), {} as any, memory, {} as any);
+  detector = new PatternDetectorService(prisma, new EventEmitter2(), memory, {} as any);
 
   const prompts: string[] = [];
   const usage = { promptTokens: 1, completionTokens: 1, totalTokens: 2, estimatedCost: 0 };

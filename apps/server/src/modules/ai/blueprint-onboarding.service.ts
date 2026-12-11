@@ -1,6 +1,6 @@
 import { BadRequestException, HttpException, Inject, Injectable, Logger } from '@nestjs/common';
 import { BlueprintService } from '../blueprint/blueprint.service';
-import { ModelGatewayService, GatewayMessage } from './model-gateway.service';
+import type { GatewayMessage } from './model-gateway.service';
 import { AiUsageService } from './ai-usage.service';
 import {
   BlueprintData,
@@ -402,7 +402,6 @@ export class BlueprintOnboardingService {
 
   constructor(
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}
 

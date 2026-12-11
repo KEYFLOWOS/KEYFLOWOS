@@ -2,7 +2,7 @@ import { Injectable, Logger, Inject } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiMemoryService, MemoryCategory, withoutDocumentExtractions } from './ai-memory.service';
 import { BusinessGraphService } from './business-graph.service';
-import { ModelGatewayService, GatewayMessage } from './model-gateway.service';
+import type { GatewayMessage } from './model-gateway.service';
 import { AiUsageService } from './ai-usage.service';
 
 export interface ProfileInterviewMessage {
@@ -71,7 +71,6 @@ export class ProfileIntelligenceService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
     @Inject(BusinessGraphService) private readonly businessGraph: BusinessGraphService,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}
 

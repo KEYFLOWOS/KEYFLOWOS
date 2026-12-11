@@ -65,7 +65,6 @@ function makeService() {
   const svc = new BlueprintOnboardingService(
     { getBlueprint } as never,
     {} as never,
-    {} as never,
   );
   return { svc, getBlueprint };
 }
@@ -221,7 +220,6 @@ function makeChatService(initial: Partial<BlueprintData>, reply: string | Error 
   });
   const svc = new BlueprintOnboardingService(
     { getBlueprint, updateBlueprint, checkThreePillarMinimum } as never,
-    {} as never,
     { trackAndComplete } as never,
   );
   return { svc, getBlueprint, updateBlueprint, trackAndComplete };

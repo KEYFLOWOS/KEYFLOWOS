@@ -376,7 +376,7 @@ beforeAll(async () => {
       return { content: `v71s: tell me more. REPLY-OF: ${String(last?.content ?? '')}`, toolCalls: [], usage };
     },
   };
-  const profile = new ProfileIntelligenceService(prisma, memory, new BusinessGraphService(prisma), {} as any, profileUsage as any);
+  const profile = new ProfileIntelligenceService(prisma, memory, new BusinessGraphService(prisma), profileUsage as any);
 
   const OFF_ROUTE = new Set([
     // AiController's collaborators no case calls.
