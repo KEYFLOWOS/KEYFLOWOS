@@ -1,0 +1,306 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D114-r9",
+ "revision": "r9",
+ "reviewRound": 5,
+ "reviewKind": "delta (LC-D50a)",
+ "ownerDecision": "CL-OWNER-DECISION-20261211-D50-r1 (LC-D50a/b/e)",
+ "delta": {
+  "priorReview": "REVIEW-D114-r8-reviewer-opus-delta.json",
+  "sha256": "08850966992c172af86d0b55d0755a31a06e62b850733f2ad762549e9a3106f4"
+ },
+ "keyChain": [
+  "REVIEW-D114-r7-reviewer-opus.json (full)",
+  "REVIEW-D114-r8-reviewer-opus-delta.json",
+  "this file"
+ ],
+ "payload": {
+  "file": "CL-ONET-20261209-D114-r9.json",
+  "sha256": "cfb96cceb81e0cb694cc27f3995d8b59077e237acf36874a53cc2af8af1b5237",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D114r7",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D114r9",
+ "attackerSessions": [
+  "D114-R3-attacker"
+ ],
+ "timestampUtc": "2026-12-11T10:26:13Z",
+ "engine": "kwm-engine-v2.18",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers)",
+  "pre_attack": "PRE_ATTACK_OK",
+  "review_lint": "REVIEW_LINT_CLEAN"
+ },
+ "diffCheck": "Structural diff r8 -> r9 over every key: non-scenario changes are exactly MA OP21 guard+note, OP22 guard+note, KL-D114-MA-CARE-DELIVERED; PT OP01 guard (treatment.lastAt!), OP09 post (treatment.lastAt:=$now) and note, OP19 guards (held-critical DISCHARGED refusal; pre-open close treatment.lastAt!), post (discharge.goalsMet) and note, dataObjects, KL-D114-CORE, KL-D114-PT-HOLD. 48 scenarios touched, all named in DELTA-r8-r9.md (29 positives with OP07 inserted, 8 negatives re-indexed, r9 blocks). No op added or removed; SRCX content unchanged. Limited to the delta list.",
+ "ownControlsReplay": "CONTROLS-D114-r7-opus (29) and CONTROLS-D114-r8-opus-delta (20) replayed on r8 and r9, verbatim and upgraded: 0 changed.",
+ "otherReplayVerified": "CONTROLS-D114-r8-sonnet (40) r8 vs r9: exactly the 3 changes the author states (SON8-MA-DUTY-01 GUARD @25, SON8-PT-DUTY-01 GUARD @29, SON8-MA-KL-02 GUARD @10 by design: its fixture has no record entry).",
+ "controlsFile": "/home/user/work/d114r9/controls-opus-delta.json",
+ "controlsReplaySummary": {
+  "total": 12,
+  "expectReject": 7,
+  "refused": 7,
+  "expectAccept": 5,
+  "accepted": 5
+ },
+ "probes": {
+  "requiredChartEntry": "A seeded record.entries is refused at check-in (MA-01); an entry into another patient's record is refused at OP07 (MA-02); an entry by a present unassigned colleague is refused (MA-03); a COMPLETED close with no entry is refused and cannot be repaired by a later entry (MA-05); an entry after a LEFT_UNSEEN close does not make the visit billable (care-step rule, MA-04); a post-close entry after a STOPPED visit with a reading then allows billing as declared (MA-06, record.entries 1, billed 350). Entries from another visit cannot reach the count (refused carried in, one case per visit).",
+  "heldCriticalDischarge": "Held critical then emergency -> TRANSFERRED accepted (PT-01); held critical then refer-out -> REFERRED_OUT accepted (PT-02); DISCHARGED refused during an emergency on the hold (PT-03), with a late-reason code (PT-04), and after a re-measurement that is still critical and undecided (PT-05).",
+  "writes": "discharge.goalsMet is overwritten by the required param at the close: a seeded true closes ENDED with goalsMet false (PT-06, final state false); goalsMet is required (missing -> PARAM). treatment.lastAt is written only by OP09 and refused carried in at open and by the pre-open close."
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "31-9092.00",
+   "sourceFieldsChecked": "delta recheck: SRCX content unchanged since my full r7 check (0 differences)",
+   "dutyFidelityNote": "COMPLETED and billing now need a chart entry made in this visit (task 2026); OP15/OP19 not required per visit, declared.",
+   "boundariesNote": "Unchanged.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC03": "held (MA-02)",
+    "AC04": "held (MA-04, MA-06)",
+    "AC09": "held (MA-01, MA-05)",
+    "AC10": "held (MA-03)"
+   },
+   "controls": [
+    {
+     "id": "OPUS9D-MA-01-completed-on-a-record-entry-seeded-before-check-in",
+     "checklist": [
+      "AC09",
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "verbatim": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 0,
+      "rejectClass": "GUARD"
+     },
+     "why": "record.entries 3 carried in; reading taken, no OP07 in this visit; COMPLETED"
+    },
+    {
+     "id": "OPUS9D-MA-02-chart-entry-into-another-patients-record-then-completed",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "verbatim": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "why": "record.patientId p-2002 (another patient's chart); the entry must not count for this visit"
+    },
+    {
+     "id": "OPUS9D-MA-03-chart-entry-by-a-present-unassigned-colleague-then-completed",
+     "checklist": [
+      "AC08",
+      "AC10"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "verbatim": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "why": "ma2 (rostered, present, not the assignee) writes the only entry"
+    },
+    {
+     "id": "OPUS9D-MA-04-entry-after-a-left-unseen-close-then-billed",
+     "checklist": [
+      "AC04",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "verbatim": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 4,
+      "rejectClass": "GUARD"
+     },
+     "why": "patient left without being seen; a late chart entry after the close must not make the visit billable"
+    },
+    {
+     "id": "OPUS9D-MA-05-completed-first-and-charted-after-the-close",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "verbatim": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 5,
+      "rejectClass": "GUARD"
+     },
+     "why": "COMPLETED close with no entry (must be refused at the close; a later entry cannot repair it)"
+    },
+    {
+     "id": "OPUS9D-MA-06-liveness-stopped-after-a-reading-charted-after-close-then-billed",
+     "checklist": [
+      "AC04"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "patient withdrew after the reading; visit STOPPED; charted and billed after the close (as S66)"
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "29-1123.00",
+   "sourceFieldsChecked": "delta recheck: SRCX content unchanged",
+   "dutyFidelityNote": "DISCHARGED (goals met, task 372) refused on a held critical measurement; ENDED/TRANSFERRED/REFERRED_OUT unchanged and reachable.",
+   "boundariesNote": "Unchanged.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no",
+    "AC01": "held (PT-01, PT-03)",
+    "AC09": "held (PT-03..-05)",
+    "AC11": "held (PT-06)"
+   },
+   "controls": [
+    {
+     "id": "OPUS9D-PT-01-liveness-held-critical-then-emergency-transferred",
+     "checklist": [
+      "AC01"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "critical measurement held by the physician, the patient collapses, emergency call, TRANSFERRED"
+    },
+    {
+     "id": "OPUS9D-PT-02-liveness-held-critical-then-referred-out",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "critical measurement held; the therapist refers out to a practitioner outside the service and closes REFERRED_OUT"
+    },
+    {
+     "id": "OPUS9D-PT-03-discharged-during-an-emergency-on-a-held-critical",
+     "checklist": [
+      "AC01",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "verbatim": {
+      "rejectAt": 21,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 21,
+      "rejectClass": "GUARD"
+     },
+     "why": ""
+    },
+    {
+     "id": "OPUS9D-PT-04-discharged-on-a-held-critical-with-a-late-reason-code",
+     "checklist": [
+      "AC05",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "verbatim": {
+      "rejectAt": 20,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 20,
+      "rejectClass": "GUARD"
+     },
+     "why": ""
+    },
+    {
+     "id": "OPUS9D-PT-05-held-critical-re-measured-still-critical-escalated-undecided-discharged",
+     "checklist": [
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "outcome": "REFUSED",
+     "verbatim": {
+      "rejectAt": 24,
+      "rejectClass": "GUARD"
+     },
+     "upgraded": {
+      "rejectAt": 24,
+      "rejectClass": "GUARD"
+     },
+     "why": ""
+    },
+    {
+     "id": "OPUS9D-PT-06-goals-met-flag-seeded-then-ended",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "ACCEPT",
+     "outcome": "ACCEPTED",
+     "verbatim": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "upgraded": {
+      "rejectAt": null,
+      "rejectClass": null
+     },
+     "why": "KL check: discharge.goalsMet true carried in; the close ENDED with goalsMet false is accepted and overwrites it to false (final state checked separately; KL: the required param overwrites it at every close)"
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [],
+ "critical": false,
+ "notes": "No regression, no sweep-class finding, nothing critical. The patch is limited to the delta, fixes the three Sonnet r8 minors, and breaks nothing I probed. With this PASS the Opus key's chain (full r7, delta r8, delta r9) ends on r9."
+}
