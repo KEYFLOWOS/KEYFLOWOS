@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-11T00:52:42Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 537,
+  "prTitle": "fix(scheduling): LC-D41 Wave 11 (EG-023) \u2014 universal DISABLE_SCHEDULERS kill-switch & BAN-007 ratchet 17 -> 1",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/537",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave11-universal-scheduler-killswitch-eg023",
+  "headRefOid": "4d284d6aac662d38d13c2c8a0f0a0bb7886c376c",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

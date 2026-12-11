@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 11,
-   "PARTIALLY_ENFORCED": 16,
+   "ENFORCED_IN_CODE": 12,
+   "PARTIALLY_ENFORCED": 15,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 4,
-    "PARTIALLY_ENFORCED": 14
+    "ENFORCED_IN_CODE": 5,
+    "PARTIALLY_ENFORCED": 13
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -177,8 +177,8 @@
    "chapter": "C06.19",
    "ruleRef": "RND-P / LIB-01204 / LC-D41",
    "title": "Single Metered AI Gateway Door (Eliminate Direct ModelGatewayService Callers)",
-   "evidence": "Merged PR #526 locks direct ModelGatewayService referencing files at shrink-only cap 49 in CI; Wave 8 PR #534 introduces port-inverted MeteredAiGatewayFacade (queued in LC-D42 merge train).",
-   "fixToEnforceInCode": "Merge PR #534 and route remaining 49 direct ModelGatewayService callers through MeteredAiGatewayFacade."
+   "evidence": "Merged PR #526 locks direct ModelGatewayService referencing files at shrink-only cap 49 in CI; Wave 8 PR #534 introduces port-inverted MeteredAiGatewayFacade (queued in LC-D42 merge train); Wave 35 staged locally removing 11 dead unused ModelGatewayService injections (49 -> 38).",
+   "fixToEnforceInCode": "Merge PR #534 and Wave 35, then route remaining live ModelGatewayService callers through MeteredAiGatewayFacade."
   },
   {
    "id": "EG-015",
@@ -232,7 +232,7 @@
    "chapter": "C05.8",
    "ruleRef": "ADR-0001 / LIB-00468 / LC-D41",
    "title": "CI Import-Boundary Guard Enforcing ADR-0001 (Flow = Single Execution Substrate, key-cortex = Advisory Only)",
-   "evidence": "Merged PR #526 locks ADR-0001 ratchet at 4 in CI; Wave 12 PR #538 (35/35 GREEN, queued in LC-D42 merge train) relocates KeyCortexApprovalOrchestratorService into modules/key-autonomy/ and shrinks adr0001ExternalCortexExecImporters 4 -> 0.",
+   "evidence": "Merged PR #526 locks ADR-0001 ratchet at 4 in CI; Wave 12 PR #538 (active head of LC-D42 merge train) relocates KeyCortexApprovalOrchestratorService into modules/key-autonomy/ and shrinks adr0001ExternalCortexExecImporters 4 -> 0.",
    "fixToEnforceInCode": "Merge PR #538 onto main to close EG-019 permanently at 0."
   },
   {
@@ -243,8 +243,8 @@
    "chapter": "C05.3 / C04",
    "ruleRef": "KF-EXEC-ACTION-001 / LIB-00287 §13",
    "title": "Universal KeyActionBoundaryService Adoption Across All Mutating KEY Tools",
-   "evidence": "KeyActionBoundaryService exists (58 hits on origin/main) with atomic IdempotencyKey + fingerprint + FOR SHARE clearance, but is adopted on only 1 capability (helpdesk_create_ticket).",
-   "fixToEnforceInCode": "Route all mutating FLOW_TOOLS through KeyActionBoundaryService.prepare()/admit() and block direct mutating dispatch in CI."
+   "evidence": "KeyActionBoundaryService exists with atomic IdempotencyKey + fingerprint + FOR SHARE clearance (adopted on helpdesk_create_ticket); Wave 31 staged locally adding blocking shrink-only CI ratchet scripts/ci/action-boundary-adoption.spec.mjs + ledger-sizes.mjs telemetry locking all 114 remaining mutating execute/crud FLOW_TOOLS (42/42 CI specs pass).",
+   "fixToEnforceInCode": "Merge Wave 31 blocking ratchet onto main, then migrate remaining 114 mutating FLOW_TOOLS through KeyActionBoundaryService."
   },
   {
    "id": "EG-021",
@@ -272,12 +272,12 @@
    "id": "EG-023",
    "plane": "production-main",
    "severity": "P1",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C05.9 / C09",
    "ruleRef": "LIB-01228 / LIB-01230 / LC-D41",
    "title": "Universal Scheduler Kill-Switch (`DISABLE_SCHEDULERS=1` / `NODE_ENV=test`) & Leader Election",
-   "evidence": "Merged PR #526 locks BAN-007 in CI; merged PR #527 (04a36de95) guards KeyCortexGateway; Wave 11 PR #537 (rebased on b20bbda25, active head of LC-D42 merge train) guards final 3 interval services and upgrades BAN-007 across all 73 scheduler/interval files (0 unguarded on main).",
-   "fixToEnforceInCode": "Complete PR #537 merge onto main to close EG-023 to 0 unguarded schedulers."
+   "evidence": "MERGED onto origin/main in PR #537 (e2a547f2a, receipt AG-PR-MERGE-537-20261211T005242Z.json): final 3 interval services guarded and BAN-007 upgraded in CI across all 73 scheduler/interval files (unguardedSchedulerFiles shrunk 17 -> 0 on main).",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #537 merged, 0 unguarded schedulers)."
   },
   {
    "id": "EG-024",
@@ -287,8 +287,8 @@
    "chapter": "C05.2 / C05.4",
    "ruleRef": "R4 / LIB-00280 / LC-D41",
    "title": "Explicit Tenant Context Enforcement on All 431 Off-HTTP Entry Points (@OnEvent/@Cron/setInterval)",
-   "evidence": "Merged PR #527 adds withTenantRlsContext helper; Wave 14 PR #540 (35/35 GREEN) adds blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking the 57 existing off-HTTP Prisma files; local Waves 16, 17, 23, 27, 28, 29 wrap 100% (34/34) of pure @OnEvent services in runForTenant (57 -> 23).",
-   "fixToEnforceInCode": "Merge PR #540 and Waves 16/17/23/27/28/29, then wrap remaining 23 @Cron/interval files."
+   "evidence": "Merged PR #527 adds withTenantRlsContext helper; Wave 14 PR #540 (35/35 GREEN) adds blocking CI ratchet scripts/ci/off-http-tenant-context.spec.mjs locking the 57 existing off-HTTP Prisma files; consolidated local Wave 16 wraps 100% (56/56) of all per-tenant off-HTTP services in runForTenant ALS isolation (leaving only global RiscRetentionService).",
+   "fixToEnforceInCode": "Merge PR #540 and consolidated Wave 16 onto main to close EG-024 for 100% of per-tenant off-HTTP services."
   },
   {
    "id": "EG-025",
@@ -298,8 +298,8 @@
    "chapter": "C05.9",
    "ruleRef": "LIB-01228 / LC-D41",
    "title": "Eliminate Inline `@Body() body: { ... }` Handlers Bypassing NestJS ValidationPipe",
-   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; PRs #535/#536/#539/#541 + local Waves 18/22/24/25/26 migrate 71 controllers to class-validator DTOs (94 -> 23 combined, 76% eliminated; PR #539 CodeQL 0 alerts).",
-   "fixToEnforceInCode": "Merge #535/#536/#539/#541 and Waves 18/22/24/25/26, then burn down final 23 controllers to 0."
+   "evidence": "Merged PR #526 locks 94 controllers; merged PR #527 migrates ActionsController; open PRs #535/#536/#539/#541 (36 controllers) + local consolidated Waves 18 (39 controllers) & 33 (final 19 controllers) migrate 94/94 (100%) of all inline @Body controllers to class-validator DTOs with full status-patch-census parity.",
+   "fixToEnforceInCode": "Merge #535/#536/#539/#541 and Waves 18 & 33 onto main to shrink inlineBodyControllers 94 -> 0."
   },
   {
    "id": "EG-026",
