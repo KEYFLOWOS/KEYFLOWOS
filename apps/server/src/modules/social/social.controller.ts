@@ -15,6 +15,7 @@ import { oauthRedirect } from '../../core/config/runtime-urls';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { CreateSocialDraftDto, ManualSocialConnectDto, PublishExistingSocialPostDto, PublishSocialPostDto, ScheduleSocialPostDto, SharedSocialWebhookDto, SocialOAuthExchangeDto, UpdateSocialPostDto } from './dto/social-actions.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
+import { Public } from '../../core/auth/public.decorator';
 
 /** The social networks a social connection may name (the OAuth starts and the publishers handle these). */
 const SOCIAL_PLATFORMS = ['FACEBOOK', 'INSTAGRAM', 'LINKEDIN', 'TWITTER', 'TIKTOK'] as const;
@@ -38,6 +39,7 @@ export class SocialController {
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
   ) {}
 
+  @Public('Public social module health probe endpoint')
   @Get('health')
   health() {
     return { status: 'ok', module: 'social' };
@@ -53,6 +55,7 @@ export class SocialController {
    * whose SocialConnection owns the payload's page ID. The scoped
    * /webhook/:businessId route remains for direct/legacy use.
    */
+  @Public('Public Meta/social webhook verification challenge endpoint')
   @Get('webhook')
   verifySharedWebhook(
     @Query('hub.mode') hubMode?: string,
@@ -69,6 +72,7 @@ export class SocialController {
     throw new ForbiddenException('Invalid verify token');
   }
 
+  @Public('Public Meta/social webhook ingestion verified via HMAC signature')
   @Post('webhook')
   async sharedSocialWebhook(
     @Body() body: SharedSocialWebhookDto,
@@ -116,6 +120,7 @@ export class SocialController {
     return response;
   }
 
+  @Public('Public business-scoped social webhook verification challenge endpoint')
   @Get('webhook/:businessId')
   async verifyWebhook(
     @Param('businessId') businessId: string,
@@ -137,6 +142,7 @@ export class SocialController {
    * Public webhook for Facebook / Instagram DMs.
    * Inbound DMs are written directly to KEYInbox (like WhatsApp).
    */
+  @Public('Public business-scoped social webhook ingestion verified via HMAC signature')
   @Post('webhook/:businessId')
   async socialWebhook(
     @Param('businessId') businessId: string,

@@ -17,6 +17,7 @@ import { LEVEL_RANK, type AccessLevel } from '../../core/authority/module-vocabu
 import { resolveCrmAccess } from '../crm/crm-permissions.helper';
 import { CreateWebhookDto, ToggleWebhookDto } from './dto/webhook-management.dto';
 import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
+import { Public } from '../../core/auth/public.decorator';
 
 /** The member a webhook route acts for (AuthMiddleware attaches it; AuthGuard requires it). */
 type WebhookActorRequest = { user?: { id?: string; role?: string } };
@@ -89,11 +90,13 @@ export class WebhooksController {
     }
   }
 
+  @Public('Public webhooks module health probe endpoint')
   @Get('health')
   health() {
     return { status: 'ok', module: 'webhooks' };
   }
 
+  @Public('Public Stripe webhook ingestion verified via stripe-signature HMAC')
   @Post('stripe')
   async handleStripeWebhook(
     @Req() req: Request,
