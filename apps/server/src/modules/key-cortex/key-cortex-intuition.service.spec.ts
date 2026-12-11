@@ -42,9 +42,8 @@ function makeService(rows: Record<string, unknown[]> = {}) {
   const deps = [
     prisma,
     { getEvents: vi.fn().mockResolvedValue([]), logInsight: vi.fn(), logAlert: vi.fn() },
-    { complete: vi.fn().mockResolvedValue({ content: '[]' }) },
-    { trackAndComplete: vi.fn().mockResolvedValue({ content: '[]' }) },
     { getFullContext: vi.fn().mockResolvedValue({}) },
+    { trackAndComplete: vi.fn().mockResolvedValue({ content: '[]' }) },
     { createSignal: vi.fn(), createGenomeSignal: vi.fn() },
   ];
   const service = new (KeyCortexIntuitionService as unknown as new (
@@ -133,9 +132,6 @@ describe('KeyCortexIntuitionService', () => {
       const contextService = {
         getFullContext: vi.fn().mockRejectedValue(new Error('context down')),
       };
-      const modelGateway = {
-        complete: vi.fn().mockRejectedValue(new Error('gateway down')),
-      };
       const aiUsage = {
         trackAndComplete: vi.fn().mockRejectedValue(new Error('ai down')),
       };
@@ -143,14 +139,13 @@ describe('KeyCortexIntuitionService', () => {
         createAlert: vi.fn().mockRejectedValue(new Error('notify down')),
       };
 
-      // Constructor order: (prisma, eventService, contextService, modelGateway, aiUsage, notifications?)
+      // Constructor order: (prisma, eventService, contextService, aiUsage, notifications?)
       const svc = new (KeyCortexIntuitionService as unknown as new (
         ...a: unknown[]
       ) => KeyCortexIntuitionService)(
         { client: { ...models, $queryRaw: queryRaw } },
         eventService,
         contextService,
-        modelGateway,
         aiUsage,
         notifications,
       );
