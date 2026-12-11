@@ -431,7 +431,7 @@ function isConditionalRevenueWrite(toolName: string, args: unknown): boolean {
  * contact statuses with update_status_with_confirmation, as PATCH crm contacts/bulk lets them.
  */
 export function keyRevenueMenuLevel(toolName: string): 'write' | 'admin' | null {
-  if (REVENUE_WRITE_ARGUMENTS.has(toolName)) return null;
+  if (hasConditionalRevenueWrite(toolName)) return null;
   return keyRevenueWriteLevel(toolName);
 }
 
@@ -556,7 +556,7 @@ export async function memberRevenueWriteRefusal(
  * with no member for the same reason). `args` omitted (the menu) reads every such tool as a money write.
  */
 export function noMemberMoneyWriteRefusal(toolName: string, args?: unknown, surface = 'KEY'): string | null {
-  const argumentBound = REVENUE_WRITE_ARGUMENTS.has(toolName);
+  const argumentBound = hasConditionalRevenueWrite(toolName);
   // An extra scope at write level (payroll_mark_paid's expenses write); a read beside the module (a money read's
   // revenue or expenses read, SEC-P195KG-1) is no write.
   let money =
