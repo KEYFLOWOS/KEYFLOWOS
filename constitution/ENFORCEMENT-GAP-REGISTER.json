@@ -221,8 +221,8 @@
    "chapter": "C03.9 / C05.9 / C06.15",
    "ruleRef": "LIB-00424 / LIB-01230 / Spec 02 / LC-D41",
    "title": "Double-Entry Ledger Completeness Across All 18 Money-Touching Modules & Decimal Precision",
-   "evidence": "MERGED onto origin/main across PR #532 (c567cb602, BigInt money-ledger.util.ts), PR #549 (0eb326cbb, blocking shrink-only CI ratchet locking 121 Float money columns), PR #571 (77e04ae52, Batch 1 — 6 models, 121 -> 112), PR #573 (aa96dcd04, Batch 2 — 14 models, 112 -> 86), and PR #574 (6a2912030, receipt AG-PR-MERGE-574-20261212T062545Z.json: Batch 3 zero-drift Prisma Decimal(18,4) migration across 10 Storefront/Commerce/Retainer/Keystore/SEO/FinanceGenome models — 18 columns, shrinking Float money columns 86 -> 68, 53/121 eliminated); PostingService is sole ledger insert door across core money modules.",
-   "fixToEnforceInCode": "Continue batched zero-drift Prisma Decimal migrations to drive the remaining 68 locked Float money columns to 0 (Wave 37e Batch 4a next: 68 -> 58)."
+   "evidence": "MERGED onto origin/main across PR #532 (c567cb602, BigInt money-ledger.util.ts), PR #549 (0eb326cbb, blocking shrink-only CI ratchet locking 121 Float money columns), PR #571 (77e04ae52, Batch 1: 121 -> 112), PR #573 (aa96dcd04, Batch 2: 112 -> 86), PR #574 (6a2912030, Batch 3: 86 -> 68), and PR #575 (9f09892fa, receipt AG-PR-MERGE-575-20261212T074450Z.json: Batch 4a zero-drift Prisma Decimal(18,4) migration across 9 models — ProjectPlanEvent, ProjectPlan, ShippingZone, ExpenseBudget, RecurringExpense, Course, Shipment, RevenueAttribution, RevenueAction — shrinking Float money columns 68 -> 59, 62/121 = 51.2% eliminated); PostingService is sole ledger insert door across core money modules.",
+   "fixToEnforceInCode": "Continue batched zero-drift Prisma Decimal migrations to drive the remaining 59 locked Float money columns to 0 (Wave 37f Batch 4b next: 59 -> 47 across 6 models)."
   },
   {
    "id": "EG-019",
