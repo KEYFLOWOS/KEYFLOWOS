@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L141",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3012.00-L141.json",
+  "sha256": "6a5949d61f40e46fb3622492b540e3d30fbcbca7720e00c66797fddba4bb26f8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "de2ae2b07b5ca101b60fbfc53205f8f91c0e4f01de38ff7f6a5d121d73aee5a4"
+ },
+ "result": "PASS",
+ "checked": "Payload sha256 verified; lean_check LEAN_OK. All 19 tasks (task_statements.csv:14267-14285, 12 Core and 7 Supplemental, Incumbent 08/2026), importances, row numbers, the rank statements for 8278, 8277, 8276, 8275, 8283, 8281 and 8282 against the Core tasks, the 21 software rows (29052-29072), 14 Hot Technology and 0 In Demand, description occupation_data.csv:745 and absence from emerging_tasks.csv recomputed by script; relevance.csv:745 (46.3, tier B, crm and finance_books) matches. All 135 path:line cites resolve on f5039c63dc and the key ones were read: Staff preset and per-module grants, document generator operations write (documents.controller.ts:21, used only on the owner row), Asset Registry content write and asset.expiring_soon 30 days before expiry at create only (business-assets.service.ts:71-80), expenses write with Client selector (expense-form-sidesheet.tsx:1002), bills write, quotes at revenue write with QuoteItem, public quote accept and in-app Accept, booking notes route at bookings write and drawer Notes, Booking.location in the form, stock Transfer (TRANSFER_OUT and TRANSFER_IN, storefront write), warehouse plan limits 0, 3 and -1 on Free, Flow and KEY Assistant, auto-invoice on completion (no invoice for an unpriced service, one line quantity 1), 42-day rebook, feedback task, review email on any priced or unpriced booking with a contact email (no price condition), approval filing levels, StaffMember and Skill with no credential field, v1-modules hidden entries, and ownedEvents emitters (booking.*; expense.created and bill.created at expenses.service.ts:687, 692). Reproduced the 858,001-line search: carpent, scaffold, shoring, formwork, lumber, timber, plywood, handrail, laminate, linoleum, insulation, footing, sawdust, job site and work site 0; plumb\\b 1, weld 1, joiner 10, concrete 31, drill 25, clamp 258, helper 386, construction 21, with the quoted examples; and the onboarding replay (carpentry terms fall to Consulting, joinery shop and joinery workshop match Retail by 'shop'). Rating: all 19 rows read; every row is a physical, carrying or assisting act, none names a record, schedule or message; 0 covered, 0 partial, 19 missing is correct, consistent with certified L131r2 and L138r2. ttNote and licensing are UNVERIFIED; no trade licence, apprenticeship scheme, building code or safety authority is named. No false absolute claim found.",
+ "followUpVerdict": "No new rows, no amendments: verdict accepted. Re-read WORK-LEDGER.json on f5039c63dc (361 follow_ups, 106 in_flight, 171 owner_queue) by script: ophthalm, optometr, optic, eye (word start), tonomet, acuity, steril, surg, post-op, medication, carpent, scaffold, shoring, formwork, lumber, timber, handrail, laminat, insulat, concrete, weld, job site, work site, construction and lens (whole word) find no follow_up row; helper finds 26 as a whole word and 29 as helper or helpers (all code helpers). OQ-A2-02, -03, -06 and -07 are open at the cited lines; FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN is at :7693; the nine plan items exist at the cited lines, all todo. All 19 referenced FU-ATLAS drafts exist in the named batch files (and the amendments L020, L072, L087, L096, L099, L111, L113, L131, L074, L064 point (4), L069 checked present). Every held gap is held by a draft or planned item that exists.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Rows 8268 and 8277 contain a typo: 'is a purchase is an expense'.",
+   "fix": "optional: 'is bought as an expense'"
+  },
+  {
+   "severity": "note",
+   "text": "Journey step 1 for 8267 and the journey for 8270 are fine; the approvals row 'no v1 record' for a permit to work is accurate for a structured record (a booking note can hold free text), which row 8273 already says.",
+   "fix": "none"
+  }
+ ]
+}

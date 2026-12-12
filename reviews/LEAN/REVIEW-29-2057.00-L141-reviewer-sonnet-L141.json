@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L141",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2057.00-L141.json",
+  "sha256": "1396e4b4a1ae9ea3516a8dd3af97b3ad3359439f53a5b61273e4f379493fc297"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "de2ae2b07b5ca101b60fbfc53205f8f91c0e4f01de38ff7f6a5d121d73aee5a4"
+ },
+ "result": "PASS",
+ "checked": "Payload sha256 verified; lean_check LEAN_OK. All 20 tasks (task_statements.csv:9749-9768, 18 Core and 2 Supplemental), every importance value and row number, the 14 software rows (23939-23952, 5 Hot Technology, 1 In Demand), description occupation_data.csv:493 and the two emerging_tasks rows (196-197) recomputed by script against the pinned CSVs; relevance.csv:493 (46.6, tier B) matches. All 202 path:line cites resolve on f5039c63dc and the key ones were read: Staff and Front desk presets (team/page.tsx:113-166), document generator (documents.controller.ts:21, operations write; used only by the owner row), booking form staff requirement (:245), staff-less Service resource (bookings.service.ts:1366-1373), public page staffId (book/[slug]/page.tsx:966), Complete only on CONFIRMED (booking-detail-drawer.tsx:656), 42-day rebook, feedback task, review email 3 days (review-solicitation.service.ts:38-44, 144, no price condition), reminder email (needs reminder time and Gmail), approval filing levels (approval-request.service.ts:15-24, Time Off not used), Asset Registry (create-only reminder), inventory and plan (Free warehouses 0), log-communication with no web caller, privacy tier route with no web caller, v1-modules hidden entries (continental_ops, community, connectors, portal) and ownedEvents emitters (booking.created/confirmed/completed/cancelled/no_show; bridge /^booking\\./). Reproduced the 858,001-line search: 0 for every clinical and eye term, eye\\b 157, eyes\\b 1, lens 69 (content only), post-?op 4, medication 3; and the onboarding replay (all eye terms fall to Consulting). Rating: all 20 rows read one by one; no row names a schedule, supplies ordering, equipment record, billing or contact details; 19252 and 19248 name clinical records only, consistent with certified L125r2 22811, L133r2 19236 and L137r2 17439; 0 covered, 0 partial, 20 missing is correct. Ledger rulings D-381, D-395, D-396 (1) and (5) read at BUILD-MAP-001.md:1386, 1400, 1401. No ophthalmic credential, health law or regulated claim is stated; ttNote and licensing are UNVERIFIED and unsourced items are disclaimed. No absolute claim found false (no DNC, notes, formatting, reminder or hidden-module claim wrong).",
+ "followUpVerdict": "No new rows, no amendments: verdict accepted. Re-read WORK-LEDGER.json on f5039c63dc (361 follow_ups, 106 in_flight, 171 owner_queue) by script: ophthalm, optometr, optic, eye (word start), tonomet, acuity, steril, surg, post-op, medication, carpent, scaffold, shoring, formwork, lumber, timber, handrail, laminat, insulat, concrete, weld, job site, work site, construction and lens (whole word) find no follow_up row; helper finds 26 as a whole word and 29 as helper or helpers (all code helpers). OQ-A2-02, -03, -06 and -07 are open at the cited lines; FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN is at :7693; the nine plan items exist at the cited lines, all todo. All 19 referenced FU-ATLAS drafts exist in the named batch files (and the amendments L020, L072, L087, L096, L099, L111, L113, L131, L074, L064 point (4), L069 checked present). Every held gap is held by a draft or planned item that exists.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Journey step 1 says 'the patient gets a reminder' without condition; the reminder email needs a business reminder time and connected Gmail (bookings.service.ts:396-403), as row 19257 states correctly.",
+   "fix": "optional: add 'when the business sets a reminder time and has Gmail connected'"
+  },
+  {
+   "severity": "note",
+   "text": "toolsNote cites D-399 at BUILD-MAP-001.md:1404 for 'insurers after the first live day'; that line does not mention insurers. The substance is OQ-MD-02 answered 'D-399' in WORK-LEDGER owner_queue (insurers land in E1).",
+   "fix": "optional: cite OQ-MD-02 in WORK-LEDGER.json"
+  },
+  {
+   "severity": "note",
+   "text": "Rating of 19254 (assist patients to select eyewear) as missing differs from the earlier reviewed L067r2 row 4204 (partial); the author states and applies the current rating rule, which I accept.",
+   "fix": "none"
+  }
+ ]
+}

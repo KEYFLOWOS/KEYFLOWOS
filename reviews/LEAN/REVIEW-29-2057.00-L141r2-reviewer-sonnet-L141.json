@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L141",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2057.00-L141r2.json",
+  "sha256": "ecb82ce37fd5f7701a0f109c7440072a020c9e3d551605d8e47bff44c11999a3"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "34404d19a2daa4a80af2b05cef4523eb17006dae67756a113c04f91665e0b8dc"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-2057.00-L141-reviewer-sonnet-L141.json",
+  "sha256": "212ed661d43441d7d7402b418966888f2656855e0690e572382b5fd1b7968bb5",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at pin f5039c63dc. Hash verified, lean_check LEAN_OK. Scripted diff of r2 against r1 over every field: changes are only batch, authorSession, the timing.r2Utc note, the revision block (of, r, reason, two listed changes), journey[0].step and toolsNote; nothing else differs and every change is listed in revision.changes. Insurers: WORK-LEDGER.json:8272 is OQ-MD-02 and :8283 holds its answer 'D-399: (a) ... insurers and co-pays ... land in E1'; the new wording matches. Reminder: bookings.service.ts:396-403 (reminder time > 0, Gmail connected), :425 (status CONFIRMED or PENDING), :439 (skips a contact with no email) and catalog-capacity-tab.tsx:811-830 (Booking Reminders panel with a Remind-before select) all read and carry the claim. Absolute-word scan of the changed strings: no only, no, nothing, cannot or never claim that a search disproves.",
+ "followUpVerdict": "followups-r2.json differs from followups.json only in batch, authorSession, the checkedAgainst helper sentence, revisionNote and writtenUtc.r2Utc; rows and amendsDrafts unchanged. Helper count reproduced by script over the 361 follow_up rows: \\bhelpers?\\b gives 29, \\bhelper\\b gives 26, as now stated. No new follow-up; verdict unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors for this dossier (unconditioned reminder, insurers cite) are fixed. Ratings unchanged.",
+   "fix": "none"
+  }
+ ]
+}

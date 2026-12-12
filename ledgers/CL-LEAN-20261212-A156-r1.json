@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A156-r1",
+  "ledgerSequence": "A156",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L141",
+  "timestampUtc": "2026-12-12T22:11:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L141",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2057.00",
+    "47-3012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2057.00",
+      "title": "Ophthalmic Medical Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L141r2",
+      "authorBatch": "L141",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-2057.00-L141r2.json",
+        "sha256": "ecb82ce37fd5f7701a0f109c7440072a020c9e3d551605d8e47bff44c11999a3",
+        "bytes": 73005,
+        "driveFileId": "1rVATpNOVy1y2edkyfoHHUnZyFKsd0C1K",
+        "receiptFile": "LEAN-29-2057.00-L141r2-receipt.json",
+        "receiptSha256": "02c5ef754594901aee1f3b2084c466c63446ed79230581a8282e3221157eeb9b",
+        "receiptDriveFileId": "1j7YK4_8LVyIy7skHZTb2fQZd_422Yx_G"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L141",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2057.00-L141r2-reviewer-sonnet-L141.json",
+        "sha256": "27740e5bc266e8635dfc57e41e82eb71ee221aa974f66f369431b7ebbb93cef5",
+        "branchPath": "reviews/LEAN/REVIEW-29-2057.00-L141r2-reviewer-sonnet-L141.json",
+        "driveFileId": "11xq638QwPbQ-lvwlCJ9T2qFculeCDyit",
+        "receiptSha256": "b24bd53a8462206a062fea8037909e89a0ccdb8fe45654214398395676d17f65",
+        "receiptDriveFileId": "1gW1tNxb830m_Jt3k-Uw4OFSEyK2Bfbrh",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 46.6, relevance.csv:493). The r1 payload (LEAN-29-2057.00-L141.json, sha256 1396e4b4a1ae9ea3516a8dd3af97b3ad3359439f53a5b61273e4f379493fc297, by author-L141, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a journey reminder stated without its conditions, and an insurers claim cited to BUILD-MAP-001.md:1404 (D-399), a line that does not mention insurers. The r2 change (revision {of L141, r 2}, author-L141r2): journey step 1 states the reminder conditions (a pending or confirmed visit, bookings.service.ts:425; a reminder time above 0 and Gmail connected, :396-403; an email on the patient's contact, :439; the Booking Reminders panel, catalog-capacity-tab.tsx:811-830); the insurers claim cites owner question OQ-MD-02 and its D-399 answer at WORK-LEDGER.json:8272, 8283. Ratings are unchanged. The same reviewer rechecked r2 (on KEYFLOWOS f5039c63dc) and passed it with no minor finding. Rated set: all 20 tasks (task_statements.csv:9749-9768), the 18 Core tasks and the 2 Supplemental eyewear tasks. The reviewer read all 20 rows: no task names scheduling, supply ordering, equipment records, billing or contact details; clinical acts stay in the clinical application by D-395 and D-396 (1). Gaps (from the r2 dossier): 0 partial, 20 missing (19252, 19257, 19250, 19251, 19249, 19248, 19239, 19245, 19255, 19258, 19244, 19243, 19247, 19246, 19240, 19242, 19241, 19256, 19253, 19254); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-2057.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (journey reminder stated without its conditions; insurers claim cited to BUILD-MAP-001.md:1404, which does not mention insurers) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T rules for ophthalmic technician training, certification or registration, administering eye medications, sterilising instruments, equipment calibration, record retention, consent to share patient details and health data protection are UNVERIFIED and not certified; no body, code or law is named as a rule (D-396 (5) owner's fact only)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2057.00-L141-reviewer-sonnet-L141.json",
+          "result": "PASS",
+          "sha256": "212ed661d43441d7d7402b418966888f2656855e0690e572382b5fd1b7968bb5",
+          "payloadSha256": "1396e4b4a1ae9ea3516a8dd3af97b3ad3359439f53a5b61273e4f379493fc297",
+          "branchPath": "reviews/LEAN/REVIEW-29-2057.00-L141-reviewer-sonnet-L141.json",
+          "driveFileId": "1CeNx2mbCt7FYITOIl8gxb34sikXtUIZN",
+          "receiptSha256": "ba660380a193e0a0e9ab738b09748aaa7967453b9133bc517d6672c2cf331afb",
+          "receiptDriveFileId": "1gMYdzh2_1Nk2XKCMLuo9IX3xJkL3KZ_x",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2057.00-L141r2-reviewer-sonnet-L141.json",
+          "result": "PASS",
+          "sha256": "27740e5bc266e8635dfc57e41e82eb71ee221aa974f66f369431b7ebbb93cef5",
+          "payloadSha256": "ecb82ce37fd5f7701a0f109c7440072a020c9e3d551605d8e47bff44c11999a3"
+        }
+      }
+    },
+    {
+      "id": "47-3012.00",
+      "title": "Helpers--Carpenters",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L141r2",
+      "authorBatch": "L141",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-3012.00-L141r2.json",
+        "sha256": "df80d5b32c1c63ce19ee5bc36ce39905f11ccadd19bc83266874f517f02c8574",
+        "bytes": 51844,
+        "driveFileId": "1fZDtd5y0Q62nCRnCIDZbLeUUESfgmZfe",
+        "receiptFile": "LEAN-47-3012.00-L141r2-receipt.json",
+        "receiptSha256": "df4a7127af2202e0e31c909daea0bd564fa6d21f9b2bc26efb7eca3a31179b7d",
+        "receiptDriveFileId": "1O9yeLUBiq2MWS4gTg4YrSYk4bTHpGwre"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L141",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-3012.00-L141r2-reviewer-sonnet-L141.json",
+        "sha256": "37459ebe563ab26ebd1031f2e4f555be02dc04cbaad053e95e6bfa2b5eca2b26",
+        "branchPath": "reviews/LEAN/REVIEW-47-3012.00-L141r2-reviewer-sonnet-L141.json",
+        "driveFileId": "1KrGbveKGDOJt4d4It-hq2v_TCIhQ9u9p",
+        "receiptSha256": "ebbae7257ab5b5a3da24207d2652b3999c363689a2802a8184b0cd7309996ba2",
+        "receiptDriveFileId": "1RCTPnw74PpoaqVjmcL-dOYP1_S1EbQGp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 46.3, relevance.csv:745). The r1 payload (LEAN-47-3012.00-L141.json, sha256 6a5949d61f40e46fb3622492b540e3d30fbcbca7720e00c66797fddba4bb26f8, by author-L141, not certified and not uploaded) passed review first time with minor findings. Why r2: a broken phrase 'is a purchase is an expense' in rows 8268 and 8277, and a batch search count that reproduced only for 'helper or helpers' (repaired in followups-r2.json). The r2 change (revision {of L141, r 2}, author-L141r2): rows 8268 and 8277 read 'is entered as an expense'; cites unchanged. Ratings are unchanged. The same reviewer rechecked r2 (on KEYFLOWOS f5039c63dc) and passed it with no minor finding. Rated set: all 19 tasks (task_statements.csv:14267-14285), the 12 Core and 7 Supplemental tasks. Every row is a physical, carrying or assisting act, rated missing, consistent with L138r2 47-2142.00 (A153) and L131r2 (A145). Gaps (from the r2 dossier): 0 partial, 19 missing (8268, 8271, 8273, 8269, 8270, 8267, 20444, 8272, 24055, 20443, 8280, 8279, 8278, 8277, 8276, 8275, 8283, 8281, 8282); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-3012.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (broken 'is a purchase is an expense' phrase in rows 8268 and 8277; a batch helper search count that reproduced only for 'helper or helpers') were repaired in r2 (the count in followups-r2.json) and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T rules for a carpenter's helper or carpentry contractor licence, registration or training, scaffolds and work at height, formwork and concrete, cutting and welding, power tools and protective equipment are UNVERIFIED and not certified; no body, code or law is named as a rule."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-3012.00-L141-reviewer-sonnet-L141.json",
+          "result": "PASS",
+          "sha256": "51380bb9e81b42cb6ae502d040e92c5185cf694dee248f36dd2ef74653616b7a",
+          "payloadSha256": "6a5949d61f40e46fb3622492b540e3d30fbcbca7720e00c66797fddba4bb26f8",
+          "branchPath": "reviews/LEAN/REVIEW-47-3012.00-L141-reviewer-sonnet-L141.json",
+          "driveFileId": "1Ul8rWpD9zCq8tDbnK5B6EITSsIRv_mub",
+          "receiptSha256": "cae85e99acb2585e2f73dcf6486e84de5189acf0fb574babb714c08cb803fa46",
+          "receiptDriveFileId": "1Ex1LMOhaavOPcWkBFnXL14hcVYb18cKW",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-3012.00-L141r2-reviewer-sonnet-L141.json",
+          "result": "PASS",
+          "sha256": "37459ebe563ab26ebd1031f2e4f555be02dc04cbaad053e95e6bfa2b5eca2b26",
+          "payloadSha256": "df80d5b32c1c63ce19ee5bc36ce39905f11ccadd19bc83266874f517f02c8574"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L141-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L141; supersedes followups.json)",
+    "sha256": "34404d19a2daa4a80af2b05cef4523eb17006dae67756a113c04f91665e0b8dc",
+    "driveFileId": "1fyQprlBqmqsn2HpRpY7OvnGLMPdIdKF9",
+    "receiptSha256": "f907a7167a12c64a933ca25bead6cc8ec18af502618b3d7cd3488e1b89bcd1f5",
+    "receiptDriveFileId": "1S0Ys-Tku9t__xDcTkkYtJc33HTJ9Kw9r",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendments (rows [] and amendsDrafts [] in followups-r2.json). Every gap is held by a draft or planned item that exists, verified by the reviewer.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L141-followups.json: the helper count now names its exact pattern (\\bhelpers?\\b, case-insensitive, over the JSON of the 361 WORK-LEDGER follow_up rows, 29; \\bhelper\\b alone 26), reproduced by the reviewer. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585; 424 cites, 0 bad)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:493 and :745); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L141 (r1) and author-L141r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L141 (claude-sonnet-5-5); recorder recorder-L141. No session is two of these.",
+    "29-2057.00: the reviewer read all 20 rows; no task names scheduling, supply ordering, equipment records, billing or contact details; clinical acts stay in the clinical application by D-395 and D-396 (1). 47-3012.00: every row is a physical, carrying or assisting act, consistent with L138r2 47-2142.00 (A153) and L131r2 (A145).",
+    "No new follow-up row and no amendments (rows [] and amendsDrafts [] in followups-r2.json). Every gap is held by a draft or planned item that exists, verified by the reviewer.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L141-followups.json: the helper count now names its exact pattern (\\bhelpers?\\b, case-insensitive, over the JSON of the 361 WORK-LEDGER follow_up rows, 29; \\bhelper\\b alone 26), reproduced by the reviewer. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585; 424 cites, 0 bad)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 280,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A155-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 282
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

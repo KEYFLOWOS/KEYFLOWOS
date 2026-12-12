@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L141",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3012.00-L141r2.json",
+  "sha256": "df80d5b32c1c63ce19ee5bc36ce39905f11ccadd19bc83266874f517f02c8574"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "34404d19a2daa4a80af2b05cef4523eb17006dae67756a113c04f91665e0b8dc"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-3012.00-L141-reviewer-sonnet-L141.json",
+  "sha256": "51380bb9e81b42cb6ae502d040e92c5185cf694dee248f36dd2ef74653616b7a",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at pin f5039c63dc. Hash verified, lean_check LEAN_OK. Scripted diff of r2 against r1 over every field: changes are only batch, authorSession, the timing.r2Utc note, the revision block, and the product text of rows 8268 and 8277, where 'is a purchase is an expense' now reads 'is entered as an expense'; cites and ratings are identical and the single listed change covers both rows. Absolute-word scan of the changed strings: none present.",
+ "followUpVerdict": "followups-r2.json differs from followups.json only in batch, authorSession, the checkedAgainst helper sentence, revisionNote and writtenUtc.r2Utc; rows and amendsDrafts unchanged. Helper count reproduced by script over the 361 follow_up rows: \\bhelpers?\\b gives 29, \\bhelper\\b gives 26, as now stated. No new follow-up; verdict unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 typo minor is fixed in rows 8268 and 8277. Ratings unchanged.",
+   "fix": "none"
+  }
+ ]
+}
