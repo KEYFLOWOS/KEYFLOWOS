@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L091",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-51-6052.00-L091.json",
+    "sha256": "58a2778da8629cd55f4c73b263fc9652c9864e9987c3acf4b9820d151ff43b07"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "04e6b7f77c57161f587c379d17f57d4ab9565875a52b2716db14cd3c309d4c6a"
+  },
+  "result": "PASS",
+  "checked": "Payload sha256 matched. lean_check.py printed LEAN_OK. O*NET 31.0 pinned CSVs: all 22 task rows of 51-6052.00 (task_statements.csv:16738-16759, ids, text, Core type), every IM importance in task_ratings.csv, occupation_data.csv:880, the 9 software rows software_skills.csv:30509-30517 and the Hot Technology marks (30512, 30514-30516), relevance.csv:880 (tier A, 57.0); 7 kept + 15 bench = 22. Product cites read with git show 3c68a23450 (about 85 path:line cites in the productGaps, roleAccess, approvals and ownedEvents sections): custom fields type list, in-place value update (contact-custom-field-value.service.ts:65-86) and @@unique (schema:2726); booking form needs staffId (booking-form.tsx:245) and public page posts staffId || undefined (book/[slug]/page.tsx:964-966); Complete button only for CONFIRMED (booking-detail-drawer.tsx:656-663); completion invoice conditions (bookings.service.ts:952-997) and one qty-1 line (commerce.service.ts:669-674); Booking.invoiceId writes (1012, 2555 only; all other booking.update calls checked); deposit rule only in publicCreateBooking (2532-2540); search of apps/server/src and apps/web/src for ready for pickup/collection/READY_FOR finds nothing; stock writers (marketplace, store-order, fulfillment-routing, continental-ops, google-drive; none in bookings or commerce); Free plan warehouses 0 and products 25 (plans.ts:343, 357) and warehouse.create only in createWarehouse; whole-unit check commerce.service.ts:893-896; Quote model has no deposit field and notes/expiry at 3556-3558; no upload filed on a contact, booking or quote (all FileInterceptor routes and file inputs listed; capture module hidden; scanContactImage stores no image); role presets (team/page.tsx:123-126, 153-158); approvals; ownedEvents booking. and quote. have real emitters (bookings.service.ts:1939, 713; commerce.service.ts:3431, 2480) bridged at event-emitter-flow-bridge.service.ts:32, 76; onboarding matcher re-run for tailor words (fallback consulting) and 'tailor shop', 'clothing alterations', 'custom clothing' (retail). Every deferred module cited (projects, store, key_flows) is named as deferred and none counted as coverage. No role uses the document generator or Asset Registry. Row 12188 (missing) checked: no v1 upload or record holds a pattern, generator drafts catalogue types with no contact link (L051), Projects deferred. Follow-ups checked against WORK-LEDGER on origin/main 3c68a23450 (361 follow_ups; keyword search for tailor, garment, alteration, measurement, casting, audition, fitting, custom field finds only JOURNEY-SETTINGS-CRM-HYGIENE, which is a Settings link row) and against every followups*.json in lean-L001..L090 and the research draft file, including amendsDrafts keys. FU-ATLAS-CLIENT-MEASUREMENTS: new; contact custom field keeps one value that a new value overwrites (verified); related L019, L063 PRODUCT-SIZES are referenced, not duplicates. WORK-ORDER garment amendment: additive (ticket, fittings, stages, ready notice, deposit); no earlier WORK-ORDER amendment names a ready-for-collection message (ITEM-CUSTODY L007 has the ready date and status only); deposit wording says the service deposit rule applies only to public-page bookings, which is correct.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 12184 and 12175 say a booking's status is one of PENDING, CONFIRMED, CANCELLED, COMPLETED and NO_SHOW (bookings.service.ts:611-617). That is the set the status route accepts; the BookingStatus enum also has UNCONFIRMED (schema.prisma:43-50). The substance (no ready or collected stage) holds.",
+      "fix": "Say 'the status route accepts one of ...' or add UNCONFIRMED."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 12191 says a fabric's cost per unit sits on its stock row (InventoryStock.costPerUnit) which the quote does not read; Product also has a ProductCostProfile (schema.prisma:7431-7449, landed cost for imported goods). The claim about the labour and metres build-up still holds.",
+      "fix": "Optional: name ProductCostProfile as not a per-job build-up."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 12184's 'no v1 web screen shows per job' for margin-analysis rests on the L088 finding; fetchMarginAnalysis is used only by the store Profit panel (profit-panel.tsx:261), not per job. Holds.",
+      "fix": "None needed."
+    }
+  ]
+}

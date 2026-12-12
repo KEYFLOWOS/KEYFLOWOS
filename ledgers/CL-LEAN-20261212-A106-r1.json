@@ -1,0 +1,143 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A106-r1",
+  "ledgerSequence": "A106",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L091",
+  "timestampUtc": "2026-12-12T13:48:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L091",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "51-6052.00",
+    "27-2012.04"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-6052.00",
+      "title": "Tailors, Dressmakers, and Custom Sewers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L091",
+      "authorBatch": "L091",
+      "payload": {
+        "file": "LEAN-51-6052.00-L091.json",
+        "sha256": "58a2778da8629cd55f4c73b263fc9652c9864e9987c3acf4b9820d151ff43b07",
+        "bytes": 35287,
+        "driveFileId": "1WHQphqRL6jhrkVbRGPTObg4sQckdpjXa",
+        "receiptFile": "LEAN-51-6052.00-L091-receipt.json",
+        "receiptSha256": "a5f67e3d475d0755ee19430b9ff58b76a4cf6d90fab387fcfae6c360740216b4",
+        "receiptDriveFileId": "1X6evkra4UkpULcwSoXXULIVR8dp-ViYZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L091",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-6052.00-L091-reviewer-sonnet-L091.json",
+        "sha256": "0f4adc53bd33b291bfd8cf30f999ac41118f9b09ff01f83357c5d1ccc7955339",
+        "branchPath": "reviews/LEAN/REVIEW-51-6052.00-L091-reviewer-sonnet-L091.json",
+        "driveFileId": "1ikzT5IRaICLGpqXGGuiQXtbnUmqCLiUX",
+        "receiptSha256": "7acc6e89565932290d4a9b86e51fba371885642fd5dabf01fc717ae73914cef0",
+        "receiptDriveFileId": "1DsNcSW8NqKaZvT4-lzfafxCNkZHsPk6a",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Gaps: 6 partial (12190, 12175, 12184, 12191, 12182, 12193), 1 missing (12188, the customer's pattern); 0 covered. 7 kept + 15 bench = 22 O*NET tasks. Deferred modules are named deferred by the v1 gate and none is counted.",
+        "minorFindings": [
+          "Reviewer minor note, left as a note: the booking-status list (rows 12184 and 12175) omits UNCONFIRMED; that list is the set the status route accepts (bookings.service.ts:611-617), and the BookingStatus enum also has UNCONFIRMED (schema.prisma:43-50). The substance (no ready or collected stage) holds.",
+          "Reviewer minor note, left as a note: row 12191 does not mention ProductCostProfile (schema.prisma:7431-7449, landed cost for imported goods); the claim that there is no per-job labour and metres build-up still holds.",
+          "Reviewer third note (fetchMarginAnalysis is used only by the store Profit panel, not per job) needs no fix."
+        ]
+      }
+    },
+    {
+      "id": "27-2012.04",
+      "title": "Talent Directors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L091",
+      "authorBatch": "L091",
+      "payload": {
+        "file": "LEAN-27-2012.04-L091.json",
+        "sha256": "d1d5aa98aeca6d14ed4e06c5c8f6cb09be345e787c115679df31da3f058c00fd",
+        "bytes": 39547,
+        "driveFileId": "1SsPq0FeWzEKNLzDnRMkuHUSQi71e2oRD",
+        "receiptFile": "LEAN-27-2012.04-L091-receipt.json",
+        "receiptSha256": "5133d6b596738387e423437b5a1281b0e867b43a85454b4e4efdf81fd8fdafc6",
+        "receiptDriveFileId": "1vIo3URox8rupgMAltMVwZAyh3junfWS3"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L091",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2012.04-L091-reviewer-sonnet-L091.json",
+        "sha256": "e1120b2ef2ad22f8572df83f2e36067182f0de630d3d4feb877b1f1ef28bf3d5",
+        "branchPath": "reviews/LEAN/REVIEW-27-2012.04-L091-reviewer-sonnet-L091.json",
+        "driveFileId": "1mtLLtJ5aO1Gt8BRywcvbcx-dM-GNlc9J",
+        "receiptSha256": "8017dc30aba060d3e85764b2e82f0d2660fadd872583d109853c40572aef86d6",
+        "receiptDriveFileId": "1stVvNQjrtXrIsq3uaMvtAmcZze-8jVk7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Gaps: 12 partial (11018, 11020, 11017, 11024, 11021, 11023, 11026, 11015, 11019, 11025, 21140, 11027), 1 missing (11016, the role breakdown); 0 covered. 13 kept + 2 bench (11022, 21139) = 15 O*NET tasks. Deferred modules are named deferred by the v1 gate and none is counted.",
+        "minorFindings": [
+          "Reviewer minor note, left as a note: the booking-status list (row 11018) omits UNCONFIRMED; that list is the set the status route accepts (bookings.service.ts:611-617), and the enum also has UNCONFIRMED (schema.prisma:43-50). The substance (no callback status) holds.",
+          "Reviewer minor note, left as a note: the follow-up could cite L088 FU-ATLAS-MEDIA-RELATIONS item (1) (media lists by outlet and beat), which overlaps in audience; the review file attaches this note to FU-ATLAS-CONTACT-FIELD-FILTER, raised with this casting dossier. Optional."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L091-followups.json",
+    "sourceFile": "followups.json (batch folder L091)",
+    "sha256": "04e6b7f77c57161f587c379d17f57d4ab9565875a52b2716db14cd3c309d4c6a",
+    "driveFileId": "1Sm1sHu7c0btcgfTv-LIx_W7B2xj9L9pp",
+    "receiptSha256": "bf35f4fb617a0f86e1f354147071b1c32ebd0c7dffb8a867599f72e2d6681ab8",
+    "receiptDriveFileId": "1JLk4YeL5xV-C73F428X5xSajT7EEM3XW",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Three new follow-ups: FU-ATLAS-CLIENT-MEASUREMENTS (dated measurement sets per contact; a contact custom field keeps one value that a new value overwrites, contact-custom-field-value.service.ts:65-86); FU-ATLAS-CASTING-BREAKDOWN (role breakdown, submissions with status, audition notes and callbacks, producer shortlist, offers, availability); FU-ATLAS-CONTACT-FIELD-FILTER (search and smart lists cannot filter contacts by a custom field, contact-filters.helper.ts:15-45, 127-136).",
+      "One amendment: WORK-ORDER: a garment ticket and order with fittings, stages, a ready notice and the deposit.",
+      "Cites were checked at origin/main 3c68a23450."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers were certified from r1 with a single PASS review each; there is no r2.",
+    "Three new follow-ups: FU-ATLAS-CLIENT-MEASUREMENTS (dated measurement sets per contact; a contact custom field keeps one value that a new value overwrites, contact-custom-field-value.service.ts:65-86); FU-ATLAS-CASTING-BREAKDOWN (role breakdown, submissions with status, audition notes and callbacks, producer shortlist, offers, availability); FU-ATLAS-CONTACT-FIELD-FILTER (search and smart lists cannot filter contacts by a custom field, contact-filters.helper.ts:15-45, 127-136).",
+    "One amendment: WORK-ORDER: a garment ticket and order with fittings, stages, a ready notice and the deposit.",
+    "Cites were checked at origin/main 3c68a23450."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 180,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A105-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 182
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

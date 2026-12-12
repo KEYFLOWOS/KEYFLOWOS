@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L091",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-27-2012.04-L091.json",
+    "sha256": "d1d5aa98aeca6d14ed4e06c5c8f6cb09be345e787c115679df31da3f058c00fd"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "04e6b7f77c57161f587c379d17f57d4ab9565875a52b2716db14cd3c309d4c6a"
+  },
+  "result": "PASS",
+  "checked": "Payload sha256 matched. lean_check.py printed LEAN_OK. O*NET 31.0 pinned CSVs: all 15 task rows of 27-2012.04 (task_statements.csv:7783-7797; 11 Core and 4 Supplemental, which matches the CSV; 10 + 3 kept, 11022 and 21139 listed as out of scope with importance 3.43 and 3.53 verified), every IM importance in task_ratings.csv, occupation_data.csv:384, 10 of the 20 software rows (software_skills.csv:21397-21416) with the In Demand marks (21404-21406, 21411), relevance.csv:384 (tier A, 56.9). Product cites read at 3c68a23450 (about 95 path:line cites): staff-less service is the bookable resource (bookings.service.ts:1371-1373) and the in-app form needs a staff member (booking-form.tsx:245) while the public page posts staffId || undefined (book/[slug]/page.tsx:964-966), so the staff-less booking claims are correct; Gmail send is revenue write with to/subject/htmlBody only (commerce.controller.ts:1589-1590; DTO 117-127), the composer is rich text with a link button (email-editor.tsx:146-170, used at compose-modal.tsx:719), Gmail stays in v1 (connectors entry is 'other than Gmail'); bulk Compose opens /app/marketing, deferred, the 'Content is coming soon' gate is pinned by marketing-redirect-gate.test.ts; Broadcast opens wa.me links; public intake route takes JSON text fields only (site.controller.ts:589-615) and no public route takes a file; no upload filed on a contact (createContactFromOcr has no page caller, the card scan stores no image, /app/capture is a hidden module); Contact has no photo field; contact search fields (contact-filters.helper.ts:127-136) and filter keys (15-45) take no custom field and no other filter path exists in the server, web lists or smart-list builder (contact-lists.tsx:264-277); 'Only their book' at team/page.tsx:603-616; Free plan limits (plans.ts:339-342, 366); presets; approvals; ownedEvents contact. and booking. have real emitters (crm.service.ts:989, 1505; bookings.service.ts:1939, 713) bridged at event-emitter-flow-bridge.service.ts:32, 34, and the intended casting prefix is honestly listed as emitted by nothing; 'candidate.' routes to RECRUITER (flow-router.service.ts:72); onboarding matcher re-run for casting words (fallback consulting) and 'casting agency', 'talent agency', 'model agency' (consulting via 'agency'). Deferred modules cited (Projects, Contracts, Client portal, Contact network, Companies, Payroll, KEY flows) are named deferred and none is counted. No role uses the document generator or Asset Registry. Row 11016 (missing) checked: no breakdown record exists in v1. Follow-ups checked against WORK-LEDGER on origin/main 3c68a23450 (361 follow_ups; keyword search for tailor, garment, alteration, measurement, casting, audition, fitting, custom field finds only JOURNEY-SETTINGS-CRM-HYGIENE, which is a Settings link row) and against every followups*.json in lean-L001..L090 and the research draft file, including amendsDrafts keys. FU-ATLAS-CASTING-BREAKDOWN: new; no casting, audition, submission, shortlist or callback draft exists; overlaps are all referenced (QUESTIONNAIRE, RECORD-FILING, PROOF-APPROVAL, SLOT-CAPACITY, ENGAGEMENT-RECORD, ESIGN) and L063 REPRESENTED-CLIENT (an agent's roster) is a different record. FU-ATLAS-CONTACT-FIELD-FILTER: new and accurate; L088 MEDIA-RELATIONS and L056 CONTACT-SEARCH-SPELLING mention list and search limits but draft no custom-field filter.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 11018's status list says a booking's status is one of five values (bookings.service.ts:611-617); the enum also has UNCONFIRMED (schema.prisma:43-50). The substance (no callback status) holds.",
+      "fix": "Say 'the status route accepts one of ...'."
+    },
+    {
+      "severity": "minor",
+      "text": "FU-ATLAS-CONTACT-FIELD-FILTER overlaps in audience with L088 FU-ATLAS-MEDIA-RELATIONS item (1) (media lists by outlet and beat), which could cite it.",
+      "fix": "Optional: reference MEDIA-RELATIONS in the follow-up note."
+    }
+  ]
+}
