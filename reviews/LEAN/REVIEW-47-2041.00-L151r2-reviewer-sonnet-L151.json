@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L151",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2041.00-L151r2.json",
+  "sha256": "dcfb2db0606c9d547315e335baa8b422bb1f25eef87dd3e005311eb05621d45d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3c1ddc766984312c0805d4475b534330f8b4cb2b43755e126a58b71467b78b44"
+ },
+ "result": "PASS",
+ "checked": "r2 delta recheck of 47-2041.00. Both r2 hashes matched the coordinator's; lean_check printed LEAN_OK. By script, r2 differs from r1 only in the strings listed in revision.changes, the new revision field and the timing field (r1 timing kept under timing.r1); every productGaps status is unchanged. Cite counts reproduced under the stated rule (outside timing, ranges once, comma lists and 'X and Y' split): r1 and r2 as stated, 0 out of range. New cites read: quotes-panel.tsx:670-672 (queues the Drive upload on quote creation), :1700-1736 (InvoiceDriveUploader, docType invoice or quote), invoice-drive-uploader.tsx:23 (uploads to Google Drive as a Google Doc). ttNote now says 'the owner is to take legal advice', which asserts no legal requirement and names no law. Cite count 107 (r1 104) reproduced. Upload sentence now scoped to member-attached files with the automatic quote copy named, in rows 2837, 2836 and 2845. A script over every record, journey step and role found no name revealing a test, result or diagnosis (a carpet occupation has none). followups.json unchanged (hash as in the r1 review); no followups-r2.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Carpet r2 fixes the cite count, the upload absolute and the bare (counsel); nothing else changed. All r1 minors are answered; no hold.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A166-r1",
+  "ledgerSequence": "A166",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L151",
+  "timestampUtc": "2026-12-12T23:40:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L151",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2041.00",
+    "29-9092.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2041.00",
+      "title": "Carpet Installers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L151r2",
+      "authorBatch": "L151",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-2041.00-L151r2.json",
+        "sha256": "dcfb2db0606c9d547315e335baa8b422bb1f25eef87dd3e005311eb05621d45d",
+        "bytes": 59959,
+        "driveFileId": "1SjPUrH2dr94rt2HPZCATyrTzhjFa9b8U",
+        "receiptFile": "LEAN-47-2041.00-L151r2-receipt.json",
+        "receiptSha256": "fc035c091c4aedd1255ce1bfa29c69bf9a7cfe6c76c1676eee5a93a4c87d364c",
+        "receiptDriveFileId": "15g7bvkdLh_b3vgIl48144I2Xtx-Kkcdp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L151",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2041.00-L151r2-reviewer-sonnet-L151.json",
+        "sha256": "bb1d3e5ff9a29f7b4521e56090873863b48387e2f930c843110fff804610f3ab",
+        "branchPath": "reviews/LEAN/REVIEW-47-2041.00-L151r2-reviewer-sonnet-L151.json",
+        "driveFileId": "1JicQygj-8VNOQB_5F7WekqElncUqQkr3",
+        "receiptSha256": "7e7ff95e05107e4248186175edd32b0aa487c05577a8fb69895cef51817e0ab2",
+        "receiptDriveFileId": "17CmiYFD1QcvxBtoa7njbbzPmKau7PZxt",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.6, relevance.csv:717). The r1 payload (LEAN-47-2041.00-L151.json, sha256 42de43c50965e0a40a9d91e9f059fde9e8e7229237a67bfcd22054c850896862, by author-L151, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a cite count (103) that reproduced as 104 under a two-cite reading of \"1012 and 2555\", \"no v1 upload against a contact, booking or quote\" (a created quote is copied to Drive automatically), and a bare \"(counsel)\" in the ttNote. The r2 change (revision {of L151, r 2}, author-L151r2, same pin f5039c63dc): the cite count states its rule and gives 107 (r1 104 under the same rule); rows 2837, 2836 and 2845 say no file a member attaches is filed against a contact, booking or quote, while creating a quote queues an automatic Google Drive copy of the quote itself (quotes-panel.tsx:670-672, 1700-1736; invoice-drive-uploader.tsx:23); the ttNote says the owner is to take legal advice. Ratings are unchanged. The same reviewer rechecked r2 (scripted diff against r1, on KEYFLOWOS f5039c63dc) and passed it: all r1 minors answered, no new defect. Rated set: the 15 Core tasks of 17 (task_statements.csv:13737-13751); the 2 Supplemental tasks (2844, 2847) are not rated. 2845 (record dimensions, as free text) is the one partial, upheld by the reviewer. Gaps (from the r2 dossier): 0 covered; 1 partial (2845); 14 missing (2837, 2833, 2840, 2834, 2838, 2836, 2842, 2835, 2839, 2841, 20142, 24050, 2843, 2846). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-2041.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the cite count 103, reproduced as 104 under a two-cite reading of '1012 and 2555'; the upload absolute, which a created quote's automatic Drive copy contradicts; the bare '(counsel)' in the ttNote; the document-amounts.ts:166-169 cite read beside invoices/new/page.tsx:305, claim stands, acknowledged with no change) were repaired in r2 where they touched the payload and stay in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2041.00-L151-reviewer-sonnet-L151.json",
+          "result": "PASS",
+          "sha256": "32085c23e6598c96a85178ef86af4a8cf4088082354d5e5c526cf47eda7a2c38",
+          "payloadSha256": "42de43c50965e0a40a9d91e9f059fde9e8e7229237a67bfcd22054c850896862",
+          "branchPath": "reviews/LEAN/REVIEW-47-2041.00-L151-reviewer-sonnet-L151.json",
+          "driveFileId": "1gxcQvgxEIch4LUyjuRvoksddLD6OdsVs",
+          "receiptSha256": "0b7723148416d1d4e223998438ee3082eb037fc824fe5679fc8d13160f840bcd",
+          "receiptDriveFileId": "1BaRfDdO-BZzD1cZ4XyVimjTs9pFdtW_r",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2041.00-L151r2-reviewer-sonnet-L151.json",
+          "result": "PASS",
+          "sha256": "bb1d3e5ff9a29f7b4521e56090873863b48387e2f930c843110fff804610f3ab",
+          "payloadSha256": "dcfb2db0606c9d547315e335baa8b422bb1f25eef87dd3e005311eb05621d45d"
+        }
+      }
+    },
+    {
+      "id": "29-9092.00",
+      "title": "Genetic Counselors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L151r2",
+      "authorBatch": "L151",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-9092.00-L151r2.json",
+        "sha256": "17c10b7dc1ef709cdffc828a1b5b5b6d9cea450c7aae8e27dbd932822744cd4a",
+        "bytes": 92307,
+        "driveFileId": "1Ev8n5uUuiX4_eKvPQXpRLkMK-NyYBG9v",
+        "receiptFile": "LEAN-29-9092.00-L151r2-receipt.json",
+        "receiptSha256": "b56510466df2496cb62a1eb399e8b10bdcd874076842b394b17c0419a23594fd",
+        "receiptDriveFileId": "1ddZAEvLjGSu5MyhZfB3NR_BAiWjZAliF"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L151",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-9092.00-L151r2-reviewer-sonnet-L151.json",
+        "sha256": "3d6ee30a79e3a88b6b105bab22f7daf08799ac2dd532c05bb826ab54b9814a2a",
+        "branchPath": "reviews/LEAN/REVIEW-29-9092.00-L151r2-reviewer-sonnet-L151.json",
+        "driveFileId": "1WC6SnOIFIcMpECTPaVCe086VvpHCgFGP",
+        "receiptSha256": "f481298650b4643a139e73a723e0305837c99cb5a60149d8467f46d76de4fe2c",
+        "receiptDriveFileId": "1YDMcz2OLZvzQCkXjBhyUOxqls37vEBUb",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.5, relevance.csv:505). The r1 payload (LEAN-29-9092.00-L151.json, sha256 d38a100d5d9258fb831d1d66c53fcbadf83fc4614b012b38903f42103b4f25b3, by author-L151, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included the session type \"results session\", which reveals that a test was taken, the same upload sentence (\"no v1 upload against a contact, booking or quote\", while a created quote is copied to Drive automatically) and the same \"(counsel)\" wording. The r2 change (revision {of L151, r 2}, author-L151r2, same pin f5039c63dc): sessions are named neutrally (first session or follow-up session) in records[1], journey steps 3 and 4 and row 17507, with the OQ-ALB-01 caveat that a service or session name can disclose the reason for a visit; row 17505 and roleAccess say laboratory bills name no client, since a bill against a client would show the client was tested (D-395); row 17510 carries the Drive-copy sentence (no file a member attaches is filed against a contact, booking or quote, while creating a quote queues an automatic Google Drive copy of the quote itself (quotes-panel.tsx:670-672, 1700-1736; invoice-drive-uploader.tsx:23)); the ttNote says the owner is to take legal advice; cite count 157 under the stated rule (r1 154). Ratings are unchanged. The same reviewer rechecked r2 (scripted diff against r1, on KEYFLOWOS f5039c63dc) and passed it: all r1 minors answered, no new defect. Rated set: the 18 Core tasks of 19 (task_statements.csv:9953-9970); the Supplemental task 17516 is not rated. No genetic test, result, family history or clinical datum is placed in KEYFLOW (D-395/D-396); clinical, counselling, interpreting and assessing acts are missing. Gaps (from the r2 dossier): 0 covered; 3 partial (17510 referral, 17518 educational material, 17515 practice standards); 15 missing (17504, 17500, 17502, 17506, 17508, 17509, 17507, 17511, 17517, 17503, 17505, 17501, 17514, 17512, 17513). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-9092.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the session type 'results session', which reveals that a test was taken; the upload absolute at row 17510, which a created quote's automatic Drive copy contradicts; the '(counsel)' wording) and the author's sweep for records that reveal a test (laboratory bills naming no client, row 17505 and roleAccess[6]) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-9092.00-L151-reviewer-sonnet-L151.json",
+          "result": "PASS",
+          "sha256": "1a1140f27d6370d1c3278487fc2f018f0058b27749b480e6f9e2c0e0545dc369",
+          "payloadSha256": "d38a100d5d9258fb831d1d66c53fcbadf83fc4614b012b38903f42103b4f25b3",
+          "branchPath": "reviews/LEAN/REVIEW-29-9092.00-L151-reviewer-sonnet-L151.json",
+          "driveFileId": "1SJ3EboFeSrglMkBMIkZsOXVZHdLoIg36",
+          "receiptSha256": "44f670159a59739b35f30574fe1ded8769c7dd5532555395c05ea4aae8951e32",
+          "receiptDriveFileId": "1z9O0y66y9odgD0IinNnEmjFcAoxbqdva",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-9092.00-L151r2-reviewer-sonnet-L151.json",
+          "result": "PASS",
+          "sha256": "3d6ee30a79e3a88b6b105bab22f7daf08799ac2dd532c05bb826ab54b9814a2a",
+          "payloadSha256": "17c10b7dc1ef709cdffc828a1b5b5b6d9cea450c7aae8e27dbd932822744cd4a"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L151-followups.json",
+    "sourceFile": "followups.json (batch folder L151; r1, stands)",
+    "sha256": "3c1ddc766984312c0805d4475b534330f8b4cb2b43755e126a58b71467b78b44",
+    "driveFileId": "1J-1tSe5DLSFVtwMdcTtq_mCTYX4SJ3LD",
+    "receiptSha256": "c30e33f3827c362e5882981c04d182df60707e22f6aaca6e9d0caed81aac5e12",
+    "receiptDriveFileId": "1glVydowe3ShOksZau5fRJeXNXm810cwI",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment. Every gap is held by a named draft, plan item or owner question (FU-ATLAS-ESTIMATE-BUILDUP as amended at L138, FU-ATLAS-WORK-ORDER, FU-ATLAS-RECORD-FILING, FU-ATLAS-INSURED-REPAIR, FU-ATLAS-PROGRAMME-PARTICIPATION part (3), FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS, MD-KNOW-SOP-REGISTER-SERVER), upheld by the reviewer. The author found that the onboarding matcher sends 'genetic counselling' to Retail ('counselling' contains 'sell'); this is held by the L098 amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING, no new row.",
+      "The r1 followups.json stands (no r2 was needed) and is recorded as LEAN-L151-followups.json. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585). r1 payload sha256: 47-2041.00 42de43c50965e0a40a9d91e9f059fde9e8e7229237a67bfcd22054c850896862, 29-9092.00 d38a100d5d9258fb831d1d66c53fcbadf83fc4614b012b38903f42103b4f25b3."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:717 and :505); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L151 (r1 payloads and followups.json) and author-L151r2 (both r2 payloads); reviewer reviewer-sonnet-L151 (claude-sonnet-5-5); recorder recorder-L151. No session is two of these.",
+    "47-2041.00: 1 partial (2845, record dimensions as free text, upheld by the reviewer), 14 missing. 29-9092.00: 3 partial (17510 referral, 17518 educational material, 17515 practice standards), 15 missing; no genetic test, result, family history or clinical datum is placed in KEYFLOW (D-395/D-396).",
+    "No new follow-up row and no amendment. Every gap is held by a named draft, plan item or owner question (FU-ATLAS-ESTIMATE-BUILDUP as amended at L138, FU-ATLAS-WORK-ORDER, FU-ATLAS-RECORD-FILING, FU-ATLAS-INSURED-REPAIR, FU-ATLAS-PROGRAMME-PARTICIPATION part (3), FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS, MD-KNOW-SOP-REGISTER-SERVER), upheld by the reviewer. The author found that the onboarding matcher sends 'genetic counselling' to Retail ('counselling' contains 'sell'); this is held by the L098 amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING, no new row.",
+    "The r1 followups.json stands (no r2 was needed) and is recorded as LEAN-L151-followups.json. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585). r1 payload sha256: 47-2041.00 42de43c50965e0a40a9d91e9f059fde9e8e7229237a67bfcd22054c850896862, 29-9092.00 d38a100d5d9258fb831d1d66c53fcbadf83fc4614b012b38903f42103b4f25b3."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 300,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A165-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 302
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

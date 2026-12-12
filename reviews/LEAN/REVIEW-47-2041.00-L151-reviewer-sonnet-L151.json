@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L151",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2041.00-L151.json",
+  "sha256": "42de43c50965e0a40a9d91e9f059fde9e8e7229237a67bfcd22054c850896862"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3c1ddc766984312c0805d4475b534330f8b4cb2b43755e126a58b71467b78b44"
+ },
+ "result": "PASS",
+ "checked": "Carpet Installers 47-2041.00. Hashes of both payloads and followups.json matched the brief; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: 17 tasks at task_statements.csv:13737-13753 (15 Core, 2 Supplemental 2844 and 2847), every task text, Core type, importance and statement and IM row line exact, IM rows 120377-120529 (153), ranks (2837 above 14, 2833 above 13, 2840 above 12, 2846 lowest 3.63), 15 software rows 28715-28729 with the 8 listed examples and categories, counts 5/5/1/1/1/1/1, 4 Hot Technology, 0 In Demand, occupation_data.csv:717, no emerging task, relevance.csv:717 (44.6, B). Product: origin/main equals the pin f5039c63dc; all 191 unique full-path cites read from a git archive with 0 out of range, and the load-bearing ones read in context (documents.controller.ts:21 operations write; bookings, quotes, Gmail, payments and refund controllers; booking-form.tsx:245; Complete on CONFIRMED only; stock add at storefront write and the Manual-note rule at :538; plans.ts:357 is the FREE plan; Asset Registry fields, 30-day reminder and content write; approval filing levels at approval-request.service.ts:16-23 and decide at operations write; nav-config hubs and entries; Staff preset and Only their book; calendar dialog fields and Mark done; review, DNC, rebook, invoice-draft and quote.* emitters). Every V1_HIDDEN_MODULES cite (Projects, Time tracking, Procurement, Suppliers, Portal, Store, Assets library) read; none is counted as coverage or called unreachable. Absolute words: sampled more than 15 (only on CONFIRMED, link written only at 1012 and 2555, no warehouse on Free, no QuoteItem cost or dimension field, no attachment, no v1 upload against a contact, booking or quote, no template is a building trade, no approval step on refund and stock write-off, none In Demand, connect none for every role, names no body, and others) and reproduced each. Search counts reproduced exactly (3,369 files; 0 lines each for carpet, rug, tack strip, stretcher, underlay, vinyl, broadloom or remnant; seam 34 lines in 16 files; sq-unit 1 line; drawing-tool search 2 lines); matcher replayed for all 10 phrases. Ratings: 15 rows, 0 covered, 1 partial (2845), 14 missing, recounted by script. 2845 is partial because recording dimensions is keeping a record (free text in booking notes, contact note, Text custom field, event or quote line description), with the diagram half absent, in line with certified L144 11036 and L128 13015 (partial); L149 8258 (measure and mark) and 8262 (seams) are missing because they are the physical or judgement act, so 2837, 2836 and 2839 staying missing is consistent (also L138r2 14909 and 14916, L131r2 11544, L085r2 21573 all missing); reverse check found no missed partial. roleAccess honest: the generator and Asset Registry are used only by the owner, who holds operations write, settings read and content write; the installer has Staff preset levels. ownedEvents booking. and quote. both have real emitters. No hidden-module, statute, board, code or flooring standard is named; ttNote and licensing are UNVERIFIED. Gaps held: ESTIMATE-BUILDUP L138 amendment (point 1 names a floor), WORK-ORDER and amendments, RECORD-FILING, EQUIPMENT-REGISTER, SERVICE-CONSUMPTION, SITE-DIARY, INSURED-REPAIR, BILL-PAY-APPROVAL, INDUSTRY-MATCH-SUBSTRING, MD-INV-BATCH-EXPIRY-SERVER; no reachable-page gap left unheld. followups.json: no new row and no amendment, as the batch requires. WORK-LEDGER.json on origin/main f5039c63dc (106 in_flight, 361 follow_ups, 171 owner_queue) searched by script for carpet, genetic, pedigree, hereditar, tackless, dye lot, tack strip, rug, counsellor: no row; seam 1 (P441, software), floor 5 (stock and dependency floors), counsel 8 (legal counsel owner questions, none genetic counselling), as the author printed. The 238 followups*.json files in lean-L0*/lean-L1* (the author's 237 plus L150 followups-r2.json written 23:26:25 UTC, after the author's check; it has no hit) and rp-dossier-purpose: no carpet, genetic, pedigree, hereditar, dye lot or tack strip entry; counsellor hits only L098, L101, L105, L116, L129 as listed. Every FU-ATLAS id and amendment named exists in the batch named for it; all 14 plan items sit at the cited PROGRAMME-PLAN-001.json lines with status todo; OQ-ALB-01 (:9268), OQ-A2-02/03/07 (:9180, 9188, 9220) are open; FU-REVIEW-REQUEST-CONSENT (:5330) and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (:7693) exist, todo.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The finalCheckUtc note says 103 unique cites were read. By script, the cite list accepting 'and' as a separator gives 104: 'bookings.service.ts:1012 and 2555' is two cites, and line 2555 is real (bookingData.invoiceId = invoice.id). The 29-9092.00 count of 154 reproduces exactly.",
+   "fix": "Say 104, or say the count takes 'X and Y' as one cite."
+  },
+  {
+   "severity": "minor",
+   "text": "'No v1 upload is filed against a contact, booking or quote' (rows 2837, 2836, 2845): creating a quote queues an automatic upload of the quote's own rendered copy to Google Drive (quotes-panel.tsx:670-672, 1700-1736, InvoiceDriveUploader). It is a system copy of the quote, not a file a member attaches, so the substance (no sketch or photo can be filed with the job) holds.",
+   "fix": "Say 'no file a member attaches is filed against a contact, booking or quote'."
+  },
+  {
+   "severity": "minor",
+   "text": "The two-decimal quantity cite document-amounts.ts:166-169 is the whole-units rule for a stock-tracked product; the 0.01 step is invoices/new/page.tsx:305, cited beside it. The claim is right.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "minor",
+   "text": "ttNote ends 'no building code or flooring standard is named (counsel)'; the bare '(counsel)' reads oddly and could be taken as a legal source.",
+   "fix": "Drop it or write 'owner to take legal advice'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified and accurate: every O*NET fact, all 15 ratings, the 2845 partial and 14 missing, the booking-completed follow-up list (invoice draft, 42-day rebook reminder, Post-Booking Feedback Request task, review-request email only with a contact email, all not price-gated except the invoice draft), the document generator and approval filing levels, and the Complete-button, double-invoice and stock-adjustment statements. The followups.json verdict is PASS: no new row, every held gap exists where named.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L151",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-9092.00-L151r2.json",
+  "sha256": "17c10b7dc1ef709cdffc828a1b5b5b6d9cea450c7aae8e27dbd932822744cd4a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3c1ddc766984312c0805d4475b534330f8b4cb2b43755e126a58b71467b78b44"
+ },
+ "result": "PASS",
+ "checked": "r2 delta recheck of 29-9092.00. Both r2 hashes matched the coordinator's; lean_check printed LEAN_OK. By script, r2 differs from r1 only in the strings listed in revision.changes, the new revision field and the timing field (r1 timing kept under timing.r1); every productGaps status is unchanged. Cite counts reproduced under the stated rule (outside timing, ranges once, comma lists and 'X and Y' split): r1 and r2 as stated, 0 out of range. New cites read: quotes-panel.tsx:670-672 (queues the Drive upload on quote creation), :1700-1736 (InvoiceDriveUploader, docType invoice or quote), invoice-drive-uploader.tsx:23 (uploads to Google Drive as a Google Doc). ttNote now says 'the owner is to take legal advice', which asserts no legal requirement and names no law. Cite count 157 (r1 154) reproduced. Upload sentence fixed in row 17510. 'Results session' no longer appears outside the revision log; the session is a neutrally named follow-up session with the OQ-ALB-01 caveat (records[1], journey steps 3 and 4, row 17507). Laboratory bills name no client (row 17505, roleAccess[6]). A script over records, journey and roleAccess found remaining 'results', 'tested' and 'laboratory' hits only in the held-outside-KEYFLOW record, the labelled clinical decisions or the caveated wording. followups.json unchanged (hash as in the r1 review); no followups-r2.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Genetic counselors r2 fixes the cite count, the upload absolute, the results-session name, laboratory bill naming and the bare (counsel); nothing else changed. All r1 minors are answered; no hold.",
+   "fix": "none"
+  }
+ ]
+}
