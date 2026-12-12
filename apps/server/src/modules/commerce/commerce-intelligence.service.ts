@@ -142,7 +142,7 @@ Respond in valid JSON:
 
     const landedCost = marginData?.landedCost ?? 0;
     const grossMarginPct = marginData?.grossMarginPct ?? 0;
-    const recommendedBase = landedCost > 0 ? this.marginAnalysis.recommendRetailPrice(landedCost, 30) : product.price;
+    const recommendedBase = landedCost > 0 ? this.marginAnalysis.recommendRetailPrice(landedCost, 30) : Number(product.price);
 
     const prompt = `You are a pricing strategist for a Caribbean commerce business (TTD currency).
 Analyze the cost profile and market data to recommend optimal retail pricing with multiple strategies.

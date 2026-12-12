@@ -6176,7 +6176,7 @@ ${triage.standingContext}`;
         let score = 100;
         const issues: string[] = [];
         const noDescription = products.filter(p => !p.description || p.description.length < 20);
-        const noPrice = products.filter(p => !p.price || p.price <= 0);
+        const noPrice = products.filter(p => !p.price || Number(p.price) <= 0);
         const noImage = products.filter(p => !p.imageUrl);
         const inactive = products.filter(p => !p.isActive);
 

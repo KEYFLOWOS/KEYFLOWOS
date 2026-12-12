@@ -101,8 +101,9 @@ export class LandedCostEngine {
     } : { sourceCostPct: 0, shippingPct: 0, dutiesPct: 0, packagingPct: 0, transactionPct: 0 };
 
     if (!profile && (sourceCost > 0 || shippingEstimate > 0)) {
-      const grossMargin = product.price > 0
-        ? Math.round(((product.price - landedCostEstimate) / product.price) * 100 * 10) / 10
+      const sellingPrice = Number(product.price);
+      const grossMargin = sellingPrice > 0
+        ? Math.round(((sellingPrice - landedCostEstimate) / sellingPrice) * 100 * 10) / 10
         : null;
       const marginBand = grossMargin !== null ? this.classifyMarginBand(grossMargin) : null;
 

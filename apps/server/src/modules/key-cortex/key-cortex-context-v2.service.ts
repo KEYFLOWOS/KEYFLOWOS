@@ -734,7 +734,7 @@ export class KeyCortexContextV2Service {
       const todayRemaining = todayAppts.filter(
         (a: any) => a.status === 'confirmed' || a.status === 'pending',
       ).length;
-      const todayValue = todayAppts.reduce((s: any, a: any) => s + (a.service?.price || 0), 0);
+      const todayValue = todayAppts.reduce((s: number, a: any) => s + Number(a.service?.price ?? 0), 0);
 
       const totalWeek = weekAppts.length;
       const completionRate = totalWeek > 0 ? Math.round((completedWeek / totalWeek) * 100) : 0;

@@ -581,7 +581,7 @@ export class BusinessGraphService {
       },
       storefront: {
         activeProductCount: activeProducts,
-        averagePrice: Math.round((avgProductPrice._avg.price ?? 0) * 100) / 100,
+        averagePrice: Math.round(Number(avgProductPrice._avg.price ?? 0) * 100) / 100,
       },
       treasury: sight.treasury,
       pipeline: sight.pipeline,

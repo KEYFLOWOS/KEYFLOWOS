@@ -396,7 +396,7 @@ export class PricingService {
       throw new NotFoundException('Product not found');
     }
 
-    const basePrice = roundMoney(product.price, product.currency);
+    const basePrice = roundMoney(Number(product.price), product.currency);
 
     if (
       contactId === undefined ||

@@ -491,7 +491,7 @@ export class StorefrontIntelligenceService {
 
     if (!business) throw new NotFoundException('Business not found');
 
-    const productById = new Map(products.map((p) => [p.id, p]));
+    const productById = new Map(products.map((p) => [p.id, { ...p, price: Number(p.price) }]));
     const serviceById = new Map(
       services.map((s) => [
         s.id,

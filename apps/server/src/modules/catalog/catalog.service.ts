@@ -52,6 +52,25 @@ function serializeService<T extends { price?: unknown; depositValue?: unknown }>
   } as Omit<T, 'price' | 'depositValue'> & { price: number; depositValue: number | null };
 }
 
+/** Serialize Prisma Decimal money columns on Product rows to JSON numbers for API compatibility (EG-018). */
+function serializeProduct<T extends { price?: unknown; compareAtPrice?: unknown }>(
+  row: T,
+): Omit<T, 'price' | 'compareAtPrice'> & { price: number; compareAtPrice?: number | null } {
+  const needsPrice = row.price !== undefined && typeof row.price !== 'number';
+  const needsCompareAt =
+    row.compareAtPrice !== undefined && row.compareAtPrice !== null && typeof row.compareAtPrice !== 'number';
+  if (!needsPrice && !needsCompareAt) {
+    return row as unknown as Omit<T, 'price' | 'compareAtPrice'> & { price: number; compareAtPrice?: number | null };
+  }
+  return {
+    ...row,
+    ...(row.price !== undefined ? { price: Number(row.price) } : {}),
+    ...(row.compareAtPrice !== undefined
+      ? { compareAtPrice: row.compareAtPrice != null ? Number(row.compareAtPrice) : null }
+      : {}),
+  } as Omit<T, 'price' | 'compareAtPrice'> & { price: number; compareAtPrice?: number | null };
+}
+
 import {
   ProductCreatedPayload,
   ProductUpdatedPayload,
@@ -207,7 +226,7 @@ export class CatalogService {
       }),
       this.prisma.client.product.count({ where }),
     ]);
-    return { data, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    return { data: data.map((row) => serializeProduct(row)), total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
   }
 
   /**
@@ -265,7 +284,7 @@ export class CatalogService {
     for (const { inventoryMode, outOfStockBehavior, ...publicFields } of products) {
       const projected = this.projectAvailability({ inventoryMode, outOfStockBehavior }, stockByProduct.get(publicFields.id));
       if (projected.hidden) continue;
-      result.push({ ...publicFields, ...projected.public });
+      result.push({ ...serializeProduct(publicFields), ...projected.public });
     }
     return result;
   }
@@ -291,7 +310,7 @@ export class CatalogService {
     if (!product) return null;
     const stockByProduct = await this.aggregateStock(businessId, [product.id]);
     const projected = this.projectAvailability(product, stockByProduct.get(product.id));
-    return { ...product, ...projected.public };
+    return { ...serializeProduct(product), ...projected.public };
   }
 
   /**
@@ -451,7 +470,7 @@ export class CatalogService {
       this.events.emit('catalog.product.created', catalogProductPayload);
       this.events.emit('product.created', productPayload);
     }
-    return product;
+    return serializeProduct(product);
   }
 
   async updateProduct(input: CatalogProductPatch, tx?: TransactionClient) {
@@ -471,7 +490,7 @@ export class CatalogService {
     });
     this.events.emit('catalog.product.updated', { product, businessId: input.businessId } as CatalogProductUpdatedPayload);
     this.events.emit('product.updated', { product, businessId: input.businessId } as ProductUpdatedPayload);
-    return product;
+    return serializeProduct(product);
   }
 
   /**
@@ -487,7 +506,7 @@ export class CatalogService {
     });
     this.events.emit('catalog.product.updated', { product, businessId } as CatalogProductUpdatedPayload);
     this.events.emit('product.updated', { product, businessId } as ProductUpdatedPayload);
-    return product;
+    return serializeProduct(product);
   }
 
   async deleteProduct(businessId: string, productId: string, tx?: TransactionClient) {
@@ -498,7 +517,7 @@ export class CatalogService {
     });
     this.events.emit('catalog.product.deleted', { product, businessId } as CatalogProductDeletedPayload);
     this.events.emit('product.deactivated', { product, businessId } as ProductDeactivatedPayload);
-    return product;
+    return serializeProduct(product);
   }
 
   async deactivateProduct(businessId: string, productId: string, tx?: TransactionClient) {
@@ -509,7 +528,7 @@ export class CatalogService {
     });
     this.events.emit('catalog.product.updated', { product, businessId } as CatalogProductUpdatedPayload);
     this.events.emit('product.updated', { product, businessId } as ProductUpdatedPayload);
-    return product;
+    return serializeProduct(product);
   }
 
   async bulkUpdateProducts(businessId: string, ids: string[], action: 'activate' | 'deactivate' | 'delete', tx?: TransactionClient) {

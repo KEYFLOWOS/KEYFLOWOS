@@ -279,7 +279,11 @@ export class SiteService {
       services: services.map((s) => ({ ...s, price: Number(s.price) })),
       // The currency invoices are drawn in (CommerceService.documentCurrency), so the two cannot differ.
       serviceBookingInfo: publicServiceBookingInfo(serviceInfoRows, businessStaff, normalizeCurrency(currency) || 'TTD'),
-      products,
+      products: products.map((p) => ({
+        ...p,
+        price: Number(p.price),
+        compareAtPrice: p.compareAtPrice != null ? Number(p.compareAtPrice) : null,
+      })),
       shippingZones,
       completedOrdersCount,
       storeCheckout,
@@ -658,7 +662,7 @@ export class SiteService {
         healthScore -= 3;
       }
 
-      if (product.price === 0) {
+      if (Number(product.price) === 0) {
         issues.push({
           type: 'zero_price',
           severity: 'medium',

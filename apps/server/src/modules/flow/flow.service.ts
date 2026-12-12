@@ -511,7 +511,7 @@ export class FlowService {
     const serviceRevenue: Record<string, { name: string; revenue: number; count: number }> = {};
     bookings.filter(b => b.status === 'COMPLETED').forEach(b => {
       const sName = b.service?.name || 'Unknown';
-      const price = b.service?.price || 0;
+      const price = Number(b.service?.price ?? 0);
       if (!serviceRevenue[sName]) serviceRevenue[sName] = { name: sName, revenue: 0, count: 0 };
       serviceRevenue[sName].revenue += price;
       serviceRevenue[sName].count += 1;

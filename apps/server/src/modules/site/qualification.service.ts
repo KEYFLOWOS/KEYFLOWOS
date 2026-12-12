@@ -139,16 +139,17 @@ export class QualificationService {
         }
       }
 
+      const productPrice = Number(product.price);
       if (budgetAnswer) {
         const budgetVal = parseBudgetRange(budgetAnswer.answer);
         if (budgetVal) {
-          if (product.price <= budgetVal.max && product.price >= budgetVal.min) {
+          if (productPrice <= budgetVal.max && productPrice >= budgetVal.min) {
             score += 20;
             matchReasons.push('Within your budget range');
-          } else if (product.price <= budgetVal.max * 1.2) {
+          } else if (productPrice <= budgetVal.max * 1.2) {
             score += 5;
             matchReasons.push('Close to your budget');
-          } else if (product.price > budgetVal.max * 1.5) {
+          } else if (productPrice > budgetVal.max * 1.5) {
             score -= 15;
           }
         }
@@ -194,7 +195,7 @@ export class QualificationService {
         productName: product.name,
         score: Math.max(0, Math.min(100, score)),
         executionModel: product.executionModel ?? undefined,
-        price: product.price,
+        price: productPrice,
         currency: product.currency,
         matchReasons: [...new Set(matchReasons)],
       };

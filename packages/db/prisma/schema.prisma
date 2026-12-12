@@ -3471,7 +3471,7 @@ model Product {
   id          String  @id @default(cuid())
   name        String
   description String?
-  price       Float
+  price       Decimal @db.Decimal(18, 4)
   currency    String  @default("TTD") // Caribbean localization
   category    String  @default("SERVICE") // SERVICE, PRODUCT, PACKAGE
   duration    Int? // Duration in minutes (for services)
@@ -3484,10 +3484,10 @@ model Product {
   executionMeta  Json?   @map("execution_meta") // { deliverables, whatYouGet, pricingNote } per tier
 
   // Mission 2: Fulfillment & inventory extensions
-  fulfillmentModel   String? @map("fulfillment_model") // local_stock, dropship, preorder, manual, hybrid
-  inventoryMode      String? @map("inventory_mode") // tracked, untracked, virtual
-  outOfStockBehavior String? @default("hide") @map("out_of_stock_behavior") // hide, show_oos, allow_backorder
-  compareAtPrice     Float?  @map("compare_at_price")
+  fulfillmentModel   String?  @map("fulfillment_model") // local_stock, dropship, preorder, manual, hybrid
+  inventoryMode      String?  @map("inventory_mode") // tracked, untracked, virtual
+  outOfStockBehavior String?  @default("hide") @map("out_of_stock_behavior") // hide, show_oos, allow_backorder
+  compareAtPrice     Decimal? @db.Decimal(18, 4) @map("compare_at_price")
 
   // Resource Marketplace (Community Phase 5)
   resourceType String? @map("resource_type") // TEMPLATE, PROMPT_LIBRARY, PROCESS_DOC, EDU_CONTENT, CANVA_KIT, OTHER

@@ -1137,7 +1137,7 @@ export class CrossModuleAgentService implements OnModuleDestroy {
     this.logger.log(`[CrossModule] product.created → generating marketing suggestions for ${payload.product.name}`);
 
     const suggestions = [];
-    if (payload.product.price > 0) {
+    if (Number(payload.product.price) > 0) {
       suggestions.push(`Create a campaign to announce "${payload.product.name}" to your contact list`);
     }
     if (payload.product.description) {
