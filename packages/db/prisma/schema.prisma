@@ -5902,12 +5902,12 @@ model MarketplaceOrder {
   shippingAddress Json? @map("shipping_address")
   billingAddress  Json? @map("billing_address")
 
-  subtotal       Float  @default(0)
-  shippingFee    Float  @default(0) @map("shipping_fee")
-  taxAmount      Float  @default(0) @map("tax_amount")
-  dutyAmount     Float  @default(0) @map("duty_amount")
-  discountAmount Float  @default(0) @map("discount_amount")
-  total          Float  @default(0)
+  subtotal       Decimal @default(0) @db.Decimal(18, 4)
+  shippingFee    Decimal @default(0) @db.Decimal(18, 4) @map("shipping_fee")
+  taxAmount      Decimal @default(0) @db.Decimal(18, 4) @map("tax_amount")
+  dutyAmount     Decimal @default(0) @db.Decimal(18, 4) @map("duty_amount")
+  discountAmount Decimal @default(0) @db.Decimal(18, 4) @map("discount_amount")
+  total          Decimal @default(0) @db.Decimal(18, 4)
   currency       String @default("TTD")
 
   paymentStatus String  @default("UNPAID") @map("payment_status")
@@ -5942,8 +5942,8 @@ model MarketplaceOrderItem {
   name      String
   sku       String?
   quantity  Int
-  unitPrice Float   @map("unit_price")
-  total     Float
+  unitPrice Decimal @db.Decimal(18, 4) @map("unit_price")
+  total     Decimal @db.Decimal(18, 4)
   currency  String  @default("TTD")
 
   @@index([orderId])

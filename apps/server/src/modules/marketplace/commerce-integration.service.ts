@@ -187,7 +187,7 @@ export class CommerceIntegrationService {
           data: {
             orderId: order.id,
             orderNumber: order.orderNumber,
-            total: order.total,
+            total: Number(order.total),
             currency: order.currency,
             status: order.status,
           },
@@ -202,8 +202,8 @@ export class CommerceIntegrationService {
         businessId: payload.businessId,
         type: 'store_order.created',
         title: 'New Store Order',
-        body: `Order ${order.orderNumber ?? order.id} placed by ${order.customerName ?? 'Customer'} for ${order.currency} ${order.total?.toFixed?.(2) ?? order.total}`,
-        data: { orderId: order.id, orderNumber: order.orderNumber, total: order.total },
+        body: `Order ${order.orderNumber ?? order.id} placed by ${order.customerName ?? 'Customer'} for ${order.currency} ${Number(order.total ?? 0).toFixed(2)}`,
+        data: { orderId: order.id, orderNumber: order.orderNumber, total: Number(order.total) },
       });
     } catch (e) {
       this.logger.error(`[CommerceIntegration] store_order.created handler failed: ${(e as Error).message}`);
@@ -325,7 +325,7 @@ export class CommerceIntegrationService {
             data: {
               orderId: order.id,
               orderNumber: order.orderNumber,
-              total: order.total,
+              total: Number(order.total),
               currency: order.currency,
             },
             actorType: 'SYSTEM',
@@ -340,8 +340,8 @@ export class CommerceIntegrationService {
         businessId: payload.businessId,
         type: 'store_order.paid',
         title: 'Order Payment Received',
-        body: `Order ${order.orderNumber ?? order.id} paid — ${order.currency} ${order.total?.toFixed?.(2) ?? order.total}`,
-        data: { orderId: order.id, orderNumber: order.orderNumber, total: order.total, contactId },
+        body: `Order ${order.orderNumber ?? order.id} paid — ${order.currency} ${Number(order.total ?? 0).toFixed(2)}`,
+        data: { orderId: order.id, orderNumber: order.orderNumber, total: Number(order.total), contactId },
       });
     } catch (e) {
       this.logger.error(`[CommerceIntegration] store_order.paid handler failed: ${(e as Error).message}`);
@@ -415,12 +415,16 @@ export class CommerceIntegrationService {
       });
       if (existing) return;
 
-      const items = (order.items ?? []).map((item: any) => ({
-        description: item.name ?? item.product?.name ?? 'Product',
-        quantity: item.quantity ?? 1,
-        unitPrice: item.unitPrice ?? 0,
-        total: item.total ?? (item.quantity ?? 1) * (item.unitPrice ?? 0),
-      }));
+      const items = (order.items ?? []).map((item: any) => {
+        const unitPrice = Number(item.unitPrice ?? 0);
+        const qty = item.quantity ?? 1;
+        return {
+          description: item.name ?? item.product?.name ?? 'Product',
+          quantity: qty,
+          unitPrice,
+          total: item.total != null ? Number(item.total) : qty * unitPrice,
+        };
+      });
 
       const computedSubtotal = items.reduce((s: number, i: any) => s + i.total, 0);
       const rawSubtotal = items.length > 0 ? computedSubtotal : Number(stored.subtotal ?? 0);
@@ -762,7 +766,7 @@ export class CommerceIntegrationService {
             customerEmail: order.customerEmail,
             customerName: order.customerName,
             currency: order.currency,
-            total: order.total,
+            total: Number(order.total),
             deliveredAt: deliveredAt.toISOString(),
             productNames: (order.items ?? []).map((i: any) => i.name ?? i.product?.name).filter(Boolean),
           },
@@ -802,7 +806,7 @@ export class CommerceIntegrationService {
             customerEmail: order.customerEmail,
             customerName: order.customerName,
             currency: order.currency,
-            total: order.total,
+            total: Number(order.total),
             productNames: (order.items ?? []).map((i: any) => i.name ?? i.product?.name).filter(Boolean),
           },
         },
@@ -861,7 +865,7 @@ export class CommerceIntegrationService {
           data: {
             orderId: order.id,
             orderNumber: order.orderNumber,
-            refundAmount: payload.refundAmount ?? order.total,
+            refundAmount: payload.refundAmount != null ? Number(payload.refundAmount) : Number(order.total),
           },
           actorType: 'SYSTEM',
           source: 'commerce',
@@ -876,7 +880,7 @@ export class CommerceIntegrationService {
         await this.expenses.createExpense({
           businessId: payload.businessId,
           description: `Refund for order ${order.orderNumber ?? order.id}`,
-          amount: payload.refundAmount,
+          amount: Number(payload.refundAmount),
           currency: order.currency ?? 'TTD',
           date: new Date(),
           vendor: order.customerName ?? 'Customer',
@@ -889,7 +893,7 @@ export class CommerceIntegrationService {
         businessId: payload.businessId,
         type: 'store_order.refunded',
         title: 'Order Refunded',
-        body: `Order ${order.orderNumber ?? order.id} has been refunded (${order.currency} ${(payload.refundAmount ?? order.total)?.toFixed?.(2) ?? ''}).`,
+        body: `Order ${order.orderNumber ?? order.id} has been refunded (${order.currency} ${Number(payload.refundAmount ?? order.total ?? 0).toFixed(2)}).`,
         data: { orderId: order.id, orderNumber: order.orderNumber, refundAmount: payload.refundAmount, contactId },
       });
     } catch (e) {

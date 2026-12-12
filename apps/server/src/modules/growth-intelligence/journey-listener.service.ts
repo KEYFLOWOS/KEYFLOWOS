@@ -178,7 +178,7 @@ export class JourneyListenerService {
       source: 'storefront',
       touchpointType: 'order_paid',
       stageHint: 'CONVERSION',
-      value: order.total,
+      value: Number(order.total),
       currency: order.currency ?? 'TTD',
       metadata: { orderId: order.id },
     });

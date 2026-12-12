@@ -872,10 +872,33 @@ export class MarketplaceService {
 
     this.autoRouteOrder(businessId, order.id, true);
 
-    return this.prisma.client.marketplaceOrder.findFirstOrThrow({
+    const finalOrder = await this.prisma.client.marketplaceOrder.findFirstOrThrow({
       where: { id: order.id, businessId },
       include: { items: { include: { product: true } }, shipments: true },
     });
+    return this.serializeOrder(finalOrder);
+  }
+
+  private serializeOrder<T extends Record<string, any>>(order: T): T {
+    if (!order) return order;
+    return {
+      ...order,
+      ...(order.subtotal !== undefined ? { subtotal: Number(order.subtotal) } : {}),
+      ...(order.shippingFee !== undefined ? { shippingFee: Number(order.shippingFee) } : {}),
+      ...(order.taxAmount !== undefined ? { taxAmount: Number(order.taxAmount) } : {}),
+      ...(order.dutyAmount !== undefined ? { dutyAmount: Number(order.dutyAmount) } : {}),
+      ...(order.discountAmount !== undefined ? { discountAmount: Number(order.discountAmount) } : {}),
+      ...(order.total !== undefined ? { total: Number(order.total) } : {}),
+      ...(Array.isArray(order.items)
+        ? {
+            items: order.items.map((item: any) => ({
+              ...item,
+              ...(item.unitPrice !== undefined ? { unitPrice: Number(item.unitPrice) } : {}),
+              ...(item.total !== undefined ? { total: Number(item.total) } : {}),
+            })),
+          }
+        : {}),
+    };
   }
 
   /**
@@ -937,10 +960,10 @@ export class MarketplaceService {
         items: items.map((i) => ({
           name: i.name,
           quantity: i.quantity,
-          unitPrice: i.unitPrice,
-          total: i.total,
+          unitPrice: Number(i.unitPrice),
+          total: Number(i.total),
         })),
-        total: order.total,
+        total: Number(order.total),
         currency: order.currency ?? 'TTD',
         businessName: business.name ?? 'Store',
       },
@@ -970,7 +993,7 @@ export class MarketplaceService {
       this.prisma.client.marketplaceOrder.count({ where }),
     ]);
 
-    return { data, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    return { data: data.map((o) => this.serializeOrder(o)), total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
   }
 
   async getOrder(businessId: string, orderId: string) {
@@ -982,7 +1005,7 @@ export class MarketplaceService {
       },
     });
     if (!order) throw new NotFoundException('Order not found');
-    return order;
+    return this.serializeOrder(order);
   }
 
   /**
@@ -2025,7 +2048,7 @@ export class MarketplaceService {
       preOrders: { active: activePreOrders },
       procurement: { openPOs: openPurchaseOrders },
       warehouses: { count: warehouses },
-      revenue: { monthly: monthlyRevenue._sum.total || 0 },
+      revenue: { monthly: Number(monthlyRevenue._sum.total ?? 0) },
     };
   }
 
@@ -2098,15 +2121,15 @@ export class MarketplaceService {
       orderNumber: fields.orderNumber,
       status: fields.status,
       paymentStatus: fields.paymentStatus,
-      subtotal: fields.subtotal,
-      shippingFee: fields.shippingFee,
-      taxAmount: fields.taxAmount,
-      dutyAmount: fields.dutyAmount,
-      discountAmount: fields.discountAmount,
-      total: fields.total,
+      subtotal: Number(fields.subtotal),
+      shippingFee: Number(fields.shippingFee),
+      taxAmount: Number(fields.taxAmount),
+      dutyAmount: Number(fields.dutyAmount),
+      discountAmount: Number(fields.discountAmount),
+      total: Number(fields.total),
       currency: fields.currency,
       createdAt: fields.createdAt,
-      items: (items ?? []).map((i) => ({ name: i.name, quantity: i.quantity, unitPrice: i.unitPrice, total: i.total })),
+      items: (items ?? []).map((i) => ({ name: i.name, quantity: i.quantity, unitPrice: Number(i.unitPrice), total: Number(i.total) })),
       shipments: (shipments ?? []).map((sh) => ({
         carrier: sh.carrier,
         trackingNumber: sh.trackingNumber,
@@ -2590,7 +2613,7 @@ export class MarketplaceService {
     this.sendFulfillmentNotification(businessId, updated, 'refunded', { ...data, refundAmount }).catch((err) =>
       this.logger.error(`Failed to send refund notification: ${(err as Error).message}`),
     );
-    return updated;
+    return this.serializeOrder(updated);
   }
 
   /**
@@ -2809,7 +2832,7 @@ export class MarketplaceService {
         this.logger.error(`Failed to send refund notification: ${(err as Error).message}`),
       );
     }
-    return updated;
+    return this.serializeOrder(updated);
   }
 
   /**
@@ -2850,7 +2873,7 @@ export class MarketplaceService {
         this.events.emit('store_order.refunded', {
           order,
           businessId,
-          refundAmount: extra?.refundAmount ?? order.total,
+          refundAmount: extra?.refundAmount != null ? Number(extra.refundAmount) : Number(order.total),
         } as StoreOrderRefundedPayload);
         break;
     }
@@ -2884,15 +2907,18 @@ export class MarketplaceService {
     const type = notificationMap[status];
     if (!type) return;
 
-    const items = (order.items ?? []).map((i: any) => ({
-      name: i.product?.name ?? i.name ?? 'Item',
-      quantity: i.quantity,
-      unitPrice: i.unitPrice ?? i.price ?? 0,
-      total: i.total ?? (i.quantity * (i.unitPrice ?? i.price ?? 0)),
-    }));
+    const items = (order.items ?? []).map((i: any) => {
+      const unitPrice = Number(i.unitPrice ?? i.price ?? 0);
+      return {
+        name: i.product?.name ?? i.name ?? 'Item',
+        quantity: i.quantity,
+        unitPrice,
+        total: i.total != null ? Number(i.total) : i.quantity * unitPrice,
+      };
+    });
 
     const itemsTotal = items.reduce((sum: number, i: any) => sum + (i.total ?? 0), 0);
-    const shippingFee = order.shippingFee ?? 0;
+    const shippingFee = Number(order.shippingFee ?? 0);
 
     const templateData: Record<string, any> = {
       orderNumber: order.orderNumber ?? order.id,
@@ -2900,14 +2926,14 @@ export class MarketplaceService {
       items,
       subtotal: itemsTotal,
       shippingFee,
-      total: order.total ?? 0,
+      total: Number(order.total ?? 0),
       currency: order.currency ?? 'USD',
       businessName: order.business?.name ?? 'Store',
       trackingUrl: data?.trackingUrl,
       carrier: data?.carrier,
       trackingNumber: data?.trackingNumber,
       reason: data?.reason,
-      refundAmount: data?.refundAmount ?? order.total,
+      refundAmount: data?.refundAmount != null ? Number(data.refundAmount) : Number(order.total ?? 0),
       deliveredAt: (status === 'DELIVERED' || status === 'delivered') ? new Date().toISOString() : undefined,
     };
 

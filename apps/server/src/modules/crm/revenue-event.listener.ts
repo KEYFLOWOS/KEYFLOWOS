@@ -393,7 +393,7 @@ export class RevenueEventListener {
     if (!contactId) return;
     await this.log(p.businessId, contactId, 'store_order.paid', {
       orderId: order.id,
-      total: order.total,
+      total: Number(order.total),
       currency: order.currency,
     });
   }

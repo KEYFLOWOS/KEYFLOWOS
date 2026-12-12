@@ -95,7 +95,7 @@ export class AbandonedCheckoutScheduler implements OnModuleInit, OnModuleDestroy
           data: {
             businessId: order.businessId,
             contactId: contact.id,
-            title: `Abandoned checkout: follow up on order ${order.orderNumber} (${order.currency} ${order.total.toFixed(2)})`,
+            title: `Abandoned checkout: follow up on order ${order.orderNumber} (${order.currency} ${Number(order.total).toFixed(2)})`,
             status: 'OPEN',
             priority: 'MEDIUM',
             dueDate: new Date(Date.now() + 24 * 60 * 60 * 1000),
@@ -111,7 +111,7 @@ export class AbandonedCheckoutScheduler implements OnModuleInit, OnModuleDestroy
             data: {
               orderId: order.id,
               orderNumber: order.orderNumber,
-              total: order.total,
+              total: Number(order.total),
               currency: order.currency,
             },
             source: 'storefront',

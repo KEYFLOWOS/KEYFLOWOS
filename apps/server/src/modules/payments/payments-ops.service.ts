@@ -388,7 +388,7 @@ export class PaymentsOpsService {
       id: order.id,
       title: `Order ${order.orderNumber}`,
       customer: order.customerName ?? order.customerEmail ?? 'Unknown',
-      amount: order.total,
+      amount: Number(order.total),
       currency: order.currency,
       status: order.paymentStatus,
       dueAt: null,

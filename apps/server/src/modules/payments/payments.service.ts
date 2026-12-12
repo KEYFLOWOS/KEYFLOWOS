@@ -4461,7 +4461,7 @@ export class PaymentsService {
       }
       const result = await this.createStorePayment({
         orderId: order.id,
-        amount: order.total,
+        amount: Number(order.total),
         currency: order.currency,
         method: input.gateway.toUpperCase(),
         businessId: order.businessId,
