@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L051",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1023.00-L051.json",
+  "sha256": "51d13840e2a24a652a85d80eea80e9445f1f83fc7abbce7b2f91c7a4002eaa36"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "680eab6679bfb704c3bcf324251ae72179187cf35266f86fb5e4cde912e100e8"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "lean_check LEAN_OK. All 15 task statements, Core types and IM values match task_statements.csv and task_ratings.csv (12 selected, 3 craft listed); the 7 tool rows (software_skills.csv:21101-21111) match. Every cite re-read on origin/main (9f09892; no cited file changed since 6a2912030) and every status is truthful: quote and invoice routes and accept link (commerce.controller.ts:914-921, 1259-1269, 1291-1297, 1359-1361, 2026-2028, 2230-2231, 2309-2311); the cost-profile save really posts to a route served only as GET and PATCH (product-cost.ts:55; commerce.controller.ts:492, 524); Invoice has one contact, notes only, no delivery fields (schema.prisma:3609-3670); CalendarEvent has no location (3029-3089); Booking.location 3884; InventoryStock has no received or sell-by date and the write-off reason 'Damaged/Expired' exists (inventory-command-center.tsx:1965-1972); storefront write on inventory routes; store checkout and quick sale hidden by D-263 (v1-modules.ts:356-372) and the public page gate (book/[slug]/page.tsx:182-191); the bookable-without-staff rule is stated correctly (bookings.service.ts:1371-1373, page.tsx:966) and the in-app form's staff requirement too (booking-form.tsx:245); Service has no seats field; hidden modules cited correctly (procurement, suppliers, continental ops, automations, evidence, projects, whatsapp, events). The upload list is complete. No false absolute found.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess, approvals and licensing are honest: Staff default read for revenue and storefront (team/page.tsx:126), refunds need only revenue write, adjustments only storefront write, and the Inventory door sits under the revenue-gated Sales menu, which the employed designer row includes. ownedEvents quote., invoice., booking. all have real emitters (commerce.service.ts:3431, 1227; bookings.service.ts:1939); inventory.low is correctly excluded (only emitted from store-order fulfilment, fulfillment-routing.service.ts:1595 via 854 and marketplace.service.ts:2464) and delivery. is correctly noted as taken. T&T and licensing are UNVERIFIED with nothing stated. Industry match claims verified by keyword scan: 'flower shop' matches retail via 'shop', 'floral design' consulting via 'design', 'florist' nothing so consulting.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts: the amendments to FU-ATLAS-ORDER-DELIVERY (gift order: recipient apart from the payer, card message, delivery window, who received or failed attempt) and FU-ATLAS-PRICE-LABELS (cut-flower received date and vase life, care card) are accurate and add to, not repeat, the L006, L013, L018, L021, L043 and L005, L027, L050 notes; every referenced FU id exists in an earlier followups.json or the WORK-LEDGER. Minor: Product also has executionMeta JSON (schema.prisma:3481), so 'Product.description is the only text' is slightly wide for a care card; harmless.",
+   "fix": "Optionally say 'the only plain text field'."
+  }
+ ]
+}

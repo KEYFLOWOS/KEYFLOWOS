@@ -1,0 +1,158 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A066-r1",
+  "ledgerSequence": "A066",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L051",
+  "timestampUtc": "2026-12-12T08:16:38Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L051",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-1023.00",
+    "43-9022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-1023.00",
+      "title": "Floral Designers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L051",
+      "authorBatch": "L051",
+      "payload": {
+        "file": "LEAN-27-1023.00-L051.json",
+        "sha256": "51d13840e2a24a652a85d80eea80e9445f1f83fc7abbce7b2f91c7a4002eaa36",
+        "bytes": 31889,
+        "driveFileId": "1vQAKIobgSGvHobKqRm2zMOIwxbAY49nb",
+        "receiptFile": "LEAN-27-1023.00-L051-receipt.json",
+        "receiptSha256": "74b417dfa9ef1b4fca96fe8b1edb5c84794b32900ca2b80c16baebb2bba6001d",
+        "receiptDriveFileId": "14lbQYX9yTRk72ueEPOKMlyiuto9b8P6A"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L051",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1023.00-L051-reviewer-sonnet-L051.json",
+        "sha256": "74634ea1f0ec30cd2ba8055e79fdc60c4e440268be2691e99b7d1d9a4038b812",
+        "branchPath": "reviews/LEAN/REVIEW-27-1023.00-L051-reviewer-sonnet-L051.json",
+        "driveFileId": "1mEN78Jlrv2-UMqxL2E8B5fN_WUIWIzqd",
+        "receiptSha256": "471f4dd3aba2a232834794fbd93bd634e4bbc11ff535bc486d01c50c0a6d7b02",
+        "receiptDriveFileId": "1zdNv3dT0KqAEkoFB4sBgpXRnJ4HLlQ1X",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. The reviewer found no false claims: every O*NET fact (15 task statements, 7 tool rows) matches the pinned CSVs, every cite was re-read on origin/main 9f09892 (no cited file changed since 6a2912030) and every status is truthful; no false absolute was found. roleAccess, approvals, ownedEvents and licensing are honest (T&T and licensing UNVERIFIED with nothing stated).",
+        "minorFindings": [
+          "Reviewer minor note (optional, not applied): Product also has executionMeta JSON (schema.prisma:3481), so 'Product.description is the only text' is slightly wide for a care card; optional fix: say 'the only plain text field'."
+        ],
+        "verifiedFollowups": [
+          "FU-ATLAS-ORDER-DELIVERY amendment (gift order: recipient apart from the payer, card message, delivery window, who received or a failed attempt) and FU-ATLAS-PRICE-LABELS amendment (cut-flower received date and vase life, care card): verified accurate and adding to, not repeating, earlier notes; every referenced FU id exists in an earlier followups.json or the WORK-LEDGER."
+        ]
+      }
+    },
+    {
+      "id": "43-9022.00",
+      "title": "Word Processors and Typists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L051",
+      "authorBatch": "L051",
+      "payload": {
+        "file": "LEAN-43-9022.00-L051r2.json",
+        "sha256": "ca0aa209017438dd511fc4812d74882be9b2c18990bc8ef05a4c57a7b1407d75",
+        "bytes": 45068,
+        "driveFileId": "1YoBNwAZJlVaPftx2QKmdVOdN9mmQGeZ_",
+        "receiptFile": "LEAN-43-9022.00-L051r2-receipt.json",
+        "receiptSha256": "f2f9c759e3c29f10207c80e732b17436af3d8dcec1809e9b761d9068073bba4a",
+        "receiptDriveFileId": "12oHwmhnnYfhEIY8oFFnTpi2vhpr46ZHe"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L051",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9022.00-L051r2-reviewer-sonnet-L051.json",
+        "sha256": "7be715100489398cb14bcfe6ab73add0ad372b9a2b59d935662d02010a7c01d8",
+        "branchPath": "reviews/LEAN/REVIEW-43-9022.00-L051r2-reviewer-sonnet-L051.json",
+        "driveFileId": "1Jxs-o4eL_hOSJ518XBr_Ql5geOPLkosA",
+        "receiptSha256": "cbc5def3b34cc3bfc9a3e2f7c8392f7d7b5388dde26ac058a816b2579d03d227",
+        "receiptDriveFileId": "1sV6K71IIdDKAE8xzEINReV32Va1Fd_Q3",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-9022.00-L051.json, sha256 e2c60fab3c9ee50d89af8293910dfe9929dce682cf78cc5d21931c6695a20f1f, not certified) was held by the same reviewer: row 802 said 'the Gmail body has no layout of its own', but the Gmail composer body is a rich-text editor (EmailEditor, compose-modal.tsx:719) with bold, italic, underline, links, headings 1 to 3, bullet and numbered lists and left/centre/right alignment (email-editor.tsx:146-170). The fix: the author corrected it as r2 (revision {of L051, r 2}): row 802 is now partial (the gap is styling in generated documents and page size, margins, font, line spacing, tables and letterhead everywhere); rows 800, 793, 796, 805, 790 and 794 are corrected: hand edits create no version, only generation and AI tweak do (documents.service.ts:303-309, 430-437; a hand edit writes only an Audit Log entry, 474-479; page.tsx:1313-1321), and contact-detail-info.tsx:313 is the Alt email button (the primary door is contact-insight-card.tsx:181); INTERACTION-LOG is now referenced. The same reviewer passed r2 (delta recheck on origin/main 9f09892; a structural diff shows changes only in the fields and rows listed in revision.changes). Pre-certification fix, not a supersession: 43-9022.00 was never lean-certified before, so no supersedes.",
+        "timing": "timing.lateCorrectionNote (corrected in r2 after the r1 minor finding that its time was 24 seconds early) discloses both r1 late writes: the cite-range edit at 08:05:40Z (end of the 27-1023.00 span; two cite ranges widened, schema.prisma CalendarEvent 3029-3089 and DocumentSection 7081-7106, nothing else) and the 08:06:04Z write (the r1 file mtime) that added only timing.lateCorrectionUtc and the note. endUtc stays 08:02:04Z; r2 adds timing.revisionUtc 08:11:56Z-08:13:09Z. The reviewer confirmed the 08:06:04 time matches the r1 mtime.",
+        "minorFindings": [
+          "Reviewer minor notes on r1, fixed in r2: the lateCorrectionNote time; hand edits are not versions and the Audit Log was not named (row 796); row 805 cited the Alt email button as the contact door; row 800 'the section route takes content only' (UpdateDocumentContentDto also takes changedBy, documents.service.ts:454); INTERACTION-LOG (L005) not referenced.",
+          "Reviewer minor note on r2, not held: the contact-insight-card send_email is an insight action rather than a standing button."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-9022.00-L051-reviewer-sonnet-L051.json",
+          "result": "HOLD",
+          "sha256": "78915ee7cdc406ee3b5362a52d1d4667dc6f12bb858de6052166634b7830a0d3",
+          "payloadSha256": "e2c60fab3c9ee50d89af8293910dfe9929dce682cf78cc5d21931c6695a20f1f",
+          "branchPath": "reviews/LEAN/REVIEW-43-9022.00-L051-reviewer-sonnet-L051.json",
+          "driveFileId": "1tFDARG41A3InZ9PCnavN5aKDpunrKhWZ",
+          "receiptSha256": "9e22694c1c420869f58b8f3213cc9290ac5c81c14143cf047ae9d13619dac73e",
+          "receiptDriveFileId": "18qfG75lTBgxipvvOqHiNIfBH9jod4nc4"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9022.00-L051r2-reviewer-sonnet-L051.json",
+          "result": "PASS",
+          "sha256": "7be715100489398cb14bcfe6ab73add0ad372b9a2b59d935662d02010a7c01d8",
+          "payloadSha256": "ca0aa209017438dd511fc4812d74882be9b2c18990bc8ef05a4c57a7b1407d75"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L051-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L051; replaces r1's followups.json: FU-ATLAS-BUSINESS-CORRESPONDENCE point (2) now says headings, lists and alignment exist only in the Gmail composer body and page size, margins, font and line spacing exist nowhere; its 'Today' text says versions come only from generation and AI tweak and a hand edit makes an Audit Log entry; INTERACTION-LOG added to referencedNotRedrafted)",
+    "sha256": "c960102443020a6bace604c23e6a52d40ac49ac7dfaee06562dca05901ea271f",
+    "driveFileId": "1GM-THjRTD0hAMGYPj3eho93VXNJFsnDw",
+    "receiptSha256": "da94f093b17aa2b2548a3978d6257218d8bac9052fd40999fb6506e5a8c8caae",
+    "receiptDriveFileId": "1qFNZU3VppWhVbTdwJG50uFomjVd1QyjL",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-BUSINESS-CORRESPONDENCE (letters, memos and reports a member types, addressed to a contact and kept on it; owner question first), verified new against WORK-LEDGER (origin/main 9f09892) and every earlier lean followups file, and amended in r2 after the hold; the reviewer accepted the amended row. Amends FU-ATLAS-ORDER-DELIVERY (L006) and FU-ATLAS-PRICE-LABELS (L005); the reviewer found the amendments accurate."
+    ]
+  },
+  "batchNotes": [
+    "27-1023.00 passed first time from its original payload with no false claims found; 43-9022.00 r1 was held by the same reviewer and fixed as r2, and its entry keeps the r1 HOLD review as notes.holdReview. The PASS reviews and the r1 HOLD review are kept in reviews/LEAN.",
+    "FU-ATLAS-BUSINESS-CORRESPONDENCE is new in this batch and was amended in r2 (point (2) Gmail formatting and the versions wording).",
+    "Confirmed by the reviewer: the Contacts bulk Compose (pipeline-tab-content.tsx:219-222 via use-open-composer.ts) opens the hidden /app/marketing route (v1-modules.ts:729), the broken composer; this is FU-ATLAS-COMPOSER-HIDDEN-ROUTE (L049). The invoice and contact doors use useCompose and work."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 100,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A065-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 102
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

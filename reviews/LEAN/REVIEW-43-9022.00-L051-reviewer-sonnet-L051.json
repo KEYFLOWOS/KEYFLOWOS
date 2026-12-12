@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L051",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9022.00-L051.json",
+  "sha256": "e2c60fab3c9ee50d89af8293910dfe9929dce682cf78cc5d21931c6695a20f1f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "680eab6679bfb704c3bcf324251ae72179187cf35266f86fb5e4cde912e100e8"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in row 802: 'the Gmail body has no layout of its own'. The Gmail composer body is a rich-text editor (EmailEditor, compose-modal.tsx:719) with bold, italic, underline, links, three heading levels, bullet and numbered lists and left/centre/right alignment (apps/web/src/app/app/marketing/components/email-editor.tsx:7-23, 88-96, 146-170), and a preview. A typed letter sent by email therefore does have headings, lists and alignment in v1. Row 793 and the 800 and 802 gap text and the BUSINESS-CORRESPONDENCE point (2) treat headings and lists as absent without saying this is only true of the document generator. Page size, margins, font, line spacing and tables are still absent, so 'missing' may stay for page layout, but the stated fact is wrong and 'partial' is the honest status for 802 (text styling exists in the email body).",
+   "fix": "In rows 802, 800 and 793 and in FU point (2), say the Gmail composer offers bold, italic, underline, links, headings 1 to 3, lists and alignment (email-editor.tsx:146-170); what is missing is page size, margins, font, line spacing, tables, letterhead and the same styling in a generated document's plain-text sections. Re-status 802 to partial or justify missing for page layout only."
+  },
+  {
+   "severity": "minor",
+   "text": "timing.lateCorrectionNote says the file was rewritten at 08:05:40Z, inside the 27-1023.00 span (08:03:21 to 08:05:40). The file's modification time is 08:06:04Z, after both recorded spans (the florist dossier and followups.json are 08:05:40). The disclosed substance is true: the two widened cites are correct (CalendarEvent ends at schema.prisma:3089, DocumentSection at 7106), and I found no other discrepancy, but the stamped time is 24 seconds early.",
+   "fix": "State the correction time as 08:06:04Z, or say 'about 08:06Z, after the 27-1023.00 span'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 796 and the scope statement say versions are kept, but only generation and an AI tweak create a DocumentVersion (documents.service.ts:303, 430); a hand edit of a section writes no version, only lastModifiedBy and the page's Audit Log (documents.service.ts:474-479; page.tsx:1313-1321). The Audit Log (before and after text, actor 'user') is not mentioned and is the real record of typed edits.",
+   "fix": "Mention the Audit Log and that hand edits are not versions."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 805 cites contact-detail-info.tsx:313 as the working contact-detail door, but that is the 'Alt email' button (secondary email only). The primary-contact composer door is contact-insight-card.tsx:181. The substance holds: invoice and contact doors use useCompose and work, while the Contacts bulk Compose (pipeline-tab-content.tsx:219-222 via use-open-composer.ts, which pushes /app/marketing, a hidden route, v1-modules.ts:729) opens the broken composer (confirmed).",
+   "fix": "Cite contact-insight-card.tsx:181 as well."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 800 says the section route 'takes content only'; UpdateDocumentContentDto also takes changedBy (documents.service.ts:454), so a member name could be recorded if a client sent it. The 'page sends no member' wording elsewhere is right (page.tsx:596-598). FU-ATLAS-INTERACTION-LOG (L005, log a letter with channel) is related to the outgoing correspondence log record and is not referenced.",
+   "fix": "Reword to 'the page sends content only'; reference INTERACTION-LOG."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 19 task statements, types, IM values (task_ratings.csv) and the 8 tool rows match the pinned CSVs; description 688 relevance row matches. Document generator cites (documents.controller.ts:21 operations write, routes 71-111, 163-177; documents.service.ts statuses 484-492, send-email 745-772; print export-html google-drive.controller.ts:29, 265-271; .txt download page.tsx:702-725; print fixed layout google-drive.service.ts:883-914; catalogue search documents-tab.tsx:330-337; taxonomy 221-243), Gmail send revenue write with no attachment (commerce.controller.ts:1588-1600, DTO 117-130), the seven compose templates and single-pass placeholder fill, the sequences-only merge-field picker (hidden), contacts export CSV, Excel, vCard, PDF with address columns, the business-card scan, no spelling, find-and-replace, label or letterhead code (searched), Staff default (team/page.tsx:114,126), roleAccess (operations write plus settings read for the generator, revenue write for Gmail), approvals (status not tied to an approver, any member with operations write), ownedEvents contact. (contact.created emitted, crm.service.ts:989; document. and file. correctly excluded), UNVERIFIED T&T and licensing, onboarding industry fallback to consulting (verified by keyword scan). No absolute claim about uploads is wrong: the v1 upload list is complete. Follow-ups verdicts are in the findings of this file's followups line below.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts: FU-ATLAS-BUSINESS-CORRESPONDENCE is new (not in WORK-LEDGER on origin/main 9f09892, nor in any followups.json or followups-r2.json of lean-L001 to L050; overlap with RECORD-FILING is declared in its note; DELIVERABLE-REVISION is Projects-only and distinct). Its facts are accurate except point (2)'s unstated Gmail formatting (see the hold); point (1) 'no contact link on DocumentInstance' confirmed (schema.prisma:7016-7054). Ready as drafted once the Gmail wording is fixed. Note origin/main moved to 9f09892 since the author's 6a2912030; no cited file changed.",
+   "fix": "none"
+  }
+ ]
+}

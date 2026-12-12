@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L051",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9022.00-L051r2.json",
+  "sha256": "ca0aa209017438dd511fc4812d74882be9b2c18990bc8ef05a4c57a7b1407d75"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c960102443020a6bace604c23e6a52d40ac49ac7dfaee06562dca05901ea271f"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-9022.00-L051-reviewer-sonnet-L051.json",
+  "sha256": "78915ee7cdc406ee3b5362a52d1d4667dc6f12bb858de6052166634b7830a0d3",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 9f09892, lean_check LEAN_OK. A structural diff of r1 against r2 shows changes only in batch, revision, timing (revisionUtc and lateCorrectionNote), sources.product, scopeStatement, productGapsNote and the productGaps rows listed in revision.changes (802, 800, 793, 796, 805, 790, 794, and followUp file names on 799, 801, 803, 795, 807); coreDuties, records, journey, tools, ttNote, roleAccess, approvals, ownedEvents and licensing are identical. The r1 hold is repaired: row 802 is now partial and names the composer's real tools (email-editor.tsx:86-96 heading levels 1-3, TextAlign; 146-195 bold, italic, underline, link, headings, bullet and ordered lists, left/centre/right alignment, Divider), with page size, margins, font, line spacing and tables absent everywhere and document sections still plain text; 800, 793, 790 say the same. Row 796 and 794 now state that only generation and AI tweak make a version and hand edits go to the Audit Log (documents.service.ts:303-309, 430-437, 474-479; page.tsx:1313-1321; actor cites 309, 322 'system', 420 'ai-tweak' all correct). Row 805 cites contact-insight-card.tsx:181 (send_email action opens the composer to the main email) and the Alt email button at contact-detail-info.tsx:313, both correct; INTERACTION-LOG added as referenced. Counts 0/15/0 match the 15 rows. The timing note now honestly describes the 08:05:40 cite edit and the 08:06:04 write (matches the r1 file mtime I saw) and adds revisionUtc 08:11:56-08:13:09. sources.product honestly records the 9f09892 re-read; no cited file changed except nine one-line schema hunks in uncited models.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Amended follow-up FU-ATLAS-BUSINESS-CORRESPONDENCE (followups-r2.json): verdict accept. Only the row's title text changed (point (2) now says headings, lists and alignment exist only in the Gmail composer body; page size, margins, font and line spacing exist nowhere; 'Today' text says versions come only from generation and AI tweak and a hand edit makes an Audit Log entry), plus INTERACTION-LOG added to referencedNotRedrafted and the revision block; amendsDrafts, notDrafted and the row's note are unchanged. Still new against WORK-LEDGER and all earlier followups files, and every statement checks against the code. Minor and not held: the contact-insight-card send_email is an insight action rather than a standing button.",
+   "fix": "none"
+  }
+ ]
+}
