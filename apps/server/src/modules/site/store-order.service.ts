@@ -1503,15 +1503,16 @@ export class StoreOrderService {
       CANCELLED: 'store_order.cancelled',
     };
 
+    const serialized = this.serializeOrder(order);
     const eventName = eventMap[normalized];
     if (eventName) {
-      this.events.emit(eventName, { order, businessId: order.businessId });
+      this.events.emit(eventName, { order: serialized, businessId: order.businessId });
     }
 
     // W11-SHIPPING-EXPENSE-ONCE (D-126): after the SHIPPED write has committed; store_order.shipped books nothing.
     if (normalized === 'SHIPPED') await this.bookShippingExpenseOnce(businessId, orderId, actorId);
 
-    return order;
+    return serialized;
   }
 
   /**
