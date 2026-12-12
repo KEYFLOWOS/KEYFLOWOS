@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L134",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9061.00-L134.json",
+  "sha256": "2f80bd72c78adde48b307a6d1ebcbcefb684d031850556106fd5568a74c3940e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6a201bca423579f7341b34c5b70404a1232d55f301cab333250178ed9a62ff1c"
+ },
+ "result": "PASS",
+ "checked": "Camera and photographic equipment repairers 49-9061.00. Hashes matched; lean_check LEAN_OK. O*NET by script against the pinned CSVs: 15 tasks (10 Core, 5 Supplemental, 07/2015 Incumbent), the 11 selected duties with exact text, type, importance and row numbers, descending order, selection rule (20808 higher than 6 Core; 8445, 8447, 8448, 8449 below), 6 software rows with hot (3) and in-demand (0), both emerging tasks (299 Revision of 8437, 300 New AI/SME 05/2025), occupation_data.csv:812, relevance.csv:812 tier B 48.0. Product: every cited path:line read on origin/main (none out of range): booking, quote, stock, expense Client field, Asset Registry (type, name, provider, URL, identifier, owner, one expiry), Complete button only for CONFIRMED, quote acceptance at the public link and in the Quotes panel, ContactCustomFieldValue unique per contact and field, Booking.invoiceId/depositInvoiceId (no quote link), Invoice.notes, Payment.recordedBy, Free plan warehouses 0, approval filing levels, nav doors. Search counts reproduced by script over 3,167 files: 0 for shutter, light meter, aperture|diaphragm, solder, lathe, photographic; camera 49 in 16 files; lens 58 in 9; films? 1; calibrat 128 in 17; requisition 1. Onboarding replay of 9 phrases (4 Consulting, camera repair shop Retail via 'shop', 4 Photography via photo/video/drone). Ratings: 1 partial (8442) and 10 missing recounted; 8442 partial consistent with certified L130r2 11838, L126r2 11756 and L113 22952; bench acts, 8441 and 8443 missing consistent with L126r2 13780, 11744, 13778, L130r2 11835, 11841 and L121r2 rows; no reverse error found (8447 recording is below the selection rule and noted). Every gap named a held draft: read WORK-ORDER (research) with its L024, L057, L063, L080, L087 and L114 amendments, EQUIPMENT-REGISTER with L087 calibration, ITEM-CUSTODY, SPECIAL-ORDER, PARTS-CATALOG, SERVICE-CONSUMPTION, INVOICE-STOCK, SOLUTION-QUOTE, REBOOK-INTERVAL, RECORD-FILING and INSURED-REPAIR with the L108 maker-warranty amendment; each holds the gap named. Completed-booking follow-ups (rebook 42 days, invoice only when priced with a balance, review email 3 days later when the contact has an email, review-solicitation.service.ts:38-44, 144) described correctly and the email is not tied to price. roleAccess: technician never uses the document generator; owner holds operations write and settings read; ownedEvents booking. and quote. have emitters and bridge patterns. Licensing and ttNote UNVERIFIED, no law or body named. Follow-ups: no new row and no amendment, none needed; no clash with any lean-L0*/L1* followups. Pinned commit 0c7e9a74ba5258dbb025e867ad055aa5dcd3a98d is still origin/main after git fetch; cites read from a git archive extract of origin/main, no checkout.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: every O*NET fact, the 1 partial and 10 missing ratings, every cite, every search count and onboarding replay, ownedEvents, roleAccess and approvals. Upload wording uses 'include' and no v1 page files an upload against a booking, contact or service manual (searched the web file inputs). Custom-field wording makes no type list. Hidden modules (Time tracking, Fixed assets, Continental operations and its warranty API, Store checkout, Procurement, Suppliers) are counted as hidden, never as coverage. The claim that every gap is held by a named existing draft is true.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 'Hand the equipment back against payment' is tagged duty 8442 (requisition parts) and 'Send the estimate' is tagged 8441 (diagnose); neither task covers that step (8441 reads and diagnoses; no selected task covers handing back).",
+   "fix": "Tag the step without a duty, or to the nearest task, and say no selected duty covers hand-back."
+  },
+  {
+   "severity": "minor",
+   "text": "records[0] basis lists what a Booking holds ('one contact, service, staff member, booked start and end and one notes field') as if complete; Booking also has a status, price fields and invoice links. Row 8442 and the technician row also do not say the Free plan allows one staff member (plans.ts:342), which matters for a bench with two technicians.",
+   "fix": "Say 'including' and add the Free plan staff limit."
+  }
+ ]
+}

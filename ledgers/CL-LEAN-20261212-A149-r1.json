@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A149-r1",
+  "ledgerSequence": "A149",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L134",
+  "timestampUtc": "2026-12-12T20:52:55Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L134",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "33-1012.00",
+    "49-9061.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "33-1012.00",
+      "title": "First-Line Supervisors of Police and Detectives",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L134r2",
+      "authorBatch": "L134",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-33-1012.00-L134r2.json",
+        "sha256": "eda4cc56208d58fb6135cc2a717cc802d6d6a59cc5f2acd3386f815baa13ed87",
+        "bytes": 69889,
+        "driveFileId": "1iZHI1pccUnDHXMYtnZGs8buJWrLWkqKu",
+        "receiptFile": "LEAN-33-1012.00-L134r2-receipt.json",
+        "receiptSha256": "95e5a42009b3fdf7315d14f52722f1c537ced971372b1d86a84624eb538a74f1",
+        "receiptDriveFileId": "1jdG2_NRJdOBZ61RlW7gtWhtyLFnA1i7e"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L134",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-1012.00-L134r2-reviewer-sonnet-L134.json",
+        "sha256": "608fac24ded15ca22b40358fba1c42885dbe2f20069ab28cbf10c2fef214fb72",
+        "branchPath": "reviews/LEAN/REVIEW-33-1012.00-L134r2-reviewer-sonnet-L134.json",
+        "driveFileId": "1rCdoW_onIR0r_u2SDT6pLPL_zt1VzQ37",
+        "receiptSha256": "ef398082871ec0c1da93925cf015ffed764b549a7ed02ee6d5d3029cd857bd6e",
+        "receiptDriveFileId": "1ugWepkpWiNCCh7YAI5MkvCNCqB6wj6QH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.2, relevance.csv:530). The r1 payload (LEAN-33-1012.00-L134.json, sha256 a4df5c49bbd7722c03aea04b98b74e9e99071440b57897bad7dbc220ff37fc33, by author-L134, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included an unsourced claim that police discipline and promotion follow 'the public body's own rules' (rows 567, 575, 570), an 'Owner or manager' role access statement that left out the levels each action needs, and a field list written as complete (the StaffMember list on row 574, with row 578 and the 'Personnel file' record; the brief for this record calls it a booking field list); we certify no unsourced rule claim and no incomplete list written as complete. The r2 change (revision {of L134, r 2}): rows 565, 567, 568, 570, 575 and 581 now say who handles discipline, misconduct, promotion and transfer is not known or not checked, or label it author judgement, naming no rule, law or body; the team row gives each level (invite or remove a member needs team write, identity.controller.ts:1303-1306, 1345-1353; a role or permission change needs team admin, :1319-1320, 1332-1333; the Owner preset has it and the Admin preset has team write only, team/page.tsx:123-124); a new operations write row covers filing General requests and deciding approvals (approval-request.service.ts:24, 105-121; approval.controller.ts:134-135); the shift./visitor. search wording names the 6 configuration lines (flow-router.service.ts:86, 90, 136, 170; flow-role-subscriptions.config.ts:335, 347); row 574 says the Free plan allows one staff member (plans.ts:342); 'including' added to the field lists. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 17 Core tasks (task_statements.csv:10406-10422) plus the Supplemental 572, departmental policies and procedures (:10423); the Supplemental 579 and 583 (:10424-10425) are below the selection rule. Row 565 partial matches the certified L113 22945 and L020 17600. Out-of-audience policing duties are added to L033 FU-ATLAS-PUBLIC-BODY-SCOPE as an amendment (batch notes). Gaps (from the r2 dossier): 5 partial (574, 569, 565, 572, 580), 13 missing (566, 571, 567, 564, 568, 575, 570, 577, 573, 576, 581, 578, 582); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 33-1012.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the unsourced 'public body's own rules' clause on rows 567, 575 and 570; the 'Owner or manager' role access without the level each action needs; the field lists written as complete; the L133/L005 remark in followups; the loose 'shift.'/'visitor.' search wording; row 574 not naming the Free plan's one staff member) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T rules for police services, their discipline, misconduct, promotion and transfer, criminal investigation, evidence and custody are UNVERIFIED and not certified; no body, code or law is named. D-263 says what the dossier quotes (checked by the r1 reviewer)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-33-1012.00-L134-reviewer-sonnet-L134.json",
+          "result": "PASS",
+          "sha256": "3b3d59d799d8ff150dbab416a5153f659ccd2cbfcc0dd5c33651be19069ea956",
+          "payloadSha256": "a4df5c49bbd7722c03aea04b98b74e9e99071440b57897bad7dbc220ff37fc33",
+          "branchPath": "reviews/LEAN/REVIEW-33-1012.00-L134-reviewer-sonnet-L134.json",
+          "driveFileId": "1NX6SWXFkLEAYv1zL81tjgMUNDyLmdEOI",
+          "receiptSha256": "84cc3448e09c60270d3b6f0b78954ad3cf7b23136890b4af7bd5d5fa8fd79b3c",
+          "receiptDriveFileId": "13u0ThRQVDmoK592tHI6fVAaFpReVgQgO",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-33-1012.00-L134r2-reviewer-sonnet-L134.json",
+          "result": "PASS",
+          "sha256": "608fac24ded15ca22b40358fba1c42885dbe2f20069ab28cbf10c2fef214fb72",
+          "payloadSha256": "eda4cc56208d58fb6135cc2a717cc802d6d6a59cc5f2acd3386f815baa13ed87"
+        }
+      }
+    },
+    {
+      "id": "49-9061.00",
+      "title": "Camera and Photographic Equipment Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L134r2",
+      "authorBatch": "L134",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-9061.00-L134r2.json",
+        "sha256": "4aa78d770206a008f88209fa211d2a8394b190290d8ec1f1541e500afa2d1967",
+        "bytes": 60467,
+        "driveFileId": "1N6zQUxIEKStf8REeM1-_QgjMVwoQeOjI",
+        "receiptFile": "LEAN-49-9061.00-L134r2-receipt.json",
+        "receiptSha256": "9f59a2a552f52a073f1b090dbee7312b84259cb759cbcbc58f5d04cff28c38d3",
+        "receiptDriveFileId": "1A4F5g8yfFalEI2iXy0JKuCAv2DqFei36"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L134",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9061.00-L134r2-reviewer-sonnet-L134.json",
+        "sha256": "c42cf15ed0b95d926a731d80e9dcf30840799e9aad94065ba2cad70a8e84e726",
+        "branchPath": "reviews/LEAN/REVIEW-49-9061.00-L134r2-reviewer-sonnet-L134.json",
+        "driveFileId": "1EYpmMswKBbnBXkjYAleL2u8ydoBDhjxy",
+        "receiptSha256": "5c605eef3b846d7847d166936aa1409f3f8781227a4c5f72f5d4f4b6e94fa47a",
+        "receiptDriveFileId": "1zQdtz9isM3Mz1yBQO3IxjVOt9p7LrXgX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.0, relevance.csv:812). The r1 payload (LEAN-49-9061.00-L134.json, sha256 2f80bd72c78adde48b307a6d1ebcbcefb684d031850556106fd5568a74c3940e, by author-L134, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included two journey steps tagged to the wrong duty ('Send the estimate' tagged 8441 and 'Hand the equipment back against payment' tagged 8442) and a booking field list written as complete (records[0] basis); we certify no incomplete list written as complete. The r2 change (revision {of L134, r 2}): the estimate and hand-back journey steps now carry no duty, each with a note that no selected task covers it; 'including' added to the booking, StaffMember and Asset Registry field lists; the Free-plan one-staff limit (plans.ts:342) stated in the records, row 8442 and the technician row. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 10 Core tasks (task_statements.csv:15537-15546) plus the Supplemental 20808, installing electrical assemblies, memory cards or film (:15547); the Supplemental 8445, 8447, 8448 and 8449 (:15548-15551) are below the selection rule. The dossier names existing drafts that each hold the gap on its row, so it adds no follow-up row or amendment. Gaps (from the r2 dossier): 1 partial (8442), 10 missing (8437, 8436, 8440, 8438, 20808, 8435, 8441, 8443, 8439, 8444); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-9061.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (two journey steps tagged to the wrong duty; the records[0] booking field list written as complete; row 8442 and the technician row not naming the Free plan's one staff member) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T rules for camera repair trade registration, consumer repair and warranty terms are UNVERIFIED and not certified; no body, code or law is named."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-9061.00-L134-reviewer-sonnet-L134.json",
+          "result": "PASS",
+          "sha256": "6bc4bf9216479fb860a39b617dc8a2cb27cdf60fd65693ba730bf46b8259b5ca",
+          "payloadSha256": "2f80bd72c78adde48b307a6d1ebcbcefb684d031850556106fd5568a74c3940e",
+          "branchPath": "reviews/LEAN/REVIEW-49-9061.00-L134-reviewer-sonnet-L134.json",
+          "driveFileId": "1HXpuGsPpthTYPclONKiPharUWldE91rC",
+          "receiptSha256": "4b07582cf8dfe7a1dae31f9ec5d657fbed015b9cb75316825f5fe022c7cbe7e0",
+          "receiptDriveFileId": "1TlbQGo-0CeIwA_vboi-k7SDxRDozRaRV",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9061.00-L134r2-reviewer-sonnet-L134.json",
+          "result": "PASS",
+          "sha256": "c42cf15ed0b95d926a731d80e9dcf30840799e9aad94065ba2cad70a8e84e726",
+          "payloadSha256": "4aa78d770206a008f88209fa211d2a8394b190290d8ec1f1541e500afa2d1967"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L134-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L134; supersedes followups.json)",
+    "sha256": "80a9208e00cd0221a830a044bcdcf432808cbfe0429e103b83fb26334b0cef05",
+    "driveFileId": "1YfKAR76Zp_vOLmQ96WQaRYz4HFMCzK31",
+    "receiptSha256": "85696b61deff1395f877a48c494469bb60c436db59a312801e80ea326d72e77a",
+    "receiptDriveFileId": "1kbmK64FEoIXBeCHYjrdbQcvyyXGUzanq",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer as additive and accurate: FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with the L105, L108, L115, L117 and L128 amendments) adds police services to the public bodies that ruling covers; D-263 says what the dossier quotes.",
+      "The camera dossier names existing drafts that each hold the gap on its row, so it adds no row or amendment.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L134-followups.json: the index search was rerun over named globs (208 files: 155 lean-L0*, 52 lean-L1* without L134, 1 research file; 649 rows and amendsDrafts entries; 173 distinct ids), adds L005 to the search set, and records that L133's followups hold no rows or amendments. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; 232 cites, 0 problems)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:530 and :812); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L134 (r1) and author-L134r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L134 (claude-sonnet-5-5); recorder recorder-L134. No session is two of these.",
+    "Row 565 partial (33-1012.00) matches the certified L113 22945 and L020 17600.",
+    "No new follow-up row. One amendment, accepted by the reviewer as additive and accurate: FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with the L105, L108, L115, L117 and L128 amendments) adds police services to the public bodies that ruling covers; D-263 says what the dossier quotes.",
+    "The camera dossier names existing drafts that each hold the gap on its row, so it adds no row or amendment.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L134-followups.json: the index search was rerun over named globs (208 files: 155 lean-L0*, 52 lean-L1* without L134, 1 research file; 649 rows and amendsDrafts entries; 173 distinct ids), adds L005 to the search set, and records that L133's followups hold no rows or amendments. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; 232 cites, 0 problems)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 266,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A148-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 268
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

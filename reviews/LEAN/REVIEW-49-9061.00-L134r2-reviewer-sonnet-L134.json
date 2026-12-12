@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L134",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9061.00-L134r2.json",
+  "sha256": "4aa78d770206a008f88209fa211d2a8394b190290d8ec1f1541e500afa2d1967"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "80a9208e00cd0221a830a044bcdcf432808cbfe0429e103b83fb26334b0cef05"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9061.00-L134-reviewer-sonnet-L134.json",
+  "sha256": "6bc4bf9216479fb860a39b617dc8a2cb27cdf60fd65693ba730bf46b8259b5ca",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck, pin 0c7e9a74ba unchanged. lean_check LEAN_OK. Flat field diff r1 to r2 by script: only authorSession, batch, revision, timing.r2Utc, journey[2] and journey[6] (duty now null with a dutyNote), records[0] basis, productGaps row 8442 and roleAccess[0] changed; all listed in revision.changes; no status, count, O*NET field or other cite differs. Journey steps 'Send the estimate' and 'Hand the equipment back' carry no duty and each has a true note (8441 diagnoses; approvals row 'Release the equipment' and invoice record exist). Booking list now says 'include' with a status; Free plan one staff member at plans.ts:342 named in 8442, records[0] and the technician row. Absolute-word scan of changed sentences: only 'no selected task covers...', true. followups-r2 counts reproduced (208 files, 649 entries, 173 ids), no row or amendment, camera needs none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r2 PASS. Both r1 minors fixed; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L134",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-1012.00-L134.json",
+  "sha256": "a4df5c49bbd7722c03aea04b98b74e9e99071440b57897bad7dbc220ff37fc33"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6a201bca423579f7341b34c5b70404a1232d55f301cab333250178ed9a62ff1c"
+ },
+ "result": "PASS",
+ "checked": "Police and detective supervisors 33-1012.00. Hashes matched; lean_check LEAN_OK. O*NET by script against the pinned CSVs: 20 tasks (17 Core, 3 Supplemental), the 18 selected duties with exact text, type, importance and both row numbers, descending order, selection rule (572 higher than 3 Core; 579 and 583 below), 23 software rows with hot (8) and in-demand (1) rows, emerging task 207, occupation_data.csv:530, relevance.csv:530 tier B 48.2, CSV sha prefixes. Product: every cited path:line read on origin/main (about 120 distinct cites; none out of range); the 11 v1-modules.ts hidden-module ranges; D-263 at BUILD-MAP-001.md:1270; six plan items at the cited lines (all todo); WORK-LEDGER FU-ATLAS-PRESET-SCOPES and -HUMAN-APPROVAL-NOT-HUMAN lines. Every search count reproduced by script over the 3,167 files with the stated extensions and exclusions: 0 for detective, arrest, detain|detention, testif, subpoena, law enforcement; police 1 ('unpoliced', ai-oversight.service.ts:421); prisoner 1; raid 3; misconduct 1; custody 2; crime|criminal 2 in 1 file; warrant 5; suspect 19 in 8 files; 0 police/law enforcement/detective/prisoner/public bod lines in BUILD-MAP, WORK-LEDGER and PROGRAMME-PLAN. Onboarding keyword replay of 9 police and security phrases (all Consulting). Ratings: 5 partial (574, 569, 565, 572, 580) and 13 missing recounted by script; each partial tested against certified L113 33-1091.00 rows 22942, 22960, 22945, 22944, 22952 and against the train/supervise/explain missing rows (L125r2 17101, L123r2 9393, L128r2 24020, L129r2 12976) and other certified inform/notify rows (L020 17600, L043 23232); six state-authority rows (566, 571, 577, 573, 576, 582) worded as out of audience, not ruled, no feature proposed, no police law, rule or body named. Role access (document generator only under operations write; Gmail send revenue write; Purchase Order filing expenses write; General approval operations write; team admin), approvals, ownedEvents (empty, honest; booking.* emitters at bookings.service.ts 691, 713, 735, 760, 1939 exist), licensing and ttNote UNVERIFIED. Follow-ups: no new row; the FU-ATLAS-PUBLIC-BODY-SCOPE amendment read against L033 and the L105, L108, L115, L117 and L128 amendments (additive, point (2) cross-reference to L105/L115 point (2) accurate) and against all lean-L0*/L1* followups for police; every named draft id and amendment batch confirmed to exist. Pinned commit 0c7e9a74ba5258dbb025e867ad055aa5dcd3a98d is still origin/main after git fetch; cites read from a git archive extract of origin/main, no checkout.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: every O*NET fact; the 5 partial and 13 missing ratings (recounted), including 565 partial, which matches certified L113 22945 and the repo's other written-notice rows (L020 17600, L043 23232) and is not a policing, training or conferring act; 568 and 564 missing under the train/explain rule; all cites read true on 0c7e9a74ba (calendar dialog sends title, description, type, times and visibility with no contact or assignee; Mark done at event-drawer.tsx:305; night shift refused at bookings.service.ts:1588-1598; section edit makes no version, generation and AI tweak do; approval records approvedAt not who; General approval needs operations write; no @OnEvent('approval...) listener; custody hits are in deferred modules and counted as hidden, not coverage); every hidden-module reference is rated as hidden, never as coverage; the document generator appears only under the Shift supervisor, who holds operations write and settings read. D-263 says what the dossier quotes. The amendment to FU-ATLAS-PUBLIC-BODY-SCOPE is additive, keeps private security (L113) in the audience question, and does not restate who may hold criminal-record data (already L105 and L115 point (2)).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 567, 575 and 570 say discipline, misconduct charges, promotion and transfer of police officers are dealt with under 'the public body's own rules' / are 'the public body's act'. ttNote says none of this was checked, so the clause is itself unsourced, though it names no law, body or rule.",
+   "fix": "Optionally soften to 'would be the service's own act, not checked (ttNote)'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess 'Owner or manager' lists only team write, while the approvals rows (promote, buy above limit) have that role decide requests, which needs operations write (approval.controller.ts:134-135). The owner holds admin on every module by preset (team/page.tsx:123), so the owner is covered; a non-owner manager would need operations write.",
+   "fix": "Add operations write to the manager role or say 'owner'."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says lean-L133 has no followups file yet; one exists now with no rows and no amendments, so there is no conflict. The 'police only as a party' list omits L005 (a police report number on a theft row), also a party use.",
+   "fix": "Add L005 and drop the L133 remark if the file is refiled."
+  },
+  {
+   "severity": "minor",
+   "text": "The 'shift.' and 'visitor.' search wording is loose: quoted 'shift.'/'visitor.' appear on 6 lines (the router and role-subscription prefixes themselves); the claim holds only for an emitted event name with a suffix (0 lines). Row 574 also omits that the Free plan allows one staff member (plans.ts:342), so a roster of several bookable officers needs a paid plan.",
+   "fix": "Say 'event name with a suffix' and mention the Free plan staff limit as L113 does."
+  }
+ ]
+}
