@@ -7,10 +7,14 @@ for n in 1 2 3 4 5; do
   if ! git pull -q --rebase origin atlas-coordination; then
     while git status | grep -q "rebase in progress"; do
       for f in $(git diff --name-only --diff-filter=U); do
-        case $f in constitution/*|state/*) git checkout "$(git rev-parse REBASE_HEAD 2>/dev/null >/dev/null; git rev-parse HEAD)" -- "$f"; git add "$f";;
+        case $f in constitution/*|state/*) git checkout HEAD -- "$f"; git add "$f";;
           *) echo "SYNC_PUSH_REAL_CONFLICT $f"; exit 1;; esac
       done
-      GIT_EDITOR=true git rebase --continue >/dev/null 2>&1 || git rebase --skip >/dev/null 2>&1 || true
+      # Never skip a commit that still carries changes: --skip would drop code with the derived files.
+      if ! GIT_EDITOR=true git rebase --continue >/dev/null 2>&1; then
+        if git diff --cached --quiet && [ -z "$(git diff --name-only --diff-filter=U)" ]; then git rebase --skip >/dev/null 2>&1
+        else echo "SYNC_PUSH_REBASE_STUCK: resolve by hand"; exit 1; fi
+      fi
     done
   fi
   tools/prepush.sh
