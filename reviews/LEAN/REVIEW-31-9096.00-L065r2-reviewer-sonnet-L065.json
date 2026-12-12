@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L065",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9096.00-L065r2.json",
+  "sha256": "53b0d31fc9ee3cdc57d2515e61b6bb55bd475524ffdeccd61c9f5e5baeef932b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "86199cef818464eab63b2df704ebdcb86162c4be98ae91f060dc7040cfd2e8fd"
+ },
+ "priorReview": {
+  "file": "REVIEW-31-9096.00-L065-reviewer-sonnet-L065.json",
+  "sha256": "4a5447986e9f42ea4f067a6a7b6239f0eaafd47408fcb103f2f05bd713596182",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 9f09892fa7; hashes match, lean_check LEAN_OK. A full field diff of r1 against r2 shows only: roleAccess gains settings read (task 4329); roleAccessNote gains the generator sentence; the followups.json pointers in productGaps 4306, 4314, 4316, 4309, 4322 and productGapsNote now name followups-r2.json; timing.r2 added; revision added. The revision field lists every change. Cites verified: nav-config.ts:276-279 is the Settings group (module settings) with the Business profile door; outputs-tab.tsx:213 renders DocumentsTab; the Staff preset gives settings none (team/page.tsx:114, 126). followups-r2.json differs from followups.json only in revision, rowsNote and point (1) of the ANIMAL-RECORD amendment. The new owner note is accurate: L022's text does propose medications and supplements with dose and times, a care log with doses given and by whom, known conditions and allergies, and treatment and vaccination entries with batch, instruction, giver and next due date; points (2) and (3) are unchanged and rows is still empty.",
+   "fix": "none"
+  }
+ ]
+}

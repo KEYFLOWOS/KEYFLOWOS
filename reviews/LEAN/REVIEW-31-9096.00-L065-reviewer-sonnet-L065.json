@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L065",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9096.00-L065.json",
+  "sha256": "b2d71cab685ed290140ff47dad086801e6efd95ad66bd71bdc847a3e4d705ce4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5e091e872576eee82a2cecbe61ef2cce3cc1278cc953e23eb33c8ddfbfcad328"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked on origin/main 9f09892fa7: lean_check LEAN_OK; all 18 listed Core, 8 out-of-scope Core (26 total), 2 Supplemental importances, 8 tools and row numbers match the pinned CSVs. About 70 path:line cites read; all hold. Absolute claim verified: a whole-word search of apps and packages on main for animal, pet, veterinar, kennel, groom, puppy, boarding and breed finds only the PET-01..03 test ids; veterinary appears only in the .agents design-skill data. No template keyword matches 'veterinary clinic' (falls back to consulting) and 'pet shop/store' match retail by substring, as stated. The public booking page payload has no notes field (book/[slug]/page.tsx:964-982), the in-app form has Notes (booking-form.tsx:256, 506), one rebook reminder is always 42 days (bookings.service.ts:87, 726), the composer is correctly called rich text, and the document generator is reached with operations write, which this role is given. ownedEvents booking. and invoice. have v1 emitters; animal.* are correctly not listed. No resource-booking, payment-terms, upload or expense-report absolute claim is made. Statuses (0 covered, 13 partial, 5 missing) are truthful.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess gives operations write for the generator but no settings read, which is the door (Settings > Business profile > Outputs, outputs-tab.tsx:213). Staff presets give settings none.",
+   "fix": "add settings read for the assistant, or say the generator needs it"
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-ups (followups.json, hash verified): rows is empty and that is right: no WORK-LEDGER row (361 checked) and no lean-L0* followups file covers animals, pharmacy dispensing or genealogy. The one amendment to L022 FU-ATLAS-ANIMAL-RECORD is additive and accurate: D-395 and D-396 (BUILD-MAP-001.md:1400, 1401) name human healthcare only; privacy tier STANDARD (healthcare-privacy.types.ts:81, PUT tier at controller:54-55, settings admin); note cap 10,000; REBOOK_AFTER_DAYS 42 (bookings.service.ts:87, 726); every referenced draft id exists in the cited lean batches and OQ-A2-02/03/06/07 and the plan ids are at the cited lines. One minor point: the amendment's recommendation to hold no medicines or vaccines given narrows the L022 base text, which lists medications with dose, and treatment and vaccination entries with batch; say so explicitly for the owner.",
+   "fix": "optional: state that the recommendation narrows L022's medication and vaccination entries"
+  }
+ ]
+}

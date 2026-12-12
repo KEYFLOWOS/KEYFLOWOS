@@ -1,0 +1,151 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A080-r1",
+  "ledgerSequence": "A080",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L065",
+  "timestampUtc": "2026-12-12T09:59:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L065",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2052.00",
+    "31-9096.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2052.00",
+      "title": "Pharmacy Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L065",
+      "authorBatch": "L065",
+      "payload": {
+        "file": "LEAN-29-2052.00-L065.json",
+        "sha256": "141abb852215223063c48fc2bf51b1dbccf11ce9997809b1fd3af722b3b9c292",
+        "bytes": 41158,
+        "driveFileId": "1sK07sILpPdsOhWQUsfupSCVs9OvQn_Ce",
+        "receiptFile": "LEAN-29-2052.00-L065-receipt.json",
+        "receiptSha256": "8e484dda86df55c1a5881fcc688895deefd9deef1556b00f3f25ca0a513f676a",
+        "receiptDriveFileId": "1gDEg67ieeZYLVeKArA6hxUUwMvHDz-gp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L065",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2052.00-L065-reviewer-sonnet-L065.json",
+        "sha256": "6280242b5f4b4e4a624661fac5c0ee29afdbe2c62906b70be477471929c13347",
+        "branchPath": "reviews/LEAN/REVIEW-29-2052.00-L065-reviewer-sonnet-L065.json",
+        "driveFileId": "1gVF8BJFkHYARGUfW6nFMrdQGDi6IXJTy",
+        "receiptSha256": "7310c6c39074ab9dfb4ce8fd23b0a0505ed2a5c210d94532cb2e708ff2a848b8",
+        "receiptDriveFileId": "1lPxTMcMM4Y0BPw58pw5jvpeCfOe_KvjA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload (r1); passed first time, no hold. No dispensing, prescription or clinical-record feature is proposed (D-395, D-396). The 4 prescription rows (1939, 23924, 1953, 18544) are missing by ruling, and OQ-A2-06 is open. The technician has operations none and no row relies on the document generator. The review was made against the batch's r1 followups.json (sha256 5e091e872576eee82a2cecbe61ef2cce3cc1278cc953e23eb33c8ddfbfcad328); the batch records followups-r2.json, which changes only the FU-ATLAS-ANIMAL-RECORD amendment point (1), rowsNote and the revision block. Not a supersession: 29-2052.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor note: row 18545 says a message to the supervisor has no event path; the Inventory risk report (commerce/inventory-risk.service.ts, low_stock signals) also lists low stock to a reader of Sales insights. It is a report, not a message, so the status stands. Optional wording fix."
+        ]
+      }
+    },
+    {
+      "id": "31-9096.00",
+      "title": "Veterinary Assistants and Laboratory Animal Caretakers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L065",
+      "authorBatch": "L065",
+      "payload": {
+        "file": "LEAN-31-9096.00-L065r2.json",
+        "sha256": "53b0d31fc9ee3cdc57d2515e61b6bb55bd475524ffdeccd61c9f5e5baeef932b",
+        "bytes": 45157,
+        "driveFileId": "1_dsrAJYUgh8sBwiXqGUAN1jzTSfv8K0_",
+        "receiptFile": "LEAN-31-9096.00-L065r2-receipt.json",
+        "receiptSha256": "9d5aa463764c3badaaf36e92ab7290c9ac4328570a05742eb3322c5769bd7690",
+        "receiptDriveFileId": "1sgP_34CZ6hHybQPgd88szGYTrxErQPFg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L065",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-9096.00-L065r2-reviewer-sonnet-L065.json",
+        "sha256": "7a3dab264fef601652af3421264d9b1343468981c5aec84a79227c308a35414b",
+        "branchPath": "reviews/LEAN/REVIEW-31-9096.00-L065r2-reviewer-sonnet-L065.json",
+        "driveFileId": "1nnV8oSZBOT64jXg1odHyYo6op2JsUG-Z",
+        "receiptSha256": "f14e378d8365a68605d6ce80f94af677add6cff0ec956cce755dfe58843f7f7b",
+        "receiptDriveFileId": "1ZFfFSEhNLH0bWoTB4PEEkrIqmr3E36rH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-31-9096.00-L065.json, sha256 b2d71cab685ed290140ff47dad086801e6efd95ad66bd71bdc847a3e4d705ce4, not certified) passed review first time with two minor findings, which the coordinator turned into fixes as r2 (revision {of L065, r 2}). The fixes: roleAccess adds settings read as the generator door (Settings hub, nav-config.ts:276-279; Outputs tab, outputs-tab.tsx:213), since the Staff preset gives settings none (team/page.tsx:114, 126); roleAccessNote says the generator needs operations write and settings read; the followUp references are repointed to followups-r2.json. The same reviewer rechecked r2 by full field diff and passed it (only the listed changes plus timing.r2 differ). Verified: origin/main has no animal, pet, veterinary, kennel or groom model, field or template keyword; an animal can only be text in booking notes or contact custom fields. Rows 4306, 4314 and 4316 (clinical record) and 4322 and 4320 (no animal record) are missing. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 31-9096.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (roleAccess lacked settings read, the generator door; the FU-ATLAS-ANIMAL-RECORD amendment did not say it narrows L022's own text) were fixed in r2 and followups-r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-31-9096.00-L065-reviewer-sonnet-L065.json",
+          "result": "PASS",
+          "sha256": "4a5447986e9f42ea4f067a6a7b6239f0eaafd47408fcb103f2f05bd713596182",
+          "payloadSha256": "b2d71cab685ed290140ff47dad086801e6efd95ad66bd71bdc847a3e4d705ce4",
+          "branchPath": "reviews/LEAN/REVIEW-31-9096.00-L065-reviewer-sonnet-L065.json",
+          "driveFileId": "1zgHj1c0ZZQ9tE_HB6QDDvOlXhBRyXwt2",
+          "receiptSha256": "b2c99cc0f2e683b2e52bdeb99490b73550dee3eeed7bcc226a36ce1faadd4216",
+          "receiptDriveFileId": "1x12HSjTAiSQVrl-SPFXH9aKW-ovyOakO",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-9096.00-L065r2-reviewer-sonnet-L065.json",
+          "result": "PASS",
+          "sha256": "7a3dab264fef601652af3421264d9b1343468981c5aec84a79227c308a35414b",
+          "payloadSha256": "53b0d31fc9ee3cdc57d2515e61b6bb55bd475524ffdeccd61c9f5e5baeef932b"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L065-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L065; replaces r1's followups.json: only point (1) of the FU-ATLAS-ANIMAL-RECORD amendment, rowsNote and the revision block change)",
+    "sha256": "86199cef818464eab63b2df704ebdcb86162c4be98ae91f060dc7040cfd2e8fd",
+    "driveFileId": "1Y3PAwwcq96hOfqnNK7eTRP5xGBN_t6AR",
+    "receiptSha256": "6a07fccec947b99ef0489a1c58d1b3aee9e63717e370641eb75d019d5e75a29a",
+    "receiptDriveFileId": "17CQCpibRxQiOiMN_g1XxKWk0NESI0Zuq",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "There are no new follow-up rows (rows is empty; the reviewer found no WORK-LEDGER row or lean followups file on animals, pharmacy dispensing or genealogy).",
+      "The one amendment, to L022 FU-ATLAS-ANIMAL-RECORD, adds an owner question on the veterinary clinical boundary (D-395 and D-396 name only human healthcare), genealogy and breeding fields, and vaccination reminders pointed at L036 FU-ATLAS-REBOOK-INTERVAL.",
+      "In r2 the amendment tells the owner that its recommendation narrows L022's own medication, condition, vaccination and treatment text."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 128,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A079-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 130
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
