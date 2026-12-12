@@ -777,8 +777,8 @@ def t_d36_all_claude(d):
     d48_r7 = try_(976, rec(i, authorBatch="CL-ONET-20261209-D115-r7"))
     d49_r6 = try_(977, rec(i, authorBatch="CL-ONET-20261209-D116-r6"))
     d51_new = try_(983, rec(i, authorBatch="CL-ONET-20261212-D118-r1"))
-    if "LC_D51_NEW_BATCH_HOLD" not in d51_new or "LC_D51" in d37_new:
-        return False, "LC-D51b: D118+ held until the owner rules on RP-DOSSIER-PURPOSE; D114 r9 unaffected"
+    if "LC_D52_DEPTH_CLOSED" not in d51_new or "LC_D52" in d37_new:
+        return False, "LC-D52d: depth admission closed for D118+; D114 r9 unaffected"
     d39_r5 = try_(964, rec(i, authorBatch="CL-ONET-20261209-D114-r5"))
     d44_r6 = try_(965, rec(i, authorBatch="CL-ONET-20261209-D114-r6"))
     d43_r5 = try_(966, rec(i, authorBatch="CL-ONET-20261209-D115-r5"))

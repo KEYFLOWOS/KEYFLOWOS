@@ -302,3 +302,8 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
 9. **Pre-program audits and the research hold (LC-D51).** Three attack audits run before LC-D36 (A3 of D114, D115,
    D116) may record `auditorModel: "UNRECORDED (pre-LC-D36 audit)"`; they are pinned by sha256 in `atlas_state.py`.
    Batches from D118 are not admitted until the owner rules on research packet RP-DOSSIER-PURPOSE (`LC_D51_*`).
+10. **Lean dossiers and capability packets (LC-D52, 2026-12-12).** On the research in `research/RP-DOSSIER-PURPOSE/`:
+   occupation dossiers from D118 use the lean format (duties, tools, records, journey, T&T note, product-gap table, role
+   access, approvals, owned events, licensing), tier A first, one independent review, counted separately. State
+   machines, scenarios and attack rounds move to capability packets written against the product code. D116 and D117
+   finish under these rules; after them depth admission of occupation dossiers is closed (`LC_D52_DEPTH_CLOSED`).

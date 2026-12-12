@@ -60,7 +60,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 **Closed owner-queue items (`decisions/OWNER-QUEUE-CLOSED.json` @ `b30ef4072`) `[PROVEN]`:** Five historical `DECISION_NEEDED` messages are closed with recorded evidence: `MSG-Claude-20261208T044900Z-003` (by `D6`/`R001`), `MSG-Claude-20261208T084700Z-004` (scheduled push restored, commits `d239cef75`/`cead32b84`), `MSG-Claude-20261208T154100Z-002` and `MSG-Claude-20261208T184100Z-002` (by `D8`), and `MSG-Claude-20261208T224100Z-008` (by `LC-D13d`).
 
 <!-- LC-LIVE:BEGIN:OWNER-DECISIONS -->
-### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D51`, `40` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
+### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D52`, `41` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
 
 | ID | Date (UTC) | Truth Class | Ruling Summary | Enforced By (`ENFORCEMENT.json`) | Source |
 |---|---|---|---|---|---|
@@ -104,6 +104,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D49` | 2026-12-11 10:15Z | `[LC]` | D116 is repaired as r7 (an inbound COMPLETED needs a vendor contact for every discrepancy inspection in the case; a re-plan needs a new document ref and a declaration bound to the plan number), then review round 4 by two fresh Claude reviewers on different models (reviewRound 4, ownerDecision CL-OWNER-DECISION-20261211-D49-r1). It counts only if both PASS... | `tools/atlas_state.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261211-D49-r1.json` |
 | `LC-D50` | 2026-12-11 10:40Z | `[LC]` | **LC-D50a:** The same two reviewers stay with a batch: after any non-critical hold the reviewer re-checks only the change (delta key). A key's chain of deltas must end at that reviewer's own full review of an earlier revision of the same batch. Supersedes LC-D47's minor-only limit and its 'other key is a full review of the final payload' clause. A batch t... | `tools/atlas_state.py`, `tools/check_review.py`, `tools/review_lint.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261211-D50-r1.json` |
 | `LC-D51` | 2026-12-11 11:45Z | `[LC]` | **LC-D51a:** An admission whose attack audit predates the LC-D36 program may record auditorModel as 'UNRECORDED (pre-LC-D36 audit)'. Only the three pinned audits AUDIT-A3-D114-r3, AUDIT-A3-D115-r3 and AUDIT-A3-D116-r3 (by sha256, on the branch under reviews/attacks) may carry it; every other rule (attacker is no reviewer, author is no attacker) still appl... | `tools/atlas_state.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261211-D51-r1.json` |
+| `LC-D52` | 2026-12-12 01:30Z | `[LC]` | **LC-D52a:** From D118 occupation dossiers use the lean format: sourced O*NET duties, tools and records; a short workflow journey with its decisions; a T&T note (UNVERIFIED where unverified); a product-gap table (each core duty -> KEYFLOW OS module/screen/API with code citation -> covered/partial/missing -> follow-up); plus the fields the product consumes... | `tools/atlas_state.py`, `tests/test_orchestration.py` | `decisions/CL-OWNER-DECISION-20261212-D52-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---

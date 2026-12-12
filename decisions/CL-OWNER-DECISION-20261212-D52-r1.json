@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-12T01:30:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261212-D52-r1",
+ "alias": "LC-D52",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-12 America/Port_of_Spain (live, after RP-DOSSIER-PURPOSE)",
+   "verbatim": "Lean, tier A first (Recommended)",
+   "question": "The research found that no product code reads the depth dossiers, and 87-91% of each one is test scenarios nobody consumes. A lean format (sourced duties, tools, records, a short workflow, a T&T note, and a table of each duty against the product module that supports it) took about 2 minutes per occupation in the pilot and found 14 new product gaps. How should dossiers from D118 onward be built?"
+  },
+  {
+   "time": "2026-12-12 America/Port_of_Spain (live, after RP-DOSSIER-PURPOSE)",
+   "verbatim": "Capability packets (Recommended)",
+   "question": "State machines, negative scenarios and attack rounds did find real product security bugs once, but only when compared against product code. Where should that depth go from now on?"
+  },
+  {
+   "time": "2026-12-12 America/Port_of_Spain (live, after RP-DOSSIER-PURPOSE)",
+   "verbatim": "File both now (Recommended)",
+   "question": "The research found two unsafe product behaviours that no ledger row tracks: U1, KEY or a threshold can count as a \"human\" approval; U2, voice booking works without verifying the caller. Should I file them as follow-up rows in the product's work ledger on main? That goes through the v1 programme's docs-wave process with two reviews; no product code would change."
+  },
+  {
+   "time": "2026-12-12 America/Port_of_Spain (live, after RP-DOSSIER-PURPOSE)",
+   "verbatim": "Finish both (Recommended)",
+   "question": "D116 and D117 are still in the depth pipeline: D116 needs one more review, and D117 is being repaired after 6 attack findings, followed by two reviews. Given the research findings, what should happen to them?"
+  }
+ ],
+ "basis": "research/RP-DOSSIER-PURPOSE/REPORT.md",
+ "decision": {
+  "LC-D52a": "From D118 occupation dossiers use the lean format: sourced O*NET duties, tools and records; a short workflow journey with its decisions; a T&T note (UNVERIFIED where unverified); a product-gap table (each core duty -> KEYFLOW OS module/screen/API with code citation -> covered/partial/missing -> follow-up); plus the fields the product consumes: per-role module access, who approves which money decisions and up to what limit, owned event types, licensed yes/no. Order: the 433 tier-A occupations of research/RP-DOSSIER-PURPOSE/relevance.csv first, then tier B. One independent review per dossier (fidelity to the source and correctness of the product gaps). Counted as its own metric, separate from breadth and depth.",
+  "LC-D52b": "State machines, negative scenarios and attack/review rounds move to capability packets, written once per product capability against the real product code and reused across occupations. Occupation dossiers no longer carry them.",
+  "LC-D52c": "File U1 (KEY or a threshold can count as a human approval) and U2 (voice booking without caller verification) as follow-up rows in the product WORK-LEDGER on main through the v1 docs-wave process (two reviews); no product code changes.",
+  "LC-D52d": "D116 and D117 finish under the current depth rules; after D117 no occupation dossier is admitted for depth (LC-D36 program closes for new batches). Supersedes LC-D51b's hold for D118+ with a permanent close."
+ }
+}

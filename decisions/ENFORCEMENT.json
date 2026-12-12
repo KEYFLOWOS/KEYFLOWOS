@@ -431,6 +431,13 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D51a: atlas_state lc_d51_audit_errors accepts auditorModel 'UNRECORDED (pre-LC-D36 audit)' only for the three sha256-pinned audits in PRE_LC_D36_AUDITS present under reviews/attacks (LC_D51_UNRECORDED_MODEL; test t_d51_unrecorded 980-982). LC-D51b: atlas_state refuses an LC-D36 admission of a batch numbered D118 or above (LC_D51_NEW_BATCH_HOLD; test 983) until the owner rules on RP-DOSSIER-PURPOSE."
+  },
+  "CL-OWNER-DECISION-20261212-D52-r1": {
+   "enforcedBy": [
+    "tools/atlas_state.py",
+    "tests/test_orchestration.py"
+   ],
+   "note": "LC-D52d (and b): atlas_state refuses any LC-D36 depth admission of a batch numbered D118 or above (LC_D52_DEPTH_CLOSED; test 983). LC-D52a lean-format checker and separate metric, and LC-D52c filing on main: not yet in code; to be added to enforcedBy when built (tracked in the orchestrator state)."
   }
  }
 }

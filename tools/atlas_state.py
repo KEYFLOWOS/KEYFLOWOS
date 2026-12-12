@@ -173,7 +173,7 @@ def lc_d36_errors(fname, d, x):
             errs.append(f"LC_D38_OWNER_DECISION_MISSING {fname}: {i} review round {rr} needs an owner decision recorded on the branch")
     m = re.search(r"-(D\d+)-r(\d+)", str(x.get("authorBatch") or ""))
     if m and int(m.group(1)[1:]) >= 118:
-        errs.append(f"LC_D51_NEW_BATCH_HOLD {fname}: {i} batches from D118 wait for the owner's ruling on research packet RP-DOSSIER-PURPOSE (LC-D51b)")
+        errs.append(f"LC_D52_DEPTH_CLOSED {fname}: {i} depth admission of occupation dossiers closed after D117; D118+ use the lean format (LC-D52a/d)")
     if m and m.group(1) in LC_D36_REVISION_FLOOR and int(m.group(2)) < LC_D36_REVISION_FLOOR[m.group(1)]:
         errs.append(f"LC_D37_REVISION {fname}: {i} {m.group(1)} counts under LC-D36 only from r{LC_D36_REVISION_FLOOR[m.group(1)]} (owner decision LC-D37/LC-D38b)")
     return errs
