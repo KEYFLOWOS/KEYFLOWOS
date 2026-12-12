@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L073",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9131.00-L073.json",
+  "sha256": "bb1bd279cbea9229f99fbad81416f7a1c73648611c9f7b7dfd28b7822d098c49"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5a2abacf9ad12ba41d53a1ddb44f03445c4c17806889f6e1a7acbb2d05aac9ab"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 13 tasks (8 Core, 5 Supplemental), task and rating rows, importances, 12 tool rows, Hot and In Demand flags and occupation_data.csv:46 against the pinned CSVs. All path:line cites (about 90) read on origin/main 2476b5bfb: statuses are truthful, 0 covered / 10 partial / 3 missing is right, and the three missing rows (5260 mail processing, 5266 labour disputes, 5268 money orders) are honest with no module stretched to fit. The partial rows each name a real v1 workaround (staff weekly hours, Time Off approval type, contact note and task, Gmail, refund, recurring invoice, bills, team invite, document generator, policy editor, Weekly Financial Briefing every Monday) and what it cannot hold. Deferred modules (Time tracking, Payroll, Helpdesk, Structure, Team performance, Procurement, Suppliers, Continental ops) are treated as hidden and never counted. The document generator is correctly tied to operations write (documents.controller.ts:21) and the postmaster role has operations write. ownedEvents booking., expense., bill. all have emitters (bookings.service.ts:1939, 713, 735, 760; expenses.service.ts:687, 692, 894). Licensing and T&T are UNVERIFIED and state nothing. Timing: the 10:56:29 late correction is disclosed in the file; 5269 now lists exactly the policy editor's four policies and 5266 no longer calls the calendar the only trace, both true to the code.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Minor: the late correction at 10:56:29Z falls inside the span the file gives for the second dossier (10:52:12Z to 10:56:29Z), while the dossier's own note says the spans do not overlap. It is disclosed as a separate lateCorrectionUtc, so this is only wording.",
+   "fix": "optional: say the spans do not overlap apart from the late correction"
+  },
+  {
+   "severity": "note",
+   "text": "Minor: 5262 says a walk-in without a contact has no home because a note needs a contact; a contact can be created for the walk-in, so 'no home' is a little strong. Rows 20842 and 5264 count weekly bookable hours as the schedule half of the duty; this is honest because the row says what is not held, but missing would also be defensible for attendance.",
+   "fix": "optional wording"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: no new rows (correct: every gap is already a drafted FU-ATLAS-*, a PROGRAMME-PLAN item or a recorded not-drafted decision; no match for the new gaps in WORK-LEDGER on origin/main 2476b5bfb or in any lean-L0* followups file). The FU-ATLAS-ITEM-CUSTODY amendment (daily counts per office, items past collection deadline, per-office tie via L061 outlets) is additive: L004, L008 (accepted, held, deadline, release), L047 and the others do not hold daily counts for a manager's activity report. The referenced WORK-LEDGER ids (FU-ATLAS-PRESET-SCOPES, FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN, OQ-ALA-R9, OQ-A2-03, OQ-SPEND-BATCH4) and plan ids exist.",
+   "fix": "none"
+  }
+ ]
+}

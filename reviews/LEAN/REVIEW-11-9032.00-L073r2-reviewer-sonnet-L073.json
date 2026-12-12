@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L073",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9032.00-L073r2.json",
+  "sha256": "162091ce7bd9423025fb4c0611e8954e1a2af840a96daa632c7d93ff2ca266f8"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f849d575524ba2afcf574eef3ec2d87ea823427adda26811747637a4b9ce65f7"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9032.00-L073-reviewer-sonnet-L073.json",
+  "sha256": "1981b2f5d777a0eaa5e29a79005bccf5f489f4c2652b405685d801c5e9d8ff01",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired. A field-by-field diff of r2 against r1 shows only: productGaps 5212 product text, the new revision block (its two change lines are complete and true), and timing.r2Utc. Nothing else changed; status stays partial. lean_check prints LEAN_OK. The new 5212 text is true on origin/main 2476b5bfb: the composer takes several recipients added one at a time with contact suggestions (compose-modal.tsx:339-347) and sends one email each (:399-412); the send payload has to, subject and htmlBody only, so no attachment; no apps/web page calls a Gmail thread or message list route (only a test file names one). The gap is correctly stated as no class or guardian group.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json: a diff against followups.json shows only part (7) of the FU-ATLAS-STUDENT-RECORD amendment, the batch label and the revision and supersedes fields. Part (7) now says the same true thing. No row added or withdrawn; the FU-ATLAS-ITEM-CUSTODY amendment and all lists are unchanged. Both amendments stay additive.",
+   "fix": "none"
+  }
+ ]
+}

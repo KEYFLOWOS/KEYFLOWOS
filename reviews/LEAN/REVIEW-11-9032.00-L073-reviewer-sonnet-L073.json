@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L073",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9032.00-L073.json",
+  "sha256": "f40704d0b2a2eef69cc64bcca905ab65e860c00a17207ff3811cb3c2ff70c053"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5a2abacf9ad12ba41d53a1ddb44f03445c4c17806889f6e1a7acbb2d05aac9ab"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim about messaging parents. Row 5212 lists as not held 'a message to all parents of a class (Campaigns deferred ...; the Contacts bulk Compose opens the deferred marketing page, L049)', and the FU-ATLAS-STUDENT-RECORD amendment in followups.json part (7) says a message to the parents of a class or form 'today has no v1 path'. The v1 Gmail composer takes several typed or searched recipients and sends one email to each (apps/web/src/components/email/compose-modal.tsx:393-413, toEmails loop to the gmail/messages/send route, revenue write, commerce.controller.ts:1588-1590). What is missing is a class or form group to address, not a path.",
+   "fix": "Row 5212: say the composer can email several chosen parents one by one at revenue write, but there is no class or form list or one-click group message, and Campaigns are deferred. Amendment part (7): replace 'has no v1 path' with 'only by choosing each parent in the Gmail composer; no class or form group'. Status stays partial."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 18 chosen tasks (16 Core, 2 Supplemental of 32 tasks, dated 08/2026), rows, importances, 14 tool rows, In Demand flag, and the left-out task list against the pinned CSVs. All other path:line cites read on origin/main 2476b5bfb are true. No row is partial on a stretch: each partial names a real workaround (contact with notes, tasks and custom fields, bookable service and staff-less room, Gmail from a booking, calendar event, document generator at operations write, policy editor, bills, Expense approval request, recurring invoices) and says what is not held. No pupil, class, attendance, behaviour, report card, timetable or guardian record is claimed to exist; CourseEnrollment is rightly the deferred Learn model, Contact network is deferred and its panel unimported, and the caregiver links have no apps/web caller. The 'Only their book' scope (team/page.tsx:615), rooms as staff-less services (bookings.service.ts:1371-1373, book/[slug]/page.tsx:966) and the calendar dialog without attendees (create-event-dialog.tsx:165-174) are all stated correctly. Hidden modules (Contact network, Expense budgets, Goals, Events, Fixed assets, Continental ops, Team performance, Time tracking, Payroll) are not counted. roleAccess is honest (service creation needs storefront write or bookings admin, Gmail send needs revenue write, document generator needs operations write, the principal has it). ownedEvents booking., expense., bill. are all emitted; course. and training. are correctly not claimed. Licensing and T&T are UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Scope note: it cites L068 FU-ATLAS-STUDENT-RECORD and L033 FU-ATLAS-PUBLIC-BODY-SCOPE as the open questions and rules nothing itself; the school is rated as private and fee-charging with state schools excluded as a stated scope, not as a ruling. Minor: the 5225 row has a stray sentence start ('rules the school sets. no model holds ...').",
+   "fix": "optional wording"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: no new rows (correct, no duplicate in WORK-LEDGER on origin/main 2476b5bfb or any lean-L0* followups file). The FU-ATLAS-STUDENT-RECORD amendment is additive: L068 covers fee-charging institutes, tutoring and language schools and private colleges and has no primary or secondary pupil, guardian, form or grade, behaviour, report card or special-needs part. It needs only the part (7) wording fix above. The FU-ATLAS-ITEM-CUSTODY amendment (daily counts per office) is additive and not a duplicate of L004, L008 or L047.",
+   "fix": "fix part (7) only"
+  }
+ ]
+}

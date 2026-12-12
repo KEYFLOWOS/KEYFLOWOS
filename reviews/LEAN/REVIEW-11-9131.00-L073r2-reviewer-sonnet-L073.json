@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L073",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9131.00-L073r2.json",
+  "sha256": "385e2fac01841c803ef9ebb10811109228254c4a0dfa0b32fe9794532e54a8a2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f849d575524ba2afcf574eef3ec2d87ea823427adda26811747637a4b9ce65f7"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9131.00-L073-reviewer-sonnet-L073.json",
+  "sha256": "7079e758ba948248b7c963bc2dced5d6d3276dbadb5dff758fa74567157a55f7",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "A field-by-field diff of r2 against r1 shows only timing.note, timing.lateCorrectionUtc.note, timing.r2Utc and the revision block. No gap row, status, role, approval, event or licensing field changed. The new timing wording is accurate: the writing spans do not overlap and the 10:56:29Z late correction falls inside the second span, as the r1 minor note asked. lean_check prints LEAN_OK.",
+   "fix": "none"
+  }
+ ]
+}

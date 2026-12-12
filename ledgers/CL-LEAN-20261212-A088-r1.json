@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A088-r1",
+  "ledgerSequence": "A088",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L073",
+  "timestampUtc": "2026-12-12T11:04:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L073",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9131.00",
+    "11-9032.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9131.00",
+      "title": "Postmasters and Mail Superintendents",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L073",
+      "authorBatch": "L073",
+      "payload": {
+        "file": "LEAN-11-9131.00-L073r2.json",
+        "sha256": "385e2fac01841c803ef9ebb10811109228254c4a0dfa0b32fe9794532e54a8a2",
+        "bytes": 37404,
+        "driveFileId": "1rFvqMK95zvYg_88IO-QKM6I2bmKzKUkk",
+        "receiptFile": "LEAN-11-9131.00-L073r2-receipt.json",
+        "receiptSha256": "01efe6ba5b30b9b6628276d05db1de1c137de879964f826dac85dfc3a85438a4",
+        "receiptDriveFileId": "1INHs9NfW--8ZuCoRf7Gn6axPSb37E7NL"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L073",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9131.00-L073r2-reviewer-sonnet-L073.json",
+        "sha256": "d493d6fb5243149d9bbb56bbe43bad7d06481c503b60960534eba523ea111c02",
+        "branchPath": "reviews/LEAN/REVIEW-11-9131.00-L073r2-reviewer-sonnet-L073.json",
+        "driveFileId": "1AqHJ1hmKz4kqFUdDBn1CLldqRZCRvOUn",
+        "receiptSha256": "7ffc38d5db319d7ac1e1ddc5093097ca315782d319219d28a545c91102867ec8",
+        "receiptDriveFileId": "1FBPrj5uT-lAyDKXYTV4rhPXj9WYoLYQo",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9131.00-L073.json, sha256 bb1bd279cbea9229f99fbad81416f7a1c73648611c9f7b7dfd28b7822d098c49, not certified) passed review first time with minor notes; the author reissued it as r2 (revision {of L073, r 2}) to fix the timing wording only: the late correction at 10:56:29Z falls inside the LEAN-11-9032.00-L073 writing span, while the two writing spans themselves do not overlap. The same reviewer rechecked r2 by field-by-field diff and passed it (only timing.note, timing.lateCorrectionUtc.note, timing.r2Utc and the revision block differ; no gap row, status, role, approval, event or licensing field changed). Gaps: 0 covered, 10 partial, 3 missing (5260 mail processing, 5266 labour disputes, 5268 money orders); each partial row names a real v1 workaround and what it cannot hold. Postal operations themselves are outside the product; no module is stretched to fit. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 11-9131.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor note on r1 (the timing note said the spans do not overlap without saying the late correction falls inside the second span) was fixed in r2. Reviewer optional note on r1, not applied: row 5262's 'no home' for a walk-in without a contact is a little strong (a contact can be created), and rows 20842 and 5264 could be read as missing for attendance; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-9131.00-L073-reviewer-sonnet-L073.json",
+          "result": "PASS",
+          "sha256": "7079e758ba948248b7c963bc2dced5d6d3276dbadb5dff758fa74567157a55f7",
+          "payloadSha256": "bb1bd279cbea9229f99fbad81416f7a1c73648611c9f7b7dfd28b7822d098c49",
+          "branchPath": "reviews/LEAN/REVIEW-11-9131.00-L073-reviewer-sonnet-L073.json",
+          "driveFileId": "126fHMwt-q6T2rMAMecq2Mx0DHrJZq2KR",
+          "receiptSha256": "69c31e182ecb5d50329bd1a6f76b5de20c9de3fdffbe56c05c7ba292ecb0a050",
+          "receiptDriveFileId": "1LozQlMa3tT2a62siIEbjiyLKgHdeE_LU",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9131.00-L073r2-reviewer-sonnet-L073.json",
+          "result": "PASS",
+          "sha256": "d493d6fb5243149d9bbb56bbe43bad7d06481c503b60960534eba523ea111c02",
+          "payloadSha256": "385e2fac01841c803ef9ebb10811109228254c4a0dfa0b32fe9794532e54a8a2"
+        }
+      }
+    },
+    {
+      "id": "11-9032.00",
+      "title": "Education Administrators, Kindergarten through Secondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L073",
+      "authorBatch": "L073",
+      "payload": {
+        "file": "LEAN-11-9032.00-L073r2.json",
+        "sha256": "162091ce7bd9423025fb4c0611e8954e1a2af840a96daa632c7d93ff2ca266f8",
+        "bytes": 47564,
+        "driveFileId": "10uSGwR6GKY_ihOCj4xSaxXQ0CYJRGHHN",
+        "receiptFile": "LEAN-11-9032.00-L073r2-receipt.json",
+        "receiptSha256": "2bc56957a40449eb97308af90f15730fe2fdaace20a531e80958eb790b880ec4",
+        "receiptDriveFileId": "1KgSFCkbOij8sIvLf0OXDQH7-_S7gkn86"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L073",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9032.00-L073r2-reviewer-sonnet-L073.json",
+        "sha256": "47c2b9aa1efc90aa2a9e343a23b4b32e06b12c7673bafdb5eeda29ffe425a3a3",
+        "branchPath": "reviews/LEAN/REVIEW-11-9032.00-L073r2-reviewer-sonnet-L073.json",
+        "driveFileId": "1YsfuBZLgaJUNCrFHTW6Q04kn4In2qJ2p",
+        "receiptSha256": "502b7e5b1923c86300588903bd42c3736e833a782493d3fe3c013894bdfe13e8",
+        "receiptDriveFileId": "1uyemJrRRgRSpuL3YYmkSJ01kLx_Mf0wo",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9032.00-L073.json, sha256 f40704d0b2a2eef69cc64bcca905ab65e860c00a17207ff3811cb3c2ff70c053, not certified) was held by the same reviewer: row 5212 and part (7) of the FU-ATLAS-STUDENT-RECORD amendment said messaging the parents of a class had 'no v1 path', which was false. The fix: the author corrected it as r2 (revision {of L073, r 2}): the v1 Gmail composer takes several recipients added one at a time (compose-modal.tsx:339-347) and sends one email to each (compose-modal.tsx:399-412), so the gap is a class or guardian group to address at once, with no attachment (the send payload carries to, subject and htmlBody only) and no thread view on any web page; Campaigns stay deferred; status stays partial. followups-r2.json rewords amendment part (7) the same way. The same reviewer rechecked r2 by field-by-field diff on origin/main 2476b5bfb and passed it (only productGaps 5212 product text, the revision block and timing.r2Utc differ). Scope: the occupation is rated for the principal or head of a small private, fee-charging school in Trinidad and Tobago, not a school district or state school; the scope note cites the open owner questions L068 FU-ATLAS-STUDENT-RECORD and L033 FU-ATLAS-PUBLIC-BODY-SCOPE and rules nothing itself. No pupil, class, attendance, report card, timetable or guardian record is claimed to exist. Pre-certification fix, not a supersession: 11-9032.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor note on r1, not applied (optional wording): the 5225 row has a stray sentence start ('rules the school sets. no model holds ...'). No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9032.00-L073-reviewer-sonnet-L073.json",
+          "result": "HOLD",
+          "sha256": "1981b2f5d777a0eaa5e29a79005bccf5f489f4c2652b405685d801c5e9d8ff01",
+          "payloadSha256": "f40704d0b2a2eef69cc64bcca905ab65e860c00a17207ff3811cb3c2ff70c053",
+          "branchPath": "reviews/LEAN/REVIEW-11-9032.00-L073-reviewer-sonnet-L073.json",
+          "driveFileId": "175tl5ITHNpUvXkFyk7Mn_iQeXxe5p6w2",
+          "receiptSha256": "26e277055b28a6bd3074da91e78967050bd3d98b24ebf79043429c35312f4ddf",
+          "receiptDriveFileId": "1KPdo6HsxNh-ZcmUsDTZA-ZX6945U_xjd"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9032.00-L073r2-reviewer-sonnet-L073.json",
+          "result": "PASS",
+          "sha256": "47c2b9aa1efc90aa2a9e343a23b4b32e06b12c7673bafdb5eeda29ffe425a3a3",
+          "payloadSha256": "162091ce7bd9423025fb4c0611e8954e1a2af840a96daa632c7d93ff2ca266f8"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L073-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L073; supersedes r1's followups.json: only part (7) of the FU-ATLAS-STUDENT-RECORD amendment is reworded (the missing class or guardian group, with the composer's several-recipient send and its no-attachment limit), plus the batch label and the revision and supersedes fields)",
+    "sha256": "f849d575524ba2afcf574eef3ec2d87ea823427adda26811747637a4b9ce65f7",
+    "driveFileId": "1J3JEzq0k3oFb6I0FuMVVbibTvqLY81rI",
+    "receiptSha256": "309c859a4887f162d65ed20e75d726d24f6544934f2b248d9951f4effe6dd86f",
+    "receiptDriveFileId": "1RT8atYSl1k25K_w8DEMtlAy45HeQIgSH",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up rows; the reviewer found no duplicate gap in WORK-LEDGER (origin/main 2476b5bfb) or any lean followups file.",
+      "Two additive amendments: FU-ATLAS-STUDENT-RECORD (L068; a K-12 part: primary and secondary pupils, guardians, forms, behaviour, report cards; part (7) reworded in r2 after the hold) and FU-ATLAS-ITEM-CUSTODY (daily item counts per office); the reviewer found both additive."
+    ]
+  },
+  "batchNotes": [
+    "11-9131.00 r1 passed with minor notes and was reissued as r2 to fix the timing wording only; its entry keeps the r1 PASS review as notes.priorReview. 11-9032.00 r1 was held (row 5212 and STUDENT-RECORD amendment part (7) said messaging a class's parents had no v1 path) and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "No new follow-up rows; two additive amendments, FU-ATLAS-STUDENT-RECORD (K-12 part) and FU-ATLAS-ITEM-CUSTODY (daily item counts per office). followups-r2.json supersedes followups.json and is recorded as LEAN-L073-followups.json. Cites were checked at origin/main 2476b5bfb."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 144,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A087-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 146
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
