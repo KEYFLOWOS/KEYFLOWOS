@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L105",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2012.00-L105.json",
+  "sha256": "fbb0c3eefe2d73e5e3ff533f1154d0a0ad3a04818047a744e6ea6856bc218ddd"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "81c4fea942af754767b188c7e6a1cb3f76761eeac552661fff304855e97063b7"
+ },
+ "checked": "Occupational therapy aides (31-2012.00): sha256 verified; lean_check LEAN_OK; all 12 Core task texts, IDs, IM importances, the 3 Supplemental tasks and their importances (9402 4.38, 9412 3.34, 9411 3.08), 7 listed tools of 10 with Hot flags, the emerging task row emerging_tasks.csv:204 and occupation_data.csv:515 re-read from the pinned CSVs; every path:line read with git show on origin/main 3603e636e4; bookings (staff required, Complete only from CONFIRMED, No-show, cancel initiator, one notes field, slot clash on staff or on a service with no staff), Inventory door (revenue read) and stock (owned location, Free plan warehouses 0), Asset Registry (add and delete only, updateBusinessAsset has no web caller, content write, settings door, asset.* events), calendar event dialog and Mark done, document generator (operations write), Gmail (revenue write), Front desk and Staff presets, HEALTHCARE_STRICT tier and consents route (no web caller), public booking page; tested each of the four hands-on rows (9398, 9409, 9408, 9405) against L075, L076, L080, L098 to L103 and the other lean dossiers for status consistency; checked whether the unrated Supplemental tasks hide a gap; D-395, D-396 and OQ-A2-02, -03, -07 cites; followups.json (empty rows, L033 amendment shared with the other dossier) checked against all lean-L0* and lean-L1* followups and against WORK-LEDGER.json on main.",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Inconsistent status on 9398 'Encourage patients and attend to their physical needs to facilitate the attainment of therapeutic goals'. The row is partial 'for the session booking', but the booking is not a part of this duty: the row itself says the encouragement and physical help 'leave no business record', 'what is observed of the patient is clinical' and 'Not held: nothing more a business record should hold', and the booking is the clinic's appointment, not an input the duty uses or a record it produces. Duties that are purely physical or clinical, with nothing the product holds, are missing elsewhere (L099 dental assistants 556, 558, 559, 562; L099 hygienists 424). The partial label overstates coverage.",
+   "fix": "Rate 9398 missing (not held: hands-on care, nothing a business record holds), keep the session booking as context in the text, and update the 0 covered, 12 partial, 0 missing counts in productGapsNote, scopeStatement and the Core-duties note to 0, 11, 1."
+  },
+  {
+   "severity": "hold",
+   "text": "False absolute 'only' claims where another channel exists. (a) 9404: written instructions 'can be sent only by email through the business's Gmail', but the contact page also opens a WhatsApp conversation with the contact's WhatsApp number or phone (apps/web/src/components/contacts/contact-detail-info.tsx:305, 335-337), and a contact note can carry the instruction text. (b) 9406: 'a group programme can be held only as one booking under one contact with who attended as free text in its notes', but a calendar event (calendar.controller.ts:448-450) with a description (create-event-dialog.tsx:165-174) can carry a group session and its roster as free text, so booking is not the only way. (c) 9407: the aide 'can ask for it only as a contact task on the supplier's contact', but a contact note on the supplier, or a calendar event or its description, can carry the same request.",
+   "fix": "Drop 'only' in all three and name the alternatives: 9404 add the WhatsApp link and a contact note; 9406 add a calendar event description; 9407 add a contact note and a calendar event."
+  },
+  {
+   "severity": "minor",
+   "text": "Status of the other three hands-on rows. 9409 (transport patients), 9408 (demonstrate techniques) and 9405 (supervise crafts) are defensible as partial because the schedule tells the aide whom to bring when (9409) and the craft materials are stock (9408, 9405), but the text rates them 'partial only for the session booking' and each repeats the same booking sentence. If the author keeps them partial, the reason should be the real input (the schedule, the materials), not the session booking itself. Compare L080 (certified), where 'Select therapy activities' is missing and only the session-scheduling rows are partial.",
+   "fix": "Reword each row's reason to its real input, or rate them missing if no such input is intended."
+  },
+  {
+   "severity": "minor",
+   "text": "Supplemental 9402 'Evaluate the living skills and capacities of clients' has importance 4.38, higher than 10 of the 12 Core tasks. It is left unrated as clinical (D-395), which is consistent with L080 4259 (missing), but the dossier does not add a missing row for it. No product gap is hidden, since the result is a test result kept out by ruling.",
+   "fix": "Optional: add a one-line missing row for 9402 or keep the selection note as it is."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 12 Core tasks, importances, row numbers, the 3 Supplemental ratings and the emerging task; the 7 listed tools and Hot flags; every other cite (about 120) on current main; scope is the L080 restrictive default (D-395 and D-396 (1)) with OQ-A2-02, -03, -07 cited and not reopened; no row calls a hidden module usable (Procurement, Suppliers, Contact network, Assets library all treated as not counted); roleAccess is honest (Front desk has no revenue; Gmail needs revenue write; the document generator is only used by the owner at operations write, with settings read as the door; the Asset Registry needs content write for writes and the settings module for the door); ownedEvents 'booking.' has real emitters; licensing and T&T are UNVERIFIED with nothing invented; the HEALTHCARE_STRICT tier being set only through an API route no web page calls is true (no web caller found). Follow-up verdict: PASS. No new rows; every dossier gap is held by an existing draft or planned item, each cited id exists; the shared L033 amendment is accurate and new.",
+   "fix": "none"
+  }
+ ]
+}

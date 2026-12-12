@@ -1,0 +1,210 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A120-r1",
+  "ledgerSequence": "A120",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L105",
+  "timestampUtc": "2026-12-12T15:59:15Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L105",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "21-1092.00",
+    "31-2012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "21-1092.00",
+      "title": "Probation Officers and Correctional Treatment Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L105",
+      "authorBatch": "L105",
+      "payload": {
+        "file": "LEAN-21-1092.00-L105r2.json",
+        "sha256": "0146e3b24e172c612756fa897c552709eac87934f5c6bdcce7e96fb98f2f61c2",
+        "bytes": 73573,
+        "driveFileId": "1H7rmhWG3y8Z85UxbFSxjP9_xUaaMyZPy",
+        "receiptFile": "LEAN-21-1092.00-L105r2-receipt.json",
+        "receiptSha256": "17a8d839b0bd919231b132feeab7676ebddb2159f5fefeb744867ef383861941",
+        "receiptDriveFileId": "1YfwqU0Wp_inEip_U5PSTkshaEhyzJGmp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L105",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1092.00-L105r2-reviewer-sonnet-L105.json",
+        "sha256": "bcef0fcd99af5f5bb07a73aef71b2971e8b37083b00fd81eedf97b85e0532917",
+        "branchPath": "reviews/LEAN/REVIEW-21-1092.00-L105r2-reviewer-sonnet-L105.json",
+        "driveFileId": "1EyKu3hLF_n27aFhBOJh-1kloUEFbHtbP",
+        "receiptSha256": "013a60271edece3193f3a8c302e607d2a6acb8f5bc74fa5d5a366475b3826c59",
+        "receiptDriveFileId": "12ks3Rlx1llZ8z4eHZERfevwcFCE7F0VW",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-21-1092.00-L105.json, sha256 7414e3f53066689cc299a41fddd8ad5529d1eb95e09608cd1c4c7bea7c55f584, not certified) was held by the same reviewer: the scope called criminal records, court reports and drug-test results 'regulated content', an unsourced legal claim; records[1] said a status could be carried 'only' in Status, Lifecycle Stage or Tags; and row 1614 implied tags cannot be filtered. The fix: the author corrected it as r2 (revision {of L105, r 2}). 'Regulated content' is removed everywhere (scope and rows 1614, 1618, 1617, 1615, 1629): the rows now say the owner has not ruled on who may hold criminal-record, court-report or drug-test data (question 2 of this batch's FU-ATLAS-PUBLIC-BODY-SCOPE amendment), and any legal requirement and licensing is marked UNVERIFIED. The status workarounds include a custom field (contact-form.tsx:934-936) or a contact note, with 'only' removed. Row 1614 names tag and source search (use-database-state.ts:480-490) and the Contact Lists smart lists (contact-lists.tsx:265-269, 489-493); Lifecycle Stage is neither searched nor filtered; status stays partial. Also fixed: the custom-field cite (the read-only contact-detail-info.tsx:526 replaced by the editable contact-form.tsx:934-936) and completion invoicing in 1625 (completing a session raises its invoice when the service is priced, a balance is left, the booking has a contact and no invoice exists; bookings.service.ts:727, 927-1020). The same reviewer passed r2 (full JSON diff against r1: only the fields listed in revision.changes differ; new and changed cites read at origin/main 3603e636e4). Scope: the employer is a public body; no small-business customer is assumed, and the partial rows rest on a contracted programme provider whose existence is unverified, as the dossier discloses (the reviewer's r1 rating-basis minor, unchanged and left as a minor). Rated set: all 17 Core tasks; the 4 Supplemental tasks are left out with their reasons. Gaps (from the r2 dossier): 12 partial (1614, 1618, 1625, 1617, 20056, 1621, 1620, 20055, 1616, 1615, 1623, 1633), 5 missing (1628, 1624, 1631, 1629, 1622); 0 covered. The missing rows are acts of legal authority by a court, probation, parole or prison service, outside v1's audience pending the owner ruling asked in L033 FU-ATLAS-PUBLIC-BODY-SCOPE. Pre-certification fix, not a supersession: 21-1092.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor on r1, carried as a minor in the r2 PASS (not a hold): the partial rows, roles and the referral approval are written for a hypothetical contracted programme provider 'if one exists'; the dossier discloses this and assumes no small-business customer."
+        ],
+        "holdReview": {
+          "file": "REVIEW-21-1092.00-L105-reviewer-sonnet-L105.json",
+          "result": "HOLD",
+          "sha256": "ff1f95c74775f6ca22998fc03a4f30300bd3c55f7c40a42e6da481179811c2f3",
+          "payloadSha256": "7414e3f53066689cc299a41fddd8ad5529d1eb95e09608cd1c4c7bea7c55f584",
+          "branchPath": "reviews/LEAN/REVIEW-21-1092.00-L105-reviewer-sonnet-L105.json",
+          "driveFileId": "1MXjBc57zez5kxUaORvceCqLETJOX3o2U",
+          "receiptSha256": "5bb0ee832cac65198aae0539f80f96d5734bf973a131f182ef735f9c38d33686",
+          "receiptDriveFileId": "1GEgjF1PFTS2nczAe12lakAEWc3QsqOMK"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-1092.00-L105r2-reviewer-sonnet-L105.json",
+          "result": "PASS",
+          "sha256": "bcef0fcd99af5f5bb07a73aef71b2971e8b37083b00fd81eedf97b85e0532917",
+          "payloadSha256": "0146e3b24e172c612756fa897c552709eac87934f5c6bdcce7e96fb98f2f61c2"
+        }
+      }
+    },
+    {
+      "id": "31-2012.00",
+      "title": "Occupational Therapy Aides",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L105",
+      "authorBatch": "L105",
+      "payload": {
+        "file": "LEAN-31-2012.00-L105r3.json",
+        "sha256": "2dbbcdf13ab1045c8c471dcc43c2ce8885d39c93826298dac77c6d8d5f36c0f7",
+        "bytes": 56129,
+        "driveFileId": "1Nq33pGTxzcKYl06z5rktlr2WHNkMsDyS",
+        "receiptFile": "LEAN-31-2012.00-L105r3-receipt.json",
+        "receiptSha256": "f071bdb1f918663ed99b6139e1d163696371a7691cb2516719a0de0f36eea6be",
+        "receiptDriveFileId": "1vyuMJsB5Pb5CLIeGUF00EqS3yJjM60ej"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L105",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-2012.00-L105r3-reviewer-sonnet-L105.json",
+        "sha256": "2284db29b623cf3de4383b418d3bf47055d9a7d86eb6c3fe6bd7530f786a37cd",
+        "branchPath": "reviews/LEAN/REVIEW-31-2012.00-L105r3-reviewer-sonnet-L105.json",
+        "driveFileId": "1ltDAUNxW-iWIPcfOxhXN6QdkPUwQyO0T",
+        "receiptSha256": "0e7ac8ed3ece144b46d5fbd87dd35a6c1587f9ff175a800e19d18e68421d0137",
+        "receiptDriveFileId": "13YucZnAEDVFGHaCsjRs9yEtNJjZtuls5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload, the first lean dossier certified from a third revision. The r1 payload (LEAN-31-2012.00-L105.json, sha256 fbb0c3eefe2d73e5e3ff533f1154d0a0ad3a04818047a744e6ea6856bc218ddd, not certified) was held by the same reviewer: 9398 was partial although the booking is not part of the duty, and three 'only' claims were false (9404 email only, 9406 a group only as one booking, 9407 only as a contact task). r2 (LEAN-31-2012.00-L105r2.json, sha256 1ba68ea669c36c9e5c5ec2ec980806d5f2625ce65f6d369620c13f236c914cf8, not certified) fixed them: 9398 is missing (hands-on care with no business record); 9404 names Gmail (revenue write, which the aide lacks), the contact page's WhatsApp link (contact-detail-header.tsx:466) and notes; 9406 adds a calendar event listing the participants; 9407 names a contact task, a contact note or a calendar event; 9409, 9408 and 9405 rest on the schedule and materials stock, not the booking; Supplemental 9402 is added and rated missing as clinical. The same reviewer held r2: 9402 (importance 4.38) was said to be above 9 of the 12 Core tasks. r3 (revision {of L105, r 3}) says 10, which the reviewer and the coordinator both counted from task_ratings.csv (only 9398 at 4.49 and 9399 at 4.45 are higher); the same reviewer passed r3 (full JSON diff against r2: only batch, scopeStatement, coreDutiesSelectionNote, timing.r3Utc and the revision block differ). The r3 revision block lists only the r2-to-r3 change; the r2 change list from the r2 file's revision block is recorded here as r2Changes. Both holds are kept: notes.holdReview is the r1 HOLD; LEAN_BRIEF.md and lean_errors in tools/atlas_state.py define no field for a second hold, so notes.holdReviews lists both (r1 then r2). Rated set: all 12 Core tasks and Supplemental 9402; the other 2 Supplemental tasks are left out with their reasons. Gaps (from the r3 dossier): 11 partial (9399, 9400, 9403, 9409, 9404, 9406, 9408, 9401, 9407, 9405, 9410), 2 missing (9398, 9402); 0 covered. The clinical parts are held by owner ruling (D-395, D-396 (1)). Pre-certification fix, not a supersession: 31-2012.00 was never lean-certified before, so no supersedes.",
+        "r2Changes": {
+          "source": "revision block of LEAN-31-2012.00-L105r2.json (sha256 1ba68ea669c36c9e5c5ec2ec980806d5f2625ce65f6d369620c13f236c914cf8; not certified, not uploaded)",
+          "reason": "Review HOLD: 9398 was partial although the booking is not part of the duty; three false 'only' claims (9404 email only, 9406 group only as one booking, 9407 only as a contact task); with the reviewer's minors (9409, 9408, 9405 wording; Supplemental 9402 unrated) and a re-check of every 'only', 'cannot' and 'no field' claim",
+          "changes": [
+            "productGaps 9398: partial to missing; hands-on care with no business record, the booking named as not part of the duty",
+            "productGaps 9404: names three workarounds: Gmail at revenue write (which the aide lacks; roleAccess gives revenue read, the r1 'revenue none' was wrong), the contact page's WhatsApp link (contact-detail-header.tsx:466), and a contact note or booking note; status unchanged (partial)",
+            "productGaps 9406: a group programme can also be a calendar event listing the participants in its description; 'only' removed; status unchanged (partial)",
+            "productGaps 9407: the aide cannot file an Expense approval request (approval-request.service.ts:15-17) but can ask for an order as a contact task, a contact note or a calendar event; 'only' removed; status unchanged (partial)",
+            "productGaps 9409, 9408, 9405: each now says the partial rests on the schedule (and, for 9408 and 9405, the materials stock), not on the booking itself; status unchanged (partial)",
+            "coreDuties and productGaps: Supplemental 9402 (importance 4.38) added and rated missing by ruling (clinical evaluation); coreDutiesSelectionNote updated",
+            "records[3] basis: the cleaning log workaround names the event's description or a note; 'only' removed",
+            "roleAccess (aide, expenses): the order request names a contact task, a contact note or a calendar event",
+            "scopeStatement and productGapsNote: counts now 0 covered, 11 partial, 2 missing (9398, 9402)",
+            "batch L105r2, timing.r2Utc and this revision block added; followups.json unchanged"
+          ]
+        },
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-31-2012.00-L105-reviewer-sonnet-L105.json",
+          "result": "HOLD",
+          "sha256": "9b769b0e9eac0982705e6b58c3e01b11a3b8fb122c703cd1874c459489f20ff9",
+          "payloadSha256": "fbb0c3eefe2d73e5e3ff533f1154d0a0ad3a04818047a744e6ea6856bc218ddd",
+          "branchPath": "reviews/LEAN/REVIEW-31-2012.00-L105-reviewer-sonnet-L105.json",
+          "driveFileId": "1P61uun5uNtlIVQlbZlA2nOB1-9eHBxtu",
+          "receiptSha256": "4bb66ff4e34cf0e3e1cb4f69f1c3a7cabe79280ade28f29d583b9489ccbda44b",
+          "receiptDriveFileId": "1V0CtqeNerVZXveJojHH_EcMLZEzjG4dj"
+        },
+        "holdReviews": [
+          {
+            "file": "REVIEW-31-2012.00-L105-reviewer-sonnet-L105.json",
+            "result": "HOLD",
+            "sha256": "9b769b0e9eac0982705e6b58c3e01b11a3b8fb122c703cd1874c459489f20ff9",
+            "payloadSha256": "fbb0c3eefe2d73e5e3ff533f1154d0a0ad3a04818047a744e6ea6856bc218ddd",
+            "branchPath": "reviews/LEAN/REVIEW-31-2012.00-L105-reviewer-sonnet-L105.json",
+            "driveFileId": "1P61uun5uNtlIVQlbZlA2nOB1-9eHBxtu",
+            "receiptSha256": "4bb66ff4e34cf0e3e1cb4f69f1c3a7cabe79280ade28f29d583b9489ccbda44b",
+            "receiptDriveFileId": "1V0CtqeNerVZXveJojHH_EcMLZEzjG4dj",
+            "round": "r1"
+          },
+          {
+            "file": "REVIEW-31-2012.00-L105r2-reviewer-sonnet-L105.json",
+            "result": "HOLD",
+            "sha256": "88b3f7edb49a789fd4f94aaa5fadba99875f28a5a3b16bb99d02ee3de6eb65e0",
+            "payloadSha256": "1ba68ea669c36c9e5c5ec2ec980806d5f2625ce65f6d369620c13f236c914cf8",
+            "branchPath": "reviews/LEAN/REVIEW-31-2012.00-L105r2-reviewer-sonnet-L105.json",
+            "driveFileId": "1Q5JXgGzX04IRp33sLu1WEwd1BX_9dqVV",
+            "receiptSha256": "45001ea0eecfcd89cc47abd93c030db147f37c5fa75344a028aa501c679f30fe",
+            "receiptDriveFileId": "1ZECXggwBXOZatop5eQmkph3N0xztToX-",
+            "round": "r2"
+          }
+        ],
+        "fixReview": {
+          "file": "REVIEW-31-2012.00-L105r3-reviewer-sonnet-L105.json",
+          "result": "PASS",
+          "sha256": "2284db29b623cf3de4383b418d3bf47055d9a7d86eb6c3fe6bd7530f786a37cd",
+          "payloadSha256": "2dbbcdf13ab1045c8c471dcc43c2ce8885d39c93826298dac77c6d8d5f36c0f7"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L105-followups.json",
+    "sourceFile": "followups.json (batch folder L105; the batch's only followups file, unchanged through r2 and r3)",
+    "sha256": "81c4fea942af754767b188c7e6a1cb3f76761eeac552661fff304855e97063b7",
+    "driveFileId": "1ZW-zMdvneEpGGFeD7pWQJFkDyCyOKsVl",
+    "receiptSha256": "83eaa5e6437a7a31e865d46c0e46382bfe592c4883e55553588a5fafbc07fe8c",
+    "receiptDriveFileId": "1pAm82N6ym7WJl56m5hde0N7vaxJAD2fd",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-ups.",
+      "One amendment, FU-ATLAS-PUBLIC-BODY-SCOPE (L033): probation, parole and correctional services, with questions to the owner on whether contracted providers are in scope, who may hold criminal-record and drug-test data, and how onboarding treats these businesses.",
+      "followups.json is the batch's only followups file (unchanged; the reviewer passed it). Cites were checked at origin/main 0e48dcfa74 and re-read at 3603e636e4."
+    ]
+  },
+  "batchNotes": [
+    "21-1092.00 r1 held (the unsourced 'regulated content' legal claim, a false 'only' on where a status can be carried, and an implied tag-filter limit) and fixed as r2; its r1 HOLD is kept as notes.holdReview. 31-2012.00 r1 held (9398 status and three false 'only' claims) and r2 held (9402 'above 9' of the Core tasks, really 10), certified from r3; its r1 HOLD is notes.holdReview and both holds are listed in notes.holdReviews (no second-hold field is defined), and the r2 change list is recorded as notes.r2Changes. The PASS reviews and the three HOLD reviews are kept in reviews/LEAN.",
+    "No new follow-ups.",
+    "One amendment, FU-ATLAS-PUBLIC-BODY-SCOPE (L033): probation, parole and correctional services, with questions to the owner on whether contracted providers are in scope, who may hold criminal-record and drug-test data, and how onboarding treats these businesses.",
+    "followups.json is the batch's only followups file (unchanged; PASS), recorded as LEAN-L105-followups.json. Cites were checked at origin/main 0e48dcfa74 and re-read at 3603e636e4."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 208,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A119-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 210
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

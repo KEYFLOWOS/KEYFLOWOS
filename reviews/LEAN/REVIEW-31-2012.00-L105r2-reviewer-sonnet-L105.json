@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L105",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2012.00-L105r2.json",
+  "sha256": "1ba68ea669c36c9e5c5ec2ec980806d5f2625ce65f6d369620c13f236c914cf8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "81c4fea942af754767b188c7e6a1cb3f76761eeac552661fff304855e97063b7"
+ },
+ "priorReview": {
+  "file": "REVIEW-31-2012.00-L105-reviewer-sonnet-L105.json",
+  "sha256": "9b769b0e9eac0982705e6b58c3e01b11a3b8fb122c703cd1874c459489f20ff9",
+  "result": "HOLD"
+ },
+ "checked": "Occupational therapy aides (31-2012.00) r2 delta: sha256 verified; lean_check run from tools/lean_check.py taken from origin/atlas-coordination (84bd02c), LEAN_OK; full JSON diff against r1 (every added, changed and removed field listed and compared with the revision block); new and changed cites read at origin/main 3603e636e4; scan of every string for unsourced legal claims, 'only', 'cannot', 'no field' and strings ending mid-sentence. Diff touches batch, scopeStatement, coreDuties (9402 added with its CSV rows task_statements.csv:10168 and task_ratings.csv:88542, importance 4.38, re-read), productGaps 9398 (now missing), 9409, 9404, 9406, 9408, 9407, 9405, new 9402 row, records[3].basis, productGapsNote, roleAccess[4], coreDutiesSelectionNote, revision and timing, all listed in the revision block. Re-counted the Core importances against 4.38 for the claim 'above 9 of the 12 Core tasks'. Checked contact-detail-header.tsx:466 (WhatsApp link with the contact's phone), approval-request.service.ts:15-17 (Expense approval needs expenses write), calendar create-event-dialog.tsx:165-174, and that the aide's revenue access is read in roleAccess (r1 'revenue none' was wrong and is corrected).",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong derived O*NET fact. scopeStatement and coreDutiesSelectionNote say Supplemental 9402 (4.38) is 'above 9 of the 12 Core tasks'. The Core importances are 4.49, 4.45, 4.34, 4.31, 4.13, 4.12, 4.11, 4.01, 4.00, 3.96, 3.78, 3.55, so 4.38 is above 10 of them (everything except 9398 and 9399). The revision block and any other place that repeats the count need the same fix.",
+   "fix": "Change 'above 9 of the 12 Core tasks' to 'above 10 of the 12 Core tasks' in scopeStatement and coreDutiesSelectionNote (and anywhere else it recurs)."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else in the delta is correct. 9398 is now missing with the booking named as not part of the duty; counts 0 covered, 11 partial, 2 missing agree across productGapsNote and the rows. 9404 now names Gmail (revenue write, aide holds read), the WhatsApp link (contact-detail-header.tsx:466 exists) and notes with no 'only'. 9406 adds the calendar event listing participants; 9407 says the aide cannot file an Expense approval (true, needs expenses write) but can use a task, a note or a calendar event; records[3] drops 'only'; roleAccess[4] updated. 9409, 9408 and 9405 now state their partial rests on the schedule and the materials stock. 9402 is correctly missing as clinical and consistent with L080. No unsourced legal claim, no remaining false 'only', no string ends mid-sentence, and nothing outside the listed changes differs from r1. Follow-ups unchanged; PASS stands.",
+   "fix": "none"
+  }
+ ]
+}

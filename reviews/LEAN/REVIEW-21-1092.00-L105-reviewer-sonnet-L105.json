@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L105",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1092.00-L105.json",
+  "sha256": "7414e3f53066689cc299a41fddd8ad5529d1eb95e09608cd1c4c7bea7c55f584"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "81c4fea942af754767b188c7e6a1cb3f76761eeac552661fff304855e97063b7"
+ },
+ "checked": "Probation officers and correctional treatment specialists (21-1092.00): sha256 verified; lean_check LEAN_OK; all 17 Core task texts, Task IDs, Core/Supplemental split, IM importances (and the 4 Supplemental importances 4.18, 4.02, 3.67, 3.57), 10 listed tools and occupation_data.csv:285 re-read from the pinned CSVs; every path:line read with git show on origin/main 3603e636e4 (author used 0e48dcfa74; every cited line still matches, including the shifted schema.prisma cites); a repo-wide search for probation, parole, offender, inmate, criminal, curfew, drug test, restitution, court order finds only the employee-probation guidance the dossier names; the 5 missing rows (1628, 1624, 1631, 1629, 1622) checked as acts of state authority; the 12 partial rows checked against bookings (staff required, Complete only from CONFIRMED, one notes field, 42-day rebook), contact form and filters, Gmail (revenue write, no attachment, rich text), custom fields, stock (owned location, Free plan warehouses 0), Front desk and Staff presets, 'Only their book'; hidden-module treatment (crm_network, whatsapp inbox); ownedEvents booking.* emitters; approvals; licensing and T&T notes; compared with certified L033 (public-body rated partial on the role-holder's own generic tools) and L101 21-1015.00; followups.json amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE checked for accuracy and for novelty against every followups*.json and amendsDrafts in lean-L0* and lean-L1* and against WORK-LEDGER.json, BUILD-MAP-001.md and PROGRAMME-PLAN-001.json on main.",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Invented legal characterisation. scopeStatement says 'Criminal records, court reports and drug-test results are regulated content' as a fact. No source in the dossier, on main or in the pinned data says so, and the ttNote itself says who may hold such data and under what law is UNVERIFIED (counsel). The same paragraph then says 'no legal claim is made', which this sentence contradicts. The brief holds on any legal claim about criminal-record or drug-test data.",
+   "fix": "Reword to a non-claim, for example 'Criminal records, court reports and drug-test results may be restricted by law in Trinidad and Tobago; that was not checked (UNVERIFIED, counsel)'. Check the rest of the dossier and followups.json for the same word; the only other hits are the 'regulatedIndustry' flag name."
+  },
+  {
+   "severity": "hold",
+   "text": "False or misleading 'only' and filter claim about the status workaround. records[1].basis says 'a status can be carried only as a workaround in Status, Lifecycle Stage or Tags', but a business-defined custom field (which row 1614 itself uses for the referral reference) or a contact note can carry a status too. Row 1614 then says the Contacts page filters 'by neither Lifecycle Stage nor Tags', which leaves the reader to conclude a Tags-based status cannot be found. v1 search matches tags and source (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:480-490), and Contact Lists smart lists filter by status, tags, source and age (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:265-269, 489-493). The row is therefore wrong about what can be filtered.",
+   "fix": "Drop 'only' (say 'in Status, Lifecycle Stage, Tags or a custom field'). In row 1614 keep the true fact that the Contacts page chips filter by Status and relationship type, and add that search matches tags and source and that a Contact List can filter by status, tags, source and age."
+  },
+  {
+   "severity": "minor",
+   "text": "Rating basis. The scope says no small-business customer is assumed, yet the 12 partial rows, the roles (Programme caseworker, Administrator, Programme manager) and the approval 'Accept a referred person into the programme' are all written for a hypothetical contracted programme provider 'if one exists'. This is disclosed on every row and in roleAccessNote, so it is honest and not a fabricated fact, and the underlying product reads are correct. Certified L033 rated the public-body role-holder's own generic tools instead. The statuses would not change either way; the framing only makes the partial rows depend on a customer nobody has shown to exist.",
+   "fix": "Optional: say once that the partial rating means the generic tools would serve the role's scheduling, notes and email if any v1 business did this work, and keep the provider roles clearly marked as illustrative."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1614 says custom-field values are 'filled in on the contact page (contact-detail-info.tsx:526)'. That line renders them read-only (readOnly prop). Entry is in the contact form (apps/web/src/components/contacts/contact-form.tsx:936).",
+   "fix": "Cite contact-form.tsx:936 for entry and :526 for display."
+  },
+  {
+   "severity": "minor",
+   "text": "Completing a session also auto-issues a final invoice for the booking when a price applies (apps/server/src/modules/bookings/bookings.service.ts:727, 2719-2749), beside the review-request email that ownedEventsNote already flags. A provider whose participant is referred and not paying would not want it, and the dossier does not mention it.",
+   "fix": "Add the invoice to the ownedEventsNote caveat."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 17 Core tasks, importances and row numbers, the 4 Supplemental ratings and the 10 tools with Hot and In Demand flags; every other cite (about 110) on current main; 5 missing and 12 partial each consistent with the scope; the statement of public-body scope is honest (not ruled, UNVERIFIED who employs the role in T&T) and agrees with L033 and L101; ownedEvents 'booking.' has real emitters (bookings.service.ts:691, 713, 735, 760, 1939); roleAccess has no role using the document generator without operations write; Gmail needs revenue write; Front desk has no revenue; the 'Only their book' scope exists (team/page.tsx:609-616); the repo search finding no probation, parole, offender or court feature is true; no row calls a hidden module usable. Follow-up verdict: PASS. rows is empty and the single amendment to L033 FU-ATLAS-PUBLIC-BODY-SCOPE is accurate (cites, counts of 361 follow_ups, 106 in_flight, 171 owner_queue, and the search of BUILD-MAP, WORK-LEDGER and PROGRAMME-PLAN all verified) and new: no other followups*.json or amendsDrafts key in lean-L0* or lean-L1* mentions probation, parole, correctional services or offender records (L073 and L085 amend other drafts and touch the public-body question only for schools and assessors).",
+   "fix": "none"
+  }
+ ]
+}

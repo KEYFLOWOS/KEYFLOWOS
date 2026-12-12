@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L105",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1092.00-L105r2.json",
+  "sha256": "0146e3b24e172c612756fa897c552709eac87934f5c6bdcce7e96fb98f2f61c2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "81c4fea942af754767b188c7e6a1cb3f76761eeac552661fff304855e97063b7"
+ },
+ "priorReview": {
+  "file": "REVIEW-21-1092.00-L105-reviewer-sonnet-L105.json",
+  "sha256": "ff1f95c74775f6ca22998fc03a4f30300bd3c55f7c40a42e6da481179811c2f3",
+  "result": "HOLD"
+ },
+ "checked": "Probation officers (21-1092.00) r2 delta: sha256 verified; lean_check run from tools/lean_check.py taken from origin/atlas-coordination (84bd02c), LEAN_OK; full JSON diff against r1 (every added, changed and removed field listed and compared with the revision block); new and changed cites read at origin/main 3603e636e4; scan of every string for unsourced legal claims, 'only', 'cannot', 'no field' and strings ending mid-sentence. Diff touches only batch, scopeStatement, productGaps 1614, 1618, 1625, 1617, 1615 and 1629, records[1].basis, revision and timing.r2Utc, all listed in the revision block; counts unchanged (12 partial, 5 missing). Checked contact-form.tsx:934-936 (Structured Custom Fields entry), use-database-state.ts:480-490 (search matches tags and source, not Lifecycle Stage), contact-lists.tsx:265-269 and 489-493 (smart lists by status, tags, source, age), bookings.service.ts:727 and 927-1020 (final invoice on completion), and the new wording 'The owner has not ruled ... question (2)' against followups.json.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are repaired. 'Regulated content' is gone from the scope and from rows 1614, 1618, 1617, 1615 and 1629; the replacement says only that the owner has not ruled, cites question (2) of the PUBLIC-BODY-SCOPE amendment (which exists in followups.json) and marks any legal requirement and licensing UNVERIFIED (counsel). records[1] no longer says 'only' and names a custom field and a note; row 1614 now correctly says search matches tags and source and Contact Lists filter by status, tags, source and age, with Lifecycle Stage neither searched nor filtered. The r1 minors are also fixed: custom-field entry cite, completion invoicing in 1625 (conditions match bookings.service.ts), and 'only free text' dropped in 1618 and 1615. No unsourced legal claim and no false 'only' remains, and no string ends mid-sentence ('attended or not' is a record field name). Nothing outside the listed changes differs from r1. The rating-basis minor from r1 (hypothetical provider, disclosed) is unchanged and remains a minor.",
+   "fix": "none"
+  }
+ ]
+}

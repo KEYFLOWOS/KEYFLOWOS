@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L105",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2012.00-L105r3.json",
+  "sha256": "2dbbcdf13ab1045c8c471dcc43c2ce8885d39c93826298dac77c6d8d5f36c0f7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "81c4fea942af754767b188c7e6a1cb3f76761eeac552661fff304855e97063b7"
+ },
+ "priorReview": {
+  "file": "REVIEW-31-2012.00-L105r2-reviewer-sonnet-L105.json",
+  "sha256": "88b3f7edb49a789fd4f94aaa5fadba99875f28a5a3b16bb99d02ee3de6eb65e0",
+  "result": "HOLD"
+ },
+ "checked": "Occupational therapy aides (31-2012.00) r3 delta only: sha256 verified; lean_check from origin/atlas-coordination tools printed LEAN_OK; full JSON diff against r2 shows exactly these differences: batch (L105r3), scopeStatement and coreDutiesSelectionNote ('above 9' to 'above 10' of the 12 Core tasks), timing.r3Utc added, revision block replaced; no productGaps, roleAccess, coreDuties, records or other field changed. Recounted from task_ratings.csv: Core importances 4.49, 4.45, 4.34, 4.31, 4.13, 4.12, 4.11, 4.01, 4.00, 3.96, 3.78, 3.55, so 4.38 is above 10 of 12 (only 9398 and 9399 are higher). No remaining stale '9 of the 12' except as the quoted old text inside revision.changes[0]. Revision block read against LEAN_BRIEF.md.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r2 hold is repaired: both places now say 'above 10 of the 12 Core tasks', which is correct, and the diff shows nothing else changed. The revision block lists all three actual changes against r2.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Replacing the r2 revision block is acceptable. LEAN_BRIEF.md defines one top-level `revision` {of, r, reason, changes} whose change list describes the difference from the certified revision being superseded; it does not require a history of intermediate drafts. No L105 revision was ever certified (r1 and r2 were held), so the dossier is effectively new, and the r2 change list is preserved in the r2 file and in the r1 and r2 review files. The one caveat is that r3's changes list only the r2 to r3 delta, so a reader of r3 alone cannot see the r1 to r2 changes; if the recorder wants them in the payload, the author may merge the r2 lines into the r3 list, but this is optional and not a hold.",
+   "fix": "none"
+  }
+ ]
+}
