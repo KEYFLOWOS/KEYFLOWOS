@@ -906,8 +906,19 @@ def t_d52_lean_check(d):
     return not good and all(bads), f"good clean {not good}; each defect caught {bads}"
 
 
+def free_lean_id(d):
+    """An O*NET id the branch has not lean-certified, so the lean tests stay valid as real batches are recorded."""
+    import csv
+    taken = set(state(d).get("leanCertifiedIds") or [])
+    for r in csv.DictReader(open(os.path.join(ROOT, "research", "RP-DOSSIER-PURPOSE", "relevance.csv"))):
+        if r["universe"] == "ONET" and r["code"] not in taken:
+            return r["code"]
+    raise RuntimeError("no free id")
+
+
 @case("LC-D52a: a lean certification counts once, separately, with an independent PASS review on the branch")
 def t_d52_lean_ledger(d):
+    fid = free_lean_id(d)
     import hashlib
     pay = "f" * 64
     p = os.path.join(d, "reviews", "LEAN"); os.makedirs(p, exist_ok=True)
@@ -915,7 +926,7 @@ def t_d52_lean_ledger(d):
     open(os.path.join(p, "R.json"), "wb").write(raw)
     h = hashlib.sha256(raw).hexdigest()
     def ent(**over):
-        x = {"id": "41-2031.00", "authorSession": "S-author", "payload": {"file": "L.json", "sha256": pay}, "leanCheck": "LEAN_OK",
+        x = {"id": fid, "authorSession": "S-author", "payload": {"file": "L.json", "sha256": pay}, "leanCheck": "LEAN_OK",
              "review": {"session": "S-rev", "model": "sonnet", "result": "PASS", "file": "R.json", "sha256": h}}
         x.update(over); return x
     def run_(n, x, rec="S-recorder", ts="2026-12-12T02:00:00Z", twice=False):
@@ -944,6 +955,7 @@ def t_d52_lean_ledger(d):
 
 @case("LC-D52a: a reviewed lean revision replaces the certified one, counts once, and must name what it replaces")
 def t_d52_lean_supersede(d):
+    fid = free_lean_id(d)
     import hashlib
     p = os.path.join(d, "reviews", "LEAN"); os.makedirs(p, exist_ok=True)
     def rev(pay, name):
@@ -953,7 +965,7 @@ def t_d52_lean_supersede(d):
     a, b = "a" * 64, "b" * 64
     ha, hb = rev(a, "RA.json"), rev(b, "RB.json")
     def ent(pay, h, rf, **over):
-        x = {"id": "41-2031.00", "authorSession": "S-author", "payload": {"file": "L.json", "sha256": pay}, "leanCheck": "LEAN_OK",
+        x = {"id": fid, "authorSession": "S-author", "payload": {"file": "L.json", "sha256": pay}, "leanCheck": "LEAN_OK",
              "review": {"session": "S-rev", "model": "sonnet", "result": "PASS", "file": rf, "sha256": h}}
         x.update(over); return x
     first = "CL-LEAN-TEST-A996-r1.json"
