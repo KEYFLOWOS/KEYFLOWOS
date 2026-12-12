@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L081",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-9011.01-L081.json",
+  "sha256": "75b09a48dc07cf83fdfd74821920dca709a6151d7ba21ba39c6af2c43d26e7d6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4273050b2aa53c06e167695aa1220f70ecb51002cfb0c382220362f3b3a8273c"
+ },
+ "result": "PASS",
+ "checked": "39-9011.01 Nannies, origin/main 961cb09097 (fetched). Payload and followups hashes matched; lean_check LEAN_OK. O*NET: all 19 task rows (11910-11928), the 11 selected duties' text, type and IM importance with their task_ratings line numbers, the 8 physical-duty importances, the 5 software rows (25674-25678; Excel and Word Hot, none In Demand) and the description row 614 match the pinned CSVs. Product: read about 110 distinct path:line cites with git show origin/main. Verified: no nanny/childcare/babysit/daycare/au pair text outside tests; onboarding 'nanny agency' matches only 'agency' by substring and 'nanny service' falls back to consulting (industry-templates.ts:121, 182-196); booking drawer Create Invoice and the server bills service.price less deposit (bookings.service.ts:996, 1006); in-app booking form requires a staff member (booking-form.tsx:245); confirmation email (flow.listener.ts:455-462) and Gmail reminder (bookings.service.ts:411-426); booking notes endpoint at bookings write and the drawer Notes edit; calendar dialog sends no contact and CalendarEvent has no repeat field, Mark done at event-drawer.tsx:305; Staff preset (team/page.tsx:114, 126) and 'Only their book' scope (:603-616); Gmail send at revenue write, plain to/subject/htmlBody so no attachment, rich-text editor (email-editor.tsx:146-170); caregiver endpoints have no web caller (API-only); schema has no medication, allerg, temperature, dosage, immunis or vaccin field and no mileage, odometer or kilomet text beyond chart-of-accounts-seeder.service.ts:117; ConsentRecord types (schema.prisma:11397); DocumentInstance, StaffMember and Skill fields; documents.controller.ts:21 operations write, with the coordinator holding operations write and settings read and the nanny neither (no generator use by a role without operations write); Time tracking, Client portal, Connectors, Evidence and Automations are in V1_HIDDEN_MODULES and none is counted as coverage; the Reimbursed tab tag (expenses/page.tsx:95-96) and the expense form tags field; D-395 and D-396 at BUILD-MAP-001.md:1400-1401. ownedEvents ['booking.']: emitters at bookings.service.ts:1939, 713, 1033 and bridge pattern line 32. Licensing and T&T are UNVERIFIED and state nothing. Follow-ups: rows is empty; the single amendment to FU-ATLAS-CHILDCARE-DAY (L045) is additive (A family instructions sheet, B day record and report for one family, C family-readable schedule, D trip log and per-km charge); no health record is proposed and medication stays behind the L045 ruling and OQ-A2-03 (open at WORK-LEDGER.json:9188). Nothing in WORK-LEDGER (361 follow_ups) or any /home/user/work/lean-L0*/followups*.json mentions a trip log, per-km charge or family instructions sheet. Every claim of a parent or family reading something in-app is correctly refused: Client portal deferred (v1-modules.ts:696-704), caregiver links API-only, so nothing is counted.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: 11 partial rows, no covered row; all hidden-module statuses are stated as hidden and not counted; no absolute claim in the list of known false claims appears (no 'no note fields', no 'no scheduled reminders', no 'bed cannot be booked', no payment-terms or Gmail-formatting claim). The upload claim is not written as complete.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 21071 and the scope text say a 'reimbursable' tag puts a purchase on the Expenses page's Reimbursed tab. The status function (expenses/page.tsx:80-96) returns void, bill, missing-receipt, needs-review and recurring first, so the tag shows only for a paid expense that has a receipt and a category and is not recurring.",
+   "fix": "Add 'once it has a receipt and a category' to the tag clause."
+  },
+  {
+   "severity": "minor",
+   "text": "OQ-ALA-R9 is the open question on client money (trust accounts) for professional services; applying it to a family's float is by analogy, as the dossier's own wording ('client money') implies.",
+   "fix": "Say 'by analogy with' when citing it for the family's float."
+  }
+ ]
+}

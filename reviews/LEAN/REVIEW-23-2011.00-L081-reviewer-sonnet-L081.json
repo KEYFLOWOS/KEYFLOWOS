@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L081",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-2011.00-L081.json",
+  "sha256": "f278070e214170f7cc2ec581eee76a920b9d85931e2fa3cbe3580e1bfda99a30"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4273050b2aa53c06e167695aa1220f70ecb51002cfb0c382220362f3b3a8273c"
+ },
+ "result": "PASS",
+ "checked": "23-2011.00 Paralegals and Legal Assistants, origin/main 961cb09097 (fetched). Payload and followups hashes matched; lean_check LEAN_OK. O*NET: all 12 task rows (task_statements 5836-5847, 6 Core and 6 Supplemental, Incumbent 08/2024), the 10 selected duties' text and type, the 12 IM importances with their task_ratings line numbers, all 18 listed software rows (97 in the occupation, 18745-18841; Hot and In Demand flags as stated in toolsNote) and description row 297 match the pinned CSVs. Product: read about 125 distinct path:line cites with git show origin/main. Verified: the document generator needs operations write (documents.controller.ts:21) and Settings read as the door (settings/page.tsx:19, nav-config.ts:276); the Paralegal role holds both, and the Supervising attorney holds operations write for Approved; the catalogue is the business's own papers (document-taxonomy.ts:189-324) and types are created only in seed.service.ts:225; DocumentInstance has no client or matter link; Gmail send is revenue write with to/subject/htmlBody only (no attachment), and no web page reads a Gmail thread; no affidavit/pleading/subpoena/docket/probate/conveyanc text outside tests; the calendar dialog sends no contact or matter and ALL_TYPES has no hearing or deadline type; CalendarEvent holds one contactId, staffId and assigneeId (schema.prisma:3061-3063); custom field is unique per contact and definition (:2726); tags and manual lists exist as cited; contact tasks have a v1 UI (client.ts addContactTask; tasks page) so contact_task. has an emitter at crm-timeline.service.ts:706, booking. at bookings.service.ts:1939 and expense. at expenses.service.ts:687 (ownedEvents are all emitted; 'legal.' correctly not listed); Projects, Time tracking, Retainers, Contracts and Fixed assets are in V1_HIDDEN_MODULES and are stated as hidden and not counted, with matters as projects deferred and never counted; the quote acceptance link and terms version (commerce.controller.ts:1255-1270); uploads: the list is stated as not exhaustive and the claim that none files a document against a contact, matter or generated document holds (checked every useUpload and file input in apps/web/src). Approved: documents.service.ts:497-505 writes approvalStatus APPROVED and approvedAt only, DocumentVersion.approvedBy (schema.prisma:7065) is not written by any documents code, so the author's claim is true (recorded here: it contradicts the L037 and L043 drafts). Follow-ups: rows is empty; the amendment to FU-ATLAS-LEGAL-PRACTICE-SCOPE adds items (12) filing and service log, (13) exhibit and witness lists and (14) estate inventory with appraised values, which are not in L037 items (1)-(6) or L043 items (7)-(11), and rules on nothing: (14) is held behind OQ-ALA-R9 (open, WORK-LEDGER.json:9260) and T&T rules are UNVERIFIED; WORK-LEDGER and every lean followups file have no exhibit, witness-list or filing-log row. Statuses 7 partial and 3 missing (23994, 18492, 1642) agree with the L043 and L037 treatment of client documents.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: gap statuses, roleAccess (generator needs operations write plus settings read, both held), approvals, ownedEvents, licensing UNVERIFIED and T&T UNVERIFIED. No known false claim appears (no payment-terms, resource-booking, Gmail-formatting, document-write-hidden or upload-completeness claim).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Business document Approved: verified. The status select offers Draft, In Review, Approved, Archived (documents/[instanceId]/page.tsx:904-913) and the server stamps the version's time only (documents.service.ts:504). Contradicts the L037 and L043 drafts, which assume a named approver; recorded as asked, not a defect of this dossier.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up item (13) partly overlaps L043 item (8), which already asks for interview and evidence notes per matter (client and witness, evidence received). The exhibit numbering and the summons and attendance fields on witnesses are new.",
+   "fix": "Say 'beyond L043 item (8)' in the note."
+  },
+  {
+   "severity": "minor",
+   "text": "The 23994 row calls the case 'missing' while the generator can draft, edit and approve the business's own contracts (Service Agreement, NDA). The row says so in the same text and it matches the L043 20877 rating, so the status stands.",
+   "fix": "none"
+  }
+ ]
+}

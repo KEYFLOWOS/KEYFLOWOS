@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L081",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-9011.01-L081r2.json",
+  "sha256": "f2ec80e6e281f00936bc3d6efceb75c746051489cb6a1dc09e3635d4a3d39348"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ca4f31df84b769c99792bfb9a90ac9b4d55084aff4bfa875f2ef2dc496ecda23"
+ },
+ "priorReview": {
+  "file": "REVIEW-39-9011.01-L081-reviewer-sonnet-L081.json",
+  "sha256": "bcfdd2d162aa6ffd5586986b951cc54a260fff195920cff105098240f52183e3",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "39-9011.01 r2, delta recheck on origin/main 961cb09097. Both sha256 matched; lean_check LEAN_OK; JSON of both files parses and the edited rows end intact (no truncation). Field-by-field diff of r2 against r1: only batch L081r2, the revision block (of L081, r 2, reason, 3 changes), timing.r2Utc, approvals row 'Spend the family's money' (OQ-ALA-R9 by analogy), and productGaps 2366 and 21071 (product and followUp) differ; every other row, role, event and O*NET field is identical. The Reimbursed wording is correct: expenses/page.tsx:79-96 returns void, bill, missing receipt, needs review and recurring before the reimbursable tag, and schema.prisma:4956 (status) and :4964 (categoryId) are the cited fields. OQ-ALA-R9 is now stated as asking about client money in trust for professional services and applied to the family's float only by analogy in every place it appears. followups-r2.json versus followups.json: rows (empty), checkedAgainst and notDrafted unchanged; differences are the revision and timing blocks, the CHILDCARE-DAY amendment (dossier named L081r2, float reworded by analogy, still no child health record, items A-D unchanged) and the OQ-ALA-R9 entry in referencedNotRedrafted. The paralegal amendment (LEAN-23-2011.00-L081, unchanged dossier) item (13) now names the L043 item (8) overlap and keeps only the numbered exhibit list and per-witness attendance, with the summons moved to item (12) as a process served (item (12) already covers subpoenas); items (12)-(14) remain additive, rule on nothing, and (14) stays behind OQ-ALA-R9 with T&T UNVERIFIED. Verdict on followups-r2.json: PASS; all four revision.changes entries match the actual diffs.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors are repaired and accurate; the revision field lists every change and nothing else differs. Statuses stay 11 partial. followups-r2.json verdict: PASS.",
+   "fix": "none"
+  }
+ ]
+}

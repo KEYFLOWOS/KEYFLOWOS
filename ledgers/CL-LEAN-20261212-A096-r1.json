@@ -1,0 +1,158 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A096-r1",
+  "ledgerSequence": "A096",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L081",
+  "timestampUtc": "2026-12-12T12:15:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L081",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-9011.01",
+    "23-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-9011.01",
+      "title": "Nannies",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L081",
+      "authorBatch": "L081",
+      "payload": {
+        "file": "LEAN-39-9011.01-L081r2.json",
+        "sha256": "f2ec80e6e281f00936bc3d6efceb75c746051489cb6a1dc09e3635d4a3d39348",
+        "bytes": 43084,
+        "driveFileId": "1NJwYWckhiAw8QLuRc1J3yznv3kMbbk8O",
+        "receiptFile": "LEAN-39-9011.01-L081r2-receipt.json",
+        "receiptSha256": "89f5d6a5bae8bab901c615f0206ee79dc089aa5baedc340de21590edf5f0fc65",
+        "receiptDriveFileId": "13nw44zzeGD8ckp7ssqmvHMZNss7J0OaM"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L081",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-9011.01-L081r2-reviewer-sonnet-L081.json",
+        "sha256": "b6b73856a8d51f031e03810fd9d57137fdb879088302390b4a0fad9f43447938",
+        "branchPath": "reviews/LEAN/REVIEW-39-9011.01-L081r2-reviewer-sonnet-L081.json",
+        "driveFileId": "1eoQ-SyN2o9fAk6VV14bYTjArt5TtpE6G",
+        "receiptSha256": "2201ecd57c16d4a87674a6afb9ba8ceabfaed66beb8173d7af24e69234c247c4",
+        "receiptDriveFileId": "1f04ftZ9Gj3u3X76SilzMs67NzZCwr5WL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-39-9011.01-L081.json, sha256 75b09a48dc07cf83fdfd74821920dca709a6151d7ba21ba39c6af2c43d26e7d6, not certified) passed review first time with two minor findings, which the author fixed as r2 (revision {of L081, r 2}). The fixes: the 'reimbursable' tag reaches the Expenses page's Reimbursed tab only for a paid expense that has a receipt and a category and is not recurring, else it shows as Missing receipt or Needs review (apps/web/src/app/app/expenses/page.tsx:79-96; schema.prisma:4956, 4964), in productGaps 2366 and 21071 (statuses stay partial); OQ-ALA-R9 (client money held in trust by professional services) is cited only by analogy for the family's float, in productGaps 2366 and 21071 and the approvals row 'Spend the family's money'. The same reviewer passed r2 by delta recheck on origin/main 961cb09097 (only the listed changes plus batch, revision block and timing.r2Utc differ). Gaps: 11 partial. No child health record is proposed (medication stays behind the L045 ruling and OQ-A2-03). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 39-9011.01 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (Reimbursed tab also needs a receipt and a category and must not be recurring, expenses/page.tsx:79-96; OQ-ALA-R9 applies to the family's float only by analogy) were both fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-39-9011.01-L081-reviewer-sonnet-L081.json",
+          "result": "PASS",
+          "sha256": "bcfdd2d162aa6ffd5586986b951cc54a260fff195920cff105098240f52183e3",
+          "payloadSha256": "75b09a48dc07cf83fdfd74821920dca709a6151d7ba21ba39c6af2c43d26e7d6",
+          "branchPath": "reviews/LEAN/REVIEW-39-9011.01-L081-reviewer-sonnet-L081.json",
+          "driveFileId": "1ZXlE_AEtnW4ezhLJnlCAMB0eh9sC2qND",
+          "receiptSha256": "e9b85097442062456c28be86eaae62f885cb79e162eb1fc1b402dd46c5116e4b",
+          "receiptDriveFileId": "1FAO3cBh7tmTec2EAgB_0QjW4YFjPEgWM",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-9011.01-L081r2-reviewer-sonnet-L081.json",
+          "result": "PASS",
+          "sha256": "b6b73856a8d51f031e03810fd9d57137fdb879088302390b4a0fad9f43447938",
+          "payloadSha256": "f2ec80e6e281f00936bc3d6efceb75c746051489cb6a1dc09e3635d4a3d39348"
+        }
+      }
+    },
+    {
+      "id": "23-2011.00",
+      "title": "Paralegals and Legal Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L081",
+      "authorBatch": "L081",
+      "payload": {
+        "file": "LEAN-23-2011.00-L081.json",
+        "sha256": "f278070e214170f7cc2ec581eee76a920b9d85931e2fa3cbe3580e1bfda99a30",
+        "bytes": 39641,
+        "driveFileId": "1eAdiNrKTEz0ljdPvUEsQQxqYxqBUHwPP",
+        "receiptFile": "LEAN-23-2011.00-L081-receipt.json",
+        "receiptSha256": "bb621027c624e76ae5137d6c551049a9c430332cd5dc1ee57fbdebd527ad3d87",
+        "receiptDriveFileId": "16hHXA4PtN1KDAvVnxMUybhKmJZTY9z8H"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L081",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-23-2011.00-L081-reviewer-sonnet-L081.json",
+        "sha256": "c2820cc545a01b79c4e54c6c9908b980e86d0ec206cfcd53cc43275ee8bb043e",
+        "branchPath": "reviews/LEAN/REVIEW-23-2011.00-L081-reviewer-sonnet-L081.json",
+        "driveFileId": "1Bt9joEqvt6-QFkMpZMP6krKdiF5_WcJg",
+        "receiptSha256": "33e6099b82f237fc63567aab0c4398dce6449d1ab1f5fd40cd568fd3f8da3102",
+        "receiptDriveFileId": "1ZuwCuoXlpElS1NFTBnNS9m9MP5aDMEcq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original r1 payload; passed first time, no hold. The reviewer read about 125 path:line cites on origin/main 961cb09097. Gaps: 7 partial and 3 missing (23994, 18492, 1642), matching the L037 and L043 treatment of client documents. Verified: a business document can be marked Approved (the status select offers Draft, In Review, Approved, Archived, documents/[instanceId]/page.tsx:904-913), which records the time but not who approved it (documents.service.ts:504 writes approvalStatus APPROVED and approvedAt only; DocumentVersion.approvedBy, schema.prisma:7065, is written by no documents code). This contradicts the L037 and L043 drafts, which assume a named approver, and is queued for the owner-approved correction pass (task #8); it is not a defect of this dossier. Projects, Time tracking, Retainers, Contracts and Fixed assets are hidden in v1 and not counted.",
+        "minorFindings": [
+          "Reviewer minor on followups.json: LEGAL-PRACTICE-SCOPE item (13) partly overlapped L043 item (8); fixed in followups-r2 (item 13 names the overlap).",
+          "Reviewer minor, no fix: row 23994 is rated missing although the generator can draft the business's own contracts; the row says so and matches the L043 20877 rating, so the status stands."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L081-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L081; supersedes r1's followups.json: CHILDCARE-DAY float cited against OQ-ALA-R9 by analogy and names the L081r2 dossier; LEGAL-PRACTICE-SCOPE item (13) names its overlap with L043 item (8) and the summons moves to item (12); rows, other amendments, checkedAgainst and notDrafted unchanged)",
+    "sha256": "ca4f31df84b769c99792bfb9a90ac9b4d55084aff4bfa875f2ef2dc496ecda23",
+    "driveFileId": "1F0MtXMpfF-6ytQqE01n5yV1lu5uMujjO",
+    "receiptSha256": "4164dc54c6dcfd0c2fa7331b377294d17327e3b9f1278d580136630b46031ac8",
+    "receiptDriveFileId": "1sNWfQtG9WVINSrt9aPbcHeTl5bvKFs_R",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up rows (rows is empty).",
+      "Two additive amendments: FU-ATLAS-CHILDCARE-DAY (L045: care in the family home, a family instructions sheet, the day record for one family, a family schedule and a trip log) and FU-ATLAS-LEGAL-PRACTICE-SCOPE (L037 r2: items (12)-(14); item (13) names its overlap with L043 item (8); item (14) is behind OQ-ALA-R9; T&T rules UNVERIFIED).",
+      "followups-r2.json supersedes followups.json; the r2 review passed it.",
+      "Cites were checked at origin/main 961cb09097."
+    ]
+  },
+  "batchNotes": [
+    "39-9011.01 r1 passed with two minor findings and was reissued as r2; its entry keeps the r1 PASS review as notes.priorReview. 23-2011.00 passed first time and is certified from r1. All three reviews are kept in reviews/LEAN.",
+    "No new follow-up rows; two additive amendments: CHILDCARE-DAY (L045: care in the family home, instructions, day record, family schedule, trip log) and LEGAL-PRACTICE-SCOPE (L037 r2: items 12-14; item 13 names its overlap with L043 item 8; item 14 is behind OQ-ALA-R9; T&T rules UNVERIFIED). followups-r2 supersedes followups. Cites were checked at origin/main 961cb09097.",
+    "Business document Approved records the time but not the approver (documents.service.ts:504), contradicting the L037 and L043 drafts; queued for the owner-approved correction pass (task #8)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 160,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A095-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 162
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
