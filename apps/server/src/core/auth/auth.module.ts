@@ -6,6 +6,7 @@ import { AdminGuard } from './admin.guard';
 import { BusinessGuard } from './business.guard';
 import { OptionalAuthGuard } from './optional-auth.guard';
 import { ModuleScopeGuard } from './module-scope.guard';
+import { DefaultDenyAuthGuard } from './default-deny-auth.guard';
 import {
   ACCOUNT_LOCKOUT_POLICY,
   AccountLockoutService,
@@ -22,6 +23,7 @@ import {
     BusinessGuard,
     OptionalAuthGuard,
     ModuleScopeGuard,
+    DefaultDenyAuthGuard,
     { provide: ACCOUNT_LOCKOUT_POLICY, useValue: DEFAULT_LOCKOUT_POLICY },
     AccountLockoutService,
   ],
@@ -33,6 +35,7 @@ import {
     BusinessGuard,
     OptionalAuthGuard,
     ModuleScopeGuard,
+    DefaultDenyAuthGuard,
     AccountLockoutService,
   ],
 })
