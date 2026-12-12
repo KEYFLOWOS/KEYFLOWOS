@@ -292,7 +292,7 @@ describe('first manual payment on a fresh tenant (the commerce.service recordPay
 
     // Committed Payment row (fresh read, outside the transaction).
     const row = await db.payment.findUnique({ where: { id: payment.id } });
-    expect(row).toMatchObject({
+    expect(row ? { ...row, amount: Number(row.amount) } : row).toMatchObject({
       businessId: ID.bizPay,
       invoiceId: ID.invoice,
       amount: 100,

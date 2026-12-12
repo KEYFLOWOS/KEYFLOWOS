@@ -606,7 +606,7 @@ export class KeyCortexContextV2Service {
       const overdueTotal = overdueInvoices.reduce((s: any, i: any) => s + (i.total || 0), 0);
 
       const collectionRate = (totalBilled._sum.total || 0) > 0
-        ? Math.round(((totalPaid._sum.amount || 0) / (totalBilled._sum.total || 1)) * 100)
+        ? Math.round((Number(totalPaid._sum.amount || 0) / (totalBilled._sum.total || 1)) * 100)
         : 0;
 
       const avgInvoiceValue = invoicesThisMonth.length > 0
@@ -644,7 +644,7 @@ export class KeyCortexContextV2Service {
         recentPayments: recentPayments.map((p: any) => ({
           id: p.id,
           contactName: contactDisplayName(p.invoice?.contact),
-          amount: p.amount || 0,
+          amount: Number(p.amount || 0),
           date: p.createdAt,
           method: p.method || 'unknown',
         })),
@@ -1491,7 +1491,7 @@ export class KeyCortexContextV2Service {
         select: { amount: true },
       });
       newPayments += payments.length;
-      const paymentTotal = payments.reduce((s: any, p: any) => s + (p.amount || 0), 0);
+      const paymentTotal = payments.reduce((s: any, p: any) => s + Number(p.amount || 0), 0);
       if (newPayments > 0) {
         changes.push({
           module: 'commerce',

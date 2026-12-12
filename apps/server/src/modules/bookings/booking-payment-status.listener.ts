@@ -106,8 +106,8 @@ function paidInFullSinceReopened(rows: SettlementInvoice['payments'], billedCent
   let netCents = 0;
   let paidInFull = false;
   for (const row of readStoredPayments(rows)) {
-    if (row.status === 'SUCCESSFUL') netCents += toCents(row.amount);
-    else if (row.status === 'REFUNDED') netCents -= Math.abs(toCents(row.amount));
+    if (row.status === 'SUCCESSFUL') netCents += toCents(Number(row.amount));
+    else if (row.status === 'REFUNDED') netCents -= Math.abs(toCents(Number(row.amount)));
     else continue;
     if (netCents <= 0) paidInFull = false;
     else if (netCents >= billedCents) paidInFull = true;

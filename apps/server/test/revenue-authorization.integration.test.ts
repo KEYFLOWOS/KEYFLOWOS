@@ -2029,7 +2029,7 @@ describe('R0-20b-LEGACY-STRIPE-WEBHOOK-DOOR: G16 — the anonymous, tenantless c
     expectNoCanary(res.body);
     const rows = await db.payment.findMany({ where: { invoiceId: copy } });
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({
+    expect({ ...rows[0], amount: Number(rows[0].amount) }).toMatchObject({
       businessId: ID.bizA,
       status: 'SUCCESSFUL',
       amount: 100,

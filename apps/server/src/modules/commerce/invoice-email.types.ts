@@ -13,12 +13,12 @@ export interface InvoiceEmailContactSlim {
 export interface InvoiceEmailItemSlim {
   description: string;
   quantity: number;
-  unitPrice: number | string;
+  unitPrice: number | string | { toNumber(): number };
 }
 
 export interface InvoiceEmailPaymentSlim {
   status: string;
-  amount: number;
+  amount: number | string | { toNumber(): number };
 }
 
 export interface InvoiceEmailBusinessSlim {
@@ -54,13 +54,13 @@ export interface InvoiceForEmail {
   contactId?: string | null;
   invoiceNumber: string;
   status: string;
-  total: number | string;
-  subtotal?: number | string | null;
+  total: number | string | { toNumber(): number };
+  subtotal?: number | string | { toNumber(): number } | null;
   taxRate?: number | string | null;
-  taxAmount?: number | string | null;
+  taxAmount?: number | string | { toNumber(): number } | null;
   discountType?: string | null;
-  discountValue?: number | string | null;
-  discountAmount?: number | string | null;
+  discountValue?: number | string | { toNumber(): number } | null;
+  discountAmount?: number | string | { toNumber(): number } | null;
   currency: string;
   notes?: string | null;
   issueDate?: Date | string | null;

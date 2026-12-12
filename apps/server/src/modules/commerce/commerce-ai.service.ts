@@ -40,7 +40,7 @@ const MONEY_ROW_WHERE = { status: { in: ['SUCCESSFUL', 'REFUNDED'] } } satisfies
  * payment it stood for plus its refund, so it counts once. A count, not an
  * amount: money itself is read through balanceOfStoredRows.
  */
-function paymentsReceived(rows: ReadonlyArray<{ amount: number | string; status: string }>): number {
+function paymentsReceived(rows: ReadonlyArray<{ amount: number | string | { toNumber(): number }; status: string }>): number {
   let count = 0;
   for (const entry of readStoredPayments(rows)) {
     if (entry.status === 'SUCCESSFUL') count += 1;

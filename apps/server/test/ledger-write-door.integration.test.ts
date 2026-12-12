@@ -2347,7 +2347,7 @@ describe('M30: real-database trial balance after payment, refund and void', () =
     // REFUNDED row; what is settled is their net.
     const refunded = await db.invoice.findUnique({ where: { id: ID.invRefund }, include: { payments: true } });
     expect(refunded.payments.map((p: any) => p.status).sort()).toEqual(['REFUNDED', 'SUCCESSFUL']);
-    const settled = refunded.payments.reduce((s: number, p: any) => s + (p.status === 'REFUNDED' ? -Math.abs(p.amount) : p.amount), 0);
+    const settled = refunded.payments.reduce((s: number, p: any) => s + (p.status === 'REFUNDED' ? -Math.abs(Number(p.amount)) : Number(p.amount)), 0);
     expect(await arNet(ID.invRefund)).toBe(Number(refunded.total) - settled);
 
     // Every AR posting is attributable to one of the invoices above.

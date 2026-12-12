@@ -300,7 +300,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
       where: { invoiceId: inv.id },
     });
     expect(payments, 'PAID marketplace invoice must have exactly 1 Payment row').toHaveLength(1);
-    expect(payments[0]).toMatchObject({
+    expect({ ...payments[0], amount: Number(payments[0].amount) }).toMatchObject({
       businessId: ID.bizA,
       invoiceId: inv.id,
       status: 'SUCCESSFUL',
@@ -350,7 +350,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
     expect(noMethodInv).toBeTruthy();
     const noMethodPayments = await db.payment.findMany({ where: { invoiceId: noMethodInv.id } });
     expect(noMethodPayments).toHaveLength(1);
-    expect(noMethodPayments[0]).toMatchObject({
+    expect({ ...noMethodPayments[0], amount: Number(noMethodPayments[0].amount) }).toMatchObject({
       businessId: ID.bizA,
       status: 'SUCCESSFUL',
       amount: 80,
@@ -499,7 +499,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
       where: { businessId: ID.bizA, invoiceId: raceInvoices[0].id },
     });
     expect(racePayments, 'concurrent paid events must produce exactly 1 payment row').toHaveLength(1);
-    expect(racePayments[0].amount).toBe(310);
+    expect(Number(racePayments[0].amount)).toBe(310);
     expect(racePayments[0].method).toBe('card');
   });
 
@@ -747,7 +747,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
         where: { businessId: ID.bizC, invoiceId, status: 'SUCCESSFUL' },
       });
       expect(ownSuccessful, `invoice ${invoiceId} must have exactly 1 own-tenant SUCCESSFUL payment`).toHaveLength(1);
-      expect(ownSuccessful[0]).toMatchObject({
+      expect({ ...ownSuccessful[0], amount: Number(ownSuccessful[0].amount) }).toMatchObject({
         businessId: ID.bizC,
         invoiceId,
         amount: expectedAmount,
@@ -804,7 +804,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
       where: { businessId: ID.bizD, invoiceId: C_INV.bizDRowless, status: 'SUCCESSFUL' },
     });
     expect(bizDPayments).toHaveLength(1);
-    expect(bizDPayments[0].amount).toBe(410);
+    expect(Number(bizDPayments[0].amount)).toBe(410);
     expect(monthKeyOf(new Date(bizDPayments[0].createdAt))).toBe(monthKeyOf(LAST_MONTH));
 
     // Re-running CLI --apply on bizD is idempotent

@@ -672,7 +672,7 @@ describe('step 4 — offline payment through POST /commerce/businesses/:bizA/inv
     requireServer();
     expect(S.firstPaymentId).toBeTruthy();
     const payment = await db.payment.findUnique({ where: { id: S.firstPaymentId } });
-    expect(payment).toMatchObject({ businessId: S.bizA, invoiceId: S.invoiceId, amount: 100, currency: 'TTD', status: 'SUCCESSFUL', provider: 'cash', method: 'cash', reference: `${P}ref-001` });
+    expect(payment ? { ...payment, amount: Number(payment.amount) } : payment).toMatchObject({ businessId: S.bizA, invoiceId: S.invoiceId, amount: 100, currency: 'TTD', status: 'SUCCESSFUL', provider: 'cash', method: 'cash', reference: `${P}ref-001` });
     expect(payment.providerPaymentId).toMatch(/^manual_/);
 
     const invoice = await db.invoice.findUnique({ where: { id: S.invoiceId } });

@@ -223,7 +223,8 @@ async function invoiceRow(id: string): Promise<any> {
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function pendingOf(invoiceId: string): Promise<any[]> {
@@ -651,7 +652,7 @@ describe('LEDGER and TENANT (R0-22)', () => {
 
     const rows = await db.payment.findMany({ where: { invoiceId: ID.invB } });
     expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ businessId: ID.bizB, invoiceId: ID.invB, status: 'PENDING', amount: 10 });
+    expect({ ...rows[0], amount: Number(rows[0].amount) }).toMatchObject({ businessId: ID.bizB, invoiceId: ID.invB, status: 'PENDING', amount: 10 });
     expect((await invoiceRow(ID.invB)).status).toBe('SENT');
     expect(await tenantSnapshot(ID.bizA)).toBe(aBefore);
   });

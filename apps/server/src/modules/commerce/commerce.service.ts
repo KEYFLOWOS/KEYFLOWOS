@@ -1244,7 +1244,7 @@ export class CommerceService {
    * to 0.
    */
   private static computeInvoiceMoneySummary(
-    invoice: { total: unknown; status: string; currency?: string | null; payments: readonly Payment[] },
+    invoice: { total: unknown; status: string; currency?: string | null; payments: ReadonlyArray<{ amount: number | string | { toNumber(): number }; status: string }> },
     credited: number,
   ) {
     const total = Number(invoice.total ?? 0) || 0;
@@ -1309,7 +1309,7 @@ export class CommerceService {
       const credited = creditedByInvoice.get(row.id) ?? 0;
       return {
         ...row,
-        payments: ownPayments,
+        payments: ownPayments.map(serializePayment),
         ...CommerceService.computeInvoiceMoneySummary({ ...row, payments: ownPayments }, credited),
       };
     });
@@ -1689,7 +1689,7 @@ export class CommerceService {
       include: OPERATOR_INVOICE_INCLUDE,
     });
     if (!invoice) return null;
-    return { ...invoice, payments: ownTenantPayments(invoice) };
+    return { ...invoice, payments: ownTenantPayments(invoice).map(serializePayment) };
   }
 
   async getInvoiceWithBusiness(invoiceId: string, requireShareable = false) {
@@ -4232,8 +4232,8 @@ export class CommerceService {
     this.statsCache.invalidateCache(businessId);
 
     return {
-      payment,
-      invoice: updatedInvoice,
+      payment: serializePayment(payment),
+      invoice: updatedInvoice ? { ...updatedInvoice, payments: updatedInvoice.payments.map(serializePayment) } : updatedInvoice,
       paidAmount: newPaidTotal,
       remaining: remainingMoney(invoiceTotal, newPaidTotal),
     };
@@ -4306,7 +4306,7 @@ export class CommerceService {
    */
   private static markPaidRemaining(
     total: number,
-    rows: Array<{ amount: number; status: string }>,
+    rows: Array<{ amount: number | { toNumber(): number }; status: string }>,
     currency?: string | null,
     credited = 0,
   ): number {
@@ -4447,8 +4447,8 @@ export class CommerceService {
     // paidAmount is what is received net of refunds, remaining is total - net.
     const balance = balanceOfStoredRows(Number(updatedInvoice?.total ?? 0), updatedInvoice?.payments ?? [], updatedInvoice?.currency);
     return {
-      payment: existing,
-      invoice: updatedInvoice,
+      payment: serializePayment(existing),
+      invoice: updatedInvoice ? { ...updatedInvoice, payments: updatedInvoice.payments.map(serializePayment) } : updatedInvoice,
       paidAmount: balance.net,
       remaining: balance.remaining,
     };
@@ -4490,7 +4490,7 @@ export class CommerceService {
     if (filters.method) where.method = filters.method;
     if (filters.provider) where.provider = filters.provider;
     if (filters.minAmount != null || filters.maxAmount != null) {
-      const amount: Prisma.FloatFilter = {};
+      const amount: Prisma.DecimalFilter = {};
       if (filters.minAmount != null) amount.gte = filters.minAmount;
       if (filters.maxAmount != null) amount.lte = filters.maxAmount;
       where.amount = amount;
@@ -4536,7 +4536,7 @@ export class CommerceService {
     // email) are not served with it. The relation include is not narrowed by
     // the tenant extension, hence the check here.
     return payments.map((payment) =>
-      payment.invoice && payment.invoice.businessId !== businessId ? { ...payment, invoice: null } : payment,
+      serializePayment(payment.invoice && payment.invoice.businessId !== businessId ? { ...payment, invoice: null } : payment),
     );
   }
 
@@ -4594,10 +4594,11 @@ export class CommerceService {
    *    rows the providers wrote.
    */
   private static refundableOf(
-    payment: { amount: number; provider: string; providerPaymentId: string; reference: string | null },
-    rows: ReadonlyArray<{ amount: number; status: string; provider: string; providerPaymentId: string; reference: string | null }>,
+    payment: { amount: number | { toNumber(): number }; provider: string; providerPaymentId: string; reference: string | null },
+    rows: ReadonlyArray<{ amount: number | { toNumber(): number }; status: string; provider: string; providerPaymentId: string; reference: string | null }>,
   ): { amount: number; refusal: string | null } {
-    const isRefundRow = (r: { status: string; amount: number }) => r.status === 'REFUNDED' && Number(r.amount) < 0;
+    const isRefundRow = (r: { status: string; amount: number | { toNumber(): number } }) =>
+      r.status === 'REFUNDED' && Number(r.amount) < 0;
     const linksTo = (
       refund: { provider: string; reference: string | null },
       original: { provider: string; providerPaymentId: string; reference: string | null },
@@ -4725,7 +4726,7 @@ export class CommerceService {
       select: { id: true },
     });
     if (!preInvoice) throw new NotFoundException('Invoice not found');
-    const refusal = (row: { status: string; amount: number }) =>
+    const refusal = (row: { status: string; amount: number | { toNumber(): number } }) =>
       new ConflictException(
         row.status !== 'REFUNDED'
           ? `Only a successful payment can be refunded (this payment is ${row.status})`
@@ -4851,7 +4852,7 @@ export class CommerceService {
     }
     this.statsCache.invalidateCache(businessId);
     return {
-      ...refund,
+      ...serializePayment(refund),
       refundOfPaymentId: payment.id,
       invoiceStatus: reconciled.status,
       balance: reconciled.balance,
@@ -4867,7 +4868,7 @@ export class CommerceService {
    */
   static providerReportedRefundOf(
     payment: { provider: string; providerPaymentId: string },
-    rows: ReadonlyArray<{ amount: number; status: string; provider: string; providerPaymentId: string; reference: string | null }>,
+    rows: ReadonlyArray<{ amount: number | { toNumber(): number }; status: string; provider: string; providerPaymentId: string; reference: string | null }>,
     cents: number,
   ): string | null {
     const reported = rows.find(
@@ -4901,12 +4902,12 @@ export class CommerceService {
         businessId,
         contactId: payment.invoice.contactId,
         type: 'invoice.payment_retry_initiated',
-        data: { paymentId, invoiceId: payment.invoiceId, amount: payment.amount },
+        data: { paymentId, invoiceId: payment.invoiceId, amount: Number(payment.amount) },
         actorType: 'USER',
         source: 'commerce',
       });
     }
-    return updated;
+    return serializePayment(updated);
   }
 
   /** Mark that a receipt was (re)sent for an invoice. */
@@ -4971,19 +4972,20 @@ export class CommerceService {
       });
     }
     for (const p of invoice.payments) {
+      const pAmount = Number(p.amount);
       if (p.status === 'SUCCESSFUL') {
         entries.push({
           id: `pay-${p.id}`,
           type: 'invoice.payment_recorded',
-          label: `Payment of ${p.amount} ${p.currency} via ${p.method ?? p.provider ?? 'manual'}`,
+          label: `Payment of ${pAmount} ${p.currency} via ${p.method ?? p.provider ?? 'manual'}`,
           at: p.createdAt,
-          data: { amount: p.amount, method: p.method, reference: p.reference },
+          data: { amount: pAmount, method: p.method, reference: p.reference },
         });
       } else if (p.status === 'REFUNDED') {
         entries.push({
           id: `refund-${p.id}`,
           type: 'invoice.refund',
-          label: `Refund of ${Math.abs(p.amount)} ${p.currency}`,
+          label: `Refund of ${Math.abs(pAmount)} ${p.currency}`,
           at: p.createdAt,
         });
       } else if (p.status === 'FAILED') {
@@ -5348,7 +5350,7 @@ export class CommerceService {
       // not money (the balance above ignores it, and it is read over every
       // row as before) and is not listed; the row itself is kept. The literal
       // avoids importing payment-evidence.service, which imports this one.
-      payments: payments.filter((p) => p.status !== 'CONFIRMED'),
+      payments: payments.filter((p) => p.status !== 'CONFIRMED').map(serializePayment),
       paidAmount: balance.net,
       remaining: balance.remaining,
       invoiceTotal: invoice.total,
@@ -7085,4 +7087,25 @@ function serializeQuote<
     ...(quote.total !== undefined ? { total: Number(quote.total) } : {}),
     ...(itemsChanged && serializedItems ? { items: serializedItems } : {}),
   } as unknown as SerializedQuote<T>;
+}
+
+type SerializedPayment<T> = Omit<T, 'amount' | 'processorFee'> & {
+  amount: number;
+  processorFee?: number | null;
+};
+
+function serializePayment<T extends { amount?: unknown; processorFee?: unknown }>(payment: T): SerializedPayment<T> {
+  const needsAmount = payment.amount !== undefined && typeof payment.amount !== 'number';
+  const needsFee =
+    payment.processorFee !== undefined && payment.processorFee !== null && typeof payment.processorFee !== 'number';
+  if (!needsAmount && !needsFee) {
+    return payment as unknown as SerializedPayment<T>;
+  }
+  return {
+    ...payment,
+    ...(payment.amount !== undefined ? { amount: Number(payment.amount) } : {}),
+    ...(payment.processorFee !== undefined
+      ? { processorFee: payment.processorFee != null ? Number(payment.processorFee) : null }
+      : {}),
+  } as unknown as SerializedPayment<T>;
 }

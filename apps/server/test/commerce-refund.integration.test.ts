@@ -309,18 +309,21 @@ async function invoiceRow(id: string): Promise<any> {
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function paymentRow(id: string): Promise<any> {
-  return db.payment.findUnique({ where: { id } });
+  const r = await db.payment.findUnique({ where: { id } });
+  return r ? { ...r, amount: Number(r.amount) } : r;
 }
 
 /** The refund rows linked to one original payment (the provider convention: reference = the original's providerPaymentId). */
 async function refundRowsOf(original: { invoiceId: string; providerPaymentId: string }): Promise<any[]> {
-  return db.payment.findMany({
+  const rows = await db.payment.findMany({
     where: { invoiceId: original.invoiceId, status: 'REFUNDED', amount: { lt: 0 }, reference: original.providerPaymentId },
   });
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function postingsFor(paymentId: string): Promise<any[]> {

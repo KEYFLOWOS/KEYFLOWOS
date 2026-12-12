@@ -210,7 +210,7 @@ const UNDO_RETURNS_TO_DRAFT: ReadonlySet<string> = new Set<string>([
 ]);
 
 export interface PaymentLike {
-  amount: number;
+  amount: number | string | { toNumber(): number };
   status: string; // 'SUCCESSFUL' | 'PENDING' | 'FAILED' | 'REFUNDED'
 }
 
@@ -295,7 +295,9 @@ export function computeBalance(total: number, payments: PaymentLike[], currency 
  * itself. computeBalance alone stays sign-agnostic for figures that are not
  * stored rows.
  */
-export function readStoredPayments(rows: ReadonlyArray<{ amount: number | string; status: string }>): PaymentLike[] {
+export function readStoredPayments(
+  rows: ReadonlyArray<{ amount: number | string | { toNumber(): number }; status: string }>,
+): PaymentLike[] {
   return rows.flatMap((p): PaymentLike[] => {
     const amount = Number(p.amount) || 0;
     if (p.status === 'REFUNDED' && amount > 0) {
@@ -315,7 +317,7 @@ export function readStoredPayments(rows: ReadonlyArray<{ amount: number | string
  */
 export function balanceOfStoredRows(
   total: number,
-  rows: ReadonlyArray<{ amount: number | string; status: string }>,
+  rows: ReadonlyArray<{ amount: number | string | { toNumber(): number }; status: string }>,
   currency?: string | null,
 ): BalanceSummary {
   return computeBalance(total, readStoredPayments(rows), currency ?? undefined);

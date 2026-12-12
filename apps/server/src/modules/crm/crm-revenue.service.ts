@@ -7,7 +7,7 @@ import { contactWhereBase } from './crm.helpers';
 
 type StoredPaymentRow = {
   id: string;
-  amount: number;
+  amount: number | { toNumber(): number };
   currency: string;
   status: string;
   provider: string;
@@ -20,7 +20,8 @@ type StoredPaymentRow = {
 type LinkTarget = Pick<StoredPaymentRow, 'provider' | 'providerPaymentId' | 'reference'>;
 
 /** A refund row since D-14: negative and REFUNDED (a row flipped to REFUNDED before V1-29 is positive). */
-const isRefundRow = (row: { status: string; amount: number }) => row.status === 'REFUNDED' && Number(row.amount) < 0;
+const isRefundRow = (row: { status: string; amount: number | { toNumber(): number } }) =>
+  row.status === 'REFUNDED' && Number(row.amount) < 0;
 
 /**
  * A refund links to `row` the way every refund writer links (reference = its

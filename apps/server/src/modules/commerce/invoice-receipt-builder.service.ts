@@ -14,9 +14,9 @@ import { visibleVatNumber } from './invoice-email.types';
 export interface ReceiptBalanceSource {
   businessId: string;
   status: string;
-  total: number | string;
+  total: number | string | { toNumber(): number };
   currency: string;
-  payments?: ReadonlyArray<{ amount: number | string; status: string; businessId?: string | null }> | null;
+  payments?: ReadonlyArray<{ amount: number | string | { toNumber(): number }; status: string; businessId?: string | null }> | null;
 }
 
 /**

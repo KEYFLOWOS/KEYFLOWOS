@@ -166,7 +166,7 @@ type RefundOriginal = {
   invoiceId: string;
   businessId: string;
   currency: string;
-  amount: number;
+  amount: number | { toNumber(): number };
 };
 type ProviderRefund = { providerPaymentId: string; provider: string; currency: string; notes: string | null };
 
@@ -2294,7 +2294,7 @@ export class PaymentsService {
         invoiceId: row.invoiceId,
         businessId: row.businessId,
         currency: row.currency,
-        amount: row.amount,
+        amount: Number(row.amount),
       },
       unsettledOrder: false,
     };

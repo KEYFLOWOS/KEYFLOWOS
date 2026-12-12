@@ -398,7 +398,8 @@ async function invoiceRow(id: string): Promise<any> {
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 /** The ledger transaction(s) posted for one payment row (FIN2 externalRef), with their entries. */
@@ -462,7 +463,8 @@ const money = (n: number) => Math.round(n * 100) / 100;
 
 /** Payment rows of an invoice read straight from the table by raw SQL (Payment is outside the tenant extension, M31). */
 async function rawPaymentRows(where: 'invoice_id' | 'business_id', value: string): Promise<any[]> {
-  return db.$queryRawUnsafe(`SELECT id, business_id, invoice_id, status::text AS status, amount FROM payments WHERE ${where} = $1`, value);
+  const rows: any[] = await db.$queryRawUnsafe(`SELECT id, business_id, invoice_id, status::text AS status, amount FROM payments WHERE ${where} = $1`, value);
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 /** Every FinancialTransaction (with entries and their accounts) a payment of this invoice sourced, reversals included. */

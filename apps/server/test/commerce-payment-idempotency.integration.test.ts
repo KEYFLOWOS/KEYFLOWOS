@@ -208,7 +208,8 @@ async function seedInvoice(id: string, invoiceNumber: string, businessId: string
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function invoiceStatus(id: string): Promise<string> {
@@ -664,7 +665,8 @@ describe('review ST-D2-1: a providerPaymentId slot held by another tenant is nev
     expect(crmCalls).toEqual([]);
     const bal = await balance(ID.invPlantKey);
     expect(bal.body).toMatchObject({ paidAmount: 0, remaining: INVOICE_TOTAL });
-    expect(await db.payment.findUnique({ where: { id: planted.id } })).toMatchObject({
+    const plantedRow = await db.payment.findUnique({ where: { id: planted.id } });
+    expect(plantedRow ? { ...plantedRow, amount: Number(plantedRow.amount) } : plantedRow).toMatchObject({
       businessId: FOREIGN.biz, invoiceId: FOREIGN.inv, amount: 10, status: 'SUCCESSFUL',
     });
 

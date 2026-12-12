@@ -644,8 +644,8 @@ export class RevenuePostingService {
       contactId: payment.invoice?.contactId ?? undefined,
       data: {
         invoiceId: payment.invoiceId,
-        amount: refund ? refund.amount : payment.amount,
-        paymentAmount: payment.amount,
+        amount: refund ? refund.amount : Number(payment.amount),
+        paymentAmount: Number(payment.amount),
         refundPaymentId: refund?.paymentId ?? null,
         currency: payment.currency,
         ledgerReversed: reversed,

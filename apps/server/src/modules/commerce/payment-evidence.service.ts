@@ -275,7 +275,7 @@ export class PaymentEvidenceService {
     return {
       payment: {
         id: payment.id,
-        amount: payment.amount,
+        amount: Number(payment.amount),
         currency: payment.currency,
         status: payment.status,
         provider: payment.provider,
