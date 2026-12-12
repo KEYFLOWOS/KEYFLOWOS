@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L089",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2014.00-L089.json",
+  "sha256": "2082f9b89b453cdfc71debaa0ccbf8552e3e7b76e037d47b049dfe2d3237963e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c6cc96ae4b09b01d83bf25d49b62c4c4f08f6cb6ae4c018a5e88019738ad20dd"
+ },
+ "result": "PASS",
+ "checked": "Hashes match. lean_check prints LEAN_OK. O*NET by script against the pinned CSVs: all 20 tasks of 35-2014.00 (12 listed as duties, 8 as out of scope) match on id, text, type, importance and both row numbers; 9 software rows and their 25232-25240 range match; no emerging tasks, no suppressed rating. All 77 path:line cites resolve on origin/main a34a5d716d and the load-bearing ones were read: Staff preset (team/page.tsx:114,126), calendar create at bookings write and Mark done (event-drawer.tsx:302-306), CalendarEvent has no repeat field, document generator needs operations write (documents.controller.ts:21) and the head cook has operations write plus settings read while the cook does not use it, taxonomy lines 224/302/310, InventoryStock/StockMovement schema, Damaged/Expired reason, adjust and transfer at storefront write, warehouses 0 on Free, Time Off and Purchase Order request modules (approval-request.service.ts:17-24), bills and expenses at expenses write, Reports by-product basis (PAID invoices in the period), product cost-profile GET and PATCH only, Food & Beverage template keywords and products, trinidad-compliance-rules, flow-router restaurant./shift. with no emitter (searched), and calendar emits. Absolute claims searched and found true: no haccp, food safety, temperature log, hot holding, allergen, kitchen display, prep list, use-by, batchNumber or lotNumber anywhere in server, web, shared or schema. All 12 statuses are partial, none covered, none counts a V1_HIDDEN module as coverage. Follow-ups: no new rows; PRODUCTION-ORDER amendment checked against WORK-LEDGER and every followups file in lean-L0*.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The PRODUCTION-ORDER amendment (use-by on a date label, list of items past date for write-off) overlaps in part with earlier amendments on a different draft: FU-ATLAS-PRICE-LABELS L005 as amended by L027 (prepared-on and use-by per item or batch, printed on the label, items past date listed for write-off, followups-r2.json) and L050 (cooked-on and use-by on a meal label), and L076's discard-time write-off as Damaged/Expired. The author's checkedAgainst says no earlier PRODUCTION-ORDER amendment names a prep date label, which is true of that draft, but the L027/L050/L076 rows are not mentioned. What is new and keeps the amendment additive: a shelf life set per prepped item, the cook and prep time on the L076 prep list, and the opening check that ties them together.",
+   "fix": "Add a sentence naming FU-ATLAS-PRICE-LABELS (L027, L050 amendments) and the L076 discard line as the label and write-off parts, and keep only the shelf-life, prepared-by and opening-check parts as the new text."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18724 describes stock per product and location and the Damaged/Expired write-off without saying a Free business cannot create its first location (warehouses 0, plans.ts:357; createWarehouse is the only warehouse writer and is plan-guarded, marketplace.controller.ts:125-129), so a Free-plan restaurant holds no stock at all. Row 2178 does say Free allows no location. Earlier accepted batches (L076, L077) used the same wording.",
+   "fix": "Add 'on a paid plan' to row 18724, as L060 and L061 do."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2180 says StaffMember holds 'name, weekly hours, rate and skills only'; the model also links services, bookings and weekly Availability rows (schema.prisma:3769-3790). The conclusion (no station or shift per cook) stands. Row 2170 names two places a recipe can sit as text; a business note or calendar description also works. Cosmetic.",
+   "fix": "Say 'among other things' or add availabilities."
+  },
+  {
+   "severity": "info",
+   "text": "Checked and true: the cook's roleAccess is consistent with the rows (bookings write from the Staff preset, storefront write as a per-module grant, operations read only, so no cook row relies on the generator); the head cook has operations write and settings read for it; Time Off needs operations write so a Staff-preset cook cannot file it; Purchase Order request at expenses write names no items; ownedEvents [] is honest (restaurant. and shift. are routed and bridged but nothing emits them); licensing and T&T are UNVERIFIED and state nothing.",
+   "fix": "none"
+  }
+ ]
+}

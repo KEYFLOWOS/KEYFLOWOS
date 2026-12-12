@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A104-r1",
+  "ledgerSequence": "A104",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L089",
+  "timestampUtc": "2026-12-12T13:32:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L089",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "53-3031.00",
+    "35-2014.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-3031.00",
+      "title": "Driver/Sales Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L089",
+      "authorBatch": "L089",
+      "payload": {
+        "file": "LEAN-53-3031.00-L089r2.json",
+        "sha256": "7c4b23e49b541c1fc2da7c274706da9399ca701d676ade4ca6e7c8b397d0fb0c",
+        "bytes": 39291,
+        "driveFileId": "10IYmzS5VK8pYseqYVC69uaYkLb3G66HN",
+        "receiptFile": "LEAN-53-3031.00-L089r2-receipt.json",
+        "receiptSha256": "14579145f8c7508e6d75a3a5edf2e4e4ec63feb08891e07d4cf439da3000c87f",
+        "receiptDriveFileId": "1C__q04fzQoMCEdj8uu7ZBFM3glz7DUTw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L089",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-3031.00-L089r2-reviewer-sonnet-L089.json",
+        "sha256": "2f4c025843f82dc131d197e7d5664693aa18056ffe263ed6e15cbaa0a60b957c",
+        "branchPath": "reviews/LEAN/REVIEW-53-3031.00-L089r2-reviewer-sonnet-L089.json",
+        "driveFileId": "1tHJ2n8I37TMW7SY4uqay6uHYPSsKRCNW",
+        "receiptSha256": "08677b1f1b729b065a9ceacd95a098c16fd09c0fa944269319ad4d2d0524ad20",
+        "receiptDriveFileId": "10wS3LAR_D9JJftYBzmNU7NWxHWB1WhDQ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-53-3031.00-L089.json, sha256 af48ae657b7fe0370d73cdaaac9f3857c8223fc2bd5f977a96216246cc444b6e, not certified) was held by the same reviewer on two points: the recurring-invoice workaround (scopeStatement and row 3157, and the ROUTE-SETTLEMENT amendment) described a draft invoice and ignored the plan limit; and the Route supervisor used the Asset Registry with no settings read, so the role could not reach Settings > Business profile. The fix: the author corrected it as r2 (revision {of L089, r 2}): recurring invoices are paid-plan only (plans.ts:366, 414, 462; recurring-invoice.controller.ts:78-83, 160) and the scheduler creates each one and moves it to SENT in the same transaction (recurring-invoice.service.ts:748-776), so the scopeStatement, row 3157 and the supervisor revenue reason now say paid plan and sent as issued, not a draft; a Route supervisor settings read row was added (nav-config.ts:276-279); four followUp strings now name followups-r2.json. The same reviewer passed r2 (field-level delta recheck on origin/main a34a5d716d; only the scopeStatement, row 3157, the followUp pointers of 3158, 3161, 3157 and 3162, the roleAccess changes, batch, revision and timing differ, each listed in revision.changes). Gaps: 10 partial (3158, 3156, 3161, 3155, 3154, 3164, 3163, 3159, 3157, 3162), 0 missing; 0 covered; 1 task out of product scope (3165). Pre-certification fix, not a supersession: 53-3031.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor notes on r1, not applied and kept as notes by the r2 review: rows 3158 and 3164 rely on calendar events at bookings write but the driver roleAccess lists no bookings row; row 3161 restates the Payment.recordedBy fact L047's amendment already filed (optional: cite L047). No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-3031.00-L089-reviewer-sonnet-L089.json",
+          "result": "HOLD",
+          "sha256": "b958c02ddf0f322fc33d0e86dde074cba37babbd1abbb6a08ccb8cc0cc88498a",
+          "payloadSha256": "af48ae657b7fe0370d73cdaaac9f3857c8223fc2bd5f977a96216246cc444b6e",
+          "branchPath": "reviews/LEAN/REVIEW-53-3031.00-L089-reviewer-sonnet-L089.json",
+          "driveFileId": "1ktdyN4Nf7uhGUNJp4CG2oA8BMNLaOBK3",
+          "receiptSha256": "92ebac93fc38a0752f5d2e066f5d9967fd9dc8e136cc46ef80e867555b469e9e",
+          "receiptDriveFileId": "1vcZ_GWvIQhR5Kisz6CM_IBnvbxKEIAEd"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-3031.00-L089r2-reviewer-sonnet-L089.json",
+          "result": "PASS",
+          "sha256": "2f4c025843f82dc131d197e7d5664693aa18056ffe263ed6e15cbaa0a60b957c",
+          "payloadSha256": "7c4b23e49b541c1fc2da7c274706da9399ca701d676ade4ca6e7c8b397d0fb0c"
+        }
+      }
+    },
+    {
+      "id": "35-2014.00",
+      "title": "Cooks, Restaurant",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L089",
+      "authorBatch": "L089",
+      "payload": {
+        "file": "LEAN-35-2014.00-L089r2.json",
+        "sha256": "852a97cd2686919eedf84728414b90d7ba9c67d1d635b7935a1387d193cd6822",
+        "bytes": 42667,
+        "driveFileId": "1iruXwCalr5_bIE60m35lw0cips9ExKX2",
+        "receiptFile": "LEAN-35-2014.00-L089r2-receipt.json",
+        "receiptSha256": "d08acd88c64929243199d13eddeb338a24dd50221c2e11dacf87fade2fa1da11",
+        "receiptDriveFileId": "1eZuTNXId5tg4TUNHa17VVFgtdCum6CR8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L089",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-2014.00-L089r2-reviewer-sonnet-L089.json",
+        "sha256": "1c1f5b8af9b30b294a0e74462e1b363c99dfda107e8a53033cdb3436c7c0b3d1",
+        "branchPath": "reviews/LEAN/REVIEW-35-2014.00-L089r2-reviewer-sonnet-L089.json",
+        "driveFileId": "1In7NXpCt1NZ9sJOFcEA8QY0de4WzN_pe",
+        "receiptSha256": "98425b68636f5a9b931f2b605e0834be68108aa982e17d893c757ab9eea601b7",
+        "receiptDriveFileId": "1haEZufoHYjTyFaa0lQMbHiYPmS9A8SjX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-35-2014.00-L089.json, sha256 2082f9b89b453cdfc71debaa0ccbf8552e3e7b76e037d47b049dfe2d3237963e, not certified) passed review first time with three minor findings, and the author fixed them as r2 (revision {of L089, r 2}). The minors r2 fixed: row 18724 says a stock record needs an owned location and the Free plan allows none (marketplace.service.ts:599-604, 461; plans.ts:357), so a Free business keeps no stock; the StaffMember fields in row 2180 are corrected to name, maxHoursPerWeek, hourlyRate and skills, with no email, phone or login (schema.prisma:3769-3792); cross-references to FU-ATLAS-PRICE-LABELS (L005 with its L027 and L050 amendments) were added to the row 18724 followUp and the PRODUCTION-ORDER amendment. The same reviewer rechecked r2 by field-level diff and passed it (only rows 18724, 2180 and 2185, batch, revision and timing differ, each listed in revision.changes; cites rechecked on origin/main a34a5d716d). Gaps: 12 partial (18723, 18722, 2173, 18724, 2170, 2180, 2172, 2175, 2185, 2178, 2181, 2186), 0 missing; 0 covered; 8 tasks out of product scope (dutiesOutOfProductScope). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 35-2014.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 18724 lacked the Free-plan no-location caveat; row 2180 StaffMember description incomplete; the prep-label amendment did not cross-reference FU-ATLAS-PRICE-LABELS and the L076 discard line) were all fixed in r2 and followups-r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-35-2014.00-L089-reviewer-sonnet-L089.json",
+          "result": "PASS",
+          "sha256": "9421cdbe8d5fcdd4a5a1851c3c25217c34922ae24109367b0e071ef6f2d24481",
+          "payloadSha256": "2082f9b89b453cdfc71debaa0ccbf8552e3e7b76e037d47b049dfe2d3237963e",
+          "branchPath": "reviews/LEAN/REVIEW-35-2014.00-L089-reviewer-sonnet-L089.json",
+          "driveFileId": "1wH3l_Sgxrq9v63ld1Qm6TSebE3FtcESX",
+          "receiptSha256": "d6502d56b6c05a2057b94a2b924b5e20c247f2eeed9875491e3dc245a85c109d",
+          "receiptDriveFileId": "1qUkWNChSQi_dD3e_jsE6Lbs4t3eb7SUO",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-2014.00-L089r2-reviewer-sonnet-L089.json",
+          "result": "PASS",
+          "sha256": "1c1f5b8af9b30b294a0e74462e1b363c99dfda107e8a53033cdb3436c7c0b3d1",
+          "payloadSha256": "852a97cd2686919eedf84728414b90d7ba9c67d1d635b7935a1387d193cd6822"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L089-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L089; supersedes r1's followups.json, sha256 c6cc96ae4b09b01d83bf25d49b62c4c4f08f6cb6ae4c018a5e88019738ad20dd: the PRODUCTION-ORDER amendment is rewritten to carried prep, per-item shelf life and the opening rotation check, with the label referenced to L005 FU-ATLAS-PRICE-LABELS (L027, L050) and the discard tied to L076 ROUTINE-CHECKLIST point (2); the ROUTE-SETTLEMENT recurring-invoice sentence now says paid plan only and moved to SENT in the same step; checkedAgainst, referencedNotRedrafted, batch, revision and timing updated; no rows)",
+    "sha256": "b2e89c9376cd4f29846c84a7c4c5999223bdfe144adf6d36c88a36e426f37f06",
+    "driveFileId": "1w7EcIaOT2I4xtlOu4I0qk0TzOfHTZlxE",
+    "receiptSha256": "03d0861f0858817c0b9e239e89aa9272d2eea3841cdfe825fa9e326062a3b0db",
+    "receiptDriveFileId": "1wKd5Ze_vOljKnwa9OUV0ktzBIg1PsV5O",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-ups.",
+      "Two amendments: PRODUCTION-ORDER (L046): prep carried over from day to day, shelf life per prepped item, and an opening rotation check; the label points to PRICE-LABELS and the discard step to point (2) of the L076 ROUTINE-CHECKLIST amendment. ROUTE-SETTLEMENT (L032): ordered drops, standing orders per drop and weekday that build the load sheet, stale goods credited at the drop, and the paid-plan recurring-invoice workaround, which sends each invoice as issued.",
+      "followups-r2 supersedes followups. Cites were checked at origin/main a34a5d716d."
+    ]
+  },
+  "batchNotes": [
+    "53-3031.00 r1 was held and fixed as r2; its entry keeps the r1 HOLD as notes.holdReview. 35-2014.00 r1 passed with minor findings and was reissued as r2; its entry keeps the r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "No new follow-ups.",
+    "Two amendments: PRODUCTION-ORDER (L046): prep carried over from day to day, shelf life per prepped item, and an opening rotation check; the label points to PRICE-LABELS and the discard step to point (2) of the L076 ROUTINE-CHECKLIST amendment. ROUTE-SETTLEMENT (L032): ordered drops, standing orders per drop and weekday that build the load sheet, stale goods credited at the drop, and the paid-plan recurring-invoice workaround, which sends each invoice as issued.",
+    "followups-r2 supersedes followups. Cites were checked at origin/main a34a5d716d."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 176,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A103-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 178
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L089",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2014.00-L089r2.json",
+  "sha256": "852a97cd2686919eedf84728414b90d7ba9c67d1d635b7935a1387d193cd6822"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b2e89c9376cd4f29846c84a7c4c5999223bdfe144adf6d36c88a36e426f37f06"
+ },
+ "priorReview": "9421cdbe8d5fcdd4a5a1851c3c25217c34922ae24109367b0e071ef6f2d24481",
+ "result": "PASS",
+ "checked": "Hashes of the r2 dossier and followups-r2.json match the brief; lean_check prints LEAN_OK. A field-by-field diff of r1 against r2 shows only the listed changes (batch, revision block, timing.r2Utc, productGaps 18724 product and followUp, 2180 product, 2185 followUp), no truncated string, and O*NET, roleAccess, approvals, ownedEvents and licensing unchanged. Fixes verified at a34a5d716d: stock records need an owned location (setInventoryStock refuses an unknown warehouse, marketplace.service.ts:599-604); the only warehouse writer is the plan-guarded createWarehouse (marketplace.service.ts:461; searched all warehouse creates); Free has warehouses 0 and the count check is subscriptions.service.ts:463-466 (plans.ts:357), so a Free restaurant can keep no stock, which is true; the StaffMember model (schema.prisma:3769-3792) has name, maxHoursPerWeek, hourlyRate, skills and links, and no email, phone or login. PRODUCTION-ORDER amendment re-read: now limited to carried prep batches, per-item shelf life and the opening rotation check, with the label pointed to PRICE-LABELS (L027, L050) and the discard to L076 ROUTINE-CHECKLIST point (2); additive to every earlier followups file and WORK-LEDGER, and all cites resolve.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All three r1 minors are fixed and nothing moved outside the listed changes. No new minor.",
+   "fix": "none"
+  }
+ ]
+}

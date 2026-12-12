@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L089",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3031.00-L089r2.json",
+  "sha256": "7c4b23e49b541c1fc2da7c274706da9399ca701d676ade4ca6e7c8b397d0fb0c"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b2e89c9376cd4f29846c84a7c4c5999223bdfe144adf6d36c88a36e426f37f06"
+ },
+ "priorReview": "b958c02ddf0f322fc33d0e86dde074cba37babbd1abbb6a08ccb8cc0cc88498a",
+ "result": "PASS",
+ "checked": "Hashes of the r2 dossier and followups-r2.json match the brief; lean_check prints LEAN_OK. Field-by-field diff of r1 against r2 shows only the listed changes (batch, revision block, timing.r2Utc, scopeStatement, productGaps 3157 product, followUp pointers renamed to followups-r2.json on 3158, 3161, 3157 and 3162, roleAccess supervisor revenue reason and the new supervisor settings read row); no truncated string, O*NET rows untouched. Verified at a34a5d716d (not the later main tip): recurringInvoices false on Free, true on Flow and KEY Assistant (plans.ts:366, 414, 462; plan names Flow and KEY Assistant at :372, :420); create, update and resume call assertRecurringInvoicesAllowed (recurring-invoice.controller.ts:78-83, 160, 179, 210); the scheduler creates the invoice DRAFT then transitions it to SENT in the same transaction (recurring-invoice.service.ts:748-776), so 'sent as issued, not a draft' is true; Asset Registry is the assets sub-tab of the Business Genome tab on /app/profile (business-genome-tab.tsx:91-92, 160, 385-388) and the Settings nav entry that holds the Business profile door needs settings read (nav-config.ts:276-279), so the added supervisor settings read row is correct. ROUTE-SETTLEMENT amendment re-read: recurring-invoice text corrected the same way, still additive to L032, L047, L072, L084, and no earlier file amends it with a route of drops or standing orders.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Both r1 holds are fixed. The r1 minors (bookings write not listed for the driver; recordedBy repeated from L047) are unchanged and remain notes, not holds.",
+   "fix": "none"
+  }
+ ]
+}

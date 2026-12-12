@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L089",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3031.00-L089.json",
+  "sha256": "af48ae657b7fe0370d73cdaaac9f3857c8223fc2bd5f977a96216246cc444b6e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c6cc96ae4b09b01d83bf25d49b62c4c4f08f6cb6ae4c018a5e88019738ad20dd"
+ },
+ "result": "HOLD",
+ "checked": "Hashes match. lean_check prints LEAN_OK. O*NET by script against the pinned CSVs: all 11 tasks of 53-3031.00 (10 duties plus 3165 out of scope, including its Recommend Suppress Y) match on id, text, type, importance and row numbers; 11 software rows (31398-31408) and the two Hot Technology marks match. All 83 path:line cites resolve on origin/main a34a5d716d and the load-bearing ones were read: invoice create, Record Payment methods and payment, receipt and pay link at revenue write, Payment.recordedBy set at commerce.service.ts:4103 and read by no web page (searched), refund recorder, no cash-tendered or change field (searched), store order stock decrement (store-order.service.ts:2179-2189) and no stock writer in commerce (searched all inventoryStock and stockMovement writers), quick sale behind D-263 (v1-modules.ts:356-372), warehouses 0 Free and 3 Flow, quote create, public accept with terms version, convert, in-app accept, WhatsApp broadcast drawer (opens wa links one by one, logs nothing), Gmail composer (one send per recipient, to, subject and htmlBody), bulk Compose to /app/marketing (deferred), contact note and task routes, Asset Registry EQUIPMENT type at content write, onboarding fallback to consulting (keyword scoring replayed for the four route phrases), approvals request types, and ownedEvents emitters (invoice.created commerce.service.ts:1227, invoice.paid workflow:664, quote.created :3431, quote.accepted :2480; payment., dispatch. correctly excluded). Follow-ups: ROUTE-SETTLEMENT amendment checked against WORK-LEDGER, the L032 base row and the L047, L072 and L084 amendments, and the recurring-invoice claims checked in code.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "The recurring-invoice workaround is misdescribed and missing its plan limit, in the dossier (scopeStatement 'a v1 business can keep ... a weekly recurring invoice per customer'; row 3157 'which drafts an invoice to the same customer ... that is the workaround') and in the ROUTE-SETTLEMENT amendment ('drafts the same lines each period', recurring-invoice.service.ts:748-753). (1) Recurring invoices are not on the Free plan: recurringInvoices is false on Free, true on Flow and above (plans.ts:366, 414, 462; entitlement row :274), and create, update and resume all call assertRecurringInvoicesAllowed (recurring-invoice.controller.ts:76-83, 160, 179, 210), so a Free-plan route business is refused. The dossier raises the Free limit for invoices (5 a month) and locations but not here. (2) The scheduler does not leave a draft: it creates the invoice as DRAFT and in the same transaction moves it to SENT with sentAt (recurring-invoice.service.ts:748-790), then emits invoice.created and recurring_invoice.generated, so each period's invoice is issued, not left for the driver to review. 'Drafts' is wrong for a billing step a customer may receive.",
+   "fix": "State that the schedule needs a paid plan (not Free), and that each run creates the invoice and marks it Sent (no draft to review), with the same lines and the same customer each period. Make the same edit in the amendment text in followups.json (and drop 'drafts'). The limits already stated (moves no stock, no delivery, one weekly cadence per schedule) stand."
+  },
+  {
+   "severity": "hold",
+   "text": "roleAccess is dishonest about the Asset Registry. Row 3164 and the 'Route supervisor or owner' role rely on the van as an Equipment entry in Settings > Business profile > Asset Registry, with content write (business-assets.controller.ts:19). Settings is reached only through the Settings nav entry, which needs settings read (nav-config.ts:276-279), and the Staff preset denies settings (team/page.tsx:114). The role has storefront, revenue and content write but no settings row, so as written the supervisor cannot reach the registry. Brief: a role using the Asset Registry or document generator without settings read is a hold.",
+   "fix": "Add 'Route supervisor or owner' settings read with the reason 'Asset Registry is at Settings > Business profile and the Settings nav entry needs settings read' (the document generator is not used)."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 3158 and 3164 rely on calendar events at bookings write (calendar.controller.ts:448-451), but the driver and supervisor roleAccess list no bookings row (the Staff preset would give bookings write, yet the note says no preset fits and lists modules one by one).",
+   "fix": "Add bookings write for the driver, reason: delivery-run and service-visit calendar events."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3161 and the amendment say no web page shows Payment.recordedBy; confirmed (only a test file). This repeats a fact L047's amendment already filed, which is harmless but not new.",
+   "fix": "Optional: cite L047 instead of restating."
+  },
+  {
+   "severity": "info",
+   "text": "Verified true: stocked product on an invoice does not leave stock (no stock writer in apps/server/src/modules/commerce); store orders and quick sales do (store-order.service.ts:2179-2189) but sit behind D-263; transfers move stock (marketplace.controller.ts:544-547); payment methods list; cash tendered and change absent; Gmail send is to, subject, htmlBody with no cc, bcc or attachment; ownedEvents invoice. and quote. have real v1 emitters; licensing and T&T are UNVERIFIED and state nothing; every status is partial and no hidden module is counted.",
+   "fix": "none"
+  }
+ ]
+}
