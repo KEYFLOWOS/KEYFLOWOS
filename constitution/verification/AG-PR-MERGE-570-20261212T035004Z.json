@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T03:50:04Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 570,
+  "prTitle": "LC-D41 Wave 36d (EG-014): Route 6 more key-cortex services through AiUsageService",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/570",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave36d-route-6-more-key-cortex-callers-eg014",
+  "headRefOid": "acfa6766c3c435ea7d5469fdbac0a808ce0f5b92",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
