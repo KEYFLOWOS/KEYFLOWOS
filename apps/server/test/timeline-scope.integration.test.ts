@@ -2615,7 +2615,7 @@ describe('W7-BRIEFINGS-REST (D-63, D-73): the advisor, weekly and revenue-intell
         where: { businessId: ID.bizA, type: 'CHASE_FROM_BRIEFING' },
         orderBy: { relatedId: 'asc' },
         select: { title: true, detail: true, contactId: true, relatedType: true, relatedId: true, amountAtRisk: true },
-      })).map((r) => ({ ...r, amountAtRisk: r.amountAtRisk != null ? Number(r.amountAtRisk) : null }));
+      })).map((r: any) => ({ ...r, amountAtRisk: r.amountAtRisk != null ? Number(r.amountAtRisk) : null }));
 
       // OWNER control: the chase on the PRIVATE contact's invoice, and a hand-written chase naming that contact.
       const ownerInvoice = await delegate(ID.owner, { title: 'Chase v84a-INV-DC1', detail: 'owner detail', amountAtRisk: 250, contactId: ID.cPriv, relatedType: 'invoice', relatedId: invPriv });
