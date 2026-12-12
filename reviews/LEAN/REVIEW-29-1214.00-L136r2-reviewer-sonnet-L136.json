@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L136",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1214.00-L136r2.json",
+  "sha256": "ba4936dc72a684151b468eee6007b0dc25e2117eb9249c4f16242eba667ebb37"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "486b176d2e97bd35dc4a3614c09a3b9bb4a071c6bc1f9502f7437af0e7f4b1ba"
+ },
+ "result": "PASS",
+ "checked": "Delta of LEAN-29-1214.00-L136r2 vs r1: hash matched; LEAN_OK; 22728 followUp now maps referrals in and out to L078 part (3) alone (verified against L078 text) and drops the L101 amendment; Front desk preset cited at team/page.tsx:139, 153-159 and :582-589 kept for per-module grants; 22721 'a preset' cites :150-166 (invite choices, verified); Time Off cites in 22721, approvals[3] and roleAccess[8] use approval-request.service.ts:15-25, time_off at :23; plans.ts full path in timing note; revision block lists all changes; counts 0/3/14 unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck of r2 against r1 by flattened-JSON diff on the same pin 0c7e9a74ba (origin/main unchanged). Only the listed fixes, the revision block, authorSession and timing changed; no status, rating, role level or count changed. lean_check LEAN_OK. Changed strings contain no new absolute product claim.",
+   "fix": "none"
+  }
+ ]
+}

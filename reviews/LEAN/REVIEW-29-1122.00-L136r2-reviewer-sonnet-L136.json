@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L136",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1122.00-L136r2.json",
+  "sha256": "b01b3d625e8f284b34f8d4a4dec393e50357791a16d5b887485a69e332776c5a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "486b176d2e97bd35dc4a3614c09a3b9bb4a071c6bc1f9502f7437af0e7f4b1ba"
+ },
+ "result": "PASS",
+ "checked": "Delta of LEAN-29-1122.00-L136r2 vs r1: hash matched; LEAN_OK; roleAccessNote now cites the Front desk preset at team/page.tsx:139, 153-159 (bookings write, crm read, rest none; verified) and keeps :582-589 only for per-module grants; Time Off cite approval-request.service.ts:15-25 with time_off at :23 verified; plans.ts carries apps/server/src/modules/subscriptions/ path (a bare plans.ts also matches apps/web/src/lib/plans.ts); row 347 L101 caseload mapping read in the L101 amendment: part (3) holds 'caseload with overdue reviews', so correctly kept; revision block lists every change; counts 0/2/14 unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck of r2 against r1 by flattened-JSON diff on the same pin 0c7e9a74ba (origin/main unchanged). Only the listed fixes, the revision block, authorSession and timing changed; no status, rating, role level or count changed. lean_check LEAN_OK. Changed strings contain no new absolute product claim.",
+   "fix": "none"
+  }
+ ]
+}

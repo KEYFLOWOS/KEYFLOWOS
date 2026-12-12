@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L136",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1122.00-L136.json",
+  "sha256": "45d3b7212be66d4fb2f4ae74ce007ac9a98bc5c22228572f52ac1b9fa29df202"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0a1a59918d13d5a3605a4a0ce3300b48510b9fb83e3b10848028e13e9e70cf1c"
+ },
+ "result": "PASS",
+ "checked": "Occupational Therapists. Hashes of both payloads and followups.json matched the brief; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: 17 task rows (task_statements.csv:8476-8492, 16 Core, 1 Supplemental 362), all 17 IM values (task_ratings.csv:74205-74349), ranks (349 4.77 top, 347 4.71, 351 4.59, ties 350/348/15231 at 4.45, 360 3.53 lowest), 33 software rows (22500-22532), 8 tool rows, 5 Hot Technology and none In Demand, description (occupation_data.csv:425), emerging task (emerging_tasks.csv:172), relevance.csv:425. Product on origin/main 0c7e9a74ba (unchanged at fetch): all 63 cited files exist and every cited line is in range; read the load-bearing cites (approval-request.service.ts:15-26 and 100-125, approval.controller.ts:134, documents.controller.ts:21 operations write, nav-config.ts:82/276-279/335, team/page.tsx:110-128/133-160/615, bookings.service.ts:691-760, 975-1015, 1359-1384, booking-form.tsx:245, book/[slug]/page.tsx:966, event-drawer.tsx:302-306, create-event-dialog.tsx:165-174, compose-modal.tsx:398-413, SendGmailMessageDto, custom-field-definition.dto.ts:3-13 nine types, uploads.controller.ts:9-20, asset-registry-panel.tsx, marketplace.controller.ts and service, plans.ts:357, schema.prisma Booking, trinidad-compliance-rules.ts:60-67). Search counts reproduced by script over the same 3,368 files: 0 lines for occupational therap, splint, rehabilit, wheelchair, adaptive equip and home (visit|modif|adapt); braces 10 lines in 5 files, caregiver 80 lines in 5 files. Onboarding matcher replayed: none of the 7 phrases matches any of the 59 keywords, so Consulting. Rating: 16 rows, 0 covered, 2 partial (347, 357), 14 missing, recounted by script; 347 and 357 consistent with L130r2 18524 and L113 22952; 348 missing by ruling as L130r2 1867; 15231, 356, 360 missing under the train/advise rule. Journey branches labelled clinical; author judgement. roleAccess: the document generator sits only with operations write; Staff operations read with no generator and no Time Off filing; ownedEvents booking. has emitters (bookings.service.ts 691, 713, 735, 760, 1939) and calendar_event. is correctly not matched by the bridge. D-395, D-396 (1) and (5), D-381, OQ-A2-02/03/07 and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN read on the pin; all 19 planned items named exist with status todo. Absolute-claim scan (only, no, none, nothing, cannot, never) read against code; none disproved. No statute, board, accreditation or assistive-device scheme is named as a rule.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified independently: no wrong O*NET fact, no wrong gap status, no missed core duty, no invented legal or licensing claim. No role uses the document generator without operations write. No ownedEvents prefix lacks an emitter. No upload list is written as complete (the upload list says among others). Group-booking claim holds: one contactId per booking and the overlap check is per staff member, or per service when there is no staff member (bookings.service.ts:1359-1384).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote cites team/page.tsx:582-589 for the Front desk preset; that range is the per-module permission grid. The preset (bookings write, crm read, everything else none) is defined at team/page.tsx:133-160.",
+   "fix": "Cite team/page.tsx:133-160."
+  },
+  {
+   "severity": "minor",
+   "text": "Several rows cite approval-request.service.ts:105-121 for Time Off filing; the filing rule (time_off needs operations) is the map at :15-26 and the guard is at :100-121. Substance correct.",
+   "fix": "Optional: cite :15-26 as well."
+  }
+ ]
+}

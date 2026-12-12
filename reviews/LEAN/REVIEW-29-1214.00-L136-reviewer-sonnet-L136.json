@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L136",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1214.00-L136.json",
+  "sha256": "dcaa0183bb8b4aa45b6351fd8345bc0ec7ba8675efedc9b87235646524550731"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0a1a59918d13d5a3605a4a0ce3300b48510b9fb83e3b10848028e13e9e70cf1c"
+ },
+ "result": "PASS",
+ "checked": "Emergency Medicine Physicians. Hashes of both payloads and followups.json matched the brief; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: 17 Core task rows (task_statements.csv:9012-9028, all Core, 08/2025), all 17 IM values (task_ratings.csv:78804-78948), ranks (five at 5.00 each above 12 others, 22715 4.90 above 11, 22720 4.86 above 10, 22728 4.37 lowest), the 2 software rows (23005-23006; both Hot Technology, Epic also In Demand), description (occupation_data.csv:449), the 2 emerging tasks (emerging_tasks.csv:182-183), relevance.csv:449. Product on origin/main 0c7e9a74ba: all 71 cited files exist and every line is in range; read the load-bearing cites (booking completion chain: bookings.service.ts:712-727 and 983-1012, REBOOK_AFTER_DAYS 42, review-solicitation.service.ts:38-66, 132-145, 262-271, transactional-email.service.ts:465-492 Do Not Contact, flow.listener.ts:705-718, cross-module-agent.service.ts:69-76 and 932-968 tasks, booking-optimizer.service.ts:528; plans.ts:342, 394, 442 staff limits; healthcare-privacy.service.ts:87-90 and 477-486 prescribing refusal only under HEALTHCARE_STRICT; schema.prisma 3777, 3829-3840). The review email wording does not tie it to price (whatever the price); only the invoice draft depends on price. Search counts reproduced by script over the same 3,368 files: 0 lines for resuscitat, intubat, whole-word CPR, vital sign, ambulance, hospitalist and emergency (department|room|medicine|physician); triage 91 lines in 18 files (software senses), patient 13 lines in 8 files. Onboarding matcher replayed on 9 phrases: none matches the 59 keywords. Partial rows tested: 22717 against L118 (7811, partial) and the L129r2 17212 and L133r2 17300 missing rows (the dossier makes the reverse check and distinguishes patient information from histories); 22728 against L118 7813 and L130r2 18531 (non-clinical half; Gmail covering note, task, relationship type); 22721 against L118 7815, where the same wording was rated partial: setting who works when and which clinician a visit is booked to is scheduling, and the dossier states that bedside direction is missing, so it is not a supervising row. 14 missing rows, none a record or schedule act. Journey branches labelled clinical; author judgement. Approvals: clinical decisions held outside KEYFLOW; Time Off needs operations write and blocks no bookings. roleAccess: generator only with operations write; Staff operations read. ownedEvents booking. has emitters. D-395, D-396 (1) and (5), D-381, OQ-A2-02/03/07 and FU-REVIEW-REQUEST-CONSENT read on the pin; planned items MD-HR-ROSTER-SERVER, MD-HR-LEAVE-SERVER, H1-E8-REFERRAL-SERVER and the rest exist as todo. No triage standard, board, statute or emergency-care rule is named as a rule; health data is not called regulated.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified independently: no wrong O*NET fact, no wrong gap status, no missed core duty, no invented legal, licensing or triage-standard claim. 22721 is coordination (who works, which clinician a visit is booked to, leave), not supervision; consistent with L118 7815 and L129r2 17214. No role uses the document generator without operations write. No upload list written as complete. The 22719 completed-booking chain (rebook reminder, invoice draft, feedback task, suggest-rebooking task, rebooking notification, completed email, review email, Do Not Contact scope) matches the code.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote cites team/page.tsx:582-589 for the Front desk preset; that range is the permission grid. The preset is defined at team/page.tsx:133-160.",
+   "fix": "Cite team/page.tsx:133-160."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22728 attributes 'referrals in and out with consent and outcome' to the L101 amendment; the text is part (3) of the L078 draft FU-ATLAS-PROGRAMME-PARTICIPATION, and L101 amends that draft for a vocational case. The gap is held either way.",
+   "fix": "Say L078 part (3)."
+  }
+ ]
+}

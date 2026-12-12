@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A151-r1",
+  "ledgerSequence": "A151",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L136",
+  "timestampUtc": "2026-12-12T21:11:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L136",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1122.00",
+    "29-1214.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1122.00",
+      "title": "Occupational Therapists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L136r2",
+      "authorBatch": "L136",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1122.00-L136r2.json",
+        "sha256": "b01b3d625e8f284b34f8d4a4dec393e50357791a16d5b887485a69e332776c5a",
+        "bytes": 81554,
+        "driveFileId": "1GV8M-QOy_wTBrDkTGkxH-XT7OOTnmoUN",
+        "receiptFile": "LEAN-29-1122.00-L136r2-receipt.json",
+        "receiptSha256": "d893b99d21992901dd7a2bdf97e9311f6953f50ff25589d91fd67c2c93cce2e5",
+        "receiptDriveFileId": "1hQ3NyzFlpWq0QQDtfPpVd8_uDDxM45_8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L136",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1122.00-L136r2-reviewer-sonnet-L136.json",
+        "sha256": "e9f1a6c1ddcba9e09001f11132b2402766aa8825f094929e02f6d774349eb3a0",
+        "branchPath": "reviews/LEAN/REVIEW-29-1122.00-L136r2-reviewer-sonnet-L136.json",
+        "driveFileId": "1Ae3VNp8PlyCYFgOSFzmCuTBA4a4JUUwP",
+        "receiptSha256": "31fa38e3681a1b886b3e41b3187ec791684ef969947fc2ca036df31fc6b71c03",
+        "receiptDriveFileId": "1JdZHJAmCbVQc4-nuen4NfsACGvT50J3s",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.9, relevance.csv:425). The r1 payload (LEAN-29-1122.00-L136.json, sha256 45d3b7212be66d4fb2f4ae74ce007ac9a98bc5c22228572f52ac1b9fa29df202, by author-L136, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included two loose cites: the Front desk preset cited at the permission grid (team/page.tsx:582-589) instead of its definition, and the Time Off filing rule cited at the guard (approval-request.service.ts:105-121) away from its rule. The r2 change (revision {of L136, r 2}): the Front desk preset is cited to team/page.tsx:139, 153-159 (bookings write, crm read, every other module none), the grid (:582-589) kept only for per-module grants; the Time Off filing rule is cited to approval-request.service.ts:15-25 (time_off at :23) beside :105-121; plans.ts is given its full server path (apps/server/src/modules/subscriptions/plans.ts:357); every follow-up mapping was rechecked, and the L101 part (3) caseload mapping on row 347 holds. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 16 Core tasks (task_statements.csv:8476-8491); the one Supplemental task, 362 (:8492), is left out by the selection rule. Clinical and therapeutic work and clinical records stay in the clinical application by D-395 and D-396 (1); 347 is partial on the non-clinical half of the records and 357 on the requisition half, as L113, L130r2 and L134r2 rated requisitioning. Gaps (from the r2 dossier): 2 partial (347, 357), 14 missing (349, 351, 358, 350, 348, 15231, 359, 353, 352, 355, 356, 354, 361, 360); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1122.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the Front desk preset cited at the permission grid instead of its definition; the Time Off filing rule cited away from its rule) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T rules for occupational therapist registration, referral, disclosure to caregivers, employers or insurers, record retention and health data protection are UNVERIFIED and not certified; no body, code or law is named as a rule (D-396 (5) owner's fact only)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1122.00-L136-reviewer-sonnet-L136.json",
+          "result": "PASS",
+          "sha256": "b947592e024fb61eff495420acfc9f35cc1e232655adecf8e9855d7ca1fb1842",
+          "payloadSha256": "45d3b7212be66d4fb2f4ae74ce007ac9a98bc5c22228572f52ac1b9fa29df202",
+          "branchPath": "reviews/LEAN/REVIEW-29-1122.00-L136-reviewer-sonnet-L136.json",
+          "driveFileId": "1YLhfdaBTR_4r_PyIxgfSU2ndMVTIh2sA",
+          "receiptSha256": "0912d5a199601c6d8a97b6f045c94b57d6493dd2d0f71f8befc0534d50cf172a",
+          "receiptDriveFileId": "1VJ9PxRXoAMtijeemTkn3RY70eXhKLQH0",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1122.00-L136r2-reviewer-sonnet-L136.json",
+          "result": "PASS",
+          "sha256": "e9f1a6c1ddcba9e09001f11132b2402766aa8825f094929e02f6d774349eb3a0",
+          "payloadSha256": "b01b3d625e8f284b34f8d4a4dec393e50357791a16d5b887485a69e332776c5a"
+        }
+      }
+    },
+    {
+      "id": "29-1214.00",
+      "title": "Emergency Medicine Physicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L136r2",
+      "authorBatch": "L136",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1214.00-L136r2.json",
+        "sha256": "ba4936dc72a684151b468eee6007b0dc25e2117eb9249c4f16242eba667ebb37",
+        "bytes": 82966,
+        "driveFileId": "15-DYIlQt4YCUc72Znb71ahMXbk2xYT2Y",
+        "receiptFile": "LEAN-29-1214.00-L136r2-receipt.json",
+        "receiptSha256": "4b8c847809b664e2ac0b48b478676b12a13c0a731c7686e48969d52e8759342b",
+        "receiptDriveFileId": "1TsWBoGrz8E2r_lO4sViIEDuUlwFr_hmV"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L136",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1214.00-L136r2-reviewer-sonnet-L136.json",
+        "sha256": "e5da2b2877539920faedb3b6420080319c32a236c9677dedab4400f44bfe3e3f",
+        "branchPath": "reviews/LEAN/REVIEW-29-1214.00-L136r2-reviewer-sonnet-L136.json",
+        "driveFileId": "1qlYtS6DljMC57bMhJL7sBhv9p0_kHAfR",
+        "receiptSha256": "72161507e4371853e9c931c2bdd8ee6837edae4d213398e3322c1f82435bdd30",
+        "receiptDriveFileId": "1gObFbobrPkT_8UxyWRs0rRUzaBewSQzY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.9, relevance.csv:449). The r1 payload (LEAN-29-1214.00-L136.json, sha256 dcaa0183bb8b4aa45b6351fd8345bc0ec7ba8675efedc9b87235646524550731, by author-L136, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included row 22728 mapping 'referrals in and out with consent and outcome' to the L101 amendment instead of L078 part (3), and the same two loose cites (the Front desk preset at the permission grid; the Time Off filing rule away from its rule). The r2 change (revision {of L136, r 2}): 22728 maps to L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) alone; the Front desk preset is cited to team/page.tsx:139, 153-159 and the Time Off filing rule to approval-request.service.ts:15-25 (time_off at :23) beside :105-121, in 22721, approvals and roleAccess; 'a preset' in 22721 cites team/page.tsx:150-166. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 17 Core tasks (task_statements.csv:9012-9028); the occupation has no Supplemental task. 22721 is partial as scheduling (who works when, which clinician a visit goes to, leave), not supervision, as L118r2 7815; bedside direction is missing. 22717 is partial as patient registration, as L118r2 7811; 22728 is partial on the non-clinical half of a referral. Gaps (from the r2 dossier): 3 partial (22721, 22717, 22728), 14 missing (22730, 22723, 22726, 22731, 22727, 22715, 22720, 22719, 22718, 22725, 22729, 22722, 22724, 22716); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1214.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 22728 attributing referrals in and out to the L101 amendment instead of L078 part (3); the Front desk preset cited at the permission grid) were repaired in r2, with the Time Off cites tightened, and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T rules for emergency physician registration, specialty recognition, private emergency clinics, transfers to public hospitals, disclosure to representatives, record retention and health data protection are UNVERIFIED and not certified; no body, code, law or triage standard is named as a rule (D-396 (5) owner's fact only)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1214.00-L136-reviewer-sonnet-L136.json",
+          "result": "PASS",
+          "sha256": "6299d42314252e2c9620e384f4b62cfcb0e322f7e1f4099951a6b2b3293b098b",
+          "payloadSha256": "dcaa0183bb8b4aa45b6351fd8345bc0ec7ba8675efedc9b87235646524550731",
+          "branchPath": "reviews/LEAN/REVIEW-29-1214.00-L136-reviewer-sonnet-L136.json",
+          "driveFileId": "1_IUkuf_CJN8sLF4IQtAy2xSTrjQ4_POQ",
+          "receiptSha256": "ccb4f3a190e18867eb0666b67c960f49a8169ddd2c39315dadfb18882c79dc94",
+          "receiptDriveFileId": "12EWUNgXmtSPkyC7ERW1Nncjboh8d6Q9J",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1214.00-L136r2-reviewer-sonnet-L136.json",
+          "result": "PASS",
+          "sha256": "e5da2b2877539920faedb3b6420080319c32a236c9677dedab4400f44bfe3e3f",
+          "payloadSha256": "ba4936dc72a684151b468eee6007b0dc25e2117eb9249c4f16242eba667ebb37"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L136-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L136; supersedes followups.json)",
+    "sha256": "486b176d2e97bd35dc4a3614c09a3b9bb4a071c6bc1f9502f7437af0e7f4b1ba",
+    "driveFileId": "1-qMfPkkqPOYkMu8SZj_XOMViFTNg_crs",
+    "receiptSha256": "472801bd48fa173841652d2bdb1086c11606d1b884751390f102b7c85c9d6bd4",
+    "receiptDriveFileId": "1P-7lbFad4_fzkehVWuBk5ZPndbQ4XX2f",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendments (rows [] and amendsDrafts [] in followups-r2.json). Every gap is held by a ruling (D-395, D-396 (1)) or an existing draft or planned item (FU-ATLAS-SHIFT-ROTA with its L100 on-call amendment, FU-ATLAS-EQUIPMENT-REGISTER with its L035 amendment, L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3), MD-HR-ROSTER-SERVER, MD-HR-LEAVE-SERVER), verified by the reviewer.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L136-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; 604 cites, 0 bad)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:425 and :449); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L136 (r1) and author-L136r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L136 (claude-sonnet-5-5); recorder recorder-L136. No session is two of these.",
+    "No new follow-up row and no amendments (rows [] and amendsDrafts [] in followups-r2.json). Every gap is held by a ruling (D-395, D-396 (1)) or an existing draft or planned item (FU-ATLAS-SHIFT-ROTA with its L100 on-call amendment, FU-ATLAS-EQUIPMENT-REGISTER with its L035 amendment, L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3), MD-HR-ROSTER-SERVER, MD-HR-LEAVE-SERVER), verified by the reviewer.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L136-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; 604 cites, 0 bad)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 270,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A150-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 272
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
