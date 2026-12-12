@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A153-r1",
+  "ledgerSequence": "A153",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L138",
+  "timestampUtc": "2026-12-12T21:42:12Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L138",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2142.00",
+    "31-9097.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2142.00",
+      "title": "Paperhangers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L138r2",
+      "authorBatch": "L138",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-2142.00-L138r2.json",
+        "sha256": "139b666bc7ccffbabf3fa6033f8a86653775baa3de3013750abdf271e07588c2",
+        "bytes": 55511,
+        "driveFileId": "1QNdl0VWdxem8iCJebbtBB832sEb6fnLa",
+        "receiptFile": "LEAN-47-2142.00-L138r2-receipt.json",
+        "receiptSha256": "e214a48b76e7943922bf0259e086ba777164ab9f9534d848fd81879b5a854d42",
+        "receiptDriveFileId": "18xvcrxgwEVqDL8mVB4M6G1yFgzsUBnik"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L138",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2142.00-L138r2-reviewer-sonnet-L138.json",
+        "sha256": "261d78ff9b11135a107ca826951ddbcee5a34406c817c68e9a7341b9fc1bf574",
+        "branchPath": "reviews/LEAN/REVIEW-47-2142.00-L138r2-reviewer-sonnet-L138.json",
+        "driveFileId": "18Gr8YV4PUdUMMLWC72oVMYa2p4GeQ9Na",
+        "receiptSha256": "d31c777d3e69d9affd8ce4c9545a480bfccd01a8595e184787b981b12ffec52f",
+        "receiptDriveFileId": "1-HoVKJ9qbKvVeW6r--9Y1FH5AW7tMf0m",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.9, relevance.csv:734). The r1 payload (LEAN-47-2142.00-L138.json, sha256 8c2970cba5002a71255a54518d124e658bf83ba09de056e978e8e419f63b6f28, by author-L138, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a document status list without Archived, a QuoteItem field list without the total, a booking-event list not marked 'including', and search counts labelled 'start of a word', which is not exact; we certify no incomplete list written as complete and no unreproducible statement. The r2 change (revision {of L138, r 2}, author-L138r2): document status reads Draft, In Review, Approved and Archived (page.tsx:909-912); QuoteItem lists include the total (rows 14914, 14916 and the Estimate record); booking events read 'events including'; the search is restated so it reproduces exactly (git grep -I over apps and packages with five pathspec exclusions, 857,832 non-empty lines, each pattern matched case-insensitively as (?<![A-Za-z0-9])pattern, patterns named exactly). Ratings are unchanged. The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 19 tasks (task_statements.csv:14054-14072) because only 2 are Core (14914, 14906); the 17 Supplemental tasks are rated so the estimate, finish check, surface preparation and poster work are rated rather than left out. 14916 (estimate quantities of materials) is missing under the rating rule, matching L131r2 11544; the reviewer listed the older partial ratings L111 11425, L072 17735 and L045 20760 as correction-sweep items. Gaps (from the r2 dossier): 0 partial; 19 missing (14914, 14906, 14923, 14916, 14909, 14918, 14911, 14907, 14917, 14919, 14913, 14908, 14922, 14912, 14921, 14915, 14910, 14920, 14924); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-2142.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (document status list without Archived; QuoteItem field list without the total; booking-event list not marked 'including'; search counts labelled 'start of a word', not exact) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Correction-sweep items named by the reviewer, not changed here: the older partial ratings L111 11425, L072 17735 and L045 20760 for estimating quantities of materials, against this missing 14916 and L131r2 11544."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2142.00-L138-reviewer-sonnet-L138.json",
+          "result": "PASS",
+          "sha256": "a485997cfb01d1c084dc776c61ef8d465dba49c3cd3845c69893ea2c2e5235a3",
+          "payloadSha256": "8c2970cba5002a71255a54518d124e658bf83ba09de056e978e8e419f63b6f28",
+          "branchPath": "reviews/LEAN/REVIEW-47-2142.00-L138-reviewer-sonnet-L138.json",
+          "driveFileId": "1ZM1DFGv7eymOziVMJh4jSCYJxqFRfYkX",
+          "receiptSha256": "403c0e9033087997585f4b1d709a031093f5767fdaff3efa69c1d5c0f112c6d5",
+          "receiptDriveFileId": "1GMgmoocgqTg9xGy2aFtZUwFcAKFMONE0",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2142.00-L138r2-reviewer-sonnet-L138.json",
+          "result": "PASS",
+          "sha256": "261d78ff9b11135a107ca826951ddbcee5a34406c817c68e9a7341b9fc1bf574",
+          "payloadSha256": "139b666bc7ccffbabf3fa6033f8a86653775baa3de3013750abdf271e07588c2"
+        }
+      }
+    },
+    {
+      "id": "31-9097.00",
+      "title": "Phlebotomists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L138r2",
+      "authorBatch": "L138",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-31-9097.00-L138r2.json",
+        "sha256": "022ced9d0a1b8d4da6e0ac697dd3ce0cdabeaa87b45fc8be587dec6f63892bd5",
+        "bytes": 75606,
+        "driveFileId": "1q8Yicot-iTW7bI7-Mn4SlIxF9G7QpfMh",
+        "receiptFile": "LEAN-31-9097.00-L138r2-receipt.json",
+        "receiptSha256": "d85259291c39f06d7acc5d099d7ebfe46922c2d887e068e12f7b38384048de33",
+        "receiptDriveFileId": "1kaBGBwbMCsY89dLyTLbyVGzXf3Y6GwFK"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L138",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-9097.00-L138r2-reviewer-sonnet-L138.json",
+        "sha256": "7a3d56fa8db2cc60b63e82283ea6a8522784ff0b99edb431c2fc5b19d66d509d",
+        "branchPath": "reviews/LEAN/REVIEW-31-9097.00-L138r2-reviewer-sonnet-L138.json",
+        "driveFileId": "1vObkwYgbZMideE5eOp9yk8hxzhlDK5wG",
+        "receiptSha256": "8d33a3526a146b01044725c254b005c5644c53e6469442453245e8063ed68186",
+        "receiptDriveFileId": "1o0Iavy_ZNKwDvP18Z3jz44gpFBTLMyAP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.7, relevance.csv:525). The r1 payload (LEAN-31-9097.00-L138.json, sha256 5a6f8392af249b726cd4cff0065fac7fa7c889496eadcfebd7e91d32360a3ebd, by author-L138, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included the same list and search-label issues (document status list without Archived, booking events not marked 'including', search counts labelled 'start of a word'), and phlebotomist journey branches and one approval without the 'clinical; author judgement' label. The r2 change (revision {of L138, r 2}, author-L138r2): the branches of journey steps 1, 2 and 4 and approvals[1] are labelled 'clinical; author judgement'; row 19389 states its fixed-string search; the Compliance consent wording gives channel icons for email, SMS, WhatsApp and call (compliance/page.tsx:22-26, 221-222); document status reads Draft, In Review, Approved and Archived (page.tsx:909-912); booking events read 'events including'; the search is restated exactly as for 47-2142.00. Ratings are unchanged. The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 19 Core tasks (task_statements.csv:10337-10355); the Supplemental 19377, 19373, 19388 and 19384 (:10356-10359) are left out by the selection rule. 19385 (timed draws scheduled by bookings) is partial, consistent with L133r2 19235 and L125r2 22824; 19389 is partial on patient and billing details; 19376 on the courier run recorded without patient detail; 19382 (organising and cleaning trays) is missing under the rating rule, and the reviewer listed the certified L101r2 4291 partial as a correction-sweep item. Gaps (from the r2 dossier): 3 partial (19385, 19389, 19376); 16 missing (24039, 19381, 19375, 19374, 19379, 19382, 19387, 19392, 19393, 19390, 19380, 19396, 19378, 19386, 19395, 19394); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 31-9097.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the same list and search-label issues; journey branches and approvals[1] without the 'clinical; author judgement' label) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Correction-sweep item named by the reviewer, not changed here: the certified L101r2 4291 partial, against this missing 19382 (organising and cleaning trays)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-31-9097.00-L138-reviewer-sonnet-L138.json",
+          "result": "PASS",
+          "sha256": "4815aff6c0a799cf577ae722c8247bdb18feff1b9dc0062ef5c83299c2ef39a8",
+          "payloadSha256": "5a6f8392af249b726cd4cff0065fac7fa7c889496eadcfebd7e91d32360a3ebd",
+          "branchPath": "reviews/LEAN/REVIEW-31-9097.00-L138-reviewer-sonnet-L138.json",
+          "driveFileId": "1RUTTNlViRSaAU0xZRR5_15lIn8-Z285X",
+          "receiptSha256": "4cfb5332c8b436fa82c6e03b2fd010cc7947533b9e2b89b8c822713ec4e1af84",
+          "receiptDriveFileId": "16e21TCBTbItWya5fjNViAcscPeJhtFxc",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-9097.00-L138r2-reviewer-sonnet-L138.json",
+          "result": "PASS",
+          "sha256": "7a3d56fa8db2cc60b63e82283ea6a8522784ff0b99edb431c2fc5b19d66d509d",
+          "payloadSha256": "022ced9d0a1b8d4da6e0ac697dd3ce0cdabeaa87b45fc8be587dec6f63892bd5"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L138-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L138; supersedes followups.json)",
+    "sha256": "dc4edf6073e8ff3831fb61e41ce1b75f26c81788c54859841b9a6a60d7e18071",
+    "driveFileId": "1d_mJDjVltHsQEO65kilyIrtcHgBAaWOw",
+    "receiptSha256": "61e201d006576a2a3f5e544bf1310b249003070e2a33d658ae94d440940671de",
+    "receiptDriveFileId": "1Sg_BXJMR5tYwpHU2nTd3qS4b91OLmMzl",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer as additive and new: L110 FU-ATLAS-ESTIMATE-BUILDUP adds a measured take-off, surfaces measured per room and the units to buy worked out from each material's coverage and a waste allowance, setting the quote line's quantity; it names L045 PESTICIDE-USE-RECORD and L095 WORK-ORDER point (4) as existing cases of the same idea.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L138-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; it has since moved to f5039c63dc, PR #585, Invoice money columns to Decimal only; 443 cites, 0 bad)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:734 and :525); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L138 (r1) and author-L138r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L138 (claude-sonnet-5-5); recorder recorder-L138. No session is two of these.",
+    "47-2142.00: all 19 tasks rated because only 2 are Core; 14916 missing under the rating rule, matching L131r2 11544; correction-sweep items L111 11425, L072 17735 and L045 20760 (older partial ratings). 31-9097.00: 19385 partial consistent with L133r2 19235 and L125r2 22824; 19382 missing under the rating rule; correction-sweep item L101r2 4291.",
+    "No new follow-up row. One amendment, accepted by the reviewer as additive and new: L110 FU-ATLAS-ESTIMATE-BUILDUP adds a measured take-off, surfaces measured per room and the units to buy worked out from each material's coverage and a waste allowance, setting the quote line's quantity; it names L045 PESTICIDE-USE-RECORD and L095 WORK-ORDER point (4) as existing cases of the same idea.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L138-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; it has since moved to f5039c63dc, PR #585, Invoice money columns to Decimal only; 443 cites, 0 bad)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 274,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A152-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 276
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

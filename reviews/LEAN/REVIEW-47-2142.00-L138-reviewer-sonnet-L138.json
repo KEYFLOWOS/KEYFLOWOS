@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L138",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2142.00-L138.json",
+  "sha256": "8c2970cba5002a71255a54518d124e658bf83ba09de056e978e8e419f63b6f28"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "799221d64fd579e54b48303d486db2d208897d5885e4e810736ea623571d1b93"
+ },
+ "result": "PASS",
+ "checked": "Paperhangers 47-2142.00 (tier B), read in full. (a) O*NET by script against the pinned CSVs: all 19 task ids, texts, Task Types (2 Core 14914 and 14906, 17 Supplemental), importances (IM rows) and both row cites per task; the 10 software rows (28887-28896), 3 Hot Technology, 0 In Demand, 7 listed and 3 left out; emerging task 14 at emerging_tasks.csv:275; description occupation_data.csv:734; relevance.csv:734 tier B 47.9; rank sentence (14906 above 10 of 17 Supplemental, below 7) recomputed; lean_check LEAN_OK; the all-19 selection is allowed (lean_check needs 3 or more with one gap row per duty). (b) Every distinct path:line cite (153 path groups) opened at 0c7e9a74ba and each line read; origin/main is now f5039c63dc (6 commits ahead, money-column changes in commerce and schema, none touching a cited claim). v1-modules.ts ranges 234-242, 356-372, 487-491, 511-517, 657-662, 675-680, 696-704, 764-769 read; Time tracking, Projects, Procurement, Suppliers, Portal, store checkout and connectors are hidden and none is counted as coverage. (c) Searches reproduced by script (non-empty lines, 857,832, spec/test paths excluded, letter-boundary start of word): wallpaper, wall paper, wallcover, wall covering, paperhang, paper hang, billboard, adhesive, scaffold, chalk, steamer, painter, interior 0 each; plumb 1, glue 5, sizing 2, paste 38, poster 41, decorat 232; take-off/takeoff, pattern repeat, waste allowance, square metre 0. Onboarding matcher replay of 12 phrases (no keyword matches, fallback consulting). (d) All 19 rows rated missing: reverse error tested on 14916 against L135r2 13883, L131r2 11544, L111 11425, L072 17735, L045 20760 and L110 row 80, and on 14909 against L131r2 inspection rows; 14909, 14923 and the 15 hands-on rows are physical acts or inspections. Booking completion (Complete button on CONFIRMED only, one-line invoice for a priced service, 42-day rebook, feedback CRM task, review email when the contact has an email, no tie to price), the quote-versus-booking double invoice (booking invoiceId written only at bookings.service.ts:1012 and 2555), Asset Registry (30-day reminder set only on create), document generator at operations write, approval filing levels (expenses, revenue), staff presets, ownedEvents emitters (booking., quote.), Max daily spend and Authority Grants Max Amount checked. T&T and licensing: nothing stated, UNVERIFIED, no health, building, trade, work-at-height or fire claim named. (e) followups.json: one amendment to L110 FU-ATLAS-ESTIMATE-BUILDUP read against the L110 and L110r2 rows and against every followups file in /home/user/work (no earlier amendment on it; take-off, pattern repeat, waste allowance, coverage rate find no entry), L045 PESTICIDE-USE-RECORD (a quantity from a measured area at a label rate on one trade's quote) and L095 WORK-ORDER point (4) (measures installed after the work); every draft id referenced exists in its named batch file; WORK-LEDGER on origin/main (361 follow_ups, 106 in_flight, 171 owner_queue) holds nothing on any trade term.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Rating of 14916 (measure surfaces or review work orders to estimate quantities of materials) as missing is defensible and I do not hold it. The quote carries typed lines and the client accepts it, but nothing in v1 measures or works a quantity out, and the task names no price or record, so a quote only exists around the act. It matches the certified L131r2 row 11544 (quantities from drawings, missing) and the stricter rule now in force. The older certified rows L111 11425 and L072 17735 (estimate material requirements) and L045 20760 rated the same kind of estimate partial under the earlier looser reading; that inconsistency is a correction-sweep item for those rows, not a fault of this batch. L135r2 13883 differs because its task includes estimating costs.",
+   "fix": "none for this batch; add L111 11425, L072 17735 and L045 20760 to the correction sweep list."
+  },
+  {
+   "severity": "minor",
+   "text": "Document status list: rows 14909 and 14919 say a generated document is 'moved through Draft, In Review and Approved on its page (documents/[instanceId]/page.tsx:909-911)'. The select has a fourth option, Archived (line 912), so the list reads as complete when it is not.",
+   "fix": "Write 'including Draft, In Review and Approved' (or add Archived) and cite 909-912."
+  },
+  {
+   "severity": "minor",
+   "text": "QuoteItem is described as 'a description, a quantity, a unit price and an optional product' (rows 14914, 14916, records, approvals) but the model also has a total (schema.prisma:3592-3602). Substance holds: no cost, dimension or unit field exists.",
+   "fix": "Say 'including a description, a quantity, a unit price and a total, and an optional product', or name the total."
+  },
+  {
+   "severity": "minor",
+   "text": "The booking-events list in ownedEventsNote (created, confirmed, completed, cancelled, no_show) is not complete: booking.rescheduled (bookings.service.ts:1784), booking.invoice_created (:1033) and booking.waitlist.* are also emitted. The 'booking.' prefix itself is right (flow bridge, event-emitter-flow-bridge.service.ts:32) and 'quote.' has emitters at commerce.service.ts:3443, 3623, 2477, 2480, 2488.",
+   "fix": "Add 'including' before the list."
+  },
+  {
+   "severity": "minor",
+   "text": "The label 'at the start of a word' for the search counts means not preceded by a letter, so QR_POSTER and _poster count; a plain regex word boundary gives 38 for poster, not 41. All other counts are identical either way, and 857,832 is the non-empty line count (931,504 including empty lines).",
+   "fix": "Say 'not preceded by a letter' and 'non-empty lines' in scopeStatement."
+  },
+  {
+   "severity": "note",
+   "text": "Verified: all 19 rows missing by script; 0 covered, 0 partial. roleAccess is honest: the document generator rows name the owner with operations write and settings read (documents.controller.ts:21; nav-config.ts:276-279), the paperhanger holds bookings write, crm and revenue read, ai none (Staff preset, team/page.tsx:114, 126). Approval filing levels, Quote Discount and Refund at revenue write and Expense at expenses write, decisions at operations write, are right. No hidden module is called usable or counted as coverage. No unsourced health, building, trade-licence, work-at-height or fire-rule claim. ownedEvents prefixes booking. and quote. both have v1 emitters. The review-email wording is not tied to price. The amendment to L110 ESTIMATE-BUILDUP is additive, new against every amendment on it and against the ledger, and names L045 and L095 point (4) correctly as one case and the job side.",
+   "fix": "none"
+  }
+ ]
+}

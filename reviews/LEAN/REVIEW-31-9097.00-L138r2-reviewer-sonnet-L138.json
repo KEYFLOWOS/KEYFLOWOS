@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L138",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9097.00-L138r2.json",
+  "sha256": "022ced9d0a1b8d4da6e0ac697dd3ce0cdabeaa87b45fc8be587dec6f63892bd5"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "dc4edf6073e8ff3831fb61e41ce1b75f26c81788c54859841b9a6a60d7e18071"
+ },
+ "priorReview": {
+  "file": "REVIEW-31-9097.00-L138-reviewer-sonnet-L138.json",
+  "sha256": "4815aff6c0a799cf577ae722c8247bdb18feff1b9dc0062ef5c83299c2ef39a8",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck on pin 0c7e9a74ba. lean_check LEAN_OK on r2. r2 diffed against r1 by script field by field: only the listed fields changed (plus authorSession, batch, revision, timing.r2Utc), ratings and statuses unchanged. Search rerun by script: git grep -I -n -e . gives 857,832 non-empty lines with the five exclusions; every restated pattern matched as (?<![A-Za-z0-9])pattern reproduces exactly (poster 41, paste\\b 38, decorat 232, plumb\\b 1, glue 5, sizing 2, requisition 1, needle 8, courier 4, test result 2, patient 13, all zero terms 0 including lab\\b and take-?off). Absolute-word scan of every changed sentence found no new only/no/none/cannot claim beyond the already-verified 'nothing in v1 stops clinical text' and 'no client or job link'. Phlebotomists: Document status list now reads Draft, In Review, Approved and Archived, cited page.tsx:909-912; the select has exactly those four options (server accepts any string, so 'the options being' is right). ownedEventsNote says 'events including'. Row 19389 states the fixed-string grep over apps/web/src (0 lines, reproduced). Journey yes/no branches of the identity, reaction and courier decisions and approvals[1] now carry '(clinical; author judgement)'. The Compliance wording matches compliance/page.tsx:22-26 (CHANNEL_ICON email, sms, whatsapp, call) and 221-222 (icon beside the channel). 'test result' now reported as 2 lines, neither a laboratory result. followups-r2.json unchanged in substance.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors fixed: document status list complete, booking events 'including', 19389 search stated, clinical labels added, Compliance wording matches the page, search method exact.",
+   "fix": "none"
+  }
+ ]
+}

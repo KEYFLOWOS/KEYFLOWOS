@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L138",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9097.00-L138.json",
+  "sha256": "5a6f8392af249b726cd4cff0065fac7fa7c889496eadcfebd7e91d32360a3ebd"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "799221d64fd579e54b48303d486db2d208897d5885e4e810736ea623571d1b93"
+ },
+ "result": "PASS",
+ "checked": "Phlebotomists 31-9097.00 (tier B), read in full. (a) O*NET by script against the pinned CSVs: the 19 Core task ids, texts, types, importances and both row cites; the 4 Supplemental tasks left out (19377 4.67, 19373 4.64, 19388 4.30, 19384 4.20) and each stated rank (above 11 and equal 2, above 10, above 4, above 4) recomputed; the 14 software rows (24652-24665), 6 Hot Technology and 1 In Demand (Microsoft Office software), 9 listed and 5 left out; emerging task at emerging_tasks.csv:206; description occupation_data.csv:525; relevance.csv:525 tier B 47.7; lean_check LEAN_OK. (b) Every distinct path:line cite opened at 0c7e9a74ba and each line read (origin/main now f5039c63dc, 6 commits ahead, no cited claim touched). BUILD-MAP D-381 (:1386), D-395 (:1400), D-396 (1), (5) (:1401), D-399 (:1404) and WORK-LEDGER OQ-A2-02, OQ-A2-03, OQ-A2-07, OQ-MD-02 (answered), FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN read and quoted accurately; privacy-tier route (settings admin, PUT tier, default STANDARD, healthcare-privacy.types.ts:81) and consent route (operations write) have no web caller (apps/web/src search 0 lines), nothing in bookings or CRM calls the healthcare privacy service so clinical text can be typed into notes, a risk the row names. v1-modules.ts ranges 487-491, 696-704, 764-769 read; no hidden module counted. (c) Searches reproduced by script (non-empty lines, 857,832, spec/test paths excluded, letter-boundary start of word): phlebotom, venipunct, venepunct, blood, specimen, sample tube, sharps, biohazard, syringe, laboratory, lab (as a word), hemoglobin, haemoglobin, glucose, donor, plasma, centrifug, chain of custody 0 each; requisition 1 (flow-tool-registry.ts:4604), needle 8, courier 4, test result 2, patient 13; matcher replay of 9 phrases (no keyword, fallback consulting). (d) Rating: 3 partial and 16 missing recounted by script. 19385 tested against D-395/D-396 (1) and L133r2 19235, L125r2 22824: the schedule is part of the duty and a booking names no test, so partial (borderline, noted unruled as in those batches). 19389 against L125r2 22819: contact and invoice half only, specimen and insurance half excluded by ruling, partial right. 19376 against L047 11353, L106r2 4499: a courier run recorded in a calendar event with no patient detail, partial right, handover per bag held by ITEM-CUSTODY. 19382 judged against L101r2 4291 (see findings). Clinical rows (24039, 19381, 19379, 19378, 19387, 19392, 19393, 19390, 19386) missing by ruling and rule. Documents generator: phlebotomist holds operations read only (stated), the centre manager holds operations write, settings read, content write. Approval filing levels, Do Not Contact not mentioned, review email on booking.completed when the contact has an email 'whatever the price' (review-solicitation.service.ts:38-44, 138, 144), no stock-write path from a booking, Asset Registry reminder, custom-field types (nine) all checked. T&T and licensing: ttNote and licensing say nothing is stated and UNVERIFIED; the Medical Board of T&T appears only as the owner's fact in D-396 (5); no sharps, biohazard, specimen-transport, accreditation or data-protection rule is stated, and health data is not called regulated. (e) followups.json: no new row (rows is empty); every existing draft the rows lean on exists in its named batch file (SERVICE-PREP-INSTRUCTIONS L100, SLOT-CAPACITY L002, SERVICE-CONSUMPTION L001, ROUTINE-CHECKLIST and EQUIPMENT-REGISTER L003, ITEM-CUSTODY L004 with L047/L121 amendments, WASTE-LOAD-DISPOSAL L083 r2, STAFF-FILE L004, SENSITIVE-SERVICE-FOLLOWUPS L129 r2); the follow_ups search of WORK-LEDGER on origin/main for phlebotomy, blood, specimen, sharps, biohazard, laboratory, courier and donor finds nothing.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 19382 (organise or clean blood-drawing trays) is rightly missing. Under the rating rule the duty is a physical act (organising, cleaning, keeping instruments sterile and needles single-use) and a stock count of supplies is an item that merely exists around it. The certified L101r2 row 4291 (assemble sterile instrument trays, partial on a tray product with a ready-set stock count) applies the rule more loosely and looks over-rated. This is a correction-sweep item for L101r2 4291, not a hold on this batch.",
+   "fix": "none for this batch; add L101r2 4291 to the correction sweep list."
+  },
+  {
+   "severity": "note",
+   "text": "Partials tested. 19385 is borderline (a physical act whose timing is part of the duty) but consistent with L133r2 19235 and L125r2 22824 and with D-395/D-396 (1) because only times and a patient are held, not tests; the author notes the unruled booking-title point. 19389 and 19376 are record duties with a reachable page doing the non-clinical half; both keep the specimen, test and per-specimen times out by ruling.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Clinical labelling is incomplete. In the journey the branches 'yes: explain the procedure and draw' and 'no: label the tubes and let the patient go' carry no 'clinical; author judgement' label, and the approval 'Approve a collection procedure' says only '(author judgement)'.",
+   "fix": "Add 'clinical; author judgement' to those branches and to that approval."
+  },
+  {
+   "severity": "minor",
+   "text": "Document status list in row 19395: 'moved through Draft, In Review and Approved on its page (page.tsx:909-911)' omits the fourth option, Archived (line 912), and reads as complete.",
+   "fix": "Write 'including' and cite 909-912."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote lists booking.created, confirmed, completed, cancelled and no_show as if complete; booking.rescheduled, booking.invoice_created and booking.waitlist.* are also emitted. The 'booking.' prefix is right.",
+   "fix": "Add 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 19389 and the scope note say a search finds counts 'at the start of a word'; the method is 'not preceded by a letter' (patient 13 and the other counts reproduce exactly under it) and 857,832 is the non-empty line count. 'Settings > Compliance lists messaging and call-recording consents' is loose: the page lists consent records by channel (email, SMS, WhatsApp, call).",
+   "fix": "Reword the two phrases."
+  },
+  {
+   "severity": "note",
+   "text": "Verified: 19 Core tasks, importances, types, rows, 9 tools and the left-out set; D-381, D-395, D-396 (1) and (5), D-399, OQ-A2-02, -03, -07 and OQ-MD-02 quoted accurately; no health law, licence, accreditation, sharps, biohazard, transport rule or 'regulated' claim is stated; the Medical Board of T&T is cited only as D-396 (5)'s owner fact. No hidden module is counted. The generator is credited only to the centre manager with operations write. ownedEvents 'booking.' has v1 emitters and no clinical event is claimed. Review-request wording ties the email to the contact's email, not price. followups.json adds no row and every referenced draft exists.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L138",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2142.00-L138r2.json",
+  "sha256": "139b666bc7ccffbabf3fa6033f8a86653775baa3de3013750abdf271e07588c2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "dc4edf6073e8ff3831fb61e41ce1b75f26c81788c54859841b9a6a60d7e18071"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-2142.00-L138-reviewer-sonnet-L138.json",
+  "sha256": "a485997cfb01d1c084dc776c61ef8d465dba49c3cd3845c69893ea2c2e5235a3",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck on pin 0c7e9a74ba. lean_check LEAN_OK on r2. r2 diffed against r1 by script field by field: only the listed fields changed (plus authorSession, batch, revision, timing.r2Utc), ratings and statuses unchanged. Search rerun by script: git grep -I -n -e . gives 857,832 non-empty lines with the five exclusions; every restated pattern matched as (?<![A-Za-z0-9])pattern reproduces exactly (poster 41, paste\\b 38, decorat 232, plumb\\b 1, glue 5, sizing 2, requisition 1, needle 8, courier 4, test result 2, patient 13, all zero terms 0 including lab\\b and take-?off). Absolute-word scan of every changed sentence found no new only/no/none/cannot claim beyond the already-verified 'nothing in v1 stops clinical text' and 'no client or job link'. Paperhangers: Document status list now reads Draft, In Review, Approved and Archived, cited page.tsx:909-912; the select has exactly those four options (server accepts any string, so 'the options being' is right). QuoteItem lists (rows 14914, 14916, records) now include the total (schema.prisma:3592-3602 has total). ownedEventsNote says 'events including'. scopeStatement method and patterns restated exactly and row 14923 points to it. followups-r2.json differs from followups.json only by the QuoteItem total, exact patterns and method, the lab-regex note and timing; the amendment stays additive.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors fixed: document status list complete, QuoteItem total added, booking events 'including', search method and patterns exact and reproduced.",
+   "fix": "none"
+  }
+ ]
+}
