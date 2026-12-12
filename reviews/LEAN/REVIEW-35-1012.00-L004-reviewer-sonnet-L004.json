@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L004",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-1012.00-L004.json",
+  "sha256": "95da4b492c3b0035cd61a47859f27e103a40074bede94c271b99bd3697c767aa"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches; lean_check prints LEAN_OK. Every task row (id, exact text, Task Type), importance (task_ratings IM value and row), tools row (software_skills) and relevance row checked against the pinned O*NET 31.0 CSVs: all match, and core plus out-of-scope rows partition the occupation's tasks exactly.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every path:line cite opened on origin/main bdb9d351e; each supports its claim. Schema models (ContactNote 3279, ContactTask 3296, StaffMember 3769, Availability 3829, Booking 3858, Expense 4932, InventoryStock 5844, StockMovement 5866) match; no model for item custody, complaints, staff file, shift or recipe exists. All v1-modules.ts ranges cited (helpdesk 189-199, events 222-233, time_tracking 234-242, payroll, budgets, fixed_assets, store/D-263 356-372, structure, projects, performance, evidence, procurement/suppliers, automations) are the hidden entries named. No hidden capability is called usable; covered, partial and missing statuses are truthful.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess modules and levels match module-vocabulary.ts; revenue write opens the Books (finance.controller.ts:83-90); Front desk and Staff preset claims match team/page.tsx. approvals have null limits with the authority matrix off by default (authority-matrix.types.ts:95-101). licensing is unknown/UNVERIFIED with no invented legal claim; T&T note matches trinidad-compliance-rules.ts. A repo-wide grep confirms no code emits guest., visitor., check_in., shift. or restaurant. events; the bridge and ROLE_HINTS cites are right.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Inventory claims verified: adjustInventory (marketplace.service.ts:2985) emits no reorder alert; checkAndAlertReorderThreshold is called only from fulfillment routing and ship-order paths (store orders, behind the store gate); stock quantity is Int; stock-tracked invoice lines must be whole (commerce.service.ts:888-897); inventory.low and inventory.out emit at fulfillment-routing.service.ts:1581, 1595.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents note says no hint names booking events beyond 'booking.requested', which is accurate; the proposed 'booking.' and 'inventory.' prefixes are labelled as author proposals, so no fact is invented.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: FU-ATLAS-COMPLAINT-LOG (Helpdesk hidden, v1-modules.ts:189-199), FU-ATLAS-STAFF-FILE (StaffMember has no notes; performance and structure hidden), FU-ATLAS-SHIFT-ROTA (time_tracking hidden 234-242; Availability is bookable hours only; shift. emitted nowhere) and FU-ATLAS-RECIPE-STOCK are all new against WORK-LEDGER on origin/main and the L001r2, L002, L003 and RP-DOSSIER-PURPOSE followups, and each claim is true. Amendments to FU-ATLAS-COUNTER-CHECKOUT, CASH-UP, SLOT-CAPACITY, ROUTINE-CHECKLIST, EQUIPMENT-REGISTER, PRESET-SCOPES and FLOW-ROLE-HINT-REACH reference real rows. FU-ATLAS-RECIPE-STOCK correctly notes the related V1-DECIMALS-SERVER.",
+   "fix": "none"
+  }
+ ]
+}

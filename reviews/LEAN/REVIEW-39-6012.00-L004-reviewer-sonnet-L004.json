@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L004",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-6012.00-L004.json",
+  "sha256": "0d517727ecefef6b22ce367c5f05ac8a6eb16a53fc1b1a87d0ce19fb07626e2e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches; lean_check prints LEAN_OK. Every task row (id, exact text, Task Type), importance (task_ratings IM value and row), tools row (software_skills) and relevance row checked against the pinned O*NET 31.0 CSVs: all match, and core plus out-of-scope rows partition the occupation's tasks exactly.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every path:line cite opened on origin/main bdb9d351e; each supports its claim. Schema models (ContactNote 3279, ContactTask 3296, StaffMember 3769, Availability 3829, Booking 3858, Expense 4932, InventoryStock 5844, StockMovement 5866) match; no model for item custody, complaints, staff file, shift or recipe exists. All v1-modules.ts ranges cited (helpdesk 189-199, events 222-233, time_tracking 234-242, payroll, budgets, fixed_assets, store/D-263 356-372, structure, projects, performance, evidence, procurement/suppliers, automations) are the hidden entries named. No hidden capability is called usable; covered, partial and missing statuses are truthful.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess modules and levels match module-vocabulary.ts; revenue write opens the Books (finance.controller.ts:83-90); Front desk and Staff preset claims match team/page.tsx. approvals have null limits with the authority matrix off by default (authority-matrix.types.ts:95-101). licensing is unknown/UNVERIFIED with no invented legal claim; T&T note matches trinidad-compliance-rules.ts. A repo-wide grep confirms no code emits guest., visitor., check_in., shift. or restaurant. events; the bridge and ROLE_HINTS cites are right.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Duty 4533 (errands) is marked covered on the strength of a contact task plus a guest-linked expense; it has no record of what was delivered or to whom, so partial would be the safer status. Not a false product claim.",
+   "fix": "Optional: change 4533 to partial."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: FU-ATLAS-ITEM-CUSTODY is new (absent from WORK-LEDGER on origin/main and from the L001r2, L002, L003 and RP-DOSSIER-PURPOSE followups) and its claims hold (no holder on InventoryStock; ContactNote cannot list held items). Amendments reference real rows (FU-ATLAS-ENGAGEMENT-RECORD, FU-ATLAS-PRESET-SCOPES, FU-ATLAS-FLOW-ROLE-HINT-REACH).",
+   "fix": "none"
+  }
+ ]
+}
