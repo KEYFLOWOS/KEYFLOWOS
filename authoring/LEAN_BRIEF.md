@@ -37,3 +37,19 @@ Upload the dossier and review to Drive `Claude/` with receipts and readback, wri
 ledger with `leanCertified` entries {id, authorSession, payload {file, sha256}, leanCheck "LEAN_OK", review {session,
 model, result, file, sha256}} and `recorderSession`, append it to `ledgers/MANIFEST.json`, regenerate state. It counts in
 `v1_leanCertified`, separate from breadth and depth.
+
+## Correcting a certified lean dossier (revision)
+
+When a certified lean dossier is found wrong (for example, it calls a capability usable that v1 hides), it is
+corrected as a new revision, never edited in place:
+- The author writes `LEAN-<occ>-<batch>r<n>.json` with a top-level `revision` field
+  `{"of": "<batch>", "r": n, "reason": "...", "changes": ["one line per changed row or field"]}`.
+- One independent reviewer, not the author, reviews the revision in full and checks that every change is listed.
+- The recorder writes a new `CL-LEAN-...` ledger whose entry carries
+  `"supersedes": {"file": "<ledger that certified the current revision>", "payloadSha256": "<its payload sha256>", "reason": "..."}`.
+- `tools/atlas_state.py` refuses LEAN_SUPERSEDE_NOTHING (nothing certified to replace), LEAN_SUPERSEDE_MISMATCH (wrong
+  ledger or payload named), LEAN_SUPERSEDE_SAME (identical payload) and LEAN_SUPERSEDE_REASON (no reason). The
+  revision replaces the old one and the dossier still counts once.
+
+Every product row is checked against the v1 visibility gate (`packages/shared/src/v1-modules.ts`, V1_HIDDEN_MODULES):
+a capability a v1 customer cannot reach never makes a duty covered.

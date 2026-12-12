@@ -942,6 +942,43 @@ def t_d52_lean_ledger(d):
     return good, f"counted {n_ok} (base {base_lean}), breadth unchanged {v1_ok == base_v1}; refusals: self review, self record, payload mismatch, early, double"
 
 
+@case("LC-D52a: a reviewed lean revision replaces the certified one, counts once, and must name what it replaces")
+def t_d52_lean_supersede(d):
+    import hashlib
+    p = os.path.join(d, "reviews", "LEAN"); os.makedirs(p, exist_ok=True)
+    def rev(pay, name):
+        raw = json.dumps({"result": "PASS", "reviewerSession": "S-rev", "payload": {"sha256": pay}}).encode()
+        open(os.path.join(p, name), "wb").write(raw)
+        return hashlib.sha256(raw).hexdigest()
+    a, b = "a" * 64, "b" * 64
+    ha, hb = rev(a, "RA.json"), rev(b, "RB.json")
+    def ent(pay, h, rf, **over):
+        x = {"id": "41-2031.00", "authorSession": "S-author", "payload": {"file": "L.json", "sha256": pay}, "leanCheck": "LEAN_OK",
+             "review": {"session": "S-rev", "model": "sonnet", "result": "PASS", "file": rf, "sha256": h}}
+        x.update(over); return x
+    first = "CL-LEAN-TEST-A996-r1.json"
+    def run_(second, with_first=True):
+        dd = sandbox()
+        try:
+            shutil.copytree(p, os.path.join(dd, "reviews", "LEAN"), dirs_exist_ok=True)
+            if with_first:
+                add_ledger(dd, first, {"workerName": "Claude", "timestampUtc": "2026-12-12T02:00:00Z", "recorderSession": "S-recorder", "leanCertified": [ent(a, ha, "RA.json")]})
+            add_ledger(dd, "CL-LEAN-TEST-A997-r1.json", {"workerName": "Claude", "timestampUtc": "2026-12-12T03:00:00Z", "recorderSession": "S-recorder", "leanCertified": [second]})
+            return replay_errors(dd), state(dd)["v1_leanCertified"]["covered"]
+        finally:
+            shutil.rmtree(dd, ignore_errors=True)
+    base = state(d)["v1_leanCertified"]["covered"]
+    good = {"file": first, "payloadSha256": a, "reason": "v1 visibility corrected"}
+    ok, n = run_(ent(b, hb, "RB.json", supersedes=good))
+    nothing = run_(ent(b, hb, "RB.json", supersedes=good), with_first=False)[0]
+    wrong = run_(ent(b, hb, "RB.json", supersedes=dict(good, payloadSha256="0" * 64)))[0]
+    same = run_(ent(a, ha, "RA.json", supersedes=good))[0]
+    noreason = run_(ent(b, hb, "RB.json", supersedes=dict(good, reason="")))[0]
+    res = ("LEAN" not in ok and n == base + 1 and "LEAN_SUPERSEDE_NOTHING" in nothing and "LEAN_SUPERSEDE_MISMATCH" in wrong
+           and "LEAN_SUPERSEDE_SAME" in same and "LEAN_SUPERSEDE_REASON" in noreason)
+    return res, f"counted {n} (base {base}); refusals: nothing, mismatch, same payload, no reason"
+
+
 @case("LC-D50: from round 3 a HOLD rests only on [REGRESSION], [SWEEP:earlier review] or [CRITICAL]; anything else is refused")
 def t_d50_review_tags(d):
     sys.path.insert(0, os.path.join(d, "tools"))

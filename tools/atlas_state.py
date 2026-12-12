@@ -213,6 +213,7 @@ def replay(man):
     base = man["baseline"]
     admitted, history, errors, warnings = {}, [], [], []
     lean = {}   # LC-D52a: id -> ledger that lean-certified it
+    lean_sha = {}  # LC-D52a: id -> payload sha256 of the certified (latest) revision
     depth = {}  # LC-D14: id -> ledger that depth-certified it (PROTOCOL section 15)
     cert = {}   # id -> who/what certified it: author, batch, payload sha, reviewer, recorder (LC-D28 checks)
     frozen = {}  # LC-D28: id -> the freeze that suspends its depth certificate
@@ -311,12 +312,28 @@ def replay(man):
                                  "recorder": d.get("workerName") if x.get("program") != "LC-D36" else "LC-D36:" + str(d.get("recorderSession"))}
         for x in d.get("leanCertified") or []:
             le = lean_errors(ent["file"], d, x)
+            sup = x.get("supersedes")
             if le:
                 errors.extend(le)
+            elif sup is not None:
+                # A corrected revision replaces the certified one, counts once, and must name exactly what it replaces.
+                prior = lean.get(x["id"])
+                if not isinstance(sup, dict) or not prior:
+                    errors.append(f"LEAN_SUPERSEDE_NOTHING {ent['file']}: {x['id']} is not lean-certified yet")
+                elif sup.get("file") != prior or sup.get("payloadSha256") != lean_sha.get(x["id"]):
+                    errors.append(f"LEAN_SUPERSEDE_MISMATCH {ent['file']}: {x['id']} must name {prior} and its payload sha256")
+                elif (x.get("payload") or {}).get("sha256") == lean_sha.get(x["id"]):
+                    errors.append(f"LEAN_SUPERSEDE_SAME {ent['file']}: {x['id']} revision has the same payload")
+                elif not str(sup.get("reason") or "").strip():
+                    errors.append(f"LEAN_SUPERSEDE_REASON {ent['file']}: {x['id']} needs a reason")
+                else:
+                    lean[x["id"]] = ent["file"]
+                    lean_sha[x["id"]] = x["payload"]["sha256"]
             elif x["id"] in lean:
                 errors.append(f"LEAN_DOUBLE {ent['file']}: {x['id']} already lean-certified in {lean[x['id']]}")
             else:
                 lean[x["id"]] = ent["file"]
+                lean_sha[x["id"]] = x["payload"]["sha256"]
         count = base["combined"] + len(admitted)
         # cross-check the ledger's own declared after-count, wherever it declares one
         b = d.get("baseline") or {}
