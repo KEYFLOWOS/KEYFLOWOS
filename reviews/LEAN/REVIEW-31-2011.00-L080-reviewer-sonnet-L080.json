@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L080",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2011.00-L080.json",
+  "sha256": "78e77cddb09a43dd6d522bf397b9261fe4b00d54f90383955ca195914c445639"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5c04e3d88361862a51a703323514f3b1c3bf0444992216500635bf23cd114230"
+ },
+ "result": "PASS",
+ "checked": "31-2011.00 Occupational Therapy Assistants, on origin/main 961cb09097. Hashes matched; lean_check LEAN_OK. O*NET against the pinned CSVs: all 22 tasks (21 Core, 1 Supplemental) at task_statements.csv:10134-10155, every importance (IM rows 88236-88425, 22 rows), the 15 listed Core and 7 out-of-scope task ids with exact text and row numbers, 33 software rows (24442-24474), the 11 listed tools, the 9 Hot Technology rows (none In Demand), occupation_data.csv:514, relevance.csv:514 tier A 60.9, no emerging task. Product: about 110 distinct path:line cites read with git show origin/main, plus statuses: 8 partial and 7 missing (6 clinical by D-395 and D-396 (1), whose text and BUILD-MAP-001.md:1400-1401 I read, plus continuing education). Verified the group-session claim in bookings.service.ts:1342-1383 (clash is per staffId, or per serviceId with no staff; Booking.contactId required; Service has no capacity field; PATCH booking changes only location), the onboarding fallback by replaying matchIndustryTemplate on all six keyword lists ('occupational therapy', 'occupational therapist', 'rehabilitation', 'therapy practice' fall to consulting), the therapy-code search (only the OSH Act prompt and MECHANISM-MAP physical therapist rows), no payer, insurance or claim field in schema.prisma, no web caller for caregivers, consents or the privacy tier, the Asset Registry route and v1 gate, v1-modules.ts keys (events, performance, structure, crm_network, procurement, suppliers, fixed_assets, assets), Free plan warehouses 0, the 42-day rebook, review-request listener, the booking. emitters and flow bridge, the unrouted appointment., claim. and coding. prefixes, Staff, Front desk and owner presets, operations write on the document generator (documents.controller.ts:21), and the 27 planned PROGRAMME-PLAN ids (line, title, status todo). Follow-ups: no new row (rows is empty); every referenced draft id exists in the named lean batch or the research file; WORK-LEDGER (361 follow_ups) has no therapy, caregiver, payer, continuing-education or group-class row; no clinical, care-plan or treatment-plan feature is proposed.",
+ "followupVerdicts": [
+  {
+   "id": "(none drafted)",
+   "verdict": "ACCEPT",
+   "note": "31-2011.00 adds no new row and no amendment. Every gap is an existing draft, a planned Med Domain item, or restricted by D-395 and D-396 (1); the 'Not drafted, restricted by ruling' lines are consistent and no clinical feature is proposed. The two amendsDrafts in followups.json belong to 49-2011.00."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Group-programme row 4264 is true and complete: the slot check refuses a second booking at the same time for the same staff member (or for the same service when no staff is named, bookings.service.ts:1371-1373, 1378-1383), a booking holds one contact (schema.prisma:3866) and Service has no capacity field (3794-3822). The no-staff public-page path (page.tsx:966, staffId || undefined) does not change it. Continuing education (18700) is honestly missing: StaffMember has name, hours, rate and skills only (schema.prisma:3769-3792) and no credential or course model for staff exists.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4264 workaround says attendance is 'kept nowhere'. A roster could be typed into the group booking's notes (bookings.controller.ts:170-179). The substance (no roster, check-in or per-participant record) holds; only the word 'nowhere' is wide.",
+   "fix": "Say 'kept only as free text in the booking's notes'."
+  },
+  {
+   "severity": "minor",
+   "text": "Asset Registry rows (4266): BusinessAsset is reachable in v1 (Genome hub quick launcher links /app/profile?tab=business-genome&section=assets, genome-quick-launcher.tsx:35; no hidden-module key covers it, the 'assets' entry at v1-modules.ts:688-693 is route /app/assets and table assets only), so the row is honest and the status stands. Two omissions: its writes need content write (BusinessAssetsController is @HiddenModuleWrites('assets','content'), business-assets.controller.ts:19), which no role in roleAccess holds, and the repository itself calls the controller 'hidden-in-v1 business-assets module' (status-patch-census.registry.ts:65; V1-PLAN-RECUT.json:661 lists it with the hidden-module controllers).",
+   "fix": "Add 'at content write' and, if the owner wants it, note the controller is tagged to the hidden assets key though the registry tab is not hidden."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18700 could also mention that an Asset Registry LICENSE entry (free-text owner, expiry date) can stand for a member's certificate, so the status stays missing (no per-member link) but the workaround list is a little short.",
+   "fix": "Optional: add the LICENSE entry as a workaround."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: roleAccess (the assistant has operations none and no row uses the document generator; the practice owner holds operations write and the Staff and Front desk presets match team/page.tsx:114-166), approvals (null limits, Expense and Refund request kinds at approval-request.service.ts:16-19, consent API-only), ownedEvents ['booking.'] (booking.created at bookings.service.ts:1939 and booking.completed at 713, bridged at flow bridge :32; appointment., claim., coding. correctly left out as unemitted), licensing and T&T UNVERIFIED with nothing invented. The late finalCheckUtc (11:55:59-11:56:25, after the dossier's own span ended 11:51:10) is disclosed in the timing block and matches the file modification time.",
+   "fix": "none"
+  }
+ ]
+}

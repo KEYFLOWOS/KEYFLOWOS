@@ -1,0 +1,59 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L080",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2011.00-L080.json",
+  "sha256": "89c0589a6dbf6d0142e685d8040ec8622e0725caf981c2987a1a76789a49aca6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5c04e3d88361862a51a703323514f3b1c3bf0444992216500635bf23cd114230"
+ },
+ "result": "PASS",
+ "checked": "49-2011.00 Computer, Automated Teller, and Office Machine Repairers, on origin/main 961cb09097. Hashes matched; lean_check LEAN_OK. O*NET against the pinned CSVs: all 25 tasks (24 Core, 1 Supplemental, source date 08/2026) at task_statements.csv:14792-14816, every importance (IM rows 129825-130041), the 17 listed Core and 8 out-of-scope task ids with exact text and rows, 41 software rows (29399-29439), the 12 listed tools, 17 Hot Technology rows and the 2 In Demand rows (29418, 29423), occupation_data.csv:777, relevance.csv:777 tier A 60.8, no emerging task. Product: about 120 distinct path:line cites read with git show origin/main, and all 17 rows are partial. Specifically verified: no 'serial' or 'warrant' string in schema.prisma; no stockMovement or inventoryStock in modules/bookings or any invoice path in commerce; ContactCustomFieldValue one value per contact and field (2714-2726); reschedule takes startTime only and PATCH booking changes only location (bookings.controller.ts:159-206); the in-app form requires staff (booking-form.tsx:245) and the public page sends no notes (page.tsx:963-982); quotes accepted by public link (commerce.controller.ts:1260), converted once (1360, service 3476); RecurringInvoice amount fixed; 42-day rebook; Expense has no claimant or reimbursed field; no Gmail thread reader in v1 web (key_inbox hidden); upload list (the sentence says 'not a complete list' and the named uploads are real); document-taxonomy.ts:224, 241, 296 entries and operations write at documents.controller.ts:21 (the repairer has operations none, the owner write, so no role uses the generator without it); the v1 gate keys projects, time_tracking, contracts, retainers, helpdesk, continental_ops, procurement, suppliers, fixed_assets, assets and the D-263 store note (356-372); the onboarding fallback and the 'photocopier' to photography and 'computer repair shop' to retail matches by replaying matchIndustryTemplate; the copier, toner and photocop search; ownedEvents ['booking.'] emitters (bookings.service.ts:1939, 713; flow bridge :32, quote. :76), unrouted field_service., dispatch., technician. and it. prefixes with no emitter (flow-router.service.ts:74, 80-82), inventory. only in store fulfilment (fulfillment-routing.service.ts:1581, 1595); roleAccess against the Staff preset (team/page.tsx:114-166); planned ids H1-E2-*, H1-E3-* (DISPATCH-BOOKING-DESIGN is done at :1785) and MD-INV-EQUIPMENT-*, MD-HR-PAY-INPUTS-SERVER. Follow-ups: both amendsDrafts compared word for word with every WORK-ORDER amendment (L024, L057, L059, L063, L064, L069 r2, L071, L075 r2 and the unlisted mentions in L026, L030, L038, L039, L045, L046, L054, L061, L067) and METER-READINGS amendments (L055, L056, L072) in /home/user/work/lean-L0*, plus the research drafts and WORK-LEDGER (361 follow_ups).",
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-WORK-ORDER (L080 amendment)",
+   "verdict": "ACCEPT, additive",
+   "note": "Points (2) configuration as parts with removed and fitted serials, (3) software, firmware, settings, and password handling at hand-back, (4) carry-in data backup and loss acknowledgement, and the asset tag and site or department in (1) are not in any earlier amendment (a text search of all lean followups for backup, password, firmware, asset tag, operating system finds only an unrelated backup-battery test in L071 and a ledger search note in L057). Points (1) type, make, model, serial, (5) response due and times, and (6) test run overlap L024, L075, L018/L074 and L057 in part, but each is named and generalised to the machine, not repeated; the opening claim that no earlier amendment names a computer's configuration, software, customer data or response time is true for WORK-ORDER amendments."
+  },
+  {
+   "id": "FU-ATLAS-METER-READINGS (L080 amendment)",
+   "verdict": "ACCEPT, additive",
+   "note": "L055 names 'a copier or printer service billing per page count' only as a user; L056 and L072 cover premises meters and solar production. Several counters per machine, a base charge with allowance, overage and minimum volume per counter, and toner yield against pages are new; no earlier file mentions toner or cost per page. The RecurringInvoice fixed-amount cite (schema.prisma:5181) and the no-stock-movement-in-bookings search are correct."
+  },
+  {
+   "id": "new rows",
+   "verdict": "none drafted",
+   "note": "rows is empty; every gap is an existing draft (WORK-ORDER, MAINTENANCE-PLAN, ITEM-CUSTODY, SERVICE-CONSUMPTION, INVOICE-STOCK, PARTS-CATALOG, EQUIPMENT-REGISTER, STAFF-FILE, INTERACTION-LOG, EXPENSE-CLAIM and others, all present in the named batches) or a planned item. INDUSTRY-MATCH-SUBSTRING (L031, followups-r2.json) is correctly cited as an existing draft and the 'photocopier service' match to photography is a true instance of it (L031's own text names 'photo' matching 'photocopy shop')."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Asset Registry rows (11636): BusinessAsset is reachable in v1 and honestly described as 'not the Assets library the v1 gate defers': the registry is a sub-tab of the Genome tab, linked from the Genome hub quick launcher (genome-quick-launcher.tsx:35), and no hidden-module key covers it (v1-modules.ts:688-693 is route /app/assets and table assets only). The cited fields (type list incl. Equipment, License, Software at asset-registry-panel.tsx:37-41, expiresAt at :117, 30-day risk list at business-assets.service.ts:154-166) are right. The late clause is honest: the finalCheckUtc block (11:55:59-11:56:25) discloses it, it lies after both dossier spans, and file times match.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Same Asset Registry omission as the other dossier: writes need content write (business-assets.controller.ts:19, @HiddenModuleWrites('assets','content')), which no repairer or owner row lists, and the repository calls that controller 'hidden-in-v1 business-assets module' (status-patch-census.registry.ts:65; V1-PLAN-RECUT.json:661). Status of row 11636 (partial) does not depend on it.",
+   "fix": "Add 'at content write' to the row and, optionally, the hidden-key tag."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11631 says no v1 upload is filed against a contact, booking or job. An expense receipt can be saved on an expense linked to the customer as Client (expense-form-sidesheet.tsx:1002-1008), so a photo is in effect filed against a client by that route. The sentence is flagged 'not a complete list' and no document filing exists, so it is not a hold.",
+   "fix": "Add 'except as a receipt on an expense linked to the client'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11637 says warranty terms 'can only be typed into the invoice's notes'. They can equally be typed into booking notes, a contact note, a quote or a product description. The point (no warranty record) is right.",
+   "fix": "Say 'can only be free text, for example the invoice's notes'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: the 'Not held' halves of the serial, stock-leaving, contract, response-time, time-card and meter rows; reminder email and public booking page (catalog-capacity-tab.tsx:809-821; bookings.service.ts:394-403); Gmail composer described as rich text with one message per recipient and no attachment (email-editor.tsx:146-170; compose-modal.tsx:399-405; no attachment control); the van-as-warehouse transfer and Free plan warehouses 0 (plans.ts:357); roleAccess (no preset gives expenses write without revenue, Staff default read elsewhere; 'Only their book' at team/page.tsx:615); approvals (extra work as a further quote, write-off by stock adjustment with a reason at inventory-command-center.tsx:1965-1972 and no approval step); licensing and T&T UNVERIFIED with nothing invented. No invoice-payment-terms, bookable-resource, document-generator-role, upload-completeness, calendar-status or access-limit false claim found.",
+   "fix": "none"
+  }
+ ]
+}

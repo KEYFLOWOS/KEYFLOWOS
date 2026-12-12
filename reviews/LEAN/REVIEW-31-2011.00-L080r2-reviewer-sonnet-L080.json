@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L080",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2011.00-L080r2.json",
+  "sha256": "8c83fbcc62b41b8f1ffcbf9cddc3f790d21b96025e3ada44b3318e68b308cd0e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5c04e3d88361862a51a703323514f3b1c3bf0444992216500635bf23cd114230"
+ },
+ "priorReview": {
+  "file": "REVIEW-31-2011.00-L080-reviewer-sonnet-L080.json",
+  "sha256": "7ebbf823fdf61e3a72bfa96e0338ee6bbcdd1f3733b5ad7510f4e6863cdd5d22",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "31-2011.00 r2. Delta recheck on origin/main 961cb09097 (head unchanged), lean_check LEAN_OK; payload hash matched; followups.json hash unchanged. Field-by-field diff of r2 against r1 shows only the listed changes plus batch L080r2, the revision block (of L080, r 2, reason, changes) and timing.r2Utc; nothing else differs. Business-assets.controller.ts: @HiddenModuleWrites('assets','content') at :19, POST :37, PATCH :45, DELETE :54, GETs :27 and :32 unscoped beyond membership; Staff preset is read for every module outside settings, team and ai, so content read (team/page.tsx:126), Owner admin (:123); genome-quick-launcher.tsx:35 links the registry; status-patch-census.registry.ts:65 wording. No unbalanced parentheses or cut-off long strings in either r2. Dossier-specific: row 4266 and records[4] content-write text, Owner content-write roleAccess row (index 11) with the assistant correctly given no content row and the note explaining it, and row 4264 now saying the session happened is booking status COMPLETED or NO_SHOW (schema.prisma:3862, bookings.controller.ts:138-141) with attendees only as notes (:170-179). All six revision.changes entries match actual diffs; statuses unchanged (8 partial, 7 missing).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors are repaired and accurate: the Asset Registry rows now state content write, the Staff content-read limit, and the hidden-in-v1 controller wording alongside the linked tab; row 4264 no longer says attendance is kept nowhere. The optional LICENSE-entry remark was not taken, which is allowed. The revision field lists every change.",
+   "fix": "none"
+  }
+ ]
+}

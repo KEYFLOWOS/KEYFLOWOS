@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L080",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2011.00-L080r2.json",
+  "sha256": "613014ede675f556ab4c254b6b7c79711d2eda2299e1fc09b77991816edb1a95"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5c04e3d88361862a51a703323514f3b1c3bf0444992216500635bf23cd114230"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-2011.00-L080-reviewer-sonnet-L080.json",
+  "sha256": "af5c3cb0b1a17af21a35d28c1a9033f03ac80c1e267bb9a01c542a7fcf1b4e44",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "49-2011.00 r2. Delta recheck on origin/main 961cb09097 (head unchanged), lean_check LEAN_OK; payload hash matched; followups.json hash unchanged. Field-by-field diff of r2 against r1 shows only the listed changes plus batch L080r2, the revision block (of L080, r 2, reason, changes) and timing.r2Utc; nothing else differs. Business-assets.controller.ts: @HiddenModuleWrites('assets','content') at :19, POST :37, PATCH :45, DELETE :54, GETs :27 and :32 unscoped beyond membership; Staff preset is read for every module outside settings, team and ai, so content read (team/page.tsx:126), Owner admin (:123); genome-quick-launcher.tsx:35 links the registry; status-patch-census.registry.ts:65 wording. No unbalanced parentheses or cut-off long strings in either r2. Dossier-specific: row 11636 content-write text and Owner content-write roleAccess row (index 10), the technician given no content row; row 11631 upload clause now says a photo reaches a customer only as the receipt of an expense linked as Client (expense-form-sidesheet.tsx:1002-1008; Expense.contactId schema.prisma:4968) and keeps 'not a complete list'; row 11637 warranty terms in invoice notes (schema.prisma:3625), quote notes (Quote.notes :3556, inside model Quote at :3544) or booking notes (bookings.controller.ts:170-179). All five revision.changes entries match actual diffs; all 17 rows still partial.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors are repaired and accurate (Asset Registry content write and hidden-in-v1 wording, upload wording, warranty-terms wording). The revision field lists every change; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}

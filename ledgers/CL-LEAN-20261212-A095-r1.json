@@ -1,0 +1,169 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A095-r1",
+  "ledgerSequence": "A095",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L080",
+  "timestampUtc": "2026-12-12T12:09:56Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L080",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "31-2011.00",
+    "49-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "31-2011.00",
+      "title": "Occupational Therapy Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L080",
+      "authorBatch": "L080",
+      "payload": {
+        "file": "LEAN-31-2011.00-L080r2.json",
+        "sha256": "8c83fbcc62b41b8f1ffcbf9cddc3f790d21b96025e3ada44b3318e68b308cd0e",
+        "bytes": 60002,
+        "driveFileId": "1u60DrusYqMgpiXMP2cWJWkRGQmMdyWba",
+        "receiptFile": "LEAN-31-2011.00-L080r2-receipt.json",
+        "receiptSha256": "0ccf2f3fbf928019dc6513665b9b5a306f41a1580f95f23e9afe03959bffa7a9",
+        "receiptDriveFileId": "1HvP5W_L-qWwlAg0I7XGwewBGMFKHxE4A"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L080",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-2011.00-L080r2-reviewer-sonnet-L080.json",
+        "sha256": "149b7a51a2486ed52064d9ee69eaa8f07a8a901979352d09115f2da8501c8445",
+        "branchPath": "reviews/LEAN/REVIEW-31-2011.00-L080r2-reviewer-sonnet-L080.json",
+        "driveFileId": "1iyAYmKQBtSwT7zmfpUGM5LBRQWkbtwjn",
+        "receiptSha256": "8851b160f632753b9f6303095810a9771105001ef45fb896da7d34381dad1c87",
+        "receiptDriveFileId": "1PIFsUkwI2a87dnUULY-tzeSWnBL5OCnL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-31-2011.00-L080.json, sha256 78e77cddb09a43dd6d522bf397b9261fe4b00d54f90383955ca195914c445639, not certified) passed review first time with minor findings, which the author fixed as r2 (revision {of L080, r 2}). The fixes: Asset Registry writes need content write (business-assets.controller.ts:19, 37, 45, 54); the Staff preset has content read only (team/page.tsx:126), so the assistant cannot write the registry and the owner keeps it; the repository calls the controller hidden-in-v1 (status-patch-census.registry.ts:65; V1-PLAN-RECUT.json:661), but the tab is linked (genome-quick-launcher.tsx:35); an Owner content-write roleAccess row is added (team/page.tsx:123); row 4264: whether a session took place is the booking status COMPLETED or NO_SHOW (schema.prisma:3862; bookings.controller.ts:138-141), with attendees only as free text in notes. The same reviewer passed r2 by delta recheck on origin/main 961cb09097 (only the listed changes plus batch, revision block and timing.r2Utc differ; statuses unchanged). Gaps: 8 partial and 7 missing (6 clinical by D-395/D-396 (1), plus continuing education); a group session cannot be booked (the slot check refuses a second booking at the same time for the same staff member or service, bookings.service.ts:1342-1383; a booking holds one contact; Service has no capacity field). No clinical or plan feature is proposed. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 31-2011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (Asset Registry content write and hidden-in-v1 wording; row 4264 'attendance kept nowhere' too wide) were fixed in r2; the optional LICENSE-entry workaround remark for row 18700 was not taken, which the reviewer allowed; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-31-2011.00-L080-reviewer-sonnet-L080.json",
+          "result": "PASS",
+          "sha256": "7ebbf823fdf61e3a72bfa96e0338ee6bbcdd1f3733b5ad7510f4e6863cdd5d22",
+          "payloadSha256": "78e77cddb09a43dd6d522bf397b9261fe4b00d54f90383955ca195914c445639",
+          "branchPath": "reviews/LEAN/REVIEW-31-2011.00-L080-reviewer-sonnet-L080.json",
+          "driveFileId": "1dVfXcpIg2MU-p9G66aZcTYyhkRxcN3Fh",
+          "receiptSha256": "20d2033c1f3c7b02e1b67dd1ad4ddb74329636b9841ca1ae19c368a67d349133",
+          "receiptDriveFileId": "1fF4P8EgIfwXI2cLiz2Z4oYHYdumfIZG-",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-2011.00-L080r2-reviewer-sonnet-L080.json",
+          "result": "PASS",
+          "sha256": "149b7a51a2486ed52064d9ee69eaa8f07a8a901979352d09115f2da8501c8445",
+          "payloadSha256": "8c83fbcc62b41b8f1ffcbf9cddc3f790d21b96025e3ada44b3318e68b308cd0e"
+        }
+      }
+    },
+    {
+      "id": "49-2011.00",
+      "title": "Computer, Automated Teller, and Office Machine Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L080",
+      "authorBatch": "L080",
+      "payload": {
+        "file": "LEAN-49-2011.00-L080r2.json",
+        "sha256": "613014ede675f556ab4c254b6b7c79711d2eda2299e1fc09b77991816edb1a95",
+        "bytes": 62467,
+        "driveFileId": "1cfCp9_B4qdWVt4MJUlXm9Gd3aU-JRJ3q",
+        "receiptFile": "LEAN-49-2011.00-L080r2-receipt.json",
+        "receiptSha256": "966d20c06e201254708d1c4a5658f4656e4ffbb21417a2e0c54a7e6479ba4dbd",
+        "receiptDriveFileId": "1DQbvtMBaAViSoIieu5zZufrKiftT2knm"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L080",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-2011.00-L080r2-reviewer-sonnet-L080.json",
+        "sha256": "a155cad6ce59cd56387d2f40e0ec3b81b7275fead4d37c11387a0a1186e845d5",
+        "branchPath": "reviews/LEAN/REVIEW-49-2011.00-L080r2-reviewer-sonnet-L080.json",
+        "driveFileId": "1MalVxyfIRr41vfDxDTR4wHLqFd6MWQXH",
+        "receiptSha256": "197a638e6fc787471c8d14f5c80de4c1b5483e92c183d7ef8a5e1285fbb06962",
+        "receiptDriveFileId": "1O1TuGAn2LjuvPIVhAfbBtpJE0AAsk62Z",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-2011.00-L080.json, sha256 89c0589a6dbf6d0142e685d8040ec8622e0725caf981c2987a1a76789a49aca6, not certified) passed review first time with three minor findings, which the author fixed as r2 (revision {of L080, r 2}). The fixes: the same Asset Registry correction as 31-2011.00 (writes need content write, business-assets.controller.ts:19, 37, 45, 54; Staff has content read only; the controller is called hidden-in-v1 while the tab is linked, genome-quick-launcher.tsx:35) and the same Owner content-write roleAccess row (team/page.tsx:123); row 11631 upload wording: a photo reaches a customer only as the receipt of an expense linked as Client (expense-form-sidesheet.tsx:1002-1008; schema.prisma:4968), and the upload list stays non-exhaustive; row 11637: warranty terms go as free text in invoice, quote or booking notes (schema.prisma:3625, 3556; bookings.controller.ts:170-179). The same reviewer passed r2 by delta recheck on origin/main 961cb09097 (only the listed changes plus batch, revision block and timing.r2Utc differ). Gaps: 17 partial. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-2011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (Asset Registry content write and hidden-in-v1 wording; row 11631 upload clause; row 11637 warranty terms only in invoice notes) were all fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-2011.00-L080-reviewer-sonnet-L080.json",
+          "result": "PASS",
+          "sha256": "af5c3cb0b1a17af21a35d28c1a9033f03ac80c1e267bb9a01c542a7fcf1b4e44",
+          "payloadSha256": "89c0589a6dbf6d0142e685d8040ec8622e0725caf981c2987a1a76789a49aca6",
+          "branchPath": "reviews/LEAN/REVIEW-49-2011.00-L080-reviewer-sonnet-L080.json",
+          "driveFileId": "15KurIEqpwv6hysaYcR6gunZxf3IdfYEP",
+          "receiptSha256": "e8de7c4c6f22df5740485e628af1b8d3d1cf1b202ecd08c4dc279f66eb7602f2",
+          "receiptDriveFileId": "1RKS6FEsOBRAF7a9TyvYVwRRwZdfV6A2s",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-2011.00-L080r2-reviewer-sonnet-L080.json",
+          "result": "PASS",
+          "sha256": "a155cad6ce59cd56387d2f40e0ec3b81b7275fead4d37c11387a0a1186e845d5",
+          "payloadSha256": "613014ede675f556ab4c254b6b7c79711d2eda2299e1fc09b77991816edb1a95"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L080-followups.json",
+    "sourceFile": "followups.json (batch folder L080; no r2 followups file; both r2 reviews name the same followups sha256)",
+    "sha256": "5c04e3d88361862a51a703323514f3b1c3bf0444992216500635bf23cd114230",
+    "driveFileId": "1q5F-5eihkuEpshp9r49iJPilQ_DNnxRw",
+    "receiptSha256": "22b82d6c40a7016bbcf344cdddcc51bbee8f49318b8773662cd7ca166c2053bf",
+    "receiptDriveFileId": "1LYk_yg6HwoN4HC9QOedoO5dclxTG3dJK",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up rows (rows is empty).",
+      "Two additive amendments, both accepted by the reviewer as additive: FU-ATLAS-WORK-ORDER (computers and office machines: asset tag, part swaps with removed and fitted serials, software and settings, no clear-text passwords, carry-in backup consent, response due, test before close) and FU-ATLAS-METER-READINGS (copier counters, cost-per-page contract with base charge, allowance and overage, toner yield against pages).",
+      "'photocopier' matching the photography onboarding template is an instance of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING, not a new row.",
+      "Cites were checked at origin/main 961cb09097."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 158,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A094-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 160
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
