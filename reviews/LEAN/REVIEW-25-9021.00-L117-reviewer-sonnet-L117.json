@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L117",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-9021.00-L117.json",
+  "sha256": "197663e17ee7dce7e811b8f38b4b81c3a7ff0a90ee54a8f8e171e30ff3fb45ac"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "25e4e3bad98d1411896bc7fa540b5d30f4f82c1efcb6f0ae99d88d7c49f0d0b2"
+ },
+ "result": "PASS",
+ "checked": "25-9021.00 Farm and Home Management Educators. Hashes matched the brief before review. lean_check.py LEAN_OK. O*NET by script against the pinned CSVs: 15 tasks (12 Core, 3 Supplemental) at task_statements.csv:7378-7392, every Core text and type, the Supplemental 10987 text, importances (IM rows 64665-64791; 10987 at 2.95 is below all 12 Core, minimum 3.60), the rows[] cites; 17 software rows at software_skills.csv:20579-20595, the 10 listed tools and 7 skipped rows match, 9 Hot Technology and 0 In Demand recounted; occupation_data.csv:361, relevance.csv:361 (53.0, B), tasks_to_dwas.csv:9385, 9390, 9391 DWA ids; Occupational Expert source and 08/2022 confirmed; no emerging task. Product on origin/main c29862dc1 (git archive tree): all path:line cites in range; read the load-bearing ones (ContactCustomFieldValue unique per contact and field, ContactTask, Booking.notes and location, Contacts search fields use-database-state.ts:480-489, smart-list filters contact-lists.tsx:265-269, no filter by custom field value, Gmail send body is to/subject/htmlBody only, compose-modal one email per recipient, generated document emailed to the member's own inbox and Draft/In Review/Approved status with approvedAt only, document-taxonomy fixed type list, calendar create-event dialog fields without attendees, 42-day rebook obligation, completion invoice conditions, expense Client picker and byContact summary, overlap check, Events deferred until V1.3, KP2-EVENTS-DECISION at PROGRAMME-PLAN-001.json:14411, WORK-LEDGER ids and lines). Domain searches rerun on the tree: farmer, livestock, extension officer/service, lecture, leaflet, pamphlet, lesson plan, field day all 0; 'agricultur' only professional-profile-section.tsx:39; 'curriculum' only the Learn walkthrough; 'attendance' 7 lines, none a record; 'nutrition' 3 lines. Onboarding matcher re-implemented and run on all 12 phrases: results match (including 'food safety training' going to Fitness). Rating recounted by script: 0 covered, 5 partial (10979, 10980, 10978, 10981, 10987), 8 missing (12 Core plus Supplemental 10987). Teaching, advice, demonstration, research and advocacy rows are missing and the record, schedule, written-material and money rows are partial, consistent with the rule and with the L114r2 and L106 precedent; no reverse error found. Hidden modules (events, marketing, content, community, projects, procurement, portal) none counted. roleAccess: the document generator and its status control are used only by the owner/programme manager with operations write and settings read; Gmail needs revenue write and says so. ownedEvents booking. has real emitters; calendar_event.* correctly noted as not matched by /^calendar\\./; advice.* correctly 'emitted by nothing' (grep of apps/server/src). No unsourced T&T, licensing, pesticide or regulated claim (ttNote and licensing UNVERIFIED). Follow-ups: FU-ATLAS-ADVICE-OUTCOME checked for novelty against WORK-LEDGER (361 rows; no advice or outcome row) and every followups*.json and amendsDrafts under lean-L0*/L1* and rp-dossier-purpose, including ENGAGEMENT-RECORD, INTERACTION-LOG, CLIENT-ERRAND-LOG, SERVICE-RECORD, SERVICE-CONSENT, WORK-ORDER, PROGRAMME-PARTICIPATION, CLIENT-PORTFOLIO and consulting/case drafts: new. FU-ATLAS-PUBLIC-BODY-SCOPE amendment is additive. Every referenced FU id exists; no truncated strings.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "scopeStatement says O*NET's description 'also covers public extension work', and the PUBLIC-BODY-SCOPE amendment says the description 'includes outreach programmes and community activities such as county and state fair events and 4-H clubs (occupation_data.csv:361; task_statements.csv:7388)'. The description (occupation_data.csv:361) says only 'Instruct and advise individuals and families engaged in agriculture ... May develop educational outreach programs'; it does not mention public bodies, fairs or 4-H. Fairs and 4-H come from task 10982 (:7388). The scoping decision itself is sound and the T&T delivery is marked UNVERIFIED.",
+   "fix": "Attribute fairs and 4-H to task 10982 and say the description names no employer type, so public extension is an inference."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-ADVICE-OUTCOME says 'a completed visit raises only one rebook reminder ... not a follow-up on the advice'. The rebook obligation is single (bookings.service.ts:87, 524-528), but completion also schedules a review-request email three days later (review-solicitation.service.ts:38-44) and the default-enabled cross-module workflow adds a CRM task 'Request feedback/review' (cross-module-agent.service.ts:73-80, 922-950). None is a follow-up on advice, so the conclusion stands.",
+   "fix": "Reword to 'one rebook reminder (and a review request), none a follow-up on the advice'."
+  },
+  {
+   "severity": "minor",
+   "text": "ADVICE-OUTCOME is new, but the note should cross-reference two near neighbours it does not name: L106 FU-ATLAS-SERVICE-RECORD part (3) (per-session skills worked, homework set, read at the next session) and L101r2 FU-ATLAS-PROGRAMME-PARTICIPATION part (5) (follow-up checks due at set intervals with an outcome), plus L098 FU-ATLAS-CLIENT-PORTFOLIO part (4) (an action plan of dated steps with a goal and outcome, financial counselling). None records advice, the client's response and its effect for an advisory practice, so none is a duplicate.",
+   "fix": "Add the cross-references so one follow-up-with-outcome shape is shared."
+  },
+  {
+   "severity": "note",
+   "text": "Row 10979 (collect and evaluate data, partial) is the closest call: collecting answers is a record the product keeps in part (custom fields, tags), evaluating is the educator's analysis. Accepted as partial under the rule; the Not-held text correctly says there is no survey with responses or per-question count. The 8 missing rows (10976, 10975, 10974, 10977, 10986, 10984, 10982, 10985) are all teaching, advisory, research or advocacy acts whose record is carried by drafts.",
+   "fix": "none"
+  }
+ ]
+}

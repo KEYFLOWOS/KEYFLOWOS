@@ -1,0 +1,180 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A132-r1",
+  "ledgerSequence": "A132",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L117",
+  "timestampUtc": "2026-12-12T18:06:10Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L117",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-3031.00",
+    "25-9021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-3031.00",
+      "title": "Bus and Truck Mechanics and Diesel Engine Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L117",
+      "authorBatch": "L117",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-3031.00-L117r2.json",
+        "sha256": "049e2d7d74749190f868903beec90888f51cd5704166500a3c38212b69ef5fed",
+        "bytes": 132495,
+        "driveFileId": "1wdr7cMRjJxAPPMpnZ8xG9h6KWKN3vKC9",
+        "receiptFile": "LEAN-49-3031.00-L117r2-receipt.json",
+        "receiptSha256": "6608b88b030ce312b8709529a36c926abe5ce5780324c3afca7be327ad97d3f6",
+        "receiptDriveFileId": "1zEqeILyboJU9qPlhJubXnUXuURteeqRN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L117",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3031.00-L117r2-reviewer-sonnet-L117.json",
+        "sha256": "3d85feb38561b2d205ea4fa6cf279b692d880091f89f06db704978dd787b3977",
+        "branchPath": "reviews/LEAN/REVIEW-49-3031.00-L117r2-reviewer-sonnet-L117.json",
+        "driveFileId": "1C-CTDxcoEIV9HoyC9EQMZ-Aq0FvRp09E",
+        "receiptSha256": "bc9e89ec055ff0d8091a3da050b4ab0baddccd81272487acf00e8e38d1c0724c",
+        "receiptDriveFileId": "14U8XS_6iwCMFSbDbzA168aPv1yRz5EaT",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.9, relevance.csv:792). The r1 payload (LEAN-49-3031.00-L117.json, sha256 575ee7571f7c999f92e1635da2aa875f33ab833269d598bd968a071ef9f362be, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a review-request email wording without \"when the contact has an email\" (review-solicitation.service.ts:144-148, 216-228), and a check of every absolute claim then found more; we certify no false \"only\". The r2 change (revision {of L117, r 2}): row 2983 lists everything a completed booking with a contact triggers: the 42-day rebook reminder; the invoice draft under its conditions; the default Post-Booking Feedback Request CRM task; a \"Suggest rebooking\" task from the second completed booking; the booking-completed and review-request emails when the contact has an email, unless that email type is off; and a rebooking-suggestion notification (cross-module-agent.service.ts:69-76, 932-968; flow.listener.ts:705-718, 421; review-solicitation.service.ts:38-44, 138; transactional-email.service.ts:314-316, 422-425; booking-optimizer.service.ts:528-596). The 'emission' search result (27 lines, event emission in code and handleMissionAction, none a vehicle emissions record), the custom-field wording (no field of their own, the nearest being contact custom fields), the Booking.notes readings record, the \"Only the owner\" roleAccessNote, the \"checks only\" status approval and the \"nothing records\" defect approval are corrected. Ratings are unchanged. The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it. Scope: all 23 Core tasks (task_statements.csv:15131-15153) are rated missing under the rating rule (the physical-act rule: each is a hands-on act on the vehicle or engine with no record or schedule in the duty); the reviewer found this consistent with the certified L114r2 49-3023.00 dossier, and the 3 Supplemental tasks are left out. Gaps (from the r2 dossier): 0 partial, 23 missing (2981, 2982, 2985, 2984, 2991, 2983, 2988, 2987, 2992, 2986, 18582, 2995, 2989, 2996, 19886, 2997, 2990, 2993, 20453, 20454, 23955, 2998, 19888); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-3031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the review-request email needs the contact to have an email; the FU-ATLAS-WORK-ORDER amendment should cross-reference L101r2 part (4) and L059 point (2)) were repaired in r2 and in followups-r2.json; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T emissions, inspection and disposal rules are UNVERIFIED (ttNote and licensing) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-3031.00-L117-reviewer-sonnet-L117.json",
+          "result": "PASS",
+          "sha256": "942208f2197e22de2f3649dd07f6f4d74142189534e1200c17f07f205798b13e",
+          "payloadSha256": "575ee7571f7c999f92e1635da2aa875f33ab833269d598bd968a071ef9f362be",
+          "branchPath": "reviews/LEAN/REVIEW-49-3031.00-L117-reviewer-sonnet-L117.json",
+          "driveFileId": "15ZGumVa_8eYAjb8lcnCj7E4wBGoUDn0f",
+          "receiptSha256": "8cefecd2bfc57fced4528ccead2b6637d981443864ab01bee912a32f5c2f676d",
+          "receiptDriveFileId": "1sM9PQKklCt1KPkMrxjdhFJys4m30jlwR",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3031.00-L117r2-reviewer-sonnet-L117.json",
+          "result": "PASS",
+          "sha256": "3d85feb38561b2d205ea4fa6cf279b692d880091f89f06db704978dd787b3977",
+          "payloadSha256": "049e2d7d74749190f868903beec90888f51cd5704166500a3c38212b69ef5fed"
+        }
+      }
+    },
+    {
+      "id": "25-9021.00",
+      "title": "Farm and Home Management Educators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L117",
+      "authorBatch": "L117",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-25-9021.00-L117r2.json",
+        "sha256": "08375d705e02d5247675448dd0ff08945a18e7fb9fd008e457e5bcacbdca7eeb",
+        "bytes": 55106,
+        "driveFileId": "1eH1mYghbc2atqwUQuUFq5LVg7UvmJIM8",
+        "receiptFile": "LEAN-25-9021.00-L117r2-receipt.json",
+        "receiptSha256": "d7fbcbac492ce80f141a756b6871d483ac04604a04c7a10757610f5cd1630ed8",
+        "receiptDriveFileId": "1bIiUBZzdTSL3gfSyyFxX0dLhcGuUAmmN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L117",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-9021.00-L117r2-reviewer-sonnet-L117.json",
+        "sha256": "06e399b80b481a9285804781e3ebf8b2d4c43ba95d450cf8e0be5ace9161debc",
+        "branchPath": "reviews/LEAN/REVIEW-25-9021.00-L117r2-reviewer-sonnet-L117.json",
+        "driveFileId": "1oCMZtJwMPkM38zbmaCXwO_pN_RJkZ3K7",
+        "receiptSha256": "40c889929775ee8b0fc1796a4f12ed737fd6fde4aa3ed94d88972dd370aea3ef",
+        "receiptDriveFileId": "1Yx68X_4cHHzMfL5Hjj6UbeW8b7G3SlPc",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.0, relevance.csv:361). The r1 payload (LEAN-25-9021.00-L117.json, sha256 197663e17ee7dce7e811b8f38b4b81c3a7ff0a90ee54a8f8e171e30ff3fb45ac, not certified and not uploaded) passed review first time with minor findings. Why r2: row 10981 said a completed visit raises \"only one rebook reminder\", and fairs and 4-H were attributed to O*NET's description (occupation_data.csv:361) rather than to task 10982 (task_statements.csv:7388); we certify no false \"only\". The r2 change (revision {of L117, r 2}): row 10981 lists everything a completed booking with a contact triggers, as for 49-3031.00 row 2983 (the 42-day rebook reminder; the invoice draft under its conditions; the Post-Booking Feedback Request CRM task; a \"Suggest rebooking\" task from the second completed booking; booking-completed and review-request emails when the contact has an email unless that type is off; a rebooking-suggestion notification), none a visit round or report, so the row stays partial; the fairs and 4-H attribution is fixed (in followups-r2.json); the custom-field survey record (one value per contact and field), the Gmail send (to, subject and body only, not filed against the contact; gmail.service.ts:1027-1031), the generated document sent to the member who asks or else a business member, never a client (documents.service.ts:742-788), the \"Only the owner\" roleAccessNote and the contact-note approval claims are corrected. Ratings are unchanged. The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it. Rated set: all 12 Core tasks plus Supplemental 10987 (task_statements.csv:7378-7389, 7392). Gaps (from the r2 dossier): 5 partial (10979, 10980, 10978, 10981, 10987), 8 missing (10976, 10975, 10974, 10977, 10986, 10984, 10982, 10985); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 25-9021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor on r2, left as a note: the scopeStatement still says O*NET's description \"also covers public extension work\", which is an inference: the description (occupation_data.csv:361) names no employer type. The FU-ATLAS-PUBLIC-BODY-SCOPE amendment in followups-r2.json words it correctly. It changes no fact the dossier certifies.",
+          "Reviewer minors on r1 (only one rebook reminder; fairs and 4-H attributed to the description; ADVICE-OUTCOME cross-references to L106 SERVICE-RECORD part (3), L101r2 PROGRAMME-PARTICIPATION part (5) and L098 CLIENT-PORTFOLIO part (4)) were addressed in r2 except the scopeStatement sentence above; they stay in the r1 PASS review as backlog.",
+          "T&T delivery and licensing are UNVERIFIED and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-25-9021.00-L117-reviewer-sonnet-L117.json",
+          "result": "PASS",
+          "sha256": "0bf0b75c7ed0fd18826fd2d2f597ddfe9858c7530212588c16e9e2bf523466bb",
+          "payloadSha256": "197663e17ee7dce7e811b8f38b4b81c3a7ff0a90ee54a8f8e171e30ff3fb45ac",
+          "branchPath": "reviews/LEAN/REVIEW-25-9021.00-L117-reviewer-sonnet-L117.json",
+          "driveFileId": "1ZzG8qTEe5aGOV6V4mpEvcrXtI_sxxFb7",
+          "receiptSha256": "eb810b9f623e0832ffa7f71383094a8aa5357abba054a7fa19f8e98bfac770b3",
+          "receiptDriveFileId": "1_eZLj6vrBQPz33tQcko0MHuZ_WGxrryo",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-9021.00-L117r2-reviewer-sonnet-L117.json",
+          "result": "PASS",
+          "sha256": "06e399b80b481a9285804781e3ebf8b2d4c43ba95d450cf8e0be5ace9161debc",
+          "payloadSha256": "08375d705e02d5247675448dd0ff08945a18e7fb9fd008e457e5bcacbdca7eeb"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L117-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L117)",
+    "sha256": "e82ee3eacbe44cf45b5edad79332bb3ff3b02b0bde24bed5a3e384ef15603f98",
+    "driveFileId": "1Ixs9pDYfOO31JL6sxkBKTk2cQ9uKy3TZ",
+    "receiptSha256": "dc67e51eef7cf7f20ab382e707d005a950db5b3782806ff927127ae5663947cf",
+    "receiptDriveFileId": "1hrppYoJhyHuHCaRklL1IJMhZKX8exYFu",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up row: FU-ATLAS-ADVICE-OUTCOME (25-9021.00): the advice given, the client's response, the follow-up and its effect (lane both, size M, P3).",
+      "Two amendments: FU-ATLAS-WORK-ORDER (49-3031.00): a fleet customer's vehicles; the fleet manager's approval against a not-to-exceed amount, recorded on the job and vehicle; the PO number printed on the quote and invoice; time off the road and cost per vehicle; it cross-references L101r2 FU-ATLAS-PROGRAMME-PARTICIPATION part (4) and L059 FU-ATLAS-WORK-ORDER point (2). FU-ATLAS-PUBLIC-BODY-SCOPE (25-9021.00): public agricultural and home-economics extension.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L117-followups.json; followups.json (r1) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:792 and :361); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 so that no false \"only\" is certified (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "One new follow-up row: FU-ATLAS-ADVICE-OUTCOME (25-9021.00): the advice given, the client's response, the follow-up and its effect (lane both, size M, P3).",
+    "Two amendments: FU-ATLAS-WORK-ORDER (49-3031.00): a fleet customer's vehicles; the fleet manager's approval against a not-to-exceed amount, recorded on the job and vehicle; the PO number printed on the quote and invoice; time off the road and cost per vehicle; it cross-references L101r2 FU-ATLAS-PROGRAMME-PARTICIPATION part (4) and L059 FU-ATLAS-WORK-ORDER point (2). FU-ATLAS-PUBLIC-BODY-SCOPE (25-9021.00): public agricultural and home-economics extension.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L117-followups.json; followups.json (r1) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 232,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A131-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 234
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

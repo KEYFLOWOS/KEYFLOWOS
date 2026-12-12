@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L117",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3031.00-L117r2.json",
+  "sha256": "049e2d7d74749190f868903beec90888f51cd5704166500a3c38212b69ef5fed"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e82ee3eacbe44cf45b5edad79332bb3ff3b02b0bde24bed5a3e384ef15603f98"
+ },
+ "result": "PASS",
+ "checked": "Hashes matched the coordinator's before review. lean_check.py LEAN_OK. Field-by-field diff against r1 by script: only the fields in the revision.changes list changed (plus batch, timing.r2Utc, revision); no rating, duty, tool, role, approval or ownedEvents-prefix change; counts recounted. All path:line cites in r2 exist and are in range; no truncated string; parentheses balanced. 49-3031.00 r2 (0 covered, 0 partial, 23 missing). Completed-booking list in row 2983 verified against c29862dc1: booking.completed is emitted only for a booking with a contact (bookings.service.ts:712-717); rebook obligation 42 days (:87, 524-528); invoice conditions (:727, 952-997); Post-Booking Feedback Request workflow defaultEnabled and its CRM task due a day later, plus 'Suggest rebooking' at two or more completed bookings due in 7 days (cross-module-agent.service.ts:69-76, 932-968; isWorkflowEnabled falls back to defaultEnabled); booking-completed email (flow.listener.ts:705-718, contact email required at :421); review-request email three days later needing contact email (review-solicitation.service.ts:38-44, 138, 144, 216-228); both emails suppressed when the type is off (transactional-email.service.ts:314-316, 422-425); rebooking-suggestion notification needs two completed bookings of the same service and an average interval of 7 to 90 days (booking-optimizer.service.ts:528-596). Also rechecked: 'emission' 27 lines; the reworded 'no field of their own' custom-field text; Booking.notes or a contact note for readings; 'does not hold completion for an unpaid invoice'; review-email wording now carries the email condition and points to row 2983; the WORK-ORDER amendment now cross-references L101r2 part (4) and L059 point (2) and keeps only the fleet-as-approver cap, the approval recorded on the job and vehicle, and the PO number on quote and invoice.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors for this dossier are fixed. Nothing wrong or fabricated found in r2.",
+   "fix": "none"
+  }
+ ]
+}

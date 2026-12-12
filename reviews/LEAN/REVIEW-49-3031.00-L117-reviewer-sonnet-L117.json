@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L117",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3031.00-L117.json",
+  "sha256": "575ee7571f7c999f92e1635da2aa875f33ab833269d598bd968a071ef9f362be"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "25e4e3bad98d1411896bc7fa540b5d30f4f82c1efcb6f0ae99d88d7c49f0d0b2"
+ },
+ "result": "PASS",
+ "checked": "49-3031.00 Bus and Truck Mechanics and Diesel Engine Specialists. Payload, followups.json and L117 hashes matched the brief before review. lean_check.py LEAN_OK. O*NET by script against the pinned CSVs: all 26 tasks (23 Core, 3 Supplemental) at task_statements.csv:15131-15156, every Core task text, type and importance (IM rows 132768-132993) and the rows[] cites match; 15 software rows at software_skills.csv:29648-29662, the 10 listed tools and 5 skipped rows match, 6 Hot Technology and 0 In Demand recounted; occupation_data.csv:792, relevance.csv:792 (52.9, B), no emerging_tasks row; Incumbent source and 08/2022 confirmed. Product: git fetch origin main gives c29862dc1; tree extracted with git archive; all 501 path:line cites in both dossiers and followups.json exist and are in range, and I read the load-bearing ones (Quote/Invoice notes and absence of a reference field, ContactCustomFieldValue unique per contact and field, BookingStatus and the allowed-status list, Complete button only for CONFIRMED, 42-day rebook obligation, completion invoice conditions, overlap check with staffId-or-serviceId, UNCONFIRMED only on waitlist placeholders, BusinessAsset one expiresAt, plans.ts warehouses 0 on Free, nav-config Inventory under the revenue Sales hub, Approvals needs operations, documents.controller operations write, Staff and Front desk presets, flow-router ROLE_HINTS lines, event emitters and the bridge patterns). Searches rerun: 'diesel' 0 hits, 'fleet' 5, 'truck' 75, 'bus ' 66, 'emission' 27, all as described. Onboarding matcher re-implemented and run on the 8 diesel/truck phrases (fallback Consulting; 'truck repair shop' and 'commercial vehicle workshop' Retail). Rating: recounted by script 0 covered, 0 partial, 23 missing, all Core; compared every task with the certified L114r2 auto dossier (partial rows there are 23523, 23527, 23529 and Supplemental 23526, each naming a record, a work-order review, a customer conference or a cost estimate; the L114 rows for routine maintenance, inspection, brakes, alignment, testing, rewiring, overhaul, tyres and checklists are missing, as here): no L117 task names a record, estimate, parts order or maintenance schedule, so no reverse error found. Hidden modules checked against V1_HIDDEN_MODULES (fixed_assets, continental_ops, procurement, suppliers, projects, time_tracking, connectors, portal, key_flows): none is counted as coverage. roleAccess: the document generator and Asset Registry are used only by the Owner, who holds operations write, content write and settings read; every mention of the generator carries operations write. ownedEvents booking. and quote. have real emitters (bookings.service.ts:713, 735, 1939; commerce.service.ts:2480, 3443) and bridge patterns. Absolute claims (no vehicle record, no job stages, no PO field, no guarantee record reachable, no upload filed against a contact, booking or quote, a Service with no staff as a bay resource) tested and hold; the upload list is hedged 'not a complete list'. No unsourced T&T, licensing, safety or regulated claim (ttNote and licensing are UNVERIFIED). followups.json: this dossier adds no new row; FU-ATLAS-WORK-ORDER amendment checked for novelty against WORK-LEDGER (361 rows) and every followups*.json under lean-L0*/L1* and rp-dossier-purpose; all referenced FU ids exist; no truncated strings.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says completing a job 'schedules a review-request email to the booking's contact three days later'. It does not tie the email to price (correct: only the invoice draft needs a priced service), but the email is also only sent when the contact has an email address (review-solicitation.service.ts:144-148, 216-228).",
+   "fix": "Add 'when the contact has an email address'."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-WORK-ORDER amendment is additive and I accept it, but it is closer to earlier drafts than its checkedAgainst says. Point (2) (the fleet's authorisation reference and amount, work above held for approval) has the same shape as L101r2 FU-ATLAS-PROGRAMME-PARTICIPATION part (4) (funder's authorisation per service: amount, reference, balance warned before it is exceeded) and L059 FU-ATLAS-WORK-ORDER point (2) (estimate approved above an owner-set limit); point (1) overlaps the L082 vehicle record and the L092 customer fleet number. Genuinely new: the purchase order number on the quote and invoice, the customer-side not-to-exceed cap, time off the road per vehicle in the shop, and a cost report per vehicle for the fleet.",
+   "fix": "Cross-reference L101r2 part (4) and L059 point (2) in the amendment so one authorisation record is built."
+  },
+  {
+   "severity": "note",
+   "text": "Verified clean: 23 Core rows correctly all missing under the physical-act rule; the L114r2 comparison shows no reverse error; every status is truthful; journey duties all exist; roleAccess, approvals and licensing are honest; no document-generator use without operations write; no ownedEvents prefix without an emitter; counts, importances and hashes reproduce by script.",
+   "fix": "none"
+  }
+ ]
+}

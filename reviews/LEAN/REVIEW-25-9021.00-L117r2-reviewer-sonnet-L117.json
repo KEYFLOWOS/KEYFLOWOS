@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L117",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-9021.00-L117r2.json",
+  "sha256": "08375d705e02d5247675448dd0ff08945a18e7fb9fd008e457e5bcacbdca7eeb"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e82ee3eacbe44cf45b5edad79332bb3ff3b02b0bde24bed5a3e384ef15603f98"
+ },
+ "result": "PASS",
+ "checked": "Hashes matched the coordinator's before review. lean_check.py LEAN_OK. Field-by-field diff against r1 by script: only the fields in the revision.changes list changed (plus batch, timing.r2Utc, revision); no rating, duty, tool, role, approval or ownedEvents-prefix change; counts recounted. All path:line cites in r2 exist and are in range; no truncated string; parentheses balanced. 25-9021.00 r2 (0 covered, 5 partial: 10979, 10980, 10978, 10981, 10987; 8 missing). Row 10981 completed-booking list verified against code as for the diesel row (same cites; the invoice conditions point to row 10976, which carries them). Row 10986: Gmail send is to/subject/body only (commerce.controller.ts:1595-1600) and the sent event carries no contact (gmail.service.ts:1027-1031). Row 10978: the generated document goes to the requesting member or else a business member, never a client (documents.service.ts:742-788, user lookup then first member). Survey record, approvals consent and roleAccessNote rewordings are accurate. In followups-r2.json: ADVICE-OUTCOME title now lists what follows a completed visit and says none is the effect of the advice (true); the WORK-ORDER amendment cross-references L101r2 part (4) and L059 point (2) (both read) and the approvals page cite (approvals/page.tsx:146-155) shows an Approvals request has type, title, description and approvers only, no amount or asset; PUBLIC-BODY-SCOPE now attributes outreach programs to occupation_data.csv:361 and fairs and 4-H to task 10982 at task_statements.csv:7388 (verified). The scopeStatement sentence that O*NET's description 'also covers public extension work' was not changed in r2.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "scopeStatement still says O*NET's description 'also covers public extension work'. The description (occupation_data.csv:361) names no employer type; this is an inference, and the amendment in followups-r2.json now words it correctly. Does not change any fact the dossier certifies.",
+   "fix": "Optional: say the description names no employer type, so public extension is an inference."
+  },
+  {
+   "severity": "note",
+   "text": "All other r1 minors are fixed; the ADVICE-OUTCOME row remains new (not a duplicate of L106 SERVICE-RECORD, L101r2 or L098 neighbours).",
+   "fix": "none"
+  }
+ ]
+}
