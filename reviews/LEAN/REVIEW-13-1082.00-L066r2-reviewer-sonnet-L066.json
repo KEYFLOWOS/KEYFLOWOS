@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L066",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1082.00-L066r2.json",
+  "sha256": "1a404fa323c9aeab8917a8836c21925d59cd4347bd1fbf9eb48176d5f1d3debe"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "3a8698ec9b562dfe262cc0761d7891c13c71f1a3cb71b710bee381cc80e6fd1f"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1082.00-L066-reviewer-sonnet-L066.json",
+  "sha256": "bde3b5979adc961ea7098180bfa71bf2dcda7c38d13845ed3ca9bb87c66e9a44"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck. Hash matches, lean_check LEAN_OK. A structural diff against r1 shows only the rows named in revision.changes changed (plus batch, revision and timing.revisionUtc); every other field is identical.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Row 21481 only changed: 'can only be' now 'is most directly a generated Quality Control Checklist or Project Handoff Checklist draft, or a note or dated task on the client's contact'. Both templates exist (document-taxonomy.ts:302 Quality Control Checklist, :228 Project Handoff Checklist); notes and dated tasks on a contact exist (crm.controller.ts:1042-1045, 1279-1282). No new false claim; status missing stays right.",
+   "fix": "none"
+  }
+ ]
+}

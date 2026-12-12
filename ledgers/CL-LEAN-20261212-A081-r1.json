@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A081-r1",
+  "ledgerSequence": "A081",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L066",
+  "timestampUtc": "2026-12-12T10:11:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L066",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1082.00",
+    "11-3031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1082.00",
+      "title": "Project Management Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L066",
+      "authorBatch": "L066",
+      "payload": {
+        "file": "LEAN-13-1082.00-L066r2.json",
+        "sha256": "1a404fa323c9aeab8917a8836c21925d59cd4347bd1fbf9eb48176d5f1d3debe",
+        "bytes": 47733,
+        "driveFileId": "1PSwy1w-kRn-PFj4qc4x0IQG2tlW3elPE",
+        "receiptFile": "LEAN-13-1082.00-L066r2-receipt.json",
+        "receiptSha256": "1f400967d8e3a477b637a2e7a6ae8bcd904dd1e811875e0e5feafd7e3572af72",
+        "receiptDriveFileId": "1b6h0t0FCa0QMtHvn0gybyxpqbTV2kYO2"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L066",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1082.00-L066r2-reviewer-sonnet-L066.json",
+        "sha256": "1adb8212a021c7ef3ce3e96e64019dbb5d926a76f8c80148a332eca2df9408b0",
+        "branchPath": "reviews/LEAN/REVIEW-13-1082.00-L066r2-reviewer-sonnet-L066.json",
+        "driveFileId": "1SbFoVFk2D1W2fI9QjN84RwxymVveJHP9",
+        "receiptSha256": "22e3fb4021428e2dea0727e6ec22ec3be374b13422376de714bc8cc59c3b5e32",
+        "receiptDriveFileId": "1d6eeK_MIOyg9OBqoEC-ZSe1-tWk0b7bR",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-1082.00-L066.json, sha256 8a8a2ff6928ef57ca783990dcf723d21d6d5ef26b4047a928d9b3c92e5a95a8a, not certified) passed review first time with one minor finding, which r2 fixed (revision {of L066, r 2}): row 21481 said a quality check 'can only be' a generated checklist draft; it is narrowed to 'most directly a generated Quality Control Checklist or Project Handoff Checklist draft, or a note or dated task on the contact' (document-taxonomy.ts:302, 228; contact notes and dated tasks, crm.controller.ts:1042-1045, 1279-1282); status stays missing. The same reviewer rechecked r2 by structural diff and passed it (only the rows in revision.changes plus batch, revision and timing.revisionUtc differ). Projects is deferred by the v1 gate, reachable today under More (nav-config.ts:82, 334), and not counted as coverage. The route gap cites WORK-LEDGER NAV-B-HIDE-ALIASES. The in-place late correction at 10:02Z, before review, replaced the withdrawn FU-ATLAS-HIDE-ROUTE-GAP reference (withdrawn in L061 r3 as a duplicate) with NAV-B-HIDE-ALIASES; the reviewer found it honest. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 13-1082.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor finding on r1 (row 21481 'can only be' a generated checklist draft was too absolute) was fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-13-1082.00-L066-reviewer-sonnet-L066.json",
+          "result": "PASS",
+          "sha256": "bde3b5979adc961ea7098180bfa71bf2dcda7c38d13845ed3ca9bb87c66e9a44",
+          "payloadSha256": "8a8a2ff6928ef57ca783990dcf723d21d6d5ef26b4047a928d9b3c92e5a95a8a",
+          "branchPath": "reviews/LEAN/REVIEW-13-1082.00-L066-reviewer-sonnet-L066.json",
+          "driveFileId": "1Mhv-y57swSaxYlIVmsAM9YtO7IJaTH-a",
+          "receiptSha256": "449a2013e7047ff7eef70e941e55717022b955f5272662ca904a2551cedc5286",
+          "receiptDriveFileId": "1sLQewsL-3I-GfilwymvzWgkZWlob7XLb",
+          "note": "r1 PASS with a minor note on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1082.00-L066r2-reviewer-sonnet-L066.json",
+          "result": "PASS",
+          "sha256": "1adb8212a021c7ef3ce3e96e64019dbb5d926a76f8c80148a332eca2df9408b0",
+          "payloadSha256": "1a404fa323c9aeab8917a8836c21925d59cd4347bd1fbf9eb48176d5f1d3debe"
+        }
+      }
+    },
+    {
+      "id": "11-3031.00",
+      "title": "Financial Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L066",
+      "authorBatch": "L066",
+      "payload": {
+        "file": "LEAN-11-3031.00-L066r2.json",
+        "sha256": "a1d5d0a5fff8419b2349f258a7f3b77dda1be93f2eff58e7c487c09c3dcb6322",
+        "bytes": 43727,
+        "driveFileId": "1aod-iR_lm8iBre8ZK5z3Wf4HcQ0X-ykz",
+        "receiptFile": "LEAN-11-3031.00-L066r2-receipt.json",
+        "receiptSha256": "0125e323c9aeeb0716970407f97ed2af8404de1d46397513138b608258ced500",
+        "receiptDriveFileId": "1EyodQOhnwTAtpYkZWOw8GIYoLNVJtAKZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L066",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3031.00-L066r2-reviewer-sonnet-L066.json",
+        "sha256": "d6711c2039bf40cb7c23385a3a0156d8c053c0a783d28a20060750eacfbe3836",
+        "branchPath": "reviews/LEAN/REVIEW-11-3031.00-L066r2-reviewer-sonnet-L066.json",
+        "driveFileId": "1yAEt53NnMvn_c7drWgQQa9xEdD9Vs3AJ",
+        "receiptSha256": "98c8a99e830f65885d2ade2a171f75d89fb411f8a9dd0652de9d0732b9f8173b",
+        "receiptDriveFileId": "1VvmX381c7n1haA_8L_OTT__y-RzuTLED",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-3031.00-L066.json, sha256 78ac32d545660254cb077ad71d05eb657b693b9c0e94261ff594d54241e2553a, not certified) was held by the same reviewer: row 21319 said safe-to-spend deducts debt payments due, which was false: the service hard-codes debtPaymentsDue = 0, 'not yet modeled' (safe-to-spend.service.ts:128, 207). The fix: the author corrected it as r2 (revision {of L066, r 2}): row 21319 now lists what safe-to-spend deducts (taxes reserved, bills due in 30 days, payroll reserved, an operating buffer and reserve buckets; safe-to-spend.service.ts:130-145) and says loan repayments are not deducted; the Reports forecast is restated as paid invoices by paid date plus all non-void expenses by expense date (ai-advisor.service.ts:668-677); status stays partial; the followUps on rows 21319 and 21321 point to FU-ATLAS-CASH-FORECAST-PAYABLES in followups-r2. The same reviewer passed r2 (structural diff: only the rows in revision.changes plus batch, revision and timing.revisionUtc differ). The 3 lending and securities tasks (21318, 21317, 21329) are left out as regulated (L014 FU-ATLAS-LOAN-ACCOUNT, L009 FU-ATLAS-CLIENT-PORTFOLIO); no regulated feature is proposed. Pre-certification fix, not a supersession: 11-3031.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1 (the Reports forecast expense side is every non-void expense by expense date, not 'average paid expenses', ai-advisor.service.ts:668-677) was applied in r2 and followups-r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-3031.00-L066-reviewer-sonnet-L066.json",
+          "result": "HOLD",
+          "sha256": "5e1260ec9525d8f4c820aa7b0b98a9a37343cea8b61ed497bddea5901e22c3c1",
+          "payloadSha256": "78ac32d545660254cb077ad71d05eb657b693b9c0e94261ff594d54241e2553a",
+          "branchPath": "reviews/LEAN/REVIEW-11-3031.00-L066-reviewer-sonnet-L066.json",
+          "driveFileId": "1wOjPSoZQFZHcfA8_4g2DGpNelZehhmfB",
+          "receiptSha256": "f28c4ec6e2be328591f7d63de2b90f7aab6fd2c16837f1a23e4f1ad097c6c816",
+          "receiptDriveFileId": "1hYzdAg9ZHUb7nbw23g8M5qyFr9TGHVpi"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3031.00-L066r2-reviewer-sonnet-L066.json",
+          "result": "PASS",
+          "sha256": "d6711c2039bf40cb7c23385a3a0156d8c053c0a783d28a20060750eacfbe3836",
+          "payloadSha256": "a1d5d0a5fff8419b2349f258a7f3b77dda1be93f2eff58e7c487c09c3dcb6322"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L066-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L066; replaces r1's followups.json, sha256 50e3dc06788541a16af69adf0a58f60f194b8dcb747256228526dcacacc1b057: only the FU-ATLAS-CASH-FORECAST-PAYABLES title (Reports forecast expense side restated; safe-to-spend's always-zero debt-payments line added, with its fix), batch and the revision block change)",
+    "sha256": "3a8698ec9b562dfe262cc0761d7891c13c71f1a3cb71b710bee381cc80e6fd1f",
+    "driveFileId": "1XP9LoUj6ze8snWhsbhFSYRJiDrZKKw0z",
+    "receiptSha256": "b41355f1a1ae1141e82cffae7a0c87db66cf3c64d4f944253d56331d406a4030",
+    "receiptDriveFileId": "11lLCjzyJMEuIZRsnnx4-SXJVS62LOAkE",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-CASH-FORECAST-PAYABLES, verified new against WORK-LEDGER and every earlier lean followups file; it pairs with WORK-LEDGER FU-SERVER-CASHFLOW-FORECAST-CURRENCY. Its three claims were verified in code: the Overview forecast omits unpaid bills (cashflow-forecast.service.ts:85-100, 116-133); safe-to-spend does not deduct overdue bills (safe-to-spend.service.ts:61-66); the Reports tab is a straight line from 90-day averages (ai-advisor.service.ts:656-707). In r2 it also notes the always-zero debt-payments line (safe-to-spend.service.ts:128, 207).",
+      "No amendments; earlier drafts are referenced, not redrafted. The late correction at 10:02Z replaced the withdrawn FU-ATLAS-HIDE-ROUTE-GAP reference with WORK-LEDGER NAV-B-HIDE-ALIASES."
+    ]
+  },
+  "batchNotes": [
+    "13-1082.00 passed r1 with one minor, fixed as r2; its r1 PASS review is kept as notes.priorReview. 11-3031.00 was held on r1 and fixed as r2; its r1 HOLD review is kept as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-CASH-FORECAST-PAYABLES is verified new and pairs with WORK-LEDGER FU-SERVER-CASHFLOW-FORECAST-CURRENCY. Its three claims were verified in code: the Overview forecast omits unpaid bills; safe-to-spend does not deduct overdue bills; the Reports tab is a straight line from 90-day averages. In r2 it also notes the always-zero debt-payments line."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 130,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A080-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 132
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L066",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1082.00-L066.json",
+  "sha256": "8a8a2ff6928ef57ca783990dcf723d21d6d5ef26b4047a928d9b3c92e5a95a8a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "50e3dc06788541a16af69adf0a58f60f194b8dcb747256228526dcacacc1b057"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Product rows verified on origin/main: the document generator is correctly tied to operations write (documents.controller.ts:21) and the specialist role carries operations write with that reason; the Approvals General request needs operations write to raise and decide (approval-request.service.ts:24, 105-122; approval.controller.ts:134-135); the project team member preset rows match team/page.tsx:122-166 (Staff crm read, bookings write; no invite preset gives operations write short of Admin); the Gmail send has no attachment field (commerce.controller.ts:1588-1600) and the document send-email goes to the acting member only (documents.service.ts:733-778), so 'distributing is the gap' is true; the calendar create dialog sends no attendees (create-event-dialog.tsx:165-174) and Mark done exists (event-drawer.tsx:305); no web page reads GET expenses/summary byContact (only the type at client.ts:6071); the expense form Project select shows only when projects exist (:984) and the Client select is v1 (:1002-1008); no web page sends assigneeId on a contact task; all hidden-module ranges in v1-modules.ts match (projects 511-530, time tracking 234-242, budgets 278-287, performance 531-547, contracts 558-569, governance 602-610, procurement 657-674, suppliers 675-686). No row says a hidden module is unreachable or counts it as coverage. Statuses 0 covered, 18 partial, 2 missing agree with the rows.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents quote. and approval. have real emitters (quote.sent/accepted commerce.service.ts:1465, 2477, 2480; approval.created approval-request.service.ts:267); project., task., project.risk, milestone.due and budget.variance are honestly left out as having no v1 emitter. roleAccess, approvals and licensing (UNVERIFIED, T&T UNVERIFIED) make no invented legal claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Hashes of both payloads and followups.json match the brief. lean_check prints LEAN_OK for both. O*NET checked by an independent script against the pinned CSVs: every task id, text, type, IM importance, task_statements and task_ratings row number, every software row (example, category, row), software row range and count, and the occupation_data row match. All 209 path:line cites across both dossiers and followups.json resolve on origin/main 9f09892fa7 (0 missing files, 0 out of range) and the key ones were read.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Late correction (timing.lateCorrectionUtc, 10:02:00Z) is honest: the only remaining mention of FU-ATLAS-HIDE-ROUTE-GAP in each file is the correction note itself; every route-gap reference cites WORK-LEDGER NAV-B-HIDE-ALIASES (P1, todo, D-405 (a), confirmed in the ledger). Every other referenced FU-ATLAS id exists in an earlier lean-L0* followups file or in WORK-LEDGER; plan ids exist in PROGRAMME-PLAN-001.json. Projects is called deferred, reachable under More (nav-config.ts:82, 334), and never counted as coverage.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 21481 says a quality check 'can only be' a generated checklist draft; a contact task or a note on the client could also record a check. The same row's wording 'no upload is filed against a contact or a document' was tested and holds (crm upload routes are import and card scan only).",
+   "fix": "Say 'is most directly a generated checklist draft'."
+  }
+ ]
+}

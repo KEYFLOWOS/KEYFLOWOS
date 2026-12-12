@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L066",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3031.00-L066r2.json",
+  "sha256": "a1d5d0a5fff8419b2349f258a7f3b77dda1be93f2eff58e7c487c09c3dcb6322"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "3a8698ec9b562dfe262cc0761d7891c13c71f1a3cb71b710bee381cc80e6fd1f"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-3031.00-L066-reviewer-sonnet-L066.json",
+  "sha256": "5e1260ec9525d8f4c820aa7b0b98a9a37343cea8b61ed497bddea5901e22c3c1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck. Hash matches, lean_check LEAN_OK. A structural diff against r1 shows only the rows named in revision.changes changed (plus batch, revision and timing.revisionUtc); every other field is identical.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "The r1 hold is fixed. Row 21319 now lists tax reserved, bills due in 30 days, payroll reserved, an operating buffer and reserve buckets, and says the debt-payments line is always 0 and loan repayments are not deducted. Verified: safe-to-spend.service.ts:128 (debtPaymentsDue = 0), :130-145 (buffer, reserves and the subtraction), :207 ('not yet modeled'). The Reports forecast is restated as paid invoices by paid date and all non-void expenses by expense date, which matches ai-advisor.service.ts:668-677 (status not VOID, by date). Status partial stays right; no new false claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "followUp text on rows 21319 and 21321 now points to followups-r2.json. The FU-ATLAS-CASH-FORECAST-PAYABLES title adds the debt-payments gap and the corrected expense wording, all verified as above; it remains new against WORK-LEDGER and the earlier lean-L0* drafts. The proposed fix adds no regulated lending feature (it says deduct scheduled repayments once the business's own loan schedule is modeled, or label the line).",
+   "fix": "none"
+  }
+ ]
+}

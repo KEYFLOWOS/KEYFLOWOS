@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L066",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3031.00-L066.json",
+  "sha256": "78ac32d545660254cb077ad71d05eb657b693b9c0e94261ff594d54241e2553a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "50e3dc06788541a16af69adf0a58f60f194b8dcb747256228526dcacacc1b057"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in the 21319 row: safe-to-spend is said to take 'taxes reserved, bills due in the next 30 days, payroll reserved and debt payments due from ledger cash (safe-to-spend.service.ts:58-68, 136-142)'. Debt payments are not deducted: the service hard-codes const debtPaymentsDue = 0 (safe-to-spend.service.ts:128, comment 'Debt schedules are not yet modeled'), and the explanation line reads 'Debt payments due: ... (not yet modeled)' (:207). The figure does deduct tax reserved, bills due in 30 days, payroll reserved, an operating buffer (:131) and reserve buckets (:133), none of which besides the first three is named. A reader would believe loan repayments lower safe-to-spend, which is untrue, on a row whose point is the limits of the cash forecast.",
+   "fix": "Replace 'and debt payments due' with: 'an operating buffer and reserve buckets; a debt-payments line exists but is always 0 (not yet modeled, safe-to-spend.service.ts:128, 207), so loan repayments are not deducted'. Consider adding that gap to FU-ATLAS-CASH-FORECAST-PAYABLES or noting it as part of the same packet."
+  },
+  {
+   "severity": "info",
+   "text": "Hashes of both payloads and followups.json match the brief. lean_check prints LEAN_OK for both. O*NET checked by an independent script against the pinned CSVs: every task id, text, type, IM importance, task_statements and task_ratings row number, every software row (example, category, row), software row range and count, and the occupation_data row match. All 209 path:line cites across both dossiers and followups.json resolve on origin/main 9f09892fa7 (0 missing files, 0 out of range) and the key ones were read.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Late correction (timing.lateCorrectionUtc, 10:02:00Z) is honest: the only remaining mention of FU-ATLAS-HIDE-ROUTE-GAP in each file is the correction note itself; every route-gap reference cites WORK-LEDGER NAV-B-HIDE-ALIASES (P1, todo, D-405 (a), confirmed in the ledger). Every other referenced FU-ATLAS id exists in an earlier lean-L0* followups file or in WORK-LEDGER; plan ids exist in PROGRAMME-PLAN-001.json. Projects is called deferred, reachable under More (nav-config.ts:82, 334), and never counted as coverage.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up FU-ATLAS-CASH-FORECAST-PAYABLES verified accurate and new. (1) The Overview forecast outflows are only active recurring expense templates and OPEN/FILED tax liabilities (cashflow-forecast.service.ts:85-100, 116-133); an Expense with status BILL and a dueDate (schema.prisma:4956-4957) is not read. (2) safe-to-spend reads bills with dueDate gte now and lte now+30d only (safe-to-spend.service.ts:61-66), so an overdue bill is not deducted. (3) The Reports tab 'Cash Flow Forecast' says 'based on invoices and recurring expenses' (report-types.ts:13), reads GET ai/.../ai/cash-flow-forecast (client.ts:6448-6449, ai.controller.ts:335-343, in cash-flow-forecast-view.tsx:104) and predictCashFlow is a straight line: 90-day paid-invoice revenue and expense totals divided by 90 times days (ai-advisor.service.ts:656-707), using no due date. Novelty: not in WORK-LEDGER (FU-SERVER-CASHFLOW-FORECAST-CURRENCY covers currency and invoices-from-today only; FU-WEB-FORECAST-*, FU-L-054 are unrelated), and no lean-L0* followups file mentions forecast, safe-to-spend or unpaid bills; the plan item S3-E5-RUNWAY-STOCK-VARIANCE is a board-pack section, not the same fix. Row shape matches the ledger.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up wording: the Reports forecast is described as a line from 'average paid revenue and expenses'. Revenue is PAID invoices by paidAt, but the expense total is every non-VOID expense by date, so an unpaid bill is counted by its bill date, not its due date (ai-advisor.service.ts:668-677).",
+   "fix": "Say 'paid invoices and all non-void expenses by their dates'."
+  },
+  {
+   "severity": "info",
+   "text": "Regulated and licensing checks passed: the 3 left-out Supplemental tasks (21318, 21317, 21329, rows 284, 286, 291) are the loan, loan-application and securities tasks; no lending, investment, securities-market, capital-raising or audit-attestation feature is proposed (21322 and 21327 say so). A/P ageing with no scope by design (reports.controller.ts:164-165, class guard at :49 passes it) vs A/R ageing at revenue read (:147-148) is true; bills list and payables ageing need expenses read (bills.controller.ts:19-21, 110-115); the Weekly Financial Briefing runs Monday 7am and emails the owner only (financial-briefing-scheduler.service.ts:102, 244-263); accounting sync is gated (v1-modules.ts:289-293), its page at /app/money/books (nav-config.ts:262) is stated as outside the gate's route list and not counted; Expense budgets, Payroll, Fixed assets, Accounting periods, Structure, Governance are described as deferred and not coverage. Bank import formats OFX, QFX, MT940, QIF and CSV (finance.controller.ts:937-944) are true. ownedEvents bill. has emitters (expenses.service.ts:692, 894) and a bridge pattern (event-emitter-flow-bridge.service.ts:45). roleAccess: document generator paired with operations write; Staff approval and preset rows verified.",
+   "fix": "none"
+  }
+ ]
+}
