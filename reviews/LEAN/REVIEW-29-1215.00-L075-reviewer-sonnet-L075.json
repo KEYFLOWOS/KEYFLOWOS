@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L075",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1215.00-L075.json",
+  "sha256": "56ee144eaa402bb290e64b788aff09d7a7e8d6660c196e516c0e8e86b0b27015"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4171de2d779b444a8aa9fee12cbb08deaf51847b268055cab307cd61baac40d4"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked on origin/main 2476b5bfb1 (the author's stated commit; 9f09892fa7 also resolves). lean_check LEAN_OK; all 12 tasks (11 Core, 1 Supplemental), task_statements and task_ratings row numbers, importances, the 9 tools with rows, the 25-row count and the Hot/In Demand list (Epic the only In Demand) match the pinned CSVs; occupation_data.csv:450 and relevance.csv:450 match; no emerging task. About 100 path:line cites read: statuses are truthful (0 covered, 9 partial, 3 missing), all clinical halves are held out by D-395 and D-396 (1) and no clinical feature is proposed. D-395, D-396 (1), (5), (7) and OQ-A2-02/03/04/07 exist at the cited lines and are quoted correctly; no new clinical question is opened. Document generator rows rely only on the owner, who has operations write; the nurse and receptionist rows do not use it. ownedEvents 'booking.' has real emitters (bookings.service.ts:691, 713, 735, 760, 1939). Hidden modules (marketing, content, social, events, performance, procurement, crm_network, key_flows) are rated as deferred, not as coverage and not as unreachable. The Gmail composer is described as rich text, 'Only their book' and Mark done are cited correctly, the public booking page body is as stated, and the review-request-without-tier-check, healthcare-privacy tier, consent and caregiver 'no web caller' claims all hold on a search of apps/web/src. The timing note discloses the ~11:08 edit of the 7773 text inside the HVAC span.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7773 and the Recall list record call the rebook reminder's home 'Today's due-obligations panel' and say a recall list is 'not held'. The panel is the 'Due this week' section of Today (command-center/page.tsx:454-456, shown only at operations level above none), lists obligations due in the next 7 days with overdue rows first and a Done button (command.service.ts:460-465, due-obligations-panel.tsx:1-14). So a due-and-overdue list of the 42-day rebook obligations does exist; what is absent is a recall that is per patient, months ahead, with reminders sent, the answer and booked status. Not a hold: the amendment says only the latter, and the panel is cited.",
+   "fix": "Name the panel 'Due this week', say it lists due and overdue rebooks for 7 days, and say what is missing is the per-patient recall list with reminder and booked tracking."
+  },
+  {
+   "severity": "minor",
+   "text": "The followups.json REBOOK-INTERVAL text says the list lets 'the receptionist' call those who have not booked, but the Due this week panel is hidden at operations level none and the dossier's receptionist has no operations access. Also 'vaccine series' doses should stay named only by service, as the record row already says.",
+   "fix": "Note the operations-read need for the receptionist, or say the owner reads the list."
+  },
+  {
+   "severity": "minor",
+   "text": "Booking status list in the Appointment record includes 'arrived', which BookingStatus does not have (PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW; schema.prisma:43-48). The field list is trade practice and the basis cites the real enum, so it is not a product claim.",
+   "fix": "Mark 'arrived' as trade practice not in the product."
+  }
+ ]
+}

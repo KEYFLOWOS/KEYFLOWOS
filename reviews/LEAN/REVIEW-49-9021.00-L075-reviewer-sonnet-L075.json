@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L075",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9021.00-L075.json",
+  "sha256": "05cfb909b2d45d114c113f6482dd09549b19121990c736d1383f6168ad697818"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4171de2d779b444a8aa9fee12cbb08deaf51847b268055cab307cd61baac40d4"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked on origin/main 2476b5bfb1. lean_check LEAN_OK; all 30 tasks (all Core, 08/2026) are accounted for: 17 picked plus 13 physical, every id, row number and importance matches the CSVs; the dropped 13 are all physical installation work (wiring, brazing, valve and compressor fitting, pipe cutting, lifting, drilling), so no product-relevant task is dropped. The 12 tools, 27-row count, 8 Hot Technology rows (none In Demand), the emerging task (emerging_tasks.csv:294) and occupation_data/relevance row 804 are correct. 17 partial rows are honest: a search of schema.prisma for 'serial' and of apps and packages for 'refrigerant' finds nothing; the serial-warranty API (HVAC_UNIT, serial-warranty.types.ts:20-24) has no web caller and sits in the hidden continental_ops module, so it is not counted; Projects, Time tracking, Evidence, Flows, Contracts, Retainers, Procurement and Suppliers are cited as deferred and not counted. Stock is whole units (InventoryStock.quantity Int, schema.prisma:5853; stock-tracked lines whole, commerce.service.ts:893-895; non-stock lines 2 decimals, document-line-item.dto.ts:14) and V1-DECIMALS-SERVER keeps stock lines whole in WORK-LEDGER. The bookable-resource point is right (public page posts staffId || undefined, a Service with no staff is the resource, bookings.service.ts:1371-1373) and the in-app form's required staff (booking-form.tsx:245) is cited correctly. Quote accept by link, in-app accept, convert, Gmail send, recurring invoice, Maintenance Schedule, Health & Safety Policy and QC Checklist templates, expense Client field and Add Stock Record all check. roleAccess does not rely on the document generator for any role without operations write (technician is none; the owner has write). ownedEvents 'booking.' is emitted. The upload list is marked 'not a complete list' and the only absolute is 'filed against a contact, quote, booking or job', which holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23575 says stock 'leaves only by an adjustment with a reason at storefront write'. In the whole product stock also leaves through store orders and fulfilment (marketplace/fulfillment-routing.service.ts:422, 821; site/store-order.service.ts:2179). The sentence is about a job requisition, where it holds, but the word 'only' is wider than the code.",
+   "fix": "Say 'for a job, stock leaves only by a manual adjustment'."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote lists ManagerPlus and the building automation rows among those discussed, but ManagerPlus (software_skills.csv:29792) is not among the 12 tools rows, and Metasys (29791) is described as a control-plant program while O*NET files it under Facilities management software. Tool rows themselves are correct.",
+   "fix": "Align the note with the 12 listed rows."
+  }
+ ]
+}

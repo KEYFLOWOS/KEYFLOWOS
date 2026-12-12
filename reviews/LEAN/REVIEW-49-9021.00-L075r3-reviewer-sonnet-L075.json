@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L075",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9021.00-L075r3.json",
+  "sha256": "32d8683bab756336e14d96410a166354948b292a6b0cf1e1c17b6041fbc247d5"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "372efa57a01a7eaa40a28536cf96451aa64a5bd1a0025cfe8d9f0b56839297a6"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9021.00-L075r2-reviewer-sonnet-L075.json",
+  "sha256": "8d7ce0e3097009d9ca5fbe50ebd659c5a6646c949d95aadbaf7dad53da2eb41b",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main, hash verified, lean_check LEAN_OK. A field diff against r2 shows only batch, timing.r3Utc, the revision block and the 23553 product string changed. The 23553 text is now complete. Verified: schema.prisma:3625 is Invoice.notes (String?); a search of schema.prisma and document-taxonomy.ts for 'warrant' finds no match; serial-warranty.controller.ts:117, 135, 155 are the register, claim and checkup-complete POST routes at storefront write; no apps/web/src caller; continental_ops is deferred at v1-modules.ts:342. Status partial stays truthful.",
+   "fix": "none"
+  }
+ ]
+}

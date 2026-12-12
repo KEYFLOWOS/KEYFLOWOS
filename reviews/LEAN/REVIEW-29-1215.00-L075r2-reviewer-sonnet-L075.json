@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L075",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1215.00-L075r2.json",
+  "sha256": "f6c9ac3e6205076377afa9ab6492db052aa43c35c0efa65fc88c0e7a94e8ef5f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "372efa57a01a7eaa40a28536cf96451aa64a5bd1a0025cfe8d9f0b56839297a6"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1215.00-L075-reviewer-sonnet-L075.json",
+  "sha256": "55df4e626b7533ad2a714cd2dcc975eed7cb1bc9340fe4cedf83addc56dde321",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main, lean_check LEAN_OK, hashes verified. A field-by-field diff against r1 shows only the listed changes (batch, revision, timing.r2Utc, productGaps 7773 product and followUp, productGapsNote, Appointment status and basis, Recall list basis, the new Receptionist operations none row and the resident row moved to the end); nothing else differs. Cites verified: due-obligations-panel.tsx:84 (windowDays 7), :147-149 (overdue count), :27-29 (Done needs operations write), page.tsx:384 and 453-461 (panel hidden at operations none), list-due-obligations.dto.ts:18-20 (up to 365) and :29 (includeOverdue true), command.controller.ts:91-92 (operations read), schema.prisma:43-50 (six real statuses incl. UNCONFIRMED), Front desk preset gives operations none via onlyModules (page.tsx:147-158). No v1 page calls fetchDueObligations except the 7-day panel, so 'API-only beyond 7 days' holds. The narrowed gap is true. REBOOK-INTERVAL r2 is additive to L074 r2 (L074's text is unchanged: months, consent, per-patient due date); L075 adds only the full list beyond 7 days readable at the front desk, and grouped course recalls, with no clinical content. No string is truncated.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L075",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9021.00-L075r2.json",
+  "sha256": "0bb8110ab0e88b2782e7edef99a9c9bea4d9b2de7c8a17362810bcea187d8aa9"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "372efa57a01a7eaa40a28536cf96451aa64a5bd1a0025cfe8d9f0b56839297a6"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9021.00-L075-reviewer-sonnet-L075.json",
+  "sha256": "30d3189c4d427e2e7908798fe4a3326fbcac249f416f4193bbd009dc548ef570",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main, lean_check LEAN_OK, hashes verified. A diff against r1 shows only batch, revision, timing.r2Utc, the 23575 product text and the toolsNote changed; nothing else. Cites verified: marketplace.controller.ts:544-546 (inventory/transfer at storefront write), store-order.service.ts:2179-2189 (quantity decrement and a 'sale' stock movement), v1-modules.ts:357-372 ('store' key, D-263, a business that already sold online keeps it), and the booking-moves-no-stock search holds. The 23575 wording is now accurate. The new toolsNote matches the CSV: the 12 listed rows are 29779, 29789, 29780, 29793, 29796, 29798, 29774, 29799, 29778, 29791, 29782, 29777; the 15 unlisted rows are named correctly (ManagerPlus 29792 among them), and Office (29795) and PowerPoint (29797) are correctly marked as unlisted Hot rows. followups-r2 changes only the REBOOK-INTERVAL text, which does not duplicate L074 r2.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Unchanged from r1 and now carried into r2: the 23553 product string ends mid-sentence ('the replacement's warranty'), and the unlisted-row count in toolsNote is exactly 15 (27 minus 12), which is correct.",
+   "fix": "Finish the sentence in any later revision; not a hold."
+  }
+ ]
+}

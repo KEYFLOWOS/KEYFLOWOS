@@ -1,0 +1,182 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A090-r1",
+  "ledgerSequence": "A090",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L075",
+  "timestampUtc": "2026-12-12T11:22:49Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L075",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1215.00",
+    "49-9021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1215.00",
+      "title": "Family Medicine Physicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L075",
+      "authorBatch": "L075",
+      "payload": {
+        "file": "LEAN-29-1215.00-L075r2.json",
+        "sha256": "f6c9ac3e6205076377afa9ab6492db052aa43c35c0efa65fc88c0e7a94e8ef5f",
+        "bytes": 52500,
+        "driveFileId": "1lTbd18_o6xHVV0eeXQQizrJqsaHiiYeJ",
+        "receiptFile": "LEAN-29-1215.00-L075r2-receipt.json",
+        "receiptSha256": "1cfc24176f8b6b487596cbd51d3fdc93e548284fa22eedf9625346385342cccb",
+        "receiptDriveFileId": "1zHGlruqQY6Ay6ObmRGcL0-BGT4FSww8N"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L075",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1215.00-L075r2-reviewer-sonnet-L075.json",
+        "sha256": "a4fd1e94e60336d53682182a292255cfffee7fdc4adf57a607c2f8bee626b3f2",
+        "branchPath": "reviews/LEAN/REVIEW-29-1215.00-L075r2-reviewer-sonnet-L075.json",
+        "driveFileId": "1iPsBUbJOP8LpnZvs9H4luWPg32JKvLlC",
+        "receiptSha256": "c2113f99b2c6dff306473c7b9c74e72547ac1623d47f04b55fbd22f24131351c",
+        "receiptDriveFileId": "1kjOfDlmOi_6Y71KgjMtHbqscruK1SapA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-1215.00-L075.json, sha256 56ee144eaa402bb290e64b788aff09d7a7e8d6660c196e516c0e8e86b0b27015, not certified) passed review first time with three minor findings; the author reissued it as r2 (revision {of L075, r 2}) to fix them: row 7773 now describes the 'Due this week' panel of Today (obligations due in the next 7 days, overdue first; due-obligations-panel.tsx:84, 147-149), which is hidden at operations none (page.tsx:384), and roleAccess gains a Receptionist / operations / none row saying so; the gap is narrowed to recalls beyond 7 days (API-only), per-patient recall dates and grouped course recalls; status stays partial. The Appointment record's statuses are now the real BookingStatus values (schema.prisma:43-50), with no arrival status. The same reviewer passed r2 by field-by-field diff on origin/main 2476b5bfb1 (only the rows listed in revision.changes differ). Only the practice side is rated, under D-395 and D-396 (1), citing the open owner questions OQ-A2-02, OQ-A2-03, OQ-A2-04 and OQ-A2-07; no clinical feature is proposed. Gaps: 0 covered, 9 partial, 3 missing. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1215.00 was never lean-certified before.",
+        "minorFindings": [
+          "All three reviewer minor notes on r1 (the 'Due this week' panel named and its 7-day due and overdue list stated in row 7773 and the Recall list record; the receptionist's operations-read need for the REBOOK-INTERVAL list; 'arrived' not a BookingStatus value) were fixed in r2 or followups-r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1215.00-L075-reviewer-sonnet-L075.json",
+          "result": "PASS",
+          "sha256": "55df4e626b7533ad2a714cd2dcc975eed7cb1bc9340fe4cedf83addc56dde321",
+          "payloadSha256": "56ee144eaa402bb290e64b788aff09d7a7e8d6660c196e516c0e8e86b0b27015",
+          "branchPath": "reviews/LEAN/REVIEW-29-1215.00-L075-reviewer-sonnet-L075.json",
+          "driveFileId": "11HeSBXXXxuvDTmPicvtjfsUu0fVna07H",
+          "receiptSha256": "991f7917ed9b872593f648d6e189639b480cb86fb57e74b3132ba1c89c28e0cf",
+          "receiptDriveFileId": "1vsltusuVsbc-HTwLu2z5WETP7MyVoQNt",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1215.00-L075r2-reviewer-sonnet-L075.json",
+          "result": "PASS",
+          "sha256": "a4fd1e94e60336d53682182a292255cfffee7fdc4adf57a607c2f8bee626b3f2",
+          "payloadSha256": "f6c9ac3e6205076377afa9ab6492db052aa43c35c0efa65fc88c0e7a94e8ef5f"
+        }
+      }
+    },
+    {
+      "id": "49-9021.00",
+      "title": "Heating, Air Conditioning, and Refrigeration Mechanics and Installers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L075",
+      "authorBatch": "L075",
+      "payload": {
+        "file": "LEAN-49-9021.00-L075r3.json",
+        "sha256": "32d8683bab756336e14d96410a166354948b292a6b0cf1e1c17b6041fbc247d5",
+        "bytes": 49710,
+        "driveFileId": "1roIvfffU-Lhg2UZ5t4ggSDdwNiocqlAP",
+        "receiptFile": "LEAN-49-9021.00-L075r3-receipt.json",
+        "receiptSha256": "a0aa47c091a91cff5694058910576768f4b2db521574c495f7175ca301d1a61c",
+        "receiptDriveFileId": "1O7l-Z6YaS7pmLeKAVQrnSTMYyFcAYaau"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L075",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9021.00-L075r3-reviewer-sonnet-L075.json",
+        "sha256": "137c2aa63687b3a00c0c9731088c5c0eabf3cab211c8154764c82084de72b422",
+        "branchPath": "reviews/LEAN/REVIEW-49-9021.00-L075r3-reviewer-sonnet-L075.json",
+        "driveFileId": "1PZFFTM8xETJTppQ6Jca0gsavEhmHpf-r",
+        "receiptSha256": "5f3df18f691737a641286bd17e6b1519e62b74479c26e901603d8750720c92a1",
+        "receiptDriveFileId": "1y4eXEXfAx3oskTN0RD6_eGcvAPJs3vED",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. Three-review chain, all PASS by the same reviewer: r1 PASS -> r2 PASS -> r3 PASS. The r1 payload (LEAN-49-9021.00-L075.json, sha256 05cfb909b2d45d114c113f6482dd09549b19121990c736d1383f6168ad697818, not certified) passed with two minor findings. r2 (LEAN-49-9021.00-L075r2.json, sha256 0bb8110ab0e88b2782e7edef99a9c9bea4d9b2de7c8a17362810bcea187d8aa9, not certified; revision {of L075, r 2}) fixed them: row 23575 now says stock also leaves by transfers (marketplace.controller.ts:544-546) and by store orders or quick sales (store-order.service.ts:2179-2189), with no booking path; the toolsNote now matches the 12 listed rows and names the 15 unlisted ones. The r2 PASS noted that row 23553's product text ended mid-sentence ('the replacement's warranty'). r3 (revision {of L075r2, r 3}) finished row 23553: no warranty model or field exists and terms go only in Invoice.notes (schema.prisma:3625); the serialised-warranty API has no web caller and sits in the deferred continental_ops module (v1-modules.ts:342); status stays partial. The same reviewer passed r3 by delta recheck on origin/main 2476b5bfb1 (only batch, timing, revision and the 23553 product string differ from r2). Gaps: 0 covered, 17 partial; 13 of the 30 tasks are listed as physical work out of product scope. Recorded on the A078 chain model: the earlier reviews are kept in notes with the reason each was superseded; the r1 PASS is kept as notes.priorReview and the r2 PASS as notes.r2Review (the ledger schema has no field for a second prior review; A078 used priorReview for its r2 HOLD), and the certifying r3 PASS as fixReview. Not a supersession: 49-9021.00 was never lean-certified before.",
+        "minorFindings": [
+          "r1 minors (row 23575 'only by an adjustment'; toolsNote naming rows not among the 12 listed) were fixed in r2; the r2 minor (row 23553 cut off at 'the replacement's warranty') was fixed in r3; no minor finding on r3."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-9021.00-L075-reviewer-sonnet-L075.json",
+          "result": "PASS",
+          "sha256": "30d3189c4d427e2e7908798fe4a3326fbcac249f416f4193bbd009dc548ef570",
+          "payloadSha256": "05cfb909b2d45d114c113f6482dd09549b19121990c736d1383f6168ad697818",
+          "branchPath": "reviews/LEAN/REVIEW-49-9021.00-L075-reviewer-sonnet-L075.json",
+          "driveFileId": "1-WgasykkbGQFxtorWl_I1jB-15SsX1zD",
+          "receiptSha256": "7600813dcd739bcc468ba7bda49024816630d8cecc6de043e1759f1255db1247",
+          "receiptDriveFileId": "1oYDk7uhJWqtVj8ISUCuK-FYFxUwKmbcT",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS, then by the r3 recheck PASS, before certification"
+        },
+        "r2Review": {
+          "file": "REVIEW-49-9021.00-L075r2-reviewer-sonnet-L075.json",
+          "result": "PASS",
+          "sha256": "8d7ce0e3097009d9ca5fbe50ebd659c5a6646c949d95aadbaf7dad53da2eb41b",
+          "payloadSha256": "0bb8110ab0e88b2782e7edef99a9c9bea4d9b2de7c8a17362810bcea187d8aa9",
+          "branchPath": "reviews/LEAN/REVIEW-49-9021.00-L075r2-reviewer-sonnet-L075.json",
+          "driveFileId": "16mfGwdPfITGEpAuIaP0p2fltKDnbWCxk",
+          "receiptSha256": "93141ab4c96078322eb2157adc41008003c3530e8e483594eeacbea4767d01f7",
+          "receiptDriveFileId": "1aZuIjvvAFcgKS7MSJmN1ygCMSeYUQVyT",
+          "note": "r2 PASS on the r2 payload with one minor note (row 23553 cut off); repaired in r3 and superseded by the r3 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9021.00-L075r3-reviewer-sonnet-L075.json",
+          "result": "PASS",
+          "sha256": "137c2aa63687b3a00c0c9731088c5c0eabf3cab211c8154764c82084de72b422",
+          "payloadSha256": "32d8683bab756336e14d96410a166354948b292a6b0cf1e1c17b6041fbc247d5"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L075-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L075; supersedes r1's followups.json: the REBOOK-INTERVAL amendment is narrowed to what the 7-day 'Due this week' panel does not show and to a list readable at the front desk, plus the batch label)",
+    "sha256": "372efa57a01a7eaa40a28536cf96451aa64a5bd1a0025cfe8d9f0b56839297a6",
+    "driveFileId": "1ed_r2vZ-ZSPsStGWvIVFI3sgHvSemihi",
+    "receiptSha256": "7ffd3a6e3b7cec6813be39755353469601a715dc14f4ec4e61887923ab49828b",
+    "receiptDriveFileId": "1fXYlvu7CmvsXDd0Raw4Xiivk9xmbES7O",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row: every gap is held by a draft, a research draft, a planned item or an open owner question (checked against WORK-LEDGER on origin/main 2476b5bfb1 and every lean followups file).",
+      "Three additive amendments: FU-ATLAS-WORK-ORDER (HVAC unit details, typed readings before and after the work, commissioning sign-off), FU-ATLAS-REFRIGERANT-LOG (each entry linked to the unit, cylinder and leak test; stock stays in whole units) and FU-ATLAS-REBOOK-INTERVAL (a full due and overdue list beyond 7 days readable at the front desk, and grouped course recalls; the reviewer confirmed it does not duplicate the L074 amendment)."
+    ]
+  },
+  "batchNotes": [
+    "29-1215.00 r1 passed with minor notes and was reissued as r2; its entry keeps the r1 PASS review as notes.priorReview. 49-9021.00 is a three-review chain (r1 PASS -> r2 PASS -> r3 PASS) certified from r3; its entry keeps the r1 PASS as notes.priorReview and the r2 PASS as notes.r2Review, on the A078 chain model. All five reviews are kept in reviews/LEAN.",
+    "No new follow-up rows; three additive amendments, FU-ATLAS-WORK-ORDER (HVAC unit details, readings, commissioning), FU-ATLAS-REFRIGERANT-LOG (link to unit, cylinder and leak test; stock in whole units) and FU-ATLAS-REBOOK-INTERVAL (a full due and overdue list beyond 7 days at the front desk, and grouped course recalls; the reviewer confirmed these do not duplicate L074). followups-r2.json supersedes followups.json and is recorded as LEAN-L075-followups.json. Cites were checked at origin/main 2476b5bfb1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 148,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A089-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 150
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
