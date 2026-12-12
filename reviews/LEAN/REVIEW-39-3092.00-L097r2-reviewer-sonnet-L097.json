@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L097",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3092.00-L097r2.json",
+  "sha256": "beea60eacacf1ae2d216ca11a0203ac31919bb3ee55d012e061c5f4bc3febe6a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cb9e4435933f3f27dad5489e190d518b448a1f799d1e36871e6ad5fd9ff780f5"
+ },
+ "priorReview": {
+  "file": "REVIEW-39-3092.00-L097-reviewer-sonnet-L097.json",
+  "sha256": "6133fa13eaa5bf02878cad8ae546c4905e35f4636f3d73d6b1b6151d3067fcd0",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the costume attendants r2 at 3c68a23450. lean_check --onet LEAN_OK. Field-by-field diff of r1 and r2 (every changed path listed): only row 9615, row 9624, one new roleAccess row, followUp file names (followups-r2.json, 8 places), batch, sources.product, timing.r2Utc and revision differ; O*NET sections, coreDuties and all other rows are byte-identical. Read: book/[slug]/page.tsx:966 (staffId || undefined), booking-form.tsx:245, bookings.service.ts:1371-1373 and 1581-1597, 1636-1640; schema.prisma:3472-3473 and 3479 (name, description, sku); nav-config.ts:216, 220 and entryModules 452-454 (hub module revenue inherited); commerce.controller.ts:914-921, 2230-2232. Followups-r2 RENTAL-AGREEMENT amendment carries the same rewording. Strings checked for truncation: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 minors repaired. Row 9615 now says a staff-less costume Service is the booked resource where the public page sends no staff, within one day's hours, while the in-app form requires staff and is clash-checked on the staff member: true as cited. Row 9624 now says name, description or SKU and that Product has no size or type field: true. Attendant has revenue read with the hub-module rule cited. No new claim, status or count changed (0 covered, 9 partial, 1 missing). Amendments in followups-r2 stay additive and accurate. The 'only status workaround' wording was not changed in r2 and the r2 file does not list it; it stays a trivial note.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L097",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9199.09-L097.json",
+  "sha256": "8f167fe0f9b3ee8fec70334b696e6e0d71804f622f0760221a37769a11a07ac6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "58fecde1b65a5959a3b187f521170a9d6f22e1bbc23dfab9148ee5c4a11303b2"
+ },
+ "result": "PASS",
+ "checked": "Wind energy operations managers 11-9199.09. Hashes verified. lean_check LEAN_OK with the pinned CSVs. By script against the CSVs: 16 tasks all Core (task_statements.csv:1161-1176), statement text, row and importance for 15 core duties and the out-of-scope 15810 (ratings 9882-10017), Incumbent 08/2021, description row 58, 24 software rows 2956-2979 (Hot: 2956, 2964-2969, 2973; no In Demand), no emerging task. Product at 3c68a23450: about 80 path:line cites read, including Asset Registry (BusinessAsset 839-861, panel, service 69-80 emitters via temporal.emit, controller content write), document taxonomy lines (201, 224, 239, 241, 277, 281, 282, 302, 310), document status route and approvedAt-only approval, Reports door (nav-config.ts:247 needs revenue and analytics), reports pnl scope, Gmail send route at revenue write and DTO (to, subject, htmlBody), composer one email per recipient, contact Alt email button (contact-detail-info.tsx:313), booking Email button, booking Complete, rebook 42 days, quotes and QuoteItem, StaffMember and Skill, CourseEnrollment unique, serial-warranty claims route and its customer-warranty input type, v1-modules.ts hidden entries (goals, contracts, fixed_assets, helpdesk, community, budgets, procurement, suppliers, projects, continental_ops, key_flows), PROGRAMME-PLAN ids at 6384, 6587, 6725, 17425, 17668 and their titles, flow router prefixes. Searches run: scada, turbine, wind farm, kwh, megawatt in apps and packages (only unrelated substrings); meter, reading, odometer, downtime, energy in schema.prisma (none); permit, lockout, isolation, warrant in schema.prisma (three comment hits). Goals missing (15818) and warranty missing (15811) judged against the product: Goals deferred, only a business monthly revenue target exists in the profile; warranty has only an Asset Registry expiry. Follow-ups checked for novelty against WORK-LEDGER (361 rows) and all 152 earlier followups files for permit, lockout, isolation, work at height, hot work, confined space, hazard, authorised person; amendments for METER-READINGS and EQUIPMENT-REGISTER compared with L055, L056, L072, L080, L084, L085, L017, L041, L056, L059, L087, L096.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess: row 15819 says the manager sends email from the business's Gmail at revenue write (commerce.controller.ts:1588-1590), but the manager holds revenue read only (the why names revenue write only for the quoting O&M contractor). Same defect class as the L084 review minor. The Owner or asset manager row reads the Reports page 'with analytics read' but lists revenue read only; the site technician has storefront write for taking parts off stock but no revenue entry, and the Inventory door needs revenue (nav-member-scope.spec.ts:253).",
+   "fix": "Give the manager revenue write for the email path (or reword 15819 as owner-only), add analytics read for the owner or asset manager row, and add revenue read for the technician or say the manager enters parts used."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 15811 is 'missing', yet its own text says an Asset Registry entry holds one expiry date that can stand for the warranty end with a 30-day reminder, plus a dated task on the maker's contact. Other batches (L056 amendment, L059) count that as partial for warranty-end tracking. The claim side (defect, reference, status, cost recovered) is certainly absent, so the substance is right; the status is a judgement. The same holds for 15818 (Goals deferred; the profile's monthly revenue target is financial, not operational, so 'missing' stands).",
+   "fix": "Either keep missing and say the registry date is not counted, or move to partial for the end date."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-PERMIT-TO-WORK: the checkedAgainst note says the schema search finds 'two code comments'; schema.prisma has three (lines 4559, 9352, 9615). It also does not name L061's FU-ATLAS-SITE-DIARY permit amendment (an authority permit per job: type, issuer, application, status, expiry), which is a different thing from a permit to work but should be distinguished in the row note. EQUIPMENT-REGISTER and METER-READINGS draftBatch lists omit some earlier amendments (L085 for meters; L004, L035, L057, L059, L096 for equipment) but say 'including', so not wrong.",
+   "fix": "Say three comments, and add one line separating this row from L061's authority permit."
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct and truthful: statuses (0 covered, 13 partial, 2 missing); all hidden modules named deferred and not counted as coverage; every document-generator row carries operations write and the manager has operations write plus settings read, content write for the Asset Registry; SCADA, turbine control and grid dispatch correctly outside the product; no timed report email, composer formatting, note-field, upload-list or Mark-done false claim appears; row 15819's email paths exist as cited and are not claimed exclusive; ownedEvents asset. (temporal.emit of asset.created and asset.expiring_soon, v1 Asset Registry) and bill. have real emitters, and the unemitted permit, downtime and warranty-claim prefixes are labelled as intended only; licensing UNVERIFIED and T&T note honest. Follow-ups: FU-ATLAS-PERMIT-TO-WORK is new (no match in WORK-LEDGER, any earlier followups file or amends key, the L084 COMPLIANCE-OBLIGATIONS, ROUTINE-CHECKLIST, STAFF-FILE credential or INCIDENT drafts, which hold neither permits nor isolations) and its code claims are accurate (booking-form.tsx:245, schema.prisma:3870, bookings.controller.ts:170-179, document-taxonomy.ts:281, 310, flow-router.service.ts:61, plan items). METER-READINGS amendment is additive (L072 covers solar kWh and bands, L084 and L092 cover counters, hours and out-of-service, none availability, downtime cause, energy lost or lease payment from production) and accurate. EQUIPMENT-REGISTER amendment is additive (L056 adds warranty end only; claim on the maker is new; serial-warranty is the business's warranty to its buyer and v1-deferred). All referenced draft ids exist and none is withdrawn.",
+   "fix": "none"
+  }
+ ]
+}

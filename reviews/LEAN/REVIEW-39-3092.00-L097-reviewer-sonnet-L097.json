@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L097",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3092.00-L097.json",
+  "sha256": "ad14f85f52ce59b925413313782f740587436b6d24e7ad51f57b8d54ea758b53"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "58fecde1b65a5959a3b187f521170a9d6f22e1bbc23dfab9148ee5c4a11303b2"
+ },
+ "result": "PASS",
+ "checked": "Costume attendants 39-3092.00. Hashes verified. lean_check LEAN_OK with the pinned O*NET 31.0 CSVs. By script against the CSVs: all 21 task ids, statement text, Core (15, rows 11584-11598) and Supplemental (6, 11599-11604) counts, every task_statements and task_ratings row cite, all 21 importances (IM rows 101268-101448), description row 596, 7 software rows 25497-25503 with Hot (25499-25502) and In Demand (25499-25500) flags, emerging rows 243-244. Product, at 3c68a23450 (origin/main fetched, same head): about 110 path:line cites read with git show, including documents.controller.ts:21 (operations write), outputs-tab/documents-tab doors, nav-config settings door, stock plans (Free 0 warehouses/25 products/1 staff, Flow 3/100/5, KEY Assistant unlimited), transfer and adjust routes at storefront write, bills, invoice/payment/refund routes at revenue write, bookings clash check (1371-1373), schedule checks (1581-1597, 1636-1640), contact custom field uniqueness, Staff preset, inventory.low emitters, bill. and booking. emitters and flow bridge, v1-modules.ts hidden entries (projects, events, budgets, suppliers, procurement, continental_ops, store, key_flows). Absolute claims searched: costume/wardrobe in apps and schema (only comment and test hits), rental/hire/loan model in schema (none), onboarding keyword fallback tested by script for all quoted business types. Every gap status judged against v1 reachability (hidden modules named deferred, none counted). Follow-up amendments for this dossier (CASTING-BREAKDOWN, RENTAL-AGREEMENT, METER-READINGS not used here, EQUIPMENT-REGISTER hired-in use) checked against every earlier followups file.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 9615 and the RENTAL-AGREEMENT amendment (point 2) say the in-app form books a staff member 'so the costume is not the booked resource' and cite bookings.service.ts:1371-1373. The in-app form does require staff (booking-form.tsx:245), so the sentence is literally true, but the cited lines show the opposite for a booking with no staff: the Service is then the resource and the clash check runs per Service, and the public booking page posts staffId || undefined (book/[slug]/page.tsx:966). A costume set modelled as a Service can therefore be booked for same-day hours today. The multi-day limit (1581-1597, 1636-1640) is real and is the better reason.",
+   "fix": "Say that a Service with no staff is the bookable resource on the public booking page, one booking at a time per Service, and rest the gap on the multi-day and per-piece limits."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9624 says a costume's type and size 'can only be words in the product's name or description'. Product also has a free-text sku (schema.prisma:3479-3480, in the v1 product form use-products.ts:94), so a tag or size code can sit there; the gap (no per-piece identity, size or condition) stands.",
+   "fix": "Add sku to the sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the costume attendant holds storefront write for counts and transfers but no revenue entry. The Inventory page sits in the Sales group (nav-config.ts:216-221) and the door needs revenue (nav-member-scope.spec.ts:253 lists /app/inventory as revenue). Without revenue read the attendant reaches the routes but not the page.",
+   "fix": "Add revenue read for the attendant, or say the attendant works through the supervisor's session."
+  },
+  {
+   "severity": "minor",
+   "text": "RENTAL-AGREEMENT amendment point 4 calls the stock-location transfer 'the only status workaround'. Stock adjustments with a reason and note, or a dated contact task, are other (weaker) workarounds. Not material.",
+   "fix": "Say 'the nearest status workaround'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct and truthful: statuses (0 covered, 9 partial, 1 missing: 9630); 9630 missing holds (no production record; Projects V1.2 and Events V1.3 deferred and not counted); document generator rows carry operations write and settings read for the supervisor only, the attendant is operations read and does not use the generator; ownedEvents bill. and booking. both have v1 emitters, inventory. is correctly described as not emitted from a v1 path; no upload list is written as complete (row 9629 says the list is not complete); no false absolute from the brief's list appears (document generation, note fields, reminders, Mark done, composer formatting, report email, bookable resources all handled or not claimed); licensing UNVERIFIED and T&T checklist cites match trinidad-compliance-rules.ts. Follow-ups for this dossier: CASTING-BREAKDOWN amendment is additive and accurate (L091 row has no costume plot; v1 gate and clash-check cites right). RENTAL-AGREEMENT amendment is additive (earlier L008, L011, L026, L035, L042 amendments cover term units, loans, lockers and beds, not piece sets, condition grades or costume statuses) and its code claims hold apart from the minor points above. EQUIPMENT-REGISTER hired-in reuse of L072 is correct. CLIENT-MEASUREMENTS (L091, with L094 amendment) is cited correctly: contact custom fields hold one value per contact and field. ITEM-CUSTODY is not cited in either followups file or dossier.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L097",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9199.09-L097r2.json",
+  "sha256": "b475799d37d72ade977759a11b562f4586ef30a51d5d81f5cfc5b988a127a576"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cb9e4435933f3f27dad5489e190d518b448a1f799d1e36871e6ad5fd9ff780f5"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9199.09-L097-reviewer-sonnet-L097.json",
+  "sha256": "29a4b2f0f6bb5f1a861dbd0f8843ce2a2b36dbe35aac8177d1a38a5a309a5822",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the wind energy operations managers r2 at 3c68a23450. lean_check --onet LEAN_OK. Field-by-field diff of r1 and r2: changes are limited to roleAccess (manager revenue read to write, new technician revenue read, new owner analytics read, rows reindexed), roleAccessNote, row 15811 (status and text), productGapsNote counts, followUp file names (followups-r2.json, 9 places), batch, sources.product, timing.r2Utc and revision; O*NET sections, task rows and importances, all other rows unchanged (task and software cites re-run by script, all still match). Read: commerce.controller.ts:1588-1590 and 2230-2232, nav-config.ts:216, 220, 247, 452-454, business-assets.controller.ts:19, asset-registry-panel.tsx:38 and 110-118, business-assets.service.ts:71-80, crm.controller.ts:1279-1283, serial-warranty.controller.ts:135-136, v1-modules.ts:341-354. Schema search rerun (permit, lockout, isolation, warrant): three comment hits at 4559 (ProjectPlanEvent), 9352 (FeatureFlag), 9615 (doc comment above TimeCostEntry), as the followups-r2 row now states. FU-ATLAS-PRESET-SCOPES exists in WORK-LEDGER; FU-ATLAS-ENGAGEMENT-RECORD exists in L002 and carries the L061 authority-permit amendment. Strings checked for truncation: none.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 minors repaired. Manager holds revenue write for the Gmail send and the text says it also opens refunds; owner has analytics read; technician has revenue read for the Inventory door; row 15811 is partial (Asset Registry expiry as warranty end with the 30-day reminder, a dated task on the maker's contact, claim record not held), and counts read 14 partial and 1 missing, which matches the rows. FU-ATLAS-PERMIT-TO-WORK is still new; its note now separates it from the L061 authority-permit amendment of ENGAGEMENT-RECORD accurately, and checkedAgainst lists the permit hits in earlier followups. The permit row's ownedEvents note and amendments are otherwise unchanged and remain accurate.",
+   "fix": "none"
+  }
+ ]
+}

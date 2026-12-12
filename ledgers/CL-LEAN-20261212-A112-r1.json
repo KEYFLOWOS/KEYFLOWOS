@@ -1,0 +1,175 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261212-A112-r1",
+ "ledgerSequence": "A112",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L097",
+ "timestampUtc": "2026-12-12T14:50:16Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L097",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "39-3092.00",
+  "11-9199.09"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "39-3092.00",
+   "title": "Costume Attendants",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L097",
+   "authorBatch": "L097",
+   "payload": {
+    "file": "LEAN-39-3092.00-L097r2.json",
+    "sha256": "beea60eacacf1ae2d216ca11a0203ac31919bb3ee55d012e061c5f4bc3febe6a",
+    "bytes": 43223,
+    "driveFileId": "1bREVJSCNz0KFV7MzB1R4TLafe1eGCqk0",
+    "receiptFile": "LEAN-39-3092.00-L097r2-receipt.json",
+    "receiptSha256": "e0f853033cd636ebefd115fd8de38dd05a4a19ad71c60cd770159ad4a2289a60",
+    "receiptDriveFileId": "1ePgJfKQVcARJ9gBl_Fbc6u3SL2sZpGEP"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L097",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-39-3092.00-L097r2-reviewer-sonnet-L097.json",
+    "sha256": "5ff2415c89849a93add6ecaa85539037b33529fcfde54285c9d7bbf10d1c5d75",
+    "branchPath": "reviews/LEAN/REVIEW-39-3092.00-L097r2-reviewer-sonnet-L097.json",
+    "driveFileId": "1TV0n2WtT4EHnIBQcmJ3uCgjZAueBcu2d",
+    "receiptSha256": "128691f3df08864770445ed87b77a6e2a7320722dc65387b13acfd4308a825a2",
+    "receiptDriveFileId": "1bPmcQpyP7XeI2EOpkAP9qAdU3O06dkcQ",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload. The r1 payload (LEAN-39-3092.00-L097.json, sha256 ad14f85f52ce59b925413313782f740587436b6d24e7ad51f57b8d54ea758b53, not certified) passed review first time with minor findings, which the author fixed at the coordinator's request as r2 (revision {of L097, r 2}). The fixes: row 9615 now covers the public booking page, which sends no staff member when none is picked (book/[slug]/page.tsx:966), so a staff-less costume Service is the booked resource with overlaps refused, as well as the in-app form, which requires a staff member (booking-form.tsx:245) and runs the clash check on the staff member (bookings.service.ts:1371-1373); row 9624 now says a costume's type and size are held only as text in the product's name, description or SKU (schema.prisma:3472-3473, 3479); revenue read was added for the Costume attendant or wardrobe assistant as the Sales hub door to Inventory (nav-config.ts:216, 220, 452-454). The same reviewer rechecked r2 by field-by-field diff at origin/main 3c68a23450 and passed it (only rows 9615 and 9624, the new roleAccess row, followUp file names, batch, sources.product, timing.r2Utc and revision differ; no status or count changed). Gaps (from the r2 dossier): 9 partial (9627, 20898, 9621, 9629, 9615, 9626, 9622, 9617, 9624), 1 missing (9630, the costume plot: no production record holds it; Projects V1.2 and Events V1.3 are deferred and not counted); 0 covered. 10 kept + 11 left out = 21 O*NET tasks (15 Core, 6 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 39-3092.00 was never lean-certified before.",
+    "minorFindings": [
+     "Reviewer minor findings on r1 (row 9615 missed the public booking page's staff-less Service as the booked resource; row 9624 omitted the SKU; the attendant lacked revenue read for the Inventory door) were fixed in r2.",
+     "Reviewer note on r2, no fix needed: the RENTAL-AGREEMENT amendment still calls the stock-location transfer 'the only status workaround' (stock adjustments or a dated contact task are weaker alternatives); the reviewer judged it trivial."
+    ],
+    "priorReview": {
+     "file": "REVIEW-39-3092.00-L097-reviewer-sonnet-L097.json",
+     "result": "PASS",
+     "sha256": "6133fa13eaa5bf02878cad8ae546c4905e35f4636f3d73d6b1b6151d3067fcd0",
+     "payloadSha256": "ad14f85f52ce59b925413313782f740587436b6d24e7ad51f57b8d54ea758b53",
+     "branchPath": "reviews/LEAN/REVIEW-39-3092.00-L097-reviewer-sonnet-L097.json",
+     "driveFileId": "1yVb3nnv62wWQPod7UZ1Gj-RMOFBMSbr7",
+     "receiptSha256": "829c02defab58bde8cdeed40d9d0896d2c972ef4b7320d5deedc44ce104c6de3",
+     "receiptDriveFileId": "1WApz7D_HyRzfuv2O9-xD3EW30bnBxySv",
+     "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+    },
+    "fixReview": {
+     "file": "REVIEW-39-3092.00-L097r2-reviewer-sonnet-L097.json",
+     "result": "PASS",
+     "sha256": "5ff2415c89849a93add6ecaa85539037b33529fcfde54285c9d7bbf10d1c5d75",
+     "payloadSha256": "beea60eacacf1ae2d216ca11a0203ac31919bb3ee55d012e061c5f4bc3febe6a"
+    }
+   }
+  },
+  {
+   "id": "11-9199.09",
+   "title": "Wind Energy Operations Managers",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L097",
+   "authorBatch": "L097",
+   "payload": {
+    "file": "LEAN-11-9199.09-L097r2.json",
+    "sha256": "b475799d37d72ade977759a11b562f4586ef30a51d5d81f5cfc5b988a127a576",
+    "bytes": 53147,
+    "driveFileId": "1FcusZd6O_N-BqrDGzC0Satl70k-ahHcx",
+    "receiptFile": "LEAN-11-9199.09-L097r2-receipt.json",
+    "receiptSha256": "c5ef189fe225cb701f81b1e755fb80c630bc2c99b7b26f8924aa8bcf9202d9d7",
+    "receiptDriveFileId": "1-DLSWkWMZX6tn1riCFUMKFsmZIle-Oih"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L097",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-11-9199.09-L097r2-reviewer-sonnet-L097.json",
+    "sha256": "698d8b11593fb3bf39e4b6c4585e47b73b89ce8f8f520d460dba5e3587e9b170",
+    "branchPath": "reviews/LEAN/REVIEW-11-9199.09-L097r2-reviewer-sonnet-L097.json",
+    "driveFileId": "1ZUQAQHaF-9_OfgdJCev6KjsD0xd98Rcp",
+    "receiptSha256": "8461660c8c10dba3d9003c48b3e668a8fe2f07ecfd5bcc812aade754eda7844b",
+    "receiptDriveFileId": "1Ts7ruUBnxLskUAP7J-WyACXpTGEUvZSn",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9199.09-L097.json, sha256 8f167fe0f9b3ee8fec70334b696e6e0d71804f622f0760221a37769a11a07ac6, not certified) passed review first time with minor findings, which the author fixed at the coordinator's request as r2 (revision {of L097, r 2}). The fixes: the Wind operations manager's revenue access is now write, because the row 15819 Gmail send needs revenue write (commerce.controller.ts:1588-1590), and the row says this also opens refunds; analytics read was added for the Owner or asset manager (the Reports door, nav-config.ts:247); revenue read was added for the Site technician (the Inventory door, nav-config.ts:216, 220, 452-454); row 15811 moved from missing to partial, since the Asset Registry expiry date with its 30-day reminder holds a warranty end, while the claim on the maker (defect, reference, status, cost recovered) is not held. The same reviewer rechecked r2 by field-by-field diff at origin/main 3c68a23450 and passed it (only roleAccess, roleAccessNote, row 15811, productGapsNote counts, followUp file names, batch, sources.product, timing.r2Utc and revision differ). Gaps (from the r2 dossier): 14 partial (15822, 15808, 15809, 15823, 15821, 15819, 15813, 15815, 15817, 15816, 15812, 15814, 15811, 15820), 1 missing (15818; Goals deferred, the profile's monthly revenue target is financial, not operational); 0 covered. SCADA, turbine control and grid dispatch are outside the product and not counted. 15 kept + 1 left out (15810) = 16 O*NET tasks (all Core). Deferred modules are named deferred by the v1 gate and none is counted. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 11-9199.09 was never lean-certified before.",
+    "minorFindings": [
+     "Reviewer minor findings on r1 (the manager held revenue read only for the Gmail send; the owner lacked analytics read for the Reports door; the technician lacked revenue read for the Inventory door; 15811 was rated missing despite the Asset Registry expiry; the FU-ATLAS-PERMIT-TO-WORK row said two schema comments and did not separate itself from L061's authority-permit amendment) were fixed in r2 and followups-r2; no minor finding on r2."
+    ],
+    "priorReview": {
+     "file": "REVIEW-11-9199.09-L097-reviewer-sonnet-L097.json",
+     "result": "PASS",
+     "sha256": "29a4b2f0f6bb5f1a861dbd0f8843ce2a2b36dbe35aac8177d1a38a5a309a5822",
+     "payloadSha256": "8f167fe0f9b3ee8fec70334b696e6e0d71804f622f0760221a37769a11a07ac6",
+     "branchPath": "reviews/LEAN/REVIEW-11-9199.09-L097-reviewer-sonnet-L097.json",
+     "driveFileId": "1FLnFMVV6pAbLzU2IEylaD9XFjKAWZ_Rv",
+     "receiptSha256": "c2ba91c0973cc4c90818b7c049f73a325945a913571567c5da6e7f55d3eeaf3b",
+     "receiptDriveFileId": "1_hOygiII9FEjORBAEEtksLnGzxUCaS02",
+     "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+    },
+    "fixReview": {
+     "file": "REVIEW-11-9199.09-L097r2-reviewer-sonnet-L097.json",
+     "result": "PASS",
+     "sha256": "698d8b11593fb3bf39e4b6c4585e47b73b89ce8f8f520d460dba5e3587e9b170",
+     "payloadSha256": "b475799d37d72ade977759a11b562f4586ef30a51d5d81f5cfc5b988a127a576"
+    }
+   }
+  }
+ ],
+ "followups": {
+  "file": "LEAN-L097-followups.json",
+  "sourceFile": "followups-r2.json (batch folder L097; supersedes r1's followups.json, sha256 58fecde1b65a5959a3b187f521170a9d6f22e1bbc23dfab9148ee5c4a11303b2: the FU-ATLAS-PERMIT-TO-WORK row now says three schema comments, each listed, and separates itself from L061's authority-permit amendment; the RENTAL-AGREEMENT amendment carries the same public-booking-page rewording as dossier row 9615; checkedAgainst adds the r2 search results)",
+  "sha256": "cb9e4435933f3f27dad5489e190d518b448a1f799d1e36871e6ad5fd9ff780f5",
+  "driveFileId": "1IY3urE7V8mPTBgmcRcjyhVqzU2QGlAGh",
+  "receiptSha256": "23285514a2dc87ff6fe6094d2f0aac0d153409a3d915acbbdb64ec1ceaaa538c",
+  "receiptDriveFileId": "1c5cxuhcRXuVdO-8_AiCqM-gX2lXcBjvq",
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One new follow-up: FU-ATLAS-PERMIT-TO-WORK (the business's own internal permits to work for hazardous jobs: locks applied and removed, workers' certificates checked, issue and closure, and live permits per site). It is distinct from L061's FU-ATLAS-ENGAGEMENT-RECORD amendment for authority-issued permits. The schema search finds only three comments (schema.prisma:4559, 9352, 9615).",
+   "Four amendments: CASTING-BREAKDOWN (L091; a costume plot per production); RENTAL-AGREEMENT (L007; costume hire by piece); METER-READINGS (L055; turbine production, availability, downtime); EQUIPMENT-REGISTER (L003; turbines and the maker's warranty claims).",
+   "followups-r2 supersedes followups (sha256 58fecde1b65a5959a3b187f521170a9d6f22e1bbc23dfab9148ee5c4a11303b2); both r2 reviews name the followups-r2 sha256. Cites were checked at origin/main 3c68a23450."
+  ]
+ },
+ "batchNotes": [
+  "Both dossiers are certified from r2; each r1 passed first time with minor findings, fixed at the coordinator's request, and each entry keeps its r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+  "One new follow-up: FU-ATLAS-PERMIT-TO-WORK (the business's own internal permits to work for hazardous jobs: locks applied and removed, workers' certificates checked, issue and closure, and live permits per site). It is distinct from L061's FU-ATLAS-ENGAGEMENT-RECORD amendment for authority-issued permits. The schema search finds only three comments (schema.prisma:4559, 9352, 9615).",
+  "Four amendments: CASTING-BREAKDOWN (L091; a costume plot per production); RENTAL-AGREEMENT (L007; costume hire by piece); METER-READINGS (L055; turbine production, availability, downtime); EQUIPMENT-REGISTER (L003; turbines and the maker's warranty claims).",
+  "followups-r2 supersedes followups (sha256 58fecde1b65a5959a3b187f521170a9d6f22e1bbc23dfab9148ee5c4a11303b2); both r2 reviews name the followups-r2 sha256. Cites were checked at origin/main 3c68a23450."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 192,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A111-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 194
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}
