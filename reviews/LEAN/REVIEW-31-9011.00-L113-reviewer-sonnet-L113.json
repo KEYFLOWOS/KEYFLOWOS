@@ -1,0 +1,54 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L113",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9011.00-L113.json",
+  "sha256": "0992eb3c5b94999057d3e8168d63db11aa70d91a99582f4cf61119db88f557e2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4c3f6acac2ca5c2e78f44c812d9b7c443387d75855367f845558810cdaba26fe"
+ },
+ "result": "PASS",
+ "checked": "31-9011.00 Massage Therapists: lean_check LEAN_OK; by script against the pinned CSVs: 14 tasks (13 Core, 1 Supplemental 7886), every Core id, text, type, importance and task_statements/task_ratings line number, descending order, 8 software rows (24524-24531) with categories, Excel and Word as the only Hot Technology rows, none In Demand, occupation_data row 518, relevance.csv:518 tier B; status count recounted by script (4 partial 7884, 7882, 7881, 7885; 9 missing; 0 covered). Product: git archive of origin/main c29862dc1; all 67 path:line cites exist and the load-bearing ones were read (booking notes route and drawer, Complete button on CONFIRMED only, rebook 42 days, quote create and public accept with termsVersion, Gmail send at revenue write, compose-modal one message per recipient and no attachment, Staff preset, contact bookings tab, custom fields, service/booking schema, public booking body with no notes or intake field, Service with no staff as resource at bookings.service.ts:1366-1373, booking-form requires staff, calendar create at bookings write and Mark done, no repeat field, Asset Registry panel, inventory adjust, Free plan warehouses 0 vs 3 and -1, industry-templates keyword fallback tested by script for the five onboarding phrases). V1_HIDDEN_MODULES checked: no row relies on a hidden module; waitlist, events, automations correctly excluded. roleAccess: no massage row uses the document generator, so operations none is consistent; owned events booking. have real emitters (bookings.service.ts 691, 713, 735, 760, 1939), calendar. correctly left out (no emitter). D-395 and D-396 (1) read at BUILD-MAP-001.md:1400-1401 and OQ-A2-03 at WORK-LEDGER.json:9188 (status open): quoted accurately, no clinical feature proposed. Plan items H1-E8-REFERRAL-DECISION/-SERVER/-WEB, KP2-HEALTH-INTAKE-BAR-SERVER/-WEB, MD-INT-CONTRACT-DESIGN, H1-E2-AFTERCARE-TRIGGERS exist at the cited lines with the stated status. Rating rule applied to the four partial rows and to each missing row's siblings; T&T and licensing UNVERIFIED with nothing asserted as regulated.",
+ "followupVerdicts": [
+  {
+   "id": "no new row",
+   "verdict": "accepted",
+   "note": "followups.json: no new rows holds. Searched WORK-LEDGER.json follow_ups (361) on origin/main c29862dc1 and every followups*.json / followups-r2/r3.json in lean-L0*/L1* plus rp-dossier-purpose for aftercare, care instructions, patrol, post check, supervisor visit, spot check, timed round, guard tour: no draft or ledger row covers either; every referenced FU id exists (ledger or earlier draft) and every named amendment batch (L003, L006, L010, L012, L014, L015, L017, L019, L020, L029, L033, L035, L042, L044, L050, L059, L061, L076, L077, L087, L096, L099, L100, L102) carries an amendment on that id."
+  },
+  {
+   "id": "FU-ATLAS-SERVICE-PREP-INSTRUCTIONS (aftercare amendment)",
+   "verdict": "accepted, additive",
+   "note": "L100 row and L102 r2 amendment cover only instructions before a visit carried on the confirmation and reminder emails; no row or amendment mentions text sent after a completed visit. Cites verified: flow.listener.ts:705-717 thank-you handler, email-templates.ts:966-977 body (service, date, staff, reference, invitation to book again, no business text), review-solicitation.service.ts:38-44 and 144 (3 days), H1-E2-AFTERCARE-TRIGGERS at PROGRAMME-PLAN-001.json:1624 (todo; due-visit and consumable reminders, not service text)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "roleAccess lists the massage therapist with operations none while the Staff preset the other three rows follow gives operations read (team/page.tsx:114-126, STAFF_DENIED is settings, team, ai only). Not a false claim (none is a stated author choice and no row relies on operations), only inconsistent with the 'Staff preset level' wording used for bookings, crm and revenue.",
+   "fix": "Optional: say 'operations read (Staff preset); document generation needs write, which this role does not hold'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 7889 says the blend 'can be written only as free text in the booking's notes'; a contact note or a Text custom field would also hold it. Substance (no structured record, no stock draw) is right.",
+   "fix": "Optional: 'as free text in a booking or contact note'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 7879 and the scopeStatement say a search finds 'only two KEY capability example strings'; the search also hits spec and test fixtures (not product behaviour). Product-side statement holds.",
+   "fix": "Optional: 'two example strings and some test fixtures'."
+  },
+  {
+   "severity": "note",
+   "text": "The referral plan items (H1-E8-REFERRAL-*) are written for referral between partner businesses (Med Domain to CHS); they are referenced, not claimed to cover a studio referring to an outside therapist. Wording is accurate.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently: D-395 and D-396 (1) exist and say what the author claims (healthcare business keeps contact details and relevant notes only; KEYFLOWOS never becomes a second medical record); OQ-A2-03 is open and asks about the note rule for salons and spas and review requests. Rating rule: the four partial rows (7881 records, 7884 plan as quote, 7882 guidance by Gmail, 7885 referral by Gmail plus contact task) each have a reachable page doing part of the record or message; the nine missing rows are physical acts or judgements with only a booking, note or stock item around them.",
+   "fix": "none"
+  }
+ ]
+}

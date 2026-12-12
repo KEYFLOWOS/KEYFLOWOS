@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L113",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-1091.00-L113.json",
+  "sha256": "d9c4b1173d8eb56236ed2eeae012703dec6623d29c0296e7c87a819a6f24cb08"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4c3f6acac2ca5c2e78f44c812d9b7c443387d75855367f845558810cdaba26fe"
+ },
+ "result": "PASS",
+ "checked": "33-1091.00 First-Line Supervisors of Security Workers: lean_check LEAN_OK; by script against the pinned CSVs: 21 tasks (19 Core, 2 Supplemental 22959 and 22952), every id, text, type, importance and line number, descending order, 22959 above 4 Core tasks and 22952 above 3 (recomputed), 10 software rows (24750-24759) with the six Hot Technology rows 24751-24756 and Office software 24753 as the only In Demand, occupation_data row 532, relevance.csv:532 tier B; status count recounted by script (10 partial: 22960, 22954, 22942, 22958, 22959, 22945, 22952, 22944, 22955, 22948; 11 missing; 0 covered). Product: git archive of origin/main c29862dc1; all 82 path:line cites exist and were read for the load-bearing ones (document taxonomy names at 201, 224, 226, 229, 238, 239, 241, 243, 282, 297, 310; documents.controller.ts:21 operations write; Outputs tab generate call; status dropdown and approvedAt-only approval; crm-access.ts default view-all and PRIVATE exception; Contact.visibility default TEAM and no v1 contact screen setting it; 'Only their book' scope; Availability same-day window refusal; invoice draft only for priced services; identity invite at team write; recurring invoice at revenue write; approvals page Purchase Order option and approval-request map and operations-write decide; bills create and pay at expenses write; StaffMember fields; Free plan staffMembers 1; BusinessAsset status and owner field; PublicVisitor is a cookie visitor; flow-router visitor. and shift. hints with no emitter; calendar. bridge pattern with no emitter; performance-view weekly count; v1-modules ranges for helpdesk, events, time tracking, payroll, budgets, structure, performance, evidence, governance, procurement and suppliers). A search of apps/server, apps/web, packages/shared and schema.prisma for patrol, guard tour, CCTV, evacuat, trespass, metal detector and occurrence book finds nothing outside specs, as claimed. Hidden-module rule: nothing counted as coverage. roleAccess: every row that relies on the document generator (22947, 22960, 22954, 22943, 22958, 22959, 22945, 22944) is backed by a supervisor operations write entry plus settings read for the door; ownedEvents booking. has real emitters and incident., visitor., shift. and calendar. are correctly not listed. Rating rule tested on all ten partial rows (record, schedule or written output done by a reachable page) and eleven missing rows (physical acts and two judgements); counts match 10 and 11. T&T and licensing UNVERIFIED, nothing stated as regulated; the vetting and licence items appear only as 'not held' record fields, not as legal requirements.",
+ "followupVerdicts": [
+  {
+   "id": "no new row",
+   "verdict": "accepted",
+   "note": "followups.json: no new rows holds. Searched WORK-LEDGER.json follow_ups (361) on origin/main c29862dc1 and every followups*.json / followups-r2/r3.json in lean-L0*/L1* plus rp-dossier-purpose for aftercare, care instructions, patrol, post check, supervisor visit, spot check, timed round, guard tour: no draft or ledger row covers either; every referenced FU id exists (ledger or earlier draft) and every named amendment batch (L003, L006, L010, L012, L014, L015, L017, L019, L020, L029, L033, L035, L042, L044, L050, L059, L061, L076, L077, L087, L096, L099, L100, L102) carries an amendment on that id."
+  },
+  {
+   "id": "FU-ATLAS-SHIFT-ROTA (supervisor post-check amendment)",
+   "verdict": "accepted, additive",
+   "note": "Compared with the L004 base, L006, L007, L015, L017, L019 (attendance mark per rostered shift: present, late, absent, substitute), L020, L029, L087 (posts per client site, coverage, hours worked, post orders) and L100 amendments, with L042 ROUTINE-CHECKLIST timed rounds (the officer's own rounds, a missed round flagged to the supervisor), L059 ROUTINE-CHECKLIST scored store audit and L059/L087 INCIDENT, L087 SITE-DIARY occurrence book, L012 STAFF-FILE performance discussion, and the L059 11-9199.08 dossier rows (15805 compliance monitoring is a store/safety audit, 15790 equipment): none records a supervisor's visit to an officer on post (officer found, at post, alert, uniform, occurrence book checked), a post not visited flagged, or a breach carried to the officer's file. Cites verified: Booking.staffId schema.prisma:3870, BookingStatus 3862, performance-view.tsx:124-142 (weekly booking count per staff, excluding cancelled), bookings.controller.ts:170-179, v1-modules.ts:235-242 and 532-547, MD-HR-ROSTER-SERVER at PROGRAMME-PLAN-001.json:17364."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 22945 says policies are sent by the Gmail composer at revenue write, but the Security supervisor roleAccess has no revenue entry (only the owner or manager holds revenue write). The row does not say the supervisor sends them, so it is not false.",
+   "fix": "Optional: add revenue write for the supervisor, or say the owner sends."
+  },
+  {
+   "severity": "note",
+   "text": "22958 (train) and 22954 (recruit, interview, hire) are the borderline partial rows: teaching and interviewing are in-person acts or judgements. They stay partial because the schedule (calendar session), the written material and the hire record (invite or staff entry) are kept by reachable pages, and the counts match the expected 10 and 11.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The post-check amendment is attached to SHIFT-ROTA; it also touches ROUTINE-CHECKLIST (pass/fail items) and STAFF-FILE (performance entry). The amendment names the L012 STAFF-FILE point and keeps to the shift record, so it stays additive.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified: the L087 r2 point that an inspection row is partial was correctly revised here under the physical-act rule (22946 equipment checks missing, 22953 patrol missing); the calendar event carries the three schedule or record rows 22960, 22958, 22955 consistently and is only 'around' the missing rows 22953 and 22957.",
+   "fix": "none"
+  }
+ ]
+}

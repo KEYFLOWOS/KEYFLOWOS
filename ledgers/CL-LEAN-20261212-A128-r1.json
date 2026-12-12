@@ -1,0 +1,164 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A128-r1",
+  "ledgerSequence": "A128",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L113",
+  "timestampUtc": "2026-12-12T17:16:26Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L113",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "31-9011.00",
+    "33-1091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "31-9011.00",
+      "title": "Massage Therapists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L113",
+      "authorBatch": "L113",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-31-9011.00-L113r2.json",
+        "sha256": "afcdcdf017e4ca21d8c1b4c6e7ec310abdb4b18360a4d052ed614ac5fda2c4e9",
+        "bytes": 44116,
+        "driveFileId": "1d-3vTFpavOP1jJe-Q_mtfifF5IjOALbR",
+        "receiptFile": "LEAN-31-9011.00-L113r2-receipt.json",
+        "receiptSha256": "1b64d81d970ed089ee6622c8525b1968896105c795ad8f2eb2b606c66a0fb623",
+        "receiptDriveFileId": "1fygMRvJDzoRp65IJ_U8PsSgnd_-YuQdA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L113",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-9011.00-L113r2-reviewer-sonnet-L113.json",
+        "sha256": "8337685775efe3f89b6197772761582720547a1a97a038022d1844f75fa10316",
+        "branchPath": "reviews/LEAN/REVIEW-31-9011.00-L113r2-reviewer-sonnet-L113.json",
+        "driveFileId": "1oDTGaBg9RpYbplmT9Vksv5W5-xVsZEU6",
+        "receiptSha256": "3863bfdeb0c84f787c53da5dc10dc96c597abc8ace8e2ce1268b1891b067ae73",
+        "receiptDriveFileId": "1F_Edy8cNrMckRbYnzjiu2Szej8pau-4D",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-31-9011.00-L113.json, sha256 0992eb3c5b94999057d3e8168d63db11aa70d91a99582f4cf61119db88f557e2, not certified, not uploaded) passed review first time with minor notes. Why r2: the r1 reviewer's minors included a false 'only' (row 7889 said the blend can be written only as free text in the booking's notes) and operations none for a role the Staff preset gives read; no false 'only' claim is certified. The r2 change (revision {of L113, r 2}): row 7889 now lists booking notes, a dated contact note (crm.controller.ts:1042-1046) and a contact Text custom field (crm-custom-fields.controller.ts:45-47); 'only' claims removed from rows 7880, 7879, 7883 and from the intake record's basis; the 'massage' search claim now names its spec and test hits; ownedEventsNote says calendar_event.* events are emitted (google-calendar.connector.ts:244, 260; calendar-action-intelligence.service.ts:61-63) but do not match the flow bridge's /^calendar\\./ pattern; roleAccess gives the therapist operations read (team/page.tsx:114, 126), and the document generator needs operations write. Ratings are unchanged. The same reviewer rechecked r2 (field-by-field diff on origin/main c29862dc1; only the fields listed in revision.changes differ) and passed it. Tier B (relevance.tier B, score 54.5, relevance.csv:518). Rated set: all 13 Core tasks; the one Supplemental task 7886 (complementary aids) is left out with its reason (a physical act rated below all Core tasks, hiding no further gap). Client health details are left out under owner rulings D-395 and D-396 (1), with owner question OQ-A2-03 still open; no clinical feature is proposed. Gaps (from the r2 dossier): 4 partial (7884, 7882, 7881, 7885), 9 missing (7880, 7879, 7878, 23928, 7887, 7883, 20757, 7888, 7889); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 31-9011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor notes on r1 (row 7889's false 'only'; operations none against the Staff preset; the 'only two KEY capability example strings' search wording) were fixed in r2; the referral plan items and the D-395/D-396 (1)/OQ-A2-03 notes needed no change. No minor finding on r2: all five listed changes were verified in code and no new false claim was introduced."
+        ],
+        "priorReview": {
+          "file": "REVIEW-31-9011.00-L113-reviewer-sonnet-L113.json",
+          "result": "PASS",
+          "sha256": "e3f5955c182c9a21a3bf87514d6ddc3a9e60d814530fef017cf7c17e45bb1846",
+          "payloadSha256": "0992eb3c5b94999057d3e8168d63db11aa70d91a99582f4cf61119db88f557e2",
+          "branchPath": "reviews/LEAN/REVIEW-31-9011.00-L113-reviewer-sonnet-L113.json",
+          "driveFileId": "1FC_1AwYLsaMfW-E1F56CStGAAriXFKxK",
+          "receiptSha256": "dee6825c04b347789a71cd17f16691ea10d5aefedb0ea93c9982e3bfbba872a4",
+          "receiptDriveFileId": "1kytsivE8LPeDAq8f5gytGFVH9LwYyBq2",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-9011.00-L113r2-reviewer-sonnet-L113.json",
+          "result": "PASS",
+          "sha256": "8337685775efe3f89b6197772761582720547a1a97a038022d1844f75fa10316",
+          "payloadSha256": "afcdcdf017e4ca21d8c1b4c6e7ec310abdb4b18360a4d052ed614ac5fda2c4e9"
+        }
+      }
+    },
+    {
+      "id": "33-1091.00",
+      "title": "First-Line Supervisors of Security Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L113",
+      "authorBatch": "L113",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-33-1091.00-L113.json",
+        "sha256": "d9c4b1173d8eb56236ed2eeae012703dec6623d29c0296e7c87a819a6f24cb08",
+        "bytes": 50821,
+        "driveFileId": "16cPUjKx-MbxShSqwUk2b4pW1Dm1Comwu",
+        "receiptFile": "LEAN-33-1091.00-L113-receipt.json",
+        "receiptSha256": "78001b597c8fed8ec1300fdbfef29c0eb9a91ce8c73794e55d91220cb434f85c",
+        "receiptDriveFileId": "1I3bYQW1K-gMFBrV4oJTgkXokSTbMrN9F"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L113",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-1091.00-L113-reviewer-sonnet-L113.json",
+        "sha256": "113c3efcc86889e3732a7e797994d5554ef0eb624d23e641a750f0e049d50825",
+        "branchPath": "reviews/LEAN/REVIEW-33-1091.00-L113-reviewer-sonnet-L113.json",
+        "driveFileId": "1mzN0yaOUDmmgqjiBq-Lt8Gmn4ixWbaud",
+        "receiptSha256": "2b42db215919eec0e8fe918d64a33148ad1791ecea3db694981ebda1a21beae3",
+        "receiptDriveFileId": "1k33aifxdV30xxf1-NK4Hod2UI2y2ts1B",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 54.0, relevance.csv:532). Rated set: all 21 tasks, the 19 Core tasks and both Supplemental tasks (22959 budgets, 22952 keys, uniforms and badges), each of which leaves a record. Gaps (from the dossier): 10 partial (22960, 22954, 22942, 22958, 22959, 22945, 22952, 22944, 22955, 22948), 11 missing (22947, 22953, 22949, 22957, 22951, 22940, 22943, 22941, 22956, 22950, 22946); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: row 22945 relies on the Gmail composer at revenue write, which the Security supervisor roleAccess does not list (only the owner or manager holds revenue write); the row does not say the supervisor sends, so it is not false.",
+          "The reviewer confirmed that the calendar wording (calendar events 'emit nothing the /^calendar\\./ pattern matches') is accurate.",
+          "The reviewer's other notes (22958 and 22954 borderline partial; the post-check amendment also touching ROUTINE-CHECKLIST and STAFF-FILE; the L087 inspection row correctly revised under the physical-act rule) stay in the review file as backlog."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L113-followups.json",
+    "sourceFile": "followups.json (batch folder L113; the batch's only followups file)",
+    "sha256": "4c3f6acac2ca5c2e78f44c812d9b7c443387d75855367f845558810cdaba26fe",
+    "driveFileId": "175vg1JaVdcwYA-JeIYTj7e1QJDKUhFSv",
+    "receiptSha256": "419ad3a02e0fc89a956495a2365222f66fdea442cdb0cf67f90850998505dbf6",
+    "receiptDriveFileId": "1WErul4M1O3Kku-tPUb0l_U-I6wyMFBr2",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Two amendments, both accepted as additive by the reviewer:",
+      "FU-ATLAS-SERVICE-PREP-INSTRUCTIONS (L100): aftercare text per service, sent once a visit is completed.",
+      "FU-ATLAS-SHIFT-ROTA (L004): the supervisor's post checks during a shift.",
+      "followups.json is the batch's follow-up file, recorded as LEAN-L113-followups.json. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:518 and :532); tier B counts as tier A does in v1_leanCertified.",
+    "31-9011.00 r1 passed and was reworded as r2 to remove false 'only' claims (r1 PASS kept as notes.priorReview); 33-1091.00 was certified from r1 with a single PASS review. The r2 PASS review and both r1 reviews are kept in reviews/LEAN; LEAN-31-9011.00-L113.json (r1) is not uploaded or certified.",
+    "No new follow-up row. Two amendments, both accepted as additive by the reviewer:",
+    "FU-ATLAS-SERVICE-PREP-INSTRUCTIONS (L100): aftercare text per service, sent once a visit is completed.",
+    "FU-ATLAS-SHIFT-ROTA (L004): the supervisor's post checks during a shift.",
+    "followups.json is the batch's follow-up file, recorded as LEAN-L113-followups.json. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 224,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A127-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 226
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

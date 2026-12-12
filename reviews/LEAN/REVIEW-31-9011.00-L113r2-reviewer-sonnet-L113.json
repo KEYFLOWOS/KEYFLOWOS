@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L113",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9011.00-L113r2.json",
+  "sha256": "afcdcdf017e4ca21d8c1b4c6e7ec310abdb4b18360a4d052ed614ac5fda2c4e9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4c3f6acac2ca5c2e78f44c812d9b7c443387d75855367f845558810cdaba26fe"
+ },
+ "supersedesReviewOf": {
+  "file": "LEAN-31-9011.00-L113.json",
+  "sha256": "0992eb3c5b94999057d3e8168d63db11aa70d91a99582f4cf61119db88f557e2"
+ },
+ "result": "PASS",
+ "verdict": "PASS",
+ "checked": "Delta recheck of 31-9011.00 r2 against r1 by a field-by-field recursive diff: only scopeStatement, records[0].basis, productGaps 7880, 7879, 7883, 7889, roleAccess[3], ownedEventsNote, batch, timing.r2Utc and revision differ; every other field (coreDuties, tools, journey, ttNote, other gaps, statuses, approvals, ownedEvents, licensing) is identical, and the revision.changes list names every changed field. lean_check prints LEAN_OK; no string truncated (revision list read in full). Ratings unchanged: 4 partial (7884, 7882, 7881, 7885), 9 missing. Code read on origin/main c29862dc1: crm.controller.ts:1042-1046 contact note, crm-custom-fields.controller.ts:45-47, bookings.controller.ts:170-179; team/page.tsx:114 STAFF_DENIED = settings, team, ai and :126 Staff = read except bookings write, so operations read is right and the generator still needs operations write (documents.controller.ts:21); calendar_event.created and .updated emitted at google-calendar.connector.ts:244, 260 and calendar_event.actions_suggested at calendar-action-intelligence.service.ts:61-63, none matching /^calendar\\./ (the underscore follows 'calendar'); no emit of a 'calendar.' event; the massage search claim now correctly excludes spec and test hits. Followups unchanged (hash 4c3f6aca...).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All five author-listed changes verified in code; no new false claim introduced.",
+   "fix": "none"
+  }
+ ]
+}
