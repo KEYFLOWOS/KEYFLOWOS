@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L133",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1071.01-L133.json",
+  "sha256": "811640282e66f5e3bdba5a27b3b56eaba24e126f46ffd58efa7dd7face605bb1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7d7989a7b2b66947c28c141622b8fef81f8a2c4dbd9060fd4d8cf7779f26fad6"
+ },
+ "result": "PASS",
+ "checked": "Anesthesiologist assistants 29-1071.01. lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 16 Core tasks (task_statements.csv:8449-8464) match on id, text and type, all 16 IM importances match task_ratings.csv, occupation_data.csv:423, 29 software rows (22462-22490), the 7 listed tools match category and example, Hot rows 22469, 22479-22484 and none In Demand, the 22 left-out names match, no emerging task. Cites: 84 distinct path:line groups read with git show/archive on 0c7e9a74ba (= origin/main, fetched); statuses, plan limits (plans.ts:357 is FREE warehouses 0), reason codes, Add Stock Record, Incident Report Template (document-taxonomy.ts:282), Asset Registry panel (0 lines for status, one expiresAt), generator at operations write (documents.controller.ts:21), Time Off filing needing operations write (approval-request.service.ts:23, 105-121), Staff preset (team/page.tsx:114, 126), booking emitters and bridge, CourseEnrollment per business, StaffMember and Skill fields, v1-modules.ts:764-769, 'Complete' only on CONFIRMED all true. Search counts reproduced by script over 857,832 non-empty lines of apps and packages (test paths excluded): 0 lines for anesthe, anaesthe, sedat, intubat, airway, epidural, spinal, ventilat, resuscitat, CPR, transfus, blood, specimen, catheter, operating room, surgical, surgery, vital sign, narcotic, controlled drug/substance; oxygen 1 and theatre 1 as stated; 442 models and the EventCheckIn/AiQualitySignal match exact; onboarding matcher replayed for the five phrases (all fall to Consulting); no web caller for healthcare-privacy. Rating: 16 missing, 0 covered, 0 partial by script; no row deserves partial under the rating rule (17296 is a physical check, 17304 performs checks, 17300/17303 are clinical records held out by D-395/D-396), consistent with L100 7754/7757/7759, L125r2 22811/22822, L101r2 18703 (partial, a different duty), L120r2 17249 (partial, writes the procedure); every cross-referenced row id and status verified. roleAccess: generator and Asset Registry rows use the lead at operations write, settings read, content write; the assistant is operations read, so no generator and no Time Off filing. approvals filing levels correct. ownedEvents [] is allowed; 'booking.' emitters real. Licensing and T&T UNVERIFIED with no statute, licence, supervision, drug-law or safety claim stated. No truncated string. Follow-ups: followups.json (sha256 7d7989a7b2b66947c28c141622b8fef81f8a2c4dbd9060fd4d8cf7779f26fad6) has rows [] and amendsDrafts []; checked against WORK-LEDGER.json on 0c7e9a74ba (106 in_flight, 361 follow_ups, 171 owner_queue): anaesth, anesth, MRI, magnetic, contrast, imaging, screening, calibrat, sedat, specimen, earplug find no follow_up row, 'stock count' finds only FU-STORE-STOCK-COUNT-LOW-ONLY; and against every followups*.json under lean-L* and rp-dossier-purpose (MRI, magnetic, gadolin, earplug, resuscitat find no draft; anaesth, anesth, contraindicat, specimen, airway, calibrat, sedat hits are the ones the author lists). Every referenced draft and amendment exists in its named batch (index by script); plan items MD-INV-BATCH-EXPIRY-SERVER, MD-INV-EQUIPMENT-SERVER and -WEB, S3-E6-CREDENTIAL-SERVER, MD-KNOW-SOP-REGISTER-SERVER, MD-INT-CONTRACT-DESIGN, H1-E8-REFERRAL-SERVER, MD-HR-LEAVE-SERVER, MD-PRIV-NOTES-RULE-SERVER and KP2-HEALTH-INTAKE-BAR-SERVER/-WEB read at the cited lines, all todo; owner questions OQ-A2-02, -03, -07 open, OQ-MD-02 answered by D-399. No new row and no amendment is accepted.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Journey branches ('no: report to the anaesthesiologist, who decides to defer, order tests or change the plan'; 'yes: begin CPR or life support and call the anaesthesiologist') and approvals row 1 describe clinical practice as author judgement. They state no rule, and ttNote says supervision and drug rules were not checked, so this is not a hold.",
+   "fix": "Optionally label the journey branches author judgement, as roleAccessNote already does for roles."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess gives the assistant no expenses row, while approvals[5] says neither expenses write nor operations write is given to the assistant. The Staff preset gives expenses read, so the statement is true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The calendar dialog field list in several rows ('a title, description, type, times and visibility') omits allDay and timezone, which the dialog also sends (create-event-dialog.tsx:165-174); 'times' covers them loosely.",
+   "fix": "Say 'including' if the list is meant as partial."
+  }
+ ]
+}

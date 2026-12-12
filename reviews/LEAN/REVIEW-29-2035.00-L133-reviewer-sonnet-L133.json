@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L133",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2035.00-L133.json",
+  "sha256": "4cbe3327cbdb45fc790a98d5ab17dcf4998bdf699db0987ef209d87be559fe85"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7d7989a7b2b66947c28c141622b8fef81f8a2c4dbd9060fd4d8cf7779f26fad6"
+ },
+ "result": "PASS",
+ "checked": "MRI technologists 29-2035.00. lean_check LEAN_OK. O*NET by script against the pinned CSVs: 24 tasks (task_statements.csv:9582-9605, 21 Core 9582-9602, 3 Supplemental 9603-9605), the 22 listed rows match id, text and type, all 22 IM importances match task_ratings.csv, 19235 at 9605 and 83727 (3.25), left-out 19233 (9603, 4.79, 83709) and 19221 (9604, 3.85, 83718) match, occupation_data.csv:484, 12 software rows (23794-23805), the 7 listed tools and 5 left-out names match, Hot 23795 and 23799-23802 and none In Demand, source dates 08/2023, no emerging task. Cites: 112 distinct path:line groups read on 0c7e9a74ba (= origin/main); the booking staff-less Service rule (bookings.service.ts:1366-1373), booking-form.tsx:245 staff required, public page staffId || undefined (book/[slug]/page.tsx:966), reminder email needs bookingReminderMins, Gmail and a contact email (396-403, 446-452), completed-booking follow-ups (42-day rebook 87/524-528, CRM feedback task 69-76/932-949, review-request email 3 days with contact email 38-44/138, whatever the price), custom-field types nine, 'Only their book', the Gmail composer rich text and one message per recipient and no attachment (DTO to, subject, htmlBody), upload types and 10 MB, consent types and the cast at omnichannel.controller.ts:241/248, healthcare-privacy routes without a web caller, Asset Registry status API-only with 0 lines in the panel, stock reasons and Damaged/Expired at :1967, Refund at revenue write, Expense at expenses write all true. Search counts reproduced by script over 857,832 non-empty lines (test paths excluded): 0 lines for magnetic, gadolin, claustroph, ferrous, pacemaker, earplug, ear plug, implant, tattoo, radiolog, tomograph, sedat; headphone 4, coil 1, contrast 12, scanner 13 with the listed lines; MRI/PACS/DICOM/RIS case-sensitive whole word 0. Onboarding matcher replayed for the seven MRI phrases: all Consulting. Rating by script: 22 rows, 0 covered, 2 partial (19230, 19235), 20 missing. Parity with L125r2 29-2034.00 (statuses read from the dossier): 19235/22824 partial, 19236/22811 missing, 19224/22802, 19225/22803, 19226/22804, 19220/22814, 19222/22808, 19223/22826, 19231/22831+22825, 19237+19217+19229/22822 all missing in both. 19238 (reports) is missing while L125r2 22819 (records and reports) is partial on its non-clinical patient-data half; the difference is sound because 19238 has no non-clinical half, but it is not named (see findings). roleAccess: technologist at operations read, no generator; the lead holds operations write, settings read, content write; filing levels correct; Staff preset facts true. ownedEvents ['booking.'] has real emitters (bookings.service.ts:1939, 691, 713, 735, 760, bridge :32); ownedEventsNote ties the review email to a contact email, not to price. No truncated string, no unsourced MRI-safety, licensing, statute or 'regulated' claim. Follow-ups: followups.json (sha256 7d7989a7b2b66947c28c141622b8fef81f8a2c4dbd9060fd4d8cf7779f26fad6) has rows [] and amendsDrafts []; checked against WORK-LEDGER.json on 0c7e9a74ba (106 in_flight, 361 follow_ups, 171 owner_queue): anaesth, anesth, MRI, magnetic, contrast, imaging, screening, calibrat, sedat, specimen, earplug find no follow_up row, 'stock count' finds only FU-STORE-STOCK-COUNT-LOW-ONLY; and against every followups*.json under lean-L* and rp-dossier-purpose (MRI, magnetic, gadolin, earplug, resuscitat find no draft; anaesth, anesth, contraindicat, specimen, airway, calibrat, sedat hits are the ones the author lists). Every referenced draft and amendment exists in its named batch (index by script); plan items MD-INV-BATCH-EXPIRY-SERVER, MD-INV-EQUIPMENT-SERVER and -WEB, S3-E6-CREDENTIAL-SERVER, MD-KNOW-SOP-REGISTER-SERVER, MD-INT-CONTRACT-DESIGN, H1-E8-REFERRAL-SERVER, MD-HR-LEAVE-SERVER, MD-PRIV-NOTES-RULE-SERVER and KP2-HEALTH-INTAKE-BAR-SERVER/-WEB read at the cited lines, all todo; owner questions OQ-A2-02, -03, -07 open, OQ-MD-02 answered by D-399. No new row and no amendment is accepted.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 19238 is rated missing while L125r2 22819 ('record, process and maintain patient data or treatment records and prepare reports') is partial. The productGapsNote explains 19238 against 22811 and L120r2 17243 but does not name 22819.",
+   "fix": "Add one clause: 19238 has no non-clinical half, unlike 22819 whose partial rating rests on the patient's contact record."
+  },
+  {
+   "severity": "note",
+   "text": "Row 23974's follow-up cites L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) and the L101 amendment for 'a request from the referring service linked to the booking'. Part (3) is referrals in and out of a programme for a non-profit participant, not a request tied to a booking; the order itself is clinical and restricted, so the row stands, but the hold is loose.",
+   "fix": "Word it as the nearest draft for a non-clinical referral record, owner ruling first."
+  },
+  {
+   "severity": "note",
+   "text": "Row 19224 says a repeat count per technologist or scanner is held by no draft and none is proposed, while rowsNote says every gap is restricted or held. L125r2 22812 does the same, so it is inherited, and the count is a clinical-image quality measure.",
+   "fix": "Say in rowsNote that this one gap is deliberately left undrafted, as in L125r2."
+  },
+  {
+   "severity": "note",
+   "text": "Journey step 1 says the technologist or receptionist books the study 'with the technologist or the scanner'. In the app the form requires a staff member (booking-form.tsx:245), so a staff-less scanner booking comes from the public page only, as the gap rows correctly say. Records[0] status list omits Pending and Unconfirmed.",
+   "fix": "Say 'or the patient books the scanner on the public page'; add 'including' to the status list."
+  },
+  {
+   "severity": "note",
+   "text": "Journey branch 'yes or unsure: stop and refer to the radiologist, who decides' and the approvals row on contraindication describe screening practice as author judgement; ttNote says no screening rule was checked and none is stated.",
+   "fix": "Optionally label as author judgement."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json says 208 followups files were indexed; I count 205 lean files plus 1 research file for L001-L132 and L001r2 (206), 207 with L134. Every row is empty, so no result depends on it.",
+   "fix": "Restate the count or drop it."
+  }
+ ]
+}

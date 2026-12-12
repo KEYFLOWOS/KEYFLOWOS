@@ -1,0 +1,180 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A148-r1",
+  "ledgerSequence": "A148",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L133",
+  "timestampUtc": "2026-12-12T20:45:52Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L133",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1071.01",
+    "29-2035.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1071.01",
+      "title": "Anesthesiologist Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L133r2",
+      "authorBatch": "L133",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1071.01-L133r2.json",
+        "sha256": "a51c8a345f049b0a500ec6e4e4f297164c7ac60f3ceb81d46aa775e6d516647e",
+        "bytes": 72703,
+        "driveFileId": "12A8ZjBbEm1mj2QUAbN7H2Mo0YTOcOAwy",
+        "receiptFile": "LEAN-29-1071.01-L133r2-receipt.json",
+        "receiptSha256": "795b1efd6cc02abb06d9ad00a924c203cc32ad091eacffa716450c65e4027433",
+        "receiptDriveFileId": "1hr4qk3NIweeUyxqxH2cOTtfPXFhJV5MX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L133",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1071.01-L133r2-reviewer-sonnet-L133.json",
+        "sha256": "f4966fd5c955d45dd4d067d320e95efb6608b67fae01da6b8569436fb1f0351b",
+        "branchPath": "reviews/LEAN/REVIEW-29-1071.01-L133r2-reviewer-sonnet-L133.json",
+        "driveFileId": "1VpsR5aOi0iBNrhxFGNKwEapPiI7BxLvx",
+        "receiptSha256": "4c62f9c0d40b8e9f95eb3001cfe41ed60510592c1efdd97b5d9d7e6939139045",
+        "receiptDriveFileId": "1weoCGkaL025kEF0WcBokZnG0CAyfrfq5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.5, relevance.csv:423). The r1 payload (LEAN-29-1071.01-L133.json, sha256 811640282e66f5e3bdba5a27b3b56eaba24e126f46ffd58efa7dd7face605bb1, by author-L133, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a calendar dialog field list written as complete (the dialog also sends allDay and timezone, create-event-dialog.tsx:165-174), and clinical journey branches and an approvals row (anaesthetic plan, drugs, airway) stated as practice without being labelled author judgement; we certify no incomplete list written as complete. The r2 change (revision {of L133, r 2}): the calendar list reads 'fields including a title, description, type, times and visibility' (rows 17304, 17296, 17297, 17299); journey[1] and journey[4] clinical branches and approvals row 1 are labelled 'clinical; author judgement', noting no supervision or drug rule was checked (ttNote). Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 16 Core tasks (task_statements.csv:8449-8464); the occupation has no Supplemental task. Every Core task is a clinical or physical act and keeping a record is not itself the duty, so every row is missing (17300 and 17303 document clinical content held out by D-395 and D-396 (1)). Gaps (from the r2 dossier): 0 partial, 16 missing (17301, 17305, 17310, 17311, 17304, 17302, 17300, 17309, 17296, 17307, 17306, 17303, 17298, 17297, 17299, 17308); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1071.01 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the calendar dialog field list written as complete; journey branches and approvals row 1 stating clinical practice without an author-judgement label) were repaired in r2 and stay in the r1 PASS review as backlog. The r1 note on roleAccess and approvals[5] (no expenses write for the assistant) found the statement true. No minor finding on r2.",
+          "T&T rules for the anaesthesiologist assistant role, its registration, drug administration and supervision, controlled drugs and anaesthetic records are UNVERIFIED and not certified; no body, code or law is named beyond the owner's fact in D-396 (5)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1071.01-L133-reviewer-sonnet-L133.json",
+          "result": "PASS",
+          "sha256": "3a884cfe5b87bebf7e48489270f4dd102ad04d2520d222913297ef5affa249a4",
+          "payloadSha256": "811640282e66f5e3bdba5a27b3b56eaba24e126f46ffd58efa7dd7face605bb1",
+          "branchPath": "reviews/LEAN/REVIEW-29-1071.01-L133-reviewer-sonnet-L133.json",
+          "driveFileId": "1Ox6zG1LAd_9iwNRrR6lFh2vcz6626a5A",
+          "receiptSha256": "9c1fecc5b6d8d3972d15a9b3011fd61731e38ad883a88840907bf295a51783e7",
+          "receiptDriveFileId": "1DZibFZdsZ2iYSZc3l9HkwWF-3dUSkTSe",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1071.01-L133r2-reviewer-sonnet-L133.json",
+          "result": "PASS",
+          "sha256": "f4966fd5c955d45dd4d067d320e95efb6608b67fae01da6b8569436fb1f0351b",
+          "payloadSha256": "a51c8a345f049b0a500ec6e4e4f297164c7ac60f3ceb81d46aa775e6d516647e"
+        }
+      }
+    },
+    {
+      "id": "29-2035.00",
+      "title": "Magnetic Resonance Imaging Technologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L133r2",
+      "authorBatch": "L133",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-2035.00-L133r2.json",
+        "sha256": "712f71a9c77a0d4645d82a858583154085d1457fc4d911c8fb7767523962e69a",
+        "bytes": 92427,
+        "driveFileId": "17mZp1AZs3skB2xLWvi9H_CvFswhF8YoT",
+        "receiptFile": "LEAN-29-2035.00-L133r2-receipt.json",
+        "receiptSha256": "c9d026d3c168d346e62ff78b3eaa446745643b45c5972a53f7f30b4ca432bbe9",
+        "receiptDriveFileId": "1UvVBQ3BFCPQCg8PWrQ1DZyLxQ1R_NBwR"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L133",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2035.00-L133r2-reviewer-sonnet-L133.json",
+        "sha256": "6636981151876bdd37f50b7eedffa51418cac894c3875e66dbef7307b47147df",
+        "branchPath": "reviews/LEAN/REVIEW-29-2035.00-L133r2-reviewer-sonnet-L133.json",
+        "driveFileId": "1Gav20lQ24PmPuY3Q1nyhLmZ_e8y7Ic-o",
+        "receiptSha256": "d7620852ae597f25f9d14efa5b3d3e79c561e534a5d9dd00eacb77a4cdd4f72e",
+        "receiptDriveFileId": "1gb2NRI8XWnufw1XhcSEiyrV7wbiLEHm9",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.5, relevance.csv:484). The r1 payload (LEAN-29-2035.00-L133.json, sha256 4cbe3327cbdb45fc790a98d5ab17dcf4998bdf699db0987ef209d87be559fe85, by author-L133, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included the same incomplete calendar list, a booking-status list written as complete, row 19238 not tied to its precedent, row 23974's follow-up not naming the nearest draft, an undrafted gap not stated as deliberate, journey step 1 booking the scanner in-app, and unlabelled clinical judgement in the screening branch and contraindication approval; we certify no incomplete list written as complete and no booking claim contradicted by code. The r2 change (revision {of L133, r 2}): 'including' added to the calendar list (19237, 19231, 19217, 19229) and to records[0] status ('including pending, unconfirmed, confirmed, completed, no-show and cancelled'); 19238 says that unlike L125r2 22819 (partial on the patient's contact record) this task has no non-clinical half; 23974 names L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3), with its L101 amendment, as the nearest draft, owner ruling first; productGapsNote says the repeat-count gap in 19224 is deliberately left undrafted, as L125r2 did with 22812; journey step 1 says the in-app booking needs a staff member (booking-form.tsx:245) or the patient books the scanner on the public page; the screening branch and contraindication approval are labelled author judgement. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 21 Core tasks (task_statements.csv:9582-9602) plus the Supplemental 19235, scheduling appointments (:9605); the Supplemental 19233 and 19221 (:9603-9604) are left out with reasons. Clinical review of orders is kept in the clinical application by D-395 and D-396 (1). Gaps (from the r2 dossier): 2 partial (19230, 19235), 20 missing (23974, 19218, 19228, 19225, 19227, 19226, 19236, 19224, 19223, 19237, 19220, 19231, 19238, 23975, 19222, 19217, 19229, 19219, 19232, 19216); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-2035.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the calendar list and records[0] status list written as complete; 19238 not tied to L125r2 22819; 23974's follow-up not naming the nearest draft; the 19224 gap not stated as deliberate; journey step 1 booking the scanner in-app; unlabelled clinical judgement in the screening branch and contraindication approval) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T rules for MRI technologist registration, MRI equipment and premises licensing, safety screening, contrast administration and image retention are UNVERIFIED and not certified; no body, code or law is named beyond the owner's fact in D-396 (5)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2035.00-L133-reviewer-sonnet-L133.json",
+          "result": "PASS",
+          "sha256": "d201fc18198a8efb40b9b06f718c7398d0779c4fb10839fd2dfef23a8945c813",
+          "payloadSha256": "4cbe3327cbdb45fc790a98d5ab17dcf4998bdf699db0987ef209d87be559fe85",
+          "branchPath": "reviews/LEAN/REVIEW-29-2035.00-L133-reviewer-sonnet-L133.json",
+          "driveFileId": "1d2CGf2JMSh8k4yhoeAIb_oxzQSKiiZtS",
+          "receiptSha256": "c04be7a8a7fe9f0c8456b46b1b01ee5e3c1f3b2afb1c20e10442d7908936c7cf",
+          "receiptDriveFileId": "1_8M5nWHmom-DiKA43BdHTMqPxVuUTtNE",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2035.00-L133r2-reviewer-sonnet-L133.json",
+          "result": "PASS",
+          "sha256": "6636981151876bdd37f50b7eedffa51418cac894c3875e66dbef7307b47147df",
+          "payloadSha256": "712f71a9c77a0d4645d82a858583154085d1457fc4d911c8fb7767523962e69a"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L133-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L133; supersedes followups.json)",
+    "sha256": "985e0198fd243b7f736e3cad7db1399f0d70e6cd28702bf744aa3053e29c862b",
+    "driveFileId": "1n47_xE0t-KhryYUjzNNo-r-tzV1gRtZR",
+    "receiptSha256": "ec3b94d10e871e9cf86262460f932bbb3fbaedc02539dba449be2d5a655c5f14",
+    "receiptDriveFileId": "1QcBjzqDAksB9mKOC3rLuH9zPXElwGU3e",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendments (rows [] and amendsDrafts [] in followups-r2.json).",
+      "followups-r2 restates the search over 206 files by named globs (205 followups*.json files in 133 folders plus the research drafts file /home/user/work/rp-dossier-purpose/followups.json; the r1 count of 208 did not reproduce) and notes the repeat-count gap of 19224 as deliberately left undrafted, as L125r2 left 22812.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L133-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; 659 cites present)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:423 and :484); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L133 (r1) and author-L133r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L133 (claude-sonnet-5-5); recorder recorder-L133. No session is two of these.",
+    "No new follow-up row and no amendments (rows [] and amendsDrafts [] in followups-r2.json).",
+    "followups-r2 restates the search over 206 files by named globs (205 followups*.json files in 133 folders plus the research drafts file /home/user/work/rp-dossier-purpose/followups.json; the r1 count of 208 did not reproduce) and notes the repeat-count gap of 19224 as deliberately left undrafted, as L125r2 left 22812.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L133-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; 659 cites present)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 264,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A147-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 266
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L133",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1071.01-L133r2.json",
+  "sha256": "a51c8a345f049b0a500ec6e4e4f297164c7ac60f3ceb81d46aa775e6d516647e"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "985e0198fd243b7f736e3cad7db1399f0d70e6cd28702bf744aa3053e29c862b"
+ },
+ "priorReviews": [
+  "review/REVIEW-29-1071.01-L133-reviewer-sonnet-L133.json"
+ ],
+ "result": "PASS",
+ "checked": "Delta recheck of L133r2 against r1 by script: the only differing fields are batch, authorSession, timing/r2Utc, revision, and exactly the listed changes: 'including' added to the calendar dialog field list in rows 17304, 17296, 17297 and 17299; 'author judgement' labels on journey[1] and journey[4] branches and approvals[0] approverRole. No status, cite, count or other string changed. lean_check LEAN_OK. Absolute-word scan of the changed strings: only 'no supervision or drug rule was checked', a true statement of what was checked. Calendar dialog sends allDay and timezone besides the listed fields, so 'including' is right. followups-r2.json: rows [] and amendsDrafts [] unchanged; the file count now reads 205 files in 133 folders plus the research file (206), which I reproduce by the stated globs; rowsNote adds the 19224 gap.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All seven requested points verified; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}

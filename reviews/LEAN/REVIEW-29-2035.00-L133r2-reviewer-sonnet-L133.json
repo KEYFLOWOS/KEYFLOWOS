@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L133",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2035.00-L133r2.json",
+  "sha256": "712f71a9c77a0d4645d82a858583154085d1457fc4d911c8fb7767523962e69a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "985e0198fd243b7f736e3cad7db1399f0d70e6cd28702bf744aa3053e29c862b"
+ },
+ "priorReviews": [
+  "review/REVIEW-29-2035.00-L133-reviewer-sonnet-L133.json"
+ ],
+ "result": "PASS",
+ "checked": "Delta recheck of L133r2 against r1 by script: the only differing fields are batch, authorSession, timing/r2Utc, revision, and exactly the listed changes: 'including' in the calendar dialog list of rows 19237, 19231, 19217 and 19229; 19238 now contrasts with L125r2 22819 (which is partial in the L125r2 dossier, so the tie is accurate); 23974 follow-up names L078 part (3) with its L101 amendment as nearest draft, owner ruling first; productGapsNote states the 19224 repeat-count gap as deliberately left undrafted ('every other gap' for the rest); journey[0] cites booking-form.tsx:245 (isComplete requires bookingStaffId, verified) and the public-page booking; records[0] status list reads 'including pending, unconfirmed, ...' (BookingStatus has those values); author-judgement labels on journey[2] and approvals[0]. Statuses unchanged: 0 covered, 2 partial, 20 missing. lean_check LEAN_OK. Absolute-word scan of changed strings: only 'no ... rule was checked' and 'no non-clinical half' (reasoned, matches the rating rule); no false claim. followups-r2.json: rows [] and amendsDrafts [] unchanged; the file count now reads 205 files in 133 folders plus the research file (206), which I reproduce by the stated globs; rowsNote adds the 19224 gap.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All seven requested points verified; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}
