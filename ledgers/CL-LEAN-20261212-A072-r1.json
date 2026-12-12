@@ -1,0 +1,156 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A072-r1",
+  "ledgerSequence": "A072",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L057",
+  "timestampUtc": "2026-12-12T08:58:52Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L057",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-3021.00",
+    "49-9064.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-9064.00",
+      "title": "Watch and Clock Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L057",
+      "authorBatch": "L057",
+      "payload": {
+        "file": "LEAN-49-9064.00-L057.json",
+        "sha256": "e15b1bf1b46eb3721eb7e53bec67c1ead86de9810db5ff03fb2c95c3dfd6fbaa",
+        "bytes": 33592,
+        "driveFileId": "11_GxOnhkBmiMfaoha_pTNZB2JbSESeFT",
+        "receiptFile": "LEAN-49-9064.00-L057-receipt.json",
+        "receiptSha256": "e5d52f48a65021a6b504c4a7336f339a98816bd96a349de4273bbf0acedcad9b",
+        "receiptDriveFileId": "1FLIotkB8PS7znDDTjXszrxYQ4a83BjeB"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L057",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9064.00-L057-reviewer-sonnet-L057.json",
+        "sha256": "ab6571b0d0ac542271dee28a3202129ba781212e463efda621a45dabc3cc7f5f",
+        "branchPath": "reviews/LEAN/REVIEW-49-9064.00-L057-reviewer-sonnet-L057.json",
+        "driveFileId": "1Pu5mqxUkTD9eDNKKjOCkVPlNQKoRGx1u",
+        "receiptSha256": "04468dd82fe39ad3ca72a51b682c5a59658baef19d47df65eb91fc35ea18c974",
+        "receiptDriveFileId": "18TsSLAeHmJjByDUXEizMpLuFqt394SS9",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: the v1 upload list in row 14986 reads as complete but is not; v1 also has file inputs for contact import, business-card scan, product import and reconciliation CSV. The substance (no upload is filed against a contact, booking or quote) holds. Optional fix: say 'among the v1 uploads'.",
+          "Reviewer minor note: completing a booking also generates its invoice automatically (bookings.service.ts:727, autoGenerateInvoiceForCompletedBooking); rows 14985 and 14979 describe invoicing only as a manual step. No status changes. Optional fix: add one clause."
+        ]
+      }
+    },
+    {
+      "id": "11-3021.00",
+      "title": "Computer and Information Systems Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L057",
+      "authorBatch": "L057",
+      "payload": {
+        "file": "LEAN-11-3021.00-L057r2.json",
+        "sha256": "0e6851f115d810149760575738c61e1f8ffb6c3a36341e23cd8bb64d229e599e",
+        "bytes": 44808,
+        "driveFileId": "1-kG3n8Ox47-XT6ns45S-qcmrGJMr_IBA",
+        "receiptFile": "LEAN-11-3021.00-L057r2-receipt.json",
+        "receiptSha256": "56b13a89f6e92785623213ba5873519a8660badc2fc67863db2833e6565c0e68",
+        "receiptDriveFileId": "1cFhmktWgTELkw5fJjRxfoPWKvRPeKHzL"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L057",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3021.00-L057r2-reviewer-sonnet-L057.json",
+        "sha256": "8892e6ee4f934be31aca71ad9ed9a63d946267a9010c0181c006cde935988baf",
+        "branchPath": "reviews/LEAN/REVIEW-11-3021.00-L057r2-reviewer-sonnet-L057.json",
+        "driveFileId": "1roFpDqUqWGaIqHywfXfOlu-Ubz46Ltc4",
+        "receiptSha256": "787f1ae4c05a2320809cd9c245e926ef7b7f9fdc4745b47866cb27075fe92a99",
+        "receiptDriveFileId": "1aQ3--KaqcWWMutn601HShlR4ptLRoSoP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-3021.00-L057.json, sha256 8dae8e9a6d30181d76ce42a8dfd681984b102c8dc98dbffbf335271d53e777af, not certified) was held by the same reviewer: row 980 put A/P aging at revenue read. Its handler declares no module scope (reports.controller.ts:44-46, 164-165), a documented choice because it carries no revenue, so any member of the business can read it; P&L and balance sheet stay at revenue read (:73-74, 111-112). The fix: the author corrected it as r2 (revision {of L057, r 2}): row 980 restated (A/P aging with no module scope); row 971 cites the disable route (tenant-mfa.controller.ts:59), lists the accountant export POST and email variants (finance.controller.ts:1390, 1485) and the Drive HTML export (google-drive.controller.ts:265), and names H1-BETA-TENANT-EXPORT (PROGRAMME-PLAN-001.json:4324) as the planned whole-business export, with H1-BETA-ROLLBACK-RUNBOOK (:4356) kept as the runbook; row 969 adds that a booking requires a contact (Booking.contactId, schema.prisma:3866). followUp references now name followups-r2.json, which changes only notDrafted[4] (plus its batch and revision fields). The same reviewer passed r2 (delta recheck on origin/main 9f09892fa7; the revision lists every change; nothing else differs from r1). The r1 timing.lateCorrectionUtc (2026-12-12T08:46:35Z, about 08:46) was found honest: file and followups mtimes are 08:46, the added facts are true, and no status depends on them. Pre-certification fix, not a supersession: 11-3021.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor notes on r1, fixed in r2: row 971 now names H1-BETA-TENANT-EXPORT and the extra export routes and cites the disable route at :59; row 969 now says a booking requires a contact."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-3021.00-L057-reviewer-sonnet-L057.json",
+          "result": "HOLD",
+          "sha256": "a6839d8deb5eb38a8fe1ac5fb745cbf2cd4976694e2b30f882a4ec73926c2dc6",
+          "payloadSha256": "8dae8e9a6d30181d76ce42a8dfd681984b102c8dc98dbffbf335271d53e777af",
+          "branchPath": "reviews/LEAN/REVIEW-11-3021.00-L057-reviewer-sonnet-L057.json",
+          "driveFileId": "1giXLQz095fwOG_rhMaKyrmnMBcfXuzin",
+          "receiptSha256": "c7d245b7944190115c3267eb2996694fabbddbfa078638c6047834cfe93fe3e3",
+          "receiptDriveFileId": "1JAouLFMgOS3-qG5R8Tm4y5oTbUUG6Jsf"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3021.00-L057r2-reviewer-sonnet-L057.json",
+          "result": "PASS",
+          "sha256": "8892e6ee4f934be31aca71ad9ed9a63d946267a9010c0181c006cde935988baf",
+          "payloadSha256": "0e6851f115d810149760575738c61e1f8ffb6c3a36341e23cd8bb64d229e599e"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L057-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L057; r2 at the coordinator's request after the r1 review minor note; changes only notDrafted[4], the planned whole-business export now named H1-BETA-TENANT-EXPORT)",
+    "sha256": "f06bb2a85973f02b100fe8999ccb56c273525c6a2a093026288100732d2145e0",
+    "driveFileId": "14C2glnqY_ujFPj_qXfhdgkg8OlxvEumq",
+    "receiptSha256": "e9db190f57338fc2703888835c7d1298e65c5e531baff13621cd18840361ae78",
+    "receiptDriveFileId": "1MFUIYf7CPXPeqL8XdnYw-osEOIihmKMe",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-ITEM-VALUATION, FU-ATLAS-IT-SUPPORT-REQUEST and FU-ATLAS-MEMBER-SIGN-IN-SECURITY were verified new.",
+      "The FU-ATLAS-WORK-ORDER and FU-ATLAS-EQUIPMENT-REGISTER amendments were found accurate (editing an asset is API-only)."
+    ]
+  },
+  "batchNotes": [
+    "49-9064.00 passed first time; 11-3021.00 r1 was held by the same reviewer and fixed as r2, and its entry keeps the r1 HOLD review as notes.holdReview. The PASS reviews and the r1 HOLD review are kept in reviews/LEAN.",
+    "FU-ATLAS-ITEM-VALUATION, FU-ATLAS-IT-SUPPORT-REQUEST and FU-ATLAS-MEMBER-SIGN-IN-SECURITY were verified new.",
+    "The member MFA routes have no web caller, and sign-ins are listed only by a platform-admin route (the SUPER_ADMIN/AdminGuard route, identity.controller.ts:239-261).",
+    "The FU-ATLAS-WORK-ORDER and FU-ATLAS-EQUIPMENT-REGISTER amendments are accurate (editing an asset is API-only)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 112,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A071-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 114
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

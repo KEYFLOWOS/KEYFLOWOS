@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L057",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9064.00-L057.json",
+  "sha256": "e15b1bf1b46eb3721eb7e53bec67c1ead86de9810db5ff03fb2c95c3dfd6fbaa"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fb30efea5f7d8f961373dd04b398bc7bfc42a796c1b4ee70f80bf799eef79b25"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked on origin/main 9f09892fa7. lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 15 task ids, text, Core type, importance (IM rows), task_statements/task_ratings row numbers, the 10 software rows 29904-29913 (5 Hot Technology, none In Demand), relevance.csv:815. Every path:line cite (about 110) exists in range and says what the row claims: quote create/accept/convert/send routes, quote edit deleting and recreating lines (commerce.service.ts:3573), booking status/notes/create-invoice routes, status check limited to the allowed values (bookings.service.ts:611-617), rebook obligation fixed at 42 days (:87, :726, placeholder comment :513-517), Free plan warehouses 0 (plans.ts:357), InventoryStock needs a warehouse, invoice stock check whole units only with no decrement in commerce or bookings, Staff/Front desk/Bookkeeper presets, hidden Procurement and Suppliers, hidden quick sale, accounting sync, KEY flows. Industry-template fallback claim is true (six templates; 'watch repair', 'clock repair', 'watchmaker' score 0 and fall back to consulting; 'shop' and 'jewelry' hit retail). No false absolute found: it does not claim documents, notes, reminders, payment terms, bookable resources or Gmail formatting are absent; the document generator is correctly described as needing settings read plus operations write and is not relied on. ownedEvents booking. and quote. are emitted and bridged; the work-order and item-custody prefixes are correctly marked as emitted by nothing.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The row 14986 list 'v1 uploads are an expense receipt, a payment's evidence, a product image, the logo, a member's avatar and KEY chat attachments' reads as exhaustive. v1 also has file inputs for contact import, business-card scan, product import and reconciliation CSV. The substance (no upload is filed against a contact, booking or quote) is true; a quote's PDF can go to Google Drive, but Drive is a hidden connection.",
+   "fix": "Say 'among the v1 uploads' or add 'and imports and scans that create records'."
+  },
+  {
+   "severity": "minor",
+   "text": "Completing a booking also auto-generates its invoice (bookings.service.ts:727, autoGenerateInvoiceForCompletedBooking). Rows 14985 and 14979 describe invoicing only as a manual step (controller :150-151). No status changes.",
+   "fix": "Add one clause that completion raises the invoice itself."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups for this dossier. FU-ATLAS-ITEM-VALUATION is novel: no hit in WORK-LEDGER (361 follow_ups, 171 owner_queue) for valuation, appraisal or insurance, and in every followups.json and followups-r2.json under /home/user/work/lean-L0* plus the research draft file the only 'valuation' hits are stock valuation (L032) or substrings of 'evaluation' (L012, L019, L020, L041), collateral valuation inside a loan file (L014), not a valuation of a customer's item. Its facts are accurate (QuoteItem fields; DocumentInstance has no contact or item; ContactCustomFieldValue is unique per contact and definition so a second watch overwrites the first). Amendment to FU-ATLAS-WORK-ORDER (guarantee on the work, unit ready but not collected, typed bench results) is accurate and adds something no existing amendment or the planned H1-E2 manufacturer-warranty items cover; every referenced draft id exists in the cited batch.",
+   "fix": "none"
+  }
+ ]
+}

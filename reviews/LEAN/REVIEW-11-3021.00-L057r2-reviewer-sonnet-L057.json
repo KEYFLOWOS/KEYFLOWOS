@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L057",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3021.00-L057r2.json",
+  "sha256": "0e6851f115d810149760575738c61e1f8ffb6c3a36341e23cd8bb64d229e599e"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f06bb2a85973f02b100fe8999ccb56c273525c6a2a093026288100732d2145e0"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-3021.00-L057-reviewer-sonnet-L057.json",
+  "sha256": "a6839d8deb5eb38a8fe1ac5fb745cbf2cd4976694e2b30f882a4ec73926c2dc6",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 9f09892fa7, hashes match, lean_check LEAN_OK. A field-by-field diff of r1 and r2 shows only the listed changes. Row 980: P&L and balance sheet stay at revenue read (reports.controller.ts:73-74, 111-112) and A/P aging is now correctly stated as scope-less (header :44-46 says so, handler :164-165). Row 971: disable route is at :59 (verified); the finance accountant-export POST and email variants (:1390, :1485) and Drive export-html (google-drive.controller.ts:265) exist; H1-BETA-TENANT-EXPORT is at PROGRAMME-PLAN-001.json:4324, todo, and the runbook stays at :4356. Row 969: Booking.contactId is required (schema.prisma:3866). followUp references now name followups-r2.json in the six rows listed; in followups-r2.json only notDrafted[4] and the revision/batch fields differ from r1, and the three new rows and two amendments are unchanged. timing.revisionUtc is added and the r1 late-correction note is retained. Nothing else differs.",
+   "fix": "none"
+  }
+ ]
+}

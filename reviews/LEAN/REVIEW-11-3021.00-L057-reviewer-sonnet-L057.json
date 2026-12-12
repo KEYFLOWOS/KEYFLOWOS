@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L057",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3021.00-L057.json",
+  "sha256": "8dae8e9a6d30181d76ce42a8dfd681984b102c8dc98dbffbf335271d53e777af"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fb30efea5f7d8f961373dd04b398bc7bfc42a796c1b4ee70f80bf799eef79b25"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong access fact in the 980 row (and the cite list it carries): 'Profit & Loss, balance sheet and A/P aging at revenue read (apps/server/src/modules/reports/reports.controller.ts:73-74, 111-112, 164)'. P&L (:73-74) and balance sheet (:111-112) are at revenue read, but A/P aging (:163-164, apAging handler) declares no RequireModuleScope: the controller header says 'ap-aging and expense-by carry no revenue and declare no scope (the guard lets a handler without RequireModuleScope through)', so any member of the business can read it. This is an authorization fact in a role-access-adjacent row, stated wrongly.",
+   "fix": "Reword to: P&L and balance sheet at revenue read (:73-74, 111-112); A/P aging carries no module scope, so any member can read it (:163-164, header :40-46). Optionally note it as an observation. No status or follow-up changes."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 971 and the notDrafted line send the whole-business export to 'that runbook's export step' (H1-BETA-ROLLBACK-RUNBOOK, PROGRAMME-PLAN-001.json:4356). The plan has its own item for exactly this, H1-BETA-TENANT-EXPORT (todo, 'Full export of a business's data for exit or rollback'), which the runbook depends on. The absolute 'a search of server routes whose path holds export finds only these per-area exports and genome document exports' also omits finance accountant-export POST variants (finance.controller.ts:1390, 1485) and google-drive export-html (google-drive.controller.ts:265); none is a whole-business export, so the conclusion holds.",
+   "fix": "Name H1-BETA-TENANT-EXPORT as the planned whole-business export and list the two extra export routes."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 969: a booking needs a contact (Booking.contactId is required, schema.prisma:3866), so 'an internal service booked with a staff member' needs a stand-in customer contact; the row says the contact task needs a contact but not the booking. Row 971 cites tenant-mfa.controller.ts:21, 45, 50 for 'enrolment, verify and disable routes': :21 is the controller, :45 enroll, :50 verify; disable is a few lines later (a status route and recovery-code regenerate also exist).",
+   "fix": "Add the contact requirement to row 969 and correct the disable line."
+  },
+  {
+   "severity": "info",
+   "text": "Checked and correct (origin/main 9f09892fa7, lean_check LEAN_OK, hashes match). O*NET by script: all 17 task ids, text, type, importance, row numbers, the 18 listed software rows (835-1011 range 177 rows, 59 Hot, 3 In Demand at 840, 874, 909), relevance.csv:14. Security claims verified exactly: the member MFA routes (identity/mfa status, enroll, verify, disable, recovery-codes) have no caller in apps/web, packages or other clients (no mfa, totp, 2FA or authenticator text in apps/web/src outside tests and admin); the web sign-in sends no totpCode; the server checks it at password sign-in (identity.controller.ts:450-455); login_success is written to AuthAuditLog (identity.controller.ts:474; the log is not pruned, only AuthRateLimit is) and the only reader is the SUPER_ADMIN/AdminGuard route (:239-261); the Security audit at settings read reports MFA and inactive users as not tracked with exactly the quoted text (security-audit.service.ts:126-133, 156-163); no business page, session list or last-login field exists. Helpdesk is hidden (v1-modules.ts:188-199) and runs on SupportTicket (helpdesk.service.ts), which has contact, assignee and org unit but no requester (the unused HelpdeskTicket model has requesterId but no live code writes it). Nothing emits an 'it.' event (no literal anywhere in apps/server/src); the bridge forwards it (:108) and ROLE_HINTS route it (:74). Asset Registry facts true: types, owner is free text, panel imports create and delete only, PATCH route has no web caller (editing is API-only), 30-day expiry list and the 'Asset expiring soon' temporal reminder 30 days before expiry (business-assets.service.ts:71-80, 135-149) with writes gated at content write through HiddenModuleWrites; MD-INV-EQUIPMENT-SERVER/-WEB exist, todo, at the cited lines. The lateCorrectionUtc note is honest: file and followups mtimes 08:46, the two added facts are true, and no status depends on them. Approvals (types, operations write to raise and decide, approver ids typed, approval.* events emitted, flow bridge has no approval pattern), team presets (Admin is team write, so role and permission changes need team admin held by the owner), documents types and versions, Weekly Financial Briefing, hidden Projects, Budgets, Time tracking, Team performance, Goals, Procurement, Fixed assets all check out. ownedEvents approval. is emitted.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdicts. FU-ATLAS-MEMBER-SIGN-IN-SECURITY: novel (no hit in WORK-LEDGER for mfa, totp, last sign, access review; none in any lean followups) and accurate in every point, including the quoted audit text and that the server half exists with no web caller. FU-ATLAS-IT-SUPPORT-REQUEST: novel (Helpdesk appears in WORK-LEDGER only in open owner questions OQ-RND-I-02 and OQ-IA012-D389-SCOPE; no help or change request draft in any batch) and accurate (Staff-preset member has operations read and cannot raise a general request; approvers typed as ids; Helpdesk hidden; nothing emits it.). Amendment to FU-ATLAS-EQUIPMENT-REGISTER accurate, including 'editing an asset is API-only'; the L017, L041, L056 amendment chain and planned items exist. All referenced draft ids exist. Repairing the single hold needs no follow-up change.",
+   "fix": "none"
+  }
+ ]
+}
