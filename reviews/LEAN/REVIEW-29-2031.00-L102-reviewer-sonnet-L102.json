@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L102",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2031.00-L102r2.json",
+  "sha256": "e8176626f100f3c58968bbc46de22346339160ae8d99c14d7badce4c448ca18b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6318ff7e3b93bfac7a9bd5c3bdf268b88b1de41a9cb1188374a8d242b0f59985"
+ },
+ "result": "PASS",
+ "checked": "Hashes of the three payloads verified. lean_check LEAN_OK on LEAN-29-2031.00-L102r2.json (the r1 file was not reviewed). O*NET 31.0: all 11 task statements, types, importances and row numbers (task_statements.csv:9495-9504 and 9515, task_ratings.csv IM rows 82737-82818 and 82917), the 21-task split (10 Core, 11 Supplemental), the 10 listed tools and their rows, the 18-row count, the hot-technology rows and the 10 left-out rows checked by script against the pinned CSVs; the 10 unrated Supplemental tasks are all clinical and hide no non-clinical gap. Product: every cite re-read with git show origin/main (0e48dcfa74), about 90 path:line cites: bookings (staff required in the form, booking-form.tsx:245; Complete only on CONFIRMED; completion-invoice conditions; service-as-resource overlap, bookings.service.ts:1371-1373; public page posts staffId || undefined; reminder gating; 42-day rebook; Performance rebooking suggestions need 2+ completed bookings in 90 days), email templates (confirmation and reminder fields), Asset Registry (EQUIPMENT type, expiry only, no status control in the panel, content write, settings-read door, 30-day expirations), calendar event status and Mark done, no repeat field, inventory (whole units, reorder level, owned warehouse, Free plan warehouses 0 and 1 staff), Gmail (revenue write, to/subject/body only, rich-text editor), approvals, v1-modules.ts hidden-module line cites, ownedEvents emitters, role presets (team/page.tsx), onboarding keyword fallback, and the search claims (cardio, ECG, EKG, holter, electrode, blood pressure, stress test: no hits in the four trees except the test fixture). Rating counts 0/6/5 confirmed, every missing row clinical under D-395/D-396; consistency read against L075, L076, L099 and L100 (29-2099.01). No role uses the document generator without operations write (technologist is operations read and says so). Plan items, OQ ids and WORK-LEDGER lines resolve to the stated ids. Follow-ups: no new row; the L100 FU-ATLAS-SERVICE-PREP-INSTRUCTIONS amendment read against the certified row in lean-L100/followups.json, WORK-LEDGER (361 follow_ups) and every followups*.json in lean-L0*/ and L101; every cited draft id exists in the named batch.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Result PASS: no wrong O*NET fact, no wrong gap status, no false product claim found. The absolutes I could test held (no cardiac feature in the four trees, no attachment on the Gmail send DTO, no repeat field on CalendarEvent, no status control on Asset Registry entries, privacy tier and consent routes have no web caller).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4135 (attach electrodes, operate the ECG machine) is rated missing with the electrode stock rated under 15234. The certified L100 neighbour 29-2099.01 task 17423 (attach electrodes) is rated partial for exactly that consumables-stock read. The ratings differ for the same trade fact; 4135 is defensible because the stock is already counted on 15234, but the two certified dossiers will read differently.",
+   "fix": "Either rate 4135 partial citing the same stock read as L100 17423, or keep missing and add one sentence saying why it differs from L100 17423 (stock counted once, at 15234)."
+  },
+  {
+   "severity": "minor",
+   "text": "followups-r2.json amendment, point (2) and row 4129: the description is described as 'cut to one line on narrow screens and two on wider ones and hidden below the sm breakpoint' (catalog-grid.tsx:358-360). The cite is exact for the default grid card (line-clamp-1 sm:line-clamp-2 hidden sm:block), but the 'one line on narrow screens' part never shows because the paragraph is hidden below sm, and the list card style (catalog-grid.tsx:534, chosen at Store appearance cardStyle) shows two lines at every width. 'On a phone ... may not see it at all' is therefore true only of the grid style. The confirmation email also carries location and business address lines (email-templates.ts:179-188), not only service, date, time, staff and reference.",
+   "fix": "Say: in the default grid card the description is hidden below the sm breakpoint and clamped to two lines above it (catalog-grid.tsx:358-360); the list card style shows two lines at every width (:534). Add 'and location' to the confirmation email fields."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4132: the referring doctor 'can be typed only in its notes (booking-form.tsx:256) or in Referred By on the patient's contact', while row 4134 of the same dossier names a referring-doctor custom field on the contact. The word 'only' leaves out the custom field; the substance (not on the booking itself) holds.",
+   "fix": "Reword to 'on the booking only in its notes; on the patient's contact in Referred By or a custom field'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row, correctly. The L100 amendment adds only cardiac examples (stress test clothing and food, Holter return date, medicine holds left to the referring doctor under D-395) and where the description shows today; it does not repeat the certified row, whose text cites page.tsx:654 for the data feed only. Nothing in WORK-LEDGER (361 follow_ups) or any earlier followups*.json or L101 asks for service preparation text or its on-screen visibility; FU-ATLAS-BOOKING-PREP-NOTICE exists only in the superseded r1 followups.json.",
+   "fix": "none"
+  }
+ ]
+}

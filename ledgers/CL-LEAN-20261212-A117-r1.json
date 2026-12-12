@@ -1,0 +1,144 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A117-r1",
+  "ledgerSequence": "A117",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L102",
+  "timestampUtc": "2026-12-12T15:28:59Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L102",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2031.00",
+    "29-1216.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2031.00",
+      "title": "Cardiovascular Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L102",
+      "authorBatch": "L102",
+      "payload": {
+        "file": "LEAN-29-2031.00-L102r2.json",
+        "sha256": "e8176626f100f3c58968bbc46de22346339160ae8d99c14d7badce4c448ca18b",
+        "bytes": 48344,
+        "driveFileId": "1n3hZPx7lFvV_6lgUogeVlhA4S4n0tq4z",
+        "receiptFile": "LEAN-29-2031.00-L102r2-receipt.json",
+        "receiptSha256": "a136eb85422b30e90074df09d1b45fb560317119bf3a1eacf360d5121cb6609a",
+        "receiptDriveFileId": "1LGCxGhSdwIgm-TFr0XPmuVjnlyGDz0Sp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L102",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2031.00-L102-reviewer-sonnet-L102.json",
+        "sha256": "0f862fae536abfe835fe3eaf42ae72bd83e98167f7d926729d19c5e491a0a2d4",
+        "branchPath": "reviews/LEAN/REVIEW-29-2031.00-L102-reviewer-sonnet-L102.json",
+        "driveFileId": "1vvxyrzYyYJB8OpiZFkmMyvajFTgFSoFX",
+        "receiptSha256": "2c414b0fc26efea03fc98f50b36410f5d5fccbcb6aa7a9a6a295ff6bf3da62b8",
+        "receiptDriveFileId": "1cFnCaZCMnU5MfA4GAjeG5WDN74w5aBRV",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload with a single PASS review, which is of r2; no hold. The r2 was written by the author before any review (revision {of L102, r 2}), only to drop the follow-up row FU-ATLAS-BOOKING-PREP-NOTICE, which duplicated L100's certified FU-ATLAS-SERVICE-PREP-INSTRUCTIONS: row 4129 now points to the L100 row (amended in followups-r2.json), its status stays partial and its product text is unchanged, and productGapsNote says so. The r1 payload (LEAN-29-2031.00-L102.json) was never reviewed, so there is no holdReview and no priorReview. Rated set: the 10 Core tasks plus Supplemental 15234 = 11 rated duties; the reviewer found the 10 unrated Supplemental tasks all clinical and hiding no non-clinical gap. Gaps (from the r2 dossier): 6 partial (4132, 4129, 4134, 4137, 4138, 15234), 5 missing (4127, 4128, 4133, 4135, 4136); 0 covered. Every missing row is clinical, held out by D-395/D-396. Not a supersession: 29-2031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor note, left as a note: row 4135 (attach electrodes, operate the ECG machine) is rated missing with the electrode stock rated under 15234, while certified L100 29-2099.01 task 17423 (attach electrodes) rates the same electrode-stock read partial. The two certified dossiers read differently for the same trade fact; 4135 is defensible because the stock is counted once, at 15234.",
+          "Reviewer minor note, left as a note: row 4132 says the referring doctor can be typed 'only' in the booking notes (booking-form.tsx:256) or in Referred By on the patient's contact, which omits the referring-doctor custom field that row 4134 of the same dossier names. The substance (not on the booking itself) holds.",
+          "Reviewer minor note on the follow-up amendment (recorded in the batch notes): the description is hidden below the sm breakpoint in the default grid card, so 'one line on narrow screens' never shows; the list card style shows two lines at every width; the confirmation email also carries location lines."
+        ]
+      }
+    },
+    {
+      "id": "29-1216.00",
+      "title": "General Internal Medicine Physicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L102",
+      "authorBatch": "L102",
+      "payload": {
+        "file": "LEAN-29-1216.00-L102.json",
+        "sha256": "38cb20279b8f704442b9b06b806d2b920bf925fb649b57265e25a4a3ccebdf88",
+        "bytes": 59523,
+        "driveFileId": "1m7tj1jS6aXH3L2cjCCUkxL8wdAo4Zwn1",
+        "receiptFile": "LEAN-29-1216.00-L102-receipt.json",
+        "receiptSha256": "440d2480dc002b2f84c818f2b661ad99668ba2ca5b2b46d1d07f424ce56c0937",
+        "receiptDriveFileId": "1_OC_iXkbskJaw2JQhtRc52LQ0K2lWB_f"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L102",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1216.00-L102-reviewer-sonnet-L102.json",
+        "sha256": "2be0c9b75dc6ba1bc6a9c15cfd957173da4b21ac177a7e3b1c9f2e61cf6fd0f0",
+        "branchPath": "reviews/LEAN/REVIEW-29-1216.00-L102-reviewer-sonnet-L102.json",
+        "driveFileId": "1SJgl8rClaR5vAjBH4nvQqkVcMyL8SouA",
+        "receiptSha256": "bd197548cb7d8de4682eb996fd849341042e18f491de6ff467921cb3eb8c50fd",
+        "receiptDriveFileId": "1BN6RvMaF3-M6vfkdURiLQJKkdtHYPjGi",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Rated set: all 16 Core tasks; the 3 Supplemental tasks (7802, 7800, 7801) are unrated. The ratings match the certified L075 family medicine dossier task for task, except referral 7795, rated partial with a stated workaround (specialist as contact, dated task, covering Gmail note) as certified L076 6922 did; the L075 7777 contrast is stated in productGapsNote. Gaps (from the dossier): 12 partial (7785, 7787, 7789, 7788, 7793, 7794, 7795, 7790, 7791, 7799, 7796, 7798), 4 missing (7786, 7792, 7797, 7803); 0 covered. Every missing row is a clinical record held out by D-395/D-396. Not a supersession: 29-1216.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor note, left as a note: 7801 (plan, implement or administer health programmes, Supplemental) is unrated by the Supplemental rule; it would be partial like L075 7782 (health talk as a calendar event or Event). Not a Core duty, so not a miss.",
+          "Reviewer minor note, left as a note: the scopeStatement says 'prescri' appears only in the healthcare privacy module, but three governance spec files (meeting-secretary, relationship-crm, relationship-crm-hardening) also contain the string. No feature uses it, so the conclusion holds."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L102-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L102; supersedes r1's followups.json, sha256 30bfa721be471172dd9fb488c7e46242ad1f6b1f75e4b14339c13d937b708070, written before review)",
+    "sha256": "6318ff7e3b93bfac7a9bd5c3bdf268b88b1de41a9cb1188374a8d242b0f59985",
+    "driveFileId": "1QEZy5E8M62qdHaxbFCF3j85T93_2JZxA",
+    "receiptSha256": "2e3a2a2425a5b7c73240568325917cb9e7cb3c44478ce1729efec5d8c36fe126",
+    "receiptDriveFileId": "1o_gxFgKI8aLBowwL1G_4s1qum2cnhMDy",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-ups: the author's FU-ATLAS-BOOKING-PREP-NOTICE was removed before review (r2) because L100 had certified FU-ATLAS-SERVICE-PREP-INSTRUCTIONS.",
+      "One amendment to FU-ATLAS-SERVICE-PREP-INSTRUCTIONS (L100): cardiac preparation examples (exercise stress test clothing, shoes and food; Holter monitor return date; any medicine hold stays with the referring doctor under D-395), and where the description shows today: in the default grid card it is cut to 1-2 lines and hidden on small screens (catalog-grid.tsx:358-360), though the list card style shows two lines at every width (:534); it is absent from the confirmation email (email-templates.ts:170-176), which does carry location lines.",
+      "followups-r2.json supersedes the batch's followups.json (sha256 30bfa721be471172dd9fb488c7e46242ad1f6b1f75e4b14339c13d937b708070: FU-ATLAS-BOOKING-PREP-NOTICE removed, the L100 amendment added). Cites were checked at origin/main 0e48dcfa74."
+    ]
+  },
+  "batchNotes": [
+    "29-2031.00 was certified from an r2 written by the author before any review (only to drop a follow-up row duplicating L100's certified FU-ATLAS-SERVICE-PREP-INSTRUCTIONS), with a single PASS review of r2; 29-1216.00 was certified from r1 with a single PASS review. No holdReview or priorReview.",
+    "No new follow-ups: the author's FU-ATLAS-BOOKING-PREP-NOTICE was removed before review (r2) because L100 had certified FU-ATLAS-SERVICE-PREP-INSTRUCTIONS.",
+    "One amendment to FU-ATLAS-SERVICE-PREP-INSTRUCTIONS (L100): cardiac preparation examples (exercise stress test clothing, shoes and food; Holter monitor return date; any medicine hold stays with the referring doctor under D-395), and where the description shows today: in the default grid card it is cut to 1-2 lines and hidden on small screens (catalog-grid.tsx:358-360), though the list card style shows two lines at every width (:534); it is absent from the confirmation email (email-templates.ts:170-176), which does carry location lines.",
+    "Every missing row in both dossiers is clinical, held out by D-395/D-396.",
+    "followups-r2.json supersedes the batch's followups.json (sha256 30bfa721be471172dd9fb488c7e46242ad1f6b1f75e4b14339c13d937b708070: FU-ATLAS-BOOKING-PREP-NOTICE removed, the L100 amendment added). Cites were checked at origin/main 0e48dcfa74."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 202,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A116-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 204
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

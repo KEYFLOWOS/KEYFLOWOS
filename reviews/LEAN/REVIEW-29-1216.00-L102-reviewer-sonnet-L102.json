@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L102",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1216.00-L102.json",
+  "sha256": "38cb20279b8f704442b9b06b806d2b920bf925fb649b57265e25a4a3ccebdf88"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6318ff7e3b93bfac7a9bd5c3bdf268b88b1de41a9cb1188374a8d242b0f59985"
+ },
+ "result": "PASS",
+ "checked": "Hashes verified. lean_check LEAN_OK on LEAN-29-1216.00-L102.json. O*NET 31.0 checked by script against the pinned CSVs: all 16 Core task statements, types, importances and row numbers (task_statements.csv:9041-9056, task_ratings.csv IM rows 79065-79200), the 19-task split (16 Core, 3 Supplemental) and the 10 listed tools with rows plus the 26-row count, hot-technology rows (23038, 23040, 23047, 23049, 23051) and the breakdown of the other 16 rows. Unrated tasks are the 3 Supplemental (7802, 7800, 7801); none is a Core duty, and 7801 (health programmes) would be partial like L075 7782, noted only. Ratings: 0 covered, 12 partial, 4 missing confirmed; nine tasks compared one by one with the certified L075 family medicine dossier (7790/7773, 7791/7774, 7793/7775, 7794/7776, 7798/7778, 7803/20121, 7787 and 7796/7771) and the statuses match. Referral exception (7795): rated partial with a stated workaround (specialist as contact, dated task at crm.controller.ts:1279-1282, covering Gmail note at revenue write), as certified L076 6922; the L075 7777 contrast is stated in productGapsNote and the missing parts are named. Product: about 85 path:line cites re-read with git show origin/main (0e48dcfa74), same bookings, email, Gmail, stock, plan-limit, approvals and presets cites as the cardiac dossier plus team/page.tsx:615 'Only their book', calendar Mark done, due-obligations panel (windowDays 7, its only web caller), crm_network/performance/procurement/suppliers/marketing/content/social/events hidden-module cites, healthcare-privacy routes (no web caller; searched apps/web/src for the governance route paths too), and the no-feature search (internal medicine, vaccin, immuniz, physician, prescri). roleAccess: no role uses the document generator (nurse and receptionist are operations read and say so); Gmail needs revenue write and is given to the receptionist; Front desk preset has no revenue. ownedEvents is booking. only, all five emitted. Absolutes tested and true: no rota, nothing reports to a government body, no booking or invoice path writes stock, Free plan warehouses 0. Follow-ups: none new; every cited draft id exists in the named earlier batch.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Result PASS: no wrong O*NET fact, no wrong gap status, no missed Core gap, no false product claim found. The referral exception is justified: row 7795 states a real workaround and what is not held, which is the rule the L076 dossier applied; the only soft spot is that certified L075 7777 (same facts) is missing, which the productGapsNote already explains.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "7801 (Plan, implement or administer health programmes, Supplemental) is unrated by the Supplemental rule. L075 rated its Core equivalent (7782) partial (health talk as calendar event or Event). Not a Core duty, so not a miss under LEAN_BRIEF (c).",
+   "fix": "None required; add one line to coreDutiesSelectionNote that 7801 would be partial as L075 7782, if the team wants the pair aligned."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says prescri appears 'only in the healthcare privacy module'; three governance spec files (meeting-secretary, relationship-crm, relationship-crm-hardening) also contain the string. No feature uses it, so the conclusion holds.",
+   "fix": "Say 'only in the governance module'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row and no amendment of its own; the internist's recalls add nothing to the L074/L075 amendments of FU-ATLAS-REBOOK-INTERVAL, and the stock, equipment and billing gaps are existing drafts or planned items. Cited drafts (L001, L002, L003, L004, L006, L012, L023, L036, L049, L050, L051, L054) all exist in the named batches, none withdrawn.",
+   "fix": "none"
+  }
+ ]
+}
