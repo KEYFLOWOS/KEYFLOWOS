@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A140-r1",
+  "ledgerSequence": "A140",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L125",
+  "timestampUtc": "2026-12-12T19:24:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L125",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1229.02",
+    "29-2034.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1229.02",
+      "title": "Hospitalists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L125r2",
+      "authorBatch": "L125",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1229.02-L125r2.json",
+        "sha256": "19956f1acf6ed54e99dc22598a3b2f0a0c1f6ae4509ebd6b8cb7519caad236a0",
+        "bytes": 74766,
+        "driveFileId": "1HKp8c_2C6-q0lPcIlqtd8hEW7s0H6ZmA",
+        "receiptFile": "LEAN-29-1229.02-L125r2-receipt.json",
+        "receiptSha256": "2e8ae939ce3b756c4a845b3847f5046678774e08362731543cdffbf40ff22e51",
+        "receiptDriveFileId": "1ul_UXXUu3YSASbNv5r_xznUfGbBkBFDz"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L125",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1229.02-L125r2-reviewer-sonnet-L125.json",
+        "sha256": "b6558f247b90bfecca0199983aae7fb6bae6d81c00de3e625f3ba062d2ac38bf",
+        "branchPath": "reviews/LEAN/REVIEW-29-1229.02-L125r2-reviewer-sonnet-L125.json",
+        "driveFileId": "1Ek4f3-vhHI6LHv8j1oHWlBfpuWOVk2gG",
+        "receiptSha256": "8aa02cf123f5f5bfcf88996bd998dcbcbfccff0b65d29ea011e7ff465f4a524a",
+        "receiptDriveFileId": "17DQ0WHPMx-LqErkeaviysdaxW4sE7W0p",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 51.6, relevance.csv:460). The r1 payload (LEAN-29-1229.02-L125.json, sha256 7814c3cd9796f1278ac72454d2edf9c05856ca6c0d1d429e0b51cd4bfd60c6d3, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were a consent-type list written as complete (taken from the schema comment on ConsentRecord.consentType), row 17096 omitting the contact panel's Related contacts and Referred by, and the top plan named \"KeyFlow\"; we certify no incomplete list written as complete and no wrong name. The r2 change (revision {of L125, r 2}): the consent types are those the code writes, marketing, recording or all (consent.service.ts:31, 37-45; the route casts the body type unchecked, omnichannel.controller.ts:236-250), with the schema comment's other values (transactional, WhatsApp, SMS, email) introduced by \"including\" (schema.prisma:11397), in 17096 and approvals[4]; 17096 adds Related contacts (use-contacts-pipeline.ts:156-163, contact-detail-info.tsx:539-553) and Referred by (contact-form.tsx:708-710, contact-detail-info.tsx:138-139, 211-231), neither a typed provider link, status stays partial; the top plan is named \"KEY Assistant\" (plans.ts:420). Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it with no finding. Rated set: all 14 Core tasks (task_statements.csv:9193-9206); the occupation has no Supplemental task. 17098 (directing nurses) is missing because the nurses belong to the hospital, consistent with certified L115r2 18353. Most missing rows are clinical and restricted by D-395/D-396 (1). Gaps (from the r2 dossier): 2 partial (17096, 17100), 12 missing (17106, 17102, 17103, 17107, 17105, 17099, 17098, 17104, 17108, 17097, 23920, 17101); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1229.02 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the consent-type list written as complete; 17096 omitting Related contacts and Referred by; the top plan named KeyFlow) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Clinical care (diagnosis, treatment, orders, inpatient records) is held out by D-395 and D-396 (1) and no clinical feature is proposed.",
+          "T&T medical licensing, hospital privileges and health-records rules are UNVERIFIED (ttNote and licensing, counsel) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1229.02-L125-reviewer-sonnet-L125.json",
+          "result": "PASS",
+          "sha256": "76ec20a9ebab829f4f96eb330f10029ccd0bed15d2f45f77f4530bfdbbbc2a37",
+          "payloadSha256": "7814c3cd9796f1278ac72454d2edf9c05856ca6c0d1d429e0b51cd4bfd60c6d3",
+          "branchPath": "reviews/LEAN/REVIEW-29-1229.02-L125-reviewer-sonnet-L125.json",
+          "driveFileId": "1Vt0qS_1Uo96DvL-2weJQ4sL4ZFTpXRjo",
+          "receiptSha256": "26304128674e040c158a635b37d2b2e9bfe241c297b3fa0ac14f170be02d1b1c",
+          "receiptDriveFileId": "1wPtDesW65qmhz3-kFP7y88e00xMX5xqA",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1229.02-L125r2-reviewer-sonnet-L125.json",
+          "result": "PASS",
+          "sha256": "b6558f247b90bfecca0199983aae7fb6bae6d81c00de3e625f3ba062d2ac38bf",
+          "payloadSha256": "19956f1acf6ed54e99dc22598a3b2f0a0c1f6ae4509ebd6b8cb7519caad236a0"
+        }
+      }
+    },
+    {
+      "id": "29-2034.00",
+      "title": "Radiologic Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L125r2",
+      "authorBatch": "L125",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-2034.00-L125r2.json",
+        "sha256": "647173389007bfa30c926846499170f3ab5d93ecdbf0ac2ae5b5b41a76ecb0c9",
+        "bytes": 99853,
+        "driveFileId": "1gs_vE-kBTJqZjMerBgTr9h6vi5LP-yNG",
+        "receiptFile": "LEAN-29-2034.00-L125r2-receipt.json",
+        "receiptSha256": "91dbe3c1a64e180fc159b57e5364177a5143d575afb093bc52d4c62da04f9a2d",
+        "receiptDriveFileId": "1PpkNLIE0ESj6llGTjzOCjEZNU0YXvJ7q"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L125",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2034.00-L125r2-reviewer-sonnet-L125.json",
+        "sha256": "fcb9fdf8cae45230c7fc786c7f1975fe70ede157f94d9f14d8b761af7bfc190b",
+        "branchPath": "reviews/LEAN/REVIEW-29-2034.00-L125r2-reviewer-sonnet-L125.json",
+        "driveFileId": "1didIaULiuhD4vrNh13cvOen81iGHtKfJ",
+        "receiptSha256": "b04316b0af2aa29e9522e55d8c48e33eb4fdb586612174c3f424f647187a5cd3",
+        "receiptDriveFileId": "1txeoGi2EyJCQ0MwkdWiVhCPZOM1RE-uG",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 51.5, relevance.csv:483). The r1 payload (LEAN-29-2034.00-L125.json, sha256 5782a310c82dc89d905e8a9ae96e2ef183932c7fb6d51e921a75d598870c9f6f, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were the same consent-type list written as complete, an overstated \"no worklist\" (22829), an unsourced \"controlled area\" (22806), and reject counts mapped to FU-ATLAS-ROUTINE-CHECKLIST, which does not hold them (22812); we certify no overstated absolute, no incomplete list written as complete and no unsourced term of law. The r2 change (revision {of L125, r 2}): the consent fix as for 29-1229.02 (approvals[4]: types the code writes, marketing, recording or all, consent.service.ts:31, 37-45, cast unchecked by omnichannel.controller.ts:236-250; the schema comment's other values introduced by \"including\", schema.prisma:11397); 22829 (still partial) names what v1 holds (the booking list, the calendar, tasks on a contact, and the booking status, schema.prisma:43-50) and says none is a study worklist; \"controlled area\" is removed from 22806; 22812, 22822 and records[3] (equipment quality-control and fault log) say no draft or plan item holds a reject and repeat count and none is proposed, with whether T&T requires one UNVERIFIED, the ROUTINE-CHECKLIST and EQUIPMENT-REGISTER mapping kept for dated check results only. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it with no finding. Rated set: all 28 Core tasks (task_statements.csv:9552-9579); the 2 Supplemental tasks 22818 and 22830 (:9580-9581) are left out with reasons. Gaps (from the r2 dossier): 5 partial (22819, 22829, 22828, 22823, 22824), 23 missing (22808, 22805, 22820, 22826, 22822, 22804, 22802, 22809, 22806, 22807, 22814, 22803, 22827, 22811, 22812, 22813, 22816, 22817, 22810, 22831, 22825, 22815, 22821); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-2034.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the consent-type list written as complete; the overstated 'no worklist' in 22829; the unsourced 'controlled area' in 22806; reject and repeat counts mapped to ROUTINE-CHECKLIST in 22812 and 22822) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Imaging, images, doses and clinical records are held out by D-395 and D-396 (1) and no clinical feature is proposed.",
+          "T&T radiation-protection rules, personal dose monitoring, any reject-analysis requirement and radiographer registration are UNVERIFIED (ttNote and licensing, counsel) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2034.00-L125-reviewer-sonnet-L125.json",
+          "result": "PASS",
+          "sha256": "0098e12683ed2ecd5ec37cc632860ed591239c7e33cc58efd406d3278c5a7ad6",
+          "payloadSha256": "5782a310c82dc89d905e8a9ae96e2ef183932c7fb6d51e921a75d598870c9f6f",
+          "branchPath": "reviews/LEAN/REVIEW-29-2034.00-L125-reviewer-sonnet-L125.json",
+          "driveFileId": "1t_o9PRc_jkpv8DuEvyTKORq8P0y1IJib",
+          "receiptSha256": "0fc19be17303dbc23b3f5659f3096a97c9d33806029cc8a18eba08c76bc73313",
+          "receiptDriveFileId": "1W8HhRjZGwYRgCJ8RMzh79iRE6Cx3Hpg7",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2034.00-L125r2-reviewer-sonnet-L125.json",
+          "result": "PASS",
+          "sha256": "fcb9fdf8cae45230c7fc786c7f1975fe70ede157f94d9f14d8b761af7bfc190b",
+          "payloadSha256": "647173389007bfa30c926846499170f3ab5d93ecdbf0ac2ae5b5b41a76ecb0c9"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L125-followups.json",
+    "sourceFile": "followups.json (batch folder L125)",
+    "sha256": "7bd555b977aaa2d7b4d99e608c77e55bfbc847bdc8ddd899c10e3f131b8102d3",
+    "driveFileId": "1ruxA7xTOIlCdmTfy_NOK7eXhzRY4t6Y0",
+    "receiptSha256": "cba853aa6d0f2730bfd5ddded9d4199539e1b64e0658a028b7c3afc986cca5ce",
+    "receiptDriveFileId": "1B596vchoPFmkKY0Pnuc-KRyIROjktD9-",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment; every gap is restricted by D-395/D-396, held by an existing draft (SHIFT-ROTA with its L100 amendment, STAFF-HOURS-OVERNIGHT, PROGRAMME-PARTICIPATION, SLOT-CAPACITY, ROUTINE-CHECKLIST, EQUIPMENT-REGISTER, WORK-ORDER and others) or a planned item, or waits on a T&T source; the reviewer verified each named draft.",
+      "followups.json is recorded as LEAN-L125-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit c29862dc1; origin/main has since moved to eb5714597 (payment money column types only, PR #583)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:460 and :483); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row and no amendment; every gap is restricted by D-395/D-396, held by an existing draft (SHIFT-ROTA with its L100 amendment, STAFF-HOURS-OVERNIGHT, PROGRAMME-PARTICIPATION, SLOT-CAPACITY, ROUTINE-CHECKLIST, EQUIPMENT-REGISTER, WORK-ORDER and others) or a planned item, or waits on a T&T source; the reviewer verified each named draft.",
+    "followups.json is recorded as LEAN-L125-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit c29862dc1; origin/main has since moved to eb5714597 (payment money column types only, PR #583)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 248,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A139-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 250
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

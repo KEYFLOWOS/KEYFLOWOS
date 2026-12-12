@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L125",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.02-L125.json",
+  "sha256": "7814c3cd9796f1278ac72454d2edf9c05856ca6c0d1d429e0b51cd4bfd60c6d3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7bd555b977aaa2d7b4d99e608c77e55bfbc847bdc8ddd899c10e3f131b8102d3"
+ },
+ "checked": "Hospitalists 29-1229.02 only. Hashes verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 14 Core task texts, types, importances and task_statements/task_ratings row numbers (9193-9206; IM rows 80316-80433), occupation_data.csv:460 description, 17 software rows with the 9 listed (example, category, row) and the 8 left out, 6 Hot Technology rows and the one In Demand row (23359), no Supplemental task, relevance.csv:460. Product read on origin/main c29862dc1 (equal to current origin/main): all 67 cited paths exist and every cited line range is within the file; read about 70 cites by hand (bookings.service.ts overlap and same-day window, 396-452 reminder, 524-528 and 727-1012 completion follow-ups; review-solicitation.service.ts:38-44, 138 any price; cross-module-agent default task; bookings and crm and commerce controller module scopes; booking-form.tsx:245; Gmail dto/composer/rich text; documents controller/generator/status/approval time; taxonomy slugs; Asset Registry panel and content write gate; calendar create/Mark done; team presets and Only their book; approvals types at approval-request.service.ts:16-23 and operations write at approval.controller.ts:134-135; plans.ts staff 1/5/unlimited; healthcare-privacy routes with no web caller; Compliance page; v1-modules.ts Contact network, Call tasks, Projects, Contracts, Connections, Portal, Procurement; flow-router and flow-bridge prefixes; rulings D-381, D-395, D-396, D-399 and open questions OQ-A2-02/03/07 and OQ-MD-02 in BUILD-MAP-001.md and WORK-LEDGER.json). Rating: recounted by script 14 Core, 0 covered, 2 partial (17096, 17100), 12 missing; 17098 missing by analogy with L115r2 18353 and the reverse case (own staff, L118r2 7815, L123 18404) is explained; other rows consistent with L118r2, L119r2, L120r2, L123 certified clinical rows; no row calls a hidden module usable or counts one as coverage. Absolute claims replayed: domain-term counts reproduced by script (hospitalist, inpatient, locum, catheter 0; hospital 2; discharge 93; handover 1; admission 37 with test directories excluded; web 'prescri' 0 files), onboarding matcher replayed (all eight terms match no keyword), 'no v1 upload is filed against a contact, booking or document' (uploads are listed as including, not complete). roleAccess (document generator only for the lead hospitalist with operations write and settings read; the member has operations read), approvals (Time Off needs operations write; refund and expense request modules), ownedEvents (booking. only, all emitted) and ownedEventsNote (review email tied to contact email, not price), licensing and ttNote (UNVERIFIED, nothing stated as law). followups.json: no row, no amendment; every named draft (SHIFT-ROTA with L100 amendment, STAFF-HOURS-OVERNIGHT, PROGRAMME-PARTICIPATION, INCIDENT, STAFF-FILE, BOOKING-REASSIGN) and plan item (MD-HR-ROSTER-SERVER, MD-REV-INSTITUTION-BILLING-SERVER, MD-PARTY-ROLES-DESIGN, H1-E8-REFERRAL-SERVER, S3-E7-CONSENT-LEDGER-SCHEMA, MD-INT-CONTRACT-DESIGN, S3-E6-CREDENTIAL-SERVER, MD-KNOW-SOP-REGISTER-SERVER, MD-PRIV-NOTES-RULE-SERVER, KP2-HEALTH-INTAKE-BAR-SERVER/-WEB) exists, is todo where a plan item, and covers what is claimed; WORK-LEDGER (361 follow_ups) has no hospital, inpatient, referral, roster, on-call or handover row.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong O*NET fact, no wrong status, no false product claim and no missed core gap found. Both partial rows (17096 referral half, 17100 shift cover and procedures) do part of the duty on a v1-reachable page (contact tasks and Gmail composer; Bookings, Bookings > Performance, document generator at operations write). The ten clinical, teaching, learning and quality rows are missing under the rating rule and by D-395 and D-396 (1). Follow-ups: no new row and no amendment is right, because every gap is restricted by ruling, held by a named existing draft or planned item that covers it, or waits on a T&T source.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The consent-type list (hospitalists 17096 and the share-details approval; radiologic technologists approvals) reads 'whose types are marketing, transactional, call recording, WhatsApp, SMS and email' and is written as complete. That is the schema comment on ConsentRecord.consentType (schema.prisma:11397); the column is a free string and the code writes only marketing, recording or all (apps/server/src/modules/communications/consent.service.ts:31, omnichannel.controller.ts:241-248), with the channel (whatsapp, sms, email) held separately. The conclusion (no consent type for sharing a patient's details; Settings > Compliance lists messaging and call-recording consents, compliance/page.tsx:59-60, 121) is true; earlier certified batches used the same wording.",
+   "fix": "Say 'consent types the schema comment names include ...; the service writes marketing, recording or all' or add 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17096 says the specialist linked to the patient is not held and describes only the typed ContactRelationship (API-only; the network-tab-panel is imported by no page, true). It does not mention what a user can do today: the contact form has a free-text Referred by field (contact-form.tsx:710) shown on the contact panel and clickable to the referrer (contact-detail-info.tsx:138-139, 212-229), and Related contacts sharing a company name are listed (contact-detail-info.tsx:539-553). These do not make the row covered (referral out, with consent and outcome, is still not held), but the row should not read as if nothing links two contacts.",
+   "fix": "Add one clause: a patient or specialist can carry a free-text Referred by and appear under Related contacts by shared company name; only the typed link and the referral outcome are not held."
+  },
+  {
+   "severity": "minor",
+   "text": "The unlimited seat tier is called 'KeyFlow' in scopeStatement; the plan in plans.ts:418-420 has id KEYFLOW and name 'KEY Assistant' (Free 1, Flow 5, unlimited, plans.ts:342, 394, 442 are right).",
+   "fix": "Name it 'the top plan' or 'KEY Assistant'."
+  }
+ ]
+}

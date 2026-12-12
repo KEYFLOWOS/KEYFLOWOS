@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L125",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.02-L125r2.json",
+  "sha256": "19956f1acf6ed54e99dc22598a3b2f0a0c1f6ae4509ebd6b8cb7519caad236a0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7bd555b977aaa2d7b4d99e608c77e55bfbc847bdc8ddd899c10e3f131b8102d3"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1229.02-L125-reviewer-sonnet-L125.json",
+  "sha256": "76ec20a9ebab829f4f96eb330f10029ccd0bed15d2f45f77f4530bfdbbbc2a37",
+  "result": "PASS"
+ },
+ "checked": "Hospitalists r2 only. Hash verified, LEAN_OK, full field-by-field diff against r1 by script (batch, authorSession, revision, scopeStatement plan name, productGaps[6]=17096, approvals[4]); every revision.changes line matches a diff and nothing else differs apart from housekeeping. Read on c29862dc1: consent.service.ts:31, 37-45 (consentRecord.create is the only writer; grep of apps/server finds only two count() readers elsewhere), omnichannel.controller.ts:236-250 (unchecked cast at 241, 248), schema.prisma:11397 comment, use-contacts-pipeline.ts:156-163 (same company, lower-cased, first 10), contact-form.tsx:708-710, contact-detail-info.tsx:138-139, 211-231, 539-553, plans.ts:420 name KEY Assistant. Counts recomputed: 14 Core, 0 covered, 2 partial (17096, 17100), 12 missing; no new absolute found ('neither is a typed provider link' and 'no type the code or the comment names' are true).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on c29862dc1: all three r1 minors are repaired and every new claim is true. The consent list is now 'including', the code's three values are right, Related contacts and Referred by are described accurately and not counted as a typed provider link, and the plan is named KEY Assistant. Status unchanged; followups.json unchanged and still correct.",
+   "fix": "none"
+  }
+ ]
+}

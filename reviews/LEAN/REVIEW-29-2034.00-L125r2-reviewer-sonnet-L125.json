@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L125",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2034.00-L125r2.json",
+  "sha256": "647173389007bfa30c926846499170f3ab5d93ecdbf0ac2ae5b5b41a76ecb0c9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7bd555b977aaa2d7b4d99e608c77e55bfbc847bdc8ddd899c10e3f131b8102d3"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-2034.00-L125-reviewer-sonnet-L125.json",
+  "sha256": "0098e12683ed2ecd5ec37cc632860ed591239c7e33cc58efd406d3278c5a7ad6",
+  "result": "PASS"
+ },
+ "checked": "Radiologic technologists r2 only. Hash verified, LEAN_OK, full diff against r1 by script (batch, authorSession, revision, records[3], productGaps 5, 9, 15, 20, approvals[4]); each revision.changes line matches a diff and nothing else differs. Read on c29862dc1: schema.prisma:43-50 BookingStatus (PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW, UNCONFIRMED, as listed), consent.service.ts and omnichannel.controller.ts cites as in the hospitalists recheck, the 'controlled area' term gone from 22806, use-contact-actions.ts:217-221 and crm.controller.ts:1279-1282 for the task cite. Reject/repeat claim: grep of every followups file, PROGRAMME-PLAN-001, WORK-LEDGER and BUILD-MAP-001 finds no retake, repeat-count or reject-rate item, so 'no draft or plan item holds it' is true and ROUTINE-CHECKLIST is correctly limited to dated check results. Counts recomputed: 28 Core, 0 covered, 5 partial (22819, 22829, 22828, 22823, 22824), 23 missing; no new absolute found.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on c29862dc1: all r1 minors are repaired and every new claim is true. 22829 now says what v1 holds and that none is a study worklist (still partial), 'controlled area' is removed, the reject and repeat count is no longer mapped to ROUTINE-CHECKLIST and is marked held by no draft with T&T UNVERIFIED, and the consent list says 'including'. followups.json unchanged and still correct.",
+   "fix": "none"
+  }
+ ]
+}

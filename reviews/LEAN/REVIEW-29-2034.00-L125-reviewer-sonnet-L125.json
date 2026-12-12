@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L125",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2034.00-L125.json",
+  "sha256": "5782a310c82dc89d905e8a9ae96e2ef183932c7fb6d51e921a75d598870c9f6f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7bd555b977aaa2d7b4d99e608c77e55bfbc847bdc8ddd899c10e3f131b8102d3"
+ },
+ "checked": "Radiologic Technologists and Technicians 29-2034.00 only. Hash verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 28 Core task texts, types, importances and row numbers (task_statements.csv:9552-9579; IM rows 83250-83493), the two Supplemental tasks left out (22818, 22830, rows 9580-9581 and their ratings), occupation_data.csv:483, 23 software rows with the 9 listed and the 14 left out, 8 Hot Technology rows and one In Demand (23791), relevance.csv:483, source date 08/2026, no emerging task. Product read on origin/main c29862dc1 (equal to current origin/main): all cited paths exist with lines in range; read by hand the staff-less Service resource (bookings.service.ts:1366-1373) and public page staffId || undefined (book/[slug]/page.tsx:963-966), booking-form.tsx:245 requiring a staff member, reminder email conditions (396-452), Complete only on CONFIRMED (booking-detail-drawer.tsx:656-663), uploads.controller.ts:9-22 types and 10 MB, stock needing an owned warehouse (marketplace.service.ts:599-604) and Free warehouses 0 (plans.ts:357; Flow 3), the nine custom-field types (custom-field-definition.dto.ts:3-13), Only their book (team/page.tsx:615), Front desk and Staff presets, document generator (operations write via documents.controller.ts:21, Outputs tab, settings read door), approval-time-only (documents.service.ts:499-505), Asset Registry types and one expiry (asset-registry-panel.tsx:37-38, 108-119) and content write gate, calendar dialog payload and Mark done, the three addContactTask callers sending no assignee, Call tasks, Team performance, Connections and Contact network gates in v1-modules.ts, Settings > Compliance, Incident Report Template, QC Checklist, Health & Safety Policy and SOP taxonomy entries. Absolute claims replayed by script: radiograph, radiolog, x-ray, xray, fluoro, mammogra, radiation, dosimet, dicom, tomograph, sonogra, catheter 0 lines; contrast 18; 'Central (CT)' label; the 442 schema models with only EventCheckIn and AiQualitySignal matching check or quality; onboarding matcher replayed (all ten terms match no keyword); no booking path writes stock (L001). Rating: recounted 28 Core, 0 covered, 5 partial (22819, 22829, 22828, 22823, 22824), 23 missing; each partial tested: 22819 (contact, custom fields, notes, booking per study; treatment record held out), 22829 and 22828 (one booking list and one named radiographer per study; moving a booking and assignment with a deadline are not held and are named drafts), 22823 (generator protocol with Draft/In Review/Approved/Archived; review date and acknowledgement not held), 22824 (scheduling appointments; films and phones not claimed); consistent with L120r2 17250, 17249, 17236, 17239, 17243, L118r2 7811 and 7815, L123 18403 and 18404, L123r2 9387 and 9393, L115r2 18347 and 18351; no row calls a hidden module usable. roleAccess (document generator only for the lead radiographer with operations write and settings read; the radiographer has operations read), approvals (repair expense request filed at expenses write, decided at operations write; Approved records time only), ownedEvents (booking. only, emitted; the equipment-check event is marked intended, not emitted), review-email wording (contact email, not price), licensing and ttNote (UNVERIFIED; no dose limit, licence or regulation is stated as fact). followups.json: no row, no amendment; every named draft (SERVICE-PREP-INSTRUCTIONS with L102 and L113, SLOT-CAPACITY with its L020/L021/L100 amendments, SERVICE-CONSUMPTION, ROUTINE-CHECKLIST with L027 and L042, EQUIPMENT-REGISTER with L087, WORK-ORDER, INCIDENT, PROGRAMME-PARTICIPATION with L101, SHIFT-ROTA with L029, BOOKING-REASSIGN, WORK-ASSIGNMENT, STAFF-FILE with L020 and L099, BILL-PAY-APPROVAL) and plan item (MD-INV-BATCH-EXPIRY-SERVER, MD-KNOW-SOP-REGISTER-SERVER, H1-E8-REFERRAL-SERVER and others) exists and covers the claim; personal dose monitoring correctly left as UNVERIFIED as in L120r2.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong O*NET fact, no wrong status, no false product claim and no missed core gap found; the staff-less Service resource, the in-app staff requirement, the document generator gate, the Asset Registry and the hidden-module statements are all stated correctly. Follow-ups: no new row and no amendment is right; every gap is restricted by ruling, held by a named draft or planned item that covers it, or waits on a T&T source (radiation protection).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The consent-type list (hospitalists 17096 and the share-details approval; radiologic technologists approvals) reads 'whose types are marketing, transactional, call recording, WhatsApp, SMS and email' and is written as complete. That is the schema comment on ConsentRecord.consentType (schema.prisma:11397); the column is a free string and the code writes only marketing, recording or all (apps/server/src/modules/communications/consent.service.ts:31, omnichannel.controller.ts:241-248), with the channel (whatsapp, sms, email) held separately. The conclusion (no consent type for sharing a patient's details; Settings > Compliance lists messaging and call-recording consents, compliance/page.tsx:59-60, 121) is true; earlier certified batches used the same wording.",
+   "fix": "Say 'consent types the schema comment names include ...; the service writes marketing, recording or all' or add 'including'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22829 says 'Not held: a worklist of studies waiting to be done or reported'. The Bookings schedule and Today strip (today-strip.tsx) list the day's confirmed, not yet completed studies, which is a worklist of studies waiting to be done; only 'to be reported' is truly absent.",
+   "fix": "Reword to 'a worklist of studies waiting to be reported, and a message to a colleague tied to a study'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22806 describes the act of protection as including 'the controlled area' (with shielding, collimation, aprons and distance). It is descriptive trade practice, not stated as a legal duty, and ttNote states nothing as law, so it is not a hold, but 'controlled area' is a regulatory term with no source cited.",
+   "fix": "Drop 'the controlled area' or mark the list as trade practice (UNVERIFIED)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22812 and the 22822 'Not held' list a reject and repeat count per radiographer or machine and map it to FU-ATLAS-ROUTINE-CHECKLIST, whose draft is about dated checks and readings, not image rejects. A reject count is derived from images, which D-395 keeps out, so the gap is restricted either way, but the named draft does not literally hold it.",
+   "fix": "Say the reject count follows the images (restricted by D-395) and that only the equipment-check results are held by ROUTINE-CHECKLIST."
+  }
+ ]
+}
