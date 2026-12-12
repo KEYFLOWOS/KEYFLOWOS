@@ -137,7 +137,8 @@ export class RetainerService {
     // hours means the same thing, so it takes the same path rather than a
     // special case.
     const included = retainer.includedHours ?? 0;
-    const perHourRate = included > 0 ? retainer.monthlyAmount / included : retainer.monthlyAmount;
+    const monthlyAmount = Number(retainer.monthlyAmount);
+    const perHourRate = included > 0 ? monthlyAmount / included : monthlyAmount;
     const amountBilled = data.amountBilled ?? (hoursUsed > included
       ? (hoursUsed - included) * perHourRate
       : 0);
@@ -192,7 +193,7 @@ export class RetainerService {
       this.prisma.client.retainerPeriod.aggregate({
         where: { retainer: { businessId }, status: { in: ['INVOICED', 'PAID'] } },
         _sum: { amountBilled: true },
-      }).then(r => r._sum.amountBilled ?? 0),
+      }).then(r => Number(r._sum.amountBilled ?? 0)),
     ]);
 
     return { total, active, totalRevenue };

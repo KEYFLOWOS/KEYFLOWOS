@@ -1563,14 +1563,14 @@ model GenomeFinanceSnapshot {
 
   currency String @default("TTD")
 
-  revenue            Float? @map("revenue")
-  grossProfit        Float? @map("gross_profit")
-  netProfit          Float? @map("net_profit")
+  revenue            Decimal? @map("revenue") @db.Decimal(18, 4)
+  grossProfit        Decimal? @map("gross_profit") @db.Decimal(18, 4)
+  netProfit          Decimal? @map("net_profit") @db.Decimal(18, 4)
   monthlyExpenses    Float? @map("monthly_expenses")
   cashOnHand         Float? @map("cash_on_hand")
   accountsReceivable Float? @map("accounts_receivable")
   accountsPayable    Float? @map("accounts_payable")
-  taxReserve         Float? @map("tax_reserve")
+  taxReserve         Decimal? @map("tax_reserve") @db.Decimal(18, 4)
 
   grossMarginPercent Float? @map("gross_margin_percent")
   netMarginPercent   Float? @map("net_margin_percent")
@@ -6034,10 +6034,10 @@ model PreOrder {
   customerPhone String? @map("customer_phone")
 
   quantity      Int     @default(1)
-  unitPrice     Float   @map("unit_price")
-  depositAmount Float?  @map("deposit_amount")
+  unitPrice     Decimal   @map("unit_price") @db.Decimal(18, 4)
+  depositAmount Decimal?  @map("deposit_amount") @db.Decimal(18, 4)
   depositPaid   Boolean @default(false) @map("deposit_paid")
-  total         Float
+  total         Decimal @db.Decimal(18, 4)
   currency      String  @default("TTD")
 
   status       String    @default("PENDING")
@@ -8443,8 +8443,8 @@ model CommunityQuoteRequest {
 
   title        String
   description  String
-  budgetMin    Float?    @map("budget_min")
-  budgetMax    Float?    @map("budget_max")
+  budgetMin    Decimal?    @map("budget_min") @db.Decimal(18, 4)
+  budgetMax    Decimal?    @map("budget_max") @db.Decimal(18, 4)
   currency     String    @default("TTD")
   timeline     String?
   attachments  String[]  @default([])
@@ -8802,7 +8802,7 @@ model SeoPage {
   bounceRate         Float @default(0) @map("bounce_rate")
   avgSessionDuration Float @default(0) @map("avg_session_duration")
   conversions        Int   @default(0)
-  revenue            Float @default(0)
+  revenue            Decimal @default(0) @db.Decimal(18, 4)
 
   productId String? @map("product_id")
   serviceId String? @map("service_id")
@@ -9625,7 +9625,7 @@ model TimeCostEntry {
 
   minutes    Int
   costRate   Float?  @map("cost_rate") // per-hour cost in business currency
-  costAmount Float?  @map("cost_amount") // computed = minutes/60 * costRate
+  costAmount Decimal?  @map("cost_amount") @db.Decimal(18, 4) // computed = minutes/60 * costRate
   currency   String  @default("TTD")
   notes      String?
   source     String  @default("manual") // manual | timer | import
@@ -9661,7 +9661,7 @@ model StorefrontConversionDaily {
   checkouts Int    @default(0)
   orders    Int    @default(0)
   bookings  Int    @default(0)
-  revenue   Float  @default(0)
+  revenue   Decimal  @default(0) @db.Decimal(18, 4)
   currency  String @default("TTD")
 
   createdAt DateTime @default(now()) @map("created_at")
@@ -10696,7 +10696,7 @@ model ProjectMilestone {
 
   title       String
   description String?
-  amount      Float?
+  amount      Decimal? @db.Decimal(18, 4)
   dueDate     DateTime? @map("due_date")
   completedAt DateTime? @map("completed_at")
   invoiceId   String?   @map("invoice_id")
@@ -10756,7 +10756,7 @@ model RetainerAgreement {
 
   contactId     String    @map("contact_id")
   name          String
-  monthlyAmount Float     @map("monthly_amount")
+  monthlyAmount Decimal     @map("monthly_amount") @db.Decimal(18, 4)
   startDate     DateTime  @map("start_date")
   endDate       DateTime? @map("end_date")
   includedHours Float?    @map("included_hours")
@@ -10785,7 +10785,7 @@ model RetainerPeriod {
   periodEnd    DateTime @map("period_end")
   hoursUsed    Float    @default(0) @map("hours_used")
   hoursBilled  Float    @default(0) @map("hours_billed")
-  amountBilled Float    @default(0) @map("amount_billed")
+  amountBilled Decimal    @default(0) @map("amount_billed") @db.Decimal(18, 4)
   status       String   @default("PENDING") // PENDING, INVOICED, PAID
   invoiceId    String?  @map("invoice_id")
 
@@ -12140,9 +12140,9 @@ model KeystoreServiceOrder {
   pricingTier    String    @map("pricing_tier")
   selectedAddons Json      @default("[]") @map("selected_addons")
   briefAnswers   Json      @default("[]") @map("brief_answers")
-  estimatedPrice Float     @default(0) @map("estimated_price")
-  finalPrice     Float?    @map("final_price")
-  depositAmount  Float?    @map("deposit_amount")
+  estimatedPrice Decimal     @default(0) @map("estimated_price") @db.Decimal(18, 4)
+  finalPrice     Decimal?    @map("final_price") @db.Decimal(18, 4)
+  depositAmount  Decimal?    @map("deposit_amount") @db.Decimal(18, 4)
   depositPaid    Boolean   @default(false) @map("deposit_paid")
   invoiceId      String?   @map("invoice_id")
   deliveryDueAt  DateTime? @map("delivery_due_at")
