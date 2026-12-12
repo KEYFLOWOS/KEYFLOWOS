@@ -486,7 +486,7 @@ export class BusinessGraphService {
     const monthlyRev = monthlyPaid._sum.total ?? 0;
     const avgInvoice = invoiceCount > 0 ? totalRevenue / invoiceCount : 0;
     const totalExpMonth = expensesMonth._sum.amount ?? 0;
-    const totalBudgetAmt = totalBudget._sum.amount ?? 0;
+    const totalBudgetAmt = Number(totalBudget._sum.amount ?? 0);
     const budgetUtil = totalBudgetAmt > 0 ? (totalExpMonth / totalBudgetAmt) * 100 : 0;
     const utilizationRate = totalBookingsMonth > 0
       ? (completedBookingsMonth / totalBookingsMonth) * 100

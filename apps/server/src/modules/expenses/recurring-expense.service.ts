@@ -588,7 +588,7 @@ export class RecurringExpenseService implements OnModuleInit, OnModuleDestroy {
     await this.expensesSvc.createExpense({
       businessId,
       description: rec.description,
-      amount: rec.amount,
+      amount: Number(rec.amount),
       currency: rec.currency,
       date: now,
       vendor: rec.vendor ?? undefined,
