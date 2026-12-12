@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L122",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-9021.00-L122.json",
+  "sha256": "10dd312ceb14043e36da7b1ccdbfd0a0e1edc3eab8bb0066cc7ee12e9fd87958"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "caa5da628d470950c7a0f1cac0e651b1c049f9ed9b2db36ffb1df0396db03114"
+ },
+ "result": "PASS",
+ "checked": "29-9021.00 only. Hashes verified; lean_check LEAN_OK. All 16 tasks, ids and statements against task_statements.csv:9914-9929, every taskType empty, task_ratings.csv has no row for the occupation so importance null everywhere; 14 tools against software_skills.csv rows 24212-24320 (109 rows; Excel 24269 is Hot Y and In Demand Y); status counts 0 covered, 6 partial (22905, 22903, 22904, 22901, 22897, 22909), 10 missing, recounted by script. On origin/main c29862dc1 (archive extracted): D-395 and D-396 text at BUILD-MAP-001.md:1400-1401 (incl. (1) and (5) Medical Board); OQ-A2-02/03/07 open and OQ-MD-02 answered by D-399 at the cited WORK-LEDGER lines; S3-HD-*, S3-E6-RELEASE-REGISTER-SERVER, MD-* plan ids at the cited lines, all todo. Domain-term greps re-run (medical record, master patient, health information, release of information, diagnosis code, ICD-10, DRG, tumour: 0; HIPAA 1, health record 1). Product reads: team-audit write-method filter (:60-61), no web caller of identity/mfa or healthcare-privacy, note maxLength 10000, privacy tier default STANDARD and PUT tier at settings admin, document generator at operations write (documents.controller.ts:21) with its Settings > Business profile > Outputs door, taxonomy rows by line, Staff preset and STAFF_DENIED, Front desk preset, Only their book, Activity tab, contact search fields and smart-list filters, saved views, export built in browser, no assignee in contact-task forms, calendar dialog without attendees and Mark done, performance-view counts, approvals types, StaffMember fields, documents status options, nav-config module arrays (Reports needs revenue AND analytics via every()). ownedEvents contact. has emitters (crm.service.ts:989, 1505) forwarded by the bridge; coding. and claim. are routed with no emitter. Onboarding matcher replayed: all six medical phrases match no keyword. roleAccess: the one role using the generator holds operations write and settings read; no unsourced law, licence or regulated claim (ttNote and licensing UNVERIFIED, D-396 (5) cited correctly).",
+ "followupVerdicts": "Follow-ups: no new row, confirmed (every referenced FU-ATLAS-* id exists in an earlier lean followups file or WORK-LEDGER; every planned item id sits at the cited PROGRAMME-PLAN-001.json line with status todo; D-395, D-396, D-399, OQ-A2-02/03/07 open, OQ-MD-02 answered all read on origin/main). The one amendment to L070 FU-ATLAS-FARM-PRODUCTION-RECORD is additive and new: no earlier file amends that row (only L070 itself, L079 and L117 mention it), no earlier draft covers aquaculture counts, log lots or per-truck timber loads, and the row's tasks and importances (23341 4.46, 23344 4.29, 23353 3.98, 23350 4.04, 23357 3.76) match the CSV. ITEM-CUSTODY and WORK-ORDER amendments do not touch it.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified, no defect: the strict record rule is applied consistently. Every row whose record is clinical (22900, 22907, 22906, 22894, 22895) is missing by D-395/D-396 (1) and no partial row treats clinical-record handling as supported: 22903 splits the non-clinical index from the chart, 22905 states that read and export are not logged and that clinical text can still be typed into notes (a risk, not coverage), 22909 excludes procedure codes. The delivery of absolute claims holds: 'custom field cannot be searched or filtered' (search list use-database-state.ts:480-489 omits custom fields; smart lists filter status, tags, source, age), 'v1 files no upload against a contact' (uploads are generic, listed as not complete), 'Compliance page lists messaging consents only'.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Custom-field types are given as 'Text, Number, Date or Select' (rows 22903, 22896, records basis) and cited to crm-custom-fields.controller.ts:44-47, which is the create route; the type list is CUSTOM_FIELD_TYPES in the DTO and also holds TEXTAREA, MULTI_SELECT, CHECKBOX, URL, EMAIL and more. The four named are real, so no row is wrong.",
+   "fix": "Say 'such as' or cite the DTO list."
+  },
+  {
+   "severity": "minor",
+   "text": "22901 (manage or supervise the clerks) is rated partial on Team access, time-off approval, a calendar meeting and generated HR letters. Under the rating rule directing people is a judgement act, and the sibling 45-1011 rows (monitoring and disciplining workers, conferring) are missing. The row is defensible because access control and time-off approval are record acts a page does, so no hold.",
+   "fix": "Optionally name which part is the record act so the rating reads consistently across batches."
+  },
+  {
+   "severity": "minor",
+   "text": "The document-status row says the service records 'the time of the change, not who made it' (documents.service.ts:504); the approvedAt write is at :504 but DocumentVersion also has an approvedBy column that nothing sets, which is the more exact statement.",
+   "fix": "Optional rewording."
+  }
+ ]
+}

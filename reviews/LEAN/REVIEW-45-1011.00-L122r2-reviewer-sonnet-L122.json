@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L122",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-1011.00-L122r2.json",
+  "sha256": "e53e0520bbc91ec41a072f65d3ac6b9dd350ed9b807886ee838ec5fbbdd5d303"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e47ce7d009607ebf67338968a32df88679e3aa123dfeb19daa1afa585e57cb20"
+ },
+ "priorReview": {
+  "file": "REVIEW-45-1011.00-L122-reviewer-sonnet-L122.json",
+  "sha256": "c63d9d6b2ade8f587094c559eaa20dea1b53563c1fc7d2376b6ce31da9ffb548",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "45-1011.00 r2 delta. Hashes verified; lean_check LEAN_OK. Diff against r1: only 23341/23353 (all six adjustment reasons, match inventory-command-center.tsx:1964-1971), 23354 and 23356 text, 23350/23352/23357/23366 partial to missing, roleAccess and approvals time-off, productGapsNote, amendment cross-reference, plus housekeeping. Time off: time_off maps to operations and filing needs operations write (approval-request.service.ts:23, 111-122), step approver :293-302, Staff preset gives operations read (team/page.tsx:126): true; supervisor no longer named as approver, owner roleAccess matches. Staff-less booking now attributed to public booking pages (book/[slug]/page.tsx:966, also book/page.tsx, public/book, widgets/booking) with the in-app form requiring staff: true. Counts recounted by script: 0 covered, 8 partial (23340, 23341, 23353, 23354, 23356, 23359, 23362, 23363), 19 missing. Remaining partials re-tested: record, schedule, count, purchase or reading duties; 23353 rests on the stock transfer, acceptable. Amendment cross-reference to L083 FU-ATLAS-WASTE-LOAD-DISPOSAL part (2) exists in lean-L083/followups-r2.json and ledger A098 exists; amendment stays additive. No new false absolute claim.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All claimed changes verified and no unlisted content change found.",
+   "fix": "None."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L122",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-9021.00-L122r2.json",
+  "sha256": "57f4a065f1f44c551aafed18ccb14fa233da823eb2cb68f8b4073a40d01adf51"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e47ce7d009607ebf67338968a32df88679e3aa123dfeb19daa1afa585e57cb20"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-9021.00-L122-reviewer-sonnet-L122.json",
+  "sha256": "ef28f6044c0df421389b5acf3cd003f3fdc5c1cc13f5f47036be989ef965f598",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "29-9021.00 r2 delta. Hashes verified; lean_check LEAN_OK. Field-by-field diff of r2 against r1: only the listed changes plus housekeeping (batch, authorSession, timing.r2Utc, revision, records basis, productGapsNote). Custom-field types: all nine match CUSTOM_FIELD_TYPES (custom-field-definition.dto.ts:3-13) and the web FIELD_TYPES (custom-fields/page.tsx:37-47). 22901 partial to missing: reasonable under the rating rule (supervision); Time Off cites approval-request.service.ts:111-122 (filing needs operations write) and :293-302 (step approver) read and true. 22895: public booking page posts staffId || undefined (book/[slug]/page.tsx:966) and the in-app form requires staff (booking-form.tsx:245), so the attribution is true. Counts recounted by script: 0 covered, 5 partial (22905, 22903, 22904, 22897, 22909), 11 missing. Remaining partials re-tested: each is a record, index, statistics or document duty with a reachable page doing part of it and the clinical part held out by D-395/D-396. No new false absolute claim found; r2 grep note says 'only from the public booking page' was corrected.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All claimed changes verified and no unlisted content change found.",
+   "fix": "None."
+  }
+ ]
+}

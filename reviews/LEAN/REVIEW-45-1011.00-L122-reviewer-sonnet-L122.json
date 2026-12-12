@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L122",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-45-1011.00-L122.json",
+  "sha256": "4b3778cdae00775c1313fdceb7106d0fb70df11dcdda2f1509b4903ea3addc86"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "caa5da628d470950c7a0f1cac0e651b1c049f9ed9b2db36ffb1df0396db03114"
+ },
+ "result": "PASS",
+ "checked": "45-1011.00 only. Hashes verified; lean_check LEAN_OK. 27 Core tasks (23340-23366) against task_statements.csv:13405-13431: ids, statements, taskType Core and every IM importance match task_ratings.csv; the 3 untyped tasks (23367-23369, lines 13432-13434) are correctly left out with reasons; no emerging task; 11 tools against software_skills.csv rows 28475-28495 (21 rows). Status counts 0 covered, 12 partial, 15 missing recounted by script. Each partial row tested against the rating rule (partial only where a reachable page does part of the duty itself): 23340, 23341, 23354, 23356, 23359, 23362, 23363 are record, schedule, count or purchase duties and stand; 23350, 23352, 23353, 23357 and 23366 are borderline and noted below; the 15 missing rows (feeding, treating, observing, inspecting, driving, issuing, training, conferring, overseeing) were checked for the reverse error and none has a page doing part of the duty itself. Product reads on c29862dc1: plans.ts warehouses 0 on Free (:357, plan FREE) and RequirePlanLimit('warehouses') at the warehouse door, staffMembers 1 and 5, InventoryStock.quantity Int, stock adjust reasons, TRANSFER_OUT/IN, invoice path does not decrement stock (decrements are in store checkout and shipment only), Gmail send DTO has to, subject, htmlBody and no attachment, composer sends one email per recipient, booking form needs staffId (booking-form.tsx:245), staff-less service booking via bookings.service.ts:1366-1373, Asset Registry types, no updateBusinessAsset caller, document-taxonomy rows 201, 227, 238-243, 282 (Incident Report Template is a generated document, stated as such), 296, 302, 310, approvals types and operations-write decisions, v1 gate keys (continental_ops, payroll, time_tracking, budgets, procurement, projects, marketing, events, store). ownedEvents bill. and expense. have emitters on a v1 path (expenses.service.ts:687, 692, 894) and are bridged; inventory.low and inventory.out are emitted only from store fulfilment (callers at fulfillment-routing.service.ts:854 and marketplace.service.ts:2513), correctly left out; calendar_event.* not matched by /^calendar\\./. Domain-term greps re-run (aquacult, fishery, shellfish, forestry, timber, livestock, pesticide, poultry, cattle, foreman, timesheet: all 0). Onboarding matcher replayed for the nine farm phrases: no keyword. Delivery-note wording: row 23359 and the final-check note say DeliveryNote sits in Continental operations, deferred by the v1 gate (v1-modules.ts:342-345), not that it is usable. No law, licence or regulated claim is stated (ttNote and licensing UNVERIFIED).",
+ "followupVerdicts": "Follow-ups: no new row, confirmed (every referenced FU-ATLAS-* id exists in an earlier lean followups file or WORK-LEDGER; every planned item id sits at the cited PROGRAMME-PLAN-001.json line with status todo; D-395, D-396, D-399, OQ-A2-02/03/07 open, OQ-MD-02 answered all read on origin/main). The one amendment to L070 FU-ATLAS-FARM-PRODUCTION-RECORD is additive and new: no earlier file amends that row (only L070 itself, L079 and L117 mention it), no earlier draft covers aquaculture counts, log lots or per-truck timber loads, and the row's tasks and importances (23341 4.46, 23344 4.29, 23353 3.98, 23350 4.04, 23357 3.76) match the CSV. ITEM-CUSTODY and WORK-ORDER amendments do not touch it.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The L070 amendment is additive: it adds dated aquaculture counts per pond or tank batch (stocked, reared, lost, harvested, released, sold, shipped by count and weight) and forestry stands as places, log lots by species, grade, length and volume, and a load per truck trip checked against a transport schedule, without changing parts (1) to (6). The note correctly keeps owner ruling first (D-263, BUILD-MAP-001.md:1270), marks load.dispatched and load.received as intentions emitted by nothing, and states T&T permit, licence and tally rules as UNVERIFIED with no rule asserted. The L079 'withdrawn' remark was checked and rightly not followed (L117 still references the draft as live).",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment's per-truck-trip load (truck, driver, destination, ticket, volume) has the same shape as part (2) of L083 FU-ATLAS-WASTE-LOAD-DISPOSAL, which the author's index search did not name. It is a different domain (timber to a mill), so not a duplicate, but the shared load record should be cross-referenced when the owner rules.",
+   "fix": "Add 'same load shape as L083 FU-ATLAS-WASTE-LOAD-DISPOSAL part (2)' to the amendment's dependsOn."
+  },
+  {
+   "severity": "minor",
+   "text": "Borderline partial ratings: 23366 rests on spend-by-category and a Budget Template, neither of which holds or monitors a budget figure (Budgets is deferred); 23350 and 23357 rest on an email or calendar event for what is partly speech and driving; 23352 on a calendar event. Each states what is not held, and the same workaround is not counted for the sibling 'confer' rows, so the pattern is explained in productGapsNote and I do not hold.",
+   "fix": "Optionally mark 23366 missing for consistency with the deferred-budget wording."
+  },
+  {
+   "severity": "minor",
+   "text": "The approvals row 'Grant a worker time off' names 'Supervisor or owner' as approver, but the supervisor role in roleAccess holds no operations module and the approve route needs operations write (approval.controller.ts:134-135); the roleAccessNote says the supervisor needs the owner's grants for this, so the row should read owner, or the supervisor needs operations write added.",
+   "fix": "Change the approver to Owner or add operations write to the supervisor."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 23340, 23352 and 23354 say a worker's day or a truck day can be a booking of a service with no staff member; the in-app booking form requires a staff member (booking-form.tsx:245), so a staff-less booking arises only from the public booking page, which posts staffId || undefined. Row 23354's wording does not name the route. Some cites are loose ranges (commerce.controller.ts:1291-1298 spans the quote decorators; bookings/page.tsx:195 is the staff filter state).",
+   "fix": "Name the route or drop the staff-less booking from the in-app workaround; tighten the two cites."
+  }
+ ]
+}

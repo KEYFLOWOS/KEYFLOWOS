@@ -1,0 +1,182 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A138-r1",
+  "ledgerSequence": "A138",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L122",
+  "timestampUtc": "2026-12-12T18:57:06Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L122",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-9021.00",
+    "45-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-9021.00",
+      "title": "Health Information Technologists and Medical Registrars",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L122r2",
+      "authorBatch": "L122",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-9021.00-L122r2.json",
+        "sha256": "57f4a065f1f44c551aafed18ccb14fa233da823eb2cb68f8b4073a40d01adf51",
+        "bytes": 69982,
+        "driveFileId": "1MD_xlRdHKYxkQw87umsoGCR0UZi-y2DY",
+        "receiptFile": "LEAN-29-9021.00-L122r2-receipt.json",
+        "receiptSha256": "b509e4128a668cd5f6da80364c7ae53059f2d5330ed3f9e68c917d7abbd147bc",
+        "receiptDriveFileId": "1wC1lip-yW3mIzOaeLSxB8lgLnAHwbbOx"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L122",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-9021.00-L122r2-reviewer-sonnet-L122.json",
+        "sha256": "90f0c3a121fa4c95383e6d77567ffa7d6e6d7aba70eff1732095ac99b606b41f",
+        "branchPath": "reviews/LEAN/REVIEW-29-9021.00-L122r2-reviewer-sonnet-L122.json",
+        "driveFileId": "1kYIdA6T7HgVR9dlOrdW8KAZcYjALHMvy",
+        "receiptSha256": "049535a6d1d3b89a77f559597f384320ebc04b9992ad8ff2ab338da4452ef0c5",
+        "receiptDriveFileId": "1LC8Iad8LWm1YHhMJNFhK1-HYe2yy12BN",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52, relevance.csv:503, flag NO_RATINGS). The r1 payload (LEAN-29-9021.00-L122.json, sha256 10dd312ceb14043e36da7b1ccdbfd0a0e1edc3eab8bb0066cc7ee12e9fd87958, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were an incomplete custom-field type list (Text, Number, Date or Select) and a borderline partial (22901); we certify no incomplete list written as complete. The r2 change (revision {of L122, r 2}): all nine custom-field types are listed (Text, Textarea, Number, Date, Select, Multi Select, Checkbox, URL and Email; custom-field-definition.dto.ts:3-13); 22901 (manage or supervise the clerks) moves partial to missing, since directing clerks is supervision, and the time-off text cites approval-request.service.ts:111-122 (filing) and :293-302 (named-step approver); 22895 attributes the staff-less booking to the public booking pages (book/[slug]/page.tsx:966), the in-app form requiring a staff member (booking-form.tsx:245); status unchanged (missing). Counts moved from 6 partial / 10 missing (r1) to 5 partial / 11 missing (r2). The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it with no finding. Rated set: all 16 tasks (task_statements.csv:9914-9929); none has a task type and task_ratings.csv has no importance row for this occupation, so every importance is null and none is left out. Most missing rows cite D-395/D-396 (BUILD-MAP-001.md:1400-1401), which keep clinical records out of the product. Gaps (from the r2 dossier): 5 partial (22905, 22903, 22904, 22897, 22909), 11 missing (22900, 22907, 22906, 22894, 22895, 22901, 22908, 22896, 22898, 22902, 22899); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-9021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the incomplete custom-field type list; the borderline partial 22901; the document-status row naming approvedAt but not the unset approvedBy column) were repaired in r2 or have no effect on any status; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Clinical content (medical records, diagnosis and procedure coding, release of information, tumour registry) is held out by D-395 and D-396 (1) and no clinical feature is proposed.",
+          "T&T health-records retention, data protection, Medical Board rules and any registrar licence are UNVERIFIED (ttNote and licensing, counsel) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-9021.00-L122-reviewer-sonnet-L122.json",
+          "result": "PASS",
+          "sha256": "ef28f6044c0df421389b5acf3cd003f3fdc5c1cc13f5f47036be989ef965f598",
+          "payloadSha256": "10dd312ceb14043e36da7b1ccdbfd0a0e1edc3eab8bb0066cc7ee12e9fd87958",
+          "branchPath": "reviews/LEAN/REVIEW-29-9021.00-L122-reviewer-sonnet-L122.json",
+          "driveFileId": "1_vmwB5rdFZKd9ZRAci38WuHSf0atCVx_",
+          "receiptSha256": "c80d63a370bf60c06c635b917b2e1ed6a9c047f688857e56f9bff5bd13b4af1b",
+          "receiptDriveFileId": "1df_4LxBvCnC-frfxDvjt646YKoiuy6st",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-9021.00-L122r2-reviewer-sonnet-L122.json",
+          "result": "PASS",
+          "sha256": "90f0c3a121fa4c95383e6d77567ffa7d6e6d7aba70eff1732095ac99b606b41f",
+          "payloadSha256": "57f4a065f1f44c551aafed18ccb14fa233da823eb2cb68f8b4073a40d01adf51"
+        }
+      }
+    },
+    {
+      "id": "45-1011.00",
+      "title": "First-Line Supervisors of Farming, Fishing, and Forestry Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L122r2",
+      "authorBatch": "L122",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-45-1011.00-L122r2.json",
+        "sha256": "e53e0520bbc91ec41a072f65d3ac6b9dd350ed9b807886ee838ec5fbbdd5d303",
+        "bytes": 88658,
+        "driveFileId": "1tm_yHisKK_P9unWeIbQ3EErD_UEpGsS9",
+        "receiptFile": "LEAN-45-1011.00-L122r2-receipt.json",
+        "receiptSha256": "a821c4a6df93122edcef6d1d6a03beed056901bf55e8b376a57c62dfc2c66d54",
+        "receiptDriveFileId": "19QdMweZroRGXsetyJZfzpK4DIUQZy_ak"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L122",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-45-1011.00-L122r2-reviewer-sonnet-L122.json",
+        "sha256": "93b90a1adf72cb15deadf5fa7b4a13ee2f20d6861a4f8fc4ae1b3533c7aa1634",
+        "branchPath": "reviews/LEAN/REVIEW-45-1011.00-L122r2-reviewer-sonnet-L122.json",
+        "driveFileId": "1FC9JkCn88EiqUQpwd7rPFyGFV-kFDo4c",
+        "receiptSha256": "bf63e0ee15e64a8e65088cf81c8c4b8557c87357b0c03a9e7e3f02ac037e7fa7",
+        "receiptDriveFileId": "1c51qYbuU-Glzk8-tdropHtB6SGDU1oXK",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 51.5, relevance.csv:697). The r1 payload (LEAN-45-1011.00-L122.json, sha256 4b3778cdae00775c1313fdceb7106d0fb70df11dcdda2f1509b4903ea3addc86, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were a time-off approver (the supervisor) without the needed permission, a staff-less booking workaround not available in the in-app form, four borderline partials (23350, 23352, 23357, 23366), an incomplete list (stock adjustment reasons, \"and others\"), and a missing cross-reference to L083. The r2 change (revision {of L122, r 2}): the time-off approver is the owner or farm manager (the Staff preset gives operations read only, team/page.tsx:126; time_off needs operations write, approval-request.service.ts:23, 111-122, approval.controller.ts:134-135), matched in owner roleAccess and row 23356; 23354 attributes the staff-less booking to the public booking pages (book/[slug]/page.tsx:966), the in-app form requiring staff (booking-form.tsx:245); 23352, 23350, 23357 and 23366 move partial to missing; 23353 stays partial (stock transfer between storage areas); the stock adjustment reasons list all six (inventory-command-center.tsx:1966-1971) in 23341 and 23353; the FARM-PRODUCTION-RECORD amendment cross-references L083 FU-ATLAS-WASTE-LOAD-DISPOSAL part (2). Counts moved from 12 partial / 15 missing (r1) to 8 partial / 19 missing (r2). The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it with no finding. Rated set: all 27 Core tasks (task_statements.csv:13405-13431) with their O*NET importances; the 3 untyped tasks 23367-23369 (:13432-13434) are left out with reasons. Gaps (from the r2 dossier): 8 partial (23340, 23341, 23353, 23354, 23356, 23359, 23362, 23363), 19 missing (23342, 23343, 23344, 23345, 23346, 23347, 23348, 23349, 23350, 23351, 23352, 23355, 23357, 23358, 23360, 23361, 23364, 23365, 23366); 0 covered. The delivery-note record sits in Continental operations, which the v1 gate defers (v1-modules.ts:342-345); it is not counted as usable. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 45-1011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the supervisor as time-off approver without operations write; the staff-less booking not reachable from the in-app form; borderline partials 23350, 23352, 23357, 23366; the missing cross-reference to L083 FU-ATLAS-WASTE-LOAD-DISPOSAL part (2); two loose cite ranges) were repaired in r2 and in followups-r2.json or have no effect on any status; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Farms, fisheries and logging sit outside the v1 wedge (D-263, BUILD-MAP-001.md:1270); the owner rules first on scope.",
+          "T&T permits, licences, timber tallies, fish-release records and pesticide rules are UNVERIFIED (ttNote and licensing, counsel) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-45-1011.00-L122-reviewer-sonnet-L122.json",
+          "result": "PASS",
+          "sha256": "c63d9d6b2ade8f587094c559eaa20dea1b53563c1fc7d2376b6ce31da9ffb548",
+          "payloadSha256": "4b3778cdae00775c1313fdceb7106d0fb70df11dcdda2f1509b4903ea3addc86",
+          "branchPath": "reviews/LEAN/REVIEW-45-1011.00-L122-reviewer-sonnet-L122.json",
+          "driveFileId": "1WFI_3shLVeJgbDVBPDRFAd1ixKN39JA6",
+          "receiptSha256": "43ad97d90a35718259b6d6f272fb09e26f41f64c0bc895c7501009bc1f384b58",
+          "receiptDriveFileId": "1ki27ODPSH9mElg-BE06Ar4zZfWMxNKM0",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-45-1011.00-L122r2-reviewer-sonnet-L122.json",
+          "result": "PASS",
+          "sha256": "93b90a1adf72cb15deadf5fa7b4a13ee2f20d6861a4f8fc4ae1b3533c7aa1634",
+          "payloadSha256": "e53e0520bbc91ec41a072f65d3ac6b9dd350ed9b807886ee838ec5fbbdd5d303"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L122-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L122)",
+    "sha256": "e47ce7d009607ebf67338968a32df88679e3aa123dfeb19daa1afa585e57cb20",
+    "driveFileId": "1-VNbUHP24s_rY_TmfHtjVqwDH867QXxp",
+    "receiptSha256": "19cfe66d5e399ec63259bf35eecb7af122b91e3f0ba98d105acbaab94ebfa75e",
+    "receiptDriveFileId": "1VaK1URaj0TBf_isVwlyywoIlZIQIY0EO",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row.",
+      "One amendment, accepted: FU-ATLAS-FARM-PRODUCTION-RECORD (L070 draft) adds fish and shellfish counts per pond batch (stocked, reared, lost, harvested, released, sold, shipped) and forestry stands, log lots and truck loads checked against a transport schedule, cross-referencing L083 FU-ATLAS-WASTE-LOAD-DISPOSAL part (2), the per-truck load (certified in A098).",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L122-followups.json; followups.json (r1) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:503 and :697); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row.",
+    "One amendment, accepted: FU-ATLAS-FARM-PRODUCTION-RECORD (L070 draft) adds fish and shellfish counts per pond batch (stocked, reared, lost, harvested, released, sold, shipped) and forestry stands, log lots and truck loads checked against a transport schedule, cross-referencing L083 FU-ATLAS-WASTE-LOAD-DISPOSAL part (2), the per-truck load (certified in A098).",
+    "The delivery-note record sits in Continental operations, which the v1 gate defers; it is not counted as usable.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L122-followups.json; followups.json (r1) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 244,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A137-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 246
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
