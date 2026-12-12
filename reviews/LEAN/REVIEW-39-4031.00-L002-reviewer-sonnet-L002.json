@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L002",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-4031.00-L002.json",
+  "sha256": "51216e3fdca68d2380057853f6f3e6d57d134b8d1c47c5b34b54facad83b6368"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Checked clean: payload sha256 matches; lean_check LEAN_OK; every coreDuty id, text, Task Type, importance (task_ratings IM) and row cite matches O*NET 31.0 CSVs; every task of the occupation is either a core duty or listed out of scope; all 6 tools rows match software_skills.csv; relevance row matches relevance.csv. Every path:line product cite opened on the pinned commit 8c73a95f9 and supports its claim; none of the cited files changed between 8c73a95f9 and origin/main bdb9d351. covered/partial/missing statuses are truthful (no row says covered). roleAccess modules match module-vocabulary.ts:46-61 and the Front desk/Staff/Bookkeeper presets in team/page.tsx:126-167. approvals all moneyLimit null with honest product notes (authority matrix off by default, authority-matrix.types.ts:95-101). licensing unknown/UNVERIFIED with no source claimed.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "v1 visibility verified in packages/shared/src/v1-modules.ts: crm_network 161, helpdesk 189, events 222 (V1.3), waitlist 244, payroll 256 (V1.2), continental_ops 342, store 357-371 (D-263: quick sale and store orders only for a business that already has a marketplace order or quick sale), projects 512 (V1.2), procurement 658, suppliers 676. Every hidden-in-v1 claim in the dossier matches. No row calls a hidden capability usable. Capabilities the rows call usable (quotes and public quote link, bookings and public booking page, recurring invoices, contact custom fields, contact tasks, expenses and bills, refunds, team presets) are not in the hidden list.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents: emitters verified (booking.created/confirmed/completed/cancelled/rescheduled, quote.created/sent/accepted, invoice.created); bridge regexes at event-emitter-flow-bridge.service.ts:32,75,76; ROLE_HINTS owns only invoice. (line 27) and booking.requested (line 23), which nothing emits; no quote. rule. The claims are true and the prefixes are labelled author judgement.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked against origin/main bdb9d351 WORK-LEDGER.json (359 follow_ups) and L001 followups.json: no duplicate. FU-ATLAS-SLOT-CAPACITY confirmed (assertSlotFree, bookings.service.ts:1359-1383, keys on staffId, else serviceId; Service has no seats field, schema.prisma:3794-3818; OQ-E3-04 is open and related, not a duplicate). FU-ATLAS-INVOICE-STOCK confirmed (no stock writes in commerce, bookings or finance modules; writers are continental-ops, google-drive, marketplace, store-order only; commerce.service.ts:888-897 checks whole units only). FU-ATLAS-ENGAGEMENT-RECORD confirmed (custom fields: only ContactCustomFieldValue, schema.prisma:2706-2721; ContactRelationship is in crm_network, hidden v1-modules.ts:161-166; projects hidden to V1.2). FU-ATLAS-INSTALMENT-PLAN confirmed (RecurringInvoice has no link to a quote or invoice total, schema.prisma:5176-5188; recurring billing is reachable in v1).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Dossier is pinned to 8c73a95f9; origin/main is now bdb9d351. No cited file changed, so all cites still hold.",
+   "fix": "Optional: note the re-check."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 3334: 'text, select and date facts' cites schema.prisma:2690-2701, where CustomFieldDefinition.type is a free String (comment names SELECT/MULTI_SELECT only); date is not shown by that cite.",
+   "fix": "Say 'text and select' or cite the type list."
+  }
+ ]
+}
