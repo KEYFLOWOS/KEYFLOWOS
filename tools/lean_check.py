@@ -25,9 +25,13 @@ TT = {"VERIFIED", "PARTLY_VERIFIED", "UNVERIFIED", "PARTLY_VERIFIED_IN_PRODUCT_O
 
 
 def tasks_for(onet_dir, occ):
-    p = os.path.join(onet_dir, "Task Statements.csv")
-    if not os.path.exists(p):
-        p = os.path.join(onet_dir, "Task_Statements.csv")
+    p = None
+    for name in ("Task Statements.csv", "Task_Statements.csv", "task_statements.csv"):
+        if os.path.exists(os.path.join(onet_dir, name)):
+            p = os.path.join(onet_dir, name)
+            break
+    if p is None:
+        raise SystemExit(f"LEAN_PROBLEMS: no O*NET task statements file in {onet_dir}")
     out = {}
     with open(p, newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
