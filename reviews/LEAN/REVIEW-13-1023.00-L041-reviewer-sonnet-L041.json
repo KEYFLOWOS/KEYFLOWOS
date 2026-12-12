@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L041",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1023.00-L041.json",
+  "sha256": "c4224906f7f8a53bf90529b6ea4efc52124d9fe4e7d395c8321dcc0cc9d58bf8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b2c5fe636b45767f64c2c9b9383e99ffdc62c61663d41798dcbef9039a1b4b77"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 13 listed duty texts, task types, importance values and row numbers match; the 19 tasks are task_statements.csv:1254-1272 (17 Core, 2 Supplemental, dated 08/2025); software rows match with the In Demand flags.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every cited path:line resolves on origin/main 6a29120308. No hidden capability is called usable: ProcurementRequest and PurchaseOrder, Suppliers, Contracts, goods receipts and the Inventory Purchase Orders tab are all stated hidden (v1-modules.ts:657-686, 558-569, 341-354; icc:222-226; inventory/page.tsx:61-63) and the rows are partial or missing. Document generation correctly reachable via Business profile > Outputs (documents-tab.tsx:291) at operations write, with no supplier or order link. Bill lines hold amount, category, description and tax only (expenses.dto.ts:3-8); reason codes have no supplier-return code (icc:1966-1971); Revenue by Service / Product counts PAID invoices only (revenue-reporting.service.ts:660-668); Staff preset gives expenses read (team/page.tsx:114, 126). ownedEvents ['bill.'] has real emitters (expenses.service.ts:692, 894; bridge :45) and procurement., purchase_order., vendor. are correctly left out (no emitter on main). roleAccess, approvals (null limits) and licensing UNVERIFIED are honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap rows 1143 and others use unresolved shorthand placeholders ({V}, {SC}, {ICC}, {CRM}, {GMAIL}) with no legend in the payload; the targets are inferable (v1-modules.ts, schema.prisma, inventory-command-center.tsx, crm.controller.ts, commerce.controller.ts:1588-1590) but a reader cannot resolve them mechanically. The same shorthand appears twice in LEAN-11-3071.00-L041.json ({V}).",
+   "fix": "Expand to full paths in a later pass; not a hold."
+  },
+  {
+   "severity": "minor",
+   "text": "ProcurementRequest (schema.prisma:10390-) is described as the requisition record; its own doc comment calls it an AI-guided service package request owned by the buyer, not an internal department requisition. It is hidden, so no row is affected.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-CUSTOMS-ENTRY verdicts on origin/main 6a29120308. Table exists: YES (CustomsDeclaration, schema.prisma:5991-6022). List/create/update routes exist: YES (marketplace.controller.ts:259-283). Web caller: NO (no apiGet/apiPost to /customs anywhere in apps/web/src; an orphan CustomsTab component, marketplace/components/customs-tab.tsx, is imported by nothing; the page's own fetches are shipments only, marketplace/page.tsx:161, 272-274). Create/update routes declare a module scope: NO (no @RequireModuleScope on :270-276 or the PATCH). Class-level guard that supplies one: NO (class has @UseGuards(AuthGuard, BusinessGuard, CrmRateLimitGuard, ModuleScopeGuard) at :38, but module-scope.guard.ts:94 returns true when a handler has no requirement). @HiddenModuleWrites on MarketplaceController: NO (the only uses in the marketplace area are none; grep empty). REST scope census entry: YES, REST-SCOPE-CENSUS-2026-11-13.md:1938 and :1947 list createCustomsDeclaration and updateCustomsDeclaration as 'exempt-ruled' citing D-112 (order fulfilment stays open to every member). So the routes are ungated for every business member, even one with every module at none, and can write declared value, duty, VAT and charges: a security-relevant finding, but a recorded exemption, not an oversight. The D-112 reason is about order fulfilment status, not customs figures, so it is a weak fit.",
+   "fix": "Not a hold. The follow-up note should say the routes are census exempt-ruled under D-112 (REST-SCOPE-CENSUS:1938, 1947) rather than only 'check against the census before filing', and raise to the owner whether customs writes should take operations or expenses write."
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-EQUIPMENT-REGISTER amendment verdicts. Business Genome asset registry exists: YES (BusinessAsset, schema.prisma:839-856, type list includes EQUIPMENT, expiresAt, identifier, owner). Form takes type, name, provider, url, identifier, owner and expiry date and the panel shows 'Upcoming expirations' (asset-registry-panel.tsx:38, 110-117, 231, 317-321, 393). v1-reachable: YES (Profile tab 'Business Genome', page.tsx:77; Asset Registry sub-tab business-genome-tab.tsx:160, 385-387; the genome hub launcher links to /app/profile?tab=business-genome&section=assets, genome-quick-launcher.tsx:35; neither /app/profile nor /app/genome is in V1_HIDDEN_MODULES). Writes need content write (@HiddenModuleWrites('assets','content'), business-assets.controller.ts:19; the 'assets' key there is the hidden Assets library, a different feature, so the cite is only a scope gate). FixedAsset category 'vehicle' (schema.prisma:10301) hidden under fixed_assets (v1-modules.ts:305-313): correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups are new: no customs, BusinessAsset or asset-registry hit in WORK-LEDGER.json on origin/main, nor in followups(-r2).json or LEAN-L001r2-followups.json of lean-L001r2 and lean-L002 to lean-L040; lean-L036 mentions the genome for an unrelated booking-interval point only. referencedNotRepeated and notDrafted rows are consistent with the hidden list.",
+   "fix": "none"
+  }
+ ]
+}

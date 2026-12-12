@@ -1,0 +1,137 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A056-r1",
+  "ledgerSequence": "A056",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L041",
+  "timestampUtc": "2026-12-12T07:02:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L041",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-3071.00",
+    "13-1023.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-3071.00",
+      "title": "Transportation, Storage, and Distribution Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L041",
+      "authorBatch": "L041",
+      "payload": {
+        "file": "LEAN-11-3071.00-L041.json",
+        "sha256": "c9f121356247c9ea80ea035d7b594e3d89459963c1bcddac65a40415b424a9ba",
+        "bytes": 37630,
+        "driveFileId": "1IvIvmYDTG4TUNv-4iCDnC-pPByDk7TYw",
+        "receiptFile": "LEAN-11-3071.00-L041-receipt.json",
+        "receiptSha256": "983540fa4d9d3a4582127decdb46ffdadba367084349f7cafe4be914fcf7b001",
+        "receiptDriveFileId": "1dBBpv_uFazZaYPLf7QGH54hAl7Zx0tV1"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L041",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3071.00-L041-reviewer-sonnet-L041.json",
+        "sha256": "6e6c7495f161b303923b723301b3ffcf02fa30f87312524c11a047bc0cd6c9d9",
+        "branchPath": "reviews/LEAN/REVIEW-11-3071.00-L041-reviewer-sonnet-L041.json",
+        "driveFileId": "1ngERwYfFCGClbane_zRSCtrZ31A0aVOZ",
+        "receiptSha256": "e52a06b04680f9dcde8b4418ee84c28293bae0c84194e2e2339cc6db040647ec",
+        "receiptDriveFileId": "1Rghnryp6IW9s9jf6hR6oB0iZRAXiQoyx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "3071 row 21342 offers the Asset Registry for listing a vehicle, which writes at content write, but the manager's roleAccess has no content scope, so as written the manager could not do what the row offers. Suggested fix when revised: add content write to the manager's roleAccess, or note it; not a hold.",
+          "Both dossiers leave shorthand placeholders ({V}, {SC}, {ICC}, {CRM}, {GMAIL}) unresolved, with no legend in the payload; the targets are inferable (v1-modules.ts, schema.prisma, inventory-command-center.tsx, crm.controller.ts, commerce.controller.ts) but not mechanically resolvable. Expand to full paths in a later pass; not a hold."
+        ]
+      }
+    },
+    {
+      "id": "13-1023.00",
+      "title": "Purchasing Agents, Except Wholesale, Retail, and Farm Products",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L041",
+      "authorBatch": "L041",
+      "payload": {
+        "file": "LEAN-13-1023.00-L041.json",
+        "sha256": "c4224906f7f8a53bf90529b6ea4efc52124d9fe4e7d395c8321dcc0cc9d58bf8",
+        "bytes": 30909,
+        "driveFileId": "1QuNHCa1rlBQVFf_je7Q8pqoflreA4vtR",
+        "receiptFile": "LEAN-13-1023.00-L041-receipt.json",
+        "receiptSha256": "4c7a42fde174cb586de4b114a5b3162ed6b6f679746e8ec4cfcd352f2e3fe8e1",
+        "receiptDriveFileId": "1GloSk7ImAuZGeS6IUYN-a9RjL3ngo66B"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L041",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1023.00-L041-reviewer-sonnet-L041.json",
+        "sha256": "a6a738092da17fc7ad884628e7ad733f330d61cec18283fd34e02c77e41a9e23",
+        "branchPath": "reviews/LEAN/REVIEW-13-1023.00-L041-reviewer-sonnet-L041.json",
+        "driveFileId": "1EOeUyLzXcbOiVYWQ9z_laaXaWX3KgsEy",
+        "receiptSha256": "8c20cf46264a5894e8cea1d3ab19cbc8bca13068d0104412f58b552212442e05",
+        "receiptDriveFileId": "1XbVtQw_c4Ucg1iT0SJgzhS_bU19KVJdB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Both dossiers leave shorthand placeholders ({V}, {SC}, {ICC}, {CRM}, {GMAIL}) unresolved, with no legend in the payload; the targets are inferable (v1-modules.ts, schema.prisma, inventory-command-center.tsx, crm.controller.ts, commerce.controller.ts) but not mechanically resolvable. Expand to full paths in a later pass; not a hold."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L041-followups.json",
+    "sourceFile": "followups.json (batch folder L041)",
+    "sha256": "b2c5fe636b45767f64c2c9b9383e99ffdc62c61663d41798dcbef9039a1b4b77",
+    "driveFileId": "1dyiydn5HWTTh6z3aKetUJTvHdKfM5gSt",
+    "receiptSha256": "0a4e7deee5ec897211e514d1983463373a79d96fe72d990a09d500300bb66299",
+    "receiptDriveFileId": "1YfdNJnbKgVoSxzfkXVYY14ibwnBMVOCG",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-CUSTOMS-ENTRY: the customs create and update routes (MarketplaceController.createCustomsDeclaration POST /customs, updateCustomsDeclaration PATCH /customs/:declId) declare no module scope, so they are open to any business member. This is a recorded exemption, not an oversight: KEYFLOWOS docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md:1938 and 1947 mark them exempt-ruled under D-112 (fulfilment stays open), checked by the recorder. The routes have no web caller; an orphan CustomsTab component (apps/web marketplace/components/customs-tab.tsx) is imported by nothing."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers leave shorthand placeholders ({V}, {SC}, {ICC}, {CRM}, {GMAIL}) unresolved, with no legend in the payload; the targets are inferable (v1-modules.ts, schema.prisma, inventory-command-center.tsx, crm.controller.ts, commerce.controller.ts) but not mechanically resolvable. Expand to full paths in a later pass; not a hold.",
+    "FU-ATLAS-CUSTOMS-ENTRY: the customs create and update routes (MarketplaceController.createCustomsDeclaration POST /customs, updateCustomsDeclaration PATCH /customs/:declId) declare no module scope, so they are open to any business member. This is a recorded exemption, not an oversight: KEYFLOWOS docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md:1938 and 1947 mark them exempt-ruled under D-112 (fulfilment stays open), checked by the recorder. The routes have no web caller; an orphan CustomsTab component (apps/web marketplace/components/customs-tab.tsx) is imported by nothing."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 80,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A055-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 82
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
