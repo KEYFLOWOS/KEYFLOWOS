@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L008",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5051.00-L008.json",
+  "sha256": "c2d723d808a626ed563d3a5e9012263189b159eeda168627ef109c2c9e205ed1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches the brief; lean_check prints LEAN_OK. origin/main fetched at 1ebd44cd4c (author used f07159eef); the diff between them touches no cited file, and every cite below was read on current origin/main.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "O*NET by script against pinned CSVs: all 19 tasks accounted for (13 in coreDuties plus 6 out of scope, no gaps or extras); every id, exact text, Task Type, IM importance and both row numbers match; 6 Core and 13 Supplemental as stated; the 5 tools rows (software_skills.csv:27634-27640) match category and example; relevance 89.7 and occupation_data.csv:677 match.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Statuses truthful: no row is marked covered; partial and missing match the cited code (Invoice.contactId is required; no custody, tracking, signature, drawer or money-order model; Helpdesk, procurement and store/quick sale are hidden at v1-modules.ts:189-191, 658-660, 357-359). FU-ATLAS-WEIGHT-RATE-CARD claim confirmed: store-order.service.ts:722 sets shippingFee = zone.baseFee; perKgRate is read nowhere on the server except marketplace.service.ts create/update, and the web panel only displays it.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing honest: modules are canonical keys, levels none|read|write|admin, refund and credit note need revenue write only, authority matrix enabled:false, licensing UNVERIFIED. ownedEvents ['invoice.'] is right: invoice.created (commerce.service.ts:1227), invoice.paid (invoice-workflow.service.ts:664, 916), bridge /^invoice\\./ and ROLE_HINTS route to ACCOUNTS_RECEIVABLE_CLERK.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Recurring invoices (box fee, task 11332) are plan-limited: recurring-invoice.controller.ts:78-83 and :160 call assertRecurringInvoicesAllowed, so 'can be billed each term' holds only within the plan's recurring_invoices limit.",
+   "fix": "Optionally add the plan-limit note to the 11332 row."
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 11325 and 11321 are partial by the author's reading; a drawer count is also arguable as 'missing', but the payment list with method does exist, so partial is defensible.",
+   "fix": "none"
+  }
+ ]
+}

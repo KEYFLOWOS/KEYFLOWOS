@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L008",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9022.00-L008.json",
+  "sha256": "181d47d6a3d4b2a0eea9b2dc971dd340edb39b9cc6165b09f9d5c5a89109bfba"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches the brief; lean_check prints LEAN_OK. origin/main fetched at 1ebd44cd4c (author used f07159eef); the diff between them touches no cited file, and every cite below was read on current origin/main.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "O*NET by script: all 33 tasks accounted for (13 in coreDuties plus 20 out of scope, no gaps or extras); every id, text, Task Type, IM importance and both row numbers match; 23 Core and 10 Supplemental as stated; the 7 tools rows match; relevance 89.4 (relevance.csv:637) and occupation_data.csv:637 match.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Task 2442 'covered' checked and accepted: custom contact fields exist with the types cited (custom-field-definition.dto.ts:3-13: TEXT, NUMBER, DATE, SELECT, MULTI_SELECT and others), are created at crm write, saved with the contact (crm.service.ts:991-992), have a Settings page and nav entry (settings/custom-fields/page.tsx, settings/layout.tsx:26) and are expressly kept visible in v1 (v1-modules.ts:11). The duty is 'interview clients to determine what they seek'; the product's part is recording it, and the dossier says the interview itself is talk. No hidden capability is called usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every other row is truthful against v1-modules.ts: Deals only with Advanced CRM on (hide-advanced, :124-128), Contracts :559-561, Contact network :161-163, Projects :512-515, Campaigns :725-727, Social :753-755, Pages builder :375-377, Referrals :458-461 are all hidden and the rows treat them as gaps. Product has only name, description, price, category (schema 3470-3476); Deal has one contact and one value; ContactTask hangs on one contact. Journey matches the rows.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing honest (crm_view 'owned' option exists in team/page.tsx and crm-access.ts:216-219 gives owner-or-shared; Front desk crm read, Staff bookings write; licensing UNVERIFIED, no licence claimed). ownedEvents ['deal.','booking.','contact.'] all have emitters on main: deal.updated (crm-deals.service.ts:343) plus crm.deal.* forwarded by bridge /^deal\\./ and /^crm\\.deal\\./, booking.created/confirmed/completed (bookings.service.ts:1939, 691, 713), contact.created (crm.service.ts:989); the note is candid that only deal. has a ROLE_HINTS rule.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The cite 'crm_view owned (team/page.tsx:610)' points at the select; the 'owned' option is at line 615.",
+   "fix": "Cosmetic; cite 610-615."
+  },
+  {
+   "severity": "minor",
+   "text": "Task 2450 (display properties) and 2451 (title search) are left out of scope on the argument they add no record shape; reasonable, noted only.",
+   "fix": "none"
+  }
+ ]
+}
