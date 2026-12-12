@@ -221,6 +221,12 @@
   "admittedDepthPending": 686,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
+ "v1_leanCertified": {
+  "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
+  "covered": 0,
+  "denominator": 2211,
+  "percent": 0.0
+ },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
   "errors": [],
@@ -1238,6 +1244,7 @@
    "certifiedIn": "AG-ADMIT-20261210-A009-r2.json"
   }
  ],
+ "leanCertifiedIds": [],
  "limits": [
   "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
   "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."

@@ -435,9 +435,10 @@
   "CL-OWNER-DECISION-20261212-D52-r1": {
    "enforcedBy": [
     "tools/atlas_state.py",
+    "tools/lean_check.py",
     "tests/test_orchestration.py"
    ],
-   "note": "LC-D52d (and b): atlas_state refuses any LC-D36 depth admission of a batch numbered D118 or above (LC_D52_DEPTH_CLOSED; test 983). LC-D52a lean-format checker and separate metric, and LC-D52c filing on main: not yet in code; to be added to enforcedBy when built (tracked in the orchestrator state)."
+   "note": "LC-D52a: tools/lean_check.py checks the lean dossier schema (duties sourced to O*NET with --onet, journey with a decision, product-gap row per core duty citing path:line, role access, approvals, owned events, licensing; test t_d52_lean_check); atlas_state lean_errors counts leanCertified entries in v1_leanCertified only with an independent PASS review under reviews/LEAN for the same payload sha256, reviewer and recorder not the author, once per id (LEAN_*; test t_d52_lean_ledger). LC-D52b/d: atlas_state refuses LC-D36 depth admission of D118+ (LC_D52_DEPTH_CLOSED; test 983). LC-D52c (filing U1/U2 on main): a docs-wave worker, outside this branch's code."
   }
  }
 }

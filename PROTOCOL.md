@@ -307,3 +307,5 @@ tools/replay_controls.py. Authoring: authoring/kwm_build.py (see its docstring);
    access, approvals, owned events, licensing), tier A first, one independent review, counted separately. State
    machines, scenarios and attack rounds move to capability packets written against the product code. D116 and D117
    finish under these rules; after them depth admission of occupation dossiers is closed (`LC_D52_DEPTH_CLOSED`).
+   How to author, review and record one: `authoring/LEAN_BRIEF.md`; checker `tools/lean_check.py`; counted in
+   `v1_leanCertified` (`LEAN_*`).

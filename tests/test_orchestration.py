@@ -873,6 +873,74 @@ def t_d51_unrecorded(d):
     return good, f"pinned ok={'LC_D51' not in ok}; unpinned refused, wrong name refused"
 
 
+def lean_doc():
+    return {"schema": "peopleworks.atlas.lean-dossier.v1", "occupationId": "43-3031.00", "title": "Bookkeeping clerks",
+            "relevance": {"tier": "A", "score": 83.2, "source": "relevance.csv"}, "sources": {"onet": "31.0", "product": "main"},
+            "coreDuties": [{"id": str(n), "duty": f"duty {n}", "importance": 4.0, "rows": ["Task Statements"]} for n in (1, 2, 3)],
+            "tools": [{"category": "Accounting software", "example": "x", "row": "Technology Skills"}],
+            "records": [{"name": "Ledger", "fields": ["date"], "basis": "x"}, {"name": "Invoice", "fields": ["total"], "basis": "x"}],
+            "journey": [{"step": "a", "duty": "1"}, {"step": "b", "duty": "2", "decision": {"question": "q", "branches": ["y", "n"]}},
+                        {"step": "c", "duty": "3"}, {"step": "d", "duty": "1"}],
+            "ttNote": {"status": "UNVERIFIED", "text": "t"},
+            "productGaps": [{"duty": "1", "product": "apps/x.ts:12", "status": "covered"},
+                            {"duty": "2", "product": "apps/y.ts:3", "status": "partial", "followUp": "FU-X"},
+                            {"duty": "3", "product": "", "status": "missing", "followUp": "FU-Y"}],
+            "roleAccess": [{"role": "Bookkeeper", "module": "finance", "access": "write"}],
+            "approvals": [{"decision": "refund", "approverRole": "Owner", "moneyLimit": 500}], "ownedEvents": ["invoice."],
+            "licensing": {"required": False, "body": None, "status": "UNVERIFIED"}}
+
+
+@case("LC-D52a: lean_check passes a complete lean dossier and names each missing part")
+def t_d52_lean_check(d):
+    sys.path.insert(0, os.path.join(d, "tools"))
+    import importlib, lean_check as lc
+    importlib.reload(lc)
+    sys.path.pop(0)
+    good = lc.problems(lean_doc())
+    bads = []
+    for mut in (lambda x: x["coreDuties"].pop(), lambda x: x["productGaps"].pop(),
+                lambda x: x["productGaps"][0].update(product="see finance module"),
+                lambda x: x["productGaps"][2].pop("followUp"), lambda x: [s.pop("decision", None) for s in x["journey"]],
+                lambda x: x.update(roleAccess=[]), lambda x: x["licensing"].update(status="maybe")):
+        x = lean_doc(); mut(x); bads.append(bool(lc.problems(x)))
+    return not good and all(bads), f"good clean {not good}; each defect caught {bads}"
+
+
+@case("LC-D52a: a lean certification counts once, separately, with an independent PASS review on the branch")
+def t_d52_lean_ledger(d):
+    import hashlib
+    pay = "f" * 64
+    p = os.path.join(d, "reviews", "LEAN"); os.makedirs(p, exist_ok=True)
+    raw = json.dumps({"result": "PASS", "reviewerSession": "S-rev", "payload": {"sha256": pay}}).encode()
+    open(os.path.join(p, "R.json"), "wb").write(raw)
+    h = hashlib.sha256(raw).hexdigest()
+    def ent(**over):
+        x = {"id": "43-3031.00", "authorSession": "S-author", "payload": {"file": "L.json", "sha256": pay}, "leanCheck": "LEAN_OK",
+             "review": {"session": "S-rev", "model": "sonnet", "result": "PASS", "file": "R.json", "sha256": h}}
+        x.update(over); return x
+    def run_(n, x, rec="S-recorder", ts="2026-12-12T02:00:00Z", twice=False):
+        dd = sandbox()
+        try:
+            shutil.copytree(p, os.path.join(dd, "reviews", "LEAN"), dirs_exist_ok=True)
+            add_ledger(dd, f"CL-LEAN-TEST-A{n}-r1.json", {"workerName": "Claude", "timestampUtc": ts, "recorderSession": rec, "leanCertified": [x]})
+            if twice:
+                add_ledger(dd, f"CL-LEAN-TEST-A{n}-r2.json", {"workerName": "Claude", "timestampUtc": ts, "recorderSession": rec, "leanCertified": [x]})
+            out = replay_errors(dd)
+            return out, state(dd)["v1_leanCertified"]["covered"], state(dd)["v1"]["covered"]
+        finally:
+            shutil.rmtree(dd, ignore_errors=True)
+    ok, n_ok, v1_ok = run_(990, ent())
+    base_v1 = state(d)["v1"]["covered"]
+    selfr = run_(991, ent(review={"session": "S-author", "model": "sonnet", "result": "PASS", "file": "R.json", "sha256": h}))[0]
+    selfrec = run_(992, ent(), rec="S-author")[0]
+    badsha = run_(993, ent(payload={"file": "L.json", "sha256": "0" * 64}))[0]
+    early = run_(994, ent(), ts="2026-12-11T00:00:00Z")[0]
+    dbl = run_(995, ent(), twice=True)[0]
+    good = ("LEAN" not in ok and n_ok == 1 and v1_ok == base_v1 and "LEAN_SELF_REVIEW" in selfr and "LEAN_SELF_RECORDED" in selfrec
+            and "LEAN_REVIEW_MISMATCH" in badsha and "LEAN_BEFORE_DECISION" in early and "LEAN_DOUBLE" in dbl)
+    return good, f"counted {n_ok}, breadth unchanged {v1_ok == base_v1}; refusals: self review, self record, payload mismatch, early, double"
+
+
 @case("LC-D50: from round 3 a HOLD rests only on [REGRESSION], [SWEEP:earlier review] or [CRITICAL]; anything else is refused")
 def t_d50_review_tags(d):
     sys.path.insert(0, os.path.join(d, "tools"))

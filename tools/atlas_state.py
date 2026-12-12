@@ -179,9 +179,40 @@ def lc_d36_errors(fname, d, x):
     return errs
 
 
+LC_D52_FROM = "2026-12-12T01:30:00Z"
+
+
+def lean_errors(fname, d, x):
+    """LC-D52a (owner 2026-12-12 live): a lean dossier counts once it is LEAN_OK and one independent reviewer passes it.
+    Entry: {id, authorSession, payload {file, sha256}, leanCheck "LEAN_OK", review {session, model, result, file,
+    sha256}}. The review file lives under reviews/LEAN with that sha256, names the same payload sha256 and reviewer
+    session, and says PASS. Reviewer and recorder sessions differ from the author's."""
+    i, au, rv, pl = x.get("id"), x.get("authorSession"), x.get("review") or {}, x.get("payload") or {}
+    if (d.get("timestampUtc") or "") < LC_D52_FROM:
+        return [f"LEAN_BEFORE_DECISION {fname}: {i}"]
+    if not au or not d.get("recorderSession") or not pl.get("sha256") or x.get("leanCheck") != "LEAN_OK":
+        return [f"LEAN_FIELDS_MISSING {fname}: {i} needs authorSession, recorderSession, payload sha256 and leanCheck LEAN_OK"]
+    if rv.get("result") != "PASS" or not rv.get("session") or not rv.get("model"):
+        return [f"LEAN_REVIEW {fname}: {i} needs a PASS review with session and model"]
+    errs = []
+    if rv["session"] == au:
+        errs.append(f"LEAN_SELF_REVIEW {fname}: {i}")
+    if d.get("recorderSession") == au:
+        errs.append(f"LEAN_SELF_RECORDED {fname}: {i}")
+    p = os.path.join(ROOT, "reviews", "LEAN", os.path.basename(str(rv.get("file") or "-")))
+    if not os.path.exists(p) or sha(open(p, "rb").read()) != rv.get("sha256"):
+        errs.append(f"LEAN_REVIEW_FILE {fname}: {i} review file missing from reviews/LEAN or sha256 differs")
+    else:
+        r = json.loads(open(p, "rb").read())
+        if r.get("result") != "PASS" or r.get("reviewerSession") != rv["session"] or (r.get("payload") or {}).get("sha256") != pl["sha256"]:
+            errs.append(f"LEAN_REVIEW_MISMATCH {fname}: {i} review file must say PASS by this session for this payload sha256")
+    return errs
+
+
 def replay(man):
     base = man["baseline"]
     admitted, history, errors, warnings = {}, [], [], []
+    lean = {}   # LC-D52a: id -> ledger that lean-certified it
     depth = {}  # LC-D14: id -> ledger that depth-certified it (PROTOCOL section 15)
     cert = {}   # id -> who/what certified it: author, batch, payload sha, reviewer, recorder (LC-D28 checks)
     frozen = {}  # LC-D28: id -> the freeze that suspends its depth certificate
@@ -278,6 +309,14 @@ def replay(man):
                                  "payloadSha256": x.get("authorPayloadSha256") or adm_sha.get(x["id"]),
                                  "reviewer": rv.get("worker") or "LC-D36:" + ",".join(r.get("session", "") for r in (x.get("keys") or {}).get("depthReviews") or []),
                                  "recorder": d.get("workerName") if x.get("program") != "LC-D36" else "LC-D36:" + str(d.get("recorderSession"))}
+        for x in d.get("leanCertified") or []:
+            le = lean_errors(ent["file"], d, x)
+            if le:
+                errors.extend(le)
+            elif x["id"] in lean:
+                errors.append(f"LEAN_DOUBLE {ent['file']}: {x['id']} already lean-certified in {lean[x['id']]}")
+            else:
+                lean[x["id"]] = ent["file"]
         count = base["combined"] + len(admitted)
         # cross-check the ledger's own declared after-count, wherever it declares one
         b = d.get("baseline") or {}
@@ -291,7 +330,7 @@ def replay(man):
         if lifted:
             h["depthFreezeLifted"] = sorted(lifted)
         history.append(h)
-    return admitted, count, history, errors, warnings, depth, frozen
+    return admitted, count, history, errors, warnings, depth, frozen, lean
 
 
 def apply_freeze(fname, d, depth, cert, frozen, errors):
@@ -358,7 +397,7 @@ def paired(admitted):
 
 def build():
     man = load_manifest()
-    admitted, count, history, errors, warnings, depth, frozen = replay(man)
+    admitted, count, history, errors, warnings, depth, frozen, lean = replay(man)
     n_pairs, cov = paired(admitted)
     v1d, v2d = man["denominators"]["v1"], man["denominators"]["v2"]
     onet = sum(1 for k in admitted if not k.startswith("PW-DISC-"))
@@ -376,6 +415,8 @@ def build():
                               "covered": len(depth), "denominator": v1d, "percent": round(100 * len(depth) / v1d, 4),
                               "admittedDepthPending": count - len(depth),
                               "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"},
+        "v1_leanCertified": {"standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
+                             "covered": len(lean), "denominator": v1d, "percent": round(100 * len(lean) / v1d, 4)},
         "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
         "checks": {"errors": errors, "warnings": warnings, "ok": not errors},
         "history": [{k: v for k, v in h.items() if k != "admittedIds"} for h in history],
@@ -383,6 +424,7 @@ def build():
         "pairedNamesCoveredIds": sorted(cov),
         "depthCertifiedIds": sorted(depth),
         "depthFrozen": [frozen[k] for k in sorted(frozen)],
+        "leanCertifiedIds": sorted(lean),
         "limits": man["limits"],
     }
     return state
@@ -406,6 +448,7 @@ def main():
           f"v2 {s['v2_withPairedNames']['covered']}/{s['v2_withPairedNames']['denominator']} "
           f"({s['v2_withPairedNames']['percent']}%)  paired {s['v2_withPairedNames']['pairedNamesCovered']}/455  "
           f"depth {s['v1_depthCertified']['covered']}/{s['v1_depthCertified']['denominator']}  "
+          f"lean {s['v1_leanCertified']['covered']}  "
           f"errors {len(s['checks']['errors'])}")
     sys.exit(0 if s["checks"]["ok"] else 1)
 
