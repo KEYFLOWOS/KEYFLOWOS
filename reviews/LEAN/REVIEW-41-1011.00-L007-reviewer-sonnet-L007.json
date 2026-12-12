@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L007",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-1011.00-L007.json",
+  "sha256": "b39f9d26a58585880a89f6946eb91d35cb12154e856445b3430b13c4f22cf635"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches the brief; lean_check prints LEAN_OK. Every coreDuties row (id, exact text, Task Type, IM importance, task_statements and task_ratings row numbers), every tools row (software_skills) and every out-of-scope row (id, row, importance and Core/Supplemental labels in the notes) checked by script against the pinned O*NET 31.0 CSVs: all match; core plus out-of-scope tasks partition the occupation's tasks exactly (21 tasks: 12 Core + 5 Supplemental in duties, 4 Core out of scope). Relevance row (relevance.csv:619) matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "origin/main is now f07159eef1, 5 commits after the author's bdb9d351e; they change only docs/reconstruction (WORK-LEDGER, handoff files). No cited code, schema or v1-modules.ts line moved; ORCHESTRATOR-STATE.md:162-167 still holds the D-263 text.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 17 gap rows checked against cited lines. Statuses truthful: 659, 672, 664, 663, 674, 676 missing; others partial. Hidden modules (time_tracking, payroll, budgets, continental_ops, procurement, helpdesk, projects, performance, evidence, goals, marketing, social, automations) all verified defer-v1plus at the cited lines and none is called usable. Schema cites (StaffMember 3769-3792, Availability 3829-3840, Product 3470-3490 with no barcode, InventoryStock 5844-5856, Payment 3689-3699, Invoice.dueDate 3627) verified. inventory.low and inventory.out emit only from store-order paths (fulfillment-routing.service.ts:1581, 1595; also site/store-order.service.ts:2372, the same store gate), so the claim stands.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals (null limits), licensing (unknown, UNVERIFIED) and the T&T note are honest and labelled author judgement; NIS, VAT, regulatedIndustry and permit rules match trinidad-compliance-rules.ts:40-76. invoice emitters and router hints verified.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents lists prefix 'shift.' which no code emits (grep of apps/server on origin/main finds no emit of it; only a ROLE_HINTS rule exists for shift., none for rental.). The note says plainly it is proposed and not live, so no false claim, but the brief asks for real emitters only.",
+   "fix": "keep only prefixes with a real emitter in ownedEvents and move 'shift.' into ownedEventsNote"
+  },
+  {
+   "severity": "minor",
+   "text": "GET marketplace inventory (marketplace.controller.ts:153) carries no RequireModuleScope decorator, so 'storefront read' for stock on hand in the 2021 dossier and 'stock counts' access here is author judgement rather than an enforced scope; the dossier labels roles as author judgement.",
+   "fix": "none required"
+  }
+ ]
+}

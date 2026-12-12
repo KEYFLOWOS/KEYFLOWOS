@@ -1,0 +1,117 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A022-r1",
+  "ledgerSequence": "A022",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L007",
+  "timestampUtc": "2026-12-12T02:44:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L007",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "41-2021.00",
+    "41-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "41-2021.00",
+      "title": "Counter and Rental Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L007",
+      "authorBatch": "L007",
+      "payload": {
+        "file": "LEAN-41-2021.00-L007.json",
+        "sha256": "9ed92fe803a7486856296de093a47af2cac29cc13459b31123a40810a396ec73",
+        "bytes": 21497,
+        "driveFileId": "1fzvBhB3KEpbbmYwSGNXApEw0j79fOTuQ",
+        "receiptFile": "LEAN-41-2021.00-L007-receipt.json",
+        "receiptSha256": "8982cb08b559ca207985feb8e4aaa3c7a5d8bd8bf962772f550b2a5cd8514473",
+        "receiptDriveFileId": "1HPY2-9ASugMiXIH7gtKObQpMkZcD8zAX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L007",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-2021.00-L007-reviewer-sonnet-L007.json",
+        "sha256": "b318afe306418ad0f2bc6bcd99f9bb1a3b5963e91821772614109eb5aae7eed1",
+        "branchPath": "reviews/LEAN/REVIEW-41-2021.00-L007-reviewer-sonnet-L007.json",
+        "driveFileId": "1-8rSSNhssj-VMyAB9XTb1SOrJnoBD907",
+        "receiptSha256": "a8aca2868a088c205d1ebdb435584db02ab96fc0643b7e2df3764726bb6b0f9c",
+        "receiptDriveFileId": "1pPeOKkqRKZV54qzjn-o5jDtlgB8POjSQ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    },
+    {
+      "id": "41-1011.00",
+      "title": "First-Line Supervisors of Retail Sales Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L007",
+      "authorBatch": "L007",
+      "payload": {
+        "file": "LEAN-41-1011.00-L007.json",
+        "sha256": "b39f9d26a58585880a89f6946eb91d35cb12154e856445b3430b13c4f22cf635",
+        "bytes": 27425,
+        "driveFileId": "1gB7cpry6WhRuCw0E3sODsgrx49DSsEU9",
+        "receiptFile": "LEAN-41-1011.00-L007-receipt.json",
+        "receiptSha256": "19c98b7f55c9cc2763e7335518d64c001eafc8e9857b3e6589778773d88fb1f5",
+        "receiptDriveFileId": "1p_q9Doki5W6eAC2TrUIDzzceGqKvpSbW"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L007",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-1011.00-L007-reviewer-sonnet-L007.json",
+        "sha256": "495c12aa0c8bf7a70dde669e22f69a1326f662ff3a204bcbe3830e01fc8ac0be",
+        "branchPath": "reviews/LEAN/REVIEW-41-1011.00-L007-reviewer-sonnet-L007.json",
+        "driveFileId": "1XK8tmEpy4shc4tmYSVOG2g_mr2x94Y0Q",
+        "receiptSha256": "c77c0fc02a88c9393bd867550b0fcdfdc4b32606145f412ac8688a66a8cb2de8",
+        "receiptDriveFileId": "1HZQ9tJcdoVyWU3AgGmVu8lsOIxYx2DTI",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L007-followups.json",
+    "sourceFile": "followups.json (batch folder L007)",
+    "sha256": "a6dc17fc9e72b3beb3f2623381bb392ba8d9b34a65fc7aac9870cb167b296ccf",
+    "driveFileId": "1saQkxXNdAeFTcRhomOAa0wvrNmkDRDiz",
+    "receiptSha256": "95911027af7740cb900c01cdbc44c82301f60b20a344e4972a4fe0f4ce7f831e",
+    "receiptDriveFileId": "1L0TyKisKNLEvv_CdyXstvSXbpXuJB8hs",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 12,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A021-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 14
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

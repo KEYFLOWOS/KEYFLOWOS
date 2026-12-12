@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L007",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-2021.00-L007.json",
+  "sha256": "9ed92fe803a7486856296de093a47af2cac29cc13459b31123a40810a396ec73"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches the brief; lean_check prints LEAN_OK. Every coreDuties row (id, exact text, Task Type, IM importance, task_statements and task_ratings row numbers), every tools row (software_skills) and every out-of-scope row (id, row, importance and Core/Supplemental labels in the notes) checked by script against the pinned O*NET 31.0 CSVs: all match; core plus out-of-scope tasks partition the occupation's tasks exactly (16 tasks). Relevance row (relevance.csv:623) matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "origin/main is now f07159eef1, 5 commits after the author's bdb9d351e; they change only docs/reconstruction (WORK-LEDGER, handoff files). No cited code, schema or v1-modules.ts line moved; ORCHESTRATOR-STATE.md:162-167 still holds the D-263 text.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All nine gap rows checked against cited lines. Statuses truthful: no rental model in schema.prisma (grep for rental, barcode, claim tag, cash drawer finds none); RENTAL is only a contract type (create-contract.dto.ts:24) and Contracts are defer-v1plus (v1-modules.ts:558-569); quick sale is behind the D-263 store gate (v1-modules.ts:356-372) and limited to cash or bank_transfer (quick-sale.service.ts:22); service-as-resource overlap check at bookings.service.ts:1373; stock adjustment reasons at inventory-command-center.tsx:1965-1972. 690 and 685 missing, the rest partial: all defensible. No hidden capability is called usable. Custom contact fields are visible in v1 (v1-modules.ts header names custom fields as depth that stays), so the licence-number field claim holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals (null limits, authority matrix off by default at authority-matrix.types.ts:95-101), licensing (unknown, UNVERIFIED) and the T&T note are honest and labelled author judgement. Preset claims at team/page.tsx:126, 153-158 verified. invoice.created, invoice.paid, booking.created and booking.completed emitters and bridge patterns verified at the cited lines.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents lists prefix 'rental.' which no code emits (grep of apps/server on origin/main finds no emit of it; only a ROLE_HINTS rule exists for shift., none for rental.). The note says plainly it is proposed and not live, so no false claim, but the brief asks for real emitters only.",
+   "fix": "keep only prefixes with a real emitter in ownedEvents and move 'rental.' into ownedEventsNote"
+  },
+  {
+   "severity": "minor",
+   "text": "Product has Asset and Document/DocumentInstance models (schema.prisma:10663, 6953-7056); the dossier does not mention them. Assets is a hidden module (v1-modules.ts, key 'assets'), so it changes no status.",
+   "fix": "optional: name Assets as the nearest hidden model in the FU-ATLAS-RENTAL-AGREEMENT note"
+  }
+ ]
+}
