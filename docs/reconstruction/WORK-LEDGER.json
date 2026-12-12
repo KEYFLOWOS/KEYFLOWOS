@@ -7688,6 +7688,34 @@
    },
    "status": "todo",
    "note": "minor (test), a timing-dependent fixture, no product defect; server lane (Antigravity) unless the owner routes test-only fixes to the Claude lane"
+  },
+  {
+   "id": "FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN",
+   "title": "An approval meant to need a person can be completed with no person. KEY's approval_create_request and approval_decide_step tools (V1_KEY_TOOLS, apps/server/src/modules/ai/v1-tool-allowlist.ts:39-42) run as 'key_ai' with model-supplied steps and threshold (flow-orchestrator.service.ts:7374-7396), so KEY can name itself as a step's approver and then decide that step (approval-request.service.ts:293-299 checks only that the approver id equals the step's). A threshold auto-approves: allowAutoApprove defaults to true for internal callers (approval-request.service.ts:36-42, 153) and a request at or under the threshold is stored approved with every step 'Auto-approved: under threshold' (:202-223; pinned by approval-request.service.spec.ts:204). The Authority Matrix is off by default (governance/authority-matrix.types.ts:98; evaluateRequest returns allowed and autoApproveAllowed while off, authority-matrix.service.ts:248-253); when on it refuses a non-member approver (:466) and, with blockSelfApproval set, a self approver (:474), but still allows the threshold auto-approve whenever no single-signer limit, multi-approver spend tier, anti-splitting cap or reserved matter applies (:297-317, :398-436), and no executor waits for approval.step_approved (core/config/approval-model-registry.ts:288-290, :316)",
+   "lane": "server",
+   "size": "S",
+   "priority": "P1",
+   "source": "Workforce Atlas WP8 product map and research packet RP-DOSSIER-PURPOSE (owner ruling LC-D52c, 2026-12-12), Claude atlas lane",
+   "note": "Workforce Atlas finding U1. Evidence re-verified on main 8c73a95f9. Under the default autonomy profile the tier check does not ask a person first for either tool: maxTierWithoutApproval defaults to 3 (packages/db/prisma/schema.prisma:7626) and the tools are tier 2 and tier 3 (flow-tool-registry.ts:3752, :3778; check at key-autonomy/key-autonomy-safety.service.ts:65-67). The tool contract advertises the threshold to the model ('Auto-approve if amount <= threshold', flow-tool-registry.ts:3762). The product's own census already records the hard-coded approver id (approval-model-registry.ts:320). The R&D record decides the fix and may split it: refuse an approver that is not a member (always, not only with the matrix on); no auto-approve and no step decision on KEY's behalf; and which approved effects must wait for the approval (the effect gating may be its own row). Related: V1-E4-POLICY-STATES (authority policy states, server lane). Product code unchanged by this row",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
+  },
+  {
+   "id": "FU-ATLAS-VOICE-BOOKING-UNVERIFIED",
+   "title": "Phone receptionist booking has no caller verification: RECEPTIONIST_TOOLS offers the model bookings_create_booking with a model-supplied contactName (required) and contactPhone (apps/server/src/modules/phone-voice/phone-voice.service.ts:157-170), and the call maps them straight into the booking tool (:498-511) with no identity step. Today the booking is refused only because PHONE_STREAM is an untrusted-tenant surface (:474-486; key-autonomy/action-boundary/control-clearance.ts:49-56, finding D1, open under VOICE), so trusting that surface as it stands would let any caller book under any name",
+   "lane": "server",
+   "size": "S",
+   "priority": "P2",
+   "source": "Workforce Atlas WP8 product map and research packet RP-DOSSIER-PURPOSE (owner ruling LC-D52c, 2026-12-12), Claude atlas lane",
+   "note": "Workforce Atlas finding U2 (the receptionist occupation's dossier books, cancels or reserves only for a caller verified with two identifiers). Evidence re-verified on main 8c73a95f9: unsafe as built, not live, because the untrusted-surface refusal holds. This row must land before PHONE_STREAM is trusted (D1 closed). The separate voice worker offers no booking tool (apps/voice-agent/src/main.ts:134, transfer_to_human only; its boundary is row VOICE-AGENT-BOUNDARY). The R&D record decides what verification a phone booking needs (for example a match against the caller's number or a known contact) and what the receptionist says when it cannot verify. Product code unchanged by this row",
+   "rnd": {
+    "cluster": null,
+    "state": "needed"
+   },
+   "status": "todo"
   }
  ],
  "owner_queue": [
