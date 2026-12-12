@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L078",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9151.00-L078r2.json",
+  "sha256": "31a8a2566cea7e0bba2413e25274dd3f712df7a54fa1153fdfaa140c456a5e78"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a0b921d787e1511c16de022c72f1af18845467cd96ded094bbd0304c9780fced"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9151.00-L078-reviewer-sonnet-L078.json",
+  "sha256": "7f3503d61a16dfc9c3d0da23ed7f9432d28785000c95fbc4f38346774d615c6d",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Social and community service managers r2. sha256 matched; lean_check LEAN_OK; JSON parses with no truncation. Structural diff against r1: only sources.product, batch, productGaps 1131 and 1130, timing.r2Utc and revision differ; the revision.changes list names each of them and nothing else changed (O*NET sections, other rows, roleAccess, approvals, ownedEvents, licensing identical). New cites read on origin/main 961cb09097: expenses-view.tsx:56-84 (By Category and Top Vendors sections), schema.prisma:7030 and 7034-7035 (currentVersionNum, effectiveDate, expiryDate), Expense.contactId at 4968 and the Client picker at expense-form-sidesheet.tsx:1004-1008 (r1). The 1130 claim is now true and the gap (no programme or funder split) stands; 1131 now says only staff acknowledgement is absent, which is true; the stated main matches. followups.json unchanged (hash matches). The r1 HOLD on 1130 is repaired.",
+ "findings": []
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A093-r1",
+  "ledgerSequence": "A093",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L078",
+  "timestampUtc": "2026-12-12T11:45:56Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L078",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9151.00",
+    "27-4021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9151.00",
+      "title": "Social and Community Service Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L078",
+      "authorBatch": "L078",
+      "payload": {
+        "file": "LEAN-11-9151.00-L078r2.json",
+        "sha256": "31a8a2566cea7e0bba2413e25274dd3f712df7a54fa1153fdfaa140c456a5e78",
+        "bytes": 43238,
+        "driveFileId": "127iRhcbTwmv_rMRgAta3dIF443gr0xPw",
+        "receiptFile": "LEAN-11-9151.00-L078r2-receipt.json",
+        "receiptSha256": "fcdb3dad8d37d6198a9505a9f68361f9c55c7846dfde364e7a31cb7c37031989",
+        "receiptDriveFileId": "1ZzYKNPXGfLz1ylZw53UBNHDxZfsjM8lL"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L078",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9151.00-L078r2-reviewer-sonnet-L078.json",
+        "sha256": "a9daf237fd3318b0509d1cc8c1f9bf9a671ade7c24e401df7648351b159e06b9",
+        "branchPath": "reviews/LEAN/REVIEW-11-9151.00-L078r2-reviewer-sonnet-L078.json",
+        "driveFileId": "1malsY_s6xtcPWVOi5eMZfNriZv1cHgsV",
+        "receiptSha256": "6ad6b253c0271612244cac9a4911a5e7abbe1402f920da3e61e66140840e8edd",
+        "receiptDriveFileId": "1F_FVuhEYe2mvfwfAyjHNcm-MnFzf_ySP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9151.00-L078.json, sha256 9a96c90c9aadf024301fd427a74ebe307732d8e4db33318cb089668ccae6108c, not certified) was held by the same reviewer: row 1130 said 'costs are split only by expense category', which was false. The fix: the author corrected it as r2 (revision {of L078, r 2}): row 1130 now says costs can be read by category and by vendor (the Reports page Expenses & Profitability tab, expenses-view.tsx:56-84) and an expense can name a client contact (Expense.contactId, schema.prisma:4968; Client picker, expense-form-sidesheet.tsx:1004-1008); the gap is a programme or funder split; status partial and followUp unchanged. The minor fixed in r2: row 1131 is narrowed to staff acknowledgement only, since a generated document keeps a version and effective and expiry dates (schema.prisma:7030, 7034-7035); sources.product now names origin/main 961cb09097. The same reviewer passed r2 by structural diff on origin/main 961cb09097 (only sources.product, batch, productGaps 1130 and 1131, timing.r2Utc and revision differ). Gaps: 0 covered, all 10 duties partial, none a stretch; no case or clinical record is proposed (D-395, D-396); public-agency scope is cited to L033 and not ruled. Not a supersession: 11-9151.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1: row 1131 (narrowed to staff acknowledgement) and the stated main were fixed in r2; row 1133 is a thin partial, honest as written, no fix required. No finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9151.00-L078-reviewer-sonnet-L078.json",
+          "result": "HOLD",
+          "sha256": "7f3503d61a16dfc9c3d0da23ed7f9432d28785000c95fbc4f38346774d615c6d",
+          "payloadSha256": "9a96c90c9aadf024301fd427a74ebe307732d8e4db33318cb089668ccae6108c",
+          "branchPath": "reviews/LEAN/REVIEW-11-9151.00-L078-reviewer-sonnet-L078.json",
+          "driveFileId": "1Jxu2dYd6rjjqZPFFicsjIcZ92ulT5xrL",
+          "receiptSha256": "311dc3ed8e18cac084f83c9bfa6be434a6154d2c4572e3be380b19da18ad686f",
+          "receiptDriveFileId": "1ny1rgaZqkFT2lVoV5Np79pNEyngkRqrP"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9151.00-L078r2-reviewer-sonnet-L078.json",
+          "result": "PASS",
+          "sha256": "a9daf237fd3318b0509d1cc8c1f9bf9a671ade7c24e401df7648351b159e06b9",
+          "payloadSha256": "31a8a2566cea7e0bba2413e25274dd3f712df7a54fa1153fdfaa140c456a5e78"
+        }
+      }
+    },
+    {
+      "id": "27-4021.00",
+      "title": "Photographers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L078",
+      "authorBatch": "L078",
+      "payload": {
+        "file": "LEAN-27-4021.00-L078r2.json",
+        "sha256": "af0f6a27fcff19cbc9655592bf08ea0ffa22acf821e69ae36428cf46089f1ec9",
+        "bytes": 36993,
+        "driveFileId": "1SojBZc5B58b4LHPJgPHo_6wRw9mBKN0A",
+        "receiptFile": "LEAN-27-4021.00-L078r2-receipt.json",
+        "receiptSha256": "861f4d5b9a55d9c18d88fc483a9947c350c8c91bbea06b318cca883c33ffa736",
+        "receiptDriveFileId": "1mx_bm_QflewA7SAlvsGnVi8Vkt7i8EJQ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L078",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-4021.00-L078r2-reviewer-sonnet-L078.json",
+        "sha256": "3ce9ecb0d1f2d0bc7f610f66459ed1deba55563a3668de16c11bbb126438ad86",
+        "branchPath": "reviews/LEAN/REVIEW-27-4021.00-L078r2-reviewer-sonnet-L078.json",
+        "driveFileId": "1iAZt_KNXrxkFN0lejaZRM476HIZp9wWh",
+        "receiptSha256": "1cbbdc52745981d18fab653dea7629f9c7f5d995a07c551d39f6f99b0ff41d34",
+        "receiptDriveFileId": "1Tev6espoSB52-Vc2_fxSosyHazNNWWMY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-27-4021.00-L078.json, sha256 eba67fe3d7f29fc4d4176f5a1db073a05261daaf5e11094ce5f1fa64de9d4825, not certified) was held by the same reviewer: row 20558 said a scanned business card is kept on the contact via ContactMedia from the contacts toolbar, which was false; the author's own r1 self-check correction (timing.selfCheckUtc) introduced it. The fix: the author corrected it as r2 (revision {of L078, r 2}): the toolbar scan (POST import/scan) keeps no image, and ContactMedia is written only by import/image/ocr (crm-import.service.ts:706), which no page calls; the example is replaced by the business logo upload (use-business-settings.ts:179); the upload list stays non-exhaustive ('a list that is not complete'); status partial and followUp unchanged. The minor fixed in r2: the scopeStatement now says v1 does 'most of the money side' (invoice payment terms are not stored); sources.product now names origin/main 961cb09097. The same reviewer passed r2 by structural diff on origin/main 961cb09097 (only sources.product, batch, productGaps 20558, scopeStatement, timing.r2Utc and revision differ). Gaps: 0 covered, all 9 duties partial. Not a supersession: 27-4021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1: the scopeStatement ('most of the money side') and the stated main were fixed in r2; row 9350 is a thin partial, honest as written, no fix required. No finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-4021.00-L078-reviewer-sonnet-L078.json",
+          "result": "HOLD",
+          "sha256": "04718b0dd0ec6209f0009174398618216694fe2f4bcb0088e920dcb34a40930f",
+          "payloadSha256": "eba67fe3d7f29fc4d4176f5a1db073a05261daaf5e11094ce5f1fa64de9d4825",
+          "branchPath": "reviews/LEAN/REVIEW-27-4021.00-L078-reviewer-sonnet-L078.json",
+          "driveFileId": "1pOsdeiMD_B-1ksO4mfy5_7DLB508BLxh",
+          "receiptSha256": "d03eec9decf9d704f3ff716581476c66e5423485893bfbf4236580a43fea5a0d",
+          "receiptDriveFileId": "1NU12CGE0HCU8M9eB43VUVJhauX3CklEf"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-4021.00-L078r2-reviewer-sonnet-L078.json",
+          "result": "PASS",
+          "sha256": "3ce9ecb0d1f2d0bc7f610f66459ed1deba55563a3668de16c11bbb126438ad86",
+          "payloadSha256": "af0f6a27fcff19cbc9655592bf08ea0ffa22acf821e69ae36428cf46089f1ec9"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L078-followups.json",
+    "sourceFile": "followups.json (batch folder L078; no r2 followups file; both r2 reviews confirm it unchanged)",
+    "sha256": "a0b921d787e1511c16de022c72f1af18845467cd96ded094bbd0304c9780fced",
+    "driveFileId": "1beveH77Ds0M6saeZybWqwEC0IwsFmeyW",
+    "receiptSha256": "64c3e95d212e78867bda8c37bc62c29546e7ca9b57a18775777f6ec1df4d57e5",
+    "receiptDriveFileId": "1b5aaf-KXfN0LqBWRf0x133PNBnSt5bgm",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-PROGRAMME-PARTICIPATION (non-clinical programme eligibility, enrolment, referrals with consent, service units); the owner rules on it first, together with FU-ATLAS-DONATIONS (L049). The reviewer accepted it as new against WORK-LEDGER and every lean followups file.",
+      "One additive amendment, FU-ATLAS-PROOF-APPROVAL (L027): proof gallery, client picks, delivery record and usage licence; the reviewer accepted it as additive."
+    ]
+  },
+  "batchNotes": [
+    "Both r1 dossiers were held by the same reviewer and fixed as r2; each entry keeps its r1 HOLD review as notes.holdReview (A065 model). All four reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-PROGRAMME-PARTICIPATION (non-clinical programme eligibility, enrolment, referrals with consent, service units; the owner rules first, together with FU-ATLAS-DONATIONS L049); one additive amendment, FU-ATLAS-PROOF-APPROVAL (L027: proof gallery, client picks, delivery record, usage licence). followups.json is recorded as LEAN-L078-followups.json.",
+    "Cites were checked at origin/main 961cb09097 (the merges since 2476b5bfb touched only decimal money columns; no cited line moved)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 154,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A092-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 156
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

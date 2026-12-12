@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L078",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-4021.00-L078.json",
+  "sha256": "eba67fe3d7f29fc4d4176f5a1db073a05261daaf5e11094ce5f1fa64de9d4825"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a0b921d787e1511c16de022c72f1af18845467cd96ded094bbd0304c9780fced"
+ },
+ "result": "HOLD",
+ "checked": "Photographers (27-4021.00) only. lean_check.py printed LEAN_OK. All 28 O*NET tasks (19 Core, 9 Supplemental; task_statements.csv 8236-8263, IM rows 72045-72288) were re-read: the 9 core duties and 10 out-of-scope core tasks match text, type, importance and row numbers, the 9 unlisted tasks are exactly the Supplemental ones and the selection note's names (film, labs, captions, exhibitions, stock licensing, court exhibits) match them; the 10 tool rows (software_skills.csv 22146-22180) match example and category and the In Demand and Hot Technology claims are right. Every path:line cite of this dossier was read with git show on origin/main 961cb09097 (fetched by the reviewer; the dossiers cite 2476b5bfb, the brief names 9f09892fa7, both ancestors of 961cb09097; the later merges touch only decimal money columns and none of the cited lines moved). Checked in detail: the quote accept route and terms version binding (commerce.controller.ts:1254-1269, commerce.service.ts:2448, Quote.acceptedAt, Quote.notes), in-app accept and convert, deposit invoice creation on booking (bookings.service.ts:2524-2535, 2654), reminder email conditions (needs reminder minutes and Gmail), review-request email, Gmail send DTO (to, subject, body only) and the composer using the rich-text EmailEditor, the upload route (types and 10 MB), every v1 uploadFile call site (expense receipt, payment evidence, product image, logo, avatar, KEY chat, social composer, capture) against the claim that no door files an upload against a booking or quote, Booking has no quote field, one contact and one staff member per booking, the in-app booking form requiring staff, Mark done in the event drawer, document types and the generate route at operations write, Settings > Team presets, V1_HIDDEN_MODULES for Client portal, Assets library, Contracts, Procurement and Fixed assets, the photography onboarding template, and ownedEvents emitters (booking.created, confirmed, completed, cancelled; quote.created, sent, accepted; invoice.created; invoice.paid via the outbox; flow bridge prefixes). The PROOF-APPROVAL amendment was checked against every followups and followups-r2 file in lean-L0* and WORK-LEDGER.json: it is additive (photo galleries, picks, delivery record and usage licence) and not a duplicate of the earlier amendments; its cited facts (upload types and size, DTO, Quote.notes, deferred modules, flow-router prefixes) are true. All 9 duties are partial. The selfCheckUtc note claims row 20558 was corrected after a self-check, but the corrected wording is still false (finding below).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in the 20558 row: 'a scanned business card is kept on the contact it creates, ContactMedia written at crm-import.service.ts:706, from the contacts toolbar, pipeline-toolbar.tsx:271'. The toolbar button (ContactScanButton, contact-scan-button.tsx:72) calls scanContactImage, POST import/scan (crm.controller.ts:1565-1583; crm-import.service.ts:665-683), which creates or finds a contact and keeps no image. ContactMedia is written only by createContactFromOcr (crm-import.service.ts:706), route import/image/ocr, whose client function createContactFromOcr (client.ts:2026) no page calls. So the example is not a v1 upload, and the cite at :706 is not the toolbar's path. The substance (the upload list is not complete and nothing files an upload against a booking or quote) stands, and the row does not write the list as complete.",
+   "fix": "Delete the business-card parenthetical, or replace it with a true example (product image, product-detail-panel.tsx:457; KEY chat attachment, key-chat-input.tsx:58; business logo, use-business-settings.ts:179) and keep 'a list that is not complete'."
+  },
+  {
+   "severity": "minor",
+   "text": "Scope says v1 'does the money side whole'. Invoice payment terms are not stored (the new-invoice page has Net buttons only), so 'whole' is wide, though no row depends on it.",
+   "fix": "Say 'most of the money side'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9350 is a thin partial (picks typed into booking notes, a gallery link by Gmail); honest as written.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Source line says origin/main 2476b5bfb fetched 11:22 UTC, but PR #577 (961cb09097) merged at 11:18 UTC; no cited line is affected.",
+   "fix": "Name the actual head next time."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-PROGRAMME-PARTICIPATION",
+   "verdict": "ACCEPT as a new row",
+   "note": "Not in WORK-LEDGER (follow_ups, owner_queue, in_flight) or any followups file in lean-L0*; distinct from L068 student record, L045 childcare day, L049 donations (which exists and is its pair), L004 complaint log and the planned partner-business referral. Its cited facts are true (consent write API-only, one value per contact and field, Service has no eligibility field, contact network API-only). No clinical record (D-395, D-396); public-agency scope cites L033 and does not rule on it."
+  },
+  {
+   "id": "FU-ATLAS-PROOF-APPROVAL amendment (L078)",
+   "verdict": "ACCEPT as additive",
+   "note": "Adds gallery, picks, delivery record and usage licence; not a repeat of the L027, L036, L048, L049, L050, L051, L058 or L066 amendments; cited facts verified."
+  }
+ ]
+}

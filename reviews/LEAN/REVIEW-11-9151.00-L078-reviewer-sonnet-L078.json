@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L078",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9151.00-L078.json",
+  "sha256": "9a96c90c9aadf024301fd427a74ebe307732d8e4db33318cb089668ccae6108c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a0b921d787e1511c16de022c72f1af18845467cd96ded094bbd0304c9780fced"
+ },
+ "result": "HOLD",
+ "checked": "Social and community service managers (11-9151.00) only. lean_check.py printed LEAN_OK. All 16 O*NET task ids, texts, Core or Supplemental types, importance values and task_statements and task_ratings row numbers (971-986, 8172-8307) were re-read from the pinned CSVs and match; the 10 core duties plus 6 out-of-scope tasks cover all 16; the 9 tool rows (software_skills.csv 2678-2698) match example and category, and the Hot Technology and In Demand claims and the two left-out medical rows (2684, 2697) are right. Every path:line cite of this dossier and its follow-up was read with git show on origin/main 961cb09097 (fetched by the reviewer; the dossiers cite 2476b5bfb, the brief names 9f09892fa7, both ancestors of 961cb09097; the later merges touch only decimal money columns and none of the cited lines moved). Checked in detail: documents.controller.ts:21 (generate route needs operations write via HiddenModuleWrites), the Approvals page and request-type scopes, the Settings > Team presets and the Only their book scope, ConsentRecord (single writer, API-only route, no web caller of recordConsent, Compliance page lists only), the contact relationships route and network-tab-panel (no importing page), log-communication (no v1 caller), calendar event dialog payload (no attendees), StaffMember and Service fields, review-request email (3 days, needs contact email), public booking creating a contact, the policy editor, T&T rules, the authority matrix default, the V1_HIDDEN_MODULES entries for every module said to be deferred (Goals, Expense budgets, Projects, Team performance, Contact network, Helpdesk, Events, Campaigns), and ownedEvents emitters (booking.created, completed, cancelled; expense.created; bill.created; bill.paid; flow bridge prefixes). Follow-up FU-ATLAS-PROGRAMME-PARTICIPATION was checked against WORK-LEDGER.json on origin/main (follow_ups, owner_queue, in_flight) and every followups and followups-r2 file in lean-L0*: no duplicate; FU-ATLAS-DONATIONS (L049), FU-ATLAS-PUBLIC-BODY-SCOPE (L033) and every other referenced draft id exist; plan items H1-E8-REFERRAL-SERVER, -WEB, S3-E7-CONSENT-LEDGER-SCHEMA, S3-E7-CONSENT-WEB, MD-PARTY-ROLES-DESIGN and the MD-HR and MD-CS items sit at the cited lines. No case or clinical record is proposed (D-395, D-396 at BUILD-MAP-001.md:1400-1401), public-agency scope is cited to L033 and not ruled, and all 10 duties are partial with none a stretch. The selfCheckUtc note (row 1132 Service fields) is honest and the 1132 row is now correct.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 1130 row: 'costs are split only by expense category'. The Reports page Expenses & Profitability tab also has a Top Vendors table (apps/web/src/app/app/reports/components/expenses-view.tsx:71-84, metrics topVendors), and an expense can name a client contact (Expense.contactId, schema.prisma:4968; Client picker, expense-form-sidesheet.tsx:1004-1008, which the L078 photographers dossier itself cites). The gap itself (no cost or output per programme) stands and the status stays partial; only the stated fact is wrong.",
+   "fix": "Reword to: costs can be read by category and by vendor (Expenses report, expenses-view.tsx:56-84) and an expense can name a client contact, but not by programme or segment (Expense.projectId needs Projects, deferred)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1131 says not held: 'a policy register with version, review date and staff acknowledgement'. DocumentInstance already carries currentVersionNum, effectiveDate, expiryDate, healthStatus and review tasks (schema.prisma:7016-7050), and the Documents list in Settings > Business profile > Outputs shows instances. Only staff acknowledgement is clearly absent; the partial status is right.",
+   "fix": "Narrow to: a document keeps a version and effective and expiry dates, but there is no staff acknowledgement or per-person read record."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1133 is a thin partial (contact fields and a Client Onboarding Form template as a needs survey). Honest as written, but it is the nearest to a stretch of the ten.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Source line says origin/main 2476b5bfb fetched 11:22 UTC, but PR #577 (961cb09097) was merged at 11:18 UTC. No cited line is affected (verified), only the stated main.",
+   "fix": "Name the actual head next time."
+  }
+ ],
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-PROGRAMME-PARTICIPATION",
+   "verdict": "ACCEPT as a new row",
+   "note": "Not in WORK-LEDGER (follow_ups, owner_queue, in_flight) or any followups file in lean-L0*; distinct from L068 student record, L045 childcare day, L049 donations (which exists and is its pair), L004 complaint log and the planned partner-business referral. Its cited facts are true (consent write API-only, one value per contact and field, Service has no eligibility field, contact network API-only). No clinical record (D-395, D-396); public-agency scope cites L033 and does not rule on it."
+  },
+  {
+   "id": "FU-ATLAS-PROOF-APPROVAL amendment (L078)",
+   "verdict": "ACCEPT as additive",
+   "note": "Adds gallery, picks, delivery record and usage licence; not a repeat of the L027, L036, L048, L049, L050, L051, L058 or L066 amendments; cited facts verified."
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L078",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-4021.00-L078r2.json",
+  "sha256": "af0f6a27fcff19cbc9655592bf08ea0ffa22acf821e69ae36428cf46089f1ec9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a0b921d787e1511c16de022c72f1af18845467cd96ded094bbd0304c9780fced"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-4021.00-L078-reviewer-sonnet-L078.json",
+  "sha256": "04718b0dd0ec6209f0009174398618216694fe2f4bcb0088e920dcb34a40930f",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Photographers r2. sha256 matched; lean_check LEAN_OK; JSON parses with no truncation. Structural diff against r1: only sources.product, batch, productGaps 20558, scopeStatement, timing.r2Utc and revision differ; revision.changes lists each and nothing else changed. New cite read on origin/main 961cb09097: use-business-settings.ts:179 is the logo uploadFile call (handleLogoUpload), a real v1 upload; the false business-card/ContactMedia parenthetical is gone, 'a list that is not complete' stays, and the row still does not write the list as complete. 'does most of the money side' is accurate. The revision discloses that the false example came from the author's own r1 self-check. Stated main now matches. followups.json unchanged (hash matches). The r1 HOLD on 20558 is repaired.",
+ "findings": []
+}
