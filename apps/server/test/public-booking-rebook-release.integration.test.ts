@@ -169,7 +169,7 @@ beforeAll(async () => {
   let invSeq = 0;
   const commerceStub = {
     computeServiceDeposit: (service: any) =>
-      service?.depositRequired && typeof service?.depositValue === 'number' ? service.depositValue : 0,
+      service?.depositRequired && service?.depositValue != null ? Number(service.depositValue) : 0,
     createInvoiceForService: async (
       businessId: string,
       contactId: string,
@@ -177,7 +177,7 @@ beforeAll(async () => {
       options?: { kind?: 'FULL' | 'DEPOSIT'; amountOverride?: number },
     ) => {
       invSeq += 1;
-      const total = options?.amountOverride ?? service.price;
+      const total = options?.amountOverride ?? Number(service.price);
       const inv = await db.invoice.create({
         data: {
           businessId,

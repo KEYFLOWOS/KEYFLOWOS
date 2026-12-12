@@ -386,7 +386,7 @@ describe('VL-07: expense and bill amounts are stored and posted in whole cents (
     const res = await postExpense(ID.bizC7, { description: `${P}ec07 half cent`, amount: 12.345, paymentMethod: 'cash' });
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     expect(res.body.amount).toBe(12.35);
-    expect((await db.expense.findUnique({ where: { id: res.body.id } })).amount).toBe(12.35);
+    expect(Number((await db.expense.findUnique({ where: { id: res.body.id } })).amount)).toBe(12.35);
     const [txn, ...rest] = await txnsOf(res.body.id);
     expect(rest).toEqual([]);
     expect(num(txn.amount)).toBe(12.35);
@@ -409,7 +409,7 @@ describe('VL-07: expense and bill amounts are stored and posted in whole cents (
   it('EC-09: 1.00001 -> 1.00 stored against a ledger of 1.0000; a BILL of 7.005 -> 7.01 stored and on EXPENSE and AP', async () => {
     const res = await postExpense(ID.bizT, { description: `${P}ec09 tiny`, amount: 1.00001, paymentMethod: 'cash' });
     expect(res.status, JSON.stringify(res.body)).toBe(201);
-    expect((await db.expense.findUnique({ where: { id: res.body.id } })).amount).toBe(1);
+    expect(Number((await db.expense.findUnique({ where: { id: res.body.id } })).amount)).toBe(1);
     const [txn] = await txnsOf(res.body.id);
     expect(num(txn.amount)).toBe(1);
     expect(legs(txn)).toEqual([['CASH', 'Cr', 1], ['EXPENSE_OTHER', 'Dr', 1]]);
@@ -417,7 +417,7 @@ describe('VL-07: expense and bill amounts are stored and posted in whole cents (
     const bill = await postBill(ID.bizT, { description: `${P}ec09 bill`, amount: 7.005 });
     expect(bill.status, JSON.stringify(bill.body)).toBe(201);
     expect(bill.body.amount).toBe(7.01);
-    expect((await db.expense.findUnique({ where: { id: bill.body.id } })).amount).toBe(7.01);
+    expect(Number((await db.expense.findUnique({ where: { id: bill.body.id } })).amount)).toBe(7.01);
     const [billTxn] = await txnsOf(bill.body.id);
     expect(legs(billTxn)).toEqual([['ACCOUNTS_PAYABLE', 'Cr', 7.01], ['EXPENSE_OTHER', 'Dr', 7.01]]);
   });
@@ -434,7 +434,7 @@ describe('VL-07: expense and bill amounts are stored and posted in whole cents (
     });
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     const row = await db.expense.findUnique({ where: { id: res.body.id } });
-    expect(row.amount).toBe(10);
+    expect(Number(row.amount)).toBe(10);
     expect((row.items as any[]).map((i) => i.amount)).toEqual([3.33, 6.67]);
     const [txn] = await txnsOf(res.body.id);
     expect(legs(txn)).toEqual([['CASH', 'Cr', 10], ['EXPENSE_OTHER', 'Dr', 3.33], ['EXPENSE_OTHER', 'Dr', 6.67]]);
@@ -456,7 +456,7 @@ describe('VL-07: expense and bill amounts are stored and posted in whole cents (
     expect(res.status, JSON.stringify(res.body)).toBe(200);
     expect(res.body.amount).toBe(5.56);
     const row = await db.expense.findUnique({ where: { id: zero.body.id } });
-    expect(row.amount).toBe(5.56);
+    expect(Number(row.amount)).toBe(5.56);
     expect((row.items as any[]).map((i) => i.amount)).toEqual([2.23, 3.33]);
     for (const t of await txnsOf(zero.body.id)) {
       expect(isCent(t.amount), `${t.externalRef} amount ${t.amount}`).toBe(true);
@@ -467,7 +467,7 @@ describe('VL-07: expense and bill amounts are stored and posted in whole cents (
   it('EC-12 (behaviour note): 0.0001 rounds to a 0 expense with no posting (the posting recipes\' <= 0 no-op)', async () => {
     const res = await postExpense(ID.bizT, { description: `${P}ec12 dust`, amount: 0.0001, paymentMethod: 'cash' });
     expect(res.status, JSON.stringify(res.body)).toBe(201);
-    expect((await db.expense.findUnique({ where: { id: res.body.id } })).amount).toBe(0);
+    expect(Number((await db.expense.findUnique({ where: { id: res.body.id } })).amount)).toBe(0);
     expect(await txnsOf(res.body.id)).toEqual([]);
   });
 
@@ -475,7 +475,7 @@ describe('VL-07: expense and bill amounts are stored and posted in whole cents (
     const businessIds = BUSINESSES.map(([b]) => b);
     const problems: string[] = [];
     for (const e of await db.expense.findMany({ where: { businessId: { in: businessIds } } })) {
-      if (!isCent(e.amount)) problems.push(`expense ${e.description} amount ${e.amount}`);
+      if (!isCent(Number(e.amount))) problems.push(`expense ${e.description} amount ${e.amount}`);
       for (const item of (Array.isArray(e.items) ? e.items : []) as any[]) {
         if (!isCent(item.amount)) problems.push(`expense ${e.description} item ${item.amount}`);
       }

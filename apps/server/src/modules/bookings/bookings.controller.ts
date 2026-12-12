@@ -249,11 +249,12 @@ export class BookingsController {
     // SWP-STORE-LISTING-SERVER (BUG-055, ruling storelisting): product listing
     // services (sourceProductId != null) mark products added to the store and
     // must not appear as standalone bookable services.
-    return this.prisma.client.service.findMany({
+    const rows = await this.prisma.client.service.findMany({
       where: { businessId, deletedAt: null, sourceProductId: null },
       orderBy: { name: 'asc' },
       select: PUBLIC_SERVICE_SELECT,
     });
+    return rows.map((s) => ({ ...s, price: Number(s.price) }));
   }
 
   @UseGuards(PublicRateLimitGuard)

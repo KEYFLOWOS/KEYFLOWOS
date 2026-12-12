@@ -466,9 +466,9 @@ Respond in valid JSON:
     ]);
 
     const completedCurrent = currentPeriodBookings.filter(b => b.status === 'COMPLETED');
-    const currentRevenue = completedCurrent.reduce((sum, b) => sum + (b.service?.price ?? 0), 0);
+    const currentRevenue = completedCurrent.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0);
     const completedPrev = previousPeriodBookings.filter(b => b.status === 'COMPLETED');
-    const prevRevenue = completedPrev.reduce((sum, b) => sum + (b.service?.price ?? 0), 0);
+    const prevRevenue = completedPrev.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0);
 
     const serviceRevenue: Record<string, { name: string; revenue: number; bookings: number; hours: number }> = {};
     completedCurrent.forEach((b) => {
@@ -476,7 +476,7 @@ Respond in valid JSON:
       if (!serviceRevenue[b.service.id]) {
         serviceRevenue[b.service.id] = { name: b.service.name, revenue: 0, bookings: 0, hours: 0 };
       }
-      serviceRevenue[b.service.id].revenue += b.service.price;
+      serviceRevenue[b.service.id].revenue += Number(b.service.price);
       serviceRevenue[b.service.id].bookings++;
       serviceRevenue[b.service.id].hours += b.service.duration / 60;
     });
@@ -487,14 +487,14 @@ Respond in valid JSON:
       if (!staffRevenue[b.staff.id]) {
         staffRevenue[b.staff.id] = { name: b.staff.name, revenue: 0, bookings: 0 };
       }
-      staffRevenue[b.staff.id].revenue += (b.service?.price ?? 0);
+      staffRevenue[b.staff.id].revenue += Number(b.service?.price ?? 0);
       staffRevenue[b.staff.id].bookings++;
     });
 
     const hourlyRevenue: Record<number, number> = {};
     completedCurrent.forEach((b) => {
       const hour = new Date(b.startTime).getHours();
-      hourlyRevenue[hour] = (hourlyRevenue[hour] || 0) + (b.service?.price ?? 0);
+      hourlyRevenue[hour] = (hourlyRevenue[hour] || 0) + Number(b.service?.price ?? 0);
     });
 
     const context = `Revenue Analysis (last 30 days):

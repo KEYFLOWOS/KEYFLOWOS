@@ -46,7 +46,7 @@ export class BookingNoShowListener {
       const dedupeKey = `notif:booking.${kind}:${b.id}`;
       const contactName = [b.contact?.firstName, b.contact?.lastName].filter(Boolean).join(' ').trim();
       const serviceName = b.service?.name ?? 'a booking';
-      const lostValue = typeof b.service?.price === 'number' ? b.service.price : null;
+      const lostValue = b.service?.price != null ? Number(b.service.price) : null;
       try {
         const existing = await this.prisma.client.notification.findFirst({
           where: {

@@ -634,7 +634,7 @@ export class ProjectsService {
 
     const timeCost = project.timeEntries.reduce((sum, e) =>
       sum + ((e.durationMinutes ?? 0) / 60) * (e.hourlyRate ?? project.hourlyRate ?? 0), 0);
-    const expenseCost = expenses.reduce((sum: number, e: { amount: number }) => sum + e.amount, 0);
+    const expenseCost = expenses.reduce((sum: number, e: { amount: number | { toNumber(): number } }) => sum + Number(e.amount), 0);
     const totalCost = timeCost + expenseCost;
 
     return {

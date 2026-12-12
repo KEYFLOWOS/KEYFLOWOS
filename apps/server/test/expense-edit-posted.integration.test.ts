@@ -365,7 +365,7 @@ async function expectRowsAgreeWithLedger() {
   const problems: string[] = [];
   for (const r of rows) {
     const net = await ledgerExpenseNet(r.id);
-    if (Math.round(net * 100) !== Math.round(r.amount * 100)) problems.push(`${r.description}: row ${r.amount} vs ledger ${net}`);
+    if (Math.round(net * 100) !== Math.round(Number(r.amount) * 100)) problems.push(`${r.description}: row ${r.amount} vs ledger ${net}`);
   }
   expect(problems, 'a booked expense whose row and ledger disagree').toEqual([]);
   const position = await cashPosition.getCashPosition(ID.biz);
@@ -571,7 +571,7 @@ describe('D-67 controls: everything else stays editable (200 as today)', () => {
     });
     expect(res.status, JSON.stringify(res.body)).toBe(200);
     const row = await db.expense.findUnique({ where: { id: exp.id } });
-    expect({ description: row.description, vendor: row.vendor, notes: row.notes, categoryId: row.categoryId, tags: row.tags, amount: row.amount }).toEqual({
+    expect({ description: row.description, vendor: row.vendor, notes: row.notes, categoryId: row.categoryId, tags: row.tags, amount: Number(row.amount) }).toEqual({
       description: `${P}ee05a renamed`,
       vendor: `${P}vendor`,
       notes: `${P}notes`,
@@ -601,7 +601,7 @@ describe('D-67 controls: everything else stays editable (200 as today)', () => {
     });
     expect(form.status, JSON.stringify(form.body)).toBe(200);
     const row = await db.expense.findUnique({ where: { id: exp.id } });
-    expect({ amount: row.amount, currency: row.currency }).toEqual({ amount: 25, currency: 'TTD' });
+    expect({ amount: Number(row.amount), currency: row.currency }).toEqual({ amount: 25, currency: 'TTD' });
     expect(JSON.stringify(await txnsOf(exp.id))).toBe(ledgerBefore);
   });
 
@@ -619,7 +619,7 @@ describe('D-67 controls: everything else stays editable (200 as today)', () => {
     expect(await txnsOf(zero.body.id)).toEqual([]);
     const res = await patchExpense(zero.body.id, { amount: 15 });
     expect(res.status, JSON.stringify(res.body)).toBe(200);
-    expect((await db.expense.findUnique({ where: { id: zero.body.id } })).amount).toBe(15);
+    expect(Number((await db.expense.findUnique({ where: { id: zero.body.id } })).amount)).toBe(15);
     const txns = await txnsOf(zero.body.id);
     expect(txns.map((t) => t.externalRef)).toEqual([`Expense:${zero.body.id}:paid`]);
     expect(legs(txns[0])).toEqual([['CASH', 'Cr', 15], ['EXPENSE_OTHER', 'Dr', 15]]);
@@ -633,7 +633,7 @@ describe('D-67 controls: everything else stays editable (200 as today)', () => {
     const res = await patchExpense(ID.draft, { amount: 12, currency: 'USD', description: `${P}ee05e draft edited` });
     expect(res.status, JSON.stringify(res.body)).toBe(200);
     const row = await db.expense.findUnique({ where: { id: ID.draft } });
-    expect({ amount: row.amount, currency: row.currency, status: row.status }).toEqual({ amount: 12, currency: 'USD', status: 'DRAFT' });
+    expect({ amount: Number(row.amount), currency: row.currency, status: row.status }).toEqual({ amount: 12, currency: 'USD', status: 'DRAFT' });
     expect(await txnsOf(ID.draft)).toEqual([]);
   });
 });
@@ -709,7 +709,7 @@ describe('review repairs: the delete and edit doors agree on the posted row (SEC
     expect(deleted.status, JSON.stringify(deleted.body)).toBe(400);
     expect(deleted.body.message).toMatch(/Cannot delete a posted expense/);
     const row = await db.expense.findUnique({ where: { id } });
-    expect({ amount: row.amount, status: row.status, deletedAt: row.deletedAt }).toEqual({ amount: 15, status: 'PAID', deletedAt: null });
+    expect({ amount: Number(row.amount), status: row.status, deletedAt: row.deletedAt }).toEqual({ amount: 15, status: 'PAID', deletedAt: null });
     const txns = await txnsOf(id);
     expect(txns.map((t) => [t.externalRef, t.status])).toEqual([[`Expense:${id}:paid`, 'POSTED']]);
     expect(legs(txns[0])).toEqual([['CASH', 'Cr', 15], ['EXPENSE_OTHER', 'Dr', 15]]);
@@ -736,7 +736,7 @@ describe('review repairs: the delete and edit doors agree on the posted row (SEC
     const restored = await restoreExpense(id);
     expect(restored.status, JSON.stringify(restored.body)).toBe(201);
     const row = await db.expense.findUnique({ where: { id } });
-    expect({ amount: row.amount, status: row.status, deletedAt: row.deletedAt, description: row.description }).toEqual({
+    expect({ amount: Number(row.amount), status: row.status, deletedAt: row.deletedAt, description: row.description }).toEqual({
       amount: 0,
       status: 'PAID',
       deletedAt: null,

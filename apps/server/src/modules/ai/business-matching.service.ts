@@ -31,8 +31,8 @@ interface BusinessProfile {
   budgetFit?: string | null;
   positioningStatement?: string | null;
   profileCompleteness: number;
-  products?: { id: string; name: string; price: number; currency: string; category: string }[];
-  services?: { id: string; name: string; price: number; currency: string }[];
+  products?: { id: string; name: string; price: number | { toNumber(): number }; currency: string; category: string }[];
+  services?: { id: string; name: string; price: number | { toNumber(): number }; currency?: string }[];
   _count?: { communityPosts: number; cohortMembers: number; networkConnectionsTo: number };
 }
 

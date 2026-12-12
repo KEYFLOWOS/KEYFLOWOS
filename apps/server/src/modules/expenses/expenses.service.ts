@@ -400,14 +400,14 @@ export class ExpensesService {
       this.prisma.client.expense.count({ where }),
     ]);
 
-    return { data, total, page, limit };
+    return { data: data.map((row) => this.serializeExpense(row)), total, page, limit };
   }
 
   async getExpense(businessId: string, expenseId: string) {
     return this.prisma.client.expense.findFirst({
       where: { id: expenseId, businessId, deletedAt: null },
       include: { category: true },
-    });
+    }).then((row) => (row ? this.serializeExpense(row) : null));
   }
 
   /**
@@ -666,7 +666,7 @@ export class ExpensesService {
       const postPayload = {
         id: created.id,
         businessId: created.businessId,
-        amount: created.amount,
+        amount: Number(created.amount),
         currency: created.currency,
         date: created.date,
         categoryId: created.categoryId,
@@ -681,7 +681,7 @@ export class ExpensesService {
       } else {
         await this.posting.onBillCreated(postPayload, tx);
       }
-      return created;
+      return this.serializeExpense(created);
     });
 
     this.events.emit('expense.created', {
@@ -839,7 +839,7 @@ export class ExpensesService {
       }
       if (existing.deletedAt) throw new NotFoundException('Expense not found');
       if (existing.status === 'PAID') {
-        return { expense: existing, newlyPaid: false };
+        return { expense: this.serializeExpense(existing), newlyPaid: false };
       }
 
       const paymentCoaId = trimmedPaymentAccountId
@@ -862,7 +862,7 @@ export class ExpensesService {
         }
         if (current.deletedAt) throw new NotFoundException('Expense not found');
         if (current.status === 'PAID') {
-          return { expense: current, newlyPaid: false };
+          return { expense: this.serializeExpense(current), newlyPaid: false };
         }
         throw new ConflictException('Bill changed status concurrently');
       }
@@ -875,7 +875,7 @@ export class ExpensesService {
         {
           id: u.id,
           businessId: u.businessId,
-          amount: u.amount,
+          amount: Number(u.amount),
           currency: u.currency,
           paidAt: requestedPaidAt,
           paymentMethod: paymentMethod ?? null,
@@ -887,7 +887,7 @@ export class ExpensesService {
         },
         tx,
       );
-      return { expense: u, newlyPaid: true };
+      return { expense: this.serializeExpense(u), newlyPaid: true };
     });
 
     if (newlyPaid) {
@@ -933,10 +933,10 @@ export class ExpensesService {
       include: { category: true },
     });
     if (!existing) throw new NotFoundException('Expense not found');
-    if (existing.status === 'VOID') return existing;
+    if (existing.status === 'VOID') return this.serializeExpense(existing);
     if (existing.deletedAt) throw new NotFoundException('Expense not found');
 
-    return this.prisma.client.$transaction(async (rawTx) => {
+    const voided = await this.prisma.client.$transaction(async (rawTx) => {
       const tx = rawTx as unknown as import('@prisma/client').Prisma.TransactionClient;
       const claimed = await tx.expense.updateMany({
         where: { id: existing.id, businessId: input.businessId, status: { not: 'VOID' }, deletedAt: null },
@@ -977,6 +977,7 @@ export class ExpensesService {
       }
       return tx.expense.findUniqueOrThrow({ where: { id: existing.id }, include: { category: true } });
     });
+    return this.serializeExpense(voided);
   }
 
   /**
@@ -998,28 +999,29 @@ export class ExpensesService {
     };
     let total = 0;
     for (const b of bills) {
-      total += b.amount;
+      const amt = Number(b.amount);
+      total += amt;
       if (!b.dueDate || b.dueDate >= now) {
-        buckets.current.total += b.amount;
+        buckets.current.total += amt;
         buckets.current.count += 1;
         continue;
       }
       const days = Math.floor((now.getTime() - b.dueDate.getTime()) / 86400000);
       if (days <= 30) {
-        buckets.d_1_30.total += b.amount;
+        buckets.d_1_30.total += amt;
         buckets.d_1_30.count += 1;
       } else if (days <= 60) {
-        buckets.d_31_60.total += b.amount;
+        buckets.d_31_60.total += amt;
         buckets.d_31_60.count += 1;
       } else if (days <= 90) {
-        buckets.d_61_90.total += b.amount;
+        buckets.d_61_90.total += amt;
         buckets.d_61_90.count += 1;
       } else {
-        buckets.d_over_90.total += b.amount;
+        buckets.d_over_90.total += amt;
         buckets.d_over_90.count += 1;
       }
     }
-    return { total, count: bills.length, buckets, bills };
+    return { total, count: bills.length, buckets, bills: bills.map((b) => this.serializeExpense(b)) };
   }
 
   /**
@@ -1035,7 +1037,7 @@ export class ExpensesService {
     for (const b of bills) {
       const key = b.contactId ?? b.vendor ?? 'unspecified';
       const cur = map.get(key) ?? { vendor: b.vendor, contactId: b.contactId, total: 0, count: 0, oldestDueDate: null };
-      cur.total += b.amount;
+      cur.total += Number(b.amount);
       cur.count += 1;
       if (b.dueDate && (!cur.oldestDueDate || b.dueDate < cur.oldestDueDate)) {
         cur.oldestDueDate = b.dueDate;
@@ -1095,22 +1097,23 @@ export class ExpensesService {
     let paid = 0;
     let outstanding = 0;
     let oldestDueDate: Date | null = null;
-    const openBills: typeof rows = [];
+    const openBills: Array<Omit<(typeof rows)[number], 'amount'> & { amount: number }> = [];
     for (const r of rows) {
       if (r.status === 'VOID') continue;
+      const amt = Number(r.amount);
       const originatedAsBill = wasBilled.has(r.id) || r.dueDate != null;
       if (r.status === 'BILL') {
-        billed += r.amount;
-        outstanding += r.amount;
-        openBills.push(r);
+        billed += amt;
+        outstanding += amt;
+        openBills.push({ ...r, amount: amt });
         if (r.dueDate && (!oldestDueDate || r.dueDate < oldestDueDate)) {
           oldestDueDate = r.dueDate;
         }
       } else if (r.status === 'PAID') {
         // Lifetime billed includes paid bills (now PAID but originated
         // as BILL); pure paid expenses contribute only to `paid`.
-        if (originatedAsBill) billed += r.amount;
-        paid += r.amount;
+        if (originatedAsBill) billed += amt;
+        paid += amt;
       }
     }
     const currency = rows[0]?.currency ?? 'TTD';
@@ -1237,13 +1240,13 @@ export class ExpensesService {
     // (deleted or voided) is gone here as it is to GET, pay and void: 404, so
     // no edit lands on a row a trash restore would bring back unposted
     // (SEC-B4B7-2).
-    return this.prisma.client.$transaction(async (rawTx) => {
+    const updatedRow = await this.prisma.client.$transaction(async (rawTx) => {
       const tx = rawTx as unknown as Prisma.TransactionClient;
       await tx.$queryRaw`SELECT id FROM expenses WHERE id = ${input.expenseId} AND business_id = ${input.businessId} FOR UPDATE`;
       const existing = await tx.expense.findFirst({ where: { id: input.expenseId, businessId: input.businessId, deletedAt: null } });
       if (!existing) throw new NotFoundException('Expense not found');
 
-      if ('amount' in updateData && moneyEquals(updateData.amount as number, existing.amount)) delete updateData.amount;
+      if ('amount' in updateData && moneyEquals(updateData.amount as number, Number(existing.amount))) delete updateData.amount;
       if ('currency' in updateData && updateData.currency === normalizeCurrency(existing.currency)) delete updateData.currency;
       if ('items' in updateData && itemsKey(updateData.items) === itemsKey(existing.items)) delete updateData.items;
       const changesMoney = 'amount' in updateData || 'currency' in updateData || 'items' in updateData;
@@ -1264,11 +1267,12 @@ export class ExpensesService {
         include: { category: true },
       });
 
-      if (changesMoney && updated.amount > 0 && !updated.deletedAt && (updated.status === 'PAID' || updated.status === 'BILL')) {
+      const updatedAmount = Number(updated.amount);
+      if (changesMoney && updatedAmount > 0 && !updated.deletedAt && (updated.status === 'PAID' || updated.status === 'BILL')) {
         const postPayload = {
           id: updated.id,
           businessId: updated.businessId,
-          amount: updated.amount,
+          amount: updatedAmount,
           currency: updated.currency,
           date: updated.date,
           categoryId: updated.categoryId,
@@ -1286,6 +1290,7 @@ export class ExpensesService {
       }
       return updated;
     });
+    return this.serializeExpense(updatedRow);
   }
 
   async deleteExpense(businessId: string, expenseId: string) {
@@ -1315,6 +1320,7 @@ export class ExpensesService {
         data: { deletedAt: new Date() },
       });
     });
+    const serializedDeleted = this.serializeExpense(deleted);
     await this.timeline.recordEvent({
       businessId,
       module: 'EXPENSE',
@@ -1322,11 +1328,11 @@ export class ExpensesService {
       entityType: 'expense',
       entityId: expenseId,
       title: 'Expense deleted',
-      detail: deleted.description,
-      data: { amount: deleted.amount, currency: deleted.currency },
+      detail: serializedDeleted.description,
+      data: { amount: serializedDeleted.amount, currency: serializedDeleted.currency },
       occurredAt: new Date(),
     });
-    return deleted;
+    return serializedDeleted;
   }
 
   async listCategories(businessId: string) {
@@ -1419,15 +1425,15 @@ export class ExpensesService {
       }),
     ]);
 
-    const total = expenses.reduce((sum, e) => sum + e.amount, 0);
+    const total = expenses.reduce((sum, e) => sum + Number(e.amount), 0);
     const count = expenses.length;
-    const prevTotal = prevExpenses.reduce((sum, e) => sum + e.amount, 0);
+    const prevTotal = prevExpenses.reduce((sum, e) => sum + Number(e.amount), 0);
     const prevCount = prevExpenses.length;
     const changePercent = prevTotal > 0 ? ((total - prevTotal) / prevTotal) * 100 : 0;
     const averageExpense = count > 0 ? total / count : 0;
 
     const largestExpense = expenses.length > 0
-      ? expenses.reduce((max, e) => e.amount > max.amount ? e : max)
+      ? expenses.reduce((max, e) => Number(e.amount) > Number(max.amount) ? e : max)
       : null;
 
     const byCategory: Record<string, { name: string; color: string | null; total: number; count: number; prevTotal: number }> = {};
@@ -1438,13 +1444,13 @@ export class ExpensesService {
       if (!byCategory[catId]) {
         byCategory[catId] = { name: catName, color: catColor, total: 0, count: 0, prevTotal: 0 };
       }
-      byCategory[catId].total += expense.amount;
+      byCategory[catId].total += Number(expense.amount);
       byCategory[catId].count += 1;
     }
     for (const pe of prevExpenses) {
       const catId = pe.categoryId ?? 'uncategorized';
       if (byCategory[catId]) {
-        byCategory[catId].prevTotal += pe.amount;
+        byCategory[catId].prevTotal += Number(pe.amount);
       }
     }
 
@@ -1454,20 +1460,20 @@ export class ExpensesService {
       if (!byPaymentMethod[method]) {
         byPaymentMethod[method] = { total: 0, count: 0 };
       }
-      byPaymentMethod[method].total += expense.amount;
+      byPaymentMethod[method].total += Number(expense.amount);
       byPaymentMethod[method].count += 1;
     }
 
     const monthlyTrend: Record<string, number> = {};
     for (const expense of expenses) {
       const key = `${expense.date.getFullYear()}-${String(expense.date.getMonth() + 1).padStart(2, '0')}`;
-      monthlyTrend[key] = (monthlyTrend[key] ?? 0) + expense.amount;
+      monthlyTrend[key] = (monthlyTrend[key] ?? 0) + Number(expense.amount);
     }
 
     const dailyTrend: Record<string, number> = {};
     for (const expense of expenses) {
       const key = expense.date.toISOString().split('T')[0];
-      dailyTrend[key] = (dailyTrend[key] ?? 0) + expense.amount;
+      dailyTrend[key] = (dailyTrend[key] ?? 0) + Number(expense.amount);
     }
 
     const allTags = new Set<string>();
@@ -1478,6 +1484,7 @@ export class ExpensesService {
     const byContact: Record<string, { total: number; count: number }> = {};
     const byService: Record<string, { total: number; count: number }> = {};
     for (const expense of expenses) {
+      const expenseAmt = Number(expense.amount);
       if (expense.tags) {
         for (const tag of expense.tags) allTags.add(tag);
       }
@@ -1486,17 +1493,17 @@ export class ExpensesService {
       if (expense.isRecurring) recurringCount++;
       if (expense.projectId) {
         if (!byProject[expense.projectId]) byProject[expense.projectId] = { name: '', total: 0, count: 0 };
-        byProject[expense.projectId].total += expense.amount;
+        byProject[expense.projectId].total += expenseAmt;
         byProject[expense.projectId].count += 1;
       }
       if (expense.contactId) {
         if (!byContact[expense.contactId]) byContact[expense.contactId] = { total: 0, count: 0 };
-        byContact[expense.contactId].total += expense.amount;
+        byContact[expense.contactId].total += expenseAmt;
         byContact[expense.contactId].count += 1;
       }
       if (expense.serviceId) {
         if (!byService[expense.serviceId]) byService[expense.serviceId] = { total: 0, count: 0 };
-        byService[expense.serviceId].total += expense.amount;
+        byService[expense.serviceId].total += expenseAmt;
         byService[expense.serviceId].count += 1;
       }
     }
@@ -1522,7 +1529,7 @@ export class ExpensesService {
       uncategorizedCount,
       missingReceiptCount,
       recurringCount,
-      largestExpense: largestExpense ? { id: largestExpense.id, description: largestExpense.description, amount: largestExpense.amount, date: largestExpense.date, vendor: largestExpense.vendor } : null,
+      largestExpense: largestExpense ? { id: largestExpense.id, description: largestExpense.description, amount: Number(largestExpense.amount), date: largestExpense.date, vendor: largestExpense.vendor } : null,
       comparison: {
         prevTotal,
         prevCount,
@@ -1569,7 +1576,7 @@ export class ExpensesService {
       if (!vendors[v]) {
         vendors[v] = { total: 0, count: 0, average: 0, lastDate: e.date, months: new Set() };
       }
-      vendors[v].total += e.amount;
+      vendors[v].total += Number(e.amount);
       vendors[v].count += 1;
       if (e.date > vendors[v].lastDate) vendors[v].lastDate = e.date;
       vendors[v].months.add(`${e.date.getFullYear()}-${String(e.date.getMonth() + 1).padStart(2, '0')}`);
@@ -1601,7 +1608,7 @@ export class ExpensesService {
       }),
     ]);
 
-    const totalExpenses = expenses.reduce((s, e) => s + e.amount, 0);
+    const totalExpenses = expenses.reduce((s, e) => s + Number(e.amount), 0);
     const totalRevenue = invoices.reduce((s, i) => s + (typeof i.total === 'number' ? i.total : parseFloat(String(i.total)) || 0), 0);
     const paidRevenue = invoices.filter(i => i.status === 'PAID').reduce((s, i) => s + (typeof i.total === 'number' ? i.total : parseFloat(String(i.total)) || 0), 0);
     const grossProfit = totalRevenue - totalExpenses;
@@ -1612,7 +1619,7 @@ export class ExpensesService {
     for (const e of expenses) {
       if (e.projectId) {
         if (!byProject[e.projectId]) byProject[e.projectId] = { expenses: 0, count: 0, revenue: 0, clientIds: new Set() };
-        byProject[e.projectId].expenses += e.amount;
+        byProject[e.projectId].expenses += Number(e.amount);
         byProject[e.projectId].count += 1;
         if (e.contactId) byProject[e.projectId].clientIds.add(e.contactId);
       }
@@ -1643,7 +1650,7 @@ export class ExpensesService {
     for (const e of expenses) {
       if (e.contactId) {
         if (!byClient[e.contactId]) byClient[e.contactId] = { expenses: 0, revenue: 0 };
-        byClient[e.contactId].expenses += e.amount;
+        byClient[e.contactId].expenses += Number(e.amount);
       }
     }
     for (const i of invoices) {
@@ -1657,7 +1664,7 @@ export class ExpensesService {
     for (const e of expenses) {
       if (e.serviceId) {
         if (!byService[e.serviceId]) byService[e.serviceId] = { expenses: 0, count: 0, revenue: 0 };
-        byService[e.serviceId].expenses += e.amount;
+        byService[e.serviceId].expenses += Number(e.amount);
         byService[e.serviceId].count += 1;
       }
     }
@@ -1786,7 +1793,7 @@ export class ExpensesService {
       return [
         e.date.toISOString().split('T')[0],
         esc(e.description),
-        e.amount.toFixed(2),
+        Number(e.amount).toFixed(2),
         e.currency,
         esc(e.vendor),
         esc(e.category?.name),
@@ -1821,9 +1828,10 @@ export class ExpensesService {
     const spentByCategory: Record<string, number> = {};
     let totalSpent = 0;
     for (const e of expenses) {
+      const amt = Number(e.amount);
       const key = e.categoryId ?? 'uncategorized';
-      spentByCategory[key] = (spentByCategory[key] ?? 0) + e.amount;
-      totalSpent += e.amount;
+      spentByCategory[key] = (spentByCategory[key] ?? 0) + amt;
+      totalSpent += amt;
     }
 
     return budgets.map(b => {
@@ -1901,8 +1909,9 @@ export class ExpensesService {
       orderBy: { date: 'desc' },
       take: 200,
     });
-    const total = expenses.reduce((s, e) => s + e.amount, 0);
-    return { expenses, total, count: expenses.length };
+    const serialized = expenses.map((e) => this.serializeExpense(e));
+    const total = serialized.reduce((s, e) => s + e.amount, 0);
+    return { expenses: serialized, total, count: serialized.length };
   }
 
   async detectRecurringCandidates(businessId: string) {
@@ -1918,9 +1927,10 @@ export class ExpensesService {
     const byVendorAmount: Record<string, { dates: Date[]; amount: number; vendor: string; description: string; ids: string[] }> = {};
     for (const e of expenses) {
       if (!e.vendor) continue;
-      const key = `${e.vendor}__${Math.round(e.amount * 100)}`;
+      const amt = Number(e.amount);
+      const key = `${e.vendor}__${Math.round(amt * 100)}`;
       if (!byVendorAmount[key]) {
-        byVendorAmount[key] = { dates: [], amount: e.amount, vendor: e.vendor, description: e.description, ids: [] };
+        byVendorAmount[key] = { dates: [], amount: amt, vendor: e.vendor, description: e.description, ids: [] };
       }
       byVendorAmount[key].dates.push(e.date);
       byVendorAmount[key].ids.push(e.id);
@@ -1963,5 +1973,24 @@ export class ExpensesService {
     }
 
     return { candidates: candidates.sort((a, b) => b.occurrences - a.occurrences) };
+  }
+
+  /** Serialize Prisma Decimal money columns on Expense rows to JSON numbers for API compatibility (EG-018). */
+  private serializeExpense<T extends { amount?: unknown; taxAmount?: unknown }>(
+    row: T,
+  ): Omit<T, 'amount' | 'taxAmount'> & { amount: number; taxAmount?: number | null } {
+    const needsAmount = row.amount !== undefined && typeof row.amount !== 'number';
+    const needsTax =
+      row.taxAmount !== undefined && row.taxAmount !== null && typeof row.taxAmount !== 'number';
+    if (!needsAmount && !needsTax) {
+      return row as unknown as Omit<T, 'amount' | 'taxAmount'> & { amount: number; taxAmount?: number | null };
+    }
+    return {
+      ...row,
+      ...(row.amount !== undefined ? { amount: Number(row.amount) } : {}),
+      ...(row.taxAmount !== undefined
+        ? { taxAmount: row.taxAmount != null ? Number(row.taxAmount) : null }
+        : {}),
+    } as Omit<T, 'amount' | 'taxAmount'> & { amount: number; taxAmount?: number | null };
   }
 }

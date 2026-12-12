@@ -310,7 +310,7 @@ export class PresenceOverviewService {
     for (const [id, count] of canonicalServiceBookings.entries()) {
       const svc = serviceById.get(id);
       if (!svc) continue;
-      if (svc.price <= 0) continue;
+      if (Number(svc.price) <= 0) continue;
       if (svc.depositRequired && Number(svc.depositValue ?? 0) > 0) continue;
       if (count >= 3) {
         popularNoDeposit.push({ id, name: svc.name, bookings: count });

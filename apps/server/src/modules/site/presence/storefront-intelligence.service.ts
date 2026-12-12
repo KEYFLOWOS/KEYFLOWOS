@@ -492,7 +492,16 @@ export class StorefrontIntelligenceService {
     if (!business) throw new NotFoundException('Business not found');
 
     const productById = new Map(products.map((p) => [p.id, p]));
-    const serviceById = new Map(services.map((s) => [s.id, s]));
+    const serviceById = new Map(
+      services.map((s) => [
+        s.id,
+        {
+          ...s,
+          price: Number(s.price),
+          depositValue: s.depositValue != null ? Number(s.depositValue) : null,
+        },
+      ]),
+    );
 
     // Money: revenue + checkout funnel.
     let totalRevenue = 0;

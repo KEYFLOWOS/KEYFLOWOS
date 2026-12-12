@@ -237,7 +237,7 @@ describe('V1-64 (SWP-SERVICE-DEPOSIT, BUG-048) — server half', () => {
     const stored = await db.service.findUniqueOrThrow({ where: { id: created.body.id } });
     expect(stored.depositRequired).toBe(true);
     expect(stored.depositType).toBe('PERCENT');
-    expect(stored.depositValue).toBe(25);
+    expect(Number(stored.depositValue)).toBe(25);
 
     // PATCH to FIXED 80
     const patchedFixed = await patchCatalogService(created.body.id, {
@@ -313,8 +313,8 @@ describe('V1-64 (SWP-SERVICE-DEPOSIT, BUG-048) — server half', () => {
     const lowerPrice = await patchCatalogService(fixedEq.body.id, { price: 80 });
     expect(lowerPrice.status, JSON.stringify(lowerPrice.body)).toBe(400);
     const stillEq = await db.service.findUniqueOrThrow({ where: { id: fixedEq.body.id } });
-    expect(stillEq.price).toBe(120);
-    expect(stillEq.depositValue).toBe(120);
+    expect(Number(stillEq.price)).toBe(120);
+    expect(Number(stillEq.depositValue)).toBe(120);
 
     // PATCH raising FIXED depositValue above price -> 400
     const raiseDep = await patchCatalogService(fixedEq.body.id, { depositValue: 150 });

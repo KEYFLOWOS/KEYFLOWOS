@@ -1104,7 +1104,7 @@ describe('W10-ADVISOR-TIMELINE (D-63): the AI advisor chat reads only the timeli
       const paid = (await db.invoice.aggregate({ where: { businessId: ID.bizA, deletedAt: null, status: 'PAID' }, _sum: { total: true } }))._sum.total ?? 0;
       expect(paid).toBeGreaterThanOrEqual(9137);
       const startOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-      const spent = (await db.expense.aggregate({ where: { businessId: ID.bizA, deletedAt: null, date: { gte: startOfMonth } }, _sum: { amount: true } }))._sum.amount ?? 0;
+      const spent = Number((await db.expense.aggregate({ where: { businessId: ID.bizA, deletedAt: null, date: { gte: startOfMonth } }, _sum: { amount: true } }))._sum.amount ?? 0);
       expect(spent).toBeGreaterThanOrEqual(1357);
       // The contacts each member may list (the CRM list rule, visibilityClause M7).
       const { PrismaService } = await import('../src/core/prisma/prisma.service');

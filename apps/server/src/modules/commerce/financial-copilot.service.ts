@@ -156,7 +156,7 @@ export class FinancialCopilotService {
     const weeklyRev = weeklyPaid._sum.total ?? 0;
     const lastWeekRev = lastWeekPaid._sum.total ?? 0;
     const monthlyRev = monthlyPaid._sum.total ?? 0;
-    const monthlyExp = monthlyExpenses._sum.amount ?? 0;
+    const monthlyExp = Number(monthlyExpenses._sum.amount ?? 0);
     const netIncome = monthlyRev - monthlyExp;
 
     const outstandingTotal = outstandingInvoices.reduce((s, i) => s + (i.total ?? 0), 0);
@@ -166,7 +166,7 @@ export class FinancialCopilotService {
     const overdueTotal = overdueInvs.reduce((s, i) => s + (i.total ?? 0), 0);
 
     const recentRev = recentPaidTotal._sum.total ?? 0;
-    const recentExp = recentExpenseTotal._sum.amount ?? 0;
+    const recentExp = Number(recentExpenseTotal._sum.amount ?? 0);
     const cashPosition = recentRev - recentExp;
 
     const weeklyChange = lastWeekRev > 0
@@ -182,7 +182,7 @@ export class FinancialCopilotService {
       outstandingTotal,
       overdueTotal,
       overdueCount: overdueInvs.length,
-      threeMonthExpenseAvg: (threeMonthExpenses._sum.amount ?? 0) / 3,
+      threeMonthExpenseAvg: Number(threeMonthExpenses._sum.amount ?? 0) / 3,
     });
 
     const topUnpaidInvoices = unpaidInvoices.map(inv => {
@@ -422,7 +422,7 @@ export class FinancialCopilotService {
     ]);
 
     const totalRev90 = paidInvoices.reduce((s, i) => s + i.total, 0);
-    const totalExp90 = expenses.reduce((s, e) => s + e.amount, 0);
+    const totalExp90 = expenses.reduce((s, e) => s + Number(e.amount), 0);
     const dailyRevRate = totalRev90 / 90;
     const dailyExpRate = totalExp90 / 90;
     const currentBalance = totalRev90 - totalExp90;
@@ -446,13 +446,14 @@ export class FinancialCopilotService {
     }, 0);
 
     const monthlyRecurringExp = recurringExpenses.reduce((sum, e) => {
+      const amt = Number(e.amount);
       const freq = e.recurringFrequency?.toUpperCase();
-      if (freq === 'WEEKLY') return sum + e.amount * 4.33;
-      if (freq === 'BIWEEKLY') return sum + e.amount * 2.17;
-      if (freq === 'MONTHLY') return sum + e.amount;
-      if (freq === 'QUARTERLY') return sum + e.amount / 3;
-      if (freq === 'YEARLY') return sum + e.amount / 12;
-      return sum + e.amount;
+      if (freq === 'WEEKLY') return sum + amt * 4.33;
+      if (freq === 'BIWEEKLY') return sum + amt * 2.17;
+      if (freq === 'MONTHLY') return sum + amt;
+      if (freq === 'QUARTERLY') return sum + amt / 3;
+      if (freq === 'YEARLY') return sum + amt / 12;
+      return sum + amt;
     }, 0);
 
     const outstandingTotal = outstandingInvoices.reduce((s, i) => s + i.total, 0);
@@ -579,10 +580,10 @@ export class FinancialCopilotService {
     ]);
 
     const rev = lastWeekPaid._sum.total ?? 0;
-    const exp = lastWeekExpenses._sum.amount ?? 0;
+    const exp = Number(lastWeekExpenses._sum.amount ?? 0);
     const net = rev - exp;
     const outstanding = outstandingInvs._sum.total ?? 0;
-    const cashPosition = (recentRev._sum.total ?? 0) - (recentExp._sum.amount ?? 0);
+    const cashPosition = (recentRev._sum.total ?? 0) - Number(recentExp._sum.amount ?? 0);
 
     // FIN8 — Pull the open finance action queue + this-week money so the
     // weekly briefing names what to chase, not just what happened.
@@ -703,7 +704,7 @@ ${finActionLines}`;
       _sum: { amount: true },
     });
 
-    const monthlyAvg = (historicalExpenses._sum.amount ?? 0) / 3;
+    const monthlyAvg = Number(historicalExpenses._sum.amount ?? 0) / 3;
 
     const currentMonthWhere: Prisma.ExpenseWhereInput = { businessId, deletedAt: null, date: { gte: monthStart } };
     if (categoryId) currentMonthWhere.categoryId = categoryId;
@@ -713,7 +714,7 @@ ${finActionLines}`;
       _sum: { amount: true },
     });
 
-    const currentTotal = currentMonth._sum.amount ?? 0;
+    const currentTotal = Number(currentMonth._sum.amount ?? 0);
 
     if (monthlyAvg > 0 && currentTotal > monthlyAvg * 1.35) {
       const pctIncrease = Math.round(((currentTotal - monthlyAvg) / monthlyAvg) * 100);
