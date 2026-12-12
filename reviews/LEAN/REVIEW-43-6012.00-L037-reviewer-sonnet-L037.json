@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L037",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-6012.00-L037.json",
+  "sha256": "7c6ffce16f01043eff500aaab5dd8d182cd38d6910cf59e4ee2df1b25935db38"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 14 tasks of 43-6012.00 (task_statements.csv:13180-13193) are accounted for (9 listed duties plus 5 out of scope), each task text, type, importance (task_ratings.csv IM row) and row number matches; all 42 software rows (27923-27964) match with the 5 In Demand ones; relevance.csv:684 matches (A, 74.6).",
+   "fix": ""
+  },
+  {
+   "severity": "high",
+   "text": "Row 774 says the document catalogue holds 'none an accident report'. The catalogue has 'Incident Report Template' (slug incident-report, document-taxonomy.ts:282: 'Template for documenting workplace incidents, injuries, or property damage'), generated at the same Outputs tab. It is the business's own workplace incident, with no client link, so 'missing' for a form completed for a client can stand, but the sentence as written is disproved by the file it cites (189-324).",
+   "fix": "Reword 774: the catalogue has an Incident Report Template (document-taxonomy.ts:282) for the business's own workplace incidents, none a court or trial request or an application for a client, and no document links to a client; keep 'missing' or move to 'partial' with that stated."
+  },
+  {
+   "severity": "info",
+   "text": "Claim (a) verified true. The Outputs tab is mounted (profile/page.tsx:74 TAB_CONFIG, 484-486 renders OutputsTab; outputs-tab.tsx:213 renders DocumentsTab) and the generate call is documents-tab.tsx:291 (POST /documents/businesses/:id/generate). v1-modules.ts:571-583 (legal) hides only /app/legal and says v1 still lists and opens document_instances in Settings > Business profile. @HiddenModuleWrites('legal','operations') at documents.controller.ts:21 is the SWP-CENSUS-HIDDEN gate: per hidden-module-writes.decorator.ts it adds @RequireModuleScope('operations','write') to member write routes and nothing else, so it is a scope check, not a v1 hide; earlier 'document writes hidden' readings of that line were wrong. 'No client link' holds: DocumentInstance (schema.prisma:7016-7054) has no contactId and a generated document's email goes to the actor or first member (documents.service.ts:749-769). Staff preset is operations read (team/page.tsx:126), so 'Staff cannot generate' holds.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Product rows otherwise truthful. Every cited path:line (104 cites in both dossiers) read on origin/main and exists; spot-read in context: Gmail send carries to, subject, htmlBody only (commerce.controller.ts:1588-1600), calendar dialog has no assignee or contact and no hearing type (create-event-dialog.tsx:165-174, calendar-utils.ts:34-49), CalendarEvent has one contactId/staffId/assigneeId (schema.prisma:3061-3063), Expense.contactId has no invoice link (schema.prisma:4968), TimeEntry/Retainers/Projects/Call tasks/KEY voice/Google Calendar are hidden per v1-modules.ts. The absolute claim that only an expense receipt and a payment's evidence keep a file holds: other uploadFile callers are chat attachments, avatar, logo, post media, and Capture, which v1-modules.ts:706 hides. Search claims (docket, subpoena, summons, pleading, court date, case number, law firm, trust account, client money) return nothing in the four named trees.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: levels are none/read/write/admin, judgement labelled, money limits null, licensing UNVERIFIED with no claim. ownedEvents booking., contact_task., invoice., bill. all have emitters (bookings.service.ts:1939, crm-timeline.service.ts:706, commerce.service.ts:1227, expenses.service.ts:692/894); 'legal.' and 'document.' are correctly left out.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says 'attorney' and 'lawyer' appear only in advice text, a business-type list and a risk word. Further hits exist: POWER_OF_ATTORNEY relationship type (governance/relationship-crm.types.ts:17), LegalDisclaimerModal.tsx:60, document-blueprints.ts:409, action-plan-builder.service.ts:24. None is a matter or legal-practice feature, so the conclusion stands.",
+   "fix": "Say 'only in advice and disclaimer text, a business-type list, a relationship type and a risk word'."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main (16695fb78 = origin/main at review) and the followups(-r2).json of lean-L001r2 and L002 to L036: FU-ATLAS-LEGAL-PRACTICE-SCOPE appears in neither (only lean-L038 refers to it); no earlier draft is about law practices (nearest L025 TAX-PRACTICE-SCOPE, L033 PUBLIC-BODY-SCOPE, L034 COLLECTION-CASE are different). OQ-ALA-R9 exists (WORK-LEDGER.json:9260, open, client money in trust accounts). R23-HIDDEN-DOMAINS-RULING is at PROGRAMME-PLAN-001.json:15793 (D-386). The 'legal.' ROLE_HINTS rule is at flow-router.service.ts:75 and a search of apps/server/src finds no emitter of any legal.* event (flow-role-subscriptions.config.ts:296 is a subscription filter, key-cortex-prompt-module-scope.spec.ts:171 a spec). The GAMING-SCOPE cage amendment is new: L019 (player credit, house policies, waiting list) and L030 (writer balance, house take, keno draws) do not touch chips as liability, cage cheques and advances, currency orders or patron accounts; its cites (schema.prisma:5844-5856, commerce.controller.ts:914-921, 2204-2206) hold.",
+   "fix": ""
+  }
+ ]
+}

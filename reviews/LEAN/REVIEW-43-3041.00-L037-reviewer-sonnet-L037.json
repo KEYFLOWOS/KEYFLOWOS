@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L037",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3041.00-L037.json",
+  "sha256": "6df1489038cead76e710354b90461ff6086de16bef9153bb98af673aebe4884e"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script: all 17 tasks (task_statements.csv:12560-12576, 12 Core, 5 Supplemental) accounted for, text, type, importance and rows match; the 6 software rows (26980-26985) match, none In Demand; relevance.csv:649 matches (A, 74.2).",
+   "fix": ""
+  },
+  {
+   "severity": "high",
+   "text": "Row 4676 says 'revenue by customer, product, service or source is API-only (reports.controller.ts:180-196; fetchLedgerRevenueBy ... called by no page)'. The route GET /reports/revenue-by and fetchLedgerRevenueBy (client.ts:7868-7872) do indeed have no web caller, but the revenue breakdowns themselves are on screen in v1: the Reports page mounts RevenueReportsView (reports/page.tsx:415) whose presets are Revenue by Source, Revenue by Contact and Revenue by Service / Product (revenue-reports-view.tsx:36-38), loaded by fetchRevenueReport (client.ts:13850) from the separate revenue-reporting.controller.ts, with the Item/Type/Revenue/Units/Invoices table at revenue-reports-view.tsx:224-241 (the L025 finding). Calling those reports API-only is a false product claim. The same confusion is in the followups.json notDrafted line, which is literally true only of the route.",
+   "fix": "Replace with: the Reports page Revenue Reports tab shows revenue by source, contact and service/product (revenue-reports-view.tsx:36-38, 224-241); the unused /reports/revenue-by route adds nothing; no preset or dimension is a department, so a department's revenue shows only via its own income account. Same fix in followups.json notDrafted."
+  },
+  {
+   "severity": "info",
+   "text": "Other rows truthful. Every cited path:line exists on origin/main and was spot-read: payment methods Cash, Bank Transfer, Check, Card, PayPal, Other (invoices/[id]/page.tsx:921-922); journal, chart-of-accounts, bank import and reconciliation routes at revenue write/read (finance.controller.ts:153-155, 600-602, 945-947, 1125-1127, 1157-1159, 1181-1183) and the Reconcile page; Quick sale hidden by D-263 (v1-modules.ts:356-372); Team performance and procurement/suppliers hidden; InventoryStock is per-location goods (schema.prisma:5844-5856). Search claim (casino, gambl, jackpot, wager, bookmaker, cage, denomination, cheque/check cashing, cash advance) returns nothing in the four trees; onboarding templates are salon, fitness, photography, consulting, food, retail only.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing honest: levels real, 'cage' roles labelled author judgement, limits null, licensing UNVERIFIED. ownedEvents is empty with a correct reason (no emitters of reconciliation., bank., transaction., deposit., journal.).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main (16695fb78 = origin/main at review) and the followups(-r2).json of lean-L001r2 and L002 to L036: FU-ATLAS-LEGAL-PRACTICE-SCOPE appears in neither (only lean-L038 refers to it); no earlier draft is about law practices (nearest L025 TAX-PRACTICE-SCOPE, L033 PUBLIC-BODY-SCOPE, L034 COLLECTION-CASE are different). OQ-ALA-R9 exists (WORK-LEDGER.json:9260, open, client money in trust accounts). R23-HIDDEN-DOMAINS-RULING is at PROGRAMME-PLAN-001.json:15793 (D-386). The 'legal.' ROLE_HINTS rule is at flow-router.service.ts:75 and a search of apps/server/src finds no emitter of any legal.* event (flow-role-subscriptions.config.ts:296 is a subscription filter, key-cortex-prompt-module-scope.spec.ts:171 a spec). The GAMING-SCOPE cage amendment is new: L019 (player credit, house policies, waiting list) and L030 (writer balance, house take, keno draws) do not touch chips as liability, cage cheques and advances, currency orders or patron accounts; its cites (schema.prisma:5844-5856, commerce.controller.ts:914-921, 2204-2206) hold.",
+   "fix": ""
+  }
+ ]
+}

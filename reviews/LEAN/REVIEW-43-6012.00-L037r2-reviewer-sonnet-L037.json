@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L037",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-6012.00-L037r2.json",
+  "sha256": "f65a0e7630a23caad8c9034c15023738087f402018f193e0702d48eb0c12a312"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta re-check of r2 against r1 (full structural diff): only batch, productGaps 774 product, scopeStatement, revision and timing.revisionUtc changed; revision.changes lists each. 774 now names Incident Report Template (document-taxonomy.ts:282, business's own incidents) and no client link (schema.prisma:7016-7054), status stays missing: accurate. scopeStatement attorney list made non-exhaustive with POWER_OF_ATTORNEY (relationship-crm.types.ts:17): accurate. lean_check LEAN_OK. Both r1 findings resolved.",
+   "fix": ""
+  }
+ ]
+}

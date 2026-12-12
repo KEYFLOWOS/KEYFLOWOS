@@ -1,0 +1,168 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A052-r1",
+  "ledgerSequence": "A052",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L037",
+  "timestampUtc": "2026-12-12T06:39:39Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L037",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-6012.00",
+    "43-3041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-6012.00",
+      "title": "Legal Secretaries and Administrative Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L037",
+      "authorBatch": "L037",
+      "payload": {
+        "file": "LEAN-43-6012.00-L037r2.json",
+        "sha256": "f65a0e7630a23caad8c9034c15023738087f402018f193e0702d48eb0c12a312",
+        "bytes": 34665,
+        "driveFileId": "1TftJLHcuAkrRAm0rYKwPf0idYH0BPewg",
+        "receiptFile": "LEAN-43-6012.00-L037r2-receipt.json",
+        "receiptSha256": "8b78fc8897bd884025e370af0b3d415be95a29651610043a6f1f518613eac68e",
+        "receiptDriveFileId": "1_Y5IDI1XqvFJFt9CUggmVoggkiDdpxlT"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L037",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-6012.00-L037r2-reviewer-sonnet-L037.json",
+        "sha256": "72663a5ecbf1f6a0d54169e964ce2f78a3767af5dc78d87c3f8626a0dd9c33f3",
+        "branchPath": "reviews/LEAN/REVIEW-43-6012.00-L037r2-reviewer-sonnet-L037.json",
+        "driveFileId": "1X56z-lVk8OKIxmYUneWC7NMbHFMCtLl_",
+        "receiptSha256": "ba0bef412153aace7579975d423948bd356b69d645364cb926f228b761d5bc3c",
+        "receiptDriveFileId": "1n37hSzdmje3agvwQS7C8Nk0Aa-5u5QYh",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-6012.00-L037.json, sha256 7c6ffce16f01043eff500aaab5dd8d182cd38d6910cf59e4ee2df1b25935db38, not certified) was held by the same reviewer: row 774 falsely said the document catalogue holds no accident report. The catalogue has the Incident Report Template (slug incident-report, document-taxonomy.ts:282, 'Template for documenting workplace incidents, injuries, or property damage'), generated at the same Outputs tab; it is the business's own workplace incident form with no client link (DocumentInstance has no contactId, schema.prisma:7016-7054). The author corrected it as r2 (revision {of L037, r 2, reason 'Review HOLD on productGaps 774'}): row 774 now names the Incident Report Template with its limit (business's own incidents, no client or matter link), status stays missing; the scopeStatement's 'attorney'/'lawyer' hits were made non-exhaustive with POWER_OF_ATTORNEY (relationship-crm.types.ts:17) as an example (the reviewer's minor note). The same reviewer passed r2 on a delta recheck (revision.changes complete). This is a pre-certification fix, not a supersession: 43-6012.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, fixed in r2: the scopeStatement listed the 'attorney' and 'lawyer' hits as exhaustive; further hits exist (POWER_OF_ATTORNEY relationship type, LegalDisclaimerModal.tsx:60, document-blueprints.ts:409, action-plan-builder.service.ts:24), none a matter or legal-practice feature, so the conclusion stands.",
+          "Batch finding (reviewer-verified on the 43-6012.00 r1 review): document generation is v1-reachable through Settings > Business profile > Outputs (profile/page.tsx:74, 484-486; outputs-tab.tsx:213; generate call documents-tab.tsx:291, POST /documents/businesses/:id/generate). v1-modules.ts:571-583 (legal) hides only /app/legal and says v1 still lists and opens document_instances in Settings > Business profile. @HiddenModuleWrites('legal','operations') at documents.controller.ts:21 only adds an operations-write scope check (@RequireModuleScope('operations','write') on member write routes, hidden-module-writes.decorator.ts); it is not a v1 hide. Earlier dossiers that called document writes hidden on the strength of that line may need correcting (as revisions under the LEAN_BRIEF revision rule)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-6012.00-L037-reviewer-sonnet-L037.json",
+          "result": "HOLD",
+          "sha256": "923e13007bbd24d3201634db68291ffe3277e14879beef781da8e069ba27fa50",
+          "payloadSha256": "7c6ffce16f01043eff500aaab5dd8d182cd38d6910cf59e4ee2df1b25935db38",
+          "branchPath": "reviews/LEAN/REVIEW-43-6012.00-L037-reviewer-sonnet-L037.json",
+          "driveFileId": "1WxTP_zOSH6QDooTXvnrL-bDegR--Exab",
+          "receiptSha256": "b70263218aaa1d57884b22e9574a8e7c1ef7fb81392c5d832e41ce2430fae649",
+          "receiptDriveFileId": "1PzZuBsBaMtA1VA6Bnkf1PXZZlOGes5Mh"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-6012.00-L037r2-reviewer-sonnet-L037.json",
+          "result": "PASS",
+          "sha256": "72663a5ecbf1f6a0d54169e964ce2f78a3767af5dc78d87c3f8626a0dd9c33f3",
+          "payloadSha256": "f65a0e7630a23caad8c9034c15023738087f402018f193e0702d48eb0c12a312"
+        }
+      }
+    },
+    {
+      "id": "43-3041.00",
+      "title": "Gambling Cage Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L037",
+      "authorBatch": "L037",
+      "payload": {
+        "file": "LEAN-43-3041.00-L037r2.json",
+        "sha256": "5046f11ee020dc2e19f7a294ea845fadc656f0287f6a86dfa77d80aa18a66482",
+        "bytes": 27732,
+        "driveFileId": "1iYCs_Hg0mY0wo95UiylTlbcwPMQ-RAvO",
+        "receiptFile": "LEAN-43-3041.00-L037r2-receipt.json",
+        "receiptSha256": "092f69c685ebd4095e397df1ed500ee2be642fdf76ec72e58ff9e6c83d1e8fdb",
+        "receiptDriveFileId": "1Hw8Xsk28Pe9D_Sarp-6d1E-Zj878IYck"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L037",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-3041.00-L037r2-reviewer-sonnet-L037.json",
+        "sha256": "5af6566f48ce6f049b27fed8597bc050970d55885e9ede1e4c7e3a6608379ace",
+        "branchPath": "reviews/LEAN/REVIEW-43-3041.00-L037r2-reviewer-sonnet-L037.json",
+        "driveFileId": "1KHP5SaPqtk-7JKdJRVufpPCZD-izVQ6f",
+        "receiptSha256": "abdbe1f24b844e33c5165a6c09894409136ed8d2b458e0f2b5eed985295f4e71",
+        "receiptDriveFileId": "1JKvEpsJQpdsOXZTvEA3iDeDptTvAX7Xm",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-3041.00-L037.json, sha256 6df1489038cead76e710354b90461ff6086de16bef9153bb98af673aebe4884e, not certified) was held by the same reviewer: row 4676 falsely called revenue by customer, product, service or source API-only. The Reports page Revenue Reports tab (reports/page.tsx:415 mounts RevenueReportsView) shows Revenue by Source, by Contact and by Service / Product with Units via fetchRevenueReport (revenue-reports-view.tsx:36-38, 224-241; client.ts:13850, revenue-reporting.controller.ts). Only the ledger GET /reports/revenue-by route and fetchLedgerRevenueBy (reports.controller.ts:180-196; client.ts:7868-7872) are API-only, with no web caller. The author corrected it as r2 (revision {of L037, r 2, reason 'Review HOLD on productGaps 4676'}): row 4676 now names the Revenue Reports tab and says API-only only of the ledger revenue-by route; status stays partial. The same API-only confusion in the followups notDrafted department-revenue line was fixed in followups-r2.json. The same reviewer passed r2 on a delta recheck (revision.changes complete). Pre-certification fix, not a supersession: 43-3041.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "No other r1 findings: O*NET tasks, software and relevance verified by script; roleAccess, approvals, licensing and ownedEvents honest; the GAMING-SCOPE cage amendment found new and its cites hold."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-3041.00-L037-reviewer-sonnet-L037.json",
+          "result": "HOLD",
+          "sha256": "69a8f5e0f9c398e0e2f665c14fd3c389e4aea2e98794baf79a1449dce806699c",
+          "payloadSha256": "6df1489038cead76e710354b90461ff6086de16bef9153bb98af673aebe4884e",
+          "branchPath": "reviews/LEAN/REVIEW-43-3041.00-L037-reviewer-sonnet-L037.json",
+          "driveFileId": "1jjg6qd4FNBE4LXqdM44KnZ50H8pdZyRj",
+          "receiptSha256": "7fb33e47a1e35d94f4cc2026bc40010dd38879ddb217c463f203762511c8a5ed",
+          "receiptDriveFileId": "1KyBwRhYBrRxUAAgLu2mMVIc-1s27Cq1W"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-3041.00-L037r2-reviewer-sonnet-L037.json",
+          "result": "PASS",
+          "sha256": "5af6566f48ce6f049b27fed8597bc050970d55885e9ede1e4c7e3a6608379ace",
+          "payloadSha256": "5046f11ee020dc2e19f7a294ea845fadc656f0287f6a86dfa77d80aa18a66482"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L037-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L037; replaces r1's followups.json: the notDrafted department-revenue entry now names the Revenue Reports tab and says API-only only of the ledger revenue-by route; rows and amendsDrafts unchanged)",
+    "sha256": "57ef6ba2ef57a80880694da58843ed1863c4324dc7f90004f2467cc03e18e1eb",
+    "driveFileId": "1NWM81-6unK8c86nZ0vklg_yZWD1GQEPr",
+    "receiptSha256": "32cc51503bfec73649ebd7e564c4e585111cf2281f91b038cde52fe276957e3e",
+    "receiptDriveFileId": "181tyOWgCrfFf26jdPymE3LmCmDVZGY8h",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "New row FU-ATLAS-LEGAL-PRACTICE-SCOPE; the reviewer found it new against WORK-LEDGER and every lean followups file (L001r2, L002 to L036). Amends FU-ATLAS-GAMING-SCOPE (L017) with the cage needs; the reviewer found the amendment new against L019 and L030 and its cites accurate."
+    ]
+  },
+  "batchNotes": [
+    "Batch finding (reviewer-verified on the 43-6012.00 r1 review): document generation is v1-reachable through Settings > Business profile > Outputs (profile/page.tsx:74, 484-486; outputs-tab.tsx:213; generate call documents-tab.tsx:291, POST /documents/businesses/:id/generate). v1-modules.ts:571-583 (legal) hides only /app/legal and says v1 still lists and opens document_instances in Settings > Business profile. @HiddenModuleWrites('legal','operations') at documents.controller.ts:21 only adds an operations-write scope check (@RequireModuleScope('operations','write') on member write routes, hidden-module-writes.decorator.ts); it is not a v1 hide. Earlier dossiers that called document writes hidden on the strength of that line may need correcting (as revisions under the LEAN_BRIEF revision rule)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 72,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A051-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 74
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

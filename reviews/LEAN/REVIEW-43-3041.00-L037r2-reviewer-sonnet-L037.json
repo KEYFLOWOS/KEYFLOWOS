@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L037",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3041.00-L037r2.json",
+  "sha256": "5046f11ee020dc2e19f7a294ea845fadc656f0287f6a86dfa77d80aa18a66482"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta re-check of r2 against r1 (full structural diff): only batch, productGaps 4676 product, revision and timing.revisionUtc changed; revision.changes lists each. 4676 now names the Revenue Reports tab (revenue-reports-view.tsx:36-38, 224-241, fetchRevenueReport at line 75) and says 'no web caller' only of the ledger revenue-by route and fetchLedgerRevenueBy; status stays partial: accurate. followups-r2.json differs from followups.json only in batch, the notDrafted department-revenue entry and revision; rows and amendsDrafts unchanged. lean_check LEAN_OK. R1 HOLD resolved.",
+   "fix": ""
+  }
+ ]
+}
