@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L106",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-2011.00-L106r2.json",
+  "sha256": "e148ab78756ac03671e21b2a4ff87c50797b35e8aa1b3e40a3be6e1c9ed17f79"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ab756b1b6c64a55d84c58ca58509cb5ff9af3eb8f775eaaf204153229340ed84"
+ },
+ "priorReview": {
+  "file": "REVIEW-39-2011.00-L106-reviewer-sonnet-L106.json",
+  "sha256": "db3e5dd3c0065e06997b8aae13f09f676373b6fec2983b6e9ea54e7670664416",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck on 3603e636e, lean_check from tools taken from origin/atlas-coordination printed LEAN_OK. A recursive JSON diff against r1 shows only: batch L106r2, timing.r2Utc, revision, productGapsNote, the scopeStatement closing sentence, records[4].basis, the PACKAGE wording in row 20593, and rows 7989, 7993, 7992, 7990, 7988 (partial to missing, product and followUp text); everything else is identical and every change is listed in revision.changes. Counts by script: 10 rated rows, 0 covered, 5 partial, 5 missing, matching productGapsNote. New cites read true: products-panel.tsx:143 (Packages filter), book/[slug]/page.tsx:686-697 (PACKAGE shown as an item with requiresBooking false), revenue-posting.service.ts:280 (REVENUE_PACKAGE), ledger-reporting.service.ts:1072 (PACKAGE reported with products); the new statement that nothing counts, links or expires a package matches my r1 search. Row 7992: correctly missing. The duty is feeding, exercising and general care, none of which is a record or a schedule; the calendar-event cleaning round and the food-stock adjustment are things around the duty, not the duty, and are listed as such exactly as in the other four rows and in 23930 of the embalmer dossier. A missing row may name a reachable workaround when the workaround is not part of the duty. The role fix is also right: the calendar event is at bookings write, which the trainer holds (team/page.tsx:126), and stock adjustment is assigned to the owner-trainer. No string ends mid-sentence.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Every r1 hold is repaired and nothing else changed. Minor, not a hold: in the 2011 row 7992 the new wording 'a board-and-train stay cannot span nights inside business hours' drops r1's 'with business hours set' qualifier; the rule (bookings.service.ts:1636-1641) applies only where opening hours are set.",
+   "fix": "none"
+  }
+ ]
+}

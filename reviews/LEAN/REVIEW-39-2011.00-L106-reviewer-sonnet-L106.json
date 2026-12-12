@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L106",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-2011.00-L106.json",
+  "sha256": "53d1a4901e39dd45beb582483b0ed7b91e544b9b13b72979ea29d6dc95aa2931"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ab756b1b6c64a55d84c58ca58509cb5ff9af3eb8f775eaaf204153229340ed84"
+ },
+ "result": "HOLD",
+ "checked": "Hashes; lean_check LEAN_OK; by script against the pinned CSVs: all 15 animal-trainer tasks (10 Core, 5 Supplemental), text, type, importance and row numbers for the 10 rated and 5 unrated rows, the 6 listed tools of 17 software rows with Hot Technology (13 of 17) and the left-out list, and relevance.csv:588 (tier B 60.0). Read the distinct path:line cites on origin/main 3603e636e: Service model (no capacity field), assertSlotFree (staff or service as the one resource), public page body (staffId || undefined, no notes), service deposit for public bookings only, Complete only for CONFIRMED, no recurr/repeat in bookings code or web, PACKAGE category, recurring invoices refused on Free, industry-template keyword match ('training' scores Fitness), email editor rich text used by the compose modal, Mark done, document generator operations write, V1_HIDDEN_MODULES events and waitlist ranges, and the animal/dog/pet/kennel search (test text only). Checked roleAccess (trainer without operations; owner-trainer with operations write and settings read for the waiver and certificate; revenue write for Gmail), approvals, ownedEvents booking. (emitted; animal.* declared as intended only), licensing UNVERIFIED. Then each of the 10 rated rows for physical or clinical acts versus record keeping.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Animal handling and care duties are rated partial only through a booking, calendar event, stock or note workaround that is not part of the duty. 7993 (talk to or interact with animals to familiarise them) is partial because sessions can be booked and a note typed; the interaction is physical ('the interaction itself is physical work'). 7989 (cue or signal animals during performances) is partial because a performance engagement can be quoted, booked and invoiced; cueing is physical and the quote is selling. 7992 (feed or exercise animals, general care, cleaning areas) is partial because a cleaning round can be a calendar event and food can be a stock product; the care log is not in the task text. 7990 (administer prescribed medications) is partial because a note and calendar dose times can exist; the statement is the act, not the record, and the dossier says 'giving the medicine is physical work'. 7988 (observe animals' physical conditions to detect illness) is partial because a contact note and a Gmail message can exist. LEAN_BRIEF review rule: such a workaround does not make a physical or clinical act partial unless record keeping is part of the duty. Rows 7995 (records), 20593 (programmes, classes, packages), 7991 and 20594 (evaluation and test, whose output is a record), and 7996 (advice booked and invoiced) are fairly partial.",
+   "fix": "Rate 7989, 7993, 7992, 7990 and 7988 as missing, or move them to dutiesOutOfProductScope as physical work, and leave the care log, medication log, observations and training record on 7995 (and the care log under the L022 ANIMAL-RECORD reference there). Update the scopeStatement and coreDutiesSelectionNote ('All 10 Core tasks are rated') to match."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 20593 says a product marked PACKAGE is 'a label only'; revenue-posting.service.ts:280 maps a PACKAGE product to its own revenue account key (REVENUE_PACKAGE). Nothing counts, uses or expires sessions, so the gap stands.",
+   "fix": "Say 'a category with its own revenue account, with no sessions counted, used or expired'."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 7992 relies on stock adjustments (storefront write), which the 'Animal trainer' role does not hold (only the owner-trainer does); the row does not say who adjusts stock.",
+   "fix": "Name the owner-trainer as the one who adjusts stock, or add storefront write to the role with the reason."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; the class-capacity claim (a second booking in the same slot is refused, with or without a staff member; Service has no capacity field; Events and waitlist deferred, V1.3 and V1.2); no recurring bookings; the deposit applies to public-page bookings only; Complete only for CONFIRMED; public page sends no notes; Gmail rich text and no attachment; the generator is used only by the owner-trainer (operations write, settings read); hidden modules never counted as coverage; the PET and 'Horse' hits are test text only; the Fitness keyword match is real; T&T claims are UNVERIFIED. ownedEvents lists only booking., which has emitters. No string ends mid-sentence.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: no new row; five amendments, all accepted as accurate and new. ENGAGEMENT-RECORD (embalming report, register of persons embalmed, infection flag, transport documents) adds fields beyond L002's base (deceased, disposition, documents checklist) and the L016/L049 funeral amendments (death certificate step, staff duty, after-care, run sheet); the transport-documents checklist partly restates L002's documents checklist but adds carrier, container and destination. SERVICE-CONSENT (next of kin's authorisation to embalm) is distinct from L098's animal-owner euthanasia consent and L003's waiver (different signer, relationship to the deceased, witness by phone); the L106 trainer sentence correctly adds nothing. ITEM-CUSTODY (effects of the deceased) is new beside L004's held items and L049's tribute list. SERVICE-RECORD (intake assessment, plan, session progress, test result) is new beside L001/L003/L022/L033/L086/L095 and the research draft, which only names a trainer progress log. SLOT-CAPACITY (class course, enrolment once, roster, make-up) overlaps L003's seats and attendance and research GROUP-CLASSES in part, but the course and make-up are new and the amendment is not the L100/L104 one-worker-many-rooms or JOINT-SESSION shape. All path:line cites in the five amendments read true on 3603e636e. Relevance tier B is recorded in both dossiers (relevance.csv:599 and :588). If a hold row is re-rated, the followUp references need no change.",
+   "fix": "none"
+  }
+ ]
+}

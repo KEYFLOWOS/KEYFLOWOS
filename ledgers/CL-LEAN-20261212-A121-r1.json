@@ -1,0 +1,175 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A121-r1",
+  "ledgerSequence": "A121",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L106",
+  "timestampUtc": "2026-12-12T16:10:44Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L106",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-4011.00",
+    "39-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-4011.00",
+      "title": "Embalmers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L106",
+      "authorBatch": "L106",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-39-4011.00-L106r2.json",
+        "sha256": "9724cc5b92ee53f1672a1ea2bfa96c1a1741d3d916ea66a9dd9b461d1aa9c808",
+        "bytes": 43431,
+        "driveFileId": "1kNVu54bO94Thzgp6f5r6eyxiG9Wz8zUp",
+        "receiptFile": "LEAN-39-4011.00-L106r2-receipt.json",
+        "receiptSha256": "e320d8c9dc4b0d515e815d90c833771746a0ee066780877798f71001a6e918ff",
+        "receiptDriveFileId": "1sVK06ZeCscnz97_pD_tEjgMAKMjdJRp-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L106",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-4011.00-L106r2-reviewer-sonnet-L106.json",
+        "sha256": "89a118c80c07c94ed4d8360f777b2d4394868a7f913c00aff1aefa97f193c634",
+        "branchPath": "reviews/LEAN/REVIEW-39-4011.00-L106r2-reviewer-sonnet-L106.json",
+        "driveFileId": "1xkwHVQEdmZ-TZHn8bHKTT5fUymyLTH8a",
+        "receiptSha256": "98997c8b35b75f84418205a0dc712e37eb5b996c63ad0bd2bb71a95fa2600519",
+        "receiptDriveFileId": "1TDref-OoOH-79qbQst3meBXr7rb_hDWV",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 63.4, relevance.csv:599): one of the first two tier-B lean dossiers. The r1 payload (LEAN-39-4011.00-L106.json, sha256 6a826a2382c409a97124f7c1a000af2d4d767ba537ac807d8af97530df31261d, not certified) was held by the same reviewer: rows 4492, 4493, 4498, 23930 and 20257 are physical acts (embalming, dressing, special procedures, cleaning, removal) and were rated partial only because a booking, calendar event, stock item or note could exist, when keeping a record is not part of the duty. The fix: the author corrected it as r2 (revision {of L106, r 2}): those five rows are missing, and each lists what the product holds around the act; 4505 stays partial for the procession's schedule as the service booking. The same reviewer passed r2 (every r1 hold repaired and nothing else changed). Rated set: 13 of the 24 Core tasks; the reviewer found that the 11 unrated physical steps hide no gap. Gaps (from the r2 dossier): 8 partial (4487, 4494, 4496, 4505, 4499, 4502, 4503, 4508), 5 missing (23930, 4493, 4492, 20257, 4498); 0 covered. Pre-certification fix, not a supersession: 39-4011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-39-4011.00-L106-reviewer-sonnet-L106.json",
+          "result": "HOLD",
+          "sha256": "1cb29a343def8043363c680451464349f6ccbc418a0fb3063e2193a9ca547f8c",
+          "payloadSha256": "6a826a2382c409a97124f7c1a000af2d4d767ba537ac807d8af97530df31261d",
+          "branchPath": "reviews/LEAN/REVIEW-39-4011.00-L106-reviewer-sonnet-L106.json",
+          "driveFileId": "1S8DUuuCwm-OIcUWgTNE91mZyNff-Mkri",
+          "receiptSha256": "217e46c1c8ebf2e4d17cc96367f26f9ed2a9c5eaa22d79406629c4c465a9fa11",
+          "receiptDriveFileId": "1e2AYUEbHTTG6_ll4qXazVplTZlriGuOA"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-4011.00-L106r2-reviewer-sonnet-L106.json",
+          "result": "PASS",
+          "sha256": "89a118c80c07c94ed4d8360f777b2d4394868a7f913c00aff1aefa97f193c634",
+          "payloadSha256": "9724cc5b92ee53f1672a1ea2bfa96c1a1741d3d916ea66a9dd9b461d1aa9c808"
+        }
+      }
+    },
+    {
+      "id": "39-2011.00",
+      "title": "Animal Trainers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L106",
+      "authorBatch": "L106",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-39-2011.00-L106r2.json",
+        "sha256": "e148ab78756ac03671e21b2a4ff87c50797b35e8aa1b3e40a3be6e1c9ed17f79",
+        "bytes": 37503,
+        "driveFileId": "15SNVIdWOuyK-k99BQJmK9hpV_df_JZpL",
+        "receiptFile": "LEAN-39-2011.00-L106r2-receipt.json",
+        "receiptSha256": "f8410b9df687972eecfbab9d95c403e7aadc25c7357283aa524f35bb8c855391",
+        "receiptDriveFileId": "17ET9v9Kvg-smcR10SlmbgEqpE7W9fpZx"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L106",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-2011.00-L106r2-reviewer-sonnet-L106.json",
+        "sha256": "ce9e2074d49ba9093fc18ce1b03e708886f23baa7ed4605e8debbabed90b562f",
+        "branchPath": "reviews/LEAN/REVIEW-39-2011.00-L106r2-reviewer-sonnet-L106.json",
+        "driveFileId": "1fz931CXP3HPi9F7drC8r-v5MCdTekMqI",
+        "receiptSha256": "09300bd01cfd9f0b00096338b2486421ab529ecd335be1a72672245f42ba6645",
+        "receiptDriveFileId": "1jC0tgtP6Rw3Aza8HfJRB_W_1nDlNQoZQ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 60.0, relevance.csv:588): one of the first two tier-B lean dossiers. The r1 payload (LEAN-39-2011.00-L106.json, sha256 53d1a4901e39dd45beb582483b0ed7b91e544b9b13b72979ea29d6dc95aa2931, not certified) was held by the same reviewer for the same defect: rows 7989, 7993, 7992, 7990 and 7988 (cueing, handling, feeding and care, medicating, observing) are physical acts rated partial only because a booking, calendar event, stock item or note could exist; plus two minors: the PACKAGE wording was too wide, and 7992 relied on a stock adjustment the trainer role lacks. The fix: the author corrected it as r2 (revision {of L106, r 2}): those five rows are missing; the PACKAGE record states what the code does (products-panel.tsx:143; book/[slug]/page.tsx:686-697; revenue-posting.service.ts:280; ledger-reporting.service.ts:1072), and nothing counts sessions, links a package to a booking or expires it; the stock adjustment is the owner-trainer's. The same reviewer passed r2. Rated set: all 10 Core tasks; the 5 Supplemental tasks are left out with their reasons. Gaps (from the r2 dossier): 5 partial (20593, 7991, 7995, 20594, 7996), 5 missing (7989, 7993, 7992, 7988, 7990); 0 covered. Pre-certification fix, not a supersession: 39-2011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r2 reviewer minor, left as a note (not a hold): 7992 drops r1's 'with business hours set' qualifier on the overnight-stay rule (bookings.service.ts:1636-1641 applies only where opening hours are set)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-39-2011.00-L106-reviewer-sonnet-L106.json",
+          "result": "HOLD",
+          "sha256": "db3e5dd3c0065e06997b8aae13f09f676373b6fec2983b6e9ea54e7670664416",
+          "payloadSha256": "53d1a4901e39dd45beb582483b0ed7b91e544b9b13b72979ea29d6dc95aa2931",
+          "branchPath": "reviews/LEAN/REVIEW-39-2011.00-L106-reviewer-sonnet-L106.json",
+          "driveFileId": "18HKC_fB5x0c7XAPIUU0YIIG739YQzsD2",
+          "receiptSha256": "aeaea7306576077e2e24f82d7622be228a597b7be244498c55bdac885a6abaee",
+          "receiptDriveFileId": "17DSz2FEaInb-9vibDUfM3O8L0B8pJlMv"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-2011.00-L106r2-reviewer-sonnet-L106.json",
+          "result": "PASS",
+          "sha256": "ce9e2074d49ba9093fc18ce1b03e708886f23baa7ed4605e8debbabed90b562f",
+          "payloadSha256": "e148ab78756ac03671e21b2a4ff87c50797b35e8aa1b3e40a3be6e1c9ed17f79"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L106-followups.json",
+    "sourceFile": "followups.json (batch folder L106; the batch's only followups file, unchanged through r2)",
+    "sha256": "ab756b1b6c64a55d84c58ca58509cb5ff9af3eb8f775eaaf204153229340ed84",
+    "driveFileId": "1UEDREvZw7J7-bGNBf32GIzGSLaANFEK0",
+    "receiptSha256": "7f29cbf1f85bba6476957bb62adf65e2bc885c928d6c8b5c3588db4a022d607a",
+    "receiptDriveFileId": "1RrzJRIe9BWU8g5DIOGiHbTWvmblFdqK1",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-ups.",
+      "Five amendments: ENGAGEMENT-RECORD (L002: embalming report, register of persons embalmed, infection flag, transport documents); SERVICE-CONSENT (L001: next of kin's authorisation to embalm); ITEM-CUSTODY (L004: personal effects of the deceased); SERVICE-RECORD (L001: a dog's intake assessment, training plan, session progress and test result); SLOT-CAPACITY (L002: a class course with enrolment, roster and make-up sessions; partial overlap with L003 and GROUP-CLASSES noted by the reviewer).",
+      "followups.json is the batch's only followups file (unchanged; the reviewer passed it). Cites were checked at origin/main 3603e636e4."
+    ]
+  },
+  "batchNotes": [
+    "The first tier-B batch: both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv). Per the coordinator, tier A of O*NET is done apart from 13-1041.04 and 49-3011.00, which wait on owner questions. Recorder check: relevance.csv also lists 41-2012.00 (Gambling Change Persons and Booth Cashiers, tier A, ONET) as neither lean- nor depth-certified in state/ATLAS-STATE.json, and no ledger, decision or message names it; it is flagged for the coordinator, not resolved here.",
+    "Tier B counts as tier A does: tools/lean_check.py accepts relevance.tier A, B or C, and lean_errors in tools/atlas_state.py does not read the tier, so each dossier counts once in v1_leanCertified.",
+    "39-4011.00 and 39-2011.00 r1 were held for the same defect (physical acts rated partial through a booking, event, stock or note workaround) and fixed as r2; each r1 HOLD is kept as notes.holdReview. The PASS reviews and both HOLD reviews are kept in reviews/LEAN.",
+    "No new follow-ups.",
+    "Five amendments: ENGAGEMENT-RECORD (L002: embalming report, register of persons embalmed, infection flag, transport documents); SERVICE-CONSENT (L001: next of kin's authorisation to embalm); ITEM-CUSTODY (L004: personal effects of the deceased); SERVICE-RECORD (L001: a dog's intake assessment, training plan, session progress and test result); SLOT-CAPACITY (L002: a class course with enrolment, roster and make-up sessions; partial overlap with L003 and GROUP-CLASSES noted by the reviewer).",
+    "Consistency note for the owner: certified L049 rated similar physical duties (20597, 4521) partial; the r2 reviewer called this a consistency matter for the owner, not for these dossiers.",
+    "followups.json is the batch's only followups file (unchanged; PASS), recorded as LEAN-L106-followups.json. Cites were checked at origin/main 3603e636e4."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 210,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A120-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 212
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

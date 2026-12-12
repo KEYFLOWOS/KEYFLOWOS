@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L106",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-4011.00-L106.json",
+  "sha256": "6a826a2382c409a97124f7c1a000af2d4d767ba537ac807d8af97530df31261d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ab756b1b6c64a55d84c58ca58509cb5ff9af3eb8f775eaaf204153229340ed84"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both payloads and followups.json; lean_check LEAN_OK; by script against the pinned CSVs: all 26 embalmer tasks (24 Core, 2 Supplemental), every task text, type, importance and task_statements/task_ratings row number for the 13 rated and 13 unrated rows, the 6 listed tools and the 10-row software list with Hot Technology flags, and relevance.csv:599 (tier B 63.4). Read about 130 distinct path:line cites on origin/main 3603e636e (bookings overlap check and staff-less service, public page staffId, booking-form required staff, Complete only for CONFIRMED, plans.ts Free limits, presets and STAFF_DENIED, nav doors, stock writers, ConsentRecord types, calendar create dialog, Mark done, contact tasks, Gmail send fields, documents.controller operations write, V1_HIDDEN_MODULES ranges) and a case-insensitive search for embalm, funeral, deceased, casket, cremat, mortuar, hearse, undertak and burial (nothing outside docs). Checked roleAccess (document generator only via the funeral director with operations write and settings read; Gmail with revenue write; Inventory door with revenue), approvals, ownedEvents booking. and quote. (all emitted), licensing UNVERIFIED, and the Core/Supplemental split and the 11 unrated Core tasks for a hidden product gap. Then each of the 13 gap rows for physical acts versus record keeping.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Physical embalming-room duties are rated partial only through a booking, calendar event, stock or note workaround that is not part of the duty. 4492 (make incisions, drain blood, inject fluid with a pump) is partial because an 'Embalming' booking, a free-text note and a stock adjustment can exist; the task statement contains no record, and the embalming report is the duty of 4499 (which has its own row). 4493 (dress bodies and place them in caskets) is partial because a casket can be sold on a quote and held in stock, which is selling, not dressing. 4498 (special procedures for infectious death or shipped remains) is partial because a note or Tag can flag the family. 23930 (clean and disinfect the preparation room) is partial because a dated calendar event can exist. 20257 (remove the deceased and transport) is partial because a booking with a driver can exist; the dossier itself says 'transport is physical work'. LEAN_BRIEF review rule: a booking or note workaround does not make a physical act partial unless record keeping is part of the duty. Certified L049 rated the similar 20597 and 4521 partial, so this is also a consistency question for the owner, but the brief for this batch is explicit.",
+   "fix": "Rate 4492, 4493, 4498 and 23930 as missing, or move them to dutiesOutOfProductScope with the physical-work note, and keep the embalming report, personal effects, register, transport and infection flag on 4499, 4502 and 4487 where the record is part of the duty. For 20257 either rate it missing and keep the removal record as a records entry under 4499, or state in the row why the release and identification record is part of the removal. Update the scopeStatement 'No row is covered' count and coreDutiesSelectionNote ('records a small funeral home keeps') to match."
+  },
+  {
+   "severity": "minor",
+   "text": "4505 (assist placing caskets in hearses and organize cemetery processions) and 4508 (arrange equipment, perform maintenance) are acceptable as partial because organising and an equipment register are part of the duty, but the physical halves are not covered. 4506 and 4507 are physical and are fairly left unrated; no hidden product gap was found among the 11 unrated Core tasks (4488, 4495, 4490, 4489, 4497, 4491, 4504, 4500, 4501, 4506, 4507). 4506's assisting the bereaved is L049's 20598 after-care (rated partial there), which the note could name.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; absolute product claims tested and true (no funeral or embalming vocabulary on main; no stock movement written by bookings or commerce code; Gmail send takes to, subject and body only; the in-app booking form requires a staff member and the public page sends staffId || undefined; ConsentRecord has messaging and call-recording types only; Staff preset has crm read and no settings; Front desk has no revenue; the calendar create dialog sends no checklist or repeat; the contact task assignee is not sent by the drawer). Hidden modules (Projects, Time tracking, Fixed assets, Evidence, Flows) are called deferred and not counted, never coverage. The document generator is relied on only by the funeral director, who holds operations write and settings read. Upload wording is correct. ownedEvents have emitters. Licensing and T&T claims are UNVERIFIED and unstated as fact. No string ends mid-sentence.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: no new row; five amendments, all accepted as accurate and new. ENGAGEMENT-RECORD (embalming report, register of persons embalmed, infection flag, transport documents) adds fields beyond L002's base (deceased, disposition, documents checklist) and the L016/L049 funeral amendments (death certificate step, staff duty, after-care, run sheet); the transport-documents checklist partly restates L002's documents checklist but adds carrier, container and destination. SERVICE-CONSENT (next of kin's authorisation to embalm) is distinct from L098's animal-owner euthanasia consent and L003's waiver (different signer, relationship to the deceased, witness by phone); the L106 trainer sentence correctly adds nothing. ITEM-CUSTODY (effects of the deceased) is new beside L004's held items and L049's tribute list. SERVICE-RECORD (intake assessment, plan, session progress, test result) is new beside L001/L003/L022/L033/L086/L095 and the research draft, which only names a trainer progress log. SLOT-CAPACITY (class course, enrolment once, roster, make-up) overlaps L003's seats and attendance and research GROUP-CLASSES in part, but the course and make-up are new and the amendment is not the L100/L104 one-worker-many-rooms or JOINT-SESSION shape. All path:line cites in the five amendments read true on 3603e636e. Relevance tier B is recorded in both dossiers (relevance.csv:599 and :588). If a hold row is re-rated, the followUp references need no change.",
+   "fix": "none"
+  }
+ ]
+}
