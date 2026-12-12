@@ -142,7 +142,7 @@ export class ProductNormalizationService {
     }
 
     const productName = overrides?.name ?? supplierProduct.normalizedTitle ?? supplierProduct.externalId;
-    const productPrice = overrides?.price ?? supplierProduct.normalizedPrice ?? 0;
+    const productPrice = overrides?.price ?? Number(supplierProduct.normalizedPrice ?? 0);
 
     const product = await this.catalog.createProduct({
       businessId,

@@ -690,7 +690,7 @@ export class SubscriptionsService {
   }
 
   async getPaymentHistory(businessId: string) {
-    return this.db.subscriptionPayment.findMany({
+    const rows = await this.db.subscriptionPayment.findMany({
       where: { businessId },
       orderBy: { createdAt: 'desc' },
       take: 50,
@@ -700,6 +700,7 @@ export class SubscriptionsService {
         },
       },
     });
+    return rows.map((row) => ({ ...row, amount: Number(row.amount) }));
   }
 
   async getBillingDashboard(businessId: string) {

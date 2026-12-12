@@ -61,14 +61,14 @@ export class LandedCostEngine {
     let transactionCost: number;
 
     if (profile) {
-      sourceCost = profile.sourceCost;
+      sourceCost = Number(profile.sourceCost);
       shippingEstimate = profile.shippingEstimate;
       dutiesEstimate = profile.dutiesEstimate;
-      packagingCost = profile.packagingCost;
-      transactionCost = profile.transactionCost;
+      packagingCost = Number(profile.packagingCost);
+      transactionCost = Number(profile.transactionCost);
     } else if (sourceLinks.length > 0) {
       const primaryLink = sourceLinks[0];
-      sourceCost = primaryLink.sourceCost ?? primaryLink.supplierProduct?.normalizedPrice ?? 0;
+      sourceCost = Number(primaryLink.sourceCost ?? primaryLink.supplierProduct?.normalizedPrice ?? 0);
       shippingEstimate = this.estimateShipping(sourceCost);
       dutiesEstimate = this.estimateDuties(sourceCost);
       packagingCost = this.estimatePackaging(sourceCost);
