@@ -1,0 +1,157 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A070-r1",
+  "ledgerSequence": "A070",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L054",
+  "timestampUtc": "2026-12-12T08:38:36Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L054",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9141.00",
+    "49-3021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9141.00",
+      "title": "Property, Real Estate, and Community Association Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L054",
+      "authorBatch": "L054",
+      "payload": {
+        "file": "LEAN-11-9141.00-L054.json",
+        "sha256": "22d22ee543d2a4167cee7c1f7197267b3887bb52e117263efc38a93172159270",
+        "bytes": 40141,
+        "driveFileId": "1PswR8WxlcnZyc-A6QHU5WdTnStLXS9HL",
+        "receiptFile": "LEAN-11-9141.00-L054-receipt.json",
+        "receiptSha256": "150d81dcd6573ab237082e7ac33daeaa1027fe35e906c52db0ef5806bc50a577",
+        "receiptDriveFileId": "1T2yEWQH6GuSvP_MyENYDyedDoDhNZ1db"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L054",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9141.00-L054-reviewer-sonnet-L054.json",
+        "sha256": "1cf10307703156fe7f553b29068a9539e96218ad4d4639cfb6e6e25a78dfce3d",
+        "branchPath": "reviews/LEAN/REVIEW-11-9141.00-L054-reviewer-sonnet-L054.json",
+        "driveFileId": "1knFnVSIhxbsywW3ror-bAOTRKm6Ctyup",
+        "receiptSha256": "6986307f370a4008cc39f75d3ed0e86dd6faf3db4e5fcb9f5f503aed8b146900",
+        "receiptDriveFileId": "1j3rThzn3ScFJC4o88SvtZahsQ92OUAHB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. Scope: leases, tenancies and community association governance stay out of scope under L039 FU-ATLAS-PROPERTY-MANAGEMENT; the dossier proposes none of them and adds no follow-up row.",
+        "minorFindings": [
+          "Reviewer minor note: the Staff default description in roleAccessNote is incomplete ('bookings write with read elsewhere'); Staff is none for settings, team and ai (team/page.tsx:114). Optional fix: say 'read elsewhere except settings, team and ai'.",
+          "Reviewer minor note: 'assessment' in the journey (and row 7220) is loose wording, an association item beside rent although association work is out of scope. Optional fix: drop 'or assessment' from the journey step."
+        ],
+        "scope": "Leases, tenancies and community association governance (assessments, boards, rules and their enforcement) stay out of scope under L039 FU-ATLAS-PROPERTY-MANAGEMENT (owner ruling first)."
+      }
+    },
+    {
+      "id": "49-3021.00",
+      "title": "Automotive Body and Related Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L054",
+      "authorBatch": "L054",
+      "payload": {
+        "file": "LEAN-49-3021.00-L054r2.json",
+        "sha256": "e04a4bf5c16a9e08a6bf698af01092073b82d169fa0772316f19633c6826789c",
+        "bytes": 33852,
+        "driveFileId": "1R5Jat7hnLmFH69oD4HUIEe_ubY6BS2Jl",
+        "receiptFile": "LEAN-49-3021.00-L054r2-receipt.json",
+        "receiptSha256": "4a17379c3c6167961141c0ec95493b60c47035b2a4f4c696b2e0db798f3097f2",
+        "receiptDriveFileId": "1-RJyYL17h-peYucBscIjTPJUDQBLffeW"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L054",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3021.00-L054r2-reviewer-sonnet-L054.json",
+        "sha256": "a6c4808ff2842d97bf72f9b86bac712ae568d25bcbf75ee4c4659860f1f97f5d",
+        "branchPath": "reviews/LEAN/REVIEW-49-3021.00-L054r2-reviewer-sonnet-L054.json",
+        "driveFileId": "1U-DRxZHEWoynkB9wK0y-qpmXR8oAYTrB",
+        "receiptSha256": "de1cde71dffa1ea1fe6b795ae635dc6f893636ef660d79f450c28441e88dc821",
+        "receiptDriveFileId": "17O0DCLPry6jPsZcYvyfBuBfUcXpdZ_2V",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-3021.00-L054.json, sha256 8c422c5c0bf9469156d6d3e174095d6c50c8d6a834696173111bb85d59813369, not certified) was held by the same reviewer: the new draft FU-ATLAS-INSURED-REPAIR, which the 2946 row and the approvals row point to, said an estimate is a quote 'that only the customer can accept, at its link'. A revenue writer can also mark it accepted (commerce.controller.ts:1002-1005; quotes-panel.tsx:716-720). The fix: the author corrected it as r2 (revision {of L054, r 2}): rows 2946, 18580 and 2950 restated with the reviewer's wording (a quote is accepted by the customer at its link or marked accepted by any revenue writer, recording only status and acceptedAt; a booking has no field for checks, readings or an inspector and also links customer, service and invoice), the 'Approve the repair estimate or a supplement' approvals row given the same accept wording, and roleAccessNote corrected (Staff is none for settings, team and ai, team/page.tsx:114; only the owner generates documents, because the generator needs operations write, documents.controller.ts:21, which no other listed role holds); draft pointers now name followups-r2.json. The same reviewer passed r2 (delta recheck on 9f09892fa7; the revision lists every change; nothing else differs from r1). Pre-certification fix, not a supersession: 49-3021.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor notes on r1, fixed in r2: 'only' was too wide for the booking in rows 2950 and 18580 (the booking also links customer, service and invoice); roleAccessNote omitted that Staff is none for settings, team and ai and did not say who generates documents (only the owner, operations write)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-3021.00-L054-reviewer-sonnet-L054.json",
+          "result": "HOLD",
+          "sha256": "be5e0126461aa80bbc9d3f112377fb810b732abe6e85174f864d832e0e32556e",
+          "payloadSha256": "8c422c5c0bf9469156d6d3e174095d6c50c8d6a834696173111bb85d59813369",
+          "branchPath": "reviews/LEAN/REVIEW-49-3021.00-L054-reviewer-sonnet-L054.json",
+          "driveFileId": "1pAt8lsGcsw7dPUAJKFchDzJa-Ukp6mAG",
+          "receiptSha256": "fd64d58b98589b7eab110482b8c222dcf5b71a356e843866426c60db886f0396",
+          "receiptDriveFileId": "1kBRoD5d2Ljk7qc2vRxss5oxtmFeLACFi"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3021.00-L054r2-reviewer-sonnet-L054.json",
+          "result": "PASS",
+          "sha256": "a6c4808ff2842d97bf72f9b86bac712ae568d25bcbf75ee4c4659860f1f97f5d",
+          "payloadSha256": "e04a4bf5c16a9e08a6bf698af01092073b82d169fa0772316f19633c6826789c"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L054-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L054; r2 of followups.json, amended for the r1 HOLD on 49-3021.00)",
+    "sha256": "c8337e623c959988b7d6bf10ed3a8078390179ee02916a5693b98ddf5598f8e4",
+    "driveFileId": "1ks21w-mzRsl5BocZexGvmSmvyFj-KF-2",
+    "receiptSha256": "3d411e87760b9b977706406676bf73f65f07b29662840dd66fae8c69369ead52",
+    "receiptDriveFileId": "1m8qUPkI6E0aNk-GGhbiBVawMOKRuHlHB",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-INSURED-REPAIR is new (verified novel by the reviewer): an invoice names one contact (schema.prisma:3633), so no insurer can be a second payer on one job; insurer billing is planned only for the Med Domain scope (PROGRAMME-PLAN-001:16992 MD-REV-SPLIT-BILLING-SERVER and :17054 MD-REV-INSURANCE-CLAIMS-SERVER, todo).",
+      "Amended in r2: its title no longer says only the customer can accept a quote at its link; a revenue writer can also mark it accepted (commerce.controller.ts:1002-1005; quotes-panel.tsx:716-720), and either way the quote records only status and acceptedAt.",
+      "L055 13-1031 references FU-ATLAS-INSURED-REPAIR.",
+      "11-9141.00 adds no row: leases, tenancies and association governance stay under L039 FU-ATLAS-PROPERTY-MANAGEMENT."
+    ]
+  },
+  "batchNotes": [
+    "11-9141.00 passed first time; 49-3021.00 r1 was held by the same reviewer and fixed as r2, and its entry keeps the r1 HOLD review as notes.holdReview. The PASS reviews and the r1 HOLD review are kept in reviews/LEAN.",
+    "FU-ATLAS-INSURED-REPAIR is new (an invoice names one contact; PROGRAMME-PLAN-001:16992 and 17054), was amended in r2, and L055 13-1031 references it."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 108,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A069-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 110
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

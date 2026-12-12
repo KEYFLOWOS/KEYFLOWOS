@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L054",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3021.00-L054.json",
+  "sha256": "8c422c5c0bf9469156d6d3e174095d6c50c8d6a834696173111bb85d59813369"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ba489b2f399415b6722acd2b7035318928fdad367deea04929f4561705b733e0"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in followups.json FU-ATLAS-INSURED-REPAIR (the new draft this dossier's 2946 row and approvals row point to): an estimate is a quote 'that only the customer can accept, at its link (commerce.controller.ts:1260)'. A revenue writer can also accept it: PATCH quotes/:quoteId/status/:status at revenue write (commerce.controller.ts:1002-1005, updateQuoteStatus, sets acceptedAt, commerce.service.ts:2408-2409) and the v1 Quotes panel offers 'Accept quote' (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:716-720, 1340, 1643), emitting quote.accepted (commerce.service.ts:2479-2480). The gap itself stands (nothing records who approved, an assessor's changes or a supplement), so the status and the draft are sound; only the stated fact is wrong. The dossier's 2946 and approvals rows say 'accepted by the customer at the link' and 'an insurer's approval has no record', which are not false but should name the manual accept so a reader does not infer a customer-only path.",
+   "fix": "Reword to: 'a quote is accepted by the customer at its link (commerce.controller.ts:1260) or marked accepted by any revenue writer in the Quotes panel (quotes-panel.tsx:716-720; commerce.controller.ts:1002-1005); either way the quote records only the status and acceptedAt, not who approved, an assessor's changes or a supplement'. Make the same addition to the 2946 row and the 'Approve the repair estimate' approvals row."
+  },
+  {
+   "severity": "minor",
+   "text": "Booking 'holds times, status, staff, notes and location only' (2950 row, 18580 row): the cited range 3858-3884 also holds contactId, serviceId, orgUnitId, invoiceId, depositInvoiceId and paymentStatus. The substance (no inspection, measurement or checklist field) holds; 'only' is too wide.",
+   "fix": "Say 'no field for checks, readings or an inspector; besides times, status, staff, notes and location a booking links the customer, service and an invoice'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote: 'Staff is bookings write with read on crm, revenue, expenses and the rest' omits that Staff is none for settings, team and ai (team/page.tsx:114-126). The Owner row lists only team write although the dossier relies on operations write and the Settings door for the document generator; no listed role other than the all-admin owner could reach it.",
+   "fix": "Add 'except settings, team and ai, which are none'; add operations write and settings read to the estimator row or note that only the owner generates documents."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 25 tasks (22 Core, 3 Supplemental), the 7 drafted and 18 out-of-scope ids, row numbers, task types and importances, and the 16 software rows (software_skills.csv:29595-29610, none In Demand) against the pinned CSVs; relevance.csv:789 (49-3021.00, 67.9, A). About 150 path:line cites read on 9f09892fa7: all resolve to what they claim, including v1-modules hidden entries (time tracking, procurement, suppliers, connectors, contracts), the bookable-service cites, document generator at operations write, recurring and staff cites. Statuses (6 partial, 1 missing) are truthful; no core duty is missed. roleAccess uses canonical modules; approvals are honest (money limits null, matrix off by default, authority-matrix.types.ts:98); ownedEvents booking. and quote. both have emitters (bookings.service.ts:713, 1939; commerce.service.ts:2480, 3431) and 'claim.' is correctly excluded (flow-router.service.ts:78); licensing and T&T are UNVERIFIED and not asserted. FU-ATLAS-INSURED-REPAIR is novel: WORK-LEDGER has no insurer-paid repair row, no lean followups draft covers an insurer as second payer (L019 verifies a client's health cover, L016 is an insurer's own policy book, L055 claim rows are the adjuster's and the business's own claim and cross-refer to this draft), Invoice.contactId is a single contact (schema.prisma:3633), and PROGRAMME-PLAN-001:16992 (MD-REV-SPLIT-BILLING-SERVER) and :17054 (MD-REV-INSURANCE-CLAIMS-SERVER) are real, phase 7 Med Domain, status todo, with the quoted titles. All referenced draft ids exist in their cited batches; D-263, D-397 and D-178 exist. The event-prefix exclusion of 'claim.' is accurate.",
+   "fix": "none"
+  }
+ ]
+}

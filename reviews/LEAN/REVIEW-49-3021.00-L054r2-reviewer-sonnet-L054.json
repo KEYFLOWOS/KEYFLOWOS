@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L054",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3021.00-L054r2.json",
+  "sha256": "e04a4bf5c16a9e08a6bf698af01092073b82d169fa0772316f19633c6826789c"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c8337e623c959988b7d6bf10ed3a8078390179ee02916a5693b98ddf5598f8e4"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3021.00-L054-reviewer-sonnet-L054.json",
+  "sha256": "be5e0126461aa80bbc9d3f112377fb810b732abe6e85174f864d832e0e32556e",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 9f09892fa7, lean_check LEAN_OK, both sha256 match. A field-by-field diff of r2 against r1 shows only the listed changes: productGaps 2946, 18580 and 2950 product text and the 2946 followUp pointer, the second approvals row, roleAccessNote, ownedEventsNote and the records basis pointer, plus batch, revision and timing.revisionUtc; the revision field lists each. In followups-r2.json only the batch, the revision and one sentence of the INSURED-REPAIR title differ (checked character by character); the other fields and planNotes are unchanged. The repairs are true: a customer accepts at the link (commerce.controller.ts:1260) or any revenue writer marks it accepted (commerce.controller.ts:1002-1005; quotes-panel.tsx:716-720, 'Accept quote' at 1340); the transition sets only status and acceptedAt (commerce.service.ts:2408-2409); the Booking range 3858-3884 does link customer, service and invoice; Staff is none for settings, team and ai (team/page.tsx:114); the generator needs operations write (documents.controller.ts:21) and no other listed role has it, so 'only the owner generates documents' is right. The r1 hold is cleared and the amended FU-ATLAS-INSURED-REPAIR stays novel and accurate (same checks as r1). Gap summary and every other r1 note are unchanged.",
+   "fix": "none"
+  }
+ ]
+}

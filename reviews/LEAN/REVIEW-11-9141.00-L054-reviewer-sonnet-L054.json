@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L054",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9141.00-L054.json",
+  "sha256": "22d22ee543d2a4167cee7c1f7197267b3887bb52e117263efc38a93172159270"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ba489b2f399415b6722acd2b7035318928fdad367deea04929f4561705b733e0"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "lean_check LEAN_OK. All 26 tasks (21 Core, 5 Supplemental): the 15 drafted and 11 out-of-scope ids, rows, types and importances match the pinned CSVs; the 14 tool rows match software_skills.csv (2618-2677, 60 rows); the five In Demand rows (Excel, Office, Outlook, Word, Yardi software) are right; relevance.csv:47 (67.6, A) is right. About 150 path:line cites read on 9f09892fa7 and resolve as claimed. Statuses (14 partial, 1 missing) are truthful: rent by recurring invoice with overdue reminder (flow.listener.ts:210-236), recurring expenses, calendar with no repeat field, a Service with no staff member bookable as a unit (bookings.service.ts:1371-1373; book/[slug]/page.tsx:966) and the in-app form requiring staff are all stated correctly; hidden modules (Contracts, Procurement, Suppliers, Projects, Helpdesk, Time tracking, Budgets, Portal, Campaigns, Social) match v1-modules.ts. Scope is respected: leases, tenancies and association governance are kept out and pointed to L039 FU-ATLAS-PROPERTY-MANAGEMENT; no property feature is proposed or called usable, and followups.json adds no 11-9141 row. roleAccess uses canonical modules and includes operations write where the generator and approvals are used; approvals are honest (limits null, owner not a v1 user, approver IDs typed by hand, approvals/page.tsx:150-154, 398); ownedEvents invoice., bill. and contact. all have emitters and bridge entries; licensing and T&T are UNVERIFIED and not asserted; OQ-ALA-R9 is cited correctly.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says Staff is 'bookings write with read elsewhere'; Staff is none for settings, team and ai (team/page.tsx:114, 126). Also the journey and 7220 mention 'assessment' (an association item) beside rent although association work is declared out of scope. toolsNote counts 31 property or tenant databases; the pinned file has 33 database rows, of which Microsoft Access and Quicken are general, which gives 31, so the number holds.",
+   "fix": "Say 'read elsewhere except settings, team and ai'; optionally drop 'or assessment' from the journey step."
+  }
+ ]
+}
