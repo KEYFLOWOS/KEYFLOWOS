@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L013",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-6014.00-L013.json",
+  "sha256": "90c9073d25c6371f5688bcdc136eac7a2cb832704b6d521997f08b227d146040"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match the brief; lean_check prints LEAN_OK; origin/main still 1ebd44cd4. O*NET checked by script: all 31 tasks (20 Core, 11 Supplemental, rows 13209-13239) accounted for across coreDuties (21) and physicalDutiesOutOfProductScope (10); every id, exact text, Task Type, IM importance and both row numbers match; stated out-of-scope importances (20280 4.22, 20288 3.10) match; all 9 tools rows match; prose counts right; relevance.csv:686 is this occupation.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Product statuses re-read and truthful, with the hidden-module gate respected: payroll, time tracking, projects, procurement, suppliers, fixed assets, marketing, contracts, events and key_voice are cited as hidden and no hidden capability is called usable (v1-modules.ts entries at 180, 189, 222, 235, 256, 306, 512, 658, 676, 725, 861 match the cited ranges). Absolute claims verified: no travel, venue, reservation or itinerary model in schema.prisma; no emit of 'visitor.' or 'phone_message.' on main; the only visitor models are PublicVisitor and PublicVisitorEvent; no v1 page sends a contact-task assignee (tasks/page.tsx:64 calls addContactTask(contactId, title)). Journey matches the rows.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing honest (author-judgement, null limits, UNVERIFIED licensing, T&T checklist cited to trinidad-compliance-rules.ts). ownedEvents booking., contact_task., bill. all have real emitters (bookings.service.ts:1939, crm-timeline.service.ts:706 and crm.service.ts:1664, expenses.service.ts:692, 894); the note correctly says contact_task has no bridge pattern and booking.requested and meeting. have no emitter. A manual calendar event emits nothing (createManualEvent has no emit; calendar emits only for connector and action-suggestion events).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main 1ebd44cd4 (361 follow_ups; no meeting, attendee, invitation or calendar row) and every followups.json / followups-r2.json in lean-L001r2 and lean-L002 to lean-L012 plus the research draft: the new row FU-ATLAS-MEETING-SCHEDULE is new. Its premises hold: CalendarEvent has one contactId, staffId, assigneeId and no attendee column (schema 3061-3063); the v1 dialog body is title, description, type, times, allDay, timezone and visibility only (create-event-dialog.tsx:165-174); EventAttendee exists only in the hidden Events module (schema 798; v1-modules.ts events entry 222-233, V1.3); nothing on main emits 'meeting.' (git grep finds the literal only in flow-router, flow-role-subscriptions and the bridge patterns); the calendar module emits only the connector and action-suggestion events (connector.listener.ts:52, calendar-action-intelligence.service.ts:61); Booking.serviceId is required (schema 3868); document writes hidden (documents.controller.ts:21). All amendments (ORDER-DELIVERY, INVOICE-STOCK, RECORD-FILING drafts; filed PRESET-SCOPES) point at rows that exist and their cites are accurate (Gmail send/reply carry to, subject, body only: commerce.controller.ts:1595-1600, 1611-1618; Shipment carrier and trackingNumber on store orders only: schema 5953-5962; inventory.low emitted only via checkAndAlertReorderThreshold on store-order paths).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'document.' is intended and emitted by nothing on main. 'document.extracted' is emitted by ai/document-intelligence.service.ts:397 (AI extraction, not filing), so the prefix is not unemitted; the intended filing event is what has no emitter.",
+   "fix": "optional: say 'document.filed' or note document.extracted exists"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 2801 says an event is created from the v1 dialog 'without even an assignee'. The dialog sends none, but createManualEvent defaults assigneeId to the creating user (calendar-query.service.ts, body.assigneeId ?? userId), so the event has the creator as assignee; the real gap is that no other member can be named.",
+   "fix": "optional: reword to 'with the creator as the only possible assignee'"
+  },
+  {
+   "severity": "minor",
+   "text": "'CalendarEvent has no attendees' is true of the schema, but a synced Google event stores attendees in meta (calendar-sync.service.ts:350); that path is hidden in v1 (Google Calendar sync, v1-modules.ts ~505) so no status changes.",
+   "fix": "optional: one clause"
+  }
+ ]
+}

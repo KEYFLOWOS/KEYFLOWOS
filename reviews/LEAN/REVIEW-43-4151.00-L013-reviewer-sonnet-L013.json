@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L013",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4151.00-L013.json",
+  "sha256": "7f7a795dc72c603f41af4715e89b5262dd98e5fccb0555ef6e70939ba7dc63a4"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match the brief; lean_check prints LEAN_OK; origin/main is still 1ebd44cd4 (the author's base). O*NET checked by script against the pinned CSVs: all 19 tasks (11 Core, 8 Supplemental, rows 12867-12885) are accounted for across coreDuties (17) and the two out-of-scope tasks (2680 4.29, 2685 4.06); every id, exact text, Task Type, IM importance and both row numbers match; the prose count is right; all 8 software_skills rows match example, category and occupation; relevance.csv:666 is this occupation.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Product statuses re-read on 1ebd44cd4 and truthful, including the absolute claims: no quote or invoice path writes stock (the writers of inventoryStock and stockMovement are continental-ops, google-drive, marketplace, fulfillment-routing and site store-order only); Quote and Invoice have no ship, delivery or file field (schema 3544-3601, 3609-3681); DeliveryNote is in the hidden Continental operations module (v1-modules.ts 342-354); store orders are gated by D-263 (357-372); Inventory page renders InventoryCommandCenter (page.tsx:213) and the adjust route is storefront write (marketplace.controller.ts:531-533) with the stock read carrying no module scope (class-level guard, no decorator). 2681 covered is honest because the manual adjustment is the duty. Journey matches the rows.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing honest: author-judgement labels, money limits null, spend tiers off by default (authority-matrix.types.ts:98), licensing unknown/UNVERIFIED. Preset claims hold (Staff bookings write, others read except settings, team, ai none: page.tsx:114-126; Front desk bookings write + crm read; Bookkeeper revenue + expenses read). ownedEvents quote. and invoice. have real emitters (commerce.service.ts 1227, 1465, 2477, 2480, 3431) and bridge patterns; inventory. and order. are correctly left out as store-order-only (order.created comes only from storefront.order_created, storelink-adapter.service.ts:201-206).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main 1ebd44cd4 (361 follow_ups; no meeting, attendee, invitation or calendar row) and every followups.json / followups-r2.json in lean-L001r2 and lean-L002 to lean-L012 plus the research draft: the new row FU-ATLAS-MEETING-SCHEDULE is new. Its premises hold: CalendarEvent has one contactId, staffId, assigneeId and no attendee column (schema 3061-3063); the v1 dialog body is title, description, type, times, allDay, timezone and visibility only (create-event-dialog.tsx:165-174); EventAttendee exists only in the hidden Events module (schema 798; v1-modules.ts events entry 222-233, V1.3); nothing on main emits 'meeting.' (git grep finds the literal only in flow-router, flow-role-subscriptions and the bridge patterns); the calendar module emits only the connector and action-suggestion events (connector.listener.ts:52, calendar-action-intelligence.service.ts:61); Booking.serviceId is required (schema 3868); document writes hidden (documents.controller.ts:21). All amendments (ORDER-DELIVERY, INVOICE-STOCK, RECORD-FILING drafts; filed PRESET-SCOPES) point at rows that exist and their cites are accurate (Gmail send/reply carry to, subject, body only: commerce.controller.ts:1595-1600, 1611-1618; Shipment carrier and trackingNumber on store orders only: schema 5953-5962; inventory.low emitted only via checkAndAlertReorderThreshold on store-order paths).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote lists delivery.delivered as intended and unemitted, which is true, but the 'delivery.' prefix already has emitters in communications/delivery-queue.service.ts (delivery.completed, delivery.failed, delivery.opened, delivery.clicked, message delivery), so a shipment event on that prefix would share it with message-delivery signals.",
+   "fix": "optional: note the shared prefix or use shipment. for the new event"
+  }
+ ]
+}

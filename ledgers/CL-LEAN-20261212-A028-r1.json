@@ -1,0 +1,131 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A028-r1",
+  "ledgerSequence": "A028",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L013",
+  "timestampUtc": "2026-12-12T03:27:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L013",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4151.00",
+    "43-6014.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4151.00",
+      "title": "Order Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L013",
+      "authorBatch": "L013",
+      "payload": {
+        "file": "LEAN-43-4151.00-L013.json",
+        "sha256": "7f7a795dc72c603f41af4715e89b5262dd98e5fccb0555ef6e70939ba7dc63a4",
+        "bytes": 27147,
+        "driveFileId": "1XSndJvI2e9mjNMEgmDEml4SKuvn9OvDG",
+        "receiptFile": "LEAN-43-4151.00-L013-receipt.json",
+        "receiptSha256": "33342427651911b75a92fd4c5121635758abdb3b3b1ed45de24d4b9d31912f7e",
+        "receiptDriveFileId": "15vGhyKjnutHaRSE_Y3Vcp_DhWn5mK4N0"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L013",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4151.00-L013-reviewer-sonnet-L013.json",
+        "sha256": "1d9400a13bdb66b4bd2ad171f0730fa18acf3785c39e223d3aa1854cf137e579",
+        "branchPath": "reviews/LEAN/REVIEW-43-4151.00-L013-reviewer-sonnet-L013.json",
+        "driveFileId": "1MLJktpYu6qWuFERqN2JLs5Z6yzIqovLP",
+        "receiptSha256": "62b2b13915221647893d5b5156e76caed5cebea48672abac27b4de78bbf88d33",
+        "receiptDriveFileId": "1BWDX1RcO7ORzVwzoUR68pO5ijZtPom79",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "ownedEventsNote calls delivery.delivered intended and unemitted (true), but the 'delivery.' prefix already carries message-delivery events (communications/delivery-queue.service.ts); a shipment event there would share it (optional: note it or use 'shipment.')."
+        ]
+      }
+    },
+    {
+      "id": "43-6014.00",
+      "title": "Secretaries and Administrative Assistants, Except Legal, Medical, and Executive",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L013",
+      "authorBatch": "L013",
+      "payload": {
+        "file": "LEAN-43-6014.00-L013.json",
+        "sha256": "90c9073d25c6371f5688bcdc136eac7a2cb832704b6d521997f08b227d146040",
+        "bytes": 32127,
+        "driveFileId": "1XJWYpi36kB7osZlwtfh1cm1Ch6fyWxqW",
+        "receiptFile": "LEAN-43-6014.00-L013-receipt.json",
+        "receiptSha256": "512f7d16860f750dbe6dc2dbec5cca0d1000431cec75f5ba1b73c2bdc0691d5a",
+        "receiptDriveFileId": "1ThxJVnKAtFr-SDMiEoQYZ6W8tpym4Qej"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L013",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-6014.00-L013-reviewer-sonnet-L013.json",
+        "sha256": "6612c191074a2f057f294d35f30f9194117e0a1cd9bac67a9f20cb59e8c50813",
+        "branchPath": "reviews/LEAN/REVIEW-43-6014.00-L013-reviewer-sonnet-L013.json",
+        "driveFileId": "1O5ISCq2Np0J3DDUnioSdD3PpB59tySkg",
+        "receiptSha256": "9ece726caf9acfc6913376ed884ed82fa623f0b5553e671d110d6438d2f02748",
+        "receiptDriveFileId": "1x0D_U3buUoJro8SCtuhpSEp11dfipK3P",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "ownedEventsNote says 'document.' is emitted by nothing on main; document.extracted is emitted by ai/document-intelligence.service.ts:397 (AI extraction), so only the intended filing event is unemitted.",
+          "Gap 2801 says a v1 dialog event has no assignee; createManualEvent defaults assigneeId to the creator, so the real gap is that no other member can be named.",
+          "'CalendarEvent has no attendees' holds for the schema, but synced Google events keep attendees in meta (calendar-sync.service.ts:350); that path is hidden in v1, so no status changes."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L013-followups.json",
+    "sourceFile": "followups.json (batch folder L013)",
+    "sha256": "632d46408ea7ad498fc6544121eb9b58bac896fa241dc716f275c11698d71681",
+    "driveFileId": "1veURh_pYWodQFDpHpRvxcpHO3AhFb5s9",
+    "receiptSha256": "3f8256a31fad2adca45a9dc6a198449533feadfd60c77550fe841af7f1d82d40",
+    "receiptDriveFileId": "1cn7FV4XKQefDqNSvasZiJm8Jv_tC6owM",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 24,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A027-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 26
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
