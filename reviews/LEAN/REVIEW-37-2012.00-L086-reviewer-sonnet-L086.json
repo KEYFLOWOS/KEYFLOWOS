@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L086",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-2012.00-L086.json",
+  "sha256": "7197efbb56c5ccd360ab547847cb40afd233606b3e0ae287cc25cc590bd081aa"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fa6acbb539d4246be38e0178f9043fefd8ca2730c5d5678963f5f4706aa5ed6e"
+ },
+ "result": "HOLD",
+ "checked": "Maids and Housekeeping Cleaners 37-2012.00 only. lean_check LEAN_OK. O*NET against pinned CSVs by script: 20 tasks at task_statements.csv:11297-11316 (9 Core, 11 Supplemental), all 10 listed task ids, texts, types, rows and IM importances match, task_ratings IM rows 98703-98874; software_skills.csv:25355-25363 = 9 rows, 7 tool rows match, none In Demand, Facebook/Excel/Windows Hot. Importance ranking of 9571 against Core tasks recomputed (finding 1). Product: all 59 distinct cites exist at a34a5d716d; read the booking completion path (bookings.service.ts:927-1020: priced service, contact, balance after deposit, existing invoice returns EXISTING; described conditionally, correct), booking drawer notes and Complete, StaffMember model (name, hours, rate, skills, no email, phone or login: true), Booking (no recurrence field, one staffId, notes, location), overlap check per staff or service (1366-1373), listBookings serving all bookings with client email and phone, plans.ts Free (1 seat, 25 bookings, 0 warehouses) and Flow (5, 100, 3), seeded Cleaning / Home Services template, concierge keyword fallback, inventory alerts and adjust reasons, warehouse transfer, stock writers (grep of stockMovement/inventoryStock in apps/server: bookings and commerce only read; no booking or invoice path moves stock, so the supplies claim is right), document generator at operations write (owner row only; no cleaner row uses it), Incident Report and QC Checklist taxonomy entries, fixed_assets and procurement hidden and not counted, 'Only their book' scope, Staff preset (bookings write, crm read). All five duties partial including Supplemental 9571. ownedEvents booking., invoice., quote. all emitted from v1 paths. Licensing UNVERIFIED. Follow-ups: FU-ATLAS-SERVICE-RECORD note addition ACCEPTED: new against WORK-LEDGER and every lean-L0* followups file (L003, L022, L033 amendments are barbers, groomers and shampooers; none is a checklist template per service ticked per visit), distinct from FU-ATLAS-ROUTINE-CHECKLIST (the business's own recurring checklist with no client; L003 row, L004, L027, L042, L059, L076 amendments); importances 9561 4.34, 9562 4.20, 9566 4.19, 9565 4.01 match; cites true; no new rows.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong O*NET-derived fact in coreDutiesSelectionNote: 'Supplemental task rated above most Core tasks (9571, importance 4.18)'. The Core importances are 4.42, 4.38, 4.34, 4.20, 4.19, 4.17, 4.08, 4.04, 4.01 (task_ratings IM rows 98703-98874), so 4.18 is above only 4 of the 9 Core tasks and below 5.",
+   "fix": "Say 'rated above 4 of the 9 Core tasks' (or 'between the fifth and sixth Core tasks'); nothing else changes."
+  },
+  {
+   "severity": "minor",
+   "text": "booking-detail-drawer.tsx:659-663 shows Complete only for a CONFIRMED booking, so the cleaner's 'marks the visit Complete' follows confirming it (booking.confirmed emits at bookings.service.ts:691).",
+   "fix": "Optional: say 'confirmed visit'."
+  },
+  {
+   "severity": "minor",
+   "text": "The shampooer 'service with no staff member' is bookable through the public booking page (staffId || undefined) but booking-form.tsx:245 requires a staff member in the web app; the row says 'can be a service with no staff member', true at the server, not for the in-app form.",
+   "fix": "Optional: add 'booked on the public page'."
+  }
+ ]
+}

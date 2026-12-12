@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L086",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "d51cb67c7e6423f7ad7ef14d7b790996f67a60d2469b375a23d23f2f212603f6"
+ },
+ "payload": {
+  "file": "LEAN-37-2012.00-L086r2.json",
+  "sha256": "ff430e3714da4441eda8300e6e9a921cbe5df2de47c687ff0ea69ebcad248d9f"
+ },
+ "priorReview": {
+  "file": "REVIEW-37-2012.00-L086-reviewer-sonnet-L086.json",
+  "result": "HOLD",
+  "sha256": "3e3354b42b02644aa1ae45fac909961b9c9318f5c0d38ef9ab2bdc4456d41e85"
+ },
+ "scope": "delta recheck of L086r2 against r1, same rules",
+ "result": "PASS",
+ "checked": "Maids 37-2012.00 r2 delta only. Hashes match; lean_check LEAN_OK. Field-by-field diff of r1 against r2: only batch, revision, timing.r2Utc, coreDutiesSelectionNote, productGaps 9561 and 9567 changed; every change is listed in revision.changes and nothing else moved. Recounted importances from task_ratings.csv IM rows 98703-98775: Core are 4.42, 4.38, 4.34, 4.20, 4.19, 4.17, 4.08, 4.04, 4.01; 9571 at 4.18 is above 4 and below 5, range 4.01-4.42 and row span 98703-98775 correct. Complete button only for CONFIRMED confirmed at booking-detail-drawer.tsx:656-663; booking form requires bookingStaffId at booking-form.tsx:245; public page posts staffId || undefined at book/[slug]/page.tsx:966. No truncated strings; statuses unchanged (all partial). Follow-ups: followups-r2.json differs from r1 only in the PROOF-APPROVAL upload wording (use-upload.ts:51-61 sends name, size and contentType; request-upload-url.dto.ts:14-22 optional fields, both true) and revision fields; SERVICE-RECORD addition unchanged and still accepted.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 hold (9571 'above most Core tasks') repaired; both r1 minors repaired.",
+   "fix": "none"
+  }
+ ]
+}

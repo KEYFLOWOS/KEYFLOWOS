@@ -1,0 +1,172 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A101-r1",
+  "ledgerSequence": "A101",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L086",
+  "timestampUtc": "2026-12-12T13:03:14Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L086",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "37-2012.00",
+    "27-1024.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "37-2012.00",
+      "title": "Maids and Housekeeping Cleaners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L086",
+      "authorBatch": "L086",
+      "payload": {
+        "file": "LEAN-37-2012.00-L086r2.json",
+        "sha256": "ff430e3714da4441eda8300e6e9a921cbe5df2de47c687ff0ea69ebcad248d9f",
+        "bytes": 30611,
+        "driveFileId": "1sHaKHiMjH-0fanysfkyhy876xiJX7_bd",
+        "receiptFile": "LEAN-37-2012.00-L086r2-receipt.json",
+        "receiptSha256": "eb1958a9f9fa1054e0027ade5215832566e279db41d455a1fadff9d8beb2972c",
+        "receiptDriveFileId": "17To3URpwZ0MrA2M3cPA84ovujjvW-7os"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L086",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-37-2012.00-L086r2-reviewer-sonnet-L086.json",
+        "sha256": "9590182fb47166de76bf3dc00b3e358be3707c8da1b332efdca8a055f8e8669a",
+        "branchPath": "reviews/LEAN/REVIEW-37-2012.00-L086r2-reviewer-sonnet-L086.json",
+        "driveFileId": "1XdcFdTrNqHD2-v6ZCrLgbSXgFyJMi4RY",
+        "receiptSha256": "bd3093f60ac8d30c48da830b52e7a8f2e4f67caa1a0457d286ab6b3bac068b9f",
+        "receiptDriveFileId": "1PdvWGQw466d08l9x2KD-cnJaE_CUAKEb",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-37-2012.00-L086.json, sha256 7197efbb56c5ccd360ab547847cb40afd233606b3e0ae287cc25cc590bd081aa, not certified) was held by the same reviewer: coreDutiesSelectionNote said the Supplemental task 9571 (importance 4.18) is 'rated above most Core tasks', which was false: the nine Core importances are 4.42, 4.38, 4.34, 4.20, 4.19, 4.17, 4.08, 4.04 and 4.01, so 9571 is above 4 of the 9 Core tasks and below the other 5. The fix: the author corrected it as r2 (revision {of L086, r 2}): the note now says 'rated above 4 of the 9 Core tasks and below the other 5', citing the Core range 4.01-4.42 (task_ratings.csv:98703-98775); the core duty set is unchanged. The two r1 minors were also fixed: row 9561 says a confirmed visit is marked Complete, the button showing only for a CONFIRMED booking (booking-detail-drawer.tsx:656-663), and that the web app's booking form requires a staff member (booking-form.tsx:245-260); row 9567 says a service with no staff member can be booked only on the public booking page (book/[slug]/page.tsx:966). All statuses and followUps unchanged. The same reviewer passed r2 (delta recheck, field-by-field diff of r1 against r2; only batch, revision, timing.r2Utc, coreDutiesSelectionNote and productGaps 9561 and 9567 differ, each listed in revision.changes; cites rechecked on origin/main a34a5d716d). Gaps: 5 partial (9564, 9561, 9571, 9563, 9567), 0 missing: no visit checklist, standing weekly client as a series, team on one job, supplies used per job, or incident record. Pre-certification fix, not a supersession: 37-2012.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (the Complete button shows only for a CONFIRMED booking, booking-detail-drawer.tsx:659-663, corrected to 656-663; a staff-less service is bookable only on the public booking page, booking-form.tsx:245 requiring a staff member in the web app) were fixed in r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-37-2012.00-L086-reviewer-sonnet-L086.json",
+          "result": "HOLD",
+          "sha256": "3e3354b42b02644aa1ae45fac909961b9c9318f5c0d38ef9ab2bdc4456d41e85",
+          "payloadSha256": "7197efbb56c5ccd360ab547847cb40afd233606b3e0ae287cc25cc590bd081aa",
+          "branchPath": "reviews/LEAN/REVIEW-37-2012.00-L086-reviewer-sonnet-L086.json",
+          "driveFileId": "1Mx3P4xCHnzG9wMabmoJhSwnO4BUzJvpm",
+          "receiptSha256": "6a24bc1e254744fadb15068be3427cb4af71435b4c4d2eda43ca3dac3093a154",
+          "receiptDriveFileId": "1Up2y3cYaD3-H_2azqHWYuNEvgznQavF0"
+        },
+        "fixReview": {
+          "file": "REVIEW-37-2012.00-L086r2-reviewer-sonnet-L086.json",
+          "result": "PASS",
+          "sha256": "9590182fb47166de76bf3dc00b3e358be3707c8da1b332efdca8a055f8e8669a",
+          "payloadSha256": "ff430e3714da4441eda8300e6e9a921cbe5df2de47c687ff0ea69ebcad248d9f"
+        }
+      }
+    },
+    {
+      "id": "27-1024.00",
+      "title": "Graphic Designers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L086",
+      "authorBatch": "L086",
+      "payload": {
+        "file": "LEAN-27-1024.00-L086r2.json",
+        "sha256": "176e7bb28f25e1e3d940a2f76baa717b7d531509e9875b38e74feafe65415067",
+        "bytes": 33586,
+        "driveFileId": "1kft6QlvA_RnFrMXEnHnoa5Lsawe38oNW",
+        "receiptFile": "LEAN-27-1024.00-L086r2-receipt.json",
+        "receiptSha256": "3a343c17a8297266c1da80c843d71efa8ef23e2a6da978c1a5b0d7ad6e006914",
+        "receiptDriveFileId": "1oQfUsM8ZBlMRY3-eoD0thW72UGshTffS"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L086",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1024.00-L086r2-reviewer-sonnet-L086.json",
+        "sha256": "d53303153375401b39e05e1e15e91d98aaff4a95db94cc8eb43e1fa33b64e828",
+        "branchPath": "reviews/LEAN/REVIEW-27-1024.00-L086r2-reviewer-sonnet-L086.json",
+        "driveFileId": "1sOSsBwNxJ4VN52DxN7rE92TGaH4YIPKI",
+        "receiptSha256": "3492b6fbfc3f44f479fd3320f79ccb8f426ec1f0befaa913352043a965fc25b7",
+        "receiptDriveFileId": "1cXpy6H0DtPkHlqnAtW_zQTEdUbOClpBh",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-27-1024.00-L086.json, sha256 b608afc3102d428acd9707cac5ab6c15b7847a25024957ed1cfce4f78b57f6ce, not certified) passed review first time with two minor findings, and the author fixed the one that concerned this dossier as r2 (revision {of L086, r 2}). The fix: productGaps 308, 15228 and 23970 now say 'the web app's upload', because the server's type allow-list and 10 MB cap apply only when the client sends contentType and size: the web app always sends both (use-upload.ts:51-61), while both are optional in the request (request-upload-url.dto.ts:14-22). All statuses and followUps unchanged. The same reviewer rechecked r2 by field-by-field diff and passed it (only batch, revision, timing.r2Utc and the product text of 308, 23970 and 15228 differ, each listed in revision.changes; cites rechecked on origin/main a34a5d716d). Gaps: 6 partial (305, 308, 304, 23970, 310, 15228), 0 missing: no job record with brief, revision rounds, versions, approval, print specification and final files; Projects, Time tracking, Retainers, Content operations, the Assets library, the Client portal, Contracts and Procurement are deferred by the v1 gate and not counted. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 27-1024.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (the upload type allow-list and 10 MB cap are checked only when the request sends contentType and size, fixed in r2 in rows 308, 15228 and 23970 and in the PROOF-APPROVAL amendment; booking-form.tsx:245 requires a staff member in the web app, not claimed in this dossier, applied to 37-2012.00 row 9567); no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-27-1024.00-L086-reviewer-sonnet-L086.json",
+          "result": "PASS",
+          "sha256": "d25763af7a0b1d5473fe383619b8299e8f3b8b187df7c020721d5b1d071ee79f",
+          "payloadSha256": "b608afc3102d428acd9707cac5ab6c15b7847a25024957ed1cfce4f78b57f6ce",
+          "branchPath": "reviews/LEAN/REVIEW-27-1024.00-L086-reviewer-sonnet-L086.json",
+          "driveFileId": "1OvikVkPdl_zvTNb6LSnaQBb7IJ5dFicY",
+          "receiptSha256": "217086bb3743619abe61168e4c83676afac14c2d23cc8be6ddcc11a6b06a4cce",
+          "receiptDriveFileId": "1wgZI-gHezovGy7__hgQcThtcCZLesQsr",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-1024.00-L086r2-reviewer-sonnet-L086.json",
+          "result": "PASS",
+          "sha256": "d53303153375401b39e05e1e15e91d98aaff4a95db94cc8eb43e1fa33b64e828",
+          "payloadSha256": "176e7bb28f25e1e3d940a2f76baa717b7d531509e9875b38e74feafe65415067"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L086-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L086; supersedes r1's followups.json: the FU-ATLAS-PROOF-APPROVAL amendment says 'the web app's upload accepts', adding use-upload.ts:51-61 and request-upload-url.dto.ts:14-22; plus the revision block; rows, the SERVICE-RECORD amendment and references unchanged)",
+    "sha256": "d51cb67c7e6423f7ad7ef14d7b790996f67a60d2469b375a23d23f2f212603f6",
+    "driveFileId": "1Ad14U3woWRTObZiGltU3zhTBuQbPuz4O",
+    "receiptSha256": "2410bf7d9b5c215997bd61e9a90d95e25fd472687eea69142b0075e7c01e506e",
+    "receiptDriveFileId": "1Iqbsgs8fI1Lz_HzUGU-T5mlqfB7ilp1Y",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row: every gap the two dossiers found is an existing draft, a planned item or a module deferred by the v1 gate.",
+      "Two note additions: FU-ATLAS-PROOF-APPROVAL (L027 r2): revision rounds against the quote, internal sign-off, the printer's proof, final files, and the web app's upload limits; FU-ATLAS-SERVICE-RECORD (L001r2): a per-service cleaning checklist ticked at each visit. The reviewer found both new against WORK-LEDGER and every lean followups file.",
+      "followups-r2.json supersedes followups.json; the r2 reviews passed it.",
+      "Cites were checked at origin/main a34a5d716d."
+    ]
+  },
+  "batchNotes": [
+    "37-2012.00 was held on r1 and fixed as r2; its entry keeps the r1 HOLD as notes.holdReview. 27-1024.00 passed r1 with minor findings and was reissued as r2; its entry keeps the r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "No new follow-ups. Two note additions: FU-ATLAS-PROOF-APPROVAL (L027 r2) and FU-ATLAS-SERVICE-RECORD (L001r2). followups-r2 supersedes followups. Cites were checked at origin/main a34a5d716d."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 170,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A100-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 172
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

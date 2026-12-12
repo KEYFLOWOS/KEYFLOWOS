@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L086",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1024.00-L086.json",
+  "sha256": "b608afc3102d428acd9707cac5ab6c15b7847a25024957ed1cfce4f78b57f6ce"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fa6acbb539d4246be38e0178f9043fefd8ca2730c5d5678963f5f4706aa5ed6e"
+ },
+ "result": "PASS",
+ "checked": "Graphic Designers 27-1024.00 only. lean_check LEAN_OK. O*NET against pinned CSVs by script: 19 tasks at task_statements.csv:7626-7644 (17 Core, 2 Supplemental), all 17 listed task ids, texts, types, task_statements rows, IM importances and the 6 core-duty task_ratings rows match; 11 left-out Core tasks are exactly the remaining Core (15229 and 313 are Core); software_skills.csv:21112-21190 = 79 rows, the 12 tool rows match example and category, In Demand set includes the six named. Product: all 58 distinct path:line cites exist at a34a5d716d and the key ones were read (quote public accept with terms version, convert DTO fields, Gmail DTO to/subject/htmlBody only, uploads allow-list and 10 MB, Approvals page request form and operations/content write gate, document status select, document generator at operations write via Settings > Business profile > Outputs, expense vendor/contactId, Freelancer template seed, concierge keywords, public deposit-only-on-public-booking rule, event emits and flow-bridge prefixes, flow-router hints, Staff preset). Hidden modules (projects, time_tracking, retainers, contracts, procurement, assets, portal, content, fixed_assets, key_flows) verified as V1_HIDDEN_MODULES keys at the cited lines and none counted as coverage; the 'only approve or request-changes flow is Content operations' claim searched and holds. All six duties partial, none covered. Upload lists written as non-exhaustive. Role access: no employee row uses the document generator; owner row has operations write. ownedEvents quote., invoice., booking. all have v1 emitters; design. and content. rightly excluded. Licensing UNVERIFIED, no invented claim. Follow-ups: followups.json (no new rows; one note addition for this dossier): FU-ATLAS-PROOF-APPROVAL addition ACCEPTED, new against WORK-LEDGER at a34a5d716d and every lean-L0* followups file (earlier amendments by L027 and L078 cover a single proof, photo galleries and final delivery only; none names revision rounds counted against the quote, internal sign-off, the printer's proof or design file types); its importances (308 4.00, 304 4.65, 23970 4.45, 15228 4.10) match task_ratings; cites true. Its upload claim holds for the web app (use-upload.ts sends contentType and size, uploads.controller.ts:9-22 rejects the rest) but the server checks only when the client declares contentType or size (both optional in RequestUploadUrlDto); minor.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Server upload check is conditional: RequestUploadUrlDto makes contentType and size optional and uploads.controller.ts:35-41 tests them only when present, so the type allow-list and 10 MB cap are enforced for the web app (use-upload.ts always sends both) rather than by the issued URL. The dossier wording 'accepts ... at most 10 MB' is right for every v1 door.",
+   "fix": "Optional: say 'the upload route, as the web app calls it, accepts ...'."
+  },
+  {
+   "severity": "minor",
+   "text": "booking-form.tsx:245 requires a staff member for a booking made in the web app; the bookable-resource-without-staff path is the public booking page (staffId || undefined). Not claimed in this dossier, noted for the maids dossier row 9567.",
+   "fix": "none"
+  }
+ ]
+}

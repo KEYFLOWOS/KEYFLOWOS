@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L086",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "d51cb67c7e6423f7ad7ef14d7b790996f67a60d2469b375a23d23f2f212603f6"
+ },
+ "payload": {
+  "file": "LEAN-27-1024.00-L086r2.json",
+  "sha256": "176e7bb28f25e1e3d940a2f76baa717b7d531509e9875b38e74feafe65415067"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-1024.00-L086-reviewer-sonnet-L086.json",
+  "result": "PASS",
+  "sha256": "d25763af7a0b1d5473fe383619b8299e8f3b8b187df7c020721d5b1d071ee79f"
+ },
+ "scope": "delta recheck of L086r2 against r1, same rules",
+ "result": "PASS",
+ "checked": "Graphic Designers 27-1024.00 r2 delta only. Hashes match; lean_check LEAN_OK. Field-by-field diff of r1 against r2: only batch, revision, timing.r2Utc and the product text of productGaps 308, 23970 and 15228 changed, each listed in revision.changes; statuses and followUps unchanged, O*NET fields untouched. New wording 'the web app's upload, which sends the file's type and size so the server's allow-list and 10 MB cap apply' verified: use-upload.ts:51-61 sends size and contentType, uploads.controller.ts:9-22 allow-list and 10 MB, request-upload-url.dto.ts:14-22 both optional. Upload lists still non-exhaustive. No truncated strings. followups-r2.json PROOF-APPROVAL wording matches the dossier and only that amendment changed; accepted.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 minor on conditional upload check repaired in all three rows and the follow-up.",
+   "fix": "none"
+  }
+ ]
+}
