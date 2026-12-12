@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L046",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1071.00-L046.json",
+  "sha256": "2fd7709b270e7339e100267468d0184574e9e9ab9ad3a32c034937696cf03fad"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6a6e62e0528d879ad78cb7b9b83954f434f9949ccf0b4ee0002e690a78d03e34"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "roleAccess is wrong about what generating HR documents needs. HR specialist settings read is justified as 'opening Settings > Business profile > Outputs to generate HR documents', and operations is read. But DocumentsController is decorated @HiddenModuleWrites('legal','operations') (documents.controller.ts:21), which makes every POST and PATCH handler (generate at :72, send-email :82, tweak :92, section edit :102, status :163) need operations write. So a specialist with operations read cannot generate the offer letter, job description, handbook, leave policy or termination letter that rows 18859, 18860, 18863, 18854 and 18870 rely on; the dossier explains operations write only for Approvals and leaves it with the owner, which makes the role unable to do its core document duties.",
+   "fix": "Set the specialist's operations access to write (or state that without it the generate and edit routes are refused) and add documents to that row's why; keep the note that it also approves requests and enables auto-approve. Settings read is only the nav door."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess cites identity.controller.ts:1332-1333 for team admin on permissions; the RequireModuleScope('team','admin') line is 1331 (1332 is the Patch route). Cosmetic.",
+   "fix": "Cite 1331-1333."
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment says removal leaves 'only an activity line with the email ... so the person's role and dates are gone'. Removal does delete the membership (identity.service.ts:1401) and logs member_removed with the email (:1408), but the earlier member_invited line (:1293) keeps the role and invite date, and role_changed lines remain. What is lost is the engagement, job title, end date and reason.",
+   "fix": "Say the invite and role-change log lines keep the invite role and date but nothing records an end date, reason or job title."
+  },
+  {
+   "severity": "info",
+   "text": "Author's finding verified: raising a Time Off request needs operations write (APPROVAL_CREATE_MODULE_BY_TYPE time_off and general: operations, approval-request.service.ts:23-24, 111-122), the Staff preset has operations read, and the same level approves and rejects (approval.controller.ts:134-135, 153-154) and lets the request be auto-approved (canDecide at :106-108, allowAutoApprove :57-72), so a Staff-preset member cannot ask for leave and the approvals row is true. Removal needs team write and refuses only when the target's authority exceeds the remover's (:1385-1401); no approval step. Other absolute claims tested and true: no benefit or pension model (PeopleProfile.employeeBenefits is an onboarding preference string list, not an enrolment), ConsentRecord has messaging and call_recording types only, Gmail send has no attachment field, ContactTask needs a contactId, Membership has createdAt only, no candidate or employee emit call, plan items exist and are todo. licensing UNVERIFIED and T&T UNVERIFIED make no legal claim; ownedEvents [] is honest. Statuses: 0 covered, 13 partial, 2 missing, matching the rows.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Hashes of both payloads and followups.json match the brief. lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: every task id, text, type, IM importance, task_statements and task_ratings row number, every software row (example, category, Hot Technology and In Demand marks, row), the software row range and counts, the occupation_data and relevance rows, the not-rowed task importances and the absence of emerging_tasks rows all match. Every path:line cite resolves on origin/main 6a2912030 (script: 0 missing, 0 out of range) and the lines were read.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked: no new row in this batch for HR; the FU-ATLAS-STAFF-FILE amendment (exit record, people report) is new: no exit, offboarding, termination, rehire, turnover or headcount text in any STAFF-FILE draft or amendment across lean-L0* and the research drafts, none in WORK-LEDGER. Amendment accuracy is subject to the minor finding above. Tasks cited: 18854 3.90, 18866 4.33, 18853 3.81, 21097 4.45 all match.",
+   "fix": "none"
+  }
+ ]
+}

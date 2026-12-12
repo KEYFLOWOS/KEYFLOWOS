@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L046",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5061.00-L046.json",
+  "sha256": "99b7673fe15ff2f4f9c95f1d5c03268150fdc557f512e686caf715bbe0978ec2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6a6e62e0528d879ad78cb7b9b83954f434f9949ccf0b4ee0002e690a78d03e34"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim. scopeStatement says 'no onboarding template is for a maker: the six are salon, fitness, photography, consulting, food and retail', and the FU-ATLAS-PRODUCTION-ORDER note repeats 'no onboarding template is for one'. But the Food & Beverage template (industry-templates.ts:137-139) has keywords 'catering', 'bakery', 'kitchen', 'meal prep', and default products 'Custom Cake / Pastry' and 'Weekly Meal Prep'; the Retail template (:155-) matches 'craft' and 'handmade' and seeds a made-to-order 'Custom Order'. The dossier's own example makers (a bakery or caterer producing to order) are matched to the food template. What is true is that no template seeds materials, work orders or production steps.",
+   "fix": "Reword in scopeStatement and the follow-up note: bakeries, caterers and handmade sellers match the Food & Beverage and Retail templates, but no template or model seeds a bill of materials, work order or production schedule; the wedge point (D-263, service business) stands."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 11364 and 11365 say progress can be 'typed into' or the run 'edited' via the calendar event route (calendar.controller.ts:464-465). The PATCH route accepts title and description, but the v1 UI only reschedules by drag and marks an event complete (master-calendar.tsx:242, 281; event-drawer.tsx:250); the Google-event drawer that edits notes (keyflow-command/components/event-drawer.tsx) is not mounted anywhere (UnifiedCalendar has no importer). A customer can reschedule and mark complete, not type progress.",
+   "fix": "Say the event can be moved and marked complete in the UI; description edits are API only."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11369 says landed cost and margin are computed from the cost profile at revenue write and shown on the product card. The panel save is mis-wired (apiPost to a route served only as GET and PATCH, product-cost.ts:43-57 vs commerce.controller.ts:492, 524), as L025's FU-ATLAS-COST-PROFILE-SAVE says (re-verified on this main). The row cites that follow-up but does not say a v1 user cannot save a cost.",
+   "fix": "Add that the product panel's cost save does not reach the PATCH route."
+  },
+  {
+   "severity": "info",
+   "text": "Checked and true: Time Off and General requests need operations write, Staff preset has operations read (team/page.tsx:126), approve and reject need operations write (approval.controller.ts:134-135, 153-154), a Purchase Order request needs expenses or operations write (approval-request.service.ts:17, 105-122), so the late-edited purchase-request approvals row is true. timing.lateCorrectionNote is honest: correction 07:29:52Z falls inside the 13-1071 span (07:26:42Z to 07:31:04Z) and licensing.required 'unknown' is correct since no source is cited. Inventory (nav Sales > Inventory), adjust and transfer at storefront write, reason codes, Below Reorder, whole-unit Int stock, inventory.low emitted only on a shipped store order (marketplace.service.ts:2461-2465), Revenue by product counting PAID invoices only, procurement, suppliers and continental_ops hidden: all as stated. roleAccess, approvals (null limits) and ownedEvents [] are honest. Statuses: 0 covered, 12 partial, 1 missing, matching the rows.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Hashes of both payloads and followups.json match the brief. lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: every task id, text, type, IM importance, task_statements and task_ratings row number, every software row (example, category, Hot Technology and In Demand marks, row), the software row range and counts, the occupation_data and relevance rows, the not-rowed task importances and the absence of emerging_tasks rows all match. Every path:line cite resolves on origin/main 6a2912030 (script: 0 missing, 0 out of range) and the lines were read.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up FU-ATLAS-PRODUCTION-ORDER is novel: absent from WORK-LEDGER (361 follow_ups, no hit for production order, bill of materials, manufactur as a follow-up) and from every followups/followups-r2 in /home/user/work/lean-L0* and rp-dossier-purpose (the nearest are FU-ATLAS-RECIPE-STOCK, which depletes ingredients on sale, and the field-service FU-ATLAS-WORK-ORDER). D-263 is cited accurately (BUILD-MAP-001.md:1270, the T&T service-business wedge). V1-DECIMALS-SERVER does keep stock lines whole. The note repeats the false 'no onboarding template is for a maker' claim, see the HOLD finding.",
+   "fix": "Correct the note's wording together with the scopeStatement."
+  }
+ ]
+}

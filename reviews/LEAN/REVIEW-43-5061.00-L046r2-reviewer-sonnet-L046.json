@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L046",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5061.00-L046r2.json",
+  "sha256": "80276dd2814096e9f407f08c6b2c41f2a6e717810384fd8c6c096b1626684a28"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "49d2ece0801ec036a31bc1544c0e48e1443a0d739aab1a38e637393f00d47721"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-5061.00-L046-reviewer-sonnet-L046.json",
+  "sha256": "1912a51a6bc0f93c884321462d8b5281f0cb04c0a913a518b2faad7181a71d3e",
+  "result": "HOLD"
+ },
+ "scope": "delta recheck of the r2 changes against the r1 hold and minor findings, on origin/main 6a29120308; unchanged rows not re-reviewed",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check LEAN_OK. Diff r1 to r2 confined to the listed changes. Hold fixed and true: Food & Beverage keywords bakery, catering, kitchen, meal prep and the 'Custom Cake / Pastry' and 'Weekly Meal Prep' products are at industry-templates.ts:137-145; Retail keywords craft, handmade and 'Custom Order'. Statement that no template or model records production still holds (schema search unchanged). Same fix applied in the followups-r2 PRODUCTION-ORDER note; D-263 cite unchanged and correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Minor fixes true: web callers of patchCalendarEvent are mark-complete (master-calendar.tsx:242, event-drawer.tsx:250) and move (master-calendar.tsx:281-284); description edit is API only. Row 11369 now says the panel save (product-detail-panel.tsx:549 calls updateProductCostProfile; product-cost.ts POST vs commerce.controller.ts:492, 524 GET and PATCH) cannot save, citing FU-ATLAS-COST-PROFILE-SAVE. Row followUp references changed to followups-r2.json.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The Retail 'Custom Order' product is at industry-templates.ts:161, outside the cited 155-160 range. The claim is true.",
+   "fix": "Cite 155-161."
+  }
+ ]
+}

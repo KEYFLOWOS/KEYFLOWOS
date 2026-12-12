@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L046",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1071.00-L046r2.json",
+  "sha256": "dfd54431d78e45e66de28e5b74e1ecb09cf04c2481c88e3d3d7a14b60347e035"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "49d2ece0801ec036a31bc1544c0e48e1443a0d739aab1a38e637393f00d47721"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1071.00-L046-reviewer-sonnet-L046.json",
+  "sha256": "35e6058702b99efb1f6ce0ce9f741fcb8f19e9ef1256ef84b2a6de4f449ed15c",
+  "result": "HOLD"
+ },
+ "scope": "delta recheck of the r2 changes against the r1 hold and minor findings, on origin/main 6a29120308; unchanged rows not re-reviewed",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check LEAN_OK. Hold fixed and true: operations is now write; the why names documents.controller.ts:21 (class-level HiddenModuleWrites('legal','operations')), generate :72, tweak :92, section edit :102, all verified, plus Approvals request raising and the approval-power consequence; settings why now says it is only the nav door. Rows 18859, 18860, 18870, 18863 and 18854 now state generation needs operations write; 18863 adds section edit at :102. The Approve-leave row still agrees (operations write raises and approves). Minor fixes true: identity.controller.ts:1331-1333 now includes the team admin decorator; the STAFF-FILE amendment now says the member_invited and role_changed lines keep role and dates (identity.service.ts:1293, 1457) and that end date, reason, job title and engagement are not recorded, which matches the code. followUp references moved to followups-r2.json. No new false claim found.",
+   "fix": "none"
+  }
+ ]
+}

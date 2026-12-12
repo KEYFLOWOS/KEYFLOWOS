@@ -1,0 +1,171 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A062-r1",
+  "ledgerSequence": "A062",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L046",
+  "timestampUtc": "2026-12-12T07:44:44Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L046",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-5061.00",
+    "13-1071.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-5061.00",
+      "title": "Production, Planning, and Expediting Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L046",
+      "authorBatch": "L046",
+      "payload": {
+        "file": "LEAN-43-5061.00-L046r2.json",
+        "sha256": "80276dd2814096e9f407f08c6b2c41f2a6e717810384fd8c6c096b1626684a28",
+        "bytes": 34384,
+        "driveFileId": "1-v2U0Vm5wFxkjXWZh01hAFVLsr3J9lDC",
+        "receiptFile": "LEAN-43-5061.00-L046r2-receipt.json",
+        "receiptSha256": "1a488f7ef4ad96cbe8028d7f71b6159ac144f90ddb58f94ee2efe84485e82d2f",
+        "receiptDriveFileId": "1xJodRQp6r2DdXidN34h0CP7_Trd0hhL4"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L046",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-5061.00-L046r2-reviewer-sonnet-L046.json",
+        "sha256": "0885ea3bd6240acf1e1eda221d84ab42d2ae9faf40757e330faffb002014f5ed",
+        "branchPath": "reviews/LEAN/REVIEW-43-5061.00-L046r2-reviewer-sonnet-L046.json",
+        "driveFileId": "1bRDIK1Lyt-3ONDp3Socj94cxXju7yu_0",
+        "receiptSha256": "e272f5780ce4f9a64fe5498475d93e356850ed43ea4a24c4ef14c4bd579aed42",
+        "receiptDriveFileId": "19XN3nvyWBZEE2CEdxc7Wcn2GING0ABAG",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-5061.00-L046.json, sha256 99b7673fe15ff2f4f9c95f1d5c03268150fdc557f512e686caf715bbe0978ec2, not certified) was held by the same reviewer: the scopeStatement (and the FU-ATLAS-PRODUCTION-ORDER note) said 'no onboarding template is for a maker', which was false: the Food & Beverage template matches bakery, catering, kitchen and meal prep and seeds 'Custom Cake / Pastry' (and 'Weekly Meal Prep'), and the Retail template matches craft and handmade and seeds a made-to-order 'Custom Order' (industry-templates.ts:137-145, 155-161). The fix: the author corrected it as r2 (revision {of L046, r 2}): those templates match some makers, but no template or model records production (bill of materials, work order, materials issued, output); the same fix is in the followups-r2 FU-ATLAS-PRODUCTION-ORDER note, with the D-263 owner question kept. The same reviewer passed r2 (delta recheck against the hold and minor findings, on origin/main 6a29120308; diff confined to the listed changes). Pre-certification fix, not a supersession: 43-5061.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, fixed in r2 at the coordinator's request: calendar event edits are API-only (rows 11364, 11365): the v1 web calendar only marks an event complete (master-calendar.tsx:242, event-drawer.tsx:250) or moves it (master-calendar.tsx:281-284); editing its title or description is API-only (calendar.controller.ts:464-465).",
+          "Reviewer minor note on r1, fixed in r2 at the coordinator's request: a product cost cannot be saved (row 11369): the panel save (product-detail-panel.tsx:549, product-cost.ts POST) hits a route served only as GET and PATCH (commerce.controller.ts:492, 524), per FU-ATLAS-COST-PROFILE-SAVE.",
+          "Reviewer minor note on r2, not applied (not required): the Retail 'Custom Order' product is at industry-templates.ts:161, just outside the cited 155-160; the claim is true."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-5061.00-L046-reviewer-sonnet-L046.json",
+          "result": "HOLD",
+          "sha256": "1912a51a6bc0f93c884321462d8b5281f0cb04c0a913a518b2faad7181a71d3e",
+          "payloadSha256": "99b7673fe15ff2f4f9c95f1d5c03268150fdc557f512e686caf715bbe0978ec2",
+          "branchPath": "reviews/LEAN/REVIEW-43-5061.00-L046-reviewer-sonnet-L046.json",
+          "driveFileId": "1OVCTDvPJ-FlbpwOQvH3yDU6oBGPGN0tT",
+          "receiptSha256": "c71a60f80b6de6acc94ee1b65f9a21f7f58e9fe1f93fdfea15de4ea2d1e92474",
+          "receiptDriveFileId": "1QUHKOwFyaWd4ZcfxBmLZ18vThIPJewpA"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-5061.00-L046r2-reviewer-sonnet-L046.json",
+          "result": "PASS",
+          "sha256": "0885ea3bd6240acf1e1eda221d84ab42d2ae9faf40757e330faffb002014f5ed",
+          "payloadSha256": "80276dd2814096e9f407f08c6b2c41f2a6e717810384fd8c6c096b1626684a28"
+        }
+      }
+    },
+    {
+      "id": "13-1071.00",
+      "title": "Human Resources Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L046",
+      "authorBatch": "L046",
+      "payload": {
+        "file": "LEAN-13-1071.00-L046r2.json",
+        "sha256": "dfd54431d78e45e66de28e5b74e1ecb09cf04c2481c88e3d3d7a14b60347e035",
+        "bytes": 38005,
+        "driveFileId": "17vpYQtJPXZ-d6j0CTUkSJV0nqbpnf3ym",
+        "receiptFile": "LEAN-13-1071.00-L046r2-receipt.json",
+        "receiptSha256": "4dadefe8d13302fb0873c73ed0f41ce3f8740eeeda0097f91d66a3d913719a06",
+        "receiptDriveFileId": "1dV1AMvjSN8XoV1gfb_fF8-Qta06rLvdw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L046",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1071.00-L046r2-reviewer-sonnet-L046.json",
+        "sha256": "e3cac442783f410f6bcae49282c73c2f9acb51c5ab95d8126c18728651e04e07",
+        "branchPath": "reviews/LEAN/REVIEW-13-1071.00-L046r2-reviewer-sonnet-L046.json",
+        "driveFileId": "1dx_LgCu_udytZ_m_StwMg1rwVgMBNRLd",
+        "receiptSha256": "1a30e7839bbd16026d8b5fc7a2fb5eab56c5d955b29e930700fc881a09eef98d",
+        "receiptDriveFileId": "1rno7Y5d7Nb6z-sZBBtoqa5o2Sy21bzu2",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-1071.00-L046.json, sha256 2fd7709b270e7339e100267468d0184574e9e9ab9ad3a32c034937696cf03fad, not certified) was held by the same reviewer: roleAccess gave the HR specialist operations read and claimed settings read opens HR document generation; but DocumentsController carries @HiddenModuleWrites('legal','operations') (documents.controller.ts:21), so document generate (:72), tweak (:92) and section edit (:102) need operations write. The fix: the author corrected it as r2 (revision {of L046, r 2}): operations is write (bringing approval power), settings is only the nav door, and rows 18859, 18860, 18870, 18863 and 18854 say generation needs operations write (18863 also section edit at :102). The same reviewer passed r2 (delta recheck on origin/main 6a29120308; no new false claim found). Pre-certification fix, not a supersession: 13-1071.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, fixed in r2: the team-admin cite is corrected to identity.controller.ts:1331-1333 (the RequireModuleScope('team','admin') line is 1331).",
+          "Reviewer minor note on r1, fixed in r2: the FU-ATLAS-STAFF-FILE amendment now says the member_invited and role_changed log lines keep role and dates (identity.service.ts:1293, 1457); what removal loses is the end date, reason, job title and engagement.",
+          "Verified finding (author's, confirmed by the reviewer): raising a Time Off request needs operations write (approval-request.service.ts:23-24, 111-122), so Staff-preset members (operations read, team/page.tsx:126) cannot request leave, and the same level approves and rejects it (approval.controller.ts:134-135, 153-154)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1071.00-L046-reviewer-sonnet-L046.json",
+          "result": "HOLD",
+          "sha256": "35e6058702b99efb1f6ce0ce9f741fcb8f19e9ef1256ef84b2a6de4f449ed15c",
+          "payloadSha256": "2fd7709b270e7339e100267468d0184574e9e9ab9ad3a32c034937696cf03fad",
+          "branchPath": "reviews/LEAN/REVIEW-13-1071.00-L046-reviewer-sonnet-L046.json",
+          "driveFileId": "1z1h7nKGKSQNbqSQ3DHMquJzVAy3scy8e",
+          "receiptSha256": "217757cb34263505b6d7da43b4d8151a9af28dcff43b3c6b40750382bd274b20",
+          "receiptDriveFileId": "1nbL_rvJPgPd2-Ely8EJ6huuM-BNM5HVq"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1071.00-L046r2-reviewer-sonnet-L046.json",
+          "result": "PASS",
+          "sha256": "e3cac442783f410f6bcae49282c73c2f9acb51c5ab95d8126c18728651e04e07",
+          "payloadSha256": "dfd54431d78e45e66de28e5b74e1ecb09cf04c2481c88e3d3d7a14b60347e035"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L046-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L046; replaces r1's followups.json: the FU-ATLAS-PRODUCTION-ORDER note drops 'no onboarding template is for one' for the Food & Beverage and Retail template matches and that nothing records production; the FU-ATLAS-STAFF-FILE amendment now says the invite and role-change log lines keep role and dates)",
+    "sha256": "49d2ece0801ec036a31bc1544c0e48e1443a0d739aab1a38e637393f00d47721",
+    "driveFileId": "1eMG-d2nViJr3Ojd9iBEtOnQ5OhbGUWO9",
+    "receiptSha256": "1c85381308bd09f493aa1e2dcdb8a38043fd468a710f2d5974586f1f66810e5c",
+    "receiptDriveFileId": "1NnknCHFYkTv6kUI6dmxiyqOiP3v8gD61",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "New row FU-ATLAS-PRODUCTION-ORDER (owner ruling first on scope); the reviewer found it novel against WORK-LEDGER (origin/main 6a29120308) and every lean followups file. Amends FU-ATLAS-STAFF-FILE (L004) with an exit entry and a people report; the reviewer found the amendment new and, after the r2 wording fix, accurate. FU-ATLAS-COST-PROFILE-SAVE (L025) is referenced, not redrafted."
+    ]
+  },
+  "batchNotes": [
+    "Both r1 dossiers held by the same reviewer and fixed as r2; each entry keeps its r1 HOLD review as notes.holdReview. The PASS reviews and r1 HOLD reviews are kept in reviews/LEAN."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 92,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A061-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 94
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
