@@ -534,14 +534,14 @@ export class FinanceGenomeService {
     businessId: string;
     period: string | null;
     currency: string;
-    revenue: number | null;
-    grossProfit: number | null;
-    netProfit: number | null;
+    revenue: number | { toNumber(): number } | null;
+    grossProfit: number | { toNumber(): number } | null;
+    netProfit: number | { toNumber(): number } | null;
     monthlyExpenses: number | null;
     cashOnHand: number | null;
     accountsReceivable: number | null;
     accountsPayable: number | null;
-    taxReserve: number | null;
+    taxReserve: number | { toNumber(): number } | null;
     grossMarginPercent: number | null;
     netMarginPercent: number | null;
     runwayMonths: number | null;
@@ -562,14 +562,14 @@ export class FinanceGenomeService {
       businessId: row.businessId,
       period: row.period ?? null,
       currency: row.currency,
-      revenue: row.revenue ?? null,
-      grossProfit: row.grossProfit ?? null,
-      netProfit: row.netProfit ?? null,
+      revenue: row.revenue != null ? Number(row.revenue) : null,
+      grossProfit: row.grossProfit != null ? Number(row.grossProfit) : null,
+      netProfit: row.netProfit != null ? Number(row.netProfit) : null,
       monthlyExpenses: row.monthlyExpenses ?? null,
       cashOnHand: row.cashOnHand ?? null,
       accountsReceivable: row.accountsReceivable ?? null,
       accountsPayable: row.accountsPayable ?? null,
-      taxReserve: row.taxReserve ?? null,
+      taxReserve: row.taxReserve != null ? Number(row.taxReserve) : null,
       grossMarginPercent: row.grossMarginPercent ?? null,
       netMarginPercent: row.netMarginPercent ?? null,
       runwayMonths: row.runwayMonths ?? null,

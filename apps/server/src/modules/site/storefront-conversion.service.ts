@@ -206,7 +206,7 @@ export class StorefrontConversionService {
       where,
       orderBy: { day: 'asc' },
     });
-    return rows;
+    return rows.map((row) => ({ ...row, revenue: Number(row.revenue) }));
   }
 
   /**

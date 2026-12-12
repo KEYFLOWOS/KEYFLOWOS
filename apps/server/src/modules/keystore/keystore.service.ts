@@ -612,7 +612,7 @@ export class KeystoreService {
       completed,
       delivered,
       cancelled,
-      totalRevenue: revenueResult._sum.finalPrice ?? 0,
+      totalRevenue: Number(revenueResult._sum.finalPrice ?? 0),
     };
   }
 }

@@ -173,7 +173,7 @@ export class TimeCostService {
       orderBy: { occurredAt: 'desc' },
     });
     const totalMinutes = rows.reduce((s, r) => s + r.minutes, 0);
-    const totalCost = rows.reduce((s, r) => s + (r.costAmount ?? 0), 0);
+    const totalCost = rows.reduce((s, r) => s + Number(r.costAmount ?? 0), 0);
     return {
       entries: rows,
       summary: {
@@ -226,7 +226,7 @@ export class TimeCostService {
     ]);
 
     const totalMinutes = agg._sum.minutes ?? 0;
-    const totalCost = (agg._sum.costAmount as unknown as number) ?? 0;
+    const totalCost = Number(agg._sum.costAmount ?? 0);
     const totalHours = totalMinutes / 60;
     const windowRevenue = paidInvoices.reduce((s, i) => s + Number(i.total ?? 0), 0);
     const currency = latest?.currency ?? paidInvoices[0]?.currency ?? 'TTD';
@@ -281,7 +281,7 @@ export class TimeCostService {
       byRefType: byRefType.map((r) => ({
         refType: r.refType,
         minutes: r._sum.minutes ?? 0,
-        cost: Math.round(((r._sum.costAmount as unknown as number) ?? 0) * 100) / 100,
+        cost: Math.round(Number(r._sum.costAmount ?? 0) * 100) / 100,
         entries: r._count._all,
       })),
       byStaff: byStaff
@@ -289,7 +289,7 @@ export class TimeCostService {
         .map((r) => ({
           staffId: r.staffId,
           minutes: r._sum.minutes ?? 0,
-          cost: Math.round(((r._sum.costAmount as unknown as number) ?? 0) * 100) / 100,
+          cost: Math.round(Number(r._sum.costAmount ?? 0) * 100) / 100,
           entries: r._count._all,
         })),
     };
