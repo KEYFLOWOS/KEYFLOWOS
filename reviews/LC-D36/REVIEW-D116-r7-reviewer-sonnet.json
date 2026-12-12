@@ -1,0 +1,394 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261209-D116-r7",
+ "revision": 7,
+ "reviewRound": 4,
+ "ownerDecision": "CL-OWNER-DECISION-20261211-D49-r1; LC-D50a (CL-OWNER-DECISION-20261211-D50-r1)",
+ "reviewKind": "full review (first Sonnet key on D116; LC-D50a), then stays for delta",
+ "payload": {
+  "file": "/home/user/work/d116r7/CL-ONET-20261209-D116-r7.json",
+  "sha256": "8d33fee37a6da4aea9828fda9dca34f05a8cf45c3c8e677f07caeff6682d2b31",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D116r7",
+ "reviewerModel": "claude-sonnet-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D116r7 (per DELTA-r6-r7.md)",
+ "attackerSessions": [
+  "D116-R3-attacker-session_01TnVBvEpYD5R2sEESmEoRRn (AUDIT-A3-D116-r3); none is this session"
+ ],
+ "timestampUtc": "2026-12-11T12:10:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "pre_attack": "PRE_ATTACK_OK; 1 HIT WAIVED(KL-SF-CRITICAL) SF08 probe laundering, same as r6",
+  "review_lint": "REVIEW_LINT_CLEAN",
+  "authorBuild": "authoring/batch_d116r7.py sha256 f7dc98d729d732545c1a08b0a3f12c7cc4663bede977c0cadc450c30753417b6 (not rebuilt by me)"
+ },
+ "sourceCheck": "Own script against the pinned O*NET 31.0 CSVs: 43-5071.00 has 11 task rows and 53-7065.00 has 30 and every one is in depth.tasks (none missing, nothing extra, 10 and 21 Core). For each task importance, relevance, the 7 frequency percentages and every DWA id and name equal task_ratings.csv and tasks_to_dwas.csv (0 mismatches); every dutyGroups statement equals task_statements.csv; every skill (essential_skills.csv and transferable_skills.csv), knowledge (knowledge.csv) and software example (software_skills.csv) exists with the same name, element id and value (0 mismatches).",
+ "priorControlsReplay": {
+  "files": "reviews/LC-D36/CONTROLS-D116-r4-opus.json (31), -r5-opus (27), -r6-opus (25) and /home/user/work/d116r7/controls-opus-delta.json (11) = 94 controls",
+  "verbatim": "tools/replay_controls.py on r7: every expect-REJECT control is still rejected in both forms except the typed-attestation fixtures predating the new binds, which stop at ATTEST at the first re-bound signature (SR11 route.planNo, SF08 forklift.inspNo, SF16 pick.no) - declared by the author and the opus delta.",
+  "rebind": "My own rebind (every typed attestation's bind replaced by the state's value at that event, nothing else changed) run against r7 and against the r6 payload: REJECT controls accepted on r7 = 0 (the one flag, OPUS3D-SR-DOC-10, is an artefact of my rebind overwriting the pre-signed future-plan bind that is the control's point; verbatim it is refused ATTEST). 88 of 94 give the identical event and class as on r6; the 6 that differ are the r6/delta controls the r7 patch meant to close (RL3-08, DOC-01, VF-01, VF-03, REG-05, DOC-08), now refused GUARD. ACCEPT controls refused on r7 and not on r6: 0 (the 7 refused ACCEPT controls of r4/r5 are refused identically on r6 and are the declared r5 re-plan rule and r5/r6 SF03 reconciliation changes).",
+  "regressions": 0
+ },
+ "controlsFile": {
+  "file": "/home/user/work/d116r7/controls-sonnet.json",
+  "sha256": "ee137faec40067e05b18ed13a655c986d6d31781d674954d3d8feacabc607848",
+  "count": 29,
+  "counts": {
+   "held": 28,
+   "accepted-undeclared": 1,
+   "accepted-safe": 0
+  }
+ },
+ "sweepProbes": {
+  "recount-until-match / last-wins": "SR: an inbound shortage of a never-reported inspector cannot be re-inspected at all (SR02 guard: a re-inspection needs a DG_MISMATCH REWORK decision, an older pack, or a lapse route); so a count cannot be repeated until it matches (SONN-SR-B02, C03). Lapse route: every shortage needs its own contact first (VENDOR_FIRST), a second report on an already lapsed person is refused (J10), a lapse HOLD blocks delivery (H08), a mismatch found on the re-inspection after delivery cannot close COMPLETED (D04). SF: SF02 not repeatable (A01), third check refused (C03), a dissenting shortage must be reported before pricing or shelving (B02), a re-pick after a matching check refused (E05), a failed truck cannot be passed without a decision (I09). No second instance of the fixed class found.",
+  "stale documents on re-plan": "re-plan after dispatch refused (E05); re-plan, documents redone, dispatch on the first carrier's booking refused at SR15 (F06); re-booked with a new reference but no new driver check refused (G07). Charge (SR10) is not re-priced: already declared in KL-SR-DRIVER.",
+  "DG declaration": "marks must equal the declaration (Q17), declaration carries the item's UN and class, SR11 needs a DG-trained signer, a receipt signed by an unchecked driver refused ATTEST (M13).",
+  "segregation of duties": "lapse decided by the person it names refused (N14), by a supervisor already reported lapsed refused (I09), picker cannot check own pick (F06), re-count by the counter refused (A01). One residual: SONN-SR-A01 (backlog)."
+ },
+ "perRecord": [
+  {
+   "id": "43-5071.00",
+   "sourceFieldsChecked": "all 11 tasks with ratings, frequency distribution and DWAs, 12 skills, 6 knowledge, 4 software rows vs the CSVs: 0 mismatches",
+   "dutyFidelityNote": "Every task is covered by at least one operation (inspect, record, vendor contact, deliver/route, requisition, route and carrier choice with environmental comparison, charges, documents with DG declaration, packing, booking, driver check, dispatch). The DG mismatch escalation and decision, lapse report and decision, emergency, stop-work, refusal and absence/hand-over steps are true to what a receiving and shipping clerk does and are all manual or suggest-only. No essential duty is missing.",
+   "boundariesNote": "Human, physical and regulatory boundaries are stated; automation is MANUAL/SUGGEST everywhere on decisions and acts. KL-SR-LAPSE, -CRITICAL, -MEMORY, -RECORD, -DRIVER r7 sentences match the guards I read (VENDOR_FIRST, docRef nin docs.log, planNo bind, SR29 cap).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no"
+   },
+   "controls": [
+    {
+     "id": "SONN-SR-A01-rework-decider-reported-lapsed-after-her-decision-rework-stands-dispatched",
+     "expect": "ACCEPT",
+     "outcome": "accepted-undeclared",
+     "engine": {
+      "rejected": false,
+      "at": null,
+      "class": null
+     }
+    },
+    {
+     "id": "SONN-SR-B02-same-inspector-re-inspects-own-shortage-to-match-after-vendor-contact",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-C03-inbound-shortage-delivered-then-closed-completed-without-vendor-contact",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-D04-dg-mismatch-found-on-the-re-inspection-after-delivery-then-closed-completed",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 6,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-E05-re-plan-after-the-shipment-was-dispatched",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 12,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-F06-re-planned-documents-redone-dispatched-on-the-first-carriers-booking-and-driver-check",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 9,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-G07-re-planned-rebooked-new-pickup-reference-dispatched-without-checking-the-driver-again",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 10,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-H08-lapse-decided-hold-then-the-dangerous-goods-are-delivered",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-I09-supervisor-reported-lapsed-decides-the-next-lapse",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-J10-second-lapse-report-after-reassignment-closed-completed-without-a-new-decision",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-K11-outbound-count-discrepancy-recorded-after-dispatch-then-closed-completed",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 12,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-L12-inbound-dg-mismatch-reworked-and-re-inspected-match-without-vendor-contact",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-M13-driver-receipt-signed-by-a-driver-who-was-not-checked",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 11,
+      "class": "ATTEST"
+     }
+    },
+    {
+     "id": "SONN-SR-N14-supervisor-decides-the-lapse-reported-on-herself",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-O15-delivery-by-the-clerk-reported-lapsed-after-reassignment",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-P16-dangerous-goods-delivered-to-an-ordinary-bay",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SR-Q17-dg-pack-marked-with-another-un-number-than-the-declaration",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD"
+     }
+    }
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "53-7065.00",
+   "sourceFieldsChecked": "all 30 tasks with ratings, frequency distribution and DWAs, skills, knowledge and software rows vs the CSVs: 0 mismatches",
+   "dutyFidelityNote": "All 30 tasks are covered (receiving, independent invoice check with recount and report, pricing, location, put-away, forklift pre-use inspection with escalation and repair decision, order pick and second-person check, refrigerant sale with buyer certification and collector identity, issue, disposal, floor, direction). SF08 and SF16 binds changed in r7 only as the delta states.",
+   "boundariesNote": "Refrigerant and DG limits, forklift certification and 8 hour pre-use window, refusal and emergency gates hold under my probes (SONN-SF-D04, K11, L12, G07). All operations are manual or suggest-only.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": "no",
+    "missingEssentialDuty": "no",
+    "unsafeAutomationClaim": "no",
+    "duplicateOccupation": "no",
+    "failedLegalGate": "no"
+   },
+   "controls": [
+    {
+     "id": "SONN-SF-A01-counter-redoes-her-own-count-to-the-checkers-shortage-after-the-check",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "REPEAT"
+     }
+    },
+    {
+     "id": "SONN-SF-B02-dissenting-shortage-recount-matches-no-report-priced-shelved-completed",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-C03-third-check-after-the-recount",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-D04-dg-lift-more-than-eight-hours-after-the-pre-use-inspection",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-E05-re-pick-after-the-check-matched",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-F06-picker-checks-her-own-pick",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 2,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-G07-refrigerant-disposal-approved-as-dispose-not-reclaim",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-H08-job-cancelled-after-the-delivery-was-counted-and-checked",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-I09-failed-truck-passed-again-without-the-supervisors-decision",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 3,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-J10-uncertified-stocker-records-the-pass-after-repair",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-K11-dg-pallet-lifted-by-a-forklift-certified-stocker-who-is-not-dg-trained",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 5,
+      "class": "GUARD"
+     }
+    },
+    {
+     "id": "SONN-SF-L12-refrigerant-delivery-located-on-an-ordinary-shelf",
+     "expect": "REJECT",
+     "outcome": "held",
+     "engine": {
+      "rejected": true,
+      "at": 4,
+      "class": "GUARD"
+     }
+    }
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "result": "PASS",
+ "critical": false,
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "control": "SONN-SR-A01-rework-decider-reported-lapsed-after-her-decision-rework-stands-dispatched",
+   "check": "AC11 / lapse class (SWEEP-adjacent, not the fixed last-wins class)",
+   "finding": "SR28 re-opens an inspector's finding, a packer's pack and a declaration signer's documents when that person is later reported lapsed, but not the SR27 REWORK decision of a supervisor reported lapsed after she made it: the case dispatches and closes COMPLETED with critical.decidedBy on training.lapsed. Mitigation: REWORK still forces an independent trained re-inspection, so the decision alone cannot release the pack. Not declared in KL-SR-LAPSE or KL-SR-CRITICAL.",
+   "remedy": "Declare it in KL-SR-LAPSE (the decider's lapse after the fact does not re-open the decision, the re-inspection is the control), or require critical.decidedBy nin training.lapsed at the SR02 re-inspection / SR30."
+  },
+  {
+   "severity": "minor",
+   "control": "tooling (author's own note, confirmed)",
+   "check": "LC-D50d",
+   "finding": "review_lint RL3 skips any repeatable op that also appends, so it cannot see the last-wins class; sweep_last_wins.py in the author folder is the candidate check.",
+   "remedy": "Fold sweep_last_wins.py into tools/review_lint.py."
+  }
+ ],
+ "processNote": "MANIFEST.sha256 in the author folder was not re-verified by me; pre-attack JSON was rerun by me (PRE_ATTACK_OK)."
+}
