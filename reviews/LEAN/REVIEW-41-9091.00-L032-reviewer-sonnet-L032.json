@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L032",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9091.00-L032.json",
+  "sha256": "d410a80a63436c905f21a3798d30ca01e8fba78d212d50e1f1d3255a0a24babb"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET: all 12 duties (11 Core, 13242 Supplemental) match the pinned CSVs on id, text, type and importance; 2 covered, 9 partial, 1 missing is counted correctly. All 48 path:line cites resolve on origin/main (16695fb780) and the spot-checked ones say what the dossier says (commerce.controller routes and revenue scopes, plans.ts:357 Free warehouses 0 and :405 Flow 3, marketplace.controller.ts quick-sale 207-208 and transfer 545-546, crm import file and scan routes, calendar create at bookings write, dialog fields 165-173, schema columns).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Both covered rows are truthful: 13238 (contact at crm write, default status LEAD, tags and city, file and scan import; fieldwork is outside the product) and 13236 (product description, price, image and SKU read at revenue read, stock per location; answering is talk). The counter sale is correctly shown as gated by D-263 (v1-modules.ts:356-372), and Continental operations, Events and tickets, Call tasks, Procurement and Suppliers are named hidden. The pay link is shared by Copy link or the WhatsApp share (invoices/[id]/page.tsx:530-560), so 'sent to the customer's phone' is fair. No Invoice or Quote seller field exists (Contact.ownerId feeds no sale); a search finds no cash drawer, till, cash-up or day-settlement record.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: licensing unknown and UNVERIFIED, T&T note UNVERIFIED, money limits null, approver roles labelled author judgement. ownedEvents ['contact.','quote.'] have real emitters (crm.service.ts:989; commerce.service.ts quote.created, sent, accepted, rejected, stale) and bridge patterns; unemitted prefixes are correctly not claimed.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the seller storefront read for stock (marketplace.controller.ts:153-159), but that GET carries no module scope; any member can read it. Judgement, not a fact error.",
+   "fix": "Optional wording."
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-ROUTE-SETTLEMENT and the PROMOTION-REPORT amendment verified: see the batch report.",
+   "fix": ""
+  }
+ ]
+}

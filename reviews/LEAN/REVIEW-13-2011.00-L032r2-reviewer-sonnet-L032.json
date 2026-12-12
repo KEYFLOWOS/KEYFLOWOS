@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L032",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2011.00-L032r2.json",
+  "sha256": "d14a58f62fc7e352e86d0cc345e5d61df5a48b8c72eedd51fb460eebdf2f4666"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match (r2 d14a58f6..., followups-r2 d56d8620...); lean_check prints LEAN_OK. Delta check by diff against r1: the only changed fields are batch, revision, timing and sources (r2 main 16695fb780), scopeStatement, records[4] basis, productGaps 21508, 21505 and 21513 (product and followUp), and the followUp text of 21514, 21516, 21532, 21507, 21534, 21520, 21519, 21518 and 21506, which differs from r1 only by followups.json becoming followups-r2.json. No status changed; all other fields (duties, tools, journey, roleAccess, approvals, ownedEvents, licensing, ttNote) are identical. Every change is listed in revision.changes. followups-r2 differs from followups only in batch, checkedAgainst, revision and the title and note of FU-ATLAS-BOOKS-QUERY.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "New wording is accurate. Expense notes: expenses.dto.ts:43 and 120-123, form field expense-form-sidesheet.tsx:358, create route at expenses write (expenses.controller.ts:164). Invoice notes: create-invoice.dto.ts:73, invoices-panel.tsx:209 and 480. Journal description, reference and line memo: books-journal-tab.tsx:137-146. A read-only accountant cannot write in these fields: the Bookkeeper preset is revenue read and expenses read only (team/page.tsx:160-166), the writes need expenses or revenue write, and the notes drawer needs ai write (keyflow-command.controller.ts:61-64), which the preset does not hold. The kept gap (no state or thread, no read-only query write, no period sign-off since Accounting periods are hidden) is true. KeyflowNote target is a free type and id (schema.prisma:8229-8230).",
+   "fix": ""
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L032",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2011.00-L032.json",
+  "sha256": "52c58ec919af566e9f4f1c2d7ee5e21320ea07168f8dfd18a82eccb869b72b19"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "HOLD: false absolute claim. Row 21508 says 'no review note, query or sign-off can be attached to a journal, invoice or expense', and row 21505, row 21513 and FU-ATLAS-BOOKS-QUERY ('has nowhere to put a query') rest on it. An editable free-text notes field exists on the Expense (schema.prisma Expense.notes; web form apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:358; shown on apps/web/src/app/app/expenses/[id]/page.tsx:540-544; CreateExpense DTO apps/server/src/modules/expenses/dto/expenses.dto.ts:43; searched at expenses.service.ts:372) and on the Invoice (Invoice.notes, create-invoice.dto.ts:73). A journal entry carries description, reference and a line memo (LedgerEntry.memo). So a note can be written on an expense, invoice or journal, by a member with expenses or revenue write; what is true is that a read-only accountant (Bookkeeper preset) cannot write one, it has no open or resolved state, no author, no thread and no period sign-off, and invoice notes are the customer-facing text. The gap status (partial or missing) stays right; the sentence is wrong.",
+   "fix": "Reword rows 21508, 21505 and 21513, and the FU-ATLAS-BOOKS-QUERY title and text, to say a plain notes field exists on an expense and an invoice (and description or reference on a journal) at write level, and that what is missing is a query with an open or resolved state, an author and a date that a read-only accountant can raise, and a period sign-off."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET: all 30 duties, ids, task text, types and importance agree with the pinned CSVs (lean_check passes its O*NET cross-check; 2 covered, 19 partial, 9 missing counted correctly). Origin/main is now 16695fb780 (author read aa96dcd04); all 117 path:line cites resolve in range and every spot-checked cite says what the dossier says (finance.controller scopes and routes, posting.service.ts:100-104 balance check, bills.controller.ts, expense page duplicate flag 353-366, finance-intelligence DUPLICATE_EXPENSE 3 days, accountant-export zip and audit-log.csv, tax-liability.service.ts:148-199 for VAT, Sales Tax and Business Levy only, authority matrix default off and no web caller, Documents writes hidden).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Both covered rows are truthful: 21515 (manual journal POST journal-entries at revenue write, finance.controller.ts:154-156, balanced check, history list 208-209; recurring journals hidden is stated) and 21517 (COA create, rename, archive at finance.controller.ts:601-626 and the types list in finance/settings/page.tsx:410; seeded Inventory 1200 and COGS 5000; bank rules; category-linked accounts). Hidden modules are named hidden and none is called usable: Accounting periods, Recurring journals, Fixed assets, Payroll, Expense budgets, Goals, Team performance, Evidence, Governance, Projects, Procurement and Suppliers (v1-modules.ts). Period close exists as a server service but only behind the hidden module, so 'cannot be closed in v1' is fair.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: Bookkeeper preset is revenue and expenses read (team/page.tsx:160-166), money limits null, licensing unknown and UNVERIFIED, T&T note UNVERIFIED. ownedEvents ['bill.','expense.'] have real emitters (expenses.service.ts:687, 692, 894) and bridge patterns (flow bridge :43, 45). The unemitted prefixes are correctly not claimed.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "21526 repeats L025's 'periods are computed only for the month and quarter containing today and the filing reminder never fires'. A nightly TaxLiabilityRollupScheduler exists (tax-liability-rollup.scheduler.ts, registered finance.module.ts:86) and recomputes the current open period only, so the claim holds, but the row would be clearer if it named the scheduler.",
+   "fix": "Optional: say the nightly rollup refreshes only the current period."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the accountant storefront read for stock (marketplace.controller.ts:153-159), but that GET carries no module scope; any business member can read it. Judgement, not a fact error.",
+   "fix": "Optional: say the inventory read needs only business membership."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups (see the verdicts in the batch report): STOCK-LEDGER-TIE verified true on all three parts; ROUTE-SETTLEMENT new and true; BOOKS-QUERY is new against the ledger and L001r2 to L031 but its 'nowhere to put a query' premise needs the same correction as above.",
+   "fix": ""
+  }
+ ]
+}

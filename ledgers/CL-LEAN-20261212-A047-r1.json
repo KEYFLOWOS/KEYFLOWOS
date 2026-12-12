@@ -1,0 +1,146 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A047-r1",
+  "ledgerSequence": "A047",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L032",
+  "timestampUtc": "2026-12-12T06:02:25Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L032",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "41-9091.00",
+    "13-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "41-9091.00",
+      "title": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L032",
+      "authorBatch": "L032",
+      "payload": {
+        "file": "LEAN-41-9091.00-L032.json",
+        "sha256": "d410a80a63436c905f21a3798d30ca01e8fba78d212d50e1f1d3255a0a24babb",
+        "bytes": 26474,
+        "driveFileId": "1Ic1H-OLyPO30ohkK49cEZ_h4PUu3ll4m",
+        "receiptFile": "LEAN-41-9091.00-L032-receipt.json",
+        "receiptSha256": "4d701478f7108f7f5ffb506be2c073b18c94f4e7fd90580f376e95a63303c655",
+        "receiptDriveFileId": "1YLbioCh-pYkMFTs8d9bDg9uW86Jd_RN4"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L032",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-9091.00-L032-reviewer-sonnet-L032.json",
+        "sha256": "7b03a5e31b0f9509c8f80045944e7a0886fe4c61587baebf6e233d1562285388",
+        "branchPath": "reviews/LEAN/REVIEW-41-9091.00-L032-reviewer-sonnet-L032.json",
+        "driveFileId": "1t0gAWqzOmetJQCGS_dCAClPmMZjMfjm5",
+        "receiptSha256": "a9c0c37015377ef8f70b726dfa9d2667b34156dac58f314bcf81571186c5098c",
+        "receiptDriveFileId": "1HxY2hOhJFmq59W901oZaije8nRK14SAC",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. The reviewer verified FU-ATLAS-ROUTE-SETTLEMENT and the PROMOTION-REPORT amendment (see the batch report).",
+        "minorFindings": [
+          "roleAccess gives the seller storefront read for stock (marketplace.controller.ts:153-159), but that GET carries no module scope; any member can read it. Judgement, not a fact error."
+        ]
+      }
+    },
+    {
+      "id": "13-2011.00",
+      "title": "Accountants and Auditors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L032",
+      "authorBatch": "L032",
+      "payload": {
+        "file": "LEAN-13-2011.00-L032r2.json",
+        "sha256": "d14a58f62fc7e352e86d0cc345e5d61df5a48b8c72eedd51fb460eebdf2f4666",
+        "bytes": 58875,
+        "driveFileId": "1G0ZnXZwonHoEVuUjQqI0Eb_Xgn7Mt2a-",
+        "receiptFile": "LEAN-13-2011.00-L032r2-receipt.json",
+        "receiptSha256": "b8de9f5b442507bf3961d4d7efb2ac7ed7a234f8173d83b63885ddf10f5f3f20",
+        "receiptDriveFileId": "1-w69FoweDxVqptgYBacvgs1Yb2Ja4yWT"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L032",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2011.00-L032r2-reviewer-sonnet-L032.json",
+        "sha256": "8d2130d1167a4f4bb38f68470b748d98ba12ff8f4c56ea0788d8561d83678ca8",
+        "branchPath": "reviews/LEAN/REVIEW-13-2011.00-L032r2-reviewer-sonnet-L032.json",
+        "driveFileId": "1KdelhDwkGxh1KO7E-6klT4DUYyBWpBj8",
+        "receiptSha256": "b912c71e2f52812c13353ef30f4ac105397ce33304bb87ccd2eea044ede6778e",
+        "receiptDriveFileId": "1u2zQjbHI5EaD4eg8JFxsis3Hldy_2Hlf",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-2011.00-L032.json, sha256 52c58ec919af566e9f4f1c2d7ee5e21320ea07168f8dfd18a82eccb869b72b19, not certified) was held by the same reviewer: rows 21508, 21505 and 21513 and the draft FU-ATLAS-BOOKS-QUERY falsely said no review note, query or sign-off can be attached to a journal, invoice or expense ('nowhere to put a query'), when Expense.notes (expenses.dto.ts:43; expense-form-sidesheet.tsx:358), Invoice.notes (create-invoice.dto.ts:73) and a journal's description, reference and line memo (LedgerEntry.memo) exist and are editable at expenses or revenue write. The author corrected it as r2 (revision {of L032, r 2, reason 'Review HOLD: rows 21508, 21505 and 21513 said no note can be attached ...'}): the three rows, the scopeStatement queries sentence and the 'Review query and finding' record basis now name those note fields as the workaround, and the kept gap is no query state (no open or resolved state or thread), no write for a read-only accountant (the Bookkeeper preset holds revenue read and expenses read only, team/page.tsx:160-166), and no period sign-off (Accounting periods hidden); followUp references point to followups-r2.json, and FU-ATLAS-BOOKS-QUERY's title and note are restated the same way. No status changed. The same reviewer passed r2, diffed it against r1 (every change listed in revision.changes) and verified the new wording on origin/main 16695fb780. The reviewer also verified FU-ATLAS-STOCK-LEDGER-TIE YES on all three parts, and FU-ATLAS-ROUTE-SETTLEMENT as new and true. This is a pre-certification fix, not a supersession: 13-2011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r1 minor (unchanged in r2): row 21526 says periods are computed only for the current month and quarter; the nightly TaxLiabilityRollupScheduler (tax-liability-rollup.scheduler.ts, finance.module.ts:86) recomputes only the current open period, so the claim holds; optional: name the scheduler.",
+          "r1 minor (unchanged in r2): roleAccess gives the accountant storefront read for stock (marketplace.controller.ts:153-159), but that GET carries no module scope. Judgement, not a fact error."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-2011.00-L032-reviewer-sonnet-L032.json",
+          "result": "HOLD",
+          "sha256": "a921f97630ace2b8f931b79e1e994818b8747ed16a076d0273927e88876972c7",
+          "payloadSha256": "52c58ec919af566e9f4f1c2d7ee5e21320ea07168f8dfd18a82eccb869b72b19",
+          "branchPath": "reviews/LEAN/REVIEW-13-2011.00-L032-reviewer-sonnet-L032.json",
+          "driveFileId": "15mTKz94P-Ah8zo9ccvzf1hM4LG8k8GCz",
+          "receiptSha256": "46dbd5a06557271a319c9059b98f2260682a85d0c5b6dce9f9ff3978636d6e50",
+          "receiptDriveFileId": "1fEKcgj-oPRm6tMXbSMHRZNzGl5eWgWr4"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-2011.00-L032r2-reviewer-sonnet-L032.json",
+          "result": "PASS",
+          "sha256": "8d2130d1167a4f4bb38f68470b748d98ba12ff8f4c56ea0788d8561d83678ca8",
+          "payloadSha256": "d14a58f62fc7e352e86d0cc345e5d61df5a48b8c72eedd51fb460eebdf2f4666"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L032-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L032; replaces r1's followups.json: only the batch, checkedAgainst, revision and the FU-ATLAS-BOOKS-QUERY title and note changed, restating the gap as no query state or thread, no write for a read-only accountant and no period sign-off; FU-ATLAS-STOCK-LEDGER-TIE and FU-ATLAS-ROUTE-SETTLEMENT unchanged)",
+    "sha256": "d56d862064797d377e85dcd20c7dd7922abf3163f67e31dd1f1d2b897da27490",
+    "driveFileId": "16ZmdHeVqGxxnwjD5BJJyFIGXkrVVPSMD",
+    "receiptSha256": "420a54127a7cb88929eb34d20923e992fef5f45545daa84c5a0423456142aed4",
+    "receiptDriveFileId": "1l2f4ZP3yJAWzCNGhpiBDccFPjIhVPTmP",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 62,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A046-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 64
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
