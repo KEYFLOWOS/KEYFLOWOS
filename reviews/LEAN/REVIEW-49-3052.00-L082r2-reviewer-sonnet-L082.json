@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L082",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3052.00-L082r2.json",
+  "sha256": "5c81d23020010bf997fdbb146d75973a9678538bf2c7f35c10a59e62ef545d44"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "26790ed65235b6b03363224c64abc8622bcaecefb1e2a3f5c16644a437c23efd"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3052.00-L082-reviewer-sonnet-L082.json",
+  "sha256": "a46ac4adf44bf9a74e733a15a5feaa5cbc16130242a57560967f75e9641596c0",
+  "result": "PASS"
+ },
+ "result": "HOLD",
+ "checked": "Delta recheck of Motorcycle Mechanics r2 against r1 (full field-by-field diff, origin/main 961cb09097 still head). Hashes matched; lean_check LEAN_OK; every JSON parses to its end, no truncation. The diff holds exactly the listed changes and nothing else: batch id, revision and timing.r2Utc blocks, followups.json to followups-r2.json in six followUp fields, the stock sentences in rows 20651, 8353 and 23934, the invoice sentence in row 8356, and the why text of the mechanic's bookings and revenue role rows. Stock cites verified: google-drive.service.ts:1530 is the inventoryStock update and :1555 the SHEET_SYNC stockMovement in applyPulledInventory; v1-modules.ts:488 is the 'connectors' entry (Connections other than Gmail, deferred, its note names Google Drive as a tile v1 does not show), so calling the Sheets sync gated is right and the narrowed 'v1 paths' wording is true. bookings.controller.ts:149-152 is the bookings-write create-invoice route (confirmed). Row 8356 and the role row cite bookings.service.ts:727, 2719-2725 and 927: those lines are correct, but the new sentence misstates what they do (see finding).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "New false condition, introduced in r2. Row 8356 now says completion 'issues the booking's final invoice unless one already exists', and the mechanic role row says marking a booking COMPLETED 'issues its final invoice ... so a mechanic with revenue none still bills the customer when closing a job'. issueFinalInvoice (bookings.service.ts:927-1020) also issues nothing when the booking has no contact or service, when the service has no price (price <= 0: NOT_REQUIRED 'Service has no price configured', about line 979-982), or when a deposit covers the whole price (finalCents <= 0), and a failure returns FAILED (:2719-2745), not an invoice. Completion at :713-727 additionally runs only when the booking has a contact. So the invoice is raised only for a priced service with a balance and no invoice yet; the coordinator's 'always issues' reading is wrong for the same reason. r1's 'when the service bills on completion' was vague but true.",
+   "fix": "Row 8356: 'issues the booking's final invoice when the service has a price and a balance after any deposit, and none exists yet (bookings.service.ts:727, 927-1020, 2719-2725)'. Role row: 'closing a priced job raises its invoice, so a mechanic with revenue none can still bill the customer'. Add both to revision.changes. Everything else in r2 can stay."
+  },
+  {
+   "severity": "note",
+   "text": "Role-row point stands in substance: bookings write opens create-invoice (bookings.controller.ts:149-152) and completion can raise an invoice, so revenue none does not stop billing. Only the unconditional wording is wrong.",
+   "fix": "none"
+  }
+ ]
+}

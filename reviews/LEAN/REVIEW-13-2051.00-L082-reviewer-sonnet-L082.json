@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L082",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2051.00-L082.json",
+  "sha256": "2b78f016cc5178b6ac14704e47fae68a3316adde5f6f9e691fd8369d112b391f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0d3a68ddb5b783c680c178d115be7474e2f8288832e9ac5d350bf7a247f0007b"
+ },
+ "result": "PASS",
+ "checked": "Financial and Investment Analysts only. Hashes matched; lean_check LEAN_OK. O*NET 31.0: all 26 tasks accounted for (8 rated rows plus 18 held rows, none missing or extra), ids, text and task_statements rows 1972-1997; every task has an empty Task Type and no IM row in task_ratings, so taskType and importance null is correct; occupation_data:99; 9 tool rows (5347, 5353, 5352, 5427, 5311, 5292, 5330, 5410, 5351) match; the toolsNote counts (180 rows 5278-5457, exactly 8 In Demand: Excel, Office, Outlook, Power BI, PowerPoint, SAP, SQL, Tableau) are right. origin/main 961cb09097: read about 75 cites. Confirmed: consulting keyword match for consult and advisor, no keyword for analyst, research or valuation; contact relationship types incl. CLIENT, PROSPECT, INVESTOR, ADVISOR; notes, tasks, custom fields, calendar and booking writes; 'Only their book' (team/page.tsx:615); Gmail at revenue write, one send per recipient, htmlBody only (no attachment; no web page reads a thread); reports routes at revenue read; Reports tabs and CSV and PDF exports; accountant export ZIP (revenue read, stream and email); cash-flow forecast: outflows are recurring expenses and tax liabilities only, scenarios are 0.7 and 1.2 multipliers, horizon is the only input; safe-to-spend debtPaymentsDue=0 and 'not yet modeled' (service:128, 207); LOAN is a free-text account type holding a balance; POST ai/simulate at ai write, runSimulation (client.ts:9028) has no caller anywhere in apps/web, returns model text; Weekly Financial Briefing is a Monday safeInterval job emailed to the owner only; document generator needs operations write (documents.controller:21), builds a profile-only snapshot, DocumentInstance has no client link, emailed to the actor or first member; approvals request rules (approval-request.service:15-24, 105-121), Refund decision at operations write. Hidden modules (projects, contact network) are not counted as coverage. Held scope is honest: the 18 investment, securities and deal tasks are held, not rated, with no investment-advice, research, portfolio or client-money feature proposed; OQ-ALA-R9 is quoted as written (WORK-LEDGER:9260, open) and regulated scope points to L009 FU-ATLAS-CLIENT-PORTFOLIO. Status counts 7 partial and 1 missing match the rows; the missing row 21580 is fair. roleAccess: the analyst has operations none and no row relies on the document generator; the principal has operations write; ownedEvents contact. and booking. are emitted (crm.service:989, bookings.service:713, 1939) and bridged (bridge:32, 34); the Briefing is correctly not listed as an event. Licensing and T&T UNVERIFIED. FU-ATLAS-CASH-WHAT-IF checked against WORK-LEDGER (361 follow_ups; no what-if, loan, repayment, simulate or debt row; FU-SERVER-CASHFLOW-FORECAST-CURRENCY and FU-WEB-FORECAST-IMPACT-LABEL are different), PROGRAMME-PLAN docs, and every followups and followups-r2 file in lean-L0*: new.",
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-CASH-WHAT-IF",
+   "verdict": "NEW and accurate: the business's own loan schedule feeding safe-to-spend and the forecast, plus a what-if on the 90-day forecast; not a duplicate of L066 FU-ATLAS-CASH-FORECAST-PAYABLES (unpaid bills, Reports-tab line), L014 FU-ATLAS-LOAN-ACCOUNT (lending to customers) or any WORK-LEDGER row; no investment-advice feature"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-CASH-WHAT-IF part (1) overlaps one clause of L066 FU-ATLAS-CASH-FORECAST-PAYABLES, which says to deduct scheduled repayments once the business's own loan schedule is modeled. L066 leaves the schedule itself undrafted, so the new row is the owner of it, and the note pairs the two, but it does not say the repayment-deduction clause is now shared.",
+   "fix": "Add one sentence: L066's repayment-deduction clause depends on this row's loan schedule; build them in the same packet."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 21604 and the approvals block cite approval-request.service.ts:15-24 for the filing rules; the quote_discount entry is at line 18 and the table runs 15-24, so the cites are right. The dossier is also right that a junior without operations write cannot generate a document. No change needed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 21600 and the generator rows state the generator context is the business profile; DocumentInstance also has contextInputs the user can fill, which the dossier already covers by saying figures are typed in by hand.",
+   "fix": "none"
+  }
+ ]
+}

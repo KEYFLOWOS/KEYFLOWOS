@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L082",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3052.00-L082.json",
+  "sha256": "d36adc95c36ff3873f1c02530b11be08ab18592f57e6b221a17a3e4ac393f07f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0d3a68ddb5b783c680c178d115be7474e2f8288832e9ac5d350bf7a247f0007b"
+ },
+ "result": "PASS",
+ "checked": "Motorcycle Mechanics only. Hashes matched; lean_check LEAN_OK. O*NET 31.0: all 13 tasks (12 Core, 1 Supplemental) with ids, text, task_statements rows 15224-15236, the 13 IM importances and task_ratings rows, occupation_data:797, the emerging task 'Diagnose electrical problems.' (emerging_tasks:290), and all 8 tool rows; toolsNote fix confirmed (11 rows 29702-29712; iOS, Facebook, Excel, Office, Word are Hot Technology, none In Demand). origin/main 961cb09097: read about 90 cites with git show. Confirmed: onboarding keywords (shop matches retail; motorcycle repair, motorbike mechanic and garage match nothing and fall back to consulting); booking statuses and notes, in-app form requires staff (booking-form:245), public page posts staffId || undefined; quote create, public accept, in-app accept, convert, in-place revision; invoice and payment routes; REBOOK_AFTER_DAYS 42; invoice raised on completion; a staff-less Service is the resource (bookings.service:1371-1373); no stockMovement or inventoryStock in the bookings module, invoice line check is whole units only, stock leaves by adjustment, transfer or paid store order; Free plan warehouses 0; schema search finds no serial or warrant and 'vehicle' only at FixedAsset:10301; contact custom field is one value per contact and field; serial-warranty controller has no web caller; V1_HIDDEN_MODULES entries fixed_assets, continental_ops, store, procurement, suppliers and key_flows are deferred and none is counted as coverage. All 6 rows rated partial, which is right; no absolute claim from the brief's false-claim list appears (no payment-terms, bookable-resource, uploads-only, note-field, reminder, timed-email or document-generator-role claim). roleAccess levels and Staff preset match team/page.tsx:112-127, 150-167; no row relies on the document generator, so no operations write is needed; approvals honest (null limits, named people); ownedEvents booking. and quote. both have real emitters (bookings.service:713, 1939; commerce.service:3431, 2480) and bridge patterns (bridge:32, 76). Licensing and T&T UNVERIFIED, nothing invented. Follow-ups: FU-ATLAS-WORK-ORDER amendment checked against the L024, L057, L071 and L069r2 amendments and the L069r2 POLICY-BOOK vehicle fields: additive (vehicle as own record with engine number and plate, odometer history, due by distance or date, tyre and accessory records per vehicle); all referenced draft ids exist in earlier batches and plan item ids and lines exist in PROGRAMME-PLAN-001.json.",
+ "followupVerdicts": [
+  {
+   "id": "FU-ATLAS-WORK-ORDER (L082 amendment)",
+   "verdict": "OK: additive over L024 and L069r2; no new row needed and none created"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the mechanic revenue none on the judgement that the mechanic does not invoice, but bookings write also opens create-invoice from a booking (bookings.controller.ts:149-152) and COMPLETED raises the invoice automatically when the service bills on completion (bookings.service.ts:727), so revenue none does not stop the mechanic raising an invoice. The dossier cites both facts in rows 8353 and 8356 but not in the role row.",
+   "fix": "Add to the mechanic's revenue why: bookings write still lets them mark a job complete and raise its invoice."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8355 says the in-app form requires a staff member (correct, booking-form.tsx:245) and the note says a staff-less Service could be a bay or lift (correct). It does not say that the staff-less booking is reachable only from the public booking page (book/[slug]/page.tsx:966), not the in-app form. No false claim.",
+   "fix": "One clause naming the public page as the route for a resource-only booking."
+  },
+  {
+   "severity": "minor",
+   "text": "The absolute 'stock leaves only by an adjustment, a transfer or a paid store order' omits the Google Sheets stock sync that sets a quantity and writes an ADJUSTMENT movement (google-drive.service.ts:1555). It is not linked to a job, so the substance (nothing ties stock to a job) holds.",
+   "fix": "Add 'or a Google Sheets stock sync' to the list."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8356 says the rebook reminder is a fixed 42 days for every service. True of the completion obligation (REBOOK_AFTER_DAYS, bookings.service:87). A separate rebooking suggestion from a contact's average booking interval exists (booking-optimizer.service.ts:578); it is not a distance-based due date, so the gap stands.",
+   "fix": "Optionally name the optimizer suggestion beside the fixed 42 days."
+  },
+  {
+   "severity": "note",
+   "text": "v1-modules.ts cites 657 and 675 point to the opening brace of the procurement and suppliers entries (keys at 658 and 676); the statuses are right.",
+   "fix": "none"
+  }
+ ]
+}

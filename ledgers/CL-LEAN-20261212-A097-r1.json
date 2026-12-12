@@ -1,0 +1,184 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A097-r1",
+  "ledgerSequence": "A097",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L082",
+  "timestampUtc": "2026-12-12T12:20:27Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L082",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-3052.00",
+    "13-2051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-3052.00",
+      "title": "Motorcycle Mechanics",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L082",
+      "authorBatch": "L082",
+      "payload": {
+        "file": "LEAN-49-3052.00-L082r3.json",
+        "sha256": "6d209dcb517bc3e7ac3ca8f8c80cd00992049b1a4f23b06aac58e7f30f2b9d52",
+        "bytes": 37904,
+        "driveFileId": "1OZWWMh1NraLaZN_xMGUHAdXa3XyRCyn3",
+        "receiptFile": "LEAN-49-3052.00-L082r3-receipt.json",
+        "receiptSha256": "7157e6e6253004a2e382e74513411ffd06f6aca1f8192e8089943511141b497f",
+        "receiptDriveFileId": "1ahNfMbjJ_eH3xp8kfvfOjamQZJMRpm9o"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L082",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3052.00-L082r3-reviewer-sonnet-L082.json",
+        "sha256": "f845eeab76d436cd6e87b91731b2788057c45a9c23ebe0e52bc80b1183a424df",
+        "branchPath": "reviews/LEAN/REVIEW-49-3052.00-L082r3-reviewer-sonnet-L082.json",
+        "driveFileId": "1T6-aAu2qsA58Km252AalBwTqb-isb-T8",
+        "receiptSha256": "c3f1076ecc434048328fdc56fcfdb56d87a394e2fb0485c2e0a6b1dd348f2f16",
+        "receiptDriveFileId": "1nz4KwZpQkh9QyZTiEO1xWu_63g98ZT-P",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. Three-review chain by the same reviewer: r1 PASS -> r2 HOLD -> r3 PASS. The r1 payload (LEAN-49-3052.00-L082.json, sha256 d36adc95c36ff3873f1c02530b11be08ab18592f57e6b221a17a3e4ac393f07f, not certified) passed with minor findings. r2 (LEAN-49-3052.00-L082r2.json, sha256 5c81d23020010bf997fdbb146d75973a9678538bf2c7f35c10a59e62ef545d44, not certified; revision {of L082, r 2}) fixed the r1 minors: the mechanic's bookings-write role row says bookings write creates an invoice from a booking (bookings.controller.ts:149-152), so revenue none does not stop billing; productGaps 20651, 8353 and 23934 list the v1 stock-lowering paths read and name the Google Sheets stock sync (google-drive.service.ts:1530, 1555) as another writer, gated with Connections (v1-modules.ts:488) and not counted. The same reviewer held r2: r2 overstated that completion always issues the booking's final invoice unless one already exists (row 8356 and the role row). r3 (revision {of L082r2, r 3}) fixed it: completion raises the invoice only for a booking with a contact and a priced service, a balance left after any deposit, and no existing invoice (bookings.service.ts:727, 952, 980, 983, 997), otherwise none, and a failure returns FAILED (:2743); the role row now says the mechanic 'can still bill'. The r3 revision block lists only the r3 delta against r2; r2's changes (stock sentences, Sheets-sync cites, followups-r2 references) are listed in the r2 file and are unchanged in r3. The same reviewer passed r3 by delta recheck on origin/main 961cb09097. Gaps: 6 partial. Recorded on the A078/A090 chain model: the r1 PASS is kept as notes.priorReview, the r2 HOLD as notes.holdReview, and the certifying r3 PASS as fixReview. Not a supersession: 49-3052.00 was never lean-certified before.",
+        "minorFindings": [
+          "r1 minors (bookings write can create an invoice, so revenue none does not stop billing; the absolute stock-leaves sentence omitted the Google Sheets stock sync) were fixed in r2; r1 minors on the staff-less booking being reachable only from the public page and on the 42-day rebook versus the booking-optimizer interval stay in the r1 review as backlog (no false claim). r3 review note: the r3 revision.changes list only the r3 delta, and r2's change list stays in the r2 file."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-3052.00-L082-reviewer-sonnet-L082.json",
+          "result": "PASS",
+          "sha256": "a46ac4adf44bf9a74e733a15a5feaa5cbc16130242a57560967f75e9641596c0",
+          "payloadSha256": "d36adc95c36ff3873f1c02530b11be08ab18592f57e6b221a17a3e4ac393f07f",
+          "branchPath": "reviews/LEAN/REVIEW-49-3052.00-L082-reviewer-sonnet-L082.json",
+          "driveFileId": "1evXEc1pGQwKouDgEfX8CrdOoIfW0TMMT",
+          "receiptSha256": "80da1933e96b499fd6491df358cc5b168813ec4898b09ae0cf7283710903c742",
+          "receiptDriveFileId": "1Dh45z2k3KJyAefUwZ_8oARJYFkK5_7dJ",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck (HOLD), then by the r3 recheck PASS, before certification"
+        },
+        "holdReview": {
+          "file": "REVIEW-49-3052.00-L082r2-reviewer-sonnet-L082.json",
+          "result": "HOLD",
+          "sha256": "6429267b25234cdf45c290675e4a95bf1cc8d08719de23d1e1db1f8c30258f93",
+          "payloadSha256": "5c81d23020010bf997fdbb146d75973a9678538bf2c7f35c10a59e62ef545d44",
+          "branchPath": "reviews/LEAN/REVIEW-49-3052.00-L082r2-reviewer-sonnet-L082.json",
+          "driveFileId": "1VwZNGZENDYbUzM8yCMtywVckEanKhp1m",
+          "receiptSha256": "852c349c49a337211300ef1819203fbc63a9469fdf5ea6bfd268ebb36e270ab1",
+          "receiptDriveFileId": "14pnuAAHEzDq6TDOWlRHwqvBW33ZoIznr",
+          "note": "r2 HOLD on the r2 payload: completion was said to always issue the final invoice; repaired in r3 and superseded by the r3 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3052.00-L082r3-reviewer-sonnet-L082.json",
+          "result": "PASS",
+          "sha256": "f845eeab76d436cd6e87b91731b2788057c45a9c23ebe0e52bc80b1183a424df",
+          "payloadSha256": "6d209dcb517bc3e7ac3ca8f8c80cd00992049b1a4f23b06aac58e7f30f2b9d52"
+        }
+      }
+    },
+    {
+      "id": "13-2051.00",
+      "title": "Financial and Investment Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L082",
+      "authorBatch": "L082",
+      "payload": {
+        "file": "LEAN-13-2051.00-L082r2.json",
+        "sha256": "d65e7d380a709ed0281ae1f6ad9b38df40766134c542077cb4d3d42f389c2cc7",
+        "bytes": 38707,
+        "driveFileId": "1dzaMXfwJbMoLkUXxtQS8g1Ytpd4fN4mB",
+        "receiptFile": "LEAN-13-2051.00-L082r2-receipt.json",
+        "receiptSha256": "d6fc6c65fdecf5c5da9d9ef19fb74de58bc6392506acceeac5a8cba3a3223dc6",
+        "receiptDriveFileId": "1r1BYj2WzhJ12RRDy9fVM1WH6QK9qYuPQ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L082",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2051.00-L082r2-reviewer-sonnet-L082.json",
+        "sha256": "644ebd3eb50a966416f016fdcbb9abdca725cfb3d490213d5346cb25cb0a7dd2",
+        "branchPath": "reviews/LEAN/REVIEW-13-2051.00-L082r2-reviewer-sonnet-L082.json",
+        "driveFileId": "1AfauO09iTut5HTuekuIF06YS5kehfRVC",
+        "receiptSha256": "8e6b9a67f79c4e7b840a28413dd5239fa7eadabfe77004f0193c53f5c8d2dbf3",
+        "receiptDriveFileId": "1hDKHiT6cqlA7s80cdJlq1BAYsKHe8FZ_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-2051.00-L082.json, sha256 2b78f016cc5178b6ac14704e47fae68a3316adde5f6f9e691fd8369d112b391f, not certified) passed review first time with a minor finding on FU-ATLAS-CASH-WHAT-IF. r2 (revision {of L082, r 2}) repoints productGaps row 21590's followUp to followups-r2.json, which records that FU-ATLAS-CASH-WHAT-IF shares the repayment-deduction clause with L066 FU-ATLAS-CASH-FORECAST-PAYABLES, so the two are built as one change; status unchanged. The same reviewer passed r2 by delta recheck on origin/main 961cb09097 (only batch, revision, timing.r2Utc and the 21590 followUp differ). Gaps: 7 partial, 1 missing (21580). The 18 investment, securities and deal tasks are held, not rated; O*NET 31.0 has no task types or importance for this code (taskType and importance null). OQ-ALA-R9 (client money) is cited as written, with L009 FU-ATLAS-CLIENT-PORTFOLIO for regulated scope; no investment-advice, research, portfolio or client-money feature is proposed. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 13-2051.00 was never lean-certified before.",
+        "minorFindings": [
+          "r1 minor (FU-ATLAS-CASH-WHAT-IF did not say it shares L066's repayment-deduction clause) fixed in r2; the r1 minor on approval-request.service.ts:15-24 needed no change; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-13-2051.00-L082-reviewer-sonnet-L082.json",
+          "result": "PASS",
+          "sha256": "a7e89ca198a303b689af88c173f2158309e8f76bfdc0cf12bb7dc704bc553985",
+          "payloadSha256": "2b78f016cc5178b6ac14704e47fae68a3316adde5f6f9e691fd8369d112b391f",
+          "branchPath": "reviews/LEAN/REVIEW-13-2051.00-L082-reviewer-sonnet-L082.json",
+          "driveFileId": "1bD3BNSLk8VpiWNVK3qqHxe7fbPIH3VKL",
+          "receiptSha256": "28749ac77b450a82328a1d93b9030d495fdceb179c8fba35b1ab12ff2fd7e5fa",
+          "receiptDriveFileId": "1Dk7KuMGp4NDhWzbozY8HoLIOH-NfCU8Y",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-2051.00-L082r2-reviewer-sonnet-L082.json",
+          "result": "PASS",
+          "sha256": "644ebd3eb50a966416f016fdcbb9abdca725cfb3d490213d5346cb25cb0a7dd2",
+          "payloadSha256": "d65e7d380a709ed0281ae1f6ad9b38df40766134c542077cb4d3d42f389c2cc7"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L082-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L082; supersedes r1's followups.json: the FU-ATLAS-CASH-WHAT-IF note adds that it shares L066 FU-ATLAS-CASH-FORECAST-PAYABLES's repayment-deduction clause; checkedAgainst, amendsDrafts, referencedNotRedrafted and notDrafted unchanged)",
+    "sha256": "26790ed65235b6b03363224c64abc8622bcaecefb1e2a3f5c16644a437c23efd",
+    "driveFileId": "1E58J5Uth0bLSUE6xfwh8qgc_F_CllRBe",
+    "receiptSha256": "1e517e6a7e7a277bfeb4e70be587219f4cc7ba993d73b071e4694270518a556f",
+    "receiptDriveFileId": "1rWzK6lAmVEzlgodPhmxqHuUQ0EFqV9T1",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-CASH-WHAT-IF: a loan repayment schedule for the business's own loans (safe-to-spend has debtPaymentsDue=0) and a what-if on the 90-day cash forecast (POST ai/simulate has no web caller); it shares the repayment-deduction clause with L066 FU-ATLAS-CASH-FORECAST-PAYABLES, so the two are built as one change.",
+      "One additive amendment: FU-ATLAS-WORK-ORDER (vehicle as its own record, odometer, service due, test readings and tyres).",
+      "followups-r2.json supersedes followups.json; the r2 reviews passed it.",
+      "Cites were checked at origin/main 961cb09097."
+    ]
+  },
+  "batchNotes": [
+    "49-3052.00 is a three-review chain (r1 PASS -> r2 HOLD -> r3 PASS), certified from r3; its entry keeps the r1 PASS as notes.priorReview and the r2 HOLD as notes.holdReview. 13-2051.00 r1 passed with a minor finding and was reissued as r2; its entry keeps the r1 PASS as notes.priorReview. All five reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-CASH-WHAT-IF (a loan repayment schedule, since safe-to-spend debtPaymentsDue=0, and a what-if on the 90-day forecast; POST ai/simulate has no web caller); one additive amendment, FU-ATLAS-WORK-ORDER (vehicle as its own record, odometer, service due, test readings and tyres). followups-r2 supersedes followups. Cites were checked at origin/main 961cb09097."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 162,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A096-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 164
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

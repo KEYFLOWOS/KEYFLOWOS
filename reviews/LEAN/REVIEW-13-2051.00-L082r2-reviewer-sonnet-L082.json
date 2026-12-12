@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L082",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2051.00-L082r2.json",
+  "sha256": "d65e7d380a709ed0281ae1f6ad9b38df40766134c542077cb4d3d42f389c2cc7"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "26790ed65235b6b03363224c64abc8622bcaecefb1e2a3f5c16644a437c23efd"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-2051.00-L082-reviewer-sonnet-L082.json",
+  "sha256": "a7e89ca198a303b689af88c173f2158309e8f76bfdc0cf12bb7dc704bc553985",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of Financial and Investment Analysts r2 against r1 and of followups-r2.json against followups.json (field-by-field diff). Hashes matched; lean_check LEAN_OK; JSON parses to its end, no truncation. The dossier diff is exactly: batch id, the revision and timing.r2Utc blocks, and the 21590 followUp, now pointing to followups-r2.json and naming the repayment-deduction clause shared with L066; every row, status, role, approval, event and O*NET field is unchanged (status counts still 7 partial, 1 missing; no investment-advice feature; OQ-ALA-R9 and L009 cites untouched). followups-r2.json differs from r1 only in batch id, revision block and the FU-ATLAS-CASH-WHAT-IF note, whose added sentence matches L066 FU-ATLAS-CASH-FORECAST-PAYABLES, which does say to deduct scheduled repayments once the business's own loan schedule is modeled (lean-L066/followups-r2.json); amendsDrafts, referencedNotRedrafted and notDrafted are unchanged and the checkedAgainst main is still 961cb09097. The row still has no WORK-LEDGER or lean-batch duplicate. Prior minor finding on the shared clause is resolved.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Minor finding from r1 is repaired in both the dossier reference and the draft note; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}
