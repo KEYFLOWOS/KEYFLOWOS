@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L079",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9095.00-L079.json",
+  "sha256": "466306bd56c846577af4e74952918267db574bb44fe012b55169275c530ffae7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c9a7e186431d8373f4ed54636dbb669b34cbdf00b21763f090524d5fad76c934"
+ },
+ "result": "HOLD",
+ "checked": "Pharmacy Aides 31-9095.00 on origin/main 961cb09097: payload and followups hashes matched; lean_check printed LEAN_OK; all 17 task rows (10 rated, 7 held outside by ruling), importance IM values, 7 software rows (software_skills.csv:24634-24640), occupation_data.csv:523 and relevance.csv:523 compared to the pinned CSVs, none emerging; every cited path:line for commerce, crm, marketplace stock, bills, calendar, documents, approvals, plans (25 products, warehouses 0 on Free), onboarding keywords ('drugstore' matches 'store', 'pharmacy' none), schema.prisma, v1-modules.ts (store, procurement, suppliers, automations, key_flows, evidence, key_voice), nav-config, team presets, WORK-LEDGER (OQ-A2-02/03/06/07 text, FU-ATLAS-PRESET-SCOPES) , BUILD-MAP D-395/D-396 and PROGRAMME-PLAN MD-* ids read; OQ-A2-06 is the real lab/pharmacy/dental front-office scope question; the 7 held-outside tasks are all prescription or medicine tasks and no dispensing feature is proposed; ownedEvents invoice. and product. have v1 emitters and inventory. is correctly left out; document generator row correctly gives the aide operations none; no follow-up drafted (none needed, all shop gaps already drafted elsewhere).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 'Counter sale and receipt' record basis: 'no tendered-and-change field and no cashier on the sale'. A payment does record who took it: Payment.recordedBy (packages/db/prisma/schema.prisma:3699) is written with the authenticated member on every hand-recorded payment (apps/server/src/modules/commerce/commerce.service.ts:4103, 4203; option documented at :3870-3880) and also stamps the posting's createdById and the contact timeline event. The invoice names no cashier and there is no shift or drawer, but 'no cashier' on the sale is wrong.",
+   "fix": "Reword to: 'no tendered-and-change field; the invoice names no cashier, though each payment keeps the member who recorded it (Payment.recordedBy, schema.prisma:3699; commerce.service.ts:4103)'. No gap status changes (2052 stays partial); consider noting recordedBy in the 2052 row's product text."
+  },
+  {
+   "severity": "minor",
+   "text": "Payment also carries evidenceUrl and evidenceMimeType (schema.prisma:3702-3706 region), another v1 upload on a payment; the 2054 row's upload list is explicitly 'not claimed complete', so this is only a note.",
+   "fix": "Optional: add the payment evidence file to the upload list."
+  },
+  {
+   "severity": "minor",
+   "text": "Dossier names main 2476b5bfb; origin/main is 961cb09097. All cites re-read on the current main and hold (only decimal money columns changed).",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "newFollowupsInThisDossier": "none drafted; honest, allowed: the 7 prescription tasks are held outside by D-395/D-396 with OQ-A2-06 open, and no dispensing, prescription or controlled-drug feature is proposed"
+ }
+}

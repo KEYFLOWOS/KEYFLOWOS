@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L079",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9095.00-L079r2.json",
+  "sha256": "dc546771d5c0a82223e0f5c322ae3e38d640f36142f6798829c8837a9dce3d63"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c9a7e186431d8373f4ed54636dbb669b34cbdf00b21763f090524d5fad76c934"
+ },
+ "priorReview": {
+  "file": "REVIEW-31-9095.00-L079-reviewer-sonnet-L079.json",
+  "sha256": "d91610ee90bc9e3ce120e9a97333c0261904192e405c201ddc2043c61bac45df",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of Pharmacy Aides 31-9095.00 r2 against r1 (466306bd...): hash matched, lean_check LEAN_OK, field-level diff shows only batch, revision, timing.r2Utc, sources.product, the Counter sale record basis, productGaps 2052 and productGaps 2054 changed, every revision.changes line matches an actual change, no truncation in the edited strings; Payment.recordedBy (schema.prisma:3699) and its writes at commerce.service.ts:4103 and 4203, and Payment.evidenceUrl/evidenceMimeType (schema.prisma:3703-3704), re-read on origin/main 961cb09097. The r1 HOLD (false 'no cashier on the sale') is fixed; statuses unchanged (10 partial).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "None outstanding; r1 hold repaired and the evidence-upload note taken.",
+   "fix": "None."
+  }
+ ]
+}

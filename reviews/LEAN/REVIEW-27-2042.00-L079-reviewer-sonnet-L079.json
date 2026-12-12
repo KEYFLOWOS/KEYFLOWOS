@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L079",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2042.00-L079.json",
+  "sha256": "e85b545d0889d2ae40d73c12b308e71eec58f0b3e2c699ddd6574b9136fb67b6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c9a7e186431d8373f4ed54636dbb669b34cbdf00b21763f090524d5fad76c934"
+ },
+ "result": "PASS",
+ "checked": "Musicians and Singers 27-2042.00 on origin/main 961cb09097: payload and followups hashes matched; lean_check printed LEAN_OK; all 26 tasks (7 rated, 19 listed out of product scope, 11 Core and 15 Supplemental), IM importance values, the 12 listed software rows of 23, occupation_data.csv:392 and relevance.csv:392 compared to the pinned CSVs, none emerging; quote, acceptance-at-public-link with termsVersion, convert, part-payment, pay-link, reminder and receipt routes, booking create route and form (staff required), booking reminders through Gmail, calendar create and Mark done, expense contact/service pickers, Gmail composer (rich text, several recipients, no attachment DTO), recurring invoice tab, document generator (operations write, owner holds it, Settings > Business profile > Outputs), v1-modules hidden entries (projects, budgets, contracts, social, marketing, presence_pages), plans staff caps, schema rows, and the emitters for booking., quote., invoice., expense. plus the bridge and flow-router lines read; FU-ATLAS-IN-APP-BOOKING-DEPOSIT verified from both sides: only publicCreateBooking (bookings.service.ts:2390, 2532-2540, 2556) makes and links the deposit invoice, while the app form (bookings/page.tsx:423-434, client.ts:2374-2400) posts to bookings.controller.ts:204-225 and createBooking (bookings.service.ts:1833-1968) has no deposit logic, and the final-invoice netting at :996-1006 needs a linked deposit; not a duplicate of any WORK-LEDGER row (all deposit rows are public-page or journey items) or of any lean-L0* followups; FU-ATLAS-ENGAGEMENT-RECORD amendment is a proposedNoteAddition only (additive to L002).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The new follow-up is correct, new and read-not-run; it says so. Workarounds named (quote route, invoice from booking with part-payment) exist as cited (commerce.controller.ts:1359-1362, 2026-2028; bookings.controller.ts:147-152).",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Dossier names main 2476b5bfb; origin/main is 961cb09097. All cites re-read on the current main and hold (only decimal money columns changed).",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Separate Event/EventAttendee models exist (schema.prisma:752-833, ticketing, module 'events' deferred) but are not calendar attendees; the 'CalendarEvent has no attendees' claim is correct as written.",
+   "fix": "None."
+  }
+ ],
+ "followupVerdicts": {
+  "FU-ATLAS-IN-APP-BOOKING-DEPOSIT": "accepted: both sides verified, new, no duplicate",
+  "FU-ATLAS-ENGAGEMENT-RECORD amendment": "accepted: additive note only"
+ }
+}

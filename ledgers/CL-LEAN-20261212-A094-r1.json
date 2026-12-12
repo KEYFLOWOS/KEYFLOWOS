@@ -1,0 +1,154 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A094-r1",
+  "ledgerSequence": "A094",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L079",
+  "timestampUtc": "2026-12-12T11:52:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L079",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "31-9095.00",
+    "27-2042.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "31-9095.00",
+      "title": "Pharmacy Aides",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L079",
+      "authorBatch": "L079",
+      "payload": {
+        "file": "LEAN-31-9095.00-L079r2.json",
+        "sha256": "dc546771d5c0a82223e0f5c322ae3e38d640f36142f6798829c8837a9dce3d63",
+        "bytes": 42184,
+        "driveFileId": "19bzLmJM9UC7VdjscUtNbcYw0FIOQbhkz",
+        "receiptFile": "LEAN-31-9095.00-L079r2-receipt.json",
+        "receiptSha256": "276695d61cff3a586d0d71f7f50397a0f892f1d932747453769ddd907afc8d0a",
+        "receiptDriveFileId": "1dmUgmTjUG9sYnJDlCWtUQLOEgfEkY7Qi"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L079",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-9095.00-L079r2-reviewer-sonnet-L079.json",
+        "sha256": "c1c4eae1f29f7dddf6f98e1b8ab241814f7e787fe6c758dc9787e183efbe61c9",
+        "branchPath": "reviews/LEAN/REVIEW-31-9095.00-L079r2-reviewer-sonnet-L079.json",
+        "driveFileId": "101Qq2UbHFbLPCaW8VxJTcvqfblO9jIvE",
+        "receiptSha256": "3db448b23d5886dd220ec37d60cb8fa5aae0dc6c93e0373925d67cd921e63e1f",
+        "receiptDriveFileId": "14ydUXQT8vMOKxGUJJSf1CKe-aHppe3Rk",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-31-9095.00-L079.json, sha256 466306bd56c846577af4e74952918267db574bb44fe012b55169275c530ffae7, not certified) was held by the same reviewer: the 'Counter sale and receipt' record basis said 'no cashier on the sale', which was false. The fix: the author corrected it as r2 (revision {of L079, r 2}): the invoice names no cashier, but each payment keeps the member who recorded it (Payment.recordedBy, schema.prisma:3699, written with the authenticated member at commerce.service.ts:4103, 4203), and there is no shift or drawer; productGaps 2052 says the same; the minor note taken in r2: the payment evidence file (Payment.evidenceUrl and evidenceMimeType, schema.prisma:3703-3704) is added to the 2054 upload list, which stays non-exhaustive; sources.product now names origin/main 961cb09097. The same reviewer passed r2 by delta recheck on origin/main 961cb09097 (only batch, revision, timing.r2Utc, sources.product, the Counter sale record basis and productGaps 2052 and 2054 differ; every revision.changes line matches a change). Scope: only the shop side is rated; the 7 prescription and medicine tasks are held outside by ruling (D-395, D-396) and not rated; OQ-A2-06 (what a lab, pharmacy or dental front office may hold) is cited; no dispensing, prescription or controlled-drug feature is proposed. Gaps: 0 covered, all 10 rated duties partial. Not a supersession: 31-9095.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1: the payment evidence upload (added to the non-exhaustive upload list) and the stated main were fixed in r2. No finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-31-9095.00-L079-reviewer-sonnet-L079.json",
+          "result": "HOLD",
+          "sha256": "d91610ee90bc9e3ce120e9a97333c0261904192e405c201ddc2043c61bac45df",
+          "payloadSha256": "466306bd56c846577af4e74952918267db574bb44fe012b55169275c530ffae7",
+          "branchPath": "reviews/LEAN/REVIEW-31-9095.00-L079-reviewer-sonnet-L079.json",
+          "driveFileId": "1-rrchObgooIiAI1_m6EBw0iTBC5Kj_hh",
+          "receiptSha256": "c03d89b690989b278ef070c698a12e2fd9063b7cb7a80412e9467b811c230f34",
+          "receiptDriveFileId": "1xSyAcm7oiZwoR1jcOCemrv_n-HRAhAeb"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-9095.00-L079r2-reviewer-sonnet-L079.json",
+          "result": "PASS",
+          "sha256": "c1c4eae1f29f7dddf6f98e1b8ab241814f7e787fe6c758dc9787e183efbe61c9",
+          "payloadSha256": "dc546771d5c0a82223e0f5c322ae3e38d640f36142f6798829c8837a9dce3d63"
+        }
+      }
+    },
+    {
+      "id": "27-2042.00",
+      "title": "Musicians and Singers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L079",
+      "authorBatch": "L079",
+      "payload": {
+        "file": "LEAN-27-2042.00-L079.json",
+        "sha256": "e85b545d0889d2ae40d73c12b308e71eec58f0b3e2c699ddd6574b9136fb67b6",
+        "bytes": 40680,
+        "driveFileId": "1WVfodhRnCFP8jz7GQNI7MkHmfXP0VBmB",
+        "receiptFile": "LEAN-27-2042.00-L079-receipt.json",
+        "receiptSha256": "4d66a96a4271e8c904354d1ff11739a0bd1febeb4d8a448348aa34ac02701b4a",
+        "receiptDriveFileId": "1P5IdTWFfeow5S1Ffz8lICusSrgO2Hbwn"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L079",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2042.00-L079-reviewer-sonnet-L079.json",
+        "sha256": "01e7a812f0f5acf85a87c3d94e3c50166db47d1e88c3e7f46a1398033b816a51",
+        "branchPath": "reviews/LEAN/REVIEW-27-2042.00-L079-reviewer-sonnet-L079.json",
+        "driveFileId": "1ZjVkJeFJCH7ufe0CcDOvyVaFnIagZVkM",
+        "receiptSha256": "542ae4854429676e4cb7231057f0024b680c5ff37b18c61b7df528a648f4bded",
+        "receiptDriveFileId": "1JfK6L9i6tTBO99Hl4LjfDz6XPjxGEN9H",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. The reviewer read every cited path:line on origin/main 961cb09097 (the dossier names 2476b5bfb; only decimal money columns changed): all 26 tasks (7 rated, 19 performance tasks listed out of product scope), IM importance, software rows, the quote, acceptance, part-payment, pay-link, reminder, receipt, booking, calendar, expense, Gmail, recurring invoice and document generator routes, the v1-modules hidden entries, plan staff caps and the booking., quote., invoice. and expense. emitters. Gaps: 0 covered, all 7 rated duties partial.",
+        "minorFindings": [
+          "Reviewer minor findings, no fix needed: the new follow-up is correct and read-not-run, and its workarounds exist as cited (commerce.controller.ts:1359-1362, 2026-2028; bookings.controller.ts:147-152); the stated main is 2476b5bfb, all cites hold on 961cb09097; the separate Event/EventAttendee ticketing models (schema.prisma:752-833, events deferred) are not calendar attendees, so 'CalendarEvent has no attendees' stands."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L079-followups.json",
+    "sourceFile": "followups.json (batch folder L079; no r2 followups file; the r2 review names the same followups sha256)",
+    "sha256": "c9a7e186431d8373f4ed54636dbb669b34cbdf00b21763f090524d5fad76c934",
+    "driveFileId": "1Nt00dBvSTc1LdBa9K0ocgyLNyf8TuUWf",
+    "receiptSha256": "53623cfff7f61c020ba429dcbd7422d3368cae8c568376a4a08a9ab35872ff46",
+    "receiptDriveFileId": "1kadC_DNdx6V9uVV2U9xv-rKIiUwbb7qt",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-IN-APP-BOOKING-DEPOSIT: a service deposit applies only to public-page bookings (publicCreateBooking, bookings.service.ts:2390, makes and links the deposit invoice at 2532-2540, 2556); a booking made in the app (bookings.controller.ts:204-225) gets no deposit, forfeit or netting. The reviewer verified both sides and found it new against WORK-LEDGER and every lean followups file.",
+      "One additive amendment, FU-ATLAS-ENGAGEMENT-RECORD (L002): band line-up and per-player pay per gig; the reviewer accepted it as an additive note."
+    ]
+  },
+  "batchNotes": [
+    "31-9095.00 r1 was held by the same reviewer and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview (A065 model). 27-2042.00 passed first time and is certified from r1. All three reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-IN-APP-BOOKING-DEPOSIT (a service deposit applies only to public-page bookings, bookings.service.ts:2390, 2532-2540, 2556; in-app bookings get no deposit, forfeit or netting, bookings.controller.ts:204-225; the reviewer verified both sides); one additive amendment, FU-ATLAS-ENGAGEMENT-RECORD (L002: band line-up, per-player pay per gig). followups.json is recorded as LEAN-L079-followups.json.",
+    "Cites were checked at origin/main 961cb09097."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 156,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A093-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 158
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
