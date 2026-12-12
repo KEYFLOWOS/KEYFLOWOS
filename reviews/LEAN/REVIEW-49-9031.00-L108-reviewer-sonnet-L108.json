@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L108",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9031.00-L108.json",
+  "sha256": "f37c2777d3f87af7226a2ce6566c2a2c214c03f1bf0798733758ff55825085a6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "efed5a24306322c0cdd7df2608f79aeaabf3578df38c738ce6c752eaaca5e8db"
+ },
+ "result": "HOLD",
+ "checked": "Home Appliance Repairers (49-9031.00): sha256 verified; lean_check LEAN_OK; by script against the pinned CSVs: all 29 tasks (24 Core 15398-15421, 5 Supplemental 15422-15426), every Core Task ID, text, type and IM importance with both row numbers, 4.37 for 13805 above 18 of 24 Core (recounted), the 9 listed tools and Hot Technology rows 29803-29807 (none In Demand), occupation_data.csv:805, relevance tier B 58.9 at relevance.csv:805; every path:line read with git show on origin/main 3603e636e4 (bookings controller/service/drawer/form, commerce controller and service, marketplace stock add/adjust/transfer, plans.ts Free plan, nav-config, Staff/Front desk presets, documents.controller:21, business-assets, flow-router ROLE_HINTS, industry-templates matcher run by script, v1-modules hidden keys); Booking.invoiceId writes re-searched (only bookings.service.ts:1012 and :2555; the quote-convert path does not write it) and the L088 point (6) cite matches; the absolute claims 'no appliance/pilot light/gas leak', 'no warrant', 'no my-jobs view' and 'no web page calls log-communication' re-searched and hold; roleAccess, approvals, ownedEvents (booking. only, emitters confirmed; field_service./dispatch./technician. have no emitter) and licensing checked; all 24 gap rows tested against the physical-act rule with the certified L084 49-9091.00, L059 49-9071.00 and L105 31-2012.00 as comparisons; followups.json novelty checked against WORK-LEDGER and every followups*/amendsDrafts in lean-L0*/L1*.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Gap statuses: 15 rows rated partial break the physical-act rule. The duty is a hands-on act at the appliance; the booking, the notes field, the contact note, the invoice line or the stock item only exists around the act, and keeping a record is not part of the duty. Several rows admit it ('is hands-on work at the appliance; what the product can carry is the job's record'). Rows that must be missing: 13788 (disassemble), 13794 (reassemble, adjust, clean, lubricate), 13806 (level refrigerators, adjust doors, connect water lines), 13808 (level washers, connect hoses), 13798 (clean and reinstall parts), 13804 (clean, lubricate, touch up), 13799 (observe and examine appliances during operation), 13790 (trace circuits and test; the Asset Registry holds the firm's own instruments, not the duty), 13792 (replace worn parts; parts stock and invoice lines are around it), 13791 (service and repair appliances; the booking is the call-out), 13814 (test gas pipelines and equipment), 13813 (light and adjust pilot lights, examine valves and burners), 13800 (observe and test after installation, make adjustments), 13807 (set and check thermostats), 13811 (install appliances; selling the unit on an invoice is around it). That leaves 9 partial rows that survive because scheduling, billing, quoting, stock-keeping, customer contact or record-keeping is part of the duty: 13789, 13793, 13796, 13810, 13795, 13802, 13812, 13797 and, borderline, 13801. The tally becomes 0 covered, 9 partial, 15 missing; productGapsNote, scopeStatement ('all 24 are partial') and the journey rows must change with it. The 'Not held' text in each row is accurate and can stay as the explanation of what a job record would add, with FU-ATLAS-WORK-ORDER still referenced.",
+   "fix": "Set the 15 rows to status missing, rewrite each product string to say the act is hands-on with no v1 counterpart (the booking and notes are the visit's record, row 13795), keep the existing followUp references, and correct productGapsNote, scopeStatement and any '24 partial' count."
+  },
+  {
+   "severity": "hold",
+   "text": "'Only' where free text could also carry it. records[5] (Gas appliance safety check) basis says 'free text in the booking notes only'; approvals[4] (leave a gas appliance disconnected) says 'none: a booking note only'. The dossier's own rows 13799, 13793 and 13795 show the same text can go in a dated contact note at crm write (crm.controller.ts:1043-1045), a custom field or a calendar event, so 'only' is false.",
+   "fix": "Say 'free text in the booking notes or a dated contact note' in both places (or drop 'only')."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13801 (refer to schematics, manuals and guides) is a reading act; the typed link in notes sits outside the duty, and the filing gap it names (manuals per model) is the only real record. Defensible as partial because the parts-per-model and manual library is a record the duty uses, but it is the weakest of the 9 survivors; consider missing if the author re-reads it against the rule.",
+   "fix": "Author to decide on re-read; no hold."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess[10] says 'only the owner writes the Asset Registry' (content write). The Admin preset holds admin on every module except team write (team/page.tsx:124), so an Admin can write it too; the Staff preset cannot (content read).",
+   "fix": "Say 'the owner or an Admin; the Staff preset does not'."
+  },
+  {
+   "severity": "minor",
+   "text": "Asset Registry 'listed when due within 30 days' (business-assets.service.ts:154-166): the filter is expiresAt < now + 30 days, so expired entries are listed as well.",
+   "fix": "Add 'or already expired'."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote notes the three-day review-request email that follows booking.completed but not the completion invoice drafted for a priced service (bookings.service.ts:727); the invoice is covered in row 13789, so this is a completeness note only.",
+   "fix": "Optional cross-reference."
+  },
+  {
+   "severity": "note",
+   "text": "Verified, no change needed: O*NET facts (all Core rows, split, importances, tools, hot technology, tier B); 'no appliance, refrigerant, pilot light, gas leak or carbon monoxide match' and 'no warrant match in apps/web/src' hold; the double-invoice finding is correct (Booking.invoiceId written only at bookings.service.ts:1012 and :2555; quote convert at commerce.controller.ts:1360-1361 does not link the booking) and matches L088 FU-ATLAS-WORK-ORDER point (6); stock rows are right (location must be one the business owns, marketplace.service.ts:599-604; Free plan warehouses 0, plans.ts:357; transfer writes TRANSFER_OUT and TRANSFER_IN, marketplace.service.ts:3192-3195; adjust at storefront write with reason code); the Inventory door needs revenue read (nav-config.ts:216-220); Gmail needs revenue write, rich text, no attachment; the generator is used only by the owner (operations write, documents.controller.ts:21) so no repairer row relies on it; document generation is not called hidden; ownedEvents 'booking.' has real emitters (bookings.service.ts:691, 713, 735, 760, 1939) and the other prefixes are correctly left out; hidden modules (continental_ops, projects, time_tracking, contracts, procurement, suppliers, assets library) are treated as hidden and never counted; the T&T and licensing notes are UNVERIFIED and state no law; the onboarding fallbacks recompute exactly; Complete button only for CONFIRMED, reschedule takes a start time only and update takes a location only, all as cited. The Gmail-thread claim ('no v1 web page reads a Gmail thread') holds only because key_inbox is hidden by the v1 gate; the dossier does not say so, fine as written.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json: no new rows, two amendments, both ACCEPTED. FU-ATLAS-INSURED-REPAIR (manufacturer or extended-warranty company as payer) is new: the L054 row and its L095 programme-payer amendment cover an insurer and a programme, and no earlier followups*.json or amendsDrafts key in lean-L0*/lean-L1* (L106, L107 included) or WORK-LEDGER names a manufacturer as payer; the Continental serial-warranty API (deferred, no web caller, no 'warrant' match in apps/web/src) and planned H1-E2 items are the business's own warranties, as stated. FU-ATLAS-PUBLIC-BODY-SCOPE (government assistance programmes) is new against L033 and the L105 amendment (probation/parole), keeps the L105 shape (contracted-processor question, applicant income data holder, onboarding), and its search counts reproduce (63 files match 'eligib'; the onboarding matches were recomputed by script: eligibility assessment, benefits processing, public assistance, welfare office match no keyword; social services agency matches consulting via 'agency').",
+   "fix": "none"
+  }
+ ]
+}

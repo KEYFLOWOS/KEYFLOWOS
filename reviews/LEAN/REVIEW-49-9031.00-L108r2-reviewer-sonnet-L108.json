@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L108",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9031.00-L108r2.json",
+  "sha256": "3fa58d4142aede4668e45742f233d76f4b08b08f27497395c0202aed949c75f7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "efed5a24306322c0cdd7df2608f79aeaabf3578df38c738ce6c752eaaca5e8db"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 49-9031.00 r2 against r1 (f37c2777...85a6): sha256 verified; lean_check LEAN_OK; r1 vs r2 diffed by script field by field (changed: batch, timing, scopeStatement, coreDutiesSelectionNote, records, productGaps, productGapsNote, roleAccess, approvals, ownedEventsNote, plus the new revision block; coreDuties, tools, journey, ttNote, licensing, followUps and the 8 surviving partial rows' product texts are byte-identical); status counts recomputed from productGaps (0 covered, 8 partial, 16 missing) and compared with productGapsNote, scopeStatement, the revision text and the selection note; the 16 missing product texts read (each says hands-on or reference act, no record or schedule in the duty, then lists what the product holds around it, with the stock and invoice line for 13792 and 13811, the Asset Registry for 13790 and 13814 and completion with its invoice for 13791); records[5] and approvals[4] searched for 'only' (gone) and the crm.controller.ts:1043-1045 cite read on origin/main (POST contacts/:contactId/notes at crm write); team/page.tsx:123-124 (OWNER admin, ADMIN admin except team write) and business-assets.service.ts:164 (expiresAt < now + 30 days) read via git show; all long strings in the changed fields checked for truncation.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Check 1: all 15 rows (13788, 13794, 13806, 13808, 13798, 13804, 13799, 13790, 13792, 13791, 13814, 13813, 13800, 13807, 13811) now read missing and each product text names the act and lists what the product holds around it. Accepted.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Check 2: 13801 as missing holds under the rule. Consulting manuals and schematics is a reference act; keeping a record or schedule is not part of it, a link typed into notes sits around the act, and v1 holds no manual library (the upload types are not filed against a contact or booking, and the row keeps the 'not a complete list' hedge). It was my borderline minor; the author's judgement is the stricter and correct reading.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Check 3: 0 covered, 8 partial, 16 missing agrees across productGaps (recounted), productGapsNote, scopeStatement ('no row is covered, 8 are partial and 16 are missing'), the revision block and the selection note (which cites the rule without a count). The surviving partial rows are 13789, 13793, 13796, 13810, 13795, 13802, 13812, 13797, where billing, taking the call, estimating, responding, recording, advising, receiving assignments or stock-keeping is the duty.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Check 4: productGapsNote states the physical-act rule and lists the missing and partial rows. Check 5: records[5] and approvals[4] no longer say 'only' and cite the booking notes or the dated contact note; crm.controller.ts:1043-1045 is real. Check 6: roleAccess[10] cites page.tsx:123-124 (owner or Admin) and :126 (Staff does not); 'or already expired' appears in the Asset Registry text of rows 13790 and 13814; ownedEventsNote now names the completion invoice at bookings.service.ts:727. Check 7: no string ends mid-sentence; LEAN_OK.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The revision block and the 13801 row mention 'the expected 9 and 15' and the productGapsNote says 'rather than the 9 and 15 expected', which refers to this review's hold text rather than to the work. Harmless in a revision note, but it reads oddly in the permanent productGapsNote.",
+   "fix": "Optional: drop the 'rather than the 9 and 15 expected' clause."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json is unchanged (efed5a24...e8db) and no row, amendment or cite in it depends on a status that changed; the two amendments remain accepted as in the r1 review. 43-4061.00 is untouched and stays PASS.",
+   "fix": "none"
+  }
+ ]
+}

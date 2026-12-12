@@ -1,0 +1,164 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A123-r1",
+  "ledgerSequence": "A123",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L108",
+  "timestampUtc": "2026-12-12T16:27:19Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L108",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-9031.00",
+    "43-4061.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-9031.00",
+      "title": "Home Appliance Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L108",
+      "authorBatch": "L108",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-9031.00-L108r2.json",
+        "sha256": "3fa58d4142aede4668e45742f233d76f4b08b08f27497395c0202aed949c75f7",
+        "bytes": 85824,
+        "driveFileId": "1VgKnIW4KctVX65kaAwvXFNSwS-Q7bw_B",
+        "receiptFile": "LEAN-49-9031.00-L108r2-receipt.json",
+        "receiptSha256": "44d8e5ba9b53de70c0f91f23363985ba7b68ce87659bedb8b2ff8f37fc59145b",
+        "receiptDriveFileId": "1h_iPvnu2qVh2xqW-UCPzw94hgotea6lw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L108",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9031.00-L108r2-reviewer-sonnet-L108.json",
+        "sha256": "6b9cd9c7d7d9e4eb01b075e3a75f08fe7d2844b0c535cbaf74eb4a15d9f46bdb",
+        "branchPath": "reviews/LEAN/REVIEW-49-9031.00-L108r2-reviewer-sonnet-L108.json",
+        "driveFileId": "1VvJxt43Nc7RATJf1mhtJoQx1akF9xX4q",
+        "receiptSha256": "56b8e200356d7a0fc8138d6d5327bbf53232ee3196d84867b04a640073a2fd62",
+        "receiptDriveFileId": "1THFTkkSoOae_PhDBY3bkjOAVuNtGqFNN",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 58.9, relevance.csv:805). The r1 payload (LEAN-49-9031.00-L108.json, sha256 f37c2777d3f87af7226a2ce6566c2a2c214c03f1bf0798733758ff55825085a6, not certified and not uploaded) was held by the same reviewer: 15 physical repair acts (13788, 13794, 13806, 13808, 13798, 13804, 13799, 13790, 13792, 13791, 13814, 13813, 13800, 13807, 13811) were rated partial because a booking or note exists around them; and records[5] and approvals[4] said a note could be kept 'only' in booking notes, though dated contact notes carry the same text (crm.controller.ts:1043-1045). The fix: the author corrected it as r2 (revision {of L108, r 2}): the rating rule is stated in productGapsNote (a physical act is missing unless keeping a record or schedule is itself part of the duty); those 15 rows and 13801 (reading manuals, a reference act; v1 has no manual library) are missing, and each product text lists what the product holds around the act; both 'only' claims now list booking notes and the contact note; roleAccess[10] says the owner or an Admin writes the Asset Registry (page.tsx:123-124); ownedEventsNote names the completion invoice (bookings.service.ts:727). The same reviewer passed r2. Rated set: all 24 Core tasks; the 5 Supplemental tasks are left out with their reasons. Gaps (from the r2 dossier): 8 partial (13789, 13793, 13796, 13810, 13795, 13802, 13812, 13797), 16 missing (13799, 13801, 13790, 13792, 13788, 13791, 13794, 13814, 13813, 13806, 13800, 13807, 13811, 13808, 13798, 13804); 0 covered. Pre-certification fix, not a supersession: 49-9031.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r2 reviewer minor, left as a note (not a hold): productGapsNote and the revision block say 'rather than the 9 and 15 expected', which echoes the r1 hold text rather than the work."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-9031.00-L108-reviewer-sonnet-L108.json",
+          "result": "HOLD",
+          "sha256": "78685df54823d210d5c8d7d141f1714c08f552c55e645d2ec55972003466f9d2",
+          "payloadSha256": "f37c2777d3f87af7226a2ce6566c2a2c214c03f1bf0798733758ff55825085a6",
+          "branchPath": "reviews/LEAN/REVIEW-49-9031.00-L108-reviewer-sonnet-L108.json",
+          "driveFileId": "1ht1daGxc9dbhSbdAmrQNDyYzl6U9LjXS",
+          "receiptSha256": "4e9fe9a42432c87e65f5359aa67d83913e716f69b0d04706634d29454e256efc",
+          "receiptDriveFileId": "1XPXmEVm_chTmtTZ8el_Eh2A5sFmaaLvt"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9031.00-L108r2-reviewer-sonnet-L108.json",
+          "result": "PASS",
+          "sha256": "6b9cd9c7d7d9e4eb01b075e3a75f08fe7d2844b0c535cbaf74eb4a15d9f46bdb",
+          "payloadSha256": "3fa58d4142aede4668e45742f233d76f4b08b08f27497395c0202aed949c75f7"
+        }
+      }
+    },
+    {
+      "id": "43-4061.00",
+      "title": "Eligibility Interviewers, Government Programs",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L108",
+      "authorBatch": "L108",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-4061.00-L108.json",
+        "sha256": "041329713f4ea5aa1bde755adaa6098310d0251b30588dac10db81a7e8549f40",
+        "bytes": 52744,
+        "driveFileId": "1VfNvm-cGTzLbnGzNvih889tzSOAN3CF9",
+        "receiptFile": "LEAN-43-4061.00-L108-receipt.json",
+        "receiptSha256": "1ef565e3d77478ed37f9162ee11bcdc6cbabb15170ca79b061e92002d60799ca",
+        "receiptDriveFileId": "1ms54oXbNatFBDmJEkZ51ILMjjsIxhLyN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L108",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4061.00-L108-reviewer-sonnet-L108.json",
+        "sha256": "6d5015a4bb044fa1dcb174adea3129d3a2e3c34da5dd30f2bb052f525c122b72",
+        "branchPath": "reviews/LEAN/REVIEW-43-4061.00-L108-reviewer-sonnet-L108.json",
+        "driveFileId": "1y9mu4-eevGkBZDHUHWIGaEiQyAsb1llF",
+        "receiptSha256": "0f618b8e822a84524fc43db3fd1c39ddd89a99a633b5be5ccfa2f826c507a10d",
+        "receiptDriveFileId": "1wFkhRvnhO9o_iBLZ9EJsQ9q4f3sOzncW",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 58.4, relevance.csv:659). Rated set: all 9 Core tasks; the 8 Supplemental tasks are left out with their reasons. Gaps (from the dossier): 8 partial (9739, 9736, 9737, 9733, 9734, 9735, 9738, 9732), 1 missing (9744); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: the partial rows, roles and approvals are written for a contracted provider 'if one exists'; this is disclosed in the scope and on each role.",
+          "Reviewer minor, left as a note: rows 9733, 9735, 9736 and 9737 are partial only for the record-keeping, booking, referral and email half; the agency's act of authority is not in the product (consistent with L105).",
+          "Reviewer minor, left as a note: ownedEventsNote omits the completion invoice for a priced interview service (bookings.service.ts:727); harmless because the interview service is free.",
+          "Reviewer minor, left as a note: ttNote names the Data Protection Act without a source."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L108-followups.json",
+    "sourceFile": "followups.json (batch folder L108; the batch's only followups file, unchanged through r2)",
+    "sha256": "efed5a24306322c0cdd7df2608f79aeaabf3578df38c738ce6c752eaaca5e8db",
+    "driveFileId": "1fXs1YQuF4DKv9MV7U4kYapYz8u_WAGcI",
+    "receiptSha256": "c7a2265e02913080e9ad46141cf6111226e3d70f3f8b44b7c45e19d1f035a494",
+    "receiptDriveFileId": "1CgvIUY0AEaDcHUBCj-WjPKuB5YPzqxho",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-ups.",
+      "Two amendments, both accepted by the reviewer: FU-ATLAS-INSURED-REPAIR (L054r2, with the L095 amendment): a warranty repair has the same payer shape, with the manufacturer or an extended-warranty company as payer, the service-agent number, and the claim or authorisation number; FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with the L105 amendment): add government assistance programmes to the public bodies the ruling covers.",
+      "The gas-safety, refrigerant and disposal rules are UNVERIFIED (counsel), and no record is drafted for them.",
+      "followups.json is the batch's follow-up file. Cites were checked at origin/main 3603e636e4."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:805 and :659); tier B counts as tier A does in v1_leanCertified.",
+    "49-9031.00 r1 was held by the reviewer and fixed as r2; its r1 HOLD is kept as notes.holdReview. 43-4061.00 was certified from r1 with a single PASS review. The PASS reviews and the HOLD review are kept in reviews/LEAN. The r1 payload LEAN-49-9031.00-L108.json is superseded by r2 and was neither uploaded nor certified.",
+    "No new follow-ups.",
+    "Two amendments, both accepted by the reviewer: FU-ATLAS-INSURED-REPAIR (L054r2, with the L095 amendment): a warranty repair has the same payer shape, with the manufacturer or an extended-warranty company as payer, the service-agent number, and the claim or authorisation number; FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with the L105 amendment): add government assistance programmes to the public bodies the ruling covers.",
+    "The gas-safety, refrigerant and disposal rules are UNVERIFIED (counsel), and no record is drafted for them.",
+    "followups.json is the batch's follow-up file, recorded as LEAN-L108-followups.json. Cites were checked at origin/main 3603e636e4."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 214,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A122-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 216
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

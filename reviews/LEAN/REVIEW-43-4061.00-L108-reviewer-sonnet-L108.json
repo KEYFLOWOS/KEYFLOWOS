@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L108",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4061.00-L108.json",
+  "sha256": "041329713f4ea5aa1bde755adaa6098310d0251b30588dac10db81a7e8549f40"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "efed5a24306322c0cdd7df2608f79aeaabf3578df38c738ce6c752eaaca5e8db"
+ },
+ "result": "PASS",
+ "checked": "Eligibility Interviewers, Government Programs (43-4061.00): sha256 verified; lean_check LEAN_OK; by script against the pinned CSVs: all 17 tasks (9 Core 12730-12738, 8 Supplemental 12739-12746, Incumbent 08/2023), every Core Task ID, text, type and IM importance with both row numbers, the 8 Supplemental importances quoted in the selection note, the 10 listed tools of 18, Hot Technology rows (27284, 27286-27290, 27294) and In Demand rows (27286-27288, 27290), the 8 left-out rows, occupation_data.csv:659, relevance tier B 58.4 at relevance.csv:659; every path:line read with git show on origin/main 3603e636e4 (contact form status, lifecycle and tags, custom fields, contact filters, search and smart lists, create-note maxLength 10000, Only their book, ContactTask and ContactRelationship, relationship controller cite and the unmounted network-tab-panel, ConsentRecord types, approval-request General needing operations write, bookings 42-day rebook, Reports door, Front desk and Staff presets, Gmail and generator cites); the 'eligib' count (63 files) and the welfare/means-test/caseworker search reproduced; onboarding keyword fallbacks recomputed by script; scope and audience honesty, the missing 9744 row and the 8 partial rows tested for dependence on an invented customer and for any unsourced legal or 'regulated' claim (none; the only 'regulated' hits are the regulatedIndustry flag name); compared with certified L105 21-1092.00 and L033 43-4031.00; roleAccess, approvals, ownedEvents (booking. only) and licensing checked; followups.json novelty checked against WORK-LEDGER and every followups*/amendsDrafts in lean-L0*/L1*.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rating basis, as in the L105 review: the scope says no small-business customer is known or assumed, yet the 8 partial rows, the roles (Eligibility caseworker, Administrator, Provider manager) and the approvals are written for a hypothetical contracted provider 'if one exists'. It is disclosed in the scope, on each role, in roleAccessNote ('not asserted to exist') and per row, and every product fact is true, so it is honest and not a fabricated customer; the statuses would be the same on the generic-tools reading. The dossier's own sentence 'rated partial only because general tools would do part of them for a contracted provider if one existed' is the correct reading.",
+   "fix": "Optional: keep the provider roles marked illustrative, as now."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 9733, 9735, 9736 and 9737 name an act of the agency's authority (certify, grant or deny, determine eligibility status, investigate) and are rated partial for the record-keeping, interview-booking, referral and email half; 9744 is missing for the same reason. This is consistent with certified L105 (authority acts missing, scheduling and notes partial) and each row says which half is the agency's, so no hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote flags the review-request email after booking.completed but not the completion invoice drafted for a priced interview service (bookings.service.ts:727). A free interview service raises none (Service price 0, bookings.service.ts:983), so the omission is harmless here.",
+   "fix": "Optional cross-reference."
+  },
+  {
+   "severity": "minor",
+   "text": "ttNote names the Data Protection Act as something whose extent was not checked; it states no legal fact, so no hold, but 'the Act' is not cited to a source.",
+   "fix": "Optional: say 'any data protection law'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified, no change needed: O*NET facts as above; the missing row 9744 is honest and proposes no feature; the status-workaround rows are accurate (Status Lead/Prospect/Client/Lost, free-text Lifecycle Stage and Tags, custom fields one value per contact and field, search matches tags and source, Contact Lists filter by status, tags, source and age, Lifecycle Stage and custom fields neither searched nor filtered); contact-to-contact links are API-only (network-tab-panel.tsx is imported by no page; the Contact network page is deferred by the gate) and ConsentRecord types are messaging and call recording; 'no v1 upload is filed against a contact, client or document' is hedged with 'not a complete list' and matches uploads.controller.ts:9-20; document generation is described as reachable at operations write with settings read; the caseworker holds operations none so no row relies on the generator; Gmail needs revenue write and says so; Only their book is cited correctly (team/page.tsx:609-616); the general approval request needs operations write (approval-request.service.ts:24, 105-121); no unsourced legal claim anywhere ('nothing here is stated as law'); no string ends mid-sentence.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json: no new rows, two amendments, both ACCEPTED. FU-ATLAS-INSURED-REPAIR (manufacturer or extended-warranty company as payer) is new: the L054 row and its L095 programme-payer amendment cover an insurer and a programme, and no earlier followups*.json or amendsDrafts key in lean-L0*/lean-L1* (L106, L107 included) or WORK-LEDGER names a manufacturer as payer; the Continental serial-warranty API (deferred, no web caller, no 'warrant' match in apps/web/src) and planned H1-E2 items are the business's own warranties, as stated. FU-ATLAS-PUBLIC-BODY-SCOPE (government assistance programmes) is new against L033 and the L105 amendment (probation/parole), keeps the L105 shape (contracted-processor question, applicant income data holder, onboarding), and its search counts reproduce (63 files match 'eligib'; the onboarding matches were recomputed by script: eligibility assessment, benefits processing, public assistance, welfare office match no keyword; social services agency matches consulting via 'agency').",
+   "fix": "none"
+  }
+ ]
+}
