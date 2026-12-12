@@ -222,7 +222,7 @@ describe('round-2 review repairs (security MAJOR-1..3; correctness MAJOR-1, mino
     const { KeyCortexSuggestionService } = await import('../key-cortex-suggestion.service');
     const sg = Object.create(KeyCortexSuggestionService.prototype) as any;
     sg.logger = { warn: vi.fn(), debug: vi.fn(), error: vi.fn() };
-    const suggestionComplete = vi.fn(async () => ({ content: '[]' }));
+    const suggestionComplete = vi.fn(async (_req?: unknown) => ({ content: '[]' }));
     sg.aiUsage = {
       complete: suggestionComplete,
       trackAndComplete: vi.fn((businessId: string, _u: unknown, _f: string, req: any) =>
