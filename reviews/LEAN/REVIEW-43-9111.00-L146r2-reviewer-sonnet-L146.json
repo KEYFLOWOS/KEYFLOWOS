@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L146",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9111.00-L146r2.json",
+  "sha256": "1fb890ff348d9001f4a09c33a04a096ffc0547f5ae84ab3c501e5d5feb6998cc"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "170e560c21c8a714c0a77d85acaf4e9bdc8a665cf0cbb11aeb22538a0abde6ae"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-9111.00-L146-reviewer-sonnet-L146.json",
+  "sha256": "fe8fc6d9a90516b950ca480ceec01007f32cd1534c6b4506f4c851023de168bc",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 43-9111.00 r2 and followups-r2.json. Hashes matched; lean_check LEAN_OK on r2. Script diff of r2 against r1 (and followups-r2 against followups): only batch and authorSession ids, timing.r2Utc, revision, productGaps[4] (row 9793) product text, and in the follow-up file the title, source, writtenUtc, revisionOf and revisionChanges changed; no status, count, duty, rating or other row changed. New cites read on f5039c63dc: contact-detail.tsx:238-247 (export click, POST contacts/:id/export), its button in contact-detail-header.tsx:302-306 (onExport is used by no other contacts component), contact-privacy.controller.ts:104-106 (crm write), contact-privacy.service.ts:316-320 (bundle.json in ZIP) and 1354-1399 (contact, events, notes, tasks, media, quotes, invoices, bookings); the Contacts page renders the panel through pipeline-detail-panel.tsx. Urologists dossier: scripted search of its text finds no export claim, so no r2 is needed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The inserted clause is accurate: one contact's data, bookings included, can be exported as a ZIP from the contact detail panel on the Contacts page at crm write, and it is not a period or filtered export. Row 9793 stays partial and its other claims are unchanged. The r1 minor is resolved.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json verdict: PASS. FU-ATLAS-DATA-EXPORT-GAPS stays new (no overlap found in r1 recheck), both gap claims still hold, and the title now names the per-contact export correctly. Its source line names the r2 file.",
+   "fix": "none"
+  }
+ ]
+}

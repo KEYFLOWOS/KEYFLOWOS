@@ -1,0 +1,160 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A161-r1",
+  "ledgerSequence": "A161",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L146",
+  "timestampUtc": "2026-12-12T22:53:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L146",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-9111.00",
+    "29-1229.03"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-9111.00",
+      "title": "Statistical Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L146r2",
+      "authorBatch": "L146",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-9111.00-L146r2.json",
+        "sha256": "1fb890ff348d9001f4a09c33a04a096ffc0547f5ae84ab3c501e5d5feb6998cc",
+        "bytes": 47605,
+        "driveFileId": "1266nF6Bk9JspIR8hvB3JSxcCwn4LNmZg",
+        "receiptFile": "LEAN-43-9111.00-L146r2-receipt.json",
+        "receiptSha256": "551b85557298316255eba8572e91fdb2e5ef1e840d031ff234b7eacf18995c1d",
+        "receiptDriveFileId": "1s4Q6KR8zVlMXdzrJ21oa0v8qoUjLVKja"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L146",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9111.00-L146r2-reviewer-sonnet-L146.json",
+        "sha256": "7ec79d8a7d1be94bdbc01f6e92cb69a04008923afb643928a9337ff3e2033b64",
+        "branchPath": "reviews/LEAN/REVIEW-43-9111.00-L146r2-reviewer-sonnet-L146.json",
+        "driveFileId": "1tIJTsHggoXn2Ig_O4u2MJHr9TYotWSNS",
+        "receiptSha256": "d332c27478d68f06020f951f0bb1eef9434d405cb5503bb709830ed464899655",
+        "receiptDriveFileId": "1YPL5uRCSdjSrLjaBhANWTapAOHhRygAS",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.5, relevance.csv:695). The r1 payload (LEAN-43-9111.00-L146.json, sha256 d3d2de1b855b23ccdeaa0af9100737a07ca44323b713ac9113a6e4460d027b43, by author-L146, not certified and not uploaded) passed review first time with one minor finding. Why r2: the r1 reviewer found that FU-ATLAS-DATA-EXPORT-GAPS, surveying v1 export paths, omitted the per-contact export, and row 9793 implied no booking could leave the product. The r2 change (revision {of L146, r 2}, author-L146r2): row 9793 and the follow-up say one contact's own data, bookings included, can be exported as a ZIP from the contact's detail panel on the Contacts page at crm write (contact-detail.tsx:238-247; contact-privacy.controller.ts:104-106; bundle at contact-privacy.service.ts:316-320, 1354-1399), which is not a period or filtered export. Ratings are unchanged. The same reviewer rechecked r2 (script diff against r1, on KEYFLOWOS f5039c63dc) and passed it with no minor finding. All six partials were tested hard by the reviewer against L025 7366, L088 and L140r2 and upheld. Gaps (from the r2 dossier): 0 covered; 6 partial (9795, 9791, 9792, 9793, 9790, 9789); 4 missing (9788, 9794, 24048, 9796). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 43-9111.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor on r1 (FU-ATLAS-DATA-EXPORT-GAPS and its export survey omitted the per-contact privacy export, so row 9793 read as if no booking could leave the product) was repaired in r2 and stays in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-43-9111.00-L146-reviewer-sonnet-L146.json",
+          "result": "PASS",
+          "sha256": "fe8fc6d9a90516b950ca480ceec01007f32cd1534c6b4506f4c851023de168bc",
+          "payloadSha256": "d3d2de1b855b23ccdeaa0af9100737a07ca44323b713ac9113a6e4460d027b43",
+          "branchPath": "reviews/LEAN/REVIEW-43-9111.00-L146-reviewer-sonnet-L146.json",
+          "driveFileId": "1Jcsk_xN9HKsmll6V0EHH9wnRZpAakfE-",
+          "receiptSha256": "cbddacb01fde67104c2f23e3572d3c2a0f087b243380de3e0b581186193d286a",
+          "receiptDriveFileId": "1F5jwEHuPFVLbAFWMdt7NaCCnC2VU0Ftx",
+          "note": "r1 PASS with one minor note on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9111.00-L146r2-reviewer-sonnet-L146.json",
+          "result": "PASS",
+          "sha256": "7ec79d8a7d1be94bdbc01f6e92cb69a04008923afb643928a9337ff3e2033b64",
+          "payloadSha256": "1fb890ff348d9001f4a09c33a04a096ffc0547f5ae84ab3c501e5d5feb6998cc"
+        }
+      }
+    },
+    {
+      "id": "29-1229.03",
+      "title": "Urologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L146",
+      "authorBatch": "L146",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1229.03-L146.json",
+        "sha256": "d29b607b00fd4ccdb1f1569e8e4ad262e41331a545d6255b417c6290b747a9bf",
+        "bytes": 71758,
+        "driveFileId": "1I1-gQfUTv5mkcyrZr7SYlLPqU1FT3k07",
+        "receiptFile": "LEAN-29-1229.03-L146-receipt.json",
+        "receiptSha256": "bdf2fe6a93e34d4a33ce775bbf48cf42156cc79b86c2b961994c2e79c33b35d9",
+        "receiptDriveFileId": "1uK-BuxRPwQOBtTPb9j6okclEl2xkQZp7"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L146",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1229.03-L146-reviewer-sonnet-L146.json",
+        "sha256": "31f8e3fcec98ddb756d105c2c122a227d4d9d1c20f8716ccf80a24d7d133b111",
+        "branchPath": "reviews/LEAN/REVIEW-29-1229.03-L146-reviewer-sonnet-L146.json",
+        "driveFileId": "1EUKwrlXy-TGNwShREDwjDvG2wWU9f1qB",
+        "receiptSha256": "6820e425d18db7ef7ed9907abf2c3078cdef1267a4f8ca6481583b520a1cfd2c",
+        "receiptDriveFileId": "194Iyyht251pjBhqJ4lt0j74WriDUCLW5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 45.4, relevance.csv:461). No r2: the reviewer's scripted search of the dossier found it makes no export claim, so the 43-9111.00 correction did not reach it. Rated set: all 14 Core tasks (no Supplemental). Both partials (17286 directing staff, 17285 referral records) match L118r2, L136r2, L130r2 and L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3); the author names the one conflicting precedent, L125r2 17098, with a reason (this practice employs its own nurse). Clinical acts are missing under D-395/D-396. Gaps (from the dossier): 0 covered; 2 partial (17286, 17285); 12 missing (17295, 17294, 17293, 17283, 17289, 17287, 17284, 17288, 17291, 17290, 17282, 17292). Not a supersession: 29-1229.03 was never lean-certified before.",
+        "minorFindings": [
+          "No minor finding: the reviewer's four findings are notes with fix none."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L146-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L146; supersedes followups.json)",
+    "sha256": "170e560c21c8a714c0a77d85acaf4e9bdc8a665cf0cbb11aeb22538a0abde6ae",
+    "driveFileId": "1za1QfaeqtlWSfWohqM---e8AmBfMbuzB",
+    "receiptSha256": "273c926d5b7dd8e8b8aac3cf6ef99f3821971e0bc775f72f7c421768f1200bf3",
+    "receiptDriveFileId": "1Wpr2G8rJFt8CzY5TkHQFfCODyX9v2orT",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One NEW follow-up row, accepted by the reviewer as new against WORK-LEDGER (follow_ups, in_flight, owner_queue), PROGRAMME-PLAN-001.json and every followups file of the earlier batches: FU-ATLAS-DATA-EXPORT-GAPS (web, S, P3): the contacts export carries no custom field values (a fixed 31 columns, contacts-export.ts:5-37), and no bookings page offers a period or filtered export (bookings, schedule and calendar pages hold no csv, xlsx, download or Blob( line); both claims verified by the reviewer.",
+      "followups-r2.json supersedes the r1 followups.json (sha256 0b47466e7b92b4a50ac7f816ba7d5357f45eba10172e8cdaefcb8fcc451eff2d) and is recorded as LEAN-L146-followups.json; it adds the per-contact export clause to FU-ATLAS-DATA-EXPORT-GAPS and names the r2 dossier as its source, rechecked by the reviewer. The r1 dossier of 43-9111.00 and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:695 and :461); tier B counts as tier A does in v1_leanCertified.",
+    "43-9111.00 r1 passed review with one minor and was corrected as r2 (r1 PASS kept as notes.priorReview; r1 payload sha256 d3d2de1b855b23ccdeaa0af9100737a07ca44323b713ac9113a6e4460d027b43); 29-1229.03 is certified from r1 (no r2: a scripted search confirmed it makes no export claim). The r2 PASS review and both r1 reviews are kept in reviews/LEAN. The r1 payload of 43-9111.00 is superseded by r2 and was neither uploaded nor certified.",
+    "Authors: author-L146 (r1, and the 29-1229.03 payload) and author-L146r2 (the 43-9111.00 r2 payload and followups-r2.json); reviewer reviewer-sonnet-L146 (claude-sonnet-5-5); recorder recorder-L146. No session is two of these.",
+    "43-9111.00: all six partials tested hard by the reviewer against L025 7366, L088 and L140r2 and upheld. 29-1229.03: both partials match L118r2, L136r2, L130r2 and L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3); the one conflicting precedent, L125r2 17098, is named with a reason; clinical acts are missing under D-395/D-396.",
+    "One NEW follow-up row, accepted by the reviewer as new against WORK-LEDGER (follow_ups, in_flight, owner_queue), PROGRAMME-PLAN-001.json and every followups file of the earlier batches: FU-ATLAS-DATA-EXPORT-GAPS (web, S, P3): the contacts export carries no custom field values (a fixed 31 columns, contacts-export.ts:5-37), and no bookings page offers a period or filtered export (bookings, schedule and calendar pages hold no csv, xlsx, download or Blob( line); both claims verified by the reviewer.",
+    "followups-r2.json supersedes the r1 followups.json (sha256 0b47466e7b92b4a50ac7f816ba7d5357f45eba10172e8cdaefcb8fcc451eff2d) and is recorded as LEAN-L146-followups.json; it adds the per-contact export clause to FU-ATLAS-DATA-EXPORT-GAPS and names the r2 dossier as its source, rechecked by the reviewer. The r1 dossier of 43-9111.00 and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 290,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A160-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 292
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

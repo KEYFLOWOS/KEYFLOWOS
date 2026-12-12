@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L146",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.03-L146.json",
+  "sha256": "d29b607b00fd4ccdb1f1569e8e4ad262e41331a545d6255b417c6290b747a9bf"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0b47466e7b92b4a50ac7f816ba7d5357f45eba10172e8cdaefcb8fcc451eff2d"
+ },
+ "result": "PASS",
+ "checked": "Urologists 29-1229.03 only. Hashes matched; lean_check LEAN_OK. O*NET 31.0: all 14 Core task texts, IM values, ranks and ties (no Supplemental), software rows 23372-23403 (32 rows; 26 Medical software, 7 Hot, 1 In Demand = Epic Systems), rows 23373, 23379, 23380, 23382, 23387, 23391, occupation_data.csv:461. Product on f5039c63dc (origin/main unchanged), git archive: all 126 cited paths resolve and are in range. Searches reproduced by script on the same 3,335 files: urolog, prostat, cystoscop, catheter, lithotrip, erectile, incontinen, infertil, whole-word PSA, brachytherap|cryotherap, fluoroscop|radiograph|x-ray all 0; surg 3 lines/2 files (surge, surged); patient 13/8; matchIndustryTemplate called only at onboarding-concierge.service.ts:622 and a script repeating the matcher gives no keyword hit for the six phrases (fallback Consulting). Read the booking.completed chain (rebook 42 days, invoice draft only when priced, Post-Booking Feedback task, Suggest rebooking at 2+, optimizer notification, completed email, review email at 3 days on every completed booking with a contact email, invoice.paid second job, Do Not Contact refusals), the five booking.* emitters and bridge pattern, calendar_event emitter versus /^calendar\\./, Time Off filing map and approve route, document controller, Asset Registry panel and reminder, plan limits (staff 1/5/unlimited, warehouses 0), warehouse guard, compliance page and recordConsent (no web caller), privacy tier route (no web caller), contact-media OCR route (no web caller), contact relationship types, network-tab-panel (imported by no page), crm_network hidden entry, Staff and Front desk presets. Certified or reviewed cross-references (L118r2 7809/7810/7813/7814/7815, L125r2 17098/17101/22820, L129r2 17212, L130r2 18531, L133r2 17297/17300, L136r2 22717/22720/22721/22728/22729/22730, L141r2 19252) exist with the statuses stated. Plan and ledger ids and line numbers (OQ-A2-02/03/07, D-381, D-395, D-396, PROGRAMME-PLAN items) read at the cited lines. Rating rule tested on both partials and the reverse check on the twelve missing rows. No follow-up is added; the held gaps were checked to exist in the named batches.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Facts checked and correct, including every status. 12 missing rows are clinical, diagnostic, surgical or prescribing acts, or teaching and consulting, rated missing under the rating rule and D-395/D-396 (1), each with only what the product holds around the act. The 'Do Not Contact stops the two emails but not the tasks, rebook reminder or notification' and 'invoice draft depends on price, review email does not' statements are right. The journey's clinical branches and the clinical approvals are labelled 'clinical; author judgement'. Medical Board of Trinidad and Tobago appears only as the owner's fact D-396 (5), not as a rule; ttNote and licensing are UNVERIFIED; health data is not called regulated.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Partials 17286 and 17285 are defensible. 17286 is rated on the coordinating half only (staff invited at team write, bookable staff with weekly availability, booking names a staff member, staff filter, Time Off request needing operations write), bedside and theatre direction missing; same shape as certified L136r2 22721 and L118r2 7815 (and L129r2 17214 partial). 17285 is rated on the non-clinical half (specialist as contact with Tags, Gmail covering note, due-date task), with the typed link, consent, referral record and attachment honestly marked not held; same shape as L136r2 22728, L118r2 7813, L130r2 18531 and L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3). The author names the one inconsistent precedent (L125r2 17098 missing) and gives a reason (this practice employs its own nurse). The reverse error (a missing row that should be partial) is not present: 17283 names histories only, 17284 is clinical advice, 17282 is teaching, 17291's calendar date is listed and not counted.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess, approvals and ownedEvents are honest. The document generator is used only by the urologist with operations write and settings read as the door; the nurse (Staff preset, operations read) and front desk get none and cannot file Time Off, as stated. Approval filing and the Time Off rule are correct; Staff preset bookings write, read elsewhere, settings/team/ai none; Front desk preset bookings write and crm read only, so the grants on the permission grid are needed. ownedEvents lists only 'booking.', which has real emitters (created :1939, confirmed :691, completed :713, cancelled :735, no_show :760) forwarded by the flow bridge; appointment., claim., coding. and calendar_event. are correctly not claimed. Upload wording ('images, PDF, CSV and Excel files among others'; 'v1 uploads include ..., not a complete list') is not written as complete, and the contact scan route does not file the image on the contact.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: none added, none needed. The practice gaps (rota, several staff on one case, reassigning bookings, registrations, supplies used per case, equipment servicing, referral with consent, filing a document on a record, follow-ups after a sensitive visit, template match by substring) each exist in the named batch drafts (L004, L002 with L020, L006, L001, L003, L078, L011, L129, L031) or in the plan and ledger items cited (MD-HR-ROSTER-SERVER, MD-HR-LEAVE-SERVER, S3-E6-CREDENTIAL-SERVER, MD-INV-BATCH-EXPIRY-SERVER, MD-KNOW-SOP-REGISTER-SERVER, H1-E8-REFERRAL-SERVER and its partner-business-only scope, S3-E7 consent items, MD-PARTY-ROLES-DESIGN, MD-INT-CONTRACT-DESIGN, MD-PRIV-NOTES-RULE-SERVER, KP2-HEALTH-INTAKE-BAR-*, FU-REVIEW-REQUEST-CONSENT) at the cited lines; OQ-A2-02, -03 and -07 are open at :9180, :9188, :9220. Clinical gaps are restricted by D-395/D-396 (1).",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L146",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9111.00-L146.json",
+  "sha256": "d3d2de1b855b23ccdeaa0af9100737a07ca44323b713ac9113a6e4460d027b43"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0b47466e7b92b4a50ac7f816ba7d5357f45eba10172e8cdaefcb8fcc451eff2d"
+ },
+ "result": "PASS",
+ "checked": "Statistical Assistants 43-9111.00 only. Hashes matched; lean_check LEAN_OK. O*NET 31.0 CSVs: all 10 Core task texts, IM values and ranks and ties, the 6 Supplemental ids and IMs, software rows 28430-28474 (45 rows; 22 Hot, 4 In Demand: C#, Python, R, SAS; 11 Analytical or scientific rows), each cited software row, occupation_data.csv:695. Product on f5039c63dc (origin/main unchanged after git fetch), read from a git archive: all 153 cited paths resolve and are in range; I read the lines for the Reports door (nav-config:247, both modules needed), report tabs, Revenue Reports presets/panels/CSV, export-pdf key metrics, accountant ZIP contents and revenue-read guard, Data quality kinds and 180-day default, Expenses flags, contact form/import/export, Gmail DTO, rich-text toolbar and compose loop, calendar dialog, sandbox 410 routes, v1 hidden-module entries, Staff/Front desk/Bookkeeper presets, approval filing map, document controller. Search counts reproduced by script on 3,335 files (same extensions and exclusions, word-start terms): actuar 0, questionnaire 0, chi-square/t-test/p-value/anova 0, survey 10 lines/5 files, standard deviation|stddev 25/6, median 18/7; margin-by-product 0 in apps/web/src; csv/xlsx/download/Blob( 0 in bookings, schedule, calendar; 'custom' 0 in contacts-export.ts (31 columns); stats-engine's three functions called by one spec only; revenue-intelligence-section imported by no file. Bookings Performance tab: server sends only totals, completed, cancelled, noShowRate and time series, so utilisation, average booking value, top services, top staff read 0/empty (correct). The four final word fixes and the plans.ts:361 and team/page.tsx short cites resolve correctly. Rating rule tested on all six partials against precedent (L025 7366, L088 20557, L140r2 2830) and the reverse check on the four missing rows. FU-ATLAS-DATA-EXPORT-GAPS checked against WORK-LEDGER.json (361 follow_ups, 106 in_flight, 171 owner_queue), PROGRAMME-PLAN-001.json and every followups*.json in lean-L0*/L1*/rp-dossier-purpose.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Facts checked and correct. O*NET: every task, importance, rank and tie, tool row and count. Rating: 9795, 9791, 9792, 9793, 9790 and 9789 are each partial because a reachable page does part of the duty itself. 9795: Contacts page, custom fields, merge with 24-hour undo, Data quality fixes. 9791: Reports page fixed reports and charts (the rule's 'a reachable page computes part of the figures' clause). 9792: Data quality scan on contacts (invalid email/phone, missing required, stale, suspected duplicate) and the Expenses missing-receipt and duplicate flags, consistent with L025 7366 partial. 9793: Reports PDF/CSV, accountant ZIP (download or email, revenue read), Revenue Reports CSV, contacts export (CSV, Excel, vCard, PDF), expenses CSV, document page text download/print (owner holds operations write), consistent with L088 20557 and L140r2 2830. 9790: Revenue Reports presets, Expenses & Profitability totals, key metrics counts. 9789: contact form/import, expense form with receipt extraction. Missing rows 9788, 9794, 9796, 24048 are right under the rule: the Reports averages, margins and rates are fixed summaries counted on 9790/9791, and the sandbox run routes return 410 with no web caller. No hidden module is counted as coverage; Time tracking, Payroll, API keys, Webhooks, Campaigns and CRM sequences are named as deferred.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess, approvals, ownedEvents and licensing are honest. The document generator is given only to the Owner with operations write and settings read as the door; the clerk has operations read and no generator. Reports needs revenue and analytics read (every named module must be open). Bookkeeper preset leaves out analytics, as stated. ownedEvents is empty and no emit( exists in the named files. ttNote and licensing are UNVERIFIED and name no statistics office, census rule or data-protection law; no data is called regulated.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-DATA-EXPORT-GAPS: both claims hold (contacts list export has a fixed 31 columns and no custom field or free key-value 'custom' data; no bookings page exports and the Reports figures are counts by status). The row and its 'every export path' survey omit one more v1-reachable export: the per-contact privacy export on the contact detail page (contact-detail.tsx:238-247, POST contacts/:contactId/export, a ZIP holding bundle.json with that contact's profile, notes, tasks, quotes, invoices and bookings). It is one contact at a time and JSON, so neither claim is disproved and the row stays new, but its text should name it so a later reader does not think no record of a contact's bookings can leave the product.",
+   "fix": "Add a sentence to the row note: a single contact's own data, including their bookings, can be exported as a ZIP from the contact page (contact-privacy.controller.ts:106, contact-detail.tsx:238); this is not a period or filtered export."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: FU-ATLAS-DATA-EXPORT-GAPS is NEW. No follow_up, in_flight or owner_queue row in WORK-LEDGER.json, no PROGRAMME-PLAN-001.json item and no followups*.json row in lean-L0*, lean-L1* or rp-dossier-purpose is a contacts-export-with-custom-fields or bookings-CSV row. The only 'export' hits are FU-L-050, FU-L-081, FU-L-084 and NAV-B-HIDE-ALIASES (unrelated), V1-FU-REPORTS-ZONED-RANGE-SERVER (file names for CSV/PDF), and H1-BETA-TENANT-EXPORT (full tenant export, correctly kept apart). JOURNEY-SETTINGS-CRM-HYGIENE (WORK-LEDGER.json:5933) is about keeping or hiding hygiene pages, not export. Referenced rows (QUESTIONNAIRE, REPORT-TABS-TRUTH, ITEM-SALES-MIX, CUSTOMER-PROFILE-BREAKDOWN, CONTACT-FIELD-FILTER, BUSINESS-CORRESPONDENCE, MEETING-SCHEDULE) exist in the named batches. Lane web, size S, P3 acceptable.",
+   "fix": "none"
+  }
+ ]
+}
