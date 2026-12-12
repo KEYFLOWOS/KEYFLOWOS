@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L055",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5041.00-L055.json",
+  "sha256": "d60c51b0504aa76a09634de27dd97858921a0e1fa069f78d69c334f0cbee9b74"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "69ed7ea4f54b985124481e910ae80bbf24b4f233b2d39e144fcb8904a13568d6"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three payload hashes matched. lean_check LEAN_OK. O*NET checked by script against the pinned CSVs: all 11 tasks (ids, text, Core type, IM importance, task_statements and task_ratings row numbers), the 4 set-aside rows (24047, 11318, 11316, 11319), the 7 tools and the In Demand row (Office, :27628), the 13 software rows and description :676 are correct. Product read on origin/main 9f09892fa: every cited path:line (about 60) matches, including bookings.controller 136-141, 159-161, 168-172, 202-232 (contactId required 213-215), bookings.service 1359-1373 (a staffed booking clashes on staffId, which the row says), schema 2714-2730, 3672-3677, sw.js 223-250 (same-origin, hedged as not run), v1-modules 188-199 and 585-601, Staff preset team/page.tsx:114,126. A schema search for meter, odometer, consumption and tariff finds nothing but 'parameters', so the 'no meter model' claim holds; no repeat booking exists in bookings. Statuses are truthful (0 covered, 10 partial, 1 missing). roleAccess, approvals (null limits, judgement flagged) and licensing (UNVERIFIED) are honest. ownedEvents 'booking.' has real emitters (1939, 713, 735, 760, 1784) and the intended meter. prefixes are marked unemitted. No claim that a bookable resource cannot be booked, no payment-terms or Gmail-format claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11309/11312 call booking notes 'free text that nothing reads'. Notes are read in the contact's bookings page, the calendar drawer and the WhatsApp booking confirmation (whatsapp-notifications.listener.ts:34 sends booking.notes to the customer as the appointment text), so a reading or finding typed into notes at booking creation can reach the customer. The substance (no report, invoice or export reads them) holds.",
+   "fix": "Say 'no report, invoice or export reads it' and note that a booking's notes are shown to the customer in the WhatsApp confirmation."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the meter reader no settings entry although nothing here needs the document generator, so no defect; the billing clerk has revenue write only. Nothing to fix beyond noting the clerk would need settings read plus operations write to reach the generator if used.",
+   "fix": "none"
+  }
+ ]
+}

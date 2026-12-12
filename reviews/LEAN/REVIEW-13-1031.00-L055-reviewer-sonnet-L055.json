@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L055",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1031.00-L055.json",
+  "sha256": "2e32767aa626d7629e7962e7aaf8c2491aa45340afc53266aa1915d809031493"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "69ed7ea4f54b985124481e910ae80bbf24b4f233b2d39e144fcb8904a13568d6"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three payload hashes matched. lean_check LEAN_OK. O*NET checked by script against the pinned CSVs: all 18 tasks (ids, text, Core type, IM importance, row numbers), the 9 tools (rows 3172-3244 hold 73 rows; the four In Demand rows are Excel, Office, Outlook and Xactimate at 3228-3230 and 3243), description :65, the 2 untyped Analyst rows 1300-1301 and the set-aside and Supplemental tasks are correct. Product read on origin/main 9f09892fa: every cited path:line matches, including approval.controller 49-74 and 134-137 (decide needs operations write), approvals/page.tsx 146-155 (no payload sent), 385-389, 397-398 (approver IDs), documents.controller:21, document-taxonomy:284, expenses/page.tsx:353-361 (client-side vendor and amount duplicate flag; no server duplicate check found), finance.controller 153-156, commerce 1291-1297, 1588-1590, 2230-2232, authority-matrix.types 95-101 (enabled false), flow-router:78 and bridge :129 (claim. forwarded, nothing emits claim.; the only commerce 'claim' event is invoice.payment_claimed), ownedEvents emitters (crm.service 989, bookings 1939, approval-request.service 267, 353, 559), v1-modules 160-168, 188-199, 585-601, 724-739, 840-849. Schema search for insur and models named Claim finds only schema.prisma:6493-6494. The document generator is correctly described as reachable (Settings > Business profile > Outputs, documents-tab.tsx:287-291) and as needing operations write; the adjuster is given operations read and the examiner write, consistent with that. Statuses are truthful (0 covered, 14 partial, 4 missing). The dossier keeps insurer policy administration, cover decisions, claim settlement and reserves out of scope in the scope statement, every affected row and the followups, points to L016 FU-ATLAS-POLICY-BOOK, and proposes no insurer feature. The 21418 and 21420 references to L054 FU-ATLAS-INSURED-REPAIR point to the right draft (repairer side, assessor approves estimate). licensing and T&T are UNVERIFIED and not stated as fact. No payment-terms, bookable-resource, Gmail-format or 'uploads only' false claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess lists no settings entry for the adjuster although Outputs sits under Settings (nav-config.ts:268-280); the dossier's claim that the adjuster cannot use the generator without operations write is correct, so this is only the nav door.",
+   "fix": "Add settings read for any role meant to use the generator."
+  },
+  {
+   "severity": "minor",
+   "text": "Out of this batch: the existing L016 FU-ATLAS-POLICY-BOOK note says the genesis document template's 'writes are hidden (documents.controller.ts:21)', which is the old false 'document writes are hidden' claim; L055's amendment does not repeat it.",
+   "fix": "Correct in L016 when next revised."
+  }
+ ]
+}

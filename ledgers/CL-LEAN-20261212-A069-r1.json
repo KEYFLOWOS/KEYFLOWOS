@@ -1,0 +1,146 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A069-r1",
+  "ledgerSequence": "A069",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L055",
+  "timestampUtc": "2026-12-12T08:34:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L055",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-5041.00",
+    "13-1031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-5041.00",
+      "title": "Meter Readers, Utilities",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L055",
+      "authorBatch": "L055",
+      "payload": {
+        "file": "LEAN-43-5041.00-L055.json",
+        "sha256": "d60c51b0504aa76a09634de27dd97858921a0e1fa069f78d69c334f0cbee9b74",
+        "bytes": 28172,
+        "driveFileId": "1a9U3JWhvn97Ueiqz4nBUHM2p3RjBOnXa",
+        "receiptFile": "LEAN-43-5041.00-L055-receipt.json",
+        "receiptSha256": "8f1c34c5b6da0c73728a8c959771175562ec839469db5db9f437c6782e93e300",
+        "receiptDriveFileId": "1dVNaJK7600a2J2w2_LQf8QLodTwBub8S"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L055",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-5041.00-L055-reviewer-sonnet-L055.json",
+        "sha256": "317da06a3fadc626bd7ce4bdc8030311372bdc32e0566bddc3528a79e4623b5b",
+        "branchPath": "reviews/LEAN/REVIEW-43-5041.00-L055-reviewer-sonnet-L055.json",
+        "driveFileId": "1TqEtI1BK_kN9GXIpoAkyjJ2VdQzeG91p",
+        "receiptSha256": "814817ab8852540539b818d59c0f9ed54b7f3d7dfc0cf096b72faed3a4ac7288",
+        "receiptDriveFileId": "1ia0hYhpMGucmPkadLgVRz2EUqo4rDM3c",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time (r1), no hold.",
+        "minorFindings": [
+          "43-5041: 'nothing reads booking notes' is too wide; booking notes go to the customer in the WhatsApp booking confirmation (whatsapp-notifications.listener.ts:34). The substance (no report, invoice or export reads them) holds.",
+          "Neither dossier lists a settings-read door to the document generator (Outputs sits under Settings); the reviewer notes a role meant to use the generator would need settings read as well as operations write."
+        ],
+        "verified": [
+          "FU-ATLAS-METER-READINGS was verified new: no row in WORK-LEDGER, PROGRAMME-PLAN-001 or the earlier lean followups names a meter, a reading or consumption billing."
+        ]
+      }
+    },
+    {
+      "id": "13-1031.00",
+      "title": "Claims Adjusters, Examiners, and Investigators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L055",
+      "authorBatch": "L055",
+      "payload": {
+        "file": "LEAN-13-1031.00-L055.json",
+        "sha256": "2e32767aa626d7629e7962e7aaf8c2491aa45340afc53266aa1915d809031493",
+        "bytes": 42171,
+        "driveFileId": "1PpBonSP6PCDaepzcvAlHE4lc3QGcS8Nj",
+        "receiptFile": "LEAN-13-1031.00-L055-receipt.json",
+        "receiptSha256": "13b427dacaa31e52734bae132e64ee1456bc8089570ffa028b887bd2e3ab230b",
+        "receiptDriveFileId": "1KA1nzpI_r9pwJXSN6mQ4LJYRucmdCgQ7"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L055",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1031.00-L055-reviewer-sonnet-L055.json",
+        "sha256": "edee3a9df04506d099d0596ba1be3a19f1fc0f1e157b4179acb23ae0434eb627",
+        "branchPath": "reviews/LEAN/REVIEW-13-1031.00-L055-reviewer-sonnet-L055.json",
+        "driveFileId": "1XBh9ED8Pk2xKDLIQNusMMna4s_dAPGyZ",
+        "receiptSha256": "3a0269c8b33db2dd3e78354a3cc305bdab5ab8bc52d30a69ab8ed6627b756f71",
+        "receiptDriveFileId": "1-saGTVtHR6A37tPkB-IfNfEg-5_mvPD2",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time (r1), no hold.",
+        "minorFindings": [
+          "Neither dossier lists a settings-read door to the document generator (Outputs sits under Settings); the reviewer notes a role meant to use the generator would need settings read as well as operations write.",
+          "The existing L016 FU-ATLAS-POLICY-BOOK note repeats the old false 'document writes are hidden' claim (documents.controller.ts:21; one of the Task #8 correction-sweep rows); L055 does not repeat it."
+        ],
+        "verified": [
+          "13-1031 keeps insurer features (policy administration, claims settlement as an insurer, reserves) out of scope under L016 FU-ATLAS-POLICY-BOOK; no insurer feature is proposed.",
+          "13-1031 references L054's FU-ATLAS-INSURED-REPAIR draft (the repairer's side of an insurer-paid repair) under task 21420."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L055-followups.json",
+    "sourceFile": "followups.json (batch folder L055)",
+    "sha256": "69ed7ea4f54b985124481e910ae80bbf24b4f233b2d39e144fcb8904a13568d6",
+    "driveFileId": "14pG2ccyFbfPZnO2mYzbZKTGoKEeg6tfb",
+    "receiptSha256": "fe79b1c52faac1fc7e3e9913555b0872fb11a271bebc49b00dde3547b1174d5c",
+    "receiptDriveFileId": "1kXBTupKwY-zSqIjNE53M5SeUkFeEV19_",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-METER-READINGS was verified new.",
+      "Reviewer minor note on 43-5041: 'nothing reads booking notes' is too wide; booking notes go to the customer in the WhatsApp booking confirmation (whatsapp-notifications.listener.ts:34).",
+      "Reviewer minor note: neither dossier lists a settings-read door to the document generator.",
+      "Reviewer minor note: The existing L016 FU-ATLAS-POLICY-BOOK note repeats the old false 'document writes are hidden' claim (documents.controller.ts:21; one of the Task #8 correction-sweep rows); L055 does not repeat it.",
+      "13-1031 keeps insurer features out of scope under L016 FU-ATLAS-POLICY-BOOK.",
+      "13-1031 references L054's FU-ATLAS-INSURED-REPAIR draft."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 106,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A068-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 108
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
