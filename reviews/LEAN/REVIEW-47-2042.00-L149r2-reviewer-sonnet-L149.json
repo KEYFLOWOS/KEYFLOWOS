@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L149",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2042.00-L149r2.json",
+  "sha256": "5f81884b11c6401123fdad9822a23c8ba6ac42aadbb05090513bcbba754587a1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a3c1d23295c8fb7922843b3ecccf06ff78ffa31960ba1addc1c4e1c4753da163"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-2042.00-L149-reviewer-sonnet-L149.json",
+  "sha256": "5159747f058da9800375a6c00227e40395db7921c91b58bf7e518654a8f08b81",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Hash matched; lean_check LEAN_OK. Recursive script diff of r2 against r1: only scopeStatement (the seam sentence, by character diff: case-insensitive wording, 7 replaced by 34 lines in 16 files, 23 in 12 after dropping 'seam review' lines, 4 in 3 after also dropping W11A-SEAM-REPAIR and ROUTE-FIX lines, the three remaining cites added, 'none of the 34 is a flooring seam'), derivedFrom (r2 note), timing.finalCheckUtc.note (cite count withdrawn) and the new timing.r2Utc differ; every other key, including all 14 productGaps statuses, coreDuties, roleAccess, approvals and ownedEvents, is identical. Counts re-run by script on f5039c63dc over the same 3,369 files: seam 34/16, 23/12, 4/3 (the 4 lines are langfuse.service.ts:14, capability-map.service.ts:24, ONTOLOGY.json:1491 and 1581, none a flooring seam); 11 domain terms 0 lines each; floor 53 in 29; square-measure 1 in 1; distinct full-path cites in r2 93, 0 out of range; O*NET 14 tasks all Core (13754-13767), 126 rating rows (120530-120655), 13 software rows, 2 Hot, 0 In Demand, 8 named and 5 left out, 0 emerging tasks. All reproduce as labelled.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired: the seam count now reproduces as labelled and the withdrawn cite count is restated as 93, which reproduces. No status, row or count changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "finding-other-dossier",
+   "text": "The r1 29-1022.00 dossier (hash a9978ca8...) states in timing.finalCheckUtc.note '156 and 98 unique full-path cites' for both dossiers; the 156 does not reproduce for 29-1022.00 (my script: 143 distinct cites; the author's recount: 142). Its other counts reproduced (3,369 files, all search counts, O*NET counts). The stray number is in a timing note, not a product or O*NET fact; the r1 PASS did not catch it.",
+   "fix": "Correct the number in a 29-1022.00 r2 (or restate it as the reproducible count) if the owner wants every stated count to reproduce."
+  }
+ ]
+}

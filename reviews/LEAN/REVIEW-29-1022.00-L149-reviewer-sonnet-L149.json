@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L149",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1022.00-L149.json",
+  "sha256": "a9978ca8985bbdb85bb71b26e6f2a09abdb6b99ffe0a42f3df27aa00f03106d1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a3c1d23295c8fb7922843b3ecccf06ff78ffa31960ba1addc1c4e1c4753da163"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched; lean_check LEAN_OK. O*NET 31.0 by script against the pinned CSVs: 15 tasks at task_statements.csv:8340-8354, 12 Core, task text, Task IDs, IM values and task_ratings rows for all 12 Core duties, 135 rating rows (72974-73108), 10 software rows 22314-22323 with the 6 tool rows, 6 graphics / 3 medical / 1 development counts, none Hot or In Demand, occupation_data.csv:415, emerging_tasks.csv:168, importance ranks and no ties; relevance.csv:415 tier B 44.8. Product on f5039c63dc (git archive of origin/main, fetched; origin/main unchanged): all 143 unique path:line cites exist and were read, and about 90 key lines read against the claims (booking drawer Complete on CONFIRMED only, booking.completed chain and 42-day rebook, review-solicitation email needs a contact email and invoice.paid path and once-per-booking key, Do Not Contact refusals, booking-confirmation fields, stock adjust note rule and storefront write, Free plan warehouses 0 and the warehouse plan limit, document generator operations write, Time Off filing, Staff and Front desk presets, calendar dialog fields, Gmail DTO to/subject/htmlBody and rich-text EmailEditor, Asset Registry fields, v1-modules hidden keys, D-395/D-396/D-381/D-399 text, OQ-A2-02/03/06/07 and OQ-MD-02 rows, 12 plan items todo with matching titles). Search counts reproduced by script on the 3,369-file set (all 0-line patterns, dentist 2/2, tooth 1/1, patient 13 lines in 8 files). Onboarding matcher replayed for all 9 terms: all fall back to Consulting. Absolute-word sentences (68 listed by script, about 30 checked against code, including no per-service text in the confirmation email, no web caller for privacy tier, recordConsent and the healthcare-privacy consent route, no warehouse on Free, no booking path takes stock out, no attachment on Gmail send, no contact/attendee on the calendar dialog, no approval step on refund and stock adjustment, only the booking drawer Complete button, the quote-to-invoice not linked to the booking). Rating: all 12 rows missing; 9373 is collaboration/planning, which L058, L115, L116, L124, L135r2 rated missing, and it is not the referral act that L146 17285, L147 18446 and 17160 rated partial, so the missing rating governs; a recount by script gives 0/0/12. Journey branches and approvals are labelled clinical; author judgement. ownedEvents booking. and quote. both have v1 emitters; no hidden module is called usable or counted as coverage. followups.json: no new row and no amendment; every named draft exists in the batch named; the WORK-LEDGER term searches reproduce (106/361/171 rows).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: every O*NET fact, all 12 gap statuses (0 covered, 0 partial, 12 missing), the 9373 call (collaboration to plan treatment is missing like L058, L115, L116, L124 and L135r2, not a referral partial like L146 17285 or L147 18446 and 17160), roleAccess (operations write for the owner who uses the document generator; the assistant has operations read and is not given the generator or Time Off filing), approvals filing levels, ownedEvents (booking., quote.), the Do Not Contact and review-request wording (the review email depends on a contact email, only the invoice draft on price), UNVERIFIED T&T and licensing with no named statute or board beyond the D-396 (5) owner fact, and the held-gap claims in followups.json.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess lists ai none for the practice owner while roleAccessNote says the owner role defaults to admin on every module but connect; the line is a recommendation under OQ-A2-07 and D-381, but the note does not say it is a deliberate restriction below the default.",
+   "fix": "Optional: add 'ai none is a deliberate restriction below the owner default' to roleAccessNote."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9370 and others say 'no stock record can be kept' on the Free plan; true for a new stock location (plans.ts:357 warehouses 0 with the warehouses plan limit, marketplace.controller.ts:126), worded as an absolute but supported.",
+   "fix": "none"
+  }
+ ]
+}

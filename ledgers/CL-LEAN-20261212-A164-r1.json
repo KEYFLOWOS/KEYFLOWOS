@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A164-r1",
+  "ledgerSequence": "A164",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L149",
+  "timestampUtc": "2026-12-12T23:25:46Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L149",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1022.00",
+    "47-2042.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1022.00",
+      "title": "Oral and Maxillofacial Surgeons",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L149r2",
+      "authorBatch": "L149",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1022.00-L149r2.json",
+        "sha256": "fc01fc3ae4fecb227a28f5cecc1061b9c666d380620c92df68bb8350ca1185e4",
+        "bytes": 78326,
+        "driveFileId": "19_rmYZXrSdsNeisGwylJkSuRs1_gouny",
+        "receiptFile": "LEAN-29-1022.00-L149r2-receipt.json",
+        "receiptSha256": "3b5838243e84846cc6f1f8bc7d25b38e40680078d675735a378fd68ddcda8f52",
+        "receiptDriveFileId": "1AI4RSkHgyixlU9HnMOkp_bsCnr6N-xou"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L149",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1022.00-L149r2-reviewer-sonnet-L149.json",
+        "sha256": "5c413454ee3378dc446a52068229cbe4ea87b55078f7d8a19f905ff5f6d87733",
+        "branchPath": "reviews/LEAN/REVIEW-29-1022.00-L149r2-reviewer-sonnet-L149.json",
+        "driveFileId": "18WzizkfoXhPNWT3S2-GOwyVl2mUUrr8w",
+        "receiptSha256": "8bd1464c42cfffe0718dba140d53e8447227fe174fad3ea17dd19509f9a19a96",
+        "receiptDriveFileId": "1RzXxODLHlFrxNYpWr0d28hfggDdR4Acw",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.8, relevance.csv:415). The r1 payload (LEAN-29-1022.00-L149.json, sha256 a9978ca8985bbdb85bb71b26e6f2a09abdb6b99ffe0a42f3df27aa00f03106d1, by author-L149, not certified and not uploaded) passed review first time with minor findings. Why r2: its r1 timing note (timing.finalCheckUtc) stated \"156 and 98 unique full-path cites\", which did not reproduce for this dossier (143 distinct cites by the reviewer's script); the reviewer found this on the 47-2042.00 recheck and recorded that the r1 PASS missed it (finding-other-dossier in the 47-2042.00 r2 review). We certify no stated count that does not reproduce. The r2 change (author-L149r2): the r1 cite count is withdrawn and timing.r2Utc restates it as 143 distinct full-path cites, all in range (0 out of range; the author's first recount of 142 missed the second line after 'and' in the bookings.service.ts '1012 and 2555' cite), with every other count (domain-term searches, matcher replay, O*NET counts) re-run by script and reproducing as labelled; no row, rating or other text changed (only derivedFrom and timing differ from r1). The same reviewer rechecked r2 (script diff against r1 and counts re-run by script on KEYFLOWOS f5039c63dc) and passed it. Rated set: the 12 Core tasks (task_statements.csv:8340-8354; 15 tasks, 12 Core, 3 Supplemental not rated). All 12 tasks are missing; the reviewer held that 9373 (collaborate with dentists and orthodontists to plan treatment) is a collaboration row and stays missing, as L058, L115, L116, L124 and L135r2 rated it, over the referral partials (L146 17285, L147r2 18446 and 17160); clinical acts are missing under D-395/D-396. Gaps (from the r2 dossier): 0 covered; 0 partial; 12 missing (9370, 9371, 9372, 9376, 9373, 9374, 9375, 9378, 9377, 9380, 9379, 24032). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1022.00 was never lean-certified before.",
+        "minorFindings": [
+          "r1 review minors (roleAccess lists ai none for the practice owner without saying it is a deliberate restriction below the owner default; 'no stock record can be kept' on the Free plan worded as an absolute but supported by plans.ts:357 and marketplace.controller.ts:126) stay in the r1 PASS review as backlog; payload not edited for them.",
+          "Reviewer note on r2: the r1 cite-count finding is repaired and the count reproduces; no status, row or count changed. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1022.00-L149-reviewer-sonnet-L149.json",
+          "result": "PASS",
+          "sha256": "02fcabd600a362c59e85bce1b3ca0d6ea622cb76d7d20d4d4cd45c45a56a28d9",
+          "payloadSha256": "a9978ca8985bbdb85bb71b26e6f2a09abdb6b99ffe0a42f3df27aa00f03106d1",
+          "branchPath": "reviews/LEAN/REVIEW-29-1022.00-L149-reviewer-sonnet-L149.json",
+          "driveFileId": "1YAzJ969BIv_KQsyMdViKY0y9vUnbffqA",
+          "receiptSha256": "74d4ac652039d80070d5f53a9fb7bdc1e2732af20aaea6fad793b41381faf96d",
+          "receiptDriveFileId": "1zkofcGpH35Nq6tzMuNU-XulRMItF3Ri1",
+          "note": "r1 PASS on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1022.00-L149r2-reviewer-sonnet-L149.json",
+          "result": "PASS",
+          "sha256": "5c413454ee3378dc446a52068229cbe4ea87b55078f7d8a19f905ff5f6d87733",
+          "payloadSha256": "fc01fc3ae4fecb227a28f5cecc1061b9c666d380620c92df68bb8350ca1185e4"
+        }
+      }
+    },
+    {
+      "id": "47-2042.00",
+      "title": "Floor Layers, Except Carpet, Wood, and Hard Tiles",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L149r2",
+      "authorBatch": "L149",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-2042.00-L149r2.json",
+        "sha256": "5f81884b11c6401123fdad9822a23c8ba6ac42aadbb05090513bcbba754587a1",
+        "bytes": 53249,
+        "driveFileId": "1fN3EZy3Ndq4gnOs9NNk0j9qS4ToC_Z2V",
+        "receiptFile": "LEAN-47-2042.00-L149r2-receipt.json",
+        "receiptSha256": "7b3950412bc00295fe6d63ecebca54c85513da96f938119e17327d8f1a59432b",
+        "receiptDriveFileId": "1FJovgU-o8u0LGP-fWN83rHHyEnk7t_kx"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L149",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2042.00-L149r2-reviewer-sonnet-L149.json",
+        "sha256": "b5469d5cc26c60f3c1141bf0df8d33766be7a6538d2bceddc87365a5487a8e94",
+        "branchPath": "reviews/LEAN/REVIEW-47-2042.00-L149r2-reviewer-sonnet-L149.json",
+        "driveFileId": "1MUDbddd4D83C2rg7JMfTD3JK3nCghCJq",
+        "receiptSha256": "53314d22a1c42de92025a381490cd36bb494b732595b87ec9a006566d9c6a573",
+        "receiptDriveFileId": "13KWEcNriNS4z_FkqCvauRUvjdsQUhWGY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.8, relevance.csv:718). The r1 payload (LEAN-47-2042.00-L149.json, sha256 47e664d6602a9328e8b1a01f26dd84e069402ccd0adbe94d6c352b6cd093dae3, by author-L149, not certified and not uploaded) was held by the same reviewer. Why r2: the r1 reviewer held a search count that did not reproduce as labelled: the scopeStatement called every pattern case-insensitive, but '\\bseams?\\b' with seam-review lines excluded gave 7 lines in 6 files only case-sensitively; and a cite count (156 and 98 unique full-path cites) that did not reproduce (90 for this dossier). The r2 change (author-L149r2): the seam count reads 34 lines in 16 files case-insensitively, 23 in 12 after dropping 'seam review' lines, 4 in 3 after also dropping W11A-SEAM-REPAIR and ROUTE-FIX lines (langfuse.service.ts:14, capability-map.service.ts:24, ONTOLOGY.json:1491 and 1581), all software seams, none a flooring seam; the cite count is restated as 93 distinct full-path cites (90 in r1 plus the three seam cites), 0 out of range; every other count re-run by script (timing.r2Utc) and reproducing as labelled; no rating changed (scopeStatement, derivedFrom and timing differ from r1; every productGaps status is identical). The same reviewer rechecked r2 (script diff against r1 and counts re-run by script on KEYFLOWOS f5039c63dc) and passed it. Rated set: all 14 tasks (task_statements.csv:13754-13767, all Core). All 14 tasks are missing under the rating rule (physical acts and on-site judgement); the reviewer tested the reverse error (8258 measure and mark guidelines, 8262 seam location) and upheld missing, consistent with L131r2 11544, L138r2 14909 and L141 8276. Gaps (from the r2 dossier): 0 covered; 0 partial; 14 missing (8259, 8256, 8254, 8260, 8263, 8253, 8258, 8255, 8257, 8261, 8262, 8264, 8266, 8265). The r1 HOLD review is kept as holdReview. Not a supersession: 47-2042.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the seam count not reproducing as labelled; the 156 and 98 cite count) were repaired in r2 and stay in that review as backlog; its note on the quote-to-invoice double-invoice point citing L024 point (3) of FU-ATLAS-WORK-ORDER (follows the certified L138r2 wording) was not a hold.",
+          "Reviewer note on r2: the r1 hold is repaired; the seam count reproduces as labelled and the withdrawn cite count is restated as 93, which reproduces. No status, row or count changed. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-47-2042.00-L149-reviewer-sonnet-L149.json",
+          "result": "HOLD",
+          "sha256": "5159747f058da9800375a6c00227e40395db7921c91b58bf7e518654a8f08b81",
+          "payloadSha256": "47e664d6602a9328e8b1a01f26dd84e069402ccd0adbe94d6c352b6cd093dae3",
+          "branchPath": "reviews/LEAN/REVIEW-47-2042.00-L149-reviewer-sonnet-L149.json",
+          "driveFileId": "1lLOgNpn-g2g5RPwq1lAFShFAJm1o7BWo",
+          "receiptSha256": "1af014b7081bbce6fa1d81ca73388c303257bde79b97bc619c974e1c1a1879ae",
+          "receiptDriveFileId": "1ozsRdqm8S0AUKX_GcWKHFJAoJGsi9bux"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2042.00-L149r2-reviewer-sonnet-L149.json",
+          "result": "PASS",
+          "sha256": "b5469d5cc26c60f3c1141bf0df8d33766be7a6538d2bceddc87365a5487a8e94",
+          "payloadSha256": "5f81884b11c6401123fdad9822a23c8ba6ac42aadbb05090513bcbba754587a1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L149-followups.json",
+    "sourceFile": "followups.json (batch folder L149; r1, stands)",
+    "sha256": "a3c1d23295c8fb7922843b3ecccf06ff78ffa31960ba1addc1c4e1c4753da163",
+    "driveFileId": "1CXanXnFMEvYeSBjgLqFIOUP_P9ZG8jTo",
+    "receiptSha256": "fc0ed657ab684500474d7a0fb0ab913af18f37f08e46546622f820b391573e4e",
+    "receiptDriveFileId": "1Of7zWSt01IR1J2rpx4-wppqL6-Zl0ed-",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment. Every gap is held by named drafts (FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment, FU-ATLAS-WORK-ORDER with its L024, L057, L064, L095 and L135 amendments, FU-ATLAS-SLOT-CAPACITY with its L020 amendment, and others named on each row, among them RECORD-FILING, EQUIPMENT-REGISTER, PERMIT-TO-WORK, SERVICE-PREP-INSTRUCTIONS, SERVICE-CONSUMPTION, REPEAT-BOOKING, INSTRUMENT-SET and SHIFT-ROTA), upheld by the reviewer. Candidates considered and not drafted: an implant placed recorded against the patient (clinical record, D-395); a hospital's theatre list or admitting rights; a seam or cutting plan per room (held by RECORD-FILING); removal and disposal of the old covering (an expense and a quote line today).",
+      "The r1 followups.json stands (no r2 was needed; both r2 reviews name it by sha256) and is recorded as LEAN-L149-followups.json. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585). r1 payload sha256: 29-1022.00 a9978ca8985bbdb85bb71b26e6f2a09abdb6b99ffe0a42f3df27aa00f03106d1, 47-2042.00 47e664d6602a9328e8b1a01f26dd84e069402ccd0adbe94d6c352b6cd093dae3."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:415 and :718); tier B counts as tier A does in v1_leanCertified.",
+    "47-2042.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 29-1022.00 r1 passed and was corrected as r2 after the reviewer found on the 47-2042.00 recheck that its cite count did not reproduce, which the r1 PASS missed (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L149 (r1 payloads and followups.json) and author-L149r2 (both r2 payloads); reviewer reviewer-sonnet-L149 (claude-sonnet-5-5); recorder recorder-L149. No session is two of these.",
+    "29-1022.00: all 12 tasks missing; 9373 (collaborate with dentists and orthodontists) held a collaboration row, missing over the referral partials L146 17285, L147r2 18446 and 17160; clinical acts missing under D-395/D-396. 47-2042.00: all 14 tasks missing; the reviewer tested the reverse error (8258 measure and mark, 8262 seam location) and upheld it.",
+    "No new follow-up row and no amendment. Every gap is held by named drafts (FU-ATLAS-ESTIMATE-BUILDUP with its L138 amendment, FU-ATLAS-WORK-ORDER with its L024, L057, L064, L095 and L135 amendments, FU-ATLAS-SLOT-CAPACITY with its L020 amendment, and others named on each row, among them RECORD-FILING, EQUIPMENT-REGISTER, PERMIT-TO-WORK, SERVICE-PREP-INSTRUCTIONS, SERVICE-CONSUMPTION, REPEAT-BOOKING, INSTRUMENT-SET and SHIFT-ROTA), upheld by the reviewer. Candidates considered and not drafted: an implant placed recorded against the patient (clinical record, D-395); a hospital's theatre list or admitting rights; a seam or cutting plan per room (held by RECORD-FILING); removal and disposal of the old covering (an expense and a quote line today).",
+    "The r1 followups.json stands (no r2 was needed; both r2 reviews name it by sha256) and is recorded as LEAN-L149-followups.json. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585). r1 payload sha256: 29-1022.00 a9978ca8985bbdb85bb71b26e6f2a09abdb6b99ffe0a42f3df27aa00f03106d1, 47-2042.00 47e664d6602a9328e8b1a01f26dd84e069402ccd0adbe94d6c352b6cd093dae3."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 296,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A163-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 298
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

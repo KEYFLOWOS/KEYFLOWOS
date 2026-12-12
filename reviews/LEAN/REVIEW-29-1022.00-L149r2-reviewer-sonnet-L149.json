@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L149",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1022.00-L149r2.json",
+  "sha256": "fc01fc3ae4fecb227a28f5cecc1061b9c666d380620c92df68bb8350ca1185e4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a3c1d23295c8fb7922843b3ecccf06ff78ffa31960ba1addc1c4e1c4753da163"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1022.00-L149-reviewer-sonnet-L149.json",
+  "sha256": "02fcabd600a362c59e85bce1b3ca0d6ea622cb76d7d20d4d4cd45c45a56a28d9",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Hash matched; lean_check LEAN_OK. Script diff of r2 against r1: only derivedFrom and timing (r2Utc added, finalCheckUtc note) differ; productGaps are identical (12 missing) and every other key is identical. Counts re-run by script on f5039c63dc: 143 distinct full-path cites, 0 out of range (the 142 recount missed the second line after 'and' in the 1012 and 2555 cite); 16 domain patterns 0 lines each; dentist 2/2; tooth|teeth 1/1; patient 13 lines in 8 files; matcher replay Consulting for all 9 phrases; O*NET 15 tasks (8340-8354), 12 Core, 135 rating rows (72974-73108), 15 IM rows, ranks and 12 distinct values, Supplemental IMs, 10 software rows (6/3/1), 0 Hot, 0 In Demand, 6 named and 4 left out, 1 emerging task (168), relevance.csv:415 44.8 tier B. All reproduce as labelled.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 cite-count finding is repaired; the count now reproduces. No status, row or count changed.",
+   "fix": "none"
+  }
+ ]
+}

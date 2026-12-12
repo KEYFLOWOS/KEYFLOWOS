@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L149",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2042.00-L149.json",
+  "sha256": "47e664d6602a9328e8b1a01f26dd84e069402ccd0adbe94d6c352b6cd093dae3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a3c1d23295c8fb7922843b3ecccf06ff78ffa31960ba1addc1c4e1c4753da163"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both payloads and followups.json matched; lean_check LEAN_OK. O*NET 31.0 by script against the pinned CSVs: 14 tasks, all Core, at task_statements.csv:13754-13767, task text, Task IDs, IM values and task_ratings rows for all 14 duties, 126 rating rows (120530-120655), 13 software rows 28730-28742 with the 8 tool rows, category counts (4 project management, 4 database, 1 each of five others), 2 Hot Technology (Facebook, Microsoft Office) and none In Demand, occupation_data.csv:718, no emerging task, importance ranks and the 8256/8254 tie at 4.71; relevance.csv:718 tier B 44.8 with the inventory_procurement evidence row. Product on f5039c63dc: all 90 unique path:line cites exist and were read; key lines read against the claims (quote and invoice quantity step, QuoteItem fields, quote acceptance and quotes-panel accept, stock adjust note rule, storefront write, Free plan warehouses 0, Expense and bill filing at expenses write, bookings.controller notes, booking drawer Complete, completion invoice as one line of quantity 1 and the Booking.invoiceId writes at bookings.service.ts:1012 and 2555 only, Asset Registry panel and 30-day expiry reminder, Inventory page door at revenue read, v1-modules hidden keys projects, time_tracking, store, procurement, suppliers, portal, quote.* and booking.* emitters). Search counts reproduced by script on the same 3,369-file set: 0 lines for flooring, floor ?cover, vinyl, linoleum, subfloor|underlay, adhesive, grout, plywood, masonite, torch and chalk; floor 53 lines in 29 files; square-unit pattern 1 line; the seam count did NOT reproduce as labelled (see the hold). Onboarding matcher replayed for all 10 terms: nine fall back to Consulting and 'flooring and tile shop' matches Retail on 'shop'. Absolute-word sentences (45 listed by script, about 25 checked, including no template is a building trade, none is a feature for the trade, only on a CONFIRMED booking, invoice link written only at two lines, no booking path takes stock out, no v1 upload filed against a contact, booking or quote with the list marked incomplete, no approval step on expense, stock write-off and refund). Rating: all 14 rows missing; 8258 measure and mark guidelines and 8262 seams are physical or on-site judgement acts, not the estimate take-off, consistent with L131r2 11544, L138r2 14909 and L141 8276 (missing); no certified installer dossier for 47-2041.00, 47-2043.00, 47-2044.00 or 47-2081.00 exists in the ledgers or state to compare; a recount by script gives 0/0/14. No hidden module is called usable or counted. roleAccess: the owner holds operations write, settings read and content write for the generator and Asset Registry; the floor layer does not use them. followups.json: no new row and no amendment; held gaps exist in the named drafts (ESTIMATE-BUILDUP L138 point (1) names a floor; WORK-ORDER L024/L057/L064/L095/L135; RECORD-FILING; EQUIPMENT-REGISTER; PERMIT-TO-WORK; SITE-DIARY; SERVICE-CONSUMPTION; MD-INV-BATCH-EXPIRY-SERVER todo); WORK-LEDGER term searches reproduce.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "A search count in scopeStatement does not reproduce as labelled. The text says every pattern was 'matched case-insensitively' and that '\\bseams?\\b with the seam-review markers excluded finds 7 lines in 6 files'. By script on f5039c63dc (same 3,369 files, same extensions and exclusions), '\\bseams?\\b' case-insensitively finds 34 lines in 16 files; excluding lines containing 'seam review' leaves 23 lines in 12 files; also excluding the W11A-SEAM-REPAIR and ROUTE-FIX markers leaves 4 lines in 3 files (langfuse.service.ts:14, capability-map.service.ts:24, ONTOLOGY.json:1491 and 1581). 7 lines in 6 files appears only for a case-sensitive match of '\\bseams?\\b' with 'seam review' lines excluded, which leaves the 'W11A-SEAM-REPAIR (seam of ...)' comment lines at plan-step-authority.ts:303, genome-finance-scope.ts:29 and key-genome-adapter.service.ts:61 inside the count. The conclusion (software seams, no feature for the trade) holds, but the count is wrong as labelled.",
+   "fix": "Restate the count as it reproduces: either '34 lines in 16 files, all read, none a flooring seam', or state the pattern as case-sensitive with 'seam review' lines excluded (7 lines in 6 files) and say so; name the exclusion rule exactly."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else reproduced or checked correct: O*NET facts, all 14 missing ratings (8258 and 8262 are not the estimate take-off or a record duty), roleAccess and approvals filing levels, ownedEvents (booking., quote.), the matcher replay, the other search counts, and the held-gap claims in followups.json. Not a hold: the quote-to-invoice double-invoice point cites the L024 point (3) of FU-ATLAS-WORK-ORDER, which names the estimate as the quote and extra work as a further quote on the job rather than the double invoice itself; it follows the certified L138r2 wording.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The final-check span says '156 and 98 unique full-path cites'; a script over the dossier text finds 143 and 90 unique cites. Not a product fact.",
+   "fix": "Optional: restate or drop the cite counts."
+  }
+ ]
+}
