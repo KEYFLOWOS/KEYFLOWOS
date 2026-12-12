@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L130",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1127.00-L130r2.json",
+  "sha256": "510037e4618d00c48ee5d22337b9b0920ea562107abd845fa7190b56afa4bba0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c44abadff303cb89151cc47220398711baddaf9d2c23cb4e7bca9558c1230524"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1127.00-L130-reviewer-sonnet-L130.json",
+  "sha256": "097aa99669dabe56d8e869637f1ee37cfbdb7bd440ed761ead0923cc6b37a9f8",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at eb57145971. Hashes matched, followups.json unchanged, lean_check LEAN_OK. Field-level diff against r1 read: only the revision block, authorSession/batch 'r2', timing/r2Utc and the listed changes differ; statuses and counts unchanged by script (0 covered, 4 partial, 14 missing). Reran every term count by script with the exact stated file set, exclusions and regex rules: stutter, aphasia, dysphagia, fluency, sign language, caseload, medicaid, iep, pathologist 0; speech 82/16; swallow 64/36; audiolog 3/3; therapist 14/1, all exactly as stated; the 442 model names and the 12 plan/care/goal/assess matches reproduce; the new eslint.config.mjs:33 swallowed-rejection line exists. H1-E8-REFERRAL-SERVER (PROGRAMME-PLAN-001.json:2842 title, :2868 scope: active partner link, consent record, receiver inbox) is correctly described as business-to-business only. My Book cites checked: bulk reassign (use-database-state.ts:833, crm.controller.ts:762), no 'owner' in contact-form.tsx (0 lines), Only their book option at team/page.tsx:615.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 18524 says an owner 'is defaulted to the creating member when that member's CRM reach is Only their book (crm.service.ts:1050)'. That default is in findOrCreateContact (import and sync paths with an actor), not in createContact, which the contact form's POST /contacts uses (crm.service.ts:934 writes ownerId ?? null). So a contact typed into the form by such a member is ownerless; the sentence is true only for imports. Status and the row's conclusion are unaffected.",
+   "fix": "Optional: say 'or, for a contact an import creates, is defaulted to the importing member whose reach is Only their book'."
+  }
+ ]
+}

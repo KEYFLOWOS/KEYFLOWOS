@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A146-r1",
+  "ledgerSequence": "A146",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L130",
+  "timestampUtc": "2026-12-12T20:24:16Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L130",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1127.00",
+    "49-9043.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1127.00",
+      "title": "Speech-Language Pathologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L130r2",
+      "authorBatch": "L130",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1127.00-L130r2.json",
+        "sha256": "510037e4618d00c48ee5d22337b9b0920ea562107abd845fa7190b56afa4bba0",
+        "bytes": 92008,
+        "driveFileId": "1--dYuWh5uqyseH3uRmANKQgguWzstmn8",
+        "receiptFile": "LEAN-29-1127.00-L130r2-receipt.json",
+        "receiptSha256": "16fce9ea960f8190501c51a706df50a8dcd21f64c3f3f652784a6d67353ef82f",
+        "receiptDriveFileId": "1Z0lcFSFPbsiBXRUJXBMxquZKdJjoXTPD"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L130",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1127.00-L130r2-reviewer-sonnet-L130.json",
+        "sha256": "651648294fc2cf65af7b9bfa3ae7bfa40f8c392e66a0666f86e5b10c5cf25e3a",
+        "branchPath": "reviews/LEAN/REVIEW-29-1127.00-L130r2-reviewer-sonnet-L130.json",
+        "driveFileId": "1KcFTAaZdLlImijEeEOwTy1uNtkvaFznq",
+        "receiptSha256": "304123dd3e6439c8e29b3ee888743d50294acbe78b2a583639dd3b8af91c8dd9",
+        "receiptDriveFileId": "1cn47A5oFy2utlUc0azTBYJPr8W4kny-r",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 49.5, relevance.csv:431). The r1 payload (LEAN-29-1127.00-L130.json, sha256 bf63465c0727a7ebec3cd1b7ccf3f62147a8c6ca1745ea56bd8b9bcdbb73d17a, not certified and not uploaded) passed review first time with notes. Why r2: the scopeStatement search counts did not reproduce as labelled ('swallow 58 lines in 35 files' reproduces only without .mjs/.cjs; with them it is 64 in 36), and we certify only counts that reproduce by script; plus the r1 reviewer's notes on 18531 (H1-E8-REFERRAL-SERVER holds a referral between two partner KEYFLOW businesses, not to an outside audiologist or school that is only a contact) and 18524 (the My Book view lists contacts the member owns, and the contact form has no owner field). The r2 change (revision {of L130, r 2}): every count names its file types (.ts .tsx .js .jsx .mjs .cjs .prisma .json .md under apps/ and packages/), its excluded paths and its exact terms ('swallow' now 64 lines in 36 files; 'audiolog' 3 in 3, 'therapist' 14 in 1, 'speech' 82 in 16 and the 0-line terms unchanged); 18531 says planned H1-E8-REFERRAL-SERVER covers only a referral to a partner KEYFLOW business with an active partner link (PROGRAMME-PLAN-001.json:2842, 2868), not one to an outside audiologist, paediatrician, psychologist or school; 18524 says My Book lists contacts the member owns, the contact form has no owner field, and an owner comes from bulk reassign (use-database-state.ts:833; crm.controller.ts:762). Ratings are unchanged (0 covered, 4 partial, 14 missing). The same reviewer rechecked r2 at eb57145971, reran every count by script with the stated file set, exclusions and terms, and passed it with one note (kept below, payload not edited). Rated set: all 17 Core tasks (task_statements.csv:8594-8610) and Supplemental 18525 (4.34, above 5 Core tasks); the other 5 Supplemental tasks are left out below the selection rule. Clinical content is missing by owner ruling (D-395, D-396 (1)). Gaps (from the r2 dossier): 4 partial (18524, 18530, 18527, 18531), 14 missing (18523, 1867, 1871, 1869, 18528, 18526, 1874, 1873, 1876, 1875, 18525, 1878, 18529, 1884); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1127.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer notes on r1 (count labels that did not reproduce as labelled; 18531 H1-E8-REFERRAL-SERVER scope; 18524 My Book needs an owner) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "r2 reviewer minor, left as a note: 18524's owner default for an 'Only their book' member (crm.service.ts:1050) sits in findOrCreateContact, so it covers imports and auto-created contacts, not the contact form (createContact writes ownerId ?? null, crm.service.ts:934). Status and the row's conclusion are unaffected.",
+          "Evaluation, diagnosis, treatment plans and therapy content are held out by D-395 and D-396 (1) and no clinical feature is proposed.",
+          "T&T scope of practice, licensing and health-privacy rules are UNVERIFIED (ttNote and licensing) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1127.00-L130-reviewer-sonnet-L130.json",
+          "result": "PASS",
+          "sha256": "097aa99669dabe56d8e869637f1ee37cfbdb7bd440ed761ead0923cc6b37a9f8",
+          "payloadSha256": "bf63465c0727a7ebec3cd1b7ccf3f62147a8c6ca1745ea56bd8b9bcdbb73d17a",
+          "branchPath": "reviews/LEAN/REVIEW-29-1127.00-L130-reviewer-sonnet-L130.json",
+          "driveFileId": "1dRkkGUxhlU8tgoIabp5kIT2YG3Slkyob",
+          "receiptSha256": "2e79313e7fa8638c77b27e675c2cdab7054104a8e9c5af223ddd6066aa7721ec",
+          "receiptDriveFileId": "1i_dEUjAy0u0U1DI9HX6mQf89MNxr1kEG",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1127.00-L130r2-reviewer-sonnet-L130.json",
+          "result": "PASS",
+          "sha256": "651648294fc2cf65af7b9bfa3ae7bfa40f8c392e66a0666f86e5b10c5cf25e3a",
+          "payloadSha256": "510037e4618d00c48ee5d22337b9b0920ea562107abd845fa7190b56afa4bba0"
+        }
+      }
+    },
+    {
+      "id": "49-9043.00",
+      "title": "Maintenance Workers, Machinery",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L130r2",
+      "authorBatch": "L130",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-9043.00-L130r2.json",
+        "sha256": "bce5aaa8f84b61a192955b96cd5880b780f96543419d9d55f0165387be6d89a1",
+        "bytes": 74745,
+        "driveFileId": "1IDyiLQ99Xa8qiUgRixA4NxN2TmEBua8o",
+        "receiptFile": "LEAN-49-9043.00-L130r2-receipt.json",
+        "receiptSha256": "c046fc237d295378a129c00095f58ba2935bbca4ba2348d9ed08b897fa67c9ad",
+        "receiptDriveFileId": "1CFDdtIK7tAuadxL2QuWhDVF3L6JSVwVf"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L130",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9043.00-L130r2-reviewer-sonnet-L130.json",
+        "sha256": "8ca8bfa38cde23d0a64e6e299190736d5896a53d91fe456f03fc5ab4a763be08",
+        "branchPath": "reviews/LEAN/REVIEW-49-9043.00-L130r2-reviewer-sonnet-L130.json",
+        "driveFileId": "1WO8i7UkW9M8ldUwnUDaof0bWrUZyLoTD",
+        "receiptSha256": "47bb86708ebca032d74b8b4d287a9c7e66d73b50639d3d11502e886aab225949",
+        "receiptDriveFileId": "1MRmphfr0htFekvg9qocZ86JBtwvtt4Tb",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 49.3, relevance.csv:807). The r1 payload (LEAN-49-9043.00-L130.json, sha256 0e3377f694ceffb99e4dec7eb9b5416299dca01cdd698080a6cdf61d77dc7218, not certified and not uploaded) passed review first time with notes. Why r2: the same count-label issue ('lockout 44 lines in 6 files' reproduces only with lockout, lock-out and tag-out together; 'work order' 4 lines in 2 files needs workOrder as well), and we certify only counts that reproduce by script; a template statement not true as worded ('no template is a manufacturing or maintenance trade' while a bakery matches Food & Beverage); and the r1 reviewer's notes on 11831 and 11845 (lubricant or gas leaving stock pointed only to the L001 SERVICE-CONSUMPTION text) and on ownedEventsNote ('asset.' named while ownedEvents is empty). The r2 change (revision {of L130, r 2}): searches named as 'lock-?out|tag-?out' (44 lines, 6 files) and 'work ?order' (4 lines, 2 files), with file types, exclusions and terms stated; the template line now says none of the six templates (industry-templates.ts:66, 84, 102, 120, 138, 156) is a maintenance trade or has a factory, plant, manufacturer or machine keyword, a bakery matches Food & Beverage (industry-templates.ts:139) and 'plastic products manufacturer' lands on Retail through 'product' (:157); 11831 and 11845 cite the L042 SERVICE-CONSUMPTION amendment and the L059 WORK-ORDER point (3) amendment as well as L001; ownedEventsNote says asset.* is emitted (as TemporalFlowEvent rows) but not forwarded by the flow bridge, and ownedEvents stays empty. Ratings are unchanged (0 covered, 2 partial, 15 missing). The same reviewer rechecked r2 at eb57145971, reran every count and the onboarding replay by script, and passed it with no finding. Rated set: all 17 Core tasks (task_statements.csv:15443-15459); the one Supplemental task 11844 (3.38, above no Core task, :15460) is left out below the selection rule. Gaps (from the r2 dossier): 2 partial (11834, 11838), 15 missing (11833, 11828, 11831, 11832, 11836, 11837, 11835, 11830, 11829, 11839, 11840, 11843, 11845, 11841, 11842); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-9043.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer notes on r1 (count labels one term short; the template statement not true as worded; 11831 and 11845 not citing the L042 and L059 point (3) amendments; ownedEventsNote naming asset. with ownedEvents empty) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T lockout, machine-guarding, lifting and disposal rules are UNVERIFIED (ttNote and licensing) and nothing is stated as law."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-9043.00-L130-reviewer-sonnet-L130.json",
+          "result": "PASS",
+          "sha256": "d9451bfdbf76b9e87c3ee6e05cde83e4e82e3f0a74309f0e2e6d40a12eecb9be",
+          "payloadSha256": "0e3377f694ceffb99e4dec7eb9b5416299dca01cdd698080a6cdf61d77dc7218",
+          "branchPath": "reviews/LEAN/REVIEW-49-9043.00-L130-reviewer-sonnet-L130.json",
+          "driveFileId": "1zeSNCXA99fVjRZ15-GI7o8DE72UE2XhC",
+          "receiptSha256": "a5cc912da69aeba6db4c74771379f5b04aecbe5a5bc3fc00013acf9718eff0a9",
+          "receiptDriveFileId": "19-AQkopLSz-8UYkruJs6KX2hR4cfcuKH",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9043.00-L130r2-reviewer-sonnet-L130.json",
+          "result": "PASS",
+          "sha256": "8ca8bfa38cde23d0a64e6e299190736d5896a53d91fe456f03fc5ab4a763be08",
+          "payloadSha256": "bce5aaa8f84b61a192955b96cd5880b780f96543419d9d55f0165387be6d89a1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L130-followups.json",
+    "sourceFile": "followups.json (batch folder L130)",
+    "sha256": "c44abadff303cb89151cc47220398711baddaf9d2c23cb4e7bca9558c1230524",
+    "driveFileId": "1F_IhKFpvP-116nH0zqKQEomlJ4yEuqZZ",
+    "receiptSha256": "f5de049d647aaaf4f4e9466549381e119c8317cef4be1deb79dd2c842f7f4af7",
+    "receiptDriveFileId": "1SiAGvuQ4d3T3XwhqVUD9Ze6dH8ak7MHw",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment; every gap is held by an earlier draft or planned item named on its row (including planned MD-HR-LEAVE-SERVER for a therapist's day off and the L059 in-house amendment of FU-ATLAS-WORK-ORDER), each verified by the reviewer.",
+      "followups.json is recorded as LEAN-L130-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit eb57145971."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:431 and :807); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 because their count labels did not reproduce as labelled (and, for 49-9043.00, a template statement was not true as worded), and to repair the r1 reviewer's notes (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row and no amendment; every gap is held by an earlier draft or planned item named on its row (including planned MD-HR-LEAVE-SERVER for a therapist's day off and the L059 in-house amendment of FU-ATLAS-WORK-ORDER), each verified by the reviewer.",
+    "followups.json is recorded as LEAN-L130-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit eb57145971."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 260,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A145-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 262
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

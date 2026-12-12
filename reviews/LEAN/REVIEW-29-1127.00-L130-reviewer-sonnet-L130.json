@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L130",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1127.00-L130.json",
+  "sha256": "bf63465c0727a7ebec3cd1b7ccf3f62147a8c6ca1745ea56bd8b9bcdbb73d17a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c44abadff303cb89151cc47220398711baddaf9d2c23cb4e7bca9558c1230524"
+ },
+ "result": "PASS",
+ "checked": "Speech-language pathologists 29-1127.00 only. lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 23 tasks (17 Core, 6 Supplemental, task_statements.csv:8594-8616), every duty text, task type, importance and both row numbers for the 18 chosen duties; the Supplemental selection rule re-run (only 18525, 4.34, beats 5 Core tasks, the other five beat 0 to 2); 27 software rows 22622-22648 line by line, hot-technology rows 22630/22638/22639/22640, no In Demand, occupation_data.csv:431, no emerging task, the five CSV hash prefixes. Product cites: every path:line (122) read at eb57145971, none missing or out of range, and the load-bearing ones read in context: booking overlap and staff-less service resource (bookings.service.ts:1371-1383), working-hours rule (:1549), Complete only on CONFIRMED (booking-detail-drawer.tsx:654-659) with the auto invoice and its NOT_REQUIRED branches (:727, 952-997), review-request email 3 days on booking.completed with a contact email (review-solicitation.service.ts:38-44, 138), booking.* emitters (:691-760, 1939) and the bridge pattern (:32), calendar_event.* vs /^calendar\\./, Staff and Front desk presets (team/page.tsx:113-159), Only their book (:607-616), approval filing modules (approval-request.service.ts:16-23, 105-122) and operations-write decide (approval.controller.ts:134-135), generator operations write (documents.controller.ts:21) with no row giving it to the therapist, Gmail send revenue write with no attachment field and rich-text editor, contact form Status/Lifecycle/Tags/Referred By, contact search fields, Contacts filters (status, age group), network-tab-panel imported by no page, healthcare-privacy has no web caller, Asset Registry fields, StaffMember/Skill/Service/Booking models, ContactTask.assigneeId and the three web callers, uploads (10 types, contact CSV/scan/import are not filing). Absolute claims: every only/no/none/cannot/nothing sentence listed by script and checked; none disproved. Rating: recounted by script, 0 covered, 4 partial (18524, 18530, 18527, 18531), 14 missing, journey duties all among the 18; compared with certified L123, L124r2, L125r2, L127r2 rows (records/schedule/referral/supervision partial, teaching, advice, learning, clinical acts missing) and the reverse check, consistent. Replayed the onboarding keyword matcher: the ten phrases all fall back to Consulting. Reproduced the domain-term counts by script. Hidden modules in v1-modules.ts lines 161, 342, 458, 512, 806, 817 confirmed, none counted as coverage. No unsourced scope-of-practice, licensing or privacy-law claim: ttNote and licensing are UNVERIFIED and state nothing.",
+ "followupVerdicts": "No row and no amendment is acceptable. Each of these exists and holds what the SLP rows say: FU-ATLAS-PROGRAMME-PARTICIPATION (L078, part 3 referrals in and out with consent and outcome; L101 amendment caseload per counsellor with overdue reviews), REPEAT-BOOKING (L050, L076 phases), SLOT-CAPACITY (L002; the L003 group-class amendment sits under amendsL002Drafts in lean-L003/followups.json), JOINT-SESSION and SLIDING-FEE-SCALE (L104), WORK-ASSIGNMENT (L012), BOOKING-REASSIGN (L006), STAFF-FILE (L004 with the L020 credential and L099 continuing-education amendments), RECORD-FILING (L011), MEETING-SCHEDULE (L013), CONTACT-FIELD-FILTER (L091), EQUIPMENT-REGISTER (L003, L035 issue and return per patron), BILL-PAY-APPROVAL (L001), plus ledger rows FU-ATLAS-PRESET-SCOPES (WORK-LEDGER.json:6666) and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN (:7693). Planned items all exist with status todo: MD-REV-INSURANCE-CLAIMS-DESIGN, MD-PARTY-ROLES-DESIGN, MD-REV-SPLIT-BILLING-SERVER, H1-E8-REFERRAL-SERVER, S3-E7-CONSENT-LEDGER-SCHEMA, S3-E7-CONSENT-WEB, S3-E6-CREDENTIAL-SERVER, MD-PRIV-NOTES-RULE-SERVER, KP2-HEALTH-INTAKE-BAR-SERVER and -WEB, and MD-HR-LEAVE-SERVER ('approved leave blocks availability and dispatch', which does hold the dated day off, unlike the L127 false claim). Time Off approval is correctly said to change no hours or bookings. No missed core-duty gap found.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "H1-E8-REFERRAL-SERVER is 'inter-entity referral between two partner businesses, consent-gated', so it holds a referral between two KEYFLOW businesses, not a referral to an audiologist or school that is only a contact. Row 18531 lists it beside the drafts that do hold the gap (L078 part 3 with the L101 amendment, L011), which is sufficient; the gap is held either way.",
+   "fix": "Optional: say on row 18531 that H1-E8-REFERRAL-SERVER covers a referral to another KEYFLOW business only."
+  },
+  {
+   "severity": "note",
+   "text": "Row 18524 says a therapist sees their own clients in the My Book saved view (use-database-state.ts:111-114). The view lists contacts the member owns, and the contact form has no owner field (an owner is set by bulk reassign, or defaulted for a member limited to Only their book, crm.service.ts:1050), so for a full-access therapist the view may be empty until owners are assigned. The row's own conclusion (a caseload per therapist is not held) stands.",
+   "fix": "Optional: say the view needs the contact's owner set."
+  },
+  {
+   "severity": "note",
+   "text": "Count labels in scopeStatement are one term short in places: 'swallow 58 lines in 35 files' reproduces only with .ts/.tsx/.js/.jsx/.prisma/.json/.md (adding .mjs/.cjs gives 64 in 36). The statement is otherwise true and the senses described are right.",
+   "fix": "Optional: name the file extensions searched."
+  }
+ ]
+}

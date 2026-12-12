@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L130",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9043.00-L130r2.json",
+  "sha256": "bce5aaa8f84b61a192955b96cd5880b780f96543419d9d55f0165387be6d89a1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c44abadff303cb89151cc47220398711baddaf9d2c23cb4e7bca9558c1230524"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9043.00-L130-reviewer-sonnet-L130.json",
+  "sha256": "d9451bfdbf76b9e87c3ee6e05cde83e4e82e3f0a74309f0e2e6d40a12eecb9be",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at eb57145971. Hashes matched, followups.json unchanged, lean_check LEAN_OK. Field-level diff against r1 read: only the revision block, authorSession/batch 'r2', timing/r2Utc and the listed changes differ; statuses and counts unchanged by script (0 covered, 2 partial, 15 missing). Reran every count by script with the stated rules: lubric, grease, preventive/preventative maintenance, spare part, cmms 0; machinery 3/3; downtime 4/4; hoist 1; 'lock-?out|tag-?out' 44/6; 'work ?order' 4/2; maintenance 36/14, all exact. Onboarding claims replayed: bakery scores Food 1.1 via 'bakery'; 'plastic products manufacturer' scores Retail 1.1 via 'product'; the six template labels at industry-templates.ts:66,84,102,120,138,156 are as named; no keyword of any template contains factor, plant, manufactur or machine; Food starter products at :141-145 are menu and catering items. Asset events: business-assets.service.ts emits asset.created, expiring_soon, updated, deleted through the temporal service into TemporalFlowEvent rows (temporal-flow.service.ts create), while the bridge listens via events.onAny with a pattern list that has no asset prefix; ownedEvents stays empty. 11831 and 11845 now cite the L042 and L059 point 3 amendments, both verified to exist earlier; rows stay missing. No new false absolute found.",
+ "findings": []
+}

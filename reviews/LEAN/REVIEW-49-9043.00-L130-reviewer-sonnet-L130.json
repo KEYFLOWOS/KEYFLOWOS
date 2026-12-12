@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L130",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9043.00-L130.json",
+  "sha256": "0e3377f694ceffb99e4dec7eb9b5416299dca01cdd698080a6cdf61d77dc7218"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c44abadff303cb89151cc47220398711baddaf9d2c23cb4e7bca9558c1230524"
+ },
+ "result": "PASS",
+ "checked": "Maintenance workers, machinery 49-9043.00 only. lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 18 tasks (17 Core, 1 Supplemental, task_statements.csv:15443-15460), every duty text, type, importance and row number for the 17 duties; Supplemental 11844 (3.38, beats no Core task) correctly left out; 11 software rows 29828-29838 line by line, hot-technology rows 29831-29836, no In Demand, occupation_data.csv:807, the one emerging task (emerging_tasks.csv:295, New, 08/2024) correctly not made a duty, source and date 08/2024 Incumbent. Product cites: all 80 path:line read at eb57145971, none missing or out of range; read in context: Equipment entry, fields (type, name, provider, URL, identifier, Owner, expiry) and no status set from the web (updateBusinessAsset has no caller; create sends no status), asset.created and asset.expiring_soon at create (business-assets.service.ts:69-80, via the temporal service, not a bridge pattern), BusinessAsset writes at content write (HiddenModuleWrites 'assets','content'), calendar create dialog sends only title, description, type, times, visibility and Mark done, stock: Free plan warehouses 0 (plans.ts:357, the FREE plan), warehouse create plan-limited, Add Stock Record, adjust/transfer at storefront write with a note required for Manual (marketplace.controller.ts:531-546), adjust and transfer emit nothing (adjustInventory has no emit; inventory.low/out come only from order and ship paths), Inventory door under Sales at revenue read (nav-config.ts:216-220), Approvals door at operations (:335), Purchase Order and Expense approvals filed at expenses write, decided at operations write, bills entered and paid at expenses write, Staff preset levels, document types Maintenance Schedule (:296) and SOP (:224) at operations write, expense form fields and search (expenses.service.ts:368-374), hidden-module lines 235, 306, 512, 658, 676, 688, 817. Absolute claims all listed by script and checked, including the 'no work order', 'no isolation', 'no downtime' statements: reproduced the counts by script (lubric, grease, preventive/preventative maintenance, spare part, CMMS 0; machinery 3, downtime 4, hoist 1, maintenance 36 in 14 files; lockout, lock-out and tag-out 44 in 6 files; work order and workOrder 4 in 2 files; schema.prisma production 3 lines, downtime 0). Rating recounted by script: 0 covered, 2 partial (11834, 11838), 15 missing; consistent with certified L126r2 (record and spare-parts inventory rows partial, repair, cleaning and manual-consulting rows missing), L109 and L111; reverse check done. No role uses the generator without operations write (worker none, supervisor operations write); the worker's Purchase Order filing correctly needs expenses write which they lack. Onboarding replay re-run: ten phrases fall back to Consulting, machine shop scores Retail, food processing plant scores Food. ownedEvents is empty with every emitter checked; no prefix claimed. T&T, lockout, machine-guarding and disposal statements are UNVERIFIED and nothing is stated as law.",
+ "followupVerdicts": "No row and no amendment is acceptable. Each named item exists and holds the gap on its row: research draft FU-ATLAS-WORK-ORDER (research/RP-DOSSIER-PURPOSE/followups.json:34) with the L059 in-house amendment (in-house job, out of service until closed, parts from stock, cost per asset), L069 crew amendment, L075 typed readings before and after, L092 components; FU-ATLAS-EQUIPMENT-REGISTER (L003) with L017 fault log and out-of-service, L059 service log with reading, L084 parts fitted from stock; FU-ATLAS-ROUTINE-CHECKLIST (L003); FU-ATLAS-PERMIT-TO-WORK (L097, point 2 each isolation point with lock or tag, L111 and L126 amendments); FU-ATLAS-METER-READINGS (L055) with the L097 downtime-event amendment; FU-ATLAS-PRODUCTION-ORDER (L046, point 5 production report); FU-ATLAS-PARTS-CATALOG (L031); FU-ATLAS-SERVICE-CONSUMPTION (L001, with the L042 amendment for supplies the business uses itself); FU-ATLAS-BILL-PAY-APPROVAL (L001); FU-ATLAS-WORK-ASSIGNMENT (L012); FU-ATLAS-RECORD-FILING (L011); planned MD-INV-EQUIPMENT-SERVER and -WEB (PROGRAMME-PLAN-001.json:17668, 17698, todo); ledger rows FU-ATLAS-PRESET-SCOPES and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN. No missed core-duty gap found.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "scopeStatement says 'no template is a manufacturing or maintenance trade' while its own example businesses include a bakery, and 'bakery' is a keyword of the Food & Beverage template (industry-templates.ts:139; a bakery therefore matches Food, not Consulting). L046 held on a stronger version of this. Here the statement also reports that 'food processing plant' scores Food, and the template seeds no production or maintenance, so it is not a false product claim.",
+   "fix": "Optional: add that a bakery matches Food & Beverage, whose starter products are menu and catering items."
+  },
+  {
+   "severity": "note",
+   "text": "Count labels in scopeStatement are one term short: 'lockout 44 lines in 6 files' reproduces only with lockout, lock-out and tag-out together (lockout alone is 43 in 5), and ''work order' 4 lines in 2 files' needs workOrder as well (work order alone is 3 in 2). The rows 11833 and 11835 name the exact terms and are right.",
+   "fix": "Optional: name the terms in scopeStatement as the rows do."
+  },
+  {
+   "severity": "note",
+   "text": "Row 11831 and 11845 point lubricant or gas used leaving stock to FU-ATLAS-SERVICE-CONSUMPTION, whose L001 text is about stock used on a booked service; the in-house case is held by its L042 amendment (supplies the business uses itself) and by the L059 WORK-ORDER amendment point 3. The gap is held.",
+   "fix": "Optional: cite the L042 amendment on those rows."
+  },
+  {
+   "severity": "note",
+   "text": "ownedEventsNote says 'asset.' belongs to the supervisor or owner but ownedEvents is empty. This is consistent (asset.* is a temporal event, no bridge pattern forwards it) but could confuse a reader.",
+   "fix": "Optional: say asset.* is emitted but not forwarded by the flow bridge."
+  }
+ ]
+}
