@@ -1,0 +1,153 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A058-r1",
+  "ledgerSequence": "A058",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L043",
+  "timestampUtc": "2026-12-12T07:19:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L043",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "41-3091.00",
+    "23-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "41-3091.00",
+      "title": "Sales Representatives of Services, Except Advertising, Insurance, Financial Services, and Travel",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L043",
+      "authorBatch": "L043",
+      "payload": {
+        "file": "LEAN-41-3091.00-L043.json",
+        "sha256": "6ed3138c0786cd9f4cd923b9fea008f2792d1874a927b0a6d4ae9b37d067ae78",
+        "bytes": 37827,
+        "driveFileId": "1vdKs4H509caT6sEPfO-rXHlJdeQRuyuV",
+        "receiptFile": "LEAN-41-3091.00-L043-receipt.json",
+        "receiptSha256": "a662cb289e9285154430fc583ecac447eed6bcede51fca95e3922fa9adeb97b1",
+        "receiptDriveFileId": "1DoVwec1SfveKhkwNqsuoD-7jYwQaiv6R"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L043",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-3091.00-L043-reviewer-sonnet-L043.json",
+        "sha256": "7a46aca9910ccfbe69fbe1f82a4082a5bed31038570e6ef64e302cd6751bcade",
+        "branchPath": "reviews/LEAN/REVIEW-41-3091.00-L043-reviewer-sonnet-L043.json",
+        "driveFileId": "1XqzZ9fUhFGjqgHi-SALDBexWR_IhDWG_",
+        "receiptSha256": "3557696086cce4b5387e9c2fcd54f12bf64b9e3db83bb8a30180a7435e4e99e1",
+        "receiptDriveFileId": "1ObmaYxGfmP4hmZA9pgGQYVw59GK7-aZ-",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer low note: row 23232 says a booked visit is 'confirmed and reminded' through the business's Gmail, but its cite (bookings.service.ts:363-379, processBookingReminders) shows reminders only; no booking-confirmation email was found in the v1 booking path (booking.confirmed only feeds AI listeners). Should read 'reminded'. Status (partial) unaffected.",
+          "Reviewer low note: row 23234 cites revenue-reports-view.tsx:36-37 for quote conversion and revenue by service; Quote Conversion Rate is line 38 and by-product line 37, so the cite should be 37-38 (one-line cite error).",
+          "Reviewer low note: covered row 23233's bulk reassignment mention (crm.controller.ts:757-762) and the manager's 'crm write' in roleAccess omit that reassigning to another member also needs the per-member crm_reassign permission (crm.service.ts:2056; team/page.tsx:645). Covered status stands: the duty is keeping customer records, all in v1."
+        ]
+      }
+    },
+    {
+      "id": "23-1011.00",
+      "title": "Lawyers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L043",
+      "authorBatch": "L043",
+      "payload": {
+        "file": "LEAN-23-1011.00-L043r2.json",
+        "sha256": "67492a2d5a1c1b6a9f3839102a5d4a5a87334a9110f4f104d1f8b7b569fcf1c3",
+        "bytes": 36586,
+        "driveFileId": "1tweCoINMhfwzu3bKCe1D-Pvh_XBFL3mj",
+        "receiptFile": "LEAN-23-1011.00-L043r2-receipt.json",
+        "receiptSha256": "6663a57e8d284841d65d8b73276e8fe0f809327e53fe69a2c8f57951c4b0be1a",
+        "receiptDriveFileId": "1-OnDcH9mEEpp8VochHBQE4RKF1o_pcly"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L043",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-23-1011.00-L043r2-reviewer-sonnet-L043.json",
+        "sha256": "ab0b412da664b2cd4f5ee561a571d7a2355cee437bedc1e6ecb3ad2e232ec6dd",
+        "branchPath": "reviews/LEAN/REVIEW-23-1011.00-L043r2-reviewer-sonnet-L043.json",
+        "driveFileId": "1OajVgsE0DcPq3hwgkI6eLCaVf9Og0uDw",
+        "receiptSha256": "a4d4e89f1b9c22084bc5db12b5df0bc78f688ddd9431dc2472f04612f72c6183",
+        "receiptDriveFileId": "1I9uB0E1z874zT76DLJVaafz6i5QAutw1",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-23-1011.00-L043.json, sha256 ee2d2ea43fffe21039e144b0b51c77b24b06f3073ecc140586e8e47b29d3a2b3, not certified) was held by the same reviewer on two high findings: (1) productGaps row 3778, the scopeStatement and FU-ATLAS-LEGAL-PRACTICE-SCOPE amendment item 7 in followups.json falsely said nothing links the client, the witnesses and the other side to one matter; contact Tags (contact-form.tsx:596-599), the bulk 'Add tags' / 'Add to list' actions (database-bulk-bar.tsx:121-141) and manual Contact Lists (ContactList type MANUAL, schema.prisma:3398-3414) can group them, but there is no matter record, no role per party and no conflict check; (2) row 3779 falsely said a hearing can only be a calendar event with no contact; a booking (bookings.controller.ts:204-231, v1 Bookings page) carries one contact, a service, a staff member, location and times. r2 (revision {of L043, r 2, reason 'Review HOLD on rows 3778 and 3779'}) rewords 3778 to name tags and manual lists as the workaround with their limits (no matter record, roles or conflict check), rewords 3779 to name a booking with its one-contact limit, and adds the grouping note to the scopeStatement; statuses stay partial. followups-r2.json rewords amendment item 7 the same way and trims item 10 to the firm's own precedents (the rest was already L037 item 3). The same reviewer passed r2 (field-by-field delta matched revision.changes). Pre-certification fix, not a supersession: 23-1011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer low note on r1: row 3790 and roleAccess cite revenue-reports-view.tsx:34-36 for revenue by contact and by service; by-product is line 37, so the cite should be 36-37. Not changed in r2 (r2 changed only 3778, 3779 and the scopeStatement); left as backlog."
+        ],
+        "holdReview": {
+          "file": "REVIEW-23-1011.00-L043-reviewer-sonnet-L043.json",
+          "result": "HOLD",
+          "sha256": "c9dcaae26ae8695f70460319d9c186a14f55d3f9bca52a94bed1d2556bdac8a2",
+          "payloadSha256": "ee2d2ea43fffe21039e144b0b51c77b24b06f3073ecc140586e8e47b29d3a2b3",
+          "branchPath": "reviews/LEAN/REVIEW-23-1011.00-L043-reviewer-sonnet-L043.json",
+          "driveFileId": "1jbI1Ddh0ApTpH6PtHKW6k71sb8oooOzC",
+          "receiptSha256": "fed223f39e1e5e62e95d4860b6ee39d110c83476e55127988105f114d3fc454a",
+          "receiptDriveFileId": "1ZSd8UD9Qe-dYUqIorPhQrLXpQOtArixw"
+        },
+        "fixReview": {
+          "file": "REVIEW-23-1011.00-L043r2-reviewer-sonnet-L043.json",
+          "result": "PASS",
+          "sha256": "ab0b412da664b2cd4f5ee561a571d7a2355cee437bedc1e6ecb3ad2e232ec6dd",
+          "payloadSha256": "67492a2d5a1c1b6a9f3839102a5d4a5a87334a9110f4f104d1f8b7b569fcf1c3"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L043-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L043; replaces r1's followups.json, sha256 9bc0612198584479a895b0287dd732298233f29bafc8344d7c4ace9192489d41: FU-ATLAS-LEGAL-PRACTICE-SCOPE amendment item 7 now names contact tags and manual lists as today's grouping of a matter's parties, with no roles and no matter record; item 10 reduced to the firm's own precedents against L037 item 3; rows, the ORDER-DELIVERY amendment, referencedNotRedrafted and notDrafted unchanged; adds a revision block)",
+    "sha256": "09e4e87f9ef446b2c6cfa475bd7a4e4641b90a84619e816fb322041d474fdd8f",
+    "driveFileId": "1BVWCL16ziD30-1aVT1GRW-NWJ4QnrXwF",
+    "receiptSha256": "ce741540ae472071bea98135ca75310dff59b368f68b69eb7a8ac2f65c89449b",
+    "receiptDriveFileId": "1kx5LGxBVk-OcdhlQLUzArDc2ELgs07RJ",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "This batch drafts no new FU row; every gap is already drafted in L001r2 to L042 drafts, which it amends (FU-ATLAS-LEGAL-PRACTICE-SCOPE from L037 r2, FU-ATLAS-ORDER-DELIVERY from L006; per followups-r2.json checkedAgainst)."
+    ]
+  },
+  "batchNotes": [
+    "The 41-3091.00 review was made against r1's followups.json (sha256 9bc06121...); followups-r2.json changes only the LEGAL-PRACTICE-SCOPE amendment (23-1011.00), and the r2 review checked it."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 84,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A057-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 86
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

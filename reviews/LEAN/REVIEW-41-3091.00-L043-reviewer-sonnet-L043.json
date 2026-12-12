@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L043",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-3091.00-L043.json",
+  "sha256": "6ed3138c0786cd9f4cd923b9fea008f2792d1874a927b0a6d4ae9b37d067ae78"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9bc0612198584479a895b0287dd732298233f29bafc8344d7c4ace9192489d41"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "low",
+   "text": "Row 23232 says 'a booked visit is confirmed and reminded through the business's Gmail' citing bookings.service.ts:363-379. That cite (onModuleInit, processBookingReminders) shows reminders only, sent when Gmail is connected; I found no booking-confirmation email in the v1 booking path (booking.confirmed only feeds AI listeners). Row status (partial) is unaffected.",
+   "fix": "Say 'reminded', not 'confirmed and reminded'."
+  },
+  {
+   "severity": "low",
+   "text": "Row 23234 cites revenue-reports-view.tsx:36-37 for 'quote conversion and revenue by service'; Quote Conversion Rate is line 38, by-product line 37.",
+   "fix": "Cite 37-38."
+  },
+  {
+   "severity": "low",
+   "text": "Covered row 23233 cites bulk reassignment (crm.controller.ts:757-762) and roleAccess gives the manager 'crm write' for it; reassigning to another member also needs the crm_reassign permission (crm.service.ts:2056; team/page.tsx:645), a per-member setting beyond crm write. The covered status stands (the duty is keeping customer records, all in v1).",
+   "fix": "Add 'with crm_reassign' to the reassignment mention and the manager row."
+  },
+  {
+   "severity": "info",
+   "text": "Covered rows checked with care. 23233: contacts with status, source, company, owner, segment, pricing tier (schema.prisma:2515-2544), custom fields, notes, tasks, quotes and invoices tab, import (Import button), business-card scan (toolbar), bulk reassign and 'Only their book' are all on v1 pages (CRM contacts, not in V1_HIDDEN_MODULES); whole duty done in v1. 23231: capture of a prospect with LEAD default, Source and Referred By, file import and card scan is real; the dossier states searching directories is outside the product, which is the person's act, so covered is acceptable. Deals board correctly described as reachable only with Advanced CRM on (v1-modules.ts:123-140), not counted. Checked: lean_check LEAN_OK; every O*NET task id, text, type, importance, task_statements/task_ratings row, software row, occupation_data row and relevance.csv line matches the pinned CSVs; every cited path:line on 6a29120308 read with git show and found to exist. Hidden modules Helpdesk, Contracts, Referrals, Events, Campaigns, Market strategy, Call tasks correctly cited as hidden; no hidden capability used as usable. roleAccess, approvals (null limits, author-judgement roles), ownedEvents (contact., quote., invoice. have emitters; deal./lead_form. rightly excluded) and licensing UNVERIFIED are honest.",
+   "fix": "none"
+  }
+ ]
+}

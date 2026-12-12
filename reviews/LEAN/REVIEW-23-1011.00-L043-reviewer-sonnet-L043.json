@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L043",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-1011.00-L043.json",
+  "sha256": "ee2d2ea43fffe21039e144b0b51c77b24b06f3073ecc140586e8e47b29d3a2b3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9bc0612198584479a895b0287dd732298233f29bafc8344d7c4ace9192489d41"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "high",
+   "text": "Row 3778 (and followups.json amendment item 7, and the scope statement) says 'nothing links the client, the witnesses and the other side to one matter' and 'a conflict check can only be a search of contact names'. A search disproves the absolute: the contact form has a free-text Tags field that is saved (apps/web/src/components/contacts/contact-form.tsx:596-599; contact-edit.ts:141, 172-174; tags on create/update DTOs), the contacts table has bulk 'Add tags' and 'Add to list' actions (apps/web/src/app/app/crm/pipeline/database-bulk-bar.tsx:121-141) and manual Contact Lists under Contact Lists in the contacts database (contacts-database.tsx:757-775; ContactList type MANUAL, ContactListMember, schema.prisma:3398-3414, 3454-3463; crm-lists.service.ts:40). A matter tag or a manual list per matter can group client, witnesses and other side and be searched. It is a weak substitute (no roles, no adverse-party check), and that is what to state.",
+   "fix": "Reword rows 3778, 3779-adjacent text, scopeStatement and amendment item (7): a matter can only be approximated by a free-text tag or a manual contact list shared by the client, witnesses and other side; there is no matter record, role per party, or party search across matters. Status stays partial."
+  },
+  {
+   "severity": "high",
+   "text": "Row 3779 says 'a hearing can only be a calendar event ... with no contact, assignee or matter'. A hearing can also be a booking: POST bookings requires a contactId and takes serviceId, staffId, start and end times, notes and location (apps/server/src/modules/bookings/bookings.controller.ts:204-231), and the v1 Bookings page creates one (apps/web/src/app/app/bookings/page.tsx:423). A 'Court appearance' service gives a dated entry with the client as the contact and the attorney as staff. The dossier already uses a booking for consultations in row 3773, so it cannot also say a hearing can only be an event. The real limits are that the booking needs a service, takes its duration from it, has no court, suit number or deadline computation, and one contact.",
+   "fix": "Say a hearing can be a calendar event (no contact or assignee from the v1 dialog) or a booking of a service with the client as contact and the attorney as staff, and state what neither holds. Status stays partial."
+  },
+  {
+   "severity": "low",
+   "text": "Row 3790 and roleAccess cite revenue-reports-view.tsx:34-36 for revenue by contact and by service; by-product (service/product) is line 37. Minor cite range.",
+   "fix": "Cite 36-37."
+  },
+  {
+   "severity": "low",
+   "text": "Followup amendment item (10) (client documents from the firm's own precedents, versions, attorney-reviewed mark) overlaps item (3) of the L037 draft (legal documents per matter with attorney-approved mark). The new part is only the firm's own precedents; trim the rest.",
+   "fix": "State only the precedent/template addition."
+  },
+  {
+   "severity": "info",
+   "text": "Checked: lean_check LEAN_OK; every O*NET task id, text, type, importance, task_statements/task_ratings row, software row, occupation_data row and relevance.csv line matches the pinned CSVs; every cited path:line on 6a29120308 read with git show and found to exist. Verified true: 0 covered / 7 partial / 1 missing is a defensible statement; 20877 missing is right (catalogue types are the business's own papers, document types seeded only at seed.service.ts:225, no contact link); document generation correctly named v1-reachable via Business profile > Outputs and as not client-linked; 'Only their book' (crm-access.ts:215-221) and Gmail send (revenue write, to/subject/htmlBody only) correct; hidden modules Time tracking 234-242, Retainers 211-219, Payroll 255-277, Contracts 558-569, Projects 511-530, KEY flows 840-849 correctly cited as hidden and never used to make a duty usable; ownedEvents contact., booking., invoice. all have real emitters and forwarders; legal. has a ROLE_HINTS rule (flow-router:75) but no emitter, correctly not listed; roleAccess, approvals (money limits null) and licensing UNVERIFIED are honest, no invented legal claim.",
+   "fix": "none"
+  }
+ ]
+}

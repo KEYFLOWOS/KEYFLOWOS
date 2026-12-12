@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L043",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-1011.00-L043r2.json",
+  "sha256": "67492a2d5a1c1b6a9f3839102a5d4a5a87334a9110f4f104d1f8b7b569fcf1c3"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "09e4e87f9ef446b2c6cfa475bd7a4e4641b90a84619e816fb322041d474fdd8f"
+ },
+ "revisionOf": {
+  "file": "LEAN-23-1011.00-L043.json",
+  "sha256": "ee2d2ea43fffe21039e144b0b51c77b24b06f3073ecc140586e8e47b29d3a2b3",
+  "r1ReviewHold": true
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta checked field by field against r1: only batch, productGaps rows 3778 and 3779, scopeStatement, timing.revisionUtc and revision differ; every change is listed in revision.changes. lean_check prints LEAN_OK. New cites read on 6a29120308: Contact.tags (schema 2517), bulk Add tags / Add to list (database-bulk-bar 125-126, 231-235), POST lists and lists/:id/contacts (crm.controller 1865-1868, 1977-1978), ContactList type MANUAL (schema 3398-3404), booking form with service, staff, contact, notes and location (booking-form.tsx 245-259; Booking schema 3866-3884). The booking is correctly stated as one contact, service required; statuses stay partial and the limits (no matter record, roles, conflict check) are honest. followups-r2.json: amendment item 7 now names tags and lists correctly, item 10 is reduced to the precedents addition against L037 item 3, ORDER-DELIVERY amendment unchanged; no new rows.",
+   "fix": "none"
+  }
+ ]
+}
