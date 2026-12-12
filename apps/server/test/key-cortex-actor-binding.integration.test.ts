@@ -433,7 +433,7 @@ beforeAll(async () => {
       },
       {
         provide: KeyCortexCommandService,
-        useFactory: (conn: any) => new KeyCortexCommandService({} as any, conn, {} as any),
+        useFactory: (conn: any) => new KeyCortexCommandService(conn, {} as any),
         inject: [KeyCortexConnectorService],
       },
       { provide: KeyCortexContextV2Service, useValue: { getFullContext: async () => ({}) } },

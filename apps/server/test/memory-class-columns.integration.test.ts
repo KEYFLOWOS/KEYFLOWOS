@@ -207,8 +207,8 @@ describe('MEM-CLASS-COLUMNS (P125, V1-87): write-side data_class & module_scope 
       chunkIndex: 0,
       text: 'Invoice #9001 from Acme Supplies — Total Due: TTD 2,400.00',
     });
-    const stubDocGateway = {
-      complete: async () => ({
+    const stubDocAiUsage = {
+      trackAndComplete: async () => ({
         content: JSON.stringify({
           data: { invoiceNumber: '9001', total: 2400 },
           confidence: 0.92,
@@ -221,8 +221,7 @@ describe('MEM-CLASS-COLUMNS (P125, V1-87): write-side data_class & module_scope 
     documentService = new KeyCortexDocumentService(
       prisma,
       stubRedis,
-      stubDocGateway,
-      aiUsage,
+      stubDocAiUsage,
       unifiedWriter,
     );
 

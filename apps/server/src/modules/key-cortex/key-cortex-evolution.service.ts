@@ -1,7 +1,6 @@
 import { Injectable, NotFoundException, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 
 // ── Genome Integration Layer v3 (optional — services may not exist yet) ──
@@ -157,7 +156,6 @@ export class KeyCortexEvolutionService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
-    private readonly gateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
 
     // ── v3 Genome Integration Layer (optional — graceful degradation) ──
@@ -310,8 +308,7 @@ export class KeyCortexEvolutionService {
     // Use AI to analyse interaction patterns and extract preferences
     const analysisPrompt = this.buildPreferenceAnalysisPrompt(interactions);
 
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'pattern_detect', {
       taskCategory: 'analysis',
       messages: [
         {
@@ -442,8 +439,7 @@ export class KeyCortexEvolutionService {
       supportTrends,
     );
 
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'pattern_detect', {
       taskCategory: 'analysis',
       messages: [
         {
@@ -601,8 +597,7 @@ ${recentPatterns.map((p: any) => `- ${p.description} (confidence: ${Math.round(p
 
 Write 3-4 engaging paragraphs as if KEY is speaking directly to the business owner. Be warm, insightful, and specific. Mention concrete improvements.`;
 
-    const narrativeResponse = await this.gateway.complete({
-      businessId,
+    const narrativeResponse = await this.aiUsage.trackAndComplete(businessId, undefined, 'synthesis-report', {
       taskCategory: 'content-generation',
       messages: [
         {
@@ -727,8 +722,7 @@ Write 3-4 engaging paragraphs as if KEY is speaking directly to the business own
       ) ?? [];
 
     // Use AI to generate a human-readable explanation
-    const explanationResponse = await this.gateway.complete({
-      businessId: decision.businessId,
+    const explanationResponse = await this.aiUsage.trackAndComplete(decision.businessId, undefined, 'reasoning_engine', {
       taskCategory: 'reasoning',
       messages: [
         {
@@ -1252,8 +1246,7 @@ Write 4-5 engaging paragraphs as KEY speaking directly to the business owner. Co
 
 Be warm, specific, and insightful.`;
 
-      const narrativeResponse = await this.gateway.complete({
-        businessId,
+      const narrativeResponse = await this.aiUsage.trackAndComplete(businessId, undefined, 'synthesis-report', {
         taskCategory: 'content-generation',
         messages: [
           {

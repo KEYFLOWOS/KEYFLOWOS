@@ -33,7 +33,6 @@ import {
 import { KeyCortexConnectorService } from './key-cortex-connector.service';
 
 // ─── AI Services ──────────────────────────────────────────────────────────────
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -81,7 +80,6 @@ export class KeyCortexCommandService {
   private readonly logger = new Logger(KeyCortexCommandService.name);
 
   constructor(
-    private readonly modelGateway: ModelGatewayService,
     private readonly connector: KeyCortexConnectorService,
     private readonly aiUsage: AiUsageService,
     // KeyCommandRouterService was injected here @Optional() and never read.
@@ -135,9 +133,8 @@ export class KeyCortexCommandService {
     while (attempts < MAX_RETRIES) {
       attempts++;
       try {
-        const gatewayResponse = await this.modelGateway.complete({
+        const gatewayResponse = await this.aiUsage.trackAndComplete(context.businessId, context.userId, 'intent_parse', {
           taskCategory: 'classification',
-          businessId: context.businessId,
           messages: [
             {
               role: 'system',
@@ -246,9 +243,8 @@ export class KeyCortexCommandService {
     while (attempts < MAX_RETRIES) {
       attempts++;
       try {
-        const gatewayResponse = await this.modelGateway.complete({
+        const gatewayResponse = await this.aiUsage.trackAndComplete(context.businessId, context.userId, 'intent_parse', {
           taskCategory: 'classification',
-          businessId: context.businessId,
           messages: [
             {
               role: 'system',

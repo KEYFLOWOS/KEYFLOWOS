@@ -25,7 +25,7 @@ function evolution(decision: Record<string, unknown> | null, related: unknown[] 
   svc.prisma = { client: { keyEvolutionLog: { findUnique: vi.fn(async () => decision), findFirst, findMany: vi.fn(async () => related) } } };
   svc.redis = { getJson: vi.fn(async () => patterns), setJson: vi.fn() };
   const prompts: string[] = [];
-  svc.gateway = { complete: vi.fn(async (req: any) => { prompts.push(JSON.stringify(req.messages)); return { content: '{}' }; }) };
+  svc.aiUsage = { trackAndComplete: vi.fn(async (_biz: string, _uid: unknown, _feat: string, req: any) => { prompts.push(JSON.stringify(req.messages)); return { content: '{}' }; }) };
   return { svc, prompts, findFirst };
 }
 

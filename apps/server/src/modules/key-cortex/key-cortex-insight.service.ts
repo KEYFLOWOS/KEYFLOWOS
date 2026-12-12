@@ -10,7 +10,6 @@
 
 import { Injectable, Logger } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { KeyCortexContextV2Service } from './key-cortex-context-v2.service';
 import { InvoiceMoney, readInvoiceMoney } from '../commerce/commerce-stats.service';
@@ -233,7 +232,6 @@ export class KeyCortexInsightService {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly modelGateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
     private readonly contextService: KeyCortexContextV2Service,
   ) {}
@@ -1123,21 +1121,14 @@ export class KeyCortexInsightService {
     let narrative: string;
     try {
       const prompt = this.buildReportPrompt(scope, revenue, pipeline, cashFlow, churnRisks, opportunities, context);
-      const aiResponse = await (this.modelGateway as any).complete(prompt, {
+      const aiResponse = await this.aiUsage.trackAndComplete(businessId, undefined, 'revenue_briefing', {
+        taskCategory: 'summarization',
         model: 'gpt-4o-mini',
+        messages: [{ role: 'user', content: prompt }],
         maxTokens: 800,
         temperature: 0.7,
       });
-      narrative = (aiResponse as any).text || this.generateFallbackNarrative(scope, revenue, cashFlow, context);
-
-      // Track AI usage
-      await (this.aiUsage as any).track({
-        businessId,
-        model: 'gpt-4o-mini',
-        tokensUsed: (aiResponse as any).tokensUsed || 0,
-        cost: (aiResponse as any).cost || 0,
-        feature: 'business_report',
-      });
+      narrative = aiResponse.content || this.generateFallbackNarrative(scope, revenue, cashFlow, context);
     } catch (aiError: any) {
       this.logger.warn(`[generateBusinessReport] AI generation failed, using fallback: ${aiError.message}`);
       narrative = this.generateFallbackNarrative(scope, revenue, cashFlow, context);
