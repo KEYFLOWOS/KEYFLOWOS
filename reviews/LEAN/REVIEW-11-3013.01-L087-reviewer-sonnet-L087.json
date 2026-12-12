@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L087",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3013.01-L087.json",
+  "sha256": "dbfde3c2c6fd7b93847f8a4ee7ebc13c8c60674f1f3b51b7aa530fc611ccaa07"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "829cdd41b84c8c965fb2908fddd5d4188597ad7c394eeca535f8fbf1c0a9425c"
+ },
+ "checked": "11-3013.01 Security Managers: lean_check LEAN_OK; all 28 tasks at task_statements.csv:230-257 (all Core, Occupational Expert 08/2025), the 14 rated duties and 14 unrated tasks with their ids, rows and importances (IM rows 1701-1944), the 8 software rows (803, 806, 811, 812, 819, 828, 829, 834), 32 rows 803-834, 13 Hot Technology and 5 In Demand, occupation_data.csv:13 and no emerging task, against the pinned CSVs. Each of the 14 unrated tasks points to a real rated row (21285, seminars, names none and says it has no record, which is fair). Every path:line read on a34a5d716d, including the incident template and the BCP, communication plan, risk, audit and policy document types (document-taxonomy.ts:201-312), the document status options and approval recording time only (page.tsx:909-912; documents.service.ts:500-505), crm-access.ts:42-49 and 196-221, the 'Only their book' scope (team/page.tsx:603-616), the Weekly Financial Briefing (financial-briefing-scheduler.service.ts:244-261), expenses byContact (expenses.service.ts:1492-1495, 1551; type only in client.ts:6071, no page renders it, so 'no web page shows that total' holds), the overnight limit (bookings.service.ts:1586-1598), compose-modal one email per recipient, and deferral of budgets, payroll, time tracking, events, governance, helpdesk, evidence, performance, structure, procurement and suppliers in v1-modules.ts, none counted. Absolute claim 'no match for patrol, guard tour, CCTV, evacuat' confirmed by git grep over apps/server/src, apps/web/src, packages/shared/src and schema.prisma. The Incident Report Template exists and is used. All 14 rows partial, none covered: truthful. Nothing hidden is called usable. ownedEvents booking. and bill. both have v1 emitters (bookings.service.ts:713, 1939; expenses.service.ts:692, 894; bridge :32, 45); incident., shift. correctly listed as emitted by nothing. Security manager holds operations write for every generator row.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "checked": "11-3013.01 Security Managers: lean_check LEAN_OK; all 28 tasks at task_statements.csv:230-257 (all Core, Occupational Expert 08/2025), the 14 rated duties and 14 unrated tasks with their ids, rows and importances (IM rows 1701-1944), the 8 software rows (803, 806, 811, 812, 819, 828, 829, 834), 32 rows 803-834, 13 Hot Technology and 5 In Demand, occupation_data.csv:13 and no emerging task, against the pinned CSVs. Each of the 14 unrated tasks points to a real rated row (21285, seminars, names none and says it has no record, which is fair). Every path:line read on a34a5d716d, including the incident template and the BCP, communication plan, risk, audit and policy document types (document-taxonomy.ts:201-312), the document status options and approval recording time only (page.tsx:909-912; documents.service.ts:500-505), crm-access.ts:42-49 and 196-221, the 'Only their book' scope (team/page.tsx:603-616), the Weekly Financial Briefing (financial-briefing-scheduler.service.ts:244-261), expenses byContact (expenses.service.ts:1492-1495, 1551; type only in client.ts:6071, no page renders it, so 'no web page shows that total' holds), the overnight limit (bookings.service.ts:1586-1598), compose-modal one email per recipient, and deferral of budgets, payroll, time tracking, events, governance, helpdesk, evidence, performance, structure, procurement and suppliers in v1-modules.ts, none counted. Absolute claim 'no match for patrol, guard tour, CCTV, evacuat' confirmed by git grep over apps/server/src, apps/web/src, packages/shared/src and schema.prisma. The Incident Report Template exists and is used. All 14 rows partial, none covered: truthful. Nothing hidden is called usable. ownedEvents booking. and bill. both have v1 emitters (bookings.service.ts:713, 1939; expenses.service.ts:692, 894; bridge :32, 45); incident., shift. correctly listed as emitted by nothing. Security manager holds operations write for every generator row.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "checked": "roleAccess nav door",
+   "text": "The security manager has operations write and content write but no settings entry, and the generator and Asset Registry are reached under Settings > Business profile (nav-config.ts:270-279). The contact-note read statement (crm-access.ts:196-221) leaves out that a contact marked PRIVATE is hidden from view-all members, though no v1 screen sets it.",
+   "fix": "Add settings read for the security manager; optionally mention contact visibility."
+  },
+  {
+   "severity": "note",
+   "checked": "followups.json for this dossier",
+   "text": "Five amendments are additive and accurate: INCIDENT (client-site incident, emergency response with agency times and references, report written from the record, reader rule) builds on L059 alarm log and point (5), L084 and L020 without repeating them; SHIFT-ROTA (posts per client site with contract hours, credential-aware cover, hours worked feeding invoice) is new against L006, L007, L015, L017, L019, L020 and L029; STAFF-FILE (pre-employment vetting with police certificate, who checked, re-check date) is new beyond the L006 'references checked' hire entry and the L020 credential entry; ROUTINE-CHECKLIST (emergency drill kind) is new and leaves L042 timed rounds alone; SITE-DIARY (post occurrence book, signed handover) is new and its 'point (3)' reference is true in L061 r3. No new rows; WORK-LEDGER has no guard, patrol, vetting or drill row. Referenced ids (KEY-SYSTEM-REGISTER point (4), VISITOR-LOG, COMPLIANCE-OBLIGATIONS, MEMBER-SIGN-IN-SECURITY, STAFF-HOURS-OVERNIGHT, ENGAGEMENT-RECORD byContact point in L050 r2, SERVICE-LEVEL-REVIEW, PROJECT-RISK-LOG) all exist and say what is claimed; plan items cited exist with status todo.",
+   "fix": "none"
+  }
+ ]
+}

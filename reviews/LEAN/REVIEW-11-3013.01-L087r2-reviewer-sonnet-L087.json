@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L087",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3013.01-L087r2.json",
+  "sha256": "13ac9cb3db58e4b3403bb46374ab8dd6e5692f92aebcf80dd9738c9b6cc61d61"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "829cdd41b84c8c965fb2908fddd5d4188597ad7c394eeca535f8fbf1c0a9425c"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-3013.01-L087-reviewer-sonnet-L087.json",
+  "sha256": "6a2bef5621378bfc346a816b0dc9e2c3d2d4abe51b9274d2ef6cb2c30fe207f2",
+  "result": "PASS"
+ },
+ "checked": "11-3013.01 r2 delta recheck on a34a5d716d, lean_check LEAN_OK. Field-by-field diff against r1: only batch, revision, timing.r2Utc, the new Security manager settings read row (nav-config.ts:276-279 correct; later roleAccess rows shift one place with unchanged content), the roleAccessNote sentence, the 21298 product text and the Security officer crm-none why differ; nothing else moved, no truncation, and 21285 is unchanged as stated. PRIVATE exception verified: crm-access.ts:203-212 restricts PRIVATE to owner or shared members for view-all access; Contact.visibility defaults to TEAM (schema.prisma:2540); I found no contact visibility field in the web CRM screens or DTOs (the PRIVATE hits in web are calendar events), so 'no v1 screen sets it' holds. The revision field lists every change. Followups unchanged (829cdd41), still correct.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "11-3013.01 r2 delta recheck on a34a5d716d, lean_check LEAN_OK. Field-by-field diff against r1: only batch, revision, timing.r2Utc, the new Security manager settings read row (nav-config.ts:276-279 correct; later roleAccess rows shift one place with unchanged content), the roleAccessNote sentence, the 21298 product text and the Security officer crm-none why differ; nothing else moved, no truncation, and 21285 is unchanged as stated. PRIVATE exception verified: crm-access.ts:203-212 restricts PRIVATE to owner or shared members for view-all access; Contact.visibility defaults to TEAM (schema.prisma:2540); I found no contact visibility field in the web CRM screens or DTOs (the PRIVATE hits in web are calendar events), so 'no v1 screen sets it' holds. The revision field lists every change. Followups unchanged (829cdd41), still correct.",
+   "fix": "none"
+  }
+ ]
+}

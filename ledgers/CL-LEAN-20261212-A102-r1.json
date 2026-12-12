@@ -1,0 +1,172 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A102-r1",
+  "ledgerSequence": "A102",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L087",
+  "timestampUtc": "2026-12-12T13:10:25Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L087",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-9062.00",
+    "11-3013.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "batchNotes": [
+    "Both dossiers passed r1 with minor findings and were reissued as r2; each entry keeps its r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "No new follow-ups. Eight additive amendments, as followups.json lists them: FU-ATLAS-WORK-ORDER (medical-device items), FU-ATLAS-MAINTENANCE-PLAN, FU-ATLAS-EQUIPMENT-REGISTER (calibration of own test instruments), FU-ATLAS-INCIDENT (guarded sites), FU-ATLAS-SHIFT-ROTA (guard-post coverage), FU-ATLAS-STAFF-FILE (vetting), FU-ATLAS-ROUTINE-CHECKLIST (drills), FU-ATLAS-SITE-DIARY (occurrence book). There is no followups-r2. Cites were checked at origin/main a34a5d716d."
+  ],
+  "leanCertified": [
+    {
+      "id": "49-9062.00",
+      "title": "Medical Equipment Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L087",
+      "authorBatch": "L087",
+      "payload": {
+        "file": "LEAN-49-9062.00-L087r2.json",
+        "sha256": "4dab9566e2a6f959d89b032544d34f5e594dd8b66a66c6a6cb37e5a040e961d8",
+        "bytes": 41772,
+        "driveFileId": "1TSxNyy2EsbLhnhRH4JviNdPcWjIDTAqi",
+        "receiptFile": "LEAN-49-9062.00-L087r2-receipt.json",
+        "receiptSha256": "6bd9b6a1d81cd0c92c19f32dd11ee38b2ea4aa1738855590711847b1a372dd5e",
+        "receiptDriveFileId": "1UlLy_DgGdWfpSWC43fHE4uFlyZBs9VEA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L087",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9062.00-L087r2-reviewer-sonnet-L087.json",
+        "sha256": "f4d84cac1d03561a3b7f74347035d2001eb0c31b91ef3ce3f9c96fc8066c0bb4",
+        "branchPath": "reviews/LEAN/REVIEW-49-9062.00-L087r2-reviewer-sonnet-L087.json",
+        "driveFileId": "1wSWxa2dlua2XbUD9XEQolhJiz7ciXen0",
+        "receiptSha256": "9e44462b7b863e13f560cb93081732e071848945514032b7e97bada4bda88531",
+        "receiptDriveFileId": "1kQobsIUxbefnpls2AUa-JLdYf0R8mCkm",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-9062.00-L087.json, sha256 9f336a730793a5fe0d0f4ea15a579c5eab66a4eb16b87eb334a502dc9a00ed67, not certified) passed review first time with one minor finding, and the author fixed it as r2 (revision {of L087, r 2}). The fix: roleAccess adds a settings read row for the service manager or owner (nav-config.ts:276-279, the Settings group whose Business profile is the door to the Asset Registry and the document generator), with one roleAccessNote sentence on why it is listed and why the technician needs none. The same reviewer rechecked r2 by field-by-field diff and passed it (only batch, revision, timing.r2Utc, the new roleAccess row and the roleAccessNote sentence differ, each listed in revision.changes; cites rechecked on origin/main a34a5d716d). Gaps: 12 partial (3066, 3065, 23980, 3064, 3063, 3062, 23981, 3071, 3069, 3068, 3067, 3072), 0 missing; eight tasks are out of product scope (benchDutiesOutOfProductScope: bench work, engineering and advice). The serial-warranty API's MEDICAL_DEVICE category and its 6, 12 and 24-month calibration checkups (serial-warranty.types.ts:20-24; serial-warranty.service.ts:373-376) sit in Continental operations, a module deferred by the v1 gate with no web caller, and are not counted. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-9062.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor finding on r1 (the service manager holds content write for the Asset Registry and operations write for the generator but no settings entry, nav-config.ts:270-279) was fixed in r2 with settings read (nav-config.ts:276-279); no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-9062.00-L087-reviewer-sonnet-L087.json",
+          "result": "PASS",
+          "sha256": "368237d5c09409bca7b0c09fe4dd0ca08e6db260fe0514e983e1de4c687babd5",
+          "payloadSha256": "9f336a730793a5fe0d0f4ea15a579c5eab66a4eb16b87eb334a502dc9a00ed67",
+          "branchPath": "reviews/LEAN/REVIEW-49-9062.00-L087-reviewer-sonnet-L087.json",
+          "driveFileId": "1QHe1nLHbnn55Ku8vfkQ5aNqkLRXQSCJ0",
+          "receiptSha256": "2ff6721492d66bcd58eb8a75dd341fc36b0bac0f5c67783ec3506623774707a0",
+          "receiptDriveFileId": "10vJ0ku4knE9r4BDmh3AiBoJGtTuRnMY0",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9062.00-L087r2-reviewer-sonnet-L087.json",
+          "result": "PASS",
+          "sha256": "f4d84cac1d03561a3b7f74347035d2001eb0c31b91ef3ce3f9c96fc8066c0bb4",
+          "payloadSha256": "4dab9566e2a6f959d89b032544d34f5e594dd8b66a66c6a6cb37e5a040e961d8"
+        }
+      }
+    },
+    {
+      "id": "11-3013.01",
+      "title": "Security Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L087",
+      "authorBatch": "L087",
+      "payload": {
+        "file": "LEAN-11-3013.01-L087r2.json",
+        "sha256": "13ac9cb3db58e4b3403bb46374ab8dd6e5692f92aebcf80dd9738c9b6cc61d61",
+        "bytes": 46202,
+        "driveFileId": "1JQCH1mgAwP_CuhlXDDM3iwLTkC9u8rYb",
+        "receiptFile": "LEAN-11-3013.01-L087r2-receipt.json",
+        "receiptSha256": "6da4481ca4f4e8bfbe4f2373dace1efc3f4cdf8053d0691a99ec4c61c699e23e",
+        "receiptDriveFileId": "1KCZv8g09l4VimD25B1OEeAUaYKBTizUB"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L087",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3013.01-L087r2-reviewer-sonnet-L087.json",
+        "sha256": "036ac606dc8ae734895da8aa757beb04f2f37185c73e572d7accb627d5aff88f",
+        "branchPath": "reviews/LEAN/REVIEW-11-3013.01-L087r2-reviewer-sonnet-L087.json",
+        "driveFileId": "1LZwFvE8ypaKLyDbvPAKQ8Ipyl9hCycXw",
+        "receiptSha256": "bfb3bd95f937a2be919313db7e046cf3bc9297051466b237b818436f3c45e7db",
+        "receiptDriveFileId": "1L2ZyLWiTchHmkQQJRxRhJJAomv-571OL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-3013.01-L087.json, sha256 dbfde3c2c6fd7b93847f8a4ee7ebc13c8c60674f1f3b51b7aa530fc611ccaa07, not certified) passed review first time with two minor findings, both fixed by the author as r2 (revision {of L087, r 2}). The fixes: roleAccess adds a settings read row for the security manager (nav-config.ts:276-279), with one roleAccessNote sentence on why it is listed and why the officer and owner need none; the contact-note read statement in productGaps 21298 now excepts PRIVATE contacts (crm-access.ts:203-212), which no v1 screen sets (Contact.visibility defaults to TEAM, schema.prisma:2540; no web or CRM DTO field), and the same qualifier is added to the Security officer crm-none why. The same reviewer rechecked r2 by field-by-field diff and passed it (only batch, revision, timing.r2Utc, the new settings read row, the roleAccessNote sentence, the 21298 product text and the Security officer crm-none why differ, each listed in revision.changes; tasksNotRatedSeparately 21285 unchanged as stated; cites rechecked on origin/main a34a5d716d). Gaps: 14 partial (21291, 21298, 21302, 21297, 21305, 21283, 21290, 21284, 21307, 21296, 21301, 21287, 21310, 21304), 0 missing; access control, CCTV, alarms and guard tours are outside the product. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 11-3013.01 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (no settings entry for the security manager as the nav door to the generator and Asset Registry, nav-config.ts:270-279; the contact-note read statement left out PRIVATE contacts, crm-access.ts:196-221) were both fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-3013.01-L087-reviewer-sonnet-L087.json",
+          "result": "PASS",
+          "sha256": "6a2bef5621378bfc346a816b0dc9e2c3d2d4abe51b9274d2ef6cb2c30fe207f2",
+          "payloadSha256": "dbfde3c2c6fd7b93847f8a4ee7ebc13c8c60674f1f3b51b7aa530fc611ccaa07",
+          "branchPath": "reviews/LEAN/REVIEW-11-3013.01-L087-reviewer-sonnet-L087.json",
+          "driveFileId": "1oQPsEwSirPKFSMrOvrieVcjXG7JM0CzE",
+          "receiptSha256": "8a896248627ce2754a92b7a8511b76cf3a4fe5d6c82037ac0c300a99c0d1298e",
+          "receiptDriveFileId": "18Yc5yK-z9P66ndKbaG6jEFJl0a-mAL6U",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3013.01-L087r2-reviewer-sonnet-L087.json",
+          "result": "PASS",
+          "sha256": "036ac606dc8ae734895da8aa757beb04f2f37185c73e572d7accb627d5aff88f",
+          "payloadSha256": "13ac9cb3db58e4b3403bb46374ab8dd6e5692f92aebcf80dd9738c9b6cc61d61"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L087-followups.json",
+    "sourceFile": "followups.json (batch folder L087; no followups-r2: the r2 reviews found it unchanged and still correct)",
+    "sha256": "829cdd41b84c8c965fb2908fddd5d4188597ad7c394eeca535f8fbf1c0a9425c",
+    "driveFileId": "1JiAuVLFh_G92uCiKiNUFHVyo2LeYoE0m",
+    "receiptSha256": "401483f124e0c9d200e744ccda58107c2ea2874223c0ac467483f5dbb741cf9c",
+    "receiptDriveFileId": "12oecv-10yLhLQmEpe5g6PV6W6DljBELh",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row: every gap the two dossiers found is an existing draft, a planned item or a module deferred by the v1 gate.",
+      "Eight additive amendments: WORK-ORDER (medical-device items), MAINTENANCE-PLAN, EQUIPMENT-REGISTER (calibration of own test instruments), INCIDENT (guarded sites), SHIFT-ROTA (guard-post coverage), STAFF-FILE (vetting), ROUTINE-CHECKLIST (drills), SITE-DIARY (occurrence book). The reviewer found them additive and accurate.",
+      "There is no followups-r2. Cites were checked at origin/main a34a5d716d."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 172,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A101-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 174
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

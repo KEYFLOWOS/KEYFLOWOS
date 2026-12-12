@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L087",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9062.00-L087r2.json",
+  "sha256": "4dab9566e2a6f959d89b032544d34f5e594dd8b66a66c6a6cb37e5a040e961d8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "829cdd41b84c8c965fb2908fddd5d4188597ad7c394eeca535f8fbf1c0a9425c"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9062.00-L087-reviewer-sonnet-L087.json",
+  "sha256": "368237d5c09409bca7b0c09fe4dd0ca08e6db260fe0514e983e1de4c687babd5",
+  "result": "PASS"
+ },
+ "checked": "49-9062.00 r2 delta recheck on a34a5d716d, lean_check LEAN_OK. Field-by-field diff against r1: only batch, revision, timing.r2Utc, the new roleAccess row {Service manager or owner, settings, read} and one sentence added to roleAccessNote differ; nothing else moved and no string is truncated. nav-config.ts:276-279 is the Settings group (module settings) with Business profile as its first item, so settings read as the nav door is correct. The revision field lists every change. Followups unchanged (829cdd41), still correct.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "49-9062.00 r2 delta recheck on a34a5d716d, lean_check LEAN_OK. Field-by-field diff against r1: only batch, revision, timing.r2Utc, the new roleAccess row {Service manager or owner, settings, read} and one sentence added to roleAccessNote differ; nothing else moved and no string is truncated. nav-config.ts:276-279 is the Settings group (module settings) with Business profile as its first item, so settings read as the nav door is correct. The revision field lists every change. Followups unchanged (829cdd41), still correct.",
+   "fix": "none"
+  }
+ ]
+}

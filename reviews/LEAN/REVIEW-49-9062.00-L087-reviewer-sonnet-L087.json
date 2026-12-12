@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L087",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9062.00-L087.json",
+  "sha256": "9f336a730793a5fe0d0f4ea15a579c5eab66a4eb16b87eb334a502dc9a00ed67"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "829cdd41b84c8c965fb2908fddd5d4188597ad7c394eeca535f8fbf1c0a9425c"
+ },
+ "checked": "49-9062.00 Medical Equipment Repairers: lean_check LEAN_OK; all 20 tasks (task_statements.csv:15552-15571, 16 Core and 4 Supplemental), duty text, task types, 20 importances (task_ratings.csv IM rows 136557-136728), the five software rows 29882/29884/29885/29886/29891, the Hot Technology count (7) and In Demand count (2), occupation_data.csv:813 and the absence of an emerging task, each against the pinned CSVs; the 12 rated and 8 bench-listed split. Every path:line (about 90) read with git show origin/main:<path> on a34a5d716d, including bookings.service.ts:713/726/727/927-1020, commerce.service.ts:670-675, serial-warranty.types.ts:20-24 and serial-warranty.service.ts:373-376 (MEDICAL_DEVICE and the 6, 12, 24-month calibration checkups, no web caller by git grep, Continental operations deferred at v1-modules.ts:342-354 and not counted), the Asset Registry fields and expiry event (asset-registry-panel.tsx:37-38, 110-118; business-assets.service.ts:71-80), plans.ts warehouses 0 on Free and 3 on Flow, the booking form requiring staff (booking-form.tsx:245), event-drawer Mark done, create-event-dialog fields, the team Staff preset, and PROGRAMME-PLAN-001.json MD-INV-EQUIPMENT-SERVER (:17668, title names calibration due). Absolute claims tested and true: schema.prisma has no serial, asset tag or calibrat field (grep); CalendarEvent has no repeat field; no web file calls serial-warranty; onboarding keywords match none of the three medical phrases so consulting is the fallback. Document generator rows all sit with the service manager who holds operations write; technician rows rely on no generation. ownedEvents lists only booking., which has emitters (bookings.service.ts:713, 1939; bridge :32); asset. is correctly left out. Statuses (12 partial, none covered) are truthful and hidden modules (Continental ops, Fixed assets, Procurement, Suppliers) are not counted.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "checked": "49-9062.00 Medical Equipment Repairers: lean_check LEAN_OK; all 20 tasks (task_statements.csv:15552-15571, 16 Core and 4 Supplemental), duty text, task types, 20 importances (task_ratings.csv IM rows 136557-136728), the five software rows 29882/29884/29885/29886/29891, the Hot Technology count (7) and In Demand count (2), occupation_data.csv:813 and the absence of an emerging task, each against the pinned CSVs; the 12 rated and 8 bench-listed split. Every path:line (about 90) read with git show origin/main:<path> on a34a5d716d, including bookings.service.ts:713/726/727/927-1020, commerce.service.ts:670-675, serial-warranty.types.ts:20-24 and serial-warranty.service.ts:373-376 (MEDICAL_DEVICE and the 6, 12, 24-month calibration checkups, no web caller by git grep, Continental operations deferred at v1-modules.ts:342-354 and not counted), the Asset Registry fields and expiry event (asset-registry-panel.tsx:37-38, 110-118; business-assets.service.ts:71-80), plans.ts warehouses 0 on Free and 3 on Flow, the booking form requiring staff (booking-form.tsx:245), event-drawer Mark done, create-event-dialog fields, the team Staff preset, and PROGRAMME-PLAN-001.json MD-INV-EQUIPMENT-SERVER (:17668, title names calibration due). Absolute claims tested and true: schema.prisma has no serial, asset tag or calibrat field (grep); CalendarEvent has no repeat field; no web file calls serial-warranty; onboarding keywords match none of the three medical phrases so consulting is the fallback. Document generator rows all sit with the service manager who holds operations write; technician rows rely on no generation. ownedEvents lists only booking., which has emitters (bookings.service.ts:713, 1939; bridge :32); asset. is correctly left out. Statuses (12 partial, none covered) are truthful and hidden modules (Continental ops, Fixed assets, Procurement, Suppliers) are not counted.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "checked": "roleAccess nav door",
+   "text": "The service manager row holds content write for the Asset Registry and operations write for the generator but no settings entry; both live under Settings > Business profile (nav-config.ts:270-279), which needs the settings module.",
+   "fix": "Add settings read for the service manager as the nav door."
+  },
+  {
+   "severity": "note",
+   "checked": "followups.json for this dossier",
+   "text": "No new rows (rows is empty); correct. The three amendments for this dossier are additive and accurate: WORK-ORDER (electrical safety readings, instrument used, disposition, incoming acceptance test, in-service attendance, recall list by model) does not repeat L024, L057, L064 or L080, and says it applies L064 to a delivered device; MAINTENANCE-PLAN (devices per contract, per-device interval, due list, on-time record) is new against L018 and L071; EQUIPMENT-REGISTER (calibration history, certificate, as-found, jobs since last good calibration) is new, and no earlier followups file contains calibrat, medical device servicing or electrical safety text (searched all lean-L0* files and the research file). Every referenced draft id exists in its stated batch, and WORK-LEDGER on origin/main has no row for these topics.",
+   "fix": "none"
+  }
+ ]
+}
