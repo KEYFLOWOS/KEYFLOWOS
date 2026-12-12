@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L014",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-6011.00-L014.json",
+  "sha256": "16e0ec97e7b50c6411cd3c9ec91c7df0bdb55d25a04d718f377bdf08751a2ebd"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check LEAN_OK; O*NET checked independently: all 22 tasks of 43-6011.00 (15 Core, 7 Supplemental, rows 13158-13179) are covered by coreDuties (15) plus physicalDutiesOutOfProductScope (7) with none missing; every id, exact text, Task Type, IM importance and both row numbers match; the seven set-aside rows carry the right type, importance and row; all 11 software rows (27843-27922) match occupation, example and category; relevance.csv:683 is this occupation. Duties, journey and records are true to the work. Note the field name coreDuties holds two Supplemental tasks (18578, 2781); the types are stated correctly per row.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Product statuses re-read on 1ebd44cd4 (main has since moved to 8d25008ea by an unrelated PR; no cited file affected) and all 58 path:line ranges resolve and match. Hidden-module gate respected: payroll 255-261, time tracking 234-242, budgets 278-287, inbox 200-206, procurement 657-666, key_voice 861-869, KEY flows 841-845, Google Calendar sync 504-505 and document writes (HiddenModuleWrites legal, documents.controller.ts:21) are all cited as hidden and none is called usable. The meeting-secretary claims hold exactly: governance/meetings controller (settings write for session, segments, digest; settings admin for finalize, 101-103, 119-121, 142-144, 155-157); digest by regex over segment text (service 706-736); finalizeAndDistribute writes a distribution log with dispatchedAt per recipient (1165-1176) and the service imports no mail or messaging service (lines 1-35, grep for gmail/notification finds none) so it sends nothing; the store is Business.metaData (1204-1209); no apps/web caller exists (grep for governance/meetings and meeting-secretary finds none) and the controller is not under HiddenModuleWrites, so it is a reachable server API with no page, described honestly. Absolute claims checked: no model named meeting, agenda, minutes, travel, trip, itinerary, flight, hotel, reservation or visitor-log in schema.prisma (only PublicVisitor, CallLog and message models, none fitting); no emit of visitor., phone_message., meeting., reminder., deadline., inbox., board. or resolution. on main.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing honest: preset facts right (Front desk bookings and crm, team page 157; Bookkeeper revenue and expenses, 164), levels none|read|write|admin (module-vocabulary 72), null limits, authority matrix off by default, licensing UNVERIFIED with no legal claim. ownedEvents booking., contact_task., bill. all have real emitters (bookings.service.ts:1939, crm-timeline.service.ts:706, expenses.service.ts:692 and 894); contact_task has no bridge pattern and the note says so; the EXECUTIVE_ASSISTANT and BOARD_SECRETARY hints (flow-router.service.ts:38-47) are correctly said to have no emitter.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'document.' is intended and emitted by nothing on main. document.extracted is emitted by apps/server/src/modules/ai/document-intelligence.service.ts:397 (AI extraction, not filing); only the filing event has no emitter. Same point as the L013 review.",
+   "fix": "optional: say 'document.filed' or note document.extracted"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 2770 says the v1 dialog sends no assignee 'so an event cannot be put on the executive's own calendar'. The dialog sends none (create-event-dialog.tsx:165-174) but the server defaults the assignee to the creating user, so the event lands on the creator's calendar; the real gap is that no other member can be named. Also CalendarEvent has no attendee column but a synced Google event keeps attendees in meta (hidden path).",
+   "fix": "optional: reword to 'only the creator can be the assignee'"
+  }
+ ]
+}

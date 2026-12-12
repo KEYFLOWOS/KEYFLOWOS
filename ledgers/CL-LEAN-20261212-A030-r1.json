@@ -1,0 +1,147 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A030-r1",
+  "ledgerSequence": "A030",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L014",
+  "timestampUtc": "2026-12-12T03:46:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L014",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-6011.00",
+    "43-4131.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-6011.00",
+      "title": "Executive Secretaries and Executive Administrative Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L014",
+      "authorBatch": "L014",
+      "payload": {
+        "file": "LEAN-43-6011.00-L014.json",
+        "sha256": "16e0ec97e7b50c6411cd3c9ec91c7df0bdb55d25a04d718f377bdf08751a2ebd",
+        "bytes": 29969,
+        "driveFileId": "1zEUsmDP_qfs8Irlf9GQ--6Zpk1bNSV8O",
+        "receiptFile": "LEAN-43-6011.00-L014-receipt.json",
+        "receiptSha256": "d18eec19a8e9670ac091b6080a2c92afca115361ffa06010a979666daa95c591",
+        "receiptDriveFileId": "1FnfR_65sznqP7tj8PjrMHMrGXTIpk5mr"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L014",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-6011.00-L014-reviewer-sonnet-L014.json",
+        "sha256": "39478351088b116573aefe49274c859e9a4a411b2287b63d6825600099320456",
+        "branchPath": "reviews/LEAN/REVIEW-43-6011.00-L014-reviewer-sonnet-L014.json",
+        "driveFileId": "1n4Ahq8IxMVjg3JXJrkcw7dQcdCUwoslG",
+        "receiptSha256": "4c99902c2015b72dfa5a0515e3ce7d02c69be5491fe2f3d21c264c2340200cb8",
+        "receiptDriveFileId": "1aItWLYdGB_iHtJUvhZOY1nyUZucbLvmZ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "ownedEventsNote says the intended 'document.' prefix is emitted by nothing on main, but document.extracted is emitted (apps/server/src/modules/ai/document-intelligence.service.ts:397, AI extraction, not filing); only the filing event has no emitter.",
+          "Gap 2770 says the v1 dialog sends no assignee, so an event cannot go on the executive's calendar; the server defaults the assignee to the creating user, so the real gap is that no other member can be named as assignee."
+        ]
+      }
+    },
+    {
+      "id": "43-4131.00",
+      "title": "Loan Interviewers and Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L014",
+      "authorBatch": "L014",
+      "payload": {
+        "file": "LEAN-43-4131.00-L014r2.json",
+        "sha256": "42ae23eaabcd53b32fb37dd7522eebab671ac9bd1505cf3cdb3266f83552b1a1",
+        "bytes": 33247,
+        "driveFileId": "1m5QcoOZ4QXQP9rOsb-lHB2O4AsBolNaq",
+        "receiptFile": "LEAN-43-4131.00-L014r2-receipt.json",
+        "receiptSha256": "2c91fcfec71c214924034bf376345171e53e299ebb25a149047ec505cfed2489",
+        "receiptDriveFileId": "1VfPHnmA1r1UQjRNAwelwSBSSK5D-lDez"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L014",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4131.00-L014r2-reviewer-sonnet-L014.json",
+        "sha256": "814ad87bf2f5c7546acf9a6dda8f85223d90dc638358465dfe90258d18710398",
+        "branchPath": "reviews/LEAN/REVIEW-43-4131.00-L014r2-reviewer-sonnet-L014.json",
+        "driveFileId": "1ZNw0CIn0Mq60Ky2a9H_PGaDJxpDzDf7L",
+        "receiptSha256": "2c3414e0b35855979a1df6709296d6b27cfe6e8a5840d95b5b17380c32efac6c",
+        "receiptDriveFileId": "1pXrjjYfDwax2E2OYE6SRWHZM4PtJuMdr",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-4131.00-L014.json, sha256 68e9f9b6984320010de178edc22fa0e8644ffa8b70ab91f67a2765011b61301d, not certified) was held by the same reviewer: it claimed a loan disbursement could only be entered as an expense or bill (gap 11296) and a repayment only as an invoice payment (gap 11304). That was false: v1 has a manual journal-entry route at revenue write (finance.controller.ts:154-156) with a v1 page (/app/finance/journal), and a chart-of-accounts create route (finance.controller.ts:601-603), so a lender can add a Loans Receivable account and post disbursements and repayments by hand. The author corrected it as r2 (revision {of L014, r 2, reason 'Review HOLD on 43-4131.00'}): the rows are restated (11296 missing -> partial; 11304, 11297, 11299, 11301, 11307, 11308, scopeStatement, roleAccess and approvals notes), and the intended event prefix 'loan.' is renamed 'customer_loan.' to avoid the collision with FU-ATLAS-RENTAL-AGREEMENT's loan.*. The followups were corrected the same way: followups-r2.json, recorded as LEAN-L014-followups.json, replaces r1's followups.json, which carried the same false claim. The same reviewer passed r2 after a field-by-field r1/r2 diff. This is a pre-certification fix, not a supersession: 43-4131.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Residual: 'the only loan' (followups-r2 row text) is loose, because an equipment loan agreement template exists (document-taxonomy.ts:298); it lends equipment, not money, and the r2 dossier already says 'built-in loan'.",
+          "The r2 changes list omits the followUp pointer edits (11292, 11298, 11308) and the timing/batch relabel; harmless."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-4131.00-L014-reviewer-sonnet-L014.json",
+          "result": "HOLD",
+          "sha256": "c0bc3b2d978dd815cf3bf704f18b5c5567ba7b6e1a5897f620531317a82ebcd4",
+          "payloadSha256": "68e9f9b6984320010de178edc22fa0e8644ffa8b70ab91f67a2765011b61301d",
+          "branchPath": "reviews/LEAN/REVIEW-43-4131.00-L014-reviewer-sonnet-L014.json",
+          "driveFileId": "1ZAYMRXJhlCPBtSfv0okI9g0j1qS3AdWh",
+          "receiptSha256": "b256ef1d04bb5242d7f3015483eb7dbb7bb392e85b2e9a8a370fe1b2aed79767",
+          "receiptDriveFileId": "1DEWnyAJTIWFUdjze91oTfOjhTNdXMX3J"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-4131.00-L014r2-reviewer-sonnet-L014.json",
+          "result": "PASS",
+          "sha256": "814ad87bf2f5c7546acf9a6dda8f85223d90dc638358465dfe90258d18710398",
+          "payloadSha256": "42ae23eaabcd53b32fb37dd7522eebab671ac9bd1505cf3cdb3266f83552b1a1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L014-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L014; replaces r1's followups.json, which carried the same false only-route claim in FU-ATLAS-LOAN-ACCOUNT)",
+    "sha256": "dd23452d930c7e0f6722bdd516983bce692e78582097f11dd8a0b2ad01e6c80c",
+    "driveFileId": "1EVkGM-YmtfiZCPxOjCpSoQDaEkHSFtiZ",
+    "receiptSha256": "5f4586a877e8a426c5be121e0f518e227968bfa2a422d38e19889d9b1c3a23d1",
+    "receiptDriveFileId": "1Z5y2xGWYmuefClnybXOcRQMZ45wm3RUq",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 28,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A029-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 30
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

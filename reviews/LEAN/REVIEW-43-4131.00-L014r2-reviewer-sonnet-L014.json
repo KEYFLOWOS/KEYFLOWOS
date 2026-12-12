@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L014",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4131.00-L014r2.json",
+  "sha256": "42ae23eaabcd53b32fb37dd7522eebab671ac9bd1505cf3cdb3266f83552b1a1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "r1 HOLD resolved. Hashes match (r2 42ae23ea..., followups-r2 dd23452d...); lean_check prints LEAN_OK on r2. O*NET data (coreDuties, tools, relevance) is byte-identical to r1, which I verified in full. Field diff r1 to r2 shows only the listed changes plus trivial unlisted ones: batch label, timing block, sources.product text, and the followUp pointer on 11292, 11298 and 11308 changed from followups.json to followups-r2.json. Nothing else changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Each changed claim checked on main (8d25008ea; git diff 1ebd44cd4..origin/main is empty for the finance, web finance, governance files). Journal: POST journal-entries at revenue write (finance.controller.ts:153-156); v1 General Journal page (apps/web/src/app/app/finance/journal/page.tsx, books-journal-tab.tsx:137 createJournalEntry). Chart create: POST chart-of-accounts at revenue write (finance.controller.ts:600-603); settings page adds an account (finance/settings/page.tsx:429). Journal DTO: entry has date, description, reference, notes, currency; line has accountId, debit, credit, memo only (finance.dto.ts:15-40), so 'names no borrower or loan', 'amounts typed by hand' and 'nothing can show it late' are true. 11296 partial is now right. 11308: a checked credit limit exists only in relationship-crm.service.ts:864-878 (exceedsCreditLimit) behind the B2B profile API with no web caller; custom number field unchecked, true. 11297, 11301, 11304, 11307 restatements are true. roleAccess and approvals notes (journal and chart writes at revenue write, no approval step) are true. customer_loan. prefix: git grep finds no emitter and no use; RENTAL-AGREEMENT's loan.issued/overdue/returned collision is stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "No false absolute remains in r2. Residual 'only/no' claims re-checked: no loan application, loan account, collateral, schedule with interest, credit check or disbursement record (search unchanged and still true); no onboarding lender industry; approval request tied to no record; no interest computation. ownedEvents unchanged and correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The r2 changes list omits the three followUp pointer edits (11292, 11298, 11308) and the timing/batch relabel; they are harmless. followups-r2 row text still says 'the only loan is the business's own borrowing'; the equipment loan agreement template (document-taxonomy.ts:298) is also a 'loan' but is for lending equipment, not money, and r2 dossier already says 'built-in loan'.",
+   "fix": "optional: say 'the only money loan'"
+  },
+  {
+   "severity": "info",
+   "text": "followups-r2.json: PASS, fine to record. FU-ATLAS-LOAN-ACCOUNT no longer claims repayment or disbursement can only be one route; it names the journal and chart routes with correct cites, the customer_loan.* prefix and the same-journal-door advice. D-263 is cited only for the wedge and the 'likely' inference is hedged. FU-ATLAS-AI-PAYMENT-PLAN-TRUTH and the three amendments are unchanged from r1, which I verified, and remain new against WORK-LEDGER.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L014",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4131.00-L014.json",
+  "sha256": "68e9f9b6984320010de178edc22fa0e8644ffa8b70ab91f67a2765011b61301d"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claims on gaps 11296 and 11304 (and the matching FU-ATLAS-LOAN-ACCOUNT text). 11296 says a disbursement 'could only be entered as an expense or bill ... because the seeded chart of accounts has ... no loans receivable'. 11304 says a repayment 'has no loan account to post to ... so it would be booked against an invoice's receivable and revenue'. Both are disproved on main: v1 has a manual journal-entry route at revenue write (apps/server/src/modules/finance/finance.controller.ts:154-156, finance_post_journal_entry) with a v1 page (apps/web/src/app/app/finance/journal/page.tsx, nav-config.ts:254, books-journal-tab.tsx), and a chart-of-accounts create route at revenue write (finance.controller.ts:601-603, client.ts:14094) so a lender can add a Loans Receivable and Interest Income account and post disbursements, repayments, principal and interest splits as journals. Neither v1-modules.ts hides it (only recurring_journals is hidden, 324-329; line 10 keeps core Books screens). The dossier never mentions journals (grep: 0 hits). The true gap is that nothing links a journal to a loan, borrower or schedule, not that the ledger cannot carry it. 11296 'missing' understates; ledger posting by hand is partial.",
+   "fix": "Rewrite 11296 and 11304 to say the money can be posted by hand as a journal entry against an account the business adds (revenue write, v1 Books Journal page) but no loan, borrower, schedule or principal/interest split is kept; set 11296 to partial (or justify missing as 'no record of the application or loan'); drop 'only' and 'seeded chart has no loans receivable' as the reason; add that a clerk with revenue write can post journals (roleAccess note). Mirror the change in FU-ATLAS-LOAN-ACCOUNT in followups.json."
+  },
+  {
+   "severity": "info",
+   "text": "Verified clean: hashes match; lean_check LEAN_OK; independent O*NET check against the pinned CSVs: all 18 tasks of 43-4131.00 (all Core, rows 12834-12851) present with exact text, Task Type, IM importance and both row numbers right; 8 software rows (27370-27384) match occupation, example and category; relevance.csv:664 is this occupation. Main moved to 8d25008ea since 1ebd44cd4 (unrelated key-cortex metering PR), no cited file affected; cites re-read on 1ebd44cd4 and all 53 path:line ranges resolve and say what is claimed (crm.controller 600-607 and 1675-1678, custom-fields 44-47, schema 3868, 3061-3063, 9837, 5176-5188, 6487, 6493-6494, commerce.controller 1111-1113, 1588-1618, 1826-1828, 2026-2028, 2230-2232, commerce.service 5505-5506, 5543-5544, 5641, approvals 49-73/134-137, relationship-crm 148-151, v1-modules 305-313 fixed assets and 558-569 contracts).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Loan search confirmed: a search of schema.prisma, apps/server/src, apps/web/src and packages/shared/src for loan, lending, lender, collateral, mortgage, amortization, underwriting, credit bureau, credit check, interest rate and loans receivable finds only the business's own borrowing (FinancialAccount type LOAN schema 9825/9837, Loans Payable seeder 73, finance-accounts.service LOAN->LOAN_PAYABLE, balance-sheet loans line 889), the equipment loan agreement template (document-taxonomy 298), the advisor funding text (ai-advisor 1073/1077), money-word regexes and a meeting-secretary resolution regex. No loan application, loan account, collateral, schedule with interest or credit check exists. The scopeStatement claim holds except for the journal point above (the 'no ... disbursement record' wording is right; 'only' wording elsewhere is not). Call logging (CallLog, call_tasks) is hidden (v1-modules 180-186) so the 11295 status holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents contact., booking., invoice. all have real emitters (crm.service.ts:989, bookings.service.ts:1939, commerce.service.ts:5236 and 5641) and the bridge forwards them; the loan_application. and loan. prefixes are correctly stated as unemitted (git grep finds none); the note that a bare 'application.' routes to RECRUITER is right (flow-router.service.ts:73). roleAccess, approvals (null limits, authority matrix off by default, authority-matrix.types 95-101) and licensing (UNVERIFIED, T&T note makes no legal claim; trinidad-compliance-rules 60-67 true) are honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "11298 names two near features (recurring invoice, v1 AI Payment Plan) but a third v1-reachable one exists: the Billing collections panel offers '2 installments' and '3 installments' buttons that divide the remaining balance (apps/web/src/app/app/commerce/billing/collections-panel.tsx:93-94, 434-448) and only show a toast. It is not interest-bearing and saves nothing, so the status stands.",
+   "fix": "optional: one clause"
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-LOAN-ACCOUNT note says 'Lending is outside the v1 wedge ... (BUILD-MAP-001.md:1270, D-263)'. D-263 (line 1270) does set the wedge (a T&T service business paid faster from WhatsApp, in TTD) and says nothing about lending or regulated finance; the inference is flagged 'likely', so this is a fair use of the cite, not a false one, but it should read 'D-263 sets the wedge; it does not mention lending'. The 'loan.' event prefix also overlaps the L011 FU-ATLAS-RENTAL-AGREEMENT draft's loan.issued, loan.overdue, loan.returned (library lending); different event names, same prefix.",
+   "fix": "optional: reword the cite; pick loan_account. or note the shared prefix"
+  }
+ ]
+}
