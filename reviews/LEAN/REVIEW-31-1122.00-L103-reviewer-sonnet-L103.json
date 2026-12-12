@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L103",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-1122.00-L103.json",
+  "sha256": "7884ad3321fc34bdf32da8b77f380f1b98f5eeb0cdb9f28738b0624d6a923490"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "bfd03d10e815ec25203e2663d52ecb3df8e608fad8a50b33360be65410b909eb"
+ },
+ "result": "HOLD",
+ "checked": "Personal Care Aides 31-1122.00 and the FU-ATLAS-CLIENT-ERRAND-LOG draft in followups.json. Hashes verified; lean_check LEAN_OK. O*NET 31.0 pinned CSVs: 11 task rows at task_statements.csv:10051-10061 (8 Core, 3 Supplemental), 11 IM importances at task_ratings.csv:87489-87579, the omitted 2378 (4.56, above 6 Core) and its stated reason, the 6 listed software rows at software_skills.csv:24401-24408 and the single Hot Technology mark. Product on origin/main 0e48dcfa74: visits at a client address (staff required in the form, location sent and mapped, notes one free-text field, Complete only on CONFIRMED, reschedule takes a start time only, location-only edit, same-aide overlap refusal, midnight window limit), the contact Bookings tab, the staff filter, contact task form sends no assignee, recurring invoices (created then moved to SENT in one step, refused on Free via plans.ts:366 and the check at recurring-invoice.controller.ts), booking-completed invoice conditions, expenses and bills scopes, Time Off and Expense approval creation scopes, team presets and 'Only their book', Gmail at revenue write, caregiver routes with no web caller, mileage/odometer/timesheet/vital-sign searches rerun, plan seat limits, v1-modules not-counted entries, ownedEvents booking. emitters, every PROGRAMME-PLAN-001 id and status cited (MD-FIELD-*, MD-HR-*, MD-PARTY-ROLES, MD-REV-*, H1-E3-*, H1-E8-*, S3-E6, HB-MED-LIVE-DECISION, MD-INT-CONTRACT-DESIGN), D-395/D-396 text, MED-DOMAIN-ENTERPRISE.md:299, OQ-MD-07/10, OQ-A2-02/03/07, OQ-ALA-R9. Follow-up novelty searched against WORK-LEDGER on main and every followups*.json in lean-L001 to lean-L104 including amendsDrafts keys (errand, petty, float, client money, cash-up, custody, receipts, acknowledgement, client portfolio). Consistency read against L075, L076, L080, L099 to L102.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute claim in row 2376: 'which family member speaks for which client is held only by caregiver links that no web page calls'. A family member's role can also be carried today by a contact note (crm write, up to 10,000 characters), the contact form's Tags (contact-form.tsx:596), a business-defined contact custom field, or a contact task, all reachable in the v1 web app; the caregiver routes are only the structured, consent-bearing version. 'Only' is wrong where free text can also carry it.",
+   "fix": "Reword to: a family member can be a contact and who speaks for the client can be typed in a contact note, tag or custom field, but no v1 page links a family member to a client with consent or limits what they may be told (caregiver links are API routes no web page calls)."
+  },
+  {
+   "severity": "hold",
+   "text": "False absolute claim in followups.json FU-ATLAS-CLIENT-ERRAND-LOG: 'the only other place is the visit's one free-text note (Booking.notes ...)'. A contact note at crm write (10,000 characters, create-note.dto.ts:6), a contact custom field, and a calendar event description (create-event-dialog.tsx:165-174, bookings write) could equally carry an amount and a receipt remark, so Booking.notes is not the only other place. The gap itself is real and the row is new (see follow-up verdict).",
+   "fix": "Say: recording the client's cash as an expense would put it in the agency's books; otherwise it can only be typed as free text (a booking note, contact note or calendar event description), with no amounts, receipts, change check or acknowledgement."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2370 lists 'the client's key-safe code held apart from general notes' as not held, but a business-defined contact custom field (crm write; the owner defines it) holds a value apart from notes. The real gap is that it is not confidential: any member with crm read sees it. Row 2370 also says creating a care service needs storefront write or bookings admin, which no listed role holds (the coordinator is bookings write).",
+   "fix": "Say the code can sit in a custom field but is readable by every member with crm read (see L038 FU-ATLAS-KEY-SYSTEM-REGISTER), and add storefront write or bookings admin to the coordinator or owner row."
+  },
+  {
+   "severity": "minor",
+   "text": "Partial rows 2374, 2376 and 2379 rest on Gmail (revenue write), the document generator (operations write) or products, none of which the Personal care aide row holds (revenue none, operations none); the coordinator or owner rows hold them. For the aide alone the reachable part is a booking note (bookings write). Row 2379 is the thinnest: typing a client's own correspondence is not supported, and the partial rests on a free-text visit note. Also, 2376 (case review via a calendar event and agenda) is partial while the certified L080 row 18701 (care-plan meeting, same calendar-event support) is missing, and 2371 is partial where L080 4254 is missing; 2371 is defensible because its services-performed half is non-clinical, 2376 is arguable.",
+   "fix": "Name the coordinator or owner in those rows, and align 2376 with L080 18701 or say why it differs."
+  },
+  {
+   "severity": "note",
+   "text": "Verdict on the other rows: 2369 missing is right (clinical, D-395/D-396, no workaround offered as coverage; the note-typing risk is stated as a risk, not coverage). 2370, 2371, 2372, 2373, 2375, 2377 are honest partials: booking at the client's address with the aide, status, one note, expense with client and receipt, recurring invoice (created and sent in one step, refused on Free), typed invoice line per visit, and the planned plan items all exist on main with the stated titles and todo status (HB-MED-LIVE-DECISION todo, H1-E8-REFERRAL-DECISION in-progress). Roles: Gmail at revenue write, Front desk no revenue, generator row given to operations write plus settings read. ownedEvents booking. is emitted. All O*NET facts correct. All 20 cited L-draft ids exist and the named amendments exist.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L103",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-1122.00-L103r2.json",
+  "sha256": "6932ec8d4105fcb481ac34fd6ce6be0baa1bd345c16071a3559a7625fd8a0b85"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b55ef61d8d222afd69d6706ab556629536c7f0e168f333426b13c490326d8b64"
+ },
+ "priorReview": {
+  "file": "REVIEW-31-1122.00-L103-reviewer-sonnet-L103.json",
+  "sha256": "235390e03917dc1ab6a313bf47f5beb55266cabed6c0ce7687b2a8fb32630901",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Hashes of the three r2 files verified first. lean_check run from tools taken with git archive of origin/atlas-coordination: LEAN_OK on both r2 payloads. Flattened JSON diff against r1: only the fields the revision block lists changed (plus batch, revision, timing.r2Utc); nothing else differs. No string in a changed field ends mid-sentence. 31-1122.00 delta: changed keys scopeStatement, productGaps 0 (2371), 1 (2370), 3 (2376, now missing), 4 (2374), 7 (2379) and roleAccessNote; followups-r2 changed title, source and checkedAgainst of FU-ATLAS-CLIENT-ERRAND-LOG. Checked at 0e48dcfa74: contact update at crm write saves tags and custom field values (crm.controller.ts:738-745); Contact.tags exists (schema.prisma:2517) and the Tags input is at contact-form.tsx:596-599; custom field definition at crm write and value read at crm read (crm-custom-fields.controller.ts:44-47, 107-110), so the key-safe code is not kept apart; CONTACT_RELATIONSHIP_TYPES (contact-relationship.ts:1-18) has no family entry (OTHER and others only); a rerun of the caregiv search outside relationship-crm and healthcare-privacy files finds nothing, and caregiver_communication is at healthcare-privacy.types.ts:5 and service:30; Service creation gate at storefront write or bookings admin (bookings.controller.ts:463-466 and catalog.controller.ts); calendar event create and contact note scopes; errand-log text now lists visit note, contact note and calendar description and I found no other free-text place the row denies; WORK-LEDGER float rerun consistent with my own search (no errand or client-cash row). My two r1 holds are repaired: no 'held only by' claim remains on family links, and the follow-up no longer says Booking.notes is the only other place.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds repaired. 2376 is now missing, consistent with certified L080 18701; the row still lists the non-clinical workarounds by role, which is honest because the core of the duty (needs evaluation and care plan) is ruled out, but a reader may see 'workarounds listed, rated missing'; the row states the reason. 2374 and 2379 name the role holding each workaround and stay partial through the aide's visit note, which is reachable at bookings write. Remaining 'only' claims (caregiver routes, chart-of-accounts mileage keyword, strict tier API route) were re-searched and are true; 'can note only as free text' is accurate. ownedEvents, roleAccess, approvals and licensing unchanged from r1 and still honest.",
+   "fix": "none"
+  }
+ ]
+}

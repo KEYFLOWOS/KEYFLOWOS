@@ -1,0 +1,174 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A118-r1",
+  "ledgerSequence": "A118",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L103",
+  "timestampUtc": "2026-12-12T15:44:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L103",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "31-1122.00",
+    "29-2051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "31-1122.00",
+      "title": "Personal Care Aides",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L103",
+      "authorBatch": "L103",
+      "payload": {
+        "file": "LEAN-31-1122.00-L103r2.json",
+        "sha256": "6932ec8d4105fcb481ac34fd6ce6be0baa1bd345c16071a3559a7625fd8a0b85",
+        "bytes": 58540,
+        "driveFileId": "1WPk-qh9iooRTQz0BY2e8XGbGcxxyrLjZ",
+        "receiptFile": "LEAN-31-1122.00-L103r2-receipt.json",
+        "receiptSha256": "3d173ecc8cb658aa42108a1ddb4cefe6fe10b28c8609b593a4c5f57c257a7fde",
+        "receiptDriveFileId": "1nEKTBi4ozPPeq3iEmH---R-7oXs_8FEP"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L103",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-1122.00-L103r2-reviewer-sonnet-L103.json",
+        "sha256": "2048d8c33ba652c44c904bd618645eec3abf18fc81502f6a6a7b17316672a037",
+        "branchPath": "reviews/LEAN/REVIEW-31-1122.00-L103r2-reviewer-sonnet-L103.json",
+        "driveFileId": "198HZkR0zShvDYtvEiqnzc3ZZbWf5Prv0",
+        "receiptSha256": "d8300f54d8bed2ae3ccc95cdb6d5e25f17dc8abaca3fcde076ad31f7df7047f4",
+        "receiptDriveFileId": "1JPhwRYMlTT-QqCo2M6Ob7Xh5FCMZCsBz",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-31-1122.00-L103.json, sha256 7884ad3321fc34bdf32da8b77f380f1b98f5eeb0cdb9f28738b0624d6a923490, not certified) was held by the same reviewer for two false 'only' claims. Row 2376 said which family member speaks for which client is 'held only by caregiver links that no web page calls', but a contact note, a contact tag or a contact custom field also carries it today. The FU-ATLAS-CLIENT-ERRAND-LOG draft said 'the only other place is the visit's one free-text note', but a contact note or a calendar event description also carries free text. The fix: the author corrected it as r2 (revision {of L103, r 2}). Row 2376 now names those workarounds by role (a contact note, tag or custom field at the coordinator's crm write; Relationship type is a fixed list with no family entry, contact-relationship.ts:1-18) and moved from partial to missing, in line with certified L080 18701 (care plan meetings). Also fixed: 2371 names the other free-text places (the coordinator's contact note at crm write, a calendar event description at bookings write) and says the booking has no actual time-in or time-out field; 2370 says the key-safe code can sit in a contact custom field that anyone with crm read can see, so it is still not kept apart; 2374 and 2379 name each workaround's role (aide: visit note; coordinator: Gmail at revenue write; owner or manager: generator) and stay partial through the aide's visit note at bookings write. The same reviewer passed r2 (flattened diff against r1: only the fields listed in revision.changes differ; checked at origin/main 0e48dcfa74). Rated set: the 8 Core tasks plus Supplemental 2375 and 2377 = 10 rated duties; 2378 (train family members in bedside care) is left out with its reason. Gaps (from the r2 dossier): 8 partial (2371, 2370, 2374, 2373, 2372, 2379, 2375, 2377), 2 missing (2369, 2376); 0 covered. Pre-certification fix, not a supersession: 31-1122.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer note on r2, left as a note: row 2376 still lists the non-clinical workarounds by role while rated missing; this is honest because the core of the duty (needs evaluation and care plan) is ruled out under D-395/D-396, and the row states the reason."
+        ],
+        "holdReview": {
+          "file": "REVIEW-31-1122.00-L103-reviewer-sonnet-L103.json",
+          "result": "HOLD",
+          "sha256": "235390e03917dc1ab6a313bf47f5beb55266cabed6c0ce7687b2a8fb32630901",
+          "payloadSha256": "7884ad3321fc34bdf32da8b77f380f1b98f5eeb0cdb9f28738b0624d6a923490",
+          "branchPath": "reviews/LEAN/REVIEW-31-1122.00-L103-reviewer-sonnet-L103.json",
+          "driveFileId": "1O-OQOl7kjlbXYk0-Lqwoyj3LLKniKof7",
+          "receiptSha256": "62c8a793f94f305a4e5723598203ff32a1cfb228b22d1d436b13748451bba456",
+          "receiptDriveFileId": "1h7N2TUHayODHlm1VkGddppTTZGcq9LKx"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-1122.00-L103r2-reviewer-sonnet-L103.json",
+          "result": "PASS",
+          "sha256": "2048d8c33ba652c44c904bd618645eec3abf18fc81502f6a6a7b17316672a037",
+          "payloadSha256": "6932ec8d4105fcb481ac34fd6ce6be0baa1bd345c16071a3559a7625fd8a0b85"
+        }
+      }
+    },
+    {
+      "id": "29-2051.00",
+      "title": "Dietetic Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L103",
+      "authorBatch": "L103",
+      "payload": {
+        "file": "LEAN-29-2051.00-L103r2.json",
+        "sha256": "84f3127f759f24fde91ec66fa25badd6a1afe8c89b373a6affbc2b55a2955a23",
+        "bytes": 55574,
+        "driveFileId": "1bN2pElT3ArQbi-43-F7epdQi7R4aXeHy",
+        "receiptFile": "LEAN-29-2051.00-L103r2-receipt.json",
+        "receiptSha256": "1d7bb3996cb94fbe25cce2aee6bc86c750c79100d3152d5b191435afd9624212",
+        "receiptDriveFileId": "1KWRe18rXoK85EFHY-JnZx1mXkHyHpotY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L103",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2051.00-L103r2-reviewer-sonnet-L103.json",
+        "sha256": "b7c41c0c9f49ec3ed3cfe5a832704ddbe7be1075ea6f235f8b634669560abcc6",
+        "branchPath": "reviews/LEAN/REVIEW-29-2051.00-L103r2-reviewer-sonnet-L103.json",
+        "driveFileId": "1IV5rMygz6IF2NONuHdTYtB9p-_E7-Rtf",
+        "receiptSha256": "574ba290e30b1b94c6550d297d70ae3e962ade3a4b47afcae064baab415e26c4",
+        "receiptDriveFileId": "1SanaKtqUnZ_fqTK_DHtifWN8jMvgjsar",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-2051.00-L103.json, sha256 4a8914470b73ccb73b677cc4210d5b42fb43b2b3adb9cb10b7e2be5923a527c9, not certified) passed review first time with minor findings; r2 exists because the author turned those minors, and the batch's 'only' re-check, into fixes (revision {of L103, r 2}). The r2 changes: rows 4165 and 4173 name the dietitian's or manager's workaround (products, quotes and invoices at revenue write, the generator at operations write), and 4173 adds the technician's own (a supplier contact with a contact note at crm write; SUPPLIER at contact-relationship.ts:6); a new roleAccess row gives the dietitian or food service manager storefront write for creating a Service (bookings.controller.ts:463-466); four other 'only' claims were fixed (the fitness template is also chosen from the KEY onboarding card's template list, key-onboarding-card.tsx:728, 772-776, 791; 'recipe' hits add business-builder-constants.ts:162; weight fields add schema.prisma:7961 and 9037-9039, none a person's weight, also in 23922; a quote is accepted or declined as a whole, with no choice per dish, in 4169), and approvals[2] now includes the note. The same reviewer passed r2 (flattened diff against r1: only the fields listed in revision.changes differ; checked at origin/main 0e48dcfa74). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Rated set: the 10 Core tasks plus Supplemental 4170 and 4175 = 12 rated duties; 4174 (speeches on diet and nutrition) is left out with its reason. Gaps (from the r2 dossier): 11 partial (20421, 4165, 4167, 4169, 4171, 23923, 4173, 4172, 4166, 4170, 4175), 1 missing (23922); 0 covered. 23922 missing is consistent with D-395/D-396. Not a supersession: 29-2051.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer nit on r2, left as a note: roleAccess row 9 says no other role here holds storefront write or bookings admin, but the food service manager row (row 10) holds storefront write; wording only.",
+          "Reviewer nit on r2, left as a note: row 4169 offers a contact custom field for diet restrictions but does not say the owner defines the field through the Settings hub (settings read); the technician fills the value at crm write."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2051.00-L103-reviewer-sonnet-L103.json",
+          "result": "PASS",
+          "sha256": "c7a6bcb0adbcf18272a63ec962411b18c88fca7725fb173aa089e5efe7209f28",
+          "payloadSha256": "4a8914470b73ccb73b677cc4210d5b42fb43b2b3adb9cb10b7e2be5923a527c9",
+          "branchPath": "reviews/LEAN/REVIEW-29-2051.00-L103-reviewer-sonnet-L103.json",
+          "driveFileId": "1HxKzo8oZS4mpQCm0K5KfyxmSFczXjUp-",
+          "receiptSha256": "08d0a1a4918c9bafb6a1d851e3e7353f3037e50f5d7ec63cf5de89388d747e5d",
+          "receiptDriveFileId": "1ccM8vNLaJjQ1A_RNHLYsU96hh_cgbaOC",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2051.00-L103r2-reviewer-sonnet-L103.json",
+          "result": "PASS",
+          "sha256": "b7c41c0c9f49ec3ed3cfe5a832704ddbe7be1075ea6f235f8b634669560abcc6",
+          "payloadSha256": "84f3127f759f24fde91ec66fa25badd6a1afe8c89b373a6affbc2b55a2955a23"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L103-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L103; supersedes r1's followups.json, sha256 bfd03d10e815ec25203e2663d52ecb3df8e608fad8a50b33360be65410b909eb, held with 31-1122.00)",
+    "sha256": "b55ef61d8d222afd69d6706ab556629536c7f0e168f333426b13c490326d8b64",
+    "driveFileId": "1bi63JnthYvAMcZ2Imxf441ZjvxDF9q3j",
+    "receiptSha256": "13238f9e458c324f676151a9336ce50c4177ee7ffdc84f05268c152ab985a5c6",
+    "receiptDriveFileId": "1O1LiJq2BBxTilP_bLwGGc6JRCOTnRJZ_",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up, FU-ATLAS-CLIENT-ERRAND-LOG: cash a client hands an aide for errands, with receipts, change returned and the client's acknowledgement. Today it can only be written as free text (the visit note, a contact note or a calendar event description). It needs an owner ruling on where it ends and OQ-ALA-R9 (client money) begins. The reviewer found it new against WORK-LEDGER and every lean followups file.",
+      "Other gaps point to existing drafts or plan items, all checked by the reviewer: FU-ATLAS-CLIENT-MENU-PLAN (L050, with the L077 amendment), FU-ATLAS-RECIPE-STOCK (L004), FU-ATLAS-CLIENT-MEASUREMENTS (L091), FU-ATLAS-PRODUCTION-ORDER (L046); the MD-* field-visit, roster, pay-input, party-role and travel items; HB-MED-LIVE-DECISION.",
+      "followups-r2.json supersedes the batch's followups.json (sha256 bfd03d10e815ec25203e2663d52ecb3df8e608fad8a50b33360be65410b909eb): the FU-ATLAS-CLIENT-ERRAND-LOG title no longer says the visit note is the only other place, and the WORK-LEDGER search was re-run. Cites were checked at origin/main 0e48dcfa74."
+    ]
+  },
+  "batchNotes": [
+    "31-1122.00 r1 was held by the same reviewer and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. 29-2051.00 r1 passed first time and was improved as r2; its entry keeps the r1 PASS review as notes.priorReview. The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-CLIENT-ERRAND-LOG: cash a client hands an aide for errands, with receipts, change returned and the client's acknowledgement. Today it can only be written as free text (the visit note, a contact note or a calendar event description). It needs an owner ruling on where it ends and OQ-ALA-R9 (client money) begins. The reviewer found it new against WORK-LEDGER and every lean followups file.",
+    "Other gaps point to existing drafts or plan items, all checked by the reviewer: FU-ATLAS-CLIENT-MENU-PLAN (L050, with the L077 amendment), FU-ATLAS-RECIPE-STOCK (L004), FU-ATLAS-CLIENT-MEASUREMENTS (L091), FU-ATLAS-PRODUCTION-ORDER (L046); the MD-* field-visit, roster, pay-input, party-role and travel items; HB-MED-LIVE-DECISION.",
+    "followups-r2.json supersedes the batch's followups.json (sha256 bfd03d10e815ec25203e2663d52ecb3df8e608fad8a50b33360be65410b909eb): the FU-ATLAS-CLIENT-ERRAND-LOG title no longer says the visit note is the only other place, and the WORK-LEDGER search was re-run. Cites were checked at origin/main 0e48dcfa74."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 204,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A117-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 206
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

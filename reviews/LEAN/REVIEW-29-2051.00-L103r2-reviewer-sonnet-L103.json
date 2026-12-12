@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L103",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2051.00-L103r2.json",
+  "sha256": "84f3127f759f24fde91ec66fa25badd6a1afe8c89b373a6affbc2b55a2955a23"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b55ef61d8d222afd69d6706ab556629536c7f0e168f333426b13c490326d8b64"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-2051.00-L103-reviewer-sonnet-L103.json",
+  "sha256": "c7a6bcb0adbcf18272a63ec962411b18c88fca7725fb173aa089e5efe7209f28",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Hashes of the three r2 files verified first. lean_check run from tools taken with git archive of origin/atlas-coordination: LEAN_OK on both r2 payloads. Flattened JSON diff against r1: only the fields the revision block lists changed (plus batch, revision, timing.r2Utc); nothing else differs. No string in a changed field ends mid-sentence. 29-2051.00 delta: changed keys scopeStatement, productGaps 0 (23922), 2 (4165), 4 (4169), 7 (4173), approvals[2], roleAccess rows 9-12 and roleAccessNote. Checked at 0e48dcfa74: Service creation is gated at storefront write or bookings admin on both bookings.controller.ts:463-466 and the catalog controller route the web store uses, so the new storefront-write row is right; key-onboarding-card.tsx:728, 772-776, 791 does list templates and auto-configure from a chosen one; business-builder-constants.ts:162; schema.prisma:7961 and 9037-9039 are weight fields that are not a person's weight and the rerun weight search finds no others; quote page accept and Decline as a whole (page.tsx:156-161, 412-428); contact-relationship.ts:6 is SUPPLIER; technician has crm write so the supplier-contact and contact-note workaround in 4173 is reachable; approvals[2] rewording is accurate. My r1 minors (role of the 4173 and 4165 workarounds, definer of the custom field is settings-side, no role creating Services) are addressed except that the custom-field definition door (Settings hub) is still not named in 4169, a note only.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 minors on 4173, 4165 and the missing Service-creation role are repaired and the new cites are correct. The four 'only' repairs hold (fitness template, recipe, weight fields, quote acceptance). Remaining 'only' claims ('nutrition' only the two seeded consultations, 'allerg' only a fixture, 'ingredient' only the Ingredients category) were re-run and are true. roleAccess row 9 says no other role here holds storefront write or bookings admin although the food service manager row 10 holds storefront write; they are one combined role in row 9, so this is wording only.",
+   "fix": "none"
+  }
+ ]
+}

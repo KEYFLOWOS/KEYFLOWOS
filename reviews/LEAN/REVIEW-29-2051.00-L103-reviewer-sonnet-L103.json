@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L103",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2051.00-L103.json",
+  "sha256": "4a8914470b73ccb73b677cc4210d5b42fb43b2b3adb9cb10b7e2be5923a527c9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "bfd03d10e815ec25203e2663d52ecb3df8e608fad8a50b33360be65410b909eb"
+ },
+ "result": "PASS",
+ "checked": "Dietetic Technicians 29-2051.00 only. Hashes of both payloads and followups.json verified before reading; lean_check LEAN_OK. O*NET 31.0 pinned CSVs: all 12 rated tasks (10 Core at task_statements.csv:9650-9659, Supplemental 4170 and 4175 at :9660-9661), the 12 IM importances at task_ratings.csv:84024-84123, the Core/Supplemental split, the selection-rule comparisons (4170 4.40 above 5 Core, 4175 4.23 above 4), the omitted 4174, and the 10 listed software rows at software_skills.csv:23854-23877 with the 7 Hot Technology marks. Product, on origin/main 0e48dcfa74: the industry-template keyword fallbacks recomputed for each onboarding phrase, the nutrition/recipe/ingredient/allerg/weight searches rerun over schema, server, web and shared, bookings (staff required, Complete only on CONFIRMED, reminders, invoice-on-complete conditions), documents (taxonomy lines, operations write via the hidden-module-writes gate at documents.controller.ts:21, Outputs door), product cost-profile POST vs GET/PATCH, Reports Units panel, expenses (Client picker, byContact and margin-analysis not rendered by any v1 page, KEY expense breakdown by contact), inventory (owned warehouse, Free plan warehouses 0, quantity Int, Damaged/Expired write-off), approvals types, team presets, nav-config doors, v1-modules hidden entries (time_tracking, budgets, assets, projects, community) used only as not-counted, healthcare-privacy API-only claim (no web caller), caregiver routes, ownedEvents booking. emitters, PROGRAMME-PLAN-001 ids and statuses and the D-395/D-396 and OQ-A2-02/03/07 text. Every cited L-draft id exists in the named batch and the named amendments exist. Consistency read against L075, L076, L080, L099, L100, L101.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 4173 is partial but both named workarounds (a generated document at operations write, a product description at revenue write) sit outside the Dietetic technician's roleAccess (operations none, revenue read); only the Dietitian or food service manager rows hold them. Row 4165 likewise rests on the technician's read of the Units panel plus manager-only quotes and products. The rows are honest about the scope each needs and the roleAccess table shows who holds it, so this is not a wrong status, but a reader checking the technician alone would call 4173 missing.",
+   "fix": "Name the role that can reach the workaround in rows 4173 and 4165 (dietitian or food service manager), or note that the technician has none of it."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4169 offers a contact custom field as the diet-restriction workaround; the technician fills the value at crm write but the definition is made on Settings > Custom Fields behind the Settings hub (settings read), which only the dietitian or manager row holds. Also no roleAccess row holds storefront write or bookings admin, which row 20421 says creates the consultation Service (the caterer manager has storefront write but the nutrition-practice owner does not).",
+   "fix": "Say the owner defines the field, and give the practice owner storefront write or bookings admin in roleAccess."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23923 and the clinical rows are consistent with L075, L076, L099 to L102 (clinical history, intake, weight and care plan missing or by ruling, non-clinical booking, contact and referral halves partial). 23922 missing is consistent with D-395/D-396 and with the L091 draft not being extended to patients' weights.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; every path:line cite resolves on 0e48dcfa74 and says what the row claims (about 110 read); ownedEvents booking. is emitted (bookings.service.ts:1939, 691, 713, 760) and forwarded by the flow bridge; document-generator rows are given to a role with operations write and settings read; Gmail is at revenue write and the technician has revenue read only; Inventory door at revenue read; the Front desk preset has no revenue access; no 'document writes hidden', 'no timed email', 'no formatting' or 'only uploads as receipts' claims (the row says only that no v1 upload is filed against a document or record, which holds); hidden modules are used as not counted, never as coverage; licensing and T&T are UNVERIFIED; the 11 partial and 1 missing split matches the brief.",
+   "fix": "none"
+  }
+ ]
+}
