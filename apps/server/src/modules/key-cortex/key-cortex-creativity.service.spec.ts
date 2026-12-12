@@ -29,9 +29,7 @@ function makeService(opts: { aiContent?: string; failAi?: boolean } = {}) {
   const contextService = { getFullContext: vi.fn().mockResolvedValue({ name: 'Acme' }) };
   const insightService = { generateRecommendations: vi.fn().mockResolvedValue([]) };
   const service = new KeyCortexCreativityService(
-    prisma as never,
-    modelGateway as never,
-    aiUsage as never,
+    prisma as never,    aiUsage as never,
     contextService as never,
     insightService as never,
   );

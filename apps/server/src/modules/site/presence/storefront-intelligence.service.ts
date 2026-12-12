@@ -2,7 +2,6 @@ import { BadRequestException, Inject, Injectable, Logger, NotFoundException } fr
 import { Prisma } from '@prisma/client';
 import { skipTenantIsolation } from '@keyflow/db';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { ModelGatewayService } from '../../ai/model-gateway.service';
 import { AiUsageService } from '../../ai/ai-usage.service';
 import { fenceUntrusted, withUntrustedContentRule } from '../../ai/untrusted-content';
 import type { PresenceInsightsContract } from '../../ai/ai-output-contracts';
@@ -141,7 +140,6 @@ export class StorefrontIntelligenceService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}
 

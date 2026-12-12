@@ -343,14 +343,10 @@ describe('MEM-EVAL-SUITE (P150, V1-92): Real-DB Memory Leak Suite over MEM-CENSU
       prisma,
       cortexEventService,
       {} as any,
-      {} as any,
-      {} as any,
-      aiUsage as any,
+      {} as any,      aiUsage as any,
     );
     cortexCreativityService = new KeyCortexCreativityService(
-      prisma,
-      {} as any,
-      aiUsage as any,
+      prisma,      aiUsage as any,
       contextV2,
       {} as any,
     );

@@ -165,9 +165,7 @@ function createEvalService(mocks: ReturnType<typeof createMocks>) {
     mocks.modelGateway as any,
     mocks.prisma as any,
   );
-  const interactionService = new KeyCortexInteractionService(
-    mocks.modelGateway as any,
-    mocks.prisma as any,
+  const interactionService = new KeyCortexInteractionService(    mocks.prisma as any,
     mocks.redis as any,
     genomeContextService,
   );
@@ -192,9 +190,7 @@ function createEvalService(mocks: ReturnType<typeof createMocks>) {
     moodDetectionService,
   );
 
-  return new KeyCortexReasoningService(
-    mocks.modelGateway as any,
-    mocks.prisma as any,
+  return new KeyCortexReasoningService(    mocks.prisma as any,
     mocks.redis as any,
     mocks.personalityService as any,
     mocks.contextService as any,

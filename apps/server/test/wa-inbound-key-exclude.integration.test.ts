@@ -157,9 +157,7 @@ beforeAll(async () => {
   intuitionService = new KeyCortexIntuitionService(
     prismaService,
     noop as any,
-    noop as any,
-    noop as any,
-    aiUsageStub as any,
+    noop as any,    aiUsageStub as any,
   );
   conversationAi = new ConversationAiService(prismaService, aiUsageStub as any, events);
   patternDetector = new PatternDetectorService(prismaService, aiUsageStub as any, undefined as never, undefined as never);

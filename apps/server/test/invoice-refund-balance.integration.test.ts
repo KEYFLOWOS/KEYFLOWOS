@@ -339,7 +339,7 @@ beforeAll(async () => {
   paymentsSvc = new PaymentsService(prismaSvc, moduleRef.get(CommerceService), moduleRef.get(workflowMod.InvoiceWorkflowService), revenuePosting);
   // The tenant read surfaces over the same real Prisma (no Redis cache, no seeder, no receivables).
   financeOverview = new FinanceOverviewService(prismaSvc, null, null, null);
-  revenueActions = new RevenueActionService(prismaSvc, eventStub as any, {} as any, {} as any);
+  revenueActions = new RevenueActionService(prismaSvc, eventStub as any, {} as any);
   revenueReporting = new RevenueReportingService(prismaSvc);
   // V1-29b-REFUND-READERS: the module's receipt builder and evidence service, CASH-basis
   // receivables and the open payables over the same real Prisma (no payment gateway is called).

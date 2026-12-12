@@ -165,9 +165,7 @@ function createService(options: { learning?: boolean } = {}) {
     mockModelGateway as any,
     prisma as any,
   );
-  const interactionService = new KeyCortexInteractionService(
-    mockModelGateway as any,
-    prisma as any,
+  const interactionService = new KeyCortexInteractionService(    prisma as any,
     mockRedis as any,
     genomeContextService,
   );
@@ -208,9 +206,7 @@ function createService(options: { learning?: boolean } = {}) {
   );
   const learning = options.learning ? (mockLearningService as any) : undefined;
 
-  return new KeyCortexReasoningService(
-    mockModelGateway as any,
-    prisma as any,
+  return new KeyCortexReasoningService(    prisma as any,
     mockRedis as any,
     mockPersonalityService as any,
     mockContextService as any,

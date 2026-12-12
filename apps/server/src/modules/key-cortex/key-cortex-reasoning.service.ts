@@ -5,7 +5,6 @@ import {
   Optional,
 } from '@nestjs/common';
 import {
-  ModelGatewayService,
   GatewayMessage,
   AiPreferences,
   TaskCategory,
@@ -93,8 +92,6 @@ export class KeyCortexReasoningService {
   private readonly genomeV3Enabled: boolean;
 
   constructor(
-    @Inject(ModelGatewayService)
-    private readonly modelGateway: ModelGatewayService,
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
     private readonly personalityService: KeyCortexPersonalityService,

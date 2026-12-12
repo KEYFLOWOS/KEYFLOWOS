@@ -1936,8 +1936,8 @@ describe('W11-RUNWAY-LEDGER-CASH: every runway alarm reads the ledger cash in th
   it('CP-24 (acceptance review C2) RED-BEFORE: a scan in which the cash read throws leaves the open alarm, its revenue action and its command item open, then and after the next good scan; a detector that ran and found nothing still supersedes its row', async () => {
     const { FinanceIntelligenceService } = await import('../src/modules/finance/finance-intelligence.service');
     const { RevenueActionService } = await import('../src/modules/commerce/revenue-action.service');
-    // The real RevenueActionService on real Prisma (its gateway and aiUsage are off upsertExternal's path).
-    const revenueActions = new (RevenueActionService as any)(financePrisma, eventStub, {}, {});
+    // The real RevenueActionService on real Prisma (its aiUsage is off upsertExternal's path).
+    const revenueActions = new (RevenueActionService as any)(financePrisma, eventStub, {});
     let failNext = false;
     const flaky = {
       getCashPosition: async (biz: string) => {

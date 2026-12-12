@@ -1826,12 +1826,12 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
       new KeyCortexMemoryRetrievalService(new UnifiedMemoryRetrievalService(prisma, { search: async () => [] } as any)),
       { route: async () => route } as any,
     );
-    // Positionally, as Nest constructs it: model gateway, prisma, redis, personality, context, actions, session,
+    // Positionally, as Nest constructs it: prisma, redis, personality, context, actions, session,
     // prompt context, tool loop, action detection, legacy insight, provider selection, structured output, mood
     // detection, suggestion, genome context, system prompt, interaction, command execution, query pipeline; the
     // optional v2/v3 layers absent (streamReasoning -> processQuery -> the query pipeline).
     const reasoning = new (KeyCortexReasoningService as any)(
-      ...Array.from({ length: 19 }, () => ({})),
+      ...Array.from({ length: 18 }, () => ({})),
       pipeline,
     );
     const membership = new KeyCortexWsAuthService({} as any, prisma, {} as any);

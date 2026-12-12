@@ -3,7 +3,6 @@ import { OPEN_RECEIVABLE_STATUS_LIST } from './commerce-stats.service';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { CASH_NET_PAYMENT_WHERE } from './invoice-workflow.service';
 import { roundMoney, sumMoney } from './money';
@@ -69,7 +68,6 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
     @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}
 

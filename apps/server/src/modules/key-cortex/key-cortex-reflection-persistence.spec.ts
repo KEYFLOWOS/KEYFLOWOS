@@ -65,9 +65,7 @@ function makeService(prisma: MemoryStore) {
     prisma as never,
     noop as never,
     noop as never,
-    noop as never,
-    noop as never,
-    noop as never,
+    noop as never,    noop as never,
   );
 }
 

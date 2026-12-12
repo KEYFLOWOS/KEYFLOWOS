@@ -351,10 +351,10 @@ beforeAll(async () => {
     return new M.KeyCortexConsciousnessService(
       new M.KeyCortexEmotionService(prisma, aiUsage as any),
       new M.KeyCortexReasoningEngineService(aiUsage as any, context),
-      new M.KeyCortexReflectionService(prisma, events, noInsights as any, genomeBridge, modelGateway as any, aiUsage as any),
-      new M.KeyCortexIntuitionService(prisma, events, context, modelGateway as any, aiUsage as any),
+      new M.KeyCortexReflectionService(prisma, events, noInsights as any, genomeBridge, aiUsage as any),
+      new M.KeyCortexIntuitionService(prisma, events, context, aiUsage as any),
       new M.KeyCortexMetacognitionService(prisma, events, evidence),
-      new M.KeyCortexCreativityService(prisma, modelGateway as any, aiUsage as any, context, noInsights as any),
+      new M.KeyCortexCreativityService(prisma, aiUsage as any, context, noInsights as any),
       new M.KeyCortexEthicsService(prisma, events),
       new M.KeyCortexTemporalReasoningService(prisma, context),
       context,
@@ -431,7 +431,7 @@ beforeAll(async () => {
       new M.KeyCortexQualityService(),
     );
     return new M.KeyCortexReasoningService(
-      gateway, prisma, redis, personality, context, actions, sessions, promptContext, toolLoop, detection,
+      prisma, redis, personality, context, actions, sessions, promptContext, toolLoop, detection,
       {} /* legacy insight */, {} /* provider selection */, structured, mood, suggestions, genomeContext, systemPrompt,
       {} /* interaction */, {} /* command execution */, pipeline,
       undefined, undefined, undefined, // adaptive router, AI memory, semantic memory

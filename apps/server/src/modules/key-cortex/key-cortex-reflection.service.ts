@@ -35,7 +35,6 @@ import {
 import { KeyCortexEventService } from './key-cortex-event.service';
 import { KeyCortexInsightService } from './key-cortex-insight.service';
 import { KeyCortexGenomeBridgeService } from './key-cortex-genome-bridge.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 // node:crypto, not the `uuid` package: uuid@14 is ESM-only, this server
 // compiles to CommonJS, and Node <20.19 cannot require() ESM — so importing
@@ -154,7 +153,6 @@ export class KeyCortexReflectionService {
     private readonly eventService: KeyCortexEventService,
     private readonly insightService: KeyCortexInsightService,
     private readonly genomeBridge: KeyCortexGenomeBridgeService,
-    private readonly modelGateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
     @Optional() @Inject(RedisService) private readonly redis?: RedisService,
   ) {}

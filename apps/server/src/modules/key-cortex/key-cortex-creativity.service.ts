@@ -25,7 +25,6 @@
 
 import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
@@ -149,7 +148,6 @@ export class KeyCortexCreativityService {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly modelGateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
     private readonly contextService: KeyCortexContextV2Service,
     private readonly insightService: KeyCortexInsightService,

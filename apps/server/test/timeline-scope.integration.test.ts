@@ -2609,7 +2609,7 @@ describe('W7-BRIEFINGS-REST (D-63, D-73): the advisor, weekly and revenue-intell
       });
       await db.quote.create({ data: { id: quotePriv, quoteNumber: 'v84a-Q-DC1', status: 'SENT', total: 300, businessId: ID.bizA, contactId: ID.cPriv } });
       // The real writer (its upsert on the chase's key); no event leaves the suite.
-      revenueActionWriter = new RevenueActionService(app.get(PrismaService), { emit: () => true } as any, {} as any, {} as any);
+      revenueActionWriter = new RevenueActionService(app.get(PrismaService), { emit: () => true } as any, {} as any);
       const delegate = (user: string, chase: object) => rest('post', `${base}/briefing/delegate-chase`, user, { chase });
       const rows = () => db.revenueAction.findMany({
         where: { businessId: ID.bizA, type: 'CHASE_FROM_BRIEFING' },

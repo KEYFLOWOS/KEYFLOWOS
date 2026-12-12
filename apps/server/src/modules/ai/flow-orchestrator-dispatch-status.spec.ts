@@ -592,7 +592,7 @@ describe('FlowOrchestratorService.executeToolDirectly hands the plan queue a ref
         },
       };
       const docIntel = new DocumentIntelligenceService(
-        prisma as never, { emit: () => true } as never, {} as never, { log: async () => undefined } as never, {} as never, aiUsage as never,
+        prisma as never, { emit: () => true } as never, { log: async () => undefined } as never, {} as never, aiUsage as never,
         { get: () => ({ parse: async () => null }) } as never,
       );
       (docIntel as unknown as { logger: unknown }).logger = quiet;
@@ -674,7 +674,7 @@ describe('FlowOrchestratorService.executeToolDirectly hands the plan queue a ref
       };
       const aiUsage = { trackAndComplete: async () => { calls += 1; throw thrown; } };
       const docIntel = new DocumentIntelligenceService(
-        prisma as never, { emit: () => true } as never, {} as never, { log: async () => undefined } as never, {} as never, aiUsage as never,
+        prisma as never, { emit: () => true } as never, { log: async () => undefined } as never, {} as never, aiUsage as never,
         { get: () => ({ parse: async () => null }) } as never,
       );
       (docIntel as unknown as { logger: unknown }).logger = quiet;

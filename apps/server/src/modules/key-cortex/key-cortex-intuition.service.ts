@@ -29,7 +29,6 @@ import { runForTenant } from '../../core/tenant/tenant-context';
 import { KeyCortexEventService } from './key-cortex-event.service';
 import { NotificationsAdapterService } from './adapters/notifications-adapter.service';
 import { KeyCortexContextV2Service } from './key-cortex-context-v2.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 // node:crypto, not the `uuid` package: uuid@14 is ESM-only, this server
 // compiles to CommonJS, and Node <20.19 cannot require() ESM — so importing
@@ -240,7 +239,6 @@ export class KeyCortexIntuitionService {
     private readonly prisma: PrismaService,
     private readonly eventService: KeyCortexEventService,
     private readonly contextService: KeyCortexContextV2Service,
-    private readonly modelGateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
     // Appended, not inserted: other call sites construct positionally.
     // @Optional so a module that does not register notifications still boots —

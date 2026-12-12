@@ -98,9 +98,7 @@ const toolLoopService = new KeyCortexToolLoopService(
   mockModelGateway as any,
   mockPrisma as any,
 );
-const interactionService = new KeyCortexInteractionService(
-  mockModelGateway as any,
-  mockPrisma as any,
+const interactionService = new KeyCortexInteractionService(  mockPrisma as any,
   mockRedis as any,
   genomeContextService,
 );
@@ -126,9 +124,7 @@ const queryPipeline = new KeyCortexQueryPipelineService(
 );
 
 function createService(): KeyCortexReasoningService {
-  return new KeyCortexReasoningService(
-    mockModelGateway as any,
-    mockPrisma as any,
+  return new KeyCortexReasoningService(    mockPrisma as any,
     mockRedis as any,
     mockPersonalityService as any,
     mockContextService as any,
@@ -151,9 +147,7 @@ function createService(): KeyCortexReasoningService {
 }
 
 function createServiceWithRouter(): KeyCortexReasoningService {
-  return new KeyCortexReasoningService(
-    mockModelGateway as any,
-    mockPrisma as any,
+  return new KeyCortexReasoningService(    mockPrisma as any,
     mockRedis as any,
     mockPersonalityService as any,
     mockContextService as any,
