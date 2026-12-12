@@ -1,0 +1,150 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A053-r1",
+  "ledgerSequence": "A053",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L038",
+  "timestampUtc": "2026-12-12T06:44:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L038",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-9032.00",
+    "49-9094.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-9032.00",
+      "title": "Recreation Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L038",
+      "authorBatch": "L038",
+      "payload": {
+        "file": "LEAN-39-9032.00-L038.json",
+        "sha256": "707ceddb5332324d34ab1badf4acf5b5e4546e7a57e171290f0275345dcdf303",
+        "bytes": 32069,
+        "driveFileId": "1T0U879I5AwwM0BvR2GAkQ11jkc-0LB1D",
+        "receiptFile": "LEAN-39-9032.00-L038-receipt.json",
+        "receiptSha256": "5d6a973a40c5cc497c158fe213bb59f55e9c78e75609cc9abd2a6c67ca085223",
+        "receiptDriveFileId": "1kAJk02xvXNXmf6zWsVA_2XrwjaAQs82e"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L038",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-9032.00-L038-reviewer-sonnet-L038.json",
+        "sha256": "9c49d6ae72e0349692cac97634d6fdd1f0fe59c098d7fc3b56902eb020108aa0",
+        "branchPath": "reviews/LEAN/REVIEW-39-9032.00-L038-reviewer-sonnet-L038.json",
+        "driveFileId": "1raHXh3lMRLuEeMorqPMQWxl_MqozTpc6",
+        "receiptSha256": "fd123a1649a96c9d62821f5755ad420e87c2c9639a11ae5f518ecf411570b221",
+        "receiptDriveFileId": "1gYoSQryY3XG53SRjW1jzd3FxfE7U266B",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: the followups plan note on H1-E8-CAREGIVER-SERVER/-WEB (PROGRAMME-PLAN-001.json:2773, 2915) did not name H1-E8-RELATIONSHIP-SCHEMA (:2739, todo), the item that extends ContactRelationship with role and decision authority, where the proposed roles would land. Fixed in followups-r2.json planNotes[0] (recorded as LEAN-L038-followups.json); the dossier payload is unchanged.",
+          "Recorder note (not a hold; the reviewer passed it): rows 2380 and 2383 say documents writes are hidden in v1 on the strength of documents.controller.ts:21. The A052 batch note (reviewer-verified on 43-6012.00 r1) found that line only adds an operations-write scope check and that document generation is v1-reachable through Settings > Business profile > Outputs. Both rows stay partial either way (a generated 'Liability Waiver' or 'Incident Report Template' is not a record that a participant accepted the rules or of a programme incident), but the 'hidden' wording may need correcting as a revision under the LEAN_BRIEF revision rule."
+        ]
+      }
+    },
+    {
+      "id": "49-9094.00",
+      "title": "Locksmiths and Safe Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L038",
+      "authorBatch": "L038",
+      "payload": {
+        "file": "LEAN-49-9094.00-L038r2.json",
+        "sha256": "165974877bdbc4006afe6f84213a871d6ead0f511c36c17a33428dc6f2a4db20",
+        "bytes": 29791,
+        "driveFileId": "1oJW8NKXITZxCx2mNHlH9TzcnURPt2bjw",
+        "receiptFile": "LEAN-49-9094.00-L038r2-receipt.json",
+        "receiptSha256": "9d4cd2510075197e266ac36b3a35b849454dae99099e1c3d32ea6d830c844293",
+        "receiptDriveFileId": "1nziyVu9KE_xijsaEG2P7_hOrTkRPJ6YS"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L038",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9094.00-L038r2-reviewer-sonnet-L038.json",
+        "sha256": "4deb2376af5f5f00b29195e5114c68cb70f1badf9d920be864456fa2727cd859",
+        "branchPath": "reviews/LEAN/REVIEW-49-9094.00-L038r2-reviewer-sonnet-L038.json",
+        "driveFileId": "13fscSfmQRSug0uiBODlNSj10lJsXcOhP",
+        "receiptSha256": "2fabceb48c85083eeea1005c73992e049f0a569edf5b62aa1746f1374a6466b5",
+        "receiptDriveFileId": "1tGdkbo3hwk48xQbh-ulgpKA3BPeYlN9q",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-9094.00-L038.json, sha256 8afe43dfff5370ebacfc34db4eb3d020ee9761f29d68088fd71596c323b3cb35, not certified) was held by the same reviewer: productGaps 18790 and 7125, the roleAccess crm row, the roleAccessNote and FU-ATLAS-KEY-SYSTEM-REGISTER in followups.json falsely said key codes kept in contact notes or contact fields are 'open to every member with crm read'. Settings > Team offers 'CRM ownership rules > Can view: Only their book' (apps/web/src/app/app/settings/team/page.tsx:603-616, crm_view 'owned'), enforced by visibilityClause (packages/db/src/crm-access.ts:196-220) on contact detail, notes (crm.controller.ts:1777-1784) and custom field values (contact-custom-field-value.service.ts:33-39); the claim held only for the Staff preset's default 'All contacts' view. The fix: r2 (revision {of L038, r 2, reason 'Reviewer HOLD on 49-9094.00-L038'}) rewords rows 18790 and 7125 and roleAccess technician/crm to the per-contact rule (default view, 'Only their book', PRIVATE contacts) and its limit: 'Only their book' limits the CRM view per contact, not per field or per site, and booking notes follow bookings read, not the CRM view (bookings.service.ts:490-492), so the technician who serves a customer still sees its key codes and the gap stands; status of 18790 stays missing. followups-r2.json rewords the FU-ATLAS-KEY-SYSTEM-REGISTER title the same way. The same reviewer passed r2 (structural diff matched revision.changes). Pre-certification fix, not a supersession: 49-9094.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, not changed in r2 (optional wording): row 18790 says 'master key' appears on main only in a script README (scripts/intelligence/README-project-thread-harvester.md:110); it also appears at apps/server/src/modules/key-cortex/key-cortex-capability-registry.service.ts:1194 ('New master key', a secret-rotation parameter). Unrelated to locksmith work, so the conclusion (no key-system model) holds.",
+          "Reviewer minor note on r2: the FU-ATLAS-KEY-SYSTEM-REGISTER note still says the register needs a read scope 'narrower than crm read'; acceptable now that the title states the existing per-contact control."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-9094.00-L038-reviewer-sonnet-L038.json",
+          "result": "HOLD",
+          "sha256": "cde2ec71344a7a3531b484a20704ac55af71fad13e08d72f23725be5e012ead4",
+          "payloadSha256": "8afe43dfff5370ebacfc34db4eb3d020ee9761f29d68088fd71596c323b3cb35",
+          "branchPath": "reviews/LEAN/REVIEW-49-9094.00-L038-reviewer-sonnet-L038.json",
+          "driveFileId": "1GEWjBf7F93KnhA2_FuH7EqmR9Hr4zcSh",
+          "receiptSha256": "f2a280a942f97e4475539f2a42dad67d394bc0d981777e68872fee91f7cf6ccd",
+          "receiptDriveFileId": "1cDKE5DkqHh1Jn4Xggq7gLI8oM0X2nAu8"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9094.00-L038r2-reviewer-sonnet-L038.json",
+          "result": "PASS",
+          "sha256": "4deb2376af5f5f00b29195e5114c68cb70f1badf9d920be864456fa2727cd859",
+          "payloadSha256": "165974877bdbc4006afe6f84213a871d6ead0f511c36c17a33428dc6f2a4db20"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L038-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L038; replaces r1's followups.json: the FU-ATLAS-KEY-SYSTEM-REGISTER title now states the per-contact CRM view rule ('Only their book', default view, PRIVATE) and its limit instead of 'open to every member with crm or bookings read', keeping the bookings-read statement; planNotes[0] now names H1-E8-RELATIONSHIP-SCHEMA (PROGRAMME-PLAN-001.json:2739) as where the caregiver roles and decision authority belong; rows otherwise and amendsDrafts unchanged)",
+    "sha256": "b49784f6ac8a87810f6575aaf1b46d2decfda93bee67b9c08fdadb7ff1129130",
+    "driveFileId": "1_qwI185EUdzXNoiLv1qRf8vtmHvtYH0R",
+    "receiptSha256": "8c42c9b34afb27d883a323707109c46c67c2336928c9c269bc20ea3308e1461b",
+    "receiptDriveFileId": "1hZnh2T05B3kHts77MeavHBVV14fInQXJ",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "New row FU-ATLAS-KEY-SYSTEM-REGISTER; the reviewer found it not duplicated by any draft or ledger row. Amends FU-ATLAS-SERVICE-CONSENT with a pre-service identity or proof-of-right (right-of-entry) check; the reviewer found the amendment new against L001r2, L002 to L037 and WORK-LEDGER."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 74,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A052-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 76
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

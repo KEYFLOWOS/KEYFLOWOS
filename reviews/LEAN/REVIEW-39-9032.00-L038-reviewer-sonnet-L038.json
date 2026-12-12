@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L038",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-9032.00-L038.json",
+  "sha256": "707ceddb5332324d34ab1badf4acf5b5e4546e7a57e171290f0275345dcdf303"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "lean_check LEAN_OK. All 12 core task rows (task_statements.csv:11949-11972 range), IM values (task_ratings.csv), 9 tool rows (software_skills.csv:25701-25715), occupation_data.csv:616 and relevance.csv:616 match the pinned O*NET 31.0 CSVs. origin/main is 16695fb780 as stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 12 gap rows are partial and I found no row that is overstated or a hidden capability called usable. Verified on main: Events/Time tracking/Waitlist/Contact network/Helpdesk/Fixed assets/Projects/Team performance/Evidence/Procurement/Suppliers/Marketing/Automations/KEY flows are all in V1_HIDDEN_MODULES; documents writes are @HiddenModuleWrites (documents.controller.ts:21); no group capacity exists (Service has no capacity field, overlap check bookings.service.ts:1359-1373); Booking has no rating field; leader cannot be changed (PATCH booking touches location only); caregiver routes have no apps/web caller; Bookings Performance tab is visible in v1 (bookings/page.tsx:77-80, 246-247 hide only the waitlist); no recreation/camp keyword matches (only 'craft' -> retail).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "planNotes on H1-E8-CAREGIVER-SERVER/-WEB: both items exist in PROGRAMME-PLAN-001.json (:2773, :2915), both status todo, existing_state confirms API-only routes and 'No web screen'. The note is accurate but does not name H1-E8-RELATIONSHIP-SCHEMA (:2739, todo), the item that actually extends ContactRelationship with role and decision authority; the roles the note proposes (guardian, ordered emergency contact, authorised collector) would land there. The items are in PROGRAMME-PLAN-001 only, not V1-PLAN-RECUT.json.",
+   "fix": "add H1-E8-RELATIONSHIP-SCHEMA to the note when filing"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals (null limits, author judgement marked), ownedEvents ('booking.' only, real emitters at bookings.service.ts:713/735/760/1939, bridge /^booking\\./), licensing UNVERIFIED and T&T note UNVERIFIED are honest.",
+   "fix": "none"
+  }
+ ]
+}

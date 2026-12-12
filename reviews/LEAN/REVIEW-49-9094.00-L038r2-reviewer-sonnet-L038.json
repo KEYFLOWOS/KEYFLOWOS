@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L038",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9094.00-L038r2.json",
+  "sha256": "165974877bdbc4006afe6f84213a871d6ead0f511c36c17a33428dc6f2a4db20"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b49784f6ac8a87810f6575aaf1b46d2decfda93bee67b9c08fdadb7ff1129130"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check prints LEAN_OK. A structural diff against r1 shows changes only in: productGaps 18790 and 7125, roleAccess technician/crm, timing, and the new revision block, exactly as the revision.changes list states. In followups-r2.json only the KEY-SYSTEM-REGISTER title, the caregiver planNotes entry and the revision block changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "New wording is accurate. crm-access.ts:196-220 is visibilityClause (default view sees TEAM/SHARED plus owned or shared, so PRIVATE hidden; 'my book' only owned or shared); crm.controller.ts:1777-1784 applies assertVisibleContact to contact notes; contact-custom-field-value.service.ts:33-39 applies visibilityClause to field values; bookings.service.ts:490-492 listBookings filters only by business and org unit, so booking notes follow bookings read, not the CRM view; team/page.tsx:603-616 is the 'Only their book' control. Per-contact-not-per-field limit and the technician-sees-key-codes consequence are true.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "H1-E8-RELATIONSHIP-SCHEMA is at PROGRAMME-PLAN-001.json:2739, todo, scope extends ContactRelationship with role and decision authority, and CAREGIVER-SERVER depends on it; the planNotes addition is accurate.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Not changed and still slightly wrong: gap 18790 says 'master key' appears on main only in the secrets README; it also appears at key-cortex-capability-registry.service.ts:1194 (unrelated secret-rotation text). Conclusion unaffected. Also the FU note still says the register needs a read scope 'narrower than crm read'; acceptable now that the title states the existing per-contact control.",
+   "fix": "optional wording"
+  }
+ ]
+}

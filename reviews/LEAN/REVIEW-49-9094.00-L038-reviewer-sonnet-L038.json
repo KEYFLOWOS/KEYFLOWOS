@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L038",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9094.00-L038.json",
+  "sha256": "8afe43dfff5370ebacfc34db4eb3d020ee9761f29d68088fd71596c323b3cb35"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "False absolute on confidentiality (gap rows 18790 and 7125, roleAccess crm row, roleAccessNote, and FU-ATLAS-KEY-SYSTEM-REGISTER in followups.json): key codes in a contact note or contact field are 'open to every member with crm read'. On main a v1-reachable record-level control exists: Settings > Team has 'CRM ownership rules > Can view: Only their book' (apps/web/src/app/app/settings/team/page.tsx:603-616, scope crm_view 'owned', module-vocabulary.ts:242), enforced by visibilityClause (packages/db/src/crm-access.ts, 'my book' = contacts the member owns or is shared) on contact detail, notes and custom field values (contact-custom-field-value.service.ts:14-40, 404 for hidden contacts). Contact.visibility PRIVATE is also enforced server-side (ownerId or ContactShare) though I found no v1 UI or route that sets PRIVATE or creates shares. So the claim is true only for the default Staff preset (crm_view all), not for 'every member with crm read'. There is still no field-level or per-site secrecy and no site model under Contact (ContactCustomFieldValue has no visibility; ContactNote has none; Asset.permissions is on the hidden media library, not contact-linked), so the gap itself stands, but the statement and the FU note ('needs a read scope narrower than crm read') overstate it and omit the existing 'Only their book' control and why it does not serve (a technician who needs the customer must see the contact, and booking notes follow bookings read, not contact visibility).",
+   "fix": "Reword in the rows, roleAccess and the FU: 'under the default Staff preset (crm_view all) every member with crm read sees them; the owner can limit a member to Only their book (team/page.tsx:603-616), which hides contacts the member does not own, but that is per contact, not per field or site, and booking notes stay visible to bookings read'. Keep the new FU; add that existing control to its description."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 18790 says 'master key' appears on main only in a script README (scripts/intelligence/README-project-thread-harvester.md:110). It also appears in apps/server/src/modules/key-cortex/key-cortex-capability-registry.service.ts:1194 ('New master key', a secret-rotation parameter). Unrelated to locksmith work, so the conclusion (no key-system model) holds.",
+   "fix": "say 'appears only in unrelated secret-handling text'"
+  },
+  {
+   "severity": "info",
+   "text": "lean_check LEAN_OK. All 9 core tasks, importance values, 10 tool rows (software_skills.csv:29978-29990, Hot flags), occupation_data.csv:821, emerging_tasks.csv:303 verified against pinned CSVs. Other gap statuses verified: quotes/invoices/payments/refund need revenue write; invoice contactId required; quick sale hidden (D-263 'store' entry); dispatch board server-only, no apps/web caller; no booking or invoice path moves stock; no ID/proof-of-right field in schema.prisma (only taxIdNumber, unrelated); ConsentRecord is messaging only; no Vehicle/Site-under-contact model (Site is the website builder); one missing (18790) is right. ownedEvents booking./quote. have real emitters; dispatch./field_service./technician. correctly listed as hinted but not emitted.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-SERVICE-CONSENT amendment (right-of-entry check) is sound and new: no draft in L001r2, L002-L037 or WORK-LEDGER holds a pre-service identity or proof-of-right check (L025 INCIDENT records an alcohol refusal only; ITEM-CUSTODY, VISITOR-LOG, RENTAL-AGREEMENT do not hold an identity check). The 'only identity check in bookings' is contactMatchesRebookCaller (bookings.service.ts:2209); no other check found. FU-ATLAS-KEY-SYSTEM-REGISTER is not duplicated by any draft or ledger row; new once the confidentiality wording is corrected. Retest: same reviewer.",
+   "fix": "none"
+  }
+ ]
+}
