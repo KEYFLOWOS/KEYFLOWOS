@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L132",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5013.00-L132.json",
+  "sha256": "ab99e0be28db74a67d50939e770f6399c98cf6814e385f55d5c8f75c6472514b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "08529f2ceefea61dfcbe7c06558ee8b48f5a98235fe9d900cf9f15dcae78636e"
+ },
+ "result": "PASS",
+ "checked": "Service Unit Operators, Oil and Gas (47-5013.00). Hashes verified, lean_check LEAN_OK. O*NET by script against the pinned CSVs: 19 tasks at task_statements.csv:14589-14607 (12 Core, 7 Supplemental, Incumbent 07/2013), every Core and the 7081 statement, task type, importance and both row numbers; selection rule recomputed (7081 4.32 higher than 7 of 12; the other six Supplemental higher than 1, 1, 0, 0, 0 of 12), highest Core 20451 4.57, lowest 7079 3.75; 11 software rows 29275-29285 with 6 Hot and 0 In Demand; emerging_tasks.csv:280 Revision of 20451; description occupation_data.csv:764; relevance.csv:764 tier B 48.6. Product read on origin/main 0c7e9a74ba (same commit as the author pin, fetched, archive in scratch, HEAD untouched): every cited path exists and every cited line range is in range; read the decisive cites (bookings.controller.ts:149-156 create-invoice and 170-179 notes at bookings write; bookings.service.ts:691/713/727/735/1939 emits and the final-invoice conditions in issueFinalInvoice; Booking model lines 3860-3884; InvoiceItem, Invoice.notes, Quote.acceptedAt, BusinessAsset, InventoryStock.reorderAt; plans.ts:357 warehouses 0 on the Free plan; marketplace setInventoryStock owned-warehouse check; documents.controller.ts:21 HiddenModuleWrites('legal','operations') and the decorator's write-scope effect; business-assets.controller write scope and the Asset Registry panel reachable from the Business Genome tab; Staff preset team/page.tsx:113-126; nav-config module arrays require every module; approval-request.service.ts:16-17 and approval.controller.ts:134-135; v1-modules.ts ranges for time_tracking, projects, procurement, suppliers, fixed_assets, connectors, key_inbox, portal, key_flows all match their labels). Rating: 13 rows, 0 covered, 1 partial (7083), 12 missing, recounted by script; tested 7083 as the only record duty and the twelve others as physical acts, sensing, conferring, selecting or directing under the RATING RULE, against the certified L125r2, L123r2 and L128r2 supervising rows; no reverse error found. Every search count reproduced by my own script (apps and packages, .ts .tsx .js .mjs .prisma, spec/test/__tests__/e2e/node_modules/build excluded, 3179 files): the 15 zero terms are 0, oil 3, pump 6, casing 8, blowout or BOP 2, pressure 43, truck 75, and the hit descriptions match. Onboarding matcher replayed on all 13 phrases: all fall back to Consulting. ownedEvents ['booking.'] has real emitters and the flow bridge pattern /^booking\\./; technician., dispatch., field_service. have router hints (flow-router.service.ts:80-82) and no emitter (grep). roleAccess honest: operator keeps the Staff preset (no operations write), the supervisor holds operations write for the generator and approvals, content write for the Asset Registry, settings read for the door. Approvals: Purchase Order filed at expenses write, decided at operations write, nothing requires it for bill pay. Money limits: Autonomy and Authority Grants wording matches the known facts. T&T: no ministry, regulator, code or law named; licensing UNVERIFIED. Follow-up: the one amendment of FU-ATLAS-WORK-ORDER checked against all 41 earlier WORK-ORDER entries in followups*.json (L024 to L121, including the L059 in-house one) and the base research draft; WORK-LEDGER (361 rows) and PROGRAMME-PLAN-001 searched for ticket, timesheet, drilling, oil, well, standby: nothing holds a daily client-signed ticket with a time split or the well as the unit. Every FU id referenced exists with status todo.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 7079 says the generator's 'report types (Expense Report Template, Annual Review Report) are about the business, not a well or job'. The catalogue has more report-type papers (Risk Assessment Report, Incident Report Template; document-taxonomy.ts:281-282). They are also papers of the business with no well or job link, so the conclusion holds, but the parenthetical reads as a complete list.",
+   "fix": "Write 'report types, including Expense Report Template, Annual Review Report, Risk Assessment Report and Incident Report Template,'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 7083 and roleAccess say 'completing a CONFIRMED booking' raises the invoice. writeBookingStatus accepts COMPLETED from any status; the invoice conditions (contact, priced service, a balance after any deposit, no existing invoice) are right (bookings.service.ts:727, issueFinalInvoice).",
+   "fix": "Say 'completing a booking' without the status."
+  },
+  {
+   "severity": "minor",
+   "text": "Point (3) of the FU-ATLAS-WORK-ORDER amendment (invoice raised from signed tickets) sits close to L024 point (4) (labour hours and parts as lines that become the invoice). It is still additive: the source is a per-day, client-signed ticket with standby and rig-down time over a multi-day job, and the amendment names L024 as the base.",
+   "fix": "none; optionally say 'from each day's signed ticket, where L024 point (4) takes one job's lines'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified, no change needed: no ownedEvents prefix without an emitter; the document generator is used only by the supervisor with operations write; upload lists all say 'not a complete list'; custom-field types say 'include'; calendar_event. is correctly not listed; the time and attendance, Projects and Procurement rows are rated hidden and never counted as coverage and are said to be reachable under More until NAV-B-HIDE; no unsourced energy, safety, licensing or well-control claim; the new amendment adds no new row and no duplicate.",
+   "fix": "none"
+  }
+ ]
+}

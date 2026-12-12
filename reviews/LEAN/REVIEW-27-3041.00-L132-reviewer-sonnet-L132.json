@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L132",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3041.00-L132.json",
+  "sha256": "15c63ab614975f9de9af2d9e3f9526687dd4c06b1885734b63dfb9d180130879"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "08529f2ceefea61dfcbe7c06558ee8b48f5a98235fe9d900cf9f15dcae78636e"
+ },
+ "result": "HOLD",
+ "checked": "Editors (27-3041.00). Hashes verified, lean_check LEAN_OK. O*NET by script against the pinned CSVs: 22 tasks at task_statements.csv:8044-8065 (19 Core, 3 Supplemental, Incumbent 08/2026), every Core statement, type, importance and both row numbers, Core order, selection rule (1795 3.62 higher than 2 of 19, 1790 3.36 and 1794 3.22 higher than 0; none selected), highest Core 1780 4.66 and lowest 1792 3.46; 57 software rows 21783-21839 with 22 Hot and 8 In Demand (lines 21792, 21801, 21815, 21819-21822, 21827) and the 17 listed tools with their categories and row numbers; the 'other 40 rows' examples exist (After Effects, Illustrator, PowerPoint, HTML, Facebook, WhiteSmoke, After the Deadline); emerging_tasks has no row; description occupation_data.csv:398; relevance.csv:398 tier B 48.4. Product read on origin/main 0c7e9a74ba (HEAD untouched): all cited paths exist and ranges are in range; read the decisive cites (Gmail composer toolbar and Preview HTML, STARTER_TEMPLATES, send DTO to/subject/htmlBody and no attachment, per-recipient send loop, documents.controller.ts:21 and the write-scope effect, document page statuses 909-912, section editor 1272-1280, Version History 1327-1340, documents.service.ts:473-479 audit log and 484-506 approval stamped with a time and refused while a review task is pending, DocumentInstance has no contact link, uploads.controller.ts:9-20 no Word type, contact task form sends no assignee, create-event-dialog.tsx:165-174 no attendee, Mark done at event-drawer.tsx:305, nav-config.ts:247 Reports needs revenue and analytics, bills and expenses write levels, v1-modules.ts ranges for budgets, projects, marketing, content, social, inbox, connectors, portal, key_inbox). Every search count reproduced by my own script over 3179 files: all 14 zero terms are 0, editorial 16, newsletter 21, publication 6, freelanc 13, byline 5, and the descriptions match. Onboarding matcher replayed on all 11 phrases (newspaper to Salon, media house and news media to Photography, content agency to Consulting, the rest Consulting). ownedEvents ['message.'] has a real emitter (gmail.service.ts:1027-1031, gmail.connector.ts:233-236) and the bridge forwards /^message\\./; documents module has 0 .emit( lines; document. is taken; content. routes to EMAIL_CONTENT_MARKETER. roleAccess honest: every role that uses the generator holds operations write, the Staff writer does not use it, the Gmail send needs revenue write. Approvals and money limits match the known facts; no copyright, press, defamation or registration law named, licensing UNVERIFIED. Rating tested hard row by row against certified L127r2 43-9081.00 (4 partial of 10, document-keeping and message rows only) and the L128r2 and L129r2 comparators: 24025, 1776, 1777 follow L127r2 20909 and 5158; 1785, 24026 follow the message row 5163; 1792 follows L129r2 hiring; 1779 does not hold (finding 1). Recount by script: 19 rows, 0 covered, 7 partial, 12 missing. Follow-up: FU-ATLAS-EDITORIAL-PLAN checked against WORK-LEDGER (361 rows), PROGRAMME-PLAN-001, the base research drafts and every followups*.json (699 FU entries in 204 files): editorial, manuscript, royalt, newsletter, byline, contributor, flatplan, issue plan, magazine find nothing except one search sentence in the L127 PROOF-APPROVAL amendment; PROOF-APPROVAL (L027, L078, L086, L127), AD-INSERTION-ORDER, BROADCAST-PROGRAMME-LOG, WORK-ASSIGNMENT, CONTRACT-ADMINISTRATION (a building tender, not this), CONSIGNMENT-OUT, STYLE-SPEC and the content-ops existing_state line were read and none holds an issue plan, story assignments, manuscript submissions or contributor terms and royalties. Row shape: id, title, lane, size, priority, source, note, rnd, status present.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 1779 'Plan the contents of publications according to the publication's style, editorial policy and publishing requirements' is rated partial on the strength of a calendar event whose free-text description lists the planned contents. Planning is a judgement and the RATING RULE makes planning missing unless keeping the record is itself the duty; here the duty is the planning against style and policy, and the dossier's own productGapsNote says a calendar event 'is around the act on 1782, 1784, 1783 and 1788', which are the same kind of work. The certified L128r2 row 20866 ('Plan and organize public events at the park') and L129r2 row 20750 ('Plan fundraising activities') are missing with a calendar event available. A free-text event description is not a page doing part of the planning; the real gap, an issue record, is already carried by the new FU-ATLAS-EDITORIAL-PLAN point (1).",
+   "fix": "Rate 1779 missing: rewrite the row so the event description and the Tone of Voice Guide or Brand Guidelines document are 'around the act', keep the Not held and follow-up text; update productGapsNote to '0 covered, 6 partial, 13 missing' (partial 24025, 1777, 1776, 1785, 24026, 1792; add 1779 to the Missing list) and its reverse-check sentence about the calendar event counted on 1779; update the scopeStatement tail 'no row is covered, 7 are partial and 12 are missing' to 6 and 13."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 1776 and 1777 (and 24025) rest on the document generator editing the business's own papers (company profile, FAQ, policies), which an editor of a publication does not edit as copy. They match the certified L127r2 rows 20909 and 5158, so I do not hold, but 1777's duty is reading copy to detect errors (a reading judgement, like L127r2 5159 and 5161, rated missing) and is the weakest of the three.",
+   "fix": "Optionally add to 1777 that detecting is not counted and that the partial rests only on the correcting half; no rating change required."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 1785 and 1792 are partial on a message (Gmail to the writer, a dated task with no assignee) and on the hiring half (team invitation, a generated agreement, a supplier bill). Defensible beside L127r2 5163 and L129r2 12975; 1792's negotiating and interviewing are rightly not counted. Note the team invitation is for staff who sign in, not for freelancers.",
+   "fix": "none required."
+  },
+  {
+   "severity": "minor",
+   "text": "The 'publication 6 lines' description names only the scheduled social post; two of the six lines are case-study publication (apps/server/src/modules/site/case-study.service.ts:156, 371) and one is site.controller.ts:748. None is an editorial feature, so the conclusion holds.",
+   "fix": "Say 'publication 6 lines (including scheduling a social post, capability-map.seed.ts:923, and case-study publication consent, case-study.service.ts:156)'."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-EDITORIAL-PLAN has rnd as the string 'Not run: a read of origin/main only.'; other drafts and WORK-LEDGER rows use an object {cluster, state}. The row is admissible as a new row (no duplicate); its build-on note correctly points at the deferred Content operations requests, PROOF-APPROVAL, RECORD-FILING, WORK-ASSIGNMENT and CONSIGNMENT-OUT.",
+   "fix": "Use \"rnd\": {\"cluster\": null, \"state\": \"needed\"} to match the ledger shape."
+  },
+  {
+   "severity": "note",
+   "text": "Verified, no change needed: roleAccess (Editor holds operations write and settings read for the generator, revenue write for Gmail; Staff writer uses neither); no Word-document upload type and 'no v1 upload is filed against a contact, booking or quote; v1 uploads include ... not a complete list' is correctly worded; the Gmail composer is described as rich text; 'no v1 page shows received email' holds (no web caller of the Gmail thread list, KEY inbox and /app/inbox are hidden); Expense budgets, Projects, Content operations, Campaigns and Social are rated hidden, never coverage, and said to be reachable under More until NAV-B-HIDE; ownedEvents 'message.' only; no unsourced publishing, copyright or press-law claim.",
+   "fix": "none"
+  }
+ ]
+}

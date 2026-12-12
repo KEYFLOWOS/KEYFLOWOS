@@ -1,0 +1,183 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A147-r1",
+  "ledgerSequence": "A147",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L132",
+  "timestampUtc": "2026-12-12T20:38:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L132",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-3041.00",
+    "47-5013.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-3041.00",
+      "title": "Editors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L132r2",
+      "authorBatch": "L132",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-3041.00-L132r2.json",
+        "sha256": "e66de25df0a45333471501002116232a4e6ccd85e62956387599c3ccf9508cd2",
+        "bytes": 79641,
+        "driveFileId": "1W9zHT86FSlMZr13G0oft3eeqXFKvHval",
+        "receiptFile": "LEAN-27-3041.00-L132r2-receipt.json",
+        "receiptSha256": "c684463bedf1855bd46ef4b685dd32a37df030f85ce6a45a0a2e40370379f53d",
+        "receiptDriveFileId": "1iNeWvCQMkul1P8kFPu6L1eOnHL6viTGb"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L132",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-3041.00-L132r2-reviewer-sonnet-L132.json",
+        "sha256": "eca9f8dcc38b8916c4f57ff80e9dc922cf8ed1e1528aa355063babf4a9f47c03",
+        "branchPath": "reviews/LEAN/REVIEW-27-3041.00-L132r2-reviewer-sonnet-L132.json",
+        "driveFileId": "1oJjKmVOtwWH0XM1ElZw0WynOkbkHQfGa",
+        "receiptSha256": "31631b6d49acf0c51c882dc299ee68fb590ec922cc94955ef2aa26d41fc43ae9",
+        "receiptDriveFileId": "1VRAB93xWThw6I8AVOCm_HelUAOIEZq_d",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.4, relevance.csv:398). The r1 payload (LEAN-27-3041.00-L132.json, sha256 15c63ab614975f9de9af2d9e3f9526687dd4c06b1885734b63dfb9d180130879, not certified and not uploaded) was held by the same reviewer: 1779 (plan publication contents) was rated partial on a calendar-event description; planning is missing under the rule, as certified L128r2 20866 and L129r2 20750 rate it. The fix (r2, author-L132r2): 1779 is missing (the calendar event and style guide stay listed as what the product holds around the duty); productGapsNote and the scopeStatement tail updated; 1777 stays partial because the document page's AI tweak applies a typed correction instruction to the document's sections and saves it, logged as AI_TWEAK (documents.service.ts:343-420), for the business's own papers only and at operations write; reading copy is not counted. Counts moved from 7 partial / 12 missing (r1) to 6 partial / 13 missing (r2). The same reviewer rechecked r2 (field-by-field diff against r1; only the listed changes and housekeeping differ) and passed it. Rated set: all 19 Core tasks (task_statements.csv:8044-8062); the 3 Supplemental tasks (1795, 1790, 1794) are left out below the rule. Gaps (from the r2 dossier): 6 partial (24025, 1777, 1776, 1785, 24026, 1792), 13 missing (1780, 1782, 1778, 1784, 1783, 1789, 1787, 1781, 1779, 1786, 1791, 1793, 1788); 0 covered. Pre-certification fix, not a supersession: 27-3041.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer note on r2 (fix none): the r1 hold is repaired; 1777 is the weakest partial but true to the code and stated with its scope and write level.",
+          "The r1 HOLD review's minors (1777 detecting not counted, 1785 and 1792 message and hiring halves, the 'publication 6 lines' description, the EDITORIAL-PLAN rnd shape) stay in that review as backlog; 1777 and rnd were addressed in r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-3041.00-L132-reviewer-sonnet-L132.json",
+          "result": "HOLD",
+          "sha256": "89d210989a4d62aaface7d5104cab6d1a8b94dcc74de85bc83b2427746c37358",
+          "payloadSha256": "15c63ab614975f9de9af2d9e3f9526687dd4c06b1885734b63dfb9d180130879",
+          "branchPath": "reviews/LEAN/REVIEW-27-3041.00-L132-reviewer-sonnet-L132.json",
+          "driveFileId": "1JKOl8NP90Da0t7onDYwPBH8hDPME4fYu",
+          "receiptSha256": "3de0d86c128e84b3fcfbca7e53c1c9ffe80322362b1dd31256acc56c828750e0",
+          "receiptDriveFileId": "1lA4Fh8ZF6DBdNQAv9gMr1aDJ8fTScBqI"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-3041.00-L132r2-reviewer-sonnet-L132.json",
+          "result": "PASS",
+          "sha256": "eca9f8dcc38b8916c4f57ff80e9dc922cf8ed1e1528aa355063babf4a9f47c03",
+          "payloadSha256": "e66de25df0a45333471501002116232a4e6ccd85e62956387599c3ccf9508cd2"
+        }
+      }
+    },
+    {
+      "id": "47-5013.00",
+      "title": "Service Unit Operators, Oil and Gas",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L132r2",
+      "authorBatch": "L132",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-5013.00-L132r2.json",
+        "sha256": "d28e4ba38d04e327e436f6e766b03fa2a6cd1750ae58444b8662ec4278a0402a",
+        "bytes": 74095,
+        "driveFileId": "15WFnJ_cl2Q5mIvFE_ylJPmvDAny_t7pS",
+        "receiptFile": "LEAN-47-5013.00-L132r2-receipt.json",
+        "receiptSha256": "358a2ae51025537533047a0b47cbb44e04861ea72d4a6f93221e8ce03b563255",
+        "receiptDriveFileId": "1r__hXeS92krHcoVSvsH90SNzFZsdsHTm"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L132",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-5013.00-L132r2-reviewer-sonnet-L132.json",
+        "sha256": "63068082a18fa555b3cbd6078021fe9c78fec845e37d3175ca56311781041817",
+        "branchPath": "reviews/LEAN/REVIEW-47-5013.00-L132r2-reviewer-sonnet-L132.json",
+        "driveFileId": "1q6JDf3FpbtSv8dC_ylfN4PQNFLKMk087",
+        "receiptSha256": "6422edfa16dbe2f62b46fd23132f33321889cc18d17ed3a80f2c9433ca2c0720",
+        "receiptDriveFileId": "16n0SMCyh6RCyH36N3JwN6tx8je8gv2d3",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.6, relevance.csv:764). The r1 payload (LEAN-47-5013.00-L132.json, sha256 ab99e0be28db74a67d50939e770f6399c98cf6814e385f55d5c8f75c6472514b, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were a report-type list without \"including\" (7079), \"CONFIRMED booking\" wording (7083), and a WORK-ORDER amendment point close to L024 point (4). The r2 change (revision {of L132, r 2}, author-L132r2): 7079 says \"including Expense Report Template and Annual Review Report\"; 7083 says \"setting a booking's status to COMPLETED\" (schema.prisma:43-50; bookings.service.ts:611, 712, 727). Ratings are unchanged. The same reviewer rechecked r2 and passed it. Rated set: all 12 Core tasks (task_statements.csv:14589-14600) plus Supplemental 7081 (rule: a Supplemental task rated above at least 3 Core tasks); 19874, 7084, 7082, 7086, 7089 and 7087 are left out below the rule. Gaps (from the r2 dossier): 1 partial (7083), 12 missing (20451, 7080, 20452, 7076, 7074, 7078, 7075, 7088, 7077, 7085, 7079, 7081); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-5013.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer note on r2 (fix none): both r1 minors are repaired and nothing else changed.",
+          "Reviewer minors on r1 (7079 report-type list, 7083 CONFIRMED wording, WORK-ORDER point (3) near L024 point (4)) were repaired in r2; they stay in the r1 PASS review as backlog."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-5013.00-L132-reviewer-sonnet-L132.json",
+          "result": "PASS",
+          "sha256": "a79fd6dcb6ab5751b5394581f5afad347e9a8ccdf39083dab55d00417d93f973",
+          "payloadSha256": "ab99e0be28db74a67d50939e770f6399c98cf6814e385f55d5c8f75c6472514b",
+          "branchPath": "reviews/LEAN/REVIEW-47-5013.00-L132-reviewer-sonnet-L132.json",
+          "driveFileId": "1SS9fXssHVHvxbXYd_eWmiM5UmcWFCXP-",
+          "receiptSha256": "d2c0d9060b75341054683313e1dd3cd8617d558818a2133785303b460937e303",
+          "receiptDriveFileId": "1xZFxIO_zlSkkmeppZ0srrI0LsuBSRvcu",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-5013.00-L132r2-reviewer-sonnet-L132.json",
+          "result": "PASS",
+          "sha256": "63068082a18fa555b3cbd6078021fe9c78fec845e37d3175ca56311781041817",
+          "payloadSha256": "d28e4ba38d04e327e436f6e766b03fa2a6cd1750ae58444b8662ec4278a0402a"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L132-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L132; supersedes followups.json)",
+    "sha256": "ae254fc8b8c9013be78dfc1d374624f52dd7714d5b3a7a779bad6422a8056450",
+    "driveFileId": "1LMqSnqGrMK4JaBeWDMTXV-an9GszXWas",
+    "receiptSha256": "1b08fbbaa468494d62b3b19380db43f851c19e7b1afcc092d803e0401408dcfc",
+    "receiptDriveFileId": "10LvghtlwRnNEC-gvi1JMI3m-BrLiQZfL",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up row, admitted by the reviewer after a duplicate check against WORK-LEDGER, PROGRAMME-PLAN-001 and every earlier followups file.",
+      "FU-ATLAS-EDITORIAL-PLAN (new): issue plan, story assignments, manuscript submissions, contributor terms and royalties. Admitted by the reviewer after a duplicate check against WORK-LEDGER, PROGRAMME-PLAN-001 and every earlier followups file; PROOF-APPROVAL, AD-INSERTION-ORDER, CONTRACT-ADMINISTRATION and WORK-ASSIGNMENT do not cover it.",
+      "One amendment, accepted: FU-ATLAS-WORK-ORDER adds a daily well-service ticket with time split and signature and the well as the unit; its point (3) cross-refers to L024 point (4) and adds only that invoice lines come from tickets the client signed, standby included, at the quote's day rates; additive against all 41 earlier WORK-ORDER entries.",
+      "Whether any oil and gas operator uses KEYFLOW in Trinidad and Tobago is UNVERIFIED.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L132-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:398 and :764); tier B counts as tier A does in v1_leanCertified.",
+    "27-3041.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 47-5013.00 r1 passed with minors and was corrected as r2 (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Both r2 payloads name their authorSession as session_017o9EBhgSujo8htk3tDp9Gr/author-L132r2 (the L132 author's revision pass; r1 by author-L132). Neither is the reviewer or the recorder.",
+    "One new follow-up row, admitted by the reviewer after a duplicate check against WORK-LEDGER, PROGRAMME-PLAN-001 and every earlier followups file.",
+    "FU-ATLAS-EDITORIAL-PLAN (new): issue plan, story assignments, manuscript submissions, contributor terms and royalties. Admitted by the reviewer after a duplicate check against WORK-LEDGER, PROGRAMME-PLAN-001 and every earlier followups file; PROOF-APPROVAL, AD-INSERTION-ORDER, CONTRACT-ADMINISTRATION and WORK-ASSIGNMENT do not cover it.",
+    "One amendment, accepted: FU-ATLAS-WORK-ORDER adds a daily well-service ticket with time split and signature and the well as the unit; its point (3) cross-refers to L024 point (4) and adds only that invoice lines come from tickets the client signed, standby included, at the quote's day rates; additive against all 41 earlier WORK-ORDER entries.",
+    "Whether any oil and gas operator uses KEYFLOW in Trinidad and Tobago is UNVERIFIED.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L132-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 262,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A146-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 264
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

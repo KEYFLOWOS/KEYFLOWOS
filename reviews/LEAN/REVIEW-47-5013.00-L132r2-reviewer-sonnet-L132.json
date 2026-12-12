@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L132",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5013.00-L132r2.json",
+  "sha256": "d28e4ba38d04e327e436f6e766b03fa2a6cd1750ae58444b8662ec4278a0402a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ae254fc8b8c9013be78dfc1d374624f52dd7714d5b3a7a779bad6422a8056450"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-5013.00-L132-reviewer-sonnet-L132.json",
+  "sha256": "a79fd6dcb6ab5751b5394581f5afad347e9a8ccdf39083dab55d00417d93f973"
+ },
+ "result": "PASS",
+ "checked": "Oil and gas service unit operators r2 delta. Hash verified, lean_check LEAN_OK. Field-by-field diff against r1: only batch/authorSession, revision, timing.r2Utc, the '-r2' follow-up file references, row 7079 (parenthetical now 'including Expense Report Template and Annual Review Report') and row 7083 differ; every change is listed in revision.changes. New claim read at 0c7e9a74ba: BookingStatus values PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW, UNCONFIRMED at schema.prisma:43-50; the allowed list at bookings.service.ts:611, the COMPLETED emit at 712 and the invoice call at 727 take COMPLETED from any status. Recount by script: 0 covered, 1 partial, 12 missing, unchanged. No new absolute claim. followups-r2.json: WORK-ORDER point (3) now cross-refers to L024 point (4) and states only the difference (a day's signed ticket as source); no new row.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors are repaired and nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}

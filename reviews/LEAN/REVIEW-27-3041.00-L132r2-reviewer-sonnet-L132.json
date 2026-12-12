@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L132",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3041.00-L132r2.json",
+  "sha256": "e66de25df0a45333471501002116232a4e6ccd85e62956387599c3ccf9508cd2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ae254fc8b8c9013be78dfc1d374624f52dd7714d5b3a7a779bad6422a8056450"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-3041.00-L132-reviewer-sonnet-L132.json",
+  "sha256": "89d210989a4d62aaface7d5104cab6d1a8b94dcc74de85bc83b2427746c37358"
+ },
+ "result": "PASS",
+ "checked": "Editors r2 delta. Hash verified, lean_check LEAN_OK. Field-by-field diff against r1: only batch/authorSession, revision, timing.r2Utc, '-r2' follow-up references, rows 1777 and 1779, productGapsNote and the scopeStatement tail differ; all listed in revision.changes. Row 1779 is now missing, citing certified L128r2 20866 and L129r2 20750, with the calendar event and generated style guide kept as around the act. Recount by script: 0 covered, 6 partial (24025, 1777, 1776, 1785, 24026, 1792), 13 missing; the note's Missing list and the scopeStatement agree. Row 1777 rechecked: documents.service.ts:343-420 tweakDocument takes a typed instruction, has the model apply it to the sections, writes the content back and logs AI_TWEAK, so the product itself does the correcting on the business's own papers; reading the publication's copy is stated as not counted; the row keeps the documents.controller.ts:21 operations-write requirement and the Settings > Business profile > Outputs door, and roleAccess gives the Editor operations write. Honest and consistent with L127r2 5158. followups-r2.json: EDITORIAL-PLAN rnd is now {cluster: null, state: needed}; row otherwise unchanged and still not a duplicate. No new false absolute.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired. 1777 stays partial on the AI tweak applying a correction instruction to the business's own papers; this is the weakest partial but is true to the code and stated with its scope and write level.",
+   "fix": "none"
+  }
+ ]
+}
