@@ -1,0 +1,171 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A063-r1",
+  "ledgerSequence": "A063",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L048",
+  "timestampUtc": "2026-12-12T07:53:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L048",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1111.00",
+    "31-9094.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1111.00",
+      "title": "Management Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L048",
+      "authorBatch": "L048",
+      "payload": {
+        "file": "LEAN-13-1111.00-L048r2.json",
+        "sha256": "50872087a3a06b2997517e4a5d9be06c5c628688498650b3366f69d8abd0729b",
+        "bytes": 38964,
+        "driveFileId": "1GvU_scLZhKKvvmnL18xPAxRrwqMjMtIK",
+        "receiptFile": "LEAN-13-1111.00-L048r2-receipt.json",
+        "receiptSha256": "571bdc23a2b8710f38f24923d1bf94cab68c117e808a00e885a696655978fe0c",
+        "receiptDriveFileId": "1io9JmZqF5hnIJ6whL9p1j0MbauklCjAi"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L048",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1111.00-L048r2-reviewer-sonnet-L048.json",
+        "sha256": "909a043e942398b9d500d3dddf732b4d29928da8aec386222f73c21a62788eca",
+        "branchPath": "reviews/LEAN/REVIEW-13-1111.00-L048r2-reviewer-sonnet-L048.json",
+        "driveFileId": "1EnDyRBXGkqtvjljnZIjOq0sAo6I1AoTz",
+        "receiptSha256": "28feac99067e33f3c83c8cef327d720549038da349d404e8935acf93dfc66d39",
+        "receiptDriveFileId": "1oPPNpTMM9w95akiCqNtiyxXph4ktHEV5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-1111.00-L048.json, sha256 b81088f2661c4cd15ceaa39ee899501374e17eb68b71788367abd1f1ce6dbd92, not certified) was held by the same reviewer: row 7280 said no timed job emails a report other than KEY's digests, which was false: a Weekly Financial Briefing is emailed to the owner every Monday (financial-briefing-scheduler.service.ts:244-261; a safeInterval job, no hidden-module gate). The fix: the author corrected it as r2 (revision {of L048, r 2}): row 7280 names the briefing beside KEY's digests, and the gap is that no member can choose a report, its recipients or its schedule; the followups-r2 notDrafted line names the briefing too. The same reviewer passed r2 (delta recheck on origin/main 6a2912030; the revision lists every change; nothing else differs from r1). Pre-certification fix, not a supersession: 13-1111.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, fixed in r2: rows 7276 and 7279 said v1 keeps an uploaded file 'only' on an expense receipt or a payment's evidence; r2 gives the full v1 upload list (expense receipt, payment evidence standalone-payment-recorder.tsx:128, product image product-detail-panel.tsx:457, logo use-business-settings.ts:179, avatar personal-info-section.tsx:78, KEY chat attachments key-chat-input.tsx:58), none filed against a contact, client or document.",
+          "Reviewer minor note on r1, fixed in r2: the in-house analyst keeps operations write (for the document generator, documents.controller.ts:21) and gains settings read as the nav door to the generator (Settings > Business profile > Outputs, nav-config.ts:276-279); roleAccessNote now describes Staff as none for settings, team and ai (team/page.tsx:114, 126)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1111.00-L048-reviewer-sonnet-L048.json",
+          "result": "HOLD",
+          "sha256": "5ae8a00a90863b97bc2749f5439c0108e1235312c3f286707a1b4583b4cb14c3",
+          "payloadSha256": "b81088f2661c4cd15ceaa39ee899501374e17eb68b71788367abd1f1ce6dbd92",
+          "branchPath": "reviews/LEAN/REVIEW-13-1111.00-L048-reviewer-sonnet-L048.json",
+          "driveFileId": "1ndy_RRGbifxewbdNsoIKX1pUH9dV5z-Y",
+          "receiptSha256": "2d9f4dd2891242098e6880123a81abf976821453fed0696fc5d7ff14603b63f6",
+          "receiptDriveFileId": "1JpBuwqfUimjNScqhe9abKncP3jhNQgF_"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1111.00-L048r2-reviewer-sonnet-L048.json",
+          "result": "PASS",
+          "sha256": "909a043e942398b9d500d3dddf732b4d29928da8aec386222f73c21a62788eca",
+          "payloadSha256": "50872087a3a06b2997517e4a5d9be06c5c628688498650b3366f69d8abd0729b"
+        }
+      }
+    },
+    {
+      "id": "31-9094.00",
+      "title": "Medical Transcriptionists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L048",
+      "authorBatch": "L048",
+      "payload": {
+        "file": "LEAN-31-9094.00-L048r2.json",
+        "sha256": "ed451ed68cd40da98d9c5d9e09ecb68e2470d0d120e543237a58a52708ec0584",
+        "bytes": 37335,
+        "driveFileId": "1Hzyks27hcL8WH4lere6yhFcddKQKkx6V",
+        "receiptFile": "LEAN-31-9094.00-L048r2-receipt.json",
+        "receiptSha256": "c34d1219fbdc5861f46c09134c9500e4a0950c8cf82ea70d68d4845d342a92b0",
+        "receiptDriveFileId": "1ajJdO6tCPd7-bEmZsB_57KnPaDvV2Saq"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L048",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-9094.00-L048r2-reviewer-sonnet-L048.json",
+        "sha256": "c9b02a7a17b4ebc7c4786fae2159150c3339b716c31119ef2ca9894e7250d483",
+        "branchPath": "reviews/LEAN/REVIEW-31-9094.00-L048r2-reviewer-sonnet-L048.json",
+        "driveFileId": "1HfP4DwOJZPOqLTqQ5ZoGZHqSSxyKTU9J",
+        "receiptSha256": "2c60a6897400f633f5d4041440103ba85861367da845254bf0bca82e0d5ab9bc",
+        "receiptDriveFileId": "1ZHwKKnzc-HC2ID1i2OIZHofpZqvKz9yE",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-31-9094.00-L048.json, sha256 68a06b7f0ac194272f8e906cbba33730707771a6c1154761fe6df3fd851ca26b, not certified) was held by the same reviewer: rows 9421 and 9424 relied on the document generator for a front-office role that has no operations write (DocumentsController carries @HiddenModuleWrites('legal','operations'), documents.controller.ts:21) and no settings access (the generator's door is under Settings, nav-config.ts:270-279). The fix: the author corrected it as r2 (revision {of L048, r 2}): rows 9421 and 9424 and roleAccessNote say the generator is out of reach for that role and belongs to the physician-owner (all modules admin) unless access is granted; both rows stay partial (Gmail and the Bookings Performance tab remain). The same reviewer passed r2 (delta recheck on origin/main 6a2912030; the revision lists every change; nothing else differs from r1). Pre-certification fix, not a supersession: 31-9094.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, fixed in r2: the off-switch wording in row 9413 and the scopeStatement now says there is no per-business switch; KEY_DISABLED (deployment-wide) or a member's ai scope of none blocks the microphone (keyflow-command.controller.ts:129; team/page.tsx:114, 126).",
+          "Reviewer minor note on r1, fixed in r2: rows 9423 and 9424 now list the real v1 uploads instead of 'only' an expense receipt or payment evidence; none is filed against a contact.",
+          "Reviewer style nit on r2, not applied (optional): row 9424 repeats the phrase 'out of reach for this role'.",
+          "Verified finding (author's, confirmed by the reviewer): nothing yet enforces the D-395 health-data limits: a contact note takes 10,000 characters (create-note.dto.ts:6); the HEALTHCARE_STRICT tier can be set only through the API (PUT tier at settings admin, healthcare-privacy.controller.ts:54-55, no apps/web caller); the KEY chat microphone sends audio to OpenAI whisper-1 (keyflow-voice.service.ts:69-86, ai-usage.service.ts:1088-1093), refused only by the deployment-wide keyDisabled() (env.ts:306), and there is no per-business switch."
+        ],
+        "holdReview": {
+          "file": "REVIEW-31-9094.00-L048-reviewer-sonnet-L048.json",
+          "result": "HOLD",
+          "sha256": "3dcefa14860ddf0f9dc64499b6bcceacad978c2aa7f02c4f20cd39ff5831a6fb",
+          "payloadSha256": "68a06b7f0ac194272f8e906cbba33730707771a6c1154761fe6df3fd851ca26b",
+          "branchPath": "reviews/LEAN/REVIEW-31-9094.00-L048-reviewer-sonnet-L048.json",
+          "driveFileId": "1IdUG09ZrOLAZ_2lSi4b-QjQrbvHtvEvH",
+          "receiptSha256": "0cc31dec0a39f5ace8b3bbc131298a3392dac497d539a7593860d6d12a60ef80",
+          "receiptDriveFileId": "15KIBdwMJiC3SrNRzxQZvWrwFdlps6sCK"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-9094.00-L048r2-reviewer-sonnet-L048.json",
+          "result": "PASS",
+          "sha256": "c9b02a7a17b4ebc7c4786fae2159150c3339b716c31119ef2ca9894e7250d483",
+          "payloadSha256": "ed451ed68cd40da98d9c5d9e09ecb68e2470d0d120e543237a58a52708ec0584"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L048-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L048; replaces r1's followups.json: the notDrafted scheduled-reports line names the owner's Weekly Financial Briefing and says what is missing is a member choosing the report, its recipients and its schedule; the FU-ATLAS-RECORD-FILING reference notes that no v1 upload is filed against a contact, client or document)",
+    "sha256": "d621e13b2071e86793211e0ffe8a54c06da9b7a2cc24f1f61d308c7d422e5219",
+    "driveFileId": "1OmuR1by1Z0ZHc3TY8YoVY5kWHBOkWudB",
+    "receiptSha256": "84c1e827f72a78459604749ee121b4d70a97deb9db39e7fe94fffaf6e5ef995a",
+    "receiptDriveFileId": "1dy3avejQbJ0rCJJk0EvWyhOdrbloKHj4",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new row. Amends FU-ATLAS-DELIVERABLE-REVISION (L036) with a client link on the document generator and a named approver; the reviewer found the amendment accurate and new in part. Clinical transcription, the medical record and patient insurance claims are not drafted by ruling (D-395, D-396); owner questions OQ-A2-02, OQ-A2-03 and OQ-A2-07 are referenced, all open."
+    ]
+  },
+  "batchNotes": [
+    "Both r1 dossiers held by the same reviewer and fixed as r2; each entry keeps its r1 HOLD review as notes.holdReview. The PASS reviews and r1 HOLD reviews are kept in reviews/LEAN."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 94,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A062-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 96
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

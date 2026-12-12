@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L048",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1111.00-L048r2.json",
+  "sha256": "50872087a3a06b2997517e4a5d9be06c5c628688498650b3366f69d8abd0729b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "d621e13b2071e86793211e0ffe8a54c06da9b7a2cc24f1f61d308c7d422e5219"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1111.00-L048-reviewer-sonnet-L048.json",
+  "sha256": "5ae8a00a90863b97bc2749f5439c0108e1235312c3f286707a1b4583b4cb14c3",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 6a2912030, lean_check LEAN_OK. The r1 hold is repaired: row 7280 now names the owner's Weekly Financial Briefing (financial-briefing-scheduler.service.ts:103 safeInterval, 244-261 owner email), says all three emailed items have fixed content and recipients, and its absolute claim is now the true 'no member can choose a report, its recipients or its schedule'; the notDrafted line in followups-r2.json matches. Upload wording in 7276 and 7279 now lists the real v1 uploads and every new cite (standalone-payment-recorder.tsx:128, product-detail-panel.tsx:457, use-business-settings.ts:179 logo, personal-info-section.tsx:78 avatar, key-chat-input.tsx:58) is correct. Analyst roleAccess: settings read added as the nav door (nav-config.ts:276-279 correct) and operations write is already present for the document rows, so the generator defect does not recur; Staff note (team/page.tsx:114, 126) is correct. The revision field lists every change; nothing else differs from r1.",
+   "fix": "none"
+  }
+ ]
+}

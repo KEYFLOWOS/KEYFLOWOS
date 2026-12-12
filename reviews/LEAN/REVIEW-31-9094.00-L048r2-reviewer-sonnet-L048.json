@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L048",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9094.00-L048r2.json",
+  "sha256": "ed451ed68cd40da98d9c5d9e09ecb68e2470d0d120e543237a58a52708ec0584"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "d621e13b2071e86793211e0ffe8a54c06da9b7a2cc24f1f61d308c7d422e5219"
+ },
+ "priorReview": {
+  "file": "REVIEW-31-9094.00-L048-reviewer-sonnet-L048.json",
+  "sha256": "3dcefa14860ddf0f9dc64499b6bcceacad978c2aa7f02c4f20cd39ff5831a6fb",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 6a2912030, lean_check LEAN_OK. The r1 hold is repaired: rows 9421 and 9424 no longer offer the document generator as this role's route; they state that its writes need operations write (documents.controller.ts:21) and its door is Settings (nav-config.ts:276-279), which the front-office role lacks, and that the physician-owner (all modules admin) can generate or grant it; roleAccessNote says the same. The statuses stay partial because Gmail and the Bookings Performance tab remain; that is truthful. Off-switch wording in 9413 and scopeStatement is now accurate (no per-business switch; KEY_DISABLED or a member's ai scope of none; keyflow-command.controller.ts:129; team/page.tsx:114, 126). Upload wording in 9423 and 9424 lists the real uploads with correct cites. The revision field lists every change; nothing else differs from r1. Minor style only: row 9424 repeats the phrase 'out of reach for this role' twice.",
+   "fix": "optional: delete the duplicated clause in 9424"
+  }
+ ]
+}

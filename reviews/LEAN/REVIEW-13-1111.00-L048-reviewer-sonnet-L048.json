@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L048",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1111.00-L048.json",
+  "sha256": "b81088f2661c4cd15ceaa39ee899501374e17eb68b71788367abd1f1ce6dbd92"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2b9dd8084200c86ebc861394f9ff9755542a644c6a2c502c79b769c7a8fb4f2b"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 7280 row: 'as searched: no timed job emails a report other than KEY's digests'. FinancialBriefingSchedulerService (apps/server/src/modules/commerce/financial-briefing-scheduler.service.ts, a safeInterval job registered in commerce.module.ts:111) emails a 'Weekly Financial Briefing' to the business owner every Monday (subject at :261, owner recipient at :251-260), and it is a v1 job (no hidden-module gate). The same claim shapes followups.json notDrafted ('Saved and scheduled reports ... KEY's emailed digests exist'), which also omits this briefing. The search evidently covered @Cron jobs only. The gap status (partial) and the decision not to draft are unaffected, but the stated fact is wrong.",
+   "fix": "Name the weekly financial briefing (owner-only, fixed content, financial-briefing-scheduler.service.ts:244-261) beside KEY's morning brief and weekly digest, and reword to: no member can choose a report, its recipients or its schedule. Add the briefing to the notDrafted line in followups.json."
+  },
+  {
+   "severity": "minor",
+   "text": "Several rows say v1 keeps an uploaded file 'only' on an expense receipt or a payment's evidence (7276, 7279). Other v1 uploads exist (product image product-detail-panel.tsx:457, business logo, avatar, KEY chat attachments key-chat-input.tsx:58, standalone-payment-recorder.tsx:128). The substance holds (nothing files a document against a contact or client), but the word 'only' is too wide.",
+   "fix": "Say 'no v1 upload is filed against a contact, client or document; uploads are an expense receipt, a payment's evidence, a product image, the logo and avatar, and KEY chat attachments'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the in-house analyst has operations write for documents but no settings entry, while the generator is reached through Settings > Business profile > Outputs (nav-config.ts:270-279, Settings needs the settings module). roleAccessNote also says Staff gives 'read elsewhere'; the Staff default is none for settings, team and ai (team/page.tsx:114, 126).",
+   "fix": "Add settings read for the analyst as the nav door and correct the Staff description."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 11 tasks, importances and row numbers, 15 tools and the 11 In Demand rows against the pinned CSVs; lean_check LEAN_OK; every other path:line I read (about 70) on 6a2912030, including the document generator, quotes, custom field, calendar, Gmail, Reports tab, v1-modules and event cites; hidden-module statuses (Projects, Retainers, Time tracking, Capture, Data inbox, Community) are right; ownedEvents are all emitted; licensing and T&T are properly UNVERIFIED. FU-ATLAS-DELIVERABLE-REVISION amendment (L036) is accurate (DocumentInstance has no contact or client field; documents.service.ts:733-775 sends to the sender or first member; Approved needs only operations write) and adds something new (client link on the document generator, a named approver); it overlaps L036's 'approved by named members' only in part. Referenced draft IDs all exist in the cited lean batches; the OQ-A2-02, OQ-A2-03 and OQ-A2-07 questions are open in WORK-LEDGER and quoted correctly.",
+   "fix": "none"
+  }
+ ]
+}

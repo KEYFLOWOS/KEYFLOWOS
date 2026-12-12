@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L048",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9094.00-L048.json",
+  "sha256": "68a06b7f0ac194272f8e906cbba33730707771a6c1154761fe6df3fd851ca26b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2b9dd8084200c86ebc861394f9ff9755542a644c6a2c502c79b769c7a8fb4f2b"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "roleAccess cannot do the document duties the gap rows rely on. Rows 9421 ('administrative material can be generated from the document catalogue') and 9424 ('typing is the document generator') give the generator as the v1 route, but DocumentsController is @HiddenModuleWrites('legal','operations') (documents.controller.ts:21), so generate, edit and status calls need operations write. The only role that does the work, the front-office transcriptionist, holds bookings, crm, revenue write and ai none, with no operations and no settings entry (the generator sits under Settings > Business profile > Outputs, nav-config.ts:270-279). Same defect that held L046.",
+   "fix": "Add operations write (and settings read as the nav door) to the front-office role, with documents in the why, or state that only the physician/owner can generate documents and say so in the 9421 and 9424 rows."
+  },
+  {
+   "severity": "minor",
+   "text": "'The only off switch is deployment-wide (KEY_DISABLED)' is true of a per-business switch, but a member's ai scope set to none also blocks the microphone (keyflow-command.controller.ts:129, ai write), and the dossier itself uses that in roleAccess. Staff default already has ai none (team/page.tsx:114).",
+   "fix": "Say 'no per-business off switch; the deployment-wide KEY_DISABLED, or a member's ai scope of none'."
+  },
+  {
+   "severity": "minor",
+   "text": "9423 and 9424 say v1 keeps an uploaded file 'only' on an expense receipt or payment evidence; product images, logo, avatar and KEY chat attachments also exist. Substance (nothing files a document on a contact) holds.",
+   "fix": "Reword as in the L048 13-1111 review."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently: all 15 tasks, importances and rows, 14 tools and the 43 software rows (none In Demand); lean_check LEAN_OK. The three claims of non-enforcement hold: contact note maxLength 10000 (create-note.dto.ts:6); HEALTHCARE_STRICT tier set only by PUT tier at settings admin (healthcare-privacy.controller.ts:54-55) with no apps/web caller; the KEY chat microphone posts to /voice/transcribe at ai write, then trackAudio calls OpenAI whisper-1 (keyflow-voice.service.ts:69-86, ai-usage.service.ts:1088-1093), refused only by keyDisabled() (env.ts:306). D-395, D-396 (1), (5), (7) and OQ-A2-02, OQ-A2-03, OQ-A2-07 are quoted accurately (BUILD-MAP-001.md:1400-1401; owner_queue, all open); S3-HD-PROVIDER-ALLOWLIST (todo) is at PROGRAMME-PLAN-001.json:4946 and S3-E11 items at 7667 and 7988. No clinical-record feature is proposed; the six missing rows are honestly missing by ruling. Statuses of the five partial rows, ROLE_HINTS cites, hidden-module cites and ownedEvents are right. followups.json: no new rows; every referenced FU id exists in its cited batch and nothing duplicates a WORK-LEDGER row.",
+   "fix": "none"
+  }
+ ]
+}
