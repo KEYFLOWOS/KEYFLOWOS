@@ -185,11 +185,11 @@ export class LLMCostService {
 
     const byProvider: Record<string, number> = {};
     for (const row of byProviderRaw as any[]) {
-      byProvider[row.provider] = row._sum?.totalCost ?? 0;
+      byProvider[row.provider] = Number(row._sum?.totalCost ?? 0);
     }
 
     return {
-      total: totalAgg._sum.totalCost ?? 0,
+      total: Number(totalAgg._sum.totalCost ?? 0),
       byProvider,
     };
   }

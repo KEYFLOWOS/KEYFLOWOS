@@ -111,7 +111,7 @@ export class KeyAutonomySafetyService {
             },
           },
         });
-        const currentSpend = spendRow?.amountTtd ?? 0;
+        const currentSpend = Number(spendRow?.amountTtd ?? 0);
         if (currentSpend + estimatedCostTtd > profile.maxDailySpendTtd) {
           return {
             allowed: false,
