@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T00:12:29Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 564,
+  "prTitle": "LC-D41 Wave 41b (Closes EG-017): Enforce per-account lockout & tenant TOTP MFA on IdentityController.login",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/564",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave41b-wire-tenant-lockout-mfa-login-eg017",
+  "headRefOid": "875ea988c5e46c01027d17d69295fd74f41d5f42",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

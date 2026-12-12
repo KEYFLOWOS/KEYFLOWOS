@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 19,
-   "PARTIALLY_ENFORCED": 8,
+   "ENFORCED_IN_CODE": 20,
+   "PARTIALLY_ENFORCED": 7,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 12,
-    "PARTIALLY_ENFORCED": 6
+    "ENFORCED_IN_CODE": 13,
+    "PARTIALLY_ENFORCED": 5
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -206,12 +206,12 @@
    "id": "EG-017",
    "plane": "production-main",
    "severity": "P0",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C03.10 / C05.4",
    "ruleRef": "LIB-00421 / LIB-00491 Defect #3 / LC-D41",
    "title": "MFA/TOTP, Account Lockout & Shared Supabase Per-IP Bucket Protection",
-   "evidence": "MERGED onto origin/main across PR #530 (4b639714a, totp-mfa.util.ts + AccountLockoutService), PR #546 (c5151ffb4, AdminAuthController.login HTTP 429 ACCOUNT_LOCKED + ADMIN_TOTP_SECRET), and PR #558 (e93f0d2da, receipt AG-PR-MERGE-558-20261211T213020Z.json: authenticated TenantMfaController + TenantMfaService with AES-256-GCM encrypted TOTP secrets, monotonic replay protection, 10 single-use SHA-256 recovery codes, per-user MFA rate limits, and LoginDto MFA fields).",
-   "fixToEnforceInCode": "Wire TenantMfaService.verifyForLogin + AccountLockoutService into IdentityController.login (Wave 41b) to close EG-017 end-to-end."
+   "evidence": "MERGED onto origin/main across PR #530 (4b639714a, totp-mfa.util.ts + AccountLockoutService), PR #546 (c5151ffb4, AdminAuthController.login HTTP 429 ACCOUNT_LOCKED + ADMIN_TOTP_SECRET), PR #558 (e93f0d2da, TenantMfaController + TenantMfaService with AES-256-GCM encrypted TOTP secrets, monotonic replay protection, 10 single-use SHA-256 recovery codes), and PR #564 (02781a902, receipt AG-PR-MERGE-564-20261212T001229Z.json: wired progressive per-account AccountLockoutService 429 ACCOUNT_LOCKED isolated from shared NAT IP buckets + TenantMfaService.verifyForLogin TOTP/recovery verification into IdentityController.login with unit proof identity-login-lockout-mfa.spec.ts).",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #530/#546/#558/#564 merged; admin & tenant lockout + TOTP MFA + recovery codes active end-to-end)."
   },
   {
    "id": "EG-018",
