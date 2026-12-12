@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L148",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1299.02-L148.json",
+  "sha256": "3de29572a22e018632770aaed9d38194d5d28a787f67ebbdf99c064e42d885ef"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c383a380c1ab21a3e65e1c38ad34ac0bff211a4cdf352c6ac40a892fdbdcecbe"
+ },
+ "result": "PASS",
+ "checked": "Orthoptists (29-1299.02), tier B, on origin/main f5039c63dc. Payload and followups.json hashes matched; lean_check LEAN_OK. O*NET by script: 16 tasks (14 Core, 2 Supplemental) with every Task ID, text, type, row (task_statements.csv:9383-9398), IM value and order; IM rows 81722-81865 (144); software rows 23587-23598, the 7 listed and the 5 named in toolsNote (23588, 23590, 23592, 23595, 23596) each right; occupation_data.csv:473; relevance.csv:473; emerging_tasks no row. Rulings read on BUILD-MAP-001.md: D-381 (:1386), D-395 (:1400) and D-396 (1) and (5) (:1401) quoted exactly, the Medical Board of Trinidad and Tobago is the owner's fact in D-396 (5) and is not stated as a licensing rule; D-399 answers OQ-MD-02; OQ-A2-02, -03, -06, -07 open at the cited WORK-LEDGER lines; plan items (H1-E8-REFERRAL-SERVER and -DECISION, S3-E7-CONSENT-LEDGER-SCHEMA and -WEB, MD-PARTY-ROLES-DESIGN, MD-INT-CONTRACT-DESIGN, MD-PRIV-NOTES-RULE-SERVER, KP2-HEALTH-INTAKE-BAR-SERVER and -WEB, H1-E3-PUBLIC-QR-BOOKING-SERVER and -WEB, MD-INV-BATCH-EXPIRY-SERVER) exist at the cited lines with the stated status. Product: 142 path:line cites range-checked by script and about 55 read (booking-form 245 and 257-259, public booking page 963-966, reminder email 396-439, review-solicitation 38-44 and 138, cross-module-agent 69-76 and 932-949, consent.service 26-46, omnichannel.controller 234-251, healthcare-privacy types 81 and controller 54-55 and 72-73, relationship-crm 105-109 and types 10-19, contact-relationship 5-12, contact form relationshipType and Tags, contact search fields use-database-state 480-490, Related contacts and Referred by, compose-modal 396-414, commerce-actions.dto 117-128, email-editor 144-170, calendar controller 445-452, create-event-dialog 163-175, event-drawer Mark done 300-307, expenses.controller 161-169, documents.controller:21, asset registry panel, business-assets controller, compliance page filters, nav-config 276-290 and 335, v1-modules keys 161, 342, 458, 488). Searches reproduced by script on the same 858,001 lines, content only: 0 hits for orthopt, strabism, amblyop, binocular, nystagmus, squint, ocular, motility, ophthalm, optometr, visual acuity, retino, lensometr, eye patch, vision screen, fusion, occlusion; vision\\b 68, screening 4, school 4, convergence 4, eye\\b 157, lens 69; caregiver in apps/web 0; recordConsent has no web caller; NetworkTabPanel is imported by no file; WORK-LEDGER (106, 361, 171) no row for orthopt, eye, vision, school, screening; onboarding replay of 6 phrases all fall back to Consulting. Rating: 16 rows, 0 covered, 1 partial (18433), 15 missing, recounted; 18433 partial agrees with L136r2 22728, L139r2 18688 and L146 17285 (same non-clinical half: contact, covering email, follow-up task) and is bounded by D-395, D-396 (1) and L078 PROGRAMME-PARTICIPATION part (3); meeting and calendar rows (18440, 18435, 18437, 18438, 18439) are missing as in L120r2, L125r2, L130r2, L143r2; planning (18427) and clinical rows missing by ruling; journey branches and approvals are labelled clinical; author judgement. roleAccess: the document generator is used only by the practice owner with operations write and settings read; the orthoptist has operations read and no generator; ownedEvents booking. only, emitters confirmed. 276 absolute-word hits: sampled 20 across both dossiers. Follow-ups: no row and no amendment; no eye-care row drafted that L147 could draft (L147 followups hold no rows); held-by drafts PROGRAMME-PARTICIPATION, OPTICAL-DISPENSARY-SCOPE, SERVICE-PREP-INSTRUCTIONS, REPEAT-BOOKING, STAFF-FILE, MEETING-SCHEDULE, STUDY-ADMIN, SLOT-CAPACITY, SENSITIVE-SERVICE-FOLLOWUPS, RECORD-FILING, EQUIPMENT-REGISTER, BILL-PAY-APPROVAL exist in the named batches; no legal, licensing or 'regulated' claim without a source; no truncated string (65 long strings read at the end).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All checks pass: O*NET facts exact; lean_check LEAN_OK; every cite read is true; statuses truthful (1 partial, 15 missing; clinical content missing by ruling D-395 and D-396 (1), meeting rows missing even where a calendar event holds the time). Absolute-word sample checked and true: (1) 17 zero-hit eye-care terms; (2) vision\\b 68, lens 69 and eye\\b 157 reproduce on content lines; (3) caregiver 0 lines in apps/web; (4) recordConsent web function has no caller, consent types written are marketing, recording or all, Compliance filters are Email, SMS, WhatsApp and Call only; (5) NetworkTabPanel imported by none and 'crm_network' hidden; (6) healthcare-privacy tier route and consent route have no web caller, tier default STANDARD (:81); (7) the calendar dialog sends title, description, type, times, all-day, time zone and visibility only; (8) a booking names one contact (contactId non-null), so a class screened is not one booking; (9) in-app booking form requires staff (:245); (10) gmail send takes to, subject and body, no attachment; (11) Gmail composer is rich text (not claimed plain); (12) 'no v1 upload is filed against a contact, booking or document', with the uploads written as 'include ... not a complete list'; (13) contact notes up to 10,000 characters; (14) refund and expense have no approval step; (15) Approved status records the time, not who (documents.service 499-505); (16) Staff preset ai none and operations read; (17) 'no data is called regulated'; (18) Referrals and conversion hidden; (19) ownedEvents; (20) onboarding replay.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement says the Complete button is offered 'only on a CONFIRMED booking'; true of the drawer (booking-detail-drawer.tsx:656-663), and the week calendar's Check in (week-calendar.tsx:18) also completes a CONFIRMED booking. Substance holds.",
+   "fix": "Optional wording."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18433 notes the contact's 'Referred by' entry only as not a typed or consented link; it is an inbound-referral entry (contact-detail-info.tsx:138-139, 212-229), so for an outgoing referral to a surgeon it is correctly not counted. No change needed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The follow-up index counts 233 files in 148 folders; lean-L147 has since written two followups files (both with no rows), so the count is 235 in 149. No effect on any verdict.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row and no amendment, correct. Every gap is restricted by ruling, held by an existing draft or plan item that exists in the named batch and says what the dossier says it does (PROGRAMME-PARTICIPATION part (3) referrals with consent and outcome; EQUIPMENT-REGISTER L087 calibration; SERVICE-PREP-INSTRUCTIONS L113 aftercare; REPEAT-BOOKING series; RECORD-FILING), or is teaching or writing with no record (author judgement). Nothing drafted overlaps L147 (ophthalmologists): the optical counter, school screening day and surgeon referral are referenced to the existing drafts, not drafted. Health data is never called regulated and no health, data-protection or orthoptic-council rule is stated.",
+   "fix": "none"
+  }
+ ]
+}

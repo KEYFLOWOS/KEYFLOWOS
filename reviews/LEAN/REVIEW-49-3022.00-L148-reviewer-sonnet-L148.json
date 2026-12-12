@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L148",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3022.00-L148.json",
+  "sha256": "3f3869633c251e855b3d716268f72bf15f4e382d9910ee3e6b6bc68d6e73003d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c383a380c1ab21a3e65e1c38ad34ac0bff211a4cdf352c6ac40a892fdbdcecbe"
+ },
+ "result": "PASS",
+ "checked": "Automotive Glass Installers and Repairers (49-3022.00), tier B, on origin/main f5039c63dc (fetched, unchanged). Hashes of both payloads and followups.json matched; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: 18 tasks (15 Core task_statements.csv:15083-15097, 3 Supplemental), every Task ID, text, type, row number and IM value, Core and Supplemental order (8320 and 20646 tie at 4.20), IM rows 132329-132490 (162), 4 software rows 29611-29614 with example and category, occupation_data.csv:790, emerging_tasks no row, relevance.csv:790. Product: every path:line cite (113) range-checked by script and about 60 read on the pinned commit (booking controller 138-146, 149-156, 170-179, 204-207; bookings.service 87, 524-528, 611-617, 691-760, 927-1020, 1939; commerce controller and commerce.service 672, 893-897; marketplace.controller 125-129, 161-166, 531-542; plans.ts:357 is the FREE plan; inventory reason list 1965-1972; asset registry panel and business-assets controller (second decorator argument content); documents.controller:21 operations write; approval-request.service 16-19; bills.controller 26-31, 51-56; nav-config 82, 216-220, 276-279, 335; team presets 113-126, 153-159; v1-modules keys 235, 306, 342, 488, 658, 676 all hidden and none counted). Searches reproduced by script on the same 858,001 non-empty lines: 0 hits for windshield, windscreen, urethane, pinchweld, glazier, glazing, auto glass, back glass, safety glass, foam dam, a-pillar, headliner, moulding, wiper, chip repair, curing, drive-away, adhesive, humidity, insurer; glass 80 (all visual effect), primer 4, vehicle 7, insurance claim 1; WORK-LEDGER (106, 361, 171 rows) no row for windshield, glass, vehicle, adhesive, cure; onboarding replay of all 8 glass phrases (auto glass shop to Retail through shop, the rest to Consulting). Rating: 18 missing, 0 partial, 0 covered, recounted; reverse check of 8322, 8325, 8320 against L114r2, L054r2, L141r2 8269, L137r2 11397 and L130r2 11838 (stock keeping is the duty only there); no catalogue lookup or stock deduction exists on the Inventory path (bookings has 0 inventory writes; the invoice only checks whole units). 276 absolute-word hits: sampled 20 across both dossiers (list in findings). roleAccess, approvals and licensing: operations write only on the owner for the document generator; no hidden module counted as coverage or called unreachable; ownedEvents booking. and quote. both have emitters (lines 691-1939 and 2477-3443, forwarded by the bridge at :32 and :76); every ttNote and licensing line is UNVERIFIED with no named vehicle-glass, adhesive, road-traffic or insurer standard. Follow-up: the single FU-ATLAS-WORK-ORDER amendment (opening worked on; cure hold with adhesive batch, temperature, humidity, drive-away time, earliest release, named member's reason) checked against WORK-ORDER and its amendments L024, L057, L063, L064, L075, L082, L088, L094, L114, L120, L121 and L135, INSURED-REPAIR, ESTIMATE-BUILDUP L138 and all 235 followups*.json files in lean-L*: no draft names cure, drive-away, adhesive or humidity; no standard named. All 18 held-by references (WORK-ORDER, INSURED-REPAIR, PARTS-CATALOG, SERVICE-CONSUMPTION, INVOICE-STOCK, RECORD-FILING, EQUIPMENT-REGISTER, BILL-PAY-APPROVAL, INDUSTRY-MATCH-SUBSTRING and plan item MD-INV-BATCH-EXPIRY-SERVER, status todo) exist in the named batches; no truncated string (74 long strings read at the end).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All checks pass: O*NET facts, row numbers and ordering are exact; lean_check LEAN_OK; every cite I read is true; every status is truthful (18 missing; physical acts on the vehicle and bench, 8322 and 8325 named stock as a source, 8320 is a wait with a judgement); no absolute claim that a search disproves. Absolute-word sample of 20 checked and true: (1) 0 hits for the 20 glass terms; (2) glass 80 all visual; (3) a part fitted does not leave stock (bookings 0 inventory writes; commerce.service 893-897 only whole units; the only decrementing paths are store orders, delivery notes, fulfilment); (4) Free plan warehouses 0; (5) Complete offered on CONFIRMED in the drawer (drawer 656-663) and the week calendar's Check in; (6) COMPLETED checks only the allowed list (611-617); (7) stock adjustment and refund have no approval step; (8) bill pay needs expenses write only (bills.controller 51-56); (9) Front desk is bookings write and crm read only; (10) technician holds no operations write and writes no generated document; (11) 'no template is a repair trade' (ids salon, fitness, photography, consulting, food, retail); (12) matcher caller is :622 only and the intake chat step that reaches it is mounted nowhere; (13) no v1 upload is filed against a contact, booking or quote; (14) Gmail send takes to, subject and body only (commerce-actions.dto 117-128); (15) money limits (autonomy page 156 enforced on KEY; AI page 886 stored; authority matrix off by default); (16) one value per contact and field (unique on contactId and definitionId); (17) booking 42-day rebook, default feedback task and review email on any price with a contact email (review-solicitation 138); (18) InventoryStock.quantity is an Int; (19) ownedEvents emitters; (20) 'no insurer rule named'.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 8331, 8332 and 8325 describe an Asset Registry entry as 'each with an identifier, a free-text Owner and one expiry date' (asset-registry-panel.tsx:114-116). The form also takes name, type, provider and URL (:110-118), so the list is incomplete and should read 'including'.",
+   "fix": "Reword to 'each with, among its fields, an identifier, ...' when the dossier is next touched; not a hold."
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement says the Complete button is offered 'only on a CONFIRMED booking' (booking-detail-drawer.tsx:656-663). That is true of the drawer, and the week calendar's Check in action (week-calendar.tsx:18) also completes a CONFIRMED booking; the substance (CONFIRMED only) holds.",
+   "fix": "Optional: name the week-calendar Check in as a second door."
+  },
+  {
+   "severity": "minor",
+   "text": "The follow-up index counts 233 files in 148 folders; by the time of this review lean-L147 holds followups.json and followups-r2.json (both with no rows), so the count is 235 in 149. No effect on any verdict.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts: no new row (correct: every gap is held by a referenced draft or plan item, or is a hands-on act with no record). The one amendment to FU-ATLAS-WORK-ORDER is accepted: it adds the opening worked on with the glass part number, and a cure hold (adhesive and batch, temperature and humidity, the maker's minimum drive-away time as typed by the technician, earliest release, a named member's reason for early hand-back) that no WORK-ORDER amendment, INSURED-REPAIR or ESTIMATE-BUILDUP names; 0 lines for urethane, adhesive, humidity, curing and drive-away in apps and packages confirmed; it names no adhesive, vehicle-safety or glazing standard and says such a standard is UNVERIFIED (counsel); events 'none new' and work_order.* intended, not emitted, is true (0 emitters).",
+   "fix": "none"
+  }
+ ]
+}

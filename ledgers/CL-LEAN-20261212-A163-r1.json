@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A163-r1",
+  "ledgerSequence": "A163",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L148",
+  "timestampUtc": "2026-12-12T23:18:07Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L148",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-3022.00",
+    "29-1299.02"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-3022.00",
+      "title": "Automotive Glass Installers and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L148r2",
+      "authorBatch": "L148",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-3022.00-L148r2.json",
+        "sha256": "ebb5435390e44efc9c300745a92085130a3a5d770e93b4d170ccca8d6d6e18f0",
+        "bytes": 78805,
+        "driveFileId": "173glilaaMjgpjjrZFrA_SFwXd7ESoVkB",
+        "receiptFile": "LEAN-49-3022.00-L148r2-receipt.json",
+        "receiptSha256": "883c8cc0b95b8fe1f22e58147b9c2b4875f37328cdc801f9c3e071642559bd6a",
+        "receiptDriveFileId": "18e5LwiTCXt6wYlSroKSCRzWMDe4GT9t-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L148",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3022.00-L148r2-reviewer-sonnet-L148.json",
+        "sha256": "2adc73bdda88086f7ccbca908f3fff8a8e752d9d4f8b79d714f4985683e5c818",
+        "branchPath": "reviews/LEAN/REVIEW-49-3022.00-L148r2-reviewer-sonnet-L148.json",
+        "driveFileId": "1pnQ0eEpHZt-MKl8eOIAATRbvqg2m05zd",
+        "receiptSha256": "a6ea56ca36c1d726658ee85cfb5ea8676b19e5bbbaf4c9eb8f263364d6a78046",
+        "receiptDriveFileId": "1wSqIwYFHUrhvpa18YrR8Wxx_Av0TpNcS",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.0, relevance.csv:790). The r1 payload (LEAN-49-3022.00-L148.json, sha256 3f3869633c251e855b3d716268f72bf15f4e382d9910ee3e6b6bc68d6e73003d, by author-L148, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were an Asset Registry field list written as complete (identifier, Owner, expiry; rows 8331, 8332 and 8325) and \"Complete is offered only on a CONFIRMED booking\", which omitted the week calendar's Check in (and a follow-up file count since grown, no effect on any verdict); we certify no incomplete list written as complete. The r2 change: the Asset Registry sentence names every form field (a name, a type, a provider, a URL, an identifier, a free-text Owner and one expiry date; asset-registry-panel.tsx:110-118); the scopeStatement names the drawer's Complete (booking-detail-drawer.tsx:656-663) and the week calendar's Check in (week-calendar.tsx:18), both on a CONFIRMED booking, adding that no file in apps or packages imports week-calendar.tsx on f5039c63dc, so the Check in may not be reachable in v1 (verified by the reviewer: 0 importing lines); ownedEventsNote says 'among them booking.created, confirmed, completed, cancelled and no_show'. Ratings are unchanged. The same reviewer rechecked r2 (scripted leaf-by-leaf diff against r1, on KEYFLOWOS f5039c63dc) and passed it: all r1 minors answered, no new defect. Rated set: all 18 tasks (task_statements.csv:15083-15100; 15 Core, 3 Supplemental). All 18 tasks are missing under the rating rule (hands-on acts on the vehicle or at the bench); the reviewer tested the reverse error (stock lookup 8322, tool and part selection 8325, cure time 8320 as possible partials) and upheld missing. Gaps (from the r2 dossier): 0 covered; 0 partial; 18 missing (8325, 20645, 8318, 8323, 8324, 8322, 8329, 20646, 8320, 8327, 8326, 8333, 8328, 8334, 8330, 8332, 8331, 8335). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-3022.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the Asset Registry field list written as complete; the Complete button named as the only way to complete a CONFIRMED booking, omitting the week calendar's Check in; the follow-up file count, 233 in 148 folders, since grown to 235 in 149 with no effect on any verdict) were repaired in r2 where they touched the payload and stay in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-3022.00-L148-reviewer-sonnet-L148.json",
+          "result": "PASS",
+          "sha256": "5ceb94c68c4235f94043df1137a60d81dcc81d8be495acfd69e4a5b35c8ad304",
+          "payloadSha256": "3f3869633c251e855b3d716268f72bf15f4e382d9910ee3e6b6bc68d6e73003d",
+          "branchPath": "reviews/LEAN/REVIEW-49-3022.00-L148-reviewer-sonnet-L148.json",
+          "driveFileId": "11mKS7A8udKdJFRYw5ouPURLLA39eZpTX",
+          "receiptSha256": "fb3ecb5c50a2475a0e6d0678e667eb81067f9e2b87b3b62184a3daca8c4a5040",
+          "receiptDriveFileId": "1xkCOLp7mSEtsydxv7tCqYvYKdM4QzDOo",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3022.00-L148r2-reviewer-sonnet-L148.json",
+          "result": "PASS",
+          "sha256": "2adc73bdda88086f7ccbca908f3fff8a8e752d9d4f8b79d714f4985683e5c818",
+          "payloadSha256": "ebb5435390e44efc9c300745a92085130a3a5d770e93b4d170ccca8d6d6e18f0"
+        }
+      }
+    },
+    {
+      "id": "29-1299.02",
+      "title": "Orthoptists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L148r2",
+      "authorBatch": "L148",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1299.02-L148r2.json",
+        "sha256": "1da4cdeeaa6b0974bada5d67727f44b1631f40c56a3b092d72a2ea0b88e15bf7",
+        "bytes": 78970,
+        "driveFileId": "1lATKETMbhIM8hsXE5p6Bb1dD6CoQUGFF",
+        "receiptFile": "LEAN-29-1299.02-L148r2-receipt.json",
+        "receiptSha256": "cc811014676bb96f974befb4a716a26fefa6dc1d5a3ce782135ad880dfcd507b",
+        "receiptDriveFileId": "1CytuAO7KvZxHsgVyqaJP5rY3RrQSGB0l"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L148",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1299.02-L148r2-reviewer-sonnet-L148.json",
+        "sha256": "d6ddd9e9681482071bace05d330891dbaa90bd5ed677f66841675e982b50a16a",
+        "branchPath": "reviews/LEAN/REVIEW-29-1299.02-L148r2-reviewer-sonnet-L148.json",
+        "driveFileId": "16HL_PUykhCXhHcb2b1IY7HmfBFsHO1DR",
+        "receiptSha256": "a85d92e1cd6ce587885cc9ada1dc9283aa39ae0bf2e06cbe9fc1c9164ad854ee",
+        "receiptDriveFileId": "1DVzOPk_vF5dfQthVzff1jxxFoRN3ouhi",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.9, relevance.csv:473). The r1 payload (LEAN-29-1299.02-L148.json, sha256 3de29572a22e018632770aaed9d38194d5d28a787f67ebbdf99c064e42d885ef, by author-L148, not certified and not uploaded) passed review first time with minor findings. Why r2: the same Complete-button and Asset Registry minors as 49-3022.00 (rows 18428 and 18425; the Complete button named without the week calendar's Check in), plus a relationship-type reading at row 18433 and the follow-up file count; we certify no incomplete list written as complete. The r2 change: the Asset Registry sentence names every form field (a name, a type, a provider, a URL, an identifier, a free-text Owner and one expiry date; asset-registry-panel.tsx:110-118); the scopeStatement names the drawer's Complete (booking-detail-drawer.tsx:656-663) and the week calendar's Check in (week-calendar.tsx:18), both on a CONFIRMED booking, adding that no file in apps or packages imports week-calendar.tsx on f5039c63dc, so the Check in may not be reachable in v1 (verified by the reviewer: 0 importing lines); ownedEventsNote says 'among them booking.created, confirmed, completed, cancelled and no_show'. Row 18433 names REFERRAL_SOURCE and PARTNER as two of the 16 contact relationship types (contact-relationship.ts:1-18, the two at :7, 11). Ratings are unchanged. The same reviewer rechecked r2 (scripted leaf-by-leaf diff against r1, on KEYFLOWOS f5039c63dc) and passed it: all r1 minors answered, no new defect. Rated set: all 16 tasks (task_statements.csv:9383-9398; 14 Core, 2 Supplemental). Clinical acts (evaluating, examining, testing, interpreting, treating, planning treatment, the special techniques, assisting, screening results) are missing under D-395/D-396; no eye-care row overlaps L148 (the ophthalmology batch L147 was written in parallel, and the places it might draft were reported to the coordinator, not drafted). Gaps (from the r2 dossier): 0 covered; 1 partial (18433, making a referral); 15 missing (18430, 18429, 18428, 18426, 18427, 18432, 18431, 18434, 18440, 18435, 18436, 18437, 18425, 18438, 18439). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1299.02 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the Complete button named without the week calendar's Check in; row 18433's 'Referred by' entry, which the reviewer confirmed is inbound only and needs no change; the follow-up file count, since grown, no effect on any verdict) and the coordinator's r2 list search (Asset Registry fields; the 16 relationship types) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1299.02-L148-reviewer-sonnet-L148.json",
+          "result": "PASS",
+          "sha256": "0c909df95db6b42d5061cadfbc73e4afadb23f1fc4883ab5c7d4d4feb367d145",
+          "payloadSha256": "3de29572a22e018632770aaed9d38194d5d28a787f67ebbdf99c064e42d885ef",
+          "branchPath": "reviews/LEAN/REVIEW-29-1299.02-L148-reviewer-sonnet-L148.json",
+          "driveFileId": "1EThkt7VoJCj27ZZ08wxxoQwTt04Irdq4",
+          "receiptSha256": "f7a4a7c7710bd16c81eb5e36351978db0993f7aab39c0246cc310d91eb34da45",
+          "receiptDriveFileId": "1pGQH4bwLfxDNH5s-1e_c4Sv4zCJeQdrJ",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1299.02-L148r2-reviewer-sonnet-L148.json",
+          "result": "PASS",
+          "sha256": "d6ddd9e9681482071bace05d330891dbaa90bd5ed677f66841675e982b50a16a",
+          "payloadSha256": "1da4cdeeaa6b0974bada5d67727f44b1631f40c56a3b092d72a2ea0b88e15bf7"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L148-followups.json",
+    "sourceFile": "followups.json (batch folder L148; r1, stands)",
+    "sha256": "c383a380c1ab21a3e65e1c38ad34ac0bff211a4cdf352c6ac40a892fdbdcecbe",
+    "driveFileId": "1muvnmxqa2iGJRih_6svo_4ePOR140ECE",
+    "receiptSha256": "0c4e88823e2a88fc205d19f1ca19aa7c7afae653e1594dcc761a3f7340f0e602",
+    "receiptDriveFileId": "1YTnefkCwJ5_puFdrn9Mw1UjYIWP1-NWs",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer as new against FU-ATLAS-WORK-ORDER and its amendments, L054 FU-ATLAS-INSURED-REPAIR and L110 FU-ATLAS-ESTIMATE-BUILDUP: FU-ATLAS-WORK-ORDER adds, for a vehicle-glass job, (1) the vehicle opening worked on (windscreen, back glass, a named door or quarter glass, a sunroof, or a chip repair with its place) named against the L082 vehicle with the glass part fitted, and (2) a cure hold on the job: the adhesive used with its batch, the temperature and humidity at fitting, the adhesive maker's minimum drive-away time as the technician enters it, the earliest release time, and a named member's reason for a completion or hand-back before that time; it names no standard.",
+      "The r1 followups.json stands (no r2 was needed) and is recorded as LEAN-L148-followups.json. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585). r1 payload sha256: 49-3022.00 3f3869633c251e855b3d716268f72bf15f4e382d9910ee3e6b6bc68d6e73003d, 29-1299.02 3de29572a22e018632770aaed9d38194d5d28a787f67ebbdf99c064e42d885ef."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:790 and :473); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L148 (r1 payloads and followups.json) and author-L148r2 (both r2 payloads); reviewer reviewer-sonnet-L148 (claude-sonnet-5-5); recorder recorder-L148. No session is two of these.",
+    "49-3022.00: all 18 tasks missing; the reviewer tested the reverse error (stock lookup 8322, tool and part selection 8325, cure time 8320) and upheld it. 29-1299.02: 1 partial (18433, making a referral), 15 missing; clinical acts missing under D-395/D-396; no eye-care row overlaps L148.",
+    "No new follow-up row. One amendment, accepted by the reviewer as new against FU-ATLAS-WORK-ORDER and its amendments, L054 FU-ATLAS-INSURED-REPAIR and L110 FU-ATLAS-ESTIMATE-BUILDUP: FU-ATLAS-WORK-ORDER adds, for a vehicle-glass job, (1) the vehicle opening worked on (windscreen, back glass, a named door or quarter glass, a sunroof, or a chip repair with its place) named against the L082 vehicle with the glass part fitted, and (2) a cure hold on the job: the adhesive used with its batch, the temperature and humidity at fitting, the adhesive maker's minimum drive-away time as the technician enters it, the earliest release time, and a named member's reason for a completion or hand-back before that time; it names no standard.",
+    "The r1 followups.json stands (no r2 was needed) and is recorded as LEAN-L148-followups.json. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585). r1 payload sha256: 49-3022.00 3f3869633c251e855b3d716268f72bf15f4e382d9910ee3e6b6bc68d6e73003d, 29-1299.02 3de29572a22e018632770aaed9d38194d5d28a787f67ebbdf99c064e42d885ef."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 294,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A162-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 296
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

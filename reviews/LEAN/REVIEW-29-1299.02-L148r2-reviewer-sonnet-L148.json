@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L148",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1299.02-L148r2.json",
+  "sha256": "1da4cdeeaa6b0974bada5d67727f44b1631f40c56a3b092d72a2ea0b88e15bf7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c383a380c1ab21a3e65e1c38ad34ac0bff211a4cdf352c6ac40a892fdbdcecbe"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1299.02-L148-reviewer-sonnet-L148.json",
+  "sha256": "0c909df95db6b42d5061cadfbc73e4afadb23f1fc4883ab5c7d4d4feb367d145",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 29-1299.02 r2 on f5039c63dc. Hash matched; lean_check LEAN_OK. Scripted leaf-by-leaf diff against r1: only authorSession, batch, revision, timing.r2Utc and the Asset Registry clause in rows 18428 and 18425, the week-calendar sentence, 'among them' in ownedEventsNote, and the 18433 relationship-type count (4 listed changes) differ; every status, count, importance, row, role, approval, ownedEvents prefix and licensing field is identical. New claims verified: the Asset Registry form's fields are type, name, provider, url, identifier, owner, expiresAt (asset-registry-panel.tsx:110-118); week-calendar.tsx:18 maps CONFIRMED to action COMPLETED titled Check in; no apps or packages line imports week-calendar (0 content hits; only its own declarations), so the sentence is accurately hedged; 'among them' is true for booking.*; CONTACT_RELATIONSHIP_TYPES has 16 entries at contact-relationship.ts:2-17 within 1-18, PARTNER at :7 and REFERRAL_SOURCE at :11. The revision.changes list is complete.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors are answered and accurate; no new defect.",
+   "fix": "none"
+  }
+ ]
+}
