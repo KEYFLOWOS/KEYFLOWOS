@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L001",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3031.00-L001.json",
+  "sha256": "d918f8538f7c2b4f1bf1ce9e189d144aad443e7edd83fc56a8f77759e3eb2652"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Checked clean: lean_check LEAN_OK; all 12 core duties match O*NET 31.0 text, Task Type and IM values (rows match); 7 tools rows match software_skills.csv (118-row note not recounted). All finance, bills, payroll, commerce, schema and team-page cites opened on 8c73a95f9 and support their rows; 2499 'missing' is true (no cash-up or deposit-slip model); partial rows state truthfully what is missing. Bookkeeper preset (revenue read, expenses read, rest none) and Books-write rule (finance.controller.ts:78-93) exact. D-399/OQ-MD-07 answered, OQ-ALB-03 open: as stated. approvals use null limits honestly and say where the product does not enforce.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "licensing: required=false is a legal claim, though status is UNVERIFIED and the note says 'not known to need, not checked'. Owner ruling treats unsourced licensing as UNVERIFIED, so this passes, but 'unknown' is the honest value.",
+   "fix": "Set licensing.required to \"unknown\" (keep status UNVERIFIED)."
+  },
+  {
+   "severity": "minor",
+   "text": "coreDuties omits several higher-importance Core tasks (2488 compliance 4.57, 2495 10-key 4.47, 2497 financial calculations 4.32). Not a wrong fact; selection is the author's.",
+   "fix": "Optional: state the selection rule in a note."
+  },
+  {
+   "severity": "minor",
+   "text": "approvals 'Pay a bill above the clerk's limit': the AI tool finance_pay_bill (flow-orchestrator.service.ts:8122) also calls markBillPaid with no amount gate, so the no-approval finding holds on that path too; the dossier cites only the HTTP route.",
+   "fix": "Optional: cite the AI path in FU-ATLAS-BILL-PAY-APPROVAL."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 339 FU rows; ledger holds 359.",
+   "fix": "Correct the count."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L001",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-5012.00-L001.json",
+  "sha256": "664efdb331c31f006edbf8fc0fd3ebd35178135c754f1ddf58d3d1309ca9790f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Checked clean: lean_check LEAN_OK; all 9 core duties match O*NET 31.0 task_statements.csv (id, text, Task Type) and task_ratings.csv IM values (rows match); 11 out-of-scope task ids exist; 5 tools rows match software_skills.csv. All path:line cites opened on origin/main 8c73a95f9 (main has not moved) and support their rows; the covered/partial/missing statuses are truthful. Modules and the Staff/Front desk presets match module-vocabulary.ts and team/page.tsx. ROLE_HINTS cites (line 23, 65, 88) and the bridge underscore-to-dot rule (bridge:79) are exact.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 638 (covered): the 'booking-24h-reminder' template trigger is booking.reminder, but I did not find a server emitter named booking.reminder; reminders run through the scheduler (see scheduler-kill-switch spec). Also WORK-LEDGER BOOKING-DEPOSIT-ISSUED says a public-page deposit invoice can stay a draft. Neither makes 'covered' false for scheduling.",
+   "fix": "Optional: say 'reminder template exists' not 'reminder works', and mention BOOKING-DEPOSIT-ISSUED."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 339 FU rows; WORK-LEDGER on 8c73a95f9 holds 359. The no-duplicate conclusion still holds.",
+   "fix": "Correct the count."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 638 cites bookings.service.ts:712 for completed-booking invoicing; line 712 is the guard of the completion block, the invoice call is at about line 725.",
+   "fix": "Cite 712-726."
+  }
+ ]
+}

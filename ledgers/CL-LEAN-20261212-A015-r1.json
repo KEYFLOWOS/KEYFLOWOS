@@ -1,0 +1,117 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A015-r1",
+  "ledgerSequence": "A015",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L001",
+  "timestampUtc": "2026-12-12T01:51:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L001",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-5012.00",
+    "43-3031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-5012.00",
+      "title": "Hairdressers, Hairstylists, and Cosmetologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L001",
+      "authorBatch": "L001",
+      "payload": {
+        "file": "LEAN-39-5012.00-L001.json",
+        "sha256": "664efdb331c31f006edbf8fc0fd3ebd35178135c754f1ddf58d3d1309ca9790f",
+        "bytes": 19073,
+        "driveFileId": "1sBJKHAMRAl_2jBO9fCjsRihmwEgVZAy7",
+        "receiptFile": "LEAN-39-5012.00-L001-receipt.json",
+        "receiptSha256": "9ff8cce4dec66ce41ae3e4880d674f4370e3efc604d39e04dcd0d8f02f2caba4",
+        "receiptDriveFileId": "1tw_39IECM1MkpRndoVUTWnnoK-JL2MWR"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L001",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-5012.00-L001-reviewer-sonnet-L001.json",
+        "sha256": "554def5d33d374fbecb4aced9728351997641a7427258ff5f2dd898cd3182042",
+        "branchPath": "reviews/LEAN/REVIEW-39-5012.00-L001-reviewer-sonnet-L001.json",
+        "driveFileId": "1uqmmKqIyg316mKaL_XKboH_yUGj72FlW",
+        "receiptSha256": "09bfa15ad20a721bceed7156b418d3ca07345c4969e024559023803cc804fcae",
+        "receiptDriveFileId": "18H25YNRvXUqxDbSALAq9Arw0SeG8Nvmp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    },
+    {
+      "id": "43-3031.00",
+      "title": "Bookkeeping, Accounting, and Auditing Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L001",
+      "authorBatch": "L001",
+      "payload": {
+        "file": "LEAN-43-3031.00-L001.json",
+        "sha256": "d918f8538f7c2b4f1bf1ce9e189d144aad443e7edd83fc56a8f77759e3eb2652",
+        "bytes": 20912,
+        "driveFileId": "1NL2FbnN3ncffaefhXbLITxUqV6XbJpTd",
+        "receiptFile": "LEAN-43-3031.00-L001-receipt.json",
+        "receiptSha256": "ffa3b03a91104caa5193dbc5cec4174a76538a8994f14273e310b946b5b38d16",
+        "receiptDriveFileId": "1oAF0ul1CWziQpclwtcYycRx0f-AqQ-Dv"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L001",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-3031.00-L001-reviewer-sonnet-L001.json",
+        "sha256": "d9e6f601c24e96bcfc951af3b74b3699c150fe5c211f32d7335162cf8c599308",
+        "branchPath": "reviews/LEAN/REVIEW-43-3031.00-L001-reviewer-sonnet-L001.json",
+        "driveFileId": "19VjKnXMCBdHKw6etgRbqPCanfbIocqAZ",
+        "receiptSha256": "243d905ed0b4b126236ac8860dd9ff9876e713e84354cf86b9bcd2697da48f06",
+        "receiptDriveFileId": "1gOL7sNuyVlALdN8eeHImx5Xa1Pjc7AaZ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L001-followups.json",
+    "sourceFile": "followups.json (batch folder L001)",
+    "sha256": "76b80f92a9b3d7edb649baefb6ae2cdd52f97745309e5393f40ec6dcddd8a2f7",
+    "driveFileId": "1Tb3lllb88vylCR5-1Xq4yYUtnQzwBI_L",
+    "receiptSha256": "9e0a9dbb5ecba7c380a0498dbd4f3d7973ac849756378ac0baa3f810cbb9fa90",
+    "receiptDriveFileId": "1wiKnBlYwbGunENQNhWkMu2syGTHR2MVU",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 0,
+      "source": "state/ATLAS-STATE.json after CL-ADMIT-20261212-A014-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 2
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
