@@ -400,9 +400,9 @@ describe('P82 [GR2-03] KeyCortexQueryPipelineService V2 system prompt projection
         toolCallsExecuted: [],
       })),
     };
-    pipeline.modelGateway = {
-      complete: vi.fn(async () => ({ content: 'Done', usage: { promptTokens: 5, completionTokens: 5, totalTokens: 10 }, cost: 0 })),
-      streamComplete: vi.fn(async function* () {
+    pipeline.aiUsage = {
+      trackAndComplete: vi.fn(async () => ({ content: 'Done', usage: { promptTokens: 5, completionTokens: 5, totalTokens: 10 }, cost: 0 })),
+      trackAndStream: vi.fn(async function* () {
         yield { type: 'text', text: 'Done' };
       }),
     };

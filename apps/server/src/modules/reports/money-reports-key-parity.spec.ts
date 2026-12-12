@@ -129,7 +129,11 @@ function chatPipeline(opts: {
   const pipeline = new KeyCortexQueryPipelineService(
     {
       complete: async () => ({ content: 'Done.', provider: 'openai', model: 'stand-in', usage: { totalTokens: 1, estimatedCost: 0 }, fallbackUsed: false }),
+      trackAndComplete: async () => ({ content: 'Done.', provider: 'openai', model: 'stand-in', usage: { totalTokens: 1, estimatedCost: 0 }, fallbackUsed: false }),
       streamComplete: async function* () {
+        yield { content: 'Done.', provider: 'openai', model: 'stand-in' };
+      },
+      trackAndStream: async function* () {
         yield { content: 'Done.', provider: 'openai', model: 'stand-in' };
       },
     } as any,

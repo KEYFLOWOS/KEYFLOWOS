@@ -6,12 +6,12 @@ import {
   Optional,
   ServiceUnavailableException,
 } from '@nestjs/common';
-import {
-  ModelGatewayService,
+import type {
   GatewayMessage,
   GatewayToolDefinition,
   TaskCategory,
 } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import { AiMemoryService } from '../ai/ai-memory.service';
 import { SemanticMemoryService } from '../ai/semantic-memory.service';
 import { v1ToolRefusalReason } from '../ai/v1-tool-allowlist';
@@ -143,8 +143,8 @@ export class KeyCortexQueryPipelineService {
   private readonly MAX_CONTEXT_TOKENS: number;
 
   constructor(
-    @Inject(ModelGatewayService)
-    private readonly modelGateway: ModelGatewayService,
+    @Inject(AiUsageService)
+    private readonly aiUsage: AiUsageService,
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
     private readonly personalityService: KeyCortexPersonalityService,
@@ -660,20 +660,24 @@ export class KeyCortexQueryPipelineService {
         Math.min(2, baseTemperature + toneInfo.temperatureAdjustment),
       );
 
-      const completionResult = await this.modelGateway.complete({
-        businessId: query.businessId,
-        taskCategory,
-        messages,
-        temperature: effectiveTemperature,
-        maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
-        tools: !toolsWithheld && routeDecision.includeActions
-          ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
-             ((await this.actionsService.buildToolDefinitions(
-               query.businessId,
-             )) as unknown as GatewayToolDefinition[]))
-          : undefined,
-        responseFormat: { type: 'text' },
-      });
+      const completionResult = await this.aiUsage.trackAndComplete(
+        query.businessId,
+        query.userId,
+        'flow_chat',
+        {
+          taskCategory,
+          messages,
+          temperature: effectiveTemperature,
+          maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
+          tools: !toolsWithheld && routeDecision.includeActions
+            ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
+               ((await this.actionsService.buildToolDefinitions(
+                 query.businessId,
+               )) as unknown as GatewayToolDefinition[]))
+            : undefined,
+          responseFormat: { type: 'text' },
+        },
+      );
 
       // W10-CORTEX-CHAT-SCOPE review SEC-W10CCS-R1 (D-71, D-57): the model's tool calls run only as far
       // as the member may run them (memberToolLoop).
@@ -1384,19 +1388,23 @@ export class KeyCortexQueryPipelineService {
       let fallbackUsed = false;
       let fallbackProvider: string | undefined;
 
-      const stream = this.modelGateway.streamComplete({
-        businessId: query.businessId,
-        taskCategory,
-        messages,
-        temperature: effectiveTemperature,
-        maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
-        tools: !toolsWithheld && routeDecision.includeActions
-          ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
-             ((await this.actionsService.buildToolDefinitions(
-               query.businessId,
-             )) as unknown as GatewayToolDefinition[]))
-          : undefined,
-      });
+      const stream = this.aiUsage.trackAndStream(
+        query.businessId,
+        query.userId,
+        'flow_chat_stream',
+        {
+          taskCategory,
+          messages,
+          temperature: effectiveTemperature,
+          maxTokens: routeDecision.maxTokensOverride ?? this.MAX_CONTEXT_TOKENS,
+          tools: !toolsWithheld && routeDecision.includeActions
+            ? (this.toolRegistry?.buildGatewayDefinitions(undefined, await resolveKeyToolSight(this.prisma, query.businessId)) ??
+               ((await this.actionsService.buildToolDefinitions(
+                 query.businessId,
+               )) as unknown as GatewayToolDefinition[]))
+            : undefined,
+        },
+      );
 
       const toolCallBuffers = new Map<
         number,

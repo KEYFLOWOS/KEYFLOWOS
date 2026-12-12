@@ -1,5 +1,5 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
-import { ModelGatewayService } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import { KeyCortexContextService } from './key-cortex-context.service';
 import { CortexContextSnapshot } from './key-cortex.types';
 
@@ -14,8 +14,8 @@ export class KeyCortexSuggestionService {
   private readonly logger = new Logger(KeyCortexSuggestionService.name);
 
   constructor(
-    @Inject(ModelGatewayService)
-    private readonly modelGateway: ModelGatewayService,
+    @Inject(AiUsageService)
+    private readonly aiUsage: AiUsageService,
     private readonly contextService: KeyCortexContextService,
   ) {}
 
@@ -53,14 +53,20 @@ ${contextSnapshot.genomeStage ? `- Genome Stage: ${contextSnapshot.genomeStage}\
 Return ONLY a JSON array of 3 strings. Each should be a complete, natural sentence.
 Example: ["Can you break that down by month?", "Create a task for this", "What are the risks?"]`;
 
-      const result = await (this.modelGateway as any).complete({
-        messages: [{ role: 'user', content: suggestionPrompt }],
-        model: 'gpt-4o-mini',
-        temperature: 0.8,
-        maxTokens: 500,
-      });
+      const result = await this.aiUsage.trackAndComplete(
+        businessId,
+        undefined,
+        'chat',
+        {
+          taskCategory: 'general',
+          messages: [{ role: 'user', content: suggestionPrompt }],
+          modelOverride: 'gpt-4o-mini',
+          temperature: 0.8,
+          maxTokens: 500,
+        },
+      );
 
-      const jsonMatch = result.content.match(/\[[\s\S]*\]/);
+      const jsonMatch = (result.content ?? '').match(/\[[\s\S]*\]/);
       if (!jsonMatch) {
         return this.getDefaultSuggestions(contextSnapshot);
       }

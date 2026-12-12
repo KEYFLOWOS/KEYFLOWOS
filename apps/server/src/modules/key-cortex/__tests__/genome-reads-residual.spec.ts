@@ -222,10 +222,16 @@ describe('round-2 review repairs (security MAJOR-1..3; correctness MAJOR-1, mino
     const { KeyCortexSuggestionService } = await import('../key-cortex-suggestion.service');
     const sg = Object.create(KeyCortexSuggestionService.prototype) as any;
     sg.logger = { warn: vi.fn(), debug: vi.fn(), error: vi.fn() };
-    sg.modelGateway = { complete: vi.fn(async () => ({ content: '[]' })) };
+    const suggestionComplete = vi.fn(async (_req?: unknown) => ({ content: '[]' }));
+    sg.aiUsage = {
+      complete: suggestionComplete,
+      trackAndComplete: vi.fn((businessId: string, _u: unknown, _f: string, req: any) =>
+        suggestionComplete({ businessId, ...req }),
+      ),
+    };
     const snap = snapshotForViewer({ businessId: 'b', genomeStage: 'growth', executiveReadiness: 30, genomeDna: DNA, keyMetrics: {}, recentTasks: [], recentEvents: [], activeProjects: [], teamMembers: [], unreadMessages: 0 } as any, false);
     await sg.generateSuggestions('b', 'hello', undefined, false, snap);
-    expect(promptOf(sg.modelGateway)).not.toContain('undefined');
+    expect(promptOf(sg.aiUsage)).not.toContain('undefined');
   });
 
   it('RED-BEFORE (security MAJOR-3): a decision is explained only to the user who made it, unless the reader is an owner; patterns are withheld from other readers', async () => {

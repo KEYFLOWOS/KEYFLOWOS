@@ -1347,8 +1347,8 @@ async function realContactDispatcher() {
       throw new Error(`v31b: ${token?.name ?? String(token)} is off the contact-read path`);
     },
   };
-  // FlowOrchestratorService's 17 constructor parameters: Prisma first, ModuleRef last.
-  const orchestrator: any = new (FlowOrchestratorService as any)(prisma, ...Array.from({ length: 15 }, () => ({})), moduleRef);
+  // FlowOrchestratorService's 16 constructor parameters: Prisma first, ModuleRef last.
+  const orchestrator: any = new (FlowOrchestratorService as any)(prisma, ...Array.from({ length: 14 }, () => ({})), moduleRef);
   return (toolName: string, args: Record<string, unknown>, principalUserId: string | null) =>
     orchestrator.executeToolAction(ID.bizR, toolName, args, { surface: 'GRAPH_ACTION', principalUserId });
 }

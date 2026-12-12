@@ -71,7 +71,7 @@ import { KEY_SYSTEM_ACTOR_ID } from '../../core/auth/system-actor';
 import { RetryableConflictException } from '../../core/utils/retryable-conflict';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
 import { AiMemoryService } from './ai-memory.service';
-import { ModelGatewayService, GatewayMessage, StreamChunk } from './model-gateway.service';
+import type { GatewayMessage, StreamChunk } from './model-gateway.service';
 import { DocumentIntelligenceService, DocumentExtractionFailedError } from './document-intelligence.service';
 import { CatalogService } from '../catalog/catalog.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
@@ -1143,7 +1143,7 @@ export class FlowOrchestratorService {
     @Inject(BusinessGraphService) private readonly businessGraph: BusinessGraphService,
     @Inject(forwardRef(() => PlannerService)) @Inject(forwardRef(() => PlannerService)) private readonly planner: PlannerService,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
+    // EG-014 (Wave 36e): unused direct gateway injection removed; LLM calls route via AiUsageService.
     @Inject(CatalogService) private readonly catalog: CatalogService,
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
     @Inject(GenomeFactService) private readonly genomeFacts: GenomeFactService,

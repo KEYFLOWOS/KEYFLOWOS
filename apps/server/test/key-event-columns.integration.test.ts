@@ -381,6 +381,7 @@ beforeAll(async () => {
     const genomeBridge = new M.KeyCortexGenomeBridgeService(prisma, events, new M.KeyCortexEvidenceService(prisma));
     const gateway = {
       complete: async () => ({ content: TURN_ANSWER, provider: 'openai', model: 'v71j-stand-in', usage: { totalTokens: 2, estimatedCost: 0 }, fallbackUsed: false }),
+      trackAndComplete: async () => ({ content: TURN_ANSWER, provider: 'openai', model: 'v71j-stand-in', usage: { totalTokens: 2, estimatedCost: 0 }, fallbackUsed: false }),
     };
     const personality = {
       classifyPersona: async () => undefined,
