@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L144",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2032.00-L144.json",
+  "sha256": "941b1c1a651c3a1e4c2cebf7d7f845872a6407317233fe4f0088c1eb6b148808"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e37a3a8d3039e15d922054b967351d0497c0a29e49aff8bb63cee26387c98bb4"
+ },
+ "result": "PASS",
+ "checked": "Choreographers 27-2032.00 (tier B). Hashes verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 17 Core task texts and importances, the Supplemental 11044 (IM 2.84, left unrated), 13 software rows with 6 Hot and 0 In Demand, the six listed tools, emerging_tasks.csv:157, relevance.csv:390 (45.8, B), rank and tie statements. Recounted status by script: 17 rows, 0 covered, 3 partial (11043, 11036, 11045), 14 missing. Every path:line cite (116 distinct ranges) opened on origin/main f5039c63dc: none out of range; read the load-bearing ones (overlap check bookings.service.ts:1359-1384, upload type set uploads.controller.ts:9-20, Gmail DTO and composer, calendar dialog fields and event types, CalendarEvent has no repeat field, approval filing levels, Staff and Front desk presets, plans.ts limits, completed-booking follow-ups, Do Not Contact, review email scheduling, flow bridge patterns, v1-modules hidden entries). Search counts reproduced exactly (3,353 files, 934,961 lines; 0 for choreograph, danc, ballet, rehears, audition, repertoire, students; recital 2) and the onboarding matcher replayed for all 14 phrases (13 fall back to Consulting, 'dance fitness' matches fitness). Final-check items: the upload sentence is now complete (ten types: five image types, PDF, CSV, xlsx, xls, vCard) and 'v1 uploads include...' is not written as complete; the booking sentence matches schema.prisma (serviceId required, staffId optional) and bookings.service.ts:1371-1373. Rating rule tested on all 3 partials and the reverse error on the 14 missing (precedents L128 13015, L119r2 8048, L097r2 9629 exist with the stated status). Role access, document generator at operations write, approvals, ownedEvents (booking., invoice. both emitted on v1 paths) and the UNVERIFIED T&T and licensing text checked; no statute, rights body or 'regulated' claim. Follow-up FU-ATLAS-REPERTOIRE-WORK checked against WORK-LEDGER.json on origin/main and 228 followups*.json files.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct. All O*NET facts, the status counts, the three partials and the 14 missing rows, the cites, the search counts and the matcher replay reproduce. The 11045 partial (running the school is running a business v1 pages do in part), the 11043 partial (the record of the movements kept as free text) and the 11036 partial (notes half, as L128 row 13015) follow certified precedent; 11036 is the thinnest of the three because a calendar-event description or a contact note is not a notes-and-sketches page, but the status stands under the rule. The audition row 11034 is rated missing with the reverse check against L091 row 11018 stated, and 11028, 11033, 11035, 11037 and 11038 are missing as attending, conferring and teaching rows should be.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11045 says 'a PACKAGE product category is only a label'. The category also selects the revenue posting key (revenue-posting.service.ts:280), the counter-sale list (quick-sale/page.tsx:64) and a ledger report filter (ledger-reporting.service.ts:1072). The substance holds (nothing redeems a class pack or counts classes), and the same wording is in certified L079, L080 and L103.",
+   "fix": "Say 'a PACKAGE category does not hold classes or redeem them'. Optional."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote says KEYFLOW's 'uploads take no video'. True of the upload route (uploads.controller.ts:9-20), which row 11043 states correctly; it does not speak for every file path in the product (for example meeting-audio ingestion).",
+   "fix": "Say 'the upload route takes no video'. Optional."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict, FU-ATLAS-REPERTOIRE-WORK: ACCEPT as new. Script search of the ledger JSON (repertoire, choreograph, danc, notation, restag, music used, performing right, copyright, permission status) finds 0 rows; the same terms over all 228 followups*.json under /home/user/work (L001-L146 and the research drafts) find no work-as-a-record draft. Neighbours STYLE-SPEC (L128), EDITORIAL-PLAN (L132), BROADCAST-PROGRAMME-LOG (L060), SCREENING-PROGRAMME (L119) and TRAINING-PROGRAMME (L112) are different records (a style's specification, an editorial plan, a schedule and rights log, a cinema show log, a client's exercise programme). The row poses the audience ruling first, names no copyright or performing-rights body or law, and states permission status as 'recorded as the business states it' with the T&T permission UNVERIFIED, so it asserts no legal requirement. Its upload-type sentence is complete. All 27 referenced draft ids exist; the ledger ids and OQ rows cited resolve.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A159-r1",
+  "ledgerSequence": "A159",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L144",
+  "timestampUtc": "2026-12-12T22:40:42Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L144",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-2032.00",
+    "29-2043.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-2032.00",
+      "title": "Choreographers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L144r2",
+      "authorBatch": "L144",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-2032.00-L144r2.json",
+        "sha256": "ce517f8b1b204d263679961a4e2ce6a0c7ce2ded7c976012cf275abbdfffffaa",
+        "bytes": 66486,
+        "driveFileId": "1-Uy-I0P7JVj9iJd_DTL8cgWfRsy-luHh",
+        "receiptFile": "LEAN-27-2032.00-L144r2-receipt.json",
+        "receiptSha256": "88ec2ada4ceba6848359f117c231c75a500585b28584c4d37300b259af8d689d",
+        "receiptDriveFileId": "1m64CiZoVcbXYOd3A9P8aVXK5-dOjnxrx"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L144",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2032.00-L144r2-reviewer-sonnet-L144.json",
+        "sha256": "879814e118abf208f0308b389b02eb9a10e60bc198907d0d71b68a0eb53df0ba",
+        "branchPath": "reviews/LEAN/REVIEW-27-2032.00-L144r2-reviewer-sonnet-L144.json",
+        "driveFileId": "1_sxxglWf4gO1qpdmAKxHbAe-K3ZnN5X9",
+        "receiptSha256": "276c1ab3e05d78a3f088cc8ca850bdfe2d45063b0c49f5b1b26944b2f3642d6c",
+        "receiptDriveFileId": "1Y687fVhl9pepNEArfO-OgeiJUTv0OsWX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.8, relevance.csv:390). The r1 payload (LEAN-27-2032.00-L144.json, sha256 941b1c1a651c3a1e4c2cebf7d7f845872a6407317233fe4f0088c1eb6b148808, by author-L144, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included \"uploads take no video\" (true of the upload route only) and \"a PACKAGE product category is only a label\" (the category also selects a revenue posting key, the counter-sale list and a ledger report filter). The r2 change (author-L144r2): the toolsNote says the upload route takes no video (uploads.controller.ts:9-20); row 11045 says a PACKAGE category does not hold classes or redeem them. Ratings are unchanged. The r2 content was written in place under the r1 file name (LEAN-<occ>-L144.json in the batch folder); it is uploaded and recorded as LEAN-<occ>-L144r2.json, same bytes, so the ledger names the revision certified. The same reviewer rechecked r2 (script diff against r1, cite ranges re-extracted, on KEYFLOWOS f5039c63dc) and passed it with no minor finding. Rated set: all 17 Core tasks (task_statements.csv:7879-7895); the Supplemental 11044 (:7896) is not rated. Gaps (from the r2 dossier): 0 covered; 3 partial (11043, 11036, 11045); 14 missing (11028, 11032, 11038, 11035, 11031, 11040, 11041, 11033, 11030, 11034, 11039, 11042, 11037, 11029). The reviewer called 11036 the thinnest partial, upheld on the L128 13015 precedent. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 27-2032.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 ('uploads take no video'; 'a PACKAGE product category is only a label') were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "The reviewer called 11036 the thinnest of the three partials (a calendar-event description or a contact note is not a notes-and-sketches page); the status stands, upheld on the L128 13015 precedent."
+        ],
+        "priorReview": {
+          "file": "REVIEW-27-2032.00-L144-reviewer-sonnet-L144.json",
+          "result": "PASS",
+          "sha256": "149723f1d079663557b3d55b93a707525444b48e2852838e7e7b41680314c001",
+          "payloadSha256": "941b1c1a651c3a1e4c2cebf7d7f845872a6407317233fe4f0088c1eb6b148808",
+          "branchPath": "reviews/LEAN/REVIEW-27-2032.00-L144-reviewer-sonnet-L144.json",
+          "driveFileId": "1fimHY7Xq4FFCoktb0uKUmaWKqcKND16_",
+          "receiptSha256": "3cb1a5bc1ee6c6e20dfa7c5a1843a9954418bf88d54f609325a7b009c10b6d77",
+          "receiptDriveFileId": "1Hxj0043fJAbZCuc9I7v3WPOrCr2G9P6t",
+          "note": "r1 PASS with minor notes on the r1 payload (same file name, since edited in place as r2); superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-2032.00-L144r2-reviewer-sonnet-L144.json",
+          "result": "PASS",
+          "sha256": "879814e118abf208f0308b389b02eb9a10e60bc198907d0d71b68a0eb53df0ba",
+          "payloadSha256": "ce517f8b1b204d263679961a4e2ce6a0c7ce2ded7c976012cf275abbdfffffaa"
+        }
+      }
+    },
+    {
+      "id": "29-2043.00",
+      "title": "Paramedics",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L144r2",
+      "authorBatch": "L144",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-2043.00-L144r2.json",
+        "sha256": "cc637909f4451f0a1e084b50d9440647960f995b12dc6f63e3eb0f46cf4047a7",
+        "bytes": 69786,
+        "driveFileId": "1ToHfUXPXclBjyDwg8Ol596Xfcu8RfT1Q",
+        "receiptFile": "LEAN-29-2043.00-L144r2-receipt.json",
+        "receiptSha256": "74ca65eb0c5c409839e57cfd9aec6395ae288803234a70783d03be2d4e981e0c",
+        "receiptDriveFileId": "12u7-XURXpjbWkQQB7gmwWwCF-zmyFSej"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L144",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2043.00-L144r2-reviewer-sonnet-L144.json",
+        "sha256": "e89cb36eb62e431fe2dcfcc0547aba5198321b3f0437ce15cd447d2b117b9b60",
+        "branchPath": "reviews/LEAN/REVIEW-29-2043.00-L144r2-reviewer-sonnet-L144.json",
+        "driveFileId": "1GpIAVOaNshPPrc5pFuVRfuNdQEPTJaSH",
+        "receiptSha256": "cf960d1a68f81cf80c15f8a0dea256e1e662f247b0d83d89690da8ae186b9ec7",
+        "receiptDriveFileId": "1oH9M5dlGsCyV3vzUFc0CoMJZEpW9suNB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.8, relevance.csv:487). The r1 payload (LEAN-29-2043.00-L144.json, sha256 5a9bc2bcdbba9a5bf25d22d1c6f18993d22bdfd89b119aa91e888b4b39de707b, by author-L144, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minor \"each crew member sees the transfers booked to them\" overstated a staff filter. The r2 change (author-L144r2): row 22870 says a crew member can filter the Bookings page to the transfers booked to them and nothing narrows the view by itself (schedule-filters.tsx:159-166). Ratings are unchanged. The r2 content was written in place under the r1 file name (LEAN-<occ>-L144.json in the batch folder); it is uploaded and recorded as LEAN-<occ>-L144r2.json, same bytes, so the ledger names the revision certified. The same reviewer rechecked r2 (script diff against r1, cite ranges re-extracted, on KEYFLOWOS f5039c63dc) and passed it with no minor finding. Rated set: all 13 tasks, all Core (task_statements.csv:9637-9649); there is no Supplemental task. Clinical rows are missing under D-395/D-396. Gaps (from the r2 dossier): 0 covered; 1 partial (22870); 12 missing (22874, 22875, 22866, 22868, 22865, 22873, 22876, 22864, 22867, 22872, 22871, 22869). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-2043.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor on r1 ('each crew member sees the transfers booked to them' overstating a staff filter) was repaired in r2 and stays in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2043.00-L144-reviewer-sonnet-L144.json",
+          "result": "PASS",
+          "sha256": "87dab9108326ac4836c9310aec2db73fef1b2f62992bd90c86216c41ecf54958",
+          "payloadSha256": "5a9bc2bcdbba9a5bf25d22d1c6f18993d22bdfd89b119aa91e888b4b39de707b",
+          "branchPath": "reviews/LEAN/REVIEW-29-2043.00-L144-reviewer-sonnet-L144.json",
+          "driveFileId": "12p4iWNgMSrd4bDppY9caONw49rDXJYFe",
+          "receiptSha256": "5ab09ac8889347fb7685f546d23da3ca4cf81e3b81d69d4847325a8439ba4f44",
+          "receiptDriveFileId": "1INvaaxFoUr2g0_brvcWoN6fYq4pKjrk4",
+          "note": "r1 PASS with minor notes on the r1 payload (same file name, since edited in place as r2); superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2043.00-L144r2-reviewer-sonnet-L144.json",
+          "result": "PASS",
+          "sha256": "e89cb36eb62e431fe2dcfcc0547aba5198321b3f0437ce15cd447d2b117b9b60",
+          "payloadSha256": "cc637909f4451f0a1e084b50d9440647960f995b12dc6f63e3eb0f46cf4047a7"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L144-followups.json",
+    "sourceFile": "followups.json (batch folder L144; unchanged by r2)",
+    "sha256": "e37a3a8d3039e15d922054b967351d0497c0a29e49aff8bb63cee26387c98bb4",
+    "driveFileId": "12Ly0sqOmiFkmseTTT2dwI6CY69gCLFRv",
+    "receiptSha256": "6ac2e1f74e23a50991c7e3dd76469c376de56a7daf2d490abaff371a0e47dee0",
+    "receiptDriveFileId": "1_U_XXjnOgThQEWT3BQSKnxiUdwFPI_nP",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One NEW follow-up row, accepted by the reviewer as new against WORK-LEDGER and all 228 followups files: FU-ATLAS-REPERTOIRE-WORK (a dance work kept as a record: sections, music and permission status as the business states it, notation or video, cast, restagings, performances), posing first, not answering, whether dance schools and companies are in v1's audience; it names no rights body or law and asserts no legal requirement. The paramedics dossier adds none; every gap it names as held is held.",
+      "followups.json is unchanged by r2 and is recorded as LEAN-L144-followups.json; the r1 payload bytes were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:390 and :487); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 in place under the r1 file names (only three wording strings changed; ratings, counts and cites unchanged); r1 PASS reviews kept as notes.priorReview. The r2 payloads are uploaded and recorded as LEAN-27-2032.00-L144r2.json and LEAN-29-2043.00-L144r2.json (same bytes as the batch folder's LEAN-<occ>-L144.json). r1 payload sha256: 27-2032.00 941b1c1a651c3a1e4c2cebf7d7f845872a6407317233fe4f0088c1eb6b148808, 29-2043.00 5a9bc2bcdbba9a5bf25d22d1c6f18993d22bdfd89b119aa91e888b4b39de707b; neither r1 payload was uploaded or certified. The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN.",
+    "Authors: author-L144 (r1 and followups.json) and author-L144r2 (both r2 payloads); reviewer reviewer-sonnet-L144 (claude-sonnet-5-5); recorder recorder-L144. No session is two of these.",
+    "29-2043.00: clinical rows are missing under D-395/D-396; 22870 is the one partial, rated on non-clinical contacts, bookings and address notes.",
+    "One NEW follow-up row, accepted by the reviewer as new against WORK-LEDGER and all 228 followups files: FU-ATLAS-REPERTOIRE-WORK (a dance work kept as a record: sections, music and permission status as the business states it, notation or video, cast, restagings, performances), posing first, not answering, whether dance schools and companies are in v1's audience; it names no rights body or law and asserts no legal requirement. The paramedics dossier adds none; every gap it names as held is held.",
+    "followups.json is unchanged by r2 and is recorded as LEAN-L144-followups.json; the r1 payload bytes were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 286,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A158-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 288
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

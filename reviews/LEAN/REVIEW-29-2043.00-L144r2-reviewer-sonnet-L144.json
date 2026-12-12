@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L144",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2043.00-L144.json",
+  "sha256": "cc637909f4451f0a1e084b50d9440647960f995b12dc6f63e3eb0f46cf4047a7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e37a3a8d3039e15d922054b967351d0497c0a29e49aff8bb63cee26387c98bb4"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-2043.00-L144-reviewer-sonnet-L144.json",
+  "sha256": "87dab9108326ac4836c9310aec2db73fef1b2f62992bd90c86216c41ecf54958",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 29-2043.00 after the author applied the r1 minor fixes in place. Hashes verified, lean_check LEAN_OK. Regenerated the gap, role, approval, event, duty and tool text and diffed it against my r1 reading by script, and re-ran the cite extraction: the only differences are the listed string edits; all statuses and counts unchanged, every cite range identical. Row 22870 now says a crew member 'can filter it to the transfers booked to them, and nothing narrows the view by itself' (accurate to schedule-filters.tsx:159-166).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Only the reported string change differs from r1; no status, count or cite changed. Follow-up file unchanged (hash matches).",
+   "fix": "none"
+  }
+ ]
+}

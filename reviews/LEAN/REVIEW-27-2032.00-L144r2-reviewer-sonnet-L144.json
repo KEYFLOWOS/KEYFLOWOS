@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L144",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2032.00-L144.json",
+  "sha256": "ce517f8b1b204d263679961a4e2ce6a0c7ce2ded7c976012cf275abbdfffffaa"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e37a3a8d3039e15d922054b967351d0497c0a29e49aff8bb63cee26387c98bb4"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-2032.00-L144-reviewer-sonnet-L144.json",
+  "sha256": "149723f1d079663557b3d55b93a707525444b48e2852838e7e7b41680314c001",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 27-2032.00 after the author applied the r1 minor fixes in place. Hashes verified, lean_check LEAN_OK. Regenerated the gap, role, approval, event, duty and tool text and diffed it against my r1 reading by script, and re-ran the cite extraction: the only differences are the listed string edits; all statuses and counts unchanged, every cite range identical. Row 11045 now reads 'a PACKAGE category does not hold classes or redeem them' (accurate); the toolsNote now says 'the upload route takes no video (uploads.controller.ts:9-20)' (accurate).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Only the reported string change differs from r1; no status, count or cite changed. Follow-up file unchanged (hash matches).",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L144",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2043.00-L144.json",
+  "sha256": "5a9bc2bcdbba9a5bf25d22d1c6f18993d22bdfd89b119aa91e888b4b39de707b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e37a3a8d3039e15d922054b967351d0497c0a29e49aff8bb63cee26387c98bb4"
+ },
+ "result": "PASS",
+ "checked": "Paramedics 29-2043.00 (tier B, healthcare under D-395/D-396). Hashes verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 13 Core task texts and importances (no Supplemental), 24 software rows with 9 Hot and 0 In Demand, the 14 information-retrieval row numbers, the six listed tools, emerging_tasks.csv:195, relevance.csv:487, rank and tie statements. Recounted by script: 13 rows, 0 covered, 1 partial (22870), 12 missing. Read D-381, D-395 and D-396 at BUILD-MAP-001.md:1386, 1400, 1401 and confirmed the dossier paraphrases them without adding to them; the 22866-22876 clinical rows are missing by ruling and no clinical feature is proposed. Tested 22870 against L125r2 22829 and L136r2 22721 (same 'coordinate work with' wording, partial, both exist) and the reverse error against L136r2 22717 (partial) versus 22872 (missing, whole substance clinical), and L042r2/L081r2 first aid. Cites (about 130 distinct ranges) opened on origin/main f5039c63dc: none out of range; read the load-bearing ones (booking schema and overlap check, crew-or-vehicle sentence, Staff and Front desk presets, Time Off filing at operations write, healthcare-privacy tier route and service, consent service and omnichannel route, recordConsent and updateBusinessAsset having no web caller, asset registry and expiry reminder, inventory routes and Free plan warehouses 0, v1-modules hidden entries for Fixed assets, Continental operations, Contact network and Client portal, the 15 planned PROGRAMME-PLAN items all todo). Search counts reproduced exactly (0 for paramedic, ambulance, defibrillat, stretcher, EMT, emergency medical, resuscitat, cardiac, pre-hospital; first aid 1; fleet 5 lines in 2 files; vehicle 4; patient 12 lines in 8 files) and the onboarding matcher replayed for all 13 phrases (all fall back to Consulting). Document generator used only by the owner at operations write plus settings read; crew have operations read and the dossier says so. No emergency-medical-services authority, licence, ambulance standard, health law or 'regulated' claim is made; clinical journey branches and approvals are labelled 'clinical; author judgement'. ownedEvents is booking. only, with an emitter. Every gap named as held was checked to exist in a draft file or PROGRAMME-PLAN-001 item.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct. The one partial, 22870, is rated on who is on which transfer and who is booked, with the police and fire coordination stated as missing, and rests on the same wording and rating as L125r2 22829; it keeps to D-395 because it uses contact details, a booking and a free-text address note, no clinical content. The crew-or-vehicle booking sentence now matches schema.prisma (Booking.serviceId required, staffId optional) and bookings.service.ts:1371-1373: the overlap check holds the staff member when one is named, otherwise the service, so one booking cannot hold both. The upload sentence has no incomplete list (the clinical rows cite D-395's 'uploads of medical documents' as the ruling's words). No clinical status is called covered or partial.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 22870 says 'each crew member sees the transfers booked to them' because the Bookings page filters by staff member (schedule-filters.tsx:159-166). The filter exists, but a crew member has to choose it; nothing narrows the view by itself.",
+   "fix": "Say 'can filter to the transfers booked to them'. Optional."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: the dossier adds none, which is right. Each gap it names as held is held: SHIFT-ROTA (L029 crew amendment, L100 on-call), STAFF-FILE (L020 credential), EQUIPMENT-REGISTER (L041 vehicle, L087 calibration), ROUTINE-CHECKLIST (L099), SERVICE-CONSUMPTION (L001), INCIDENT and PUBLIC-BODY-SCOPE (L115 amendments), SENSITIVE-SERVICE-FOLLOWUPS (L129), BOOKING-REASSIGN (L006), SLIDING-FEE-SCALE (L104), BILL-PAY-APPROVAL (L001), and the 15 planned PROGRAMME-PLAN items (all status todo). The clinical rows are restricted by ruling and propose no feature.",
+   "fix": "none"
+  }
+ ]
+}
