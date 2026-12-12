@@ -1013,11 +1013,12 @@ export class StoreOrderService {
           })
         : await this.prisma.client.marketplaceOrder.create({ data: orderData, include: { items: true } });
 
+    const serializedOrder = this.serializeOrder(order);
     if (totals.promo?.id) {
       await this.promoCodeService.incrementUsage(totals.promo.id);
     }
 
-    this.events.emit('store_order.created', { order, businessId: input.businessId });
+    this.events.emit('store_order.created', { order: serializedOrder, businessId: input.businessId });
 
     try {
       const sourceDetail = input.storefrontSlug
@@ -1061,7 +1062,7 @@ export class StoreOrderService {
         const baseData = {
           orderId: order.id,
           orderNumber: order.orderNumber,
-          total: order.total,
+          total: Number(order.total),
           currency: order.currency,
           itemCount: order.items.length,
           referralCode: input.referralCode ?? null,
@@ -1094,7 +1095,29 @@ export class StoreOrderService {
       this.logger.warn(`[store-order] CRM hook failed: ${(err as Error).message}`);
     }
 
-    return order;
+    return serializedOrder;
+  }
+
+  private serializeOrder<T extends Record<string, any>>(order: T): T {
+    if (!order) return order;
+    return {
+      ...order,
+      ...(order.subtotal !== undefined ? { subtotal: Number(order.subtotal) } : {}),
+      ...(order.shippingFee !== undefined ? { shippingFee: Number(order.shippingFee) } : {}),
+      ...(order.taxAmount !== undefined ? { taxAmount: Number(order.taxAmount) } : {}),
+      ...(order.dutyAmount !== undefined ? { dutyAmount: Number(order.dutyAmount) } : {}),
+      ...(order.discountAmount !== undefined ? { discountAmount: Number(order.discountAmount) } : {}),
+      ...(order.total !== undefined ? { total: Number(order.total) } : {}),
+      ...(Array.isArray(order.items)
+        ? {
+            items: order.items.map((item: any) => ({
+              ...item,
+              ...(item.unitPrice !== undefined ? { unitPrice: Number(item.unitPrice) } : {}),
+              ...(item.total !== undefined ? { total: Number(item.total) } : {}),
+            })),
+          }
+        : {}),
+    };
   }
 
   /**
@@ -1192,12 +1215,13 @@ export class StoreOrderService {
       const record = (row.response ?? null) as unknown as CheckoutRetryRecord | null;
       const inFlight = row.status === 'pending' && Date.now() - row.updatedAt.getTime() < CHECKOUT_PAYMENT_LEASE_MS;
       if (!inFlight) {
-        const order = record?.orderId
+        const rawOrder = record?.orderId
           ? await this.prisma.client.marketplaceOrder.findFirst({ where: { id: record.orderId, businessId }, include: { items: true } })
           : null;
-        if (!order) {
+        if (!rawOrder) {
           throw new ConflictException('This Idempotency-Key was already used and its order no longer exists; use a new key');
         }
+        const order = this.serializeOrder(rawOrder);
         if (row.status === 'completed') {
           return { order, payment: (record?.payment ?? null) as P | null, replayed: true };
         }
@@ -1326,7 +1350,7 @@ export class StoreOrderService {
       include: { items: true },
     });
     if (!order) throw new NotFoundException('Order not found');
-    return order;
+    return this.serializeOrder(order);
   }
 
   async getPublicOrder(orderId: string, email: string) {
@@ -1346,17 +1370,17 @@ export class StoreOrderService {
       orderNumber: order.orderNumber,
       status: order.status,
       paymentStatus: order.paymentStatus,
-      subtotal: order.subtotal,
-      shippingFee: order.shippingFee,
-      taxAmount: order.taxAmount,
-      discountAmount: order.discountAmount,
-      total: order.total,
+      subtotal: Number(order.subtotal),
+      shippingFee: Number(order.shippingFee),
+      taxAmount: Number(order.taxAmount),
+      discountAmount: Number(order.discountAmount),
+      total: Number(order.total),
       currency: order.currency,
       items: order.items.map((item) => ({
         name: item.name,
         quantity: item.quantity,
-        unitPrice: item.unitPrice,
-        total: item.total,
+        unitPrice: Number(item.unitPrice),
+        total: Number(item.total),
       })),
       createdAt: order.createdAt,
     };
@@ -1479,15 +1503,16 @@ export class StoreOrderService {
       CANCELLED: 'store_order.cancelled',
     };
 
+    const serialized = this.serializeOrder(order);
     const eventName = eventMap[normalized];
     if (eventName) {
-      this.events.emit(eventName, { order, businessId: order.businessId });
+      this.events.emit(eventName, { order: serialized, businessId: order.businessId });
     }
 
     // W11-SHIPPING-EXPENSE-ONCE (D-126): after the SHIPPED write has committed; store_order.shipped books nothing.
     if (normalized === 'SHIPPED') await this.bookShippingExpenseOnce(businessId, orderId, actorId);
 
-    return order;
+    return serialized;
   }
 
   /**
@@ -1574,7 +1599,7 @@ export class StoreOrderService {
       },
       include: { items: true },
     });
-    return order;
+    return this.serializeOrder(order);
   }
 
   /**
@@ -1653,7 +1678,7 @@ export class StoreOrderService {
           where: { id: order.id, businessId },
           include: { items: true },
         });
-        if (settled?.paymentStatus === 'PAID') return settled;
+        if (settled?.paymentStatus === 'PAID') return this.serializeOrder(settled);
       }
       throw err;
     }
@@ -1759,20 +1784,27 @@ export class StoreOrderService {
       if (existingOrder.paymentStatus === 'PAID') {
         // Idempotent: if we already completed this order, return as-is.
         this.logger.debug(`[store-order] completeCheckout no-op for already-PAID order ${existingOrder.id}`);
-        return this.prisma.client.marketplaceOrder.findUnique({
+        const paidOrder = await this.prisma.client.marketplaceOrder.findUnique({
           where: { id: existingOrder.id },
           include: { items: true },
         });
+        return paidOrder ? this.serializeOrder(paidOrder) : paidOrder;
       }
     }
 
     const targetBusinessId: string = qs ? qs.businessId : existingOrder.businessId;
     const targetItems: Array<{ productId: string; name: string; quantity: number; unitPrice: number; total: number }> =
-      qs ? qs.items : existingOrder.items;
-    const targetTotal: number = qs ? qs.total : existingOrder.total;
-    const targetSubtotal: number = qs ? qs.subtotal : existingOrder.subtotal;
-    const targetTaxAmount: number = qs ? qs.taxAmount : existingOrder.taxAmount;
-    const targetDiscountAmount: number = qs ? 0 : (existingOrder.discountAmount ?? 0);
+      qs
+        ? qs.items
+        : existingOrder.items.map((item: any) => ({
+            ...item,
+            unitPrice: Number(item.unitPrice),
+            total: Number(item.total),
+          }));
+    const targetTotal: number = qs ? qs.total : Number(existingOrder.total);
+    const targetSubtotal: number = qs ? qs.subtotal : Number(existingOrder.subtotal);
+    const targetTaxAmount: number = qs ? qs.taxAmount : Number(existingOrder.taxAmount);
+    const targetDiscountAmount: number = qs ? 0 : Number(existingOrder.discountAmount ?? 0);
     const targetCurrency: string = qs ? qs.currency : existingOrder.currency;
     const targetOrderNumber: string = qs ? qs.orderNumber : existingOrder.orderNumber;
 
@@ -2271,7 +2303,7 @@ export class StoreOrderService {
           },
         });
         quickSaleSummary = {
-          order: updatedOrder,
+          order: this.serializeOrder(updatedOrder),
           invoice: {
             id: invoice.id,
             invoiceNumber: invoice.invoiceNumber,
@@ -2324,7 +2356,7 @@ export class StoreOrderService {
       qs.onCommitted(result.quickSaleSummary, result.replayed);
     }
     if (result.replayed) {
-      return result.updatedOrder;
+      return this.serializeOrder(result.updatedOrder);
     }
 
     // Tx committed — now safe to flush buffered invoice events and
@@ -2346,7 +2378,7 @@ export class StoreOrderService {
         orderId: result.updatedOrder.id,
         orderNumber: result.updatedOrder.orderNumber,
         invoiceId: result.invoice.id,
-        total: result.updatedOrder.total,
+        total: Number(result.updatedOrder.total),
         currency: result.updatedOrder.currency,
         paymentRef,
       };
@@ -2383,7 +2415,7 @@ export class StoreOrderService {
       }
     }
 
-    return result.updatedOrder;
+    return this.serializeOrder(result.updatedOrder);
   }
 
   /**
@@ -2595,7 +2627,7 @@ export class StoreOrderService {
       this.prisma.client.marketplaceOrder.count({ where }),
     ]);
 
-    return { data, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    return { data: data.map((o) => this.serializeOrder(o)), total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
   }
 
   /**
@@ -2635,7 +2667,7 @@ export class StoreOrderService {
         }),
       ]);
 
-    const totalRevenue = revenueResult.reduce((sum, o) => sum + o.total, 0);
+    const totalRevenue = revenueResult.reduce((sum, o) => sum + Number(o.total), 0);
 
     return {
       totalOrders,
@@ -2791,7 +2823,7 @@ export class StoreOrderService {
    */
   async announceProviderRefund(orderId: string, businessId: string, invoiceId: string): Promise<void> {
     const order = await this.getOrder(orderId, businessId);
-    this.events.emit('store_order.refunded', { order, businessId, refundAmount: order.total, invoiceId });
+    this.events.emit('store_order.refunded', { order, businessId, refundAmount: Number(order.total), invoiceId });
   }
 
   /**

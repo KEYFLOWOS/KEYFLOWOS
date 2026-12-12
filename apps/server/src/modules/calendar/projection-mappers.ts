@@ -134,7 +134,7 @@ export interface SourceMarketplaceOrder {
   orderNumber: string;
   status: string;
   paymentStatus?: string | null;
-  total: number;
+  total: number | { toNumber(): number };
   currency: string;
   metadata?: Record<string, unknown> | null;
 }
@@ -436,7 +436,7 @@ export function mapMarketplaceOrder(
     status: mapped,
     sourceType: 'marketplace_order',
     sourceId: o.id,
-    amount: o.total,
+    amount: Number(o.total),
     currency: o.currency,
     meta: { status: o.status, paymentStatus: o.paymentStatus },
   };

@@ -998,7 +998,7 @@ describe('V1-18 storefront paid-event integrity (real database, real event bus)'
 
     expect(links.revenue.map((i: any) => `${i.invoiceNumber}:${i.status}:${Number(i.total)}`)).toEqual([`INV-${order.orderNumber}:PAID:${ORDER_TOTAL}`]);
     expect(links.revenue[0].id).toBe(invoice.id);
-    expect(links.order.total).toBe(ORDER_TOTAL);
+    expect(Number(links.order.total)).toBe(ORDER_TOTAL);
     expect(links.margin).toBe(ORDER_TOTAL);
   });
 
@@ -3392,7 +3392,7 @@ describe('V1-18 storefront paid-event integrity (real database, real event bus)'
         paymentMethod: 'WIPAY',
       });
       await settle();
-      expect(`${order.type}/${order.paymentStatus}/${order.total}`).toBe(`STOREFRONT/UNPAID/${ORDER_TOTAL}`);
+      expect(`${order.type}/${order.paymentStatus}/${Number(order.total)}`).toBe(`STOREFRONT/UNPAID/${ORDER_TOTAL}`);
       const stockBefore = (await db.inventoryStock.findUnique({ where: { id: T2J.stock } })).quantity;
 
       await storeOrders.updatePaymentStatus(order.id, 'PAID', `${P}wtx_t2j3`, 'wipay');

@@ -3548,7 +3548,7 @@ export class PaymentsService {
       include: { business: { select: { metaData: true } } },
     });
 
-    let order: { id: string; businessId: string; currency: string; total: number; paymentStatus: string; business: { metaData: Prisma.JsonValue } } | null = null;
+    let order: { id: string; businessId: string; currency: string; total: number | { toNumber(): number }; paymentStatus: string; business: { metaData: Prisma.JsonValue } } | null = null;
     if (!invoice) {
       order = await this.prisma.client.marketplaceOrder.findUnique({
         where: { id: order_id },
@@ -4461,7 +4461,7 @@ export class PaymentsService {
       }
       const result = await this.createStorePayment({
         orderId: order.id,
-        amount: order.total,
+        amount: Number(order.total),
         currency: order.currency,
         method: input.gateway.toUpperCase(),
         businessId: order.businessId,

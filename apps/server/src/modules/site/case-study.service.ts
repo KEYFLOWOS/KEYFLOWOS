@@ -305,8 +305,8 @@ export class CaseStudyService {
     let metrics: CaseStudyMetrics;
 
     if (readsRevenue) {
-      const recentRevenue = recentOrders.reduce((s, o) => s + (o.total ?? 0), 0);
-      const priorRevenue = priorOrdersList.reduce((s, o) => s + (o.total ?? 0), 0);
+      const recentRevenue = recentOrders.reduce((s, o) => s + Number(o.total ?? 0), 0);
+      const priorRevenue = priorOrdersList.reduce((s, o) => s + Number(o.total ?? 0), 0);
       const priorOrders = priorOrdersList.length;
       const orderGrowth = priorOrders > 0 ? Math.round(((recentOrderCount - priorOrders) / priorOrders) * 100) : null;
       const revenueGrowth = priorRevenue > 0 ? Math.round(((recentRevenue - priorRevenue) / priorRevenue) * 100) : null;

@@ -403,7 +403,7 @@ export class CalendarBackfillService {
           status: o.status === 'delivered' ? 'COMPLETED' : 'SCHEDULED',
           sourceType: 'marketplace_order',
           sourceId: o.id,
-          amount: o.total,
+          amount: Number(o.total),
           currency: o.currency,
           meta: { status: o.status, paymentStatus: o.paymentStatus },
         });

@@ -98,12 +98,12 @@ export interface OrderItemShape {
   id: string;
   productId: string;
   quantity: number;
-  unitPrice: number;
+  unitPrice: number | { toNumber(): number };
   listingId?: string | null;
   variantId?: string | null;
   name?: string | null;
   sku?: string | null;
-  total?: number | null;
+  total?: number | { toNumber(): number } | null;
 }
 
 export interface MarketplaceOrderShape {
@@ -993,7 +993,7 @@ export class FulfillmentRoutingService {
       supplierEmail = null;
       supplierPhone = null;
       supplierCountry = null;
-      unitCost = sourceLink.sourceCost != null ? Number(sourceLink.sourceCost) : item.unitPrice;
+      unitCost = sourceLink.sourceCost != null ? Number(sourceLink.sourceCost) : Number(item.unitPrice);
       leadTimeDays = sourceLink.leadTimeDays ?? listing?.leadTimeDays ?? null;
       sourceLinkId = sourceLink.id;
     } else {
@@ -1001,7 +1001,7 @@ export class FulfillmentRoutingService {
       supplierEmail = listing?.supplierEmail ?? null;
       supplierPhone = listing?.supplierPhone ?? null;
       supplierCountry = listing?.supplierCountry ?? null;
-      unitCost = item.unitPrice;
+      unitCost = Number(item.unitPrice);
       leadTimeDays = listing?.leadTimeDays ?? null;
     }
 
@@ -1077,7 +1077,8 @@ export class FulfillmentRoutingService {
     expectedDate.setDate(expectedDate.getDate() + leadTimeDays);
 
     const depositPercent = listing?.depositPercent ?? 0;
-    const itemTotal = item.total ?? item.unitPrice * item.quantity;
+    const itemUnitPrice = Number(item.unitPrice);
+    const itemTotal = item.total != null ? Number(item.total) : itemUnitPrice * item.quantity;
     const depositAmount = depositPercent > 0 ? (itemTotal * depositPercent) / 100 : undefined;
 
     const preOrder = await tx.preOrder.create({
@@ -1088,9 +1089,9 @@ export class FulfillmentRoutingService {
         customerEmail: order.customerEmail ?? null,
         customerPhone: order.customerPhone ?? null,
         quantity: item.quantity,
-        unitPrice: item.unitPrice,
+        unitPrice: itemUnitPrice,
         depositAmount,
-        total: item.total ?? item.unitPrice * item.quantity,
+        total: itemTotal,
         currency: order.currency ?? 'TTD',
         expectedDate,
         status: 'PENDING',

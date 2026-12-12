@@ -659,7 +659,7 @@ describe('V1-33 storefront checkout retry identity (Idempotency-Key)', () => {
     expect(await orderCount(), 'no second order').toBe(before);
     expect(created()).toEqual([]);
     const stored = await db.marketplaceOrder.findUnique({ where: { id: first.body.order.id } });
-    expect(stored.total, 'the first order is untouched').toBe(ORDER_TOTAL);
+    expect(Number(stored.total), 'the first order is untouched').toBe(ORDER_TOTAL);
   });
 
   it('V33-06 two concurrent checkouts with the same key yield one order, and both are answered with it', async () => {
