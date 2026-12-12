@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L092",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1026.00-L092.json",
+  "sha256": "79ef6b3e41d33d063aec5595ca15b9ef52842886f17381fcb0681a16f586ea00"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a073ca84198bec46a5d0072eccc121d28581f616e73069dd46bfd4d63245d432"
+ },
+ "result": "HOLD",
+ "checked": "27-1026.00 only. Hashes of both payloads and followups.json verified. lean_check printed LEAN_OK. O*NET against the pinned CSVs by script: 24 tasks at task_statements.csv:7661-7684 (16 Core, 8 Supplemental, Incumbent 07/2015); all 9 coreDuties and 15 bench rows, importances, task types and row numbers; 24 ids covered once; software_skills.csv 21221-21245 (25 rows, 17 Hot, Excel the only In Demand), all 7 tool rows and the 18 left-out names; occupation_data.csv:378; no emerging task. Code: every path:line, including the bare filename cites, read with git show 3c68a23450 (origin/main still equals it): onboarding keyword scoring for the four phrases, Product schema (compareAtPrice at 3490, no barcode or label printing, no billable mark on Expense), the Sales > Products form (no compareAtPrice), quote accept-by-link and terms version, Gmail DTO (to, subject, htmlBody), uploads (10 MB cap, type list, not-complete wording, no upload against contact, quote or booking), rebook reminder at 42 days, recurring invoice (moved to SENT in the same step; Free refuses, plans.ts:366), warehouses Free 0, stock write, adjust reasons, transfer, Asset Registry (content write, settings read listed), documents.controller operations write (no role uses the document generator), expense Client picker, margin-analysis API with no web page, the V1 gate keys for every deferred module, ownedEvents emitters (quote.created, sent, accepted, invoice.created, invoice.paid, booking.created, confirmed, completed, cancelled; no display. emitter). roleAccess, approvals and licensing read for honesty. Follow-ups: FU-ATLAS-DISPLAY-SCHEDULE searched against WORK-LEDGER (361 rows) and every followups and followups-r2 file in lean-L0* (including L090, L091): new. PRICE-LABELS amendment compared with L005, L027, L050, L051, L089: additive. Not checked: T&T law (author states UNVERIFIED).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong O*NET row citation. coreDuties id 9268 ('Consult with advertising or sales staff to determine type of merchandise to be featured...', importance 3.74) cites rows [task_statements.csv:7671, task_ratings.csv:67158]. task_statements.csv:7671 is correct, but task_ratings.csv:67158 is the Importance row of task 9276 (attend training sessions, 3.74). The Importance row of 9268 is task_ratings.csv:67149. The value 3.74 matches only because both tasks happen to rate 3.74. Every other cited rating row matches its task.",
+   "fix": "In coreDuties id 9268 change 'task_ratings.csv:67158' to 'task_ratings.csv:67149'. Nothing else in the dossier depends on it."
+  },
+  {
+   "severity": "minor",
+   "text": "The Compare-at Price gap text is scoped correctly to the Sales > Products form (a search of apps/web/src/app/app/commerce finds none), but it does not mention that the Marketplace listing form has a 'Compare-at Price' field (apps/web/src/app/app/marketplace/page.tsx:667; listing card at components/commerce-listings-tab.tsx:211). I found no server field for a listing's compare-at price (schema.prisma has one compare_at_price column, on Product, :3490), so the claim stands, but a reader may ask.",
+   "fix": "Optional: add one clause saying where the compare-at field appears in the web app and that it is part of the dormant Marketplace page."
+  },
+  {
+   "severity": "minor",
+   "text": "The FU-ATLAS-PRICE-LABELS amendment point (1) repeats part of L005's base note, which already asks for a label sheet with 'name, price, sale price, code'. The descriptive signs, the sign sizes, the signs placed per display area and the signs to replace when a price changes are new, so the amendment is additive overall.",
+   "fix": "Optional: say 'beside the L005 sale price' so the overlap is explicit."
+  }
+ ]
+}

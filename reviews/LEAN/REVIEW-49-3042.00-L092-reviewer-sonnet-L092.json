@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L092",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3042.00-L092.json",
+  "sha256": "869b3c965a96a8adb63dec2ffae3ba1299700bc200b820861d09ba877342cab2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a073ca84198bec46a5d0072eccc121d28581f616e73069dd46bfd4d63245d432"
+ },
+ "result": "PASS",
+ "checked": "49-3042.00 only. Hashes verified; lean_check printed LEAN_OK. O*NET against the pinned CSVs by script: 20 tasks at task_statements.csv:15171-15190 (all 20 Core, Incumbent 07/2017); the 10 coreDuties and 10 bench rows, importances, row numbers and the 133128-133299 Importance range all match; software_skills.csv 29671-29678 (8 rows, 4 Hot: Excel, Office, Outlook, Word; none In Demand), the 6 tool rows and the 2 left out; occupation_data.csv:794; no emerging task. Code: every path:line read with git show 3c68a23450, including bare filename cites. Checked specifically: the in-app booking form requires a staff member (booking-form.tsx:245, isComplete) and the staff-less Service route is not denied; the Complete button shows only for CONFIRMED (booking-detail-drawer.tsx:656); the conditional completion invoice (bookings.service.ts:712, 727, 952-1012: price above zero, contact, balance after deposit, no linked invoice) and the second-invoice finding beside a quote-converted invoice, with the zero-priced service workaround (:983); deposit only on the public booking page (:2532-2543, 2555); no booking path writes stock (search of the bookings module for stockMovement and inventoryStock: none); stock per warehouse, Free 0 and Flow 3 warehouses (plans.ts:357, 405); transfer and adjust routes at storefront write; quote convert (commerce.controller.ts:1359); refund takes only a reason (:2230-2241); recurring invoice sent in one step and refused on Free (:748-790, plans.ts:366); payments and pay link need revenue write; the 42-day rebook reminder; serial-warranty checkups only in Continental operations (hidden, v1-modules.ts:342); uploads wording not-complete, 10 MB; the deferred modules against v1-modules.ts; roleAccess against the Staff preset, ownedEvents booking. (emitters at bookings.service.ts:1939, 691, 713) and the router note that field_service., dispatch. and technician. have no emitter; no role uses the document generator or the Asset Registry; licensing unknown. Follow-ups: FU-ATLAS-CORE-EXCHANGE searched against WORK-LEDGER (361 rows) and every followups and followups-r2 file in lean-L0*: new (L005 RETURN-RESTOCK is customer returns of goods; L031 PARTS-CATALOG has no core). WORK-ORDER amendment compared with L024, L057, L059, L064, L080, L082, L087, L088, L091: additive (hour meter in place of L082's odometer, components fitted and removed with hours, wear against limits per component, downtime and travel, fluid sample). MAINTENANCE-PLAN amendment compared with L018, L071, L087: additive (intervals by engine hours, forecast from average hours per week). Not checked: T&T law (author states UNVERIFIED).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The MAINTENANCE-PLAN amendment point (3), a due list per fleet customer from which one visit covers every machine due, restates L087 amendment point (2). The amendment cites L087 for it, and the hours rule, parts kit per service level and forecast from average hours per week are new, so it is additive.",
+   "fix": "Optional: shorten point (3) to a reference to L087 point (2)."
+  },
+  {
+   "severity": "minor",
+   "text": "The WORK-ORDER amendment point (2) (hour meter at each job) is the L082 odometer point with another unit, and L055 METER-READINGS already lists 'running hours' as a meter kind. The amendment says so and builds on both, so it is not a duplicate.",
+   "fix": "None needed."
+  }
+ ]
+}

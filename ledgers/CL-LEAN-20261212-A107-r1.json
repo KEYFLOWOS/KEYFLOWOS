@@ -1,0 +1,167 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A107-r1",
+  "ledgerSequence": "A107",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L092",
+  "timestampUtc": "2026-12-12T13:58:21Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L092",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-1026.00",
+    "49-3042.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-1026.00",
+      "title": "Merchandise Displayers and Window Trimmers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L092",
+      "authorBatch": "L092",
+      "payload": {
+        "file": "LEAN-27-1026.00-L092r2.json",
+        "sha256": "b8cc36bbbd79277562220ec0a8b2975b5a92f72fc1d60106274a5cc4a68d1dd8",
+        "bytes": 47392,
+        "driveFileId": "1GdjF4Fsxo37-u-ag6VR0EAcrWnNWjenm",
+        "receiptFile": "LEAN-27-1026.00-L092r2-receipt.json",
+        "receiptSha256": "e37175fa5317672aa0dee47732de5f0177e88b872b69fc8ca219ee042f52043f",
+        "receiptDriveFileId": "1gypOG1zjUbOZ6PIbeyAQTi6A1dL_bW3S"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L092",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1026.00-L092r2-reviewer-sonnet-L092.json",
+        "sha256": "080de3b60098cf67f8e61ad2b5b6f5d35f2721d7056476963dcc30acac965212",
+        "branchPath": "reviews/LEAN/REVIEW-27-1026.00-L092r2-reviewer-sonnet-L092.json",
+        "driveFileId": "1uPFRPJ868YDvVC8lhyjka_nQ50v9awwB",
+        "receiptSha256": "94c37d4220a747bf269d71024df55547104f0d72ab150b869cee412d30fb0a84",
+        "receiptDriveFileId": "1RSL3kxlV_2r3sNs-DB8OWZ5Y79pczstf",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-27-1026.00-L092.json, sha256 79ef6b3e41d33d063aec5595ca15b9ef52842886f17381fcb0681a16f586ea00, not certified) was held by the same reviewer: coreDuties duty 9268 cited task_ratings.csv:67158, which is task 9276's Importance row (both rate 3.74, so the value matched by chance). The fix: the author corrected it as r2 (revision {of L092, r 2}): the cite is now task_ratings.csv:67149 (task 9268, IM 3.74), and the other 18 task_ratings cites were rechecked against the CSV and found right. Both r1 minors were also fixed: row 9264 now says the only Compare-at Price is on the Listings form of the Marketplace page, deferred by the v1 gate and hidden behind a dormant flag (marketplace/page.tsx:667-671; v1-modules.ts:769; nav-config.ts:404), so it is not counted; and the PRICE-LABELS amendment in followups-r2 builds on L005's label sheet. The followUp pointers of gaps 9263, 9265, 9264, 20752, 9268 and 9262 now name followups-r2.json. The same reviewer passed r2 (delta recheck at origin/main 3c68a23450; only the rows listed in revision.changes differ). Gaps (from the r2 dossier): 9 partial (9263, 9265, 9264, 20752, 20756, 9268, 9271, 9266, 9262), 0 missing; 0 covered. 9 kept + 15 bench = 24 O*NET tasks. Deferred modules are named deferred by the v1 gate and none is counted. Pre-certification fix, not a supersession: 27-1026.00 was never lean-certified before, so no supersedes.",
+        "holdReview": {
+          "file": "REVIEW-27-1026.00-L092-reviewer-sonnet-L092.json",
+          "result": "HOLD",
+          "sha256": "ed175ffccff201148547662ecf4c2d83c535ddec662664caec7001aa2e500032",
+          "payloadSha256": "79ef6b3e41d33d063aec5595ca15b9ef52842886f17381fcb0681a16f586ea00",
+          "branchPath": "reviews/LEAN/REVIEW-27-1026.00-L092-reviewer-sonnet-L092.json",
+          "driveFileId": "1mmXzHUpRidjgP3FUnpvSBBHUostXzh7K",
+          "receiptSha256": "00e1a4213d311afb36869978ad745970766c5ab1f657b51305d2532d080beffb",
+          "receiptDriveFileId": "1mQFUpApk2xotDtlnk4HohfzHoOmHA0Q3"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-1026.00-L092r2-reviewer-sonnet-L092.json",
+          "result": "PASS",
+          "sha256": "080de3b60098cf67f8e61ad2b5b6f5d35f2721d7056476963dcc30acac965212",
+          "payloadSha256": "b8cc36bbbd79277562220ec0a8b2975b5a92f72fc1d60106274a5cc4a68d1dd8"
+        }
+      }
+    },
+    {
+      "id": "49-3042.00",
+      "title": "Mobile Heavy Equipment Mechanics, Except Engines",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L092",
+      "authorBatch": "L092",
+      "payload": {
+        "file": "LEAN-49-3042.00-L092.json",
+        "sha256": "869b3c965a96a8adb63dec2ffae3ba1299700bc200b820861d09ba877342cab2",
+        "bytes": 49519,
+        "driveFileId": "1J97I_oa2K6LGiMso1nrnVYcAforPclXw",
+        "receiptFile": "LEAN-49-3042.00-L092-receipt.json",
+        "receiptSha256": "7e73651706c27ecf1a3071592cecf8dc3648d2e881c3f7c62235e8a5d5c2da17",
+        "receiptDriveFileId": "1n7b-D8fiKLthOE8emHcDr3HgbZINyCe4"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L092",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3042.00-L092-reviewer-sonnet-L092.json",
+        "sha256": "52e14fdd533fe42e35104c3a2cf0edd15c7b71f35ef10a3636933501623a5763",
+        "branchPath": "reviews/LEAN/REVIEW-49-3042.00-L092-reviewer-sonnet-L092.json",
+        "driveFileId": "11VFVY8RoL7nDWeavhIa0NQaTcdd8AwvJ",
+        "receiptSha256": "3fca7e62243631805dfa84e0c60c784f457570e3642681558156ede6449be777",
+        "receiptDriveFileId": "1J7bAVMsIBSUEp58_uiD_blC4M0a7uUrc",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload, which is unchanged in r2 (same sha256); the r1 PASS review is the primary review, with no hold. The batch's r2 changed only the follow-ups file, so the same reviewer rechecked this payload against followups-r2 and passed it again (notes.confirmReview): the r1 O*NET and code checks stand. 11 pointers in the payload name followups.json by file name; followups-r2.json supersedes it and every id they name (FU-ATLAS-CORE-EXCHANGE and the WORK-ORDER and MAINTENANCE-PLAN amendments) resolves in followups-r2. Gaps (from the dossier): 10 partial (3001, 3000, 3002, 3008, 3014, 3003, 3006, 18584, 3007, 3005), 0 missing; 0 covered. 10 kept + 10 bench = 20 O*NET tasks. Deferred modules are named deferred by the v1 gate and none is counted.",
+        "minorFindings": [
+          "Reviewer minor note on r1, applied in followups-r2: the MAINTENANCE-PLAN amendment point (3) restated L087 point (2); it is now a reference to L087 point (2) plus counting by engine hours.",
+          "Reviewer minor note on r1, no fix needed: the WORK-ORDER amendment point (2) (hour meter at each job) is the L082 odometer point with another unit, and L055 METER-READINGS already lists running hours; the amendment says so and builds on both.",
+          "Reviewer minor note on r2, no fix needed: the payload still names followups.json in its pointers; the ids resolve in followups-r2.json, which the recorder uses."
+        ],
+        "confirmReview": {
+          "file": "REVIEW-49-3042.00-L092r2-reviewer-sonnet-L092.json",
+          "result": "PASS",
+          "sha256": "c9efb8729e978aad440ff9ea633846b5033bf7e1eb5d4a28bb036cd2bad7f04e",
+          "payloadSha256": "869b3c965a96a8adb63dec2ffae3ba1299700bc200b820861d09ba877342cab2",
+          "followupsSha256": "1c804b81c098192a2e7f32fa75d962628d4d3fca4230886ca67611c864886b69",
+          "branchPath": "reviews/LEAN/REVIEW-49-3042.00-L092r2-reviewer-sonnet-L092.json",
+          "driveFileId": "1gZCPCdkJ01KEwU07qXiNFxh4Plt0Q2UM",
+          "receiptSha256": "88fdb7c4d824c6ee15193e8e7c3d929eebc79d9ef79f9f4376eb4f1052e93bea",
+          "receiptDriveFileId": "1GjMhMxfkd1HrQK2THQTwC0WeLyvELcvG",
+          "role": "confirms that the unchanged r1 payload stands with followups-r2"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L092-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L092; supersedes r1's followups.json, sha256 a073ca84198bec46a5d0072eccc121d28581f616e73069dd46bfd4d63245d432: the PRICE-LABELS amendment point (1) now builds on L005's label sheet and keeps only the descriptive sign as new; the MAINTENANCE-PLAN amendment point (3) is now a reference to L087 point (2) plus counting by engine hours; the rows and the WORK-ORDER amendment are unchanged)",
+    "sha256": "1c804b81c098192a2e7f32fa75d962628d4d3fca4230886ca67611c864886b69",
+    "driveFileId": "1tkMCo6wR-ChNquNHJuGs_zuGddeBkCCk",
+    "receiptSha256": "5864f764d8b489324a55555d93ba79447b46ba0c5c362cb83a076e6602852e6b",
+    "receiptDriveFileId": "15wobW4_ko2pn4rekD-JXQq4Kl1tQAK0S",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Two new follow-ups: FU-ATLAS-DISPLAY-SCHEDULE (display areas per store with theme, featured products, install and change-due dates, sketch, photos, and a due-to-change list); FU-ATLAS-CORE-EXCHANGE (core charges on exchange components, cores owed by customers and owed back to suppliers).",
+      "Three amendments: PRICE-LABELS (a descriptive sign, building on L005's label sheet); WORK-ORDER (the machine, hour meter readings, component serials, wear against limits, breakdown downtime and travel, oil samples); MAINTENANCE-PLAN (refers to L087 point (2) and adds counting by engine hours).",
+      "followups-r2 supersedes followups. Cites were checked at origin/main 3c68a23450."
+    ]
+  },
+  "batchNotes": [
+    "27-1026.00 r1 was held by the same reviewer (duty 9268 cited task 9276's rating row) and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. 49-3042.00 is certified from its unchanged r1 payload with the r1 PASS as the primary review; the r2 PASS, which confirms it against followups-r2, is kept as notes.confirmReview. All four reviews are kept in reviews/LEAN.",
+    "Two new follow-ups: FU-ATLAS-DISPLAY-SCHEDULE (display areas per store with theme, featured products, install and change-due dates, sketch, photos, and a due-to-change list); FU-ATLAS-CORE-EXCHANGE (core charges on exchange components, cores owed by customers and owed back to suppliers).",
+    "Three amendments: PRICE-LABELS (a descriptive sign, building on L005's label sheet); WORK-ORDER (the machine, hour meter readings, component serials, wear against limits, breakdown downtime and travel, oil samples); MAINTENANCE-PLAN (refers to L087 point (2) and adds counting by engine hours).",
+    "followups-r2 supersedes followups. Cites were checked at origin/main 3c68a23450."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 182,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A106-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 184
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L092",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1026.00-L092r2.json",
+  "sha256": "b8cc36bbbd79277562220ec0a8b2975b5a92f72fc1d60106274a5cc4a68d1dd8"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1c804b81c098192a2e7f32fa75d962628d4d3fca4230886ca67611c864886b69"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-1026.00-L092-reviewer-sonnet-L092.json",
+  "sha256": "ed175ffccff201148547662ecf4c2d83c535ddec662664caec7001aa2e500032"
+ },
+ "result": "PASS",
+ "checked": "27-1026.00 r2 delta. Hashes of r2 and followups-r2 verified; lean_check --onet printed LEAN_OK. Field-by-field diff of r2 against r1 shows only: batch, revision block, timing.r2Utc, coreDuties 9268 rating row, the 9264 product text, and followUp pointers of gaps 9263, 9265, 9264, 20752, 9268, 9262 (followups.json to followups-r2.json); nothing else moved. 9268 now cites task_ratings.csv:67149, which I confirmed in the CSV is task 9268 IM 3.74; my r1 scripted check of all other rating rows still holds. The new 9264 sentence at 3c68a23450: the only 'Compare-at Price' label in apps/web/src is marketplace/page.tsx:667-671 (grep of web src), the listing form posts to the listings path (page.tsx:258-262), the card shows it at commerce-listings-tab.tsx:211-213, v1-modules.ts:769 is the community key whose routes include /app/marketplace (hidden, defer-v1plus), nav-config.ts:404 puts Marketplace behind dormantFlag marketplaceBrowsing; not counted as coverage, so true. followups-r2 differs from followups only in the PRICE-LABELS point (1) (now builds on L005's label sheet; cites the same marketplace and gate lines), MAINTENANCE-PLAN point (3) (now a reference to L087 point (2) plus counting by hours), batch, revision and timing; the two new rows are unchanged and still novel. Long strings checked for truncation: all end at a complete clause.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (wrong rating row for 9268) is fixed, and both r1 minors are addressed. No new problem found.",
+   "fix": "None."
+  }
+ ]
+}

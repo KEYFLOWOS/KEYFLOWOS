@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L092",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3042.00-L092.json",
+  "sha256": "869b3c965a96a8adb63dec2ffae3ba1299700bc200b820861d09ba877342cab2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1c804b81c098192a2e7f32fa75d962628d4d3fca4230886ca67611c864886b69"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3042.00-L092-reviewer-sonnet-L092.json",
+  "sha256": "52e14fdd533fe42e35104c3a2cf0edd15c7b71f35ef10a3636933501623a5763"
+ },
+ "result": "PASS",
+ "checked": "49-3042.00 r2 delta. Payload sha256 is still 869b3c96...cab2, unchanged, so my r1 O*NET and code checks stand. I checked that the payload's pointers to the follow-ups still resolve against followups-r2.json: the new row FU-ATLAS-CORE-EXCHANGE is present and unchanged, and the amendsDrafts for FU-ATLAS-WORK-ORDER and FU-ATLAS-MAINTENANCE-PLAN are present. The only text changed in followups-r2 is the MAINTENANCE-PLAN point (3), now a reference to L087 point (2) plus counting by engine hours, which fits the 49 row 3007 text and does not contradict it. The payload names 'followups.json' in 11 pointers, a file name that followups-r2.json supersedes; the ids resolve either way.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The 49-3042.00 payload still names followups.json in its pointers, while followups-r2.json now carries the same rows and amendments. The ids resolve in both files, so nothing is lost.",
+   "fix": "None needed; the recorder should use followups-r2.json."
+  }
+ ]
+}
