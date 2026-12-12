@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L114",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3023.00-L114r2.json",
+  "sha256": "43284000dd3f5a3c3479b65d55b42b79f4109f92d104a4b82f863a72f487a46f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "5f642f474ddeaa66f8153d93ce6cf597a39d59e73908d346e4e563e2f4156944"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3023.00-L114-reviewer-sonnet-L114.json",
+  "sha256": "7bc4744698bc0f806b0fe927bf18e270b81483436e641145e6470afea9f374c8",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "49-3023.00 r2 delta recheck. Both hashes matched; lean_check LEAN_OK; no string ends truncated. Field-by-field diff of r2 against r1 by script: changed fields are exactly productGapsNote, scopeStatement, derivedFrom, batch, the followUp of 24 rows (all rows naming FU-ATLAS-WORK-ORDER; the two 'referenced, not amended' rows 23536 and 23535 unchanged), product of rows 23527 and 23532, plus added revision and timing.r2Utc; matches the revision.changes list; O*NET facts, roleAccess, approvals, ownedEvents, licensing, journey and every other cite are untouched. Counts recounted: 0 covered, 4 partial (23523, 23527, 23529, 23526), 22 missing. Search: reran search_r2.sh myself (git grep on origin/main c29862dc1, tests excluded): output byte-identical to search_r2.out; odometer and brake no hit; automotive 1 (business-builder-constants.ts:145), alignment 8 (all unrelated senses, each cited in the scopeStatement), vehicle 7, mileage 2, garage 4, mechanic 42 (MECHANISM-MAP occupation titles at 1398 and 2124 plus 'mechanical' at api.ts:451); every category is named unrelated and cited. Status substitution: BookingStatus enum (schema.prisma:43-50) adds UNCONFIRMED; booking-waitlist.service.ts:445 creates a booking with status 'UNCONFIRMED' for a waitlist hold, so citing the writer is correct and better than my line 154; the rows now say 'the status a member can set' (the 611-617 allowed list). Amendment in followups-r2.json read in full: it cites L027, L042, L059 (and L076, L087, L099) as the owner of the checklist item shape, keeps only the job and vehicle binding and the recommended work with the customer's answer as new, folds alignment readings into L082 point (3) under L057, and rows 23537 and 23530 agree; no new row; the false search sentence is replaced with the scripted result.",
+ "followupVerdicts": [
+  {
+   "id": "no new row",
+   "verdict": "accepted",
+   "note": "rows still empty; unchanged from r1 verification."
+  },
+  {
+   "id": "FU-ATLAS-WORK-ORDER amendment (r2)",
+   "verdict": "accepted, additive",
+   "note": "Cross-reference to the shared checklist shape is now present, alignment no longer a separate point, search wording true."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired: the scopeStatement and amendment search sentences are now true and cited per hit; the three r1 minors (status list, 'no job ... lines' wording, checklist cross-reference) are fixed. No new defect found in the changed text.",
+   "fix": "none"
+  }
+ ]
+}

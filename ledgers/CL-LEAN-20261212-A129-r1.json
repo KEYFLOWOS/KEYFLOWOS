@@ -1,0 +1,158 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A129-r1",
+  "ledgerSequence": "A129",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L114",
+  "timestampUtc": "2026-12-12T17:30:09Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L114",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-3023.00",
+    "21-1022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-3023.00",
+      "title": "Automotive Service Technicians and Mechanics",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L114",
+      "authorBatch": "L114",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-3023.00-L114r2.json",
+        "sha256": "43284000dd3f5a3c3479b65d55b42b79f4109f92d104a4b82f863a72f487a46f",
+        "bytes": 113482,
+        "driveFileId": "1dxFGBLkNm_m3VCwdm6uwR1rkXZyT1poj",
+        "receiptFile": "LEAN-49-3023.00-L114r2-receipt.json",
+        "receiptSha256": "5a8af43b8212e85f47ad93e4ff0ddadfa862373ea5dfcb870f3720d5b740eb9c",
+        "receiptDriveFileId": "1asNKwfPnnE2u2oXjTuE01piNFaYA3Nh4"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L114",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3023.00-L114r2-reviewer-sonnet-L114.json",
+        "sha256": "381fcd31e27284330afd9d4e1192b274f5d0e52b7e6c70ce967da499e72d07ed",
+        "branchPath": "reviews/LEAN/REVIEW-49-3023.00-L114r2-reviewer-sonnet-L114.json",
+        "driveFileId": "1uUNIpidjdGEoNdF2dPxeLrIx6w4yza9b",
+        "receiptSha256": "5b0af26c3133456b20128564ccf218ca9ccf5a9dcdf9104e3dbbebb7432ec548",
+        "receiptDriveFileId": "1XKUxG1CKYoc1Vwlpr-STLiGLJJoiWaTZ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 54.0, relevance.csv:791). The r1 payload (LEAN-49-3023.00-L114.json, sha256 412c8e90f3786669ed7a6d7c3b7fad882161a6392efc9f52886336b54b6fad73, not certified and not uploaded) was held by the same reviewer: the dossier and its FU-ATLAS-WORK-ORDER amendment said a search of apps and packages finds no match for 'odometer', 'brake', 'alignment' or 'automotive', and that 'mechanic' appears only in 'mechanical'. Both were false: 'automotive' is a Business Builder example industry (business-builder-constants.ts:145), 'alignment' appears in unrelated code, and 'mechanic' appears in MECHANISM-MAP occupation titles. The fix: the author corrected it as r2 (revision {of L114, r 2}): every search was rerun by script at c29862dc1; 'odometer' and 'brake' find nothing, and every hit for the other words is cited and named unrelated in scopeStatement. The WORK-ORDER amendment names the L027, L042 and L059 checklist-item amendments (plus L076, L087 and L099) as the shared shape, and keeps as new only the checklist tied to the job and vehicle, and the recommended work with the customer's answer. The alignment readings are folded into L082 point (3) under L057, and rows 23537 and 23530 agree. Rows 23527 and 23532 say 'the status a member can set', note UNCONFIRMED and cite booking-waitlist.service.ts:445. Ratings are unchanged. The same reviewer passed r2. Rated set: all 25 Core tasks plus Supplemental 23526 (estimate repair costs); the other 4 Supplemental tasks are left out with their reasons. Gaps (from the r2 dossier): 4 partial (23523, 23527, 23529, 23526), 22 missing (23534, 23524, 23533, 23537, 23525, 23539, 23530, 23540, 23528, 23522, 23531, 23536, 23543, 23538, 23544, 23549, 23532, 23535, 23541, 23542, 23545, 23546); 0 covered. Pre-certification fix, not a supersession: 49-3023.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-49-3023.00-L114-reviewer-sonnet-L114.json",
+          "result": "HOLD",
+          "sha256": "7bc4744698bc0f806b0fe927bf18e270b81483436e641145e6470afea9f374c8",
+          "payloadSha256": "412c8e90f3786669ed7a6d7c3b7fad882161a6392efc9f52886336b54b6fad73",
+          "branchPath": "reviews/LEAN/REVIEW-49-3023.00-L114-reviewer-sonnet-L114.json",
+          "driveFileId": "1DMLUib63th3FRjvBYrLmBsM2niM0VKCQ",
+          "receiptSha256": "6f2639895bc8c9dae7be9505ecba4b7e7e655a2634d7266861af18c1a13ec759",
+          "receiptDriveFileId": "1-Ebs73bQ_GR3s4X5XqSaoijzOmLWTVI9"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3023.00-L114r2-reviewer-sonnet-L114.json",
+          "result": "PASS",
+          "sha256": "381fcd31e27284330afd9d4e1192b274f5d0e52b7e6c70ce967da499e72d07ed",
+          "payloadSha256": "43284000dd3f5a3c3479b65d55b42b79f4109f92d104a4b82f863a72f487a46f"
+        }
+      }
+    },
+    {
+      "id": "21-1022.00",
+      "title": "Healthcare Social Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L114",
+      "authorBatch": "L114",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-1022.00-L114.json",
+        "sha256": "c2d2c3f16bfbe7eace85214a8be030cbe568a6cbc3e44823ac79a889abad7a4a",
+        "bytes": 66912,
+        "driveFileId": "1jKIOW1lvVnNPnuK6p53qs2kx066AvERr",
+        "receiptFile": "LEAN-21-1022.00-L114-receipt.json",
+        "receiptSha256": "699dde7c4ce4ddfac9216eb8f3096371219c12a15e0c9b678d42fd827b405c61",
+        "receiptDriveFileId": "1ogPWuutKAYguv5suJvCff3pVJ9rXY6qe"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L114",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1022.00-L114-reviewer-sonnet-L114.json",
+        "sha256": "8e87361e50160d79319c9c2f0d133de5752cfbc4b5b214e9b39ecdefba52d017",
+        "branchPath": "reviews/LEAN/REVIEW-21-1022.00-L114-reviewer-sonnet-L114.json",
+        "driveFileId": "1ajNs0G5Gw26gixsAV1NPopp75EesLX9I",
+        "receiptSha256": "3f66ff83ca137b4f6194a7786d66485b15a3132489dc8c93c1be372f929ede03",
+        "receiptDriveFileId": "1L9hA1nnbySxpUTBzzI3zQJRrA8q3zyEE",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 53.8, relevance.csv:281). Rated set: all 15 Core tasks; the 2 Supplemental tasks are left out with their reasons. Clinical content is held out under D-395/D-396. Gaps (from the dossier): 5 partial (260, 265, 267, 262, 268), 10 missing (263, 23910, 258, 264, 261, 15227, 266, 272, 269, 271); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: row 268 (supervise and direct other workers) is the weakest partial, resting on assigning visits, the 'Only their book' scope and the My Book view.",
+          "Reviewer minor, left as a note: several rows summarise the ConsentRecord types (schema.prisma:11397) as 'messaging and call recording only', which is fair, but 'marketing' is a consent to contact, not to share.",
+          "Clinical content is held out under D-395/D-396."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L114-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L114; supersedes followups.json, which was neither uploaded nor recorded)",
+    "sha256": "5f642f474ddeaa66f8153d93ce6cf597a39d59e73908d346e4e563e2f4156944",
+    "driveFileId": "1P45gw7WZi03SwfrahSEhvOpHTV7r-evW",
+    "receiptSha256": "d54c83c165879de33ba7af87dc3a63da51e62cffdabe35501dda68a1248c0145",
+    "receiptDriveFileId": "1M9SGHVo6yIRWQC39cOV7xfZFjpUvZ1Nc",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row.",
+      "One amendment, accepted by the reviewer: FU-ATLAS-WORK-ORDER (an inspection checklist per vehicle job with a result per item; recommended work accepted or declined, kept on the vehicle and reminded later).",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L114-followups.json. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:791 and :281); tier B counts as tier A does in v1_leanCertified.",
+    "49-3023.00 r1 was held by the reviewer and fixed as r2; its r1 HOLD is kept as notes.holdReview. 21-1022.00 was certified from r1 with a single PASS review. The PASS reviews and the HOLD review are kept in reviews/LEAN. The r1 payload LEAN-49-3023.00-L114.json is superseded by r2 and was neither uploaded nor certified.",
+    "No new follow-up row; one amendment, FU-ATLAS-WORK-ORDER (an inspection checklist per vehicle job with a result per item; recommended work accepted or declined, kept on the vehicle and reminded later).",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L114-followups.json. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 226,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A128-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 228
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

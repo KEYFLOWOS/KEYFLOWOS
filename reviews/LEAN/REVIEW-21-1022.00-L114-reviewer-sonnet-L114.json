@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L114",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1022.00-L114.json",
+  "sha256": "c2d2c3f16bfbe7eace85214a8be030cbe568a6cbc3e44823ac79a889abad7a4a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "59233ee323b6ef65413dc58c5bbd674cecad840f3a1d7d966ed6847166a86791"
+ },
+ "result": "PASS",
+ "checked": "21-1022.00 Healthcare Social Workers. Payload and followups.json hashes matched the brief; lean_check LEAN_OK. By script against the pinned CSVs: 17 tasks (15 Core task_statements.csv:5586-5600, 2 Supplemental 5601 task 259 at 4.53 above 12 of 15 Core and 5602 task 270 at 3.5 above 3), every id, text, type, importance and task_ratings line for the 15 chosen rows; emerging_tasks.csv:124 'Conduct psychological assessment of clients.'; occupation_data.csv:281; relevance.csv:281 tier B 53.8; 10 tools rows against software_skills.csv:18394-18421 (28 rows), 7 Hot Technology rows (18408-18411, 18413, 18414, 18421) and 3 In Demand (18401, 18413, 18421). Status recounted by script: 0 covered, 5 partial (260, 265, 267, 262, 268), 10 missing, matching the brief; the rating rule (judgement, counselling or advocacy act missing unless the record or schedule is the duty) was tested on all 15 and no missing row has a reachable page doing part of its own act. L101 and L105 siblings compared (those were rated under an earlier, looser rule). Product on origin/main c29862dc1 (git archive): all 107 path:line cites exist and are in range; read the load-bearing ones: crm.controller 600-606, 1042-1045, 1279-1282, 395-397 (relationships at crm write), 1676-1678 log-communication with no caller in apps/web (only the client.ts wrapper); create-note.dto MaxLength 10000; ContactTask, ContactNote, ContactRelationship, ConsentRecord (consentType marketing, transactional, call_recording, whatsapp, sms, email), Booking.contactId single; network-tab-panel.tsx imported by no page; contact-form Tags, Status, free-text Lifecycle Stage; contact search fields, relationship filter and smart-list rules (status, tags, source, age) as stated; 'Only their book' select and My Book view; Front desk and Staff presets; create-event-dialog payload has no contact or assignee; contact task forms send no assignee in v1; compose-modal sends one message per recipient, Gmail send needs revenue write and has no attachment, editor is rich text; booking reminder email needs reminder minutes and Gmail; booking.created, confirmed, completed, cancelled emitted (691, 713, 735, 1939) and bridged, nothing unemitted listed; review-solicitation 3-day email; expenses byContact exists in the API and no web page renders it (type only in client.ts); expense form Client select; approval-request map; Autonomy and Authority Grants labels; authority matrix off; D-395 and D-396 at BUILD-MAP-001.md:1400-1401; OQ-A2-02, -03, -07 at WORK-LEDGER.json:9180, 9188, 9220; v1-modules ranges for crm_network and events; V1_HIDDEN_MODULES hidden for rating and not counted. Searches rerun with no match for social work, hospice, care plan, support group, end-of-life, end of life, palliative, advance directive and caseload (tests excluded, MECHANISM-MAP included); 'discharge' only for obligations. Simulated matchIndustryTemplate: all six healthcare social work phrases fall back to Consulting. Generator: the social worker role has operations none and no row relies on it; only the owner uses it, with operations write and settings read. Upload wording lists real v1 uploads and says it is not complete. No clinical content proposed, D-395 and D-396 held out, T&T, licensing and child-protection duty UNVERIFIED, nothing called regulated. Follow-ups: every referenced draft id and its batch label resolved against all lean-L0*/L1* followups files and WORK-LEDGER.",
+ "followupVerdicts": [
+  {
+   "id": "no new row, no amendment",
+   "verdict": "accepted",
+   "note": "followups.json carries no row and the only amendment is the automotive FU-ATLAS-WORK-ORDER one; the social workers' dossier adds none. Every gap maps to an existing draft (L078 FU-ATLAS-PROGRAMME-PARTICIPATION with its L101 amendment, L005 INTERACTION-LOG, L002 SLOT-CAPACITY with L003 and L010, L104 JOINT-SESSION and SLIDING-FEE-SCALE, L012 WORK-ASSIGNMENT, L019 QUESTIONNAIRE, L091 CONTACT-FIELD-FILTER, L033 PUBLIC-BODY-SCOPE with L105, L013 MEETING-SCHEDULE, L004 STAFF-FILE, L003 ROUTINE-CHECKLIST), a planned plan item, or the D-395 and D-396 holdout; none is in WORK-LEDGER.json follow_ups (361 on main). No unnoticed non-clinical gap found."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 268 (supervise and direct other workers) is rated partial on assigning visits, the per-member 'Only their book' scope and the My Book view. That is defensible under the rating rule (a schedule of who sees whom) and keeps the brief's count of 5 partial and 10 missing, but it is the weakest partial: supervising is a judgement act and the page does only the scheduling half, which the row says.",
+   "fix": "none required; keep the 'rated on that half only' wording."
+  },
+  {
+   "severity": "minor",
+   "text": "Several rows say the ConsentRecord types are 'messaging and call recording only' (schema.prisma:11397). The column comment lists marketing, transactional, call_recording, whatsapp, sms and email; 'messaging and call recording' is a fair summary, but 'marketing' is a consent to contact, not to share, which is the point the rows make.",
+   "fix": "none required."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts, the 0/5/10 count, 107 cites, the absolute claims (no caller of log-communication, network panel imported by no page, no assignee on contact task forms, no upload against a contact, no search match for the clinical terms, byContact API-only), roleAccess (generator only for the owner with operations write and settings read; the social worker has operations none), ownedEvents booking. only with real emitters, approvals and money-limit wording, and the D-395 and D-396 holdout. No row calls a hidden module usable or counts it as coverage, and nothing is stated as regulated or required by law.",
+   "fix": "none"
+  }
+ ]
+}

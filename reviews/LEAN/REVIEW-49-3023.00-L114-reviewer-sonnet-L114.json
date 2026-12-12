@@ -1,0 +1,54 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L114",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3023.00-L114.json",
+  "sha256": "412c8e90f3786669ed7a6d7c3b7fad882161a6392efc9f52886336b54b6fad73"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "59233ee323b6ef65413dc58c5bbd674cecad840f3a1d7d966ed6847166a86791"
+ },
+ "result": "HOLD",
+ "checked": "49-3023.00 Automotive Service Technicians and Mechanics. Hashes of both payloads and followups.json matched the brief; lean_check LEAN_OK. By script against the pinned O*NET CSVs: 30 tasks (25 Core task_statements.csv:15101-15125, 5 Supplemental 15126-15130), every id, text, type, importance and task_ratings line for all 26 chosen rows, all 25 Core included, Supplemental 23526 at 4.21 above 9 of 25 Core, the four left-out Supplemental rows (23548 4.16, 23550 4.05, 23547 4.0, 23551 3.82); 10 tools rows against software_skills.csv:29615-29647 (33 rows), 9 Hot Technology rows 29617, 29627-29632, 29635, 29639 and no In Demand; occupation_data.csv:791, no emerging task, relevance.csv:791 tier B 54.0. Status recounted by script: 0 covered, 4 partial (23523, 23527, 23529, 23526), 22 missing, matching the brief. Product: git fetch origin main = c29862dc1, git archive to a scratch tree, all 111 path:line cites exist and in range; read the load-bearing ones: bookings.service.ts 87, 524-528, 611-617, 727, 952-997, 1366-1373 (staffId or serviceId as the resource, so mechanic or bay, never both), 1939; bookings.controller 138-179, 204-207; booking-form 245; drawer Complete only for CONFIRMED 656; Booking, Quote, QuoteItem, Invoice, Product, InventoryStock, BusinessAsset, ContactCustomFieldValue unique per contact and field; plans.ts Free warehouses 0 and marketplace.controller RequirePlanLimit warehouses; commerce 893-897 whole-unit check only, no stock decrement from booking or invoice (grep of bookings for stockMovement and inventoryStock empty; expense-posting onProductSold only posts COGS); quote accept, convert, gmail send (to, subject, htmlBody only, DTO checked); document-taxonomy qc-checklist 302, sop 224, health-safety 310 and documents.controller.ts:21 operations write, generator reached at Settings > Business profile > Outputs, only the owner holds it; Asset Registry at content write; calendar Mark done; uploads.controller allowed types; team presets Staff, Front desk, Owner; approval-request map; Autonomy and Authority Grants labels; authority matrix off by default; ownedEvents booking. and quote. have real emitters and bridge patterns (booking.created, completed, cancelled; quote.created, accepted), no unemitted prefix listed; flow-router prefixes; trinidad-compliance-rules 60-76; v1-modules ranges for fixed_assets, continental_ops, connectors, key_flows; V1_HIDDEN_MODULES treated as hidden for rating and nothing counted as coverage. Simulated matchIndustryTemplate on the nine repair phrases: auto repair shop gives Retail through 'shop', the other eight fall back to Consulting, as claimed. Searches rerun: odometer and brake no match; vehicle, mileage, garage as stated; alignment and automotive and mechanic are NOT as stated (finding 1). Absolute claims tested: serial and warrant absent from schema.prisma; no v1 upload against a booking; no vehicle record; no Gmail attachment; Gmail editor correctly called rich text. Reverse error checked: no row rated missing has a reachable page doing part of the duty (stock, quote, invoice, booking rows rated on the act itself under the physical-act rule); partial rows are the four whose task names a record. L082, L054 and L111 siblings compared. Follow-ups: every FU id and batch label resolved against all lean-L0*/L1* followups, rp-dossier-purpose and WORK-LEDGER (361 follow_ups, only four ATLAS ids on main); T&T and licensing UNVERIFIED, nothing stated as regulated.",
+ "followupVerdicts": [
+  {
+   "id": "no new row",
+   "verdict": "accepted",
+   "note": "followups.json rows is empty. WORK-LEDGER.json follow_ups (361) on origin/main hold no vehicle, inspection, recommended-work or alignment row (only FU-ATLAS-PRESET-SCOPES, -FINANCE-JOURNEY, -HUMAN-APPROVAL-NOT-HUMAN, -VOICE-BOOKING-UNVERIFIED), and no followups*.json in lean-L001r2, lean-L002 to lean-L113 or rp-dossier-purpose contains 'multi-point', 'declined work', 'deferred work', 'recommended work', 'future repair' or 'inspection checklist'. Every referenced draft exists in the cited batch."
+  },
+  {
+   "id": "FU-ATLAS-WORK-ORDER amendment (inspection checklist per vehicle job with a result per item, recommended work accepted or declined kept on the vehicle and reminded, alignment readings before and after)",
+   "verdict": "accepted, additive, with the wording fix of finding 1 and the cross-reference of finding 3",
+   "note": "Checked against the L024, L057, L059, L063, L064, L071, L075, L082, L083, L095, L111 WORK-ORDER amendments (L080, L088, L108, L109 contain nothing on checklists, recommendations or alignment) and against ROUTINE-CHECKLIST (L003 plus L027, L042, L059, L076, L087, L099 amendments) and QUOTE-OPTIONS (L064). Points (1) and (2) are new: no earlier amendment binds an inspection result per item to a vehicle and turns attention items into recommended work with the customer's accepted or declined answer and a reminder. Point (3) alignment readings is a named set under the L057/L082 typed-results points and adds little beyond them. The sentence 'a search of apps and packages for odometer, brake and alignment finds no match' in the amendment shares the false 'alignment' claim of finding 1."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False search statement. scopeStatement says 'A search of apps and packages on main (tests excluded) finds no match for odometer, brake, alignment or automotive', and the FU-ATLAS-WORK-ORDER amendment in followups.json repeats 'odometer, brake and alignment'. A case-insensitive search on c29862dc1 (tests excluded) finds 'automotive' in apps/web/src/app/app/profile/components/business-builder-constants.ts:145, the Industry & Sector hint shown to the owner (\"E.g. 'Automotive services', 'Healthcare tech', ...\"), and 'alignment' in apps/server/src/modules/business-genome/document-pack/genome-document-pack.formatters.ts:8 (AlignmentType) and in key-cortex-learning.service.ts:589, eval-harness.service.ts:361, constitution-values.service.ts and self-assessment.service.ts. 'odometer' and 'brake' do find nothing. The sentence on 'mechanic' (only inside 'mechanical' and 'mechanism') is also inexact: packages/shared/constitution/MECHANISM-MAP.json carries occupation titles such as '49-9021.00 Heating, Air Conditioning, and Refrigeration Mechanics and Installers'. The substance (no vehicle-trade feature in v1) is unchanged; the stated search result is wrong, as the L048 'as searched' hold was.",
+   "fix": "Reword to: 'odometer' and 'brake' find no match; 'automotive' appears only as an example industry in the Business Builder hint (business-builder-constants.ts:145); 'alignment' only in unrelated senses (the docx AlignmentType and KEY text, not wheel alignment); 'mechanic' only in occupation titles in MECHANISM-MAP.json and 'mechanical' in a comment (apps/web/src/lib/api.ts:451). Make the same change in the followups amendment (followups-r2.json) and re-hash."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 23527 and 23532 say a booking's status is one of PENDING, CONFIRMED, CANCELLED, COMPLETED and NO_SHOW (bookings.service.ts:611-617). That is the list the status-change endpoint accepts; the BookingStatus enum (schema.prisma:43-50) also holds UNCONFIRMED, which the system sets (bookings.service.ts:154). The point (no job stages) is unaffected.",
+   "fix": "Say 'the status a member can set is one of ...' or add UNCONFIRMED."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says there is 'no job with stages, lines, readings or a checklist between the booking and the invoice'. Quotes and invoices do carry description, quantity and price lines; the row texts are precise (no complaint, cause and correction lines per job), only the summary sentence is loose.",
+   "fix": "Say 'no job with stages, complaint-cause-correction lines, readings or a checklist'."
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment says ROUTINE-CHECKLIST is 'the business's own recurring checklist' to be shared, but later amendments already give checklist items a result and a reading: L027 (readings in a checklist item), L042 (inspections per room as a checklist kind), L059 (items each pass, fail or not applicable with a score), L076, L087, L099. Point (1)'s per-item result and measurement restate part of that; what is new is the vehicle binding and the recommended work.",
+   "fix": "Name L027, L042 and L059 in the amendment as the shared checklist item shape and keep the vehicle, the recommendation and the customer's answer as the new part."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts, the 0/4/22 count, 111 cites, roleAccess (every row that uses the generator is the owner with operations write plus settings read; the technician has none), approvals, ownedEvents (booking., quote. emitted and bridged; work_order.* named only as intended), money-limit wording, upload wording (list not claimed complete), rich-text Gmail, 'Mark done', a Service with no staff member as the bookable resource, T&T and licensing UNVERIFIED, no unsourced regulated, safety or licensing claim, and no hidden module counted as coverage.",
+   "fix": "none"
+  }
+ ]
+}
