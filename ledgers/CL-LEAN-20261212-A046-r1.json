@@ -1,0 +1,145 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A046-r1",
+  "ledgerSequence": "A046",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L031",
+  "timestampUtc": "2026-12-12T05:56:13Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L031",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "35-3023.00",
+    "41-2022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "35-3023.00",
+      "title": "Fast Food and Counter Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L031",
+      "authorBatch": "L031",
+      "payload": {
+        "file": "LEAN-35-3023.00-L031.json",
+        "sha256": "3892c4428f706751b30a39fa49572ca317787a453f6e21835c2e8ea8123f28f7",
+        "bytes": 35288,
+        "driveFileId": "1TXNOSwG6CofAE3bjwZ9j-Jk6DgIpG6j2",
+        "receiptFile": "LEAN-35-3023.00-L031-receipt.json",
+        "receiptSha256": "4d31aebf6ac371b0531f0c3ab3226cb1ac75f6f7aeeba2813625be30db39051c",
+        "receiptDriveFileId": "1f8SjtPdYDVvJRHXncBUHuv1YZYzFOaJq"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L031",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-3023.00-L031-reviewer-sonnet-L031.json",
+        "sha256": "61ea519c8646e24404a9106c1356811642886c8a5403554041650e4390b38b7d",
+        "branchPath": "reviews/LEAN/REVIEW-35-3023.00-L031-reviewer-sonnet-L031.json",
+        "driveFileId": "10ZtYTTepr84hW0DoYNDCnR60b7_buqOC",
+        "receiptSha256": "fb54d9f4caa639d11bb0cdfbe10ea7d376c4aef49eda9fa7413fe9de5cb3ca7c",
+        "receiptDriveFileId": "1tcvKprZceNZ9JdofxnmjxcKecPDa_zVq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "The Evidence row's 'with its checklist type' cites v1-modules.ts:585-601, which names the module only; the checklist type is in apps/server/src/modules/evidence/dto/submit-evidence.dto.ts:3. The conclusion (Evidence hidden) is right. Optional fix: cite submit-evidence.dto.ts:3."
+        ]
+      }
+    },
+    {
+      "id": "41-2022.00",
+      "title": "Parts Salespersons",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L031",
+      "authorBatch": "L031",
+      "payload": {
+        "file": "LEAN-41-2022.00-L031r2.json",
+        "sha256": "bb379811be4335279f4289d4ddefeeeb121b5a512788d2d02ef956e9a17f85e1",
+        "bytes": 36748,
+        "driveFileId": "1L8aVFGK7f22e8LdVATSrEiJzbfKEO1OU",
+        "receiptFile": "LEAN-41-2022.00-L031r2-receipt.json",
+        "receiptSha256": "02619ab3dcaa1ad4ecd2415777a3e8cf9b60751bd3a47cc9b411729eb0487bc9",
+        "receiptDriveFileId": "11ygQyWkNvPL3W3_p14moVdPiLGpsKrj0"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L031",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-2022.00-L031r2-reviewer-sonnet-L031.json",
+        "sha256": "1a5077613ea0bec20a5384e01cb7f39939ebd3b7cd4b47d4368e922a1daefc87",
+        "branchPath": "reviews/LEAN/REVIEW-41-2022.00-L031r2-reviewer-sonnet-L031.json",
+        "driveFileId": "11w41H1WFc9l_ErDcsK8Z9zny97SCdZtv",
+        "receiptSha256": "4b367ecb5100a479121cdfece49eda1855b082ee16b17745ea3c1d799e8f154f",
+        "receiptDriveFileId": "1QdX8YJHYXxhCriPssOgOuyG_QOM7i0h1",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-41-2022.00-L031.json, sha256 a808165bfe9b89b827ee40a13425ac3269dcd71e0bc2c65bef0bf69295fe0438, not certified) was held by the same reviewer: its scopeStatement falsely said a description such as 'spare parts' matches no onboarding keyword and falls back to the consulting template (industry-templates.ts:194-195). matchIndustryTemplate matches by substring (industry-templates.ts:183, lower.includes(kw)) and the salon template lists the keyword 'spa' (:67), so 'spare parts' is detected as Salon & Beauty. The author corrected it as r2 (revision {of L031, r 2, reason 'Review HOLD on scopeStatement'}): scopeStatement now says 'spare parts' is detected as Salon through 'spa', names 'auto parts' and 'motor vehicle parts' as the consulting fallback, and states the matcher's reach and the v1 template list in KEY's onboarding card; two r1 minor notes were also acted on (row 20777 cites both barcode keyword lists, commerce-vision.service.ts:141 and visual-classifier.service.ts:59; row 2426 names MULTI_SELECT as a fixed-list workaround); followUp references point to followups-r2.json. The fix is filed as a new draft follow-up, FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (P3, size S, lane server) in followups-r2.json: match whole words, break ties by asking, and test the colliding descriptions. The same reviewer passed r2, diffed it against r1 (every change listed in revision.changes), replayed all ten collisions, and verified on origin/main aa96dcd04 and 16695fb780 that no v1 page reaches the matcher: its one caller, detectBusinessType (onboarding-concierge.service.ts:622), is reached only through the detect-type, chat and welcome concierge routes, whose only web caller (intake-chat-step.tsx:27, 60) is imported by no page, and v1 onboarding has the owner pick the template from a list (key-onboarding-card.tsx:717-775). This is a pre-certification fix, not a supersession: 41-2022.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer caveat on r2: the three concierge routes still exist for any authenticated client with settings write (the welcome route needs none shown), which the dossier words correctly as 'reached through' routes. Not a wrong fact."
+        ],
+        "holdReview": {
+          "file": "REVIEW-41-2022.00-L031-reviewer-sonnet-L031.json",
+          "result": "HOLD",
+          "sha256": "676b05d16cfe432f97a44c5c0c7ca6b7641ec413937ab9e555b4fb9621b96902",
+          "payloadSha256": "a808165bfe9b89b827ee40a13425ac3269dcd71e0bc2c65bef0bf69295fe0438",
+          "branchPath": "reviews/LEAN/REVIEW-41-2022.00-L031-reviewer-sonnet-L031.json",
+          "driveFileId": "1uaYk4PXm6SYBFhq2k_daVHlEg46QnReZ",
+          "receiptSha256": "350f2e850b8cd55c50091108f1186f04915ca5836aba87d600ad11298a76625f",
+          "receiptDriveFileId": "1lbBOs7tRBlwfSXXgJHeFsj6FxAcduIzR"
+        },
+        "fixReview": {
+          "file": "REVIEW-41-2022.00-L031r2-reviewer-sonnet-L031.json",
+          "result": "PASS",
+          "sha256": "1a5077613ea0bec20a5384e01cb7f39939ebd3b7cd4b47d4368e922a1daefc87",
+          "payloadSha256": "bb379811be4335279f4289d4ddefeeeb121b5a512788d2d02ef956e9a17f85e1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L031-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L031; replaces r1's followups.json: adds row FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (P3) and updates the FU-ATLAS-PARTS-CATALOG title and note: MULTI_SELECT named for vehicles on contacts, ProductVariant and MarketplaceListing caveats added, template note restated; FU-ATLAS-LINE-PICKER-PAGING and the amendments unchanged)",
+    "sha256": "345a9cbd021df03b948d70351e7c568647dd6cb02201c3da0369e71764660195",
+    "driveFileId": "1zbD1YvgLEPqaMuI3_f32M6wcjB963mS8",
+    "receiptSha256": "480ce1b461f5ab3705759d0f7271bb0754387e9a13a5d2d97b99fa0fc493332d",
+    "receiptDriveFileId": "1ageVDytFu7u3pNzfOkikMvIdjIcwoxZe",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 60,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A045-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 62
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

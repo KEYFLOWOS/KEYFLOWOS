@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L031",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-3023.00-L031.json",
+  "sha256": "3892c4428f706751b30a39fa49572ca317787a453f6e21835c2e8ea8123f28f7"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 12 selected tasks match exactly on task_statements.csv row, task ID, text and type, and task_ratings.csv IM row and value; the occupation has 27 tasks (17 Core, 10 Supplemental) so the '8 Core, 4 Supplemental of 12' note is right; the 15 omitted tasks are listed with correct rows; the 16 software rows (software_skills.csv:25272-25287) match example and category; relevance.csv:567 matches.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "All 12 product rows are 'partial' and truthful. Every cited path:line was read with git show origin/main:<path>. No hidden capability is called usable: Helpdesk, Procurement, Suppliers, Flows and automations, Evidence, Team performance, Time tracking are named hidden (v1-modules.ts:188-199, 657-686, 816-839, 585-601, 531-547, 234-242) and quick sale and the store order are correctly shown as gated by D-263 (356-373). Absolute claims searched and hold: no 'tendered' or 'change due' anywhere in apps/server/src, apps/web/src or the schema; no kitchen display, order ticket, prep queue or ticket stub; no decrement of InventoryStock from the commerce or invoice code (writers are marketplace, continental-ops, google-drive); no emitter of restaurant. or shift. (only router, bridge and subscription config); CalendarEvent has no repeat field.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: modules are canonical (module-vocabulary.ts:46-61, levels at 72), the Staff preset (team/page.tsx:114, 126) and Front desk and Bookkeeper presets (150-166) are described correctly, money limits are null and labelled as owner choice, the authority matrix is off by default (authority-matrix.types.ts:95-101), licensing is unknown and UNVERIFIED. ownedEvents ['invoice.'] has real emitters (commerce.service.ts:1227, invoice-workflow.service.ts:664), is forwarded (bridge:75) and routed (flow-router.service.ts:27); the unemitted prefixes are correctly not claimed.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups verified against origin/main aa96dcd04 (unchanged on fetch). FU-ATLAS-LINE-PICKER-PAGING is new (absent from WORK-LEDGER, from lean-L001r2 and L002-L030 followups and the research draft; L032 had no followups file) and its claim is true: web caller YES, invoices/new/page.tsx:108 fetchProducts, which calls the products route with no page (client.ts:764-776), the picker is a plain select of names with no search box (new/page.tsx:294-296); the edit page does the same (edit/page.tsx:83) and the quote picker takes shell.products from fetchProducts (use-commerce-shell.ts:66; commerce/page.tsx:579; quotes-panel.tsx:980; form-line-items-section.tsx:100-104), and no web code passes a page or a search to it. Server route YES, commerce.controller.ts:346-356 defaults pageSize 50 and catalog.service.ts:178-187 orders createdAt desc, so only the 50 newest are returned (cap 100). fetchAllProducts (client.ts:783-803) is used by Products, quick-sale and Store only. FU-ATLAS-PARTS-CATALOG is new and accurate: Product has one sku column (schema.prisma:3479) and no part number, fitment, interchange, supersession, bin or barcode field; Warehouse and InventoryStock place stock by location only (5821-5856); a repo search for part number, fitment, interchange, supersession, bin location, shelf and aisle finds no product use. ORDER-TICKET amendment accurate (invoiceNumber 3611, InvoiceItem.description 3674, Product.isActive 3480, product update needs revenue write at commerce.controller.ts:383-386, Staff preset revenue read at team/page.tsx:126) and not covered by the L027 base or the L028 station amendment. RETURN-RESTOCK amendment accurate (DAMAGE 'Damaged/Expired' at inventory-command-center.tsx:1967, suppliers hidden, warranty claim route in continental-ops hidden) and not covered by L005/L021/L028.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Evidence 'with its checklist type' cites v1-modules.ts:585-601, which names the module only; the checklist type is in apps/server/src/modules/evidence/dto/submit-evidence.dto.ts:3. The conclusion (Evidence hidden) is right.",
+   "fix": "Optional: cite submit-evidence.dto.ts:3 for the checklist type."
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L031",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-2022.00-L031r2.json",
+  "sha256": "bb379811be4335279f4289d4ddefeeeb121b5a512788d2d02ef956e9a17f85e1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match (r2 bb379811..., followups-r2 345a9cbd...); lean_check prints LEAN_OK. Diff against r1: only batch, timing, revision, scopeStatement and productGaps differ; within productGaps only rows 20777, 2429, 2425, 2426, 2433 and 2432 differ (20777 and 2426 content, the others the followups.json to followups-r2.json reference). Every change is listed in revision.changes. Duties, tools, journey, records, roleAccess, approvals, ownedEvents and licensing are identical to r1.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Reachability claim VERIFIED from both sides on aa96dcd04 and on current origin/main 16695fb780 (onboarding-concierge, web onboarding and client.ts unchanged between them). Server: matchIndustryTemplate has one caller, onboarding-concierge.service.ts:622 inside detectBusinessType, which is reached only from the detect-type route (controller:120-126), generateConciergeResponse (service:687, chat route :90-97) and getWelcomeMessage (service:958, welcome route :70-72); the flow orchestrator and onboarding-state service use only setup status and state, and no other server module calls those three methods. Web: the only callers of the welcome and chat routes are intake-chat-step.tsx:27, 60, and IntakeChatStep is imported nowhere (no import or dynamic import in apps); the onboarding page mounts KeyOnboardingChatView and ManualSetupStep only; client.ts sendConciergeChat (10680) and conciergeDetectType (10739) have no callers; lib/api fetchConciergeWelcome has one caller, the unmounted intake step. The KEY onboarding card lets the owner pick from the template list and calls autoConfigureFromTemplate by template id (key-onboarding-card.tsx:717-775). apps/voice-agent and the e2e helpers do not matter for a v1 page. No v1 page reaches the matcher, so no HOLD. Caveat: the three routes still exist for any authenticated client with settings write (welcome needs none shown), which the dossier words as 'reached through' routes, correctly.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "scopeStatement now correct: replaying matchIndustryTemplate on the keyword lists gives 'spare parts' -> salon (via 'spa', score 1.1), 'auto parts' and 'motor vehicle parts' -> no match, fallback consulting (194-195), 'auto parts store' -> retail via 'store'. Rows 20777 (both barcode keyword lists, commerce-vision.service.ts:141 and visual-classifier.service.ts:59) and 2426 (MULTI_SELECT, custom-field-definition.dto.ts:9) read true.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-INDUSTRY-MATCH-SUBSTRING: all ten collisions replayed and confirmed: 'spare parts', 'office space', 'spanish lessons', 'chair rental' -> Salon; 'auto repair workshop', 'film production', 'aircraft parts' -> Retail; 'photocopy shop' and 'mediation services' -> Photography; 'tutoring and training' -> Fitness; 'embargo' -> Food; and the tie 'spare parts store' (Salon 1.1, Retail 1.1) goes to Salon, the earlier template. New: absent from WORK-LEDGER (no matchIndustryTemplate, industry-templates or substring row) and from lean-L001r2 and L002-L030 followups (L015 and L021 only note that no hospitality template exists). Priority P3, size S, and the note says plainly that no v1 page reaches the matcher; framing is honest.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "PARTS-CATALOG caveats (ProductVariant sku and attributes with no v1 web writer, MarketplaceListing weight and dimensions in hidden Marketplace, MULTI_SELECT on contacts) match what I found in r1 review. LINE-PICKER-PAGING and the two amendments are unchanged from the verified r1 versions.",
+   "fix": ""
+  }
+ ]
+}

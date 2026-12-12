@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L031",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-2022.00-L031.json",
+  "sha256": "a808165bfe9b89b827ee40a13425ac3269dcd71e0bc2c65bef0bf69295fe0438"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Wrong product fact in scopeStatement: it says a description such as 'spare parts' 'matches no keyword and falls back to the consulting template (industry-templates.ts:194-195)'. matchIndustryTemplate matches by substring (industry-templates.ts:183, lower.includes(kw)) and the salon template has the keyword 'spa' (industry-templates.ts:67), so 'spare parts' contains 'spa' and matches the Salon template (score 1.1), not consulting. I ran every template's keywords against the phrase: 'spare parts' hits only 'spa' (salon). The phrases 'auto parts', 'car parts', 'motor vehicle parts', 'marine parts', 'appliance parts' and 'parts counter' match no keyword and do fall back to consulting (194-195), and 'auto parts store' reaches Retail only through 'store' (157), as the dossier and FU-ATLAS-PARTS-CATALOG note say. The same absolute claim should not be repeated elsewhere.",
+   "fix": "In scopeStatement replace 'spare parts' with a phrase that really matches nothing, for example 'auto parts' or 'motor vehicle parts', or say that 'spare parts' lands on the Salon template through the substring 'spa' (industry-templates.ts:67, 183). Re-issue the dossier with a new hash."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script: all 13 selected tasks match exactly (task_statements.csv row, ID, text, Core type; task_ratings.csv IM row and value); the occupation has 19 Core tasks, so '13 of 19, six left out' is right and the six omitted rows (12110-12117) are correct; the 13 software rows (software_skills.csv:25885-25897) match; relevance.csv:624 matches.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Apart from the scope sentence above, all 13 product rows (all 'partial') are truthful and none calls a hidden capability usable. Checked: procurement, suppliers, contracts, call tasks, KEY voice, community or marketplace, continental-ops and helpdesk are named hidden (v1-modules.ts:180-199, 341-354, 559-563, 657-686, 765-769, 861-869) and the Inventory page drops its Purchase Orders tab (inventory-command-center.tsx:224-226); quick sale is gated by D-263 (356-373); the PreOrder web tab is imported by no page (only its own definition); the b2b-profiles route has no web caller; shipping zones price only store-checkout orders (store-order.service.ts:718); Invoice has no delivery address or date; the quote accept route, convert route, credit note whole-unit check, positive-quantity rule, 'Customer Return' and 'Damaged/Expired' reason codes, plan caps (plans.ts:343, 357, 395, 405, 443) and the plan items (PROGRAMME-PLAN-001.json:1592, 1465, 1496, 13743, 13784, 17364) all read as stated. Absolute claims on part number, fitment, interchange, supersession, bin, shelf and aisle hold in apps/server/src, apps/web/src and the schema.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest (canonical modules, Staff preset revenue read only, null money limits labelled owner choice, authority matrix off by default, licensing unknown and UNVERIFIED). ownedEvents ['invoice.','quote.'] have real emitters (commerce.service.ts:1227, 3431, 2480, 3820; invoice-workflow.service.ts:664), are forwarded (bridge:75-76), and ROLE_HINTS has no 'quote.' rule as stated.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups verified against origin/main aa96dcd04 (unchanged on fetch). FU-ATLAS-LINE-PICKER-PAGING is new (absent from WORK-LEDGER, from lean-L001r2 and L002-L030 followups and the research draft; L032 had no followups file) and its claim is true: web caller YES, invoices/new/page.tsx:108 fetchProducts, which calls the products route with no page (client.ts:764-776), the picker is a plain select of names with no search box (new/page.tsx:294-296); the edit page does the same (edit/page.tsx:83) and the quote picker takes shell.products from fetchProducts (use-commerce-shell.ts:66; commerce/page.tsx:579; quotes-panel.tsx:980; form-line-items-section.tsx:100-104), and no web code passes a page or a search to it. Server route YES, commerce.controller.ts:346-356 defaults pageSize 50 and catalog.service.ts:178-187 orders createdAt desc, so only the 50 newest are returned (cap 100). fetchAllProducts (client.ts:783-803) is used by Products, quick-sale and Store only. FU-ATLAS-PARTS-CATALOG is new and accurate: Product has one sku column (schema.prisma:3479) and no part number, fitment, interchange, supersession, bin or barcode field; Warehouse and InventoryStock place stock by location only (5821-5856); a repo search for part number, fitment, interchange, supersession, bin location, shelf and aisle finds no product use. ORDER-TICKET amendment accurate (invoiceNumber 3611, InvoiceItem.description 3674, Product.isActive 3480, product update needs revenue write at commerce.controller.ts:383-386, Staff preset revenue read at team/page.tsx:126) and not covered by the L027 base or the L028 station amendment. RETURN-RESTOCK amendment accurate (DAMAGE 'Damaged/Expired' at inventory-command-center.tsx:1967, suppliers hidden, warranty claim route in continental-ops hidden) and not covered by L005/L021/L028.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "'the only barcode strings on the server are import column guesses (commerce-vision.service.ts:141)': there is a second such keyword list at apps/server/src/modules/device/visual-classifier.service.ts:59, of the same kind, so the conclusion stands but 'only' is loose.",
+   "fix": "Optional: say 'keyword lists' and cite both."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-PARTS-CATALOG: ProductVariant has its own sku and attributes JSON (schema.prisma:7382-7388) and MarketplaceListing has weight and dimensions (5739-5741), but no v1 web page writes variants (supplier controller only) and the listing is in hidden Marketplace, so 'Product holds one SKU' and 'no dimensions' hold for v1. Custom fields also offer MULTI_SELECT (custom-field-definition.dto.ts:9), so 'several vehicles per customer' is awkward rather than impossible.",
+   "fix": "Optional: add one clause noting variants and the multi-select type in the PARTS-CATALOG title or note."
+  }
+ ]
+}
