@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L107",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-9011.00-L107r2.json",
+  "sha256": "dc93701f08a1acf90219fed6c42b42230463fbb6a88f03d76069d67ce3bd8567"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a7e49c21766b858a2ba458af38968d262c86c21cf542a03308d04279e3f3f9f6"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-9011.00-L107-reviewer-sonnet-L107.json",
+  "sha256": "bbe5b05b4422333e9dceafd1ec208b62c38bdb2ea8d7cfa5fb5e6681d777bf8c",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at origin/main 3603e636e4. Hashes of both r2 payloads and followups-r2.json verified; lean_check run from the origin/atlas-coordination copy printed LEAN_OK for both. A flattened JSON diff of each r2 against r1 shows only the changes the revision field lists (batch, revision, timing.r2Utc, productGapsNote and the listed rows and roleAccess entries), and followups-r2.json differs from r1 only in the CLIENT-MENU-PLAN text, notDrafted line 3, writtenUtc and revision; the TABLE-FLOOR amendment is byte-identical. Re-scanned every string: no string ends mid-sentence and every remaining 'only' is true (checked each). 35-9011.00: the rating rule in productGapsNote was applied row by row across 11163 to 11176: 11167, 11170, 11175 partial on the calendar sign-off, 11168, 11171, 11173 partial on stock records and transfer, and 11163, 11164, 11165, 11166, 11169, 11172, 11174, 11176 missing with no workaround named any more (the 11165, 11166, 11169 pointers to row 11168 are gone, 11166 and 11163 state why a write-off or a per-turn event is around the act). New cites read: calendar-query.service.ts:387-389 (staffId, assigneeId, meta.createdBy of a manual event, reached from calendar.controller.ts create), schema.prisma:3062-3063 (staffId, assigneeId), the 11173 transfer cites (controller 544-553, service 3191-3196, plans.ts 357 and 405), nav-config.ts:216, 220 for the supervisor's revenue read, and the Physical Count Correction reason (inventory-command-center.tsx:1965-1972). The supervisor row now carries revenue read, storefront write, operations write, settings read.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired: 11170 and 11173 are partial with the part the product holds stated and the part it does not hold (the filling and carrying) named; the rule is stated once and applied consistently; the follow-up pointers (L003 FU-ATLAS-ROUTINE-CHECKLIST, L001 FU-ATLAS-SERVICE-CONSUMPTION) exist in earlier drafts. The two r1 minors (event creator, supervisor revenue read) are fixed and the cites hold. Counts of 8 partial and 8 missing are right. A judgement call remains that 11164 (set tables) is missing although set-up is side work, but the note explains that a per-table event names no table; not a hold.",
+   "fix": "none"
+  }
+ ]
+}

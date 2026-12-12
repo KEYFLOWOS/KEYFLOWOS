@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L107",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-3041.00-L107r2.json",
+  "sha256": "0b0b6e4662ba4365994430267ed1951b94c0f77804abca3a2e8d3b1c5b95a120"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a7e49c21766b858a2ba458af38968d262c86c21cf542a03308d04279e3f3f9f6"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-3041.00-L107-reviewer-sonnet-L107.json",
+  "sha256": "e939be045f0ae69e6e719b085f301fba35a9f4447cb985217efa980664e967ab",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at origin/main 3603e636e4. Hashes of both r2 payloads and followups-r2.json verified; lean_check run from the origin/atlas-coordination copy printed LEAN_OK for both. A flattened JSON diff of each r2 against r1 shows only the changes the revision field lists (batch, revision, timing.r2Utc, productGapsNote and the listed rows and roleAccess entries), and followups-r2.json differs from r1 only in the CLIENT-MENU-PLAN text, notDrafted line 3, writtenUtc and revision; the TABLE-FLOOR amendment is byte-identical. Re-scanned every string: no string ends mid-sentence and every remaining 'only' is true (checked each). 35-3041.00: statuses are unchanged (9 partial, 5 missing); the scopeStatement and the amendment now list every place a diet or room can be typed (custom field, contact note, invoice line description, invoice notes) and call none of them a tray check. The amendment's per-item counts were re-searched: the Reports panel, commerce-stats top five (commerce-stats.service.ts:407-425, shown in commerce-tool-results.tsx:425-428), the margin-by-product report (revenue-reporting.service.ts:183-195, preset margin-by-product in the controller list) and the Movements tab (inventory-command-center.tsx:87, 302-303; StockMovement schema.prisma:5866-5878). The margin report is not API-only in the sense of unreachable but no web file requests it: a search of apps/web/src finds no margin-by-product caller and the only page-side component that shows units per product (revenue-intelligence-section.tsx) is imported by no file; the web preset list has eight presets without it. L025 FU-ATLAS-ITEM-SALES-MIX exists in lean-L025. The 11157 explanation, the creator cite and the supervisor revenue read were read and hold.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are repaired. The amendment no longer says 'the only count per item': it names four counts and says none counts meals per person, tray or diet, and the invoice-based ones read PAID invoices only. The diet and room 'only' claims are replaced by complete lists that agree with the 11154 and 11149 rows. The 11157 note gives a true reason the order lines do not make it partial. Minor, not a hold: the amendment calls the commerce-tool-results card the 'KEY commerce card'; it is the rendering of KEY commerce tool results and the wording is acceptable.",
+   "fix": "none"
+  }
+ ]
+}

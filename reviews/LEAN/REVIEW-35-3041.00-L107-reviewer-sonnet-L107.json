@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L107",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-3041.00-L107.json",
+  "sha256": "9ec1bc8be95b7579802c2f74d8244cf40715672d8d87187587196c5fde681b58"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "81e06b2d8748a5e8897861bcc29768b12f41118b592335f68b8d6f884b185792"
+ },
+ "result": "HOLD",
+ "checked": "35-3041.00 only. Hashes verified; lean_check LEAN_OK. Recomputed from the pinned CSVs by script: 14 tasks (13 Core, 1 Supplemental) at task_statements.csv:11152-11165, all 13 Core texts, Task IDs, IM values and both row numbers, the Supplemental 11162 (4.51, seventh by IM), and the 7 software rows 25301-25307 with Hot Technology Y for Facebook, Office, Outlook and Windows, none In Demand. On origin/main 3603e636e4 I read the cited path:line spans with git show: contact custom field and note guards, ContactCustomFields in the form and detail, Invoice.notes and InvoiceItem, DRAFT line edits (controller 1111-1114, service 5564), payments and recordedBy, receipt link, the Revenue by Service / Product panel and its PAID-only query, Reports door needing revenue and analytics, plans.ts limits, stock location and transfer guards, document generator guard and settings door, calendar create and Mark done, Staff and Front desk presets, v1-modules gates, flow-router and bridge prefixes, industry-templates keywords and the seeded Weekly Meal Prep product. Re-ran the absence searches (dietary, allergen, room service, room and bed number, tendered, tip, kitchen display, table, seat) with no hit outside tests. The claim 'today the only count per item is the Revenue by Service / Product report' was tested by searching for other per-item counts. Checked roleAccess (generator only for the supervisor with operations write and settings read), approvals, ownedEvents (invoice. has real emitters; restaurant. correctly listed as emitted by nothing; tray.* not claimed as emitted), licensing UNVERIFIED, no string ends mid-sentence, and rating consistency against L062, L096 and L103 patterns. CLIENT-MENU-PLAN amendment checked for accuracy and novelty against all followups*.json and amendsDrafts in lean-L0* and lean-L1* and WORK-LEDGER.json.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the CLIENT-MENU-PLAN amendment (followups.json): 'today the only count per item is the Revenue by Service / Product panel'. Other per-item counts exist on main: the Inventory page's Movements tab and movement records hold a quantity per product (StockMovement quantityChange; SALE rows written by fulfillment-routing.service.ts:1504; manual adjustments and transfers), and this very dossier says supplies used at a station leave stock by a Manual Adjustment with a note; commerce-stats.service.ts:408-424 returns a top-five count of invoice lines per item; revenue-reporting.service.ts:183 computes units per product in a margin report; the inventory overview carries topProducts with units. All of the invoice-based ones read PAID invoices only, so the substantive point (meals charged, part-paid or served free are missed) survives, but 'the only count per item' is false as written. The brief names this check.",
+   "fix": "Reword to: today the per-item counts are the Revenue by Service / Product panel and the sales-overview top items (both paid invoice lines only) and the stock movement log (units moved by sale, transfer or manual adjustment, with no person served and no diet); none counts meals served by diet."
+  },
+  {
+   "severity": "hold",
+   "text": "'Only' where free text could also carry it. scopeStatement says 'a diet can be kept only in a contact custom field or note', and the amendment says 'a diet can be only a contact custom field or note' and 'a room only free text in the invoice notes'. This dossier's own 11154 row says requirements are typed in the invoice line description, and 11149 says a room or bed can go in invoice notes; a diet or room can equally be typed in a line description, an invoice note, a calendar event or a contact note. So the 'only' statements contradict the dossier's own rows.",
+   "fix": "Say a diet can be kept in a contact custom field or note (one value per contact and field, schema.prisma:2726) or typed in an invoice line description or note, none of which is a list checked against a tray; and say a room can be typed in the invoice notes, a line description or a contact note, with no room field."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11157 (prepare sandwiches, salads, soups, drinks) is missing on the ground that no recipe is held, while 11154 and 11152 already rate the order lines to prepare from as a partial workaround; L096 rates comparable cook rows partial. A reasonable reading keeps it missing because the duty is the preparation itself.",
+   "fix": "State in the row why the order lines of 11154 do not make it partial, or rate it partial."
+  },
+  {
+   "severity": "minor",
+   "text": "Calendar workaround text implies the person must be typed in; on main a manual event stores the creating member as staffId, assigneeId and meta.createdBy (calendar-query.service.ts create path near :388). Status unaffected.",
+   "fix": "Say the event records its creator."
+  },
+  {
+   "severity": "minor",
+   "text": "Supervisor roleAccess has storefront write but no revenue read, though the Inventory door is the Sales hub at revenue read (nav-config.ts:216, 220). Default Staff already has revenue read.",
+   "fix": "Add revenue read for the supervisor row."
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct: all O*NET facts; every status checked is truthful (11152, 11150, 11149, 11151, 11154, 11162, 11158, 11161, 11155 partial, with real workarounds a stated role can reach; 11153, 11156, 11159, 11157, 11160 missing without a named workaround); the Free-plan and Flow figures; payment, receipt and over-payment cites; the document generator is relied on only by the supervisor with operations write and settings read; hidden modules are never called usable; ownedEvents carry only invoice. which has real emitters; 'delivery.' is a taken prefix (L013 delivery.delivered). The amendment is otherwise new against L050, L077, L013, L021 and WORK-LEDGER (no tray, diet or room-service row there).",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,176 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A122-r1",
+  "ledgerSequence": "A122",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L107",
+  "timestampUtc": "2026-12-12T16:16:14Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L107",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "35-9011.00",
+    "35-3041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "35-9011.00",
+      "title": "Dining Room and Cafeteria Attendants and Bartender Helpers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L107",
+      "authorBatch": "L107",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-35-9011.00-L107r2.json",
+        "sha256": "dc93701f08a1acf90219fed6c42b42230463fbb6a88f03d76069d67ce3bd8567",
+        "bytes": 43408,
+        "driveFileId": "1sQFe4ylLYSq2zgfcvWsSkgfabSovxSZd",
+        "receiptFile": "LEAN-35-9011.00-L107r2-receipt.json",
+        "receiptSha256": "5f44062b00d6c3e8fdbc8636272d3ca26596c13f450ea2bcd8fa015351a94b23",
+        "receiptDriveFileId": "1N62VuMKv6onr88FKevI2S59amD9rr-pK"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L107",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-9011.00-L107r2-reviewer-sonnet-L107.json",
+        "sha256": "2ead142f1ca3935faaf7bf675e2becfce768afbe6b79ee30c4cb6bf6db3f3c50",
+        "branchPath": "reviews/LEAN/REVIEW-35-9011.00-L107r2-reviewer-sonnet-L107.json",
+        "driveFileId": "10Oyb2ZUzLnFMzr8fNki__s6MvzOAIxVx",
+        "receiptSha256": "f170f7de5c7b359c96c2e8bc106b5b1285bca5583b2479fbe1173fe00b4c2684",
+        "receiptDriveFileId": "1Y_ueHL8V4V3Y8YwneZeY7DLArZZOSBdB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 59.8, relevance.csv:571). The r1 payload (LEAN-35-9011.00-L107.json, sha256 a078e8efc36c4a792379cbd969c0c3d412322d40c6798d1654303a711a4555eb, not certified) was held by the same reviewer: rows 11170 and 11173 were rated missing although each followUp named a workaround that a sibling row (11167, 11168) rated partial. The fix: the author corrected it as r2 (revision {of L107, r 2}): one rating rule is stated in productGapsNote and applied to all rows; 11170 (side-work sign-off) and 11173 (store-room-to-counter stock transfer) are partial; rows still missing name no workaround; calendar rows say an event records its creator (calendar-query.service.ts:387-389); the supervisor gains revenue read for the Inventory door (nav-config.ts:216, 220). The same reviewer passed r2. Rated set: all 16 Core tasks; the 7 Supplemental tasks are left out with their reasons. Gaps (from the r2 dossier): 8 partial (11178, 23929, 11168, 11170, 11173, 11167, 11171, 11175), 8 missing (11169, 11165, 11163, 11164, 11166, 11172, 11176, 11174); 0 covered. Pre-certification fix, not a supersession: 35-9011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r2 reviewer note, not a hold: 11164 (set tables) stays missing although set-up is side work; the dossier explains that a per-table event names no table."
+        ],
+        "holdReview": {
+          "file": "REVIEW-35-9011.00-L107-reviewer-sonnet-L107.json",
+          "result": "HOLD",
+          "sha256": "bbe5b05b4422333e9dceafd1ec208b62c38bdb2ea8d7cfa5fb5e6681d777bf8c",
+          "payloadSha256": "a078e8efc36c4a792379cbd969c0c3d412322d40c6798d1654303a711a4555eb",
+          "branchPath": "reviews/LEAN/REVIEW-35-9011.00-L107-reviewer-sonnet-L107.json",
+          "driveFileId": "1LG2OpOMuqX12K0yI54WR7hdu3UyS1XPQ",
+          "receiptSha256": "2690f540f25b2a76f01ac62f16025305a4852e4c814f9a72eb4241713b2a894f",
+          "receiptDriveFileId": "1sBaGM-d1Dbz8NCxK3hW-KdOg253DuVJX"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-9011.00-L107r2-reviewer-sonnet-L107.json",
+          "result": "PASS",
+          "sha256": "2ead142f1ca3935faaf7bf675e2becfce768afbe6b79ee30c4cb6bf6db3f3c50",
+          "payloadSha256": "dc93701f08a1acf90219fed6c42b42230463fbb6a88f03d76069d67ce3bd8567"
+        }
+      }
+    },
+    {
+      "id": "35-3041.00",
+      "title": "Food Servers, Nonrestaurant",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L107",
+      "authorBatch": "L107",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-35-3041.00-L107r2.json",
+        "sha256": "0b0b6e4662ba4365994430267ed1951b94c0f77804abca3a2e8d3b1c5b95a120",
+        "bytes": 41792,
+        "driveFileId": "14o3fh7P-FfGCR_2stnxlT26rZxtYnyj2",
+        "receiptFile": "LEAN-35-3041.00-L107r2-receipt.json",
+        "receiptSha256": "e8e0eaa359df6329a83a04caefdb0e656bbf1d7bb038a14e81e387a07c26007b",
+        "receiptDriveFileId": "12_-U-zdcFBUyk4t11HlazakfMK2akMv8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L107",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-3041.00-L107r2-reviewer-sonnet-L107.json",
+        "sha256": "d1ce9250fc3d78d373c033fde31ee711b2a3f0f7716418d59d97d301caf4850c",
+        "branchPath": "reviews/LEAN/REVIEW-35-3041.00-L107r2-reviewer-sonnet-L107.json",
+        "driveFileId": "1NvAgXmKnke-dGPaIFKb1Dy-AancmRA1p",
+        "receiptSha256": "8480dbb678dd82c7d621957418e771aba5568f903e29fe1ce28c839c97284205",
+        "receiptDriveFileId": "1OPUMGU3IVs0kF4PYWNI3geeabTrNE1xt",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 59.0, relevance.csv:570). The r1 payload (LEAN-35-3041.00-L107.json, sha256 9ec1bc8be95b7579802c2f74d8244cf40715672d8d87187587196c5fde681b58, not certified) was held by the same reviewer: the CLIENT-MENU-PLAN amendment called the Revenue by Service / Product panel 'the only count per item', and the dossier said a diet or room could be kept 'only' in one place, contradicting its own rows 11154 and 11149. The fix: the author corrected it as r2 (revision {of L107, r 2}) with followups-r2.json: every place a diet or room can be kept is listed (custom field, contact note, invoice line description, invoice notes); 11161 and the amendment name four per-item counts (the Revenue by Service / Product panel, the commerce stats top five, the margin report, which no web page shows, and the Inventory Movements tab), none of which counts meals per person, tray or diet; 11157 explains why order lines do not make it partial; the calendar creator (calendar-query.service.ts:387-389) and the supervisor's revenue read are added. The same reviewer passed r2. Rated set: all 14 tasks (13 Core and the one Supplemental, 11162). Gaps (from the r2 dossier): 9 partial (11152, 11150, 11149, 11151, 11154, 11162, 11158, 11161, 11155), 5 missing (11153, 11156, 11159, 11157, 11160); 0 covered. Pre-certification fix, not a supersession: 35-3041.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r2 reviewer minor, not a hold: the amendment calls the commerce-tool-results card the 'KEY commerce card'; it renders KEY commerce tool results, and the wording is acceptable."
+        ],
+        "holdReview": {
+          "file": "REVIEW-35-3041.00-L107-reviewer-sonnet-L107.json",
+          "result": "HOLD",
+          "sha256": "e939be045f0ae69e6e719b085f301fba35a9f4447cb985217efa980664e967ab",
+          "payloadSha256": "9ec1bc8be95b7579802c2f74d8244cf40715672d8d87187587196c5fde681b58",
+          "branchPath": "reviews/LEAN/REVIEW-35-3041.00-L107-reviewer-sonnet-L107.json",
+          "driveFileId": "1f7quTGRvfj6_THlei9hruBuQStkwFzML",
+          "receiptSha256": "954a0e93944e7ede5a09cba81edd07122b484e86abc00951172fe6e929318787",
+          "receiptDriveFileId": "1k5OvZECF0xlRzUvx0rzru9YAdqQ6PuH0"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-3041.00-L107r2-reviewer-sonnet-L107.json",
+          "result": "PASS",
+          "sha256": "d1ce9250fc3d78d373c033fde31ee711b2a3f0f7716418d59d97d301caf4850c",
+          "payloadSha256": "0b0b6e4662ba4365994430267ed1951b94c0f77804abca3a2e8d3b1c5b95a120"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L107-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L107; supersedes followups.json, which the r1 reviews read)",
+    "sha256": "a7e49c21766b858a2ba458af38968d262c86c21cf542a03308d04279e3f3f9f6",
+    "driveFileId": "1X76y7ZXaPWjuNlCq8Tv7Bqk-LbGs9NJs",
+    "receiptSha256": "ea5585e35adc5a1085ba2ceed1d80933b31bca72eb62f58fb69ec2bcb21d48d0",
+    "receiptDriveFileId": "1vVGl6CxRXIgXlgNMM71EFbi-gF0g-dyf",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-ups.",
+      "Two amendments: CLIENT-MENU-PLAN (L050: a tray ticket per person with diet and destination, a check before it leaves, delivered and collected times, and a count of diet meals served) and TABLE-FLOOR (L035: the busser's clear-and-reset step with who and when, and the time to turn a table).",
+      "followups-r2.json supersedes followups.json (it changes only the CLIENT-MENU-PLAN text, a notDrafted line, writtenUtc and revision; the r2 reviewer passed it). Cites were checked at origin/main 3603e636e4."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:570-571); tier B counts as tier A does in v1_leanCertified.",
+    "35-9011.00 and 35-3041.00 r1 were each held by the same reviewer and fixed as r2; each r1 HOLD is kept as notes.holdReview. The PASS reviews and both HOLD reviews are kept in reviews/LEAN.",
+    "No new follow-ups.",
+    "Two amendments: CLIENT-MENU-PLAN (L050: a tray ticket per person with diet and destination, a check before it leaves, delivered and collected times, and a count of diet meals served) and TABLE-FLOOR (L035: the busser's clear-and-reset step with who and when, and the time to turn a table).",
+    "Finding: revenue-intelligence-section.tsx, the only component that shows per-product units, is imported nowhere, and no web page requests margin-by-product (r2 review of 35-3041.00).",
+    "followups-r2.json supersedes followups.json, recorded as LEAN-L107-followups.json. Cites were checked at origin/main 3603e636e4."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 212,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A121-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 214
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L107",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-9011.00-L107.json",
+  "sha256": "a078e8efc36c4a792379cbd969c0c3d412322d40c6798d1654303a711a4555eb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "81e06b2d8748a5e8897861bcc29768b12f41118b592335f68b8d6f884b185792"
+ },
+ "result": "HOLD",
+ "checked": "35-9011.00 only. Hashes verified; lean_check LEAN_OK. Recomputed from the pinned CSVs by script: 23 tasks (16 Core, 7 Supplemental) at task_statements.csv:11166-11188, every Core task text, Task ID, IM value and both row numbers, the 7 out-of-scope Supplemental ids and rows, the IM ranking and the '13th equal' tie of 11176 and 11177, the 6 software rows 25308-25313 with Hot Technology Y for Facebook, Excel and Windows and none In Demand. On origin/main 3603e636e4 I read about 90 cited path:line spans with git show: invoice, payment and refund controller guards, Payment.recordedBy, receipt link, over-payment message, plans.ts Free and Flow limits, stock adjust and transfer guards and movements, owned-location check, calendar create and Mark done, CalendarEvent fields, document generator guard and Outputs tab, Staff and Front desk preset scopes, nav-config doors, v1-modules entries (waitlist, payroll, store, evidence, automations, key_flows), booking statuses and the no-staff Service booking path, flow-router and bridge prefixes, T&T rule ids. Re-ran the absence searches (diet, room, tendered, tip, table, seat, floor, section) and found no hit outside tests. Checked roleAccess (document generator only with operations write and settings read; attendant relies on none of it), approvals, ownedEvents (invoice. has real emitters; restaurant., shift., table. are correctly listed as emitted by nothing), licensing UNVERIFIED, no string ends mid-sentence, and rating consistency against L062, L035 and L096. The TABLE-FLOOR amendment in followups.json was checked for accuracy and novelty against every followups*.json and amendsDrafts key in lean-L0* and lean-L1*, and against WORK-LEDGER.json on main.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Rows rated missing whose own followUp names a workaround. Row 11170 (fill beverage or ice dispensers) is missing, yet its followUp says 'signing it off as side work is row 11167', and the 11167 row rates exactly that sign-off partial: a dated calendar event marked done (calendar.controller.ts:448-451, event-drawer.tsx:302-306), with 'fill ice' named in its own duty list. Row 11173 (carry food, dishes, trays, silverware from kitchens or supply departments to the counter) is missing, yet its followUp says moving counted stock from a store room to a counter 'is the stock transfer of row 11168', a workaround the 11168 row rates partial. 11175 (clean, polish, mop) is rated partial on the same calendar sign-off, so 11170 is inconsistent with it and with L062 18747 and L096 18727, which rate cleaning partial. Under the brief, a row that offers a workaround but is marked missing is a wrong gap status.",
+   "fix": "Rate 11170 partial with the 11167 calendar sign-off as its workaround (physical filling not held), and either rate 11173 partial through the stock transfer or delete the transfer from its followUp and say no workaround reaches the carrying. Re-check 11166 (broken dishes can be written off with the Damaged/Expired reason, which its followUp already says) and 11163 for the same pattern, and state in the notes why a per-spill or per-table event is or is not a workable sign-off."
+  },
+  {
+   "severity": "minor",
+   "text": "Calendar workaround text says the attendant's name must be typed because the dialog sends no staff member. On main a manual event is stored with staffId and assigneeId set to the creating member and meta.createdBy (calendar-query.service.ts, create path near :388). The workaround is therefore slightly stronger than written; the status is unaffected.",
+   "fix": "Say the event records the member who created it and keep the typed name only for a different person."
+  },
+  {
+   "severity": "minor",
+   "text": "Supervisor roleAccess lists storefront write but no revenue read, while the 11168 row says the Inventory door is the Sales hub at revenue read (nav-config.ts:216, 220, every-module check at :445). The Staff default already gives revenue read, so the claim holds for the default preset only.",
+   "fix": "Add revenue read for the supervisor row."
+  },
+  {
+   "severity": "note",
+   "text": "TABLE-FLOOR amendment checked and accurate: the schema holds no table, seat, floor or section model (only DocumentSection, schema.prisma:7081), no table or seat term appears in apps/server/src or apps/web/src outside tests, booking statuses are as cited (schema.prisma:43-50), and the base row L035 does name table.seated and table.cleared. It is new: L035 item 3 has only the 'needs bussing' status word, and no earlier amendment holds the busser list, the cleared-and-reset record or the turn time; WORK-LEDGER has nothing on it. No hold from followups.json for this dossier.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct: every O*NET fact, the invoice and payment cites, the Free-plan figures (5 invoices, 50 contacts, 25 products, 0 warehouses; Flow unlimited, 100, 3), the walk-in quick sale limits, the document generator guard and settings door, hidden-module treatment (waitlist, payroll, evidence, flows treated as not counted, none called usable), and the refund-approval statement (refund route and markPaymentRefunded read no approval).",
+   "fix": "none"
+  }
+ ]
+}
