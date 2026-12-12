@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L129",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.05-L129r2.json",
+  "sha256": "f5a21e3d72348dc0d1c609e325beb2343205e348f30410a00d9b9ddfad00f861"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a3e4fb1cce4762451049671cb754bac4bbe5883ec9012993fc870d54319f8ba3"
+ },
+ "result": "PASS",
+ "checked": "29-1229.05 r2: Delta recheck against r1 by script (flattened field diff): only the listed changes plus authorSession, batch, derivedFrom and timing housekeeping differ; lean_check LEAN_OK. Changed fields only: approvals row for employer programme (quote acceptance wording), scopeStatement mechanism-map count 21 to 20 (reproduced: 20 lines in packages/shared/constitution/MECHANISM-MAP.json, total 39 in 11 files), row 17221 booking-completed text (invoice.paid job and Do Not Contact). Verified on eb57145971: accept must carry termsVersion and is refused on mismatch (commerce.service.ts:2675, 3282-3291) while only status and acceptedAt are written (:2645-2650); invoice.paid and DNC cites as in the 21-2021.00 recheck. Counts 0 covered, 2 partial, 13 missing recounted by script; no follow-up row proposed, which stays correct.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are fixed; no new false absolute. 17214 and 17225 remain partial as in r1.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": [
+  {
+   "id": "(none proposed)",
+   "verdict": "correct",
+   "text": "No new row or amendment; unchanged."
+  }
+ ]
+}

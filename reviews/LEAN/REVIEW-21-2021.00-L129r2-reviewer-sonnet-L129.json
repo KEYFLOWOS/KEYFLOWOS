@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L129",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-2021.00-L129r2.json",
+  "sha256": "88de7a3d6b0f08ef27806a12091fe8759d1fd42b212d972c933487645fb36242"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a3e4fb1cce4762451049671cb754bac4bbe5883ec9012993fc870d54319f8ba3"
+ },
+ "result": "PASS",
+ "checked": "21-2021.00 r2: Delta recheck against r1 by script (flattened field diff): only the listed changes plus authorSession, batch, derivedFrom and timing housekeeping differ; lean_check LEAN_OK. Changed fields only: 12976 partial to missing (text now matches certified L125r2 17101, L123r2 9393, L128r2 24020), productGapsNote and scopeStatement counts recounted by script (0 covered, 6 partial, 11 missing), rows 12980 and 12991 (Do Not Contact and invoice.paid text), followUp pointers to followups-r2.json. Verified on eb57145971: invoice.paid job (review-solicitation.service.ts:54-66, 132-145, dedupe 262-271); DNC refusal by id and by email (transactional-email.service.ts:465-468, 489-492); confirmations and reminders go through sendCustomerNotification/emailService.send with contactId so the flag stops them (flow.listener.ts:414-431, 462, 615; bookings.service.ts reminder passes contactId); the CRM tasks, rebook obligation and rebooking notification contain no doNotContact read (grep of bookings, flow cross-module-agent, booking-optimizer, crm addTask); followups-r2 row text and note re-read.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are fixed and no new false absolute appears; the 'none of which reads the flag' claim reproduces by search. Earlier minor findings (NONPROFIT line 6 wording) are unchanged and remain minor.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": [
+  {
+   "id": "FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS",
+   "verdict": "NEW and admissible",
+   "text": "Row now names the per-contact Do Not Contact flag with what it does and does not stop, and requires the switch to cover the invoice.paid review job. No duplicate in WORK-LEDGER, PROGRAMME-PLAN-001 or any followups*.json (unchanged from r1)."
+  }
+ ]
+}

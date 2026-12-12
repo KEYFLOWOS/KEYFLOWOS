@@ -1,0 +1,176 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A144-r1",
+  "ledgerSequence": "A144",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L129",
+  "timestampUtc": "2026-12-12T20:02:38Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L129",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "21-2021.00",
+    "29-1229.05"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "21-2021.00",
+      "title": "Directors, Religious Activities and Education",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L129r2",
+      "authorBatch": "L129",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-2021.00-L129r2.json",
+        "sha256": "88de7a3d6b0f08ef27806a12091fe8759d1fd42b212d972c933487645fb36242",
+        "bytes": 67873,
+        "driveFileId": "1TebVszk52gol5DhJCxDi2LA4UNnm4vAl",
+        "receiptFile": "LEAN-21-2021.00-L129r2-receipt.json",
+        "receiptSha256": "981906ff293c27caa6435fc7c77afb475b2715faf05fe65bed827d053596fc06",
+        "receiptDriveFileId": "1ogGz6mgz97qm98T5fK1FmZwDjO_Qy3tN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L129",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-2021.00-L129r2-reviewer-sonnet-L129.json",
+        "sha256": "cfe106e8ffa5651a86a428107662d52e2942b263387fb0ad08de772456ea4e40",
+        "branchPath": "reviews/LEAN/REVIEW-21-2021.00-L129r2-reviewer-sonnet-L129.json",
+        "driveFileId": "16I3xC3P9R737nsK3ulYAT9no_ExCEto6",
+        "receiptSha256": "4c52e3cf377d12e75d45f8c34c1795cae38c12ca67a18520af23b012f29bb522",
+        "receiptDriveFileId": "1RH8yAxip2RZp73NjeMlvVOcJnREyc7ue",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 49.6, relevance.csv:290). The r1 payload (LEAN-21-2021.00-L129.json, sha256 24bd9b38118f799f34e6ecd1071606102ff85654cef316eab67dcb334390ef4b, not certified and not uploaded) was held by the same reviewer: row 12976 (\"Train and supervise\" religious education instructional staff) was rated partial, against certified L125r2 17101, L123r2 9393 and L128r2 24020, which rate the same wording missing; and rows 12980 and 12991 and the follow-up text claimed that a member of a confidential session is sent a review request and that nothing keeps sessions out of review requests, which is false because the per-contact Do Not Contact flag stops them. The fix (r2, author-L129r2): 12976 is rated missing; 12980 and 12991 say Do Not Contact stops the booking-completed and review-request emails and the member's confirmations and reminders (transactional-email.service.ts:465-468, 489-492), but not the two CRM tasks, the rebook reminder or the rebooking notification, none of which reads the flag; both rows name the review job that a paid invoice schedules. Counts moved from 7 partial / 10 missing to 6 partial / 11 missing. The same reviewer rechecked r2 (flattened field diff against r1; only the listed changes and housekeeping differ) and passed it. Rated set: all 17 Core tasks (task_statements.csv:5722-5738); the 2 Supplemental tasks (12992, 12990) are left out with their reasons. Gaps (from the r2 dossier): 6 partial (12975, 12983, 12979, 12986, 12991, 12985), 11 missing (12977, 12978, 12980, 12982, 12976, 12981, 12987, 12984, 20750, 12988, 12989); 0 covered. Pre-certification fix, not a supersession: 21-2021.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer note on r2 (fix none): both r1 holds are fixed and no new false absolute appears; the earlier minor (NONPROFIT line 6 wording) is unchanged and stays in the review files as backlog."
+        ],
+        "holdReview": {
+          "file": "REVIEW-21-2021.00-L129-reviewer-sonnet-L129.json",
+          "result": "HOLD",
+          "sha256": "8530e5588e34373bda4feedbcdcdc198c2b0b7f48a44c656a9ed7f96fb9bd5a9",
+          "payloadSha256": "24bd9b38118f799f34e6ecd1071606102ff85654cef316eab67dcb334390ef4b",
+          "branchPath": "reviews/LEAN/REVIEW-21-2021.00-L129-reviewer-sonnet-L129.json",
+          "driveFileId": "1eLaCz_zO9jTJCf6rY8GIPfoI3xc_Joi9",
+          "receiptSha256": "c93c77489ddfde33cedf55626606890895f08af63142dc3e7fd50459f435261a",
+          "receiptDriveFileId": "1LDAH4wyqgU7PpmOCN7Gwgo3NSOthAyi8"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-2021.00-L129r2-reviewer-sonnet-L129.json",
+          "result": "PASS",
+          "sha256": "cfe106e8ffa5651a86a428107662d52e2942b263387fb0ad08de772456ea4e40",
+          "payloadSha256": "88de7a3d6b0f08ef27806a12091fe8759d1fd42b212d972c933487645fb36242"
+        }
+      }
+    },
+    {
+      "id": "29-1229.05",
+      "title": "Preventive Medicine Physicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L129r2",
+      "authorBatch": "L129",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1229.05-L129r2.json",
+        "sha256": "f5a21e3d72348dc0d1c609e325beb2343205e348f30410a00d9b9ddfad00f861",
+        "bytes": 65635,
+        "driveFileId": "1XWsZeyT4CcbkUVDBg1RzbiVwIs1GlUSc",
+        "receiptFile": "LEAN-29-1229.05-L129r2-receipt.json",
+        "receiptSha256": "b2c6675899b3ad9a84d4b090fed361092c962b2a5bff97c6fe5a1bf788a3ecc1",
+        "receiptDriveFileId": "1i4p2W-tLLnTsyksau9Pu4pg9V6bP62on"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L129",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1229.05-L129r2-reviewer-sonnet-L129.json",
+        "sha256": "9cb9fc35aaf8257f6796414ca802adeddf8cb2fa9c3396776ad52a64c7093579",
+        "branchPath": "reviews/LEAN/REVIEW-29-1229.05-L129r2-reviewer-sonnet-L129.json",
+        "driveFileId": "1DJqBvDv0H_u7mJeI5YLqaUxsNOxJinEk",
+        "receiptSha256": "9a29290c7113550ae0c3b7c96aaaac5aab99582d1597dc226889411084416130",
+        "receiptDriveFileId": "1icUCEC3019YG3S5LC-B5BASSJGbt_lU5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 49.6, relevance.csv:463). The r1 payload (LEAN-29-1229.05-L129.json, sha256 c0d3633da48412755bbdf55dae6d5e3fe3bddc40f47d114dbd99f1cad205531d, not certified and not uploaded) was held by the same reviewer: the quote-acceptance approvals row (accepting a programme or contract with an employer) said the public link records the terms version, but only acceptedAt and the status are stored; and the mechanism-map count was given as 21 lines, not 20. The fix (r2, author-L129r2): the row says the terms version is checked (commerce.service.ts:3282-3291, 2675) but only acceptedAt and the status are stored (:2645-2650); the mechanism map is 20 lines. Ratings are unchanged. The same reviewer rechecked r2 (flattened field diff against r1; only the listed changes and housekeeping differ) and passed it. Rated set: all 15 Core tasks (task_statements.csv:9236-9250); the occupation has no Supplemental task. Gaps (from the r2 dossier): 2 partial (17214, 17225), 13 missing (17222, 17212, 17217, 17220, 17218, 17219, 17216, 17211, 17224, 17213, 17223, 17221, 17215); 0 covered. Pre-certification fix, not a supersession: 29-1229.05 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer note on r2 (fix none): both r1 holds are fixed; no new false absolute; 17214 and 17225 remain partial as in r1."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1229.05-L129-reviewer-sonnet-L129.json",
+          "result": "HOLD",
+          "sha256": "7a901503354835a6b042b3d87303edbf120cb8d0aa805cdc4cf5b3264abf98fb",
+          "payloadSha256": "c0d3633da48412755bbdf55dae6d5e3fe3bddc40f47d114dbd99f1cad205531d",
+          "branchPath": "reviews/LEAN/REVIEW-29-1229.05-L129-reviewer-sonnet-L129.json",
+          "driveFileId": "1gZyYyvwGP9eqiwW1CYTtZyGK04Aon7xe",
+          "receiptSha256": "832ca1a6f85b014c599ebf84c2838fc6fc8332c6bc2fda9e43394dd336456e0d",
+          "receiptDriveFileId": "1wBglT1W9esNg8069bikiM3ZXkWTpulJb"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1229.05-L129r2-reviewer-sonnet-L129.json",
+          "result": "PASS",
+          "sha256": "9cb9fc35aaf8257f6796414ca802adeddf8cb2fa9c3396776ad52a64c7093579",
+          "payloadSha256": "f5a21e3d72348dc0d1c609e325beb2343205e348f30410a00d9b9ddfad00f861"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L129-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L129; supersedes followups.json)",
+    "sha256": "a3e4fb1cce4762451049671cb754bac4bbe5883ec9012993fc870d54319f8ba3",
+    "driveFileId": "1Qws45jhz6aBGojW0HmMrKkP9WarK5qqJ",
+    "receiptSha256": "acda139649bcc5f8f300b1008adcb02cc180f532b981fbc754f8b493b2af8670",
+    "receiptDriveFileId": "1oLdW3rBnzYhF4tF8Vrejw3Kl4BAZvmIT",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up row, admitted by the reviewer after a duplicate check against WORK-LEDGER, PROGRAMME-PLAN-001 and every earlier followups file.",
+      "FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS (new): a per-service switch that stops review requests, completion emails, feedback and rebook tasks, and rebook reminders after confidential sessions such as counselling; today the per-contact Do Not Contact flag stops only the emails, and the invoice.paid listener schedules its own review_request job (review-solicitation.service.ts:54-66, 132-145, sent under the booking's dedupe key :262-271), which the switch must also cover.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L129-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit eb57145971."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:290 and :463); tier B counts as tier A does in v1_leanCertified.",
+    "21-2021.00 and 29-1229.05 r1 were held and fixed as r2; each r1 HOLD is kept as notes.holdReview. The r2 PASS reviews and both HOLD reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Both r2 payloads name their authorSession as session_017o9EBhgSujo8htk3tDp9Gr/author-L129r2 (the L129 author's revision pass; r1 by author-L129). Neither is the reviewer or the recorder.",
+    "One new follow-up row, admitted by the reviewer after a duplicate check against WORK-LEDGER, PROGRAMME-PLAN-001 and every earlier followups file.",
+    "FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS (new): a per-service switch that stops review requests, completion emails, feedback and rebook tasks, and rebook reminders after confidential sessions such as counselling; today the per-contact Do Not Contact flag stops only the emails, and the invoice.paid listener schedules its own review_request job (review-solicitation.service.ts:54-66, 132-145, sent under the booking's dedupe key :262-271), which the switch must also cover.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L129-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit eb57145971."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 256,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A143-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 258
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

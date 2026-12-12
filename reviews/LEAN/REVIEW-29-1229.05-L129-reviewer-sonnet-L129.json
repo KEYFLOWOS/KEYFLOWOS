@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L129",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.05-L129.json",
+  "sha256": "c0d3633da48412755bbdf55dae6d5e3fe3bddc40f47d114dbd99f1cad205531d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "440fa4cb7552a89937def5630ded98341115b5a684bdeff81bf70fae557d581e"
+ },
+ "result": "HOLD",
+ "checked": "29-1229.05 (Preventive Medicine Physicians): sha256 of all three files; lean_check LEAN_OK; by script against the pinned CSVs all 15 Core task texts and importances, task_statements and task_ratings row cites, the 17222/17212/17215 ranks and the four-way tie at 4.21, 29 software rows (8 Hot, 0 In Demand, 9 listed, 20 left out, names matched) and occupation_data:463; every path:line cite read on eb57145971; the term counts by script (epidemi, surveillance, immunis, vaccin, occupational health, public health and population health 0; preventive 1; screening 4 lines in 2 files; physician 1; hazard 3; medical 39 lines in 11 files) and the onboarding matcher replay; D-381, D-395, D-396 (1) and (5), D-399 and OQ-MD-02 text; Settings > Compliance, the consent service and route, recordConsent and the healthcare-privacy route for web callers; the upload content types; the quote-acceptance path; Time Off filing and approval levels; roleAccess (physician holds operations write and settings read for the generator, nurse has operations read only), ownedEvents (booking. only, all emitted and bridged); the 2 partial rows (17214, 17225) and the 13 missing rows against certified L125r2 29-1229.02, L123 18404, L118r2 7815, L117r2 10975/10978, L088r2 1764, L104r2 9196; no follow-up row is proposed, so the notDrafted lines and the referenced drafts and plan ids were checked for existence.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim, approvals row 'Accept a programme or contract with an employer': 'a quote can be accepted by the client at a public link that records the terms version and acceptedAt (commerce.controller.ts:1255-1260)'. The terms version is checked, not recorded: the public accept route requires the body's termsVersion and refuses with 400 when it is missing and 409 quote_terms_changed when the quote was edited since (commerce.controller.ts:1254-1269; quote-workflow.ts:211-235), but the only fields written on acceptance are status and acceptedAt (commerce.service.ts:2398-2409; Quote model schema.prisma:3547, 3565 has no accepted-terms-version field).",
+   "fix": "Say 'records the acceptance time (acceptedAt) after checking that the customer accepted the terms version the link showed; the version is not stored'."
+  },
+  {
+   "severity": "hold",
+   "text": "Count not reproducible by script, scopeStatement: 'medical finds 39 lines in 11 files, among them ... 21 occupation lines in the mechanism map data file'. The total 39 and 11 files reproduce, but packages/shared/constitution/MECHANISM-MAP.json has 20 matching lines (all 'occupation' lines, 11-9111.00), not 21; the other 19 lines make up the 39.",
+   "fix": "Change '21 occupation lines' to '20 occupation lines'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 17221 and 17216 list the booking-completed follow-ups correctly and leave the review request to OQ-A2-03, but do not mention the per-contact Do Not Contact flag (contact page; enforced in transactional-email.service.ts:465-468) that already stops the booking-completed and review-request emails to one contact. Not a false claim here because no row says nothing can stop them, but the FU row in followups.json (reviewed with 21-2021.00) must name it.",
+   "fix": "Optional: add one clause naming the flag in 17221."
+  },
+  {
+   "severity": "minor",
+   "text": "The 2 partial rows were tested hard. 17214 (supervise or coordinate staff) matches L123 18404 and L118r2 7815 exactly in wording and rating. 17225 (provide hazard information by message) is the generous one, but L088r2 1764 and L104r2 9196 certify comparable informing rows as partial and the dossier's reverse check against L125r2 17108 is sound. I found no missed partial: 17222, 17219, 17224, 17223, 17211 and 17215 are directing, teaching, conferring, planning or speaking, and 17212, 17213, 17218 are missing by D-395 and D-396 (1).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 15 Core tasks, importances, row cites and ranks; tools and Hot/In Demand counts; roleAccess honest (document generator used only by the role holding operations write, settings read as the door; nurse deliberately read only); Time Off needs operations write to file and decide (approval-request.service.ts:105-121) and moves no bookings; filing levels for Refund (revenue write); upload list is written with 'among others' and matches uploads.controller.ts:9-20; recordConsent and the healthcare-privacy consent route have no web caller, Settings > Compliance is reachable and not hidden; Contracts, Client portal, Events, Campaigns and Social are deferred and not counted; ttNote and licensing are UNVERIFIED and state only D-396 (5), which says the two beta businesses operate under the Medical Board of Trinidad and Tobago; no statute, 'regulated' or health-law claim; D-395/D-396 restrictions applied to every clinical row; no row calls a hidden capability usable.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": [
+  {
+   "id": "(none proposed)",
+   "verdict": "correct: no new row and no amendment",
+   "text": "Every gap is restricted by D-395/D-396 (1), held by an existing draft or plan item that exists in the cited batch or plan, or recorded as not drafted with a reason. The only draft the review-request gap could use is FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS from the other dossier of this batch, and OQ-A2-03 stays the owner question for a medical business."
+  }
+ ]
+}

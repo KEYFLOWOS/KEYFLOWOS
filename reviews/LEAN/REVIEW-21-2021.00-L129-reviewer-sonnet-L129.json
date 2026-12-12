@@ -1,0 +1,54 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L129",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-2021.00-L129.json",
+  "sha256": "24bd9b38118f799f34e6ecd1071606102ff85654cef316eab67dcb334390ef4b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "440fa4cb7552a89937def5630ded98341115b5a684bdeff81bf70fae557d581e"
+ },
+ "result": "HOLD",
+ "checked": "21-2021.00 (Directors, Religious Activities and Education): sha256 of all three files; lean_check LEAN_OK; by script against the pinned CSVs all 17 Core task texts, importances, task_statements and task_ratings row cites, the 12977/12975/12989 ranks, 18 software rows (10 Hot, 4 In Demand, 9 listed, 9 left out, all named correctly) and occupation_data:290; every path:line cite (about 190 unique) read on eb57145971 (origin/main 0c7e9a74ba changes only 34 server files, same-line edits, no docs change); the four review-request/completion paths read in full (review-solicitation.service.ts, flow.listener.ts, cross-module-agent.service.ts, booking-optimizer.service.ts, transactional-email.service.ts send()); V1_HIDDEN_MODULES for Events, Goals, Budgets, Projects, Procurement, Campaigns, Social, WhatsApp, Automations; the five zero-hit and non-zero term counts (religio 1, curricul 1, denominat 8, newsletter 21, nonprofit 15) and the onboarding matcher replay (all 12 phrases score 0, fall back to Consulting); the 7 partial rows rated against certified L123r2 9393, L125r2 17101, L128r2 24020, L117r2 10978/10981, L123 18404, L118r2 7815; roleAccess/approvals filing levels (documents.controller.ts:21, approval-request.service.ts:16-23, 105-121), ownedEvents emitters and bridge prefixes; the new row FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS against WORK-LEDGER.json and PROGRAMME-PLAN-001.json on origin/main, all 131 followups*.json files in lean-L0*/L1* and the research drafts.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, row 12976 ('Train and supervise religious education instructional staff', 3.88) is rated partial. The O*NET task is training and supervising, which the dossier itself calls teaching and judgement ('training them and observing their teaching is teaching and judgement, missing as L125r2 row 17101 rated training'); the half it rates partial, 'who teaches which class', is not in the task text. Certified rows rate the same wording missing: L125r2 17101 ('Train or supervise ... health professionals'), L123r2 9393 ('Train and supervise support staff'), L128r2 24020 ('Train staff and volunteers'); L123 18404 and L118r2 7815 are partial because their task text is 'supervise or coordinate' and 'direct and coordinate'. Under the RATING RULE (teaching and supervising judgement are missing unless keeping a record or schedule is itself the duty) this row is missing. The count becomes 0 covered, 6 partial, 11 missing.",
+   "fix": "Set 12976 to missing with the same 'around it' content (team invites, bookable staff, calendar training day, handbook from the generator, the Not held list) and the rationale of L125r2 17101; update productGapsNote (counts 6/11, partial list, the 'shared workaround' sentence that names 12976 among the partial rows) and the count in scopeStatement."
+  },
+  {
+   "severity": "hold",
+   "text": "False product claim by omission, rows 12980 and 12991 (and the row text in followups.json): 'so a member who came for confidential counselling and has an email on file is sent a review request three days later' and 'Not held: a way to keep confidential sessions out of review requests and follow-up tasks'. A per-contact switch exists on v1 pages: Contact > 'Do Not Contact' (contact-detail-info.tsx:146-193, 433-438; contact-form.tsx:915-928), and TransactionalEmailService.send() refuses every customer email, the booking-completed email and the review-request email included, to a contact marked do-not-contact (transactional-email.service.ts:427-468; both senders pass contactId, flow.listener.ts:421-430 and review-solicitation.service.ts:215-225). So the two emails are stoppable per contact today; what is not stoppable is the CRM feedback task, the 'Suggest rebooking' task, the 42-day rebook obligation and the rebooking notification, and the flag also silences every other customer email (confirmations, reminders, invoices) to that person. The brief for this batch required checking for a per-contact switch; neither dossier row nor followups.json names it.",
+   "fix": "In rows 12980 and 12991 and in the FU row's 'Today' text, name the per-contact Do Not Contact flag and what it does and does not stop, and make the case for the per-service switch on that basis (blunt: it also stops invoices and reminders to that contact, and does not stop the tasks, the rebook obligation or the notification). The new row stays admissible after that edit (see followUpVerdicts)."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS describes the review request as scheduled on booking.completed only. ReviewSolicitationService also schedules one on invoice.paid (review-solicitation.service.ts:61-90, 'review_invoice_<id>'), so for a priced counselling session a paid invoice still sets off a review request after the booking-completed path is switched off; the dedupe key merges the two only when the booking is COMPLETED.",
+   "fix": "Add to the row that the per-service switch must also cover the invoice.paid review-request path."
+  },
+  {
+   "severity": "minor",
+   "text": "ttNote says the NONPROFIT entity type is 'declared as an input (trinidad-compliance-rules.ts:6)'. Line 6 declares entityType?: string; NONPROFIT is not named there. The conclusion (no rule reads entityType) holds.",
+   "fix": "Say 'the checklist declares an entityType input (:6) that no rule reads'."
+  },
+  {
+   "severity": "minor",
+   "text": "The 7 original partial rows were tested hard. 12975 (recruit volunteers; cf. L078r2 1135, L049 18921), 12983 (schedule events), 12991 (arrange visits; cf. L117r2 10981), 12985 (publicity by mailings; cf. L117r2 10978), 12986 (revenue and cost analysis done in part by the Reports page; cf. L110r2 8867) and 12979 (orders, speakers, rooms) stand. The missing rows 12977, 12978, 12980, 12981, 12982, 12984, 12987, 12988, 12989, 20750 are consistent with certified rows and I found no missed partial.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 17 Core tasks, importances and row numbers; tools (9 of 18, 10 Hot, 4 In Demand); term counts and the matcher replay; every path:line I read (document generator at operations write with the director holding operations write and settings read; calendar dialog fields; Mark done; Gmail rich text and no attachment; one booking per contact; the 1359-1373 and 1636-1640 booking rules; deposit only in publicCreateBooking; contact search fields; smart-list filters; six notification types; staff caps 1/5/unlimited on Free/Flow/KEY Assistant; 'Only their book'; approval filing levels; ownedEvents booking. and expense. both emitted and bridged); hidden-module statuses are right and none is counted as coverage; ttNote and licensing are UNVERIFIED with no statute, licence or regulated claim; every referenced Lnnn draft exists in its batch and every referenced WORK-LEDGER and PROGRAMME-PLAN id exists.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": [
+  {
+   "id": "FU-ATLAS-SENSITIVE-SERVICE-FOLLOWUPS",
+   "verdict": "NEW, admissible after the text fix above",
+   "text": "No duplicate: WORK-LEDGER.json (638 id rows) holds only FU-REVIEW-REQUEST-CONSENT (:5330, do-not-contact and consent checks on review-request paths; no per-service switch) and OQ-A2-03 (:9188, review requests for a medical business; its recommended answer is a business-tier default, not a per-service switch); PROGRAMME-PLAN-001.json holds nothing on review-request or follow-up suppression; no followups*.json holds a per-service or per-contact stop (SERVICE-PREP-INSTRUCTIONS L100/L102/L113 add text to the confirmation and aftercare, SERVICE-CONSENT L001 is a pre-service check, OUTBOUND-CALL-LIST L070 skips Do Not Contact in a call list, L075/L113/L117 only cite the review email). Verified on eb57145971: booking.completed with a contact triggers the review email (review-solicitation.service.ts:38-44, needs contact.email :138), the booking-completed email (flow.listener.ts:705-718), the feedback task and the Suggest-rebooking task (cross-module-agent.service.ts:932-968), the 42-day rebook obligation (bookings.service.ts:87, 524-528, 726) and the rebooking notification (booking-optimizer.service.ts:528-596); Service holds no such field (schema.prisma:3794-3822); type-level preferences are per business (transactional-email.service.ts:314-316, 422-425). The only existing per-contact stop is Do Not Contact, not named in the row (see hold)."
+  }
+ ]
+}
