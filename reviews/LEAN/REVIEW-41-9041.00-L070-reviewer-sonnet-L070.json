@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L070",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9041.00-L070.json",
+  "sha256": "44d1b40e9dbf0cd01a3281d60b6c420548096ecdc96377dd81d81095970d0703"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "521a8255ff059c2c1bc42b6314066bcbddcc83f94b0d2652a044c02e99fe117f"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in scopeStatement: 'no place where Do Not Contact stops a call or an email'. Do Not Contact does stop emails: TransactionalEmailService.send refuses any send whose contactId, or whose recipient email matching a contact, is marked do-not-contact (apps/server/src/modules/notifications/transactional-email.service.ts:427-495, 'refusing ... marked do-not-contact'), and it carries the v1 booking emails (bookings.service.ts:447-452, contactId passed), quote notifications (quote-notifications.listener.ts:80-206) and review requests (review-solicitation.service.ts:217); the autopilot reminder loop skips such contacts (delegation-loop.service.ts:571, 923, 996, 1069, 1151, 1225), the delivery queue and flow executor filter them (delivery-queue.service.ts:1293; automation-executor.service.ts:413), and hidden campaigns exclude them (email-marketing.service.ts:373). The contact page's own confirmation says all channels stop sending automated messages (contact-detail-info.tsx:187). What is true, and what the gap rows (4619, 4626, 4624) and FU-ATLAS-OUTBOUND-CALL-LIST part 6 say, is narrower: no door a member uses (the Call and WhatsApp buttons contact-detail-header.tsx:446-470, the Gmail composer send commerce.controller.ts:1588-1595 to gmail.service.ts:981, quote and invoice send, the contact composer through ai-message-sender.service.ts) reads or warns on the flag, and smart-list rules and the list route cannot filter on it. The same confirmation also promises that outbound buttons warn before each action (contact-detail-info.tsx:187), which is untrue and worth a mention.",
+   "fix": "Reword the scopeStatement sentence to: 'no door a member uses to call or email (Call and WhatsApp buttons, Gmail composer and document sends) reads Do Not Contact, although automated system emails skip a marked contact (transactional-email.service.ts:465)'. Optionally note in the FU-ATLAS-OUTBOUND-CALL-LIST today-text that the dialog text over-promises."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently against origin/main 9f09892fa7: hashes match; lean_check LEAN_OK. O*NET: all 12 tasks (8 Core, 4 Supplemental; ids, text, type, importance, rows task_statements.csv:12406-12417, IM rows 108522-108621) exact; the 7 tools rows (software_skills.csv:26643-26655, 13 rows) and description (occupation_data.csv:639) are exact. Other claims hold: consent records are written only by ConsentService.recordConsent, called only by POST consent (omnichannel.controller.ts:236-252); the web recordConsent (omnichannel.ts:150-165) has no caller; Settings > Compliance only GETs (compliance/page.tsx:59-60). logCommunication (client.ts:1156) has no page caller and the panel handler is unused (contact-detail.tsx:156). Smart-list rules are as cited (contact-lists.tsx:265-276) and the list route takes no doNotContact query (crm.controller.ts:511-544). Call tasks, Campaigns, Sequences, inbox, WhatsApp Cloud, KEY voice and Events are in V1_HIDDEN_MODULES at the ranges cited, the Calls menu is behind salesPack (nav-config.ts:201), and none is counted as coverage. 'Only their book' is cited correctly (team/page.tsx:615; crm.service.ts:820). Booking row is right: the in-app form requires a staff member (booking-form.tsx:245) and the overlap check uses the service when none (bookings.service.ts:1371-1373). Document generation is cited at operations write (documents.controller.ts:21) and no role in roleAccess uses it. Front desk and Staff preset descriptions are right. ownedEvents contact., quote., booking. have emitters and bridge patterns. Licensing and T&T notes are UNVERIFIED and accurate.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The Lists panel is on the reachable Contacts page, but the contact_lists table is inventoried under the hidden marketing module (v1-modules.ts:731). The dossier treats the panel as v1-reachable, which is right for the screen; a short note that the list table is shared with hidden Campaigns would be clearer.",
+   "fix": "Optional note."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-OUTBOUND-CALL-LIST is new: no WORK-LEDGER row (only FU-REVIEW-REQUEST-CONSENT, which it references) and no earlier draft holds a call list, call outcomes, a script or Do Not Contact on the call and email doors; L005 INTERACTION-LOG (single logged call), L006 CALL-CYCLE (field visit round), L019 QUESTIONNAIRE (interview samples), L049 COMPOSER-HIDDEN-ROUTE and the research SERVICE-CONSENT are correctly referenced. It proposes no auto-dialling, recording or provider traffic (and cites D-384 correctly). Its Today text is accurate for member doors, but part 6 should be read with the repaired scope sentence: the flag is already honoured on automated email. The note added to FU-ATLAS-INTERACTION-LOG (L005) is additive and builds on L056.",
+   "fix": "Add one clause to part 6 that automated system emails already skip the flag (transactional-email.service.ts:465)."
+  }
+ ]
+}

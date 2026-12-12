@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L070",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9041.00-L070r2.json",
+  "sha256": "cc2319052c63d33371061d66f85c2bc132d852940715be12feff2f05d3f93c44"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "8904acadd59f166bad6c71d118a8704587c86d69b2c626c38c8e6985b900fa45"
+ },
+ "priorReview": {
+  "file": "REVIEW-41-9041.00-L070-reviewer-sonnet-L070.json",
+  "sha256": "0297066de76ab57b2da9626df04c227db8d3f3c08332937c3f94b18f12ae14f2"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck: hashes match, lean_check LEAN_OK. Diff of r2 against r1 shows only scopeStatement, productGaps 4619 and 4626, productGapsNote, timing and the added revision changed, exactly as the revision lists; every changed row was re-read. New cites verified on origin/main: commerce.controller.ts:1683 (quote email gmail.sendEmail) and :1807 (invoice email gmail.sendEmail) go straight to GmailService.sendEmail (gmail.service.ts:981) with no doNotContact read anywhere in the controller, so 'quote and invoice email sends go through the same Gmail send with no check' is true; transactional-email.service.ts:465 refuses a DNC contact; bookings.service.ts:447-452 passes contactId; delegation-loop.service.ts:571 and delivery-queue.service.ts:1293 skip DNC contacts; contact-detail-info.tsx:189 carries the 'outbound buttons will warn' text; v1-modules.ts:732 is the contact_lists table under the marketing module. The scope sentence is now true and no new false claim is introduced. followups-r2.json: only revision and the OUTBOUND-CALL-LIST title changed; part 6 now limited to member doors and states automated email already honours the flag; still new, no auto-dialling or provider traffic. The r1 hold is repaired.",
+   "fix": "none"
+  }
+ ]
+}

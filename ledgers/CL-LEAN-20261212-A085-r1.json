@@ -1,0 +1,169 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A085-r1",
+  "ledgerSequence": "A085",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L070",
+  "timestampUtc": "2026-12-12T10:43:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L070",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9013.00",
+    "41-9041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9013.00",
+      "title": "Farmers, Ranchers, and Other Agricultural Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L070",
+      "authorBatch": "L070",
+      "payload": {
+        "file": "LEAN-11-9013.00-L070r2.json",
+        "sha256": "df712f7488d0c1fcce7142c66549521f3240391e2234df438010a98bf256d077",
+        "bytes": 43035,
+        "driveFileId": "1dW3QtFk1todGVZ2RgFtbakGJc3y8JF2f",
+        "receiptFile": "LEAN-11-9013.00-L070r2-receipt.json",
+        "receiptSha256": "ba5997166a6b35b167e2f60bde6ee4a9633b24d5990fe5588a167519e76c67a0",
+        "receiptDriveFileId": "1xl9eAtUTGU6Cqo9z3ddGH8XHSqWNCgmT"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L070",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9013.00-L070r2-reviewer-sonnet-L070.json",
+        "sha256": "4d7328ea7fd34a845f8aa8e92d6b41db8be32685bca7fd9cdf17aa7c5b156ee1",
+        "branchPath": "reviews/LEAN/REVIEW-11-9013.00-L070r2-reviewer-sonnet-L070.json",
+        "driveFileId": "1I4qUfvyajm9DIAWpG2ULLilhTWhCPhu1",
+        "receiptSha256": "846a8995e9b8a7a3476116985ed3a18672c0885444a6cc8153ca68807a28fe1b",
+        "receiptDriveFileId": "1jHj8OnumGYNGw69KnZNOPTHYNvYodKoP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9013.00-L070.json, sha256 6d6bef4dc5bfb8ccb77ad052f23ee8563c83ffeb53a8585e9bc505f348d598fb, not certified) passed review first time. r2 exists only because the batch follow-ups were revised to followups-r2.json after the 41-9041.00 hold (revision {of L070, r 2}): r2 changed only row 21370's followUp pointer, from followups.json to followups-r2.json. The same reviewer rechecked r2 by diff and passed it (only productGaps 21370 followUp and the added revision differ; FU-ATLAS-FARM-PRODUCTION-RECORD is unchanged in followups-r2.json). The null-importance rows 21394-21399 have no task type or rating in O*NET 31.0 (verified: no task_ratings.csv row of any scale for those task ids). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 11-9013.00 was never lean-certified before.",
+        "minorFindings": [
+          "No minor finding on r1 or r2 changes the payload; the r1 review notes stay in the review file."
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-9013.00-L070-reviewer-sonnet-L070.json",
+          "result": "PASS",
+          "sha256": "59cd4d19786e2625afaa86972d8418e6b7b32b294e8f5ea3ed7e3f45559e7ab5",
+          "payloadSha256": "6d6bef4dc5bfb8ccb77ad052f23ee8563c83ffeb53a8585e9bc505f348d598fb",
+          "branchPath": "reviews/LEAN/REVIEW-11-9013.00-L070-reviewer-sonnet-L070.json",
+          "driveFileId": "1PbXfsOgZlPYqey1PMEPB78QEZQ07TrpV",
+          "receiptSha256": "cf2b15d86e9a14dc3c41b901e62879648a175476a46598e27ba80fa64537333d",
+          "receiptDriveFileId": "1cCaMe_BH3Q5aUbZPzugG9yliQrvX3p_z",
+          "note": "r1 PASS on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9013.00-L070r2-reviewer-sonnet-L070.json",
+          "result": "PASS",
+          "sha256": "4d7328ea7fd34a845f8aa8e92d6b41db8be32685bca7fd9cdf17aa7c5b156ee1",
+          "payloadSha256": "df712f7488d0c1fcce7142c66549521f3240391e2234df438010a98bf256d077"
+        }
+      }
+    },
+    {
+      "id": "41-9041.00",
+      "title": "Telemarketers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L070",
+      "authorBatch": "L070",
+      "payload": {
+        "file": "LEAN-41-9041.00-L070r2.json",
+        "sha256": "cc2319052c63d33371061d66f85c2bc132d852940715be12feff2f05d3f93c44",
+        "bytes": 37759,
+        "driveFileId": "1weOlY5y_hQyr_v0guazril3JDkVIZFN4",
+        "receiptFile": "LEAN-41-9041.00-L070r2-receipt.json",
+        "receiptSha256": "121402f70c01dc8108e5a2921d256affa2f55385e3e60fe3d95df304421989af",
+        "receiptDriveFileId": "18n8KRWD4OZQUWD-Yhtc698Glw9KFVyn8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L070",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-9041.00-L070r2-reviewer-sonnet-L070.json",
+        "sha256": "579bc691ca2393124b9fc8548c61d04fcf2168a458b0a831d089c8bec294d5aa",
+        "branchPath": "reviews/LEAN/REVIEW-41-9041.00-L070r2-reviewer-sonnet-L070.json",
+        "driveFileId": "1SECduin_HSKWW2MlMy2AvOCfV4kDyzS3",
+        "receiptSha256": "dc78e2d4231e434b7eb923ce36da97e73b9b5f459056b2b65185dabb388e699a",
+        "receiptDriveFileId": "17y3TGICFKtDYJ0oV11HDdcxRo6aUekmq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-41-9041.00-L070.json, sha256 44d1b40e9dbf0cd01a3281d60b6c420548096ecdc96377dd81d81095970d0703, not certified) was held by the same reviewer: the scopeStatement said there was no place where Do Not Contact stops a call or an email, which was false: automated email refuses marked contacts (transactional-email.service.ts:465; booking emails via bookings.service.ts:447-452), and the reminder loop and delivery queue skip them (delegation-loop.service.ts:571; delivery-queue.service.ts:1293). The fix: the author corrected it as r2 (revision {of L070, r 2}): no member-used door reads the flag (the Call and WhatsApp buttons; the Gmail composer; quote and invoice email sends through gmail.sendEmail, commerce.controller.ts:1683, 1807); smart-list rules cannot filter on it; the Do Not Contact confirmation promises warnings the buttons do not give (contact-detail-info.tsx:189). Consent records are written only by an API route no page calls, and Settings > Compliance only lists them (verified). No auto-dialling or provider traffic is proposed. The same reviewer passed r2 (delta recheck; only scopeStatement, productGaps 4619 and 4626, productGapsNote, timing and the added revision differ, as the revision lists). Pre-certification fix, not a supersession: 41-9041.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "No minor finding on r2; the r1 review notes stay in the review file."
+        ],
+        "holdReview": {
+          "file": "REVIEW-41-9041.00-L070-reviewer-sonnet-L070.json",
+          "result": "HOLD",
+          "sha256": "0297066de76ab57b2da9626df04c227db8d3f3c08332937c3f94b18f12ae14f2",
+          "payloadSha256": "44d1b40e9dbf0cd01a3281d60b6c420548096ecdc96377dd81d81095970d0703",
+          "branchPath": "reviews/LEAN/REVIEW-41-9041.00-L070-reviewer-sonnet-L070.json",
+          "driveFileId": "16SkE6Tx8bjIAhqxAfQLBLwqAWSKMN8E0",
+          "receiptSha256": "5bbd6c7ddb9ed66057971b48e74676eed6366fb85ba5864825f7487d9c275807",
+          "receiptDriveFileId": "1vA9uhTwbDEEUB7l2dy_krSPCe49pMQJn"
+        },
+        "fixReview": {
+          "file": "REVIEW-41-9041.00-L070r2-reviewer-sonnet-L070.json",
+          "result": "PASS",
+          "sha256": "579bc691ca2393124b9fc8548c61d04fcf2168a458b0a831d089c8bec294d5aa",
+          "payloadSha256": "cc2319052c63d33371061d66f85c2bc132d852940715be12feff2f05d3f93c44"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L070-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L070; replaces r1's followups.json, sha256 521a8255ff059c2c1bc42b6314066bcbddcc83f94b0d2652a044c02e99fe117f: part 6 of FU-ATLAS-OUTBOUND-CALL-LIST narrowed in r2 to member doors)",
+    "sha256": "8904acadd59f166bad6c71d118a8704587c86d69b2c626c38c8e6985b900fa45",
+    "driveFileId": "1cDY-iH2mdUQ9qxC7fpfZN-DBVZuRMagf",
+    "receiptSha256": "348b10806f4c648535548aa6ccc32a2d7966d3fd72532e43d55833f741a63b20",
+    "receiptDriveFileId": "1hCxlg_yNibhRH0J8dj3_gzbg__cT0Xzj",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Two new rows, verified new: FU-ATLAS-FARM-PRODUCTION-RECORD (needs an owner scope ruling first; farms are outside the D-263 wedge, BUILD-MAP-001.md:1270) and FU-ATLAS-OUTBOUND-CALL-LIST (part 6 narrowed in r2 to member doors). The notes on FU-ATLAS-INTERACTION-LOG (L005) and FU-ATLAS-PESTICIDE-USE-RECORD (L045) are additive. The r2 reviewer confirmed the cited lines still match at origin/main 2476b5bfb1."
+    ]
+  },
+  "batchNotes": [
+    "41-9041.00 r1 was held by the same reviewer and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. 11-9013.00 r1 passed and was reissued as r2 only to repoint row 21370's followUp to followups-r2.json; its entry keeps the r1 PASS review as notes.priorReview. The PASS reviews and r1 reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-FARM-PRODUCTION-RECORD (owner scope ruling first; farms are outside the D-263 wedge, BUILD-MAP-001.md:1270) and FU-ATLAS-OUTBOUND-CALL-LIST (part 6 narrowed in r2 to member doors) are verified new; the notes on INTERACTION-LOG (L005) and PESTICIDE-USE-RECORD (L045) are additive. The r2 reviewer confirmed the cited lines still match at origin/main 2476b5bfb1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 138,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A084-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 140
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

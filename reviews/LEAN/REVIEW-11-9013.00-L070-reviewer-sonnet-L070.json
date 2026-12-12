@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L070",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9013.00-L070.json",
+  "sha256": "6d6bef4dc5bfb8ccb77ad052f23ee8563c83ffeb53a8585e9bc505f348d598fb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "521a8255ff059c2c1bc42b6314066bcbddcc83f94b0d2652a044c02e99fe117f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified independently against origin/main 9f09892fa7: hashes match; lean_check LEAN_OK. O*NET: all 16 selected tasks (ids, text, type, importance, task_statements and task_ratings rows) exact; the 30 tasks are task_statements.csv:588-617 (19 Core, 1 Supplemental, 10 untyped); the 20 IM rows are task_ratings.csv:4815-4986; tasks 21390-21399 have no task type and no row of any scale in task_ratings.csv, so the null importance on 21394-21397 and 21399 and the null type are correct; every left-out task cited with its importance (21372 4.20, 21373 4.11, 21376 4.00, 21384 3.75, 21377 3.95, 21385 3.72, 21389 3.13, 21387 3.44, 21388 3.09) is exact; the 9 tools rows (software_skills.csv:1786-1861, 76 rows) and the description (occupation_data.csv:30) are exact.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Product claims hold: a schema search for the 17 farm words finds nothing; Inventory quantity is Int (schema.prisma:5853); stock-tracked invoice lines must be whole (commerce.service.ts:894) and untracked lines two decimals; stock adjust needs a reason code and a note for MANUAL at storefront write (marketplace.controller.ts:531-540); Product has no unit (3470-3490); FREE has warehouses 0 (plans.ts:357); debtPaymentsDue = 0 (safe-to-spend.service.ts:128); Weekly Financial Briefing is named (financial-briefing-scheduler.service.ts:244-261); calendar events are bookings write, Mark done exists (event-drawer.tsx:305), the v1 dialog has no repeat or assignee; Loans Payable seeded (chart-of-accounts-seeder.service.ts:73); every V1_HIDDEN_MODULES range cited (141-869) lands on the module named and none is counted as coverage; NAV-B-HIDE caveat stated. Statuses (16 partial, 0 covered) are honest. No absolute claim found false: no payment-terms, upload, booking-resource, composer or document-generator claim is made. roleAccess uses real module keys and the Staff, Bookkeeper presets as cited, judgement rows are labelled; approvals have null limits and say so; ownedEvents invoice., quote., bill., expense., product. all have emitters (commerce.service.ts:1227, 3431, 2480; expenses.service.ts:687, 692, 894; catalog.service.ts:433) and bridge patterns; licensing UNVERIFIED and T&T note UNVERIFIED with the checklist cites accurate (trinidad-compliance-rules.ts:19-76).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-FARM-PRODUCTION-RECORD is new: absent from WORK-LEDGER (361 follow_ups; no farm, crop, livestock, harvest or herd row) and from every followups*.json in lean-L001r2, L002-L069 and the research drafts; it is correctly separated from L040 PRODUCE-INTAKE (buyer side), L022 ANIMAL-RECORD (customers' animals), L046 PRODUCTION-ORDER and L045 PESTICIDE-USE-RECORD. The claim that a farm is outside the D-263 wedge is accurate (BUILD-MAP-001.md:1270: a T&T service business getting paid faster from WhatsApp) and is correctly put as owner ruling first. The addition to FU-ATLAS-PESTICIDE-USE-RECORD (field in place of rooms, pre-harvest interval) is additive and does not contradict L045.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Nursery stock counted by whole units is called a workaround in 21371; this is fine, but 'no unit of measure' on Product should be read with Product.inventoryMode and outOfStockBehavior (schema.prisma:3487-3490) existing for stock behaviour; no claim is wrong.",
+   "fix": "Optional."
+  }
+ ]
+}

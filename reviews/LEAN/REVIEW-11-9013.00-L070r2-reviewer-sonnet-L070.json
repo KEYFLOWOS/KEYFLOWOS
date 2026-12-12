@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L070",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9013.00-L070r2.json",
+  "sha256": "df712f7488d0c1fcce7142c66549521f3240391e2234df438010a98bf256d077"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "8904acadd59f166bad6c71d118a8704587c86d69b2c626c38c8e6985b900fa45"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9013.00-L070-reviewer-sonnet-L070.json",
+  "sha256": "59cd4d19786e2625afaa86972d8418e6b7b32b294e8f5ea3ed7e3f45559e7ab5"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck: hashes match, lean_check LEAN_OK. Diff against r1 shows only productGaps 21370 followUp (followups.json to followups-r2.json) and the added revision changed, as stated; FU-ATLAS-FARM-PRODUCTION-RECORD is unchanged in followups-r2.json. r1 PASS stands.",
+   "fix": "none"
+  }
+ ]
+}
