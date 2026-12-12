@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L128",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1031.03-L128r2.json",
+  "sha256": "fd5fda53f894eb9772ced347f42eb0ccc9959f14b20a87f948b725885b365990"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3ee088326ec647ad0ea1c644785637258dc40f29b1ed17dbf064ac01ec5d80bf"
+ },
+ "priorReview": {
+  "file": "REVIEW-19-1031.03-L128-reviewer-sonnet-L128.json",
+  "sha256": "c336997f448b1cd910317d1c9c48d3b92fa441c9778b5d5efc79dd69c3bfde00",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 19-1031.03 r2 on c29862dc1. Hash verified, lean_check LEAN_OK. A structural diff against r1 shows only batch, authorSession, timing.r2Utc, the revision field, approvalsNote, ownedEventsNote and the product text of row 3686; every status is unchanged and the count is 0 covered, 4 partial, 15 missing. approvalsNote: the type-to-module map (approval-request.service.ts:15-25), the fallback to operations (:112-121) and operations write for approve, reject, delegate and escalate (approval.controller.ts:134-135, 153-154, 172-173, 204-205) are exact; the Approvals page form (approvals/page.tsx:146-147, 384-393) is the only caller of createApprovalRequest in apps/web, so 'the one web page with a form that files a request' is true; the expenses-write example is correct. Row 3686: Gmail ingestion upserts KEY inbox threads and adds messages (gmail-ingestion.service.ts:165, 204), the KEY inbox (v1-modules.ts:806-811) and Message intake inbox (:200-208) are both hidden, and inbox/page.tsx:18 redirects to /app/key-inbox. ownedEventsNote: grep of apps/server/src for 'visitor.' outside specs gives exactly three lines (flow-router.service.ts:86, :136, flow-role-subscriptions.config.ts:335), none an emitter. 27-1022.00 and followups.json are unchanged by hash; grep of 27-1022.00 finds no 'files no approval' and no 'no v1 page shows received email' wording, and no 'visitor.' claim. No new false absolute found.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 minors are repaired accurately; the revision field lists every change.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L128",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1022.00-L128.json",
+  "sha256": "a5fc61fa21fe7b3fee1b43583d94ee10b1cc8bd878fd560b92373083e33550b2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3ee088326ec647ad0ea1c644785637258dc40f29b1ed17dbf064ac01ec5d80bf"
+ },
+ "result": "PASS",
+ "checked": "Fashion designers 27-1022.00. Hashes verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 16 task rows (13 Core, 3 Supplemental) with Task ID, text, type, importance and both row numbers; 11 tools rows; 29 software rows with 14 Hot Technology and 7 In Demand; the 'above N of the 13 Core' counts for 13026 (11), 13028 (7), 13025 (3, equal 1); the four left-out Supplemental tasks. Product: ~110 path:line cites read on c29862dc1 (git archive, no checkout), among them commerce.controller product, tier-prices, quote, accept, payment, Gmail send and cost-profile routes (GET and PATCH vs the panel's POST), product-form-modal (500 chars, https link, no upload), use-products refusal, contact form ageGroup and pricing tier, expenses (contact summary, ledger by contact, Client picker), calendar and bookings controllers, booking-form staff requirement, Booking and Service schema, InventoryStock and plans.ts warehouses 0, document-taxonomy entries, documents.controller operations write, nav-config 247/270-279/335, approval-request.service and approval.controller, team presets, autonomy and AI-grant labels, flow bridge and catalog emitters, industry matcher. Every v1-modules.ts deferral cited (events 222, projects 512, procurement and suppliers 658/676, store 357, portal 697, marketing 725, community 765, flows 841) is a V1_HIDDEN_MODULES entry and none is counted as coverage. Absolute claims re-run by script on the tree: garment, textile, care label, lookbook, line sheet, tech pack, swatch, sample garment 0; fashion 2, apparel 1, mood board 1, fabric 25, sketch 2; onboarding matcher replay for 13 phrases reproduced exactly. Rating recount by script: 0 covered, 5 partial (13015, 13020, 13022, 13026, 13028), 11 missing; consistent with L091 tailors (design and adapt missing), L093 and L097 and the tour rows under the stated physical-act rule. Document generator: owner holds operations write and settings read; no other role uses it. ownedEvents 'product.' has real emitters (catalog.service.ts:471, 492; bridge :77); style.* correctly marked as emitted by nothing. Follow-ups: FU-ATLAS-STYLE-SPEC and FU-ATLAS-NATURE-SURVEY are new against WORK-LEDGER on origin/main (361 follow_ups), PROGRAMME-PLAN-001 and all 198 followups*.json under /home/user/work/lean-L0*/lean-L1* and rp-dossier-purpose (keyword scan for tech pack, line sheet, lookbook, colourway, fit sample, sample round, cost sheet, swatch, sighting, species, wildlife, transect, biodiversity, habitat, fauna, survey area: no hit that holds the same record). FU-ATLAS-STYLE-SPEC overlaps L046 PRODUCTION-ORDER item (2) (materials per unit) only in part, and the dossier names that overlap; no existing draft holds the style record, sample rounds with fit approval, samples out, fabric tests and care content, style cost sheet, or collection and line sheet, so it is admissible as a new row. Every referenced FU id and its stated draft batch exists.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong O*NET fact, no wrong gap status, no false product claim and no invented legal or licensing claim found. T&T and licensing are properly UNVERIFIED with no statute named.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 13016 (confer with clients) and 13013 are rated missing under this batch's physical-act rule, while certified L086r2 row 305 (graphic designers, confer with clients) and L071r2 (event planners) rate comparable conferring and planning rows partial. The rule is stated on the row and the counts match the brief, so this is a cross-batch inconsistency in the older batches, not an error here.",
+   "fix": "none for this batch; the owner may want the older rows re-rated under the same rule."
+  },
+  {
+   "severity": "minor",
+   "text": "13015 is partial on the strength of typing a specification into a 500-character product description; defensible because the task names writing a specification (a record), but the product holds it only as free text with no structure.",
+   "fix": "none"
+  }
+ ]
+}

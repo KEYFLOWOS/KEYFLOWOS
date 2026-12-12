@@ -1,0 +1,168 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A143-r1",
+  "ledgerSequence": "A143",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L128",
+  "timestampUtc": "2026-12-12T19:50:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L128",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-1031.03",
+    "27-1022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-1031.03",
+      "title": "Park Naturalists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L128r2",
+      "authorBatch": "L128",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-19-1031.03-L128r2.json",
+        "sha256": "fd5fda53f894eb9772ced347f42eb0ccc9959f14b20a87f948b725885b365990",
+        "bytes": 61868,
+        "driveFileId": "1KOqJDT1i-ds7Y-sQNyXtKj4JyY0Wkzph",
+        "receiptFile": "LEAN-19-1031.03-L128r2-receipt.json",
+        "receiptSha256": "5aace2295c5eef090cbf99564134f5a8efda425d17ca5d4e019f5d2ce7ac5a0d",
+        "receiptDriveFileId": "1b_LEeijnZHPx8VkwgVaGJNCgAOIlRlAF"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L128",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-1031.03-L128r2-reviewer-sonnet-L128.json",
+        "sha256": "24098962ece954068733b901d6357091c175da23be9b59b96510eb24dc457dcf",
+        "branchPath": "reviews/LEAN/REVIEW-19-1031.03-L128r2-reviewer-sonnet-L128.json",
+        "driveFileId": "17mUdCa2Feu1u0rxORXLJ3pmbGJikb-MQ",
+        "receiptSha256": "d5a30c8e9d1a05bde005d672f17c894a64ec1653019d8d422e83208491c79b97",
+        "receiptDriveFileId": "1HBC3WgKFcYcsPnDOe7agK-Gl9FBYQXyu",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 49.6, relevance.csv:221). The r1 payload (LEAN-19-1031.03-L128.json, sha256 ad41f25a6c70bdc8eb7065296bc0d72e0bc31a5b0268be3a0198932b192233a6, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a false absolute (approvalsNote: a member with operations none 'files no approval', though an expense request can be filed at expenses write), an uncited 'no v1 page shows received email' claim (row 3686), and a 'visitor.' search claim that did not quote its hits; no false absolute is certified. The r2 change (revision {of L128, r 2}): approvalsNote gives the filing level per approval type (Expense and Purchase Order at expenses write; Quote Discount and Refund at revenue write; Content Delivery at content write; the rest at operations write; approval-request.service.ts:15-25, 112-121), deciding at operations write (approval.controller.ts:134-135, 153-154, 172-173, 204-205), and filing only from the Approvals page (approvals/page.tsx:146-147, 384-393); row 3686 (still missing) says Gmail writes KEY inbox threads (gmail-ingestion.service.ts:165, 204) shown at the hidden /app/key-inbox (v1-modules.ts:806-811), /app/inbox only redirecting (inbox/page.tsx:18; v1-modules.ts:200-208); ownedEventsNote quotes the three 'visitor.' hits (flow-router.service.ts:86, :136; flow-role-subscriptions.config.ts:335), none an emitter. Ratings are unchanged. The same reviewer rechecked r2 (structural diff against r1 on c29862dc1; only the fields listed in revision.changes differ) and passed it. Rated set: all 18 Core tasks (task_statements.csv:4447-4464) plus Supplemental 3698 (:4465, the one task that names keeping records); Supplemental 3697 (:4466) is left out with its reason. Gaps (from the r2 dossier): 4 partial (3692, 3690, 3694, 3698), 15 missing (23960, 3687, 3686, 3688, 20866, 3691, 24020, 20867, 3689, 3700, 3695, 3701, 3699, 3693, 3696); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 19-1031.03 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (approvalsNote's 'files no approval', row 3686's uncited received-email claim, the 'visitor.' search not quoting its hits) were repaired in r2; they stay in the r1 PASS review as backlog. No minor finding on r2: the r2 review's only finding is a note that all three are repaired and the revision lists every change.",
+          "r1 reviewer minor, left as a note (fix none): rows 3690, 20866 and 3688 rate scheduling and organising events under this batch's physical-act rule, differently from certified event-planner rows (L071r2 partial); see the batch note for the owner's correction pass.",
+          "T&T park authority, wildlife law and licensing of park naturalists are UNVERIFIED and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-19-1031.03-L128-reviewer-sonnet-L128.json",
+          "result": "PASS",
+          "sha256": "c336997f448b1cd910317d1c9c48d3b92fa441c9778b5d5efc79dd69c3bfde00",
+          "payloadSha256": "ad41f25a6c70bdc8eb7065296bc0d72e0bc31a5b0268be3a0198932b192233a6",
+          "branchPath": "reviews/LEAN/REVIEW-19-1031.03-L128-reviewer-sonnet-L128.json",
+          "driveFileId": "1TMxZrAM-JxHjXe5tWi68L2KigXJdfQxE",
+          "receiptSha256": "05e3fca6dcbd37e9f16124322a2f7112941992a2f0b345aeae157328b5fd6415",
+          "receiptDriveFileId": "1lFDp4KPZa0LSJjks9ZyodMICcb0y_oQN",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-19-1031.03-L128r2-reviewer-sonnet-L128.json",
+          "result": "PASS",
+          "sha256": "24098962ece954068733b901d6357091c175da23be9b59b96510eb24dc457dcf",
+          "payloadSha256": "fd5fda53f894eb9772ced347f42eb0ccc9959f14b20a87f948b725885b365990"
+        }
+      }
+    },
+    {
+      "id": "27-1022.00",
+      "title": "Fashion Designers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L128",
+      "authorBatch": "L128",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-1022.00-L128.json",
+        "sha256": "a5fc61fa21fe7b3fee1b43583d94ee10b1cc8bd878fd560b92373083e33550b2",
+        "bytes": 59304,
+        "driveFileId": "1Vd9bwPHcKubdmXmlIYIXPK22Ei2byc8S",
+        "receiptFile": "LEAN-27-1022.00-L128-receipt.json",
+        "receiptSha256": "53c25de831cbb2d805563ab60f618f82d5a57c21cb1039f1017ea6aaa6c675ad",
+        "receiptDriveFileId": "12Qk_Rk84A1hPEui7o0YU-X6z7FPcQvMn"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L128",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1022.00-L128-reviewer-sonnet-L128.json",
+        "sha256": "d823cc2f89b9b0d165ee0b1ea84577eabc4a0398089fb471433832bd08a71449",
+        "branchPath": "reviews/LEAN/REVIEW-27-1022.00-L128-reviewer-sonnet-L128.json",
+        "driveFileId": "1pRbAknN8AM72WVFvFCtXipYsdaxHvHwM",
+        "receiptSha256": "2011c57f9124c76dee7e5cf827a21c0b3dbfb1ad8f517be6fbd6670b8b3d18bb",
+        "receiptDriveFileId": "1jBYaYLzWnLCfvUEMxwjExGbIXwf8cb-T",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 49.8, relevance.csv:374). The reviewer found no hold. The r2 points raised on 19-1031.03 do not apply to this dossier: the reviewer's r2 recheck confirmed by grep that 27-1022.00 has no 'files no approval' or 'no v1 page shows received email' wording and no 'visitor.' claim, and its hash is unchanged. Rated set: all 13 Core tasks (task_statements.csv:7591-7603) plus Supplemental 13026, 13028 and 13025; the other 4 Supplemental tasks (13027, 13031, 13032, 13029) are left out with their reasons. Physical-act rule stated in productGapsNote. Gaps (from the dossier): 5 partial (13015, 13020, 13022, 13026, 13028), 11 missing (13014, 13016, 13019, 13013, 13017, 13024, 13018, 13023, 13021, 13030, 13025); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note (fix none for this batch): 13016 (confer with clients) and 13013 are missing under this batch's physical-act rule, while certified L086r2 row 305 (graphic designers) and L071r2 (event planners) rate comparable conferring and planning rows partial; see the batch note for the owner's correction pass.",
+          "Reviewer minor, left as a note (fix none): 13015 is partial on typing a specification into a 500-character product description; defensible because the task names writing a specification, but the product holds it only as unstructured free text.",
+          "T&T and licensing of fashion designers are UNVERIFIED and not certified."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L128-followups.json",
+    "sourceFile": "followups.json (batch folder L128; the batch's only followups file)",
+    "sha256": "3ee088326ec647ad0ea1c644785637258dc40f29b1ed17dbf064ac01ec5d80bf",
+    "driveFileId": "17eiLWNDqJB9vhBHEjGKcuD9hht1KXbK4",
+    "receiptSha256": "4a188369a2734fa81d89846c8f2e4bcc6efe937ed50842f9c907d6688ae8636a",
+    "receiptDriveFileId": "1klwrhph9PONQvqaIJ_notSaHnGniy4kk",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Two new follow-up rows, both admitted by the reviewer after a duplicate check against WORK-LEDGER, PROGRAMME-PLAN-001 and every earlier followups file. FU-ATLAS-STYLE-SPEC (new): a style as a record (specification, sample rounds with fit approval, samples out, fabric tests and care content, cost sheet, collection and line sheet); it overlaps L046 FU-ATLAS-PRODUCTION-ORDER item (2) only in part, which the dossier names; owner ruling first, together with PRODUCTION-ORDER. FU-ATLAS-NATURE-SURVEY (new): survey areas and visits, species observations and guides' sightings, a report across seasons; L070 FARM-PRODUCTION-RECORD and its L122 amendment cover crops, livestock and forestry harvest, not wild-species surveys; owner ruling first on nature operators.",
+      "One amendment, accepted: FU-ATLAS-PUBLIC-BODY-SCOPE (L033, extended by L105, L108, L115, L117) adds public parks and protected areas.",
+      "followups.json is recorded as LEAN-L128-followups.json; LEAN-19-1031.03-L128.json (r1) was neither uploaded nor certified (r2 supersedes it). Cites were checked at KEYFLOWOS commit c29862dc1; origin/main has since moved to eb5714597 (payment money column types only, PR #583)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:221 and :374); tier B counts as tier A does in v1_leanCertified.",
+    "19-1031.03 r1 passed with minors and was corrected as r2 to remove a false absolute (r1 PASS kept as notes.priorReview); 27-1022.00 was certified from r1 with a single PASS review. The r2 PASS review and both r1 reviews are kept in reviews/LEAN; LEAN-19-1031.03-L128.json (r1) is superseded by r2 and was neither uploaded nor certified.",
+    "The 19-1031.03 r2 payload names its authorSession as session_017o9EBhgSujo8htk3tDp9Gr/author-L128r2 (the L128 author's revision pass; r1 and 27-1022.00 by author-L128). Neither is the reviewer or the recorder.",
+    "Two new follow-up rows, both admitted by the reviewer after a duplicate check against WORK-LEDGER, PROGRAMME-PLAN-001 and every earlier followups file.",
+    "FU-ATLAS-STYLE-SPEC (new): a style as a record (specification, sample rounds with fit approval, samples out, fabric tests and care content, cost sheet, collection and line sheet); it overlaps L046 FU-ATLAS-PRODUCTION-ORDER item (2) only in part, which the dossier names; owner ruling first, together with PRODUCTION-ORDER.",
+    "FU-ATLAS-NATURE-SURVEY (new): survey areas and visits, species observations and guides' sightings, a report across seasons; L070 FARM-PRODUCTION-RECORD and its L122 amendment cover crops, livestock and forestry harvest, not wild-species surveys; owner ruling first on nature operators.",
+    "One amendment, accepted: FU-ATLAS-PUBLIC-BODY-SCOPE (L033, extended by L105, L108, L115, L117) adds public parks and protected areas.",
+    "Reviewer minor, left as a note for the owner's correction pass: older certified rows L086r2 and L071r2 rate conferring and event-planning duties partial where this batch's stricter rule rates them missing.",
+    "followups.json is recorded as LEAN-L128-followups.json. Cites were checked at KEYFLOWOS commit c29862dc1; origin/main has since moved to eb5714597 (payment money column types only, PR #583)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 254,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A142-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 256
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L128",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1031.03-L128.json",
+  "sha256": "ad41f25a6c70bdc8eb7065296bc0d72e0bc31a5b0268be3a0198932b192233a6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3ee088326ec647ad0ea1c644785637258dc40f29b1ed17dbf064ac01ec5d80bf"
+ },
+ "result": "PASS",
+ "checked": "Park naturalists 19-1031.03. Hashes verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 19 task rows (18 Core, Supplemental 3698) with Task ID, text, type, importance and both row numbers; 3698 below all 18 Core and 3697 left out; 8 tools rows of 13 with 8 Hot Technology and 1 In Demand (16064); occupation_data.csv:221; Core 3689 text names 'government property'. Product: ~100 path:line cites read on c29862dc1: Service and Booking schema (no capacity or party-size field, no cancel reason), booking overlap check treating the service as the resource with no staff (bookings.service.ts:1359-1373), public booking page posting staffId || undefined (book/[slug]/page.tsx:966) vs booking-form.tsx:245 staff required, booking.completed emit and invoice follow-up (:711-727, 952+), calendar create dialog and Mark done (event-drawer.tsx:305), StaffMember and Availability schema, Asset Registry Equipment fields, uploads.controller types, documents.controller operations write, document-taxonomy entries (incident, risk, H&S, waiver, maintenance, SOP, handbook, FAQ, profile), document page status select and documents.service approvedAt only, sendDocumentEmail recipient, approvals service and controller, Gmail send fields, compose-modal one email per recipient, team presets, nav-config 247/276-279/335. v1-modules.ts deferrals cited (helpdesk 188, events 222, fixed assets 306, continental 342, store and Quick sale 357, assets 688, portal 697, marketing 725, community 765, KEY inbox 806, flows 841) are all hidden and none counts as coverage. Searches re-run by script on the tree: naturalist, wildlife, species, flora, fauna, habitat, conservation, volunteer, guided tour or walk, nature walk or trail, field trip, interpretive, visitor cent, ecotour, bird, hiking, animal all 0; ranger 3, forest 2, nature 380, trail 135, exhibit 2, school 4, brochure 4, curricul 1 match the stated counts. Onboarding matcher replay for 18 phrases reproduced exactly. Rating recount by script: 0 covered, 4 partial (3692, 3690, 3694, 3698), 15 missing; consistent with L010 tour guides (first aid and training guides missing). Document generator: only the manager role (operations write, settings read) uses it; the naturalist is stated to ask the manager. ownedEvents 'booking.' has real emitters (bookings.service.ts:713, 1939; bridge :32); calendar_event.* correctly excluded from /^calendar\\./; visitor.*, survey.* and animal.* marked as emitted by nothing (confirmed). Follow-ups: FU-ATLAS-STYLE-SPEC and FU-ATLAS-NATURE-SURVEY are new against WORK-LEDGER on origin/main (361 follow_ups), PROGRAMME-PLAN-001 and all 198 followups*.json under /home/user/work/lean-L0*/lean-L1* and rp-dossier-purpose (keyword scan for tech pack, line sheet, lookbook, colourway, fit sample, sample round, cost sheet, swatch, sighting, species, wildlife, transect, biodiversity, habitat, fauna, survey area: no hit that holds the same record). FU-ATLAS-NATURE-SURVEY is not held by FARM-PRODUCTION-RECORD (L070, crops and owned livestock, its observations are growth, pests and losses of a batch) or its L122 amendment (forestry stands and logs as harvest), SITE-DIARY or ROUTINE-CHECKLIST; it is admissible as a new row and the dossier names the farm and animal drafts as separate. The PUBLIC-BODY-SCOPE amendment adds public parks, protected areas and heritage sites to the L033 ruling in the same shape as the L105, L108, L115 and L117 amendments and removes nothing, so it is additive; it names no park authority and says who runs parks in T&T is UNVERIFIED.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong O*NET fact, no wrong gap status, no false product claim and no invented legal, licensing, wildlife-law or park-authority claim found; T&T is UNVERIFIED throughout and licensing is unknown.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote says 'a member at operations none files no approval'. The same dossier's expense row correctly says an Expense request can be filed at expenses write, and approval-request.service.ts (assertCanCreate, about :100-120) lets a member with the matching module write file a request without operations write. The sentence holds only for the Approvals page, not the API.",
+   "fix": "Say 'cannot open the Approvals page' instead of 'files no approval'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3686 'no v1 page shows received email' is true as a v1 statement but cites only the KEY inbox (v1-modules.ts:806-811). The /app/inbox message-intake module (v1-modules.ts:200-208, V1.1) is also hidden, and the Gmail thread list route exists (commerce.controller.ts:1527, revenue read) with no v1 page using it.",
+   "fix": "Cite :200-208 as well."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says the 'visitor.' search finds only the router hint and its list entry; it also finds a subscription pattern 'visitor.%' (flow-role-subscriptions.config.ts:335). Still no emitter, so the conclusion stands.",
+   "fix": "Mention the subscription line."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 3690, 20866 and 3688 rate scheduling and organising events partial or missing differently from certified event-planner rows (L071r2 partial); the batch applies its stated physical-act rule and matches the brief's counts.",
+   "fix": "none"
+  }
+ ]
+}
