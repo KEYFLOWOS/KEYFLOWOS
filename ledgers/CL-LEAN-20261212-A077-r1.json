@@ -1,0 +1,171 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A077-r1",
+  "ledgerSequence": "A077",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L062",
+  "timestampUtc": "2026-12-12T09:37:09Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L062",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-9041.00",
+    "35-3031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-9041.00",
+      "title": "Insurance Claims and Policy Processing Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L062",
+      "authorBatch": "L062",
+      "payload": {
+        "file": "LEAN-43-9041.00-L062r2.json",
+        "sha256": "6c808b28cd811ea2a88a1989f8c216e5cd0300571088cb4e5447155730ad606d",
+        "bytes": 58151,
+        "driveFileId": "1_5WW6r_Phvp7EluJXdNOi-EUq_WaxzDV",
+        "receiptFile": "LEAN-43-9041.00-L062r2-receipt.json",
+        "receiptSha256": "d3c88c73d588f8e2a5da612f85ae2ac8658c5358b9521b82e29110104a561c04",
+        "receiptDriveFileId": "1PvwQ1CUxzZw7G7dsNtolBaoZ9utVlHVp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L062",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9041.00-L062r2-reviewer-sonnet-L062.json",
+        "sha256": "f128e8f7efc18ae2e25e4191d8ee9d70f7c37673f68a462e8e8696155511e543",
+        "branchPath": "reviews/LEAN/REVIEW-43-9041.00-L062r2-reviewer-sonnet-L062.json",
+        "driveFileId": "1TWg8G1Gr_ghRxSlBdL2LZDuYXWbEPFCE",
+        "receiptSha256": "6622e0077f6657486d3fc57fd63bc634ab8433df630e0795d6e3d7d59f91a889",
+        "receiptDriveFileId": "1nWD6b-Q_XiEUTU4hxrXWUFJxmmPETtAy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-9041.00-L062.json, sha256 680ff5665672373bead040ad900260b8fdc45a9cba293541915388f00b1f3e58, not certified) passed review first time with four minor findings. r2 exists because the r1 minor findings were turned into fixes when the batch was re-issued as r2 with the 35-3031.00 hold (revision {of L062, r 2}). The fixes: a General approval request needs operations write, and a clerk with revenue write can file only Refund or Quote Discount requests (APPROVAL_CREATE_MODULE_BY_TYPE and assertMayCreateApprovalRequest, approval-request.service.ts:15-23, 105-121), stated in rows 23316 and 23324 and the clerk operations roleAccess row; settings read added for the claims supervisor as the nav door to the document generator (nav-config.ts:276, 279); row 23325 now says no web page reads a Gmail thread (GET gmail/threads, commerce.controller.ts:1527, 1545, has no web caller), with the web's Gmail calls named; row 23326 narrowed to 'no policy worksheet'. The same reviewer rechecked r2 by field diff (origin/main 9f09892fa; only the listed changes differ) and passed it. Gmail sends carry no attachment (verified: SendGmailMessageDto carries only to, subject and htmlBody, commerce-actions.dto.ts:117-127; createMimeMessage gmail.service.ts:954-979). No insurer underwriting or claims-adjudication feature is proposed; regulated financial scope remains an open owner question. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 43-9041.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (General approval request needs operations write; supervisor settings door to the generator; row 23325 Gmail wording; row 23326 worksheet wording) were all fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-43-9041.00-L062-reviewer-sonnet-L062.json",
+          "result": "PASS",
+          "sha256": "246770b423bf7a52812a23145e583162e1125cb56988449ba0865c862a9d527b",
+          "payloadSha256": "680ff5665672373bead040ad900260b8fdc45a9cba293541915388f00b1f3e58",
+          "branchPath": "reviews/LEAN/REVIEW-43-9041.00-L062-reviewer-sonnet-L062.json",
+          "driveFileId": "1cbE9RZDk86KJa9NZdK-_8oS8-35EJPQX",
+          "receiptSha256": "ddca8108e2223f21e39605eca7f4672a7a1b1e44712ac77ef96b4f92b0b1b163",
+          "receiptDriveFileId": "1mZ8Al2cAGLwsreBIgZDZm050Ll5XFMNy",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9041.00-L062r2-reviewer-sonnet-L062.json",
+          "result": "PASS",
+          "sha256": "f128e8f7efc18ae2e25e4191d8ee9d70f7c37673f68a462e8e8696155511e543",
+          "payloadSha256": "6c808b28cd811ea2a88a1989f8c216e5cd0300571088cb4e5447155730ad606d"
+        }
+      }
+    },
+    {
+      "id": "35-3031.00",
+      "title": "Waiters and Waitresses",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L062",
+      "authorBatch": "L062",
+      "payload": {
+        "file": "LEAN-35-3031.00-L062r2.json",
+        "sha256": "b1318fc808c27beb9da753a752500a08af1cb9948c29793b10f1c86348c3366a",
+        "bytes": 35934,
+        "driveFileId": "1LdHdF27k3jf5Z8sQ1gx7Isx0oQlHzft6",
+        "receiptFile": "LEAN-35-3031.00-L062r2-receipt.json",
+        "receiptSha256": "b3ce5fc3d401caa92748a47f071fca8e221905063b556d4ce6c2bda00bf051bd",
+        "receiptDriveFileId": "12wqD0OjaacktdG6yaFHWEy6BgKsnt47D"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L062",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-3031.00-L062r2-reviewer-sonnet-L062.json",
+        "sha256": "ac69f2dea911d65acfff1ec3e93918fec9057d2078bfc0a87897b0b568bd8fbb",
+        "branchPath": "reviews/LEAN/REVIEW-35-3031.00-L062r2-reviewer-sonnet-L062.json",
+        "driveFileId": "1rx_eaHroHqKsyuMnCdFcyX0rJb6WdHvs",
+        "receiptSha256": "f69e0a1c57504e3bfee900616e9e1c598456623b644655faf7879e506af5ce87",
+        "receiptDriveFileId": "1Ri2DL8CHY3JoipomJsmAHJP4pTkmWcpY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-35-3031.00-L062.json, sha256 8472349673dc8f083b9e16ac8c579c900d1089d54bd9fef611a25dbc53f68f85, not certified) was held by the same reviewer: row 2279 said the Post-Booking Feedback Request workflow is API-only with no web caller; it is called from automations/components/flow-list.tsx:125-139 and projects/components/workflow-config.tsx:37-40 (both gated by V1_HIDDEN_MODULES) and is on by default (defaultEnabled true, cross-module-agent.service.ts:74). The fix (revision {of L062, r 2}): row 2279 now says the workflow is on by default and toggled from gated pages, 'deferred by the v1 gate; reachable today under More' until NAV-B-HIDE lands, and is still not counted (status unchanged); row 2293 states there is no seated or arrived state and nothing for walk-ins, while a table-Service reservation holds the table (row 18746; bookings.service.ts:1371-1373), status unchanged; row 2276 says 'outside a test fixture (commerce-stats.service.spec.ts:150-151) and unrelated tags'; rows 2276 and 2281 read FU-ATLAS-TIP-RECORD from followups-r2.json. The same reviewer passed r2 (delta recheck on origin/main 9f09892fa; only the rows listed in revision.changes differ). Pre-certification fix, not a supersession: 35-3031.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 2293 absolute seating wording; row 2276 'test comment' wording) were fixed in r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-35-3031.00-L062-reviewer-sonnet-L062.json",
+          "result": "HOLD",
+          "sha256": "ed1c3e6988abfa9c216c96b7399cb42a43feb3dd5d818a14109485249bc5b4c0",
+          "payloadSha256": "8472349673dc8f083b9e16ac8c579c900d1089d54bd9fef611a25dbc53f68f85",
+          "branchPath": "reviews/LEAN/REVIEW-35-3031.00-L062-reviewer-sonnet-L062.json",
+          "driveFileId": "1Gqjgh1taGTF9POYU_H3ou6R7LzghS5ZA",
+          "receiptSha256": "67827540fce37e505dbd803a8430688449c0e3f72490f434ee1e56504d453f9e",
+          "receiptDriveFileId": "1qns0XTOGaQbnSbCsfH7IurCjZU_iOU8Y"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-3031.00-L062r2-reviewer-sonnet-L062.json",
+          "result": "PASS",
+          "sha256": "ac69f2dea911d65acfff1ec3e93918fec9057d2078bfc0a87897b0b568bd8fbb",
+          "payloadSha256": "b1318fc808c27beb9da753a752500a08af1cb9948c29793b10f1c86348c3366a"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L062-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L062; replaces r1's followups.json, sha256 3059bcb1d112a318c714435550671ec5e46a2c8ca3fb58233b85b66786df4192: the FU-ATLAS-TIP-RECORD title says 'test fixture (commerce-stats.service.spec.ts:150-151) and unrelated tags', and the L016 FU-ATLAS-POLICY-BOOK amendment item (3) cites OQ-ALA-R9)",
+    "sha256": "28ce746f01234a5b183c4badc062753d0299e1b782632709a6485b0b48c07c2a",
+    "driveFileId": "1UmbFbRjyNHbgTnZKdDGa_muX9faw0_qb",
+    "receiptSha256": "7cec947ee3ca912f10ecfebc22a948ae8106182ac168abae11613e7149a2497c",
+    "receiptDriveFileId": "1gztUAehO14R6l4J7PxMyC8MiCF8QttuW",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-TIP-RECORD is verified new: absent from WORK-LEDGER.json (follow_ups, owner_queue, in_flight) and every lean followups file; no tip, gratuity or service-charge field anywhere on main (schema.prisma has none; Payment has only notes, reference, recordedBy, schema.prisma:3689-3699).",
+      "The amendment to L016 FU-ATLAS-POLICY-BOOK is additive, cites OQ-ALA-R9 (client money, open) and stays under the regulated-scope owner question; it proposes no underwriting, cover decision or claim adjudication or payment."
+    ]
+  },
+  "batchNotes": [
+    "43-9041.00 r1 passed with minors and 35-3031.00 r1 was held by the same reviewer (reviewer-sonnet-L062); both were re-issued as r2 and passed. 43-9041.00 keeps its r1 PASS as notes.priorReview; 35-3031.00 keeps its r1 HOLD as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-TIP-RECORD is verified new (no tip field anywhere on main); the L016 FU-ATLAS-POLICY-BOOK amendment is additive, cites OQ-ALA-R9 and stays under the regulated-scope owner question.",
+    "Gmail sends carry no attachment (verified: SendGmailMessageDto carries only to, subject and htmlBody, commerce-actions.dto.ts:117-127; createMimeMessage gmail.service.ts:954-979)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 122,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A076-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 124
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

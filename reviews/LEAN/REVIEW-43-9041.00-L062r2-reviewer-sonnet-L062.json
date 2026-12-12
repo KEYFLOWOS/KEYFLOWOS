@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L062",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9041.00-L062r2.json",
+  "sha256": "6c808b28cd811ea2a88a1989f8c216e5cd0300571088cb4e5447155730ad606d"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "28ce746f01234a5b183c4badc062753d0299e1b782632709a6485b0b48c07c2a"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-9041.00-L062-reviewer-sonnet-L062.json",
+  "sha256": "246770b423bf7a52812a23145e583162e1125cb56988449ba0865c862a9d527b",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 9f09892fa, lean_check LEAN_OK. A field diff against r1 shows only batch, timing, revision, productGaps 23316, 23324, 23325, 23326 and roleAccess (clerk operations row rewritten, supervisor settings read added) changed; this matches the revision list and nothing else differs. Approvals claim verified: APPROVAL_CREATE_MODULE_BY_TYPE (approval-request.service.ts:15-23) maps general to operations, refund and quote_discount to revenue, expense and po to expenses; assertMayCreateApprovalRequest (:105-121) admits operations write for any type, else the type's module write. A clerk with revenue write, expenses none and operations read can therefore file only Refund or Quote Discount requests, as the r2 rows say. Supervisor settings read: nav-config.ts:276 (Settings, module settings) and :279 (Business profile) are correct. Gmail wording: client.ts:3113-3125 (auth-url, status, disconnect) and compose-modal.tsx:401-402 (send, reply) are correct, and GET gmail/threads :1527 and :1545 have no web caller. 23326 narrowed to 'no policy worksheet' and now names the CSV and Excel export (contacts-export.ts:72-91, ExportFormat), which is true. No new false claim found.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json differs from r1 only in batch, revision, the FU-ATLAS-TIP-RECORD title ('test fixture (commerce-stats.service.spec.ts:150-151) and unrelated tags', accurate) and the L016 POLICY-BOOK amendment item (3), which now cites OQ-ALA-R9 (open in WORK-LEDGER owner_queue, restrictive until ruled) and says premiums are not collected through the agency's invoices until ruled. Both match the revision list; the amendment stays additive and under the owner question, with no underwriting or adjudication.",
+   "fix": "none"
+  }
+ ]
+}

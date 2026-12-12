@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L062",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-3031.00-L062.json",
+  "sha256": "8472349673dc8f083b9e16ac8c579c900d1089d54bd9fef611a25dbc53f68f85"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3059bcb1d112a318c714435550671ec5e46a2c8ca3fb58233b85b66786df4192"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 2279 row: 'the Post-Booking Feedback Request workflow ... is switched on only through the cross-module-workflows routes (flow.controller.ts:87, 93), which no web page calls (a search of apps/web/src for cross-module finds none): API-only'. Two parts are wrong. (1) The web does call them: client.ts:10553 and :10570-10578 define listCrossModuleWorkflows and updateCrossModuleWorkflow against /flow/businesses/:id/cross-module-workflows, used by apps/web/src/app/app/automations/components/flow-list.tsx:125-139 (the toggle) and apps/web/src/app/app/projects/components/workflow-config.tsx:39, 56. A search for 'cross-module' in apps/web/src returns those files, so the stated search result is false. Both pages are in hidden modules (automations, V1_HIDDEN_MODULES packages/shared/src/v1-modules.ts:816-839; projects), so 'not counted' is right, but the reason is the hidden gate, not an API-only workflow. (2) It is not 'switched on only' through the routes: the workflow is defaultEnabled: true (cross-module-agent.service.ts:74), so it is on by default for every business and the routes only toggle or configure it.",
+   "fix": "Reword to: the Post-Booking Feedback Request workflow (cross-module-agent.service.ts:70-74, on by default) is toggled and configured from Flows and automations (automations/components/flow-list.tsx:125-139) and Projects (projects/components/workflow-config.tsx:39), both hidden modules (v1-modules.ts:816-839 and the projects entry), so it is not counted. Drop 'API-only' and 'no web page calls' from the row. The partial status and the follow-up references are unaffected."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2293 is rated missing with 'nothing records which table a party was seated at or when'. For a booked party a booking of a table-Service does hold that table for that time (bookings.service.ts:1371-1373, public page staffId || undefined, book/[slug]/page.tsx:966), which row 18746 itself credits. The missing status is defensible for escorting and seating (no arrived or seated state, a walk-in has no booking, and the in-app form requires a staff member, booking-form.tsx:245), but the absolute wording overreaches.",
+   "fix": "Reword to 'no seated or arrived state, and nothing for a walk-in; a reservation of a table-Service holds the table (row 18746)'. Keep the status."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2276 says a search 'finds nothing outside a test comment'. The only tip hit is a test fixture (commerce-stats.service.spec.ts:150-151, an invoice item described 'Tip'), plus unrelated regexes and severity tags. The no-tip-field claim is true.",
+   "fix": "Say 'outside a test fixture and unrelated tags'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct on origin/main 9f09892fa. lean_check LEAN_OK. I re-verified independently against the pinned CSVs: all 25 tasks (14 rows plus 11 physical, ids, texts, types, IM values, task_statements.csv:11127-11151 and task_ratings.csv rows), 10 software rows 25291-25300 (8 POS), occupation_data.csv:569 and the relevance row (65.8, tier A). Payment path holds: invoice must name a contact (schema.prisma:3633), Record Payment methods Cash, Bank Transfer, Check, Card, PayPal, Other (invoices/[id]/page.tsx:922), several payments give PARTIALLY_PAID, over-payment confirm 'will need a refund' (:388), pay link, receipt link, Free cap of 5 invoices; quick sale and store checkout are gated by D-263 (v1-modules.ts:356-373). A Service with no staff member is the bookable table (bookings.service.ts:1366-1373; public page posts staffId || undefined), and the in-app form requires staff (booking-form.tsx:245); the dossier states this correctly. No claim that a table, bay or bed cannot be booked, no payment-terms or Gmail-formatting claim. Hidden-module cites (helpdesk, automations, evidence, payroll) are used for rating only. roleAccess is honest (Staff revenue read only, team/page.tsx:126; no document generator use); ownedEvents invoice. is emitted (commerce.service.ts:1227; invoice-workflow.service.ts:664-670) and restaurant., shift., reservation. are correctly left out as unemitted. Licensing and the T&T note are UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups checked on 9f09892fa (followups.json, shared by both dossiers). FU-ATLAS-TIP-RECORD is new: it is absent from WORK-LEDGER.json (361 follow_ups, owner_queue, in_flight) and from every followups*.json in lean-L001 to lean-L063; L004 expressly left 'tip sharing among staff' undrafted and L001 FU-ATLAS-COUNTER-CHECKOUT takes only the tip at checkout. 'No tip field anywhere' holds: schema.prisma has no tip, gratuity or service-charge column (Payment has only notes, reference, recordedBy, schema.prisma:3689-3699), and a search of apps and packages finds tip only in unrelated regexes, store-readiness severity tags and one test fixture. The 'test comment' wording is loose (commerce-stats.service.spec.ts:150-151 is an invoice-item fixture described 'Tip'), a minor point. revenue-reporting.service.ts:585-587, OQ-MD-07 (answered, D-399) and the payroll gate are accurate. The amendment to L016 FU-ATLAS-POLICY-BOOK is additive, sits under the regulated-scope owner question, and proposes no underwriting, cover decision or claim adjudication or payment; every referenced draft ID exists in the cited batches. Minor: its item (3), premium 'held apart from the agency's own revenue', should cite OQ-ALA-R9 (client money, open) because L016's note says not to collect premiums through the agency's invoices until that is ruled.",
+   "fix": "none required; optionally add the OQ-ALA-R9 cite to the amendment."
+  }
+ ]
+}

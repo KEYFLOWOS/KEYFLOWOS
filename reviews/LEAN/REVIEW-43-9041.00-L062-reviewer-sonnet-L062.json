@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L062",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9041.00-L062.json",
+  "sha256": "680ff5665672373bead040ad900260b8fdc45a9cba293541915388f00b1f3e58"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3059bcb1d112a318c714435550671ec5e46a2c8ca3fb58233b85b66786df4192"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct on origin/main 9f09892fa. lean_check LEAN_OK. I re-verified independently against the pinned CSVs: all 21 rated tasks (ids, texts, Core/Supplemental, IM values, task_statements.csv:13286-13306 and task_ratings.csv row numbers), the 4 unrated Analyst tasks 13307-13310, all 27 software rows 28279-28305, occupation_data.csv:690 and the relevance row (65.9, tier A, not yet certified). About 75 path:line cites read with git show; statuses are truthful (7 missing, 14 partial). Absolute claims tested and true: no policy, premium or claim model in schema.prisma; no v1 upload is filed against a contact, client or document (every upload input in apps/web/src read: receipt, payment evidence, product image, logo, avatar, KEY chat, social media, imports, contact scan creates a contact only); the Gmail send carries only to, subject and htmlBody (SendGmailMessageDto commerce-actions.dto.ts:117-127, createMimeMessage gmail.service.ts:954-979, reply the same), so nothing can be attached; reading the Gmail inbox (GET gmail/threads, commerce.controller.ts:1527, :1545) has no web caller (the only web gmail paths are status, auth-url, pending, confirm, send and reply) and the KEY and message inboxes are hidden modules; log-communication has no page caller; the document generator needs operations write (documents.controller.ts:21) and the dossier keeps it away from the clerk (roleAccess says so). Hidden modules (crm_network, call_tasks) are used for rating only and never counted. ownedEvents contact. and approval. have real emitters (crm.service.ts:989; approval-request.service.ts:267, 353) and the author correctly leaves claim., insurance. and policy. out (none emitted). Licensing and the T&T note are UNVERIFIED and state no law.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the clerk operations read 'to see the Approvals page' and the gap rows say a claim goes on as a 'general request', but POST approvals needs operations write for the general type, or the request type's own module write (assertMayCreateApprovalRequest, approval-request.service.ts:84-124: refund and quote_discount need revenue write, expense needs expenses write). The clerk can therefore file only a Refund-typed request through revenue write, not a General one.",
+   "fix": "Say in row 23316 and in the operations roleAccess line that the clerk files a Refund-typed request through revenue write, and that a General request needs operations write."
+  },
+  {
+   "severity": "minor",
+   "text": "The supervisor generates documents (23329, 23334) with operations write, but no settings entry is given, and the generator sits under Settings > Business profile > Outputs (documents-tab.tsx:287-291), which needs a settings door. The same minor point was raised on L048.",
+   "fix": "Add settings read for the supervisor as the nav door."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23325 says the web has 'only the send and reply paths' for gmail/ (compose-modal.tsx:401-402). apps/web/src also calls gmail status, auth-url, pending and confirm (client.ts:3115-3125, use-commerce-integrations.ts:80, 99), and the Reconciliation page has a Gmail search box (finance/reconciliation/page.tsx:559) that sweeps statement attachments server-side (statement-source.service.ts:244). None reads a letter, so the conclusion stands.",
+   "fix": "Say 'no web page reads a Gmail thread' instead of 'only the send and reply paths'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23326 says 'no worksheet or spreadsheet surface exists in v1 beyond the contacts export'; v1 also exports other lists and imports files (products xlsx, reconciliation statements). The point, that no policy worksheet exists, holds.",
+   "fix": "Reword to 'no policy worksheet'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups checked on 9f09892fa (followups.json, shared by both dossiers). FU-ATLAS-TIP-RECORD is new: it is absent from WORK-LEDGER.json (361 follow_ups, owner_queue, in_flight) and from every followups*.json in lean-L001 to lean-L063; L004 expressly left 'tip sharing among staff' undrafted and L001 FU-ATLAS-COUNTER-CHECKOUT takes only the tip at checkout. 'No tip field anywhere' holds: schema.prisma has no tip, gratuity or service-charge column (Payment has only notes, reference, recordedBy, schema.prisma:3689-3699), and a search of apps and packages finds tip only in unrelated regexes, store-readiness severity tags and one test fixture. The 'test comment' wording is loose (commerce-stats.service.spec.ts:150-151 is an invoice-item fixture described 'Tip'), a minor point. revenue-reporting.service.ts:585-587, OQ-MD-07 (answered, D-399) and the payroll gate are accurate. The amendment to L016 FU-ATLAS-POLICY-BOOK is additive, sits under the regulated-scope owner question, and proposes no underwriting, cover decision or claim adjudication or payment; every referenced draft ID exists in the cited batches. Minor: its item (3), premium 'held apart from the agency's own revenue', should cite OQ-ALA-R9 (client money, open) because L016's note says not to collect premiums through the agency's invoices until that is ruled.",
+   "fix": "none required; optionally add the OQ-ALA-R9 cite to the amendment."
+  }
+ ]
+}

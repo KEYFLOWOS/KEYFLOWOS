@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L062",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-3031.00-L062r2.json",
+  "sha256": "b1318fc808c27beb9da753a752500a08af1cb9948c29793b10f1c86348c3366a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "28ce746f01234a5b183c4badc062753d0299e1b782632709a6485b0b48c07c2a"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-3031.00-L062-reviewer-sonnet-L062.json",
+  "sha256": "ed1c3e6988abfa9c216c96b7399cb42a43feb3dd5d818a14109485249bc5b4c0",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 9f09892fa, lean_check LEAN_OK. A field diff against r1 shows only batch, timing, revision and productGaps 2276, 2279, 2281, 2293 changed, matching the revision list. Row 2279 hold repaired: the workflow is stated as on by default (cross-module-agent.service.ts:74, defaultEnabled true) and toggled from flow-list.tsx:125-139 and workflow-config.tsx:37-40 (both read and correct), both in hidden modules (v1-modules.ts:816-839 automations and 511-530 projects, correct ranges), 'reachable until NAV-B-HIDE', not counted, status unchanged; 'API-only' and 'no web page calls' are gone. Row 2293 now says no seated or arrived state and nothing for a walk-in, credits the table-Service reservation (bookings.service.ts:1371-1373 via row 18746) and keeps status missing, which is truthful. Row 2276 wording now 'test fixture (commerce-stats.service.spec.ts:150-151)', accurate. The 2276 and 2281 follow-up now reads followups-r2.json. No new false claim found.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json differs from r1 only in batch, revision, the FU-ATLAS-TIP-RECORD title ('test fixture (commerce-stats.service.spec.ts:150-151) and unrelated tags', accurate) and the L016 POLICY-BOOK amendment item (3), which now cites OQ-ALA-R9 (open in WORK-LEDGER owner_queue, restrictive until ruled) and says premiums are not collected through the agency's invoices until ruled. Both match the revision list; the amendment stays additive and under the owner question, with no underwriting or adjudication.",
+   "fix": "none"
+  }
+ ]
+}
