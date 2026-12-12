@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L064",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2152.04-L064.json",
+  "sha256": "108e9d494569cfe0c85d8f67b8dfd4fa30d5079c8e6f9b9ffc877fd810a286cf"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d98fa7ec10ad277112c892af636a6e394930c37bd304caeaf9a630d3f478407a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; every task id, text, type, importance and row number, and every tool row, against the pinned CSVs; about 150 path:line cites read on origin/main 9f09892fa7 and all hold (bookings controller/service, quotes, accept DTO, Gmail DTO and composer, document taxonomy and generator, plans, schema models, team presets, v1-modules gate keys, event emitters and bridge patterns, onboarding keyword match re-run: no solar phrase matches a template except 'design' and 'consult'). Hidden-module statuses are right and none counts as coverage. Document generator is paired correctly with operations write. Uploads are written as 'include', not as complete. ownedEvents prefixes all have v1 emitters. Licensing and T&T are UNVERIFIED and state nothing invented. Gap statuses are right: 17766 missing (no design or sizing record; quote lines are pricing, and no solar or irradiance model exists in apps/server/src, apps/web/src or schema.prisma), the other seven partial. 'serial' has no match in schema.prisma. Bookings: in-app form requires staffId (booking-form.tsx:245), public page posts staffId || undefined, so no bookable-resource claim is made. Roles: technician has operations none and the owner drafts documents; Staff preset reads (crm, revenue, expenses, storefront read; bookings write) match page.tsx:126.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17782 says 'a calendar event carries only title, description, type, times and visibility (create-event-dialog.tsx:165-174)'. That is what the create dialog sends; the CalendarEvent model also has status, priority, contactId, staffId, assigneeId and the drawer has Mark done (event-drawer.tsx:305). The gap status is unaffected (no test readings fields).",
+   "fix": "Say 'the create dialog sends only ...' and drop 'carries only'."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json FU-ATLAS-WORK-ORDER amendment is additive and accurate (system of several units, commissioning with typed results, handover acknowledgement, crew, serial and warranty API categories HVAC_UNIT, HEARING_AID, MEDICAL_DEVICE, EQUIPMENT at serial-warranty.types.ts:20-24).",
+   "fix": "none"
+  }
+ ]
+}

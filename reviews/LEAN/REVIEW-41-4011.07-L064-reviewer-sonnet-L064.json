@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L064",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-4011.07-L064.json",
+  "sha256": "f01216640d26a49dba339a90b2a626277cbe32ff3d5abdd99db703e70694fe59"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d98fa7ec10ad277112c892af636a6e394930c37bd304caeaf9a630d3f478407a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; every task id, text, type, importance and row number, and every tool row, against the pinned CSVs; about 150 path:line cites read on origin/main 9f09892fa7 and all hold (bookings controller/service, quotes, accept DTO, Gmail DTO and composer, document taxonomy and generator, plans, schema models, team presets, v1-modules gate keys, event emitters and bridge patterns, onboarding keyword match re-run: no solar phrase matches a template except 'design' and 'consult'). Hidden-module statuses are right and none counts as coverage. Document generator is paired correctly with operations write. Uploads are written as 'include', not as complete. ownedEvents prefixes all have v1 emitters. Licensing and T&T are UNVERIFIED and state nothing invented. 13 tasks in the CSV, 12 selected, 17666 (3.55, task_statements.csv:12279, task_ratings.csv:107379) correctly left out. Gap statuses are right: 17658 missing (no solar model in the product), 11 partial. No financing, lending or credit feature is proposed anywhere (17663 not-held list says so; INSTALMENT-PLAN L002 is payments on one invoice, not lending). Sales team page, Campaigns lead-form builder, Contracts, Market, Goals, Advanced CRM are correctly gate-listed and not counted. Rep has operations write plus settings read for the generator. FU-ATLAS-QUOTE-OPTIONS is new: absent from WORK-LEDGER (361 rows) and from every followups*.json in /home/user/work/lean-L0*; SOLUTION-QUOTE (L026) covers configuration inside one line and revisions only. Accuracy holds: PublicQuoteAcceptDto has only visitorId and termsVersion (commerce-actions.dto.ts:94-103), Duplicate copies items into a fresh quote with no link (quotes-panel.tsx:784-808).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-QUOTE-OPTIONS and row 17655 describe acceptance only through the customer's public page. A revenue writer can also mark a quote accepted in-app (handleAcceptQuote, quotes-panel.tsx:716-735, updateQuoteStatus ACCEPTED), which also carries no option choice. The claim is scoped to 'the customer', so it is not false, but the fix should cover both routes.",
+   "fix": "Add the in-app Accept quote path to the row's 'today' sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-COMMISSION amendment: the research draft's title says 'no commission anywhere in payroll, staff-performance or bookings', not 'anywhere'. The Sales team service lives in the conversion module, so the draft is incomplete rather than wrong. The substance of the amendment is verified and new (no earlier batch cites sales-team.service or commissionRates): rate per staff id in Business.metaData salesConfig.commissionRates (sales-team.service.ts:107-123), PATCH sales-reps/:repId/commission (conversion.controller.ts:81-88) and PATCH contacts/:contactId/sales-rep (:117-143) have no apps/web caller, the page only reads (sales-team/page.tsx:42, 124), PAID-invoice attribution via custom salesRepId (sales-team.service.ts:69-93), page listed in the gate (v1-modules.ts:169-178), no commission amount, period or payout stored.",
+   "fix": "Reword 'the draft's title says no commission exists anywhere' to 'the draft's title says none in payroll, staff-performance or bookings; one exists in the Sales team service'."
+  },
+  {
+   "severity": "minor",
+   "text": "17654 says the lead-form builder sits only on /app/marketing. True of the builder; Key Connect also has a forms manager for external Google Forms, Typeform, Jotform and webhook forms (key-connect/components/forms/forms-manage-drawer.tsx) that import submissions, which the row does not mention. Also the 'no emit of a lead. event' search misses storelink-adapter.service.ts:214-221, which publishes bus type 'lead.submitted' from the hidden lead_form.submitted. Neither changes a status or ownedEvents.",
+   "fix": "Optionally mention external forms via Key Connect and the bus-only lead.submitted."
+  }
+ ]
+}

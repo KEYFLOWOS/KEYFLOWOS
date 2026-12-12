@@ -1,0 +1,172 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A079-r1",
+  "ledgerSequence": "A079",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L064",
+  "timestampUtc": "2026-12-12T09:54:51Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L064",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2152.04",
+    "41-4011.07"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2152.04",
+      "title": "Solar Thermal Installers and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L064",
+      "authorBatch": "L064",
+      "payload": {
+        "file": "LEAN-47-2152.04-L064r2.json",
+        "sha256": "421fe0e825e50cd74572a9227038138664dbbb25c2b3dabd99e4ee4ce502ebfb",
+        "bytes": 37952,
+        "driveFileId": "1lcJHr3ZPOAkyX51ADlY9Y0bRNqfO8KOc",
+        "receiptFile": "LEAN-47-2152.04-L064r2-receipt.json",
+        "receiptSha256": "e44b2e71c79ee7f45b8cf21d2c891c2de651b739f6c36399b93a119980ebec23",
+        "receiptDriveFileId": "1U9ekM9bQRf8f2B8oZy7kwuwoQM33N3OV"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L064",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2152.04-L064r2-reviewer-sonnet-L064.json",
+        "sha256": "514f0d506a70e1e3071f1f04adbea5d49e002cf10a47957cc45cd2cd3acd5bbe",
+        "branchPath": "reviews/LEAN/REVIEW-47-2152.04-L064r2-reviewer-sonnet-L064.json",
+        "driveFileId": "1A4W9FOsiE9F-d6gUxoHsX65dBFH-sSTP",
+        "receiptSha256": "a83b2ab909393c6542bf457aeb1c0b37dce5baf8d0de1b9d8281ccfdff5aaead",
+        "receiptDriveFileId": "1nPuWmGxd2rZ_bvVXiVPZ-FESdwNtRCAZ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-47-2152.04-L064.json, sha256 108e9d494569cfe0c85d8f67b8dfd4fa30d5079c8e6f9b9ffc877fd810a286cf, not certified) passed review first time with minor findings. r2 exists because the coordinator turned those r1 minor findings into fixes (revision {of L064, r 2}). The fix: row 17782 now describes what the create dialog sends (create-event-dialog.tsx:165-174) rather than all a calendar event carries, and adds that the CalendarEvent model also has status, priority, contact, staff and assignee fields (schema.prisma:3048, 3050, 3061-3063) and that the drawer has Mark done (event-drawer.tsx:302-306); the row stays partial, since there are no test-result fields. The followUp references on five rows are repointed to followups-r2.json. The same reviewer passed r2 by delta recheck (origin/main 9f09892fa7; only row 17782, the followUp pointers, batch, timing.r2Utc and revision differ; O*NET data, roles, approvals, events and licensing unchanged). Row 17766 (design solar systems) is verified missing: no design or sizing record exists and no solar or irradiance model exists in the product. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-2152.04 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 17782 read the create dialog's fields as all a calendar event carries; FU-ATLAS-WORK-ORDER amendment noted as additive and accurate, fix none) were fixed in r2 where a fix was asked; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2152.04-L064-reviewer-sonnet-L064.json",
+          "result": "PASS",
+          "sha256": "ddc8ca7f502c02d4a9adf26a76a5b9c0b8c55efb04f604fa17e5d696a60b603b",
+          "payloadSha256": "108e9d494569cfe0c85d8f67b8dfd4fa30d5079c8e6f9b9ffc877fd810a286cf",
+          "branchPath": "reviews/LEAN/REVIEW-47-2152.04-L064-reviewer-sonnet-L064.json",
+          "driveFileId": "1eb3nIiHN-V83L4W58sH5_onefuW6UZEI",
+          "receiptSha256": "6493f089dfae34c5a851790b5efc9f1f3a53bd0e3c9062af19adb2906d4baa36",
+          "receiptDriveFileId": "17e6qlhzxragzL-yhxcrKLU0MrGTrjSRx",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2152.04-L064r2-reviewer-sonnet-L064.json",
+          "result": "PASS",
+          "sha256": "514f0d506a70e1e3071f1f04adbea5d49e002cf10a47957cc45cd2cd3acd5bbe",
+          "payloadSha256": "421fe0e825e50cd74572a9227038138664dbbb25c2b3dabd99e4ee4ce502ebfb"
+        }
+      }
+    },
+    {
+      "id": "41-4011.07",
+      "title": "Solar Sales Representatives and Assessors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L064",
+      "authorBatch": "L064",
+      "payload": {
+        "file": "LEAN-41-4011.07-L064r2.json",
+        "sha256": "c27b14436cd114e5d3201d3c8addf6440e0fd017cc13fdb9a37ded83a9ed1cd3",
+        "bytes": 39750,
+        "driveFileId": "1DEN0ixW_TM0XgZhKBT51cMjaRwrNnjZm",
+        "receiptFile": "LEAN-41-4011.07-L064r2-receipt.json",
+        "receiptSha256": "57c77a15d8852a8946fbf835c3ef0ffb80726190e9de5ee54c836ed0acea01be",
+        "receiptDriveFileId": "15GnzMwKPz0zZu5p6HPhpyWuj8aHdgzZn"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L064",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-4011.07-L064r2-reviewer-sonnet-L064.json",
+        "sha256": "e95ec48af730b036b1644622df5fc813193220da03e5e001854fe7ba38acf394",
+        "branchPath": "reviews/LEAN/REVIEW-41-4011.07-L064r2-reviewer-sonnet-L064.json",
+        "driveFileId": "1vP92EYi3BaRIkNUU3QER3WmyQu57sesd",
+        "receiptSha256": "6c587eaae0fa0779355557fcb02e3511327123c24c1b1809d7e563f1aff748c1",
+        "receiptDriveFileId": "1bBs2wwms7wv2efJpMKyApMzuwMpX5wxy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-41-4011.07-L064.json, sha256 f01216640d26a49dba339a90b2a626277cbe32ff3d5abdd99db703e70694fe59, not certified) passed review first time with three minor findings, which the coordinator turned into fixes as r2 (revision {of L064, r 2}). The fixes: row 17655 adds the in-app quote accept by a revenue writer (handleAcceptQuote, quotes-panel.tsx:716-735) beside the public page, and both accept the whole quote; row 17654 adds the Key Connect forms manager for external forms (forms-manage-drawer.tsx:36-39), gated as connectors (v1-modules.ts:487-505), so not counted as coverage; status stays partial; the ownedEventsNote names the StoreLink bus publish of lead.submitted (storelink-adapter.service.ts:213-222); ownedEvents unchanged (quote., contact.). The followUp references on five rows are repointed to followups-r2.json. The same reviewer passed r2 by delta recheck (origin/main 9f09892fa7; only the listed changes plus batch, timing.r2Utc and revision differ). No regulated financing, lending or credit feature is proposed anywhere. Row 17658 (calculate solar resources or array production) is verified missing: no solar model exists in the product. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 41-4011.07 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 17655 and FU-ATLAS-QUOTE-OPTIONS covered only the public-page accept; the FU-ATLAS-COMMISSION amendment overstated the research draft's title; row 17654 omitted the Key Connect forms manager and the ownedEventsNote missed the bus-only lead.submitted) were fixed in r2 and followups-r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-41-4011.07-L064-reviewer-sonnet-L064.json",
+          "result": "PASS",
+          "sha256": "a71710ef63877599075b30868352362b312bae908440cba63e0a276096b57be6",
+          "payloadSha256": "f01216640d26a49dba339a90b2a626277cbe32ff3d5abdd99db703e70694fe59",
+          "branchPath": "reviews/LEAN/REVIEW-41-4011.07-L064-reviewer-sonnet-L064.json",
+          "driveFileId": "1PFziQC3PO2wlPv0l7njqg_QXk2FedH12",
+          "receiptSha256": "41a32823ab9fca89a59efee67c2b2f209884fad8144d0b2566e26129bb4f0df2",
+          "receiptDriveFileId": "1q2nzEat77KifB2zHMNkAKHh6cp_sjNef",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-41-4011.07-L064r2-reviewer-sonnet-L064.json",
+          "result": "PASS",
+          "sha256": "e95ec48af730b036b1644622df5fc813193220da03e5e001854fe7ba38acf394",
+          "payloadSha256": "c27b14436cd114e5d3201d3c8addf6440e0fd017cc13fdb9a37ded83a9ed1cd3"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L064-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L064; replaces r1's followups.json, sha256 d98fa7ec10ad277112c892af636a6e394930c37bd304caeaf9a630d3f478407a: the FU-ATLAS-QUOTE-OPTIONS title adds the in-app accept (quotes-panel.tsx:716-735), and the FU-ATLAS-COMMISSION amendment quotes the research draft's title accurately, plus batch and the revision block)",
+    "sha256": "4f36f41c634e88a1146ee8007bdc5d74d9659a42b415db3fa831dc24545a778f",
+    "driveFileId": "1RdEbSPUAW04a1XCY06a_XqV5bMFzmlQ-",
+    "receiptSha256": "170f16490bab454cff64b5276c57cc261780779878ec9b3141bfc893f0955ced",
+    "receiptDriveFileId": "1v96dpdQ6B-WX9dI4ZpmtiFZVEoMwvkGs",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-QUOTE-OPTIONS is verified new (absent from WORK-LEDGER and from every earlier lean followups file).",
+      "The FU-ATLAS-SOLUTION-QUOTE, FU-ATLAS-WORK-ORDER and FU-ATLAS-COMMISSION amendments are additive. COMMISSION adds that the Sales team service stores a commission rate per rep (sales-team.service.ts:107-123), that the setter has no web caller, that the Sales team page is gated (v1-modules.ts:169-178), and that no commission amount or payout is recorded.",
+      "The author noted that the research draft's D-399 citation for 'pay inputs only' is not supported by BUILD-MAP D-399, and did not repeat it."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers passed r1 first time with minor findings (kept as notes.priorReview) and were reissued as r2 by the coordinator, which the same reviewer (reviewer-sonnet-L064) passed by delta recheck. All four reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-QUOTE-OPTIONS is verified new; the SOLUTION-QUOTE, WORK-ORDER and COMMISSION amendments are additive (COMMISSION adds that the Sales team service stores a rate per rep, the setter has no web caller, the page is gated, and no commission amount or payout is recorded); the author noted that the research draft's D-399 citation for 'pay inputs only' is not supported by BUILD-MAP D-399 and did not repeat it."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 126,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A078-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 128
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

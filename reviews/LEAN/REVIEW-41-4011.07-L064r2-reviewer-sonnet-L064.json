@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L064",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-4011.07-L064r2.json",
+  "sha256": "c27b14436cd114e5d3201d3c8addf6440e0fd017cc13fdb9a37ded83a9ed1cd3"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "4f36f41c634e88a1146ee8007bdc5d74d9659a42b415db3fa831dc24545a778f"
+ },
+ "priorReview": {
+  "file": "REVIEW-41-4011.07-L064-reviewer-sonnet-L064.json",
+  "sha256": "a71710ef63877599075b30868352362b312bae908440cba63e0a276096b57be6",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta check: lean_check LEAN_OK; diff against r1 shows only batch, timing.r2Utc, revision, rows 17655 and 17654, ownedEventsNote, and followUp pointer repoints on rows 17655, 17656, 17661, 17657, 17659, as `revision.changes` lists. New cites verified: handleAcceptQuote quotes-panel.tsx:716-735, ACCEPTED set at :720; forms-manage-drawer.tsx:36-39 lists google_forms, typeform, jotform, webhook_form; v1-modules.ts connectors entry (label 'Connections other than Gmail', defer-v1plus, HIDE) at 487-505, so the row correctly does not count it as coverage; storelink-adapter.service.ts:213-222 publishes bus type 'lead.submitted' from lead_form.submitted. The ownedEventsNote now states the event-emitter search precisely and still lists no 'lead.' prefix in ownedEvents (unchanged: quote., contact.), so no ownedEvents prefix lacks a v1 emitter. Row 17654 gains no false claim; its status stays partial. No financing or lending content added.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json: diff against followups.json shows only the QUOTE-OPTIONS title (in-app accept added, cite correct) and the COMMISSION amendment wording (draft title now quoted accurately), plus batch and revision. Verified; nothing new false.",
+   "fix": "none"
+  }
+ ]
+}

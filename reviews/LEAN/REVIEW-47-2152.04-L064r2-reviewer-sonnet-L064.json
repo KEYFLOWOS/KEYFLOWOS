@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L064",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2152.04-L064r2.json",
+  "sha256": "421fe0e825e50cd74572a9227038138664dbbb25c2b3dabd99e4ee4ce502ebfb"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "4f36f41c634e88a1146ee8007bdc5d74d9659a42b415db3fa831dc24545a778f"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-2152.04-L064-reviewer-sonnet-L064.json",
+  "sha256": "ddc8ca7f502c02d4a9adf26a76a5b9c0b8c55efb04f604fa17e5d696a60b603b",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta check: lean_check LEAN_OK; a field-by-field diff against r1 shows only batch, timing.r2Utc, revision, the productGaps row 17782 (changed) and the followUp pointers on rows 17782, 17786, 17776, 17771, 17769 (followups.json to followups-r2.json), exactly as `revision.changes` lists. O*NET data, roles, approvals, events and licensing are unchanged. New cites verified on origin/main 9f09892fa7: CalendarEvent status, priority, contactId, staffId, assigneeId at schema.prisma:3048, 3050, 3061-3063; Mark done at event-drawer.tsx:302-306. The narrowed 17782 text is now accurate ('create dialog sends only ...'; model adds status etc.; no test result fields) and introduces no new false claim.",
+   "fix": "none"
+  }
+ ]
+}
