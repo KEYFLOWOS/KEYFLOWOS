@@ -96,7 +96,7 @@ export class RevenueEventListener {
     await this.log(p.businessId, quote?.contactId ?? null, 'quote.created', {
       quoteId: quote?.id,
       quoteNumber: quote?.quoteNumber,
-      total: quote?.total,
+      total: quote?.total != null ? Number(quote.total) : undefined,
       currency: quote?.currency,
     });
   }
@@ -107,7 +107,7 @@ export class RevenueEventListener {
     await this.log(p.businessId, quote?.contactId ?? null, 'quote.sent', {
       quoteId: quote?.id,
       quoteNumber: quote?.quoteNumber,
-      total: quote?.total,
+      total: quote?.total != null ? Number(quote.total) : undefined,
       currency: quote?.currency,
     });
   }
@@ -118,7 +118,7 @@ export class RevenueEventListener {
     await this.log(p.businessId, quote?.contactId ?? null, 'quote.accepted', {
       quoteId: quote?.id,
       quoteNumber: quote?.quoteNumber,
-      total: quote?.total,
+      total: quote?.total != null ? Number(quote.total) : undefined,
       acceptedAt: p.acceptedAt,
       source: p.source,
     });

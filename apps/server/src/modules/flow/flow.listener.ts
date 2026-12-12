@@ -742,13 +742,13 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
     const quoteUrl = base ? `${base}/quotes/${quote.id}` : undefined;
     await this.sendCustomerNotification(payload.businessId, 'quote_sent', quote.contact, {
       quoteNumber: quote.quoteNumber ?? quote.id.slice(-6).toUpperCase(),
-      total: quote.total,
+      total: Number(quote.total ?? 0),
       currency: quote.currency ?? 'TTD',
       items: quote.items?.map((i: any) => ({
         description: i.description ?? 'Item',
         quantity: i.quantity ?? 1,
-        unitPrice: i.unitPrice ?? 0,
-        total: i.total ?? 0,
+        unitPrice: Number(i.unitPrice ?? 0),
+        total: Number(i.total ?? 0),
       })),
       quoteUrl,
       expiryDate: quote.expiryDate,

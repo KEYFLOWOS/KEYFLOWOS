@@ -204,8 +204,8 @@ export class FlowService {
 
     const phases: FlowPhase[] = [
       { name: 'Leads', count: activeLeads, value: activeLeads * 100, trend: 'stable' },
-      { name: 'Quotes Sent', count: quotes.filter(q => q.status === 'SENT').length, value: quotes.filter(q => q.status === 'SENT').reduce((s, q) => s + q.total, 0), trend: 'stable' },
-      { name: 'Accepted', count: quotes.filter(q => q.status === 'ACCEPTED').length, value: quotes.filter(q => q.status === 'ACCEPTED').reduce((s, q) => s + q.total, 0), trend: 'up' },
+      { name: 'Quotes Sent', count: quotes.filter(q => q.status === 'SENT').length, value: quotes.filter(q => q.status === 'SENT').reduce((s, q) => s + Number(q.total), 0), trend: 'stable' },
+      { name: 'Accepted', count: quotes.filter(q => q.status === 'ACCEPTED').length, value: quotes.filter(q => q.status === 'ACCEPTED').reduce((s, q) => s + Number(q.total), 0), trend: 'up' },
       { name: 'Invoiced', count: invoices.filter(i => OPEN_RECEIVABLE_STATUSES.has(i.status)).length, value: invoices.filter(i => OPEN_RECEIVABLE_STATUSES.has(i.status)).reduce((s, i) => s + i.total, 0), trend: 'stable' },
       { name: 'Paid', count: paidInvoicesThisMonth.length, value: monthlyRevenue, trend: 'up' },
     ];

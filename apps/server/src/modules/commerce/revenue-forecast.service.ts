@@ -37,7 +37,7 @@ export interface RevenueForecast {
 interface RecurringRow { amount: number | { toNumber(): number } | null; frequency: string | null }
 interface PaidInvoiceRow { total: number; paidAt: Date | null; createdAt: Date; dueDate: Date | null }
 interface OpenInvoiceRow { id: string; total: number; dueDate: Date | null; issueDate: Date }
-interface AcceptedQuoteRow { id: string; total: number; acceptedAt: Date | null; createdAt: Date }
+interface AcceptedQuoteRow { id: string; total: number | { toNumber(): number }; acceptedAt: Date | null; createdAt: Date }
 
 const HORIZON_DAYS = 30;
 

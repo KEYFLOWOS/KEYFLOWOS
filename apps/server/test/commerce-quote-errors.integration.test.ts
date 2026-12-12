@@ -493,8 +493,8 @@ describe('POST /commerce/businesses/:businessId/quotes (create contract)', () =>
     expect(res.body).toMatchObject({ businessId: ID.bizB, contactId: ID.contactB, status: 'DRAFT', subtotal: 25, taxRate: 10, taxAmount: 2.5, discountAmount: 2, total: 25.5 });
     const row = await quoteRow(res.body.id);
     expect(row).toMatchObject({ status: 'DRAFT', subtotal: 25, tax_amount: 2.5, discount_amount: 2, total: 25.5, view_token: null, invoice_id: null });
-    const items: Array<{ total: number }> = await db.$queryRawUnsafe(`SELECT total FROM quote_items WHERE quote_id = $1 ORDER BY total`, res.body.id);
-    expect(items.map((i) => i.total)).toEqual([5, 20]);
+    const items: Array<{ total: unknown }> = await db.$queryRawUnsafe(`SELECT total FROM quote_items WHERE quote_id = $1 ORDER BY total`, res.body.id);
+    expect(items.map((i) => Number(i.total))).toEqual([5, 20]);
     expect(recordedEvents.filter((e) => e.name === 'quote.created')).toHaveLength(1);
     expect((await counts(ID.bizB)).transactions).toBe(0);
   });
@@ -648,8 +648,8 @@ describe('PATCH /commerce/businesses/:businessId/quotes/:quoteId (edit errors)',
     const res = await patchOnB(quoteId, { items: [line({ quantity: 3, unitPrice: 10, total: 1 })], taxRate: 10 });
     expect(res.status, JSON.stringify(res.body)).toBe(200);
     expect(res.body).toMatchObject({ id: quoteId, subtotal: 30, taxAmount: 3, total: 33 });
-    const items: Array<{ total: number }> = await db.$queryRawUnsafe(`SELECT total FROM quote_items WHERE quote_id = $1`, quoteId);
-    expect(items.map((i) => i.total)).toEqual([30]);
+    const items: Array<{ total: unknown }> = await db.$queryRawUnsafe(`SELECT total FROM quote_items WHERE quote_id = $1`, quoteId);
+    expect(items.map((i) => Number(i.total))).toEqual([30]);
   });
 
   // FU-QUOTE-EDIT-SAVE (B1) ---------------------------------------------------
@@ -682,11 +682,11 @@ describe('PATCH /commerce/businesses/:businessId/quotes/:quoteId (edit errors)',
       });
       expect(res.status, JSON.stringify(res.body)).toBe(200);
       expect(res.body).toMatchObject({ id: quoteId, subtotal: 135, total: 135, notes: `${P}edited` });
-      const items: Array<{ product_id: string; quantity: number; total: number }> = await db.$queryRawUnsafe(
+      const items: Array<{ product_id: string; quantity: number; total: unknown }> = await db.$queryRawUnsafe(
         `SELECT product_id, quantity, total FROM quote_items WHERE quote_id = $1`,
         quoteId,
       );
-      expect(items).toEqual([{ product_id: HELD.goneB, quantity: 3, total: 135 }]);
+      expect(items.map((i) => ({ ...i, total: Number(i.total) }))).toEqual([{ product_id: HELD.goneB, quantity: 3, total: 135 }]);
     });
 
     it("QE-HELD-ADDED RED-BEFORE: the same draft keeps its archived line and gains a line of B's live product -> 200, both products stored", async () => {
@@ -769,11 +769,11 @@ describe('PATCH /commerce/businesses/:businessId/quotes/:quoteId (edit errors)',
       });
       expect(res.status, JSON.stringify(res.body)).toBe(200);
       expect(res.body).toMatchObject({ subtotal: 500, total: 500, notes: '', expiryDate: null, contactId: ID.contactB });
-      const items: Array<{ description: string; total: number }> = await db.$queryRawUnsafe(
+      const items: Array<{ description: string; total: unknown }> = await db.$queryRawUnsafe(
         `SELECT description, total FROM quote_items WHERE quote_id = $1 ORDER BY total DESC`,
         quoteId,
       );
-      expect(items).toEqual([{ description: 'V53A cake', total: 500 }, { description: 'V53A free delivery', total: 0 }]);
+      expect(items.map((i) => ({ ...i, total: Number(i.total) }))).toEqual([{ description: 'V53A cake', total: 500 }, { description: 'V53A free delivery', total: 0 }]);
       const row = await quoteRow(quoteId);
       expect(row.notes).toBe('');
       expect(row.expiry_date).toBeNull();
