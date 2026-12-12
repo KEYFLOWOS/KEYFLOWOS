@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L077",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2012.00-L077.json",
+  "sha256": "a292b1a31444359f079b5ff29ff504454e148e15206c6843fb118b614de92ede"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "df5f57faf26ce9d10b24c84786aa27fead4f0c0126bfc40c8adfdc2327381cad"
+ },
+ "result": "PASS",
+ "checked": "Payload sha256 matched; lean_check LEAN_OK. All 12 duty rows (task ids, text, Core/Supplemental type, IM importance, row numbers), the 5 physical-duty rows, 6 software rows (Excel and Word Hot, none In Demand), the 17-task count (12 Core, 5 Supplemental), relevance.csv:560 and occupation_data:560 re-read against the pinned CSVs by script. Every cited path:line re-read with git show origin/main (2476b5bfb) for industry-templates (cafe keyword, Lunch Special, Weekly Meal Prep), calendar create (bookings write), Staff preset, create-event dialog payload, Mark done, custom fields, Product and InventoryStock models, Inventory nav door, Add Stock Record, reason codes, adjust and transfer routes (storefront write), Free-plan warehouses 0, approval-request PO type (expenses write), approvals form fields, expenses and bills controllers, below-reorder counts, revenue-by-product panel, P&L expense breakdown, product cost panel and the POST-vs-GET/PATCH cost-profile mismatch, document generator (operations write, documents.controller.ts:21; manager role only, cook does not rely on it), v1-modules entries for Fixed assets, Projects, Time tracking, Budgets, Procurement, Suppliers, Continental ops, Evidence, Automations. Food-safety, temperature, diet, allergen, recipe, ingredient and menu-cycle absence claims re-searched on main with my own grep (only a template 'Ingredients' expense category, plus a demo seed copy, and unrelated posting recipes). Statuses: all 12 partial rows are truthful and none is a stretch (each names a real workaround and a not-held part). Hidden modules are used only for rating, never coverage. roleAccess (no preset fits; storefront and expenses grants are per-module), approvals (null limits, honest) and licensing (UNVERIFIED, nothing invented) checked. ownedEvents ['expense.'] has a real v1 emitter (expenses.service.ts:687) routed by flow-router.service.ts:25 and bridged at event-emitter-flow-bridge.service.ts:43; restaurant. and shift. correctly not claimed. Follow-ups: no new rows is correct for all 12 duties; CLIENT-MENU-PLAN addition (L050) is additive, not duplicated by any other lean-L0* file, and is framed as needing an owner ruling on institutional catering (L025 does leave a subsidy meal count undrafted for that ruling); every draft id cited exists in an earlier followups file and none is withdrawn.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The roleAccess row for the Kitchen or food service manager lists operations write but no settings read, though its why says the generator is reached through Settings > Business profile (settings read, nav-config.ts:276); the Staff preset denies settings.",
+   "fix": "Add a settings read row for the manager, or say the manager is invited with a per-module settings grant."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says 'ingredient' finds only the template 'Ingredients' expense category (templates.service.ts:272); a second copy is in the demo seed (apps/server/src/core/seed/seed.service.ts:338). No effect on any status.",
+   "fix": "Optionally cite both."
+  },
+  {
+   "severity": "minor",
+   "text": "Product cost panel row 9500 says the cost 'cannot be saved from the page' as read, not run; the hedge is right: the page POSTs (product-cost.ts:55) and the commerce controller has only GET and PATCH on that path (commerce.controller.ts:492, 524), already drafted as L025 FU-ATLAS-COST-PROFILE-SAVE.",
+   "fix": "None."
+  }
+ ]
+}

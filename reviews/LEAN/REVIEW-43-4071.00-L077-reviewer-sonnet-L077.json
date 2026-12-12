@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L077",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4071.00-L077.json",
+  "sha256": "0f8fd05ee2c8fef5b69e90d453cc1bc99136ea29a356d969ed3fb2276fef40f2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "df5f57faf26ce9d10b24c84786aa27fead4f0c0126bfc40c8adfdc2327381cad"
+ },
+ "result": "HOLD",
+ "checked": "Payload sha256 matched; lean_check LEAN_OK. All 14 duty rows (id, text, type, IM importance, row numbers), the 5 physical-duty rows, 14 software rows (Hot and In Demand flags in toolsNote correct), the 19-task count (12 Core, 7 Supplemental), relevance.csv:660 and occupation_data:660 re-read against the pinned CSVs by script. Every cited path:line re-read on origin/main 2476b5bfb: Trash (TRASHABLE_MODELS, CLIENT_SOFT_DELETED set, restore and permanentDelete handlers, 409 'can only be restored' for contact, product, quote, invoice, staffMember, service, booking; expense not in that set so deletable; no scheduled sweep in the trash or crm modules, no deletedAt cut-off job found by my grep), documents controller (HiddenModuleWrites('legal','operations'); generate, status, delete need operations write; GET instances needs no operations scope), document status select with Archived and delete confirm, Document Register and Retention Schedule slugs, contact Forget and export routes (crm write; grace window crm admin), per-contact audit route plus AuditTabPanel (not imported by any web file; the only caller is itself) and D-277 in BUILD-MAP-001.md:1283 and WORK-LEDGER FU-CONTACT-PANEL-PRUNE-DELETE (:7190-7201, status todo), Gmail composer (rich-text, to/subject/body, one send per recipient, revenue write), universal search (contacts, invoices, bookings, products, projects; invoices withheld below revenue read), Contacts tag search, team activity log (50 items, team read, TeamActivityLog model), document-number sequence, Contact and Expense have no number field, Contract-only retention fields, MediaAsset written only by device capture, createContactFromOcr (ContactMedia) defined in client.ts but called by no page, upload sites (list is stated non-exhaustive, so not held), data-quality and duplicates pages (not hidden), v1-modules entries for Capture, Assets, Data inbox, Contracts, Marketing. ownedEvents ['document.']: document.extracted is emitted at document-intelligence.service.ts:397, reached by the v1 expense receipt scan (expenses.controller.ts:265-270 from expense-form-sidesheet.tsx:659), bridged (event-emitter-flow-bridge.service.ts:85) and routed to FILE_RECORDS_CLERK (flow-router.service.ts:16); 'file.' correctly not claimed. Document generator use is confined to the Office manager role with operations write; the clerk's rows do not rely on it. Statuses: 13 partial are truthful and none is a stretch; 2595 missing is right (no borrow/checked-out/due-back field; no v1 page names a team member on a task). Follow-ups: RECORD-FILING (L011/L013) and ITEM-CUSTODY (L004, L007, L008, L021, L042, L047, L049, L073, L074) additions are additive, none repeats retention, legal hold, disposal log, release log, reference number or lent-file tracking, and all cited draft ids exist; no row is needed for the audit panel (covered by the filed ledger row).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute in the 2595 row: 're-checked: in apps/web/src/app only the calendar reads an assigneeId ... and no task form sends one'. A search disproves it: apps/web/src/app/app/projects/components/project-detail-tabs/tasks-tab.tsx sends and writes assigneeId (onAddTask, onAssignTask, an AssigneeSelect picker), and apps/web/src/app/app/content-ops/[id]/page.tsx:126, 259 reads and sends assignees; the calendar event card and drawer also show an assignee (event-card.tsx:151, event-drawer.tsx:365). The conclusion survives only because Projects and tasks and Content operations are both in V1_HIDDEN_MODULES (v1-modules.ts:511-530, 741-751), and the missing status is unaffected, but as written the fact is wrong.",
+   "fix": "Reword to: among v1-reachable pages only the calendar reads an assigneeId (a filter box, an event-card and drawer label) and no v1 task form sends one; the project task assignee picker and the Content operations assignees field are in modules the v1 gate hides, so not counted."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20630 'Not held: a search across notes, expenses or documents (flow.controller.ts:120-185 ...)' is true of the command palette, but the Expenses page (search box, expenses.controller.ts:30) and the Business profile documents tab (documents-tab.tsx:221) each search their own list.",
+   "fix": "Say 'the command palette does not search notes, expenses or documents'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2593 'no v1 upload is filed against a contact, an invoice, a booking or a document' is close to the line: a payment's evidence (payment-record-modal.tsx:143, listed in the same row) belongs to an invoice's payment, and the invoice-drive-uploader saves an invoice copy to Google Drive. Both are outputs or payment proof, not a filed letter or form, so the gap stands, and the row says the upload list is not exhaustive.",
+   "fix": "Optionally say 'no filed letter, form or contract is stored against ...'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20629 cites commerce.controller.ts:918 and expenses.controller.ts:166 as audited creation; those lines are AuditOncePerEntity and TeamAuditInterceptor, with the AuditAction on 917 and 167.",
+   "fix": "Cite 917 and 167."
+  }
+ ]
+}

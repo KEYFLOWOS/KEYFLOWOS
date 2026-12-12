@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L077",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2012.00-L077r2.json",
+  "sha256": "3a2b19fe93d50fb65cae3a3ca97322d16f2fd1021a89073159a3e15f30f4a3b8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "df5f57faf26ce9d10b24c84786aa27fead4f0c0126bfc40c8adfdc2327381cad"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-2012.00-L077-reviewer-sonnet-L077.json",
+  "sha256": "893680b679b578ac94910083287ee167449b468ac195a6c87a062c613c1fd21a",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Hash matched; lean_check LEAN_OK; no truncated rows. Field-by-field diff against r1: only batch, revision, timing.r2Utc, scopeStatement and roleAccess changed; all 12 gap rows, journey, records, approvals, ownedEvents and licensing are identical. New roleAccess row: manager settings read (nav-config.ts:276 is the Settings door; Staff preset denies settings at team/page.tsx:114, 126), honest as a per-module grant. scopeStatement now cites seed.service.ts:338 beside templates.service.ts:272 (both verified 'Ingredients'). Manager revenue write cite corrected to commerce.controller.ts:914-921 (guards on 914, route on 921, verified). Row 9500 unchanged, as agreed. Owner team row moved only by index. All minor notes addressed; no new issue.",
+ "findings": []
+}

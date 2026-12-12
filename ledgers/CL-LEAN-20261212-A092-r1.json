@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A092-r1",
+  "ledgerSequence": "A092",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L077",
+  "timestampUtc": "2026-12-12T11:41:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L077",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4071.00",
+    "35-2012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4071.00",
+      "title": "File Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L077",
+      "authorBatch": "L077",
+      "payload": {
+        "file": "LEAN-43-4071.00-L077r2.json",
+        "sha256": "d559c0f0ac08bd09fa38e9b421515840102e755b849bb571cb9bd270013bc3c8",
+        "bytes": 38856,
+        "driveFileId": "1J8hAOvlrL43PeT41V6q_FDraXdHjSgya",
+        "receiptFile": "LEAN-43-4071.00-L077r2-receipt.json",
+        "receiptSha256": "742926aa77445fc582074461b8ba857dca7c0e59b1685f0f68130227fb9e7348",
+        "receiptDriveFileId": "1S4llLfRqj0g811VwwD2tVWSdL-wraSmD"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L077",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4071.00-L077r2-reviewer-sonnet-L077.json",
+        "sha256": "55db8367fd8b1662b605e9d27384f3de8155da514dacda57eb5f1f3ff3d9c398",
+        "branchPath": "reviews/LEAN/REVIEW-43-4071.00-L077r2-reviewer-sonnet-L077.json",
+        "driveFileId": "1v3LCarF3jktIyPyrpBut-_uGyNvir3sj",
+        "receiptSha256": "d8dae1070528f38bf0bb6a3c56096d1cbd5ceae8cbb70352d923f276dc5933ce",
+        "receiptDriveFileId": "1z4ZzbJmXM4_SPbwzioa5sj4dQlKRJVeD",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-4071.00-L077.json, sha256 0f8fd05ee2c8fef5b69e90d453cc1bc99136ea29a356d969ed3fb2276fef40f2, not certified) was held by the same reviewer: row 2595 said that only the calendar reads an assigneeId and that no task form sends one. The fix: the author corrected it as r2 (revision {of L077, r 2}): the project task picker (tasks-tab.tsx:27-32) and Content operations (content-ops/[id]/page.tsx:126, 259) do send an assigneeId, but both modules are deferred by the v1 gate, reachable today under More and not counted (v1-modules.ts:511-530, 740-751); among v1-reachable pages only the calendar reads it; the status stays missing. The minors fixed in r2: row 20630 (the command palette does not search notes, expenses or documents; the Expenses page and documents tab search their own lists), row 2593 (reworded to 'no filed letter, form or contract is stored against ...'; payment evidence is proof of payment) and row 20629 (audit cites corrected to the @AuditAction lines commerce.controller.ts:917 and expenses.controller.ts:167). Verified by the reviewer: Trash never purges by time (no scheduled sweep or deletedAt cut-off); the per-contact audit panel is API-only (AuditTabPanel is imported by no web file; D-277; WORK-LEDGER FU-CONTACT-PANEL-PRUNE-DELETE); document.extracted is emitted by expense receipt scanning (document-intelligence.service.ts:397 via expenses.controller.ts:265-270) and routed to FILE_RECORDS_CLERK (flow-router.service.ts:16). The same reviewer passed r2 by field-by-field diff on origin/main 2476b5bfb (only productGaps 2595, 20630, 2593 and 20629 plus batch, revision and timing.r2Utc differ). Gaps: 0 covered, 13 partial, 1 missing (2595: no borrow, checked-out or due-back record). Not a supersession: 43-4071.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (rows 20630, 2593 and 20629) were fixed in r2; no finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-4071.00-L077-reviewer-sonnet-L077.json",
+          "result": "HOLD",
+          "sha256": "798625dd757eab6dd75f7e43e65e306169b8af6db9e3a65914a86d98f230c7e4",
+          "payloadSha256": "0f8fd05ee2c8fef5b69e90d453cc1bc99136ea29a356d969ed3fb2276fef40f2",
+          "branchPath": "reviews/LEAN/REVIEW-43-4071.00-L077-reviewer-sonnet-L077.json",
+          "driveFileId": "16kNjyHT8mZ0F7nNpLscVHAO-IfL5FOl3",
+          "receiptSha256": "afc39265b207f610e21448d7c6a27c5a7731aaf38c451b113113113267d94e81",
+          "receiptDriveFileId": "1ztaQccb0YGWJbknm2bcyH6Mvmuv30QXz"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-4071.00-L077r2-reviewer-sonnet-L077.json",
+          "result": "PASS",
+          "sha256": "55db8367fd8b1662b605e9d27384f3de8155da514dacda57eb5f1f3ff3d9c398",
+          "payloadSha256": "d559c0f0ac08bd09fa38e9b421515840102e755b849bb571cb9bd270013bc3c8"
+        }
+      }
+    },
+    {
+      "id": "35-2012.00",
+      "title": "Cooks, Institution and Cafeteria",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L077",
+      "authorBatch": "L077",
+      "payload": {
+        "file": "LEAN-35-2012.00-L077r2.json",
+        "sha256": "3a2b19fe93d50fb65cae3a3ca97322d16f2fd1021a89073159a3e15f30f4a3b8",
+        "bytes": 36258,
+        "driveFileId": "1OoDNV07PfIFPrsoMZ75JynDlL5TitMJY",
+        "receiptFile": "LEAN-35-2012.00-L077r2-receipt.json",
+        "receiptSha256": "f867f40591a7d6799bc9224dbd11951b620c4619db73e6869c236ef65fb1d94f",
+        "receiptDriveFileId": "1zv3rHbSsrkTpg1b35Ee56araNIRn5mon"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L077",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-2012.00-L077r2-reviewer-sonnet-L077.json",
+        "sha256": "ff958091508987f460970b68b9959c782394ab7042635a9cdcfdf0e824cb73e0",
+        "branchPath": "reviews/LEAN/REVIEW-35-2012.00-L077r2-reviewer-sonnet-L077.json",
+        "driveFileId": "1lj-seZPIZsKqHkd3DyLxWAkDKOM7QLb_",
+        "receiptSha256": "3293694c85106cd60996a18ef62da680da1e1cdb9bd1ca4db2da6350a9ed1406",
+        "receiptDriveFileId": "170HtXne6pfCXCy8OJ5HRhGFwpbjFaZIm",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-35-2012.00-L077.json, sha256 a292b1a31444359f079b5ff29ff504454e148e15206c6843fb118b614de92ede, not certified) passed review first time with three minor notes, two of which the author fixed as r2 (revision {of L077, r 2}), with one further cite correction: roleAccess gains a settings read row for the Kitchen or food service manager (the Settings nav entry, nav-config.ts:276, is the document generator's door; a per-module grant); the scopeStatement cites the demo seed's 'Ingredients' expense category (seed.service.ts:338) beside the template; and the manager's invoice-create cite is corrected to commerce.controller.ts:914-921. Row 9500 is unchanged (the reviewer's note needed no fix). The same reviewer passed r2 by field-by-field diff on origin/main 2476b5bfb (only batch, revision, timing.r2Utc, scopeStatement and roleAccess differ). Gaps: 0 covered, all 12 duties partial; the reviewer verified by search that there is no food-safety, temperature, diet, allergen, recipe or menu-cycle record on main. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 35-2012.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (manager settings read; seed cite) were fixed in r2, with the invoice-create cite corrected; the row 9500 note needed no fix. No finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-35-2012.00-L077-reviewer-sonnet-L077.json",
+          "result": "PASS",
+          "sha256": "893680b679b578ac94910083287ee167449b468ac195a6c87a062c613c1fd21a",
+          "payloadSha256": "a292b1a31444359f079b5ff29ff504454e148e15206c6843fb118b614de92ede",
+          "branchPath": "reviews/LEAN/REVIEW-35-2012.00-L077-reviewer-sonnet-L077.json",
+          "driveFileId": "1OcMyFW6sgU2fGK4NhV0BVtfdEsHzT4ri",
+          "receiptSha256": "e04008c8d8d11b1057f8c9d184888ffacb816566af256f523748a323cd36b68d",
+          "receiptDriveFileId": "13jTEin_y41S15cd40ODrRAnGw9BqGcx_",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-2012.00-L077r2-reviewer-sonnet-L077.json",
+          "result": "PASS",
+          "sha256": "ff958091508987f460970b68b9959c782394ab7042635a9cdcfdf0e824cb73e0",
+          "payloadSha256": "3a2b19fe93d50fb65cae3a3ca97322d16f2fd1021a89073159a3e15f30f4a3b8"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L077-followups.json",
+    "sourceFile": "followups.json (batch folder L077; no r2 followups file)",
+    "sha256": "df5f57faf26ce9d10b24c84786aa27fead4f0c0126bfc40c8adfdc2327381cad",
+    "driveFileId": "17gD7L-dOBODUzoVvfjg7r576v-aeIi85",
+    "receiptSha256": "afa0e601f5a83714fcd53fc35f98e3980f27c79de57cdffe17b80925c5e42798",
+    "receiptDriveFileId": "1Yq2r5kFodPwQCYCldlvIAZS9Q-dLtJGR",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row: every gap the two dossiers found is an existing draft, a planned item or restricted by ruling (checked against WORK-LEDGER on origin/main 2476b5bfb and every lean followups file).",
+      "Three additive note additions: FU-ATLAS-CLIENT-MENU-PLAN (institution menus: cycle menu, diet counts, diet list, meals invoiced; needs an owner ruling on whether institutional catering is in v1's audience), FU-ATLAS-RECORD-FILING (retention, legal hold, disposal log, access log, reference numbers) and FU-ATLAS-ITEM-CUSTODY (paper files lent with a due-back date)."
+    ]
+  },
+  "batchNotes": [
+    "43-4071.00 r1 was held by the same reviewer and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview (A065 model). 35-2012.00 r1 passed with minor notes and was reissued as r2; its entry keeps the r1 PASS review as notes.priorReview (A073 model). All four reviews are kept in reviews/LEAN.",
+    "No new follow-up rows; three additive note additions: FU-ATLAS-CLIENT-MENU-PLAN (institution menus; needs an owner ruling on whether institutional catering is in v1's audience), FU-ATLAS-RECORD-FILING (retention, legal hold, disposal log, access log, reference numbers) and FU-ATLAS-ITEM-CUSTODY (paper files lent with a due-back date). followups.json is recorded as LEAN-L077-followups.json. Cites were checked at origin/main 2476b5bfb."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 152,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A091-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 154
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

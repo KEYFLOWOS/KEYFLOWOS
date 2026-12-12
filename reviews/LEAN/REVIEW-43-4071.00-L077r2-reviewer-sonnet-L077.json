@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L077",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4071.00-L077r2.json",
+  "sha256": "d559c0f0ac08bd09fa38e9b421515840102e755b849bb571cb9bd270013bc3c8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "df5f57faf26ce9d10b24c84786aa27fead4f0c0126bfc40c8adfdc2327381cad"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-4071.00-L077-reviewer-sonnet-L077.json",
+  "sha256": "798625dd757eab6dd75f7e43e65e306169b8af6db9e3a65914a86d98f230c7e4",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Hash matched; lean_check LEAN_OK; no truncated rows. Field-by-field diff against r1: only batch, revision, timing.r2Utc and productGaps 2595, 20630, 2593 and 20629 changed. Row 2595 now limits the assigneeId claim to v1-reachable pages, names the project task picker (tasks-tab.tsx:27-32) and content-ops (page.tsx:126, 259) as senders in deferred modules (v1-modules.ts:511-530, 740-751), status stays missing: the hold is resolved. 20630 now says the palette does not search notes, expenses or documents and cites the page searches (expenses.controller.ts:30, documents-tab.tsx:221), both verified. 2593 wording now 'no filed letter, form or contract is stored against ...', payment evidence called proof of payment. 20629 cites corrected to commerce.controller.ts:917 and expenses.controller.ts:167 (AuditAction lines, verified). All minor notes addressed; no new issue.",
+ "findings": []
+}
