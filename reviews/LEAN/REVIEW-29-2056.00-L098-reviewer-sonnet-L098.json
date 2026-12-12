@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L098",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2056.00-L098.json",
+  "sha256": "648f11968ec86a2cbcfc608a704c5395d87f9ba022b5d689cf3c39e9d8171cfc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4786e99850bb19f0d10fc36ab05f25f194c730837a003ff2944b5ab04f10ec35"
+ },
+ "result": "HOLD",
+ "checked": "Veterinary technologists and technicians 29-2056.00 only. Hash verified; lean_check LEAN_OK. Pinned CSVs by script: all 31 tasks (30 Core, 1 Supplemental, Incumbent source 08/2020, task_statements.csv:9718-9748) are in coreDuties (18) or dutiesOutOfProductScope (13) with exact text, type, importance and rating-row cites; 6 of 12 tool rows (software_skills.csv:23927-23938) match, Hot list (6) right and no In Demand row. Read every cited path:line on origin/main 3c68a23450 (about 110 in this dossier). Confirmed: animal / veterin / species / kennel / microchip / vaccin / anesthe / narcotic / radiograph / euthan / cremat search finds nothing; patient only in persona text, PHI patterns and autopilot.service.ts:54; stock (whole-unit Int, warehouses 0 on Free, adjust needs reason and a note for MANUAL, createdBy recorded, transfer, movements tab); the service with no staff as the bookable resource (bookings.service.ts:1371-1373) only from the public booking page (staffId || undefined, book/[slug]/page.tsx:966) while the in-app form requires a staff member (booking-form.tsx:245); Mark done (event-drawer.tsx:302-305); Asset Registry at content write with settings read for the manager; document generator needs operations write and the technician has none; consent route has no web caller; the 4 missing rows (4176, 4177, 4179, 4184) are clinical records outside the product and truthful; hidden modules not counted. ownedEvents booking. has real emitters; adjustInventory emits none, as stated. Industry matcher: 'veterinary clinic', 'animal hospital', 'vet clinic' hit no keyword, so Consulting fallback is right. timing.postEndEdit matches the file (mtime 14:43:25). One defect found (hold).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Truncated string. productGaps row 4176 'product' ends mid-sentence: '... readings could be typed into the booking's notes (bookings.controller.ts:170-179), which nothing stops'. The sentence has no object and no full stop, so the row's final claim is unreadable (the intended point, that a note can hold an animal's anaesthetic readings with nothing preventing it, is not stated). The other rows end cleanly.",
+   "fix": "Complete the sentence, for example: '..., which nothing stops: no field, role or privacy tier keeps an animal's clinical readings out of a booking note (healthcare-privacy tier is STANDARD unless set through an API-only route, healthcare-privacy.controller.ts:54-55)'. Then re-hash and have the changed row re-checked."
+  },
+  {
+   "severity": "note",
+   "text": "Followups, 29-2056 amendments. FU-ATLAS-ANIMAL-RECORD (L022 with L065): the L065 amendment names examinations, prescriptions, medicines and vaccines given, results and anaesthesia as kept in the practice-management system, and nothing on a controlled-drug register as a stock record or radiographs; L098 adds those three items and says plainly which overlap the L065 recommendation (results, anaesthesia). Cites checked: marketplace.controller.ts:531-542, schema.prisma:5853, 5873-5878 (whole units, createdBy), no animal, dose, vet or witness field. Additive and accurate. FU-ATLAS-SERVICE-CONSENT (L001r2 with L003, L033, L038, L044): none names an owner's consent before euthanasia or anaesthesia with a disposal choice; ConsentRecord types are messaging and call recording only (schema.prisma:11397); healthcare-privacy consents route (:72-73) has no web caller; bookings notes route exists (bookings.controller.ts:170-179). Additive and accurate. No new rows; ids exist in earlier batches; none is in WORK-LEDGER on origin/main. L096 and L097 amend other drafts only.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 4182 and 4194 say a round 'can be written down only as a calendar event'. A contact task could also hold an item, but only against a contact, so the claim holds for a non-contact round; a one-word 'only as a calendar event (a contact task needs a contact)' would be tighter.",
+   "fix": "optional"
+  }
+ ]
+}

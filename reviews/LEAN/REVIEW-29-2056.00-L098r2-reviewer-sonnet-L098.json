@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L098",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2056.00-L098r2.json",
+  "sha256": "6655792832ab77fe89ad434f9608a4aeec19ba9b4e9b3d1e0c9ffb2fd974a1ce"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4786e99850bb19f0d10fc36ab05f25f194c730837a003ff2944b5ab04f10ec35"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 29-2056.00 r2 only. Hash verified. JSON diff against r1: exactly three differences: productGaps[0] (4176) product text, batch L098r2, and added revision and timing.r2Utc; every other field is identical (statuses, followUp, roleAccess, approvals, ownedEvents, licensing). The new sentence now reads 'nothing stops a member typing readings into the booking's notes (bookings.controller.ts:170-179), but those notes are one free-text field per booking (Booking.notes, schema.prisma:3883)': schema.prisma:3883 on origin/main 3c68a23450 is 'notes String?' in Booking, and the controller cite is the notes POST at crm-independent bookings write; both true. Scanned every string field: none ends mid-sentence. lean_check from tools of origin/atlas-coordination printed LEAN_OK; O*NET script re-run: 0 mismatches. followups.json unchanged, so the r1 follow-up verdicts stand.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (truncated 4176 string) is repaired; the revision block lists every change. No new claims were introduced.",
+   "fix": "none"
+  }
+ ],
+ "priorReview": {
+  "file": "REVIEW-29-2056.00-L098-reviewer-sonnet-L098.json",
+  "sha256": "21301dc4adde39029ce2e229aa06b67df98b5f3f2811e18cea6c72e311c690bb",
+  "result": "HOLD"
+ }
+}

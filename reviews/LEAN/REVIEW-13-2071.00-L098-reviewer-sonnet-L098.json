@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L098",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2071.00-L098.json",
+  "sha256": "37ab46dbae32f2ffd362d2aa122dc9379f0cb0a0cd1f1b652d641dc58904dbe7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4786e99850bb19f0d10fc36ab05f25f194c730837a003ff2944b5ab04f10ec35"
+ },
+ "result": "PASS",
+ "checked": "Credit counselors 13-2071.00 only. Hash verified; lean_check LEAN_OK. Pinned CSVs by script: all 23 tasks (19 Core, 4 Supplemental, task_statements.csv:2073-2095) are in coreDuties or dutiesOutOfProductScope with exact text, type, importance and both row cites; 8 tool rows (software_skills.csv:5804-5826) match, 15 left-out rows and the Hot (8) and In Demand (5) lists are right; occupation_data.csv:104 description matches. origin/main is 3c68a23450. Read every cited path:line on it (about 90 in this dossier): contact, note (10,000 chars), task, custom-field, Gmail (revenue write, to/subject/body only, rich text), booking, public booking page (staffId || undefined), quote accept with termsVersion, document generator (operations write, documents.controller.ts:21; Email button goes to the asker), Settings > Business profile > Outputs, Only their book (team/page.tsx:615), the 42-day rebook, calendar events, ConsentRecord types, ContactRelationship and the unmounted network panel. Re-ran the creditor / debt management / bankruptc / credit report / garnish / foreclos search: results match. Hidden-module rows (Expense budgets, Campaigns, Events, WhatsApp, Contact network) are rated hidden and not counted as coverage. All 6 missing rows (18936, 18934, 18935, 18945, 18937, 18943) are right; the business finance pages are never presented as client budgeting. Regulated scope cites L009 and OQ-ALA-R9 (WORK-LEDGER.json:9260 open) correctly; OQ-A2-03 at :9188 as in L067. Role access: the counsellor has no operations write and no row relies on the generator for that role; the manager has operations write and settings read. ownedEvents booking. has real emitters (bookings.service.ts:1939, 691, 713, 735). Upload lists are written as not complete. timing.postEndEdit matches the file (wording edit present, mtime 14:38:44). Followups: CLIENT-PORTFOLIO and INDUSTRY-MATCH-SUBSTRING amendments checked (see findings).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Followups, 13-2071 amendments. FU-ATLAS-CLIENT-PORTFOLIO (L009): no earlier amendment exists in any followups.json or followups-r2.json under /home/user/work/lean-L0*/ (L067 and L053 only reference it); the L098 text adds the household budget, creditor list, debt management plan and action plan, keeps client money with OQ-ALA-R9, and marks regulation UNVERIFIED. Additive and accurate. FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031): 'counselling' contains 'sell', so 'credit counselling', 'debt counselling service' and 'financial counselling' score Retail (industry-templates.ts:157, 182-183); 'credit counseling' matches no keyword and falls back to Consulting (:193-195); 'non-profit credit counselling agency' ties Consulting 'agency' (:121) with Retail at 1.1 and Consulting wins by order (strict > at :187). The only earlier amendment (L035) names other phrases. Additive and accurate. No new rows, none duplicated in WORK-LEDGER on origin/main; every referenced draft id exists in an earlier batch.",
+   "fix": "none"
+  }
+ ]
+}

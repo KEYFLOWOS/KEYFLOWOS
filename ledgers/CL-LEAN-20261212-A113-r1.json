@@ -1,0 +1,156 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261212-A113-r1",
+ "ledgerSequence": "A113",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L098",
+ "timestampUtc": "2026-12-12T14:54:57Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L098",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "29-2056.00",
+  "13-2071.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "29-2056.00",
+   "title": "Veterinary Technologists and Technicians",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L098",
+   "authorBatch": "L098",
+   "payload": {
+    "file": "LEAN-29-2056.00-L098r2.json",
+    "sha256": "6655792832ab77fe89ad434f9608a4aeec19ba9b4e9b3d1e0c9ffb2fd974a1ce",
+    "bytes": 57381,
+    "driveFileId": "1MY9f3zw_F-P8YNPXyjXS-10HUP5gbLPI",
+    "receiptFile": "LEAN-29-2056.00-L098r2-receipt.json",
+    "receiptSha256": "92bf4a321c775c187f8b3a6dc9859c95e06c1791ed60f074dfe6bde94cf18ac5",
+    "receiptDriveFileId": "1WdpgxaRgLM2UuAuNiZAfQJy6LAfyiYbg"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L098",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-29-2056.00-L098r2-reviewer-sonnet-L098.json",
+    "sha256": "d34453ce5265e63e93345624644c09eea41ab3298c17b44fd52b6e75a898b34e",
+    "branchPath": "reviews/LEAN/REVIEW-29-2056.00-L098r2-reviewer-sonnet-L098.json",
+    "driveFileId": "1C3YzZi911frS7oCvSySthJuHesSdTAGZ",
+    "receiptSha256": "9a87685e22175d2f3116193f24dfabfb7f3707dab8d71effe2ec8d529cb0aa74",
+    "receiptDriveFileId": "1ZIz7vgj8hTjifZKHtgEV3RGBqErXuEv_",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-2056.00-L098.json, sha256 648f11968ec86a2cbcfc608a704c5395d87f9ba022b5d689cf3c39e9d8171cfc, not certified) was held by the same reviewer: the productGaps 4176 product string ended mid-sentence (\"...which nothing stops\"), so the row's final claim was unreadable. The fix: the author finished the sentence as r2 (revision {of L098, r 2}): nothing stops a member typing readings into the booking's notes (bookings.controller.ts:170-179), but Booking.notes is one free-text field per booking (packages/db/prisma/schema.prisma:3883), with no reading fields, times, safe range or trend. Status stays missing; nothing else changed (batch L098r2, revision block and timing.r2Utc added). The same reviewer passed r2 (delta recheck by JSON diff at origin/main 3c68a23450: exactly the 4176 product text, batch, revision and timing.r2Utc differ; no string field ends mid-sentence; followups.json unchanged, so the r1 follow-up verdicts stand). Gaps (from the r2 dossier): 14 partial (18548, 4178, 4182, 20423, 4194, 4189, 4192, 4196, 20424, 4195, 18550, 18549, 4198, 4199), 4 missing (4176, 4177, 4179, 4184; clinical records outside the product); 0 covered. 18 kept + 13 left out = 31 O*NET tasks (30 Core, 1 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted. Pre-certification fix, not a supersession: 29-2056.00 was never lean-certified before, so no supersedes.",
+    "minorFindings": [
+     "Reviewer minor note on r1, not applied (optional): rows 4182 and 4194 say a round 'can be written down only as a calendar event'; a contact task could also hold an item, but only against a contact, so the claim holds for a non-contact round."
+    ],
+    "holdReview": {
+     "file": "REVIEW-29-2056.00-L098-reviewer-sonnet-L098.json",
+     "result": "HOLD",
+     "sha256": "21301dc4adde39029ce2e229aa06b67df98b5f3f2811e18cea6c72e311c690bb",
+     "payloadSha256": "648f11968ec86a2cbcfc608a704c5395d87f9ba022b5d689cf3c39e9d8171cfc",
+     "branchPath": "reviews/LEAN/REVIEW-29-2056.00-L098-reviewer-sonnet-L098.json",
+     "driveFileId": "1SQMp74Qkrm9WgJHpNyJL2vaEOnY6OJLm",
+     "receiptSha256": "ee9b2e95742dd64f27caf506524134926d92028d1f23dce0285a8a564257560f",
+     "receiptDriveFileId": "1thpGonnwdmGqxkpaBVOQR7nyYnhx85Ce"
+    },
+    "fixReview": {
+     "file": "REVIEW-29-2056.00-L098r2-reviewer-sonnet-L098.json",
+     "result": "PASS",
+     "sha256": "d34453ce5265e63e93345624644c09eea41ab3298c17b44fd52b6e75a898b34e",
+     "payloadSha256": "6655792832ab77fe89ad434f9608a4aeec19ba9b4e9b3d1e0c9ffb2fd974a1ce"
+    }
+   }
+  },
+  {
+   "id": "13-2071.00",
+   "title": "Credit Counselors",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L098",
+   "authorBatch": "L098",
+   "payload": {
+    "file": "LEAN-13-2071.00-L098.json",
+    "sha256": "37ab46dbae32f2ffd362d2aa122dc9379f0cb0a0cd1f1b652d641dc58904dbe7",
+    "bytes": 57026,
+    "driveFileId": "11T5Yy9OtMPuLipRERPz-X7rG4CggnjWz",
+    "receiptFile": "LEAN-13-2071.00-L098-receipt.json",
+    "receiptSha256": "2170c15586479bd0c24591c75f5e44539cc6186a0d79b7c144faef034fd9677d",
+    "receiptDriveFileId": "1En0TMBDW8701dUAfgCFDwjLk6Kbz5xz5"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L098",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-13-2071.00-L098-reviewer-sonnet-L098.json",
+    "sha256": "69c15de8795346e6d92c257778c027c73994e8660ac174423a32fe7da06c2f74",
+    "branchPath": "reviews/LEAN/REVIEW-13-2071.00-L098-reviewer-sonnet-L098.json",
+    "driveFileId": "1r3VtTkDHMcfHA4tHSxXJWyLgrEkQg5mt",
+    "receiptSha256": "888f123edf31208f687535e7f77f692522165172546ca627916abed9778d7786",
+    "receiptDriveFileId": "190vQHOSiVMr8aK0ace_Bv9nmVb9gdRUG",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Gaps (from the dossier): 10 partial (18933, 18939, 18940, 18944, 18947, 18942, 18938, 18955, 18946, 18950), 6 missing (18936, 18934, 18935, 18945, 18937, 18943); 0 covered. The regulated financial scope (client money, debt management) is left to the open owner ruling OQ-ALA-R9 (WORK-LEDGER.json:9260). 16 kept + 7 left out = 23 O*NET tasks (19 Core, 4 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted.",
+    "minorFindings": [
+     "Reviewer note, no fix needed: the CLIENT-PORTFOLIO and INDUSTRY-MATCH-SUBSTRING amendments were checked as additive and accurate."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "file": "LEAN-L098-followups.json",
+  "sourceFile": "followups.json (batch folder L098; the batch's only followups file, no followups-r2)",
+  "sha256": "4786e99850bb19f0d10fc36ab05f25f194c730837a003ff2944b5ab04f10ec35",
+  "driveFileId": "1POEfm4sfL0jZCMggrwYb138O6Odsox0k",
+  "receiptSha256": "4f5a5c157b6e1bed1a718b3996e27e63a0631e1bb9f5de62be935086a1e4c3cc",
+  "receiptDriveFileId": "19pHeaKO0PErTtOxWUAqh0hUUNtfgznII",
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "No new follow-ups.",
+   "Four amendments: CLIENT-PORTFOLIO (L009; household budget, creditor list, debt management plan and action plan for credit counselling, under the open regulated-finance ruling OQ-ALA-R9); INDUSTRY-MATCH-SUBSTRING (L031; 'counselling' matches Retail through 'sell'); ANIMAL-RECORD (L022; controlled-drug register, radiographs and lab files; overlaps L065, disclosed); SERVICE-CONSENT (L001r2; owner consent before euthanasia or anaesthesia, with the disposal choice).",
+   "Cites were checked at origin/main 3c68a23450."
+  ]
+ },
+ "batchNotes": [
+  "29-2056.00 is certified from r2 after an r1 HOLD (truncated 4176 string) and keeps the r1 HOLD as notes.holdReview; 13-2071.00 is certified from r1 with a single PASS review and no r2. All three reviews are kept in reviews/LEAN.",
+  "No new follow-ups.",
+  "Four amendments: CLIENT-PORTFOLIO (L009; household budget, creditor list, debt management plan and action plan for credit counselling, under the open regulated-finance ruling OQ-ALA-R9); INDUSTRY-MATCH-SUBSTRING (L031; 'counselling' matches Retail through 'sell'); ANIMAL-RECORD (L022; controlled-drug register, radiographs and lab files; overlaps L065, disclosed); SERVICE-CONSENT (L001r2; owner consent before euthanasia or anaesthesia, with the disposal choice).",
+  "Cites were checked at origin/main 3c68a23450."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 194,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A112-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 196
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}
