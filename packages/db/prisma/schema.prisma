@@ -877,7 +877,7 @@ model Contract {
   renewalType       String?   @map("renewal_type")
   renewalNoticeDays Int?      @map("renewal_notice_days")
 
-  contractValue Float?  @map("contract_value")
+  contractValue Decimal? @db.Decimal(18, 4) @map("contract_value")
   currency      String? @default("TTD")
   jurisdiction  String?
 
@@ -2611,7 +2611,7 @@ model Contact {
 
   // Contact Intelligence Engine (Phase 1 MD)
   conversionProbability Float?  @map("conversion_probability")
-  lifetimeValue         Float?  @map("lifetime_value")
+  lifetimeValue         Decimal? @db.Decimal(18, 4) @map("lifetime_value")
   averageSpend          Float?  @map("average_spend")
   paymentReliability    Int?    @map("payment_reliability")
   bookingFrequency      Int?    @map("booking_frequency")
@@ -4365,7 +4365,7 @@ model Project {
   // Scheduling & Budgeting (Phase 2/5)
   startDate    DateTime? @map("start_date")
   endDate      DateTime? @map("end_date")
-  budgetAmount Float?    @map("budget_amount")
+  budgetAmount Decimal?  @db.Decimal(18, 4) @map("budget_amount")
   budgetHours  Float?    @map("budget_hours")
 
   businessId   String             @map("business_id")
@@ -4802,7 +4802,7 @@ model Subscription {
   status   SubscriptionStatus @default(ACTIVE) // ACTIVE, TRIALING, PENDING, PAST_DUE, CANCELLED, EXPIRED
   currency String             @default("TTD") // TTD or USD
 
-  priceMonthly       Float     @default(0) @map("price_monthly")
+  priceMonthly       Decimal   @default(0) @db.Decimal(18, 4) @map("price_monthly")
   trialEndsAt        DateTime? @map("trial_ends_at")
   currentPeriodStart DateTime  @default(now()) @map("current_period_start")
   currentPeriodEnd   DateTime? @map("current_period_end")
@@ -5178,7 +5178,7 @@ model RecurringInvoice {
   name            String
   description     String?
   frequency       String // WEEKLY, BIWEEKLY, MONTHLY, QUARTERLY, ANNUALLY, CUSTOM
-  amount          Float
+  amount          Decimal @db.Decimal(18, 4)
   currency        String    @default("TTD")
   startDate       DateTime  @map("start_date")
   endDate         DateTime? @map("end_date")

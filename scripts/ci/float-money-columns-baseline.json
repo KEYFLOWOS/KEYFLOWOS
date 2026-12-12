@@ -4,8 +4,6 @@
   "gapRef": "EG-018",
   "note": "Shrink-only baseline of legacy Float monetary columns in packages/db/prisma/schema.prisma. All new money columns must use Decimal.",
   "floatMoneyColumns": [
-    "Contact.lifetimeValue",
-    "Contract.contractValue",
     "Expense.amount",
     "Expense.taxAmount",
     "Invoice.discountAmount",
@@ -27,7 +25,6 @@
     "Payment.processorFee",
     "Product.compareAtPrice",
     "Product.price",
-    "Project.budgetAmount",
     "Quote.discountAmount",
     "Quote.discountValue",
     "Quote.subtotal",
@@ -35,9 +32,7 @@
     "Quote.total",
     "QuoteItem.total",
     "QuoteItem.unitPrice",
-    "RecurringInvoice.amount",
     "Service.depositValue",
-    "Service.price",
-    "Subscription.priceMonthly"
+    "Service.price"
   ]
 }

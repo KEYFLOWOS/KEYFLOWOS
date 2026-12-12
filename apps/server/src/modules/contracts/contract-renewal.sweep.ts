@@ -150,7 +150,7 @@ export class ContractRenewalSweep {
         owedToLabel: counterparty,
         entityType: 'contract',
         entityId: c.id,
-        expectedValue: c.contractValue ?? null,
+        expectedValue: c.contractValue != null ? Number(c.contractValue) : null,
         currency: c.currency ?? null,
         // An auto-renewing contract costs money by default, so it outranks one
         // that merely lapses.
