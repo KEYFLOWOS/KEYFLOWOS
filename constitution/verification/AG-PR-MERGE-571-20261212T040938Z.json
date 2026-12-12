@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T04:09:38Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 571,
+  "prTitle": "LC-D41 Wave 37b (EG-018): Migrate 9 Float money columns to exact Decimal (121 -> 112)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/571",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave37b-decimal-money-columns-batch1-eg018",
+  "headRefOid": "c89ac26345ede281cb08565b539b7ef8d2fac523",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
