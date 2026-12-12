@@ -5,8 +5,8 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 23,
-   "PARTIALLY_ENFORCED": 4,
+   "ENFORCED_IN_CODE": 24,
+   "PARTIALLY_ENFORCED": 3,
    "UNENFORCED_PRINCIPLE_ONLY": 1
   },
   "byPlane": {
@@ -16,8 +16,8 @@
     "UNENFORCED_PRINCIPLE_ONLY": 1
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 16,
-    "PARTIALLY_ENFORCED": 2
+    "ENFORCED_IN_CODE": 17,
+    "PARTIALLY_ENFORCED": 1
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -217,12 +217,12 @@
    "id": "EG-018",
    "plane": "production-main",
    "severity": "P0",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C03.9 / C05.9 / C06.15",
    "ruleRef": "LIB-00424 / LIB-01230 / Spec 02 / LC-D41",
    "title": "Double-Entry Ledger Completeness Across All 18 Money-Touching Modules & Decimal Precision",
-   "evidence": "MERGED onto origin/main across PR #532 (c567cb602, BigInt money-ledger.util.ts), PR #549 (0eb326cbb, blocking shrink-only CI ratchet locking 121 Float money columns), PR #571 (77e04ae52, Batch 1: 121 -> 112), PR #573 (aa96dcd04, Batch 2: 112 -> 86), PR #574 (6a2912030, Batch 3: 86 -> 68), PR #575 (9f09892fa, Batch 4a: 68 -> 59), PR #576 (2476b5bfb, Batch 4b: 59 -> 47), PR #577 (961cb0909, Batch 5: 47 -> 35), PR #578 (a34a5d716, Batch 6a: 35 -> 30), PR #579 (3c68a2345, Batch 6b: 30 -> 22), PR #580 (0e48dcfa7, Batch 7a: 22 -> 18), PR #581 (3603e636e, Batch 7b: 18 -> 16), PR #582 (c29862dc1, Batch 8a: 16 -> 9), and PR #583 (eb5714597, receipt AG-PR-MERGE-583-20261212T185512Z.json: Batch 8b zero-drift Prisma Decimal migration across Payment.{amount, processorFee} — shrinking Float money columns 9 -> 7, 114/121 = 94.2% eliminated); PostingService is sole ledger insert door across core money modules.",
-   "fixToEnforceInCode": "Land Wave 37n-prep (PR #584, 34 non-commerce Invoice readers) and final Wave 37n zero-drift Prisma Decimal migration to drive the last 7 locked Float money columns to 0 (Invoice [5] + InvoiceItem [2]) and flip EG-018 P0 -> ENFORCED_IN_CODE."
+   "evidence": "MERGED onto origin/main across PR #532 (c567cb602, BigInt money-ledger.util.ts), PR #549 (0eb326cbb, blocking shrink-only CI ratchet locking 121 Float money columns), PR #571 (77e04ae52, Batch 1: 121 -> 112), PR #573 (aa96dcd04, Batch 2: 112 -> 86), PR #574 (6a2912030, Batch 3: 86 -> 68), PR #575 (9f09892fa, Batch 4a: 68 -> 59), PR #576 (2476b5bfb, Batch 4b: 59 -> 47), PR #577 (961cb0909, Batch 5: 47 -> 35), PR #578 (a34a5d716, Batch 6a: 35 -> 30), PR #579 (3c68a2345, Batch 6b: 30 -> 22), PR #580 (0e48dcfa7, Batch 7a: 22 -> 18), PR #581 (3603e636e, Batch 7b: 18 -> 16), PR #582 (c29862dc1, Batch 8a: 16 -> 9), PR #583 (eb5714597, Batch 8b: 9 -> 7), PR #584 (0c7e9a74b, receipt AG-PR-MERGE-584-20261212T192808Z.json: Wave 37n-prep hardening 34 non-commerce Invoice readers), and PR #585 (f5039c63d, receipt AG-PR-MERGE-585-20261212T210357Z.json: Wave 37n final zero-drift Prisma Decimal(18,4) migration across Invoice [5] + InvoiceItem [2] — permanently closing scripts/ci/float-money-columns-baseline.json at [] = 0 remaining, 121/121 = 100% eliminated); PostingService is sole ledger insert door across core money modules.",
+   "fixToEnforceInCode": "Enforced in runtime, schema, and CI on origin/main (PR #585 merged f5039c63d; 0/121 legacy Float money columns remaining, shrink-only CI ratchet locked at [] forbidding any future Float money column)."
   },
   {
    "id": "EG-019",

@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T21:03:57Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 585,
+  "prTitle": "feat(db): migrate final 7 Invoice & InvoiceItem Float money columns to Decimal(18,4) (Wave 37n, EG-018 7 -> 0)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/585",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave37n-decimal-money-columns-final-eg018",
+  "headRefOid": "5a07df699ee60377118186614c4ec65dadb03f4f",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
