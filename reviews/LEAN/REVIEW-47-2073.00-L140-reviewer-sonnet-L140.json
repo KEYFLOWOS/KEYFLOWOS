@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L140",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2073.00-L140.json",
+  "sha256": "51410d55f9acaba7a9f3a7dbdc28438f18a20f7b2c0f1df2aea58b5f759e59b2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c7f6311c8099de19dca7e4b9f0333d2e9d74a628ef6ccff5efe1c40f8e18f678"
+ },
+ "result": "PASS",
+ "checked": "Operating engineers 47-2073.00 only. lean_check LEAN_OK. O*NET by script against the pinned CSVs: 26 tasks (18 Core, 8 Supplemental, task_statements.csv:13904-13929), all 20 duty ids, texts, types, importances and row numbers match, the selection rule (Core plus Supplemental above at least 3 Core) reproduces exactly the 20 rows, the six left out are each above none, ranks (9849 4.86, 9850 4.68, 9861 4.67; lowest 9874 3.06), 6 software rows with 4 Hot (28801-28804) and none In Demand, no emerging task, relevance.csv:726 tier B 47.2. Rating recounted by script: 20 rows, 0 covered, 2 partial (9867, 9872), 18 missing; consistent with certified L131r2, L135r2 and L138r2 physical-act rows (all missing) and with L086r2 row 305 and L101r2 row 18703 for the two record partials. All 137 path:line cites resolved on origin/main f5039c63dc (git archive, read only) and the load-bearing ones read, including bookings, expenses, business-assets (reminder set only on create), marketplace inventory, plans.ts warehouses 0, issueFinalInvoice (priced, balance, one line), documents.controller.ts:21 operations write, approvals, Staff preset (team/page.tsx:114,126). Domain-term search (excavat through site diary, fuel 8 lines, oxygen 1 line) re-run by script with start-of-word matching over apps and packages minus spec/test files: every count reproduces. Onboarding matcher replayed: all ten terms fall back to Consulting. v1-modules.ts line ranges named each match the module cited; Asset Registry and Inventory are reachable, capture and Assets library are hidden. ownedEvents booking. and quote. have emitters (bookings.service.ts, commerce.service.ts lines read). No licence, crane, plant, lifting or safety-authority claim is stated as fact; ttNote and licensing are UNVERIFIED with no body named. No role uses the document generator without operations write. Absolute-word scan read sentence by sentence. followups.json read in full.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 9872 says the completion invoice is 'one line of quantity 1 at the service price'. issueFinalInvoice nets a paid deposit (finalCents = price minus deposit, bookings.service.ts:996) and also needs a contact and a service on the booking (:980), so the line is the balance, not always the price.",
+   "fix": "Say 'at the service price less any deposit already paid'."
+  },
+  {
+   "severity": "minor",
+   "text": "Record 'Machine register entry' lists name, identifier, owner, one expiry date and status as the fields. BusinessAsset also holds type, provider, url, verifiedAt and metadata (schema.prisma:839-861), so the list is not complete and is not marked 'including'.",
+   "fix": "Write 'fields including ...'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified and left as is: 'no booking path takes stock out' (L001 FU-ATLAS-SERVICE-CONSUMPTION; grep of bookings finds no stock write); asset.expiring_soon is emitted only in create (business-assets.service.ts:71-80, update emits asset.updated only); the Asset Registry controller is gated @HiddenModuleWrites('assets','content') but the registry panel is on the v1 Business profile > Business Genome tab, a different thing from the hidden Assets library page.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json: no row for this dossier (no new draft, no amendment). Every referenced FU id was checked to exist in the named batch's drafts or WORK-LEDGER; nothing is proposed that a search of WORK-LEDGER or the lean-L0*/L1* followups finds already filed.",
+   "fix": "none"
+  }
+ ]
+}

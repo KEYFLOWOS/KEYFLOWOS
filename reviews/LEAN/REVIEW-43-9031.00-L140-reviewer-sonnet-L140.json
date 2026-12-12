@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L140",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9031.00-L140.json",
+  "sha256": "398e780e5052b15e7a783192da9916a235e7d21282a3aef1a66d754013a6490c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c7f6311c8099de19dca7e4b9f0333d2e9d74a628ef6ccff5efe1c40f8e18f678"
+ },
+ "result": "PASS",
+ "checked": "Desktop publishers 43-9031.00 only. lean_check LEAN_OK. O*NET by script against the pinned CSVs: 18 tasks (13 Core, 5 Supplemental, task_statements.csv:13268-13285), the 15 duty ids, texts, types, importances and row numbers match, selection rule reproduces the 15 rows (2830 and 2831 in; 2819, 2832, 2826 each above none), ranks (2816 4.75, 2820 4.47, 2815 4.41; lowest Core 2828 3.79; lowest 2826 3.29), 89 software rows of which 31 Hot and 1 In Demand (Photoshop 28202), the ten chosen rows match their lines, no emerging task, relevance.csv:689 tier B 47.0. Rating recounted by script: 15 rows, 0 covered, 7 partial (2820, 2815, 2817, 2818, 2823, 2830, 2827), 8 missing. Each partial tested against the rating rule (a reachable page does part of the layout, typesetting or proofing itself) by reading the pages: Design tab Section Layout, Storefront Model, Hero Composer, Typography and live preview (2820, 2817, 2823, 2818 type side); document page text box, AI tweak, fixed print view and txt download (2815, 2818, 2827); Gmail composer without attachment (2830). 2815 matches certified L132r2 1777, 2830 matches L051r2 805, 2818 matches L051r2 802; the layout, sample, separation and image rows are missing as in L132r2 1778 and L128. All 167 cites resolved on f5039c63dc and the load-bearing ones read. Search terms (prepress through bleed, CMYK 1, Pantone 1, bleed 2) re-run by script with start-of-word matching, spec/test files excluded: every count reproduces. Matcher replay for 'desktop publishing', 'printing', 'typesetting', 'publishing', 'graphic design', 'layout design' and 'print shop' reproduces. Gmail send DTO has no attachment, compose-modal sends one per recipient, EmailEditor toolbar matches, calendar create sends no attendee list, uploads allow-list and product image link read. v1 gate: Your page (store entry) hides no route, builder, Assets library, Content ops, Campaigns, Connections and Portal are hidden and none counted. Generator at operations write for the desktop publisher; Print (drive export-html) is also operations write via @HiddenModuleWrites('connectors','operations'). ownedEvents message. has an emitter (gmail.service.ts:1027, gmail.connector.ts:233, bridge :79). No copyright, print-standard or licence claim stated as fact. FU-ATLAS-STORE-SECTION-TOGGLE verified hard by reading every writer and reader (see finding).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-STORE-SECTION-TOGGLE is TRUE as stated. toggleSection spreads the section and flips only enabled (section-layout-manager.tsx:48). DEFAULT_SECTIONS carry visible set alike to enabled (true for hero, featured, categories, catalog, testimonials, contact; false for faq and policies, store-types.ts:27-36) and StorefrontSection types both (client.ts:5492-5498), so the spread keeps visible. Only writer of storefront sections on the web is section-layout-manager (toggle and move); the server site.service.ts:106-126 stores the array as sent (slice 20); no seed, KEY tool, theme or merchandising picker writes sections. Public page sectionOrder is configured.filter(s => s.visible) (book/[slug]/page.tsx:754-757) and renders that list (:1645); the preview uses enabled (storefront-preview.tsx:571-572, 750). So with the saved list a switched-off default-on section stays on the public page and a switched-on faq or policies section stays hidden; visible is never missing in the shipped defaults, so the 'hides every section' variant does not occur. Reorder works on both sides.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Followup is new against WORK-LEDGER (no row on sections, visible or enabled) and every followups*.json, but L139 FU-ATLAS-BOOKING-PAGE-FAQ says the FAQ is fixed by also enabling the FAQ section, 'its default being hidden' (store-types.ts:33). That is not enough: enabling flips only enabled and the public page filters on visible, so the FAQ and policy sections stay hidden even once their keys match. The new row should name BOOKING-PAGE-FAQ and say the two fixes go together. No earlier dossier relies on Section Layout (grep finds none), so naming none is right.",
+   "fix": "Add one sentence to the row's note that FU-ATLAS-BOOKING-PAGE-FAQ's fix needs this one."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 2827 and 2823 are the thinnest partials. 2827 counts the Design tab ('the business's own content is published to its web page') although that is not converting a file; the real part is the document Print view and the txt download. 2823 counts the logo shown in the Brand Palette, which displays the logo and does not place it in a layout; the hero cover image link is the real part. Both stay partial on the page-does-part-of-it test.",
+   "fix": "Trim the Design tab sentence from 2827 and the logo from 2823."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 2824 and the approvals table say a Design save 'goes to the business's own live page' with no review step. The public page shows an offline screen when storeEnabled is false (book/[slug]/page.tsx:437), so a saved Design change is public only while the page is switched on. The substance (no sample or draft link to send a client) holds.",
+   "fix": "Add 'while the page is switched on'."
+  },
+  {
+   "severity": "note",
+   "text": "2816 stays missing while 2820 is partial on the same Design tab evidence; the split is defensible because 2816 is print camera-ready copy and 2820 names web pages. Not a hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Gmail composer is correctly described as rich text (email-editor.tsx:146-210); uploads are listed as 'include ... not a complete list'; custom fields and calendar fields use 'including'. No 'no X' claim found that a search disproves.",
+   "fix": "none"
+  }
+ ]
+}

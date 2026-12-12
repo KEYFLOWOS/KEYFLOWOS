@@ -1,0 +1,193 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A155-r1",
+  "ledgerSequence": "A155",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L140",
+  "timestampUtc": "2026-12-12T22:05:03Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L140",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2073.00",
+    "43-9031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2073.00",
+      "title": "Operating Engineers and Other Construction Equipment Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L140r2",
+      "authorBatch": "L140",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-2073.00-L140r2.json",
+        "sha256": "fae66609d5ac2712b2d86051f5462995935bd9c1c9d56d1686d7b02fc936236e",
+        "bytes": 58270,
+        "driveFileId": "1lSnnru5T26PoGI0usmcVGaPqIFkPZFMt",
+        "receiptFile": "LEAN-47-2073.00-L140r2-receipt.json",
+        "receiptSha256": "f40402c5d4c2fafd6846eac95b3e61bd58cd3b9f31935de60e97f892507a2618",
+        "receiptDriveFileId": "134Kn42lNPNl9ZTk4gCn1lItIDS1bR_21"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L140",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2073.00-L140r2-reviewer-sonnet-L140.json",
+        "sha256": "88eaa42aa7e3c1e8686969f737ef66e5c9d7607551a7a7bc02edc9490c7ac80b",
+        "branchPath": "reviews/LEAN/REVIEW-47-2073.00-L140r2-reviewer-sonnet-L140.json",
+        "driveFileId": "1yDQHC6_K0xU5AyOeukPVZ2LbNOAOWBsY",
+        "receiptSha256": "91f6950baf9510ef624c5a9d3f42e955c21973d08074a94f30b97b05d31564c2",
+        "receiptDriveFileId": "1-3Ne-yYZlDfqGQez_F-KTeuFyvox9LKi",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.2, relevance.csv:726). The r1 payload (LEAN-47-2073.00-L140.json, sha256 51410d55f9acaba7a9f3a7dbdc28438f18a20f7b2c0f1df2aea58b5f759e59b2, by author-L140, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included an invoice line described without its deposit and conditions, a machine-register field list written as complete, and a broken 'is a purchase is an expense' phrase. The r2 change (revision {of L140, r 2}, author-L140r2): row 9872 says the invoice line is the service price less what a deposit covers, raised only when the booking names a contact and a priced service, a balance is left and no invoice exists (bookings.service.ts:980-982, 996-997); the machine-register list reads 'fields including' and names the other fields (also row 9860); the phrase is fixed in rows 9861, 9860 and 9872. Ratings are unchanged. The same reviewer rechecked r2 and passed it with no minor finding. Rated set: all 18 Core tasks (task_statements.csv:13904-13929) and the Supplemental 9861 and 9867, each above at least 3 Core tasks; 9873, 9871, 9869, 9866, 9865 and 9874 are left out by the selection rule. Every machine-operating, rigging and inspection act is physical; ratings consistent with L131r2 (A145), L135r2 (A150) and L138r2 (A153). Gaps (from the r2 dossier): 2 partial (9867, 9872); 18 missing (9849, 9850, 9861, 9852, 9858, 9855, 9853, 9868, 9860, 9856, 9857, 9859, 9854, 9862, 9864, 9863, 9875, 9851); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-2073.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (invoice line described without its deposit and conditions; machine-register field list written as complete; broken 'is a purchase is an expense' phrase) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2073.00-L140-reviewer-sonnet-L140.json",
+          "result": "PASS",
+          "sha256": "487e7c153fa5eb00b9cd83167abfe273eb4cd222e332167d2a6fd8d4ffac097c",
+          "payloadSha256": "51410d55f9acaba7a9f3a7dbdc28438f18a20f7b2c0f1df2aea58b5f759e59b2",
+          "branchPath": "reviews/LEAN/REVIEW-47-2073.00-L140-reviewer-sonnet-L140.json",
+          "driveFileId": "1VrxGT3ZDctmZ4l0AuKBHRUzspKXWRIxD",
+          "receiptSha256": "c5d4e0c32b4d26419b11326194c9fde342799a9b388ba1b8c29168db5210df20",
+          "receiptDriveFileId": "1FWJmJWutXe7M74AuA7OBz8lN-gSdD4vz",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2073.00-L140r2-reviewer-sonnet-L140.json",
+          "result": "PASS",
+          "sha256": "88eaa42aa7e3c1e8686969f737ef66e5c9d7607551a7a7bc02edc9490c7ac80b",
+          "payloadSha256": "fae66609d5ac2712b2d86051f5462995935bd9c1c9d56d1686d7b02fc936236e"
+        }
+      }
+    },
+    {
+      "id": "43-9031.00",
+      "title": "Desktop Publishers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L140r2",
+      "authorBatch": "L140",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-9031.00-L140r2.json",
+        "sha256": "d1a06c7a81c8642289927ef8538f1af93532e1b07fe2562785f1fb527ad3f925",
+        "bytes": 57582,
+        "driveFileId": "1_ERFM1hEcQmedpa4cpA_Fr-5Su399XV6",
+        "receiptFile": "LEAN-43-9031.00-L140r2-receipt.json",
+        "receiptSha256": "18a1cd24db6b17648e221d5db7faf61d1b58dae474d5a61bbc8f29834ed4cb39",
+        "receiptDriveFileId": "1Lnvw_Y3YrOOCcwFsFY5cWErLpwYD4SRk"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L140",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9031.00-L140r2-reviewer-sonnet-L140.json",
+        "sha256": "fc8bd72f38e97ccfe891d3ac54e2246512b2bbf49615468ed79a5e0a87d55a9b",
+        "branchPath": "reviews/LEAN/REVIEW-43-9031.00-L140r2-reviewer-sonnet-L140.json",
+        "driveFileId": "1wBYQw15EBzybcTvubWUbBm68hD3ndSfm",
+        "receiptSha256": "23bef1093baa7cd5ff4cb5fb4f17c0e98ffb9b9ce74cd1a16b41088b674baaff",
+        "receiptDriveFileId": "1qSgpZFfkqHZN40dnnrYmxzEkmhAeY8wL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.0, relevance.csv:689). The r1 payload (LEAN-43-9031.00-L140.json, sha256 398e780e5052b15e7a783192da9916a235e7d21282a3aef1a66d754013a6490c, by author-L140, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included rows 2827 and 2823 padded with evidence that is not part of the duty, Design saves described as public without saying the page must be switched on, and the section-toggle defect stated one-sided. The r2 change (revision {of L140, r 2}, author-L140r2): 2827 drops the Design tab and stays partial on the Print view alone, which builds one printable page from the sections; 2823 drops the logo and stays partial on the hero cover image and hero text; rows 2816, 2820, 2817, 2823, 2824 and one approval say Design saves are public only while the page is switched on (page.tsx:437); the toggle defect states both sides. Ratings are unchanged; the reviewer upheld the 7 partials on recheck. Rated set: all 13 Core tasks (task_statements.csv:13268-13285) and the Supplemental 2830 and 2831, each above at least 3 Core tasks; 2819, 2832 and 2826 are left out by the selection rule. Gaps (from the r2 dossier): 7 partial (2820, 2815, 2817, 2818, 2823, 2830, 2827); 8 missing (2816, 2824, 2825, 2831, 2829, 2821, 2822, 2828); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 43-9031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (rows 2827 and 2823 padded with evidence that is not part of the duty; Design saves described as public without the page switch; section-toggle defect stated one-sided) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "The r2 review's one minor (followups-r2.json cited store-types.ts:32-33 for the faq and policies defaults; they are :33-34) is on the batch follow-up draft, not this payload; it is repaired in followups-r3.json and verified by the reviewer (REVIEW-L140-followups-r3-reviewer-sonnet-L140.json, PASS).",
+          "Rows 2820 and 2817 carry the Section Layout defect recorded as FU-ATLAS-STORE-SECTION-TOGGLE (batch followups)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-43-9031.00-L140-reviewer-sonnet-L140.json",
+          "result": "PASS",
+          "sha256": "10d86a65709c1c85a00a9387f92dad913fe87f2df166c7373b14dc021c5ecf63",
+          "payloadSha256": "398e780e5052b15e7a783192da9916a235e7d21282a3aef1a66d754013a6490c",
+          "branchPath": "reviews/LEAN/REVIEW-43-9031.00-L140-reviewer-sonnet-L140.json",
+          "driveFileId": "1i2cfgLBv23tTyIWVjgALoOYsOUTF0klO",
+          "receiptSha256": "504da7f9a4276330245cb56f99567fc5d5186773af411d6029148344d35bde85",
+          "receiptDriveFileId": "163lPo5lVL01SwP4KnfT33gM2EeFLFcN0",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9031.00-L140r2-reviewer-sonnet-L140.json",
+          "result": "PASS",
+          "sha256": "fc8bd72f38e97ccfe891d3ac54e2246512b2bbf49615468ed79a5e0a87d55a9b",
+          "payloadSha256": "d1a06c7a81c8642289927ef8538f1af93532e1b07fe2562785f1fb527ad3f925"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L140-followups.json",
+    "sourceFile": "followups-r3.json (batch folder L140; supersedes followups.json and followups-r2.json)",
+    "sha256": "42353ac75c7ff0d56f5af8eeb1578072415e73309c697310e9f995d59c402a82",
+    "driveFileId": "1BpmqTEYOk6c9xrnUeGNHF9U5XkwH0Tv-",
+    "receiptSha256": "788b0bd622227a774944a01dea93270f0af861e0e4cb891d0efde6fdbb8561dc",
+    "receiptDriveFileId": "1IaqES-7t4IiO6-bxhTw67A2ft4LkbNWL",
+    "review": {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L140",
+      "model": "claude-sonnet-5-5",
+      "result": "PASS",
+      "file": "REVIEW-L140-followups-r3-reviewer-sonnet-L140.json",
+      "sourceFile": "followups-L140r3-review.json",
+      "sha256": "ce51d5dc0cd2c40bc98a1d828bbcab2746ef22197b923b8d4eed0e00280402d3",
+      "payloadSha256": "42353ac75c7ff0d56f5af8eeb1578072415e73309c697310e9f995d59c402a82",
+      "driveFileId": "1tNwB8W2OPvh7hvFnIsTOT325_XnLuLyu",
+      "receiptSha256": "267c2c326385fa7728fc9d1170931a794c744e06b09ad85ec08b39166fd54b19",
+      "receiptDriveFileId": "1kCOQfge_6LXwSwsSru-wFfJeki3KNFCG"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One NEW follow-up row, accepted by the reviewer after reading every writer and reader: FU-ATLAS-STORE-SECTION-TOGGLE (web, XS, P2). Your page Section Layout flips only `enabled` (section-layout-manager.tsx:48); the defaults carry `visible` (store-types.ts:27-36, faq and policies at :33-34), the toggle's spread keeps it and no other writer sets it; the public booking page filters on `visible` (book/[slug]/page.tsx:757). So a switched-off section stays on the public page and a switched-on FAQ or policies section stays hidden. It names L139 FU-ATLAS-BOOKING-PAGE-FAQ, whose 'enable the FAQ section' step is not enough on its own. Found by reading, not by a run.",
+      "No amendments.",
+      "followups-r3.json supersedes followups.json and followups-r2.json and is recorded as LEAN-L140-followups.json: r3 changes only the row title cite from store-types.ts:32-33 to :33-34, verified by the reviewer (followups-L140r3-review.json, recorded as REVIEW-L140-followups-r3-reviewer-sonnet-L140.json, PASS). The r1 dossiers, followups.json and followups-r2.json were neither uploaded nor certified (r2 dossiers and followups-r3 supersede them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:726 and :689); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L140 (r1), author-L140r2 (both r2 payloads and followups-r2.json) and author-L140r3 (followups-r3.json); reviewer reviewer-sonnet-L140 (claude-sonnet-5-5); recorder recorder-L140. No session is two of these.",
+    "47-2073.00: every machine-operating, rigging and inspection act is physical; ratings consistent with L131r2 (A145), L135r2 (A150) and L138r2 (A153). 43-9031.00: the reviewer upheld the 7 partials on recheck.",
+    "One NEW follow-up row, accepted by the reviewer after reading every writer and reader: FU-ATLAS-STORE-SECTION-TOGGLE (web, XS, P2). Your page Section Layout flips only `enabled` (section-layout-manager.tsx:48); the defaults carry `visible` (store-types.ts:27-36, faq and policies at :33-34), the toggle's spread keeps it and no other writer sets it; the public booking page filters on `visible` (book/[slug]/page.tsx:757). So a switched-off section stays on the public page and a switched-on FAQ or policies section stays hidden. It names L139 FU-ATLAS-BOOKING-PAGE-FAQ, whose 'enable the FAQ section' step is not enough on its own. Found by reading, not by a run.",
+    "No amendments.",
+    "followups-r3.json supersedes followups.json and followups-r2.json and is recorded as LEAN-L140-followups.json: r3 changes only the row title cite from store-types.ts:32-33 to :33-34, verified by the reviewer (followups-L140r3-review.json, recorded as REVIEW-L140-followups-r3-reviewer-sonnet-L140.json, PASS). The r1 dossiers, followups.json and followups-r2.json were neither uploaded nor certified (r2 dossiers and followups-r3 supersede them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 278,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A154-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 280
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

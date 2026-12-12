@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L140",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2073.00-L140r2.json",
+  "sha256": "fae66609d5ac2712b2d86051f5462995935bd9c1c9d56d1686d7b02fc936236e"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a5e54f93b6fa8afe748b6de7fc218e72ac1fbdf183d327c8910415515f8af149"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 47-2073.00 r2 against r1 by flattened-field diff: changed fields are only authorSession, batch, revision, timing.r2Utc, productGaps[2], [8], [18] and records[3]; every change is listed in revision.changes and no rating, O*NET field, role, approval or event changed (0 covered, 2 partial, 18 missing). lean_check LEAN_OK; 139 cites resolve on f5039c63dc. Read bookings.service.ts:980-982,996-997: the invoice needs a contact and a service, a price above zero, a balance after the deposit the booking covers, and no existing invoice; r2 states exactly that, with quantity 1. Machine register record and the row 9860 phrase now say 'including' and name the other BusinessAsset fields (schema.prisma:839-861). The 'is a purchase is an expense' join is gone from rows 9861, 9860 and 9872 (the one remaining hit is the quoted old phrase inside revision.changes). Absolute-word scan of changed strings found nothing new.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 minors for this dossier (invoice line, machine register list, broken phrasing) are fixed and nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}

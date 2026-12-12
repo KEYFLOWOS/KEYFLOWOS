@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L140",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9031.00-L140r2.json",
+  "sha256": "d1a06c7a81c8642289927ef8538f1af93532e1b07fe2562785f1fb527ad3f925"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a5e54f93b6fa8afe748b6de7fc218e72ac1fbdf183d327c8910415515f8af149"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 43-9031.00 r2 against r1 by flattened-field diff: changed fields are only authorSession, batch, revision, timing.r2Utc, productGapsNote, productGaps[0],[1],[3],[5],[6],[11] and approvals[3]; each is listed in revision.changes; no O*NET field, role, ownedEvent or other row changed and the count is still 0 covered, 7 partial, 8 missing. lean_check LEAN_OK; 168 cites resolve on f5039c63dc. 2827: the Design tab sentence is gone; the Print view remains (page.tsx:820-836 posts to export-html, buildDocumentHtml at google-drive.service.ts:883-912 builds one HTML page, which is then printed) plus the txt download. I judge that the page itself converts the document sections into a printable page, which is part of converting for print, so partial holds, with the fixed layout limits stated. 2823: logo removed; the hero composer places a linked cover image and the AI Hero Copy drafts hero text (appearance-customizer.tsx:722-727, design-mode.tsx:126-147), which is part of placing text and art into the hero layout, so partial holds. Offline wording is present on rows 2816, 2820, 2817 (via 2820/2817 text), 2824, 2823 and the approval, matching page.tsx:437 (storeEnabled === false shows the unavailable screen). followups-r2 row states both sides (a default-on section stays on, faq or policies switched on stays hidden) and names L139 FU-ATLAS-BOOKING-PAGE-FAQ, whose 'enable the FAQ section' step it says is not enough; I re-read the code in the first review and the claim holds. Only the row's title, source and note changed in followups. Absolute-word scan of changed strings: the only/no hits are the claims already verified in the first review.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "followups-r2.json cites store-types.ts:32-33 for the faq and policies defaults of visible false; they are lines 33 and 34 (32 is testimonials). The 27-36 range cited later in the same row is right.",
+   "fix": "Change to 33-34."
+  },
+  {
+   "severity": "note",
+   "text": "The 2827 and 2823 judgements are borderline but meet the rule (the Print view builds the printable page; the hero composer places the image and text). Ratings unchanged.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L140",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r3.json",
+  "sha256": "42353ac75c7ff0d56f5af8eeb1578072415e73309c697310e9f995d59c402a82"
+ },
+ "result": "PASS",
+ "checked": "Hash matches. Flattened diff against followups-r2.json: changed fields are only authorSession, batch, the revision block (including revision.previous) and rows[0].title, where the single change is the cite 32-33 to 33-34. Read store-types.ts at f5039c63dc: line 33 is the faq default and line 34 the policies default, both visible false.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Minor from the r2 review is fixed; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}
