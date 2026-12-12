@@ -307,19 +307,21 @@ export class RecurringExpenseService implements OnModuleInit, OnModuleDestroy {
     return parsed;
   }
 
-  list(businessId: string) {
-    return this.prisma.client.recurringExpense.findMany({
+  async list(businessId: string) {
+    const rows = await this.prisma.client.recurringExpense.findMany({
       where: { businessId, deletedAt: null },
       orderBy: { createdAt: 'desc' },
       include: { category: true },
     });
+    return rows.map((row) => ({ ...row, amount: Number(row.amount) }));
   }
 
-  get(businessId: string, id: string) {
-    return this.prisma.client.recurringExpense.findFirst({
+  async get(businessId: string, id: string) {
+    const row = await this.prisma.client.recurringExpense.findFirst({
       where: { id, businessId, deletedAt: null },
       include: { category: true },
     });
+    return row ? { ...row, amount: Number(row.amount) } : null;
   }
 
   async create(input: {
@@ -356,7 +358,7 @@ export class RecurringExpenseService implements OnModuleInit, OnModuleDestroy {
     // FOLLOW3-B4 (VL-06, D-13): the business currency when none is named (it
     // was the literal 'TTD', so a USD business's schedules generated TTD expenses).
     const currency = await expenseCurrency(this.prisma, input.businessId, input.currency);
-    return this.prisma.client.recurringExpense.create({
+    const created = await this.prisma.client.recurringExpense.create({
       data: {
         businessId: input.businessId,
         name: input.name,
@@ -377,6 +379,7 @@ export class RecurringExpenseService implements OnModuleInit, OnModuleDestroy {
         serviceId: input.serviceId ?? null,
       },
     });
+    return { ...created, amount: Number(created.amount) };
   }
 
   async update(input: {
@@ -435,10 +438,11 @@ export class RecurringExpenseService implements OnModuleInit, OnModuleDestroy {
     if (input.serviceId !== undefined) data.serviceId = input.serviceId;
     if (input.isActive !== undefined) data.isActive = input.isActive;
 
-    return this.prisma.client.recurringExpense.update({
+    const updated = await this.prisma.client.recurringExpense.update({
       where: { id: input.id },
       data,
     });
+    return { ...updated, amount: Number(updated.amount) };
   }
 
   async cancel(businessId: string, id: string) {
@@ -446,10 +450,11 @@ export class RecurringExpenseService implements OnModuleInit, OnModuleDestroy {
       where: { id, businessId, deletedAt: null },
     });
     if (!existing) throw new NotFoundException('Recurring expense not found');
-    return this.prisma.client.recurringExpense.update({
+    const cancelled = await this.prisma.client.recurringExpense.update({
       where: { id },
       data: { isActive: false, cancelledAt: new Date() },
     });
+    return { ...cancelled, amount: Number(cancelled.amount) };
   }
 
   /**
@@ -588,7 +593,7 @@ export class RecurringExpenseService implements OnModuleInit, OnModuleDestroy {
     await this.expensesSvc.createExpense({
       businessId,
       description: rec.description,
-      amount: rec.amount,
+      amount: Number(rec.amount),
       currency: rec.currency,
       date: now,
       vendor: rec.vendor ?? undefined,

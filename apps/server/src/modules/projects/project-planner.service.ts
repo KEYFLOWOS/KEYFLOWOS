@@ -280,7 +280,7 @@ RULES:
       title: e.title,
       eventType: e.eventType,
       estimatedHours: e.estimatedHours,
-      estimatedCost: e.estimatedCost,
+      estimatedCost: e.estimatedCost != null ? Number(e.estimatedCost) : null,
       requiredRoles: e.requiredRoles,
       dependsOn: e.dependsOn,
       executionContext: e.executionContext,

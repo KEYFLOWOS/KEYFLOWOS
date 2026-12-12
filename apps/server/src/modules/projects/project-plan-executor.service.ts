@@ -44,7 +44,7 @@ export class ProjectPlanExecutorService {
         status: 'ACTIVE',
         priority: 'NORMAL',
         goalId: plan.goalId,
-        budgetAmount: plan.estimatedBudget,
+        budgetAmount: plan.estimatedBudget != null ? Number(plan.estimatedBudget) : null,
         budgetHours: plan.estimatedTotalHours,
         startDate: new Date(),
         endDate: plan.estimatedDurationDays

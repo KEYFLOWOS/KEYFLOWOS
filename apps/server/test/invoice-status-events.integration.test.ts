@@ -1209,7 +1209,7 @@ describe('VR-05: a refund that reopens an invoice emits a status event its liste
       await settle();
       const attrRows = await attributions();
       const tpRows = await touchpoints();
-      expect(attrRows[0]).toMatchObject({ revenueType: 'INVOICE', amount: TOTAL, source: 'storefront', sourceDetail: `booking:${D102.bookingAttr}`, contactId: ID.contact });
+      expect({ ...attrRows[0], amount: Number(attrRows[0].amount) }).toMatchObject({ revenueType: 'INVOICE', amount: TOTAL, source: 'storefront', sourceDetail: `booking:${D102.bookingAttr}`, contactId: ID.contact });
       expect(tpRows.find((t: any) => t.touchpointType === 'payment')).toMatchObject({ stageHint: 'CONVERSION', source: 'commerce', contactId: ID.contact });
 
       await fullRefund(inv, p.id, 'v42c d102 keep attribution');

@@ -1827,14 +1827,16 @@ export class ExpensesService {
     }
 
     return budgets.map(b => {
+      const budgetAmount = Number(b.amount);
       const spent = b.categoryId ? (spentByCategory[b.categoryId] ?? 0) : totalSpent;
       return {
         ...b,
+        amount: budgetAmount,
         spent,
-        remaining: b.amount - spent,
-        percentUsed: b.amount > 0 ? Math.round((spent / b.amount) * 1000) / 10 : 0,
-        isOverBudget: spent > b.amount,
-        isNearAlert: b.amount > 0 && (spent / b.amount) * 100 >= b.alertAt,
+        remaining: budgetAmount - spent,
+        percentUsed: budgetAmount > 0 ? Math.round((spent / budgetAmount) * 1000) / 10 : 0,
+        isOverBudget: spent > budgetAmount,
+        isNearAlert: budgetAmount > 0 && (spent / budgetAmount) * 100 >= b.alertAt,
       };
     });
   }

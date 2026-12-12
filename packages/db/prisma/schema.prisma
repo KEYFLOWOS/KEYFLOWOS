@@ -4517,7 +4517,7 @@ model ProjectPlan {
 
   // Resource estimates (AI-generated, user-adjustable)
   estimatedTotalHours   Float? @map("estimated_total_hours")
-  estimatedBudget       Float? @map("estimated_budget")
+  estimatedBudget       Decimal? @map("estimated_budget") @db.Decimal(18, 4)
   estimatedPeople       Int?   @map("estimated_people")
   estimatedDurationDays Int?   @map("estimated_duration_days")
 
@@ -4573,7 +4573,7 @@ model ProjectPlanEvent {
 
   // Resource estimates
   requiredRoles String[] @default([]) @map("required_roles") // e.g., ["designer", "developer"]
-  estimatedCost Float?   @map("estimated_cost")
+  estimatedCost Decimal?   @map("estimated_cost") @db.Decimal(18, 4)
 
   // Once materialized, links to real entities
   projectTaskId      String? @map("project_task_id")
@@ -5005,7 +5005,7 @@ model RecurringExpense {
 
   // Snapshot used by the generator each cycle.
   description   String
-  amount        Float
+  amount        Decimal @db.Decimal(18, 4)
   currency      String  @default("TTD")
   vendor        String?
   paymentMethod String? @map("payment_method")
@@ -5150,7 +5150,7 @@ model Receipt {
 
 model ExpenseBudget {
   id       String  @id @default(cuid())
-  amount   Float
+  amount   Decimal @db.Decimal(18, 4)
   month    Int
   year     Int
   alertAt  Float   @default(80) @map("alert_at")
@@ -5430,7 +5430,7 @@ model Course {
   lessons     Json // Array of lesson objects with title, content, videoUrl, order
   isPublished Boolean @default(false) @map("is_published")
   isFree      Boolean @default(true) @map("is_free")
-  price       Float?
+  price       Decimal? @db.Decimal(18, 4)
 
   businessId String?   @map("business_id")
   business   Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
@@ -5803,7 +5803,7 @@ model ShippingZone {
   name          String
   countries     String[]
   regions       String[]
-  baseFee       Float    @default(0) @map("base_fee")
+  baseFee       Decimal    @default(0) @map("base_fee") @db.Decimal(18, 4)
   perKgRate     Float    @default(0) @map("per_kg_rate")
   freeAbove     Float?   @map("free_above")
   currency      String   @default("TTD")
@@ -5969,7 +5969,7 @@ model Shipment {
   weightUnit String? @default("kg") @map("weight_unit")
   dimensions Json?
 
-  shippingCost Float? @map("shipping_cost")
+  shippingCost Decimal? @map("shipping_cost") @db.Decimal(18, 4)
   currency     String @default("TTD")
 
   estimatedDelivery DateTime? @map("estimated_delivery")
@@ -8059,7 +8059,7 @@ model RevenueAction {
   /// Currency-agnostic numeric "money on the table" attached to this action.
   /// e.g. invoice total for OVERDUE_INVOICE, quote total for STALE_QUOTE,
   /// recent revenue for DORMANT_HIGH_VALUE.
-  amountAtRisk Float? @map("amount_at_risk")
+  amountAtRisk Decimal? @map("amount_at_risk") @db.Decimal(18, 4)
 
   /// AI-drafted (with template fallback) explanation + prefilled draft.
   /// Shape: { explanation: string, suggestedAction: string, draft?: { subject?, body? }, source: 'ai' | 'template' }
@@ -9587,7 +9587,7 @@ model RevenueAttribution {
   editedAt           DateTime? @map("edited_at")
   editedBy           String?   @map("edited_by")
 
-  amount   Float
+  amount   Decimal @db.Decimal(18, 4)
   currency String @default("TTD")
 
   occurredAt DateTime @default(now()) @map("occurred_at")

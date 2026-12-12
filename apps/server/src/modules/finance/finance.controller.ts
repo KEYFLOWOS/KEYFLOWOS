@@ -458,7 +458,7 @@ export class FinanceController {
     for (const b of budgets) {
       if (!b.categoryId) continue;
       const entry = totals.get(b.categoryId);
-      if (entry) entry.budget = b.amount;
+      if (entry) entry.budget = Number(b.amount);
     }
 
     const items = Array.from(totals.values())

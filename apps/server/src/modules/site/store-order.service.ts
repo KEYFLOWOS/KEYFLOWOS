@@ -719,7 +719,7 @@ export class StoreOrderService {
         where: { id: shippingZoneId, businessId, isActive: true },
       });
       if (zone) {
-        shippingFee = zone.baseFee;
+        shippingFee = Number(zone.baseFee);
         if (zone.freeAbove !== null && subtotal >= zone.freeAbove) {
           shippingFee = 0;
         }
