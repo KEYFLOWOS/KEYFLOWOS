@@ -976,7 +976,7 @@ export class KeyCortexInsightService {
       // Money out = paid, non-deleted home-currency expenses (if tracked) or estimated from positive cash-in
       const homeExpenses = expenses.filter((e) => (normalizeCurrency(e.currency) || homeCurrency) === homeCurrency);
       const moneyOut = homeExpenses.length > 0
-        ? sumMoney(homeExpenses.map((e) => e.amount || 0))
+        ? sumMoney(homeExpenses.map((e) => Number(e.amount ?? 0)))
         : Math.round(Math.max(0, moneyIn) * 0.4); // Estimate 40% costs if no expense tracking
 
       const netFlow = subtractMoney(moneyIn, moneyOut);

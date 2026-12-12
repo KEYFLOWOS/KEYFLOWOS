@@ -980,7 +980,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
         if (!booking.contactId || !booking.serviceId) return notRequired('Booking is missing a contact or service');
         const service = await tx.service.findFirst({ where: { id: booking.serviceId, businessId, deletedAt: null } });
         if (!service) return notRequired('Booking is missing a contact or service');
-        if ((service.price ?? 0) <= 0) return notRequired('Service has no price configured');
+        if (Number(service.price ?? 0) <= 0) return notRequired('Service has no price configured');
         // D-59 (FOLLOW3-A10): the final invoice is drawn up in the business
         // currency (createInvoiceForService, D-13); a deposit it would net in
         // another currency (a DRAFT deposit PATCHed to USD, or the business
@@ -993,7 +993,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
             throw depositCurrencyMismatch(deposit, depositCurrency, invoiceCurrency);
           }
         }
-        const finalCents = toCents(service.price) - depositCents;
+        const finalCents = toCents(Number(service.price)) - depositCents;
         if (finalCents <= 0) return notRequired('The deposit covers the price; there is no balance to invoice');
 
         const amount = finalCents / 100;
@@ -2145,7 +2145,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     business: { metaData?: unknown; currency?: string | null },
     service: Parameters<CommerceService['computeServiceDeposit']>[0],
   ): void {
-    if (service.price > 0 && this.commerce.computeServiceDeposit(service) > 0 && !anyCheckoutMethodOffered(business.metaData, business.currency ?? null)) {
+    if (Number(service.price) > 0 && this.commerce.computeServiceDeposit(service) > 0 && !anyCheckoutMethodOffered(business.metaData, business.currency ?? null)) {
       throw new BadRequestException(nothingOfferedRefusal('deposit booking'));
     }
   }
@@ -2529,7 +2529,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     //     bookings.completed flow generates it on completion.
     let invoice: { id: string; total: number; currency: string } | null = null;
     let depositInvoice: { id: string; total: number; currency: string } | null = null;
-    if (service.price > 0) {
+    if (Number(service.price) > 0) {
       const depositAmount = this.commerce.computeServiceDeposit(service);
       const invoiceTiming = service.invoiceTiming ?? 'COMPLETION';
       if (depositAmount > 0) {
@@ -2637,7 +2637,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       sourceDetail,
       revenueType: 'BOOKING',
       revenueId: booking.id,
-      amount: service.price ?? 0,
+      amount: Number(service.price ?? 0),
       currency: normalizeCurrency(business.currency) || 'TTD',
       contactId: contact.id,
       referralCode: input.referralCode ?? null,

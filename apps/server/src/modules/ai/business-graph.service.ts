@@ -485,7 +485,7 @@ export class BusinessGraphService {
     const overdueAmt = overdueInvoices._sum.total ?? 0;
     const monthlyRev = monthlyPaid._sum.total ?? 0;
     const avgInvoice = invoiceCount > 0 ? totalRevenue / invoiceCount : 0;
-    const totalExpMonth = expensesMonth._sum.amount ?? 0;
+    const totalExpMonth = Number(expensesMonth._sum.amount ?? 0);
     const totalBudgetAmt = Number(totalBudget._sum.amount ?? 0);
     const budgetUtil = totalBudgetAmt > 0 ? (totalExpMonth / totalBudgetAmt) * 100 : 0;
     const utilizationRate = totalBookingsMonth > 0
@@ -498,7 +498,7 @@ export class BusinessGraphService {
     const categoryNames = await this.resolveCategoryNames(businessId, expensesByCategory.map(e => e.categoryId).filter(Boolean) as string[]);
     const topCategories = expensesByCategory.map(e => ({
       name: (e.categoryId && categoryNames[e.categoryId]) || 'Uncategorized',
-      amount: e._sum.amount ?? 0,
+      amount: Number(e._sum.amount ?? 0),
     }));
 
     const healthIndicators = this.computeHealthIndicators({

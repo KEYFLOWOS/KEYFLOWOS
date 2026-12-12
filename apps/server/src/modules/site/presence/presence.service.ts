@@ -719,7 +719,7 @@ export class PresenceService {
       city: business.city,
       country: business.country,
       website: business.website,
-      services: services.slice(0, 10).map((s) => ({ id: s.id, name: s.name, price: s.price ?? null })),
+      services: services.slice(0, 10).map((s) => ({ id: s.id, name: s.name, price: s.price != null ? Number(s.price) : null })),
       products: products.slice(0, 10).map((p) => ({ id: p.id, name: p.name, price: p.price ?? null, currency: p.currency ?? null })),
       serviceCount: services.length,
       productCount: products.length,
@@ -730,7 +730,7 @@ export class PresenceService {
       payload: fromJson(published.payload),
       version: published.version,
       publishedAt: published.publishedAt,
-      catalog: { services, products },
+      catalog: { services: services.map((s) => ({ ...s, price: Number(s.price) })), products },
       plan,
       directoryListing,
     };

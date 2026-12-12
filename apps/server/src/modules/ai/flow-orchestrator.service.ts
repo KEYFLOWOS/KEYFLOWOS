@@ -6278,8 +6278,8 @@ ${triage.standingContext}`;
           }),
         ]);
 
-        const currentExpenses = thisMonth._sum.amount ?? 0;
-        const lastMonthExpenses = lastMonth._sum.amount ?? 0;
+        const currentExpenses = Number(thisMonth._sum.amount ?? 0);
+        const lastMonthExpenses = Number(lastMonth._sum.amount ?? 0);
         const revenue = revenueThisMonth._sum.total ?? 0;
         const momChange = lastMonthExpenses > 0 ? Math.round(((currentExpenses - lastMonthExpenses) / lastMonthExpenses) * 100) : 0;
         const expenseRatio = revenue > 0 ? Math.round((currentExpenses / revenue) * 100) : 0;
@@ -6292,7 +6292,7 @@ ${triage.standingContext}`;
           expenseToRevenueRatio: expenseRatio,
           revenueThisMonth: revenue,
           transactionCount: thisMonth._count ?? 0,
-          topCategories: byCategory.map(c => ({ categoryId: c.categoryId, total: c._sum.amount ?? 0 })),
+          topCategories: byCategory.map(c => ({ categoryId: c.categoryId, total: Number(c._sum.amount ?? 0) })),
           pressure: expenseRatio > 80 ? 'high' : expenseRatio > 50 ? 'moderate' : 'low',
         };
       }

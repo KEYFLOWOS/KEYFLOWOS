@@ -3796,7 +3796,7 @@ model Service {
   name         String
   description  String?
   duration     Int // Duration in minutes
-  price        Float // Price for this service
+  price        Decimal @db.Decimal(18, 4) // Price for this service
   bufferMins   Int?    @map("buffer_mins")
   leadTimeMins Int?    @map("lead_time_mins")
 
@@ -3815,7 +3815,7 @@ model Service {
   invoiceTiming   String? @map("invoice_timing") // BOOKING | COMPLETION
   depositRequired Boolean @default(false) @map("deposit_required")
   depositType     String? @map("deposit_type") // PERCENT | FIXED
-  depositValue    Float?  @map("deposit_value")
+  depositValue    Decimal? @db.Decimal(18, 4) @map("deposit_value")
 
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
@@ -4932,10 +4932,10 @@ model ExpenseCategory {
 model Expense {
   id                 String   @id @default(cuid())
   description        String
-  amount             Float
+  amount             Decimal  @db.Decimal(18, 4)
   // FIN7 — Tax paid on this purchase (input VAT). Used by
   // TaxLiabilityService to compute tax recoverable for the period.
-  taxAmount          Float?   @default(0) @map("tax_amount")
+  taxAmount          Decimal? @default(0) @db.Decimal(18, 4) @map("tax_amount")
   // FIN7 — Canonical TaxRate FK. `taxAmount` (numeric) is retained as
   // the legacy fallback for older rows that pre-date the picker.
   taxRateId          String?  @map("tax_rate_id")

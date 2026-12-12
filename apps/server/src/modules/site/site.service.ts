@@ -276,7 +276,7 @@ export class SiteService {
     return {
       business: publicBusiness,
       storefront,
-      services,
+      services: services.map((s) => ({ ...s, price: Number(s.price) })),
       // The currency invoices are drawn in (CommerceService.documentCurrency), so the two cannot differ.
       serviceBookingInfo: publicServiceBookingInfo(serviceInfoRows, businessStaff, normalizeCurrency(currency) || 'TTD'),
       products,
@@ -708,7 +708,7 @@ export class SiteService {
         healthScore -= 3;
       }
 
-      if (service.price === 0) {
+      if (Number(service.price) === 0) {
         issues.push({
           type: 'zero_price',
           severity: 'medium',

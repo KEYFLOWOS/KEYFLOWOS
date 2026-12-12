@@ -1186,18 +1186,18 @@ export class CommerceIntegrationService {
     ]);
 
     const margin = invoices.reduce((s, i) => s + (i.total ?? 0), 0) -
-      expenses.reduce((s, e) => s + (e.amount ?? 0), 0);
+      expenses.reduce((s, e) => s + Number(e.amount ?? 0), 0);
 
     return {
       order: {
         id: order.id,
         orderNumber: order.orderNumber,
         status: order.status,
-        total: order.total,
+        total: Number(order.total),
         currency: order.currency,
       },
       revenue: invoices,
-      expenses,
+      expenses: expenses.map((e) => ({ ...e, amount: Number(e.amount) })),
       contact,
       project,
       margin,

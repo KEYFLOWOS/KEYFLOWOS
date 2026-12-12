@@ -1316,7 +1316,7 @@ export class CrmStatsService {
         serviceId: service.id,
         serviceName: service.name,
         bookings: stat._count.serviceId,
-        revenue: stat._count.serviceId * service.price,
+        revenue: stat._count.serviceId * Number(service.price),
       };
       if (topContact) {
         entry.topContact = {

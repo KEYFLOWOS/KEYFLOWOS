@@ -441,11 +441,11 @@ export class FinanceController {
       const key = e.categoryId ?? 'uncategorised';
       const existing = totals.get(key);
       if (existing) {
-        existing.amount += e.amount;
+        existing.amount += Number(e.amount);
       } else {
         totals.set(key, {
           category: e.category?.name ?? 'Uncategorised',
-          amount: e.amount,
+          amount: Number(e.amount),
           budget: 0,
         });
       }

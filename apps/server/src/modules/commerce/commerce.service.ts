@@ -644,7 +644,7 @@ export class CommerceService {
   ) {
     const kind = options?.kind ?? 'FULL';
     // V1-22 (D-13): the one amount this invoice stores, in cents.
-    const total = roundMoney(options?.amountOverride ?? service.price);
+    const total = roundMoney(options?.amountOverride ?? Number(service.price));
     const description =
       kind === 'DEPOSIT'
         ? `Deposit — ${service.name}${options?.descriptionSuffix ?? ''}`
@@ -685,7 +685,7 @@ export class CommerceService {
    * Returns 0 when deposit is not required or value is invalid. The rule lives in ./service-deposit, which the
    * public booking page's depositDue reads too (PUBLIC-BOOKING-SERVICE-INFO).
    */
-  computeServiceDeposit(service: Pick<Service, 'price'> & { depositRequired?: boolean | null; depositType?: string | null; depositValue?: number | null }): number {
+  computeServiceDeposit(service: { price: number | { toNumber(): number }; depositRequired?: boolean | null; depositType?: string | null; depositValue?: number | { toNumber(): number } | null }): number {
     return computeServiceDepositRule(service);
   }
 

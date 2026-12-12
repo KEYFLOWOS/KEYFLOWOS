@@ -230,7 +230,7 @@ export class ScheduledScansService implements OnModuleInit {
                 sourceModule: 'finance',
                 sourceType: 'expense',
                 sourceId: ex.id,
-                title: `Categorize expense (${ex.amount?.toFixed(2) ?? '0.00'})`,
+                title: `Categorize expense (${Number(ex.amount ?? 0).toFixed(2)})`,
                 category: 'MONEY',
                 actionType: 'CATEGORIZE_EXPENSE',
                 priority: 40,

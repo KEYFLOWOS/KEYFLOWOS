@@ -187,7 +187,7 @@ export class AiAdvisorService {
     const totalRevenue = paidInvoices._sum.total ?? 0;
     const outstandingAmount = outstandingInvoices._sum.total ?? 0;
     const outstandingCount = outstandingInvoices._count ?? 0;
-    const totalExpensesThisMonth = expensesThisMonth._sum.amount ?? 0;
+    const totalExpensesThisMonth = Number(expensesThisMonth._sum.amount ?? 0);
 
     const signals = [
       recentBookings > 0 ? 1 : 0,
@@ -697,7 +697,7 @@ Respond ONLY with valid JSON in this exact format (no markdown, no code fences):
       .reduce((sum, inv) => sum + inv.total, 0);
     const totalExpenses90d = expenses
       .filter((exp) => isBizCurrency(exp.currency))
-      .reduce((sum, exp) => sum + exp.amount, 0);
+      .reduce((sum, exp) => sum + Number(exp.amount), 0);
 
     const dailyRevenueRate = totalRevenue90d / 90;
     const dailyExpenseRate = totalExpenses90d / 90;

@@ -33,6 +33,17 @@ function withStaffIds<T extends { staff: Array<{ id: string }> }>(row: T): Omit<
   return { ...rest, staffIds: staff.map((s) => s.id) };
 }
 
+/** Serialize Prisma Decimal money columns on Service rows to JSON numbers for API compatibility (EG-018). */
+function serializeService<T extends { price: unknown; depositValue?: unknown }>(
+  row: T,
+): Omit<T, 'price' | 'depositValue'> & { price: number; depositValue: number | null } {
+  return {
+    ...row,
+    price: Number(row.price),
+    depositValue: row.depositValue != null ? Number(row.depositValue) : null,
+  };
+}
+
 import {
   ProductCreatedPayload,
   ProductUpdatedPayload,
@@ -520,7 +531,7 @@ export class CatalogService {
       orderBy: { name: 'asc' },
       include: serviceStaffInclude(businessId),
     });
-    return rows.map(withStaffIds);
+    return rows.map((row) => serializeService(withStaffIds(row)));
   }
 
   /**
@@ -552,9 +563,10 @@ export class CatalogService {
   }
 
   async getService(businessId: string, serviceId: string) {
-    return this.prisma.client.service.findFirst({
+    const service = await this.prisma.client.service.findFirst({
       where: { id: serviceId, businessId, deletedAt: null },
     });
+    return service ? serializeService(service) : null;
   }
 
   /**
@@ -723,7 +735,7 @@ export class CatalogService {
       });
       const service = withStaffIds(created);
       emitCreated(service);
-      return service;
+      return serializeService(service);
     }
 
     // P204 / V1-91 (`FU-STORE-ADD-IDEMPOTENT`): serialize store listing creation
@@ -773,7 +785,7 @@ export class CatalogService {
     if (created) {
       emitCreated(service);
     }
-    return service;
+    return serializeService(service);
   }
 
   async updateService(input: CatalogServicePatch, tx?: TransactionClient) {
@@ -833,7 +845,7 @@ export class CatalogService {
         input.depositType !== undefined ||
         input.depositValue !== undefined;
       if (depositTouched || (input.price !== undefined && existing.depositRequired)) {
-        const effectivePrice = input.price !== undefined ? input.price : existing.price;
+        const effectivePrice = input.price !== undefined ? input.price : Number(existing.price);
         const deposit = this.normalizeServiceDeposit(effectivePrice, {
           depositRequired: effectiveRequired,
           depositType:
@@ -842,7 +854,7 @@ export class CatalogService {
               : null,
           depositValue:
             effectiveRequired
-              ? (input.depositValue !== undefined ? input.depositValue : existing.depositValue)
+              ? (input.depositValue !== undefined ? input.depositValue : (existing.depositValue != null ? Number(existing.depositValue) : null))
               : null,
         });
         if (depositTouched) {
@@ -867,7 +879,7 @@ export class CatalogService {
       ? await this.prisma.client.$transaction((innerTx) => runUpdate(innerTx))
       : await runUpdate(tx ?? this.prisma.client);
     this.events.emit('catalog.service.updated', { service, businessId: input.businessId } as CatalogServiceUpdatedPayload);
-    return service;
+    return serializeService(service);
   }
 
   /** Restore this business's trashed service (the trash's restore, D-95); see restoreProduct. */
@@ -911,7 +923,7 @@ export class CatalogService {
       ? await runRestore(tx)
       : await this.prisma.client.$transaction((innerTx) => runRestore(innerTx));
     this.events.emit('catalog.service.updated', { service, businessId } as CatalogServiceUpdatedPayload);
-    return service;
+    return serializeService(service);
   }
 
   async deleteService(businessId: string, serviceId: string, tx?: TransactionClient) {
@@ -925,7 +937,7 @@ export class CatalogService {
       data: { deletedAt: new Date() },
     });
     this.events.emit('catalog.service.deleted', { service, businessId } as CatalogServiceDeletedPayload);
-    return { success: true, service };
+    return { success: true, service: serializeService(service) };
   }
 
   async batchServices(
@@ -1017,6 +1029,6 @@ export class CatalogService {
     if (updated) {
       this.events.emit('catalog.service.updated', { service, businessId } as CatalogServiceUpdatedPayload);
     }
-    return service;
+    return serializeService(service);
   }
 }
