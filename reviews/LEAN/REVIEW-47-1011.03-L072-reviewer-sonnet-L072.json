@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L072",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-1011.03-L072.json",
+  "sha256": "ca59c172e08d3b725e2758b9397102c9b567054ca33591e8cc0df4d824bf1133"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ccc74ad53ad3e3825837b9ffff870fe90baa426846c4ff88858b0378e759d6c0"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All 15 tasks (11 rated, 4 left out), Task IDs, types, texts, importances and row numbers match the pinned CSVs; 8 of 29 software rows are correct and none of the 29 is In Demand (verified); relevance.csv:712 correct. Every cited path:line (about 120) was read on origin/main 2476b5bfb and supports its claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Project, permit and crew rows are all partial and honest against the v1 gate: Projects (V1.2, D-178), Expense budgets (V1.2), Procurement, Suppliers, Evidence, Governance, Fixed assets and Continental operations are all in V1_HIDDEN_MODULES, described as reachable under More (nav-config.ts:82) and never counted as coverage. 'a crew of three is three bookings' is right (booking-form.tsx:245 requires staff). The bookable-resource point is correct (public page posts staffId || undefined, book/[slug]/page.tsx:966; bookings.service.ts:1371-1373). Absolute claims searched and hold: no 'serial' in schema.prisma; no v1 upload is filed on a contact, quote, booking or job (the upload list says 'include' and covers receipt, payment evidence, product image, logo, avatar, KEY chat, imports; the only ContactMedia write is the OCR import service, not a v1 upload route); expenses byContact is rendered by no web page; margin-by-contact is not among the page presets; Purchase Order approval holds only type, title, description and approvers (approvals/page.tsx:146-155). No payment-terms, reminder, Gmail-formatting or timed-report claim is made.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess, approvals, ownedEvents and licensing are honest: the document generator is tied to operations write (manager has it); the Staff, Admin, Front desk presets are described correctly (team/page.tsx:114-166); ownedEvents quote., booking., bill. all have emitters (commerce.service.ts:3431, 2477, 2480; bookings.service.ts:1939, 691, 713; expenses.service.ts:692, 894) and the flow bridge forwards them (event-emitter-flow-bridge.service.ts:32, 45, 76); the ROLE_HINTS statement is right. Licensing and T&T are UNVERIFIED and state nothing as fact. Plan items cited all exist and are todo.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Amendments FU-ATLAS-METER-READINGS (L055 row, L056 amendment) and FU-ATLAS-EQUIPMENT-REGISTER (L003 row, many amendments) both exist and are not withdrawn in any latest followups file. Both L072 additions are additive and new: production readings of an installed solar system (L055 covers consumption meters, L056 own-premises meters) and hired-in equipment with due-back date. Cites (schema 2714-2726, bills.controller.ts:26-31, recurring-expenses.controller.ts:65-70, expense form 1002-1008, v1-modules.ts:657-674, software_skills.csv:28662) are right.",
+   "fix": "none"
+  }
+ ]
+}

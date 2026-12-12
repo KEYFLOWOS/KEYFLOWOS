@@ -1,0 +1,154 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A087-r1",
+  "ledgerSequence": "A087",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L072",
+  "timestampUtc": "2026-12-12T10:55:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L072",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "53-2031.00",
+    "47-1011.03"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-2031.00",
+      "title": "Flight Attendants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L072",
+      "authorBatch": "L072",
+      "payload": {
+        "file": "LEAN-53-2031.00-L072r2.json",
+        "sha256": "ce7772adf3792c66a192604e4a2a2ea948258e9678b0a49536389d40ccde53c1",
+        "bytes": 48157,
+        "driveFileId": "1ExzSdjk2yrTedSHXhqPQB1_qp8DCTxWB",
+        "receiptFile": "LEAN-53-2031.00-L072r2-receipt.json",
+        "receiptSha256": "95720022eb76ea3cc9c98a3e63c6d20ca5f11f564bfd1534881538c62cea95e4",
+        "receiptDriveFileId": "1Q0LbtGHm9PGBAr67sDoCIPv0xrCKc2RC"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L072",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-2031.00-L072r2-reviewer-sonnet-L072.json",
+        "sha256": "a6a2706ba5082ced6b02754752db502de315c37522f952339edec392a33d940d",
+        "branchPath": "reviews/LEAN/REVIEW-53-2031.00-L072r2-reviewer-sonnet-L072.json",
+        "driveFileId": "15F1nsbh8GabWXBgg4j2Lg4S9Apc_hPtW",
+        "receiptSha256": "875e182009d9af913ac6921ab2ba2170cfb36db25da8c68765242ee554f08fe7",
+        "receiptDriveFileId": "1udsoEl59nbsAhx6IZNmGyMoVhx6DqOBp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-53-2031.00-L072.json, sha256 bfd1db8a567a920f2cc8f8c7a8bf98576f85560b29129c1ff05b9c649d51c22a, not certified) passed review first time with one minor finding, which the author fixed as r2 (revision {of L072, r 2}). What r2 changed: the Flight attendant's storefront access goes from read to none, because the Inventory door sits in the Sales hub and needs revenue read, which the attendant does not have (nav-config.ts:216, 220; a hub entry without its own module takes its hub's, nav-config.ts:129-131). Mark done on a check event and marking a passenger boarded both need bookings write (calendar.controller.ts:463-465; bookings.controller.ts:138-141), so the lead flight attendant (purser), who has bookings, revenue and storefront write, records them; roleAccessNote and product rows 9639, 9641, 9644, 9650 and 9653 now say so. The same reviewer rechecked r2 by field-by-field diff on origin/main 2476b5bfb and passed it (only batch, timing, revision, roleAccess, roleAccessNote and the product text of those five rows differ). The occupation is rated as a small air charter operator, because airlines are outside the D-263 wedge, and no aviation-regulated feature is proposed (crew duty, certification and airworthiness go to the owner question FU-ATLAS-AIR-CARRIER-SCOPE). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 53-2031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor finding on r1 (the attendant had storefront read but no nav door to Inventory, and check events rested on a Mark done the attendant could not write) was fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-53-2031.00-L072-reviewer-sonnet-L072.json",
+          "result": "PASS",
+          "sha256": "f9f2283ba583a85d963d67a52f8cc13bf24602c4eba0a401408005eb21951a2e",
+          "payloadSha256": "bfd1db8a567a920f2cc8f8c7a8bf98576f85560b29129c1ff05b9c649d51c22a",
+          "branchPath": "reviews/LEAN/REVIEW-53-2031.00-L072-reviewer-sonnet-L072.json",
+          "driveFileId": "1fDyik3eTwQNn79KnaWhgvKuk5B7BE6nO",
+          "receiptSha256": "efa5ac134933162741a9e0350fe1bdd1d14a09c5e6526df5ffe361d3cc2d1992",
+          "receiptDriveFileId": "1L19Br4n7SIZZIspIDeLIfQbYsBm3LYqe",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-2031.00-L072r2-reviewer-sonnet-L072.json",
+          "result": "PASS",
+          "sha256": "a6a2706ba5082ced6b02754752db502de315c37522f952339edec392a33d940d",
+          "payloadSha256": "ce7772adf3792c66a192604e4a2a2ea948258e9678b0a49536389d40ccde53c1"
+        }
+      }
+    },
+    {
+      "id": "47-1011.03",
+      "title": "Solar Energy Installation Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L072",
+      "authorBatch": "L072",
+      "payload": {
+        "file": "LEAN-47-1011.03-L072.json",
+        "sha256": "ca59c172e08d3b725e2758b9397102c9b567054ca33591e8cc0df4d824bf1133",
+        "bytes": 42978,
+        "driveFileId": "1vnySNhDisrRzk9j63bZ77dkUwKSJ1dch",
+        "receiptFile": "LEAN-47-1011.03-L072-receipt.json",
+        "receiptSha256": "a26711d930ab2ad4ac93c555dfe5728767404e0162ef9912e4f04c615504e7f7",
+        "receiptDriveFileId": "1iSEnMT12TB_4WNYC3HAEnTWnpKZhz2yo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L072",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-1011.03-L072-reviewer-sonnet-L072.json",
+        "sha256": "b152f817811875592ec7e2656c7ffaaa77f0c98cfeffde94cdee4161e754f593",
+        "branchPath": "reviews/LEAN/REVIEW-47-1011.03-L072-reviewer-sonnet-L072.json",
+        "driveFileId": "19H-Dm7M-bfirfmWh_zzq_y7CSuN-iSqN",
+        "receiptSha256": "5d41e2874f252acf0781653d42b195d00ddc4281b6412ebdd7161134303ec83e",
+        "receiptDriveFileId": "1qOa1pJUrib5uxYlhin0zvwNWaBlmMJC_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time with no findings, no hold. The reviewer read every cited path:line on origin/main 2476b5bfb: project, permit and crew rows are all partial and honest against the v1 gate (Projects, Expense budgets, Procurement, Suppliers, Evidence, Governance, Fixed assets and Continental operations are hidden and never counted as coverage); no serial field in schema.prisma; roleAccess, approvals and ownedEvents (quote., booking., bill.) hold.",
+        "minorFindings": [
+          "No minor finding; the review notes stay in the review file."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L072-followups.json",
+    "sourceFile": "followups.json (batch folder L072)",
+    "sha256": "ccc74ad53ad3e3825837b9ffff870fe90baa426846c4ff88858b0378e759d6c0",
+    "driveFileId": "119eNPczhuXVEaZhd15tPbAPvATu_DxM1",
+    "receiptSha256": "6e7feadedc80deeb90f69277a85e142c9ca4bed7b987247dd5668895d5a8be29",
+    "receiptDriveFileId": "1E2fITH61gdakTi7L9_lnbZCzjFqFF7us",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up row, FU-ATLAS-AIR-CARRIER-SCOPE (owner question; docs lane, XS, P3): whether air carriers and their cabin crew are in scope, and if a small charter operator is, which commercial side KEYFLOW holds while aviation-regulated records stay in the operator's approved systems; the reviewer found it new.",
+      "Three additive amendments: FU-ATLAS-ROUTE-SETTLEMENT (on-board cart settlement per trip), FU-ATLAS-METER-READINGS (solar production readings) and FU-ATLAS-EQUIPMENT-REGISTER (equipment hired in with a due-back date); the reviewer confirmed each id exists and is not withdrawn."
+    ]
+  },
+  "batchNotes": [
+    "53-2031.00 r1 passed with one minor note and was reissued as r2 to fix the attendant's access (storefront read -> none; Mark done and boarding are recorded by the lead); its entry keeps the r1 PASS review as notes.priorReview. 47-1011.03 passed first time with no findings and is certified from r1. All three reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-AIR-CARRIER-SCOPE (owner question; docs lane, XS, P3); three additive amendments (ROUTE-SETTLEMENT, METER-READINGS, EQUIPMENT-REGISTER), each confirmed by the reviewer to exist and not be withdrawn. 53-2031.00 is rated as a small air charter operator because airlines are outside the D-263 wedge; no aviation-regulated feature is proposed. Cites were checked at origin/main 2476b5bfb."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 142,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A086-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 144
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

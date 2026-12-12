@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L072",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-2031.00-L072.json",
+  "sha256": "bfd1db8a567a920f2cc8f8c7a8bf98576f85560b29129c1ff05b9c649d51c22a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ccc74ad53ad3e3825837b9ffff870fe90baa426846c4ff88858b0378e759d6c0"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess: the Flight attendant has revenue none and storefront read, with the why 'the load on hand on the Inventory page'. The Inventory door sits in the Sales hub, which needs revenue (nav-config.ts:216, 220; items inherit the hub module at :306, 476), so with revenue none the attendant has no nav door to it. Also the equipment-check and cabin-round rows (9639, 9650) rest on a calendar event marked done, which the attendant (bookings read) could not write; the dossier leaves marking to the lead for boarding only.",
+   "fix": "Either give the attendant revenue read (the Staff default) or say the load is read by the purser; say who marks the check events done."
+  },
+  {
+   "severity": "note",
+   "text": "All 25 tasks (11 core, 14 left out), Task IDs, types, texts, importance values and task_ratings/task_statements row numbers match the pinned CSVs; 7 of 12 software rows and the four In Demand rows (31384, 31385, 31387, 31389) are correct; relevance.csv:952 correct. Every other cited path:line (about 110) was read on origin/main and supports its claim, including the v1 gate entries (helpdesk, fixed assets, events V1.3, time tracking, continental ops, evidence, automations), Booking/Service/StaffMember/CalendarEvent/InventoryStock/DocumentInstance schema ranges, the overlap check (bookings.service.ts:1371-1373), Mark done (event-drawer.tsx:305), No-show (:136), document generator at operations write (documents.controller.ts:21) via Settings > Business profile > Outputs, and the payment method list (invoices/[id]/page.tsx:922).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "All 11 rows are partial and none is rated covered on a stretch. No aviation-regulated feature is proposed (crew duty, certification, airworthiness are all pushed to FU-ATLAS-AIR-CARRIER-SCOPE). The absolute claims were searched and hold: no stock write in the bookings or commerce modules (reads only), no 'serial' in schema.prisma, no calendar-event attendee model (EventAttendee belongs to the hidden Events module), no seat count on Service, no web page renders expenses byContact. No row calls a hidden module usable; quick sale is correctly described as gated (D-263, 'store' defer-v1plus). The document generator is attributed only to operations write (owner), never to the attendant or purser. ownedEvents is empty and the note correctly names booking.no_show/completed and invoice.created as emitted. Licensing and T&T are UNVERIFIED and state nothing as fact.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-AIR-CARRIER-SCOPE: new (no earlier followups file, ledger row or research draft mentions airline, aviation or air charter scope); owner question, docs lane, XS, P3; its cites (relevance.csv:952, BUILD-MAP-001.md:1270 D-263, industry-templates.ts:65-155 and 193-195, trinidad-compliance-rules.ts:60-67) are right. It sits beside, and does not repeat, GAMING, PUBLIC-BODY, LEGAL-PRACTICE, TAX-PRACTICE and OPTICAL-DISPENSARY scope questions. Amendment FU-ATLAS-ROUTE-SETTLEMENT (L032 row, L047 amendment; both present, not withdrawn) is additive: the unit is a trip, the checked load, free and spoiled items, second-person count. Its cites (plans.ts:357, schema 3633, 3699) are right.",
+   "fix": "none"
+  }
+ ]
+}

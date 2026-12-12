@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L072",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-2031.00-L072r2.json",
+  "sha256": "ce7772adf3792c66a192604e4a2a2ea948258e9678b0a49536389d40ccde53c1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ccc74ad53ad3e3825837b9ffff870fe90baa426846c4ff88858b0378e759d6c0"
+ },
+ "priorReview": {
+  "file": "REVIEW-53-2031.00-L072-reviewer-sonnet-L072.json",
+  "sha256": "f9f2283ba583a85d963d67a52f8cc13bf24602c4eba0a401408005eb21951a2e",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 2476b5bfb. Hash verified, lean_check LEAN_OK. A field-by-field diff against r1 (bfd1db8a) shows only batch, timing, revision, roleAccess, roleAccessNote and productGaps rows 9639, 9641, 9644, 9650 and 9653 changed, within those rows only the product text; the other six rows, all O*NET content, journey, approvals, ownedEvents, licensing and ownerQuestions are identical, and the revision block lists every change. The r1 minor finding is repaired by stating what the attendant cannot do: storefront read -> none; cites verified: Inventory sits in the Sales hub at module revenue (nav-config.ts:216, 220) and a hub entry without its own module takes its hub's (nav-config.ts:129-131); Mark done calls patchCalendarEvent (event-drawer.tsx:248-250) which needs bookings write (calendar.controller.ts:463-465); booking status needs bookings write (bookings.controller.ts:138-141). The purser's roleAccess (bookings write, revenue write, storefront write) now covers marking events done, the Inventory door and counts, so no row relies on an access the role lacks, and the document generator is still tied only to operations write (owner). Nothing new is claimed as a product fact.",
+   "fix": "none"
+  }
+ ]
+}
