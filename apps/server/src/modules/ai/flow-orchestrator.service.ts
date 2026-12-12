@@ -1143,6 +1143,7 @@ export class FlowOrchestratorService {
     @Inject(BusinessGraphService) private readonly businessGraph: BusinessGraphService,
     @Inject(forwardRef(() => PlannerService)) @Inject(forwardRef(() => PlannerService)) private readonly planner: PlannerService,
     @Inject(AiMemoryService) private readonly memory: AiMemoryService,
+    // EG-014 (Wave 36e): unused direct gateway injection removed; LLM calls route via AiUsageService.
     @Inject(CatalogService) private readonly catalog: CatalogService,
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
     @Inject(GenomeFactService) private readonly genomeFacts: GenomeFactService,
