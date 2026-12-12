@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L040",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4141.00-L040.json",
+  "sha256": "5afeebbb2738dfc899cfc7638f6e48fb98dc425399c72902debeda3fdd52bee7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "393db022226a02fdd6b97b0287bbf686561e69b7c9a690bbdfca2afa706efed3"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check prints LEAN_OK. All 15 task rows (task_statements.csv:12852-12866: ids, text, Core/Supplemental type) and their IM importance values (task_ratings.csv) match the pinned O*NET 31.0 CSVs, and the 15 are the complete task set for 43-4141.00. The 6 tool rows (software_skills.csv:27389-27397) match, as do the 17-row range 27388-27404 and relevance tier A. Product facts were read at 16695fb780 (origin/main has since moved to 6a29120308, PR #574, a Decimal migration of money columns; schema line numbers there may differ, the dossier states its commit).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 15 gap rows checked against the cited code at 16695fb780: every path:line exists and says what the row says. Statuses are truthful: 9 partial rest on real v1 features (invoice payment with receipt revenue write, Gmail send, contact notes/custom fields/bulk reassign, calendar event, expense CSV, refund/PATCH invoice); 6 missing are right (4731 wire, 4733 safe-deposit, 20141 loan, 4727 credit report, 4734 FX, and a search of schema/server/web/shared finds no safe deposit, traveler, wire field, credit report/score/bureau). 'Wire' on main is only an expense payment method (expense-posting.service.ts:29-38, hidden Payroll page, payments-tab.tsx:829 hint). No hidden capability is called usable: Helpdesk, Exchange rates, Structure, Payroll, Procurement are all marked hidden and the rows say so; invoice payments, bulk reassign and the Outputs generator are v1-visible. The Free plan 5-invoices/month cap (plans.ts:340), one staff member (:342) and the Free fallback (subscriptions.service.ts:153-159) are correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Documents check (coordinator point): every cite of documents.controller.ts:21 is used only as the operations-write scope check on the generate/instance writes (class decorator @HiddenModuleWrites('legal','operations'), which adds a scope check and hides nothing). No row says documents cannot be generated or filed because 'document writes are hidden'. Generation is reachable at Settings > Business profile > Outputs (outputs-tab.tsx:16,213; documents-tab.tsx:287-296; v1-modules.ts:575-582 note). The real limits the rows name are correct: no link to a client or grower (DocumentInstance, schema.prisma:7016-7054, has no contactId) and only the business's own documents. Document taxonomy slugs and lines (document-taxonomy.ts:210, 221, 274, 302-309) verified.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing: levels are the real none|read|write|admin (module-vocabulary.ts:72); scopes match the cited controllers; Staff preset reads (team/page.tsx:114,126) and Front desk/Bookkeeper presets (:150-166) are correct; 'revenue write also opens refunds and the journal' is true and flagged as author judgement. Money limits are null and marked; licensing UNVERIFIED, T&T note UNVERIFIED with only product-checklist cites (trinidad-compliance-rules.ts) that are accurate. ownedEvents ['contact.'] has real emitters (crm.service.ts:989, 1505) and bridge /^contact\\./ (:34); the deposit./transaction. bridge patterns (:57-58) have no emitter, as stated; no ROLE_HINTS rule names contact. Onboarding claim holds: no industry template keyword matches 'community bank', fallback is consulting (industry-templates.ts:179-195).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict: the FU-ATLAS-DEPOSIT-TAKING amendment (safe-deposit boxes with keys and vault visits, wire transfers sent/received, referral reason and outcome) is accurate and new. L022's draft holds accounts, teller transactions, official cheques, term deposits, statements, currency exchange and the cash vault, but no safe-deposit box register or wire transfer; WORK-LEDGER and PROGRAMME-PLAN-001 on origin/main have nothing on either, and no draft in L001r2, L002-L039 holds them (L021's safe-deposit amendment is a hotel guest's valuables on ITEM-CUSTODY; L038 KEY-SYSTEM-REGISTER is customer-site keys; the amendment says so). Every referenced FU id exists in an earlier draft or in WORK-LEDGER.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4733: the vault search note says the hits in apps/server and apps/web are 'a connector's vault actions and an illustration'; there are also memory-eval-suite.ts fixtures (category 'vault', secret-bearing test data). Unrelated to safe-deposit boxes; the conclusion holds.",
+   "fix": "say 'unrelated secret-handling and test text'"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A055-r1",
+  "ledgerSequence": "A055",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L040",
+  "timestampUtc": "2026-12-12T06:57:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L040",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4141.00",
+    "13-1021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4141.00",
+      "title": "New Accounts Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L040",
+      "authorBatch": "L040",
+      "payload": {
+        "file": "LEAN-43-4141.00-L040.json",
+        "sha256": "5afeebbb2738dfc899cfc7638f6e48fb98dc425399c72902debeda3fdd52bee7",
+        "bytes": 30869,
+        "driveFileId": "1QprNlTPVJvcNHRJa7PJqLVp4Gt4U4ocJ",
+        "receiptFile": "LEAN-43-4141.00-L040-receipt.json",
+        "receiptSha256": "420a5537407d082d0b426a18d230d2ebd077e1d39f418e18de0023d84b694a7b",
+        "receiptDriveFileId": "1d9dXQQSApZTyo4ksWSjEKcQ5ZoY-V_nw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L040",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4141.00-L040-reviewer-sonnet-L040.json",
+        "sha256": "cc2247a4c2f4dec5a18d2a109b3f2ab10cdf87b45e2200006814d0cc8fd2ebae",
+        "branchPath": "reviews/LEAN/REVIEW-43-4141.00-L040-reviewer-sonnet-L040.json",
+        "driveFileId": "1domlCjdcDepQ-ZIUQy2fr-GHqBf0TtE_",
+        "receiptSha256": "26653b35410c6b25552cfa63c367d7e657c841041e2ce05dc5a5497124b3392d",
+        "receiptDriveFileId": "1GOirWhj2kKMtpKwAzKjsT5kgQeHQbdGM",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note, row 4733: the vault search note omits the memory-eval fixtures (memory-eval-suite.ts, category 'vault', secret-bearing test data); it names only a connector's vault actions and an illustration. Unrelated to safe-deposit boxes; the conclusion holds. Suggested wording when filing: 'unrelated secret-handling and test text'.",
+          "Every documents.controller.ts:21 cite in this batch correctly treats it as only a write-scope check (@HiddenModuleWrites('legal','operations') adds an operations-write scope check and hides nothing); no row says documents cannot be generated or filed because 'document writes are hidden'. The reviewer checked this for both dossiers."
+        ]
+      }
+    },
+    {
+      "id": "13-1021.00",
+      "title": "Buyers and Purchasing Agents, Farm Products",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L040",
+      "authorBatch": "L040",
+      "payload": {
+        "file": "LEAN-13-1021.00-L040.json",
+        "sha256": "23b1934bcafea6bdc4c314fe52260575637e6890c4d834e831811b27832ff13f",
+        "bytes": 25505,
+        "driveFileId": "1gyvmTJS0USrqxDKcmRCdxreGhzE69lN1",
+        "receiptFile": "LEAN-13-1021.00-L040-receipt.json",
+        "receiptSha256": "01ce18cebc4d5e5d1f54a701cad9363247885a7b2e4dd900ed450febeb126054",
+        "receiptDriveFileId": "1lsLKm3ecU983YkuCoxeMqzNgzzj-Eu57"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L040",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1021.00-L040-reviewer-sonnet-L040.json",
+        "sha256": "b2123605b4b461e20c9ed5e64ad305e20019d9970b2ca33c4d925e43acd9ca79",
+        "branchPath": "reviews/LEAN/REVIEW-13-1021.00-L040-reviewer-sonnet-L040.json",
+        "driveFileId": "11ECgYMTCd0KZK2UgWoRXsgORdnBLu52c",
+        "receiptSha256": "f2fecadf74373b5cf1453ba8d6e2a13608b360e6ec32939f3e9f26e2be2c58a8",
+        "receiptDriveFileId": "1GuGB9bjehF7TW9GLUCuohe_RGaSW003N",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: the V1-DECIMALS-SERVER wording is a slight stretch. That WORK-LEDGER ruling governs invoice and quote lines for stock products (they stay whole units), not stock quantity itself; InventoryStock.quantity being Int is a separate schema fact. Suggested wording when filing: 'stock quantity is Int; V1-DECIMALS-SERVER keeps stock lines on invoices whole units'.",
+          "Every documents.controller.ts:21 cite in this batch correctly treats it as only a write-scope check (@HiddenModuleWrites('legal','operations') adds an operations-write scope check and hides nothing); no row says documents cannot be generated or filed because 'document writes are hidden'. The reviewer checked this for both dossiers."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L040-followups.json",
+    "sourceFile": "followups.json (batch folder L040)",
+    "sha256": "393db022226a02fdd6b97b0287bbf686561e69b7c9a690bbdfca2afa706efed3",
+    "driveFileId": "1tqQbc3IDRDIa8xtkgW5Dh3ZaPQcdK5qD",
+    "receiptSha256": "fd9caee67a351bf909b63863470325b0a36a4eea78ea423ee7ce20fb73a27269",
+    "receiptDriveFileId": "1ou74xyzl-GE529z0AfzUxRsquM3Zc7p8",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "New row FU-ATLAS-PRODUCE-INTAKE; amends FU-ATLAS-DEPOSIT-TAKING (L022 draft) with safe-deposit boxes, wire transfers and referral reason and outcome; the reviewer found the amendment accurate and new.",
+      "Reviewer minor note for filing: the V1-DECIMALS-SERVER wording in the 13-1021.00 row and FU note is a slight stretch; it governs invoice lines for stock products, not stock quantity. Say 'stock quantity is Int; V1-DECIMALS-SERVER keeps stock lines on invoices whole units'."
+    ]
+  },
+  "batchNotes": [
+    "Every documents.controller.ts:21 cite in this batch correctly treats it as only a write-scope check (@HiddenModuleWrites('legal','operations') adds an operations-write scope check and hides nothing); no row says documents cannot be generated or filed because 'document writes are hidden'. The reviewer checked this for both dossiers."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 78,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A054-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 80
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

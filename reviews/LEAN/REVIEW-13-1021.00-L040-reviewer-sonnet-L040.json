@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L040",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1021.00-L040.json",
+  "sha256": "23b1934bcafea6bdc4c314fe52260575637e6890c4d834e831811b27832ff13f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "393db022226a02fdd6b97b0287bbf686561e69b7c9a690bbdfca2afa706efed3"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check prints LEAN_OK. All 9 task rows (task_statements.csv:1229-1237, 6 Core and 3 Supplemental, dated 08/2026) and IM importance values match the pinned CSVs and are the complete task set for 13-1021.00; the 6 tool rows (software_skills.csv:3048-3064) match the 21-row range 3046-3066.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 9 gap rows checked at 16695fb780. Statuses are truthful: 12884 (grade/test) and 12888 (farm survey) missing, others partial. Schema reads confirm: InventoryStock.quantity Int (:5853), StockMovement.quantityChange Int (:5874), sheet import uses parseInt (marketplace.service.ts:3249, so 1250.5 becomes 1250), bill lines hold amount/category/description/tax only (expenses.dto.ts:3-8), Product has no unit of measure (:3470-3523), GoodsReceipt.items holds quantities and a reason (:5090), Warehouse has name/address/type/capacity (:5821-5842), Free plan warehouses 0 (plans.ts:357). The absolute claim 'no grade, grading, lot number, batch number or moisture field' holds: grep of schema.prisma finds none, and no lot, batch, serial, or best-before field exists on stock (the weight fields at :5739 and :5968 are shipping/listing weight, not intake, and the row does not say otherwise). Procurement, Suppliers, Contracts, Continental operations, Projects are hidden and the rows treat them as hidden; the Inventory page (nav-config.ts:220), supplier bills, Add Stock Record and stock import, Reports and the Outputs generator are v1-reachable and rated as such. Invoice sale not taking stock out holds (invoice-workflow only posts COGS).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Documents check (coordinator point): every cite of documents.controller.ts:21 is used only as the operations-write scope check on the generate/instance writes (class decorator @HiddenModuleWrites('legal','operations'), which adds a scope check and hides nothing). No row says documents cannot be generated or filed because 'document writes are hidden'. Generation is reachable at Settings > Business profile > Outputs (outputs-tab.tsx:16,213; documents-tab.tsx:287-296; v1-modules.ts:575-582 note). The real limits the rows name are correct: no link to a client or grower (DocumentInstance, schema.prisma:7016-7054, has no contactId) and only the business's own documents. Document taxonomy slugs and lines (document-taxonomy.ts:210, 221, 274, 302-309) verified.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing: scopes match the cited controllers (bills create/pay both expenses write, bills.controller.ts:26-30, 51-55; stock routes storefront write); the point that a buyer who may enter but not pay a bill cannot be scoped is true. Staff preset gives expenses read (STAFF_DENIED is settings, team, ai only). Money limits null, licensing and T&T UNVERIFIED. ownedEvents ['bill.'] has real emitters (expenses.service.ts:692, 894) and bridge /^bill\\./ (:45); 'procurement.' and 'vendor.' hints (flow-router :67, :33) correctly excluded; product. emitters (catalog.service.ts:433, 454) exist. 'farm products buyer' matching Retail by the substring 'product' is true (industry-templates.ts:157, 182) and no other template keyword matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict, FU-ATLAS-PRODUCE-INTAKE: new. WORK-LEDGER and PROGRAMME-PLAN-001 on origin/main, and every followups(-r2).json in lean-L001r2 and L002-L039, hold nothing on grower intake tickets, weighed or graded receipt, price by grade, lot tracing or a grower contract's contracted quantity. It does not duplicate PARTS-CATALOG (L031, catalogue/listing weight), STOCK-LEDGER-TIE (L032, Inventory account posting), RECIPE-STOCK (L004, fractional stock and processing), SUPPLIER-BILL-DETAIL (L023, bill lines) or the hidden procurement gaps; it names and depends on them. Its claims 'no weighed or graded intake, no lot tracing' match the schema (no lot, batch, expiry-per-lot, serial or grade field on stock, bill or goods receipt). Every cite checks.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "V1-DECIMALS-SERVER (WORK-LEDGER) rules that invoice and quote lines for stock products stay whole units; it does not itself rule on InventoryStock.quantity. The row and the FU note say stock lines stay whole units by design and that V1-DECIMALS-SERVER 'rules out' weighed stock for v1. The Int columns are a fact; the ruling is a slight stretch of the ledger wording.",
+   "fix": "when filing, say 'stock quantity is Int; V1-DECIMALS-SERVER keeps stock lines on invoices whole units'"
+  }
+ ]
+}
