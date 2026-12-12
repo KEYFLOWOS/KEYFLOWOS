@@ -100,7 +100,7 @@ export class EntityResolverService {
       type: 'invoice',
       id,
       label: inv.invoiceNumber ?? `Invoice #${id.slice(0, 8)}`,
-      subtitle: `${inv.status} · ${inv.currency ?? ''}${inv.total ?? 0}`,
+      subtitle: `${inv.status} · ${inv.currency ?? ''}${Number(inv.total ?? 0)}`,
       href: `/app/commerce/invoices/${id}`,
       workspace: 'commerce',
     };
@@ -116,7 +116,7 @@ export class EntityResolverService {
       type: 'quote',
       id,
       label: q.quoteNumber ?? `Quote #${id.slice(0, 8)}`,
-      subtitle: `${q.status} · ${q.currency ?? ''}${q.total ?? 0}`,
+      subtitle: `${q.status} · ${q.currency ?? ''}${Number(q.total ?? 0)}`,
       href: `/app/commerce/quotes/${id}`,
       workspace: 'commerce',
     };

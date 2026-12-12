@@ -263,11 +263,12 @@ async function scheduleRow(id: string) {
 }
 
 async function invoicesOf(scheduleId: string): Promise<Array<{ id: string; status: string; total: number }>> {
-  return db.invoice.findMany({
+  const rows = await db.invoice.findMany({
     where: { recurringInvoiceId: scheduleId },
     select: { id: true, status: true, total: true },
     orderBy: { createdAt: 'asc' },
   });
+  return rows.map((r: { id: string; status: string; total: unknown }) => ({ ...r, total: Number(r.total) }));
 }
 
 /** invoice_finalized postings of the suite's business whose source is one of `invoiceIds`. */

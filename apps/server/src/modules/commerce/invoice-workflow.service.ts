@@ -259,13 +259,13 @@ export interface BalanceSummary {
  * with nothing remaining; it is overpaid only above both readings.
  * `remaining` is 0 exactly when `isFullyPaid`, otherwise total - net.
  */
-export function computeBalance(total: number, payments: PaymentLike[], currency = 'TTD'): BalanceSummary {
+export function computeBalance(total: number | { toNumber(): number }, payments: PaymentLike[], currency = 'TTD'): BalanceSummary {
   void currency; // every currency in scope (D-13: TTD, USD) has 2 decimals
   const paid = sumMoney(payments.filter((p) => p.status === 'SUCCESSFUL').map((p) => Number(p.amount) || 0));
   const refunded = sumMoney(
     payments.filter((p) => p.status === 'REFUNDED').map((p) => Math.abs(Number(p.amount) || 0)),
   );
-  const t = readTotalCents(total);
+  const t = readTotalCents(Number(total));
   const netCents = toCents(paid) - toCents(refunded);
   const isFullyPaid = netCents >= t.settleCents;
   return {
@@ -316,11 +316,11 @@ export function readStoredPayments(
  * balance read in CommerceService serves (V1-29 review CR-V29-4).
  */
 export function balanceOfStoredRows(
-  total: number,
+  total: number | { toNumber(): number },
   rows: ReadonlyArray<{ amount: number | string | { toNumber(): number }; status: string }>,
   currency?: string | null,
 ): BalanceSummary {
-  return computeBalance(total, readStoredPayments(rows), currency ?? undefined);
+  return computeBalance(Number(total), readStoredPayments(rows), currency ?? undefined);
 }
 
 /**

@@ -156,7 +156,7 @@ Margin Band: ${marginData?.marginBand ?? 'unknown'}
 Base Recommended Price (30% margin target): $${recommendedBase.toFixed(2)}
 
 Sales History (${salesHistory.length} transactions):
-${salesHistory.slice(0, 10).map(s => `  - Sold at $${s.unitPrice} x${s.quantity}`).join('\n') || '  No sales history'}
+${salesHistory.slice(0, 10).map(s => `  - Sold at $${Number(s.unitPrice)} x${s.quantity}`).join('\n') || '  No sales history'}
 
 Similar Products in Category:
 ${similarProducts.map(p => `  - ${p.name}: $${p.price}`).join('\n') || '  No similar products'}

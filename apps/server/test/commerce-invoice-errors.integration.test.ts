@@ -881,7 +881,7 @@ describe('R0-27: POST /commerce/businesses/:businessId/invoices create contract 
     expect(ok.body.total).toBe(60);
     expect(ok.body.items[0].quantity).toBe(1.5);
     const storedItems: Array<{ quantity: number; total: number }> = await db.$queryRawUnsafe(
-      `SELECT quantity, total FROM invoice_items WHERE invoice_id = '${ok.body.id}'`,
+      `SELECT quantity, total::float8 AS total FROM invoice_items WHERE invoice_id = '${ok.body.id}'`,
     );
     expect(storedItems).toEqual([{ quantity: 1.5, total: 60 }]);
 
@@ -919,10 +919,10 @@ describe('R0-27: POST /commerce/businesses/:businessId/invoices create contract 
     expect(res.body).toMatchObject({ businessId: ID.bizB, status: 'DRAFT', subtotal: 25, taxRate: 10, taxAmount: 2.5, discountAmount: 2, total: 25.5 });
     expect(res.body.contact).toMatchObject({ id: ID.contactB, businessId: ID.bizB });
     const rows: Array<Record<string, unknown>> = await db.$queryRawUnsafe(
-      `SELECT subtotal, tax_amount, discount_amount, total, status, contact_id FROM invoices WHERE id = '${res.body.id}'`,
+      `SELECT subtotal::float8 AS subtotal, tax_amount::float8 AS tax_amount, discount_amount::float8 AS discount_amount, total::float8 AS total, status, contact_id FROM invoices WHERE id = '${res.body.id}'`,
     );
     expect(rows).toEqual([{ subtotal: 25, tax_amount: 2.5, discount_amount: 2, total: 25.5, status: 'DRAFT', contact_id: ID.contactB }]);
-    const items: Array<{ total: number }> = await db.$queryRawUnsafe(`SELECT total FROM invoice_items WHERE invoice_id = '${res.body.id}' ORDER BY total`);
+    const items: Array<{ total: number }> = await db.$queryRawUnsafe(`SELECT total::float8 AS total FROM invoice_items WHERE invoice_id = '${res.body.id}' ORDER BY total`);
     expect(items.map((i) => i.total)).toEqual([5, 20]);
     expect(recordedEvents.filter((e) => e.name === 'invoice.created')).toHaveLength(1);
   });
@@ -1176,7 +1176,7 @@ describe('R0-27 review repairs (real rows)', () => {
     expect(created.status).toBe(201);
     const id = created.body.id as string;
     const snapshot = async () => ({
-      row: await db.$queryRawUnsafe(`SELECT subtotal, total, discount_type, discount_value, discount_amount FROM invoices WHERE id = '${id}'`),
+      row: await db.$queryRawUnsafe(`SELECT subtotal::float8 AS subtotal, total::float8 AS total, discount_type, discount_value::float8 AS discount_value, discount_amount::float8 AS discount_amount FROM invoices WHERE id = '${id}'`),
       items: await db.$queryRawUnsafe(`SELECT id, quantity, unit_price, total FROM invoice_items WHERE invoice_id = '${id}' ORDER BY id`),
     });
     const before = await snapshot();

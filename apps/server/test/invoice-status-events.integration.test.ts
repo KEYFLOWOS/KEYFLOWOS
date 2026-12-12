@@ -468,7 +468,17 @@ async function paid(inv: string, amount: number, reference: string) {
 }
 
 async function invoiceRow(id: string): Promise<any> {
-  return db.invoice.findUnique({ where: { id } });
+  const row = await db.invoice.findUnique({ where: { id } });
+  return row
+    ? {
+        ...row,
+        subtotal: Number(row.subtotal),
+        taxAmount: row.taxAmount != null ? Number(row.taxAmount) : null,
+        discountValue: row.discountValue != null ? Number(row.discountValue) : null,
+        discountAmount: row.discountAmount != null ? Number(row.discountAmount) : null,
+        total: Number(row.total),
+      }
+    : null;
 }
 
 async function calendarRow(sourceType: 'invoice' | 'invoice_overdue', sourceId: string): Promise<any> {

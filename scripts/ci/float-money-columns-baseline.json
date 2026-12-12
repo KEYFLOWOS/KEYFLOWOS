@@ -2,14 +2,6 @@
   "schema": "keyflowos.ci.float-money-columns-baseline.v1",
   "ownerDecision": "LC-D41",
   "gapRef": "EG-018",
-  "note": "Shrink-only baseline of legacy Float monetary columns in packages/db/prisma/schema.prisma. All new money columns must use Decimal.",
-  "floatMoneyColumns": [
-    "Invoice.discountAmount",
-    "Invoice.discountValue",
-    "Invoice.subtotal",
-    "Invoice.taxAmount",
-    "Invoice.total",
-    "InvoiceItem.total",
-    "InvoiceItem.unitPrice"
-  ]
+  "note": "Shrink-only baseline of legacy Float monetary columns in packages/db/prisma/schema.prisma. Closed at 0 (121/121 legacy Float money columns migrated to Decimal(18,4)); all new money columns must use Decimal.",
+  "floatMoneyColumns": []
 }

@@ -143,7 +143,7 @@ export class CommerceAiService {
       const daysOverdue = inv.dueDate && inv.status !== 'PAID'
         ? Math.max(0, Math.floor((now.getTime() - new Date(inv.dueDate).getTime()) / 86400000))
         : 0;
-      parts.push(`  - #${inv.invoiceNumber} | ${inv.status} | $${inv.total} ${inv.currency} | ${contactName}${daysOverdue > 0 ? ` | ${daysOverdue} days overdue` : ''}`);
+      parts.push(`  - #${inv.invoiceNumber} | ${inv.status} | $${Number(inv.total)} ${inv.currency} | ${contactName}${daysOverdue > 0 ? ` | ${daysOverdue} days overdue` : ''}`);
     });
 
     parts.push(`\nQuotes (${quotes.length}):`);
@@ -328,14 +328,14 @@ export class CommerceAiService {
       : 0;
 
     const contextBlock = `Invoice #${invoice.invoiceNumber}
-Amount: $${invoice.total} ${invoice.currency}
+Amount: $${Number(invoice.total)} ${invoice.currency}
 Status: ${invoice.status}
 Due Date: ${invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString('en-TT') : 'Not set'}
 Days Overdue: ${daysOverdue}
 Contact: ${contactName}
 Contact Email: ${invoice.contact?.email ?? 'N/A'}
 Business Name: ${invoice.business?.name ?? 'My Business'}
-Items: ${invoice.items.map((i: any) => `${i.description} ($${i.total})`).join(', ')}`;
+Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`).join(', ')}`;
 
     const result = await this.aiUsage.callAi({
       businessId,
@@ -383,7 +383,7 @@ Description: ${product.description ?? 'None'}
 Active: ${product.isActive}
 
 Sales History (${relatedInvoices.length} line items):
-${relatedInvoices.map((i) => `  - Sold at $${i.unitPrice} x${i.quantity} = $${i.total}`).join('\n') || '  No sales history yet'}
+${relatedInvoices.map((i) => `  - Sold at $${Number(i.unitPrice)} x${i.quantity} = $${Number(i.total)}`).join('\n') || '  No sales history yet'}
 
 Similar Products in Category (${allProducts.length}):
 ${allProducts.map((p) => `  - ${p.name}: $${p.price}`).join('\n')}`;
@@ -596,10 +596,18 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
       else if (filters.sortBy === 'amount') orderBy.total = 'desc';
       else if (filters.sortBy === 'dueDate') orderBy.dueDate = 'asc';
       else orderBy.createdAt = 'desc';
-      return this.db.invoice.findMany({
+      const rows = await this.db.invoice.findMany({
         where, orderBy, take: 50,
         include: { contact: { select: { id: true, firstName: true, lastName: true, email: true } } },
       });
+      return rows.map((inv) => ({
+        ...inv,
+        subtotal: Number(inv.subtotal),
+        taxAmount: inv.taxAmount != null ? Number(inv.taxAmount) : null,
+        discountValue: inv.discountValue != null ? Number(inv.discountValue) : null,
+        discountAmount: inv.discountAmount != null ? Number(inv.discountAmount) : null,
+        total: Number(inv.total),
+      }));
     }
 
     if (type === 'quotes') {
@@ -817,7 +825,7 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
         id: i.id,
         invoiceNumber: i.invoiceNumber,
         status: i.status,
-        total: i.total,
+        total: Number(i.total),
         currency: i.currency,
         createdAt: i.createdAt,
         dueDate: i.dueDate,
@@ -1120,7 +1128,7 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
       const contactId = inv.contact?.id ?? 'unknown';
       const daysOverdue = inv.dueDate ? Math.floor((now.getTime() - new Date(inv.dueDate).getTime()) / 86400000) : 0;
       const history = inv.contactId ? historyByContact.get(inv.contactId) : null;
-      return `InvoiceID: ${inv.id} | Invoice #${inv.invoiceNumber} | $${inv.total} ${inv.currency} | ContactID: ${contactId} | ${contactName} | ${daysOverdue} days overdue | Contact history: ${history ? `${history.paidCount} paid, avg ${history.avgDelay}d delay, $${history.totalPaid} total` : 'no history'}`;
+      return `InvoiceID: ${inv.id} | Invoice #${inv.invoiceNumber} | $${Number(inv.total)} ${inv.currency} | ContactID: ${contactId} | ${contactName} | ${daysOverdue} days overdue | Contact history: ${history ? `${history.paidCount} paid, avg ${history.avgDelay}d delay, $${history.totalPaid} total` : 'no history'}`;
     }).join('\n');
 
     const result = await this.aiUsage.callAi({
@@ -1194,18 +1202,18 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
       : 0;
 
     const contextBlock = `Invoice #${invoice.invoiceNumber}
-Amount: $${invoice.total} ${invoice.currency}
+Amount: $${Number(invoice.total)} ${invoice.currency}
 Status: ${invoice.status}
 Days Overdue: ${daysOverdue}
 Contact: ${contactName}
-Items: ${invoice.items.map((i: any) => `${i.description} ($${i.total})`).join(', ')}${historyContext}`;
+Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`).join(', ')}${historyContext}`;
 
     const result = await this.aiUsage.callAi({
       businessId,
       feature: 'commerce_payment_plan',
       messages: [
         { role: 'system', content: buildPaymentPlanPrompt(contextBlock) },
-        { role: 'user', content: `Suggest payment plan options for this $${invoice.total} invoice.` },
+        { role: 'user', content: `Suggest payment plan options for this $${Number(invoice.total)} invoice.` },
       ],
       maxTokens: 1500,
       temperature: 0.4,

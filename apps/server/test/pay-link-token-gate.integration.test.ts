@@ -491,7 +491,7 @@ async function liveLinksOf(invoiceId: string): Promise<unknown[]> {
 async function invoiceRow(id: string): Promise<any> {
   // Raw read: the soft-delete extension hides the deleted fixture from findUnique.
   const rows: any[] = await db.$queryRawUnsafe(
-    `SELECT id, status::text AS status, total, paid_at AS "paidAt", updated_at AS "updatedAt", deleted_at AS "deletedAt"
+    `SELECT id, status::text AS status, total::float8 AS total, paid_at AS "paidAt", updated_at AS "updatedAt", deleted_at AS "deletedAt"
        FROM invoices WHERE id = $1`,
     id,
   );

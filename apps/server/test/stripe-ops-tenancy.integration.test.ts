@@ -533,7 +533,17 @@ function as(user: string) {
 const ops = (biz: string) => `/payments/businesses/${biz}`;
 
 async function invoiceRow(id: string): Promise<any> {
-  return db.invoice.findUnique({ where: { id } });
+  const row = await db.invoice.findUnique({ where: { id } });
+  return row
+    ? {
+        ...row,
+        subtotal: Number(row.subtotal),
+        taxAmount: row.taxAmount != null ? Number(row.taxAmount) : null,
+        discountValue: row.discountValue != null ? Number(row.discountValue) : null,
+        discountAmount: row.discountAmount != null ? Number(row.discountAmount) : null,
+        total: Number(row.total),
+      }
+    : null;
 }
 
 /** `provider:providerPaymentId:status:amount:reference` of an invoice's rows, in write order. */

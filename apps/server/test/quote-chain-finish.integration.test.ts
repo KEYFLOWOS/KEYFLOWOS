@@ -240,7 +240,7 @@ async function invoiceRow(id: string): Promise<any> {
 }
 
 async function invoicesOfQuote(quoteId: string): Promise<any[]> {
-  return db.$queryRawUnsafe(`SELECT id, total FROM invoices WHERE quote_id = $1`, quoteId);
+  return db.$queryRawUnsafe(`SELECT id, total::float8 AS total FROM invoices WHERE quote_id = $1`, quoteId);
 }
 
 /** The server backend running a transaction client. */

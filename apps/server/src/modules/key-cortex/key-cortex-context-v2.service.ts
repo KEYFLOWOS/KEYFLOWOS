@@ -595,18 +595,18 @@ export class KeyCortexContextV2Service {
         }),
       ]);
 
-      const revenueThisMonth = invoicesThisMonth.reduce((s: any, i: any) => s + (i.total || 0), 0);
-      const revenueThisWeek = invoicesThisWeek.reduce((s: any, i: any) => s + (i.total || 0), 0);
-      const revenueToday = invoicesToday.reduce((s: any, i: any) => s + (i.total || 0), 0);
+      const revenueThisMonth = invoicesThisMonth.reduce((s: any, i: any) => s + Number(i.total ?? 0), 0);
+      const revenueThisWeek = invoicesThisWeek.reduce((s: any, i: any) => s + Number(i.total ?? 0), 0);
+      const revenueToday = invoicesToday.reduce((s: any, i: any) => s + Number(i.total ?? 0), 0);
 
       const overdueInvoices = outstandingInvoices.filter(
         (i: any) => i.dueDate && i.dueDate < new Date(),
       );
-      const totalOutstanding = outstandingInvoices.reduce((s: any, i: any) => s + (i.total || 0), 0);
-      const overdueTotal = overdueInvoices.reduce((s: any, i: any) => s + (i.total || 0), 0);
+      const totalOutstanding = outstandingInvoices.reduce((s: any, i: any) => s + Number(i.total ?? 0), 0);
+      const overdueTotal = overdueInvoices.reduce((s: any, i: any) => s + Number(i.total ?? 0), 0);
 
-      const collectionRate = (totalBilled._sum.total || 0) > 0
-        ? Math.round((Number(totalPaid._sum.amount || 0) / (totalBilled._sum.total || 1)) * 100)
+      const collectionRate = Number(totalBilled._sum.total ?? 0) > 0
+        ? Math.round((Number(totalPaid._sum.amount || 0) / (Number(totalBilled._sum.total) || 1)) * 100)
         : 0;
 
       const avgInvoiceValue = invoicesThisMonth.length > 0
@@ -635,7 +635,7 @@ export class KeyCortexContextV2Service {
           invoices: overdueInvoices.slice(0, 10).map((i: any) => ({
             id: i.id,
             contactName: contactDisplayName(i.contact),
-            amount: i.total || 0,
+            amount: Number(i.total ?? 0),
             dueDate: i.dueDate || new Date(),
             status: i.status,
             daysOverdue: Math.max(0, Math.floor((Date.now() - new Date(i.dueDate).getTime()) / 86400000)),
@@ -652,7 +652,7 @@ export class KeyCortexContextV2Service {
           id: p.productId || 'unknown',
           name: productMap.get(p.productId || '') || 'Unknown Product',
           totalSold: p._sum.quantity || 0,
-          revenue: p._sum.total || 0,
+          revenue: Number(p._sum.total ?? 0),
         })),
         collectionRate,
         averageInvoiceValue: avgInvoiceValue,

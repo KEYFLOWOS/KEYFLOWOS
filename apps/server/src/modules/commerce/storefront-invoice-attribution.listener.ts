@@ -72,7 +72,7 @@ export class StorefrontInvoiceAttributionListener {
         sourceDetail: isDeposit ? `booking-deposit:${booking.id}` : `booking:${booking.id}`,
         revenueType: 'INVOICE',
         revenueId: invoice.id,
-        amount: invoice.total,
+        amount: Number(invoice.total),
         currency: invoice.currency,
         contactId:
           invoice.contactId &&

@@ -365,7 +365,7 @@ describe('P108 DECIMALS-SERVER: 1. Non-stock fractional billing, rounding, accru
 
     const invoiceId = createRes.body.id as string;
     const itemRows: Array<{ quantity: number; total: number }> = await db.$queryRawUnsafe(
-      `SELECT quantity, total FROM invoice_items WHERE invoice_id = '${invoiceId}'`,
+      `SELECT quantity, total::float8 AS total FROM invoice_items WHERE invoice_id = '${invoiceId}'`,
     );
     expect(itemRows).toEqual([{ quantity: 2.5, total: 250 }]);
 

@@ -323,7 +323,7 @@ export class CommerceStatsService {
       // Net cash this month: below zero when its refunds outweigh its receipts.
       const monthlyPaid = sumMoney(cash.filter((row) => !!row.at && new Date(row.at) >= monthStart).map((row) => row.amount));
       // The average PAID invoice to the cent, half away from zero, on integer cents.
-      const paidTotal = sumMoney(paid.map((inv) => inv.total));
+      const paidTotal = sumMoney(paid.map((inv) => Number(inv.total)));
       const averageInvoiceValue = paid.length > 0 ? fromCents(Math.round(toCents(paidTotal) / paid.length)) : 0;
 
       const invoiceStatusBreakdown: Record<string, { count: number; total: number }> = {};
