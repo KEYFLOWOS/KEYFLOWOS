@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T05:05:20Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 573,
+  "prTitle": "LC-D41 Wave 37c: EG-018 Float -> Decimal Batch 2 (26 columns across 14 models, 112 -> 86)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/573",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave37c-decimal-money-columns-batch2-eg018",
+  "headRefOid": "76f31629a665a485db70d1caf86b379fbecc118d",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

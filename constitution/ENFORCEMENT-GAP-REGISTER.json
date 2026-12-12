@@ -221,8 +221,8 @@
    "chapter": "C03.9 / C05.9 / C06.15",
    "ruleRef": "LIB-00424 / LIB-01230 / Spec 02 / LC-D41",
    "title": "Double-Entry Ledger Completeness Across All 18 Money-Touching Modules & Decimal Precision",
-   "evidence": "MERGED onto origin/main in PR #532 (c567cb602, receipt AG-PR-MERGE-532-20261211T043205Z.json: exact fixed-scale 10^4 BigInt money-ledger.util.ts + double-entry balance verifier + largest-remainder allocation), PR #549 (0eb326cbb, receipt AG-PR-MERGE-549-20261211T133634Z.json: blocking shrink-only CI ratchet scripts/ci/float-money-columns.spec.mjs locking 121 legacy Float money columns), and PR #571 (77e04ae52, receipt AG-PR-MERGE-571-20261212T040938Z.json: Batch 1 zero-drift Prisma Decimal migration across 6 models — AutonomyDailySpend, ChangeOrder, CustomsDeclaration, LLMProviderCost, SupplierVariant, ResourceDownload — shrinking Float money columns 121 -> 112); PostingService is sole ledger insert door across core money modules.",
-   "fixToEnforceInCode": "Continue batched zero-drift Prisma Decimal migrations to drive the remaining 112 locked Float money columns to 0 (Wave 37c Batch 2 next: 112 -> 86)."
+   "evidence": "MERGED onto origin/main in PR #532 (c567cb602, BigInt money-ledger.util.ts), PR #549 (0eb326cbb, blocking shrink-only CI ratchet locking 121 Float money columns), PR #571 (77e04ae52, receipt AG-PR-MERGE-571-20261212T040938Z.json: Batch 1 — 6 models, 121 -> 112), and PR #573 (aa96dcd04, receipt AG-PR-MERGE-573-20261212T050520Z.json: Batch 2 zero-drift Prisma Decimal(18,4) migration across 14 Profile/Genome/Variant/Community models — 26 columns, shrinking Float money columns 112 -> 86); PostingService is sole ledger insert door across core money modules.",
+   "fixToEnforceInCode": "Continue batched zero-drift Prisma Decimal migrations to drive the remaining 86 locked Float money columns to 0 (Wave 37d Batch 3 next: 86 -> 68)."
   },
   {
    "id": "EG-019",
