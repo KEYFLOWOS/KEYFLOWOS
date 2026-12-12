@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L033",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-5093.00-L033.json",
+  "sha256": "7902007bc012d325cebd166800175779bf2c36d022698c8af55b401a6b1f6fa5"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET: all 4 tasks of 39-5093.00 (14818 to 14821; 3 Core, 1 Supplemental) are rowed and match task_statements.csv:11793-11796 and task_ratings.csv IM rows 103041, 103050, 103059, 103068 (4.80, 4.74, 4.13, 4.57); 5 software rows 25599-25603, 5 emerging tasks emerging_tasks.csv:246-250 and description occupation_data.csv:607 agree. Origin/main is 16695fb780 (author read aa96dcd04e); every path:line cite resolves in range and the spot-checked ones say what the dossier says.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Product statuses are truthful. 4 partial, 0 covered is right: booking.staffId and Service exist, booking notes at bookings write, contact notes and custom-field definitions at crm write (Staff preset is crm read, so a shampooer cannot write them), no booking path writes stock (a repo-wide search of inventoryStock and stockMovement writes finds only continental-ops, google-drive, marketplace and store-order), and ContactMedia has exactly one create (crm-import.service.ts:706). Booking form and drawer have no contact-note or custom-field reference. No hidden capability is called usable (KEY flows, WhatsApp-style surfaces are named hidden or not used).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: Staff preset bookings write, crm read, settings/team/ai none (team/page.tsx:114,126) is exactly as stated; money limits null; licensing unknown and UNVERIFIED; T&T note UNVERIFIED. ownedEvents ['booking.'] has real emitters (bookings.service.ts:713, 735, also booking.created at 1939) and a bridge pattern (bridge :32); the unemitted prefixes are correctly not claimed. D-263 is cited only for 'a salon is a v1 service business' (BUILD-MAP:1270), which it supports; D-395 and OQ-A2-03 exist as cited.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "ConsentRecord.consentType is at schema.prisma:11397, not 11396 (11396 is channel), and its values include marketing, transactional and call_recording as well as the messaging channels, so 'cover messaging only' is slightly loose. The substantive point (no pre-service check record) is right.",
+   "fix": "Optional: cite 11397 and say 'messaging, marketing and call-recording consent'."
+  },
+  {
+   "severity": "minor",
+   "text": "D-395 is a healthcare-business ruling; applying it to a salon's scalp note is by analogy. The dossier does point to the open OQ-A2-03 note rule for salons, which is the right frame.",
+   "fix": "Optional wording."
+  },
+  {
+   "severity": "minor",
+   "text": "Stock read for the shampooer is storefront read in the roleAccess row, but GET inventory (marketplace.controller.ts:153-159) carries no module scope; any member can read it.",
+   "fix": "Optional wording."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: SERVICE-CONSENT and SERVICE-RECORD amendments accurate against the L001 and L001r2 drafts and the code; see the batch report.",
+   "fix": ""
+  }
+ ]
+}

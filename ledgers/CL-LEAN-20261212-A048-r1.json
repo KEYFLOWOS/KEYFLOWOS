@@ -1,0 +1,135 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A048-r1",
+  "ledgerSequence": "A048",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L033",
+  "timestampUtc": "2026-12-12T06:06:15Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L033",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4031.00",
+    "39-5093.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4031.00",
+      "title": "Court, Municipal, and License Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L033",
+      "authorBatch": "L033",
+      "payload": {
+        "file": "LEAN-43-4031.00-L033.json",
+        "sha256": "8d5b65b0ca4c812deaf3b8d831195001cc46c96a46f38dd81834c19a9fc2c719",
+        "bytes": 39924,
+        "driveFileId": "1IM33bhpghSaN33-M5--8m7AHOSZ12TvC",
+        "receiptFile": "LEAN-43-4031.00-L033-receipt.json",
+        "receiptSha256": "01cede03938c0a8b002945053ea7a730e6570ad21d74db841715b025e8ef6050",
+        "receiptDriveFileId": "1PjecRtm4CqELprzJYKgqHBSm3DaxfQjs"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L033",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4031.00-L033-reviewer-sonnet-L033.json",
+        "sha256": "4772724a63cd4673f36bc7ff5840b801d01a67b494979b11acdb642ee22b5d5f",
+        "branchPath": "reviews/LEAN/REVIEW-43-4031.00-L033-reviewer-sonnet-L033.json",
+        "driveFileId": "1x7hWMb_8G7mdSZNhjNKFc-DI6XwcTvap",
+        "receiptSha256": "d91ecf1506c1b20a1568ad50b39b276306048884c05a0133b0d6c2cb698737d5",
+        "receiptDriveFileId": "1XTUhctm_wHi-0otM0JlIgVVL2QiulFzl",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. Reviewer's D-263 verdict: D-263 (BUILD-MAP-001.md:1270, the wedge ruling) supports only the wedge sentence the dossier cites it for; it says nothing about courts or municipal bodies, so whether a public body is in scope is the author's inference and an owner question (FU-ATLAS-PUBLIC-BODY-SCOPE). Not a miscitation: the dossier does not say D-263 excludes public bodies.",
+        "minorFindings": [
+          "The 'municipal' search note names two places; action-plan-builder.service.ts:74 is a third premises-checklist hit with the same meaning."
+        ]
+      }
+    },
+    {
+      "id": "39-5093.00",
+      "title": "Shampooers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L033",
+      "authorBatch": "L033",
+      "payload": {
+        "file": "LEAN-39-5093.00-L033.json",
+        "sha256": "7902007bc012d325cebd166800175779bf2c36d022698c8af55b401a6b1f6fa5",
+        "bytes": 18519,
+        "driveFileId": "1aSj1j4X6XClEb13tnVborINFHX-60SqQ",
+        "receiptFile": "LEAN-39-5093.00-L033-receipt.json",
+        "receiptSha256": "faf07aaf36cdc678f0dca9e3fe0915ebb92b91e81afd8e67a5afde0f4cd075f1",
+        "receiptDriveFileId": "1ppcbSjOgClunQPN-P94YsqI2Uqbe9gAF"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L033",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-5093.00-L033-reviewer-sonnet-L033.json",
+        "sha256": "852a3cc17ced72224ceeff31f0e50c26cb12bd534c7ce25356788ca4aeb36751",
+        "branchPath": "reviews/LEAN/REVIEW-39-5093.00-L033-reviewer-sonnet-L033.json",
+        "driveFileId": "1oTSneLrelTJBpxZcg4SIBEiYo_d6k9Oc",
+        "receiptSha256": "73d20cde56a09979360c271bd1b79f1baa982354c326279994c6bc2e62eca366",
+        "receiptDriveFileId": "1QYFhev42mq0KJ__fzhRW87kWnAwIsrDn",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "The consentType cite is off by one line: ConsentRecord.consentType is at schema.prisma:11397, not 11396 (11396 is channel); its values also include marketing, transactional and call_recording, so 'cover messaging only' is slightly loose. The substantive point (no pre-service check record) stands.",
+          "D-395 is applied by analogy: it is a healthcare-business ruling applied to a salon's scalp note; the dossier points to the open OQ-A2-03 note rule for salons, which is the right frame.",
+          "roleAccess gives the shampooer storefront read for stock, but GET inventory (marketplace.controller.ts:153-159) carries no module scope; any member can read it. Judgement, not a fact error."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L033-followups.json",
+    "sourceFile": "followups.json (batch folder L033)",
+    "sha256": "023500c8891e40c20b3a1c34e992cd65ce5b21a0898495fdc7be5f4c68bb2957",
+    "driveFileId": "1XVn-yPttOrTsvdcF02YYCjbGg9oFfgpm",
+    "receiptSha256": "91de04c809e1ab2edd818b691c605c289a4c213acdf82855810dd797820dcacd",
+    "receiptDriveFileId": "1LuHLs4YmMZ7El8qr4xNhx2_gZtLLLAlh",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "New row FU-ATLAS-PUBLIC-BODY-SCOPE: whether a public body (court, municipal or licensing office) is in v1 scope is an owner question; D-263 supports only the wedge sentence. The reviewer found it new against WORK-LEDGER and every lean followups file, not a duplicate of GAMING-SCOPE or TAX-PRACTICE-SCOPE.",
+      "Amends FU-ATLAS-SERVICE-CONSENT and FU-ATLAS-SERVICE-RECORD (L001 and L001r2 drafts); the reviewer found both amendments accurate against the drafts and the code."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 64,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A047-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 66
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

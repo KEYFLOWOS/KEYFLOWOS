@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L033",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4031.00-L033.json",
+  "sha256": "8d5b65b0ca4c812deaf3b8d831195001cc46c96a46f38dd81834c19a9fc2c719"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET: all 29 tasks of 43-4031.00 (rows 12672-12700; 11 Core, 18 Supplemental) are accounted for, 17 as rows and 12 in otherTasksNotRowed with a reason each; id, text, type, importance and both CSV row numbers agree for every one; all 10 listed software rows (software_skills.csv) match; the 11 Core are all rowed. 13 partial and 4 missing is counted correctly. Origin/main is 16695fb780; all cites resolve and the spot-checked ones (about 60) say what the dossier says.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Absolute claims hold. A search of apps/server/src, apps/web/src, packages/shared and schema.prisma for docket, summons, subpoena, magistrate and 'vital record' finds nothing; 'ordinance' only at document-blueprints.ts:406; 'municipal' at trinidad-compliance-rules.ts:72 (and the same premises item at action-plan-builder.service.ts:74); no model named for a licence, permit, case or registry; licence fields are licensesHeld/licensesNeeded and BusinessAsset type LICENSE (the business's own). Gmail threads read has no web caller (only the compose-modal reply, :401). ContactMedia has one create. The meeting-secretary API has no web caller and needs settings write.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Statuses are truthful and no hidden capability is called usable: Expense budgets, Projects and tasks, Message intake inbox, WhatsApp, Campaigns, Assets, Events, Contracts, Procurement and Suppliers and KEY flows are all named hidden and each matches v1-modules.ts. The fee-collection halves (invoice, payment, pay link, refund at revenue write; ledger pages; Gmail compose; calendar event; contact tasks by title only) are in routes that v1 does not hide.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "D-263 verdict: BUILD-MAP-001.md:1270 is the quick-sale and wedge ruling ('v1 launches on one wedge: a Trinidad and Tobago service business gets paid faster from WhatsApp, in TTD'; Store checkout, Sales > Orders and Quick sale not offered at launch). The dossier cites it only for the wedge sentence, which it supports. D-263 says nothing about courts or municipal bodies, so the conclusion that a public body is outside the purpose is the author's inference, and the dossier labels it an owner question (FU-ATLAS-PUBLIC-BODY-SCOPE). Not a miscitation of scope: the dossier does not say D-263 excludes public bodies.",
+   "fix": "Optional: say 'the wedge of D-263 implies' rather than leave the inference unmarked."
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: Counter clerk crm write and revenue write are flagged as wider than the Front desk preset (crm read, team/page.tsx:152-157) gives; approver roles are author judgement; money limits null; licensing unknown and UNVERIFIED; T&T note UNVERIFIED. ownedEvents ['booking.','contact.','invoice.'] have real emitters (bookings.service.ts:1939, crm.service.ts:989, commerce.service.ts:1227) and bridge patterns; case., docket., licence. correctly not claimed.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "The 'municipal' search note names only two places; action-plan-builder.service.ts:74 is a third premises-checklist hit. Same meaning.",
+   "fix": "Optional."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up FU-ATLAS-PUBLIC-BODY-SCOPE: new against WORK-LEDGER (361 rows) and every lean followups file; its premise holds; it does not duplicate GAMING-SCOPE (L017's 'court' hit is a sports court) or TAX-PRACTICE-SCOPE; see the batch report.",
+   "fix": ""
+  }
+ ]
+}
