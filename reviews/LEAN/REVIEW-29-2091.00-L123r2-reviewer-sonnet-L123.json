@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L123",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2091.00-L123r2.json",
+  "sha256": "d8902aa3fb710c94d712f855527da51e2b913adeeb084c667ef007b72fd68f90"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0633eb089876f612760c94c8454c5d540c0566d19eee44d9cae4a92250ed731c"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-2091.00-L123-reviewer-sonnet-L123.json",
+  "sha256": "3eba65eeb6b0bbcc7e288f9bacc54b98f85311049657b3d2d2abe71f16c2fa13",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Orthotists and Prosthetists r2 delta. Hash verified, lean_check LEAN_OK. Field-by-field diff against r1: only batch/authorSession, timing.r2Utc, the revision block, rows 9384, 9387, 9393, 9394 differ; every change is listed in revision.changes; ratings unchanged (0 covered, 1 partial, 13 missing). New claims read on c29862dc1: bookings.service.ts:1366-1373 (staff member else service is the clash resource, overlapping bookings refused), book/[slug]/page.tsx:966 (staffId || undefined), booking-form.tsx:245 (staff required), custom-field-definition.dto.ts:3-13 (nine types, all named correctly), StaffMember model 3769-3792 (fields 'include' is correct). No new absolute claim: remaining 'never both' is true of one booking, 'cannot' survives only in an approvals label describing the work.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors are repaired accurately; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}

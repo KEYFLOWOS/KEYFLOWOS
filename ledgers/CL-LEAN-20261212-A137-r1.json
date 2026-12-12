@@ -1,0 +1,161 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A137-r1",
+  "ledgerSequence": "A137",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L123",
+  "timestampUtc": "2026-12-12T18:52:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L123",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2091.00",
+    "29-1171.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2091.00",
+      "title": "Orthotists and Prosthetists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L123r2",
+      "authorBatch": "L123",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-2091.00-L123r2.json",
+        "sha256": "d8902aa3fb710c94d712f855527da51e2b913adeeb084c667ef007b72fd68f90",
+        "bytes": 76367,
+        "driveFileId": "1jvHUM0ay2BL1KpQdN6MLj7-nwzTK8tdK",
+        "receiptFile": "LEAN-29-2091.00-L123r2-receipt.json",
+        "receiptSha256": "d1c9c9003ed9692f34417ff8ea60b9dd8e83251265aa2d89de9210388c679285",
+        "receiptDriveFileId": "1pdLIrZ4HgFOB0bRHnR8W5BXuALJcGFYo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L123",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2091.00-L123r2-reviewer-sonnet-L123.json",
+        "sha256": "59adda6699cf46d9f4a6d2e8594b8a5d9180057fbca8aeed5329480b2e572e13",
+        "branchPath": "reviews/LEAN/REVIEW-29-2091.00-L123r2-reviewer-sonnet-L123.json",
+        "driveFileId": "18LpwqHAUdBKjIpLuLtjzXkB9mt7PFwja",
+        "receiptSha256": "8e3c35f17286ca336281953f0d2ccc3a8f7add8678cab83aa868472f4c748855",
+        "receiptDriveFileId": "17zF-of83MT6RuT8TuVhwtFVo49yyP_MX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.8, relevance.csv:497). The r1 payload (LEAN-29-2091.00-L123.json, sha256 15e20213309ea0a6ce3c55a0f61cbd35fc6ba2b89c1a3002f12c2d78d22bae37, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were a false 'cannot' (row 9384: 'a fitting room cannot be reserved', true only within one booking) and a custom-field type list naming four of nine types; no false absolute and no incomplete list written as complete is certified. The r2 change (revision {of L123, r 2}): row 9384 (still missing) says one booking holds the clinician or a staff-less Service, never both (bookings.service.ts:1366-1373), that a room can be its own staff-less Service booked as a second booking from the public page (book/[slug]/page.tsx:966), and that the in-app form requires a staff member (booking-form.tsx:245); row 9387 (still partial) lists all nine custom-field types (custom-field-definition.dto.ts:3-13); the field lists in rows 9387, 9393 and 9394 say 'including'. Ratings are unchanged. The same reviewer rechecked r2 (field-by-field diff against r1 on origin/main c29862dc1; only the fields listed in revision.changes differ) and passed it. Row 9387 is partial on its non-clinical half only, consistent with certified L118r2 7811, L102 7791 and L067r2 4205; clinical content is kept out under owner rulings D-395 and D-396. Rated set: all 14 Core tasks (task_statements.csv:9828-9841); the one Supplemental task 9397 (publishing research, task_statements.csv:9842) is left out with its reason. Gaps (from the r2 dossier): 1 partial (9387), 13 missing (9384, 9385, 9383, 9389, 9386, 9391, 9392, 9388, 9390, 9395, 9393, 9394, 9396); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-2091.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 9384's 'cannot be reserved', true only within one booking; row 9387's custom-field list naming four of nine types) were repaired in r2; they stay in the r1 PASS review as backlog. No minor finding on r2: both repairs were verified in code and nothing else changed.",
+          "Clinical content is kept out under owner rulings D-395 and D-396; T&T registration and licensing of orthotists and prosthetists are UNVERIFIED and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2091.00-L123-reviewer-sonnet-L123.json",
+          "result": "PASS",
+          "sha256": "3eba65eeb6b0bbcc7e288f9bacc54b98f85311049657b3d2d2abe71f16c2fa13",
+          "payloadSha256": "15e20213309ea0a6ce3c55a0f61cbd35fc6ba2b89c1a3002f12c2d78d22bae37",
+          "branchPath": "reviews/LEAN/REVIEW-29-2091.00-L123-reviewer-sonnet-L123.json",
+          "driveFileId": "15_Kum5__U99y2UPk_HxLmN9T3_1GDMhk",
+          "receiptSha256": "12b6599a5461e6c9965a696e9e1eb2ef2f84ed2136be369734e1b7c5c407a433",
+          "receiptDriveFileId": "1FJn1luzYR_eM2nTI9a_XGaV6ESsK-4Mg",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2091.00-L123r2-reviewer-sonnet-L123.json",
+          "result": "PASS",
+          "sha256": "59adda6699cf46d9f4a6d2e8594b8a5d9180057fbca8aeed5329480b2e572e13",
+          "payloadSha256": "d8902aa3fb710c94d712f855527da51e2b913adeeb084c667ef007b72fd68f90"
+        }
+      }
+    },
+    {
+      "id": "29-1171.00",
+      "title": "Nurse Practitioners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L123",
+      "authorBatch": "L123",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1171.00-L123.json",
+        "sha256": "6d8368c609205df4aad937e0143857dcfdb6ffb23a0f5314e635d8dd3356cd4f",
+        "bytes": 101686,
+        "driveFileId": "1rIWY-odWtw85x0Q2FNmv1Czwr8E0XNJ0",
+        "receiptFile": "LEAN-29-1171.00-L123-receipt.json",
+        "receiptSha256": "1f8d01ba2634d344c8703a1767d03ce76e00c1264c68579bd1c8be97c6f01e42",
+        "receiptDriveFileId": "1VN-sRVM3W0Ijb2e5b0Qe_3MC0KIwNx5S"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L123",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1171.00-L123-reviewer-sonnet-L123.json",
+        "sha256": "3bb4fb8830001adebff01ea3aebf6820bf9064e1e24228530f8c10a0be943af0",
+        "branchPath": "reviews/LEAN/REVIEW-29-1171.00-L123-reviewer-sonnet-L123.json",
+        "driveFileId": "1J_KzXt0x4bHIdU0MzlMCVMKBGs4yNesw",
+        "receiptSha256": "f0c3eb7c49e39ad64d9cbfc5874dc6e01aa4986e0353cf630b05bece71602f8c",
+        "receiptDriveFileId": "1ya7VMs6tZyznH1YSKiylROnZfwtiJOL_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 52.0, relevance.csv:444). Rated set: all 27 tasks (task_statements.csv:8900-8926), every one Core; this occupation has no Supplemental task, none left out. Rating rule stated in productGapsNote (a physical or clinical act is missing unless keeping a record or schedule is itself part of the duty). Clinical rows are missing under owner rulings D-395 and D-396. Gaps (from the dossier): 5 partial (18387, 18386, 18379, 18403, 18404), 22 missing (18399, 18389, 18393, 18382, 18385, 18396, 18384, 18392, 18394, 18388, 18383, 18380, 18381, 18378, 18402, 18395, 18400, 18391, 18397, 18390, 18398, 18401); 0 covered. The partials are consistent with certified clinical rows in L118r2, L119r2, L120r2 and L116r2.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: the reviewer judged 18386 (treat or refer for primary care conditions) the weakest partial, partial on its referral half only, and accepted it as consistent with 18387 (and with certified L118r2 7813 and L119r2 17077); the count of 5 partial and 22 missing is as stated.",
+          "Reviewer minor, left as a note: the Gmail email described as 'to, subject and body only' is correct for the v1 send route (SendGmailMessageDto) and the compose modal, and the claim is scoped to that route.",
+          "T&T recognition, scope and licensing of nurse practitioners are UNVERIFIED and not certified."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L123-followups.json",
+    "sourceFile": "followups.json (batch folder L123; the batch's only followups file)",
+    "sha256": "0633eb089876f612760c94c8454c5d540c0566d19eee44d9cae4a92250ed731c",
+    "driveFileId": "1kP_R91Gr5iN3CpiHAjfl-jGMmAo1TBAN",
+    "receiptSha256": "18987e7c02ba858fb660d85452f0ded24c951e0065b65f01675032c13a9f08db",
+    "receiptDriveFileId": "11uMm0dTvjAfp3JVjCNMY9rLjo3TkCb9A",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer: FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067, extended by L074) adds orthotic and prosthetic practices to open owner question OQ-A2-06, asks whether the device job may name limb or side (the hearing-aid precedent allows ear side only, PROGRAMME-PLAN-001.json:1613), and recommends that body measurements stay outside KEYFLOW, so L091 FU-ATLAS-CLIENT-MEASUREMENTS is not offered to such a practice.",
+      "followups.json is the batch's follow-up file, recorded as LEAN-L123-followups.json. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:497 and :444); tier B counts as tier A does in v1_leanCertified.",
+    "29-2091.00 r1 passed with minors and was corrected as r2 to remove a false 'cannot' and an incomplete list written as complete (r1 PASS kept as notes.priorReview); 29-1171.00 was certified from r1 with a single PASS review. The r2 PASS review and both r1 reviews are kept in reviews/LEAN; LEAN-29-2091.00-L123.json (r1) is superseded by r2 and was neither uploaded nor certified.",
+    "No new follow-up row. One amendment, accepted by the reviewer: FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067, extended by L074) adds orthotic and prosthetic practices to open owner question OQ-A2-06, asks whether the device job may name limb or side (the hearing-aid precedent allows ear side only, PROGRAMME-PLAN-001.json:1613), and recommends that body measurements stay outside KEYFLOW, so L091 FU-ATLAS-CLIENT-MEASUREMENTS is not offered to such a practice.",
+    "followups.json is the batch's follow-up file, recorded as LEAN-L123-followups.json. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 242,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A136-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 244
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

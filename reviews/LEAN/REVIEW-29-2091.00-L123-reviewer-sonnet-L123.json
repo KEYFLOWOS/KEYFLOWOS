@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L123",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2091.00-L123.json",
+  "sha256": "15e20213309ea0a6ce3c55a0f61cbd35fc6ba2b89c1a3002f12c2d78d22bae37"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0633eb089876f612760c94c8454c5d540c0566d19eee44d9cae4a92250ed731c"
+ },
+ "result": "PASS",
+ "checked": "Orthotists and Prosthetists (29-2091.00). Payload hash verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: 15 tasks at task_statements.csv:9828-9842 (14 Core, 1 Supplemental 9397), every Core statement, task type, importance and both row numbers (task_ratings IM rows 85626-85752, every ninth line), Core order by importance, 26 software rows at software_skills.csv:24104-24129 with the 9 listed tools (7 Hot Technology, 0 In Demand), occupation_data.csv:497, no emerging_tasks row, pinned file hashes. Product on origin/main c29862dc1 (git archive, no HEAD move): all cited path:line read, including bookings controller/service (resource clash 1371-1373, reminder 396-452, rebook 87/524-528/575-583, emitters 691/713/735/760/1939), public booking page 963-966, booking-form 245, Complete button 656-663, quote accept 1254-1269 and conversion 3692-3699, Gmail send DTO (to, subject, htmlBody, no attachment) and compose-modal 399-406, calendar dialog 165-174 and Mark done 302-306, document generator (documents.controller.ts:21 operations write; documents-tab 287-296; nav-config 276-279), approval route 134-135, review-solicitation 38-44/138 (3 days, needs email, no price condition), cross-module Post-Booking task, Asset Registry panel and business-assets write gate, StaffMember and Skill models, Booking, Contact, ContactTask, Quote, Expense schema, ConsentRecord types, v1-modules.ts gates (continental_ops, procurement, events, crm_network, portal), network-tab-panel imported by no page, healthcare-privacy routes with no apps/web caller, plans.ts Free limits, team presets (Staff 114/126, Front desk 150-166, Only their book 615). Searches replayed by script: orthot/prosthe/orthos/orthop/amput/plaster/gait/splint 0 lines, brace 12, limb 5, cast 10; no schema model for device/orthosis/prosthesis/appliance/serial/warranty; onboarding matcher replayed for all 8 O&P phrases (Consulting, 'brace shop' and 'prosthetic limb workshop' Retail via 'shop'). Rating recount by script: 14 rows, 0 covered, 1 partial (9387), 13 missing. 9387 tested against D-395/D-396 and the certified precedents L118r2 7811, L102 7791, L075 7774, L067r2 4205 (generic patient-information or record rows partial on the non-clinical half) versus L119 17078, L115 18341/18342, L116 7736, L120 17248 (clinical-content rows missing): the task text 'Maintain patients' records' is generic, the non-clinical half (contact, custom fields, notes, visits, quotes, invoices) is real and reachable, and the row says plainly that prescription, examination, measurements, casts and fitting history are held out by ruling, so partial is honest. 9390 confer, 9393 train/supervise, 9392 supervise, 9395 explain rated missing consistently with L120r2 17245/17246 and L115r2 18353; reverse check found no missing row that should be partial. roleAccess: operations write plus settings read for the owner (generator), technician explicitly operations read so no generator, receptionist none; ownedEvents booking. and quote. both have real emitters (bookings.service.ts, commerce.service.ts:3443/2477/2480, forwarded by the flow bridge). ownedEventsNote and scope text do not tie the review email to price. ttNote, licensing UNVERIFIED with no named statute, body or 'regulated' claim; Medical Board of T&T is quoted only as D-396 (5) owner fact. approvals: Quote Discount and Refund approval types exist on /app/approvals. Follow-ups checked against WORK-LEDGER.json on origin/main c29862dc1 (361 follow_ups, 106 in_flight, 171 owner_queue; searched orthot, prosthe, orthos, amput, nurse practitioner, nurse-led, brace, limb, splint, artificial, immunis, primary care, fitting: no row) and against every followups.json and followups-r2.json in /home/user/work/lean-L0*, L1* and the research drafts (only L050 mentions 'prosthe', as a search term). rows is empty, correctly: no new row. Every referenced FU-ATLAS id exists in the cited batch; the amendment to FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067 draft, L074 extension) is additive: OQ-A2-06 (WORK-LEDGER.json:9212) is open and today names only a lab collection point, a pharmacy front office and a dental practice, the L067 draft already adds optical shops and L074 optometry; the hearing-aid ear-side precedent is real (PROGRAMME-PLAN-001.json:1613: 'Hearing-aid ear side stays a device attribute only'); L091 FU-ATLAS-CLIENT-MEASUREMENTS exists (tailor and costume measurements, with the L094 jeweller amendment) and is correctly not offered for a patient's body. D-395/D-396 read at BUILD-MAP-001.md:1400-1401 and quoted accurately.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 9387 lists custom-field types as 'Text, Number, Date or Select'. v1 offers nine (TEXT, TEXTAREA, NUMBER, DATE, SELECT, MULTI_SELECT, CHECKBOX, URL, EMAIL; custom-fields/page.tsx:36-46, custom-field-definition.dto.ts:3-13). The sentence says 'such as', so it is not an absolute claim.",
+   "fix": "Optional: say 'custom fields (nine types, among them Text, Number, Date and Select)'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9384 says a fitting room 'cannot be reserved beside the clinician'. This is true of one booking (assertSlotFree holds the staff member or, with none, the service: bookings.service.ts:1371-1373), but a room modelled as a staff-less Service can still be booked as its own booking. The row already states the service-as-resource rule, so the claim is narrow and not false.",
+   "fix": "Optional: add 'in the same booking' after 'reserved'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 14 Core rows and their statuses, the one partial (9387), the journey, records, roleAccess (including the document-generator permission), approvals, ownedEvents, licensing and T&T notes; 'no new row' and the single additive amendment to FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (OQ-A2-06, device job naming limb or side, body measurements kept out of KEYFLOW so L091 is not offered) are accurate and additive.",
+   "fix": "none"
+  }
+ ]
+}

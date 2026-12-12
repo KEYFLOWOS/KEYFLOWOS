@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L123",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1171.00-L123.json",
+  "sha256": "6d8368c609205df4aad937e0143857dcfdb6ffb23a0f5314e635d8dd3356cd4f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0633eb089876f612760c94c8454c5d540c0566d19eee44d9cae4a92250ed731c"
+ },
+ "result": "PASS",
+ "checked": "Nurse Practitioners (29-1171.00). Payload hash verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: 27 tasks at task_statements.csv:8900-8926, all Core (08/2021, Occupational Expert), every statement, importance and both row numbers (task_ratings IM rows 78021-78255, every ninth line), order by importance, 30 software rows at software_skills.csv:22895-22924 with the 9 listed tools (22900 eClinicalWorks, 22901 Epic, 22917 NextGen; 10 Hot Technology, 0 In Demand), occupation_data.csv:444, no emerging_tasks row, relevance.csv:444 (52.0, tier B, bookings). Product on origin/main c29862dc1: all cited path:line read (bookings, quotes not used, Gmail route and composer, contact tasks and ContactTask schema, due-obligations panel 84 and its API window up to 365 days with no other web caller of fetchDueObligations, command-center 384/454-456, document generator and taxonomy lines 224/282/308/310, document status select and approvedAt-only approval 499-505, Asset Registry, team presets, ContactRelationship with network-tab-panel imported by no page, healthcare-privacy tier and consent routes with no apps/web caller, plans.ts Free limits, v1-modules.ts gates for crm_network, events, portal, marketing, content, social). Absolute claims searched: apps and packages 0 lines for nurse, immuniz, immunis, vaccin, sutur, chronic; practitioner 3, prescri 22, medication 3, all as described; no booking path writes stock; Complete offered only on CONFIRMED (booking-detail-drawer 656-663, week-calendar, calendar event-drawer 138); none of the three web callers of the contact-task route sends an assignee; onboarding matcher replayed for 9 phrases (Consulting, 'wellness clinic' Fitness). Rating recount by script: 27 rows, 0 covered, 5 partial (18387, 18386, 18379, 18403, 18404), 22 missing. Each partial tested: 18379 (the duty is itself a schedule; booking plus 42-day rebook obligation plus dated task, as L099r2 18539) honest; 18387 (referral sent and chased as contact, Gmail email and task, as L119r2 17077, L118r2 7813) honest; 18386 ('treat or refer') partial only on the referral half, agrees with 18387 and says the treating half is missing, the weakest of the five but consistent with precedent and acceptable; 18403 (drafting safety and infection-control procedures with the generator, Incident Report Template exists at document-taxonomy.ts:282, as L120r2 17249/17236 and L115r2 18351) honest; 18404 (coordinating half: team invites, bookable staff with hours, calendar event; supervising half stated missing, as L118r2 7815 and L115r2 18353) honest. Reverse check: 18399 (care plans and prognoses records) missing is consistent with L115r2 18342, L119 17078, L120r2 17248 and is distinguished from L118r2 7811; 18378/18393/18395/18398 counselling rows missing as L116r2 23973; 18400/18401/18402 learning rows missing as L115r2 18350 and L120r2 17234; no missing row should be partial. roleAccess: owner has operations write plus settings read for the generator, practice nurse operations read so no generator, receptionist none; ownedEvents booking. only, with real emitters, and quote. deliberately not claimed; review-request email described as needing a contact email and not tied to price. ttNote and licensing UNVERIFIED, no named statute, body, scope-of-practice or prescribing-authority claim beyond D-396 (5) quoted as owner fact. Follow-ups checked against WORK-LEDGER.json on origin/main c29862dc1 (361 follow_ups, 106 in_flight, 171 owner_queue; searched orthot, prosthe, orthos, amput, nurse practitioner, nurse-led, brace, limb, splint, artificial, immunis, primary care, fitting: no row) and against every followups.json and followups-r2.json in /home/user/work/lean-L0*, L1* and the research drafts (only L050 mentions 'prosthe', as a search term). rows is empty, correctly: no new row. Every referenced FU-ATLAS id exists in the cited batch; the amendment to FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067 draft, L074 extension) is additive: OQ-A2-06 (WORK-LEDGER.json:9212) is open and today names only a lab collection point, a pharmacy front office and a dental practice, the L067 draft already adds optical shops and L074 optometry; the hearing-aid ear-side precedent is real (PROGRAMME-PLAN-001.json:1613: 'Hearing-aid ear side stays a device attribute only'); L091 FU-ATLAS-CLIENT-MEASUREMENTS exists (tailor and costume measurements, with the L094 jeweller amendment) and is correctly not offered for a patient's body. D-395/D-396 read at BUILD-MAP-001.md:1400-1401 and quoted accurately.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 18386 ('treat or refer for primary care conditions') is rated partial only through its referral half. It is the weakest of the five partials; it holds because the row says the treating half is missing by ruling and rates the referral half exactly as 18387 and the certified L118r2 7813 and L119r2 17077 do.",
+   "fix": "none required; keep 18386 and 18387 rated together."
+  },
+  {
+   "severity": "minor",
+   "text": "Several rows describe the Gmail email as 'to, subject and body only' with no attachment. This is correct for the v1 send route (SendGmailMessageDto) and compose modal, and the claim is scoped to that route.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 27 Core rows and statuses, the 5 partials, the journey, records, roleAccess, approvals, ownedEvents and licensing; the dossier proposes no row or amendment, and every gap it leaves is restricted by D-395/D-396 (1), held by an existing draft that exists in the cited batch, or a planned item that exists in PROGRAMME-PLAN-001.json at the cited line.",
+   "fix": "none"
+  }
+ ]
+}
