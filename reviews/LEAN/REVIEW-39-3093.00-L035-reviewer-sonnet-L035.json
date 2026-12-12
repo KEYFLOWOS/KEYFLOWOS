@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L035",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3093.00-L035.json",
+  "sha256": "a2f2d462f9a0e49f767c34c9c7b7bd5cd85ca289cfb3029d42b77dd981aad80f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches and lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 12 listed duties (10 Core, 2 Supplemental) and 12 out-of-scope tasks match task_statements.csv row, task ID, text and type and task_ratings.csv IM row and value; the 24 tasks are all accounted for; the 9 software rows (25504-25512) match; relevance.csv:597 matches (A, 75.1).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "All 12 product rows are partial or missing and truthful; every cited path:line read with git show on origin/main. No hidden capability is called usable: Helpdesk, Flows, Evidence, Fixed assets, Procurement and Suppliers are named hidden (v1-modules.ts:189-199, 817-821, 585-601, 306-313, 658-686); quick sale and store checkout correctly gated by D-263. Warehouses, transfers and custom fields are kept in v1 by the header of v1-modules.ts (lines 8-11), so the laundry-warehouse and locker-field workarounds are reachable. 'No locker, claim or incident model' holds (no such model in schema.prisma); 'hazard' appears only in code comments (accountant-export.service.ts:512, use-onboarding.ts:102, workspace.ts:391); inventory.low and inventory.out are emitted only from checkAndAlertReorderThreshold, called only from fulfillOrder (marketplace.service.ts:2137, 2464) and fulfillment routing (fulfillment-routing.service.ts:854), so the manual adjust route does not alert.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest (Staff preset bookings write and crm read at team/page.tsx:126; judgement labelled; licensing UNVERIFIED). ownedEvents is empty and the note says why; the intended item.* and incident.reported names are not claimed as emitted. Fitness and Salon template facts hold (industry-templates.ts:65-67, 83-90); 'swimming pool' and 'sports club' fall to Consulting on replay.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Amendments checked and accurate (RENTAL-AGREEMENT, EQUIPMENT-REGISTER, INCIDENT, INDUSTRY-MATCH-SUBSTRING); see the 35-9031.00 review for the cites. Follow-ups checked against WORK-LEDGER.json on origin/main (16695fb78 = origin/main at review) and followups(-r2).json of lean-L001r2 and L002 to L034: FU-ATLAS-TABLE-FLOOR and FU-ATLAS-MENU-SECTIONS are new ids and new content; the four amended drafts exist (L007 RENTAL-AGREEMENT, L003 EQUIPMENT-REGISTER, L003 INCIDENT, L031 INDUSTRY-MATCH-SUBSTRING). FU-ATLAS-VOICE-BOOKING-UNVERIFIED and FU-ATLAS-PRESET-SCOPES are in the ledger (WORK-LEDGER.json lines 7707, 6666).",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4465 says a dressing room by the hour booked as a service has the staff member 'then the one resource held'. That is true of the staff form (booking-form.tsx:245) but a booking with no staff member holds the service itself (bookings.service.ts:1373; staffId optional in create-booking.dto.ts:33-36), so a service per room is a no-staff way to hold a room through the public page and API. The conclusion (rooms are not a named resource, no free-room list) stands.",
+   "fix": "Optional: add 'or, with no staff member, the service itself (bookings.service.ts:1373)'."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 'Close: clear day lockers' and records mention fields (key issued, returned) that are frankly not product facts; they are labelled records the product could carry, not claims. No change needed.",
+   "fix": ""
+  }
+ ]
+}

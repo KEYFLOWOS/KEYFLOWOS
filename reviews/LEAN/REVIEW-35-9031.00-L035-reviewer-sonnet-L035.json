@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L035",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-9031.00-L035.json",
+  "sha256": "a9bb015503da32d4d299199162354ccb58a806596c1afb6701d5774679a37ac2"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "False absolute about the table workaround. Gap row 2301 says 'a second party at the same hour is refused unless each table is set up as its own staff member (see 18749)', and FU-ATLAS-TABLE-FLOOR (and row 18749) present tables-as-staff-members, capped at 1 on Free and 5 on Flow, as the way to hold tables. That is not the only way. The overlap check holds the staff member only when one is given and otherwise the service itself (bookings.service.ts:1371-1373, which row 2301 itself quotes); staffId is optional on CreateBookingDto (apps/server/src/modules/bookings/dto/create-booking.dto.ts:33-36; create-booking.dto.spec.ts:78 'the service is then the booked resource (V1-06)'); the public booking page has a no-staff choice (apps/web/src/app/book/[slug]/components/checkout-flow.tsx:998-1003, staffId '' sent as undefined at utils.ts:40). So one Service per table ('Table 4', no staff) stops two parties on one table through the public page and the API with no staff-member cap; only the staff-facing form insists on a staff member (booking-form.tsx:245). The dossier's cites are right but the 'unless' and the staff-member-only framing (and the 1/5 cap as the limit) are wrong or incomplete, and the same wording drives the FU-ATLAS-TABLE-FLOOR title.",
+   "fix": "Reword row 2301 (and 18749 and the FU-ATLAS-TABLE-FLOOR title) to say two ways exist: a staff member per table, which the staff form needs and which is capped at 1 on Free and 5 on Flow, or a service per table with no staff member, which holds the table through the public page and API (bookings.service.ts:1373; create-booking.dto.ts:33-36; checkout-flow.tsx:998) but which the staff booking form cannot create (booking-form.tsx:245), counts against the product limit, and still names no server, seats or party size. Drop 'unless'. The gap statuses (partial, partial, missing) can stay."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches and lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 13 listed core duties and 6 out-of-scope tasks match task_statements.csv row, task ID, text and type and task_ratings.csv IM row and value; the 20 tasks (13 Core, 7 Supplemental) are all accounted for with none missing or extra; the 10 software rows (25316-25325) match category and example; relevance.csv:573 matches (A, 75.2).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Product rows otherwise verified against origin/main: every cited path:line read with git show. Statuses are truthful. Hidden modules are named hidden and never called usable: Bookings waitlist (v1-modules.ts:244-253, returns V1.2), Events, Helpdesk, Time tracking, Flows, Evidence, Procurement and Suppliers, Campaigns, Social, store checkout and quick sale (D-263). No rental or resource capability is claimed. Searches hold: schema.prisma has no Table, Room, Resource, Seat, Floor or Capacity model for guests (only DocumentSection:7081, ResourceDownload, Warehouse.capacity at 5831); no floor plan, seating, table number or party size in apps/server/src, apps/web/src or the booking code (a blueprint walkInQueue flag in blueprint.service.ts:1243 is a derived workflow label, not a queue); BookingStatus has no arrived or seated (schema.prisma:43-50); staffMembers cap is 1 on Free and 5 on Flow (plans.ts:342, 394).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: modules canonical, Front desk and Staff presets described correctly (team/page.tsx:126, 152-158), money limits null and labelled owner choice, licensing UNVERIFIED. ownedEvents ['booking.'] has real emitters (bookings.service.ts:691, 713, 735, 760, 1784, 1939), forwarded at bridge:32; 'reservation.' and 'restaurant.' are correctly not claimed (no emitter on main).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-MENU-SECTIONS verified, no change needed: the public page's category bar groups only service, product and package (category-nav.tsx:19-25, labels Services, Products, Packages); named collections render as rails with colItems.slice(0, 6) (book/[slug]/page.tsx:1679, inside 1662-1679); Product has no section field (schema.prisma:3470-3490). FU-ATLAS-TABLE-FLOOR facts otherwise hold: waitlist is per contact and service for a date range (3901-3916) and hidden; contacts cap 50 (plans.ts:339).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Amendments verified accurate: RENTAL-AGREEMENT (custom field page.tsx:179 and crm-custom-fields.controller.ts:44-47, recurring invoice controller:150-153, no locker model); EQUIPMENT-REGISTER (laundry warehouse via inventory/page.tsx:115-118, marketplace.controller.ts:128-129, 544-546, warehouses 0 on Free and 3 on Flow at plans.ts:357, 405, StockUnit no holder); INCIDENT (calendar.controller.ts:448-450, no incident or hazard model, 'hazard' only in code comments); INDUSTRY-MATCH-SUBSTRING (replayed the matcher at industry-templates.ts:182-185, 193-195: 'coffee shop' scores 1.1 on Retail 'shop' only; 'lounge', 'swimming pool' and 'sports club' score 0 and fall to Consulting). Follow-ups checked against WORK-LEDGER.json on origin/main (16695fb78 = origin/main at review) and followups(-r2).json of lean-L001r2 and L002 to L034: FU-ATLAS-TABLE-FLOOR and FU-ATLAS-MENU-SECTIONS are new ids and new content; the four amended drafts exist (L007 RENTAL-AGREEMENT, L003 EQUIPMENT-REGISTER, L003 INCIDENT, L031 INDUSTRY-MATCH-SUBSTRING). FU-ATLAS-VOICE-BOOKING-UNVERIFIED and FU-ATLAS-PRESET-SCOPES are in the ledger (WORK-LEDGER.json lines 7707, 6666).",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-TABLE-FLOOR item (1) 'tables as records with seats' overlaps the L004 tables-and-covers amendment of FU-ATLAS-SLOT-CAPACITY (named resources with seats) and the L021 per-room status amendment; the dossier cites both as pairing, and items (2) to (4) (same-day walk-in list with quoted wait, live table status, server rotation) are new. Also row 2297 says arrival 'can be marked by setting the booking's status' and then says there is no arrived state, which reads as contradictory (the status route at bookings.controller.ts:138-140 only sets the six existing statuses). Row 18749 and 2301 plan-cap note is fine.",
+   "fix": "Optional: say in the TABLE-FLOOR note that item (1) extends SLOT-CAPACITY rather than duplicating it; reword 2297 to 'arrival can only be shown by confirming or leaving it pending'."
+  }
+ ]
+}

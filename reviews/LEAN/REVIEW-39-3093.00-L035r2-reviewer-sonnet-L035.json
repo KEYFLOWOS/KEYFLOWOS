@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L035",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3093.00-L035r2.json",
+  "sha256": "e36646c16a9a124cc403447d31b242cc2ac0db1ec633fb530296855afef0b323"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck of the r1 minor note. Hash matches; lean_check prints LEAN_OK. A structural diff shows only productGaps 4465 (row text) and the added revision and revisionTiming fields; revision.changes is complete. Row 4465 now says a room can be a service per room with no staff member (bookings.service.ts:1373; create-booking.dto.ts:33-36; checkout-flow.tsx:998) while the staff form needs a staff member (booking-form.tsx:245) whose booking holds the person, with the staff-member-per-room route capped at 1 Free and 5 Flow (plans.ts:342, 394). All cites verified; consistent with the 35-9031.00 r2 wording.",
+   "fix": ""
+  }
+ ]
+}

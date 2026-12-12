@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L035",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-9031.00-L035r2.json",
+  "sha256": "8c7e12f12b64170b0b328487b6a31ad75bd037ce1538b08fc1d4219728df7b23"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck of the r1 HOLD. Hash matches; lean_check prints LEAN_OK. A structural diff of r2 against r1 shows only the listed changes: productGaps 2301 and 18749 text, three followUp pointers to followups-r2.json, and the added revision and revisionTiming fields; the revision.changes list is complete. Row 2301 now names both ways to hold a table and is true: service per table with no staff holds the service (bookings.service.ts:1373; create-booking.dto.ts:33-36; checkout-flow.tsx:998), the staff form requires staff (booking-form.tsx:245) so a staff-entered booking holds the person, not the table; staff per table has no place for the server and caps 1 Free, 5 Flow (plans.ts:342, 394). Row 18749 points to 2301. Followups-r2.json (hash b7ad9f81...) changes only the TABLE-FLOOR title and source plus the revision field; item 1 now references the L004 SLOT-CAPACITY amendment. HOLD answered.",
+   "fix": ""
+  }
+ ]
+}

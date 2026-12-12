@@ -1,0 +1,165 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A049-r1",
+  "ledgerSequence": "A049",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L035",
+  "timestampUtc": "2026-12-12T06:20:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L035",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "35-9031.00",
+    "39-3093.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "35-9031.00",
+      "title": "Hosts and Hostesses, Restaurant, Lounge, and Coffee Shop",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L035",
+      "authorBatch": "L035",
+      "payload": {
+        "file": "LEAN-35-9031.00-L035r2.json",
+        "sha256": "8c7e12f12b64170b0b328487b6a31ad75bd037ce1538b08fc1d4219728df7b23",
+        "bytes": 36215,
+        "driveFileId": "17aXdW8bQgnMbHztPdEGmzFP94aDX4NDK",
+        "receiptFile": "LEAN-35-9031.00-L035r2-receipt.json",
+        "receiptSha256": "1aca31ba56dc2272804c00f44295f5894818d89e27c729b9ce758e7032658a89",
+        "receiptDriveFileId": "19cXH6Ry9SNZ4gtoccGH0lJGOIbOu-i6L"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L035",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-9031.00-L035r2-reviewer-sonnet-L035.json",
+        "sha256": "04ccf5f322ac41f1ee0f0a2852a5aae66853f792034f705892589bd782aff866",
+        "branchPath": "reviews/LEAN/REVIEW-35-9031.00-L035r2-reviewer-sonnet-L035.json",
+        "driveFileId": "1faXXi0s-VAC-QbS0c2hymDCOSyJGrqh2",
+        "receiptSha256": "24f44bf586a1c995aa2b9ddee6855e73a7648356463cad693bdee2ea11d01a88",
+        "receiptDriveFileId": "1M33ppFAUJMZnG5bhH1gDs7jmcHi0JoU6",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-35-9031.00-L035.json, sha256 a9bb015503da32d4d299199162354ccb58a806596c1afb6701d5774679a37ac2, not certified) was held by the same reviewer: row 2301 falsely said a table can be held only by setting it up as a staff member (a second party at the same hour is refused 'unless each table is set up as its own staff member'), and row 18749 and the FU-ATLAS-TABLE-FLOOR title repeated that framing. That is not the only way: a service per table with no staff member also holds the table for online bookings, because the overlap check holds the service when no staff member is given (bookings.service.ts:1373; staffId optional, create-booking.dto.ts:33-36; public checkout checkout-flow.tsx:998), while the staff booking form needs a staff member (booking-form.tsx:245), so a staff-entered booking holds the person, not the table. The author corrected it as r2 (revision {of L035, r 2, reason 'Review HOLD on L035'}): row 2301 now names both workarounds (a service per table, a staff member per table capped at 1 on Free and 5 on Flow, plans.ts:342, 394) and the limits of each; row 18749 points to row 2301; followUp pointers read followups-r2.json. The followups were re-issued the same way: followups-r2.json, recorded as LEAN-L035-followups.json, replaces r1's followups.json; it changes only the FU-ATLAS-TABLE-FLOOR title and source (item 1 now references the L004 SLOT-CAPACITY amendment) plus the revision field. The same reviewer passed r2 on a delta recheck (revision.changes complete). This is a pre-certification fix, not a supersession: 35-9031.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor notes on r1 (not raised again on r2): FU-ATLAS-TABLE-FLOOR item 1 overlaps the L004 tables-and-covers amendment of FU-ATLAS-SLOT-CAPACITY (addressed in followups-r2); row 2297 says arrival can be marked by setting the booking's status and then says there is no arrived state, which reads as contradictory (the status route at bookings.controller.ts:138-140 sets only the six existing statuses). Not a wrong fact; optional rewording."
+        ],
+        "holdReview": {
+          "file": "REVIEW-35-9031.00-L035-reviewer-sonnet-L035.json",
+          "result": "HOLD",
+          "sha256": "bae8d0678971841edaec2e5310d1226cf4ca7cf27f08cf9fcef243a3932cb4a3",
+          "payloadSha256": "a9bb015503da32d4d299199162354ccb58a806596c1afb6701d5774679a37ac2",
+          "branchPath": "reviews/LEAN/REVIEW-35-9031.00-L035-reviewer-sonnet-L035.json",
+          "driveFileId": "1rLcQqSylhuHr2Z4KQnzLQBl4h6IB3ICL",
+          "receiptSha256": "31d44eb0db8db95db658fdb30b9492fd4d23ca2561b95a326665e7dff7096e67",
+          "receiptDriveFileId": "1SYPFrFJ-lJSSE7iVSUEnmZdCwPC-uGhy"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-9031.00-L035r2-reviewer-sonnet-L035.json",
+          "result": "PASS",
+          "sha256": "04ccf5f322ac41f1ee0f0a2852a5aae66853f792034f705892589bd782aff866",
+          "payloadSha256": "8c7e12f12b64170b0b328487b6a31ad75bd037ce1538b08fc1d4219728df7b23"
+        }
+      }
+    },
+    {
+      "id": "39-3093.00",
+      "title": "Locker Room, Coatroom, and Dressing Room Attendants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L035",
+      "authorBatch": "L035",
+      "payload": {
+        "file": "LEAN-39-3093.00-L035r2.json",
+        "sha256": "e36646c16a9a124cc403447d31b242cc2ac0db1ec633fb530296855afef0b323",
+        "bytes": 32829,
+        "driveFileId": "1IMVC3gN4vtWhT-f_xak7Kgs3zoN79ePm",
+        "receiptFile": "LEAN-39-3093.00-L035r2-receipt.json",
+        "receiptSha256": "d75774f8452bfa953963adebd8de3398b603ade69fb4ae1b1bd1a11a2950655c",
+        "receiptDriveFileId": "1cexVTp8589DgVo5r-y3LsG38YJ0iWvxA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L035",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-3093.00-L035r2-reviewer-sonnet-L035.json",
+        "sha256": "5160de023e2cef1cd7762ae0016e9d88458758f3fc951655a8c6f01cce67db2a",
+        "branchPath": "reviews/LEAN/REVIEW-39-3093.00-L035r2-reviewer-sonnet-L035.json",
+        "driveFileId": "17VkaP10gSHvITCRemtpHT45E2O1tdBF8",
+        "receiptSha256": "ba79a61e17ed63df5b0091687e66933b11f26f6632d3828f2358ffc94e0a9cd2",
+        "receiptDriveFileId": "1PjlK0Cws-m1aFmy7xdedAqogQzqKkjQE",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-39-3093.00-L035.json, sha256 a2f2d462f9a0e49f767c34c9c7b7bd5cd85ca289cfb3029d42b77dd981aad80f, not certified) passed review first time, with a minor note on row 4465: it framed a dressing room booked by the hour as held only through a staff member, the same staff-only framing that was held in 35-9031.00 row 2301. True of the staff form (booking-form.tsx:245), but a booking with no staff member holds the service itself (bookings.service.ts:1373; staffId optional, create-booking.dto.ts:33-36). The author fixed it as r2 (revision {of L035, r 2}) so the batch is consistent: row 4465 now names both ways a room is held (a service per room with no staff member, through the public page and API, checkout-flow.tsx:998; a staff member per room, capped at 1 on Free and 5 on Flow, plans.ts:342, 394). The same reviewer rechecked r2 and passed it (only row 4465 and the revision fields changed; revision.changes complete). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 39-3093.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor note on r1, kept as backlog: the journey step 'Close: clear day lockers' and records fields (key issued, returned) are records the product could carry, labelled as such, not product claims. No change needed."
+        ],
+        "priorReview": {
+          "file": "REVIEW-39-3093.00-L035-reviewer-sonnet-L035.json",
+          "result": "PASS",
+          "sha256": "7d281e64000cee37a819fd5d47427ae1d03682d4f5ee3b3aabce926b4152499a",
+          "payloadSha256": "a2f2d462f9a0e49f767c34c9c7b7bd5cd85ca289cfb3029d42b77dd981aad80f",
+          "branchPath": "reviews/LEAN/REVIEW-39-3093.00-L035-reviewer-sonnet-L035.json",
+          "driveFileId": "1XoZCOrwXyMA4n7nOw8dJ9PgfmW0R-LYz",
+          "receiptSha256": "5825d6880cf9e82ec9772f60c7bf0da2af154ab6994ec910080dae3c3975cb28",
+          "receiptDriveFileId": "1rbR8V2_mGyZRy52TuFy1HqdRNLTaxXbv",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-3093.00-L035r2-reviewer-sonnet-L035.json",
+          "result": "PASS",
+          "sha256": "5160de023e2cef1cd7762ae0016e9d88458758f3fc951655a8c6f01cce67db2a",
+          "payloadSha256": "e36646c16a9a124cc403447d31b242cc2ac0db1ec633fb530296855afef0b323"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L035-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L035; replaces r1's followups.json: the FU-ATLAS-TABLE-FLOOR title now names both workarounds (a service per table, a staff member per table) and the limits of each, item 1 is marked as overlapping the L004 amendment of FU-ATLAS-SLOT-CAPACITY, and its source is marked revised r2; everything else unchanged)",
+    "sha256": "b7ad9f814f531341717de0e7c23e1750f2c675afed9f1fc1a4954876c8b9fc32",
+    "driveFileId": "1VVzEpLfiPjTUfgh7kpOwlmBKapU_rS9f",
+    "receiptSha256": "9540b631dc67c4f3fa4bdec6265a9dc6fa9618c64f800a3734db6724e120faf4",
+    "receiptDriveFileId": "1-pP_KaAl2ZWQDj9de5Xop6r2X5wtZg9A",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "New rows FU-ATLAS-TABLE-FLOOR and FU-ATLAS-MENU-SECTIONS; the reviewer found both new against WORK-LEDGER and every lean followups file. Amends RENTAL-AGREEMENT, EQUIPMENT-REGISTER, INCIDENT and INDUSTRY-MATCH-SUBSTRING drafts; the reviewer found the amendments accurate."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 66,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A048-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 68
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
