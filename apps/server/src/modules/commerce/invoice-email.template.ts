@@ -26,8 +26,8 @@ export interface DocumentEmailItem {
 export interface StoredDocumentLine {
   description: string;
   quantity: number | string;
-  unitPrice: number | string;
-  total?: number | string | null;
+  unitPrice: number | string | { toNumber(): number };
+  total?: number | string | { toNumber(): number } | null;
 }
 
 /**

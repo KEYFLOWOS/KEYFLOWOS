@@ -12,13 +12,6 @@
     "InvoiceItem.total",
     "InvoiceItem.unitPrice",
     "Payment.amount",
-    "Payment.processorFee",
-    "Quote.discountAmount",
-    "Quote.discountValue",
-    "Quote.subtotal",
-    "Quote.taxAmount",
-    "Quote.total",
-    "QuoteItem.total",
-    "QuoteItem.unitPrice"
+    "Payment.processorFee"
   ]
 }

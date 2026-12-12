@@ -249,7 +249,7 @@ export class JourneyListenerService {
   @OnEvent('quote.created')
   async onQuoteCreated(payload: QuoteCreatedPayload) {
     const contactId = payload.quote?.contact?.id ?? (payload.quote as { contactId?: string } | undefined)?.contactId;
-    const amount = Number((payload.quote as { total?: number } | undefined)?.total ?? 0);
+    const amount = Number(payload.quote?.total ?? 0);
     await this.record(payload.businessId, contactId, {
       channel: 'direct',
       source: 'commerce',

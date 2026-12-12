@@ -150,6 +150,7 @@ export class ActivityEventListener {
   @OnEvent('quote.created')
   async onQuoteCreated(payload: QuoteCreatedPayload) {
     const q = payload.quote;
+    const qTotal = q.total != null ? Number(q.total) : 0;
     await this.activity.log({
       businessId: payload.businessId,
       module: 'commerce',
@@ -157,13 +158,13 @@ export class ActivityEventListener {
       entityType: 'quote',
       entityId: q.id,
       title: `Quote created`,
-      detail: `For ${contactName(q.contact)}${q.total ? ` — ${q.currency || 'TTD'} ${q.total.toLocaleString()}` : ''}`,
+      detail: `For ${contactName(q.contact)}${qTotal ? ` — ${q.currency || 'TTD'} ${qTotal.toLocaleString()}` : ''}`,
       icon: 'file-text',
       tone: 'info',
-      data: { quoteId: q.id, total: q.total, currency: q.currency },
+      data: { quoteId: q.id, total: qTotal, currency: q.currency },
       contactId: q.contactId || undefined,
       category: 'COMMERCE',
-      revenueImpact: q.total ? Number(q.total) : undefined,
+      revenueImpact: qTotal ? qTotal : undefined,
     });
   }
 

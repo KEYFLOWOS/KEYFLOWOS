@@ -72,7 +72,7 @@ export class RevenueBriefingService {
   }
 
   async generate(businessId: string): Promise<RevenueBriefingSnapshot> {
-    const [forecast, slowPayers, pricingSignals, biz, openInvoices, pendingQuotes] = await Promise.all([
+    const [forecast, slowPayers, pricingSignals, biz, openInvoices, rawPendingQuotes] = await Promise.all([
       this.forecastSvc.compute(businessId),
       this.slowPayerSvc.detect(businessId),
       this.pricingSvc.detect(businessId),
@@ -97,6 +97,7 @@ export class RevenueBriefingService {
       }),
     ]);
 
+    const pendingQuotes = rawPendingQuotes.map((q) => ({ ...q, total: Number(q.total ?? 0) }));
     const now = new Date();
     const overdueInv = openInvoices.filter(
       (i) => i.status === 'OVERDUE' || (i.dueDate && new Date(i.dueDate) < now),
@@ -105,7 +106,7 @@ export class RevenueBriefingService {
     // count in overdue totals and whatsAtRisk, but MUST NOT become payment-reminder chases.
     const chaseableOverdue = overdueInv.filter((i) => REMINDABLE_INVOICE_STATUSES.has(i.status));
     const overdueTotal = overdueInv.reduce((s, i) => s + Number(i.total ?? 0), 0);
-    const pendingQuoteTotal = pendingQuotes.reduce((s, q) => s + Number(q.total ?? 0), 0);
+    const pendingQuoteTotal = pendingQuotes.reduce((s, q) => s + q.total, 0);
     const currency = biz?.currency ?? 'TTD';
 
     let briefing: RevenueBriefing;
