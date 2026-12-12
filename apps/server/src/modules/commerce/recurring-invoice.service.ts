@@ -191,11 +191,12 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
       },
       include: { contact: true },
     });
+    const serialized = { ...recurringInvoice, amount: Number(recurringInvoice.amount) };
     this.events.emit('recurring_invoice.created', {
-      recurringInvoice,
+      recurringInvoice: serialized,
       businessId: input.businessId,
     });
-    return recurringInvoice;
+    return serialized;
   }
 
   /**
@@ -442,11 +443,12 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
       data,
       include: { contact: true },
     });
+    const serialized = { ...recurringInvoice, amount: Number(recurringInvoice.amount) };
     this.events.emit('recurring_invoice.updated', {
-      recurringInvoice,
+      recurringInvoice: serialized,
       businessId: input.businessId,
     });
-    return recurringInvoice;
+    return serialized;
   }
 
   async pauseRecurringInvoice(businessId: string, id: string) {
@@ -457,11 +459,12 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     if (existing.status !== 'ACTIVE') {
       throw new Error('Only active recurring invoices can be paused');
     }
-    const recurringInvoice = await this.prisma.client.recurringInvoice.update({
+    const raw = await this.prisma.client.recurringInvoice.update({
       where: { id },
       data: { status: 'PAUSED' },
       include: { contact: true },
     });
+    const recurringInvoice = { ...raw, amount: Number(raw.amount) };
     this.events.emit('recurring_invoice.paused', { recurringInvoice, businessId });
     return recurringInvoice;
   }
@@ -474,11 +477,12 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     if (existing.status !== 'PAUSED') {
       throw new Error('Only paused recurring invoices can be resumed');
     }
-    const recurringInvoice = await this.prisma.client.recurringInvoice.update({
+    const raw = await this.prisma.client.recurringInvoice.update({
       where: { id },
       data: { status: 'ACTIVE' },
       include: { contact: true },
     });
+    const recurringInvoice = { ...raw, amount: Number(raw.amount) };
     this.events.emit('recurring_invoice.resumed', { recurringInvoice, businessId });
     return recurringInvoice;
   }
@@ -488,11 +492,12 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
       where: { id, businessId, deletedAt: null },
     });
     if (!existing) throw new NotFoundException('Recurring invoice not found');
-    const recurringInvoice = await this.prisma.client.recurringInvoice.update({
+    const raw = await this.prisma.client.recurringInvoice.update({
       where: { id },
       data: { status: 'CANCELLED' },
       include: { contact: true },
     });
+    const recurringInvoice = { ...raw, amount: Number(raw.amount) };
     this.events.emit('recurring_invoice.cancelled', { recurringInvoice, businessId });
     return recurringInvoice;
   }
@@ -536,19 +541,21 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
     return invoices;
   }
 
-  listRecurringInvoices(businessId: string) {
-    return this.prisma.client.recurringInvoice.findMany({
+  async listRecurringInvoices(businessId: string) {
+    const rows = await this.prisma.client.recurringInvoice.findMany({
       where: { businessId, deletedAt: null },
       orderBy: { createdAt: 'desc' },
       include: { contact: true },
     });
+    return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
   }
 
   async getRecurringInvoice(businessId: string, id: string) {
-    return this.prisma.client.recurringInvoice.findFirst({
+    const row = await this.prisma.client.recurringInvoice.findFirst({
       where: { id, businessId, deletedAt: null },
       include: { contact: true, generatedInvoices: { orderBy: { createdAt: 'desc' }, take: 10 } },
     });
+    return row ? { ...row, amount: Number(row.amount) } : null;
   }
 
   /**
@@ -718,8 +725,9 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
             client: tx as unknown as Prisma.TransactionClient,
           });
           const computed = pricing ? pricing.amounts : null;
-          const subtotal = computed ? computed.subtotal : schedule.amount;
-          const total = computed ? computed.total : schedule.amount;
+          const scheduleAmount = Number(schedule.amount);
+          const subtotal = computed ? computed.subtotal : scheduleAmount;
+          const total = computed ? computed.total : scheduleAmount;
           const invoiceItemsCreate = pricing && computed
             ? pricing.items.map((it, idx) => ({
                 description: it.description,
@@ -732,8 +740,8 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
                 {
                   description: schedule.description || schedule.name,
                   quantity: 1,
-                  unitPrice: schedule.amount,
-                  total: schedule.amount,
+                  unitPrice: scheduleAmount,
+                  total: scheduleAmount,
                 },
               ];
 
@@ -778,7 +786,7 @@ export class RecurringInvoiceService implements OnModuleInit, OnModuleDestroy {
 
         for (const event of pendingEvents) this.events.emit(event.name, event.payload);
         this.events.emit('recurring_invoice.generated', {
-          recurringInvoice: schedule,
+          recurringInvoice: { ...schedule, amount: Number(schedule.amount) },
           invoice: sentInvoice,
           businessId: schedule.businessId,
         });

@@ -45,7 +45,7 @@ export class TaskPrioritizerService {
     for (const task of contactTasks) {
       const dueDate = task.dueDate;
       const daysUntilDue = dueDate ? Math.ceil((dueDate.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)) : 999;
-      const revenueImpact = this.scoreRevenue(task.contact?.lifetimeValue ?? 0);
+      const revenueImpact = this.scoreRevenue(task.contact?.lifetimeValue != null ? Number(task.contact.lifetimeValue) : 0);
       const deadlineProximity = this.scoreDeadline(daysUntilDue);
       const clientTier = task.contact?.status === 'CLIENT' ? 1.0 : task.contact?.status === 'PROSPECT' ? 0.7 : 0.3;
       const aiConfidence = 0.5; // baseline

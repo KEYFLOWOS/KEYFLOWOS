@@ -606,7 +606,7 @@ export class ProjectsService {
     });
     if (!project) throw new NotFoundException('Project not found');
 
-    const budgetAmount = project.budgetAmount ?? 0;
+    const budgetAmount = project.budgetAmount != null ? Number(project.budgetAmount) : 0;
     const budgetHours = project.budgetHours ?? 0;
     const trackedHours = project.tasks.reduce((sum, t) => sum + (t.trackedHours ?? 0), 0);
     const percentHoursUsed = budgetHours > 0 ? Math.round((trackedHours / budgetHours) * 100) : 0;

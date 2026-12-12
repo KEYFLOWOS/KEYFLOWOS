@@ -443,7 +443,7 @@ export class CalendarBackfillService {
       sourceType: 'recurring_invoice',
       sourceId: r.id,
       contactId: r.contactId,
-      amount: r.amount,
+      amount: Number(r.amount),
       currency: r.currency,
       meta: { frequency: r.frequency, runCount: r.generatedCount },
     }));

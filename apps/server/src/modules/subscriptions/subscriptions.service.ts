@@ -643,13 +643,13 @@ export class SubscriptionsService {
             plan: planId,
             currency,
             method,
-            amount: created.priceMonthly,
+            amount: Number(created.priceMonthly),
             paymentId: payment.id,
             paymentStatus: 'PENDING',
             subscriptionStatus: 'PENDING',
           },
         });
-        return { ...created, paymentId: payment.id, paymentStatus: 'PENDING' as const };
+        return { ...created, priceMonthly: Number(created.priceMonthly), paymentId: payment.id, paymentStatus: 'PENDING' as const };
       });
 
       this.logger.log(`Recorded PENDING manual ${method} payment for business ${businessId} on ${planId} plan`);
@@ -678,11 +678,11 @@ export class SubscriptionsService {
         title: `Recorded a manual ${method} payment for the ${planId} plan`,
         entityId: created.id,
         meta: {
-          plan: planId, currency, method, amount: created.priceMonthly, paymentId: payment.id,
+          plan: planId, currency, method, amount: Number(created.priceMonthly), paymentId: payment.id,
           replacedSubscriptions: replacedIds.length, replacedSubscriptionIds: replacedIds,
         },
       });
-      return created;
+      return { ...created, priceMonthly: Number(created.priceMonthly) };
     });
 
     this.logger.log(`Recorded manual ${method} payment for business ${businessId} on ${planId} plan`);
@@ -836,7 +836,7 @@ export class SubscriptionsService {
       KEYFLOW: f.tiers.KEYFLOW,
     }));
 
-    const subscriptionCost = subInfo.subscription?.priceMonthly ?? 0;
+    const subscriptionCost = subInfo.subscription?.priceMonthly != null ? Number(subInfo.subscription.priceMonthly) : 0;
     const totalMonthlyCost = subscriptionCost + overageCost;
 
     const breakdown: { item: string; amount: number; type: 'subscription' | 'overage' }[] = [

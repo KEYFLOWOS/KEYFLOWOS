@@ -716,7 +716,7 @@ export class AiUsageService {
     const sub = await this.subscriptionsService.getActiveSubscription(businessId);
     const usage = await this.getUsageSummary(businessId);
 
-    const subscriptionCost = sub.subscription?.priceMonthly ?? 0;
+    const subscriptionCost = sub.subscription?.priceMonthly != null ? Number(sub.subscription.priceMonthly) : 0;
     const currency = sub.subscription?.currency || 'TTD';
     const totalMonthlyCost = subscriptionCost + usage.overageCost;
 

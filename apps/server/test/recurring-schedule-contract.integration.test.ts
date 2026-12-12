@@ -293,7 +293,7 @@ describe('RECURRING-SCHEDULE-CONTRACT (FU-L-079): the schedule body is validated
     );
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     const row = await db.recurringInvoice.findUniqueOrThrow({ where: { id: String(res.body.id) } });
-    expect(row.amount).toBe(256.25);
+    expect(Number(row.amount)).toBe(256.25);
     // Stored as validated: the lines' own fields (an empty productId left out), the tax and the discount.
     expect(row.metadata).toEqual({
       items: [{ description: 'Retainer hours', quantity: 2.5, unitPrice: 100 }],
@@ -308,7 +308,7 @@ describe('RECURRING-SCHEDULE-CONTRACT (FU-L-079): the schedule body is validated
     const res = await postSchedule(scheduleBody('rounded', { amount: 150.004, metadata: undefined }));
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     const row = await db.recurringInvoice.findUniqueOrThrow({ where: { id: String(res.body.id) } });
-    expect(row.amount).toBe(150);
+    expect(Number(row.amount)).toBe(150);
     expect(row.metadata).toBeNull();
   });
 
@@ -316,18 +316,18 @@ describe('RECURRING-SCHEDULE-CONTRACT (FU-L-079): the schedule body is validated
     const res = await postSchedule(scheduleBody('itemsamount', { amount: 999 }));
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     const id = String(res.body.id);
-    expect((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount).toBe(281.25);
+    expect(Number((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount)).toBe(281.25);
 
     const amountOnly = await patchSchedule(id, { amount: 5 });
     expect(amountOnly.status, JSON.stringify(amountOnly.body)).toBe(200);
-    expect((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount).toBe(281.25);
+    expect(Number((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount)).toBe(281.25);
 
     const repriced = await patchSchedule(id, {
       amount: 5,
       metadata: { items: [{ description: 'Retainer hours', quantity: 3, unitPrice: 100 }], taxRate: 12.5 },
     });
     expect(repriced.status, JSON.stringify(repriced.body)).toBe(200);
-    expect((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount).toBe(337.5);
+    expect(Number((await db.recurringInvoice.findUniqueOrThrow({ where: { id } })).amount)).toBe(337.5);
   });
 });
 
