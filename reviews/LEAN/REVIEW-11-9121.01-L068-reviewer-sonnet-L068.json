@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L068",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9121.01-L068.json",
+  "sha256": "be9fbcbf34c487c34fcd4ae03e884b841e32712794d2cfb9f289147552215518"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d4a106bfa5197afa6262c6781799297c1ea5b752068f024bb5c1c8ec55aa2467"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in row 15586 (and in FU-ATLAS-STUDY-ADMIN, title part (4) 'an expense carries no study or project'): 'expenses carry no study or project'. Expense has projectId (schema.prisma:4967, indexed :4984), the v1 expense form shows a Project picker whenever the business has a project (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:986-1000, saved at :429 and :469), the by-project read is expenses.controller.ts:92-97, and the expense detail shows it (expenses/[id]/page.tsx:531-536). What is true: Projects is deferred to V1.2 (v1-modules.ts:512-517), so a v1 customer normally has no project to pick, and a project is not a study. The row's partial status stands, but the stated fact is wrong and the follow-up repeats it.",
+   "fix": "Reword to: an expense can be linked to a Project (Expense.projectId; picker shown only when a project exists), but Projects is hidden in v1 (deferred to V1.2, its page /app/work/projects outside the gate list), so costs cannot be charged to a study today; not counted. Make the same change in FU-ATLAS-STUDY-ADMIN Today-clause and part (4) (build on Projects' return or on a study record)."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess consistency: the Site manager is the approver for 'Buy study supplies' (decided at operations write, approval.controller.ts:134-135) and the coordinator row says a site keeping approvals with the manager 'leaves document drafting to the manager', yet the Site manager has no operations entry. The coordinator, who does hold operations write, has no settings entry for the generator's nav door (Settings > Business profile > Outputs, nav-config.ts:270-279).",
+   "fix": "Add operations write for the Site manager and settings read for both roles."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 15585 and 15595 say 'no upload is filed against a record'; too wide, since an expense keeps a receipt and a payment its evidence. The substance holds for a study or compliance record.",
+   "fix": "Say 'no upload is filed against a contact, a study or a document'."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else checked and correct on origin/main 9f09892fa. lean_check LEAN_OK. All 19 task rows and importances, the 10 out-of-scope rows, the 4 unselected Supplemental rows (904, 906-908), 14 tool rows, 4 In Demand rows, ranges 878-910 (26 Core) and 2521-2564 (44) match the CSVs. Missing rows: the 6 by ruling (15610, 15594, 15597, 15614, 15592, 15605) are correctly reasoned from D-395 and D-396 (1) (BUILD-MAP-001.md:1400-1401; D-360 at :1365; OQ-A2-02, -03, -06, -07 open at WORK-LEDGER.json:9180, 9188, 9212, 9220; OQ-A2-06 does not name a research site); ConsentRecord is messaging-only (schema.prisma:11397); healthcare-privacy and caregiver routes have no web caller (searched apps/web/src, none). The 2 other missing rows are truly missing: 15601 (StaffMember holds name, hours, rate and skills only, schema.prisma:3769-3792; the v1 calendar dialog sends no staff or attendees) and 15613 (no recurring task or checklist exists in tasks, CRM or calendar; the activity feed is not a check record). Bookings: staff-less Service is the booked resource (bookings.service.ts:1366-1373, book/[slug]/page.tsx:966); no series booking exists; the 5-minute reminder scheduler is real (bookings.service.ts:367-379). Free plan warehouses: 0 (plans.ts:357) with warehouse-bound stock (marketplace.service.ts:600-604). Planned items all exist and are todo (plan lines 2773, 6519, 6587, 14213, 17576, 17972). Generator rows sit with a role holding operations write (coordinator). ownedEvents booking. is emitted (bookings.service.ts:1939, 713); invoice.created is at commerce.service.ts:1227 and correctly not owned. Licensing and T&T are UNVERIFIED and nothing legal is stated as fact. Projects page outside the route list is correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. FU-ATLAS-STUDY-ADMIN: new against WORK-LEDGER (no study, trial or sponsor follow-up) and against every lean-L0* draft (nearest L060 FU-ATLAS-BROADCAST-PROGRAMME-LOG uses sponsor in a different sense; ENGAGEMENT-RECORD, REPEAT-BOOKING, PROGRESS-CLAIM and MD-KNOW-SOP-REGISTER-SERVER are referenced, not redrafted). It proposes no clinical, trial-subject health data or patient-consent feature: counts only, no names, eligibility, consent, adverse events, CRFs, drug accountability and specimens stay out (D-395, D-396 (1)), OQ-A2-06 is cited as open, and the owner ruling comes first. Only the 'no study or project' expense claim needs fixing (see hold). Its other cites (invoices/new/page.tsx:200, create-event-dialog.tsx:165-174, commerce.service.ts:1227, BUILD-MAP-001.md:1365) are correct.",
+   "fix": "none beyond the expense wording"
+  }
+ ]
+}

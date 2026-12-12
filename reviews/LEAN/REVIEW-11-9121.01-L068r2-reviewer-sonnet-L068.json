@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L068",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9121.01-L068r2.json",
+  "sha256": "9043f641cb0c3e8466efe0d85caff3f9883e629e8a1dd914dc96e7533664e48a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "27b4f21b5ad6c62819e16d0104f4fda84091a94ca238962fff2e62a778efdd6a"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9121.01-L068-reviewer-sonnet-L068.json",
+  "sha256": "c473082e7f0d75099c785896dfe25bb097f1a48632209c3f7d579eb2e677312b",
+  "result": "HOLD"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Delta recheck, lean_check LEAN_OK on r2. HOLD, one reason: the new upload wording writes a complete list that is not complete. 'productGaps 15585 and 15595' now says 'the v1 uploads that are kept belong to money records, such as an expense's receipt ... and a payment's evidence (standalone-payment-recorder.tsx:128)'. 'Belong to money records' claims every kept v1 upload is a money record, but v1 also keeps uploads that are not: the avatar (personal-info-section.tsx:61), the business logo (settings/business/use-business-settings.ts:121), KEY chat attachments (key-chat-input.tsx:29), social post media (marketing/components/social/post-composer.tsx:155) and device capture (capture-sheet.tsx:153). The cites it does give are correct (receiptUrl schema.prisma:4946; recorder :128 is the evidence uploadFile).",
+   "fix": "Reword to a non-exhaustive list: 'no upload is filed against a contact, a study or a document; uploads kept today are an expense receipt, a payment's evidence, the avatar and logo, KEY chat attachments and social post media'."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else in the r2 diff checks out. Only the rows in revision changed. The r1 hold is repaired: row 15586 and FU-ATLAS-STUDY-ADMIN now state that an expense can be tagged to a Project (Expense.projectId schema.prisma:4967; picker expense-form-sidesheet.tsx:984-1000, :429, :469) while Projects is deferred (v1-modules.ts:512-517, page outside the route list), correct. The Site manager now holds operations write (approval.controller.ts:134-135 and documents.controller.ts:21 correct) and settings read for both roles (nav-config.ts:276-279). followups-r2.json carries the matching fixes and still proposes no clinical, trial-subject or consent feature.",
+   "fix": "none"
+  }
+ ]
+}

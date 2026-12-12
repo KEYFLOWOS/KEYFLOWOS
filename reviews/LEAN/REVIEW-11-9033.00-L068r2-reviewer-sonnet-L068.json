@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L068",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9033.00-L068r2.json",
+  "sha256": "c0b0ba3b7b932fcb3e2ed055bb5e07aa05f91fb9f7cee3c584bb946d772d5549"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "27b4f21b5ad6c62819e16d0104f4fda84091a94ca238962fff2e62a778efdd6a"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9033.00-L068-reviewer-sonnet-L068.json",
+  "sha256": "d57ad85c3a9235ccfb0becb14ab9db0d934d3275dc55cb4384c9090b39389e58",
+  "result": "PASS"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Delta recheck, lean_check LEAN_OK on r2. HOLD, one reason: the new upload wording writes a complete list that is not complete. 'productGaps 5237' now says 'the v1 uploads that are kept belong to money records, such as an expense's receipt ... and a payment's evidence (standalone-payment-recorder.tsx:128)'. 'Belong to money records' claims every kept v1 upload is a money record, but v1 also keeps uploads that are not: the avatar (personal-info-section.tsx:61), the business logo (settings/business/use-business-settings.ts:121), KEY chat attachments (key-chat-input.tsx:29), social post media (marketing/components/social/post-composer.tsx:155) and device capture (capture-sheet.tsx:153). The cites it does give are correct (receiptUrl schema.prisma:4946; recorder :128 is the evidence uploadFile).",
+   "fix": "Reword to a non-exhaustive list: 'no upload is filed against a contact, a study or a document; uploads kept today are an expense receipt, a payment's evidence, the avatar and logo, KEY chat attachments and social post media'."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else in the r2 diff checks out. Only the rows in revision changed (the roleAccess index shifts are the inserted rows, nothing else moved); r1 PASS/HOLD points are repaired: the 'enrol' wording now names CourseEnrollment and CrmSequenceEnrollment (schema.prisma:6124-6143; sequences deferred, v1-modules.ts:141-149, nav-config.ts:199), Cohort and CohortMember (schema.prisma:5470, 5488) and EventAttendee (:798, Events V1.3), all true; the expense Project picker cites (Expense.projectId schema.prisma:4967, expense-form-sidesheet.tsx:984-1000, :429, :469) are correct and the Projects-deferred statement is honest; director settings read added (nav-config.ts:276-279). Follow-ups in followups-r2.json are repaired (STUDENT-RECORD search wording; STUDY-ADMIN expense clause) and still propose no clinical or consent feature.",
+   "fix": "none"
+  }
+ ]
+}

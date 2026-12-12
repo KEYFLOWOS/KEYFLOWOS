@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L068",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9121.01-L068r3.json",
+  "sha256": "b278030d2b3bbe57efe5d38e36b2a098c5b275615215498859b0bc9ac430f615"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "27b4f21b5ad6c62819e16d0104f4fda84091a94ca238962fff2e62a778efdd6a"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9121.01-L068r2-reviewer-sonnet-L068.json",
+  "sha256": "f89d14e2274b7a0ac4df6144beb2c70ad2d8ba006e9c561d986d871532ed902f",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck against r2, lean_check LEAN_OK. Only the rows named changed (rows 15585 and 15595, plus revision and timing r3). The r2 hold is repaired: the upload wording is now a non-exhaustive 'among them' list, correct on origin/main 9f09892fa: receiptUrl schema.prisma:4946, payment evidence standalone-payment-recorder.tsx:128, avatar personal-info-section.tsx:61, logo use-business-settings.ts:121 (logoUrl in that file), KEY chat attachments key-chat-input.tsx:29, Social post media post-composer.tsx:155 and device Capture capture-sheet.tsx:153 (/uploads/request-url); Social (routes /app/social, v1-modules.ts:752-763) and Capture (/app/capture, :710) are deferred modules, labelled as such and not counted. No new false claim; followups-r2.json unchanged and still accepted.",
+   "fix": "none"
+  }
+ ]
+}

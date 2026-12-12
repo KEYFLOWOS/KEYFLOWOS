@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L068",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9033.00-L068.json",
+  "sha256": "a0787c11ac01f18ec04a3c8b7e6204e6581edf6c2fe8a80c1167d65f9b1f26da"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d4a106bfa5197afa6262c6781799297c1ea5b752068f024bb5c1c8ec55aa2467"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked on origin/main 9f09892fa. lean_check LEAN_OK. All 18 task rows, importances (IM rows), 17 tool rows, the 5 In Demand rows, the 27-task range 692-718 (12 Core), software range 2014-2072 (59), the nine unselected Supplemental rows and the pinned CSV hashes match. Every path:line cite read (about 105): statuses are truthful; the hidden-module rows (Expense budgets V1.2, Team performance, Goals, Market strategy, Contracts, Evidence, Operations hubs incl. SOPs at /app/operations-flow, Campaigns, Events V1.3, Projects V1.2, Learn) are labelled deferred and never counted as coverage; the Projects page /app/work/projects is indeed outside the gate route list (v1-modules.ts:512-517 lists /app/projects, /app/plans, /app/change-orders; nav-config.ts:334) and NAV-B-HIDE-ALIASES exists (WORK-LEDGER.json:5898). The 10:14:42 late correction is honest (only the scopeStatement list changed, no gap row) and no reference cites FU-ATLAS-HIDE-ROUTE-GAP (followups.json names it only as not referenced). Enrolment-like flows: no customer package, membership or class-pack model exists (Subscription is KEYFLOW's own plan, schema.prisma:4796; Service has no capacity), a staff-less Service is the booked resource (bookings.service.ts:1366-1373; public page posts staffId || undefined, book/[slug]/page.tsx:966) while the in-app form needs staff (booking-form.tsx:245); one booking holds one contact (schema.prisma:3866). All correct. Document generator rows all sit with a role holding operations write (documents.controller.ts:21); ownedEvents booking. has real emitters (bookings.service.ts:1939, 713; bridge :32); course./training. correctly left unowned (bridge :92-93 and router :35-36 exist, no emitter anywhere in apps/server). No false claim found on quote terms, invoice payment terms, Gmail formatting, uploads, reports, calendar status or contact scoping.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Wording: 'a search of schema.prisma model names for student, grade and enrol finds none' (scopeStatement, row 21041, records basis 'no student, enrolment or result model') is literally false for 'enrol': CourseEnrollment and CrmSequenceEnrollment match, and AssessmentResult is a result model. The same sentence names CourseEnrollment and AssessmentResult as KEYFLOW's own Learn and guidance records, so no reader is misled and the substance (no school student, enrolment, result or transcript record) is true. Cohort and CohortMember (schema.prisma:5470, 5488; businesses in a KEYFLOW cohort) and EventAttendee (Events, V1.3) are the other near matches, unmentioned.",
+   "fix": "Say 'no model for a school's students, enrolments or results: the enrol matches are CourseEnrollment (Learn) and CrmSequenceEnrollment'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5237 (and the L011 reference): 'no upload is filed against a record' is too wide. An expense keeps a receipt and a payment keeps evidence (expenses form, standalone-payment-recorder.tsx:128). The substance holds for a compliance or contact record.",
+   "fix": "Say 'no upload is filed against a contact, an evidence record or a document'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the director holds operations write for the generator but no settings entry, and the generator is reached through Settings > Business profile > Outputs (nav-config.ts:270-279); Settings needs the settings module. Row 5236 'invoices and expenses carry no department or programme' is true for department, but an expense can carry a project (see the 11-9121.01 review); Projects is deferred.",
+   "fix": "Add settings read for the director as the nav door; say 'no department' only."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. FU-ATLAS-STUDENT-RECORD: new. WORK-LEDGER has 361 follow-ups and none holds a student record (FU-L-073 is an upgrade modal); across every followups*.json in lean-L0* the nearest are L045 FU-ATLAS-CHILDCARE-DAY (enrolled child, daily register), L002 FU-ATLAS-SLOT-CAPACITY with its L003 timetable-and-attendance amendment, L003 FU-ATLAS-MEMBERSHIPS and L049 FU-ATLAS-DONATIONS (which names schools), all referenced and not duplicated; the programme, application, enrolment, result, transcript and award parts are new. Accurate: schema.prisma:5460, 5422-5465, 6704-6724, 2726, industry-templates.ts:85 and 182-185, D-263, D-396 (5) at BUILD-MAP-001.md:1401, and the open owner ruling. The 'finds none' search wording carries the same minor as above. All referenced draft ids exist.",
+   "fix": "none"
+  }
+ ]
+}

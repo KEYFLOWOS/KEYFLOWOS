@@ -1,0 +1,193 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A083-r1",
+  "ledgerSequence": "A083",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L068",
+  "timestampUtc": "2026-12-12T10:27:03Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L068",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9033.00",
+    "11-9121.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9033.00",
+      "title": "Education Administrators, Postsecondary",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L068",
+      "authorBatch": "L068",
+      "payload": {
+        "file": "LEAN-11-9033.00-L068r3.json",
+        "sha256": "6bcc1c4e4682c89f03844dc04bd3d25978a7f40cc00bb67035c07f02e5b42dee",
+        "bytes": 48668,
+        "driveFileId": "1u1tHkBFPjzF77oa013yJtJeyAe9M8ncR",
+        "receiptFile": "LEAN-11-9033.00-L068r3-receipt.json",
+        "receiptSha256": "ed50cdefb579a8bf74819b8e8260cfcb41f7d64d451cededc80edd0b06568378",
+        "receiptDriveFileId": "1Ipw7KhpBadN9CN_inSLOznB9cHtQQ8I7"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L068",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9033.00-L068r3-reviewer-sonnet-L068.json",
+        "sha256": "96dcfa0111d35cb66c6cf7d214482fb5860c6d036031917cc65710c211d6e057",
+        "branchPath": "reviews/LEAN/REVIEW-11-9033.00-L068r3-reviewer-sonnet-L068.json",
+        "driveFileId": "1_3Ja_Me4qEQaSNxjAZ9MOhC7zcZR6Ch8",
+        "receiptSha256": "868c47475096a6166e375e26c7d4943c9f2bc03db0cb75c060f8474bdbb4bd79",
+        "receiptDriveFileId": "1G2WbzKAP5dhtYX6FmeAuXu84OmV_VxMs",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. Chain: r1 PASS, r2 HOLD, r3 PASS, all by the same reviewer (reviewer-sonnet-L068, origin/main 9f09892fa). Before review, the author made an in-place late correction to the r1 payload at 2026-12-12T10:14:42Z (timing.lateCorrectionUtc): the scope statement's list of deferred modules now says Projects' page /app/work/projects is outside the gate's route list, citing WORK-LEDGER NAV-B-HIDE-ALIASES; no gap row changed, and the reviewer found it honest. The r1 payload (LEAN-11-9033.00-L068.json, sha256 a0787c11ac01f18ec04a3c8b7e6204e6581edf6c2fe8a80c1167d65f9b1f26da, not certified) passed with minors. r2 (LEAN-11-9033.00-L068r2.json, sha256 c0b0ba3b7b932fcb3e2ed055bb5e07aa05f91fb9f7cee3c584bb946d772d5549, not certified; revision {of L068, r 2}) fixed the r1 minors: the 'search finds none for enrol' wording now says no model holds a school's students, enrolments or results, and names the enrol matches: CourseEnrollment is KEYFLOW's own Learn course, gated, and CrmSequenceEnrollment is a CRM sequence, gated, reachable under More (schema.prisma:6124-6143; v1-modules.ts:141-149); the upload claim in row 5237 was narrowed; settings read was added as the director's door to the document generator (Settings > Business profile > Outputs, nav-config.ts:276-279); and in row 5236 costs per programme use the Project tag (Expense.projectId, schema.prisma:4967; expense-form-sidesheet.tsx:984-1000), while Projects is deferred and not counted. The same reviewer held r2: the new upload wording claimed that all kept uploads belong to money records, but v1 also keeps the avatar (personal-info-section.tsx:61), the business logo (use-business-settings.ts:121) and KEY chat attachments (key-chat-input.tsx:29), and the gated Social (post-composer.tsx:155) and Capture (capture-sheet.tsx:153) modules keep uploads. r3 (revision {of L068, r 3}) makes the kept uploads an 'among them' list; the true claim stays that no upload is filed against a contact, an evidence record or a document; status partial unchanged; nothing else changed. The same reviewer passed r3 by delta recheck. The r2 HOLD review is kept as notes.holdReview and the r1 PASS as notes.priorReview (the ledger schema has no field for a second prior review; as in A076 and A078). Pre-certification fix, not a supersession: 11-9033.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r1 minors ('enrol' search wording; upload claim in row 5237; per-programme cost claim in row 5236; director's settings door) were fixed in r2; no minor finding on r2 or r3."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9033.00-L068r2-reviewer-sonnet-L068.json",
+          "result": "HOLD",
+          "sha256": "2bb24520ac2e4690df45c62e4b7eb16180b21bd079cc388240bcf82976d2d5f1",
+          "payloadSha256": "c0b0ba3b7b932fcb3e2ed055bb5e07aa05f91fb9f7cee3c584bb946d772d5549",
+          "branchPath": "reviews/LEAN/REVIEW-11-9033.00-L068r2-reviewer-sonnet-L068.json",
+          "driveFileId": "1z37X1iImZhrZhjphO5iHdF073pBNwSZ5",
+          "receiptSha256": "379b20ba967c2d974e1f1b529a3e780ae619e67df907962fad98f1e8d3b26d17",
+          "receiptDriveFileId": "1OX5xAiqhLoPwh21pyJ0Q68GMmpyj7-e3",
+          "note": "r2 HOLD on the r2 payload (complete 'belong to money records' upload claim, false); repaired in r3 and superseded by the r3 recheck PASS before certification"
+        },
+        "priorReview": {
+          "file": "REVIEW-11-9033.00-L068-reviewer-sonnet-L068.json",
+          "result": "PASS",
+          "sha256": "d57ad85c3a9235ccfb0becb14ab9db0d934d3275dc55cb4384c9090b39389e58",
+          "payloadSha256": "a0787c11ac01f18ec04a3c8b7e6204e6581edf6c2fe8a80c1167d65f9b1f26da",
+          "branchPath": "reviews/LEAN/REVIEW-11-9033.00-L068-reviewer-sonnet-L068.json",
+          "driveFileId": "1X_b0o2RMQIkNGdbSOPd2tn-YmOHNHFTD",
+          "receiptSha256": "d395e034e45028a0aa2b3c5441ed4f972a32f282b854ef878718cc820a778b2f",
+          "receiptDriveFileId": "1O2eXvLZcbD51r7DLmtramAuzT__qgHYv",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 HOLD and the r3 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9033.00-L068r3-reviewer-sonnet-L068.json",
+          "result": "PASS",
+          "sha256": "96dcfa0111d35cb66c6cf7d214482fb5860c6d036031917cc65710c211d6e057",
+          "payloadSha256": "6bcc1c4e4682c89f03844dc04bd3d25978a7f40cc00bb67035c07f02e5b42dee"
+        }
+      }
+    },
+    {
+      "id": "11-9121.01",
+      "title": "Clinical Research Coordinators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L068",
+      "authorBatch": "L068",
+      "payload": {
+        "file": "LEAN-11-9121.01-L068r3.json",
+        "sha256": "b278030d2b3bbe57efe5d38e36b2a098c5b275615215498859b0bc9ac430f615",
+        "bytes": 57171,
+        "driveFileId": "1SLV4lHW00zAL0-2gWZRp8TIbvM2PMx_O",
+        "receiptFile": "LEAN-11-9121.01-L068r3-receipt.json",
+        "receiptSha256": "be4646912f799001fff1fa4b11bf27938ffc9411898c84ed7f4e8bf8469f92fa",
+        "receiptDriveFileId": "1UnL9xRQMcD-uDI5E-eE42wcrwr_cJ2TA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L068",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9121.01-L068r3-reviewer-sonnet-L068.json",
+        "sha256": "d0455c38cae4d47202b8a85d2bb32e977e4fd635d6027f92af2ce53f1951fe9f",
+        "branchPath": "reviews/LEAN/REVIEW-11-9121.01-L068r3-reviewer-sonnet-L068.json",
+        "driveFileId": "1J3vtlvUyUAt2DkFjK6UedJKELvIchpvR",
+        "receiptSha256": "81d099826a3533d46cfb5500abd400cbb18e96fbdbbc59571ac62f0e9ef190cc",
+        "receiptDriveFileId": "110jKkHULz8mHvKYZrELqcKXv_2llpoNL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. Chain: r1 HOLD, r2 HOLD, r3 PASS, all by the same reviewer (reviewer-sonnet-L068, origin/main 9f09892fa), as in the L063 recording (A078). The r1 payload (LEAN-11-9121.01-L068.json, sha256 be9fbcbf34c487c34fcd4ae03e884b841e32712794d2cfb9f289147552215518, not certified) was held: row 15586 said 'expenses carry no study or project', which was false; Expense.projectId exists (schema.prisma:4967), and the v1 expense form shows a Project picker when a project exists (expense-form-sidesheet.tsx:984-1000). Projects is deferred by the gate and reachable under More. r2 (LEAN-11-9121.01-L068r2.json, sha256 9043f641cb0c3e8466efe0d85caff3f9883e629e8a1dd914dc96e7533664e48a, not certified; revision {of L068, r 2}) says there is no study entity and no per-visit budget, and that an expense can be tagged to a Project while Projects is deferred and not counted; it added settings read for the coordinator and the site manager (nav-config.ts:276-279) and operations write for the site manager (approval decisions, approval.controller.ts:134-135); and it narrowed the upload claim in rows 15585 and 15595. The same reviewer held r2 on the same upload wording as 11-9033.00: 'the v1 uploads that are kept belong to money records' claimed that all kept uploads are money records, but v1 also keeps the avatar, the business logo and KEY chat attachments, and the gated Social and Capture modules keep uploads. r3 (revision {of L068, r 3}) makes the kept uploads an 'among them' list in rows 15585 and 15595; the claim that no upload is filed against a contact, a study or a document is kept; statuses partial unchanged; nothing else changed. The same reviewer passed r3 by delta recheck. Missing rows verified by the reviewer: the 6 rows missing by ruling (15610, 15594, 15597, 15614, 15592, 15605; D-395, D-396 (1); trial-subject health data) and the 2 other missing rows (15601: StaffMember holds no qualification or training record; 15613: no recurring task or checklist exists). No clinical, trial-subject or consent feature is proposed. The r1 HOLD review is kept as notes.holdReview and the r2 HOLD as notes.priorReview, a second hold (the ledger schema has no field for a second prior review; as in A078). Pre-certification fix, not a supersession: 11-9121.01 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r1 minors (operations write for the site manager and settings read for both roles; upload wording in rows 15585 and 15595) were fixed in r2 (the upload wording again in r3); no minor finding on r2 or r3."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9121.01-L068-reviewer-sonnet-L068.json",
+          "result": "HOLD",
+          "sha256": "c473082e7f0d75099c785896dfe25bb097f1a48632209c3f7d579eb2e677312b",
+          "payloadSha256": "be9fbcbf34c487c34fcd4ae03e884b841e32712794d2cfb9f289147552215518",
+          "branchPath": "reviews/LEAN/REVIEW-11-9121.01-L068-reviewer-sonnet-L068.json",
+          "driveFileId": "1epJAteXwuSohw81vb8Ge1LdS1ZG-Vlq-",
+          "receiptSha256": "11e8fab84c3bc52529d61fc6ec46b2ccdc7ce99c038bc070178e67e10480e9d1",
+          "receiptDriveFileId": "1kb-6Cye_JxnJB9MtyXJwTcigE0Q_8BJp"
+        },
+        "priorReview": {
+          "file": "REVIEW-11-9121.01-L068r2-reviewer-sonnet-L068.json",
+          "result": "HOLD",
+          "sha256": "f89d14e2274b7a0ac4df6144beb2c70ad2d8ba006e9c561d986d871532ed902f",
+          "payloadSha256": "9043f641cb0c3e8466efe0d85caff3f9883e629e8a1dd914dc96e7533664e48a",
+          "branchPath": "reviews/LEAN/REVIEW-11-9121.01-L068r2-reviewer-sonnet-L068.json",
+          "driveFileId": "1oVSs179jFOjf7ehZXtMx-HDHSU5bMBpf",
+          "receiptSha256": "df387b1cfe8eba4386e5f05253e7a4ceded9759f1170d7cc65cff850eafb5237",
+          "receiptDriveFileId": "1XSJk7WqJV23GnVKonhQuOIMtqL9UAvWA",
+          "note": "second hold: r2 HOLD on the r2 payload (complete 'belong to money records' upload claim, false); repaired in r3 and superseded by the r3 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9121.01-L068r3-reviewer-sonnet-L068.json",
+          "result": "PASS",
+          "sha256": "d0455c38cae4d47202b8a85d2bb32e977e4fd635d6027f92af2ce53f1951fe9f",
+          "payloadSha256": "b278030d2b3bbe57efe5d38e36b2a098c5b275615215498859b0bc9ac430f615"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L068-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L068; replaces r1's followups.json, sha256 d4a106bfa5197afa6262c6781799297c1ea5b752068f024bb5c1c8ec55aa2467: FU-ATLAS-STUDENT-RECORD search wording names CourseEnrollment and CrmSequenceEnrollment as the enrol matches; FU-ATLAS-STUDY-ADMIN Today clause and part (4) drop the false 'an expense carries no study or project')",
+    "sha256": "27b4f21b5ad6c62819e16d0104f4fda84091a94ca238962fff2e62a778efdd6a",
+    "driveFileId": "1F3k2ATvZCFDEWguOpiGMqyVZOgyMMeq0",
+    "receiptSha256": "6e9d915458bb5606d1c8122faf30806ad4ee3d4d01cf6db1e52592b3f843fdda",
+    "receiptDriveFileId": "1mzfaT3dqSMrX_F5fNrNAMcCv1ET7LGSr",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-STUDENT-RECORD and FU-ATLAS-STUDY-ADMIN are verified new; each waits on an owner scope ruling (fee-charging schools; research sites, which OQ-A2-06 does not name).",
+      "FU-ATLAS-STUDY-ADMIN part (4) was fixed in r2 to charge costs through Expense.projectId once Projects returns, or through the study record."
+    ]
+  },
+  "batchNotes": [
+    "11-9033.00: r1 PASS with minors, r2 HOLD (complete 'belong to money records' upload claim), r3 PASS; it keeps the r2 HOLD as notes.holdReview and the r1 PASS as notes.priorReview. 11-9121.01: r1 HOLD (false 'expenses carry no study or project'), r2 HOLD (same upload wording), r3 PASS; it keeps the r1 HOLD as notes.holdReview and the r2 HOLD as notes.priorReview. All six reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-STUDENT-RECORD and FU-ATLAS-STUDY-ADMIN are verified new; each waits on an owner scope ruling (fee-charging schools; research sites, which OQ-A2-06 does not name). STUDY-ADMIN part (4) was fixed in r2 to charge costs through Expense.projectId once Projects returns, or through the study record.",
+    "11-9121.01: the 6 rows missing by ruling (D-395, D-396; trial-subject health data) and the 2 other missing rows (15601, 15613) are verified; no clinical, trial-subject or consent feature is proposed."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 134,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A082-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 136
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
