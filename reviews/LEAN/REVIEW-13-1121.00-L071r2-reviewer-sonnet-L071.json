@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L071",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1121.00-L071r2.json",
+  "sha256": "f5f57ac45af7cf165502751c5157b184b77605ec8bc3cbf7a58609dec59b91ee"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2abd20058581e1f04f9c30a3fc07f4d8dac78be931e2468a14f43155107f8afc"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1121.00-L071-reviewer-sonnet-L071.json",
+  "sha256": "33361aefa8d08520ba3892ea9f042dce31b398540ab55133de4abb81c9197fe9",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "lean_check LEAN_OK. A field-by-field diff against r1 (ba776686...) shows only batch, revision, timing.r2Utc and the product text of rows 1209 and 1218 changed; statuses, follow-up text, roleAccess, approvals, ownedEvents and licensing are identical.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 1209 verified on origin/main: createLeadForm and updateLeadForm are called from lead-forms-panel.tsx:176, 182 and use-marketing.ts:360 (the panel also calls updateLeadForm at 201, 363, 383, all in the same Campaigns file); trash/page.tsx:27 labels Lead Forms and 114-119 restores a trashed item. The new wording is accurate.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Row 1218 verified: ReviewSolicitationService schedules on booking.completed (:38-43) and invoice.paid (:54-61), only when the contact has an email (:138), 3 days later (:144), runs hourly (:24-28), sends type review_request through the transactional email service with a per-entity dedupe key (:216-228); the Post-Booking Feedback workflow only adds a contact task (cross-module-agent.service.ts:942-949), so the author's correction of my r1 note is right. 'One per booking' and 'to the booking's one contact, no answer stored' are accurate. Status partial unchanged.",
+   "fix": "none"
+  }
+ ]
+}

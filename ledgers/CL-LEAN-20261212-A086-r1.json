@@ -1,0 +1,154 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A086-r1",
+  "ledgerSequence": "A086",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L071",
+  "timestampUtc": "2026-12-12T10:48:07Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L071",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1121.00",
+    "49-2098.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1121.00",
+      "title": "Meeting, Convention, and Event Planners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L071",
+      "authorBatch": "L071",
+      "payload": {
+        "file": "LEAN-13-1121.00-L071r2.json",
+        "sha256": "f5f57ac45af7cf165502751c5157b184b77605ec8bc3cbf7a58609dec59b91ee",
+        "bytes": 43307,
+        "driveFileId": "1iQYpoXVSEpSNDQsy0qB54p2BNvTSuRX7",
+        "receiptFile": "LEAN-13-1121.00-L071r2-receipt.json",
+        "receiptSha256": "cb7cdaf012e004525ff92a84769dfc2b1dabc8893204d7cb92fd7a9c4dd89256",
+        "receiptDriveFileId": "1bBAjHIBeLIve88jO2dYt5ZEbnpahPWNi"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L071",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1121.00-L071r2-reviewer-sonnet-L071.json",
+        "sha256": "d8dc4533afbea384cd32fd5bc97796aa4fe59a8ff8d751b7c82aecfdb8439148",
+        "branchPath": "reviews/LEAN/REVIEW-13-1121.00-L071r2-reviewer-sonnet-L071.json",
+        "driveFileId": "140sJMKWNObMqFqpE1wMVaMIQ00yDkhpJ",
+        "receiptSha256": "76e167f6551b4d22e8e83b1deac7ded0aa0ed013a27dac9f95bc4c16853062a8",
+        "receiptDriveFileId": "1Tsg-EqxgAc1HRvCzrR-UMwH46KCQ_oo5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-1121.00-L071.json, sha256 ba7766867c805efee992c3fbbd653247fdab67906a48133319887bb11b520dc7, not certified) passed review first time with two minor findings, which the author fixed as r2 (revision {of L071, r 2}). Row 1209: r1 said every web file that reads lead forms, apart from the API client, is under marketing, which was literally untrue; r2 says lead-form create and edit calls are made only from the Campaigns page (lead-forms-panel.tsx:176, 182; use-marketing.ts:360), and Trash lists and restores them (trash/page.tsx:27, 114-119). Row 1218: r1 left out the automatic review-request email; r2 says it comes from ReviewSolicitationService (booking.completed or invoice.paid, 3 days later, one per booking, to the booking contact only), and that the Post-Booking Feedback workflow only adds a contact task (cross-module-agent.service.ts:942-949). This corrects the r1 reviewer's note, which put the review request beside the Post-Booking workflow; the reviewer confirmed the correction. Status stays partial. The same reviewer rechecked r2 by field-by-field diff and passed it (only batch, revision, timing.r2Utc and the product text of rows 1209 and 1218 differ). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 13-1121.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 1209 lead-form claim literally untrue; row 1218 omitted the automatic review request) were fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-13-1121.00-L071-reviewer-sonnet-L071.json",
+          "result": "PASS",
+          "sha256": "33361aefa8d08520ba3892ea9f042dce31b398540ab55133de4abb81c9197fe9",
+          "payloadSha256": "ba7766867c805efee992c3fbbd653247fdab67906a48133319887bb11b520dc7",
+          "branchPath": "reviews/LEAN/REVIEW-13-1121.00-L071-reviewer-sonnet-L071.json",
+          "driveFileId": "1yaaITC9SgaD7SLPPEQAjM9M-5LZ3EaYr",
+          "receiptSha256": "cf50ab5050cf8893a163758392c06809484dcd15977d31c8438c8b07e165fc84",
+          "receiptDriveFileId": "1ELukaiXK1zImCi76jlmiokmLelv79IVN",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1121.00-L071r2-reviewer-sonnet-L071.json",
+          "result": "PASS",
+          "sha256": "d8dc4533afbea384cd32fd5bc97796aa4fe59a8ff8d751b7c82aecfdb8439148",
+          "payloadSha256": "f5f57ac45af7cf165502751c5157b184b77605ec8bc3cbf7a58609dec59b91ee"
+        }
+      }
+    },
+    {
+      "id": "49-2098.00",
+      "title": "Security and Fire Alarm Systems Installers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L071",
+      "authorBatch": "L071",
+      "payload": {
+        "file": "LEAN-49-2098.00-L071.json",
+        "sha256": "66fb6f1d2dbada258ac789792118768068d528373609e6a9eb3b9eaabbd841bb",
+        "bytes": 37685,
+        "driveFileId": "1gSStlJU7DLsJjOnTHZ469WoLxWOheiCN",
+        "receiptFile": "LEAN-49-2098.00-L071-receipt.json",
+        "receiptSha256": "c85ac225ae5f550e75aeec378ddc03e6e38b9baef85f95ceaa5e4c60149d9996",
+        "receiptDriveFileId": "1a8D7qiuFJU3dqFAuY9pDIe0pvOSF6Bq5"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L071",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-2098.00-L071-reviewer-sonnet-L071.json",
+        "sha256": "34fd5c165a3a8bbbb602033488a2a262c552140a6a5ae7d7e9218a435643d190",
+        "branchPath": "reviews/LEAN/REVIEW-49-2098.00-L071-reviewer-sonnet-L071.json",
+        "driveFileId": "1tJKt1CGfi4636Sy6iLkPfGwoiW4V0aZR",
+        "receiptSha256": "bd590c4202153ab3ef75b6835721458693f871a2cb54d7b21d792a939f9a3c3d",
+        "receiptDriveFileId": "12rAIyNzzJl8WY0UcBToemC2vZorRDv--",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. The reviewer checked the product cites on 9f09892fa7: no serial field in schema.prisma; the serial-warranty controller has no web caller and is hidden (continental_ops); no warranty document type; a booking touches no stock; all ten product rows honestly partial.",
+        "minorFindings": [
+          "No minor finding; the review notes stay in the review file."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L071-followups.json",
+    "sourceFile": "followups.json (batch folder L071)",
+    "sha256": "2abd20058581e1f04f9c30a3fc07f4d8dac78be931e2468a14f43155107f8afc",
+    "driveFileId": "1-kjOShBIaYWzLK-LFCh-4MUEh6SRsdCi",
+    "receiptSha256": "9e498c012209dbf54bcfdcbd80075a158204277686643b3eae5d3d5af9d550cc",
+    "receiptDriveFileId": "1QI_hfuPeCSC5YwVWr7gq8PDD4mZkMhiX",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up rows (rows is empty). Four additive amendments: FU-ATLAS-ENGAGEMENT-RECORD (event budget, supplier contract terms, programme, evaluation), FU-ATLAS-WORK-ORDER (alarm zones, settings history, test values, false-alarm log), FU-ATLAS-MAINTENANCE-PLAN (monitoring and test contracts) and FU-ATLAS-SOLUTION-QUOTE (security risk assessment); the reviewer compared them with every earlier lean followups file and the research drafts and confirmed none duplicates an earlier amendment.",
+      "Events and EventAttendee are deferred to V1.3 (KP2-EVENTS-* plan items), and no public registration route exists (attendees are created only by the authenticated events controller)."
+    ]
+  },
+  "batchNotes": [
+    "13-1121.00 r1 passed with two minor notes and was reissued as r2 to fix rows 1209 and 1218; its entry keeps the r1 PASS review as notes.priorReview. 49-2098.00 passed first time and is certified from r1. All three reviews are kept in reviews/LEAN.",
+    "No new follow-up rows; four additive amendments (ENGAGEMENT-RECORD, WORK-ORDER, MAINTENANCE-PLAN, SOLUTION-QUOTE), which the reviewer confirmed are not duplicates of earlier amendments. Events and EventAttendee are deferred to V1.3, and no public registration route exists. Cites were checked on 9f09892fa7, and the reviewer confirmed they still hold at origin/main 2476b5bfb1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 140,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A085-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 142
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

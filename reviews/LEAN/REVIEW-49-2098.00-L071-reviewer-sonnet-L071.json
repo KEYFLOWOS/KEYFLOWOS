@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L071",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2098.00-L071.json",
+  "sha256": "66fb6f1d2dbada258ac789792118768068d528373609e6a9eb3b9eaabbd841bb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2abd20058581e1f04f9c30a3fc07f4d8dac78be931e2468a14f43155107f8afc"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "lean_check printed LEAN_OK. O*NET checked independently: all 16 task ids, texts, types, importance values and row numbers match (15004-15019; 14 Core, 2 Supplemental); the 10 software rows (29561-29570) and the In Demand rows (29563, 29565) match; occupation_data row 787 matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Product cites checked on 9f09892fa7. All ten rows are honestly partial. Verified: no 'serial' anywhere in schema.prisma; the serial-warranty controller has no web caller and sits in continental_ops (hidden); no 'warrant' type in the document generator; a booking touches no stock; the in-app booking form requires a staff member while the public page posts staffId || undefined and a staff-less service is the resource (bookings.service.ts:1371-1373), as the row says; the 42-day rebook reminder; the recurring invoice; the Gmail composer's rich text (email-editor.tsx) and its one-recipient DTO; the 'Only their book' scope; Inventory with reorder level and the Free plan's 0 warehouses. No absolute claim was disproved: the upload parenthetical is hedged as not a complete list and the other uploads (imports) are not filed against a record. roleAccess keeps operations at none for the technician because the generator needs operations write, and notes that expenses write also pays bills. ownedEvents booking. has real emitters (bookings.service.ts:691, 713, 1939) and the flow bridge. licensing UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: no new rows (rows is empty), correct. The four amendments (ENGAGEMENT-RECORD event budget, supplier terms, programme, evaluation; WORK-ORDER alarm zones, settings history, test values, false-alarm log; MAINTENANCE-PLAN monitoring and test contracts; SOLUTION-QUOTE security risk assessment) were compared with every followups*.json in lean-L0*/ and the research drafts: none repeats an earlier amendment (L064 WORK-ORDER is a solar system of units, commissioning, handover and crew; L063 is a bicycle fit; L059 is in-house jobs; L069 is crews and machines; L064 SOLUTION-QUOTE is a solar survey; L018 MAINTENANCE-PLAN is a sold service contract; L050 is recharged purchases), each is additive and the cites hold. Every referenced FU id exists as a draft or in WORK-LEDGER (FU-ATLAS-PRESET-SCOPES and HUMAN-APPROVAL-NOT-HUMAN filed); the KP2-EVENTS-*, H1-E2-* , H1-E3-DISPATCH-SCHEMA and S3-E6 plan item ids and line numbers match PROGRAMME-PLAN-001.json. No false known claim found in them.",
+   "fix": "none"
+  }
+ ]
+}

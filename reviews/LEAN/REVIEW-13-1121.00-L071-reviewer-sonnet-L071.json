@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L071",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1121.00-L071.json",
+  "sha256": "ba7766867c805efee992c3fbbd653247fdab67906a48133319887bb11b520dc7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2abd20058581e1f04f9c30a3fc07f4d8dac78be931e2468a14f43155107f8afc"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "lean_check printed LEAN_OK. O*NET checked independently against the pinned CSVs: all 21 task ids, texts, Core or Supplemental types, importance (IM) values and task_statements/task_ratings row numbers match (1644-1664; 16 Core, 5 Supplemental); the 9 software rows and the In Demand rows (4183-4186) match; occupation_data row 83 and emerging_tasks rows 32-33 (1228, 1213) match.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Product cites checked on 9f09892fa7 (origin/main has since moved to 2476b5bfb1, whose changes touch pricing, subscriptions and money-column types in schema.prisma, none of the cited behaviour). All ten rows are honestly partial. Verified: document generator at operations write with the Incident Report, Risk Assessment and Liability Waiver types (document-taxonomy.ts:281-283) and the Outputs tab (documents-tab.tsx:287-296); no public event registration route (attendees are created only by the authenticated events controller, the public-events module is visit tracking); Events, Projects, Budgets, Contracts, Suppliers, Procurement, Helpdesk, Evidence, Time tracking, Payroll, Marketing, Social and Automations are in V1_HIDDEN_MODULES and are never counted as coverage; the onboarding keywords match none of the five event phrases; the staff-less service is described correctly as bookable, one participant per slot; ownedEvents quote. and bill. both have emitters, and the Events module emits nothing. roleAccess, approvals and licensing are honest (document generator not given to a role without operations write; licensing UNVERIFIED).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1209 says every web file that reads lead forms, apart from the API client, is under apps/web/src/app/app/marketing. Literally untrue: trash/page.tsx lists 'Lead Forms' as a trash entity and contact timeline files name a lead-form channel. The substance holds: lead forms are created and managed only from the Campaigns page.",
+   "fix": "Say 'lead forms are created and managed only from the Campaigns page'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1218 omits the automatic review request: ReviewSolicitationService emails a review request after booking.completed or a paid invoice (apps/server/src/modules/conversion/review-solicitation.service.ts:38). It does not change the partial status, since it is per booking and tallies nothing per event.",
+   "fix": "Mention it beside the Post-Booking workflow."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: no new rows (rows is empty), correct. The four amendments (ENGAGEMENT-RECORD event budget, supplier terms, programme, evaluation; WORK-ORDER alarm zones, settings history, test values, false-alarm log; MAINTENANCE-PLAN monitoring and test contracts; SOLUTION-QUOTE security risk assessment) were compared with every followups*.json in lean-L0*/ and the research drafts: none repeats an earlier amendment (L064 WORK-ORDER is a solar system of units, commissioning, handover and crew; L063 is a bicycle fit; L059 is in-house jobs; L069 is crews and machines; L064 SOLUTION-QUOTE is a solar survey; L018 MAINTENANCE-PLAN is a sold service contract; L050 is recharged purchases), each is additive and the cites hold. Every referenced FU id exists as a draft or in WORK-LEDGER (FU-ATLAS-PRESET-SCOPES and HUMAN-APPROVAL-NOT-HUMAN filed); the KP2-EVENTS-*, H1-E2-* , H1-E3-DISPATCH-SCHEMA and S3-E6 plan item ids and line numbers match PROGRAMME-PLAN-001.json. No false known claim found in them.",
+   "fix": "none"
+  }
+ ]
+}
