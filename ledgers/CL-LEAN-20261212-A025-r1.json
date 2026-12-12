@@ -1,0 +1,117 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A025-r1",
+  "ledgerSequence": "A025",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L010",
+  "timestampUtc": "2026-12-12T03:07:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L010",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-1014.00",
+    "39-7011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-1014.00",
+      "title": "First-Line Supervisors of Entertainment and Recreation Workers, Except Gambling Services",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L010",
+      "authorBatch": "L010",
+      "payload": {
+        "file": "LEAN-39-1014.00-L010.json",
+        "sha256": "42ef109e74b4c33dff1f1ee16086e5670b9020e96215584029839e5dbb288663",
+        "bytes": 26440,
+        "driveFileId": "1WWHIZlotClT1ukYrbB_AYNIWA54HZbQe",
+        "receiptFile": "LEAN-39-1014.00-L010-receipt.json",
+        "receiptSha256": "95990781a7d49c9b6a975f47fc93f4ffc7df90c4b8c7bb8c65b3583d6c6d5c74",
+        "receiptDriveFileId": "1khLsUZtWJfsJewx0GqAtGBeVM0lzFOK6"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L010",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-1014.00-L010-reviewer-sonnet-L010.json",
+        "sha256": "d00daedfbbb9c9372e2640ecb12fa7e95e82c6864765ac4e05d709b14c5a5dfb",
+        "branchPath": "reviews/LEAN/REVIEW-39-1014.00-L010-reviewer-sonnet-L010.json",
+        "driveFileId": "1oiVTL7-9-p18ZdAX0vut839WlCwAOAIY",
+        "receiptSha256": "9f9e66bb7fec22adeb9587920c723db0b97c49d5e07d6b10d7a8194eb8077a45",
+        "receiptDriveFileId": "1uVeB12bZKqV-RHbfF0i-Fa_VwCczG-eD",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    },
+    {
+      "id": "39-7011.00",
+      "title": "Tour Guides and Escorts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L010",
+      "authorBatch": "L010",
+      "payload": {
+        "file": "LEAN-39-7011.00-L010.json",
+        "sha256": "e8c435b6cc636e54d779980c2fa282630ebbfdf71232afb935048b226c20c887",
+        "bytes": 24180,
+        "driveFileId": "1vUUEBQrN2KvImmIFbwBM_CdzSMf_EdVE",
+        "receiptFile": "LEAN-39-7011.00-L010-receipt.json",
+        "receiptSha256": "37c229655987ced5451d739e28a602a8cc3ce7564ab2340f725daf3f633af134",
+        "receiptDriveFileId": "1ESLqxbhJ3M6V3IEXtBu7Y6gULvPPj8n1"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L010",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-7011.00-L010-reviewer-sonnet-L010.json",
+        "sha256": "71115b1248f69edb8d8704682043a1438dfcddafff12e0cdb059a8af98386ff2",
+        "branchPath": "reviews/LEAN/REVIEW-39-7011.00-L010-reviewer-sonnet-L010.json",
+        "driveFileId": "1zPIHhdsa1HiwaSi9UGCMQ02y5Ou-qkQi",
+        "receiptSha256": "1b4c71e59a03e041dd69fcae0e046937f48ec2ef962721daf9471bdbcb89258b",
+        "receiptDriveFileId": "1Qpg7YwjZ4_1B1PezwtYabCYVDM5N08YO",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L010-followups.json",
+    "sourceFile": "followups.json (batch folder L010)",
+    "sha256": "a5787ac79377612fda0a23b2d8d525973da18244a76107ac125293382a0e43cb",
+    "driveFileId": "1ZZG4v4sWf6t4sSsp0XcSkDS5HUUAUvMQ",
+    "receiptSha256": "51855394400d4d5c9e79bb5f34cbe7dca444727b376cb0b5e16cc55dd8caf687",
+    "receiptDriveFileId": "1RdtBGi5Nm_fCHQqDNEGwILwlrusifH2Z",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 18,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A024-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 20
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

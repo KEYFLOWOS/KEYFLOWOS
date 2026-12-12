@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L010",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-7011.00-L010.json",
+  "sha256": "e8c435b6cc636e54d779980c2fa282630ebbfdf71232afb935048b226c20c887"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payloads match the briefed sha256; lean_check prints LEAN_OK; origin/main fetched at 1ebd44cd4c (same commit the author used). Every path:line cite was re-read by git show origin/main and matches its claim (schema.prisma, bookings.controller/service, commerce, crm, identity, marketplace inventory adjust, flow-router, bridge, trinidad-compliance-rules, team presets, v1-modules.ts).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "O*NET by script against the pinned CSVs: all 19 tasks of the occupation are accounted for (listed in coreDuties or out-of-scope); every id, exact text, Task Type, IM importance and both row numbers match; every tools row (software_skills.csv) matches example and category; relevance (87.1, tier A, relevance.csv) and occupation_data.csv rows match. Neither occupation is already in leanCertifiedIds or depthCertifiedIds.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents prefixes verified with a real emitter on main: booking. (bookings.service.ts:1939, 691, 713, 735, 760, 1784), and for the guide also contact. (crm.service.ts:989) and payment. (wipay.connector.ts:182, stripe.connector.ts:166), all forwarded by the bridge patterns (event-emitter-flow-bridge.service.ts:32, 34, 56). No emitter found for shift., employee., candidate., application., visitor., reservation. or booking.requested, as the dossiers say. Licensing is required unknown, body null, UNVERIFIED; T&T note claims only the business-level checklist, which matches trinidad-compliance-rules.ts:60-76.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: the batch adds no new row, only three amendments (SLOT-CAPACITY L002, STAFF-FILE L004, VISITOR-LOG L009). Each referenced draft exists as a row in the cited earlier batch followups.json (SLOT-CAPACITY L002; STAFF-FILE L004; VISITOR-LOG L009; SHIFT-ROTA, COMPLAINT-LOG, ITEM-CUSTODY L004; BOOKING-REASSIGN, VISIT-FEEDBACK L006; ROUTINE-CHECKLIST, EQUIPMENT-REGISTER, INCIDENT L003; ENGAGEMENT-RECORD, INVOICE-STOCK L002; COUNTER-CHECKOUT, BILL-PAY-APPROVAL, FLOW-ROLE-HINT-REACH L001r2; PHONE-MESSAGE L009); PRESET-SCOPES and OQ-E3-02/-04, OQ-HB-NOTES, OQ-A2-03 are in WORK-LEDGER on origin/main. No filed WORK-LEDGER row duplicates the three amended gaps. The three amendments are accurate (booking status per booking schema.prisma:3862 and one contact per booking :3866; StaffMember has no user link, :3769-3792; reservation. hint flow-router.service.ts:37 has no emitter). No real gap is left without a home; deliberate non-drafts (procurement, activity report, waivers, event tickets, promotion) are justified by v1 hiding or importance.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Statuses truthful: 4541, 4550, 4545, 20136 missing; the rest partial; none covered. Overlap-check claim (bookings.service.ts:1359-1373) is right: with a staff member the guide is the resource, so a second participant at the same time is refused. Events, Campaigns, Social, Continental operations and quick sale are cited as hidden or gated, none called usable. Tour guide revenue none, operator revenue write, is consistent with commerce.controller.ts:2027.",
+   "fix": "none"
+  }
+ ]
+}
