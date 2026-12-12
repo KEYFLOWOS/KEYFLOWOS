@@ -219,9 +219,11 @@ describe('P234 (FU-SERVICE-WRITE-SCOPE, D-317 Option B): service, price and depo
     const afterCount = await db.service.count({ where: { businessId: ID.biz, deletedAt: null } });
     const afterBase = await db.service.findUniqueOrThrow({ where: { id: baselineServiceId } });
     expect(afterCount).toBe(beforeCount);
-    expect(afterBase.price).toBe(beforeBase.price);
+    expect(Number(afterBase.price)).toBe(Number(beforeBase.price));
     expect(afterBase.depositRequired).toBe(beforeBase.depositRequired);
-    expect(afterBase.depositValue).toBe(beforeBase.depositValue);
+    expect(afterBase.depositValue != null ? Number(afterBase.depositValue) : null).toBe(
+      beforeBase.depositValue != null ? Number(beforeBase.depositValue) : null,
+    );
     expect(afterBase.deletedAt).toBeNull();
   }
 
