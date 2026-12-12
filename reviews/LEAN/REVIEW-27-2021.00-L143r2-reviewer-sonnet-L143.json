@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L143",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2021.00-L143r2.json",
+  "sha256": "f76429a9eda3303d64998a340a13e2a88f3466f8a85e7afb343f6680110e9877"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "392a8352abe673a2a6671d203eeb1b63468f308eeae253221d38ac598abeec09"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-2021.00-L143-reviewer-sonnet-L143.json",
+  "sha256": "927a062d8fe009d71adec0caf8b19a76a61715a79c2e552295210e6134c0b7f9",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of athletes and sports competitors 27-2021.00 r2 on f5039c63dc. Hash verified, lean_check LEAN_OK. Field-by-field script diff r1 to r2: only batch, authorSession, revision, timing.r2Utc and these changed: scopeStatement closing count, productGapsNote, productGaps[2] (13033) text and status, productGaps[6] (20882) text; all listed in revision.changes (4 entries) and statusChanges '13033 partial -> missing'. Checked: 13033 is now missing with the reason that the coach or club sets the sessions and the athlete attends, citing certified L120r2 17234, L125r2 17097 (29-1229.02) and L130r2 18529 (29-1127.00), each confirmed missing in its r2 file; the L112 4230 analogy is dropped and 'Attending is a physical act' is moved into the reason. Recount by script: 0 covered, 0 partial, 9 missing; the scopeStatement ('no row is covered or partial and 9 are missing'), productGapsNote ('0 covered, 0 partial, 9 missing' with 13033 in the missing list, shared-workaround sentence 'makes none partial') and the row statuses agree; the only remaining '13033 partial' string is the statusChanges record. 20882 now says received Gmail lands as KEY inbox threads (gmail-ingestion.service.ts:165, 204), shown at /app/key-inbox, deferred (v1-modules.ts:806-811), and /app/inbox only redirects there: inbox/page.tsx:18 is redirect('/app/key-inbox'), exact. followups.json has 0 mentions of 13033 and states no athlete partial count; its amendment cites tasks 13038, 13037, 13035, 13034 only, unaffected. Absolute-word scan of the changed strings: the former 'no v1 page shows received email' is replaced by the exact route claim; 'only redirects' is true.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors repaired as stated; nothing else changed; counts consistent in every note. PASS.",
+   "fix": "none"
+  }
+ ]
+}

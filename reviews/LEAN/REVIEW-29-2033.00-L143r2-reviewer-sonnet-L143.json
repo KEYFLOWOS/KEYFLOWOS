@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L143",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2033.00-L143r2.json",
+  "sha256": "492c3c6d614619df5b914aa2167d991d90285397c7058bba4bede166b60f0f99"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "392a8352abe673a2a6671d203eeb1b63468f308eeae253221d38ac598abeec09"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-2033.00-L143-reviewer-sonnet-L143.json",
+  "sha256": "2aa031da8a5f5221087ce0cd24efded310e619661763594a2953db900342b464",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of nuclear medicine technologists 29-2033.00 r2 on f5039c63dc. Hash verified, lean_check LEAN_OK. Field-by-field script diff r1 to r2: only batch, authorSession, the revision block, timing.r2Utc and these changed: productGaps 15239, 4149, 4150 text (the three 'never both' sentences), journey[6] branch 2, approvals[1].approverRole, productGapsNote (consent sentence); every change is listed in revision.changes (3 entries) and statusChanges is none. Checked: new sentence says every booking names its service (schema.prisma:3868 serviceId) and may name a staff member (:3870 staffId?), and the slot check uses the staff member when there is one and the service otherwise (bookings.service.ts:1371-1373), so two in-app bookings of the camera under different technologists are not refused: all true on the pin. Out-of-use branch and its approval now carry 'clinical; author judgement, no rule was checked, ttNote'. Compliance sentence now says consent records filtered by channel Email, SMS, WhatsApp or Call, matching compliance/page.tsx:174-178. Counts unchanged and consistent: 0 covered, 2 partial, 15 missing (script recount). followups.json mentions no nuclear count and no 13033. Absolute-word scan of the changed strings: 'never both' is gone; the new strings contain 'not refused' and 'every booking names its service', both true.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 minors are repaired as stated and nothing else changed. PASS.",
+   "fix": "none"
+  }
+ ]
+}

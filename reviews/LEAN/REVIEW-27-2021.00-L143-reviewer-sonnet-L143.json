@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L143",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2021.00-L143.json",
+  "sha256": "f6cf8f2da997b6833ee9d31e464819debf990402fe95a57e033378a9164f40c9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "392a8352abe673a2a6671d203eeb1b63468f308eeae253221d38ac598abeec09"
+ },
+ "result": "PASS",
+ "checked": "Athletes and sports competitors 27-2021.00 only. Hash verified; lean_check printed LEAN_OK. O*NET by my own script: all 9 task texts (all Core, 07/2016, Incumbent), IM values and row numbers match (task_statements.csv:7813-7821; task_ratings.csv 68393-68473, 81 rows, 13038 IM at 68400); 12 software rows 21454-21465, 6 listed and 6 named as omitted correctly; occupation_data.csv:386; no emerging task; relevance.csv:386 (45.8, tier B, marketing_social); not already certified. Product: read all 69 cited path:line on f5039c63dc and v1-modules.ts. Search counts reproduced on 931,680 lines (git grep -I -P -i, word start, test paths excluded): tournament, league, squad and sporting 0 as whole words; athlet 1 (key-cortex-creativity.service.ts:131); sport 1 and sports 1 as whole words (storefront-themes.ts:229, 128); sponsor 1 and captain 3 (memory-eval-suite.ts); coach whole word 3. Onboarding matcher re-run in node: all 13 listed athlete terms fall back to Consulting, 'athlete training' to fitness (1.1), 'sports coaching' to consulting by coach. Rating: recount 0 covered, 1 partial (13033), 8 missing. 13033 tested against L112 4230 (travelling with teams, partial on a coverage roster the duty names): the athlete does not keep the schedule, attending is the act, and a calendar event has no attendee, so this is a closer call than 4230; I accept it because the Schedule calendar does keep the dated session list and records 'Mark done' (event-drawer.tsx:302-306) and L103, L027 and L072 rate attend-a-meeting or briefing rows partial on the same basis; the row states attending is the act and what is not held. Reverse errors checked: 13038 (results record is not the duty) and 13036 (Asset Registry entry exists around the act) are correctly missing. Calendar dialog fields (create-event-dialog.tsx:165-174, 123, 222-225, 269-271 visibility Private, Team, Public) and ALL_TYPES (calendar-utils.ts:34-49, no training or competition type) read. Custom-field types: nine, listed with 'including' (custom-field-definition.dto.ts:3-13). Gmail send DTO is to, subject, htmlBody only; composer is rich text (email-editor.tsx, imported at compose-modal.tsx:28). ownedEvents invoice.: invoice.created read in createInvoice (commerce.service.ts:1227) and router line 27; calendar_event.* emitters (google-calendar.connector.ts:244, 260; calendar-action-intelligence.service.ts:63) confirmed as the only emitters, so not listing them is right, and the flow bridge pattern /^calendar\\./ does not match them. Roles: athlete is Owner (operations write, settings read for the generator and registry door); manager gets crm and revenue write by per-module grant, and no role uses the generator without operations write. Hidden modules (Events, Contracts, Social, KEY inbox) not counted as coverage; the row text says reachable under More until NAV-B-HIDE (nav-config.ts:82). No sports federation, anti-doping body, competition rule, tax or insurance rule is claimed; ttNote and licensing are UNVERIFIED and no data is called regulated. followups.json (hash verified): no new row, one amendment to L112 FU-ATLAS-TRAINING-PROGRAMME. WORK-LEDGER at f5039c63dc has 361 follow_ups, 106 in_flight, 171 owner_queue; word-start search for radioact, isotop, radiopharm, nuclear, radiation, dose, athlet, sport, sponsor, fitness, training, coach, competition, tournament finds no follow_up row. Draft index over the 226 followups*.json files in 143 folders plus the research drafts reproduces: radiopharm, radioact, isotop and nuclear find no draft; athlet hits TRAINING-PROGRAMME (L112), REPRESENTED-CLIENT and AGENCY-SALE (L063); sport hits GAMING-SCOPE (L030) and INDUSTRY-MATCH-SUBSTRING (L035). All 16 referenced draft ids exist in the batches named. Amendment is additive: L112 covers a programme per client or squad with session progress, not the business's own athlete as subject and not per-competition results; no later batch amends it (only L117, L118, L122 name it). It poses the audience question to the owner without answering it, states no rule, and names no regulator.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Result PASS. No wrong O*NET fact, no wrong gap status that a fact can disprove, no missed core-duty gap and no invented sport, anti-doping or licensing claim found. The follow-up amendment is additive, poses the owner audience question without answering it, and states no rule.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "13033 partial is a borderline rating. The duty is to attend, which is a physical act, and the athlete does not keep the schedule (the coach or club sets it); a calendar event with no attendee is the case 'an event that merely exists around the act' in the rating rule. It is consistent with L112 4230 and with attend-a-meeting rows rated partial in L027, L072 and L103, but later batches (L120, L125, L130) rate attend-a-conference rows missing. If the owner prefers the stricter rule, 13033 becomes missing and the count 0 / 0 / 9.",
+   "fix": "Keep partial, or reclassify to missing; either is defensible. If kept, say in productGapsNote that this is the closest partial in the batch."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20882: 'no v1 page shows received email'. Substance holds (Gmail ingestion goes to KEY inbox threads, deferred; no v1 inbox read route in the web client), but the claim is absolute and rests on an absence search.",
+   "fix": "Add the terms and the web path searched, or soften to 'no v1 page that this review found shows received email'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13040 and others say a contact is 'above the Staff preset's read, so a per-module grant is needed' for the manager. Correct, but the manager's bookings write is the Staff default, so the calendar works with no grant, as the row says.",
+   "fix": "none"
+  }
+ ]
+}

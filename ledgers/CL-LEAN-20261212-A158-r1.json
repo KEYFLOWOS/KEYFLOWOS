@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A158-r1",
+  "ledgerSequence": "A158",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L143",
+  "timestampUtc": "2026-12-12T22:25:24Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L143",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2033.00",
+    "27-2021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2033.00",
+      "title": "Nuclear Medicine Technologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L143r2",
+      "authorBatch": "L143",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-2033.00-L143r2.json",
+        "sha256": "492c3c6d614619df5b914aa2167d991d90285397c7058bba4bede166b60f0f99",
+        "bytes": 77671,
+        "driveFileId": "1WAEaUr9M5PKZcbLOU3u6FzTmdU8rVLfO",
+        "receiptFile": "LEAN-29-2033.00-L143r2-receipt.json",
+        "receiptSha256": "96b6a29cbbfc5cca2debab0d527d555cdf20ce660d58bfca6c2579acd468fa95",
+        "receiptDriveFileId": "1hTFHBESZzkX54bBnwDfpajEY9-NfXsf_"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L143",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2033.00-L143r2-reviewer-sonnet-L143.json",
+        "sha256": "9686b0dc28845c3954538e8668eb4c4a5c9d9a5a89c6a776ac5a8882caf56982",
+        "branchPath": "reviews/LEAN/REVIEW-29-2033.00-L143r2-reviewer-sonnet-L143.json",
+        "driveFileId": "1V4QpqIrB9DZ8bAYSec03J315FawDFaCM",
+        "receiptSha256": "7738283a430fb892820a9db535a6249d875b3bdd6ce3d84391d684e22de0c8e9",
+        "receiptDriveFileId": "1Fs4UA1wBjOW-xZl0Jul9iGiXv49pmBJa",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 46.0, relevance.csv:482). The r1 payload (LEAN-29-2033.00-L143.json, sha256 53b5623a90c1ffb44a453d72cd4f1fd3e4d9f542a5a7e17bc47014053c2a2c82, by author-L143, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included the imprecise \"a booking carries the technologist or the camera, never both\" (rows 15239, 4149, 4150), an out-of-use journey branch and its approval without the 'clinical; author judgement' label, and \"call-recording consents\" where the code names a call channel. The r2 change (revision {of L143, r 2}, author-L143r2; statusChanges none): rows 15239, 4149 and 4150 say every booking names its service (schema.prisma:3868) and may name a staff member (:3870), and the slot check uses the staff member when there is one and the service otherwise (bookings.service.ts:1371-1373); the journey[6] out-of-use branch and approvals[1] are labelled 'clinical; author judgement, no rule was checked, ttNote'; Settings > Compliance consent records are filtered by channel Email, SMS, WhatsApp or Call (compliance/page.tsx:174-178). Ratings are unchanged. The same reviewer rechecked r2 (field-by-field diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Rated set: all 17 tasks (task_statements.csv:9535-9551, 14 Core and 3 Supplemental). 4148 (stock received and disposed of, on paid plans only) and 4163 (procedures from the document generator) are partial, upheld by the reviewer; clinical, imaging and dose-handling acts are missing under the rating rule; radioactive-material and worker-exposure records are left undrafted until a source is cited. Gaps (from the r2 dossier): 2 partial (4148, 4163); 15 missing (15239, 4149, 4153, 4155, 4152, 4156, 4150, 15240, 4154, 4158, 4157, 4159, 4160, 4161, 4162); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-2033.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the 'technologist or the camera, never both' wording; the out-of-use branch and approval without the clinical label; 'call-recording consents') were repaired in r2 and stay in the r1 PASS review as backlog; the r1 'paid plan only' note (trial plan not read) needed no fix. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2033.00-L143-reviewer-sonnet-L143.json",
+          "result": "PASS",
+          "sha256": "2aa031da8a5f5221087ce0cd24efded310e619661763594a2953db900342b464",
+          "payloadSha256": "53b5623a90c1ffb44a453d72cd4f1fd3e4d9f542a5a7e17bc47014053c2a2c82",
+          "branchPath": "reviews/LEAN/REVIEW-29-2033.00-L143-reviewer-sonnet-L143.json",
+          "driveFileId": "1sJq3g6Vz1Kd-d8LcnHaCga28Ira6g3RG",
+          "receiptSha256": "05a9dc823b6cd1d70ead8ab025b9952b7e2c2ca5a48ac53336857463af054896",
+          "receiptDriveFileId": "1lIxqy6us_pVhlSOvh8a02crGJpSOGfV2",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2033.00-L143r2-reviewer-sonnet-L143.json",
+          "result": "PASS",
+          "sha256": "9686b0dc28845c3954538e8668eb4c4a5c9d9a5a89c6a776ac5a8882caf56982",
+          "payloadSha256": "492c3c6d614619df5b914aa2167d991d90285397c7058bba4bede166b60f0f99"
+        }
+      }
+    },
+    {
+      "id": "27-2021.00",
+      "title": "Athletes and Sports Competitors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L143r2",
+      "authorBatch": "L143",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-2021.00-L143r2.json",
+        "sha256": "f76429a9eda3303d64998a340a13e2a88f3466f8a85e7afb343f6680110e9877",
+        "bytes": 43986,
+        "driveFileId": "1yjmCJW75UbVf_qNBVOnKtQ74YhziCgaf",
+        "receiptFile": "LEAN-27-2021.00-L143r2-receipt.json",
+        "receiptSha256": "28afb297732b467b4a316fde1bd7bc719f4cbcf1d2c979aea581a7811fe03579",
+        "receiptDriveFileId": "1JT5gpgbtorHg51qd2sptN51wMMR2TT80"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L143",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2021.00-L143r2-reviewer-sonnet-L143.json",
+        "sha256": "8757ad1bc2e796550f5fe5750169419699ab29f4629d3fcf41bbf3f6ac44b538",
+        "branchPath": "reviews/LEAN/REVIEW-27-2021.00-L143r2-reviewer-sonnet-L143.json",
+        "driveFileId": "1YWZrpwN3OcDWHTRA_7iyDGARbj-BiUty",
+        "receiptSha256": "f423b76958324d8f8b426df569c562378c91964b1164f3909525dba70e1a3b07",
+        "receiptDriveFileId": "1dEelasTUF6CiDkuLel42A-If7raRqIKH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.8, relevance.csv:386). The r1 payload (LEAN-27-2021.00-L143.json, sha256 f6cf8f2da997b6833ee9d31e464819debf990402fe95a57e033378a9164f40c9, by author-L143, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer flagged row 13033 (partial on a session schedule kept as calendar events) as a close call resting on attend-a-meeting partials, while the certified L120r2, L125r2 and L130r2 rate attend rows missing; and row 20882's \"no v1 page shows received email\" rested on an absence search. The r2 change (revision {of L143, r 2}, author-L143r2; statusChanges '13033 partial -> missing'): 13033 is re-rated missing, because the duty is to attend sessions the coach or club sets, not to keep the schedule, rated as L120r2 17234, L125r2 17097 and L130r2 18529; the L112 4230 analogy is dropped; counts become 0 covered, 0 partial, 9 missing throughout (scopeStatement, productGapsNote, rows); row 20882 states that received email lands as KEY inbox threads (gmail-ingestion.service.ts:165, 204) shown at the deferred /app/key-inbox (v1-modules.ts:806-811), /app/inbox only redirecting there (inbox/page.tsx:18). The same reviewer rechecked r2 (field-by-field diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Rated set: all 9 Core tasks (task_statements.csv:7813-7821). Competing, training, keeping fit, maintaining equipment, appearing for the club and captaining are physical or personal acts and are missing under the rating rule. Gaps (from the r2 dossier): 0 partial; 9 missing (13033, 13038, 13036, 13037, 13034, 13035, 20882, 13040, 13041); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 27-2021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (13033 a borderline partial; 20882's absolute received-email claim) were repaired in r2 (13033 re-rated missing; 20882 states the exact route) and stay in the r1 PASS review as backlog; the r1 note on the manager's per-module grant needed no fix. No minor finding on r2.",
+          "Correction-sweep note: the reviewer found attend-a-meeting rows rated partial in L027, L072 and L103, against L120r2, L125r2, L130r2 and now L143r2 rating them missing; not changed here."
+        ],
+        "priorReview": {
+          "file": "REVIEW-27-2021.00-L143-reviewer-sonnet-L143.json",
+          "result": "PASS",
+          "sha256": "927a062d8fe009d71adec0caf8b19a76a61715a79c2e552295210e6134c0b7f9",
+          "payloadSha256": "f6cf8f2da997b6833ee9d31e464819debf990402fe95a57e033378a9164f40c9",
+          "branchPath": "reviews/LEAN/REVIEW-27-2021.00-L143-reviewer-sonnet-L143.json",
+          "driveFileId": "1bt8KUac8ii9OirlRuZUgEUztEZXs9PQk",
+          "receiptSha256": "3ebfeb209ccf5101f3b1febe6e5b65671b29c3382489b6989fc73a4595288fa5",
+          "receiptDriveFileId": "19qR-K0_knFdGZKiV_4KCxQdulj3by-lr",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-2021.00-L143r2-reviewer-sonnet-L143.json",
+          "result": "PASS",
+          "sha256": "8757ad1bc2e796550f5fe5750169419699ab29f4629d3fcf41bbf3f6ac44b538",
+          "payloadSha256": "f76429a9eda3303d64998a340a13e2a88f3466f8a85e7afb343f6680110e9877"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L143-followups.json",
+    "sourceFile": "followups.json (batch folder L143; r1, stands, no r2 needed)",
+    "sha256": "392a8352abe673a2a6671d203eeb1b63468f308eeae253221d38ac598abeec09",
+    "driveFileId": "1loLs9sz5G2h2aoap6gxvcHcX1XOmmNu-",
+    "receiptSha256": "fba71cebd3c56d39f662ce878b5f1fa77d5505b4f0093f859fd0707bb92737a0",
+    "receiptDriveFileId": "1WUVyNv4UZAWrJmRXOXbT2JJlsVbAoqbq",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer as new against L112, WORK-LEDGER and every later batch: FU-ATLAS-TRAINING-PROGRAMME (L112) adds the business's own athlete as the programme's subject and competition results shown over a season, posing, not answering, whether a self-employed athlete or club is in v1's audience.",
+      "The r1 followups.json stands (no r2 was needed; it states no count the re-rating changed) and is recorded as LEAN-L143-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:482 and :386); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 (r1 PASS reviews kept as notes.priorReview). 29-2033.00 r2 repairs wording and labels with ratings unchanged; 27-2021.00 r2 re-rates 13033 partial -> missing (counts 0/0/9). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L143 (r1 and followups.json) and author-L143r2 (both r2 payloads); reviewer reviewer-sonnet-L143 (claude-sonnet-5-5); recorder recorder-L143. No session is two of these.",
+    "No new follow-up row. One amendment, accepted by the reviewer as new against L112, WORK-LEDGER and every later batch: FU-ATLAS-TRAINING-PROGRAMME (L112) adds the business's own athlete as the programme's subject and competition results shown over a season, posing, not answering, whether a self-employed athlete or club is in v1's audience.",
+    "The r1 followups.json stands (no r2 was needed; it states no count the re-rating changed) and is recorded as LEAN-L143-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585).",
+    "Correction-sweep note: the reviewer found attend-a-meeting rows rated partial in L027, L072 and L103, against L120r2, L125r2, L130r2 and now L143r2 rating them missing; not changed here."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 284,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A157-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 286
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

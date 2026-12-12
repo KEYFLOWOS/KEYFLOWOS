@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L143",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2033.00-L143.json",
+  "sha256": "53b5623a90c1ffb44a453d72cd4f1fd3e4d9f542a5a7e17bc47014053c2a2c82"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "392a8352abe673a2a6671d203eeb1b63468f308eeae253221d38ac598abeec09"
+ },
+ "result": "PASS",
+ "checked": "Nuclear medicine technologists 29-2033.00 only. Hash verified; lean_check printed LEAN_OK. O*NET by my own script against the pinned CSVs: all 17 task texts, types, IM values and both row numbers match (task_statements.csv:9535-9551, 14 Core and 3 Supplemental; task_ratings.csv 83090-83242, 153 rows); 10 software rows 23761-23770 and the 7 listed; emerging_tasks.csv:194 text; relevance.csv:482 (46.0, tier B); not already in leanCertifiedIds. Product: read every cited path:line on f5039c63dc (92 cites, extracted and printed by script) and v1-modules.ts. Domain-term search reproduced on 931,680 lines (git grep -I -P -i, word start, test paths excluded, apps and packages): 0 for nuclear, radiopharm, radioisotop, isotop, radioactiv, radiation, dosimet, gamma, geiger, scintill, technetium, becquerel, thyroid, cardiac; 0 for curie, dosage, PET, SPECT as whole words; half-life 3 lines; dose 14 lines in the five key-cortex files. Onboarding matcher re-run in node: all seven nuclear terms fall back to Consulting. Rating: recount 0 covered, 2 partial (4148, 4163), 15 missing. 4148 tested hard: Inventory page is v1 (/app/inventory under Sales at revenue read, not in V1_HIDDEN_MODULES), receipt via Add Stock Record, disposal via Damaged/Expired or Manual adjustment with a note, stock writes need storefront write (marketplace.controller.ts:161-166, 531-542), a warehouse is required and the Free plan has warehouses 0 (plans.ts:357; 3 and unlimited on the paid plans), quantity is an Int; activity, decay, lot and patient dose are correctly not held; same rating as certified L133r2 19230. 4163 tested: generator is POST documents/.../generate under the class gate operations write (documents.controller.ts:21), reached by Settings > Business profile > Outputs, SOP in the taxonomy (document-taxonomy.ts:224), status options Draft, In Review, Approved, Archived, approval stores approvedAt only; the practice's own procedure is the duty, as certified L125r2 22823. Only the chief technologist holds operations write and settings read; the technologist holds operations read and is not given the generator. roleAccess levels checked against the Staff and Owner presets (team/page.tsx:113-126). ownedEvents booking.: all five emitters read (bookings.service.ts:1939, 691, 713, 735, 760) and the flow bridge pattern /^booking\\./. Completion fan-out (42-day rebook obligation, default CRM feedback task, 3-day review email only when the contact has an email, whatever the price) read and matches the wording; no Do Not Contact claim is made. Absolute-claim scan of every only, no, never, none, nothing, cannot: Incident Report Template and Health & Safety Policy correctly named as existing; Asset Registry panel sends no status (create and delete only); privacy-tier route has no web caller; no ContactMedia writer in the web. D-381, D-395, D-396 (1) and (5), D-399 and OQ-A2-02, -03, -07, OQ-MD-02 read in BUILD-MAP-001.md and WORK-LEDGER.json; the Medical Board fact is quoted from D-396 (5) and is not used as a licensing rule. No radiation, radioactive-material, regulator or technologist-certification rule is claimed; ttNote and licensing are UNVERIFIED. Hidden modules (Continental operations, Community and Marketplace, Connections other than Gmail) not counted as coverage. followups.json (hash verified): no new row, one amendment to L112 FU-ATLAS-TRAINING-PROGRAMME. WORK-LEDGER at f5039c63dc has 361 follow_ups, 106 in_flight, 171 owner_queue; word-start search for radioact, isotop, radiopharm, nuclear, radiation, dose, athlet, sport, sponsor, fitness, training, coach, competition, tournament finds no follow_up row. Draft index over the 226 followups*.json files in 143 folders plus the research drafts reproduces: radiopharm, radioact, isotop and nuclear find no draft; athlet hits TRAINING-PROGRAMME (L112), REPRESENTED-CLIENT and AGENCY-SALE (L063); sport hits GAMING-SCOPE (L030) and INDUSTRY-MATCH-SUBSTRING (L035). All 16 referenced draft ids exist in the batches named. Amendment is additive: L112 covers a programme per client or squad with session progress, not the business's own athlete as subject and not per-competition results; no later batch amends it (only L117, L118, L122 name it). It poses the audience question to the owner without answering it, states no rule, and names no regulator.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Result PASS. No wrong O*NET fact, no wrong gap status, no missed core-duty gap and no invented legal or licensing claim found. 4148 stays partial: a reachable page does keep the received and disposed half of the duty (stock count and adjustments with reason and note), on paid plans only, and the calculation, measurement and patient dose are rated missing and held out by D-395 and D-396 (1). The counter-argument (whole-unit counts say nothing about activity, so the page does little of a radiopharmaceutical record) is a rating judgement, not a fact error, and the row says exactly what is not held.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Wording: 'a booking carries the technologist or the camera, never both' (rows 15239, 4149, 4150). Every Booking carries a serviceId (schema.prisma:3868) and the in-app form always adds a staff member, so a booking can carry both; what is exclusive is the resource the slot check uses (staffId when present, otherwise the service, bookings.service.ts:1371-1373). The sentence also means that two in-app bookings for the one camera by different staff are not refused. Same wording is in certified L133r2.",
+   "fix": "Say 'the slot check uses the staff member when there is one and the service otherwise'."
+  },
+  {
+   "severity": "minor",
+   "text": "Labelling: journey step 7 branch (take the camera or dose calibrator out of use and move patients) and approval 'Take the camera or the dose calibrator out of use' are not marked 'clinical; author judgement', though a failed radiopharmaceutical-equipment check is arguably a radiation-safety judgement. Other clinical branches are marked.",
+   "fix": "Mark both 'author judgement, no rule was checked (ttNote)'."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote says Settings > Compliance 'lists messaging and call-recording consents'; the page filters consent records by channel Email, SMS, WhatsApp and Call (compliance/page.tsx:174-178), so 'call' is a channel, not call-recording specifically. The conclusion (none is a consent to a study) is unaffected. Same sentence is in certified L120r2 and L123.",
+   "fix": "Say 'consent records by channel (email, SMS, WhatsApp, call)'."
+  },
+  {
+   "severity": "minor",
+   "text": "'paid plan only' for stock: the Free plan is warehouses 0 and the code comment says it is also the fallback for an expired trial; a trial plan was not read. Substance holds.",
+   "fix": "none required."
+  }
+ ]
+}
