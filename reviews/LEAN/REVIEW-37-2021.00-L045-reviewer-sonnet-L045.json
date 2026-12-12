@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L045",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-2021.00-L045.json",
+  "sha256": "077d717153de2013328b4c0ea8d19392bd138deb177315423296f545c5c937da"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7b087af89859b0aa65b538a02d7e65d65e52bbab0e6d6875917de62673a799b1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK; origin/main re-fetched (author head 6a2912030 resolves). Every path:line cite resolves in range (script check, 0 out of range) and the decorators and lines were read. O*NET checked independently against the pinned CSVs by script: every task id, text, type, IM importance, task_statements and task_ratings row number, every software row (name, Hot Technology mark, category, row), the occupation_data and relevance rows, and the left-out task importances all match. Counts 0 covered / 10 partial / 0 missing match the rows. Hidden modules (Fixed assets, Continental operations, Flows and automations, KEY flows, Evidence) are named only as hidden. Absolute claims tested and true: no pesticide, fumig, bait, rodent or termite product code (the 'termite' hit is shortTermItems); no licenceNumber, applicator, reentry, dilution or activeIngredient field; Product has no unit of measure; InventoryStock.quantity is Int; QuoteItem.quantity is Float; the stockMovement and inventoryStock writers are only in the files named (continental-ops, google-drive, marketplace, store-order); ContactMedia is created only at crm-import.service.ts:706; no booking recurrence; no apps/web caller of the dispatch board; Inventory is reachable at /app/inventory. Quote create, send-email, public accept and convert routes are as cited; booking.created/completed/cancelled and quote.created/sent/accepted have real emitters and the bridge forwards booking. and quote.; field_service. and dispatch. hints have no emitter, as stated. 'pest control' matches no template keyword. Approvals null limits with human roles; licensing and T&T UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Record 'Vehicle and sprayer register' says product: 'expenses only', and gap row 7979 says not held: the truck and sprayer as records, citing only the absence of a Vehicle model and hidden Fixed assets. The Asset Registry (Settings > Business profile > Business Genome > Asset Registry, business-genome-tab.tsx:160, 387; BusinessAsset type EQUIPMENT with name, identifier, expiresAt, schema.prisma:839-862) is reachable in v1 and can hold a truck or sprayer with an expiry date. It has no per-asset service or calibration schedule, so the partial status holds, but 'expenses only' is too absolute. The followups.json already references the L041 Asset Registry amendment.",
+   "fix": "Name the Asset Registry as the workaround in 7979 and in the register's basis, keeping 'no service or calibration schedule' as the gap."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked: the new row FU-ATLAS-CHILDCARE-DAY and FU-ATLAS-PESTICIDE-USE-RECORD are both absent from WORK-LEDGER (361 follow_ups) and from every followups/followups-r2 in lean-L0* and RP-DOSSIER-PURPOSE; the closest drafts are FU-ATLAS-ANIMAL-RECORD (animals, L022), FU-ATLAS-SERVICE-CONSENT and FU-ATLAS-INCIDENT (amendments only), FU-ATLAS-REFRIGERANT-LOG (refrigerant only), and none holds a child as subject of care with sign-in/out and day record, or a per-job pesticide application and station register. Both rows are novel. Citations accurate: D-395 at BUILD-MAP-001.md:1400 and D-396 at :1401; OQ-A2-03 open (see the minor finding on its scope); H1-E8-RELATIONSHIP-SCHEMA/CAREGIVER-SERVER/CAREGIVER-WEB at PROGRAMME-PLAN-001.json:2739/2773/2915 and H1-E3-DISPATCH-SCHEMA/BOARD-SERVER/CREW-ACCESS-SERVER/PROOF-PHOTO-SERVER/BOARD-WEB at 1820/1855/1924/1960/2068, all status todo; FU-ATLAS-REFRIGERANT-LOG exists in the research drafts and is described correctly; FU-ATLAS-PRESET-SCOPES and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN are filed in WORK-LEDGER.",
+   "fix": "none"
+  }
+ ]
+}

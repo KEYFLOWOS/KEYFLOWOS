@@ -1,0 +1,134 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A060-r1",
+  "ledgerSequence": "A060",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L045",
+  "timestampUtc": "2026-12-12T07:30:22Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L045",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-9011.00",
+    "37-2021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-9011.00",
+      "title": "Childcare Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L045",
+      "authorBatch": "L045",
+      "payload": {
+        "file": "LEAN-39-9011.00-L045.json",
+        "sha256": "73e8a33b1586e3abbec8ec497e39b3ae4387721bd3823f3094efd7cee3b5fec2",
+        "bytes": 36377,
+        "driveFileId": "1egObLxkNRaj8ysueVoljFgL4-4VU1PfZ",
+        "receiptFile": "LEAN-39-9011.00-L045-receipt.json",
+        "receiptSha256": "a2ade3e56eb7924eb069ac00c1dbcd68a00a97fcb0a2847e38663ddace07d730",
+        "receiptDriveFileId": "1Ksml3CRlrjL9sE6BFQtXmdmRoPKKADyC"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L045",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-9011.00-L045-reviewer-sonnet-L045.json",
+        "sha256": "e4e0a3780b75201c8187bf8b852562a9bdce01dee042d8e192526d05e83117c3",
+        "branchPath": "reviews/LEAN/REVIEW-39-9011.00-L045-reviewer-sonnet-L045.json",
+        "driveFileId": "1Gnl3kti9YkwJD_xdA4zX9llszvrhon5p",
+        "receiptSha256": "e06ee5cb2c58dc274ebcefc21d0b34be84a272557e54632a0c7cc454396bc805",
+        "receiptDriveFileId": "1ZMAEHGNpPrSKHTtCgHGpMWnk5R8trp4-",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: OQ-A2-03 asks about the note rule for strict-tier businesses and for salons and spas, not childcare, so the dossier's link to it (and FU-ATLAS-CHILDCARE-DAY's) is loose; it is the nearest open question only.",
+          "Reviewer minor note: the approvals row says consent covers 'messaging only', but row 18762 rightly says recording too."
+        ]
+      }
+    },
+    {
+      "id": "37-2021.00",
+      "title": "Pest Control Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L045",
+      "authorBatch": "L045",
+      "payload": {
+        "file": "LEAN-37-2021.00-L045.json",
+        "sha256": "077d717153de2013328b4c0ea8d19392bd138deb177315423296f545c5c937da",
+        "bytes": 32831,
+        "driveFileId": "1WiNG0QIOHOtq0oARwR0GWTWov3hntx2H",
+        "receiptFile": "LEAN-37-2021.00-L045-receipt.json",
+        "receiptSha256": "16a3c0685c8a317f430c8c627f90d48e76658140dd1ae46812c03721e896bc23",
+        "receiptDriveFileId": "1p2mtxXoVq7dL3NcDhg2ZFcoFp_nPLdbq"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L045",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-37-2021.00-L045-reviewer-sonnet-L045.json",
+        "sha256": "f62fc6b4e5c5ed23ab1c1e69fa54bfde7f3cf5deda1bd74ad11ba4ba50df1c43",
+        "branchPath": "reviews/LEAN/REVIEW-37-2021.00-L045-reviewer-sonnet-L045.json",
+        "driveFileId": "1FO1a8kgljxMncW2InQGH2evB6Ef0dnE-",
+        "receiptSha256": "4a4410de723f3bb209849b47472f2abe5dc0662f8f5055bff5cb2f7d6f1f7b31",
+        "receiptDriveFileId": "1-LlUyhdf_2uwP7g2WuCHnXXYRLBeKqs_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: 'Vehicle and sprayer register: expenses only' (and gap row 7979) is too absolute; the Asset Registry (Settings > Business profile > Business Genome > Asset Registry; BusinessAsset type EQUIPMENT with identifier and expiry) is reachable in v1 and can hold a truck or sprayer. It has no per-asset service or calibration schedule, so the partial status still holds."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L045-followups.json",
+    "sourceFile": "followups.json (batch folder L045)",
+    "sha256": "7b087af89859b0aa65b538a02d7e65d65e52bbab0e6d6875917de62673a799b1",
+    "driveFileId": "1jyKdAHGG4-btx4mTPFECmTUiuT_Ovwub",
+    "receiptSha256": "f43627aef9b4d7a4de6afb54694c04b13a85986ede97eff00dbae617c56524b1",
+    "receiptDriveFileId": "1_QKzMLI4GunoEDDS5P51sd8iXAvjSJ4-",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "This batch drafts two new FU rows, FU-ATLAS-CHILDCARE-DAY and FU-ATLAS-PESTICIDE-USE-RECORD, and amends no earlier draft (per followups.json rows, amendsDrafts and referencedNotRedrafted).",
+      "Reviewer minor note bearing on FU-ATLAS-CHILDCARE-DAY: OQ-A2-03 asks about strict-tier and salon/spa notes, not childcare, so the link is loose."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 88,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A059-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 90
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

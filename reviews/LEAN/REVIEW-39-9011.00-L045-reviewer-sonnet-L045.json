@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L045",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-9011.00-L045.json",
+  "sha256": "73e8a33b1586e3abbec8ec497e39b3ae4387721bd3823f3094efd7cee3b5fec2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7b087af89859b0aa65b538a02d7e65d65e52bbab0e6d6875917de62673a799b1"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK; origin/main re-fetched (author head 6a2912030 resolves). Every path:line cite resolves in range (script check, 0 out of range) and the decorators and lines were read. O*NET checked independently against the pinned CSVs by script: every task id, text, type, IM importance, task_statements and task_ratings row number, every software row (name, Hot Technology mark, category, row), the occupation_data and relevance rows, and the left-out task importances all match. Counts 0 covered / 12 partial / 0 missing match the rows. v1 visibility: Contact network, Client portal, Flows and automations, Evidence, Projects, Time tracking and Team performance are named only as hidden and no row relies on one. Document generation (Health & Safety Policy, Incident Report Template, Liability Waiver) is correctly Settings > Business profile > Outputs, at operations write through the class-level HiddenModuleWrites('legal','operations') (documents.controller.ts:21), and the dossier does not repeat the L038 'writes are hidden' error. Absolute claims tested and true: no allerg/medication/immunis/vaccin field (only the healthcare-privacy guard and a memory eval); Contact has phone, secondary phone and ageGroup but no birth field; BookingStatus has no checked-in state; CalendarEvent and Booking have no recurrence field; the caregiver routes (relationship-crm.controller.ts:77,107,125) have no apps/web caller; log-communication has no caller outside client.ts; the overlap check is per staff or per service (bookings.service.ts:1373) and Booking has one contactId; 'daycare', 'day care', 'nursery school', 'childcare', 'preschool' match no industry-template keyword and fall to consulting. roleAccess levels match the canonical vocabulary and the Staff preset (team/page.tsx:114,126); approvals have null limits and named human roles; ownedEvents [] is honest; licensing and T&T are UNVERIFIED with no legal claim made.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "OQ-A2-03 asks the note rule for strict-tier businesses and for salons and spas; the dossier and FU-ATLAS-CHILDCARE-DAY say it governs 'the rule for other businesses' / a childcare business. It is the nearest open question but does not name childcare. D-395 (BUILD-MAP-001.md:1400) and D-396 (:1401) are cited accurately.",
+   "fix": "Optionally say 'nearest open question' or note that childcare is not named in OQ-A2-03."
+  },
+  {
+   "severity": "minor",
+   "text": "Approvals row 'outing' says consent records cover messaging only, while the 18762 gap row says messaging and recording only. ConsentRecord.consentType lists call_recording too (schema.prisma:11397); the gap row is the accurate one.",
+   "fix": "Align the approvals text."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked: the new row FU-ATLAS-CHILDCARE-DAY and FU-ATLAS-PESTICIDE-USE-RECORD are both absent from WORK-LEDGER (361 follow_ups) and from every followups/followups-r2 in lean-L0* and RP-DOSSIER-PURPOSE; the closest drafts are FU-ATLAS-ANIMAL-RECORD (animals, L022), FU-ATLAS-SERVICE-CONSENT and FU-ATLAS-INCIDENT (amendments only), FU-ATLAS-REFRIGERANT-LOG (refrigerant only), and none holds a child as subject of care with sign-in/out and day record, or a per-job pesticide application and station register. Both rows are novel. Citations accurate: D-395 at BUILD-MAP-001.md:1400 and D-396 at :1401; OQ-A2-03 open (see the minor finding on its scope); H1-E8-RELATIONSHIP-SCHEMA/CAREGIVER-SERVER/CAREGIVER-WEB at PROGRAMME-PLAN-001.json:2739/2773/2915 and H1-E3-DISPATCH-SCHEMA/BOARD-SERVER/CREW-ACCESS-SERVER/PROOF-PHOTO-SERVER/BOARD-WEB at 1820/1855/1924/1960/2068, all status todo; FU-ATLAS-REFRIGERANT-LOG exists in the research drafts and is described correctly; FU-ATLAS-PRESET-SCOPES and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN are filed in WORK-LEDGER.",
+   "fix": "none"
+  }
+ ]
+}
