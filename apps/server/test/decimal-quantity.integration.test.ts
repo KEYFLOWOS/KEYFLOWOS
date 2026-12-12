@@ -815,11 +815,11 @@ describe('P108 DECIMALS-SERVER: 4. All document write paths (Quote, Convert, Inv
       include: { items: true },
     });
     expect(genInv.status).toBe('SENT');
-    expect(genInv.total).toBe(250);
-    expect(genInv.subtotal).toBe(250);
+    expect(Number(genInv.total)).toBe(250);
+    expect(Number(genInv.subtotal)).toBe(250);
     expect(genInv.items).toHaveLength(1);
     expect(genInv.items[0].quantity).toBe(2.5);
-    expect(genInv.items[0].total).toBe(250);
+    expect(Number(genInv.items[0].total)).toBe(250);
 
     // Cancel first schedule so it doesn't interfere, then test schedule whose product flips to tracked before run
     await db.recurringInvoice.update({ where: { id: scheduleId }, data: { status: 'CANCELLED' } });
