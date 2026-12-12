@@ -915,7 +915,7 @@ def t_d52_lean_ledger(d):
     open(os.path.join(p, "R.json"), "wb").write(raw)
     h = hashlib.sha256(raw).hexdigest()
     def ent(**over):
-        x = {"id": "43-3031.00", "authorSession": "S-author", "payload": {"file": "L.json", "sha256": pay}, "leanCheck": "LEAN_OK",
+        x = {"id": "41-2031.00", "authorSession": "S-author", "payload": {"file": "L.json", "sha256": pay}, "leanCheck": "LEAN_OK",
              "review": {"session": "S-rev", "model": "sonnet", "result": "PASS", "file": "R.json", "sha256": h}}
         x.update(over); return x
     def run_(n, x, rec="S-recorder", ts="2026-12-12T02:00:00Z", twice=False):
@@ -931,14 +931,15 @@ def t_d52_lean_ledger(d):
             shutil.rmtree(dd, ignore_errors=True)
     ok, n_ok, v1_ok = run_(990, ent())
     base_v1 = state(d)["v1"]["covered"]
+    base_lean = state(d)["v1_leanCertified"]["covered"]
     selfr = run_(991, ent(review={"session": "S-author", "model": "sonnet", "result": "PASS", "file": "R.json", "sha256": h}))[0]
     selfrec = run_(992, ent(), rec="S-author")[0]
     badsha = run_(993, ent(payload={"file": "L.json", "sha256": "0" * 64}))[0]
     early = run_(994, ent(), ts="2026-12-11T00:00:00Z")[0]
     dbl = run_(995, ent(), twice=True)[0]
-    good = ("LEAN" not in ok and n_ok == 1 and v1_ok == base_v1 and "LEAN_SELF_REVIEW" in selfr and "LEAN_SELF_RECORDED" in selfrec
+    good = ("LEAN" not in ok and n_ok == base_lean + 1 and v1_ok == base_v1 and "LEAN_SELF_REVIEW" in selfr and "LEAN_SELF_RECORDED" in selfrec
             and "LEAN_REVIEW_MISMATCH" in badsha and "LEAN_BEFORE_DECISION" in early and "LEAN_DOUBLE" in dbl)
-    return good, f"counted {n_ok}, breadth unchanged {v1_ok == base_v1}; refusals: self review, self record, payload mismatch, early, double"
+    return good, f"counted {n_ok} (base {base_lean}), breadth unchanged {v1_ok == base_v1}; refusals: self review, self record, payload mismatch, early, double"
 
 
 @case("LC-D50: from round 3 a HOLD rests only on [REGRESSION], [SWEEP:earlier review] or [CRITICAL]; anything else is refused")
