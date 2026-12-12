@@ -43,7 +43,13 @@ const mockRedis = {
 
 const mockModelGateway = {
   complete: vi.fn(),
+  trackAndComplete(businessId: string, _u: unknown, _f: string, req: any) {
+    return this.complete({ businessId, ...req });
+  },
   streamComplete: vi.fn(),
+  trackAndStream(businessId: string, _u: unknown, _f: string, req: any) {
+    return this.streamComplete({ businessId, ...req });
+  },
 };
 
 const mockContextSnapshot = {

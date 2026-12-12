@@ -30,6 +30,12 @@ function makeHarness(opts: {
         yield chunk;
       }
     }),
+    trackAndComplete(businessId: string, _u: unknown, _f: string, req: any) {
+      return this.complete({ businessId, ...req });
+    },
+    trackAndStream(businessId: string, _u: unknown, _f: string, req: any) {
+      return this.streamComplete({ businessId, ...req });
+    },
   };
 
   const db = {

@@ -98,12 +98,15 @@ const mockModelGateway = {
     },
     fallbackUsed: false,
   }),
-  trackAndComplete: vi.fn(function (this: any, _b: string, _u: unknown, _f: string, req: any) {
-    return this.complete(req);
-  }),
+  trackAndComplete(businessId: string, _u: unknown, _f: string, req: any) {
+    return this.complete({ businessId, ...req });
+  },
   streamComplete: vi.fn().mockImplementation(async function* () {
     yield { content: 'Focus on retention.' };
   }),
+  trackAndStream(businessId: string, _u: unknown, _f: string, req: any) {
+    return this.streamComplete({ businessId, ...req });
+  },
   getProviderHealth: vi.fn(),
 };
 

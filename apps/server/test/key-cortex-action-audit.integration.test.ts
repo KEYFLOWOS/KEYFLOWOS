@@ -1417,7 +1417,11 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
     const pipeline = new KeyCortexQueryPipelineService(
       {
         complete: async () => ({ content: 'ok', provider: 'openai', model: 'stand-in', usage: { totalTokens: 1, estimatedCost: 0 }, fallbackUsed: false }),
+        trackAndComplete: async () => ({ content: 'ok', provider: 'openai', model: 'stand-in', usage: { totalTokens: 1, estimatedCost: 0 }, fallbackUsed: false }),
         streamComplete: async function* () {
+          yield { content: 'ok', provider: 'openai', model: 'stand-in' };
+        },
+        trackAndStream: async function* () {
           yield { content: 'ok', provider: 'openai', model: 'stand-in' };
         },
       } as any,
@@ -1795,6 +1799,10 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
     const pipeline = new KeyCortexQueryPipelineService(
       {
         complete: async (request: { messages: Array<{ role: string; content: string }> }) => {
+          prompts.push(request.messages.map((m) => ({ role: m.role, content: String(m.content ?? '') })));
+          return { content: 'v19c answer', provider: 'openai', model: 'stand-in', usage: { totalTokens: 1, estimatedCost: 0 }, fallbackUsed: false };
+        },
+        trackAndComplete: async (_b: string, _u: unknown, _f: string, request: { messages: Array<{ role: string; content: string }> }) => {
           prompts.push(request.messages.map((m) => ({ role: m.role, content: String(m.content ?? '') })));
           return { content: 'v19c answer', provider: 'openai', model: 'stand-in', usage: { totalTokens: 1, estimatedCost: 0 }, fallbackUsed: false };
         },
@@ -3465,6 +3473,11 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
           : { content: 'v19c answer over the tool results', provider: 'openai', model: 'stand-in' },
       ),
       streamComplete: async function* () {
+        for (const [index, c] of calls.entries()) {
+          yield { toolCall: { index, id: c.id, name: c.function.name, argumentsDelta: c.function.arguments }, provider: 'openai', model: 'stand-in' };
+        }
+      },
+      trackAndStream: async function* () {
         for (const [index, c] of calls.entries()) {
           yield { toolCall: { index, id: c.id, name: c.function.name, argumentsDelta: c.function.arguments }, provider: 'openai', model: 'stand-in' };
         }
