@@ -36,7 +36,8 @@
   "AG-ADMIT-20261210-A010-r1.json",
   "CG-FREEZE-20261210-A016-r1.json",
   "CL-ADMIT-20261211-A011-r1.json",
-  "CL-ADMIT-20261211-A012-r1.json"
+  "CL-ADMIT-20261211-A012-r1.json",
+  "CL-ADMIT-20261212-A013-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -196,28 +197,28 @@
   }
  },
  "admittedSinceBaseline": {
-  "total": 570,
-  "onet": 111,
+  "total": 571,
+  "onet": 112,
   "global": 459
  },
  "v1": {
-  "covered": 704,
+  "covered": 705,
   "denominator": 2211,
-  "percent": 31.8408
+  "percent": 31.886
  },
  "v2_withPairedNames": {
-  "covered": 816,
+  "covered": 817,
   "denominator": 2666,
-  "percent": 30.6077,
+  "percent": 30.6452,
   "pairedNamesCovered": 112,
   "pairedNamesPending": 343
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 17,
+  "covered": 19,
   "denominator": 2211,
-  "percent": 0.7689,
-  "admittedDepthPending": 687,
+  "percent": 0.8593,
+  "admittedDepthPending": 686,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
@@ -508,6 +509,14 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": 704
+  },
+  {
+   "file": "CL-ADMIT-20261212-A013-r1.json",
+   "before": 704,
+   "after": 705,
+   "admitted": 1,
+   "reversed": 0,
+   "declaredAfter": 705
   }
  ],
  "admittedIds": [
@@ -533,6 +542,7 @@
   "29-2072.00",
   "31-9092.00",
   "43-4161.00",
+  "43-5071.00",
   "49-9098.00",
   "51-8091.00",
   "51-8092.00",
@@ -1213,7 +1223,9 @@
   "31-9092.00",
   "43-4161.00",
   "43-4171.00",
-  "43-6013.00"
+  "43-5071.00",
+  "43-6013.00",
+  "53-7065.00"
  ],
  "depthFrozen": [
   {
