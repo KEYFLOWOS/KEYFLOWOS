@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L116",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1014.00-L116.json",
+  "sha256": "f40bde53d835594ede0bc920f27ce676863d7bbde93475e240794396b8603c3f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "eb918168e14f06958150763919f64467c02eef48b44c7cf1103c6c0e3b3e0f79"
+ },
+ "result": "PASS",
+ "checked": "Mental health counselors (21-1014.00): sha256 verified; lean_check LEAN_OK. By script against the pinned CSVs: all 27 task rows (task_statements.csv:5521-5547, all Core, none Supplemental), ids, texts, types and IM importances with both row numbers; the 10 listed tools of 20 (software_skills.csv:18336-18355) with the 7 Hot rows (none In Demand) and the 10 left-out names; emerging_tasks.csv:122 (revision of 1593) and :123 (new administrative task); occupation_data.csv:277; relevance.csv:277 (53.0, B). Product on origin/main c29862dc1: about 100 distinct cited spans read, including Only their book (team/page.tsx:615 inside 607-616), Front desk and Staff presets, contact form Status, Lifecycle Stage, Tags, Source and Structured Custom Fields, contact search fields (name, email, phone, company, job title, city, country, source, tags; custom fields excluded) and smart-list filters (status, tags, source, age), My Book view, Bookings > Performance, the contact bookings tab, Next Scheduled Interaction turned into a task, ContactRelationship API-only (network-tab-panel imported by no page; crm_network hidden), logCommunication defined and called by no page, ConsentRecord types, the privacy tier route with no web caller, no read-access log (only a connector tool name), completion invoice conditions (bookings.service.ts:980, 983, 997; createInvoiceForService creates a DRAFT, quantity 1), review-request scheduling (not tied to price), no-show path, Gmail send. The scopeSearchNote counts re-run by grep on the tree: mental health 1, crisis 7, therapist 14 (all MECHANISM-MAP.json), counsell, counselor, psychother and suicid none, all as stated. The onboarding matcher re-run by script: mental health counselor, counseling practice, therapist and psychotherapy fall to Consulting; counsellor and counselling score Retail through sell, as stated. Rating recount by script: 0 covered, 8 partial (1591, 18484, 18485, 1602, 1607, 1605, 1609, 18486) and 19 missing, equal to the required split; rows 1594, 1598 and 1610 read closely (1594 is missing by D-395/D-396 with the note that clinical text can be typed into a note called a risk, not coverage; 1598 is a care plan, missing; 1610 medications, missing) and consistent with L114 (21-1022.00: counselling, plan modification and programme tasks missing; referral, coordination, group organisation and supervision-by-assignment partial); L101 and L105 predate the strict rating rule (16 and 12 partial) and are not used as the standard. ownedEvents booking. only, emitted. roleAccess: the counsellor relies on no document generator and holds operations none; only the practice owner holds operations write and settings read for it. D-395 note rule quoted correctly. No unsourced licensing, safety or regulated claim (ttNote and licensing UNVERIFIED). No truncated string (script). followups.json: sha256 verified; origin/main still c29862dc1 after git fetch (read only via git archive into the scratchpad, no checkout). WORK-LEDGER on main has 361 follow_ups, 106 in_flight, 171 owner_queue (counts match the file) and no row about instalments, payment plans, orthodontics, counselling, crisis or sliding fees. Every FU id named in either dossier or in followups.json exists as a draft row in an earlier lean-L0*/L1* followups file or as a filed WORK-LEDGER row (script). FU-ATLAS-INSTALMENT-PLAN is a single L002 row; no earlier file amends it (referenced only, e.g. L014, L016, L019, L061, L064, L086, L104), so the L116 amendment is additive; it overlaps L054 INSURED-REPAIR (payer shape), L104 SLIDING-FEE-SCALE and L061 PROGRESS-CLAIM only by reference and defers the insurer share to them.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong fact, wrong status or missed core gap found. Every absolute claim I could test held: scopeSearchNote counts (mental health 1, crisis 7, therapist 14, the other four none), custom fields not searched or filtered (use-database-state.ts:480-490), ContactRelationship and logCommunication API-only, privacy tier route with no web caller, no read-access log, one contact per booking, rebook always 42 days, Complete only on CONFIRMED, Gmail has no attachment. Row 1594 (missing) next to row 18484 (partial) is consistent: 18484 is rated on the non-clinical half, 1594 on the clinical record held out by D-395/D-396, and the dossier says so. Follow-up verdicts: no new row and no amendment is correct; every non-clinical gap maps to an existing draft (JOINT-SESSION, SLIDING-FEE-SCALE, SLOT-CAPACITY, PROGRAMME-PARTICIPATION, INTERACTION-LOG, RECORD-FILING, WORK-ASSIGNMENT, MEETING-SCHEDULE, QUESTIONNAIRE, CONTACT-FIELD-FILTER, STAFF-FILE, REBOOK-INTERVAL, REPEAT-BOOKING, INDUSTRY-MATCH-SUBSTRING, MEMBER-SIGN-IN-SECURITY) or a planned item that exists on main at the cited line, and CLIENT-ERRAND-LOG correctly does not apply.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "billingNote says the completion invoice is 'at the service's full price'; the code nets any booking deposit (bookings.service.ts:994-1000, 'balance after deposit'). The same sentence's condition 'a balance is left' already implies it.",
+   "fix": "Say 'at the service's price less any deposit already invoiced'."
+  },
+  {
+   "severity": "minor",
+   "text": "18485 and 1607 say a StaffMember holds skills 'as names only'; the Skill model has name, category and description (schema.prisma:3843-3856). Substance (no licence, expiry, hours or credits) is right.",
+   "fix": "Say 'skills as names with a category'."
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A131-r1",
+  "ledgerSequence": "A131",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L116",
+  "timestampUtc": "2026-12-12T17:48:15Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L116",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1023.00",
+    "21-1014.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1023.00",
+      "title": "Orthodontists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L116",
+      "authorBatch": "L116",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1023.00-L116r2.json",
+        "sha256": "58bed21d02f705c9819d96a3e1a2bfa0c4720c59ad95bb0e0231098f5002787e",
+        "bytes": 66017,
+        "driveFileId": "19z44Xyat6_4M-OVs0tSi1IjTjSWjQ3yW",
+        "receiptFile": "LEAN-29-1023.00-L116r2-receipt.json",
+        "receiptSha256": "85bcaa52456504029f99918fc23a4f83d06047798e4b46bb20886839e26505eb",
+        "receiptDriveFileId": "1eQeq2BrgMqofZnaf69ffzWfHQ_LUrvux"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L116",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1023.00-L116r2-reviewer-sonnet-L116.json",
+        "sha256": "aee3917e2c7bf1e87f50afca15b589334fccdc7d05722bdec60640219eefe240",
+        "branchPath": "reviews/LEAN/REVIEW-29-1023.00-L116r2-reviewer-sonnet-L116.json",
+        "driveFileId": "1spOFhz1QonikWkB7Jzs_kJ1chZ1bBThb",
+        "receiptSha256": "b4421cd6982915bbeebbecf39b06c167dd9667521ae965872bf6090201eab31d",
+        "receiptDriveFileId": "1lzBlLkkcfldOC3jnhgV8rqhloW1cQz3e",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.7, relevance.csv:416). The r1 payload (LEAN-29-1023.00-L116.json, sha256 2956d06a71263dfd7b52ce3cbd0f5aead679514364e345c01b642ea92973eaa6, not certified and not uploaded) was held by the same reviewer: the scopeStatement and row 7734 said \"'retainer' matches only the business retainer-agreement module\", but the word also appears on the v1 Recurring tab of Sales (recurring-panel.tsx:532, 781, 786) and in the Consulting industry template's Monthly Retainer packages (industry-templates.ts:125-130). The fix: the author corrected it as r2 (revision {of L116, r 2}): a scripted search finds 'retainer' on 295 lines in 41 files (tests excluded), every one a business or billing retainer, listed in row 7734 and named in the scopeStatement; the 'dental' and 'braces' hits are explained (substrings in code comments, 'belt and braces' comments and JSON-repair code); row 7738 says a Service deposit is netted off the booking's completion invoice; skills carry a name, a category and a description; row 7737 says the rebook reminder needs a contact. Ratings are unchanged. The same reviewer passed r2 (recheck on origin/main c29862dc1). Scope: rated for a small private orthodontic practice using KEYFLOW as its non-clinical system; clinical rows are missing under the rating rule or D-395/D-396. Rated set: all 11 Core tasks (O*NET lists no Supplemental task). Gaps (from the r2 dossier): 2 partial (7738, 7740), 9 missing (7734, 7735, 7733, 7732, 7737, 23973, 7736, 7739, 7741); 0 covered. Pre-certification fix, not a supersession: 29-1023.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor on r2, left as a note: the 'dental' sentence omits the word 'accidentally' (4 of the 8 comment lines) beside 'accidental' and 'incidental'; the substance (no word of its own, only comments) is right.",
+          "Reviewer minors on r1 (a Service deposit is netted off the completion invoice, for row 7738 and the INSTALMENT-PLAN amendment; skills carry a category as well as a name) were addressed in r2; they stay in the r1 HOLD review as backlog.",
+          "Clinical content is held out under D-395/D-396."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1023.00-L116-reviewer-sonnet-L116.json",
+          "result": "HOLD",
+          "sha256": "57dc14d3d63c430bd8485fc3788b8a671fbd5a9a03c233554e4c707e08a3ff64",
+          "payloadSha256": "2956d06a71263dfd7b52ce3cbd0f5aead679514364e345c01b642ea92973eaa6",
+          "branchPath": "reviews/LEAN/REVIEW-29-1023.00-L116-reviewer-sonnet-L116.json",
+          "driveFileId": "1qxUXhHzt0VYO2Z-oYJ7rwQsZZ_j3pJDf",
+          "receiptSha256": "f7260bcb34ef3fb102cd5424dd5e3be08f76c88b88a04a4edd525752f2301707",
+          "receiptDriveFileId": "11DxfCYPOrumzifNUvsIl8qjMeDKDd50g"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1023.00-L116r2-reviewer-sonnet-L116.json",
+          "result": "PASS",
+          "sha256": "aee3917e2c7bf1e87f50afca15b589334fccdc7d05722bdec60640219eefe240",
+          "payloadSha256": "58bed21d02f705c9819d96a3e1a2bfa0c4720c59ad95bb0e0231098f5002787e"
+        }
+      }
+    },
+    {
+      "id": "21-1014.00",
+      "title": "Mental Health Counselors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L116",
+      "authorBatch": "L116",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-1014.00-L116r2.json",
+        "sha256": "2139126ba4b578aa5a620fc42dc439a6b37b68456639816d5dcab3e296318d7e",
+        "bytes": 104239,
+        "driveFileId": "1yY50Ch9MAOS04LuB3ruk5n7JwwTU4PiM",
+        "receiptFile": "LEAN-21-1014.00-L116r2-receipt.json",
+        "receiptSha256": "88a3744078080769a47219b7f857f27e06bf53a020740e57dce3351e88435253",
+        "receiptDriveFileId": "1Vz6ZJ2lp2P9e6AmDxYJLJ4IIoJW9l4vS"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L116",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1014.00-L116r2-reviewer-sonnet-L116.json",
+        "sha256": "e83c1ab06fdecfbb11026a73bc2e8bb6830f7768462035fa16570478fc0a62ab",
+        "branchPath": "reviews/LEAN/REVIEW-21-1014.00-L116r2-reviewer-sonnet-L116.json",
+        "driveFileId": "1E4ZZFWgEbjNWOYKoU5J5a-6nSWeMIxMq",
+        "receiptSha256": "84eeaf3ff4ad4272341f69406fa75ee69b5d4daf09e5ee419b6ef4f4368fc8c5",
+        "receiptDriveFileId": "1gwCUXcrYS98rNf18EkUn3KaZHOoSRrRY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.0, relevance.csv:277). The r1 payload (LEAN-21-1014.00-L116.json, sha256 f40bde53d835594ede0bc920f27ce676863d7bbde93475e240794396b8603c3f, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a billingNote saying a completed session is invoiced at the service's 'full price', where the code nets any deposit (bookings.service.ts:994-1000); we certify no false claim. The r2 change (revision {of L116, r 2}): the billingNote says the completion invoice is the service's price less any deposit; rows 18485 and 1607 say skills carry a name, a category and a description (schema.prisma:3843-3847). Ratings are unchanged. The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it. Scope: rated for a small private counselling practice; clinical content is held out under D-395/D-396. Rated set: all 27 tasks (all Core; O*NET lists no Supplemental task). Gaps (from the r2 dossier): 8 partial (1591, 18484, 18485, 1602, 1607, 1605, 1609, 18486), 19 missing (1592, 1595, 23908, 18483, 20402, 1593, 1594, 1598, 1596, 1606, 1604, 1600, 1608, 1597, 23909, 1610, 1603, 1612, 1601); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 21-1014.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (billingNote 'full price' where the code nets any deposit; skills said to be names only) were repaired in r2; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Clinical content is held out under D-395/D-396."
+        ],
+        "priorReview": {
+          "file": "REVIEW-21-1014.00-L116-reviewer-sonnet-L116.json",
+          "result": "PASS",
+          "sha256": "c7ae4c186ca5112577ecb4fa13c787ee21097a3c52c2bbfae943570eb9399f75",
+          "payloadSha256": "f40bde53d835594ede0bc920f27ce676863d7bbde93475e240794396b8603c3f",
+          "branchPath": "reviews/LEAN/REVIEW-21-1014.00-L116-reviewer-sonnet-L116.json",
+          "driveFileId": "1HQ4tT0Qv2m0xdbPBGGvLRWDgHHeRDTI1",
+          "receiptSha256": "61fa0ad96cb3272d207e23fadc9d47e222b5bb42ebfa65a204293a81ddca02a1",
+          "receiptDriveFileId": "10V2mP6QdMfsSlCUDkowhwPi-uQPcJCIQ",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-1014.00-L116r2-reviewer-sonnet-L116.json",
+          "result": "PASS",
+          "sha256": "e83c1ab06fdecfbb11026a73bc2e8bb6830f7768462035fa16570478fc0a62ab",
+          "payloadSha256": "2139126ba4b578aa5a620fc42dc439a6b37b68456639816d5dcab3e296318d7e"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L116-followups.json",
+    "sourceFile": "followups.json (batch folder L116)",
+    "sha256": "eb918168e14f06958150763919f64467c02eef48b44c7cf1103c6c0e3b3e0f79",
+    "driveFileId": "16q-SrKHuxMHqOHQ1u87qi0vZ0-KpGR9J",
+    "receiptSha256": "5684adb235e810d08324475569f26f6ee6ed02d6a3a63c8c88bbceab2c91db38",
+    "receiptDriveFileId": "1GuR-NOw-uIe5gXZpAoo78I_hMM3uIVs3",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer: FU-ATLAS-INSTALMENT-PLAN (L002): an orthodontic treatment contract, with a down payment and monthly payments tied to the accepted quote, the balance shown, a parent as payer, missed instalments, and an early end or transfer.",
+      "followups.json is the batch's follow-up file, recorded as LEAN-L116-followups.json. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:416 and :277); tier B counts as tier A does in v1_leanCertified.",
+    "29-1023.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 21-1014.00 r1 passed and was corrected as r2 so that no false billing claim is certified (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row. One amendment, accepted by the reviewer: FU-ATLAS-INSTALMENT-PLAN (L002): an orthodontic treatment contract, with a down payment and monthly payments tied to the accepted quote, the balance shown, a parent as payer, missed instalments, and an early end or transfer.",
+    "followups.json is the batch's follow-up file, recorded as LEAN-L116-followups.json. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 230,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A130-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 232
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

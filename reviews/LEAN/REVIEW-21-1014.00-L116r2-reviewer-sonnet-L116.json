@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L116",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1014.00-L116r2.json",
+  "sha256": "2139126ba4b578aa5a620fc42dc439a6b37b68456639816d5dcab3e296318d7e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "eb918168e14f06958150763919f64467c02eef48b44c7cf1103c6c0e3b3e0f79"
+ },
+ "priorReview": {
+  "file": "REVIEW-21-1014.00-L116-reviewer-sonnet-L116.json",
+  "sha256": "c7ae4c186ca5112577ecb4fa13c787ee21097a3c52c2bbfae943570eb9399f75",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck on origin/main c29862dc1 (unchanged). sha256 of the r2 file and of followups.json verified; lean_check LEAN_OK. A field-by-field diff against r1 (script) shows only the listed changes plus batch, revision and timing.r2Utc; nothing else differs, and every change is listed in revision.changes. All cited spans in the r2 file resolve (script); no truncated string (script). Mental health counselors: changed fields are billingNote and rows 18485 and 1607 (productGaps 14 and 19). billingNote now says a draft invoice of one line, quantity 1 (commerce.service.ts:672), at the service price less any live deposit invoice (bookings.service.ts:909-913, 996, 1001-1002), a deposit invoice being raised on a public-page booking of a Service that requires one (2532-2541), with the conditions 727, 980, 983, 997: all read and correct. Rows 18485 and 1607 now say skills carry a name, a category and an optional description with no date, trainer, certificate or expiry (schema.prisma:3779, 3843-3847): correct. Statuses and counts unchanged (8 partial, 19 missing).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minor findings are repaired; no new issue.",
+   "fix": "none"
+  }
+ ]
+}

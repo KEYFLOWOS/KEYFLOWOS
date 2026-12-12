@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L116",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1023.00-L116r2.json",
+  "sha256": "58bed21d02f705c9819d96a3e1a2bfa0c4720c59ad95bb0e0231098f5002787e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "eb918168e14f06958150763919f64467c02eef48b44c7cf1103c6c0e3b3e0f79"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1023.00-L116-reviewer-sonnet-L116.json",
+  "sha256": "57dc14d3d63c430bd8485fc3788b8a671fbd5a9a03c233554e4c707e08a3ff64",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck on origin/main c29862dc1 (unchanged). sha256 of the r2 file and of followups.json verified; lean_check LEAN_OK. A field-by-field diff against r1 (script) shows only the listed changes plus batch, revision and timing.r2Utc; nothing else differs, and every change is listed in revision.changes. All cited spans in the r2 file resolve (script); no truncated string (script). Orthodontists: changed fields are scopeStatement and rows 7734, 7737, 7738, 7739. The hold is repaired: I reran the retainer search myself with git grep -c -i on origin/main (tests excluded): 295 lines in 41 files, and the per-file counts named in row 7734 are 41 files summing to 295; the v1 Recurring tab (recurring-panel.tsx:532, 781, 786) and Consulting template (industry-templates.ts:125-126) are now named. 'dental' re-run: 8 lines, all 'accidental', 'accidentally' or 'incidental' (the text says 'accidental' and 'incidental'; 'accidentally' is a trivial omission), 'dentist' two lines as cited; 'braces' five 'belt and braces' comments at the five cited lines plus JSON-repair code ai-advisor.service.ts:1188-1201. 'diagnosis' occurs once in schema.prisma (GenomeRecommendation, line 1360, model at 1352, business advice). Row 7734 cross-reference now row 7735 (correct). Row 7738 deposit netting: bookings.service.ts:909-913 and 996-997 (price less live deposit invoice; none when covered), 2532-2541 (deposit invoice raised on a priced Service with a deposit), 727, 980-983, 1006 all read and correct. Row 7737: rebook only with a contact, bookings.service.ts:525, correct. Row 7739: Skill has name, category and optional description, StaffMember.skills at schema.prisma:3779, Skill 3843-3847, correct. Counts unchanged (2 partial, 9 missing).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "HOLD repaired; r2 is correct on every changed field. Minor: the 'dental' sentence omits the word 'accidentally' (4 of the 8 comment lines) beside 'accidental' and 'incidental'; the substance (no word of its own, only comments) is right.",
+   "fix": "none"
+  }
+ ]
+}
