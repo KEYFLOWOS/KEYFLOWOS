@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L121",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3043.00-L121.json",
+  "sha256": "4c8fff963244aea46819430a016aac58f5a4a3db7565b1f6099a7983a44baea1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "80ac78cfa2fa139007e3afa223493863b888f36769738c78ad6d974935357861"
+ },
+ "checked": "Rail car repairers 49-3043.00 only. Hash verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 11 Core task texts, types, IM importances and csv line numbers, the 9 Supplemental importances and lines, 13 software rows (6 chosen, 7 left out, 8 Hot Technology, 1 In Demand), occupation_data.csv:795, source dates, emerging_tasks absence. Every path:line (101 unique cites) checked to exist on origin/main c29862dc1 and the key ones read (booking notes/staff/location, clash check bookings.service.ts:1359-1373 incl. the service-as-resource branch, completion emit and follow-ups: rebook 42 days, feedback tasks, completed email, review email with contact email, optimizer; document generator operations write and its 296/302 taxonomy lines; Asset Registry; stock/plan 0 warehouses; quote accept; approvals; v1-modules keys 201/235/306/342/488/512/658/676/697/706/715/765/841). Replayed the onboarding matcher and the repo searches (locomotive, wagon, coupler, bogie, axle, roofing, upholster 0; rail 32 lines in 13 files; Railway 1; weld 1). Checked rating rule: 9986 partial, 10 missing, recounted by script and consistent with L114r2 23523, L117r2 and L120r2 13765. Checked absolute claims (no upload filed against contact, booking or quote; no template; a booking moves no stock) against v1 code. roleAccess (document generator only by Owner with operations write and settings read), approvals, ownedEvents (booking., quote. both emitted) and the ownedEventsNote (review email tied to contact email, not price). Checked FU-ATLAS-WORK-ORDER amendment against WORK-LEDGER (no rail row) and every earlier WORK-ORDER amendment (L024, L057, L082, L092, L114, L117, L120, L091) and L097 PERMIT-TO-WORK point (2).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All checks pass. Rating: 9986 (record conditions and work to be done) partial because booking notes, contact notes and the quote/invoice do part of the record; the other 10 Core rows are physical acts or judgements and are missing, consistent with L114r2 (23523 partial, repair rows missing), L117r2 and L120r2 (13765 partial). No covered row; hidden modules (Fixed assets, Continental ops, Procurement, Suppliers, Projects, Time tracking, Connections) are named as deferred and none counts as coverage. No false absolute found: 'no v1 upload is filed against a contact, booking or quote' holds (the uploads are CSV import, business-card scan, expense receipt, payment evidence, product image, logo, avatar, KEY chat), 'a booking moves no stock' (0 lines in the bookings module) holds, the generator is given only to the Owner with operations write.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9989 says a group of cars needs its own time slot 'for the staff member named'. True for a booking with a staff member; a Service with no staff member is itself the bookable resource and the clash is then per service (bookings.service.ts:1366-1373). The conclusion (one booking per car, overlapping slots refused on the same resource) is unchanged.",
+   "fix": "Optionally add 'or for the service when no staff member is named'."
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up point (2), an arrival of several cars as one record, is close in shape to the L091 'ticket per drop-off, several garments per ticket' amendment of the same draft, which the amendment does not cite. Still additive (inspection per car and the release-or-job decision are new).",
+   "fix": "Name L091's drop-off ticket as the shape to share."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row confirmed (WORK-LEDGER has no rail row; no earlier followups*.json in lean-L0*/L1* or the research drafts records a rail car, marking, yard track or car hold). FU-ATLAS-WORK-ORDER amendment is additive: points (1) car by marking with owner and paying operator apart, (2) arrival group each inspected, (3) track and position reusing the L120 place field, (4) hold reusing L097 point (2) isolations, each cites the earlier point it builds on correctly. Hot work as an L097 permit and wheel/axle measurements as L092 points (3) and (4) are correctly not redrafted. T&T rail operation, certification and welder permit claims are UNVERIFIED, none stated as fact.",
+   "fix": "none"
+  }
+ ]
+}

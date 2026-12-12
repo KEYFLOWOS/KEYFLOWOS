@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A136-r1",
+  "ledgerSequence": "A136",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L121",
+  "timestampUtc": "2026-12-12T18:41:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L121",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-5053.00",
+    "49-3043.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-5053.00",
+      "title": "Postal Service Mail Sorters, Processors, and Processing Machine Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L121",
+      "authorBatch": "L121",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-5053.00-L121r2.json",
+        "sha256": "37b5eb8ea83e9306ef62232984cc45294fb8f9ab49eda0c50a49d413cbdbd817",
+        "bytes": 50367,
+        "driveFileId": "1OTiZ6yDgHMmX8AQEDN8kkq_w-WJX7LO6",
+        "receiptFile": "LEAN-43-5053.00-L121r2-receipt.json",
+        "receiptSha256": "6637ca551827a93fdb878b966a1b6ef992c2d62653fdad54daca02bb781a494f",
+        "receiptDriveFileId": "1HkWIx1ul7z8DOMOgtYOSy2AaIpErZOvo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L121",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-5053.00-L121r2-reviewer-sonnet-L121.json",
+        "sha256": "c22f6e35d9c34833a381d403aad175f0de259b162f8ccd1281a8dd5c342ba731",
+        "branchPath": "reviews/LEAN/REVIEW-43-5053.00-L121r2-reviewer-sonnet-L121.json",
+        "driveFileId": "1hSrmNB1Kz-uDDiILB6M2Qm1Yvm14ub5X",
+        "receiptSha256": "33d7a0ff78bf13e428d46381d9cd46b978514a9066f43cc596d11ea6435112c6",
+        "receiptDriveFileId": "1KkMDcIncWAizAdyRdepKdwspXBaxJ3mk",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.0, relevance.csv:679). The r1 payload (LEAN-43-5053.00-L121.json, sha256 107eb338578b0efdc81a25eaffd9d42ca09e8c2e118f8a48d02dabba26b384ec, not certified and not uploaded) was held by the same reviewer: row 8219 called the Contacts business-card scan 'the one' v1 door that reads paper, though the expense form's receipt extraction also does (expense-form-sidesheet.tsx:659); row 8213 had the supervisor use the document generator without operations write; and the first approvals row said the return-to-sender decision 'can only be a note'. The fix: the author corrected it as r2 (revision {of L121, r 2}): row 8219 lists four paper-reading doors (business-card scan, expense receipt extraction, payment-evidence extraction, product image scan), not claimed complete, and the scope says 'reads no mail label'; row 8213 gives drafting to the owner at operations write (profile/page.tsx:33, 74), matching roleAccess; approvals row 1 lists a contact note, a contact task, a Text custom field, a calendar event and Gmail; a Shipment has an optional link to a store order (schema.prisma:5957-5958) everywhere; the self-check corrected 'an owner holds every module at admin' (connect is none for every role, team/page.tsx:111-123). Ratings are unchanged. The same reviewer passed r2 (delta recheck on origin/main c29862dc1). Scope: a private courier or business mailroom; no postal operator is named. Rated set: all 3 Core tasks (task_statements.csv:13098-13100) and the 4 Supplemental tasks that work from a record (8213, 8222, 8214, 8220); the other 7 Supplemental tasks are left out. Gaps (from the r2 dossier): 1 partial (8220), 6 missing (8221, 8219, 8227, 8213, 8222, 8214); 0 covered. Pre-certification fix, not a supersession: 43-5053.00 was never lean-certified before.",
+        "minorFindings": [
+          "r2 reviewer minor, left as a note (payload not edited): outputs-tab.tsx:73 is the OutputsTab function line, which locates the tab but does not itself show the generator.",
+          "The r1 HOLD review's minor (Shipment.orderId is optional) was repaired in r2 and in followups-r2.json; it and the r1 notes stay in that review as backlog.",
+          "T&T postal reservation, courier licensing and record rules are UNVERIFIED (ttNote and licensing) and not certified."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-5053.00-L121-reviewer-sonnet-L121.json",
+          "result": "HOLD",
+          "sha256": "3b7871ec43b5fcfe90d8f17577742b3255982b79b2c33c1925b8c145fad0cbd0",
+          "payloadSha256": "107eb338578b0efdc81a25eaffd9d42ca09e8c2e118f8a48d02dabba26b384ec",
+          "branchPath": "reviews/LEAN/REVIEW-43-5053.00-L121-reviewer-sonnet-L121.json",
+          "driveFileId": "17eaJJwpwy202LLX9Ye4bxETLooeQSpF5",
+          "receiptSha256": "b5b74c3901ec64c05a0666372bbac9ebebb23af659c170d6c5faeca0f704eb6a",
+          "receiptDriveFileId": "1w8pJq34p1nkTgK0ZIhey8kB1yZZ2zG-0"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-5053.00-L121r2-reviewer-sonnet-L121.json",
+          "result": "PASS",
+          "sha256": "c22f6e35d9c34833a381d403aad175f0de259b162f8ccd1281a8dd5c342ba731",
+          "payloadSha256": "37b5eb8ea83e9306ef62232984cc45294fb8f9ab49eda0c50a49d413cbdbd817"
+        }
+      }
+    },
+    {
+      "id": "49-3043.00",
+      "title": "Rail Car Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L121",
+      "authorBatch": "L121",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-3043.00-L121r2.json",
+        "sha256": "9e93092194a6af58d60c2c1c2b5ae595d514f71950845489bbbebde352e33c58",
+        "bytes": 74577,
+        "driveFileId": "18OrVAHnhEiZWE005-PiW9NzEqVuLhnoQ",
+        "receiptFile": "LEAN-49-3043.00-L121r2-receipt.json",
+        "receiptSha256": "942b49e3c87c5f6e1fd28e476da5a23762b9a935cb397d0e68455a2a1284fbb5",
+        "receiptDriveFileId": "1W_fICoxyz7bSl9ysOf6aVoh01kGxUTGh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L121",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3043.00-L121r2-reviewer-sonnet-L121.json",
+        "sha256": "b5a8275266a2048b1dc24a201d68abbe7b15e522371e4cd641606ebd2321ed18",
+        "branchPath": "reviews/LEAN/REVIEW-49-3043.00-L121r2-reviewer-sonnet-L121.json",
+        "driveFileId": "1WlJ24RJUkmXw6IcYf6EKDJ2z_FCZO-g4",
+        "receiptSha256": "f15eb63d370cd57ccc4ccd68ea3d85a10b868a93bbddcc63d6625602b4ffe9f1",
+        "receiptDriveFileId": "1AFE0AMSmzE0NBi46PwEAzFdIN3jOAXex",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.4, relevance.csv:795). The r1 payload (LEAN-49-3043.00-L121.json, sha256 4c8fff963244aea46819430a016aac58f5a4a3db7565b1f6099a7983a44baea1, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors (row 9989's clash-check wording; the arrival-group point should cite L091's drop-off ticket), and the self-check's correction of the owner-preset claim. The r2 change (revision {of L121, r 2}): row 9989 says the clash check refuses overlap for the same staff member, or for the same Service when no staff member is named (bookings.service.ts:1359-1373), and that the in-app form requires a staff member (booking-form.tsx:245); the self-check corrected 'an owner holds every module at admin' (connect is none for every role, team/page.tsx:111-123). Ratings are unchanged and consistent with certified L114r2, L117r2 and L120r2 mechanic rows; whether any rail line runs in Trinidad and Tobago is UNVERIFIED. The same reviewer rechecked r2 (delta recheck on origin/main c29862dc1) and passed it. Rated set: all 11 Core tasks (task_statements.csv:15191-15201); the 9 Supplemental tasks (task_statements.csv:15202-15210) are left out. Gaps (from the r2 dossier): 1 partial (9986), 10 missing (9988, 9984, 9989, 9987, 9985, 9990, 9992, 9991, 10000, 10001); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-3043.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 9989's clash-check wording; the arrival-group follow-up point should cite L091's drop-off ticket) were repaired in r2 and in followups-r2.json; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Whether any rail line runs in T&T, licensing and the ttNote are UNVERIFIED and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-3043.00-L121-reviewer-sonnet-L121.json",
+          "result": "PASS",
+          "sha256": "eee582f098a577085fd37d90e787d24c3071f5af62107359e35ba5d6368adcb2",
+          "payloadSha256": "4c8fff963244aea46819430a016aac58f5a4a3db7565b1f6099a7983a44baea1",
+          "branchPath": "reviews/LEAN/REVIEW-49-3043.00-L121-reviewer-sonnet-L121.json",
+          "driveFileId": "1LbpiAG5dxkLXStg7m62neu7I2iLkzLV_",
+          "receiptSha256": "e33550ba116870d469715f8035022ed8dc2345f37f0f4c501cbab57f26f71436",
+          "receiptDriveFileId": "1_9KzNjLqmSfIQFjbAg3oNqmEgkcytfP6",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3043.00-L121r2-reviewer-sonnet-L121.json",
+          "result": "PASS",
+          "sha256": "b5a8275266a2048b1dc24a201d68abbe7b15e522371e4cd641606ebd2321ed18",
+          "payloadSha256": "9e93092194a6af58d60c2c1c2b5ae595d514f71950845489bbbebde352e33c58"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L121-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L121; supersedes followups.json, sha256 80ac78cfa2fa139007e3afa223493863b888f36769738c78ad6d974935357861, which was neither uploaded nor recorded)",
+    "sha256": "c43aefcbe8bfcade4fd93e0640a1ab6da8b42c83135894a946d986f688f4b999",
+    "driveFileId": "1I3Ocn1xuY6se-Xjq62PQIokwya73dflk",
+    "receiptSha256": "f0ba32a49ce5690ad45677b8527d13b5d4346832a5cc8bf9eb8ee56b2bb9b06d",
+    "receiptDriveFileId": "1761ngjF8QwKm6xWP_kkI1cCFCZL1Zw2c",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Two amendments, both accepted by the reviewer: FU-ATLAS-WORK-ORDER (rail, 49-3043.00: the car by its marking, owner and paying operator kept apart; several cars arriving together, each inspected, sharing the shape of L091's drop-off ticket; the car's track and yard position; a hold on a car while people work on it, reusing the L097 isolations) and FU-ATLAS-ITEM-CUSTODY (43-5053.00, extending L093 to a sorting depot: sacks, pouches and trays with label, destination and dispatch deadline; a dispatch list per vehicle; items set aside at sort with the reason and resolution).",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L121-followups.json; followups.json (r1, sha256 80ac78cfa2fa139007e3afa223493863b888f36769738c78ad6d974935357861) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:679 and :795); tier B counts as tier A does in v1_leanCertified.",
+    "43-5053.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 49-3043.00 r1 passed with minors and was corrected as r2 (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Both r2 payloads name their authorSession as session_017o9EBhgSujo8htk3tDp9Gr/author-L121r2 (the L121 author's revision pass); the ledger records the author as session_017o9EBhgSujo8htk3tDp9Gr/author-L121 per the recorder brief. Neither is the reviewer or the recorder.",
+    "No new follow-up row. Two amendments, both accepted by the reviewer: FU-ATLAS-WORK-ORDER (rail, 49-3043.00: the car by its marking, owner and paying operator kept apart; several cars arriving together, each inspected, sharing the shape of L091's drop-off ticket; the car's track and yard position; a hold on a car while people work on it, reusing the L097 isolations) and FU-ATLAS-ITEM-CUSTODY (43-5053.00, extending L093 to a sorting depot: sacks, pouches and trays with label, destination and dispatch deadline; a dispatch list per vehicle; items set aside at sort with the reason and resolution).",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L121-followups.json; followups.json (r1, sha256 80ac78cfa2fa139007e3afa223493863b888f36769738c78ad6d974935357861) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 240,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A135-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 242
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L121",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5053.00-L121.json",
+  "sha256": "107eb338578b0efdc81a25eaffd9d42ca09e8c2e118f8a48d02dabba26b384ec"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "80ac78cfa2fa139007e3afa223493863b888f36769738c78ad6d974935357861"
+ },
+ "checked": "Postal service mail sorters 43-5053.00 only. Hash verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: 3 Core and 4 chosen Supplemental texts, types, IM importances and csv lines, all 14 tasks (7 left out with their importances, 8223 4.27, 8226 4.28 etc.), 17 software rows (8 chosen, 9 left out, 7 Hot Technology, 0 In Demand), 8213 and 8222 above the highest Core 8221 (4.44), occupation_data.csv:679, source dates. Every path:line (62 unique cites) exists on origin/main c29862dc1 and the key ones read (contact search fields use-database-state.ts:480-490, contact address fields, calendar event route and Mark done, Shipment model and createShipment with optional orderId, /app/marketplace dormant gate, DeliveryNote, v1-modules keys, expense receipt route, roleAccess guards, calendar_event.* emitters and /^calendar\\./ bridge pattern). Replayed the onboarding matcher and the repo searches (postage, parcel, pouch, sack, mailroom, mail sort, sorting machine, sorter, pigeonhole, forwarding address 0; postal 76/27; scanner 13/9; barcode 2; jam 2 as a word). Checked rating (8220 partial, 6 missing, Supplemental selection justified in the note, reverse error none) and consistency with L093r2. Checked every only/no/none/the one claim, roleAccess for document generator use, ownedEvents empty and emit search for shipment., mail., parcel., item., container., sort. (none). Checked FU-ATLAS-ITEM-CUSTODY amendment against WORK-LEDGER and L004, L008, L021, L042, L047, L073, L074, L093, L106, L109 followups.",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in row 8219: 'the one v1 character-reading door that takes a paper is the Contacts toolbar's business-card scan'. The expense form also reads a paper: its receipt upload has an extract button (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:659, extractReceipt) calling POST expenses/extract-receipt at expenses read (apps/server/src/modules/expenses/expenses.controller.ts:265-275, DocumentIntelligenceService.extractFromDocument), and the expenses module is v1. The scopeStatement's 'scans nothing' is the same family (it is about mail items, but reads as absolute).",
+   "fix": "Say 'v1 reads text from a photographed paper in two doors, the Contacts business-card scan (pipeline-toolbar.tsx:271; crm.controller.ts:1562-1565) and the expense form's receipt extraction (expense-form-sidesheet.tsx:659; expenses.controller.ts:265-275), neither of which reads a mail label', and change 'scans nothing' to 'scans no mail item'. The 8219 gap status (missing) is unaffected."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 8213 says the sorting procedure can be drafted with the generator at operations write, 'which this dossier gives the supervisor, not the sorter (roleAccess)'. roleAccess gives operations write only to the Owner row; the 'Sorting supervisor or owner' rows hold crm write, expenses write, content write and settings read, no operations write (and roleAccessNote says the owner is the member who uses the generator). As written the row has the supervisor using the document generator without operations write (documents.controller.ts:21).",
+   "fix": "Change 'the supervisor' to 'the owner' in row 8213 (or add operations write to the supervisor row with the why)."
+  },
+  {
+   "severity": "hold",
+   "text": "Approvals row 1 says the return-to-sender decision 'can only be a note on the sender's contact'. v1 also has a contact task at crm write (crm.controller.ts:1279-1282), a calendar event, and Gmail at revenue write (commerce.controller.ts:1588-1590); the rail dossier lists the same options without 'only'.",
+   "fix": "Reword to 'can be a contact note, task or email, with no item record to attach it to'."
+  },
+  {
+   "severity": "minor",
+   "text": "Records and rows 8227/8213/8222/8214 say a Shipment 'belongs to a store order (Shipment.orderId)'. orderId is optional (schema.prisma:5957 'String?', and createShipment, marketplace.service.ts:1550-1554, does not require it); L093 phrased it 'outside store orders'. The conclusion stands because the only web caller is the dormant /app/marketplace page.",
+   "fix": "Say 'usually belongs to a store order (orderId is optional)'. The same wording is in the ITEM-CUSTODY amendment of followups.json."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else checked and correct: O*NET facts, 1 partial and 6 missing by script, Supplemental selection (4 record-driven tasks, 3 Core) justified, scope honest (private courier, mailroom or presort, no operator named, national postal operator as public body per L033), T&T UNVERIFIED with no unsourced statute or licence claim, ownedEvents [] correct, calendar_event.* note correct, searches reproduce.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row confirmed (WORK-LEDGER and all earlier followups have no container, dispatch list or sort-exception row). FU-ATLAS-ITEM-CUSTODY amendment is additive: (1) containers shape shared with L109 FORWARDING-FILE point (4), (2) a dispatch list per vehicle feeding L073 point (1), (3) set-aside exceptions with resolution using L047 point (4) and L008 'returned'; the cited earlier points exist and say what the amendment says. Only the Shipment wording above needs the same minor fix.",
+   "fix": "none"
+  }
+ ]
+}

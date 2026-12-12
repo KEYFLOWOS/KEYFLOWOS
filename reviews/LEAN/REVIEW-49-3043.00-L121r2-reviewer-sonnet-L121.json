@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L121",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3043.00-L121r2.json",
+  "sha256": "9e93092194a6af58d60c2c1c2b5ae595d514f71950845489bbbebde352e33c58"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c43aefcbe8bfcade4fd93e0640a1ab6da8b42c83135894a946d986f688f4b999"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3043.00-L121-reviewer-sonnet-L121.json",
+  "sha256": "eee582f098a577085fd37d90e787d24c3071f5af62107359e35ba5d6368adcb2",
+  "result": "PASS"
+ },
+ "checked": "Rail car repairers r2 delta only. Hash verified, lean_check LEAN_OK, field-by-field diff against r1: changed only productGaps[3] (9989), roleAccess[10], roleAccessNote, revision and timing; ratings unchanged (1 partial, 10 missing). Read the new cites: bookings.service.ts:1359-1373 (staff-or-service resource branch and its comment), booking-form.tsx:245, team/page.tsx:113,123. Diffed followups-r2.json against followups.json: WORK-ORDER point (2) now cites L091's drop-off ticket (verified against lean-L091 followups point (1)) and the same clash wording. Spot-checked keptAfterRecheck entries. Checked the end of every changed string for truncation.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors fixed accurately: 9989 now says the clash is on the same staff member or, with none named, the same Service, notes that the in-app form requires a staff member, and drops 'only one booking per car'; the follow-up cites L091's drop-off ticket as the shape to share. The owner-at-admin correction (connect none for every role) matches team/page.tsx:111-123. Nothing truncated.",
+   "fix": "none"
+  }
+ ]
+}

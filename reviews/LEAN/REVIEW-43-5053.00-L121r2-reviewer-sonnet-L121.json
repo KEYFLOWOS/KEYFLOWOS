@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L121",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5053.00-L121r2.json",
+  "sha256": "37b5eb8ea83e9306ef62232984cc45294fb8f9ab49eda0c50a49d413cbdbd817"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c43aefcbe8bfcade4fd93e0640a1ab6da8b42c83135894a946d986f688f4b999"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-5053.00-L121-reviewer-sonnet-L121.json",
+  "sha256": "3b7871ec43b5fcfe90d8f17577742b3255982b79b2c33c1925b8c145fad0cbd0",
+  "result": "HOLD"
+ },
+ "checked": "Mail sorters r2 delta only. Hashes verified, lean_check LEAN_OK, field-by-field diff against r1 (changed: scopeStatement, productGaps 1-5, records[0].basis, roleAccess 1, 7, 8, roleAccessNote, approvals[0], revision, timing; ratings and counts unchanged) and against followups.json (ITEM-CUSTODY amendment only plus the WORK-ORDER rail text). Read every new cite on c29862dc1: standalone-payment-recorder.tsx:157 and commerce.controller.ts:2107-2109 (extract-evidence, revenue write), product-import-modal.tsx:204 and commerce.controller.ts:588-590 (import/scan), expenses.controller.ts:263-265, profile/page.tsx:33,74 and outputs-tab.tsx:73 (the Outputs tab that holds the generator), update-contact.dto.ts:52, compose-modal.tsx:399-402, team/page.tsx:113,123 (NONE_FOR_EVERY_ROLE connect), schema.prisma:5957-5958. Spot-checked keptAfterRecheck (v1-modules.ts:2, front desk, emit search, Shipment callers). End of every changed string checked for truncation.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 holds repaired. 8219 now lists four real paper-reading doors, not claimed complete, and 'reads no mail label' is true. 8213 gives the generator to the owner at operations write, matching roleAccess. Approvals row 1 lists the real places (note, task, Text custom field, calendar event, Gmail) and says none holds the item. Shipment wording is 'optional link' everywhere including the ITEM-CUSTODY amendment. The connect-is-none correction is right (NONE_FOR_EVERY_ROLE). Nothing truncated; ratings unchanged (1 partial, 6 missing). Minor: outputs-tab.tsx:73 is the OutputsTab function line, which locates the tab but does not itself show the generator.",
+   "fix": "none"
+  }
+ ]
+}
