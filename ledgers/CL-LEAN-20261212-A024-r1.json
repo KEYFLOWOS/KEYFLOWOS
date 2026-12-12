@@ -1,0 +1,117 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A024-r1",
+  "ledgerSequence": "A024",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L009",
+  "timestampUtc": "2026-12-12T03:01:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L009",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-2011.00",
+    "41-3031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-2011.00",
+      "title": "Switchboard Operators, Including Answering Service",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L009",
+      "authorBatch": "L009",
+      "payload": {
+        "file": "LEAN-43-2011.00-L009.json",
+        "sha256": "7b07ebbe68040e0521759fce77d53eb63ebd48bee57f72c095d006fb06986a5d",
+        "bytes": 24438,
+        "driveFileId": "1TTbNQn6O1MkWR0DMd6I4Mmt9EUiMfz0w",
+        "receiptFile": "LEAN-43-2011.00-L009-receipt.json",
+        "receiptSha256": "b7d63df4d8a30dfb12e7396d82400679b644185b7a0870dfdad9d361db2df1e5",
+        "receiptDriveFileId": "16FImFjr8M2g9f-rAYTlNyMdn0AtFB7TB"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L009",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-2011.00-L009-reviewer-sonnet-L009.json",
+        "sha256": "e108727a64483cf7f1476517421cf60d8c904bc3f9e017eac22a9c20e0559069",
+        "branchPath": "reviews/LEAN/REVIEW-43-2011.00-L009-reviewer-sonnet-L009.json",
+        "driveFileId": "1aG822WVn40IXURNcL4V0DczpJIpa3Tih",
+        "receiptSha256": "7209791145880509c0860663700a1e84a3f9e204a520196c717cc7add255977f",
+        "receiptDriveFileId": "1b5UoLZYCNgzv8V8m6C2tKquVY3Iyf751",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    },
+    {
+      "id": "41-3031.00",
+      "title": "Securities, Commodities, and Financial Services Sales Agents",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L009",
+      "authorBatch": "L009",
+      "payload": {
+        "file": "LEAN-41-3031.00-L009.json",
+        "sha256": "cb7ad2c0974c6d178d075b9a3ba843f58bce320d6142ca00674c3aff22faae5e",
+        "bytes": 25178,
+        "driveFileId": "1hs7n4WDzHI_NEJ0jM5uvTcc0ZaZ-NZ0W",
+        "receiptFile": "LEAN-41-3031.00-L009-receipt.json",
+        "receiptSha256": "afcee9a2c563da7ea44aff6f52f908600390db64c9e3ea16b37463c8afe1b27e",
+        "receiptDriveFileId": "1WT_nFvwumoHoTH-71jMV_pdd9PBaa7i3"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L009",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-3031.00-L009-reviewer-sonnet-L009.json",
+        "sha256": "a9682e35f2dabc3c3bfaac2c6aede1bc141aa23225bd2e71612526d23d2f100b",
+        "branchPath": "reviews/LEAN/REVIEW-41-3031.00-L009-reviewer-sonnet-L009.json",
+        "driveFileId": "1KEN3v-9zX21N1n5s3y4ADhjworpAlJ4y",
+        "receiptSha256": "c2e9cc19d8b9749d1d224388e6e0a06daa1dd414c9337d3b8932c86044e7ea4b",
+        "receiptDriveFileId": "141yVehjbsQmYo9GY_cTQBGHJWq5qKqhZ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L009-followups.json",
+    "sourceFile": "followups.json (batch folder L009)",
+    "sha256": "bb5a9031721e09ba86f0533da722d081f78ba1f33beea8e9d4471fb1feaa8f65",
+    "driveFileId": "1T4dj1oKrv4Cve4YvolJY2GYjWONF7HkS",
+    "receiptSha256": "5f7405b2f8b8e6a8d24f713933c8a465a57ba6e5e2127f1464206e185ee1c59f",
+    "receiptDriveFileId": "1KrH6b_SkQ2RmvlV3jEiwVwMEMjrY7D4s",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 16,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A023-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 18
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

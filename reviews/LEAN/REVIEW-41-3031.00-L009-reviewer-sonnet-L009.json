@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L009",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-3031.00-L009.json",
+  "sha256": "cb7ad2c0974c6d178d075b9a3ba843f58bce320d6142ca00674c3aff22faae5e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches the brief; lean_check prints LEAN_OK. origin/main fetched at 1ebd44cd4c (author used f07159eef); every cite was re-read on current origin/main by git show.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "O*NET by script against the pinned CSVs: all 30 tasks accounted for (10 in coreDuties plus 20 out of scope); every id, exact text, Task Type, IM importance and both row numbers match; 22 Core, 4 Supplemental and 4 with no type or rating as stated; 7 tools rows (software_skills.csv:26065-26133 range) match category and example; relevance 87.6 (relevance.csv:628) and occupation_data.csv:628 match.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Statuses truthful and none covered: 23195, 23197, 23204 missing; the rest partial. Verified: no model for client instruments, holdings, order tickets or client accounts in schema.prisma (FinancialAccount is the business's own bank/cash account; Account is the hidden Companies table); the only commission field is PartnerProgram.commissionRate (schema.prisma:8677); the contact status defaults LEAD (Contact, 2515); custom field definitions need crm write (crm-custom-fields.controller.ts:45-47) and values are saved on contact create (crm.service.ts:991-992); quote and invoice need revenue write (commerce.controller.ts:1292, 915); public quote accept at :1260; Gmail send is revenue write (:1589); P&L and balance sheet are revenue read (reports.controller.ts:73-74, 111-112); deals board, sequences, call tasks, campaigns and WhatsApp are hidden as cited (v1-modules.ts:123-140, 141-149, 179-187, 724-739, 780-804). The approval request route (approval.controller.ts:49-73, approve at operations write :134-135) and the /app/approvals page exist and are not in the hidden list.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing honest: no preset fits an agent (Front desk and Staff as cited, team/page.tsx:126, 153-158); money limits null; refund and discount have no approval step (commerce.controller.ts:2231; schema.prisma:3620-3621); licensing and the regulator are UNVERIFIED, no invented T&T law; the out-of-wedge (D-263) caveat is stated. ownedEvents ['contact.','quote.','invoice.'] all have real emitters (crm.service.ts:989; commerce.service.ts:2477, 2480, 2488; :1227), and the note correctly says only invoice. has a ROLE_HINTS owner (flow-router.service.ts:27) and that client_order. is intended only.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "23204 (financial plan) is marked missing although a plan could be attached as a note or a quote; the row says so itself, so the status is defensible. No core duty with a record is left without a row.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked: FU-ATLAS-PHONE-MESSAGE, FU-ATLAS-VISITOR-LOG and FU-ATLAS-CLIENT-PORTFOLIO are absent from WORK-LEDGER.json on origin/main (361 follow_ups) and from every followups.json in lean-L001, L001r2, L002 to L008 and RP-DOSSIER-PURPOSE; no existing row covers a message for a team member, a premises visitor log or client portfolio records. The 'visitor.' hint at flow-router.service.ts:86 has no emitter (no emit of visitor.*, bridge forwards ^visitor\\. at :120). FU-ATLAS-VOICE-BOOKING-UNVERIFIED and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN exist in the ledger and are described accurately; FU-ATLAS-PRESET-SCOPES is a filed row, and the referenced L001 to L007 drafts (CASH-UP, ITEM-CUSTODY, SLOT-CAPACITY, INTERACTION-LOG, CALL-CYCLE, SALES-REP-ATTRIBUTION, COMMISSION, STAFF-FILE, INCIDENT, FLOW-ROLE-HINT-REACH) all exist. Verdict: all three new, accepted.",
+   "fix": "none"
+  }
+ ]
+}

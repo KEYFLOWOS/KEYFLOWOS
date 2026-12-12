@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L009",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-2011.00-L009.json",
+  "sha256": "7b07ebbe68040e0521759fce77d53eb63ebd48bee57f72c095d006fb06986a5d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches the brief; lean_check prints LEAN_OK. origin/main fetched at 1ebd44cd4c (author used f07159eef); every cite was re-read on current origin/main by git show.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "O*NET by script against the pinned CSVs: all 19 tasks accounted for (8 in coreDuties plus 11 out of scope, none missing or extra); every id, exact text, Task Type, IM importance and both row numbers match; the out-of-scope notes' stated type and importance match task_ratings; 12 Core and 7 Supplemental as stated; 5 tools rows (software_skills.csv:26749-26758 range) match category and example; relevance 89.3 (relevance.csv:643) and occupation_data.csv:643 match.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "AI phone receptionist claims verified: key_voice is defer-v1plus, returnsIn V1.4, routes /app/key/voice-sessions and /voice-settings (v1-modules.ts:861-869); the number is process.env.TWILIO_PHONE_NUMBER, one platform setting (phone-voice.controller.ts:97); RECEPTIONIST_TOOLS has only calendar_check_conflicts, bookings_create_booking and helpdesk_create_ticket, so no transfer tool (service.ts:144-183); the helpdesk_create_ticket hand-off returns 'Nothing was done' on refusal (service.ts:512-533) and Helpdesk is hidden (v1-modules.ts:188-199); booking is refused while PHONE_STREAM is untrusted (service.ts:474-485), matching WORK-LEDGER FU-ATLAS-VOICE-BOOKING-UNVERIFIED. No hidden capability is called usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Statuses truthful and none is marked covered: 4631/4640/4634/20432/20427/20429 partial, 20431/20428 missing. Checked against code: ContactTask.contactId is required and the model holds only title, dueDate, status, priority, remindAt (schema.prisma:3296-3314); ContactNote.body (3284); team list selects no phone although User.phone exists (identity.service.ts:1172, schema.prisma:108); PublicVisitor is a cookie-keyed website visitor (9734-9740); cash expense maps to the CASH account (expense-posting.service.ts:27-28); refund and payment both revenue write (commerce.controller.ts:2027, 2231); bill create and pay both expenses write (bills.controller.ts:26, 51); one room per service in the overlap check (bookings.service.ts:1371-1373). Visible-in-v1 check: crm, bookings, team, revenue, expenses, Gmail are not in V1_HIDDEN_MODULES; WhatsApp (780-804), Helpdesk, procurement and store are, and the dossier says so.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing honest: canonical modules and none|read|write|admin levels (module-vocabulary.ts:46-72), Front desk preset is bookings write plus crm read only (team/page.tsx:153-158), authority matrix enabled:false (authority-matrix.types.ts:98), money limits null, licensing UNVERIFIED with no invented T&T rule. ownedEvents ['contact_task.','booking.'] each have a real emitter (crm-timeline.service.ts:706; bookings.service.ts:1939); the note correctly says the bridge has no contact_task pattern (event-emitter-flow-bridge.service.ts:68 is ^task\\.), that booking.requested has no emitter, and that visitor. and phone_message. are intended, not emitted.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "phone-voice.controller.ts:33 (@HiddenModuleWrites) gates only the controller's member write routes (outbound); the public Twilio-signed inbound webhook has no member guard and is left as it is by that decorator (hidden-module-writes.decorator.ts header). 'The controller's writes are gated' is therefore slightly broad for inbound. The conclusion 'not a v1 capability' still holds: the screens are hidden, the number is an environment variable, and the hand-off and booking are refused.",
+   "fix": "Optionally say 'the member write routes are gated; the inbound webhook is public but nothing in v1 configures it'."
+  },
+  {
+   "severity": "minor",
+   "text": "A message written as a contact task with a due date also shows in the Today screen's tasks-due list for members with crm read (business-command-center/today.service.ts:918-933), not only the calendar and due list; it is still no alert to the assignee, so partial stands. Also EventCheckIn (schema.prisma:822) is an event-attendee check-in with checkedInAt/checkedInBy, but Events is hidden (v1-modules.ts:221-232), so 20431 missing is right.",
+   "fix": "Optional mention in the 4634 and 20431 rows."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked: FU-ATLAS-PHONE-MESSAGE, FU-ATLAS-VISITOR-LOG and FU-ATLAS-CLIENT-PORTFOLIO are absent from WORK-LEDGER.json on origin/main (361 follow_ups) and from every followups.json in lean-L001, L001r2, L002 to L008 and RP-DOSSIER-PURPOSE; no existing row covers a message for a team member, a premises visitor log or client portfolio records. The 'visitor.' hint at flow-router.service.ts:86 has no emitter (no emit of visitor.*, bridge forwards ^visitor\\. at :120). FU-ATLAS-VOICE-BOOKING-UNVERIFIED and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN exist in the ledger and are described accurately; FU-ATLAS-PRESET-SCOPES is a filed row, and the referenced L001 to L007 drafts (CASH-UP, ITEM-CUSTODY, SLOT-CAPACITY, INTERACTION-LOG, CALL-CYCLE, SALES-REP-ATTRIBUTION, COMMISSION, STAFF-FILE, INCIDENT, FLOW-ROLE-HINT-REACH) all exist. Verdict: all three new, accepted.",
+   "fix": "none"
+  }
+ ]
+}
