@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L139",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1181.00-L139r2.json",
+  "sha256": "8639ac3100c5aa6b0fd9b11c8f90e0373a8bad1ddad3abe61a6882a5165beb2e"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "08a58950165c1dd58b706ab5144580acd2d75aa31d6b155b7732bd75ea744dd9"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1181.00-L139-reviewer-sonnet-L139.json",
+  "sha256": "ccef115dcc6097b46a1889455ee33ddf14ffe64bda908921c485234a7393f9c6",
+  "result": "PASS"
+ },
+ "scope": "delta recheck at pin 0c7e9a74ba: hashes matched, lean_check LEAN_OK, structural diff of r2 against r1 by script, absolute-word scan of the changed strings. Unchanged rows not re-reviewed.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Diff by script: only revision (new, 4 changes, all listed), timing.r2, authorSession, records[1] status field, records[3] basis and productGaps[20] (18687) changed; 22 rows, ratings (0/4/18), roleAccess, approvals, events and licensing identical to r1. Minor 3 fixed: Visit booking reads 'status, including confirmed, completed, cancelled and no-show'; the author is right that row 18690 holds no status list (checked, unchanged). Minor 4 fixed in the register and in 18687: provider, link, identifier (can hold a serial), free-text Owner, one expiry date, still no calibration or service history; matches asset-registry-panel.tsx:110-118. Scan of changed strings: 'no calibration or service history' remains true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json (checked with the judges review): minor 5 fixed. FU-ATLAS-BOOKING-PAGE-FAQ title now says 'the policy editor's text' and its note carries 'Not affected: Business.refundPolicy, which the checkout shows separately' with the checkout-flow.tsx:1403 cite (verified at the pin). The METER-READINGS amendment text is unchanged; the revision block lists every change and the diff found no other change (dossier names, authorSession, writtenUtc only).",
+   "fix": "none"
+  }
+ ]
+}

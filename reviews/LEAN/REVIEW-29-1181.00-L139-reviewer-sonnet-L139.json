@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L139",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1181.00-L139.json",
+  "sha256": "a95774fdd8a75432d325a55841e8b5cb3aa398efc2485d84ba90d88a297b841d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "328dd853f7f9a159b644211bee2177d62626870ac53a7217486e54502b7db9ad"
+ },
+ "checked": "Hashes matched; lean_check LEAN_OK. O*NET by script: 22 Core tasks (rows 8927-8948), every task text, importance and row string (18676 'IM 4.0' vs CSV 4.00 is cosmetic), 8 of 27 tools and rows, 19 left-out names, Hot Technology (7) and In Demand (Excel only) lists, no emerging task, occupation_data.csv:445, relevance.csv:445, tie and rank statements. Searches reproduced exactly on 3,368 files at the pin: 7 zero-hit terms, audiolog 3 lines, hearing.aid|hearing_aid 6 lines in 2 files, audiogram|hearing test 1, and sound level|noise only figurative; web searches (serial-warranty, warrant, caregiver, recordConsent callers, network-tab-panel import, healthcare-privacy) reproduced; onboarding replay for 14 phrases matched. Recount by script: 22 rows, 0 covered, 4 partial (18690, 18688, 18689, 18679), 18 missing, descending order. Partials tested against D-395 and D-396 (1) (BUILD-MAP-001.md:1400-1401) and the sister dossiers: L137r2 29-2092.00 (0 partial) has no records, referral, administration or marketing task, and its clinical rows (train, counsel, test, screen, repair, impressions) are missing exactly as 18672, 18678, 18681, 18684 here; L130r2 18524, 18531, 18527 and L125r2 22819 and L136r2 347 rate the same four duty types partial and L130r2 18529 rates conferences missing as 18675 does. About 380 cites verified in range and the load-bearing ones read: booking form needs staff (:245), public page staffId||undefined (:966), completion cascade (bookings.service.ts:712-727, 983-1012, 524-528, review-solicitation 38-44, 54-66, 132-145, 262-271, transactional-email Do Not Contact 465-492, cross-module tasks, optimizer notification at two completions), Gmail DTO (to, subject, htmlBody) and one email per recipient, rich-text editor, uploads list (stated 'among others'), nine custom-field types, My Book and bulk reassign, Staff and Front desk presets, approval filing modules (expenses PO, revenue discount and refund, operations Time Off), plan limits (staff 1, products 25, warehouses 0, onlineStore true), Asset Registry content write and fields, Skill and StaffMember fields, no repair or return model in schema.prisma, consent route and its single uncalled web function, privacy tier API-only, hidden-module ranges in v1-modules.ts. All 28 planned items and 21 referenced FU drafts exist with the stated status and batch. roleAccess, approvals, ownedEvents ('booking.' only, real emitters) and licensing honest; no statute, board or licence named beyond the quoted D-396 (5) Medical Board fact; journey branches labelled clinical; author judgement. FU-ATLAS-BOOKING-PAGE-FAQ and the METER-READINGS amendment verified in the followups.json section below.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-BOOKING-PAGE-FAQ verified true by reading every writer and reader at the pin and at f5039c63dc (no diff). Writers: faq-manager.tsx:45 and merchandising-mode.tsx:427 write faqEntries; policy-editor.tsx:203 writes policies.<refund|privacy|delivery|terms>; the only config writes are use-store-data.ts:733 and custom-domain-panel.tsx:27, with no mapping (withConfigChange only merges). Server: site.service.ts:98-135 merges keys as sent (faqEntries capped at 50) and getPublicStorefront returns meta.storefront unchanged (:175, :278); the DTO accepts any key but no code sends faq or policies.pages. Reader: book/[slug]/page.tsx:1501-1505 reads faq.entries and :1529-1532 reads policies.pages (PolicyPage type, client.ts:5507, written by nothing). keystore.service.ts:415 'faq: dto.faq' is a KeystoreServiceListing column, not storefront config, and presence.service.ts 'sec_faq' data.entries belongs to the hidden website-pages builder (presence_pages, v1-modules.ts:375) served at /site, not /book. No KEY tool (apply_storefront_recommendation edits products), seed, migration or type fills faq.entries or policies.pages. Not in WORK-LEDGER (0 'faq' lines, 361 follow_ups) nor in any of 218 lean followups files. Every earlier dossier it names (L023 row 1120, L025r2 rows 7363 and 20364, L030 8009, L042 2315, L047 4457 and 11354, L055 11315) does rate a row on FAQ entries or policy pages at page.tsx:1499-1505 or :1528. Accepted.",
+   "fix": "Optional clarity: say 'the policy editor's text', since Business.refundPolicy is shown separately at checkout (checkout-flow.tsx:1403) and is not affected."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-METER-READINGS amendment (noise surveys, row 18687) accepted: additive to L055, which covers meters at a customer's site; no earlier follow-up mentions noise surveys, sound level, calibration per reading or measuring points; it correctly defers the calibrated instrument to L003 FU-ATLAS-EQUIPMENT-REGISTER and MD-INV-EQUIPMENT-SERVER (todo) and keeps screened workers under D-395/D-396 (1); the limit is 'UNVERIFIED, no source checked'.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18690 and the records block describe the Visit booking status as '(confirmed, completed, cancelled, no-show)'. Booking.status also has PENDING and UNCONFIRMED (schema.prisma:3862). It is the practice's own record shape, so no hold, but the list reads as complete.",
+   "fix": "Write 'including confirmed, completed, cancelled and no-show'."
+  },
+  {
+   "severity": "minor",
+   "text": "Test equipment register and row 18687 say the Asset Registry entry has 'one expiry date' and a free-text Owner; the form also has provider, url and a free-text identifier (asset-registry-panel.tsx:110-118), which could hold a serial. The conclusion (no calibration or service history) holds.",
+   "fix": "Add 'with provider, link and an identifier'."
+  },
+  {
+   "severity": "note",
+   "text": "Consistency of the two hearing occupations: no partial row here has a missing counterpart in 29-2092.00, because that occupation's tasks include no record, referral, administration or marketing duty; every clinical row is missing in both. The four partials rest on non-clinical pages only (contact and notes, contact and Gmail and task, invoices, expenses, Reports and the ledger, the public booking page with services), as the rating rule and D-395/D-396 (1) allow. Absolute claims checked and true: contact form has no owner field; Gmail has no attachment; the consent write has no web caller; no repair, work order or return model; Time Off blocks no bookings; Do Not Contact stops the two emails but not the tasks, rebook reminder or notification.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L139",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-1023.00-L139.json",
+  "sha256": "5e9fcd36914a92d0ce1baabb063ab290cd88c336bb61a8727de202ed99c3c7f2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "328dd853f7f9a159b644211bee2177d62626870ac53a7217486e54502b7db9ad"
+ },
+ "checked": "Hashes of both payloads and followups.json matched; lean_check LEAN_OK. O*NET by script against the pinned CSVs: 21 tasks (15 Core, 6 Supplemental, rows 5815-5835), all 19 rated task texts, importances and row strings, the 8 tools and their rows, Hot Technology and In Demand lists, the 21182 emerging revision (emerging_tasks.csv:127), occupation_data.csv:296, relevance.csv:296, the selection rule and every rank (Supplemental 5658/5652/5659/5660 above 14/7/5/4 Core tasks, 20057 and 5661 above none). Searches reproduced exactly on 3,368 files at the pin: 15 zero-hit terms, judge 50 lines in 31 files, court 3/2, arbitrat 5/1, mediation|mediator 2, jury|juror 2, warrant 5/5, custody 2/2, and the 0-line searches of BUILD-MAP-001.md, WORK-LEDGER.json and PROGRAMME-PLAN-001.json; the onboarding replay (court, magistrates court, judiciary, judge, tribunal, arbitration, arbitrator, dispute resolution to the Consulting fallback; mediation and mediator to Photography through 'media'). 19 rows, 0 covered, 0 partial, 19 missing recounted by script; rows in descending importance. All path:line cites exist and in range (70 cites) and the load-bearing ones were read: module vocabulary, ACCESS_LEVELS, bookings, calendar, invoice, Gmail, contact and note routes, documents.controller.ts:21, DocumentInstance fields (no case or party link), StaffMember, team presets (:113-126, 150-167, 582-589), nav Approvals entry, approval decide at operations write, booking.* emitters and the flow bridge, trinidad-compliance-rules.ts:60-67, v1-modules.ts Legal, Contracts, Evidence ranges. roleAccess and approvals honest (document generator not used by any role); ownedEvents empty with a sound note. No court, statute, rule of procedure or code of conduct is named; ttNote and licensing UNVERIFIED. FU-ATLAS-PUBLIC-BODY-SCOPE amendment checked against L033, L105 to L134 amendments and L037/L043/L081 items (12) and (13); no earlier follow-up poses private arbitration or mediation.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Judges 23-1023.00: every O*NET fact, count, rating and cite checked and correct. 19 of 19 rows missing is right under the rating rule and the out-of-audience reasoning matches FU-ATLAS-PUBLIC-BODY-SCOPE (L033 title names courts; not ruled) and D-263 (BUILD-MAP-001.md:1270). No role uses the document generator; ownedEvents is empty and the booking.* emitters named in the note exist (bookings.service.ts:1939, 691, 713, 735, 760).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-PUBLIC-BODY-SCOPE amendment point (1) says private dispute resolution 'is a T&T service business getting paid in the sense of D-263 as a law office is, so it belongs beside L037 rather than with public bodies'. The question is posed, but this sentence leans toward an answer before the owner rules. Verdict on the amendment: additive (no earlier follow-up mentions arbitration, mediation or 23-1022.00) and the L037 items (12) and (13) it cites do exist, in the L081 amendment.",
+   "fix": "Reword to 'if it is ruled in, it would sit beside L037' so the question stays open."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says 'no court is named', while the onboarding replay uses 'magistrates court' as a typed search phrase. It is a test input, not a claim about a court, so this holds, but a reader could take it as naming one.",
+   "fix": "Say 'no court is named as a fact; the replay phrases are test inputs'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts for this dossier: FU-ATLAS-PUBLIC-BODY-SCOPE amendment accepted as additive; FU-ATLAS-BOOKING-PAGE-FAQ is not drawn from this dossier (see the audiologists review).",
+   "fix": "none"
+  }
+ ]
+}

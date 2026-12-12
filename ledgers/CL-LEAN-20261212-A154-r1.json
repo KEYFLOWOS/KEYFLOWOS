@@ -1,0 +1,182 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A154-r1",
+  "ledgerSequence": "A154",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L139",
+  "timestampUtc": "2026-12-12T21:50:10Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L139",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "23-1023.00",
+    "29-1181.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "23-1023.00",
+      "title": "Judges, Magistrate Judges, and Magistrates",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L139r2",
+      "authorBatch": "L139",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-23-1023.00-L139r2.json",
+        "sha256": "532ad76eef93d5029035d45c781518bfc954d22fc2409452b4c30c7316142025",
+        "bytes": 50765,
+        "driveFileId": "11p0IiOvLxnDas8yJsnuK8qkEAin4mqMj",
+        "receiptFile": "LEAN-23-1023.00-L139r2-receipt.json",
+        "receiptSha256": "246168a3c507671bcd6337f949a1bbe5cfa58bc16ba91728450bbd64c8be5897",
+        "receiptDriveFileId": "14iiLV3ladCh0auz6oa-CHCW8SJebOAjZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L139",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-23-1023.00-L139r2-reviewer-sonnet-L139.json",
+        "sha256": "702705a0af57e241eb3005f1cc4b7305ea5de57b944d79a6543d7b1f10231391",
+        "branchPath": "reviews/LEAN/REVIEW-23-1023.00-L139r2-reviewer-sonnet-L139.json",
+        "driveFileId": "1I2gdp6b8YmuPBBNEcKJphDpLYLOgGF7X",
+        "receiptSha256": "845d8273d3a0f31b58958de6c41e8aebd01d5f83e35ec7d8da7d12f8736a3917",
+        "receiptDriveFileId": "1E8FidcMiSf1-P0LfIN1-KPJao1NZYPk3",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.5, relevance.csv:296). The r1 payload (LEAN-23-1023.00-L139.json, sha256 5e9fcd36914a92d0ce1baabb063ab290cd88c336bb61a8727de202ed99c3c7f2, by author-L139, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included the FU-ATLAS-PUBLIC-BODY-SCOPE amendment point (1) leaning toward answering whether private arbitration or mediation is in v1's audience before the owner rules, and a scopeStatement 'no court is named' that a reader could misread against the onboarding replay's typed phrase 'magistrates court'. The r2 change (revision {of L139, r 2}, author-L139r2): point (1) now leaves the question to the owner ('if it is ruled in, it would sit beside L037'); the scopeStatement says no court is named as a fact and the replay phrases are test inputs. Ratings are unchanged. The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 15 Core tasks (task_statements.csv:5815-5829) and the Supplemental 5658, 5652, 5659 and 5660, each above at least 3 Core tasks; 20057 and 5661 are left out by the selection rule. The whole bench is out of audience under FU-ATLAS-PUBLIC-BODY-SCOPE (L033, not yet ruled) and D-263 (BUILD-MAP-001.md:1270); every row is missing and no feature is proposed. Gaps (from the r2 dossier): 0 partial; 19 missing (5644, 5658, 5649, 5643, 5653, 5647, 5645, 5646, 5654, 5652, 5650, 5651, 5659, 5648, 5660, 21182, 5655, 5657, 5656); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 23-1023.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (PUBLIC-BODY-SCOPE point (1) leaning toward answering the arbitration and mediation question; scopeStatement 'no court is named' open to misreading against the replay phrase 'magistrates court') were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-23-1023.00-L139-reviewer-sonnet-L139.json",
+          "result": "PASS",
+          "sha256": "c1ad700d0cc42c4fb99526f8bae35e0600e9b0367c95db5739d540083a562fd6",
+          "payloadSha256": "5e9fcd36914a92d0ce1baabb063ab290cd88c336bb61a8727de202ed99c3c7f2",
+          "branchPath": "reviews/LEAN/REVIEW-23-1023.00-L139-reviewer-sonnet-L139.json",
+          "driveFileId": "1EriQiLJm_aSev-HNfhEWmFdvOQ3pGAwI",
+          "receiptSha256": "c8dcf63edb98ffbe84109e01b9df06c175efd08dd809ae99a7079bd056a29196",
+          "receiptDriveFileId": "1chCfI8MOHfNI17PM8xWuOQb67sRzxuM6",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-23-1023.00-L139r2-reviewer-sonnet-L139.json",
+          "result": "PASS",
+          "sha256": "702705a0af57e241eb3005f1cc4b7305ea5de57b944d79a6543d7b1f10231391",
+          "payloadSha256": "532ad76eef93d5029035d45c781518bfc954d22fc2409452b4c30c7316142025"
+        }
+      }
+    },
+    {
+      "id": "29-1181.00",
+      "title": "Audiologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L139r2",
+      "authorBatch": "L139",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1181.00-L139r2.json",
+        "sha256": "8639ac3100c5aa6b0fd9b11c8f90e0373a8bad1ddad3abe61a6882a5165beb2e",
+        "bytes": 103374,
+        "driveFileId": "1AMeOxdcil_QcriZ5qKZSYtal8QczpOcb",
+        "receiptFile": "LEAN-29-1181.00-L139r2-receipt.json",
+        "receiptSha256": "a375b453c1495d0e49d696599bcf87565f29bc464fac52912e30c291dd893928",
+        "receiptDriveFileId": "1M9KVoXIFz4-kqtdiGIzQsjxKG2dRxF-g"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L139",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1181.00-L139r2-reviewer-sonnet-L139.json",
+        "sha256": "2d5c5755054a3815790894a8b1bc07d8eafeadebaec3ec69a5542b22846c160b",
+        "branchPath": "reviews/LEAN/REVIEW-29-1181.00-L139r2-reviewer-sonnet-L139.json",
+        "driveFileId": "1uHNwkgicWjHByMreqWBxWlY06aWzGIFF",
+        "receiptSha256": "ef158d95d959e33c5d377d3cf7a97e39d5562b1ce1770b1e05dae9197347a156",
+        "receiptDriveFileId": "10bXo1bbD7EoptLfrWCHA-P-yqxo1H9Lt",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.5, relevance.csv:445). The r1 payload (LEAN-29-1181.00-L139.json, sha256 a95774fdd8a75432d325a55841e8b5cb3aa398efc2485d84ba90d88a297b841d, by author-L139, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a Visit booking status list written as complete (Booking.status also has PENDING and UNCONFIRMED, schema.prisma:3862), an Asset Registry description that left out the provider, link and identifier fields, and the BOOKING-PAGE-FAQ row not separating the policy editor's text from Business.refundPolicy. The r2 change (revision {of L139, r 2}, author-L139r2): the Visit booking status reads 'including confirmed, completed, cancelled and no-show'; the test equipment register and row 18687 add the provider, link and identifier (asset-registry-panel.tsx:110-118), still with no calibration or service history; the follow-up says 'the policy editor's text' and notes Business.refundPolicy at checkout (checkout-flow.tsx:1403) is not affected. Ratings are unchanged. The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 22 tasks, all Core (task_statements.csv:8927-8948); there is no Supplemental task. Clinical acts stay in the clinical application by D-395 and D-396 (1); the reviewer found the ratings consistent with the certified L137r2 29-2092.00 (A152), whose occupation has no records, referral, administration or marketing task. Gaps (from the r2 dossier): 4 partial (18690, 18688, 18689, 18679); 18 missing (18673, 18681, 18678, 18686, 18684, 18672, 18675, 7870, 18680, 18682, 18674, 7872, 18677, 18685, 18676, 18683, 18687, 7875); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1181.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (Visit booking status list written as complete; Asset Registry description without provider, link and identifier; BOOKING-PAGE-FAQ row not separating the policy editor's text from Business.refundPolicy) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Rows 18683 and 18679 do not count the FAQ entries, because of the defect recorded as FU-ATLAS-BOOKING-PAGE-FAQ (batch followups)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1181.00-L139-reviewer-sonnet-L139.json",
+          "result": "PASS",
+          "sha256": "ccef115dcc6097b46a1889455ee33ddf14ffe64bda908921c485234a7393f9c6",
+          "payloadSha256": "a95774fdd8a75432d325a55841e8b5cb3aa398efc2485d84ba90d88a297b841d",
+          "branchPath": "reviews/LEAN/REVIEW-29-1181.00-L139-reviewer-sonnet-L139.json",
+          "driveFileId": "1EwrC88rB4sItIhH0XbSY3TUG3czxGhss",
+          "receiptSha256": "c23da499bf916a9f6a421ce00ee6b8a8a7c7375a3bd2a455115617f0f7bb04e7",
+          "receiptDriveFileId": "1lYWC-MNo1ACZKaIe7B0AYW_7d7rQsY_F",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1181.00-L139r2-reviewer-sonnet-L139.json",
+          "result": "PASS",
+          "sha256": "2d5c5755054a3815790894a8b1bc07d8eafeadebaec3ec69a5542b22846c160b",
+          "payloadSha256": "8639ac3100c5aa6b0fd9b11c8f90e0373a8bad1ddad3abe61a6882a5165beb2e"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L139-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L139; supersedes followups.json)",
+    "sha256": "08a58950165c1dd58b706ab5144580acd2d75aa31d6b155b7732bd75ea744dd9",
+    "driveFileId": "1alBLeYfYh7UgUQj4IsJ-mnfeOUHJ4rVQ",
+    "receiptSha256": "3f136f743b2b29138f74105bd32c2b45b36ff00d4fafb29048395fd61f0f6143",
+    "receiptDriveFileId": "1ODzA8lqcudRQpaUvM4TkuKlpzWyQ1jNJ",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One NEW follow-up row, accepted by the reviewer after reading every writer and reader at the pin and at f5039c63dc: FU-ATLAS-BOOKING-PAGE-FAQ. FAQ entries and the policy editor's text that a business edits on Your page do not reach its public /book page: the editor saves faqEntries (faq-manager.tsx:45; merchandising-mode.tsx:427) and policies.<type> (policy-editor.tsx:203), the server stores keys as sent (site.service.ts:98-135) and returns them unchanged (:175, :278), and the page reads faq.entries (book/[slug]/page.tsx:1501-1505) and policies.pages (:1529-1532), which nothing writes; keystore.service.ts:415 is a KeystoreServiceListing column and presence sec_faq belongs to the hidden website-pages builder at /site. Found by reading, not by a run.",
+      "Correction-sweep items named by FU-ATLAS-BOOKING-PAGE-FAQ, not changes to those ledgers: earlier dossiers that rated rows on these FAQ entries or policy pages, to be re-read once it is settled: L023 1120, L025r2 7363 and 20364, L030 8009, L042 2315, L047 4457 and 11354, L055 11315.",
+      "Two amendments, both accepted by the reviewer as additive: FU-ATLAS-PUBLIC-BODY-SCOPE (L033) adds the judiciary and poses, unanswered, whether private arbitration or mediation is in v1's audience (if it is ruled in, it would sit beside L037); FU-ATLAS-METER-READINGS (L055) adds workplace noise surveys, deferring the calibrated instrument to L003 FU-ATLAS-EQUIPMENT-REGISTER and MD-INV-EQUIPMENT-SERVER, the limit marked unverified.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L139-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; it has since moved to f5039c63dc, PR #585, Invoice money columns to Decimal only, where the only cited line that changed is schema.prisma:3621, discountValue now Decimal)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:296 and :445); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L139 (r1) and author-L139r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L139 (claude-sonnet-5-5); recorder recorder-L139. No session is two of these.",
+    "23-1023.00: the whole bench is out of audience under FU-ATLAS-PUBLIC-BODY-SCOPE (L033, not yet ruled) and D-263 (BUILD-MAP-001.md:1270); every row is missing and no feature is proposed. 29-1181.00: clinical acts stay in the clinical application by D-395 and D-396 (1); ratings consistent with the certified L137r2 29-2092.00 (A152).",
+    "One NEW follow-up row, accepted by the reviewer after reading every writer and reader at the pin and at f5039c63dc: FU-ATLAS-BOOKING-PAGE-FAQ. FAQ entries and the policy editor's text that a business edits on Your page do not reach its public /book page: the editor saves faqEntries (faq-manager.tsx:45; merchandising-mode.tsx:427) and policies.<type> (policy-editor.tsx:203), the server stores keys as sent (site.service.ts:98-135) and returns them unchanged (:175, :278), and the page reads faq.entries (book/[slug]/page.tsx:1501-1505) and policies.pages (:1529-1532), which nothing writes; keystore.service.ts:415 is a KeystoreServiceListing column and presence sec_faq belongs to the hidden website-pages builder at /site. Found by reading, not by a run.",
+    "Correction-sweep items named by FU-ATLAS-BOOKING-PAGE-FAQ, not changes to those ledgers: earlier dossiers that rated rows on these FAQ entries or policy pages, to be re-read once it is settled: L023 1120, L025r2 7363 and 20364, L030 8009, L042 2315, L047 4457 and 11354, L055 11315.",
+    "Two amendments, both accepted by the reviewer as additive: FU-ATLAS-PUBLIC-BODY-SCOPE (L033) adds the judiciary and poses, unanswered, whether private arbitration or mediation is in v1's audience (if it is ruled in, it would sit beside L037); FU-ATLAS-METER-READINGS (L055) adds workplace noise surveys, deferring the calibrated instrument to L003 FU-ATLAS-EQUIPMENT-REGISTER and MD-INV-EQUIPMENT-SERVER, the limit marked unverified.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L139-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; it has since moved to f5039c63dc, PR #585, Invoice money columns to Decimal only, where the only cited line that changed is schema.prisma:3621, discountValue now Decimal)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 276,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A153-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 278
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

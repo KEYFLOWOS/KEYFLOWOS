@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L139",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-1023.00-L139r2.json",
+  "sha256": "532ad76eef93d5029035d45c781518bfc954d22fc2409452b4c30c7316142025"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "08a58950165c1dd58b706ab5144580acd2d75aa31d6b155b7732bd75ea744dd9"
+ },
+ "priorReview": {
+  "file": "REVIEW-23-1023.00-L139-reviewer-sonnet-L139.json",
+  "sha256": "c1ad700d0cc42c4fb99526f8bae35e0600e9b0367c95db5739d540083a562fd6",
+  "result": "PASS"
+ },
+ "scope": "delta recheck at pin 0c7e9a74ba: hashes matched, lean_check LEAN_OK, structural diff of r2 against r1 by script, absolute-word scan of the changed strings. Unchanged rows not re-reviewed.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Diff by script: only revision (new, 3 changes, all listed), timing.r2, authorSession and scopeStatement changed; all 19 rows, counts (0/0/19), roleAccess, approvals, events and licensing are identical to r1. Minor 2 fixed: scopeStatement now says no court is named as a fact, nor any statute or rule of procedure, and that the replay court phrases are test inputs. Scan of the changed strings: the only absolute is 'no court is named as a fact', true. Minor 1 (arbitration question left open) is in followups-r2.json: the point (1) text now reads 'a question for the owner, not answered here' and 'if it is ruled in, it would sit beside L037', and the 'as a law office is, so it belongs beside' sentence is gone; the amendment is otherwise unchanged and still additive.",
+   "fix": "none"
+  }
+ ]
+}
