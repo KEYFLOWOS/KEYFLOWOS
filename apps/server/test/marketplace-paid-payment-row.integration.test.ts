@@ -300,7 +300,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
       where: { invoiceId: inv.id },
     });
     expect(payments, 'PAID marketplace invoice must have exactly 1 Payment row').toHaveLength(1);
-    expect(payments[0]).toMatchObject({
+    expect({ ...payments[0], amount: Number(payments[0].amount) }).toMatchObject({
       businessId: ID.bizA,
       invoiceId: inv.id,
       status: 'SUCCESSFUL',
@@ -747,7 +747,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
         where: { businessId: ID.bizC, invoiceId, status: 'SUCCESSFUL' },
       });
       expect(ownSuccessful, `invoice ${invoiceId} must have exactly 1 own-tenant SUCCESSFUL payment`).toHaveLength(1);
-      expect(ownSuccessful[0]).toMatchObject({
+      expect({ ...ownSuccessful[0], amount: Number(ownSuccessful[0].amount) }).toMatchObject({
         businessId: ID.bizC,
         invoiceId,
         amount: expectedAmount,

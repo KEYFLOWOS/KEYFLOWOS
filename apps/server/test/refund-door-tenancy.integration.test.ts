@@ -384,7 +384,8 @@ async function invoiceRow(id: string): Promise<any> {
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
 }
 
 /** `provider:providerPaymentId:status:amount:reference`, in write order. */
@@ -393,7 +394,8 @@ async function rowsOf(invoiceId: string): Promise<string[]> {
 }
 
 async function paymentBy(providerPaymentId: string): Promise<any> {
-  return db.payment.findUnique({ where: { providerPaymentId } });
+  const r = await db.payment.findUnique({ where: { providerPaymentId } });
+  return r ? { ...r, amount: Number(r.amount) } : r;
 }
 
 async function balanceOf(invoiceId: string) {

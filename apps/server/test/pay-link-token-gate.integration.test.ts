@@ -473,7 +473,8 @@ async function pay(invoiceId: string, amount: number, slip: string) {
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function linksOf(invoiceId: string): Promise<any[]> {

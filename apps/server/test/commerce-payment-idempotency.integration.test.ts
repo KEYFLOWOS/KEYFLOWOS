@@ -665,7 +665,8 @@ describe('review ST-D2-1: a providerPaymentId slot held by another tenant is nev
     expect(crmCalls).toEqual([]);
     const bal = await balance(ID.invPlantKey);
     expect(bal.body).toMatchObject({ paidAmount: 0, remaining: INVOICE_TOTAL });
-    expect(await db.payment.findUnique({ where: { id: planted.id } })).toMatchObject({
+    const plantedRow = await db.payment.findUnique({ where: { id: planted.id } });
+    expect(plantedRow ? { ...plantedRow, amount: Number(plantedRow.amount) } : plantedRow).toMatchObject({
       businessId: FOREIGN.biz, invoiceId: FOREIGN.inv, amount: 10, status: 'SUCCESSFUL',
     });
 

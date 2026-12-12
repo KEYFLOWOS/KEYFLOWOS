@@ -1742,7 +1742,7 @@ describe('V1-37d legacy currency: money against a stored JMD invoice is still re
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     paymentId = res.body.payment.id;
     const row = await db.payment.findUnique({ where: { id: paymentId }, select: { status: true, amount: true, currency: true, invoiceId: true } });
-    expect(row).toEqual({ status: 'SUCCESSFUL', amount: 50, currency: 'JMD', invoiceId: legacy.paid });
+    expect(row ? { ...row, amount: Number(row.amount) } : row).toEqual({ status: 'SUCCESSFUL', amount: 50, currency: 'JMD', invoiceId: legacy.paid });
 
     const txns = await paymentTransactions(ID.bizLegacy, paymentId);
     expect(txns).toHaveLength(1);
@@ -2181,7 +2181,8 @@ describe('V1-37d review: only money that follows a legacy invoice keeps its curr
     const res = await pay(ID.bizNew, ID.ownerL, legacy.id, 40);
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     const paymentId = res.body.payment.id;
-    expect(await db.payment.findUnique({ where: { id: paymentId }, select: { currency: true, amount: true, status: true } })).toEqual({
+    const paymentRow = await db.payment.findUnique({ where: { id: paymentId }, select: { currency: true, amount: true, status: true } });
+    expect(paymentRow ? { ...paymentRow, amount: Number(paymentRow.amount) } : paymentRow).toEqual({
       currency: 'JMD', amount: 40, status: 'SUCCESSFUL',
     });
     const [txn, ...rest] = await paymentTransactions(ID.bizNew, paymentId);

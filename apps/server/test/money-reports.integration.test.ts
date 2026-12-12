@@ -192,7 +192,8 @@ function refundCreated(evt: string, inv: string, n: string, re: string, amount: 
 }
 
 async function paymentBy(providerPaymentId: string): Promise<any> {
-  return db.payment.findUnique({ where: { providerPaymentId } });
+  const r = await db.payment.findUnique({ where: { providerPaymentId } });
+  return r ? { ...r, amount: Number(r.amount) } : r;
 }
 
 /** `type:status:amount` of the transactions one payment sourced, in posting order. */

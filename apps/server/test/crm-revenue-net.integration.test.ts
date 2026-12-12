@@ -415,10 +415,10 @@ describe('fixture sanity (real rows)', () => {
     expect(rows).toHaveLength(ROWS.length);
     // the D-14 refund rows are negative REFUNDED rows linked to a SUCCESSFUL original that stays SUCCESSFUL
     const b1 = rows.filter((r: any) => r.invoiceId === invoiceOf(ID.cB1));
-    expect(b1.map((r: any) => [r.status, r.amount]).sort()).toEqual([['REFUNDED', -100], ['SUCCESSFUL', 100]]);
+    expect(b1.map((r: any) => [r.status, Number(r.amount)]).sort()).toEqual([['REFUNDED', -100], ['SUCCESSFUL', 100]]);
     expect(b1.find((r: any) => r.status === 'REFUNDED').reference).toBe(ppid(b1Paid.key));
     // the foreign rows are tenant B's
-    const foreign = rows.filter((r: any) => r.businessId === ID.bizB).map((r: any) => r.amount).sort();
+    const foreign = rows.filter((r: any) => r.businessId === ID.bizB).map((r: any) => Number(r.amount)).sort();
     expect(foreign).toEqual([-100, 30]);
   });
 });

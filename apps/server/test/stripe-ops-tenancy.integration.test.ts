@@ -548,7 +548,8 @@ async function rowsOfBusiness(businessId: string): Promise<string[]> {
 }
 
 async function paymentBy(providerPaymentId: string): Promise<any> {
-  return db.payment.findUnique({ where: { providerPaymentId } });
+  const r = await db.payment.findUnique({ where: { providerPaymentId } });
+  return r ? { ...r, amount: Number(r.amount) } : r;
 }
 
 /** `type:status:amount` of the transactions one payment sourced, in posting order. */

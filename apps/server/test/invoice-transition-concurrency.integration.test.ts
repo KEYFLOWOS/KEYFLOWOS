@@ -623,7 +623,7 @@ describe('POST /commerce/businesses/:businessId/ai-execute goes through the work
     expect(row.paidAt).not.toBeNull();
     const payments = await db.payment.findMany({ where: { invoiceId: inv } });
     expect(payments).toHaveLength(1);
-    expect(payments[0]).toMatchObject({ status: 'SUCCESSFUL', amount: TOTAL, provider: 'manual', method: 'MANUAL', recordedBy: ID.owner, businessId: ID.biz });
+    expect({ ...payments[0], amount: Number(payments[0].amount) }).toMatchObject({ status: 'SUCCESSFUL', amount: TOTAL, provider: 'manual', method: 'MANUAL', recordedBy: ID.owner, businessId: ID.biz });
     const postings = await paymentPostings(payments[0].id);
     expect(postings).toHaveLength(1);
     expect(postings[0]).toMatchObject({ status: 'POSTED', sourceType: 'Payment', sourceId: payments[0].id });

@@ -344,11 +344,13 @@ function refundAs(user: string, paymentId: string, reason = 'pya test refund') {
 
 /** Fresh read of the Payment row (never the HTTP response). */
 async function paymentRow(id: string): Promise<any> {
-  return db.payment.findUnique({ where: { id } });
+  const r = await db.payment.findUnique({ where: { id } });
+  return r ? { ...r, amount: Number(r.amount) } : r;
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
 }
 
 /** The ledger transaction posted for a payment row (FIN2 externalRef). */
@@ -372,9 +374,10 @@ async function reversalsFor(paymentId: string): Promise<any[]> {
  */
 async function refundRowsOf(paymentId: string): Promise<any[]> {
   const original = await paymentRow(paymentId);
-  return db.payment.findMany({
+  const rows = await db.payment.findMany({
     where: { invoiceId: original.invoiceId, status: 'REFUNDED', amount: { lt: 0 }, reference: original.providerPaymentId },
   });
+  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
 }
 
 /** ContactEvent rows of a type for one invoice (fresh read). */

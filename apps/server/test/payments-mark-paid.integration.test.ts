@@ -398,7 +398,8 @@ async function invoiceRow(id: string): Promise<any> {
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
+  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
 }
 
 /** The ledger transaction(s) posted for one payment row (FIN2 externalRef), with their entries. */
