@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T00:53:40Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 566,
+  "prTitle": "LC-D41 Wave 38c2 (Closes EG-013): Enforce final 5 plan limits (UNENFORCED_ACKNOWLEDGED 5 -> 0)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/566",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave38c2-close-eg013-final-5-plan-limits",
+  "headRefOid": "de5f20a1ff4c7c47f24447780398f4045f5c2e25",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
