@@ -310,7 +310,7 @@ async function invoiceRow(id: string): Promise<any> {
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
   const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
-  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function paymentRow(id: string): Promise<any> {
@@ -323,7 +323,7 @@ async function refundRowsOf(original: { invoiceId: string; providerPaymentId: st
   const rows = await db.payment.findMany({
     where: { invoiceId: original.invoiceId, status: 'REFUNDED', amount: { lt: 0 }, reference: original.providerPaymentId },
   });
-  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function postingsFor(paymentId: string): Promise<any[]> {

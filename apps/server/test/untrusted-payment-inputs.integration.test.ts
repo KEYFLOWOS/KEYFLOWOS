@@ -308,7 +308,7 @@ async function balanceOf(inv: string, biz = ID.bizA, user = ID.owner) {
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
   const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: { createdAt: 'asc' } });
-  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function invoiceStatus(invoiceId: string): Promise<string> {

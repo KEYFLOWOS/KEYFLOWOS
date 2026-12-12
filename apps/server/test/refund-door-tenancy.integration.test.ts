@@ -385,7 +385,7 @@ async function invoiceRow(id: string): Promise<any> {
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
   const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
-  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
+  return rows.map((r: Record<string, unknown>) => ({ ...r, amount: Number(r.amount) }));
 }
 
 /** `provider:providerPaymentId:status:amount:reference`, in write order. */
