@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L142",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1091.00-L142.json",
+  "sha256": "1dd42d5e6713f5f047096c6a51287bbc3d00563bcd520f8839c20b38c5288a0e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "074790cecced0e0e029e835da3b9722ebce35316c1f1cf271358dcaa9182fb23"
+ },
+ "result": "HOLD",
+ "checked": "Health education specialists 21-1091.00, against origin/main f5039c63dc (still the tip at review). lean_check LEAN_OK. O*NET recomputed from the pinned CSVs: 16 tasks at task_statements.csv:5616-5631 (15 Core, 1 Supplemental 20235 at IM 3.82), all 15 Core Task IDs, texts and IM values equal to the file, rank statements (20236 top, 9218, 9222, 9229/9223 tie, 20237 lowest) correct, 23 software rows (18446-18468), 9 listed tools match, 10 Hot and 4 In Demand (18459-18462) correct, 14 omitted tools exact, no emerging tasks, description at occupation_data.csv:284. All 208 path:line cites exist on the pin; I read about 60 (Gmail window, booking Email button, compose-modal, bulk Compose to the deferred marketing page, Contact Lists and search fields, custom-field types and the contactId+definitionId unique key, notes 10,000 characters, tasks, document taxonomy slugs and the 0-line search for newsletter/leaflet/brochure/bulletin/poster/fact sheet/grant, document status select and approvedAt only, Asset Registry types and fields, Reports door (every-of revenue and analytics), Approvals types, Time Off, public intake fields, promotions banner, plan limits). Every v1 hidden module the rows name (Advanced CRM, Call tasks, Events, Expense budgets, Website pages builder, SEO, Projects, Goals, Campaigns, Content operations, Social, Assets library) is hidden or deferred and none is counted. Search counts reproduced by script: 3,369 files; 'health educ', 'health promot', 'public health', 'grant applic', 'press release', 'bulletin', 'in-service' 0 lines; 'needs assessment' 1; 'survey' 11 lines in 5 files; 'mailing list' 1; 'workshop' 5 in 5; BUILD-MAP, WORK-LEDGER and PROGRAMME-PLAN 0 lines for public health, health educ, health promot, wellness; template matcher cases (public/community health education to the Consulting fallback, consultancy to Consulting, wellness/training to Fitness, 'health and wellness workshops' tied Fitness and Retail) reproduce. roleAccess: the owner alone uses the document generator (operations write, settings read); staff has operations read and the row says no generator. ownedEvents booking. only, emitters confirmed. Review-request wording (booking.completed, contact email, not tied to price) is right. ttNote and licensing UNVERIFIED, nothing named, 'regulated' not applied to health data. Status: 15 rows recounted by script, 0 covered, 9 partial, 6 missing; every partial was tested against the rating rule and every missing against the reverse error (9217, 9221, 9223, 9224, 9227, 20237 are correctly missing). The L033 amendment was checked for new-ness against WORK-LEDGER (361 follow_ups) and every followups file in /home/user/work/lean-L0*..L141: none of the L105, L108, L115, L117, L128, L134, L139 amendments names public health; the facts in it (importances, occupation_data.csv:284, task_statements.csv:5631, D-263 at BUILD-MAP:1270, industry-templates.ts matcher) are right.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 9218 (develop and maintain cooperative working relationships with agencies) is rated partial but fails the rating rule. Building and keeping a cooperative relationship is a conferring and collaborating act; the contact record, note, task and Gmail window exist around it, and the row itself concedes 'building the relationship is the specialist's own act'. The sibling row 9221 (collaborate with health specialists and civic groups) is rated missing on the same facts, and the conferring partials are a known correction-sweep item. The row's second precedent is also wrong: L116r2 row 1607 is 'learn about new developments in counseling by reading literature', not a relationships row (L078r2 1127 is the only matching precedent).",
+   "fix": "Rate 9218 missing under the rating rule (list the contact, Relationship Type, note, task and Gmail window as what the product holds around the act), correct the count to 8 partial and 7 missing in productGapsNote, scopeStatement and the partial list, drop the L116r2 1607 precedent, and keep the follow-up drafts."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json amendment to FU-ATLAS-PUBLIC-BODY-SCOPE: point (1) of proposedNoteAddition says the ruling should say 'that a private health education or wellness practice ... is a business in v1's audience ... and that it may be paid by a public body without becoming one'. That answers the owner question; every earlier amendment (L105, L108, L115, L117, L128, L134, L139) poses it as 'whether'. Points (2) and (3) are fine, and the amendment is otherwise additive and new (no earlier amendment names public health).",
+   "fix": "Reword (1) as a question: whether a private health education or wellness practice selling workshops, programmes and materials to employers, schools and community groups, including one paid or funded by a public body, is in v1's audience, and keep the rest. Re-issue followups.json with a new sha256."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9228 (health education libraries) is partial on a stretch: the Asset Registry holds the business's accounts, domains, licences and equipment (types in asset-registry-panel.tsx:32-41), and the real library module (Assets library, /app/assets) is hidden. Defensible as a record of resources, but the row should say the registry is not a library.",
+   "fix": "Add that the registry is the business's own register, not a catalogue of materials, or re-rate to missing at the next sweep."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9220 is partial on the policy half only; operational plans are planning and missing by the planning rule. The row says so, but the partial label should be read as policy drafting only.",
+   "fix": "Optional: say 'rated partial for the policy half only' in the first sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9229: the survey half is custom-field entry on a contact, which is record-keeping, not a survey page (no survey feature exists, as the dossier's own search shows). Kept consistent with L094r2 5443 and L117r2 10979.",
+   "fix": "None required; note the dependence on contact custom fields."
+  },
+  {
+   "severity": "minor",
+   "text": "The record 'Organisation and participant contacts' lists relationship types 'client employer, school, partner agency, funder, media, participant' as if product values. The product's Relationship Types (contact-relationship.ts:1-17) are Lead, Prospect, Client, Past Client, Supplier, Partner, Investor, Contractor, Employee, Referral source, Advisor, Mentor, Competitor, Media, Community and Other; there is no School, Funder or Participant type.",
+   "fix": "Say 'including Client, Partner, Media and Community; school, funder and participant would be Tags or notes'."
+  }
+ ]
+}

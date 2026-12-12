@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A157-r1",
+  "ledgerSequence": "A157",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L142",
+  "timestampUtc": "2026-12-12T22:16:45Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L142",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1129.01",
+    "21-1091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1129.01",
+      "title": "Art Therapists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L142r2",
+      "authorBatch": "L142",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1129.01-L142r2.json",
+        "sha256": "372d7b656bb987e30274bd1b005a4d1e8405817f4901fb14317d04a4544cae61",
+        "bytes": 89176,
+        "driveFileId": "1BrQO2ptLXGKhQBwcYRIVUKmoFwvCC6Kb",
+        "receiptFile": "LEAN-29-1129.01-L142r2-receipt.json",
+        "receiptSha256": "7f25d4b82db8fa64ffa934577cdf1e890e530f9b581cf4e8123c0fad92e2dc0a",
+        "receiptDriveFileId": "10DVAV2WD6iGvCeIFRmHpICbx24eRhRoH"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L142",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1129.01-L142r2-reviewer-sonnet-L142.json",
+        "sha256": "74accc9ca372407d189f0069c999354b2b57cb1803c8d743500afe71b694f882",
+        "branchPath": "reviews/LEAN/REVIEW-29-1129.01-L142r2-reviewer-sonnet-L142.json",
+        "driveFileId": "1ZWeoBCbMz-1lmO5h75MrNMdh0nqYdN1f",
+        "receiptSha256": "db1fa0641d92f74d7dcf0c699bf5513c377b21d9b1527396db6715f1559b835e",
+        "receiptDriveFileId": "1V6pNrLcfM6Z30HYvpi3LnEv-lkKrGg-2",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 46.2, relevance.csv:434). The r1 payload (LEAN-29-1129.01-L142.json, sha256 026705be515a943ab0f9aaa5db45aed3f15420df887b8d7bc3bf70eb8564ae59, by author-L142, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included row 19152's product-image wording reading wider than the product, and row 19143's \"a group cannot be one session\" leaving out the staff-less public booking. The r2 change (revision {of L142, r 2}, author-L142r2): rows 19143 and 19149 drop \"cannot\" and name the staff-less public booking (book/[slug]/page.tsx:966; the in-app form requires a staff member, booking-form.tsx:245), the overlap check still refusing a second client at the same time (bookings.service.ts:1359-1384); 19152 says a product image is saved as a link, not an uploaded file (use-products.ts:28-36, 384-386); the r1 timing note row number corrected from 19148 to 19154. Ratings are unchanged. The same reviewer rechecked r2 (flattened-key diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Clinical and therapeutic acts stay in the clinical application by D-395 and D-396 (1). Gaps (from the r2 dossier): 1 partial (19159), 21 missing (19143, 19153, 19154, 19141, 19146, 19151, 19147, 19148, 19161, 19142, 19145, 19144, 19150, 19158, 19160, 19140, 19139, 19149, 19162, 19155, 19152); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1129.01 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer note on r2 (fix none): all r1 minors fixed; nothing else changed; no new claim disproved.",
+          "Reviewer minors on r1 (row 19152's product-image wording wider than the product; row 19143's 'a group cannot be one session' leaving out the staff-less public booking) were repaired in r2 and stay in the r1 PASS review as backlog."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1129.01-L142-reviewer-sonnet-L142.json",
+          "result": "PASS",
+          "sha256": "96a85d7327548ee0f28b9d5cf05dcfaca7432c07f5a5705bd8cb275f6d1eb01b",
+          "payloadSha256": "026705be515a943ab0f9aaa5db45aed3f15420df887b8d7bc3bf70eb8564ae59",
+          "branchPath": "reviews/LEAN/REVIEW-29-1129.01-L142-reviewer-sonnet-L142.json",
+          "driveFileId": "1uZQx4DKrtaAZP9hedrIKqseSGFSMeBKb",
+          "receiptSha256": "ad97a72f86ad6181f122eb1c3a78b6e5da0fa51501d28cf1ca166722d2a1496a",
+          "receiptDriveFileId": "1-5phJDHIJf4M4SlCHFizhJ1ho4dzFoet",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1129.01-L142r2-reviewer-sonnet-L142.json",
+          "result": "PASS",
+          "sha256": "74accc9ca372407d189f0069c999354b2b57cb1803c8d743500afe71b694f882",
+          "payloadSha256": "372d7b656bb987e30274bd1b005a4d1e8405817f4901fb14317d04a4544cae61"
+        }
+      }
+    },
+    {
+      "id": "21-1091.00",
+      "title": "Health Education Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L142r2",
+      "authorBatch": "L142",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-1091.00-L142r2.json",
+        "sha256": "825c036f6a0d4950afdf5b775ae791c0c2400befe68639e70006daeb283e7d08",
+        "bytes": 67275,
+        "driveFileId": "1h7d3nNHJsRfX5I8HvT8ErgYa5jKdN7rq",
+        "receiptFile": "LEAN-21-1091.00-L142r2-receipt.json",
+        "receiptSha256": "f1f5d8a6472e95b388380496fc78aef19591c780ff9a770a2b94c98f3c7e0a28",
+        "receiptDriveFileId": "1tLHfLme_gwGV3FaAc2VaYWDi3YdIft05"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L142",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1091.00-L142r2-reviewer-sonnet-L142.json",
+        "sha256": "cc9f7150caf2e4f2120138214ea6455cb413c0432251b6cc81b8c1b8e62a5799",
+        "branchPath": "reviews/LEAN/REVIEW-21-1091.00-L142r2-reviewer-sonnet-L142.json",
+        "driveFileId": "107AgsjrJB6qpq5GN4yrYNNMaYE5BYo92",
+        "receiptSha256": "033a4dc3df6e1ff02c9e6a6fde3d8a0af63961b562659f7431630734886a87d4",
+        "receiptDriveFileId": "1kgazUEl5OAyGBcDjVNlQYQAPJ-Yxg03T",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 46.1, relevance.csv:284). The r1 payload (LEAN-21-1091.00-L142.json, sha256 1dd42d5e6713f5f047096c6a51287bbc3d00563bcd520f8839c20b38c5288a0e, by author-L142, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): row 9218 (relationships with agencies) was rated partial but is a conferring act, and its cited precedent L116r2 1607 is a different duty; point (1) of the FU-ATLAS-PUBLIC-BODY-SCOPE amendment answered an owner question instead of posing it; minors on rows 9228, 9220 and 9229 and a Relationship Types list written as complete. The r2 change (revision {of L142, r 2}, author-L142r2): 9218 is missing (rated like 9221), the L116r2 1607 and L078r2 1127 precedents dropped, counts 0/8/7 throughout; point (1) posed as \"whether\" and left open; 9228 calls the Asset Registry the business's own register (asset-registry-panel.tsx:32-41; the Assets library is deferred, v1-modules.ts:688-692); 9220 is partial on its policy half alone, the planning half stated missing; 9229 is partial on contact custom fields, v1 having no survey page; Relationship Types read \"including Client, Partner, Media and Community\". The same reviewer rechecked r2 (flattened-key diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Teaching, presenting, conferring and planning rows are missing under the rating rule. Gaps (from the r2 dossier): 8 partial (20236, 9222, 9216, 9229, 9220, 9225, 9228, 9226), 7 missing (9218, 9217, 9221, 9223, 9224, 9227, 20237); 0 covered. Pre-certification fix, not a supersession: 21-1091.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer note on r2 (fix none): both r1 holds and every minor are fixed; nothing else changed.",
+          "The r1 HOLD review's findings (row 9218 rated partial for a conferring act, with the wrong L116r2 1607 precedent; amendment point (1) answering the owner question; minors on 9228, 9220, 9229 and the Relationship Types list) were repaired in r2 and stay in that review as backlog."
+        ],
+        "holdReview": {
+          "file": "REVIEW-21-1091.00-L142-reviewer-sonnet-L142.json",
+          "result": "HOLD",
+          "sha256": "580b6907ded9bb94f1e345807484e0d266fe2bcdd878cba3bccab3cdc73d8049",
+          "payloadSha256": "1dd42d5e6713f5f047096c6a51287bbc3d00563bcd520f8839c20b38c5288a0e",
+          "branchPath": "reviews/LEAN/REVIEW-21-1091.00-L142-reviewer-sonnet-L142.json",
+          "driveFileId": "1cPyweZkXaSCCP68A_g3Pt_jSpZAivk9l",
+          "receiptSha256": "6df3c59b8053b2634e97221354900ef27bbc35cdf13c4cb18e223a78200a8e6d",
+          "receiptDriveFileId": "1LVAen7XnZKLXdVN4XWGvmNv1lqVUGo2o"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-1091.00-L142r2-reviewer-sonnet-L142.json",
+          "result": "PASS",
+          "sha256": "cc9f7150caf2e4f2120138214ea6455cb413c0432251b6cc81b8c1b8e62a5799",
+          "payloadSha256": "825c036f6a0d4950afdf5b775ae791c0c2400befe68639e70006daeb283e7d08"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L142-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L142; supersedes followups.json)",
+    "sha256": "443b74d02863534015565fd111aa6569cd6bb32f06c1326af72c2d6671425556",
+    "driveFileId": "1I_FNUw8hbD3Xqj11Tfr77El-kroYI00j",
+    "receiptSha256": "3541297f3fe15b279b4f0abf90813e83c6a2db7c03f62d7906b65e179a837f71",
+    "receiptDriveFileId": "1IpFfXG__3-XoH1TtSMjNn2Bs_5wBSusV",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted on recheck as additive: FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with the L105, L108, L115, L117, L128, L134 and L139 amendments) adds public health education services, poses whether private practice is a user, and records that per-person health survey answers have no ruling yet.",
+      "The art therapists dossier adds none: every gap is restricted by ruling (D-395, D-396 (1)) or held by an earlier draft or a planned item.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L142-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:434 and :284); tier B counts as tier A does in v1_leanCertified.",
+    "29-1129.01 r1 passed with minors and was corrected as r2 (r1 PASS kept as notes.priorReview); 21-1091.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L142 (r1) and author-L142r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L142 (claude-sonnet-5-5); recorder recorder-L142. No session is two of these.",
+    "No new follow-up row. One amendment, accepted on recheck as additive: FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with the L105, L108, L115, L117, L128, L134 and L139 amendments) adds public health education services, poses whether private practice is a user, and records that per-person health survey answers have no ruling yet.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L142-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 282,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A156-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 284
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

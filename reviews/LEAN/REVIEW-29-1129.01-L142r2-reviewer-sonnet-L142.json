@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L142",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1129.01-L142r2.json",
+  "sha256": "372d7b656bb987e30274bd1b005a4d1e8405817f4901fb14317d04a4544cae61"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "443b74d02863534015565fd111aa6569cd6bb32f06c1326af72c2d6671425556"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1129.01-L142-reviewer-sonnet-L142.json",
+  "sha256": "96a85d7327548ee0f28b9d5cf05dcfaca7432c07f5a5705bd8cb275f6d1eb01b",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of art therapists r2 on pin f5039c63dc. lean_check LEAN_OK. A flattened-JSON diff of r2 against r1 shows only: authorSession; the shared group wording in rows 19143 and 19149; the optional-staff wording in 19143; row 19152's product-image sentence; the timing note row number; timing.r2; and a revision block whose five change lines cover each of those. Counts unchanged by script: 0 covered, 1 partial (19159), 21 missing. 'cannot' is gone from 19143 and 19149 (remaining 'never'/'nothing' hits are the D-396 quote and the dossier's own no-law statements). Read the code: the overlap check (bookings.service.ts:1359-1384) filters by staffId when present and by serviceId otherwise, so 'refuses a second booking at an overlapping time for the same staff member or, with no staff member, the same service' is true; Booking.staffId is String? (schema.prisma:3870) so 'optional' is true; the public page sends staffId || undefined (page.tsx:966) and the in-app form requires a staff member (booking-form.tsx:245). 19152: product-form-modal.tsx:793 says upload is not available; the detail panel's Upload control (:443-457) keeps a browser file that use-products.ts:28-36 and 384-386 refuse on save, so 'saved as a link, not as an uploaded file' is true. The timing note now reads row 19154. Absolute-word scan of changed strings (only, no, none, nothing, cannot, never, every, all, Act, Law, regulated) found nothing unsupported. followups-r2.json holds no row and no art amendment, as r1.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors fixed; nothing else changed; no new claim disproved.",
+   "fix": "none"
+  }
+ ]
+}

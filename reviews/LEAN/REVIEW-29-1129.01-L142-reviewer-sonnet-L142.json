@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L142",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1129.01-L142.json",
+  "sha256": "026705be515a943ab0f9aaa5db45aed3f15420df887b8d7bc3bf70eb8564ae59"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "074790cecced0e0e029e835da3b9722ebce35316c1f1cf271358dcaa9182fb23"
+ },
+ "result": "PASS",
+ "checked": "Art therapists 29-1129.01, against origin/main f5039c63dc (still the tip at review). lean_check LEAN_OK. O*NET recomputed from the pinned CSVs: 25 tasks at task_statements.csv:8642-8666 (22 Core, 3 Supplemental), all 22 Core Task IDs, texts and IM values equal to the file, rank statements (19143 top, 19151/19147, 19142/19145, 19160/19140, 19139/19149 ties, 19152 lowest) correct, Supplemental 19163/19156/19157 at 3.19/2.36/2.30, 19 software rows (22657-22675), 8 listed tools match category and example, 14 Hot and 0 In Demand, the 11 omitted tools exact, two emerging tasks at emerging_tasks.csv:176-177. All 234 path:line cites exist within file length on the pin; I read about 70 of them (booking overlap check and staff-less service branch, booking form staff requirement, public page staffId||undefined, Staff and Front desk presets, consent service types, privacy tier default STANDARD and its API-only route, Approvals types and filing levels, Time Off at operations write, document generator at operations write, asset registry write gate and types, plans.ts Free warehouses 0, uploads allow-list, Gmail DTO to/subject/htmlBody, compose-modal one email per recipient, calendar dialog fields and Mark done, review-request on booking.completed). Status: 22 rows recounted by script, 0 covered, 1 partial (19159), 21 missing; 19159 tested against D-395/D-396 (1) and the certified L113 22952 and L136r2 357 and is a fair partial on the purchase half only; the clinical and record-of-clinical rows (19154, 19151, 19152) are correctly missing by ruling, planning rows (19146, 19145, 19148) and train/supervise 19162, conferring 19144 and presenting 19155 are correctly missing, no reverse error found. v1 visibility checked for Contact network, Events, Website pages builder, Procurement, Content operations, Social, Learn/Community and Client portal in v1-modules.ts; none counted as coverage. ownedEvents booking. only: emitters at bookings.service.ts 1939/691/713/735/760 and bridge pattern /^booking\\./ confirmed; calendar_event. correctly not matched by /^calendar\\./. roleAccess: the only role using the document generator (owner) has operations write plus settings read; Staff holds operations read and the row says so. Do Not Contact wording is right (stops the two emails, not the tasks, rebook reminder or notification). Search counts reproduced by script on a git archive of the pin: 3,369 files; 'art therap', 'arts therap', 'artwork' 0 lines; 'therap' 17 lines in 2 files; 'workshop' 5 lines in 5 files; the template matcher results for the six art therapy phrases and the two 'shop' and 'sell' substring cases reproduce. ttNote and licensing are UNVERIFIED with no credential, board or law named and 'regulated' is not used for any data. No new follow-up row and no amendment; every referenced draft id exists in WORK-LEDGER or an earlier followups file, and every planned PROGRAMME-PLAN id and line cite resolves.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 19152 says a product holds one image as a typed https link and quotes 'Photo upload is not available yet' (product-form-modal.tsx:793). The product detail panel shows an Upload control (product-detail-panel.tsx:443-457), though a local file is refused on save (use-products.ts:31-36), so the substance (no way to publish a client image) holds but the sentence reads wider than the product.",
+   "fix": "Add that the detail panel's upload control is local only and refused on save (use-products.ts:31-36)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 19143 says 'a group cannot be one session'. True for what a booking holds (one contact, and a second booking for the same staff member or, with no staff, the same service at an overlapping time is refused, bookings.service.ts:1359-1384), but a Service with no staff member is bookable on the public page, which the row does not say; the substance and status are unaffected.",
+   "fix": "Optional: add that a Service with no staff member is bookable from the public booking page only (page.tsx:966), and is still refused by the service-level overlap check."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no hold: 0 covered, 1 partial, 21 missing; no absolute claim I searched was disproved; amendment none; follow-up verdict: no new row and no amendment, accepted.",
+   "fix": "none"
+  }
+ ]
+}

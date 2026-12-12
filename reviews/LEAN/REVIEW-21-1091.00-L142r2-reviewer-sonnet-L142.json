@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L142",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1091.00-L142r2.json",
+  "sha256": "825c036f6a0d4950afdf5b775ae791c0c2400befe68639e70006daeb283e7d08"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "443b74d02863534015565fd111aa6569cd6bb32f06c1326af72c2d6671425556"
+ },
+ "priorReview": {
+  "file": "REVIEW-21-1091.00-L142-reviewer-sonnet-L142.json",
+  "sha256": "580b6907ded9bb94f1e345807484e0d266fe2bcdd878cba3bccab3cdc73d8049",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of health education specialists r2 on pin f5039c63dc. lean_check LEAN_OK. A flattened-JSON diff of r2 against r1 shows only: authorSession; derivedFrom (L078r2 rating precedent dropped); row 9218 text and status; rows 9228, 9229 and 9220 added sentences; productGapsNote and scopeStatement counts and followups-r2 references; the Relationship Types record field; timing.r2; and a seven-line revision block covering each. Recount by script: 0 covered, 8 partial (20236, 9222, 9216, 9229, 9220, 9225, 9228, 9226), 7 missing (9218, 9217, 9221, 9223, 9224, 9227, 20237); productGapsNote, scopeStatement and the revision lines all agree, 9218 is in the reverse check and the Gmail-window 'around' list, and the L116r2 1607 precedent is gone. 9218 rationale now matches 9221. 9228: the Asset Registry has ten types (asset-registry-panel.tsx:32-41), is called the business's own register not a library, and Assets library is deferred (v1-modules.ts:688-692, key 'assets', defer-v1plus); the sentence is true, and partial as a list of resources held is acceptable. 9220: 'partial for the policy half alone' holds under the rating rule: drafting a policy on the document generator (operations write) is producing a document, and the planning half is stated as missing; consistent with L134r2 572. 9229: partial rests on contact custom fields (record-keeping per respondent) and the dossier's reproduced search shows no survey feature; I judge this acceptable as a record half, consistent with L094r2 5443 and L117r2 10979, and it no longer implies a survey page. Relationship Types field reads 'including Client, Partner, Media and Community (school, funder and participant would be tags or notes)', which matches contact-relationship.ts:1-17. followups-r2.json differs from r1 only in point (1) of the PUBLIC-BODY-SCOPE amendment, now posed as 'whether a private practice ... including one paid or funded by a public body, is in v1's audience' with r2's rating left open, plus batch, author, revision and time fields; points (2) and (3) unchanged and still new against L105, L108, L115, L117, L128, L134 and L139. Absolute-word scan of changed strings found no unsupported claim.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds and every minor are fixed; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}
