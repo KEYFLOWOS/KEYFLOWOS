@@ -1,0 +1,123 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-12T03:07:00Z",
+ "repoMainCommit": "1ebd44cd4cf8495e1c0bcde4af3f4211dc3aed00",
+ "notes": "Absorbed 8 post-cutoff origin/main .md handoff updates landed via PR #569 (docs wave V1-DOCS-P51 / LC-D52c, branch claude/wizardly-meitner-r8933l commit 0f7fb2980 / merge f07159eef, preserved at origin/main 1ebd44cd4) into C06.23 with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 8,
+ "entries": [
+  {
+   "deltaId": "DELTA-00008",
+   "path": "docs/reconstruction/handoff/BOARD.md",
+   "format": "md",
+   "sha256": "4b6c7fb7b61541174299a1ea2acb4593cb8233c471aa246bd41ebbda9c833792",
+   "bytes": 178247,
+   "sections": [
+    "C06.23"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r10",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00009",
+   "path": "docs/reconstruction/handoff/MASTER-TIMELINE.md",
+   "format": "md",
+   "sha256": "14d15bb05232b0d00b47397d958b8dd6612884e7382525b0a5a6ad2f0134163a",
+   "bytes": 440516,
+   "sections": [
+    "C06.23"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r10",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00010",
+   "path": "docs/reconstruction/handoff/NEXT.md",
+   "format": "md",
+   "sha256": "cb1d3307a3c03f61d2ed498ebdfe10848ebc1e28c14370dcdc7ff7f0887cd48d",
+   "bytes": 16703,
+   "sections": [
+    "C06.23"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r10",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00011",
+   "path": "docs/reconstruction/handoff/ORCHESTRATOR-STATE.md",
+   "format": "md",
+   "sha256": "3bedd350438a44976e08d5a08c599201c219f823e27f3ad71a9b4dfac1c0b8c1",
+   "bytes": 66018,
+   "sections": [
+    "C06.23"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r10",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00012",
+   "path": "docs/reconstruction/handoff/PACKET-MAP.md",
+   "format": "md",
+   "sha256": "08e3afe46587bbd77c16c931f2d60101780404339e5a57a965901b551a2b59be",
+   "bytes": 420533,
+   "sections": [
+    "C06.23"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r10",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00013",
+   "path": "docs/reconstruction/handoff/PROGRAMME-STATUS.md",
+   "format": "md",
+   "sha256": "315046d92baaadf9876f3e0cd09b38692dbe9a3b84bed2deda677c699e44588a",
+   "bytes": 1980,
+   "sections": [
+    "C06.23"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r10",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00014",
+   "path": "docs/reconstruction/handoff/ROADMAP.md",
+   "format": "md",
+   "sha256": "061921e683a83d7ef9fc086c6c05e647cce3db9fcb35719adeae926a414fe5e6",
+   "bytes": 12096,
+   "sections": [
+    "C06.23"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r10",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00015",
+   "path": "docs/reconstruction/handoff/V1-STATUS.md",
+   "format": "md",
+   "sha256": "36b7722487652b45b345e91e0595562938f01c05a1ee2e436b48158bafdecbb3",
+   "bytes": 8328,
+   "sections": [
+    "C06.23"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r10",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}
