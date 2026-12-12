@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9071.00-L019.json",
+  "sha256": "fa44377a249420603ea42a5be84ae41d904e8327ef58382904f9b3a33852800d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK; origin/main is 8d25008ea (fetched). O*NET checked by script against the pinned CSVs: all 19 tasks of 11-9071.00 are accounted for (16 in coreDuties, 3 excluded); id, exact text, type, IM importance and both row numbers match for every duty; the 5 tools rows match category and example and the toolsNote row range 2268-2275 (8 rows) is right; occupation_data row 39 and relevance row 39 (A, 81.7) match. The three exclusions are justified and allowed (the brief permits them; the field is used in L010, L011, L018): 7190 'explain and interpret house rules' is spoken, with the written rules routed to 7195; 7187 'maintain familiarity with all games' is learning; 7202 'notify board attendants of table vacancies' is spoken, with the waiting list routed to the FU-ATLAS-GAMING-SCOPE amendment.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every path:line cite was re-read with git show origin/main and resolves to what is named; every v1-modules.ts range (161-167, 180-187, 189-199, 222-233, 235-242, 279-282, 469-485, 488-509, 532-547, 585-601, 603-610, 725-729, 753-757, 817-822, 841-849) starts on the module named and its treatment is defer-v1plus. Statuses: 11 partial, 5 missing (7196, 7191, 7197, 7201, 7200), 0 covered, 0 hidden-called-usable. The gaming search was re-run on main (casino, gambl, gaming, jackpot, wager, betting, slot machine, lotter, bookmaker; tests excluded): one hit, the spam word list at interaction-classifier.service.ts:162, as claimed. schema.prisma has no candidate, applicant, vacancy, job-posting, attendance, shift, roster, table or bet model (OpportunityApplication is community funding, not hiring). The only credit limit is creditLimitCents on the B2B profile API (relationship-crm.controller.ts:148-151), with no web caller (no 'b2b' in apps/web/src). The missing rows match the same wording the certified L017 dossier uses for tables, banks, bets and race sheets (23140, 23148, 23151), so the batches are consistent.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents [] is honest: nothing emits gaming., incident. or shift. events, and the note correctly says manual calendar events emit nothing (no emit in the calendar controller or service; calendar_event.* come only from the Google Calendar connector, google-calendar.connector.ts:244, hidden with other connections, v1-modules.ts:488-509). roleAccess (crm, bookings, revenue write; expenses read; team write; storefront write; settings none) matches the cited route guards. approvals have null limits and say the authority matrix is off by default; licensing is unknown and UNVERIFIED; the T&T note states no gaming rule. Plan cites exist and are todo in the Med Domain enterprise scope: MD-HR-ROSTER-SERVER (PROGRAMME-PLAN-001.json:17364, shifts per location on availability; no attendance mark or substitute in it), MD-HR-LEAVE-SERVER (:17333), MD-HR-RECRUIT-SERVER (:17425), MD-HR-REVIEWS-SERVER (:17485).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up amendments are new. FU-ATLAS-GAMING-SCOPE (L017) holds no player credit line or marker, no house-policy record and no table waiting list, and does not mention advertising rules (its note covers tables, banks, jackpots, bets, comps, exclusions, cage exchanges); the amendment's cites (relationship-crm.controller.ts:148-151, reports.controller.ts:147-148, book/[slug]/page.tsx:1528-1532, document-taxonomy.ts:308-309) are right and the task importances (7198 3.92, 7195 4.03, 20472 4.18, 7202 4.10) match. FU-ATLAS-SHIFT-ROTA (L004, already amended for stations by L017) has no attendance mark or substitute (grep of L004 and L017 followups finds neither word); the plan items it points at do not name them either. The plan note on MD-REV-INSURANCE-CLAIMS-DESIGN (in the 43-4111.00 batch, same followups.json) is correct: the item holds member number, pre-authorisation reference and the claim lifecycle but no pre-service benefit check. The referenced drafts all exist in the batches named, and WORK-LEDGER FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN and FU-ATLAS-PRESET-SCOPES exist.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 7200 says 'the only money out to a customer is a refund of a payment' and 'nothing records ... a receipt for it'. A payout can also be booked as an expense or a manual journal entry (the same dossier cites journal entries for 7196), and an invoice payment has a receipt (commerce.controller.ts:1035 getReceipt). Status missing still stands, because no wager, selection, odds or outcome exists and it matches the certified L017 row 23148, but the absolutes are looser than the code.",
+   "fix": "Say 'a stake is collected as an invoice payment with its receipt and a payout can only be booked after the fact as a refund, an expense or a journal entry; no wager, selection, odds or outcome is recorded'."
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 7195 presents 'policy pages on the public booking page' as a way to write a house policy. The page renders PolicyPage entries whose key is one of refund, privacy, delivery or terms (apps/web/src/lib/client.ts:5507-5512), and the store policy editor offers those four (store/components/policy-editor.tsx). A business can put house rules into the Terms text but cannot add a page per subject (games, odds, credit, food and beverage). The document templates at document-taxonomy.ts:308-309 are catalogue entries; v1 lists only generated document instances (v1-modules.ts:579-581). Partial is still right.",
+   "fix": "Say 'four fixed policy pages (refund, privacy, delivery, terms), so house policy could only go into the Terms text'. Same wording in the FU-ATLAS-GAMING-SCOPE amendment."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says shift.* is intended for FU-ATLAS-SHIFT-ROTA and that no ROLE_HINTS rule names gaming, but omits that ROLE_HINTS already maps 'shift.' to RESTAURANT_MANAGER (flow-router.service.ts:90), as the L004 draft notes. Nothing emits shift., so the list is unaffected.",
+   "fix": "Add the existing shift. hint to the note."
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 7193 is partial (weekly Availability) while 7191, which rests on the same fact, is missing, and L017 rates dealer and station assignment (23144) missing. A dated schedule and attendance record are absent, so missing would be as defensible. The approvals row says an invoice discount has 'no amount limit'; a percentage discount is capped at 100% by CommerceService.validateTaxAndDiscount (create-invoice.dto.ts:31-35), and it has no per-role or per-value cap.",
+   "fix": "Optional: align 7193 with 7191, and say 'no limit by role or value'."
+  },
+  {
+   "severity": "minor",
+   "text": "The timing spans overlap (03:58:56 to 04:03:15 here, 03:56:23 to 04:03:15 for 43-4111.00) because of the stated joint repair; nothing is misstated.",
+   "fix": "none"
+  }
+ ]
+}

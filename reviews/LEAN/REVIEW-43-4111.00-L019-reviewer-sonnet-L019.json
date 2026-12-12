@@ -1,0 +1,67 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L019",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4111.00-L019.json",
+  "sha256": "c4d4c68aaf341eff546cd2f7f2e08c261a17dee59a29085a2663d5403a2b26c9"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK; origin/main is 8d25008ea (fetched). O*NET checked by script against the pinned CSVs: all 16 tasks of 43-4111.00 are accounted for (15 in coreDuties, 1 excluded); id, exact text, type, IM importance and both row numbers match for every duty; the 9 tools rows match category and example; occupation_data row 662 and relevance row 662 (A, 81.8) match; the four CSV hash prefixes match. The one exclusion, 2635 (explain survey objectives and interpret questions to interviewees), is spoken work; the brief does not forbid exclusions, the field is used in earlier certified batches (L010, L011, L018), and the written introduction is routed to FU-ATLAS-QUESTIONNAIRE. Justified.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every path:line cite (about 130) was re-read with git show origin/main and resolves to the thing named. Statuses: 15 partial, 0 covered, 0 missing, 0 hidden-called-usable. No row calls a hidden capability usable: lead forms (Marketing, v1-modules.ts:725-729), Call tasks (180-187), WhatsApp (781-786), contact network (161-167), Time tracking, Team performance, Flows (817-822) are all named as hidden. Custom fields, Settings > Custom fields page, Qualification Engine, Gmail, invoices, payments, recurring invoices, bookings, calendar and reports are all reachable in v1 (none is on the hide list; line 11 keeps custom fields).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "The three claims under FU-ATLAS-QUESTIONNAIRE hold. (1) Lead forms: createLeadForm is called only from apps/web/src/app/app/marketing/components/lead-forms-panel.tsx, which only marketing/page.tsx:1100 mounts, and /app/marketing is hidden; the only other form UI is the Google/Typeform connector drawer in Key Connect, which v1 limits to Gmail. (2) Qualification Engine: QualificationJourney is read in exactly one business-side place, getJourneyAnalytics (qualification.service.ts:350-369), whose findMany selects status, customer name and email, product ids, intakeCompleted, source and createdAt, with no answers, scores or intakeData; the other reads are the public select/intake paths, and the web analytics tab shows recent journeys without answers. (3) Custom field: ContactCustomFieldValue is @@unique([contactId, definitionId]) (schema.prisma:2726); setValue (contact-custom-field-value.service.ts:65-93) updates or deletes with no read of CustomFieldDefinition.required; required appears only in the schema, the definition service and the asterisk at contact-custom-fields.tsx:152 (no client check either). No report or contacts export reads custom fields (contacts-export.ts EXPORT_COLUMNS has none).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents contact., contact_task., booking. all have emitters on main (contact.created crm.service:989, contact.updated :1505 inside updateContact, contact_task.created/completed crm-timeline.service:706/945, booking.created bookings.service:1939 and :2603); the bridge pattern /^contact\\./ does not match contact_task. (correctly stated); lead_form. is correctly left out (emitter exists, no v1 way to make a form); questionnaire.* is correctly declared as emitted by nothing. roleAccess, approvals (limits null, authority matrix off by default, authority-matrix.types.ts:95-101) and licensing (unknown, UNVERIFIED, no T&T fact stated) are honest. The Staff and Front desk preset cites (settings/team/page.tsx:126, 157) are exact. All plan cites exist and say what is claimed, all todo: MD-REV-SPLIT-BILLING-SERVER (PROGRAMME-PLAN-001.json:16992), MD-REV-INSURANCE-CLAIMS-DESIGN (:17022, member number, pre-authorisation reference, claim lifecycle), MD-REV-INSURANCE-CLAIMS-SERVER (:17054), MD-HR-REVIEWS-SERVER (:17485), and KP2-HEALTH-INTAKE-BAR-SERVER (:14213). OQ-HB-10, OQ-MD-02, OQ-MD-05 and OQ-A2-03 exist in WORK-LEDGER owner_queue. Nothing on main holds a customer insurer, policy or member number (schema grep: only the business's own insurance, 6493-6494).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up FU-ATLAS-QUESTIONNAIRE is new: WORK-LEDGER (361 follow_ups, 106 in_flight, 171 owner_queue) has no row for questionnaire, survey response, interview or intake form (hits for survey and custom field are unrelated: FU-ATLAS-FINANCE-JOURNEY, FU-ATLAS-PRESET-SCOPES, FU-FLOW-ROUTER-PREFIX-ORDER, JOURNEY-SETTINGS-CRM-HYGIENE, OQ-CONTACT-BIRTHDAY-FIELD); no followups.json or followups-r2.json in lean-L001r2 and L002 to L018 names it, and the nearby drafts (FU-ATLAS-SERVICE-RECORD, FU-ATLAS-ENGAGEMENT-RECORD, FU-ATLAS-POLICY-BOOK, FU-ATLAS-VISIT-FEEDBACK) are different records. Row shape matches the ledger shape (id, lane, note, priority, rnd, size, source, status, title). The referenced drafts all exist in the batch named. The fixed-field storefront request form (IntakeSubmission: name, email, category, description; site.controller.ts:589-643) is not a questionnaire and does not disturb the premise.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The FU-ATLAS-QUESTIONNAIRE title and derivedFrom say the 'Follow-up Survey' and 'NPS Survey' flow templates both 'send an email and test a survey_status nothing stores'. Only the Follow-up Survey template (key-cortex-flow-studio.service.ts:916-927) names a survey email and the survey_status condition (:927); the NPS template at :1206 is a node-type shell (schedule trigger, loop, delay, condition) with no named email or survey_status.",
+   "fix": "Say 'the Follow-up Survey template sends a survey email and tests a survey_status nothing stores; the NPS Survey template is a shell with no survey record behind it'. Status unaffected."
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 2627 and the FU say a second survey of the same person 'overwrites the first'. That is true only if the same fields are reused; a business can define a field set per survey wave, or create a contact per interview, and nothing is overwritten. The real gap is that no response has its own date, interviewer, questionnaire and status, which the same text also says.",
+   "fix": "Reword to 'reusing the same fields overwrites the earlier answer; a field set per wave avoids that but multiplies fields and still gives no dated response'."
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 2633 says a benefit 'could only be typed into a contact custom field'. A contact note (crm.controller.ts:1042-1045) carries it too, and the dossier uses notes elsewhere. Status partial is right.",
+   "fix": "Replace 'only' with 'a custom field or a contact note'."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says no ROLE_HINTS rule names contact., contact_task. or booking. There is a rule for the prefix booking.requested (flow-router.service.ts:23, MEETING_SCHEDULER), which sits inside booking.*; nothing emits booking.requested, so ownership is unaffected.",
+   "fix": "Say 'only booking.requested has a hint, and nothing emits it'."
+  },
+  {
+   "severity": "minor",
+   "text": "referencedNotRepeated says WORK-LEDGER FU-ATLAS-PRESET-SCOPES (filed) holds 'an interviewer needs crm write, which no preset gives'. The filed row is about Front desk and Bookkeeper being too narrow; the interviewer point is the author's inference from page.tsx:126 and 157 (both give crm read only), which the roleAccessNote already states correctly. Also gap 2630 cites crm.controller.ts:1607-1610 for finding duplicates; that route is check-duplicates for an import, with merge at 813-816.",
+   "fix": "Attribute the interviewer point to this dossier, and name the check-duplicates route as the import check."
+  },
+  {
+   "severity": "minor",
+   "text": "The timing spans overlap (03:56:23 to 04:03:15 here, 03:58:56 to 04:03:15 for 11-9071.00) because of the stated joint repair; nothing is misstated.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A034-r1",
+  "ledgerSequence": "A034",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L019",
+  "timestampUtc": "2026-12-12T04:13:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L019",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4111.00",
+    "11-9071.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4111.00",
+      "title": "Interviewers, Except Eligibility and Loan",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L019",
+      "authorBatch": "L019",
+      "payload": {
+        "file": "LEAN-43-4111.00-L019.json",
+        "sha256": "c4d4c68aaf341eff546cd2f7f2e08c261a17dee59a29085a2663d5403a2b26c9",
+        "bytes": 31321,
+        "driveFileId": "1t0SJ7GcNNTS8p3zWsYgl8mdG24PwmfoU",
+        "receiptFile": "LEAN-43-4111.00-L019-receipt.json",
+        "receiptSha256": "c21081771d3d3d58e06f5b685b19bffb0a12b9d458412f6eaf9f2824d1d9493e",
+        "receiptDriveFileId": "1yqDipu_WnK-TniTpk6YTrunh6xewJvM9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L019",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4111.00-L019-reviewer-sonnet-L019.json",
+        "sha256": "1972531cfe32faa2359d03f95821a7485519012171329d675df4d37dd8320c98",
+        "branchPath": "reviews/LEAN/REVIEW-43-4111.00-L019-reviewer-sonnet-L019.json",
+        "driveFileId": "1Gy7GytR2wmDN5mR0dShc7VufM_9Muz-2",
+        "receiptSha256": "8b789a5f51f669d4290ffe025d17c27f76e26706945fb455c945d5a915ce8241",
+        "receiptDriveFileId": "1cG-ZDqj2tbVrHr6eJzWNFiLlYjBOMNux",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "Gap 2633: 'could only be typed into a contact custom field' is loose, because a contact note also carries it; the status is unchanged.",
+          "Gap 2627: the overwrite claim holds only when the same fields are reused.",
+          "The NPS Survey template is only a shell.",
+          "The booking.requested and shift. hints are not mentioned."
+        ]
+      }
+    },
+    {
+      "id": "11-9071.00",
+      "title": "Gambling Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L019",
+      "authorBatch": "L019",
+      "payload": {
+        "file": "LEAN-11-9071.00-L019.json",
+        "sha256": "fa44377a249420603ea42a5be84ae41d904e8327ef58382904f9b3a33852800d",
+        "bytes": 30038,
+        "driveFileId": "1bGQn7Y4YZa2Zi78wgeg6UQeMU7gietL3",
+        "receiptFile": "LEAN-11-9071.00-L019-receipt.json",
+        "receiptSha256": "d2a16fdcf702ea3e2be6d4aa438fc1c2035afeaeaf65bdef58298bf990121d14",
+        "receiptDriveFileId": "1hVzhvREdhTid-ykUs05DLooo_hwABcbX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L019",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9071.00-L019-reviewer-sonnet-L019.json",
+        "sha256": "f45f4b2b65a5588a70fcf82a74a1dfca1e5adebb556a1131b5902c3ad079228d",
+        "branchPath": "reviews/LEAN/REVIEW-11-9071.00-L019-reviewer-sonnet-L019.json",
+        "driveFileId": "14dJpjp2f24wVLRB-g_uJ7LMVJXj2GySU",
+        "receiptSha256": "68460a5fa06f0b7868acbbc054f7c34428ee46f9816035fee5ec29456a6dca10",
+        "receiptDriveFileId": "1NpgSCX0M4Hwjx5klCBND5ZvxMaIE1QL9",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "Gap 7200: 'only money out is a refund' is loose, because an expense or journal entry can book a payout; the row stays missing because no wager, odds or outcome exists, matching certified L017 row 23148.",
+          "The policy pages are four fixed keys.",
+          "A consistency check against the L014 hold standard confirmed that each loose claim stays minor."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L019-followups.json",
+    "sourceFile": "followups.json (batch folder L019)",
+    "sha256": "133da12b1da3d7468a41347b111018e326321e6cfe37520e8a62c63d4887b168",
+    "driveFileId": "1ZeoXh85h-UcHjOxzf-RrXn087AD2nLjo",
+    "receiptSha256": "0cef1cc363920c6101203a353d062b697274c6a1d17829a21f98b7d48f331768",
+    "receiptDriveFileId": "1PyARhORKERXi9cpRqZjKYYtegfUSlcA2",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 36,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A033-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 38
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
