@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A099-r1",
+  "ledgerSequence": "A099",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L084",
+  "timestampUtc": "2026-12-12T12:49:55Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L084",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9199.02",
+    "49-9091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9199.02",
+      "title": "Compliance Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L084",
+      "authorBatch": "L084",
+      "payload": {
+        "file": "LEAN-11-9199.02-L084r2.json",
+        "sha256": "8b4d9200f6fcc5bf7b7c924d6f5aa2bfb1047055a0fef148e2fb9630a594f8dd",
+        "bytes": 62359,
+        "driveFileId": "1hnWOg-DHfYGKNtiz-t2mO9OB_UknaBoa",
+        "receiptFile": "LEAN-11-9199.02-L084r2-receipt.json",
+        "receiptSha256": "533f25902974e08c79fd91ea8f53b1d97704dde1a813192f103ce0c5e05b12ef",
+        "receiptDriveFileId": "13IJpD6uNyXe7vN02g3ere3hmWsT2r0PN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L084",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9199.02-L084r2-reviewer-sonnet-L084.json",
+        "sha256": "e7ccb79170f1943a9d0ef207c3b7a9e2def287d050f8ec2a84b522c85068399c",
+        "branchPath": "reviews/LEAN/REVIEW-11-9199.02-L084r2-reviewer-sonnet-L084.json",
+        "driveFileId": "19ZYGYxT7AEH8bkzm-owULzGCrQLZstpz",
+        "receiptSha256": "231476ad60d5fb6ed79584afd275d8c2c2801e3313ea0880636c8a4d78e9b81d",
+        "receiptDriveFileId": "1G8v1K8vlw1EC0QCEx14J-mDAUqYYJDtR",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9199.02-L084.json, sha256 9804a18e91f29985132d67b55ed21f808bd6399ac65835e1d22477a7f024fd2a, not certified) was held by the same reviewer on three points: toolsNote counted 46 Compliance software rows, but the pinned software_skills.csv has 45 (element 2.E.9.e, rows 2858-2932); row 15653, the records basis and the follow-up said the Tax page has a due date, which is false: the page's 'Due:' is the amount due (apps/web/src/app/app/finance/tax/page.tsx:344-361), and nothing on v1 sets dueDate, because the File button sends an empty body (tax/page.tsx:141; file() is the only writer, tax-liability.service.ts:384-396; L025 finding); and part (4) of FU-ATLAS-COMPLIANCE-OBLIGATIONS repeated the access review already drafted in L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY part (4). The fix: the author corrected it as r2 (revision {of L084, r 2}): toolsNote says 45 rows; the due-date claim is removed from row 15653, the records basis and the follow-up row, which now name the unset TaxLiability.dueDate column (schema.prisma:10075); row 15649's followUp points to L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY part (4), with an amendment in followups-r2 (each member's 'Only their book' scope and a read-only compliance lead the owner names). Also fixed from the r1 minors: the out-of-scope Core count is six (21088, 15639, 21090, 21091, 15642, 15654); Archived is added to the document statuses (documents/[instanceId]/page.tsx:909-912); ProcurementRequest.vendorAcknowledgedAt is added to the 'acknowledg' search (schema.prisma:10411); roleAccess gains an analytics read row, since the Reports page needs revenue and analytics both (nav-config.ts:247, 443-449); and the roleAccess note says the Gmail sends of rows 15645 and 15652 need revenue write, granted or done by the owner. All statuses unchanged. The same reviewer passed r2 (full structural diff; only the listed changes differ; cites rechecked on origin/main a34a5d716d). Gaps: 13 partial, 1 missing (15637: no confidential concern or whistle-blower record). Pre-certification fix, not a supersession: 11-9199.02 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (out-of-scope Core count five, not six; Archived missing from the document statuses; the Reports page needs analytics read and a Gmail send needs revenue write; ProcurementRequest missing from the 'acknowledg' search) were all fixed in r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9199.02-L084-reviewer-sonnet-L084.json",
+          "result": "HOLD",
+          "sha256": "0e523146cfcbca8c4fe92af9ded25703eff808ae6bd6c57f3e5c538b4798bb70",
+          "payloadSha256": "9804a18e91f29985132d67b55ed21f808bd6399ac65835e1d22477a7f024fd2a",
+          "branchPath": "reviews/LEAN/REVIEW-11-9199.02-L084-reviewer-sonnet-L084.json",
+          "driveFileId": "12HV3LWCIS4gCZMHazIF7pZOoULOdOcHJ",
+          "receiptSha256": "456b1747303a8dd2949c7ed30d7838d63fe127d1cc17840324c1266baadc8895",
+          "receiptDriveFileId": "1DIoC0AIYQH9HLTb8N6sLa4HFfgu0Ycvr"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9199.02-L084r2-reviewer-sonnet-L084.json",
+          "result": "PASS",
+          "sha256": "e7ccb79170f1943a9d0ef207c3b7a9e2def287d050f8ec2a84b522c85068399c",
+          "payloadSha256": "8b4d9200f6fcc5bf7b7c924d6f5aa2bfb1047055a0fef148e2fb9630a594f8dd"
+        }
+      }
+    },
+    {
+      "id": "49-9091.00",
+      "title": "Coin, Vending, and Amusement Machine Servicers and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L084",
+      "authorBatch": "L084",
+      "payload": {
+        "file": "LEAN-49-9091.00-L084r2.json",
+        "sha256": "39f6988c9aa9a29d3986c30628c66910cd43e64bb139094c44149bbcdef95c63",
+        "bytes": 42981,
+        "driveFileId": "1QG8BhZi5XzTBTKNqSxDLS0YaH_9xx7WI",
+        "receiptFile": "LEAN-49-9091.00-L084r2-receipt.json",
+        "receiptSha256": "3284ed0a746d757264e62f0dcde59f906ddfc5e6c56cff7c7b19531c80484129",
+        "receiptDriveFileId": "1I9qRwPsOo7blWtHZiq1dTs4KiX6M8NET"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L084",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9091.00-L084r2-reviewer-sonnet-L084.json",
+        "sha256": "074de97615b6bfea2892752c8babedd26ecd78b5162afbf4c128864715539477",
+        "branchPath": "reviews/LEAN/REVIEW-49-9091.00-L084r2-reviewer-sonnet-L084.json",
+        "driveFileId": "1VN0JxaL-eMsk-IUiTm3HvocPtidKfehu",
+        "receiptSha256": "16cec111baec9eadb3a024e82f78153469856e7002cc272df0b8a1b9647a6c55",
+        "receiptDriveFileId": "19yVSmrYVmUNaewAG32nc4G5D4e9qsfCP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-9091.00-L084.json, sha256 527d6348b40cd2d64aa8d30bd62389dd84f0903d6a7a47934cb7f34a9efb9e8f, not certified) passed review first time with three minor findings, which the author fixed as r2 (revision {of L084, r 2}). The fixes: the out-of-scope count in scopeStatement is eight (two Core, six Supplemental); rows 13838 and 13837 say completion drafts the host's invoice only conditionally: for a booking with a contact, a priced service, a balance after the deposit and no existing invoice (bookings.service.ts:927-1020; DRAFT status, commerce.service.ts:662), so a visit service is priced at zero when the host is not billed; productGapsNote says the clash check names the staff member when one is set, otherwise the service (bookings.service.ts:1371-1373); and productGapsNote says three amended drafts (ROUTE-SETTLEMENT, METER-READINGS, EQUIPMENT-REGISTER; INCIDENT belongs to 11-9199.02). All statuses unchanged. The same reviewer rechecked r2 by full structural diff and passed it (only the listed changes differ; cites rechecked on origin/main a34a5d716d). Gaps: 10 partial, 0 missing; gaming machines (slot machines) are not rated, pending the owner on L017 FU-ATLAS-GAMING-SCOPE. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-9091.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (out-of-scope count five, not eight; the completion invoice a priced visit booking drafts was not mentioned; 'a booking carries either the servicer or the resource, never both') were all fixed in r2, with the amended-drafts count corrected to three; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-9091.00-L084-reviewer-sonnet-L084.json",
+          "result": "PASS",
+          "sha256": "aecc45acc82fe45d133edd8854e3244856ccaebafe67f5519294736067dcc963",
+          "payloadSha256": "527d6348b40cd2d64aa8d30bd62389dd84f0903d6a7a47934cb7f34a9efb9e8f",
+          "branchPath": "reviews/LEAN/REVIEW-49-9091.00-L084-reviewer-sonnet-L084.json",
+          "driveFileId": "1cwtxwCfAngSUO7dQwZhOLM39sJLPPduC",
+          "receiptSha256": "2e56c106f0ea82a6e6b5f1081a04705ac29a6118416e1ac9b56b5a498799d9b6",
+          "receiptDriveFileId": "1Wr09LGub8diX94_cvtv4dwJmf6O0wzHE",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9091.00-L084r2-reviewer-sonnet-L084.json",
+          "result": "PASS",
+          "sha256": "074de97615b6bfea2892752c8babedd26ecd78b5162afbf4c128864715539477",
+          "payloadSha256": "39f6988c9aa9a29d3986c30628c66910cd43e64bb139094c44149bbcdef95c63"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L084-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L084; supersedes r1's followups.json: FU-ATLAS-COMPLIANCE-OBLIGATIONS no longer holds the access review (moved to an amendment of L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY part (4)) or a Tax page due-date claim (the unset dueDate column and the File button's empty body are cited), and task 15649 is dropped from its task list; rowsNote names the three vending amendments)",
+    "sha256": "f1b0a89352d695b618f10ede1779a33b191119d71d24372c0443f66acdd8833e",
+    "driveFileId": "1KOdg2557xwGJfOhgnmX0SfPMAjSleKxJ",
+    "receiptSha256": "2e2ea9a160392fc89cc13baab95bf184fb0931ffeb19c329752a8cd48abe8605",
+    "receiptDriveFileId": "16mKDRpC7uIyPcqTRzIDHXhPnHmu0RrHY",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-COMPLIANCE-OBLIGATIONS: (1) an obligations register (duty, authority, what is filed, renewed or kept and how often, owner, next due date with a reminder, the policy that meets it); (2) each filing or report against an obligation, including a violation report to an enforcement agency, with date, the authority's reference, filer and evidence; (3) a confidential concern from a member, optionally anonymous, readable only by the named compliance lead and the owner, closed with a reason or turned into an L003 FU-ATLAS-INCIDENT investigation; (4) a compliance summary per period for the owner. The reviewer found it new against WORK-LEDGER and every lean followups file.",
+      "One amendment to L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY part (4): the periodic access review also lists each member's 'Only their book' scope (team/page.tsx:603-616; crm-access.ts:196-221), and a compliance lead the owner names can do the review read-only, with the owner confirming the changes.",
+      "Four other additive amendments, as followups-r2 lists them: FU-ATLAS-INCIDENT (L003; a compliance breach as a case kind, with the rule breached, a reportable flag and filing, the disciplinary outcome) from 11-9199.02; and from 49-9091.00 FU-ATLAS-ROUTE-SETTLEMENT (L032; an unattended machine at a host site settled at each visit), FU-ATLAS-METER-READINGS (L055; non-resettable counters per machine, expected against counted cash, counter resets) and FU-ATLAS-EQUIPMENT-REGISTER (L003; machines placed at a host site with location history, selection layout with price and par level, fault log).",
+      "followups-r2.json supersedes followups.json; the r2 reviews passed it.",
+      "Cites were checked at origin/main a34a5d716d."
+    ]
+  },
+  "batchNotes": [
+    "11-9199.02 r1 was held and fixed as r2; its entry keeps the r1 HOLD as notes.holdReview. 49-9091.00 r1 passed with three minor findings and was reissued as r2; its entry keeps the r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-COMPLIANCE-OBLIGATIONS (obligations register; filings and violation reports with reference and evidence; confidential concern; compliance summary per period). One amendment to L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY part (4): the access review also lists each member's 'Only their book' scope, and a compliance lead the owner names can do the review read-only. Other additive amendments, as followups-r2 lists them: FU-ATLAS-INCIDENT, FU-ATLAS-ROUTE-SETTLEMENT, FU-ATLAS-METER-READINGS and FU-ATLAS-EQUIPMENT-REGISTER. followups-r2 supersedes followups. Cites were checked at origin/main a34a5d716d."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 166,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A098-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 168
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

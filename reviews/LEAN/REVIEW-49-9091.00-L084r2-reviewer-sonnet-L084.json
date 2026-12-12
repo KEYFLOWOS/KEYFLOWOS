@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L084",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f1b0a89352d695b618f10ede1779a33b191119d71d24372c0443f66acdd8833e"
+ },
+ "payload": {
+  "file": "LEAN-49-9091.00-L084r2.json",
+  "sha256": "39f6988c9aa9a29d3986c30628c66910cd43e64bb139094c44149bbcdef95c63"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9091.00-L084-reviewer-sonnet-L084.json",
+  "sha256": "aecc45acc82fe45d133edd8854e3244856ccaebafe67f5519294736067dcc963",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "49-9091.00 r2 delta recheck. Hashes matched; lean_check LEAN_OK. Full structural diff r1 to r2: only productGaps followUp strings (followups.json to followups-r2.json), 13837 and 13838 product text, productGapsNote, scopeStatement, revision, batch, timing and sources changed; coreDuties, tools, records, journey, roleAccess, approvals, ownedEvents and licensing unchanged. No string truncated. Verified on a34a5d716d: bookings.service.ts:712 (COMPLETED with contact), :727 autoGenerate call, :939-1000 final-invoice logic (no invoice if no contact or service, service price <= 0, or the deposit covers the price; existing invoice returned), commerce.service.ts:662 status DRAFT, so 'drafts the host's invoice ... priced at zero when the host is not billed' is right; clash rule bookings.service.ts:1371-1373 (staff if named, else service) and the reworded note is accurate; scope eight (2 Core, 6 Supplemental) matches the bench list; productGapsNote three amended drafts matches followups-r2.json (ROUTE-SETTLEMENT, METER-READINGS, EQUIPMENT-REGISTER; INCIDENT now belongs to the compliance dossier).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 minors are fixed and nothing else moved. The completion-invoice sentence is conditional and correct. Verdict unchanged.",
+   "fix": "none"
+  }
+ ]
+}

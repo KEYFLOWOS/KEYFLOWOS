@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L084",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9091.00-L084.json",
+  "sha256": "527d6348b40cd2d64aa8d30bd62389dd84f0903d6a7a47934cb7f34a9efb9e8f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "601767c2bd8fc1b80019b265b47472c8515d70046907fe3dad1d4d3c84edf173"
+ },
+ "result": "PASS",
+ "checked": "49-9091.00 Coin, Vending and Amusement Machine Servicers and Repairers. Hashes matched; lean_check LEAN_OK. O*NET against the pinned CSVs: all 10 selected tasks (7 Core, 3 Supplemental; ids, text, type, importance, task_statements rows 15650-15661 and task_ratings rows), the 8 bench-listed tasks and importances, 18 tasks (9 Core), the 4 tool rows and the 3 left out (Email, PowerPoint, Web browser), Hot and In Demand flags (none In Demand), occupation row 819 naming slot machines, no emerging task. Product on 961cb09097: Warehouse, InventoryStock, StockMovement and Product schema; plans.ts warehouses 0, 3, -1 for Free, Flow, KEY Assistant; marketplace.controller create-warehouse, upsert, adjust and transfer routes at storefront write; store-order.service stock decrement; the full list of stockMovement and inventoryStock writers (the others are Continental operations, Google Drive sync, marketplace fulfilment, none a v1 vend path); commerce.service whole-unit check; the Inventory page tabs and reason codes; Booking schema, notes route, create route, booking-form staff requirement, public booking page (staffId || undefined, no notes), bookings.service.ts:1371-1373 service-as-resource clash rule, rebook 42 days; journal-entry dto and route; bills routes; expense Client select; custom-field route; Asset Registry; contact Bookings tab; industry-template keyword match (all five phrases match none, 'video game arcade' matches 'video'); approvals and ownedEvents emitters (booking.created 1939, booking.completed 713, bridge pattern /^booking\\./; inventory., bill., field_service., dispatch., technician., calendar. statements); v1-modules hidden statuses (Fixed assets, Procurement, Suppliers, Continental operations, Connections, store/D-263); roleAccess and Staff preset levels (team/page.tsx:114, 126). FU-ATLAS-GAMING-SCOPE exists in lean-L017/followups.json, status todo, and no decision in atlas/decisions or WORK-LEDGER rules on it; the dossier correctly rates no gaming-machine row. The 4 amended drafts exist (ROUTE-SETTLEMENT L032 r2, METER-READINGS L055, EQUIPMENT-REGISTER L003, INCIDENT L003), the importances quoted in the amendments are right, and the amendments are new for machines at host sites. No document-generator row (the note says none relies on it), no upload list, ownedEvents booking. has real emitters.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "scopeStatement says 'five tasks are listed out of product scope'; benchDutiesOutOfProductScope and the selection note list eight (2 Core, 6 Supplemental).",
+   "fix": "Say eight."
+  },
+  {
+   "severity": "minor",
+   "text": "The dossier never says that completing a booking drafts the final invoice for the service when it is priced and has a balance, a contact and no existing invoice (bookings.service.ts:727, issueFinalInvoice). A route-visit or call-out booking for a host site with a priced service would therefore invoice the host on completion. No row says the opposite, so no row is wrong, but the 13837 and 13838 rows should mention it so a visit booking is not priced by accident.",
+   "fix": "Add one sentence to 13838 or 13837: completing a priced visit booking raises the host's invoice automatically; price visit services at zero if the host is not to be billed."
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote says 'a booking carries either the servicer or the resource, never both'. A booking always carries serviceId and optionally staffId; what differs is the clash rule (staffId if given, else the service, bookings.service.ts:1371-1373). The substance (a staff-less service is bookable as a resource on the public page, the in-app form requires staff) is right.",
+   "fix": "Reword to: the clash check uses the staff member when one is named, otherwise the service."
+  },
+  {
+   "severity": "note",
+   "text": "Verified and correct: every gap is partial and no row calls a hidden module usable; 'a vend is not recorded anywhere' holds (the only stock-lowering v1 paths are adjust, transfer, set stock and a paid store order); route cash is a journal entry with no machine field; no meter, reading, serial or warranty column exists in the schema; the three Free/Flow/KEY Assistant warehouse limits are right (a Flow business can hold a depot and two machines); the Inventory Purchase Orders tab is hidden with procurement. roleAccess is honest (Staff preset bookings write, storefront read, revenue read lowered; no operations write needed because no row uses the generator). Licensing and T&T are UNVERIFIED and not stated as fact.",
+   "fix": "none"
+  }
+ ]
+}

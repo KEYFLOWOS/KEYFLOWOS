@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L084",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f1b0a89352d695b618f10ede1779a33b191119d71d24372c0443f66acdd8833e"
+ },
+ "payload": {
+  "file": "LEAN-11-9199.02-L084r2.json",
+  "sha256": "8b4d9200f6fcc5bf7b7c924d6f5aa2bfb1047055a0fef148e2fb9630a594f8dd"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9199.02-L084-reviewer-sonnet-L084.json",
+  "sha256": "0e523146cfcbca8c4fe92af9ded25703eff808ae6bd6c57f3e5c538b4798bb70",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "11-9199.02 r2 delta recheck. Hashes matched; lean_check LEAN_OK. Full structural diff r1 to r2: only productGaps 15645, 15650, 15653, 15638, 15656, 15637, 21089, 15647, 15649, 15641 (followups-r2 renames, plus the listed text changes in 15653, 21089, 15649), records[0] basis, roleAccess, scopeStatement, toolsNote, revision, batch, timing and sources changed; coreDuties, tools, journey, approvals, ownedEvents, licensing, ttNote unchanged. No string truncated. Verified on a34a5d716d (PR #578 touches only money-column types in schema.prisma and unrelated services; every cited line still matches): toolsNote 45 (grep of software_skills: 45 rows 2.E.9.e); tax/page.tsx:344-361 'Due:' is formatCurrency(amountDue), :141 File sends {}; tax-liability.service.ts:384-396 file() only writer of dueDate; schema.prisma:10075 dueDate column; GET tax-calendar finance.controller.ts:1248-1251 with no web caller (only a label constant); documents page 909-912 Archived; schema 10411 ProcurementRequest; nav-config.ts:247 and canOpenModule 443-449 (every); roleAccess new analytics read row is canonical and the Gmail revenue-write note is accurate; scope count six. followups-r2.json: COMPLIANCE-OBLIGATIONS no longer holds the access review or a due-date claim, 15649 dropped from its task list and source; new amendment to L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY (exists in lean-L057/followups-r2.json) adds the Only their book scope (team/page.tsx:603-616, crm-access.ts:196-221 verified) and a named read-only reviewer, not a duplicate; rest of the row unchanged and still new against WORK-LEDGER and all lean followups.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 holds are repaired (45 rows; no due date claimed on Tax rows, with the column, File and calendar facts correct; access review moved to an L057 amendment) and the four minors are fixed. Nothing outside the listed changes moved. The remaining 'followups.json' strings are in checkedAgainst and timing history only.",
+   "fix": "none"
+  }
+ ]
+}
