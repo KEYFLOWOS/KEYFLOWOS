@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L090",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3051.00-L090r2.json",
+  "sha256": "0f394db60021510d59b3b980fbb7bd57d45bcaba037831b66226b0dfb587eb95"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6389c9e7f2c11bab52a379522cb6200073e695a3dbc98437e0e2fbaf068d078b"
+ },
+ "priorReview": "fab23d8fc85d7d52dc102c0ff3fd2fb9657cd7fd66dc97175a5451e332810579",
+ "result": "PASS",
+ "checked": "Payroll and Timekeeping Clerks r2. Hashes of the r2 payload and followups-r2.json match; lean_check --onet LEAN_OK. Field-by-field diff of r1 against r2: only batch, revision, timing.r2Utc, sources.onet, toolsNote, productGaps 2521 and roleAccess changed (Owner entries re-indexed, settings read added); nothing else moved. Recounted the CSV: 15 Core and 6 Supplemental (23954, 2529, 20901, 2527, 20902, 2530) now stated correctly. toolsNote's other 17 rows recounted from software_skills.csv (4 email, 3 database UI, 2 browser, 1 each office suite, word processing, presentation, spreadsheet, compliance, BI, financial analysis, database reporting): matches. Row 2521 reworded accurately (free text can name period and error; no structured link; stays missing). Owner settings read: nav-config.ts:276-279 shows the Settings hub (module settings) with Business profile first. followups-r2 differs from followups.json only in batch, revision, writtenUtc and the point (3) wording, which matches row 2521. No truncated strings.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (16 Core, 5 Supplemental) is fixed; all four r1 minors applied; no other change; nothing new introduced.",
+   "fix": "none"
+  }
+ ]
+}

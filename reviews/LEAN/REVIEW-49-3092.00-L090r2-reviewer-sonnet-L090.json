@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L090",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3092.00-L090r2.json",
+  "sha256": "6346ddd4e0faa71b7bf011e7fe807951819ecd56333d192727793ed31008836f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6389c9e7f2c11bab52a379522cb6200073e695a3dbc98437e0e2fbaf068d078b"
+ },
+ "priorReview": "b155fbdd209e771a6d5e6e92e5988776a1e3803160c15feb12ee64107d83c7e5",
+ "result": "PASS",
+ "checked": "Recreational Vehicle Service Technicians r2. Hash of the r2 payload matches; lean_check --onet LEAN_OK. Field-by-field diff of r1 against r2: only batch, revision, timing.r2Utc, productGaps 10009 and roleAccess changed (Owner entries re-indexed, settings read added). Row 10009 re-read against code at a34a5d716d: adjust at storefront write with reasonCode (marketplace.controller.ts:531-542) lowers stock; transfer route 544-552 at storefront write; marketplace.service.ts:3141 lowers the source row, 3146 raises the destination, 3165-3169 write TRANSFER_OUT (-qty) and TRANSFER_IN (+qty), so the total is unchanged: wording exact. The rest of row 10009 (status partial, workaround, hidden-module cites) identical to r1 and the row ends intact. Owner settings read: nav-config.ts:276-279 correct. followups-r2.json carries no row for this batch's other dossier changes; no truncation.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors applied; no other change; nothing new introduced.",
+   "fix": "none"
+  }
+ ]
+}

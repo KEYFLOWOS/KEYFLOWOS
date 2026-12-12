@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A105-r1",
+  "ledgerSequence": "A105",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L090",
+  "timestampUtc": "2026-12-12T13:40:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L090",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-3051.00",
+    "49-3092.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-3051.00",
+      "title": "Payroll and Timekeeping Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L090",
+      "authorBatch": "L090",
+      "payload": {
+        "file": "LEAN-43-3051.00-L090r2.json",
+        "sha256": "0f394db60021510d59b3b980fbb7bd57d45bcaba037831b66226b0dfb587eb95",
+        "bytes": 40683,
+        "driveFileId": "1s-r8EDLzLvxEA43p_FrciGr30Px16hLf",
+        "receiptFile": "LEAN-43-3051.00-L090r2-receipt.json",
+        "receiptSha256": "66e38f694b99835cf59d1a817e9b6c524cbee0f6794768f353a07767ed7f9567",
+        "receiptDriveFileId": "1oA6tm3_O_B42zRG3gdtxz1X7QM8MAqI6"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L090",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-3051.00-L090r2-reviewer-sonnet-L090.json",
+        "sha256": "cf49277b9335495668030b2c289146768583be96d94d7302783b0bbff5cf547b",
+        "branchPath": "reviews/LEAN/REVIEW-43-3051.00-L090r2-reviewer-sonnet-L090.json",
+        "driveFileId": "1CkB2FQqfqPY_cKUURuWRSf8r6pNtd8ju",
+        "receiptSha256": "2fcc66c36facf47dc2230f10922264dfd30a309c3cbf1da1313335972b645b5c",
+        "receiptDriveFileId": "1psE09i4Ez983kgEaUxObfmQFus3ZMD_U",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-3051.00-L090.json, sha256 b84e153e18e460c617b4059bdedb0e3f31e75dfedf19937f28022ebca6aa5e88, not certified) was held by the same reviewer on one O*NET fact: sources.onet said the 21 tasks were '16 Core, 5 Supplemental'. The fix: the author corrected it as r2 (revision {of L090, r 2}): the count is 15 Core, 6 Supplemental (23954, 2529, 20901, 2527, 20902, 2530; task_statements.csv:12577-12597). The minors were also fixed: toolsNote names the exact categories of the other rows; row 2521 says the free text of a correcting expense or journal can name the period and the error but has no structured link to either (status stays missing); an Owner settings read row was added (nav-config.ts:276-279). The same reviewer passed r2 (field-by-field diff on origin/main a34a5d716d; only batch, revision, timing.r2Utc, sources.onet, toolsNote, productGaps 2521 and roleAccess differ, each listed in revision.changes). Gaps: 6 partial (2519, 2515, 18562, 2528, 2520, 18563), 4 missing (2516, 23954, 2521, 2524); 0 covered. Payroll and Time tracking are hidden in v1 (V1_HIDDEN_MODULES) and never counted. Statutory payroll is outside the product by D-399. Pre-certification fix, not a supersession: 43-3051.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (toolsNote loose on the other rows' categories; no Owner settings entry; row 2521 said a correction names neither the period nor the error) were all fixed in r2 and followups-r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-3051.00-L090-reviewer-sonnet-L090.json",
+          "result": "HOLD",
+          "sha256": "fab23d8fc85d7d52dc102c0ff3fd2fb9657cd7fd66dc97175a5451e332810579",
+          "payloadSha256": "b84e153e18e460c617b4059bdedb0e3f31e75dfedf19937f28022ebca6aa5e88",
+          "branchPath": "reviews/LEAN/REVIEW-43-3051.00-L090-reviewer-sonnet-L090.json",
+          "driveFileId": "1zX6bMplIf1wdQr_xV2w9_uYl6Foj-m2b",
+          "receiptSha256": "e2aecdb89c3dbcbdae8be984a3f4209972417cf9e411309925a57ac605eca1c4",
+          "receiptDriveFileId": "1enpvcTKLEtDPVRN2wlBMBSDpJjcVulxH"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-3051.00-L090r2-reviewer-sonnet-L090.json",
+          "result": "PASS",
+          "sha256": "cf49277b9335495668030b2c289146768583be96d94d7302783b0bbff5cf547b",
+          "payloadSha256": "0f394db60021510d59b3b980fbb7bd57d45bcaba037831b66226b0dfb587eb95"
+        }
+      }
+    },
+    {
+      "id": "49-3092.00",
+      "title": "Recreational Vehicle Service Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L090",
+      "authorBatch": "L090",
+      "payload": {
+        "file": "LEAN-49-3092.00-L090r2.json",
+        "sha256": "6346ddd4e0faa71b7bf011e7fe807951819ecd56333d192727793ed31008836f",
+        "bytes": 36218,
+        "driveFileId": "1Tgil23KlV8GgZMzc2hvQP2E2rXXaKq4F",
+        "receiptFile": "LEAN-49-3092.00-L090r2-receipt.json",
+        "receiptSha256": "3e361e73ad19b18401d5fb6198aac060a971668d22ebb45cd556c9099fdabcd2",
+        "receiptDriveFileId": "1Lg-hVKDsF64Bnw51AfRh8A-I0O9Kc6S1"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L090",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3092.00-L090r2-reviewer-sonnet-L090.json",
+        "sha256": "659cf7a09bd312c8fe0750612f5aecf3c83bbc53f3ce76ff530587b08ff1cac9",
+        "branchPath": "reviews/LEAN/REVIEW-49-3092.00-L090r2-reviewer-sonnet-L090.json",
+        "driveFileId": "1lweCbedo9n8cYpY0jHIaquGt5LIhNvb3",
+        "receiptSha256": "39242a42e9795a333799498ed8202d280066c89831c5bb2c7698cea21cfbafcf",
+        "receiptDriveFileId": "1vJbXCs7Ij_VGPO5jQTZYB-HrDBlRy_V3",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-3092.00-L090.json, sha256 1aa914ca917ef33160ea75a4a68fd28ef8612a7ef54a65001354819164749b6e, not certified) passed review first time with two minor findings, and the author fixed them as r2 (revision {of L090, r 2}). The minors r2 fixed: row 10009 now says an adjustment with a reason lowers stock (marketplace.controller.ts:531-542); a transfer moves quantity between warehouses with TRANSFER_OUT and TRANSFER_IN and leaves the total unchanged (marketplace.service.ts:3141, 3146, 3165-3169); an Owner settings read row was added (nav-config.ts:276-279). The same reviewer rechecked r2 by field-by-field diff and passed it (only batch, revision, timing.r2Utc, productGaps 10009 and roleAccess differ, each listed in revision.changes; cites rechecked on origin/main a34a5d716d). Gaps: 5 partial (10004, 10006, 10008, 10009, 20802), 0 missing; 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-3092.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (no Owner settings entry; row 10009 listed a transfer among the paths that lower stock) were both fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-3092.00-L090-reviewer-sonnet-L090.json",
+          "result": "PASS",
+          "sha256": "b155fbdd209e771a6d5e6e92e5988776a1e3803160c15feb12ee64107d83c7e5",
+          "payloadSha256": "1aa914ca917ef33160ea75a4a68fd28ef8612a7ef54a65001354819164749b6e",
+          "branchPath": "reviews/LEAN/REVIEW-49-3092.00-L090-reviewer-sonnet-L090.json",
+          "driveFileId": "1LuzX8UgzpCwlcGk3oa77OjMtNsLNuUr6",
+          "receiptSha256": "ba5d08bdcca7406d225488260570f76fa43aa698dff64ed41cd6205a2fa60799",
+          "receiptDriveFileId": "12HCqTZGrh7ZISkhzoEbovoHzoCa78PDY",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3092.00-L090r2-reviewer-sonnet-L090.json",
+          "result": "PASS",
+          "sha256": "659cf7a09bd312c8fe0750612f5aecf3c83bbc53f3ce76ff530587b08ff1cac9",
+          "payloadSha256": "6346ddd4e0faa71b7bf011e7fe807951819ecd56333d192727793ed31008836f"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L090-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L090; supersedes r1's followups.json, sha256 90cabc542ed004ad316ce250bdaf2763d872fa714ecd11750d0194ba503c007b: point (3) of FU-ATLAS-PAY-INPUT-SOURCES now says the free text of a correction can name the period and the error but has no structured link to either, matching dossier row 2521; batch, writtenUtc and revision updated)",
+    "sha256": "6389c9e7f2c11bab52a379522cb6200073e695a3dbc98437e0e2fbaf068d078b",
+    "driveFileId": "1glbCSz8iBvxClTLyjKm05pt9OHT_VlbX",
+    "receiptSha256": "3388f0523aac4c2a4bb952bbc9b2d4dfdbb5b682c48d07a23b60874b22221894",
+    "receiptDriveFileId": "1FV7t9WBMYknq6NKW7ZG2cNAeEd6N76RQ",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up, FU-ATLAS-PAY-INPUT-SOURCES, with four points: (1) two pay-rate stores that do not join (StaffMember.hourlyRate on Settings > KEY AI > Capacity, and the deferred PayRate on an org-chart assignment); (2) the hidden payroll run pays only billable hours; (3) no correction for a period already paid; (4) the Approvals 'Time Off' request type does nothing once approved.",
+      "One amendment: STAFF-FILE (L004): payroll identity fields and dated pay changes.",
+      "followups-r2 supersedes followups. Cites were checked at origin/main a34a5d716d."
+    ]
+  },
+  "batchNotes": [
+    "43-3051.00 r1 was held and fixed as r2; its entry keeps the r1 HOLD as notes.holdReview. 49-3092.00 r1 passed with minor findings and was reissued as r2; its entry keeps the r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-PAY-INPUT-SOURCES, with four points: (1) two pay-rate stores that do not join (StaffMember.hourlyRate on Settings > KEY AI > Capacity, and the deferred PayRate on an org-chart assignment); (2) the hidden payroll run pays only billable hours; (3) no correction for a period already paid; (4) the Approvals 'Time Off' request type does nothing once approved.",
+    "One amendment: STAFF-FILE (L004): payroll identity fields and dated pay changes.",
+    "followups-r2 supersedes followups. Cites were checked at origin/main a34a5d716d."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 178,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A104-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 180
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

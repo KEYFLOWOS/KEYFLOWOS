@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L090",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3051.00-L090.json",
+  "sha256": "b84e153e18e460c617b4059bdedb0e3f31e75dfedf19937f28022ebca6aa5e88"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "90cabc542ed004ad316ce250bdaf2763d872fa714ecd11750d0194ba503c007b"
+ },
+ "result": "HOLD",
+ "checked": "Payroll and Timekeeping Clerks (43-3051.00). Hashes of both payloads and followups.json match. lean_check.py LEAN_OK. O*NET against the pinned CSVs: all 21 task rows (task_statements.csv:12577-12597), the 10 core and 11 not-rated importances (task_ratings.csv IM rows), 8 tool rows, 64 software rows (25/8/8/6 split, 11 Hot, 8 In Demand), description line 650, no emerging task. Product at a34a5d716d: v1-modules.ts payroll (255-277), time_tracking (234-242), structure, fixed assets; nav-config 82/245/337 (Payroll sits in the Money hub, shown under More; neither is called unreachable or counted as coverage); PayRate/PayrollRun/PayrollItem schema 2388-2453; payroll.service run generation (billable-only hours at 259-272, overlap refusal, discard refuses PAID); payroll.controller guards; StaffMember.hourlyRate writers (only the Capacity PATCH; other hourlyRate hits are TimeEntry/Project); Settings > KEY AI Capacity page, controller and utilization query; expenses, recurring expenses, bills, finance journal/reconciliation/tax routes and tax-liability periods; reports top-10 vendors; Approvals Time Off type (no listener acts on approval, approval-model-registry); document generator taxonomy and operations write; identity/team presets; flow-router prefixes and a search for emitters of payroll./timesheet./leave./shift./employee./hr. (none); searches for payslip, timesheet, clock in/out, punch (none). Follow-ups: FU-ATLAS-PAY-INPUT-SOURCES and the STAFF-FILE amendment against WORK-LEDGER on origin/main 3c68a2345 and every lean-L0*/followups*.json; plan items 17240, 17271, 17303, 17333, 17364, 1842; D-399 and OQ-MD-07, OQ-ALB-03, OQ-E3-02.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong O*NET fact. sources.onet says the 21 tasks are '16 Core, 5 Supplemental'. The pinned task_statements.csv:12577-12597 has 15 Core and 6 Supplemental: the Supplemental tasks are 23954, 2529, 20901, 2527, 20902 and 2530 (the dossier itself marks all six as Supplemental, so it contradicts its own count).",
+   "fix": "Change to '15 Core, 6 Supplemental' in sources.onet; re-run lean_check and re-hash. Nothing else in the dossier depends on the count."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote says the other 56 rows 'are database, email, office and browser rows'. The remainder also includes compliance, business intelligence, financial analysis, presentation and database reporting software (1 row each). Loose, not wrong in a way that matters.",
+   "fix": "Optional: say 'the rest are database, email, office, browser and other analysis rows'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess lists Owner operations write for the document generator and Capacity but no settings entry (the generator is reached through Settings > Business profile > Outputs, Capacity is under Settings > KEY AI). The Owner holds every module by default and earlier certified dossiers do the same, so this is a note.",
+   "fix": "Optional: add Owner settings read or admin."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2521 says a correction 'names neither the period nor the error it corrects'; the expense note and journal description are free text and can name both. The point (no structured link) is right.",
+   "fix": "Optional: 'with no structured link to the period or error' ."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else verified. Statuses: 0 covered, 6 partial (2519, 2515, 18562, 2528, 2520, 18563), 4 missing (2516, 23954, 2521, 2524); each missing row has no v1 path (no payslip/timesheet/clock code; the Tax page WITHHOLDING label has no writer, tax-liability.service.ts writes only VAT, sales tax, levy; routes are read, recompute, file, pay). Payroll and Time tracking are in V1_HIDDEN_MODULES, rated hidden, never counted, and not called unreachable (nav-config.ts:82 NAV-B-HIDE wording is right). The Capacity facts are right: weekly hours and rate at operations write, overwritten in place, utilization from CONFIRMED and PENDING bookings of the current week. D-399 (4) takes every default and owner_queue marks OQ-MD-07 answered 'D-399: (a)', so the D-399 claim holds; OQ-ALB-03 and OQ-E3-02 are open as stated. ownedEvents is empty and the note is true: no emitter for payroll., timesheet., time_entry., leave., shift., employee., hr.; expense.created and approval.created are real. Licensing UNVERIFIED, no T&T figure asserted. roleAccess is honest (clerk expenses/revenue write flagged as more than needed; no document generator use without operations write). No truncated strings.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up FU-ATLAS-PAY-INPUT-SOURCES (new) is novel: no WORK-LEDGER follow-up and no row or amendment in any lean-L0* followups file covers pay-rate stores, billable-only pay hours, corrections to a paid period or the Time Off type (SHIFT-ROTA only says hours worked feed payroll inputs; the plan item MD-HR-PAY-INPUTS-SERVER names hours, visits and rates per engagement but none of these four gaps). All four claims hold in code: (1) StaffMember.hourlyRate (Capacity PATCH only) and PayRate on an OrgAssignment (set only by payroll_set_rate, flow-orchestrator.service.ts:8442) do not join; key-cortex-incentive.service.ts:37-40 says the same; (2) payroll.service.ts:259-272 sums billable entries only; (3) generateRun refuses an overlapping non-VOID run and discardRun refuses PAID or posted runs, so no correction path; (4) the Time Off type does nothing on approval. The STAFF-FILE amendment is additive (payroll identity, dated pay changes, last day beside the L046 exit entry) and cites the real plan item at 17240. Not a duplicate.",
+   "fix": "none"
+  }
+ ]
+}

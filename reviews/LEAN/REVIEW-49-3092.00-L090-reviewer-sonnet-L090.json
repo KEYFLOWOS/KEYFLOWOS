@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L090",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3092.00-L090.json",
+  "sha256": "1aa914ca917ef33160ea75a4a68fd28ef8612a7ef54a65001354819164749b6e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "90cabc542ed004ad316ce250bdaf2763d872fa714ecd11750d0194ba503c007b"
+ },
+ "result": "PASS",
+ "checked": "Recreational Vehicle Service Technicians (49-3092.00). Hashes match. lean_check.py LEAN_OK. O*NET against the pinned CSVs: 17 task rows (task_statements.csv:15269-15285, 16 Core and 1 Supplemental, 08/2025), the 5 core and 12 not-rated importances, 6 tool rows of the 9 (software_skills.csv:29730-29738; left-out rows 29731, 29734, 29735 correct; Hot and no In Demand correct), description line 800, the emerging task at emerging_tasks.csv:293. Product at a34a5d716d: Booking schema and status list (bookings.service.ts:611-617), Complete button shown only on CONFIRMED (booking-detail-drawer.tsx:656-663), completion invoicing conditions and FAILED outcome (bookings.service.ts:711-727, 945-1000, 2736-2746), one-line service invoice (commerce.service.ts:668-675), rebook reminder 42 days, staff-less service as the bookable resource (bookings.service.ts:1371-1373), in-app booking form requiring staff (booking-form.tsx:245; the only other createBooking caller also sends staffId) and public page staffId || undefined (book/[slug]/page.tsx:966), quote create/accept/convert and public-token accept, Quotes panel accept, stock: Free warehouses 0 (plans.ts:357) with RequirePlanLimit on warehouse create, no stock code in bookings or commerce, adjust/transfer at storefront write, store-order stock decrement and D-263 gate, Google Sheets sync under hidden connectors; schema search for serial, warrant and vehicle (none except FixedAsset category); serial-warranty types (no web caller) under hidden continental_ops; document taxonomy QC Checklist and operations write; Gmail composer payload (subject and htmlBody, no attachment); upload sites in apps/web (none files against a contact, booking or quote); industry-template keywords (retail via 'shop', none for RV phrases); flow-router hints and bridge patterns; booking./quote. emitters; team presets. Follow-ups: this batch adds no row and amends nothing; every referenced draft id exists in an earlier lean-L0* followups file and in no WORK-LEDGER row.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All 17 O*NET facts, importances, rows and tool rows true to the pinned CSVs. Statuses truthful: 0 covered, 5 partial, 0 missing; each partial names a real v1 path and what is not held. Absolute claims checked and hold: bay as a service with no staff member (in-app form needs a technician, so a bay booking comes from the public page), Complete only on CONFIRMED, completion invoice only for contact + priced service + balance + no existing invoice, bookings move no stock, Free plan allows no warehouse, no 'serial' or 'warrant' in schema.prisma, serialised warranty API has no web caller and is hidden, quotes accepted at a public link, Gmail send is subject and body only with no attachment, no v1 upload is filed against a contact, booking or quote (and the dossier says the upload list is not complete). Hidden modules (Fixed assets, Continental operations, Procurement, Suppliers, Connections other than Gmail, KEY flows) are cited as hidden and never counted; NAV-B-HIDE wording is right. ownedEvents booking. and quote. have real emitters and bridge patterns; the empty-emitter intentions are listed as not emitted. Document generator use is attached to Owner with operations write. roleAccess honest (bookings write raising invoices is stated). Licensing UNVERIFIED. No truncated strings.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Owner entries (operations write for the document generator) carry no settings entry, though the generator is reached through Settings > Business profile > Outputs. The Owner holds every module by default and earlier certified dossiers do the same.",
+   "fix": "Optional: add Owner settings read or admin."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10009 lists 'a transfer' among the paths that lower stock; a transfer moves stock between warehouses (it lowers one warehouse and raises another). Harmless to the status.",
+   "fix": "Optional: say 'an adjustment with a reason, or a transfer between warehouses'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new rows and no amendments; the rowsNote is true. FU-ATLAS-WORK-ORDER (research draft, with the L024, L057, L064, L082 amendments), INSURED-REPAIR, ITEM-CUSTODY, SERVICE-CONSUMPTION, INVOICE-STOCK, PARTS-CATALOG, SPECIAL-ORDER, SOLUTION-QUOTE, RECORD-FILING, BILL-PAY-APPROVAL and ESIGN are referenced, exist in earlier batches or the research file, and none duplicates a WORK-LEDGER row.",
+   "fix": "none"
+  }
+ ]
+}
