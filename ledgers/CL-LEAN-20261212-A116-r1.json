@@ -1,0 +1,175 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A116-r1",
+  "ledgerSequence": "A116",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L101",
+  "timestampUtc": "2026-12-12T15:24:15Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L101",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "21-1015.00",
+    "31-9093.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "21-1015.00",
+      "title": "Rehabilitation Counselors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L101",
+      "authorBatch": "L101",
+      "payload": {
+        "file": "LEAN-21-1015.00-L101r2.json",
+        "sha256": "ea3494c9f1689aea2fc37feeda89f723c40a61a4bd565e5705555156ec9a6d2a",
+        "bytes": 73141,
+        "driveFileId": "1Xi4O3soUkb0ryTEvs_cSPFrss7Zw_-Ly",
+        "receiptFile": "LEAN-21-1015.00-L101r2-receipt.json",
+        "receiptSha256": "51e8e11141820a92c71d90312986f099224876bd43247c3e7295f5a69c43c74c",
+        "receiptDriveFileId": "1MVYAl0SiSuYbeSEKRF_jbvwgO3v6Gh39"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L101",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1015.00-L101r2-reviewer-sonnet-L101.json",
+        "sha256": "01ea9f588a9a6279f1029af7cfeb3e45252b66dccf7598d5d41aa3079473c85a",
+        "branchPath": "reviews/LEAN/REVIEW-21-1015.00-L101r2-reviewer-sonnet-L101.json",
+        "driveFileId": "1MhRpYF2_i3UXfBd9S8A1jKGT4RSPrpiD",
+        "receiptSha256": "39560e4d5cf80205fe41f18d90b11bbbf7af55b9dd74336294454efa98316f16",
+        "receiptDriveFileId": "1PcQOd4ecmiLa_uBLVxFU_MlfLCXKUu_y",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-21-1015.00-L101.json, sha256 95acd08dfff40b0ae4792f8d4ddb09839ee584ac57aed2a8941946efcc5aabc1, not certified) was held by the same reviewer: row 9202 and the Case file record said there was no case-status field, but the contact form has Status (Lead/Prospect/Client/Lost), a free-text Lifecycle Stage and free-text Tags (apps/web/src/components/contacts/contact-form.tsx:596, 623, 748). The fix: the author corrected it as r2 (revision {of L101, r 2}): row 9202 and the Case file record name these fields as the workaround; what is not held is a case-status vocabulary, a closure reason and a filter on Lifecycle Stage, Tags or custom fields. Also fixed in r2: 9205 and 9204 explain why they are partial while L098's equivalents (18936, 18934) were missing; 9211 moved from partial to missing (the counsellor has no settings or operations access); 9214 names a workaround the counsellor can reach; 21178, 9207 and 9212 were reworded. The same reviewer passed r2 (delta recheck on origin/main 0e48dcfa74; only the rows listed in revision.changes differ). Rated set: all 17 Core tasks (O*NET lists no Supplemental task). Gaps (from the r2 dossier): 16 partial, 1 missing (9211); 0 covered. Pre-certification fix, not a supersession: 21-1015.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r2, left as a note: rows 9202 and 9204 cite contact-detail-info.tsx:526 for custom fields being 'filled in', but that line renders a read-only display; the editable component is contact-form.tsx:936.",
+          "Reviewer minor note on r2, left as a note: the 9211 product string ends without a full stop ('Revised from partial in r2: the r1 row named only the owner's tools').",
+          "Reviewer minor notes on r1, kept in the r1 HOLD review as backlog: the L098 comparison (addressed in r2 rows 9205 and 9204), rows 9214 and 9211 at the edge of partial (9211 moved to missing in r2), the Free plan's one staff member and the counsellor's expenses read only; the PROGRAMME-PARTICIPATION amendment widening L078's limit (stated in followups-r2)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-21-1015.00-L101-reviewer-sonnet-L101.json",
+          "result": "HOLD",
+          "sha256": "b05e07d89cca594ede7a37ee4e7ccf25aac18bb11164928813c4bbd69273d4e5",
+          "payloadSha256": "95acd08dfff40b0ae4792f8d4ddb09839ee584ac57aed2a8941946efcc5aabc1",
+          "branchPath": "reviews/LEAN/REVIEW-21-1015.00-L101-reviewer-sonnet-L101.json",
+          "driveFileId": "107cGIl6o4cBy2baXZMeHpBfRZGP70y8W",
+          "receiptSha256": "cdae99ed090c2d6948b0b5332bee5f63c58ec1e2ec9d721d4cdb428052d08493",
+          "receiptDriveFileId": "1ug3ms9HpGR7yTAr5Jpfx8SEps-wnRqhx"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-1015.00-L101r2-reviewer-sonnet-L101.json",
+          "result": "PASS",
+          "sha256": "01ea9f588a9a6279f1029af7cfeb3e45252b66dccf7598d5d41aa3079473c85a",
+          "payloadSha256": "ea3494c9f1689aea2fc37feeda89f723c40a61a4bd565e5705555156ec9a6d2a"
+        }
+      }
+    },
+    {
+      "id": "31-9093.00",
+      "title": "Medical Equipment Preparers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L101",
+      "authorBatch": "L101",
+      "payload": {
+        "file": "LEAN-31-9093.00-L101r2.json",
+        "sha256": "bd8a56da40d448aff0d61cb3fff184486190bc34898cc1c8aef9c9997fa1bca7",
+        "bytes": 50050,
+        "driveFileId": "1iEPncGzZ0-Ncxr-0a4hcYiD_D0a5DG1g",
+        "receiptFile": "LEAN-31-9093.00-L101r2-receipt.json",
+        "receiptSha256": "79e0cdfafad384b077bdbb33428c1236a19c33f53ddaa8b597e79329a9adab52",
+        "receiptDriveFileId": "1GtBPR1iOMbNR2zzgaZfwNiDiRgMjAMjN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L101",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-9093.00-L101r2-reviewer-sonnet-L101.json",
+        "sha256": "4c36bea88bb66919161f23299e8378e08666bbcebce9791756b42561cb5c1462",
+        "branchPath": "reviews/LEAN/REVIEW-31-9093.00-L101r2-reviewer-sonnet-L101.json",
+        "driveFileId": "12irDeslT4Bf2Vv2LmM5-u03QoSm6i442",
+        "receiptSha256": "6350393a8ad7b4d51ac7449e221f44f880444d0dc914a72a6e58e3eb7ac392be",
+        "receiptDriveFileId": "1ALfz0Kg4pjevFMTYo33Z-cUlFGu_SpT1",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-31-9093.00-L101.json, sha256 fd77ccf246b0f27723ca3eb9fe80a15de4c104eb4dd69a68b187a0008b793cca, not certified) passed review first time with minor findings. The r2 change (revision {of L101, r 2}): row 4297 and the Equipment register record now say BusinessAsset.status exists (ACTIVE, PENDING, EXPIRED, ARCHIVED; packages/db/prisma/schema.prisma:846), but no v1 form or page sets it. Ratings are unchanged. The same reviewer rechecked r2 (delta recheck on origin/main 0e48dcfa74; only the rows listed in revision.changes differ) and passed it. Rated set: all 12 Core tasks; the 4 Supplemental tasks (4303, 18702, 4304, 4305) hide no gap that is not already recorded. Gaps (from the r2 dossier): 12 partial, 0 missing; 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 31-9093.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor notes on r1, not applied (no change required): all 12 rows partial matches L099 550, L098 4182 and L087; row 4293 'Upcoming expirations within 30 days' also lists already-expired entries (business-assets.service.ts:163-165); FU-ATLAS-INSTRUMENT-SET part (3) deliberately extends the L099 ROUTINE-CHECKLIST amendment. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-31-9093.00-L101-reviewer-sonnet-L101.json",
+          "result": "PASS",
+          "sha256": "3f84c98f3dddb99bcdb2b6c8349e814c70e7f66729eaf3684726e2437460d085",
+          "payloadSha256": "fd77ccf246b0f27723ca3eb9fe80a15de4c104eb4dd69a68b187a0008b793cca",
+          "branchPath": "reviews/LEAN/REVIEW-31-9093.00-L101-reviewer-sonnet-L101.json",
+          "driveFileId": "1DQCP2MgEtCdKdhxHlVjHyMULKDgIrP2C",
+          "receiptSha256": "ff53d1ee1e57018cc53fbd4072803309a68d07370b23be0aa56ba97b212f7b96",
+          "receiptDriveFileId": "1ZDLkT3Sra2DXEr9McRQYFbUaMgPZL786",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-9093.00-L101r2-reviewer-sonnet-L101.json",
+          "result": "PASS",
+          "sha256": "4c36bea88bb66919161f23299e8378e08666bbcebce9791756b42561cb5c1462",
+          "payloadSha256": "bd8a56da40d448aff0d61cb3fff184486190bc34898cc1c8aef9c9997fa1bca7"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L101-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L101; supersedes r1's followups.json, sha256 192f6f0ec60e06a860c51989b7091195ffa95865de8ea1b45ba7f4c915883de4: the PROGRAMME-PARTICIPATION amendment now states that it widens L078's limit and adds the case-status vocabulary, closure reason and filter with today's Status/Lifecycle Stage/Tags workaround)",
+    "sha256": "b18b0b2a58cf6ac40e7f141bf38b752c183791781593a8b4049674d4b7e6f9b9",
+    "driveFileId": "1vsOkGJZdQz-bkHZD7C5pM2Yco2JcHVbm",
+    "receiptSha256": "00eaf1a8c1bcb945ce8df9ce9fd418fa18370602e1ac4a3713bd01e05e5b69b2",
+    "receiptDriveFileId": "1Kge01JLOcgFtLL6n0nRrS3gktDpnZrt-",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up: FU-ATLAS-INSTRUMENT-SET (each instrument tray through count sheet, decontamination, assembly, load, sterile-until date, issue and return, so a failed cycle can recall its sets). It extends L099's ROUTINE-CHECKLIST amendment.",
+      "One amendment: PROGRAMME-PARTICIPATION (L078): vocational rehabilitation cases (eligibility, plan, progress, job placement with retention checks, funder authorisation and balance, case-status vocabulary, closure reason and filter). It explicitly widens L078's 'not a case-management or clinical record' limit and keeps the clinical half.",
+      "followups-r2.json supersedes the batch's followups.json (only the PROGRAMME-PARTICIPATION amendment text, batch, writtenUtc and the revision fields changed; FU-ATLAS-INSTRUMENT-SET unchanged). Cites were checked at origin/main 0e48dcfa74."
+    ]
+  },
+  "batchNotes": [
+    "21-1015.00 r1 was held by the same reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 31-9093.00 r1 passed and was reworded as r2 in the batch re-check (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN.",
+    "One new follow-up: FU-ATLAS-INSTRUMENT-SET (each instrument tray through count sheet, decontamination, assembly, load, sterile-until date, issue and return, so a failed cycle can recall its sets). It extends L099's ROUTINE-CHECKLIST amendment.",
+    "One amendment: PROGRAMME-PARTICIPATION (L078): vocational rehabilitation cases (eligibility, plan, progress, job placement with retention checks, funder authorisation and balance, case-status vocabulary, closure reason and filter). It explicitly widens L078's 'not a case-management or clinical record' limit and keeps the clinical half.",
+    "followups-r2.json supersedes the batch's followups.json (only the PROGRAMME-PARTICIPATION amendment text, batch, writtenUtc and the revision fields changed; FU-ATLAS-INSTRUMENT-SET unchanged). Cites were checked at origin/main 0e48dcfa74."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 200,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A115-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 202
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

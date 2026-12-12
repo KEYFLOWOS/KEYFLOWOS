@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L101",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9093.00-L101r2.json",
+  "sha256": "bd8a56da40d448aff0d61cb3fff184486190bc34898cc1c8aef9c9997fa1bca7"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b18b0b2a58cf6ac40e7f141bf38b752c183791781593a8b4049674d4b7e6f9b9"
+ },
+ "result": "PASS",
+ "checked": "31-9093.00 r2 delta: sha256 matched; lean_check (tools from origin/atlas-coordination) LEAN_OK; flattened JSON diff against r1 shows changes only in batch, productGaps 4297 text, records[3].basis, the revision block and timing.r2Utc (plus a timing.correctionUtc note wording), all listed in revision.changes; all 12 statuses, importances, roleAccess, approvals, ownedEvents and licensing are identical. Cites read on 0e48dcfa74: BusinessAsset.status with ACTIVE, PENDING, EXPIRED, ARCHIVED at schema.prisma:846; the Asset Registry form state (asset-registry-panel.tsx:69-85) has no status field, the panel imports only create and delete, and updateBusinessAsset has no caller outside lib/api, so no v1 page sets or changes the status. String ends checked for every string in the file.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The reworded 4297 and equipment-register basis are accurate: BusinessAsset.status exists but no v1 form or page sets or changes it, so an in-service or out-of-service state still cannot be held. Ratings unchanged and correct. followups-r2.json: a JSON diff against followups.json shows only batch, writtenUtc, revisionOf, revisionChanges and the PROGRAMME-PARTICIPATION amendment text changed; the amendment now says it widens L078's 'not a case-management or clinical record' limit and adds the case-status vocabulary, closure reason, filter and today's Status/Lifecycle Stage/Tags workaround, which is accurate. FU-ATLAS-INSTRUMENT-SET and every other field are unchanged; still new against WORK-LEDGER and all lean-L0* drafts.",
+   "fix": "none"
+  }
+ ]
+}

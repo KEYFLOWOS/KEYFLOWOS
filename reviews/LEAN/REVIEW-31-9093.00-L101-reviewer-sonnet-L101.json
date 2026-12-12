@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L101",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9093.00-L101.json",
+  "sha256": "fd77ccf246b0f27723ca3eb9fe80a15de4c104eb4dd69a68b187a0008b793cca"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "192f6f0ec60e06a860c51989b7091195ffa95865de8ea1b45ba7f4c915883de4"
+ },
+ "result": "PASS",
+ "checked": "31-9093.00 Medical Equipment Preparers: sha256 matched; lean_check LEAN_OK; 12 Core tasks with importances and CSV rows and the 4 unrated Supplemental tasks (4303 4.26, 18702 4.23, 4304 3.67, 4305 3.57) against task_statements.csv and task_ratings.csv; 11 of 17 tools rows against software_skills.csv and the Hot Technology note; every path:line cite read on origin/main 0e48dcfa74 (calendar event with status and Mark done at event-drawer.tsx:302-306 and no repeat field in CalendarEvent schema 3029-3089; Private/Team visibility rule; Asset Registry panel imports create and delete only, PATCH has no web caller, Expires at and Owner free text, Upcoming expirations; Free plan warehouses 0 at plans.ts:357, Flow 3, KEY Assistant -1; stock needs an owned warehouse; adjust reasons incl. Damaged/Expired; transfer writes TRANSFER_OUT and TRANSFER_IN; Inventory page mounts InventoryCommandCenter, no expiry or batch field in it or in Product/InventoryStock; Inventory door under the Sales hub at revenue read; storefront write on inventory routes; HiddenModuleWrites('assets','content') on the Asset Registry controller; documents.controller.ts:21 operations write); ownedEvents [] checked by searching every emit( in the calendar, business-assets and marketplace inventory paths; inventory.low and inventory.out emitted only via the order-ship reorder check; hidden-module cites (automations, evidence, procurement, fixed assets, continental ops); onboarding keyword fall-back re-run for the four phrases; roleAccess against presets; approvals; licensing UNVERIFIED; each of the 12 partial rows for a real workaround and consistency with L087, L098 4182 and L099 550; the 4 Supplemental tasks for hidden gaps; the FU-ATLAS-INSTRUMENT-SET follow-up against every lean-L0*/followups*.json, amendsDrafts keys and WORK-LEDGER.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "All 12 rows are partial and none missing. This matches precedent for the same physical duties: L099 550 (sterilise instruments) and L098 4182 (clean and sterilise instruments) are partial on the same calendar-event, Mark done, stock and Asset Registry reads, and L087 rated every equipment-repair duty partial. Rows 4292 (hands-on cleaning 'outside any software'), 4296 (observe gauges) and 4302 (flush equipment) are the thinnest, resting on a calendar round plus typed free text; each says what is not held, so I accept them.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "The 4 unrated Supplemental tasks hide no gap that a Core row does not already record: 18702 stock crash carts and other supplies is the stock and expiry gap of 4299 (and the L099 emergency-kit checks); 4305 install and set up equipment is L087 task 23981 territory (equipment register); 4304 assisting with patient care is clinical and outside scope; 4303 delivering equipment to locations or residences is the issue-and-return and custody gap already in FU-ATLAS-INSTRUMENT-SET (issue and return) and L004 FU-ATLAS-ITEM-CUSTODY. The scope statement could name that mapping.",
+   "fix": "Optional: one sentence in coreDutiesSelectionNote."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4293 reads Asset Registry 'Upcoming expirations within 30 days': the server filter (business-assets.service.ts:163-165) is 'expires before now plus 30 days', so already-expired entries are listed too. Harmless to the status.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-INSTRUMENT-SET part (3) (load contents by set, recall of sets after a failed cycle) overlaps the L099 FU-ATLAS-ROUTINE-CHECKLIST amendment (load by count; loads since last good test recalled). It says it builds on it, so I treat it as a deliberate extension, not a duplicate.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "Verified clean: roleAccess (technician bookings write, storefront write by grant, revenue read for the Inventory door, operations none and so no generator, ai none; supervisor content write and settings read for the Asset Registry, operations write for the generator and approvals, revenue write for products, invoices and Gmail), no role uses the generator or Gmail without the needed level, approvals (bill pay, write-off with no approval step; General approval request at operations write), ownedEvents [] honest (no prefix claimed; calendar events, stock adjust and transfer emit nothing), the Free plan and stock claims, the free-text Owner and no-edit Asset Registry claims, no 'only' or absolute that a search disproves (the steriliz/autoclave/spore/instrument-set search returns nothing), no hidden module counted as coverage, no string ending mid-sentence, licensing and ttNote UNVERIFIED with nothing asserted. followups.json: FU-ATLAS-INSTRUMENT-SET is new (not in WORK-LEDGER on origin/main 0e48dcfa74, nor in any lean-L0*/followups*.json or amendsDrafts key; the L099 amendment of FU-ATLAS-ROUTINE-CHECKLIST holds the cycle and spore-test log with the load as counts and recalls loads, not sets; the planned MD-INV-BATCH-EXPIRY-SERVER and MD-INV-RECALL-SERVER, PROGRAMME-PLAN-001.json:17576 and 17607, are by product and batch or serial); its facts check (the 'nothing found' search, Product.description, InventoryStock, plans.ts:357, the calendar event, no ROLE_HINTS prefix at flow-router.service.ts:14-95). Minor overlap only: its part (3) extends the L099 recall from loads to sets. The FU-ATLAS-PROGRAMME-PARTICIPATION amendment is new in substance against L078's original (enrolment, referrals, units) and L098's CLIENT-PORTFOLIO amendment (budget, creditors, debt plan, action steps): the individual plan with barriers and services, the funder authorisation with its balance and the placement with retention checks are in neither. Every cited planned id and line number exists.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L101",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1015.00-L101.json",
+  "sha256": "95acd08dfff40b0ae4792f8d4ddb09839ee584ac57aed2a8941946efcc5aabc1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "192f6f0ec60e06a860c51989b7091195ffa95865de8ea1b45ba7f4c915883de4"
+ },
+ "result": "HOLD",
+ "checked": "21-1015.00 Rehabilitation Counselors: sha256 matched; lean_check LEAN_OK; all 17 task statements, Core type and IM importances and CSV row numbers against task_statements.csv and task_ratings.csv (exact); 13 tools rows against software_skills.csv; every path:line cite read with git show origin/main:<path> on 0e48dcfa74 (all lines exist and say what is claimed: 10,000-character note, Gmail at revenue write with to, subject and body only, rich-text editor, booking staff required in the form, public page staffId || undefined, reminder email, 42-day rebook, review request after 3 days, generator at operations write, 'Only their book', API-only ContactRelationship with network-tab-panel imported by no page, expenses byContact and margin-analysis rendered by no web page, Expense Client picker, Free plan recurringInvoices false, ownedEvents booking. emitters at 1939, 691, 713, 735 and flow-bridge regex, keyword matcher results at industry-templates.ts:121, 157, 182-195 re-run); v1-modules.ts hidden cites (crm_network, budgets, projects); each of the 17 partial rows tested for a real workaround reachable by the stated role, and compared with L076, L098, L099, L100 and L078 ratings; roleAccess against presets and nav; approvals; licensing; billingNote; the four 'nothing found' searches re-run on origin/main (rehabilitat, vocational, disabilit, caseload, case manag, job placement, funder: confirmed); the follow-up amendment against L078 and L098.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in row 9202 and the Case file record: 'Not held: ... the file's status and closure reason' and records[0].basis 'no eligibility or status-of-case field'. The contact does carry status fields a counsellor can reach in the web app: Contact.status (Lead, Prospect, Client, Lost; CONTACT_STATUSES, apps/web/src/lib/crm-constants.ts:1; the form's Status select, contact-form.tsx:623-629), a free-text Lifecycle Stage (contact-form.tsx:748-750, Contact.lifecycleStage, schema.prisma line 2541) with the placeholder 'e.g. onboarding', and free-text Tags (contact-form.tsx:596-599). A practice can write open, plan, in service, placed or closed there today. What is really not held is a case-status vocabulary, a closure reason, a date on a status change and a filter by it. The follow-up amendment's part (1) asks for a status and closure reason without admitting the free-text Lifecycle Stage and Tags that exist.",
+   "fix": "In row 9202 and records[0].basis replace the absolute with: a case status can be typed into the contact's free-text Lifecycle Stage or Tags (or Status Lost for a closed file), cited; not held: a fixed case-status list, a closure reason, the date of each change, and a list filtered by it. Say the same in the FU-ATLAS-PROGRAMME-PARTICIPATION amendment part (1)."
+  },
+  {
+   "severity": "minor",
+   "text": "Status consistency. The all-partial result is defensible against precedent for the practice-work rows (L078 11-9151.00 rated all ten partial the same way; L099 550 and L098 4182 rated physical sterilising partial). But L098 rated 'create debt management plans' (18936), 'assess finances' (18934) and 'recommend strategies' (18945) missing while this dossier rates the same shape here partial: 9205 (plan as a 10,000-character note plus tasks), 9204 (assessment as a note plus custom fields) and 9208 (barriers). L098 treated a plan or assessment that can only be summarised as free text as missing; the author did not say why that does not apply here. D-395 was applied to a rehabilitation practice by author judgement, and the dossier says so plainly (scopeStatement, selection note, OQ-A2-03); the quotes of BUILD-MAP-001.md:1400-1401 are accurate, and no clinical record is proposed. I accept the ratings, because each row names a workaround a counsellor with crm, bookings and revenue write can reach and states what is not held, but the owner should know the two batches differ.",
+   "fix": "None required. Optionally add one sentence to the scope statement naming the L098 comparison."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9214 (establish facilities and programmes with agencies) is the weakest partial: the dossier itself says the work is 'advocacy and partnership work done outside any software', and the partial rests on general email, notes and calendar. Row 9211 (develop diagnostic procedures) relies on the generator, which the counsellor role cannot use (operations none), so it is the owner's route. Both are honest about this; they sit at the edge of partial.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Several rows rely on a bookable job coach or counsellor as staff (9201, 9206, 9209); the Free plan allows 1 staff member (plans.ts:342, staffMembers: 1), which the dossier cites for warehouses and recurring invoices but not here. Row 9203 and 9209 record a purchase as an expense at expenses write, a route held by the owner role, not the counsellor (counsellor has expenses read); the roleAccess says so for 20234 only.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "The PROGRAMME-PARTICIPATION amendment turns L078's draft, which says 'Not a case-management or clinical record', into a case-management shape (plan, barriers, services, authorisation). It says owner ruling first, but should state that it widens L078's stated limit.",
+   "fix": "Add one clause to the amendment."
+  },
+  {
+   "severity": "note",
+   "text": "Verified clean: roleAccess (counsellor crm write, bookings write, revenue write for Gmail, expenses read, operations none, ai none; administrator Front desk preset with no revenue; owner settings read for the generator; no role uses the generator without operations write), approvals, ownedEvents booking. (all four emitters exist on a v1 path), licensing and ttNote UNVERIFIED with nothing asserted, billingNote (Invoice.contactId, booking auto-invoice only when the service has a price, bookings.service.ts:1000-1006 and the not-required branch), the Contact network, Expense budgets and Projects hidden-module treatment (not counted as coverage), uploads written as not a complete list, no absolute claim that a search disproves other than the one held above, no string ending mid-sentence. Task importances and the Core split (17 Core, no Supplemental) match the CSVs. followups.json: FU-ATLAS-INSTRUMENT-SET is new (not in WORK-LEDGER on origin/main 0e48dcfa74, nor in any lean-L0*/followups*.json or amendsDrafts key; the L099 amendment of FU-ATLAS-ROUTINE-CHECKLIST holds the cycle and spore-test log with the load as counts and recalls loads, not sets; the planned MD-INV-BATCH-EXPIRY-SERVER and MD-INV-RECALL-SERVER, PROGRAMME-PLAN-001.json:17576 and 17607, are by product and batch or serial); its facts check (the 'nothing found' search, Product.description, InventoryStock, plans.ts:357, the calendar event, no ROLE_HINTS prefix at flow-router.service.ts:14-95). Minor overlap only: its part (3) extends the L099 recall from loads to sets. The FU-ATLAS-PROGRAMME-PARTICIPATION amendment is new in substance against L078's original (enrolment, referrals, units) and L098's CLIENT-PORTFOLIO amendment (budget, creditors, debt plan, action steps): the individual plan with barriers and services, the funder authorisation with its balance and the placement with retention checks are in neither. Every cited planned id and line number exists.",
+   "fix": "none"
+  }
+ ]
+}

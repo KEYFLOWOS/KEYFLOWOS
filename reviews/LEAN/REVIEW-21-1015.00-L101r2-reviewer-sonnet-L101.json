@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L101",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1015.00-L101r2.json",
+  "sha256": "ea3494c9f1689aea2fc37feeda89f723c40a61a4bd565e5705555156ec9a6d2a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b18b0b2a58cf6ac40e7f141bf38b752c183791781593a8b4049674d4b7e6f9b9"
+ },
+ "result": "PASS",
+ "checked": "21-1015.00 r2 delta: sha256 matched; lean_check (tools from origin/atlas-coordination) LEAN_OK; flattened JSON diff against r1 shows changes only in batch, scopeStatement last sentence, records[0].basis, productGaps 9202, 9204, 9205, 9207, 9211 (status partial to missing, followUp), 9212, 9214, 21178, the revision block and timing.r2Utc, all of them listed in revision.changes (O*NET fields, importances, roleAccess, approvals, ownedEvents, licensing, journey and the other rows are identical); totals now 16 partial, 1 missing, and the scope sentence agrees. Cites re-read on 0e48dcfa74: contact-form.tsx Status select 623-641, Tags 596-599, Lifecycle Stage 747-750; contact.status, tags, lifecycleStage and source at schema.prisma 2515-2517 and 2541; CLIENT and PAST_CLIENT at contact-relationship.ts:4-5; Contacts-page status filter (contacts-database.tsx:447-460) and that none of lines 199-658 filters by Lifecycle Stage or Tags; My Book view (use-database-state.ts:111-114); JobRole at schema.prisma:2311 and structure deferred at v1-modules.ts:469-473; custom-field definitions are created only on the Settings page (settings/custom-fields/page.tsx) which sits behind the settings module (nav-config.ts:276) that the counsellor lacks; generator at operations write (documents.controller.ts:21); 9211 and 9214 against the counsellor's roleAccess (crm, bookings, revenue write; settings and operations none). String ends checked for every string in the file.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 HOLD is repaired. Row 9202 and the Case file basis now name Status (Lead, Prospect, Client, Lost), free-text Lifecycle Stage and free-text Tags as the case-status workaround, with CLIENT/PAST_CLIENT and the Status and relationship-type filters, and the 'Not held' list is accurate (no case-status vocabulary, closure reason, Lifecycle Stage or Tags filter, eligibility decision, services list or filed correspondence). The 9205 and 9204 explanations of the difference from L098 are reasoned and consistent. 9211 partial to missing is right: the counsellor cannot define custom fields or use the generator, and the owner's papers are not an assessment instrument. 9214 keeps partial on the counsellor's own access. 9207, 9212, 21178 rewordings verified.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 9202 and 9204 say custom fields are 'filled in on the contact page (contact-detail-info.tsx:526)'; that line renders ContactCustomFields with readOnly. The editable component is in the contact form (contact-form.tsx:936).",
+   "fix": "Cite contact-form.tsx:936 for filling in."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9211's product text ends 'Revised from partial in r2: the r1 row named only the owner's tools' with no full stop, and is a revision remark more than a product fact. It is a complete clause, so not a mid-sentence break, but untidy.",
+   "fix": "Add a full stop or move the remark to the revision block."
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json: a JSON diff against followups.json shows only batch, writtenUtc, revisionOf, revisionChanges and the PROGRAMME-PARTICIPATION amendment text changed; the amendment now says it widens L078's 'not a case-management or clinical record' limit and adds the case-status vocabulary, closure reason, filter and today's Status/Lifecycle Stage/Tags workaround, which is accurate. FU-ATLAS-INSTRUMENT-SET and every other field are unchanged; still new against WORK-LEDGER and all lean-L0* drafts.",
+   "fix": "none"
+  }
+ ]
+}
