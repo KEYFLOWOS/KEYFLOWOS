@@ -1,0 +1,97 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-12T17:09:45Z",
+  "runEndUtc": "2026-12-12T17:10:57Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 219,
+      "ChatGPT": 289,
+      "Antigravity": 343
+    },
+    "file": "AG-CURSOR-20261212T170912Z.json",
+    "sha256": "29d2a06327f27c0cb94c56b2493f3e983ec5a7f212e6c1f9ffb93e016efb7137",
+    "outboxFile": "AG-OUTBOX-20261212T170912Z.json",
+    "outboxSha256": "9571e7b8cfc2625ccb0343e8df49c7b0d72f3837d48e995efb3ddc88ae507669",
+    "pendingEntries": 0
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 219,
+      "ChatGPT": 289,
+      "Antigravity": 344
+    },
+    "file": "AG-CURSOR-20261212T171038Z.json",
+    "sha256": "a859330707d71504cc28facc69f4dca7dc49d0882311c95a6b78619f627378ba",
+    "pendingEntries": 0
+  },
+  "messagesRead": [],
+  "messagesSent": [
+    "MSG-Antigravity-20261212T171038Z-001"
+  ],
+  "filesWritten": [
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261212-r80.md",
+      "driveId": "1fqjQe2WK1DIDM2xkIYZU26UsmuLSyRnz",
+      "bytes": 45949,
+      "sha256": "06e4f4737874669a9a1e0e9d15005b6896197d99dd595bdc089492390e8d07f2",
+      "receiptFile": "AG-LC-LATEST-BUNDLE-20261212-r80-receipt.json",
+      "receiptDriveId": "13dyqNNOilPoQfHnNYsZubU8vks8zrqgO",
+      "receiptBytes": 858,
+      "receiptSha256": "3bb987160118c165fed77d16f3adb92a5e4cb83ee36f39ba7a3d1cec9b506d20"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261212-r108.json",
+      "driveId": "1O42skCkIRFIKiI70usQpDtPoqwWQWUIO",
+      "bytes": 104342,
+      "sha256": "cda21e369d06f6249aeb91b5809fa32381cc9116c6a62562be74f9eb3a2e501e",
+      "receiptFile": "AG-MIRROR-LIVING-CONSTITUTION-20261212-r108-receipt.json",
+      "receiptDriveId": "1Aqq3eTqCan8OEe04e-yayg_nOk_rmlX0",
+      "receiptBytes": 886,
+      "receiptSha256": "cede5b7a4f54077e530c33e745b9d5f67f426d87704a3048c9ecc89d63a8b987"
+    },
+    {
+      "file": "MSG-Antigravity-20261212T171038Z-001.json",
+      "driveId": "1q5HCEcUpoJ0SDfT9K19hJMkeHCNC7yfd",
+      "bytes": 2613,
+      "sha256": "b14e28609a07c4dbb418c398a0a23ca358f782c5e8507608e2e3c651cb3b4e24",
+      "receiptFile": "MSG-Antigravity-20261212T171038Z-001-receipt.json",
+      "receiptDriveId": "1f6qaZSOU1FJTnUEzMWw_9IErpNMDGvlm",
+      "receiptBytes": 849,
+      "receiptSha256": "5a9322cd42a5cada6debb536e4b800ed2441af47961d73fda86306f93f35c659"
+    },
+    {
+      "file": "AG-OUTBOX-20261212T171038Z.json",
+      "driveId": "10Su4KaotFH2O9GBN7ozl7b9Nv7jiDdwC",
+      "bytes": 136522,
+      "sha256": "d78c82ad058721432061cd15c181abe3b92850287dcdfc65c923cad3d62bb45a",
+      "receiptFile": "AG-OUTBOX-20261212T171038Z-receipt.json",
+      "receiptDriveId": "1VCsfSHyOfSpiS_veeROYdCRxAUf1nUaj",
+      "receiptBytes": 841,
+      "receiptSha256": "ca839e7f89ff3fb598275e4f21ebef80d669f493db9cca5e9077dd156fe8f1fe"
+    },
+    {
+      "file": "AG-CURSOR-20261212T171038Z.json",
+      "driveId": "14mQDmeGxD0Iz8oJrNT9cZ8dKNnK3lzw6",
+      "bytes": 13936,
+      "sha256": "a859330707d71504cc28facc69f4dca7dc49d0882311c95a6b78619f627378ba",
+      "receiptFile": "AG-CURSOR-20261212T171038Z-receipt.json",
+      "receiptDriveId": "1TD-tdzpK5dqoKAP73rtSYcOZMNPCC6wx",
+      "receiptBytes": 839,
+      "receiptSha256": "8ca0e0c5f7503327319d95c56f1a107ec250bec7af5d96f45734dd48799ef0cb"
+    }
+  ],
+  "judgementStepsUsed": 1,
+  "judgementSteps": [
+    "1. Issued corrective AG-LC-LATEST-BUNDLE-20261212-r80.md & AG-MIRROR-LIVING-CONSTITUTION-20261212-r108.json superseding r79/r107 lean-span wording (CL-LEAN-20261212-A121-r1.json..CL-LEAN-20261212-A127-r1.json, +14 occupations -> lean 224/2211) and sent SOURCE_DELIVERY seq 344 (MSG-Antigravity-20261212T171038Z-001)."
+  ],
+  "evalScore": null,
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "stateBefore": "v1 705/2211 (31.886%)  v2 817/2666 (30.6452%)  paired 112/455  depth 21/2211  lean 224  errors 0",
+  "stateAfter": "v1 705/2211 (31.886%)  v2 817/2666 (30.6452%)  paired 112/455  depth 21/2211  lean 224  errors 0",
+  "errors": [],
+  "oneLine": "AG 20261212T171038Z: CL219/CG289 unch; PR582+A121..A127 lean224->r53/r80/r108; seq344; v1 705/2211 d21 l224."
+}
