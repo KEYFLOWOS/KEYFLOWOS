@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L034",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3011.00-L034.json",
+  "sha256": "97f10dc62a2563c74fc298433c1612cff72d5439719702abe19a172baa22e4c9"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "False product claim and false absolute, row 2475 (and the matching clause in FU-ATLAS-COLLECTION-CASE item 4): 'nothing sends reminders on a schedule'. On origin/main 16695fb78 FlowListener runs an hourly interval (apps/server/src/modules/flow/flow.listener.ts:100-105) whose handleInvoiceDueSoonReminders (:643-690) emails every SENT invoice due in about 24 hours to a customer with an email (deduped by customerNotificationLog), and handleInvoiceOverdue (:218-235) emails the customer an invoice_overdue notice when the invoice turns OVERDUE. Neither sits behind Automations or CRM sequences, so both are live for a v1 business. The real gap is a past-due cadence with holds, not 'no scheduled reminder'.",
+   "fix": "Rewrite row 2475 to say v1 sends one automatic due-soon email and one automatic overdue email (flow.listener.ts cites above), then state the gap as no first/second/final cadence by days past due and no hold that stops them; adjust FU-ATLAS-COLLECTION-CASE item 4 and its title text to match; the hold must also stop these two automatic emails."
+  },
+  {
+   "severity": "major",
+   "text": "False product claim, row 2480 and FU-ATLAS-CONTACT-FORGET-DOOR: 'no page renders ContactDetail ... purging is API-only in v1'. ContactDetail is rendered by PipelineDetailPanel (apps/web/src/app/app/crm/pipeline/pipeline-detail-panel.tsx:114), which PipelineTabContent mounts as the list view's side panel (pipeline-tab-content.tsx:267-269, passed as expandedPanel at :616), and the Contacts page mounts PipelineTabContent (apps/web/src/app/app/crm/contacts/page.tsx:40, 228). ContactDetail passes onForget (contact-detail.tsx:300) to the header, which renders the 'Forget' button (contact-detail-header.tsx:312-319). Contacts is not hidden in v1-modules.ts. So a v1 user can forget a contact from a page; only the cancel route lacks a caller. The draft follow-up is therefore false.",
+   "fix": "Remove the 'API-only' claim from row 2480, say purging is reachable from the contact side panel on the Contacts list view, and withdraw FU-ATLAS-CONTACT-FORGET-DOOR (at most keep a P3 note that forget/cancel has no web caller). The deceased-mark and soft-delete findings in the row stand."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked independently against the pinned CSVs: all 11 duties match on Task ID, text, type, IM importance and both 1-based row numbers; 15 tasks, 13 Core; all 40 software rows (26768-26807) match. All 88 path:line cites exist within file length on origin/main, and the spot-checked ones say what the dossier says (reminder log 5222/5236, send-reminder route, overdue scheduler SENT-only at :46, Collections tab figures, A/R Aging, credit-note and journal routes at revenue write, trash permanent-delete refusal, authority matrix off by default, flow router invoice. to ACCOUNTS_RECEIVABLE_CLERK, team presets). Statuses (all partial) are otherwise truthful. Procurement, Suppliers, Contracts, Automations, CRM sequences and KEY flows are correctly named hidden. ownedEvents ['invoice.'] has real emitters (invoice.overdue, invoice.payment_reminder_sent). Licensing and T&T are UNVERIFIED and not invented.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2474/2473 say the server 'Chase overdue invoice' action and the A/R work are API-only; true (RevenueActionsTab, PaymentPlanPanel, InvoicesPanel, CollectionsPanel, BillingPanel and ReminderCadencePanel, which even has a promise-to-pay date field, are imported by no page; DunningRulesPanel is only inside unmounted InvoicesPanel and stores to localStorage). The unmounted ReminderCadencePanel (apps/web/src/app/app/commerce/components/reminder-cadence-panel.tsx:51, 188-193) is worth naming in the collection-case follow-up as existing UI.",
+   "fix": "Optional: cite it in FU-ATLAS-COLLECTION-CASE as prior art."
+  },
+  {
+   "severity": "minor",
+   "text": "Reminder channels: send-reminder accepts email, whatsapp and manual (commerce.service.ts:5037), so 'logged' reminders are not only email.",
+   "fix": "Optional wording."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L034",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1022.00-L034.json",
+  "sha256": "2fa7979e85820c60c14e0c8f216b52a9bd4cf3936c2838620de2369a0964914e"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "False absolute, row 20716 (and the row 20710 text 'the goods enter stock only by a separate manual adjustment'): 'goods received can be put into stock only by a manual adjustment ... so a delivery is a MANUAL adjustment with a required note'. Stock can also be put in by Add Stock Record (button at apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:901, calls POST inventory, web client.ts:2323, route marketplace.controller.ts:163-166, upsertInventory writing a SET movement, marketplace.service.ts:~625-650) and by the inventory sheet import (controller :574-577), both at storefront write; the product form also points to adding stock (product-form-modal.tsx:756). The adjust route with a reason code is only one of several doors, and the 'required note' applies to MANUAL only (controller :537).",
+   "fix": "Say goods are put into stock by Add Stock Record, the inventory import or an adjustment (reason code; note required only for MANUAL), none tied to an order or a receipt. The partial status and the missing receipt/inspection record stand."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked independently: all 9 duties match on Task ID, text, type, IM importance and row numbers (16 tasks, 10 Core; the 7 out-of-scope ids and rows match); all 49 software rows (3067-3115) match. All 70 path:line cites resolve on origin/main 16695fb78; spot-checked ones are true: procurement and suppliers hidden (v1-modules.ts:658-686), Inventory page drops the PO tab (inventory-command-center.tsx:222-226), cost-profile POST from the web against a server that serves GET and PATCH only (product-cost.ts:49-57; commerce.controller.ts:492, 524), Revenue by Product counts PAID invoices paid in the period (revenue-reporting.service.ts:662-670, 689), Expense budgets hidden to V1.2, bill approve is pay (expenses/[id]/page.tsx:311), reject voids, bill.created and bill.paid emitters, product.created and product.updated routed to ECOMMERCE_MANAGER, procurement. and purchase_order. hints with no emitter. Status mix (8 partial, 1 missing) is truthful; no hidden capability is called usable. Licensing and T&T are UNVERIFIED and not invented; no follow-up drafted, consistent with the references.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the buyer storefront read-level reasoning for stock; the GET inventory route carries no module scope (any member can read it). Judgement, not a fact error.",
+   "fix": "None needed."
+  }
+ ]
+}

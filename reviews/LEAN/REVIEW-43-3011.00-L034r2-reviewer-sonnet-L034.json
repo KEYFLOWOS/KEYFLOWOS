@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L034",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3011.00-L034r2.json",
+  "sha256": "9ebb969ba71b59eb96d61bfa6581216a1ec83e8d45a97b26e316a6240a8437e3"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match (dossier and followups-r2.json fce60f02...); lean_check prints LEAN_OK. A structural diff against r1 shows only: batch, revision, timing.revisionUtc, scopeStatement and the product/followUp text of rows 2474, 2475, 2476, 2472, 2480, 18559 plus followUp pointers of 2473 and 2481; all listed in revision.changes, nothing else changed (O*NET rows, tools, records, journey, roleAccess, approvals, events, licensing identical). Both r1 holds are fixed and true: due-soon hourly email and overdue email (flow.listener.ts:100-107, 643-693, 210-236, 414-432, dedupe log 663-672); Forget reachable (contacts/page.tsx:40,228; pipeline-detail-panel.tsx:114; contact-detail-header.tsx:312-319; contact-detail.tsx:300). Extra edits verified: custom field values (update-contact.dto.ts:52; crm-custom-fields.controller.ts:45-47), ReminderCadencePanel steps and promise date (reminder-cadence-panel.tsx:17-23, 45-53, unmounted), 2472 narrowing incl. bank match one-to-one (finance.controller.ts:1076-1085) and pay link (commerce.controller.ts:2311). followups-r2: FORGET-DOOR withdrawn, COLLECTION-CASE item 4 and PAYMENT-ON-ACCOUNT corrected and true; INVOICE-LIST-PAGING unchanged and still true.",
+   "fix": ""
+  }
+ ]
+}

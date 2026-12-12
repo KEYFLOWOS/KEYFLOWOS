@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A050-r1",
+  "ledgerSequence": "A050",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L034",
+  "timestampUtc": "2026-12-12T06:26:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L034",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-3011.00",
+    "13-1022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-3011.00",
+      "title": "Bill and Account Collectors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L034",
+      "authorBatch": "L034",
+      "payload": {
+        "file": "LEAN-43-3011.00-L034r2.json",
+        "sha256": "9ebb969ba71b59eb96d61bfa6581216a1ec83e8d45a97b26e316a6240a8437e3",
+        "bytes": 42395,
+        "driveFileId": "15Ku5-xY9GocMcvJrDNoKPw5WTrHqpQTl",
+        "receiptFile": "LEAN-43-3011.00-L034r2-receipt.json",
+        "receiptSha256": "9ed50ab1c848920b335817d3bb76b8e52c523b8d916b49d968b47f3b89fa60ed",
+        "receiptDriveFileId": "17_GRjF3E6-cS5Kf26RQ6M878Sq8oo8Ke"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L034",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-3011.00-L034r2-reviewer-sonnet-L034.json",
+        "sha256": "ece3f64bdfedf2a6a956cc0e3163fbda927adb7664bac58e6f1edda22f21d16f",
+        "branchPath": "reviews/LEAN/REVIEW-43-3011.00-L034r2-reviewer-sonnet-L034.json",
+        "driveFileId": "1nc17XTcTW8TBqeNnEbT0vyHwHmK3d_xL",
+        "receiptSha256": "8603ac35e8fecd4598e834c131af3d3ff8bc3208a3420f4e9796aeea9ccdef54",
+        "receiptDriveFileId": "1NWhk1aj0SWiKEefbtQ-kyW-NXz85bhGd",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-3011.00-L034.json, sha256 97f10dc62a2563c74fc298433c1612cff72d5439719702abe19a172baa22e4c9, not certified) was held by the same reviewer on two false claims. Row 2475 falsely said nothing sends reminders on a schedule: the FlowListener due-soon and overdue emails exist (an hourly interval, flow.listener.ts:100-105, whose handleInvoiceDueSoonReminders :643-690 emails every SENT invoice due in about 24 hours, deduped by customerNotificationLog, and handleInvoiceOverdue :218-235 emails an invoice_overdue notice when an invoice turns OVERDUE; neither sits behind Automations or CRM sequences). Row 2480 falsely said Forget is API-only: it is on the Contacts page (contacts/page.tsx:40, 228 mounts PipelineTabContent, whose side panel PipelineDetailPanel renders ContactDetail, pipeline-detail-panel.tsx:114, with the Forget button, contact-detail-header.tsx:312-319; contact-detail.tsx:300). As a result, FU-ATLAS-CONTACT-FORGET-DOOR was withdrawn. The author corrected both as r2 (revision {of L034, r 2}): row 2475 names the two automatic emails and restates the gap as no configurable cadence after the one overdue email (the unmounted ReminderCadencePanel cited); row 2480 drops the API-only claim; rows 2474, 2476, 18559, 2472 and the scopeStatement were tightened; followUp pointers read followups-r2.json. The same reviewer passed r2 on a full structural diff (revision.changes complete). FU-ATLAS-INVOICE-LIST-PAGING (P1, unchanged in followups-r2: the Invoices page and the Sales page's Collections tab read only the 50 newest invoices) was verified YES by the reviewer (r2 PASS review: 'INVOICE-LIST-PAGING unchanged and still true') and by the orchestrator. This is a pre-certification fix, not a supersession: 43-3011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor notes on r1, kept as backlog: the unmounted ReminderCadencePanel (reminder-cadence-panel.tsx:51, 188-193) is prior art for FU-ATLAS-COLLECTION-CASE (now cited in r2 and followups-r2); send-reminder accepts email, whatsapp and manual channels (commerce.service.ts:5037), so logged reminders are not only email (optional wording)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-3011.00-L034-reviewer-sonnet-L034.json",
+          "result": "HOLD",
+          "sha256": "1be5a7c9dcf423c10b0eb5c66dcb1bb51e127e97cc2c704d41bb2838e231754a",
+          "payloadSha256": "97f10dc62a2563c74fc298433c1612cff72d5439719702abe19a172baa22e4c9",
+          "branchPath": "reviews/LEAN/REVIEW-43-3011.00-L034-reviewer-sonnet-L034.json",
+          "driveFileId": "1Tj4oLrL7qtVmCasXG8Y-S7eBuuVTBAMw",
+          "receiptSha256": "d0312a11973037443ccb315b5d3a664d7661b6c5b96a3b4dba14acadd96968db",
+          "receiptDriveFileId": "1ICmg2okAxNN8gkzZAjgL9k9liZiO8Xpk"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-3011.00-L034r2-reviewer-sonnet-L034.json",
+          "result": "PASS",
+          "sha256": "ece3f64bdfedf2a6a956cc0e3163fbda927adb7664bac58e6f1edda22f21d16f",
+          "payloadSha256": "9ebb969ba71b59eb96d61bfa6581216a1ec83e8d45a97b26e316a6240a8437e3"
+        }
+      }
+    },
+    {
+      "id": "13-1022.00",
+      "title": "Wholesale and Retail Buyers, Except Farm Products",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L034",
+      "authorBatch": "L034",
+      "payload": {
+        "file": "LEAN-13-1022.00-L034r3.json",
+        "sha256": "3a7d5684bcd777b78a4f44ae7573e7b637336118f9f0cd94aa57987ee2c3d856",
+        "bytes": 37788,
+        "driveFileId": "1IoIXfueYeCDVz2VJUqj9DwQb6TnDOioi",
+        "receiptFile": "LEAN-13-1022.00-L034r3-receipt.json",
+        "receiptSha256": "b4c43635adda37e715f2ad4e5f0f9399a7b8dd16c10c41336e76e9041d0ecffe",
+        "receiptDriveFileId": "16-3HwhbF3L8Y-RjA12jqmJ1wkz7vqh8l"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L034",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1022.00-L034r3-reviewer-sonnet-L034.json",
+        "sha256": "5579a8c283cd4e900554116f2ef6be2d07c50d7fa2c486ad03cf1c73b2e0f51f",
+        "branchPath": "reviews/LEAN/REVIEW-13-1022.00-L034r3-reviewer-sonnet-L034.json",
+        "driveFileId": "1GJ7UJANXbf-trMmXvNsyOO1Agg51DPbu",
+        "receiptSha256": "7fc57d9622f4228cd0eba35bc6bce2de59029ba268b9ad6b9c54b55d417e3bde",
+        "receiptDriveFileId": "12AYou5Riq14cGle2HdFWe5X7xyKdpv3t",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. It had two holds by the same reviewer, both kept. r1 hold: the r1 payload (LEAN-13-1022.00-L034.json, sha256 2fa7979e85820c60c14e0c8f216b52a9bd4cf3936c2838620de2369a0964914e, not certified) said in rows 20716 and 20710 that goods go into stock 'only by manual adjustment', when Add Stock Record (inventory-command-center.tsx:901, POST inventory writing a SET movement, marketplace.controller.ts:163-166) and the inventory sheet import (controller :574-577) also do it. The author fixed it as r2 (revision {of L034, r 2}), naming the three stock-in doors. r2 hold: the r2 payload (LEAN-13-1022.00-L034r2.json, sha256 4f393754d254a8936dad36bf0ec128c9bce740693d14151e1f442f339e9bd39c, not certified) newly named, in row 66, the Google Drive sheet sync as a way to set a reorder level, but Google Drive is a hidden Key-connect tile in v1 (packages/shared/src/v1-modules.ts:503-507), so it called a hidden capability usable. The author fixed it as r3 (revision {of L034r2, r 3}) by deleting that clause only; the inventory import and POST inventory sources stand. The same reviewer passed r3 on a structural diff against r2 (only row 66 and the revision fields changed). The r1 HOLD is kept as holdReview and the r2 HOLD as secondHoldReview. FU-ATLAS-INVOICE-LIST-PAGING (P1, unchanged in followups-r2: the Invoices page and the Sales page's Collections tab read only the 50 newest invoices) was verified YES by the reviewer (r2 PASS review: 'INVOICE-LIST-PAGING unchanged and still true') and by the orchestrator. Not a supersession: 13-1022.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor note on r1, kept as backlog: roleAccess gives the buyer storefront read-level reasoning for stock while the GET inventory route carries no module scope (any member can read it). Judgement, not a fact error; no change needed."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1022.00-L034-reviewer-sonnet-L034.json",
+          "result": "HOLD",
+          "sha256": "f0804db4010ca9fc4fbf81d619295f77dfd3c04a9687eb07243fec4527b80995",
+          "payloadSha256": "2fa7979e85820c60c14e0c8f216b52a9bd4cf3936c2838620de2369a0964914e",
+          "branchPath": "reviews/LEAN/REVIEW-13-1022.00-L034-reviewer-sonnet-L034.json",
+          "driveFileId": "16q2QS9MYeYDFRLQSM8Xtb83ECQl_-BiC",
+          "receiptSha256": "05e6629b784ae0b4a78e8f781d77f84b1796a88de0a9b4dd2866065c8959b126",
+          "receiptDriveFileId": "1-L6_naMngZ0QV_u9hVqkiBFKQSe9nN1g",
+          "round": "r1"
+        },
+        "secondHoldReview": {
+          "file": "REVIEW-13-1022.00-L034r2-reviewer-sonnet-L034.json",
+          "result": "HOLD",
+          "sha256": "d461f1451a2c9cb450d0312c5b4ee0696f1e3956c4809f60cbb9f65c688cdc8b",
+          "payloadSha256": "4f393754d254a8936dad36bf0ec128c9bce740693d14151e1f442f339e9bd39c",
+          "branchPath": "reviews/LEAN/REVIEW-13-1022.00-L034r2-reviewer-sonnet-L034.json",
+          "driveFileId": "1ZCF7hz7N-UJ6WfHrQ1bNgDOvz9CXBsyg",
+          "receiptSha256": "85e91a27c8fe8e4e86e38f710dfd50ce1a627106917fcd779876f10d15cac7c4",
+          "receiptDriveFileId": "1x_q-gLtkeRcHtcksr_Crt_TNyoamJQ2h",
+          "round": "r2",
+          "note": "second HOLD, on the r2 payload (row 66 named the Google Drive sheet sync, hidden in v1); fixed in r3"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1022.00-L034r3-reviewer-sonnet-L034.json",
+          "result": "PASS",
+          "sha256": "5579a8c283cd4e900554116f2ef6be2d07c50d7fa2c486ad03cf1c73b2e0f51f",
+          "payloadSha256": "3a7d5684bcd777b78a4f44ae7573e7b637336118f9f0cd94aa57987ee2c3d856"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L034-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L034; replaces r1's followups.json: FU-ATLAS-CONTACT-FORGET-DOOR withdrawn, FU-ATLAS-COLLECTION-CASE item 4 names the automatic due-soon and overdue emails, the FU-ATLAS-PAYMENT-ON-ACCOUNT title narrowed to every payment-recording door found; FU-ATLAS-INVOICE-LIST-PAGING, the AI-PAYMENT-PLAN-TRUTH amendment, referencedNotRepeated and notDrafted unchanged)",
+    "sha256": "fce60f02f803a786a8dcf0493429be08064063103b05d22679ca8a39cec085fd",
+    "driveFileId": "1deJfTdMMzmY6ULMoWaZKj3PwJLSPbtqI",
+    "receiptSha256": "40f6e8c7046ada18188b016d9346b0c3df6a1acb859035f703db1f10ee6cfa5e",
+    "receiptDriveFileId": "1HeC4LfH9KX1nZ8fkG0iJbIPc0_za6Kdo",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Rows FU-ATLAS-INVOICE-LIST-PAGING (P1), FU-ATLAS-COLLECTION-CASE (P2) and FU-ATLAS-PAYMENT-ON-ACCOUNT (P3); amends FU-ATLAS-AI-PAYMENT-PLAN-TRUTH (L014); FU-ATLAS-CONTACT-FORGET-DOOR withdrawn because Forget is on the Contacts page.",
+      "FU-ATLAS-INVOICE-LIST-PAGING (P1) verified YES by the reviewer and the orchestrator."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 68,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A049-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 70
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

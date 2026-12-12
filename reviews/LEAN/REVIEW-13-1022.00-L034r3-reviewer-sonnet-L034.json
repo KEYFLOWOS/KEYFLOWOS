@@ -1,0 +1,17 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L034",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1022.00-L034r3.json",
+  "sha256": "3a7d5684bcd777b78a4f44ae7573e7b637336118f9f0cd94aa57987ee2c3d856"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. Structural diff against r2: only batch, timing.revisionR3Utc, the revision block and the productGaps row 66 product text changed; the only content change in row 66 is deletion of the Google Drive sheet sync clause (the inventory import and POST inventory sources remain and were verified in r2). Nothing else changed.",
+   "fix": ""
+  }
+ ]
+}

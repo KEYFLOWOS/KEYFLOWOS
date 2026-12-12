@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L034",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1022.00-L034r2.json",
+  "sha256": "4f393754d254a8936dad36bf0ec128c9bce740693d14151e1f442f339e9bd39c"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "New hidden-capability claim in the r2 delta, row 66: 'a reorder level comes in through ... the Google Drive sheet sync (apps/server/src/modules/google-drive/google-drive.service.ts:1534, 1547)'. Google Drive is a hidden Key-connect tile in v1, which shows Gmail only (packages/shared/src/v1-modules.ts:503-507), so a v1 customer cannot use it. Naming it as a way to set a reorder level calls a hidden capability usable.",
+   "fix": "Delete the Google Drive sheet sync clause from row 66 (or say it is hidden with Key-connect tiles); the inventory import and POST inventory sources stand."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. Structural diff vs r1: only batch, revision, timing.revisionUtc and productGaps 20711, 20716, 20710, 68, 66 changed, all listed in revision.changes; nothing else changed. The r1 hold is fixed and true: Add Stock Record (inventory-command-center.tsx:900-901; inventory/page.tsx:142-163, a window.prompt that posts product, warehouse and quantity), POST inventory with a SET movement (marketplace.controller.ts:161-166; marketplace.service.ts:586-590), sheet import (service :3226, 3250-3274; controller :574-577). Row 20711 custom fields (update-contact.dto.ts:52, crm-custom-fields.controller.ts:45-47) and row 68 'can be taken out as Damaged/Expired or Manual Adjustment' verified; reorderAt accepted by POST inventory (marketplace.service.ts:112, 140).",
+   "fix": ""
+  }
+ ]
+}
