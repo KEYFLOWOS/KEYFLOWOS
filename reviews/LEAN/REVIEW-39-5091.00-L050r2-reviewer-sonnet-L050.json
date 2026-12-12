@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L050",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-5091.00-L050r2.json",
+  "sha256": "87139938ee281d815a1ac6e92f0a791051ed09c73b0929a3f784b18def6ebdfa"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "08523386e4d5cfbe0a72e0cca8a9b03f2a3aec4383261b238d9acf368a6a80d4"
+ },
+ "priorReview": {
+  "file": "REVIEW-39-5091.00-L050-reviewer-sonnet-L050.json",
+  "sha256": "43288dd6d230af76266b1221cf1c82795ad97960849e3fb6df1d6aa9baa1138c",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 6a2912030; lean_check prints LEAN_OK. Diffed r2 against r1: only the rows listed in revision.changes differ. New cites verified: expense summary byContact (expenses.service.ts:1478,1492-1495,1551; controller :54-64), Expenses page fetches the summary (use-expenses-data.ts:214), byContact appears in apps/web only as a type (client.ts:6071), finance_expense_breakdown is on the v1 allowlist (v1-tool-allowlist.ts:119) with vendor/category/project dimensions (flow-orchestrator.service.ts:8032-8045), and its vendor dimension keys each expense by contactId (ledger-reporting.service.ts:1181-1185). Row 14799 hold cleared. Rows 14798, 14807, 14808 hold cleared: the upload wording now lists the other v1 uploads (product image product-detail-panel.tsx:426, logo use-business-settings.ts:179, profile photo personal-info-section.tsx:78, KEY chat key-chat-input.tsx:58, payment recorder standalone-payment-recorder.tsx:128), all of which exist, and states correctly that none is filed against a contact, booking or production.",
+   "fix": "none"
+  }
+ ]
+}

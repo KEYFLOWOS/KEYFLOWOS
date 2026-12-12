@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L050",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-5091.00-L050.json",
+  "sha256": "970dd01af6cf7b00c1505d487b61c18ed9873d556c5c5c201ac76354977f46cc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "30001d3fd9bce90209b299f964b69226ceb8a63ab6a93be9ce7bec511d12013e"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim: 'no expense report groups by client' (and the matching 'since no expense report groups by client' reasoning). ExpensesService.getExpenseSummary builds byContact totals and counts per client and returns them (apps/server/src/modules/expenses/expenses.service.ts:1478, 1492-1495, 1551; route GET expenses/summary, expenses.controller.ts:56-63; type ExpenseSummary.byContact, apps/web/src/lib/client.ts:6071). No v1 web page renders byContact, so a customer cannot see it, but the server does group by client. The same sentence is in the FU-ATLAS-ENGAGEMENT-RECORD amendment (A) in followups.json, which also asks to add 'a client's spend per period'. In this dossier it is in the 14799 row.",
+   "fix": "Reword to: the expense list cannot filter by client and no web report shows spend per client; the expense summary API already returns byContact totals (expenses.service.ts:1478-1495, 1551) but no v1 page renders it. In followups.json amendment (A) say the build is to surface and extend that existing byContact figure, not to create it."
+  },
+  {
+   "severity": "hold",
+   "text": "False absolute claim in rows 14798, 14807 and 14808: 'v1 keeps an uploaded file only as an expense receipt or a payment's evidence'. A search for uploadFile in apps/web/src finds other v1 upload doors: the business logo (apps/web/src/app/app/settings/business/use-business-settings.ts:179), the profile photo (apps/web/src/app/app/profile/components/personal-info-section.tsx:78), KEY chat attachments (apps/web/src/components/key/chat/key-chat-input.tsx:58) and the standalone payment recorder (apps/web/src/app/app/commerce/components/standalone-payment-recorder.tsx:128). The gap itself (no way to file look or continuity photos against a booking, contact or production) still holds and the status stays partial.",
+   "fix": "Reword to: the only uploads a v1 customer can attach to a record are an expense receipt and a payment's evidence; the others (business logo, profile photo, KEY chat files) are not filed against a booking, contact or production. Apply the same wording to row 14808."
+  },
+  {
+   "severity": "note",
+   "text": "O*NET checked line by line: 12 Core tasks (text, ID, IM value), the 22-task range 11753-11774, 10 software rows with Hot Technology marks, description at occupation_data.csv:605, emerging_tasks.csv:245 revision of 24008, and omitted-task importances are correct. lean_check printed LEAN_OK. All 12 partial statuses are otherwise truthful. Verified: ContactMedia has one writer (crm-import.service.ts:706), the Assets library, Projects, Expense budgets, Client portal and Procurement are hidden as stated, the 'makeup' keyword picks the Salon & Beauty template, a Service with no staff is the resource (bookings.service.ts:1373), invoices do not move stock.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The journey does not step through 14808 or 14817 although both have gap rows; acceptable under the selection note.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A065-r1",
+  "ledgerSequence": "A065",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L050",
+  "timestampUtc": "2026-12-12T08:05:19Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L050",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "35-2013.00",
+    "39-5091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "35-2013.00",
+      "title": "Cooks, Private Household",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L050",
+      "authorBatch": "L050",
+      "payload": {
+        "file": "LEAN-35-2013.00-L050r2.json",
+        "sha256": "4c6c61c459f05593bdd9584a531a2af13c28078b9779aa209b99a28d3822eea4",
+        "bytes": 32198,
+        "driveFileId": "11a3sFsy5PdMHPYlJ2mT-wdRhyeXgudfS",
+        "receiptFile": "LEAN-35-2013.00-L050r2-receipt.json",
+        "receiptSha256": "522f2786f278c17dee68a3cd850264ec841ce03672d9c05cfeff6fd4a8371049",
+        "receiptDriveFileId": "1CAUd3p6emGfMRcoPZrmVgJCKtWs7wkIq"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L050",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-2013.00-L050r2-reviewer-sonnet-L050.json",
+        "sha256": "bf5234d5154d63ca473c09f6267407f6f7e1e243b4cdeb616680ff889fdfc698",
+        "branchPath": "reviews/LEAN/REVIEW-35-2013.00-L050r2-reviewer-sonnet-L050.json",
+        "driveFileId": "1cMy_3KtPzRkcihqYhTpaUuK8d2Iifm2R",
+        "receiptSha256": "a17b68e788b2b01e84a23d0d949350c87d813caeb4105e29117b6269dcbbe777",
+        "receiptDriveFileId": "1besBi3TrTFZYmK7zbRMpioR3oOzxZxRi",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-35-2013.00-L050.json, sha256 2f4ba568c0dd9e30a1ec7a21bd22b3bd2b5f8d8110868a8416e517f15eacd96b, not certified) was held by the same reviewer: row 20897 said 'no expense report groups by client', which was false: the expense summary returns byContact totals and counts per client (expenses.service.ts:1478-1495, 1551; GET expenses/summary), though no v1 page renders it (byContact is only a type in apps/web, client.ts:6071). The fix: the author corrected it as r2 (revision {of L050, r 2}): row 20897 cites the byContact summary and also KEY's finance_expense_breakdown, whose vendor dimension keys an expense by its contact (ledger-reporting.service.ts:1181-1185; on the v1 tool allowlist, v1-tool-allowlist.ts:119); status stays partial, and the followUp points to the reworded FU-ATLAS-ENGAGEMENT-RECORD amendment in followups-r2. The same reviewer passed r2 (delta recheck on origin/main 6a2912030; only the rows listed in revision.changes differ). Pre-certification fix, not a supersession: 35-2013.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, not applied (optional): row 9502 says a 'reimbursable' tag puts the expense on the Reimbursed tab; that tab shows only when the expense has a receipt and a category (deriveExpenseStatus checks missing receipt, needs review and recurring first, apps/web/src/app/app/expenses/page.tsx:79-97)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-35-2013.00-L050-reviewer-sonnet-L050.json",
+          "result": "HOLD",
+          "sha256": "44c10da64683e2afd5a55fb4deddf8522625531dff270f48064d67325fb67905",
+          "payloadSha256": "2f4ba568c0dd9e30a1ec7a21bd22b3bd2b5f8d8110868a8416e517f15eacd96b",
+          "branchPath": "reviews/LEAN/REVIEW-35-2013.00-L050-reviewer-sonnet-L050.json",
+          "driveFileId": "1Xax2WAz1vJixDU1rAewOAdONZESuDXy5",
+          "receiptSha256": "9410aabc8980f973d81d70439805bc3bdc79bda1560e8aa8293f2cfa9a1ab8c2",
+          "receiptDriveFileId": "1Ti5Mb6x2xdEX13zH3jxhEgLZYHxz5kAq"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-2013.00-L050r2-reviewer-sonnet-L050.json",
+          "result": "PASS",
+          "sha256": "bf5234d5154d63ca473c09f6267407f6f7e1e243b4cdeb616680ff889fdfc698",
+          "payloadSha256": "4c6c61c459f05593bdd9584a531a2af13c28078b9779aa209b99a28d3822eea4"
+        }
+      }
+    },
+    {
+      "id": "39-5091.00",
+      "title": "Makeup Artists, Theatrical and Performance",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L050",
+      "authorBatch": "L050",
+      "payload": {
+        "file": "LEAN-39-5091.00-L050r2.json",
+        "sha256": "87139938ee281d815a1ac6e92f0a791051ed09c73b0929a3f784b18def6ebdfa",
+        "bytes": 36825,
+        "driveFileId": "1P7sBtN7JP7PtK4XoxRc0u8JmgIQAFl2l",
+        "receiptFile": "LEAN-39-5091.00-L050r2-receipt.json",
+        "receiptSha256": "8add05cf8f0b6c3b7d8cda0a6df3a79524eab8b42690460983ab98b1eba98226",
+        "receiptDriveFileId": "1DniXIhoNPQ33b3JFdBzd91MZra1Ey8vg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L050",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-5091.00-L050r2-reviewer-sonnet-L050.json",
+        "sha256": "41e2fdd50ad95dbebacecb7d15b6329109eef1b6a58de8de19fff4fc7bbf6c09",
+        "branchPath": "reviews/LEAN/REVIEW-39-5091.00-L050r2-reviewer-sonnet-L050.json",
+        "driveFileId": "1ci3LDikUg9QGGlOwee2rQ9kbIVg-0wyg",
+        "receiptSha256": "c42dfaefa2f95d01affbf29633d6cca2c3a08d1d96ef9b5c0daa37b23c2e210c",
+        "receiptDriveFileId": "12oKpsWK1cxQv7SIPmR0y865CgJ1bGtnU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-39-5091.00-L050.json, sha256 970dd01af6cf7b00c1505d487b61c18ed9873d556c5c5c201ac76354977f46cc, not certified) was held by the same reviewer on two claims: row 14799 carried the same false 'no expense report groups by client' as 35-2013.00 (the expense summary returns byContact, expenses.service.ts:1478-1495, 1551, though no v1 page renders it); and rows 14798, 14807 and 14808 said v1 keeps an uploaded file only as an expense receipt or a payment's evidence, which was false: v1 also has product image (product-detail-panel.tsx:426), business logo (use-business-settings.ts:179), profile photo (personal-info-section.tsx:78) and KEY chat (key-chat-input.tsx:58) uploads. The fix: the author corrected it as r2 (revision {of L050, r 2}): row 14799 is reworded as 35-2013.00 r2 row 20897 (byContact and KEY's finance_expense_breakdown vendor dimension); rows 14798, 14807 and 14808 list the other v1 uploads and say no v1 upload is filed against a contact, booking or production; all statuses stay partial. The same reviewer passed r2 (delta recheck on origin/main 6a2912030; only the rows listed in revision.changes differ). Pre-certification fix, not a supersession: 39-5091.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, not applied (acceptable under the selection note): the journey does not step through 14808 or 14817 although both have gap rows."
+        ],
+        "holdReview": {
+          "file": "REVIEW-39-5091.00-L050-reviewer-sonnet-L050.json",
+          "result": "HOLD",
+          "sha256": "43288dd6d230af76266b1221cf1c82795ad97960849e3fb6df1d6aa9baa1138c",
+          "payloadSha256": "970dd01af6cf7b00c1505d487b61c18ed9873d556c5c5c201ac76354977f46cc",
+          "branchPath": "reviews/LEAN/REVIEW-39-5091.00-L050-reviewer-sonnet-L050.json",
+          "driveFileId": "1DJkQyXHP2Ih-R5JP60hETwLGUL1F1Kvx",
+          "receiptSha256": "4ef61fb83f1f482062150aae860f2849e5665f5c81b8cb8618cdc025ae47a9a7",
+          "receiptDriveFileId": "16FxEwEPGvef2UQi2DOp8hHEkxHVdxAPZ"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-5091.00-L050r2-reviewer-sonnet-L050.json",
+          "result": "PASS",
+          "sha256": "41e2fdd50ad95dbebacecb7d15b6329109eef1b6a58de8de19fff4fc7bbf6c09",
+          "payloadSha256": "87139938ee281d815a1ac6e92f0a791051ed09c73b0929a3f784b18def6ebdfa"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L050-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L050; replaces r1's followups.json: part (A) of the FU-ATLAS-ENGAGEMENT-RECORD amendment drops 'no expense report groups by client', cites the existing byContact summary and KEY's vendor breakdown, and asks to show that figure on a v1 page (billed and unbilled) and link a recharged expense to its invoice; part (B) unchanged)",
+    "sha256": "08523386e4d5cfbe0a72e0cca8a9b03f2a3aec4383261b238d9acf368a6a80d4",
+    "driveFileId": "11R1-lKLWFnFaj5DaVLsRyk5ubcB1sgzY",
+    "receiptSha256": "4849cf10e28b0e13c229dfea603e38cefa63cbd80424752cd6dacdf5c14a8335",
+    "receiptDriveFileId": "1DXBXYivd5MixYmlDUMbYipXkIeHIb_fS",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Two new rows, FU-ATLAS-CLIENT-MENU-PLAN and FU-ATLAS-REPEAT-BOOKING, verified new against WORK-LEDGER (origin/main 6a2912030) and every lean followups file; CalendarEvent and Booking have no recurrence. Amends FU-ATLAS-ENGAGEMENT-RECORD (L002; part (A) reworded in r2 after the hold, the reviewer found it accurate) and FU-ATLAS-PRICE-LABELS (L005)."
+    ]
+  },
+  "batchNotes": [
+    "Both r1 dossiers held by the same reviewer and fixed as r2; each entry keeps its r1 HOLD review as notes.holdReview. The PASS reviews and r1 HOLD reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-CLIENT-MENU-PLAN and FU-ATLAS-REPEAT-BOOKING were verified new (bookings have no recurrence); the FU-ATLAS-ENGAGEMENT-RECORD amendment part (A) was reworded in r2."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 98,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A064-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 100
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

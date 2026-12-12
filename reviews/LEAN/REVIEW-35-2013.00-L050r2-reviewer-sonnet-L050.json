@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L050",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2013.00-L050r2.json",
+  "sha256": "4c6c61c459f05593bdd9584a531a2af13c28078b9779aa209b99a28d3822eea4"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "08523386e4d5cfbe0a72e0cca8a9b03f2a3aec4383261b238d9acf368a6a80d4"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-2013.00-L050-reviewer-sonnet-L050.json",
+  "sha256": "44c10da64683e2afd5a55fb4deddf8522625531dff270f48064d67325fb67905",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 6a2912030; lean_check prints LEAN_OK. Diffed r2 against r1: only the rows listed in revision.changes differ. New cites verified: expense summary byContact (expenses.service.ts:1478,1492-1495,1551; controller :54-64), Expenses page fetches the summary (use-expenses-data.ts:214), byContact appears in apps/web only as a type (client.ts:6071), finance_expense_breakdown is on the v1 allowlist (v1-tool-allowlist.ts:119) with vendor/category/project dimensions (flow-orchestrator.service.ts:8032-8045), and its vendor dimension keys each expense by contactId (ledger-reporting.service.ts:1181-1185). Row 20897 hold cleared: the false 'no expense report groups by client' is replaced by an accurate account. The amended FU-ATLAS-ENGAGEMENT-RECORD part (A) is accurate and no longer asks to build what exists; it asks to surface byContact on a page, split billed/unbilled, and link expenses to invoices.",
+   "fix": "none"
+  }
+ ]
+}

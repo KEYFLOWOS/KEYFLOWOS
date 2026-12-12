@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L050",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2013.00-L050.json",
+  "sha256": "2f4ba568c0dd9e30a1ec7a21bd22b3bd2b5f8d8110868a8416e517f15eacd96b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "30001d3fd9bce90209b299f964b69226ceb8a63ab6a93be9ce7bec511d12013e"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim: 'no expense report groups by client' (and the matching 'since no expense report groups by client' reasoning). ExpensesService.getExpenseSummary builds byContact totals and counts per client and returns them (apps/server/src/modules/expenses/expenses.service.ts:1478, 1492-1495, 1551; route GET expenses/summary, expenses.controller.ts:56-63; type ExpenseSummary.byContact, apps/web/src/lib/client.ts:6071). No v1 web page renders byContact, so a customer cannot see it, but the server does group by client. The same sentence is in the FU-ATLAS-ENGAGEMENT-RECORD amendment (A) in followups.json, which also asks to add 'a client's spend per period'. In this dossier it is in the 20897 row ('no expense report groups by client').",
+   "fix": "Reword to: the expense list cannot filter by client and no web report shows spend per client; the expense summary API already returns byContact totals (expenses.service.ts:1478-1495, 1551) but no v1 page renders it. In followups.json amendment (A) say the build is to surface and extend that existing byContact figure, not to create it."
+  },
+  {
+   "severity": "note",
+   "text": "O*NET checked line by line against the pinned CSVs: 10 Core tasks (text, Task ID, IM value), the 13-task range 10986-10998, 10 software rows 25222-25231 with Hot Technology marks, occupation_data description, and the omitted-task importances (9503 4.81, 9510 3.21, 9511 2.18) are all correct. lean_check printed LEAN_OK. Cites re-read on origin/main 6a2912030; all resolve. The 0 covered / 10 partial statuses are truthful, v1 gating is respected (Procurement, Events, Time tracking, Flows, Contact network, Evidence hidden as stated), the onboarding keyword claims hold ('personal chef' and 'private cook' match no keyword; consulting fallback), no use-by, reheat, allerg, nutrition or dietary field exists, and CalendarEvent and Booking have no recurrence.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The 9502 row says a 'reimbursable' tag puts the expense on the Reimbursed tab. In deriveExpenseStatus (apps/web/src/app/app/expenses/page.tsx:79-97) that status is reached only after the missing-receipt, needs-review (no category) and recurring checks, so an expense without a receipt or category shows as such instead.",
+   "fix": "Optionally add 'with a receipt and a category'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess, approvals, ownedEvents (booking., expense., both with real emitters at bookings.service.ts:1939, 713, 735, 760 and expenses.service.ts:687) and licensing (unknown, UNVERIFIED) are honest.",
+   "fix": "none"
+  }
+ ]
+}
