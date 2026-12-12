@@ -851,11 +851,15 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
       // Hide snoozed rows whose window hasn't elapsed.
       where.OR = [{ snoozedUntil: null }, { snoozedUntil: { lte: new Date() } }];
     }
-    return this.prisma.client.revenueAction.findMany({
+    const rows = await this.prisma.client.revenueAction.findMany({
       where,
       orderBy: [{ priority: 'asc' }, { createdAt: 'desc' }],
       take: opts?.limit ?? 100,
     });
+    return rows.map((row) => ({
+      ...row,
+      amountAtRisk: row.amountAtRisk != null ? Number(row.amountAtRisk) : null,
+    }));
   }
 
   async topPriority(businessId: string, limit = 5) {
@@ -881,7 +885,10 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
       resolvedBy: userId ?? null,
     };
     this.events.emit('revenue_action.completed', payload);
-    return updated;
+    return {
+      ...updated,
+      amountAtRisk: updated.amountAtRisk != null ? Number(updated.amountAtRisk) : null,
+    };
   }
 
   private async transition(
@@ -907,7 +914,10 @@ export class RevenueActionService implements OnModuleInit, OnModuleDestroy {
       resolvedBy: userId ?? null,
     };
     this.events.emit('revenue_action.completed', payload);
-    return updated;
+    return {
+      ...updated,
+      amountAtRisk: updated.amountAtRisk != null ? Number(updated.amountAtRisk) : null,
+    };
   }
 
   // ---------- Overview KPIs + revenue pulse ----------

@@ -670,7 +670,7 @@ describe('Finding 2: guard parity (BusinessMemberGuard + ModuleScopeGuard) on Re
 
     const patchRes = await patchRecurring(recId, { amount: 999 }, ID.biz, ID.superAdmin);
     expect(patchRes.status, `PATCH SUPER_ADMIN: ${JSON.stringify(patchRes.body)}`).toBe(403);
-    expect((await db.recurringExpense.findUnique({ where: { id: recId } })).amount).toBe(100);
+    expect(Number((await db.recurringExpense.findUnique({ where: { id: recId } }))?.amount)).toBe(100);
 
     const runRes = await runRecurringNow(recId, ID.biz, ID.superAdmin);
     expect(runRes.status, `POST run SUPER_ADMIN: ${JSON.stringify(runRes.body)}`).toBe(403);

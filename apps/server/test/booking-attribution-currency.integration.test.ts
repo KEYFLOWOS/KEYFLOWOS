@@ -145,8 +145,9 @@ function publicCreate(businessId: string, serviceId: string, startTime: Date) {
 }
 
 /** The BOOKING attribution row of a booking, read in its own business. */
-function attributionOf(businessId: string, bookingId: string) {
-  return db.revenueAttribution.findFirst({ where: { businessId, revenueType: 'BOOKING', revenueId: bookingId } });
+async function attributionOf(businessId: string, bookingId: string) {
+  const row = await db.revenueAttribution.findFirst({ where: { businessId, revenueType: 'BOOKING', revenueId: bookingId } });
+  return row ? { ...row, amount: Number(row.amount) } : null;
 }
 
 async function seedBusiness(ownerId: string, businessId: string, name: string, currency: string) {
