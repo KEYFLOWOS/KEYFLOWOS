@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T00:29:58Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 565,
+  "prTitle": "LC-D41 Wave 40d (Closes EG-012): Activate global DefaultDenyAuthGuard APP_GUARD in AppModule",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/565",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave40d-activate-global-default-deny-app-guard-eg012",
+  "headRefOid": "9a5dee3102b59f10e65685926d0fc8e3306e26e3",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
