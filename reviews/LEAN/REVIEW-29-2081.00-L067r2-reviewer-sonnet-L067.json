@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L067",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2081.00-L067r2.json",
+  "sha256": "fe375c723ff2de4debfb8fe6175a3520b73ed58753debb53a7299819bb684f5f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "7b0eaa0278742dfdd6b428c38ffbebd2faba727cc01ea27a59319f0366340198"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-2081.00-L067-reviewer-sonnet-L067.json",
+  "sha256": "c1c943ac3989a56aa1b6b4a95c1af179d0c42f954f7f93795ccae428faa5e806",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 9f09892fa, lean_check LEAN_OK, hashes match. Field-level diff against r1 shows only toolsNote, productGaps 4201 and the batch, timing and revision fields changed. toolsNote is now correct against the CSV: 24090 Database software and 24093 EZ-Zone Optizone are the two database rows, 24100 Office suite, 24098/24097/24099/24101 inventory, accounting, spreadsheet, word processing. 4201 lists the product form fields correctly (description 540, duration 667, inventory mode 693, stock 742, image link 777-781) and the no-size-or-colour-field conclusion holds. followups-r2.json differs from r1 only in the SPECIAL-ORDER amendment point (4), batch and writtenUtc, and revision: H1-E1-DEPOSIT-INVOICE-SERVER (PROGRAMME-PLAN-001.json:1206) is correctly called general to a quote for goods; H1-E1-IMPORT-ORDER-SERVER (:1238) is correctly described as import-specific (ORDERED to DELIVERED_SIGNED, deposit invoice, goods receipt for a purchase order, final invoice, signed delivery note), with the generalisation stated as the amendment's recommendation; continental-ops is hidden in v1. The amendment stays additive; FU-ATLAS-OPTICAL-DISPENSARY-SCOPE row is unchanged and still new and accurate.",
+   "fix": "none"
+  }
+ ]
+}

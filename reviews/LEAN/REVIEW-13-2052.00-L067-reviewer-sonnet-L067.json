@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L067",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2052.00-L067.json",
+  "sha256": "96b406a83988211d94f1a1ad5b827ae80e674f15032fb62fa913570f49830b66"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "73120631262fe19478e6f7dbaf40c09837864e81490ded281dd27f690cb85b85"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 20186 row: 'nothing records that the client received and acknowledged the terms'. A quote (fee as lines, terms in Quote.notes, schema.prisma Quote model, acceptedAt) is sent through the v1 quote chain and the customer accepts it at a public link that names the termsVersion they saw (commerce.controller.ts:1255-1260, 400 without a termsVersion, 409 quote_terms_changed if edited since), recording acceptedAt and emitting quote.accepted (commerce.service.ts:2477-2480). That is a recorded client acknowledgement of the fee and terms, reachable at revenue write, which the adviser holds. What is true is narrower: nothing records acknowledgement of the Service Agreement document itself (no client link, no signature; research draft FU-ATLAS-ESIGN).",
+   "fix": "Reword to: nothing records the client's acknowledgement of the Service Agreement document (no client link, no signature); the fee and its terms can be sent as a quote that the client accepts at its link (commerce.controller.ts:1255-1260). Keep status partial."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the firm principal holds operations write for the generator but no settings entry, and the generator is reached through Settings > Business profile > Outputs (documents-tab.tsx:287-291), which needs the settings module. The principal is owner-manager so this is likely held, but the row does not say so.",
+   "fix": "Add settings read (or note the principal is the owner) as the nav door."
+  },
+  {
+   "severity": "minor",
+   "text": "13-2052 12905/12909 'with no attachment' and 'a summary can only be typed as a contact note' are true for the Gmail window and the document generator, but 'only' is wide: a task title or calendar event description can also carry text. Substance holds.",
+   "fix": "Say 'a contact note (or task)'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 17 Core and 4 Supplemental tasks, importances, row numbers, 9 tools, the In Demand rows (5509, 5511, 5513) and occupation_data.csv:100 against the pinned CSVs; 71 distinct path:line cites read on origin/main 9f09892fa (statuses, v1-modules gate entries for events, crm_network, call_tasks, sequences, advanced_crm, referrals, marketing, contracts, whatsapp, key_flows all correct and none counted as coverage); log-communication has no web caller; NetworkTabPanel is imported by no page; no v1 upload is filed against a contact or document (full upload-input list checked); 0 covered, 9 partial, 8 missing is right. No investment advice, portfolio, suitability or client-money feature is proposed; the 8 missing rows (12904, 20184, 20182, 20189, 20187, 20188, 12913, 12917) and Supplemental 12918 are held for the owner via L009 FU-ATLAS-CLIENT-PORTFOLIO and OQ-ALA-R9 (WORK-LEDGER.json:9260, open, quoted correctly); L014, L016, L022 refs exist and are regulated-scope questions. roleAccess: the adviser holds operations none and no row relies on the generator, the principal holds operations write, so the generator defect does not occur; Staff and Front desk preset descriptions are correct (team/page.tsx:114, 126, 153-158). ownedEvents contact., booking., invoice. all have v1 emitters (crm.service.ts:989, bookings.service.ts:1939 and 713, commerce.service.ts:1227) and bridge patterns. Licensing and T&T are UNVERIFIED. No reference cites FU-ATLAS-HIDE-ROUTE-GAP. Follow-ups: nothing new is drafted for this occupation, correct.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L067",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2081.00-L067.json",
+  "sha256": "b7393f881965335875b520710f1da53c584b95cd92b4b0cdd8de721b452e4353"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "73120631262fe19478e6f7dbaf40c09837864e81490ded281dd27f690cb85b85"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "lean_check LEAN_OK. All 21 tasks (all Core), importances, row numbers, 7 tools (including the Hot Technology rows 24097, 24099, 24100, 24101) and occupation_data.csv:496 verified against the pinned CSVs; the 9 Medical software rows named in toolsNote are the right 9. About 75 path:line cites read on origin/main 9f09892fa and all hold: product form fields, plan caps (Free 25, Flow 100, KEY Assistant unlimited, plans.ts:343, 395, 443; counted at subscriptions.service.ts:437-441), Free warehouses 0 (plans.ts:357, createWarehouse plan-limited), invoices do not move stock (only whole-unit check, commerce.service.ts:888-896; no invoice listener adjusts InventoryStock), quick sale gated by D-263, Inventory page v1-reachable (nav-config.ts:220, /app/inventory), bills have no item lines, PreOrdersTab imported by no page, public booking page posts staffId || undefined (page.tsx:966) while the in-app form requires one (booking-form.tsx:245). 0 covered, 13 partial, 8 missing is right; the 8 missing rows (4201, 4202, 4210, 4212, 4203, 4217, 4219, 4218) are prescription or lab-bench work and are mapped truthfully; frame and lens retail, fitting, repair and stock work is partial with correct reasons. No prescription or clinical-record feature is proposed (D-395 BUILD-MAP-001.md:1400 and D-396 (1) :1401 quoted correctly). roleAccess: no row relies on the document generator, operations none is correct; storefront write is a real per-module grant. ownedEvents invoice., quote., booking., product. all have v1 emitters (commerce.service.ts:1227, 2477-2488; bookings.service.ts:1939, 713; catalog.service.ts:433) and bridge patterns (:32, 75-77); inventory. is correctly left out. Licensing and T&T UNVERIFIED. No reference cites FU-ATLAS-HIDE-ROUTE-GAP.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote lists the non-medical rows as inventory, accounting, spreadsheet and word-processing; rows 24090 and 24093 (database software) and 24100 (Office suite) are not mentioned. Trivial. The 4201 product text says the product form edits 'one name, price, SKU and image link'; it also has description, duration, inventory mode and stock (product-form-modal.tsx ids at 540, 667, 693, 742). The gap conclusion (no frame-size fields) holds.",
+   "fix": "Optional wording."
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up amendment wording: H1-E1-IMPORT-ORDER-SERVER (PROGRAMME-PLAN-001.json:1238) is an import-order service (stages ORDERED to DELIVERED_SIGNED needing a purchase order, goods receipt and delivery note, in the continental-ops code, which v1 hides). Calling the spectacle job 'that chain configured per business' is a recommendation, not what the plan item builds today. The deposit item H1-E1-DEPOSIT-INVOICE-SERVER (:1206) is general (a quote for goods) and is described accurately.",
+   "fix": "Say 'generalised from' the import order chain, or name the deposit item as the part that applies today."
+  }
+ ]
+}

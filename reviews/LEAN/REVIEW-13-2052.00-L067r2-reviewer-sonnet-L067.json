@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L067",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2052.00-L067r2.json",
+  "sha256": "9784b79bc7116c10648eff990804a8912bb0c907e9f1b3ab1abef1ad778ad784"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "7b0eaa0278742dfdd6b428c38ffbebd2faba727cc01ea27a59319f0366340198"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-2052.00-L067-reviewer-sonnet-L067.json",
+  "sha256": "0b4016b65a1652a44ff5bce538b7d2accb2d1bb45f262c317659ce46239d2d23",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 9f09892fa, lean_check LEAN_OK, hashes match. A field-level diff against r1 shows only the rows in revision changed (batch id, timing.r2Utc, revision, 20186, 12913, 12917, 20182, and roleAccess, where the principal rows were reordered to add settings read; no other row differs). The r1 hold is repaired: 20186 now narrows the claim to the Service Agreement document and names the quote route; Quote.notes is schema.prisma:3556 and acceptedAt :3565 (both correct), the public accept route with termsVersion, 400 without one and 409 quote_terms_changed is commerce.controller.ts:1255-1260 (correct), quote create at revenue write is :1290-1297 (correct); status stays partial and no new false claim is introduced. Principal settings read cites documents-tab.tsx:287-291 and nav-config.ts:276,279 (settings nav entry gated by the settings module, correct); operations write stays on the principal so the generator defect does not occur. The 'free text, in a contact note or a contact task' wording is correct (crm.controller.ts:1280-1282 is the task create route).",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A082-r1",
+  "ledgerSequence": "A082",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L067",
+  "timestampUtc": "2026-12-12T10:16:26Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L067",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-2052.00",
+    "29-2081.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-2052.00",
+      "title": "Personal Financial Advisors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L067",
+      "authorBatch": "L067",
+      "payload": {
+        "file": "LEAN-13-2052.00-L067r2.json",
+        "sha256": "9784b79bc7116c10648eff990804a8912bb0c907e9f1b3ab1abef1ad778ad784",
+        "bytes": 50527,
+        "driveFileId": "1bEkMGnPSjV-KuYMD-wbHgT45JRuTw826",
+        "receiptFile": "LEAN-13-2052.00-L067r2-receipt.json",
+        "receiptSha256": "d70765f314264cbdcbda0dc58406723bd46fc8164555e0017b2932979ce1c3e9",
+        "receiptDriveFileId": "1Mlm5MpilHZs6ThQkSw7GOrOHBSALBO_m"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L067",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2052.00-L067r2-reviewer-sonnet-L067.json",
+        "sha256": "d2821b2c5f60fb605f72c9278eb93ef21a7394a768b31beef3eb7173fc83c2f2",
+        "branchPath": "reviews/LEAN/REVIEW-13-2052.00-L067r2-reviewer-sonnet-L067.json",
+        "driveFileId": "14RxIUxt6B2SOteKc_tCLGooobfFg3138",
+        "receiptSha256": "f9a692eaafbbf5689c2cc15982464089d6ac9cde50d9230b3c51e81add3fa82e",
+        "receiptDriveFileId": "1Mgb1eIWn9SwzSW6_wXMI-MnOsQDQpEb9",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-2052.00-L067.json, sha256 96b406a83988211d94f1a1ad5b827ae80e674f15032fb62fa913570f49830b66, not certified) was held by the same reviewer: row 20186 said nothing records that the client received and acknowledged the terms, which was false: a quote's terms are accepted at a public link naming the termsVersion, with acceptedAt recorded (commerce.controller.ts:1255-1260; Quote.notes and acceptedAt, schema.prisma:3556, 3565). The fix: the author corrected it as r2 (revision {of L067, r 2}): row 20186 is narrowed to the Service Agreement document itself (no client link or signature), and the fee terms point to the quote route (400 without termsVersion, 409 quote_terms_changed); status stays partial. The two r1 minors were also fixed: the Firm principal gains settings read as the door to the generator (documents-tab.tsx:287-291; nav-config.ts:276, 279), and 'only a contact note' (rows 12913, 12917, with 20182) is narrowed to free text in a contact note or task (crm.controller.ts:1280-1282). The same reviewer passed r2 (delta recheck on origin/main 9f09892fa; only the rows listed in revision.changes differ). The 8 missing advice, portfolio and client-money rows (12904, 20184, 20182, 20189, 20187, 20188, 12913, 12917) are held for the owner by L009 FU-ATLAS-CLIENT-PORTFOLIO and OQ-ALA-R9 (open); no regulated feature is proposed. Pre-certification fix, not a supersession: 13-2052.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (principal roleAccess had no settings door to the generator; 'only a contact note' too wide) were fixed in r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-2052.00-L067-reviewer-sonnet-L067.json",
+          "result": "HOLD",
+          "sha256": "0b4016b65a1652a44ff5bce538b7d2accb2d1bb45f262c317659ce46239d2d23",
+          "payloadSha256": "96b406a83988211d94f1a1ad5b827ae80e674f15032fb62fa913570f49830b66",
+          "branchPath": "reviews/LEAN/REVIEW-13-2052.00-L067-reviewer-sonnet-L067.json",
+          "driveFileId": "1lu3glyG2NlgPj5ARFDmaHM7ROd11EW3j",
+          "receiptSha256": "6f4836cf5570f3b19b919b39ef45e5943f2734e43070a778503b881b98d205bc",
+          "receiptDriveFileId": "1YxenH1qy4NxjnibC5mMJjKR-Ryr5B0pb"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-2052.00-L067r2-reviewer-sonnet-L067.json",
+          "result": "PASS",
+          "sha256": "d2821b2c5f60fb605f72c9278eb93ef21a7394a768b31beef3eb7173fc83c2f2",
+          "payloadSha256": "9784b79bc7116c10648eff990804a8912bb0c907e9f1b3ab1abef1ad778ad784"
+        }
+      }
+    },
+    {
+      "id": "29-2081.00",
+      "title": "Opticians, Dispensing",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L067",
+      "authorBatch": "L067",
+      "payload": {
+        "file": "LEAN-29-2081.00-L067r2.json",
+        "sha256": "fe375c723ff2de4debfb8fe6175a3520b73ed58753debb53a7299819bb684f5f",
+        "bytes": 54248,
+        "driveFileId": "1XhTUUV0kjPsodgjaIUAqrhFbHQHh--lC",
+        "receiptFile": "LEAN-29-2081.00-L067r2-receipt.json",
+        "receiptSha256": "849aa62fd53c85de1c67fd885938855397c35a32111134d86682d5fb6d111942",
+        "receiptDriveFileId": "1DA7cRc82kO1oJYX6CoBM7MYfOKYwI1CC"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L067",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2081.00-L067r2-reviewer-sonnet-L067.json",
+        "sha256": "20f5ed83177fffaddc219cf62eb52ad6c76a571a677e081893f4b955f4fb84e0",
+        "branchPath": "reviews/LEAN/REVIEW-29-2081.00-L067r2-reviewer-sonnet-L067.json",
+        "driveFileId": "19YDJD1XdlXIp75I1zZfsaH4_oBw5sPpq",
+        "receiptSha256": "1c2f4d5c1d764c3c9d5f825bf9fb9c2397c2ed4e84faca79b43e65428931aa78",
+        "receiptDriveFileId": "14ZNU8hRxWM-b9SAjg2E9ZfHvYKYq5sZJ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-2081.00-L067.json, sha256 b7393f881965335875b520710f1da53c584b95cd92b4b0cdd8de721b452e4353, not certified) passed review first time with minor findings, which r2 fixed (revision {of L067, r 2}): the toolsNote now names the Office suite row 24100 and the database rows 24090 and 24093 (software_skills.csv); row 4201 lists the v1 product form fields (description, duration, inventory mode, stock; product-form-modal.tsx:540, 667, 693, 742), none holding size or colour; status stays missing. The same reviewer rechecked r2 by field-level diff and passed it (only toolsNote, row 4201 and the batch, timing and revision fields differ). The 8 prescription and eye-measurement rows (4201, 4202, 4210, 4212, 4203, 4217, 4219, 4218) are missing by D-395 and D-396; no clinical feature is proposed. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-2081.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (toolsNote omitted rows 24090, 24093 and 24100; row 4201 understated the product form's fields; the FU-ATLAS-SPECIAL-ORDER amendment called the spectacle job the import chain 'configured per business') were fixed in r2 and followups-r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2081.00-L067-reviewer-sonnet-L067.json",
+          "result": "PASS",
+          "sha256": "c1c943ac3989a56aa1b6b4a95c1af179d0c42f954f7f93795ccae428faa5e806",
+          "payloadSha256": "b7393f881965335875b520710f1da53c584b95cd92b4b0cdd8de721b452e4353",
+          "branchPath": "reviews/LEAN/REVIEW-29-2081.00-L067-reviewer-sonnet-L067.json",
+          "driveFileId": "1KJQRcdYHTPrMlvqpsFzOqrG-UMdQJ6AT",
+          "receiptSha256": "84848507823fc5870ec15f33b23a11f35f4303ad7cb2654dfcf6597f1fc4123a",
+          "receiptDriveFileId": "1AtXZPTXrS9VIQbj6iZOfgPG3Qt2-6-gK",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2081.00-L067r2-reviewer-sonnet-L067.json",
+          "result": "PASS",
+          "sha256": "20f5ed83177fffaddc219cf62eb52ad6c76a571a677e081893f4b955f4fb84e0",
+          "payloadSha256": "fe375c723ff2de4debfb8fe6175a3520b73ed58753debb53a7299819bb684f5f"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L067-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L067; replaces r1's followups.json, sha256 73120631262fe19478e6f7dbaf40c09837864e81490ded281dd27f690cb85b85: only the FU-ATLAS-SPECIAL-ORDER amendment point (4), batch, writtenUtc and the revision block change)",
+    "sha256": "7b0eaa0278742dfdd6b428c38ffbebd2faba727cc01ea27a59319f0366340198",
+    "driveFileId": "1A6tNQLyn63-SYn17cyHwdaBy4yUtqHHN",
+    "receiptSha256": "60acc8e152e4159b2dae6b6abb3e539db4329667e15f10fc785d2132be8191a2",
+    "receiptDriveFileId": "1d_TvP8O1pdoZ9C7zxOuj9nnaOXG0BqAR",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-OPTICAL-DISPENSARY-SCOPE: an owner question, not a build, verified new against OQ-A2-06 (open; asks only about a lab collection point, a pharmacy front office and a dental practice), D-395 and D-396, WORK-LEDGER and every earlier lean followups file; no prescription or clinical-record field is proposed.",
+      "One amendment: L005 FU-ATLAS-SPECIAL-ORDER (spectacle job), additive; it names H1-E1-DEPOSIT-INVOICE-SERVER (PROGRAMME-PLAN-001.json:1206) as the general part that applies today and states that generalising the import-specific H1-E1-IMPORT-ORDER-SERVER chain (:1238) is a recommendation. Nothing is drafted for 13-2052.00: its advice, portfolio and client-money gaps stay with L009 FU-ATLAS-CLIENT-PORTFOLIO and OQ-ALA-R9."
+    ]
+  },
+  "batchNotes": [
+    "13-2052.00 was held on r1 and fixed as r2; its r1 HOLD review is kept as notes.holdReview. 29-2081.00 passed r1 with minors, fixed as r2; its r1 PASS review is kept as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-OPTICAL-DISPENSARY-SCOPE is a new owner question (not a build), verified new against OQ-A2-06, D-395 and D-396. The L005 FU-ATLAS-SPECIAL-ORDER amendment (spectacle job) is additive, names H1-E1-DEPOSIT-INVOICE-SERVER as the general part, and states that generalising the import-specific H1-E1-IMPORT-ORDER-SERVER chain is a recommendation."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 132,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A081-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 134
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
