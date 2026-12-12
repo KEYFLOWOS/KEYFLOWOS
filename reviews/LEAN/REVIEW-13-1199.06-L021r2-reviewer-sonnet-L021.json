@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L021",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1199.06-L021r2.json",
+  "sha256": "77e1adb8e36df01252d17c94844a8e325c8adafb912d3de56156aed975f58513"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match (r2 payload and followups-r2 as given); lean_check prints LEAN_OK on r2; origin/main is still d54df7dfe. Field diff r1 to r2 by script: only revision, sources.product, timing and productGaps 15703, 15704, 15705, 15708, 15714, 15719, 15726, 15732 changed (no duty added or dropped, statuses all unchanged, coreDuties, physicalDuties, tools, records, journey, roles, approvals, ownedEvents, licensing, ttNote identical). My r1 O*NET verification therefore stands (all 34 tasks accounted for, ids, text, types, importance, rows match).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "r1 HOLD points resolved. 15719: /app/store mounts only Overview, Design, Merchandising, Catalog, Operations, Launch (store/page.tsx:26-31; VIEW_TABS in store-types.ts:16-23); Store Views comes from analytics.storefrontEvents.page_view (overview-mode.tsx:618, 683-684, 815; use-store-data.ts:266); the funnel with perProduct (site.service.ts:467, 539-555; site.controller.ts:160-162) is called by conversion-insights.tsx:545 and performance-tab.tsx:68, neither imported by any page, and KEY's storelink.get_conversion_funnel reads it at storefront read (storelink-adapter.service.ts:79; key-cortex-organ-tool-authority.ts:85). The false 'search finds none' sentence is gone. 15704 and 15705: low-stock now cites the Inventory page itself (inventory-command-center.tsx:299 GET inventory/summary, 332, 826, 846, 962; marketplace.controller.ts:518; marketplace.service.ts:2961); /app/inventory is a v1 route (not in V1_HIDDEN_MODULES; only its Purchase Orders tab is hidden).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Other changed claims, all verified on origin/main. 15732: Merchandising tab edits meta title, description and social image (merchandising-mode.tsx:56-60, 70-73, 82-85, SEO section at 523) and the public page uses them (book/[slug]/layout.tsx:58-62 title, description, ogImage); the Merch tab is v1-visible (the hidden 'seo' module is only /app/seo, v1-modules.ts:404-409); fetchSeoHealth client.ts:5998-5999 is called only from conversion-insights.tsx:547, which no page imports. 15726: Featured Items accordion is in the mounted Merchandising tab (merchandising-mode.tsx:476-478), saved at storefront write. 15708: Policy and FAQ editing cited at merchandising-mode.tsx:514-518, public render at page.tsx:1499-1505, 1528-1532; the uncited invoice-header sentence is removed. 15714: void takes a status body with no reason (commerce.controller.ts:736-757, UpdateInvoiceStatusDto passes none) and refund takes a free-text reason (2241). 15703: form text 'Photo upload is not available yet' at product-form-modal.tsx:793; detail panel defaults imageMode to upload (product-detail-panel.tsx:116, 426-427) and its file is refused on save (use-products.ts:384-386); no web file calls a variant route; MediaAsset 11428-11452. Dropping the unmounted store-command-hero cite leaves no remaining claim that it is shown. No hidden capability is called usable; statuses and the five covered rows are unchanged and still hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "followups-r2.json: PASS. Only FU-ATLAS-PRODUCT-MEDIA title (now cites the form text and the detail panel's Upload tab, accurate), a notDrafted line on mounting the funnel panels (accurate: owner call, panels unmounted) and revision changed; ids, amendsDrafts, amendsFiled and referencedNotRepeated identical, so newness against WORK-LEDGER and L001r2 to L020 stands.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "In the FU-ATLAS-PRODUCT-MEDIA title the clause 'that module's route exists' no longer follows a mention of the uploads module (the r1 sentence it referred to was reworded), so the reference dangles. 15719 relies on 'imported by no page' for performance-tab and conversion-insights; true on d54df7dfe, worth re-checking if a later wave mounts them.",
+   "fix": "optional: write 'the uploads module's route exists'"
+  }
+ ]
+}

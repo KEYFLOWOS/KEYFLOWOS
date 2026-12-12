@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L021",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4081.00-L021.json",
+  "sha256": "35c960c1ca47aed45b73f66de6664cd4c5063dd2f583dd7adc51a243205b3e2f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief (all three); lean_check prints LEAN_OK. origin/main fetched: now d54df7dfe (author used 8d25008ea); the diff between them touches only key-cortex and test files, no cited path, and every cite re-read on d54df7dfe is unchanged. O*NET checked by script against the pinned CSVs: all 20 tasks of the occupation are accounted for (16 Core, 4 Supplemental; every task is in coreDuties or physicalDutiesOutOfProductScope, none missing or extra); each id, exact text, Task Type, IM importance and both row numbers match, the physical-duty notes state the right task type, tools rows match example and category, and the relevance row (relevance.csv) matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 17 productGaps rows are partial and each cites something a v1 customer can reach: bookings, calendar events, contacts, notes, tasks, custom fields, draft invoices, payments, credit notes, pay links all sit outside V1_HIDDEN_MODULES; every hidden item named is cited as hidden (Helpdesk 189-199, Time tracking 235-241, WhatsApp 781-785, store/Quick sale 357-371 for D-263). No hidden capability is called usable. 2620 re-read: assertWithinSchedule rejects a booking not inside one day's open window only when hours are configured (bookings.service.ts:1612, 1636-1640), assertSlotFree keys on staff or service (1373); the dossier says 'with business hours set', which is exact. Absolute claims searched and hold: no pre-authorisation or capture_method, no folio, night audit or room number anywhere in apps/server, apps/web or the schema; no lodging industry template (industry-templates.ts ids are salon, fitness, photography, consulting, food, retail); Booking has no guest count, room or rate (schema 3858-3899); BookingStatus has no checked-in state (43-50); the draft-invoice workaround is exact (items replaced only while not issued, commerce.service.ts:5562-5564; PATCH at commerce.controller.ts:1112-1113).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, ownedEvents and licensing are plausible and honest. Module keys and levels match module-vocabulary.ts:46-61, 72; Front desk preset is bookings write plus crm read and nothing else (team/page.tsx:114, 126, 153-158), so the 'cannot register a walk-in or post charges' statement is true. Approvals carry null limits with the owner-sets-them note; authority matrix is off by default (authority-matrix.types.ts:95-101). ownedEvents 'booking.' has real emitters (bookings.service.ts:1939, 691, 735, 1784) and is forwarded (bridge line 32); the dossier correctly says no ROLE_HINTS rule routes booking.* and that visitor., guest. and check_in. (flow-router.service.ts:86-88; bridge 120-122) have no emitter anywhere on main (searched emit calls and string literals); invoice.* is emitted (commerce.service.ts:1227) and owned by another hint. Licensing is unknown/UNVERIFIED and no T&T hotel rule is stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "2610 says identity document, address or vehicle need custom fields, but Contact already has native addressLine1, addressLine2, city, state, postalCode and country columns (schema.prisma Contact model, from line 2507); only identity document and vehicle need custom fields. Status stays partial.",
+   "fix": "optional: say address is native, identity document and vehicle are custom fields"
+  },
+  {
+   "severity": "minor",
+   "text": "2617 and the GUEST-FOLIO row say an invoice line records 'description, quantity and price only'; InvoiceItem also has total and an optional productId (schema 3672-3687 region). The point (no poster, no outlet, no date per charge) is right. 2620: with business hours not configured the hours check returns early and the client chooses endTime (create-booking.dto.ts), so an API caller can create a multi-night booking; the gap (no room, rate, nights, or double-room check) still holds.",
+   "fix": "optional wording"
+  },
+  {
+   "severity": "info",
+   "text": "Followups for this dossier: FU-ATLAS-GUEST-FOLIO is new (not in WORK-LEDGER on origin/main; no folio, night audit or open-bill row in lean-L001r2 or L002-L020 followups; L004 lists a hotel folio only under notDrafted, 'trade practice', so nothing drafted) and its premises hold (draft-only edits, no poster/outlet, deposit is the only guarantee, payments listable by date and method but no day close, no pre-auth in code). Amendments to SLOT-CAPACITY (L002), ITEM-CUSTODY (L004), FLOW-ROLE-HINT-REACH (L001, L001r2) and PRESET-SCOPES (WORK-LEDGER, filed) all reference existing drafts or the filed row, and every referencedNotRepeated id exists in an earlier batch.",
+   "fix": "none"
+  }
+ ]
+}

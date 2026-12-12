@@ -1,0 +1,146 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A036-r1",
+  "ledgerSequence": "A036",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L021",
+  "timestampUtc": "2026-12-12T04:34:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L021",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4081.00",
+    "13-1199.06"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4081.00",
+      "title": "Hotel, Motel, and Resort Desk Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L021",
+      "authorBatch": "L021",
+      "payload": {
+        "file": "LEAN-43-4081.00-L021.json",
+        "sha256": "35c960c1ca47aed45b73f66de6664cd4c5063dd2f583dd7adc51a243205b3e2f",
+        "bytes": 32643,
+        "driveFileId": "15Tdbwxhok5bVBlx0ocDHnUe16yH-ie7S",
+        "receiptFile": "LEAN-43-4081.00-L021-receipt.json",
+        "receiptSha256": "4f522cbd667994cc80916d73fb5f91dc3ef4defd797bf4bdb22a864cd0250cc5",
+        "receiptDriveFileId": "1I97oxPaGVs9PwNxv8uxO8RQYVLk975Sw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L021",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4081.00-L021-reviewer-sonnet-L021.json",
+        "sha256": "dc5519d12892b66b1e8576ff0993692722489de0e41a8c852e4599a99710c4e7",
+        "branchPath": "reviews/LEAN/REVIEW-43-4081.00-L021-reviewer-sonnet-L021.json",
+        "driveFileId": "11K4B0-EH7GgUcDKDtb4YpZI-TbCashxH",
+        "receiptSha256": "0ac71aa64b078dba4fbd95de9fef815bbbd86aec9e483ccf2c002b6b9dec1d1f",
+        "receiptDriveFileId": "174mcg125ZFBnTtYC-w7K8cnyvOeNrcQH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Gap 2610 says identity document, address or vehicle need custom fields, but address is a native Contact field (addressLine1, addressLine2, city, state, postalCode, country in the schema.prisma Contact model); only identity document and vehicle need custom fields. Status stays partial.",
+          "Gap 2617 and the FU-ATLAS-GUEST-FOLIO row say an invoice line records description, quantity and price only; InvoiceItem also has total and an optional productId. The point (no poster, no outlet, no date per charge) stands."
+        ]
+      }
+    },
+    {
+      "id": "13-1199.06",
+      "title": "Online Merchants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L021",
+      "authorBatch": "L021",
+      "payload": {
+        "file": "LEAN-13-1199.06-L021r2.json",
+        "sha256": "77e1adb8e36df01252d17c94844a8e325c8adafb912d3de56156aed975f58513",
+        "bytes": 44243,
+        "driveFileId": "1A8F6XZ3BmbrMpuva4ID4-PDq12NRzJr1",
+        "receiptFile": "LEAN-13-1199.06-L021r2-receipt.json",
+        "receiptSha256": "f370580c3e98bf6ec5d89dae24a0c58965b77220f066c90f3bc438ac30211cc9",
+        "receiptDriveFileId": "1C1sdQmDOq08S1XHeFIfvukHYqfjdw85L"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L021",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1199.06-L021r2-reviewer-sonnet-L021.json",
+        "sha256": "daf568450fdca03f6101ea12b23a601c56c30c4b4a0df568ad2709df30fa89d4",
+        "branchPath": "reviews/LEAN/REVIEW-13-1199.06-L021r2-reviewer-sonnet-L021.json",
+        "driveFileId": "1E5Ry0D-rx_FD2jX1Uf7XFcfNRk9hU01K",
+        "receiptSha256": "255210c7a72b70e55a049e7f171124af45f3bf302dd68ec9664154a7c9fe8ac4",
+        "receiptDriveFileId": "1Bz-phDrUZod1kmAYQYNpH0qEQadIbTGS",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-1199.06-L021.json, sha256 fad095692edf2e8719daed950e776023b84d102114bee175c23c9a4466187842, not certified) was held by the same reviewer on two points. Row 15719 claimed there is no SEO-health use and no per-product view report; both exist on the server (fetchSeoHealth at client.ts:5999; the conversion funnel with per-product views at site.service.ts:467-562; KEY's storelink.get_conversion_funnel reads it), but no page mounts them. Rows 15704 and 15705 cited inventory-risk.service.ts for the Inventory page's low-stock view, but no web file calls that service; the Inventory page computes low stock itself. The author corrected it as r2 (revision {of L021, r 2, reason 'Review HOLD on 13-1199.06'}): 15719, 15704 and 15705 are restated (statuses unchanged), and 15703, 15708, 15714, 15726 and 15732 are tidied (detail-panel Upload tab refused on save, Merchandising tab for policies, FAQ, SEO meta and Featured Items, void and refund reasons). The followups were corrected the same way: followups-r2.json, recorded as LEAN-L021-followups.json, replaces r1's followups.json. The same reviewer passed r2 after a field-by-field r1/r2 diff. This is a pre-certification fix, not a supersession: 13-1199.06 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Residual: in the FU-ATLAS-PRODUCT-MEDIA title the clause \"that module's route exists\" no longer follows a mention of the uploads module (the r1 sentence it referred to was reworded), so the reference dangles."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1199.06-L021-reviewer-sonnet-L021.json",
+          "result": "HOLD",
+          "sha256": "bb3087c4e073e18e84c95cb382d99cac62ea3fa0ab1975c4224d8426493721e4",
+          "payloadSha256": "fad095692edf2e8719daed950e776023b84d102114bee175c23c9a4466187842",
+          "branchPath": "reviews/LEAN/REVIEW-13-1199.06-L021-reviewer-sonnet-L021.json",
+          "driveFileId": "1uD0waELm1xaP7U7x7-O4GcYsoc5ib5QZ",
+          "receiptSha256": "9011cd671ce42be8cd1e21334f3799f637c5f48b67afbec05c7dbd524ee39b1c",
+          "receiptDriveFileId": "1c6lYU3wC5Yo6A0n3eKB0QR2aEX_nWq1g"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1199.06-L021r2-reviewer-sonnet-L021.json",
+          "result": "PASS",
+          "sha256": "daf568450fdca03f6101ea12b23a601c56c30c4b4a0df568ad2709df30fa89d4",
+          "payloadSha256": "77e1adb8e36df01252d17c94844a8e325c8adafb912d3de56156aed975f58513"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L021-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L021; replaces r1's followups.json: FU-ATLAS-PRODUCT-MEDIA title now names the detail panel's Upload tab refused on save, and notDrafted adds mounting the existing funnel panels)",
+    "sha256": "7eb3028ebda82c0e9f377afa8f00a85b437ee9db5fa419554eeb8e8cbbfb4deb",
+    "driveFileId": "1i_gpRi80Yd3PeHAWdPNPIWm69Ayq_ncH",
+    "receiptSha256": "96dc2d7c1e203cea951ee7ff66fa1144b5cc35cd10b02195ec8bf1ace5e0efd4",
+    "receiptDriveFileId": "1LFCfYBKCZYCv5mARRojNG0tsguWIQKTR",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 40,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A035-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 42
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
