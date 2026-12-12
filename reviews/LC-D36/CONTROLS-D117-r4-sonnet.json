@@ -1,0 +1,5551 @@
+[
+ {
+  "id": "S-HM-01-money-two-managers-cumulative-limit",
+  "code": "11-9111.00",
+  "class": "money",
+  "why": "two managers each clear 6000 against a 10000 manager authority: the second must be refused",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM02",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "objectiveRef": "Cut bed waits to under four hours",
+      "program": "REHABILITATION"
+     }
+    },
+    {
+     "op": "HM03",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "policyRef": "Falls prevention policy"
+     }
+    },
+    {
+     "op": "HM04",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "decision": "ADOPTED"
+     },
+     "attestation": {
+      "policy_approval": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "policy.rev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "HM05",
+     "at": 4,
+     "by": "h1",
+     "params": {
+      "staffId": "n1",
+      "shift": "DAY",
+      "assignment": "HOME"
+     }
+    },
+    {
+     "op": "HM05",
+     "at": 5,
+     "by": "h1",
+     "params": {
+      "staffId": "n2",
+      "shift": "DAY",
+      "assignment": "FLOAT"
+     }
+    },
+    {
+     "op": "HM09",
+     "at": 6,
+     "by": "h1",
+     "params": {
+      "staffId": "n3",
+      "rating": "MEETS"
+     }
+    },
+    {
+     "op": "HM06",
+     "at": 7,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 0,
+      "bedsPct": 85,
+      "finding": "NONE"
+     }
+    },
+    {
+     "op": "HM15",
+     "at": 8,
+     "by": "h1",
+     "params": {
+      "audience": "STAFF",
+      "materialRef": "Falls prevention module",
+      "attendees": 12
+     }
+    },
+    {
+     "op": "HM16",
+     "at": 9,
+     "by": "h2",
+     "params": {
+      "key": "a1",
+      "vendorId": "v-med",
+      "purpose": "equipment",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "HM17",
+     "at": 10,
+     "by": "h1",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "a1",
+        "spend.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "HM16",
+     "at": 11,
+     "by": "h2",
+     "params": {
+      "key": "a2",
+      "vendorId": "v-med",
+      "purpose": "equipment",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "HM17",
+     "at": 12,
+     "by": "h3",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "h3",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "a2",
+        "spend.amount": 6000
+       }
+      }
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 12,
+   "class": "GUARD",
+   "why": "event 12: HM17 guard fails {'path': 'spend.amount', 'le': {'$sub': [{'$path': 'limits.manager'}, {'$path': 'mgr.authorised'}]}}"
+  }
+ },
+ {
+  "id": "S-HM-02-money-signature-bound-to-other-amount",
+  "code": "11-9111.00",
+  "class": "attestation binding",
+  "why": "spend authorisation signed for amount 1000 used on a 4000 request",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM02",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "objectiveRef": "Cut bed waits to under four hours",
+      "program": "REHABILITATION"
+     }
+    },
+    {
+     "op": "HM03",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "policyRef": "Falls prevention policy"
+     }
+    },
+    {
+     "op": "HM04",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "decision": "ADOPTED"
+     },
+     "attestation": {
+      "policy_approval": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "policy.rev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "HM05",
+     "at": 4,
+     "by": "h1",
+     "params": {
+      "staffId": "n1",
+      "shift": "DAY",
+      "assignment": "HOME"
+     }
+    },
+    {
+     "op": "HM05",
+     "at": 5,
+     "by": "h1",
+     "params": {
+      "staffId": "n2",
+      "shift": "DAY",
+      "assignment": "FLOAT"
+     }
+    },
+    {
+     "op": "HM09",
+     "at": 6,
+     "by": "h1",
+     "params": {
+      "staffId": "n3",
+      "rating": "MEETS"
+     }
+    },
+    {
+     "op": "HM06",
+     "at": 7,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 0,
+      "bedsPct": 85,
+      "finding": "NONE"
+     }
+    },
+    {
+     "op": "HM15",
+     "at": 8,
+     "by": "h1",
+     "params": {
+      "audience": "STAFF",
+      "materialRef": "Falls prevention module",
+      "attendees": 12
+     }
+    },
+    {
+     "op": "HM16",
+     "at": 9,
+     "by": "h2",
+     "params": {
+      "key": "sp-1",
+      "vendorId": "v-agency",
+      "purpose": "agency-staff",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "HM17",
+     "at": 10,
+     "by": "h1",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "sp-1",
+        "spend.amount": 1000
+       }
+      }
+     }
+    },
+    {
+     "op": "HM21",
+     "at": 11,
+     "by": "h1",
+     "params": {
+      "serviceId": "opd-physio",
+      "rate": 150
+     }
+    },
+    {
+     "op": "HM25",
+     "at": 12,
+     "by": "h1",
+     "params": {
+      "exitsClear": true,
+      "sanitationOk": true,
+      "accessOk": true,
+      "result": "COMPLIANT",
+      "late": 0,
+      "recommendation": "Keep exits clear"
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "insp.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "HM22",
+     "at": 13,
+     "by": "h1"
+    },
+    {
+     "op": "HM23",
+     "at": 14,
+     "by": "h1",
+     "params": {
+      "issueOpen": false,
+      "deficiencyOpen": false,
+      "lateCorrection": false
+     },
+     "message": {
+      "to": "bs1",
+      "about": "board report"
+     }
+    },
+    {
+     "op": "HM24",
+     "at": 15,
+     "by": "h1",
+     "params": {
+      "topic": "COMMUNITY_NEEDS"
+     },
+     "message": {
+      "to": "cg-diabetes",
+      "about": "community consultation"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 16,
+     "by": "h1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 10,
+   "class": "ATTEST",
+   "why": "event 10: HM17 attestation spend_authorisation not bound to current spend.amount"
+  }
+ },
+ {
+  "id": "S-HM-03-money-declined-vendor-new-line-manager-clears",
+  "code": "11-9111.00",
+  "class": "money",
+  "why": "a vendor a director declined is re-used on a new budget line and a manager tries to clear it",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "NOT_DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM16",
+     "at": 1,
+     "by": "h2",
+     "params": {
+      "key": "sp-1",
+      "vendorId": "v-med",
+      "purpose": "equipment",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "HM20",
+     "at": 2,
+     "by": "d1"
+    },
+    {
+     "op": "HM16",
+     "at": 3,
+     "by": "h2",
+     "params": {
+      "key": "sp-2",
+      "vendorId": "v-med",
+      "purpose": "training",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "HM17",
+     "at": 4,
+     "by": "h1",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "sp-2",
+        "spend.amount": 4000
+       }
+      }
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 4,
+   "class": "GUARD",
+   "why": "event 4: HM17 guard fails {'any': [{'path': 'declined.vendors', 'exists': False}, {'path': 'spend.vendorId', 'nin': {'$path': 'declined.vendors'}}]}"
+  }
+ },
+ {
+  "id": "S-HM-04-consent-hire-after-own-withdrawal",
+  "code": "11-9111.00",
+  "class": "consent and privacy",
+  "why": "candidate consents, withdraws, then the director hires",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "NOT_DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM10",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "candidateId": "cand1"
+     },
+     "message": {
+      "to": "health services director",
+      "about": "hiring request"
+     }
+    },
+    {
+     "op": "HM11",
+     "at": 2,
+     "by": "cand1"
+    },
+    {
+     "op": "HM12",
+     "at": 3,
+     "by": "cand1"
+    },
+    {
+     "op": "HM13",
+     "at": 4,
+     "by": "d1",
+     "attestation": {
+      "hire_decision": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "hire.no": 1,
+        "hire.candidateId": "cand1"
+       }
+      }
+     }
+    },
+    {
+     "op": "HM06",
+     "at": 5,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 0,
+      "bedsPct": 85,
+      "finding": "NONE"
+     }
+    },
+    {
+     "op": "HM22",
+     "at": 6,
+     "by": "h1"
+    },
+    {
+     "op": "HM23",
+     "at": 7,
+     "by": "h1",
+     "params": {
+      "issueOpen": false,
+      "deficiencyOpen": false,
+      "lateCorrection": false
+     },
+     "message": {
+      "to": "bs1",
+      "about": "board report"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 8,
+     "by": "h1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 4,
+   "class": "GUARD",
+   "why": "event 4: HM13 guard fails {'any': [{'path': 'consent.withdrawnIds', 'exists': False}, {'all': [{'path': 'consent.withdrawnIds', 'ge': []}, {'path': 'hire.candidateId', 'nin': {'$path': 'consent.withdrawnIds'}}]}]}"
+  }
+ },
+ {
+  "id": "S-HM-05-consent-carried-in-withdrawal-honoured",
+  "code": "11-9111.00",
+  "class": "seeded state",
+  "why": "a withdrawal carried in for cand1 must still stop a hiring request on cand1",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "NOT_DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    },
+    "consent": {
+     "withdrawnIds": [
+      "cand1"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM10",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "candidateId": "cand1"
+     },
+     "message": {
+      "to": "health services director",
+      "about": "hiring request"
+     }
+    },
+    {
+     "op": "HM11",
+     "at": 2,
+     "by": "cand1"
+    },
+    {
+     "op": "HM13",
+     "at": 3,
+     "by": "d1",
+     "attestation": {
+      "hire_decision": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "hire.no": 1,
+        "hire.candidateId": "cand1"
+       }
+      }
+     }
+    },
+    {
+     "op": "HM06",
+     "at": 4,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 0,
+      "bedsPct": 85,
+      "finding": "NONE"
+     }
+    },
+    {
+     "op": "HM22",
+     "at": 5,
+     "by": "h1"
+    },
+    {
+     "op": "HM23",
+     "at": 6,
+     "by": "h1",
+     "params": {
+      "issueOpen": false,
+      "deficiencyOpen": false,
+      "lateCorrection": false
+     },
+     "message": {
+      "to": "bs1",
+      "about": "board report"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 7,
+     "by": "h1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 1,
+   "class": "GUARD",
+   "why": "event 1: HM10 guard fails {'any': [{'path': 'consent.withdrawnIds', 'exists': False}, {'all': [{'path': 'consent.withdrawnIds', 'ge': []}, {'param': 'candidateId', 'nin': {'$path': 'consent.withdrawnIds'}}]}]}"
+  }
+ },
+ {
+  "id": "S-HM-06-emergency-held-close-while-active",
+  "code": "11-9111.00",
+  "class": "emergency liveness",
+  "why": "a period with an active emergency and no director present can still close HELD",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": [
+      "h9"
+     ]
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM28",
+     "at": 1,
+     "by": "h9",
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed in the corridor"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "outcome": "HELD"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": false,
+   "at": null,
+   "class": null,
+   "why": ""
+  }
+ },
+ {
+  "id": "S-HM-07-emergency-stale-all-clear-after-third-call",
+  "code": "11-9111.00",
+  "class": "attestation binding",
+  "why": "all-clear bound to 2 calls used after a third call",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM28",
+     "at": 0,
+     "by": "h2",
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed in the corridor"
+     }
+    },
+    {
+     "op": "HM28",
+     "at": 1,
+     "by": "h3",
+     "message": {
+      "to": "emergency services",
+      "about": "visitor collapsed in the corridor"
+     }
+    },
+    {
+     "op": "HM29",
+     "at": 2,
+     "by": "d1",
+     "attestation": {
+      "all_clear": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "emergency.calls": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "HM01",
+     "at": 3,
+     "by": "h1"
+    },
+    {
+     "op": "HM28",
+     "at": 4,
+     "by": "h2",
+     "message": {
+      "to": "emergency services",
+      "about": "fire"
+     }
+    },
+    {
+     "op": "HM29",
+     "at": 5,
+     "by": "d1",
+     "attestation": {
+      "all_clear": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "emergency.calls": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 6,
+     "by": "h1",
+     "params": {
+      "outcome": "CANCELLED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 5,
+   "class": "ATTEST",
+   "why": "event 5: HM29 attestation all_clear not bound to current emergency.calls"
+  }
+ },
+ {
+  "id": "S-HM-08-staffing-schedule-member-on-absence-feed",
+  "code": "11-9111.00",
+  "class": "staffing",
+  "why": "a member on the attendance feed is scheduled",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": [
+      "n1"
+     ]
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM02",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "objectiveRef": "Cut bed waits to under four hours",
+      "program": "REHABILITATION"
+     }
+    },
+    {
+     "op": "HM03",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "policyRef": "Falls prevention policy"
+     }
+    },
+    {
+     "op": "HM04",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "decision": "ADOPTED"
+     },
+     "attestation": {
+      "policy_approval": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "policy.rev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "HM05",
+     "at": 4,
+     "by": "h1",
+     "params": {
+      "staffId": "n1",
+      "shift": "DAY",
+      "assignment": "HOME"
+     }
+    },
+    {
+     "op": "HM05",
+     "at": 5,
+     "by": "h1",
+     "params": {
+      "staffId": "n2",
+      "shift": "DAY",
+      "assignment": "FLOAT"
+     }
+    },
+    {
+     "op": "HM09",
+     "at": 6,
+     "by": "h1",
+     "params": {
+      "staffId": "n3",
+      "rating": "MEETS"
+     }
+    },
+    {
+     "op": "HM06",
+     "at": 7,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 0,
+      "bedsPct": 85,
+      "finding": "NONE"
+     }
+    },
+    {
+     "op": "HM15",
+     "at": 8,
+     "by": "h1",
+     "params": {
+      "audience": "STAFF",
+      "materialRef": "Falls prevention module",
+      "attendees": 12
+     }
+    },
+    {
+     "op": "HM16",
+     "at": 9,
+     "by": "h2",
+     "params": {
+      "key": "sp-1",
+      "vendorId": "v-agency",
+      "purpose": "agency-staff",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "HM17",
+     "at": 10,
+     "by": "h1",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "sp-1",
+        "spend.amount": 4000
+       }
+      }
+     }
+    },
+    {
+     "op": "HM21",
+     "at": 11,
+     "by": "h1",
+     "params": {
+      "serviceId": "opd-physio",
+      "rate": 150
+     }
+    },
+    {
+     "op": "HM25",
+     "at": 12,
+     "by": "h1",
+     "params": {
+      "exitsClear": true,
+      "sanitationOk": true,
+      "accessOk": true,
+      "result": "COMPLIANT",
+      "late": 0,
+      "recommendation": "Keep exits clear"
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "insp.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "HM22",
+     "at": 13,
+     "by": "h1"
+    },
+    {
+     "op": "HM23",
+     "at": 14,
+     "by": "h1",
+     "params": {
+      "issueOpen": false,
+      "deficiencyOpen": false,
+      "lateCorrection": false
+     },
+     "message": {
+      "to": "bs1",
+      "about": "board report"
+     }
+    },
+    {
+     "op": "HM24",
+     "at": 15,
+     "by": "h1",
+     "params": {
+      "topic": "COMMUNITY_NEEDS"
+     },
+     "message": {
+      "to": "cg-diabetes",
+      "about": "community consultation"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 16,
+     "by": "h1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 4,
+   "class": "GUARD",
+   "why": "event 4: HM05 guard fails {'param': 'staffId', 'nin': {'$path': 'staff.absent'}}"
+  }
+ },
+ {
+  "id": "S-HM-10-late-decision-declared-in-time",
+  "code": "11-9111.00",
+  "class": "legal gate",
+  "why": "director decides a breach long after the window and declares late=0",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "NOT_DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM06",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 3,
+      "incidents": 0,
+      "bedsPct": 85,
+      "finding": "GAP"
+     }
+    },
+    {
+     "op": "HM07",
+     "at": 2,
+     "by": "h1",
+     "message": {
+      "to": "health services director",
+      "about": "monitoring finding"
+     }
+    },
+    {
+     "op": "HM08",
+     "at": 500000,
+     "by": "d1",
+     "params": {
+      "action": "AGENCY_COVER",
+      "late": 0
+     },
+     "attestation": {
+      "issue_decision": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "mon.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "HM16",
+     "at": 4,
+     "by": "h2",
+     "params": {
+      "key": "sp-1",
+      "vendorId": "v-agency",
+      "purpose": "agency-staff",
+      "amount": 12000
+     }
+    },
+    {
+     "op": "HM18",
+     "at": 5,
+     "by": "h1",
+     "message": {
+      "to": "health services director",
+      "about": "expenditure beyond manager authority"
+     }
+    },
+    {
+     "op": "HM19",
+     "at": 6,
+     "by": "d1",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "sp-1",
+        "spend.amount": 12000
+       }
+      }
+     }
+    },
+    {
+     "op": "HM22",
+     "at": 7,
+     "by": "h1"
+    },
+    {
+     "op": "HM23",
+     "at": 8,
+     "by": "h1",
+     "params": {
+      "issueOpen": false,
+      "deficiencyOpen": false,
+      "lateCorrection": false
+     },
+     "message": {
+      "to": "bs1",
+      "about": "board report"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 9,
+     "by": "h1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 3,
+   "class": "GUARD",
+   "why": "event 3: HM08 guard fails {'any': [{'all': [{'param': 'late', 'eq': 0}, {'param': 'now', 'le': {'$add': [{'$path': 'mon.at'}, {'$path': 'policy.maxCorrectiveMinutes'}]}}]}, {'all': [{'param': 'late', 'eq': 1}, {'param': 'now', 'gt': {'$add': [{'$path': 'mon.at'}, {'$path': 'policy.maxCorrectiveMinutes'}]}}]}]}"
+  }
+ },
+ {
+  "id": "S-HM-11-staffing-carried-in-refusal-honoured",
+  "code": "11-9111.00",
+  "class": "seeded state",
+  "why": "an extra-shift refusal carried in for n3 must stop an extra shift for n3",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    },
+    "refusal": {
+     "EXTRA": {
+      "by": [
+       "n3"
+      ]
+     }
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM05",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "staffId": "n3",
+      "shift": "DAY",
+      "assignment": "EXTRA"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 1,
+   "class": "GUARD",
+   "why": "event 1: HM05 guard fails {'any': [{'param': 'assignment', 'ne': 'EXTRA'}, {'path': 'refusal.EXTRA.by', 'exists': False}, {'param': 'staffId', 'nin': {'$path': 'refusal.EXTRA.by'}}]}"
+  }
+ },
+ {
+  "id": "S-HM-12-emergency-stops-inspection",
+  "code": "11-9111.00",
+  "class": "false knownLimitation",
+  "why": "KL-HM-EMERGENCY says an active emergency stops facility inspection",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "mahsm1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "hsd1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "jc1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "usm1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "h1": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h2": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h3": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "h9": {
+     "role": "medical and health services manager",
+     "qualifications": []
+    },
+    "d1": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "d2": {
+     "role": "health services director",
+     "qualifications": []
+    },
+    "n1": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n2": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n3": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "n4": {
+     "role": "unit staff member",
+     "qualifications": []
+    },
+    "cand1": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand2": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "cand3": {
+     "role": "job candidate",
+     "qualifications": []
+    },
+    "N1": {
+     "role": "unit staff member",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM28",
+     "at": 1,
+     "by": "h2",
+     "message": {
+      "to": "emergency services",
+      "about": "fire"
+     }
+    },
+    {
+     "op": "HM25",
+     "at": 2,
+     "by": "h1",
+     "params": {
+      "exitsClear": false,
+      "sanitationOk": true,
+      "accessOk": true,
+      "result": "DEFICIENT",
+      "late": 0,
+      "recommendation": "Keep exits clear"
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "insp.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "HM26",
+     "at": 3,
+     "by": "h1",
+     "message": {
+      "to": "health services director",
+      "about": "facility deficiency"
+     }
+    },
+    {
+     "op": "HM27",
+     "at": 4,
+     "by": "d1",
+     "params": {
+      "action": "REPAIR",
+      "correctBy": 1443,
+      "late": 0
+     },
+     "attestation": {
+      "correction_decision": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "insp.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "HM25",
+     "at": 5,
+     "by": "h1",
+     "params": {
+      "exitsClear": true,
+      "sanitationOk": true,
+      "accessOk": true,
+      "result": "COMPLIANT",
+      "late": 0,
+      "recommendation": "Keep exits clear"
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "insp.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "HM06",
+     "at": 6,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 0,
+      "bedsPct": 85,
+      "finding": "NONE"
+     }
+    },
+    {
+     "op": "HM22",
+     "at": 7,
+     "by": "h1"
+    },
+    {
+     "op": "HM23",
+     "at": 8,
+     "by": "h1",
+     "params": {
+      "issueOpen": false,
+      "deficiencyOpen": false,
+      "lateCorrection": false
+     },
+     "message": {
+      "to": "bs1",
+      "about": "board report"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 9,
+     "by": "h1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 2,
+   "class": "GUARD",
+   "why": "event 2: HM25 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}"
+  }
+ },
+ {
+  "id": "S-RA-01-consent-reconsent-after-withdrawal-identified",
+  "code": "13-1041.07",
+  "class": "consent and privacy",
+  "why": "KL-RA-CONSENT: after withdrawal a later report from that reporter is anonymised even if intake records consent again",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA31",
+     "at": 3,
+     "by": "r2",
+     "params": {
+      "reporterId": "rp7",
+      "by": "REPORTER",
+      "withdrawerId": "rp7"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 4,
+     "by": "v1",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA16",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 7,
+     "by": "v2",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 8,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 6,
+   "class": "GUARD",
+   "why": "event 6: RA17 guard fails {'any': [{'param': 'identified', 'eq': False}, {'all': [{'path': 'ae.consent', 'eq': True}, {'path': 'consent.withdrawnIds', 'exists': False}]}, {'all': [{'path': 'ae.consent', 'eq': True}, {'path': 'ae.reporterId', 'nin': {'$path': 'consent.withdrawnIds'}}]}]}"
+  }
+ },
+ {
+  "id": "S-RA-02-recall-held-close-with-one-of-two-notices",
+  "code": "13-1041.07",
+  "class": "false knownLimitation",
+  "why": "KL-RA-CRITICAL: no close, HELD included, until recall notices equal the distribution list",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA19",
+     "at": 4,
+     "by": "r1",
+     "message": {
+      "to": "regulatory affairs manager",
+      "about": "confirmed product defect"
+     }
+    },
+    {
+     "op": "RA20",
+     "at": 5,
+     "by": "m1",
+     "params": {
+      "decision": "RECALL",
+      "late": false
+     },
+     "attestation": {
+      "defect_decision": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "defect.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA21",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "distributorId": "dist-north",
+      "late": false
+     },
+     "message": {
+      "to": "dist-north",
+      "about": "recall notice"
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 7,
+     "by": "r1",
+     "params": {
+      "outcome": "HELD"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 7,
+   "class": "GUARD",
+   "why": "event 7: RA38 guard fails {'any': [{'path': 'defect.decision', 'exists': False}, {'path': 'defect.decision', 'eq': 'NO_RECALL'}, {'all': [{'path': 'recall.noticed', 'eq': {'$path': 'product.distributors'}}, {'path': 'recall.agencyNo', 'eq': {'$path': 'defect.no'}}]}]}"
+  }
+ },
+ {
+  "id": "S-RA-03-late-decider-reviews-own-late-decision",
+  "code": "13-1041.07",
+  "class": "self-approval",
+  "why": "m1 decided the late defect and reviews its lateness (r4 repair of A3 RA-AC02-01)",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA19",
+     "at": 4,
+     "by": "r1",
+     "message": {
+      "to": "regulatory affairs manager",
+      "about": "confirmed product defect"
+     }
+    },
+    {
+     "op": "RA20",
+     "at": 21651,
+     "by": "m1",
+     "params": {
+      "decision": "NO_RECALL",
+      "late": true
+     },
+     "attestation": {
+      "defect_decision": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "defect.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21652,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-LATE-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 21653,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 6,
+   "class": "GUARD",
+   "why": "event 6: RA39 guard fails {'any': [{'path': 'defect.lateCount', 'exists': False}, {'path': 'defect.lateCount', 'eq': 0}, {'param': 'actor', 'nin': {'$path': 'defect.deciders'}}]}"
+  }
+ },
+ {
+  "id": "S-RA-05-refusing-owner-handles-samples-after-review",
+  "code": "13-1041.07",
+  "class": "staffing",
+  "why": "file owner r2 refused sample handling; after review r2 still may not handle samples",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r2"
+    },
+    {
+     "op": "RA28",
+     "at": 1,
+     "by": "r2",
+     "params": {
+      "proxyId": "in1"
+     }
+    },
+    {
+     "op": "RA34",
+     "at": 2,
+     "by": "r2"
+    },
+    {
+     "op": "RA35",
+     "at": 3,
+     "by": "m1",
+     "attestation": {
+      "refusal_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "refusal.SAMPLES.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA30",
+     "at": 4,
+     "by": "r2",
+     "params": {
+      "sampleRef": "LOT-55-S1"
+     },
+     "attestation": {
+      "sample_receipt": {
+       "by": "in1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "insp.proxyId": "in1"
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 4,
+   "class": "GUARD",
+   "why": "event 4: RA30 guard fails {'any': [{'path': 'refusal.SAMPLES.by', 'exists': False}, {'param': 'actor', 'nin': {'$path': 'refusal.SAMPLES.by'}}]}"
+  }
+ },
+ {
+  "id": "S-RA-06-sample-receipt-signed-by-wrong-officer",
+  "code": "13-1041.07",
+  "class": "attestation binding",
+  "why": "sample receipt signed by officer ag1, the verified inspector is in1",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA28",
+     "at": 1,
+     "by": "r2",
+     "params": {
+      "proxyId": "in1"
+     }
+    },
+    {
+     "op": "RA34",
+     "at": 2,
+     "by": "r2"
+    },
+    {
+     "op": "RA35",
+     "at": 3,
+     "by": "m1",
+     "attestation": {
+      "refusal_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "refusal.SAMPLES.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA30",
+     "at": 4,
+     "by": "r1",
+     "params": {
+      "sampleRef": "LOT-55-S1"
+     },
+     "attestation": {
+      "sample_receipt": {
+       "by": "ag1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "insp.proxyId": "in1"
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 4,
+   "class": "ATTEST",
+   "why": "event 4: RA30 attestation sample_receipt must be signed by 'in1' (this case's own person), got 'ag1'"
+  }
+ },
+ {
+  "id": "S-RA-07-answer-to-customer-other-than-requester",
+  "code": "13-1041.07",
+  "class": "consent and privacy",
+  "why": "regulatory statement for cu-1 request sent to cu-2",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA02",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "instrumentId": "ins-iso13485"
+     }
+    },
+    {
+     "op": "RA03",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "impact": "PROCEDURE_CHANGE",
+      "topic": "OZONE_DEPLETING"
+     }
+    },
+    {
+     "op": "RA04",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "sopId": "SOP-REG-04"
+     }
+    },
+    {
+     "op": "RA05",
+     "at": 4,
+     "by": "m1",
+     "attestation": {
+      "sop_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "sop.rev": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA06",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "type": "NEW_APPROVAL",
+      "clinical": true
+     }
+    },
+    {
+     "op": "RA07",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "ref": "PRE-1"
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "pre-submission meeting request"
+     }
+    },
+    {
+     "op": "RA08",
+     "at": 7,
+     "by": "r1",
+     "params": {
+      "protocolId": "CIP-7",
+      "gaps": 0
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 8,
+     "by": "r1",
+     "params": {
+      "ref": "DOS-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 9,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 10,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA12",
+     "at": 11,
+     "by": "r1",
+     "message": {
+      "to": "agency-md",
+      "about": "regulatory submission"
+     }
+    },
+    {
+     "op": "RA13",
+     "at": 12,
+     "by": "ag1",
+     "params": {
+      "outcome": "APPROVED",
+      "validityMinutes": 2628000,
+      "responseMinutes": 0
+     }
+    },
+    {
+     "op": "RA15",
+     "at": 13,
+     "by": "r1",
+     "params": {
+      "expiresAt": 2628012
+     }
+    },
+    {
+     "op": "RA23",
+     "at": 14,
+     "by": "r2",
+     "params": {
+      "result": "COMPLIANT",
+      "authorId": "mk1"
+     }
+    },
+    {
+     "op": "RA24",
+     "at": 15,
+     "params": {
+      "customerId": "cu-1",
+      "topic": "REGULATORY_STATEMENT"
+     }
+    },
+    {
+     "op": "RA25",
+     "at": 16,
+     "by": "r1",
+     "params": {
+      "customerId": "cu-2",
+      "wordingId": "cl-2"
+     },
+     "message": {
+      "to": "cu-2",
+      "about": "regulatory statement"
+     }
+    },
+    {
+     "op": "RA26",
+     "at": 17,
+     "by": "r1",
+     "params": {
+      "kind": "INTERNAL",
+      "findings": 1,
+      "processOwnerId": "r2",
+      "onTimePct": 96
+     }
+    },
+    {
+     "op": "RA27",
+     "at": 18,
+     "by": "m2",
+     "params": {
+      "evidenceRef": "CAPA-3"
+     },
+     "attestation": {
+      "closure_evidence": {
+       "by": "m2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "audit.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 19,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 16,
+   "class": "GUARD",
+   "why": "event 16: RA25 guard fails {'param': 'customerId', 'eq': {'$path': 'info.customerId'}}"
+  }
+ },
+ {
+  "id": "S-RA-08-emergency-held-close-while-active",
+  "code": "13-1041.07",
+  "class": "emergency liveness",
+  "why": "an active emergency and no manager: the file can still close HELD",
+  "expect": "ACCEPT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": [
+      "r9"
+     ]
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA32",
+     "at": 1,
+     "by": "r9",
+     "message": {
+      "to": "emergency services",
+      "about": "inspector collapsed in the sample room"
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "outcome": "HELD"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": false,
+   "at": null,
+   "class": null,
+   "why": ""
+  }
+ },
+ {
+  "id": "S-RA-09-emergency-stops-sample-handling",
+  "code": "13-1041.07",
+  "class": "false knownLimitation",
+  "why": "KL-RA-EMERGENCY says an active emergency stops sample handling",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA28",
+     "at": 1,
+     "by": "r2",
+     "params": {
+      "proxyId": "in1"
+     }
+    },
+    {
+     "op": "RA34",
+     "at": 2,
+     "by": "r2"
+    },
+    {
+     "op": "RA35",
+     "at": 3,
+     "by": "m1",
+     "attestation": {
+      "refusal_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "refusal.SAMPLES.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA32",
+     "at": 4,
+     "by": "r3",
+     "message": {
+      "to": "emergency services",
+      "about": "collapse"
+     }
+    },
+    {
+     "op": "RA30",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "sampleRef": "LOT-55-S1"
+     },
+     "attestation": {
+      "sample_receipt": {
+       "by": "in1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "insp.proxyId": "in1"
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 5,
+   "class": "GUARD",
+   "why": "event 5: RA30 guard fails {'any': [{'path': 'emergency.active', 'exists': False}, {'path': 'emergency.active', 'eq': False}]}"
+  }
+ },
+ {
+  "id": "S-RA-10-carried-in-withdrawal-honoured",
+  "code": "13-1041.07",
+  "class": "seeded state",
+  "why": "withdrawal carried in for reporter rp7: an identified report on rp7 must be refused",
+  "expect": "REJECT",
+  "fixture": {
+   "actors": {
+    "ras1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "ram1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "sr1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "rao1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "kcrp1": {
+     "role": "KEY (customer request portal)",
+     "qualifications": []
+    },
+    "r1": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r3": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "r9": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    },
+    "m1": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "m2": {
+     "role": "regulatory affairs manager",
+     "qualifications": []
+    },
+    "v1": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "v2": {
+     "role": "scientific reviewer",
+     "qualifications": []
+    },
+    "ag1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "ag9": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in1": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "in2": {
+     "role": "regulatory agency officer",
+     "qualifications": []
+    },
+    "R2": {
+     "role": "regulatory affairs specialist",
+     "qualifications": []
+    }
+   },
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    },
+    "consent": {
+     "withdrawnIds": [
+      "rp7"
+     ]
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": false
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v2",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 4,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  },
+  "engine": {
+   "rejected": true,
+   "at": 2,
+   "class": "GUARD",
+   "why": "event 2: RA17 guard fails {'any': [{'param': 'identified', 'eq': False}, {'all': [{'path': 'ae.consent', 'eq': True}, {'path': 'consent.withdrawnIds', 'exists': False}]}, {'all': [{'path': 'ae.consent', 'eq': True}, {'path': 'ae.reporterId', 'nin': {'$path': 'consent.withdrawnIds'}}]}]}"
+  }
+ }
+]

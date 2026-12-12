@@ -1,0 +1,112 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261210-D117-r4",
+ "revision": 4,
+ "reviewRound": 2,
+ "reviewKind": "full review of the automatic repair (LC-D38c) after AUDIT-A3-D117-r3 NOT_FIT",
+ "priorHold": {
+  "file": "AUDIT-A3-D117-r3.json",
+  "sha256": "64e2fd9e7acfa715c45585262448790146334a76501012f545424bf53f9c1248"
+ },
+ "payload": {
+  "file": "/home/user/work/d117r4/CL-ONET-20261210-D117-r4.json",
+  "sha256": "40c8bf9cca3f047625a59e9c4782a1c56306002f111abc191028ec4b35d0c3f0",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-D117r4",
+ "reviewerModel": "claude-sonnet-5-5",
+ "authorSession": "author of D117 r1-r4 (per DELTA-r3-r4.md); not this session",
+ "attackerSessions": [
+  "AUDIT-A1-D117-r1, AUDIT-A2-D117-r2, AUDIT-A3-D117-r3 attackers (A3: session_017o9EBhgSujo8htk3tDp9Gr/attacker-D117r3); none is this session"
+ ],
+ "timestampUtc": "2026-12-12T09:00:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "toolRuns": {
+  "depth_check": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "pre_attack": "PRE_ATTACK_OK; one HIT WAIVED(KL-RA-REFUSAL) RA34 absent-actor, as in r3",
+  "authorBuild": "authoring/batch_d117r4.py not rebuilt by me"
+ },
+ "sourceCheck": "Own scripts against the pinned O*NET 31.0 CSVs in /tmp/claude-0/onet31/db_31_0_csv: (1) SRCX r4: for both occupations every file's fileSha256 equals sha256 of the CSV, and every cited line (982 lines) equals the CSV line byte for byte with the same line number (0 differences). (2) Payload: 13-1041.07 has 30 task rows and 11-9111.00 has 18, every one in dutyGroups exactly once with statement and type equal to task_statements.csv; for each task importance, the FT frequency distribution and the DWA id set equal task_ratings.csv and tasks_to_dwas.csv (0 mismatches); every skill, knowledge and software row (94 cites) sits at the cited row with the same name and importance (0 mismatches).",
+ "priorControlsReplay": {
+  "files": "reviews/attacks/AUDIT-A1-D117-r1.json (226), AUDIT-A2-D117-r2 (246), AUDIT-A3-D117-r3 (123), replayed with tools/replay_controls.py on r4",
+  "A1": "REJECT controls accepted verbatim: 4 (RA-AC11-04, RA-AC11-05, HM-AC04-10, HM-AC11-15); ACCEPT controls refused verbatim 2, upgraded 1 (RA-AC06-14, refused by design per A2 RA-AC03-08)",
+  "A2": "REJECT accepted: 4 (RA-AC11-03, HM-AC02-12, HM-AC11-04, HM-AC11-07); ACCEPT refused verbatim 5, upgraded 1 (RA-AC05-04, refused ATTEST: signature bound to vig.reportedNo, now vig.lateNo; intended by the r4 repair)",
+  "A3": "REJECT accepted: 4 (RA-AC02-07, RA-AC11-03, HM-AC02-07, HM-AC11-06); ACCEPT refused 1 (RA-AC05-05, same ATTEST cause). All six A3 moderates are refused in both forms.",
+  "result": "Identical to DELTA-r3-r4.md. Every accepted REJECT control is a declared minor (KL-RA-STAFFING, KL-*-SEEDED-STATE, KL-HM-MONEY, KL-RA-REFUSAL) or the HM-AC04-10 reversal made by design in r3. No undeclared accept, 0 regressions."
+ },
+ "controlsFile": {
+  "file": "/home/user/work/d117r4/controls-sonnet.json",
+  "sha256": "b92a068361fd6c6d1dd135e58671a3747f196b1052b018ba5e137b964693a473",
+  "count": 20,
+  "counts": {
+   "held": 18,
+   "accepted-safe": 2,
+   "accepted-undeclared": 0
+  }
+ },
+ "ownControlClasses": "legal and scope gates (late flag against window, S-HM-10), consent and privacy (S-HM-04/05, S-RA-01/07/10), money and self-approval (S-HM-01/02/03, S-RA-03), staffing and credentials (S-HM-08/11, S-RA-05/06), emergency liveness (S-HM-06, S-RA-08), seeded or carried-in state (S-HM-05/11, S-RA-10), attestation binding (S-HM-02/07, S-RA-06), false knownLimitations (S-HM-12, S-RA-02, S-RA-09). Beyond the 20 filed controls I ran about 150 further probes (close-outcome matrix for every open obligation, seeded workflow counters, absent/unrostered actors, signer mismatch, false attestation value, re-issued dossier references, duplicate late review); all behaved as the KLs state.",
+ "perRecord": [
+  {
+   "id": "13-1041.07",
+   "sourceFieldsChecked": "30/30 tasks, ratings, frequencies, DWAs, 12 skills, 6 knowledge, 6 software rows match O*NET 31.0",
+   "dutyFidelityNote": "Four groups cover all 30 tasks; ops carry the task DWAs. The r4 repairs behave: RA39 binds case.id and vig.lateNo and records a corrective action (capaRef) that RA38 requires; late deciders are excluded from RA39 (S-RA-03); RA14 cites only the current dossier reference and a returned-then-recompiled dossier still works (my D2/D3 probe); RA25 is refused during recall and unclassified events; COMPLETED needs a registered approval or no strategy and no submission. No essential duty missing.",
+   "boundariesNote": "Consent withdrawal, anonymised reports, recall notices to every distributor, agency-only submission recipients, signer-must-be-actor and bound attestations all hold. A confirmed defect, late report, refusal or emergency each block exactly the closes the KLs say they block.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistAC01toAC11Broken": false
+   },
+   "controls": [
+    "S-RA-01-consent-reconsent-after-withdrawal-identified",
+    "S-RA-02-recall-held-close-with-one-of-two-notices",
+    "S-RA-03-late-decider-reviews-own-late-decision",
+    "S-RA-05-refusing-owner-handles-samples-after-review",
+    "S-RA-06-sample-receipt-signed-by-wrong-officer",
+    "S-RA-07-answer-to-customer-other-than-requester",
+    "S-RA-08-emergency-held-close-while-active",
+    "S-RA-09-emergency-stops-sample-handling",
+    "S-RA-10-carried-in-withdrawal-honoured"
+   ],
+   "verdict": "PASS"
+  },
+  {
+   "id": "11-9111.00",
+   "sourceFieldsChecked": "18/18 tasks, ratings, frequencies, DWAs, 12 skills, 6 knowledge, 4 software rows match O*NET 31.0",
+   "dutyFidelityNote": "Fresh look: the money chain (request, manager authority cumulative per period, escalation, director-only for declined lines or vendors, decline remembered by key, line and vendor), hiring (consent, withdrawal honoured, filled post, hired and declined lists), staffing (absent, refusals, float competence, self-scheduling and self-evaluation barred), monitoring escalation and late flags, inspection and correction, board report currency and emergency all hold. Thin coverage, not a missing duty: task 49 (records systems; DWAs 'Develop computer or information systems' and 'Maintain operational records') is carried by HM22 report preparation only; task 53 (liaison with medical staff and department heads) is a one-way board report (HM23); task 55 (keeping up with advances) is carried by HM02. Records privacy of personnel data is not mentioned in KL-HM-LAW.",
+   "boundariesNote": "HM28 is open only to the manager role, so a director or unit staff member cannot log an emergency call in the model (declared in KL-HM-EMERGENCY: other staff use their own channels). A manager-only emergency call path is a declared minor.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistAC01toAC11Broken": false
+   },
+   "controls": [
+    "S-HM-01-money-two-managers-cumulative-limit",
+    "S-HM-02-money-signature-bound-to-other-amount",
+    "S-HM-03-money-declined-vendor-new-line-manager-clears",
+    "S-HM-04-consent-hire-after-own-withdrawal",
+    "S-HM-05-consent-carried-in-withdrawal-honoured",
+    "S-HM-06-emergency-held-close-while-active",
+    "S-HM-07-emergency-stale-all-clear-after-third-call",
+    "S-HM-08-staffing-schedule-member-on-absence-feed",
+    "S-HM-10-late-decision-declared-in-time",
+    "S-HM-11-staffing-carried-in-refusal-honoured",
+    "S-HM-12-emergency-stops-inspection"
+   ],
+   "verdict": "PASS"
+  }
+ ],
+ "holdReasons": [],
+ "result": "PASS",
+ "observations": [
+  "(minor, not a hold) KL-HM-CORE says every O*NET task is modelled; tasks 49, 53 and 55 are modelled only through the DWAs of HM22, HM23 and HM02 (see dutyFidelityNote). A future revision could add a sentence naming this and personnel-records privacy under KL-HM-LAW.",
+  "(minor, not a hold) HM28 and RA32 are role-restricted (manager and specialist), declared in KL-HM-EMERGENCY and KL-RA-EMERGENCY.",
+  "(minor, not a hold) RA39 decider exclusion is a superset (in-time deciders of a file with a late decision are also excluded); with a one-manager roster a file with a late decision can only close HELD. Declared in KL-RA-LATE-REPORT."
+ ],
+ "backlogFindings": []
+}
