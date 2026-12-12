@@ -946,7 +946,7 @@ export class FulfillmentRoutingService {
   private async resolveSupplierSourceLink(tx: RoutingTx, productId: string): Promise<{
     id: string;
     priority: number;
-    sourceCost?: number | null;
+    sourceCost?: number | { toNumber(): number } | null;
     leadTimeDays?: number | null;
     supplierProduct: {
       supplierConnection: {
