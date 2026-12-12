@@ -164,6 +164,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -474,7 +475,7 @@ beforeAll(async () => {
       { provide: CustomerReferralService, useValue: stub },
       { provide: CaseStudyService, useValue: stub },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   // Identity attachment only, for seeded v33a_ users. No guard is overridden.
@@ -1158,7 +1159,7 @@ describe('W10-STORE-PAYMENT-INTENT: the generic checkout with a cash or manual g
     const moduleRef = await Test.createTestingModule({
       controllers: [PaymentsController],
       providers: [PublicRateLimitGuard, { provide: REDIS_CLIENT, useValue: redis }, { provide: PaymentsService, useValue: payments }],
-    }).compile();
+    }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     paymentsApp = moduleRef.createNestApplication();
     paymentsApp.useGlobalFilters(new GlobalHttpExceptionFilter());
     paymentsApp.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
@@ -1284,7 +1285,7 @@ describe("W10-WIPAY-KEY: WiPay only with the business's own key, every WiPay suc
     const moduleRef = await Test.createTestingModule({
       controllers: [PaymentsController],
       providers: [PublicRateLimitGuard, { provide: REDIS_CLIENT, useValue: redis }, { provide: PaymentsService, useValue: payments }],
-    }).compile();
+    }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     callbackApp = moduleRef.createNestApplication();
     callbackApp.useGlobalFilters(new GlobalHttpExceptionFilter());
     callbackApp.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));

@@ -70,11 +70,6 @@ const UNENFORCED_ACKNOWLEDGED = new Set<string>([
   // were on this list until gated on their routes via @RequirePlanLimit.
   // Boolean entitlements — checkLimit implements all of these;
   // educationAccess and advancedAnalytics are gated via @RequirePlanLimit.
-  'aiSuggestions',
-  'customBranding',
-  'quotesEnabled',
-  'onlineStore',
-  'calendarSync',
 ]);
 
 function declaredLimits(): string[] {

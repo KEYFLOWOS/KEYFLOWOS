@@ -34,6 +34,7 @@ import {
 } from '../payments/storefront-checkout-methods';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../subscriptions/plan-limit.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { PublicRateLimitGuard, PublicRateLimit } from '../../core/guards/public-rate-limit.guard';
 import { HoneypotGuard, Honeypot } from '../../core/guards/honeypot.guard';
@@ -111,8 +112,9 @@ export class SiteController {
     return this.siteService.getStorefrontConfig(businessId);
   }
 
-  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
   @RequireModuleScope('storefront', 'write')
+  @RequirePlanLimit('online_store')
   @Put('businesses/:businessId/storefront')
   updateStorefrontConfig(
     @Param('businessId') businessId: string,

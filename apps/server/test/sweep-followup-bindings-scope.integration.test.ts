@@ -42,6 +42,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 60_000, hookTimeout: 180_000 });
 
@@ -206,7 +207,7 @@ beforeAll(async () => {
     ],
   })
     .useMocker(() => ({}))
-    .compile();
+    .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   moduleRef.get(ConnectorRegistryService).register(moduleRef.get(WhatsAppConnector));
 
   app = moduleRef.createNestApplication({ logger: false });

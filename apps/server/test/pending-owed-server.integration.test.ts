@@ -23,6 +23,7 @@ import { Test } from '@nestjs/testing';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { sqlLikePrefix } from './helpers/sql-like.js';
 import { withoutFields } from './helpers/without-fields.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 // Load repo-root .env BEFORE importing anything that touches @keyflow/db / DATABASE_URL.
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -448,7 +449,7 @@ describe('V1-86 (FU-PENDING-OWED-SERVER; D-256): every server owed figure counts
       ],
     })
       .useMocker(() => ({}))
-      .compile();
+      .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
     app = moduleRef.createNestApplication();
     app.use((req: any, _res: any, next: any) => {

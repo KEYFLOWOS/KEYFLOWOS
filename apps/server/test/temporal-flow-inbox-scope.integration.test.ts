@@ -52,6 +52,7 @@ import { config as loadEnv } from 'dotenv';
 import request from 'supertest';
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 60_000 });
 
@@ -238,7 +239,7 @@ beforeAll(async () => {
       { provide: TemporalFlowMemoryQueueService, useValue: { enqueue: async (job: unknown) => { enqueued.push(job); return { queued: true }; } } },
       { provide: TemporalFlowGenomeBridgeService, useValue: {} },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   app.use(async (req: any, _res: any, next: any) => {

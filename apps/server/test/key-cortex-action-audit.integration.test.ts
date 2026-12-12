@@ -213,6 +213,7 @@ vi.mock('@keyflow/shared', async (importOriginal) => {
 });
 import { Redis } from 'ioredis';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
 
@@ -346,7 +347,7 @@ beforeAll(async () => {
 
   const { Test } = await import('@nestjs/testing');
   const { PrismaService } = await import('../src/core/prisma/prisma.service');
-  const moduleRef = await Test.createTestingModule({ providers: [PrismaService] }).compile();
+  const moduleRef = await Test.createTestingModule({ providers: [PrismaService] }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
   app = moduleRef;
   await app.init();
   prisma = moduleRef.get(PrismaService);
@@ -2189,7 +2190,7 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
       ],
     })
       .useMocker((token: any) => (OFF_ROUTE.has(typeof token === 'function' ? token.name : String(token)) ? {} : undefined))
-      .compile();
+      .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     const http = moduleRef.createNestApplication();
     http.use(async (req: any, _res: any, next: any) => {
       const id = req.headers['x-v19c-user'];
@@ -2255,7 +2256,7 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
       ],
     })
       .useMocker((token: any) => (OFF_ROUTE.has(typeof token === 'function' ? token.name : String(token)) ? {} : undefined))
-      .compile();
+      .overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
     const http = moduleRef.createNestApplication();
     http.use(async (req: any, _res: any, next: any) => {
       const id = req.headers['x-v19c-user'];
@@ -2835,7 +2836,7 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
           CrmRateLimitGuard,
           { provide: FlowOrchestratorService, useValue: orchestrator },
         ],
-      }).compile();
+      }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
       const http = testing.createNestApplication();
       http.getHttpAdapter().getInstance().set('trust proxy', true);
       http.use(async (req: any, _res: any, next: any) => {

@@ -1288,8 +1288,9 @@ export class CommerceController {
   // header is forwarded with the acting member, as on invoice create, and the
   // route is audited like the invoice route: one quote_created row per quote,
   // none for a replay.
-  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
   @RequireModuleScope('revenue', 'write')
+  @RequirePlanLimit('quotes')
   @UseInterceptors(TeamAuditInterceptor)
   @AuditAction('revenue', 'quote_created', 'quote')
   @AuditOncePerEntity()

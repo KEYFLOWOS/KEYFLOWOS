@@ -41,6 +41,7 @@ import { GUARDS_METADATA } from '@nestjs/common/constants';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { sqlLikePrefix } from './helpers/sql-like.js';
+import { PlanLimitGuard } from '../src/modules/subscriptions/plan-limit.guard';
 
 vi.setConfig({ testTimeout: 30_000, hookTimeout: 90_000 });
 loadEnv({ path: path.resolve(__dirname, '../../../.env') });
@@ -515,7 +516,7 @@ beforeAll(async () => {
       { provide: PaymentsService, useValue: makeRecorder('PaymentsService') },
       { provide: StorefrontConversionService, useValue: makeRecorder('StorefrontConversionService') },
     ],
-  }).compile();
+  }).overrideGuard(PlanLimitGuard).useValue({ canActivate: () => true }).compile();
 
   app = moduleRef.createNestApplication();
   app.use((req: any, _res: any, next: any) => {
