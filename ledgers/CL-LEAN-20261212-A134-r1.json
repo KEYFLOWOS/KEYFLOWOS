@@ -1,0 +1,180 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A134-r1",
+  "ledgerSequence": "A134",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L119",
+  "timestampUtc": "2026-12-12T18:18:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L119",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-3021.00",
+    "29-1213.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-3021.00",
+      "title": "Motion Picture Projectionists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L119",
+      "authorBatch": "L119",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-39-3021.00-L119r2.json",
+        "sha256": "6df6d6fca76c1cd31e98e057309925a57ab908f60c18812f7310f5b0a005f48a",
+        "bytes": 48411,
+        "driveFileId": "1f5H96ot1MHmwVh1Q8qeqzGXvk5LiiNC2",
+        "receiptFile": "LEAN-39-3021.00-L119r2-receipt.json",
+        "receiptSha256": "232fd17a518e37cd727ce6385721efcdaf64dd2c7a7e214f8023eddac8f715b4",
+        "receiptDriveFileId": "15FXfcwXIz00QYndwxCE66I0Awtlv3GRZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L119",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-3021.00-L119r2-reviewer-sonnet-L119.json",
+        "sha256": "1730e847e46959ce05e0f12132b2002bef70fcf011765d4a9ff4d228184b5800",
+        "branchPath": "reviews/LEAN/REVIEW-39-3021.00-L119r2-reviewer-sonnet-L119.json",
+        "driveFileId": "1zRnZWrjRQFE-VF8VyRgq55foFJDRzLf0",
+        "receiptSha256": "f8fc746500bca9fb9c9b253988c1bd24b42a10a5e785c8168d0a6a5bf22a7ca4",
+        "receiptDriveFileId": "15ZYoo7xsqp21Gjmbz8D0Li73d_R8O-ro",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.7, relevance.csv:593). The r1 payload (LEAN-39-3021.00-L119.json, sha256 c320c9943d5d2bc2df0c6321fcc3c2a9a843dfb7ef1abc16f0c2703319d51f06, not certified and not uploaded) passed review first time with minor findings. Why r2: a check of absolute claims, made while fixing the batch's minors, found false ones. The r2 change (revision {of L119, r 2}): rows 8029, 8031 and 8046 list every place a note can be kept (for example a calendar event, a contact note or a booking note), not \"only free text on a calendar event\"; row 8031 says a projector can be an Asset Registry entry (as row 21201 says); row 8039 names the project task picker (tasks-tab.tsx:323-327), which is in the Projects module the v1 gate defers (v1-modules.ts:512); the keyword-matcher claim names its callers. Ratings are unchanged. The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it. Rated set: all 11 Core tasks (task_statements.csv:11527-11537) plus Supplemental 8048 (task_statements.csv:11542, the record-keeping task); the other 5 Supplemental tasks are left out. Gaps (from the r2 dossier): 2 partial (8039, 8048), 10 missing (8030, 8029, 8040, 8031, 21201, 8034, 8035, 8042, 8046, 21202); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 39-3021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (FU-ATLAS-SCREENING-PROGRAMME lacked cross-references to L002 FU-ATLAS-SLOT-CAPACITY and the L029 run-of-show amendment of FU-ATLAS-ENGAGEMENT-RECORD; followups.json said there was no L118 physician dossier; the Asset Registry form's URL field was not listed) were repaired in r2 and in followups-r2.json or have no effect on any status; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T cinema premises or entertainment licensing, film classification, booth and lamp safety rules and any projectionist licence are UNVERIFIED (ttNote and licensing) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-39-3021.00-L119-reviewer-sonnet-L119.json",
+          "result": "PASS",
+          "sha256": "89ff5562a17178994f60f14f000067c4428164e94a72975bc0e6f416cb5568d3",
+          "payloadSha256": "c320c9943d5d2bc2df0c6321fcc3c2a9a843dfb7ef1abc16f0c2703319d51f06",
+          "branchPath": "reviews/LEAN/REVIEW-39-3021.00-L119-reviewer-sonnet-L119.json",
+          "driveFileId": "1UdGiJpfD8b5wOLtOtKT3rP1pmfm_XvKy",
+          "receiptSha256": "e8657f775fa9987852405e18264fcf145e8078d786c9c410763c70ed9c0e0b98",
+          "receiptDriveFileId": "1P6wVzcFFDSVKuhFnERmSqLCdz23TIRKa",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-3021.00-L119r2-reviewer-sonnet-L119.json",
+          "result": "PASS",
+          "sha256": "1730e847e46959ce05e0f12132b2002bef70fcf011765d4a9ff4d228184b5800",
+          "payloadSha256": "6df6d6fca76c1cd31e98e057309925a57ab908f60c18812f7310f5b0a005f48a"
+        }
+      }
+    },
+    {
+      "id": "29-1213.00",
+      "title": "Dermatologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L119",
+      "authorBatch": "L119",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1213.00-L119r2.json",
+        "sha256": "9dc24df617d556b7093d658a65b3a31c6d2928687055a424b9f631bcd98a9bb1",
+        "bytes": 68161,
+        "driveFileId": "1ADvCwZlDX76vXq4RT2-77j6xjjyo6aq_",
+        "receiptFile": "LEAN-29-1213.00-L119r2-receipt.json",
+        "receiptSha256": "e6c9f8230e649c5d2a780000a656dd52deb77891d6907cb5e6a14f4503a74877",
+        "receiptDriveFileId": "1Wv935o8N5jK_UXTHfdJcwVWyu7Ob3YgE"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L119",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1213.00-L119r2-reviewer-sonnet-L119.json",
+        "sha256": "e9befd6b553a43b298639807bd95516a3df8948cfdda4167e55912f13341cab2",
+        "branchPath": "reviews/LEAN/REVIEW-29-1213.00-L119r2-reviewer-sonnet-L119.json",
+        "driveFileId": "18E-ThIm-sf0QoaBl37KKSjRo9k8pEZSK",
+        "receiptSha256": "cce10556cb26d7d1a65e5610fadc520baebe724c5fbf7bc03d80b532c26f321d",
+        "receiptDriveFileId": "1e6bRv-b5--gCLJF8CWFYTJH1ZzJlB2l6",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.6, relevance.csv:448). The r1 payload (LEAN-29-1213.00-L119.json, sha256 88829f024e458e9529af154bdff9376edf18c02f16c27716baa3ab00c95c4c54, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were a false \"only recall\", a data-protection statute named without a source, and the review email stated without its contact-email condition. The r2 change (revision {of L119, r 2}): row 17093 lists the 42-day rebook reminder, a hand-set dated contact task (schema.prisma:3302, 3305) and a calendar event, and stays missing (counselling); no statute is named (UNVERIFIED, counsel); the review email needs a contact email (review-solicitation.service.ts:138); rows 17094, 17078 and 17087 quote search results; the Front desk preset cites page.tsx:154-158; productGapsNote explains why certified L118 row 7811 (29-1218.00, non-clinical patient information) is partial while 17078 (clinical health histories, D-395/D-396 (1)) is missing, and the reviewer accepted it; referral 17077 is partial, consistent with L118 7813. Ratings are unchanged. The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it. Rated set: all 16 Core tasks (task_statements.csv:8994-9009); Supplemental 17086 and 17083 are left out. Gaps (from the r2 dossier): 1 partial (17077), 15 missing (17094, 17092, 17091, 17090, 17093, 17095, 17078, 17085, 17089, 17084, 17081, 17079, 17082, 17087, 17088); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1213.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the false 'only recall'; the Data Protection Act named in the ttNote without a source; the review email stated without its contact-email condition; followups.json said there was no L118 physician dossier) were repaired in r2 and in followups-r2.json; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Clinical content (examinations, diagnoses, biopsies, prescriptions, health histories) is held out by D-395, D-396 (1) and OQ-A2-03 and no clinical feature is proposed.",
+          "T&T registration, device licensing, records retention, medicines sales, cosmetic-procedure rules, data protection and licensing are UNVERIFIED (ttNote and licensing, counsel) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1213.00-L119-reviewer-sonnet-L119.json",
+          "result": "PASS",
+          "sha256": "1c31b5a608a1c4eab11365ff18780a82fced9d81275af7d9d9b7ad4c779bb928",
+          "payloadSha256": "88829f024e458e9529af154bdff9376edf18c02f16c27716baa3ab00c95c4c54",
+          "branchPath": "reviews/LEAN/REVIEW-29-1213.00-L119-reviewer-sonnet-L119.json",
+          "driveFileId": "17XWw4zWTfz5GV_TOyEhkm9q6UhY_LUvR",
+          "receiptSha256": "d8b70825074692c51b76cfeabe056aa5b4a1d4075aeb7bd39b6d21d942cd2fdb",
+          "receiptDriveFileId": "1uU92eN6iuMyPKuo2BQPuIrqOSaYoAEzH",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1213.00-L119r2-reviewer-sonnet-L119.json",
+          "result": "PASS",
+          "sha256": "e9befd6b553a43b298639807bd95516a3df8948cfdda4167e55912f13341cab2",
+          "payloadSha256": "9dc24df617d556b7093d658a65b3a31c6d2928687055a424b9f631bcd98a9bb1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L119-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L119)",
+    "sha256": "3a26e5a7a77f6266c776c58c894ad8d09a1536a7d211c0a427fa4d32a8032252",
+    "driveFileId": "1u1tOL5xpQMo5pWS4iLHgrQwU9fy_ZoZq",
+    "receiptSha256": "9bf15b9c2cb6e176d9434cde98294e794106391693b3b39e2269725d2db295e7",
+    "receiptDriveFileId": "1cMx6E5aFmC88-BoKa5y9rEZZvOv6p6ZA",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up row, FU-ATLAS-SCREENING-PROGRAMME (39-3021.00): a cinema's auditoriums, shows and running order per show, a log per show with attendance, and the distributor booking with its key windows; the owner rules first on scope. It cross-references L002 FU-ATLAS-SLOT-CAPACITY and part (2) of the L029 amendment to FU-ATLAS-ENGAGEMENT-RECORD.",
+      "No earlier draft is amended.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L119-followups.json; followups.json (r1) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:593 and :448); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to remove false absolute claims and the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "One new follow-up row, FU-ATLAS-SCREENING-PROGRAMME (39-3021.00): a cinema's auditoriums, shows and running order per show, a log per show with attendance, and the distributor booking with its key windows; the owner rules first on scope. It cross-references L002 FU-ATLAS-SLOT-CAPACITY and part (2) of the L029 amendment to FU-ATLAS-ENGAGEMENT-RECORD.",
+    "No earlier draft is amended.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L119-followups.json; followups.json (r1) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 236,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A133-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 238
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

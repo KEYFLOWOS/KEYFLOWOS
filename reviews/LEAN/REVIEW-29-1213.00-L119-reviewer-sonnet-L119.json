@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L119",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1213.00-L119.json",
+  "sha256": "88829f024e458e9529af154bdff9376edf18c02f16c27716baa3ab00c95c4c54"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ffad874d6a244992f1f646f981f1f258758e975c915283c4a09b937b3d2b2edb"
+ },
+ "result": "PASS",
+ "checked": "Dermatologists 29-1213.00: hash matched; lean_check LEAN_OK. O*NET replayed against the pinned CSVs: 18 tasks (16 Core, 2 Supplemental, 08/2021), every Task ID, statement, type, importance and both line numbers of all 16 rated rows; the 2 left-out Supplemental tasks (17086 3.38, 17083 2.92); 32 software rows (6 Hot, 0 In Demand), the 10 listed rows and all 22 left-out names and line numbers; no emerging task; occupation_data.csv:448; relevance.csv:448 (53.6, B). Status recount by script: 1 partial (17077), 15 missing, 0 covered. Referral partial agrees with L118 29-1218.00 7813 (partial), L102 7795 and L116 7740; consultation to professionals (7814 missing), counselling (7812 missing) and health history (clinical, held out) are rated the same way, and the reverse check (record duties 17078, 17084) is explained by D-395 and D-396 (1), whose text I read at BUILD-MAP-001.md:1400-1401. 122 cited path:line all exist on the commit; read in full: bookings.service.ts:1366-1373 (staff or service is the one resource), booking-form.tsx:245 (staff required in app) vs book/[slug]/page.tsx:966 (staffId || undefined), reminder email needs bookingReminderMins plus Gmail (bookings.service.ts:396-403), deposit invoice only in publicCreateBooking (2532-2541), completion invoice (727, 980-1006), rebook reminder (87, 524-528; Complete only on CONFIRMED, booking-detail-drawer.tsx:656-663; Today panel hidden at operations none, command-center/page.tsx:384, 454-456), review-solicitation.service.ts:38-44, 144, 216-228 (every booking.completed whose contact has an email, not price-dependent), quote accept at public link (commerce.controller.ts:1254-1269), ConsentRecord types (schema.prisma:11397), network-tab-panel.tsx imported by no page and crm_network deferred (v1-modules.ts:161), healthcare-privacy tier default STANDARD and zero web callers, site intake route JSON text only (site.controller.ts:589-615), documents.controller.ts:21 (operations write held only by the owner), Staff and Front desk presets (page.tsx:126, 139-158), approval-request.service.ts:16-19, flow-router.service.ts:77-79, booking.* emitters (bookings.service.ts:691, 713, 735, 760, 1939) and the flow bridge (event-emitter-flow-bridge.service.ts:32), PROGRAMME-PLAN ids at all 15 cited lines (all todo), WORK-LEDGER OQ-A2-02, -03, -07. Absolute claims reproduced: term searches (biops, melanom, lesion, psoria, acne, laser, chemical peel, botox 0; dermat 3, patholog 3, aesthetic 3, nevi 127 lines in 36 files, skin 141 in 71 files) match exactly; onboarding matcher replay (dermatology terms to Consulting, medical spa to Salon); no booking path touches stock. ownedEvents ['booking.'] has real emitters. Clinical content is held out under D-395, D-396 (1) and OQ-A2-03 and no clinical feature is proposed. No data is called regulated and no statute or licence is asserted. Truncation scan of every string clean.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "No wrong O*NET fact, wrong status, false product claim or missing field found. Rating rule applied consistently, clinical rows missing by ruling, referral partial consistent with L118 29-1218.00 7813.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "No follow-up row in this dossier beyond references; every FU id cited exists in an earlier followups file or WORK-LEDGER (script check, 21 ids). FU-ATLAS-SCREENING-PROGRAMME is cinema-only and does not touch this occupation. Clinical gaps are correctly not drafted (D-395, D-396 (1), OQ-A2-03).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote says 'the product's only recall is the fixed 42-day rebook reminder', and row 17093 'Not held: a recall per patient at the interval the dermatologist sets'. A dated task with a due date and reminder on the patient's contact (use-contact-actions.ts:217-221, which row 17077 itself uses) is a hand-set recall per patient at any interval. What is missing is an automatic recall at an interval per service (L036 REBOOK-INTERVAL). Status unchanged (counselling, missing).",
+   "fix": "Say 'the only automatic recall' and that a dated contact task can be set by hand."
+  },
+  {
+   "severity": "minor",
+   "text": "ttNote names the Data Protection Act as a topic not checked. It asserts nothing, so no hold, but a named statute without a cited source drew a minor note in L118. The repo already cites it (docs/reconstruction/programme-designs/RECORD-DISCLOSURE-REGISTER-DRAFT.md:49; WORK-LEDGER.json:8098).",
+   "fix": "Cite one of those paths or drop the statute name."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement and row 17087 say the review request goes 'to the booking's contact'. The email is scheduled only when that contact has an email address (review-solicitation.service.ts:38-44, 140). It is not tied to price anywhere in the text, which is correct; only the invoice draft depends on a priced Service.",
+   "fix": "Add 'with an email address'."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 'there is no L118 physician dossier (L118 is 43-4021.00)'. L118 also holds LEAN-29-1218.00, whose row 7813 (referral, partial) is the consistency anchor for row 17077; the ratings agree.",
+   "fix": "Correct the sentence and name L118 29-1218.00 row 7813 beside L102 7795 and L116 7740."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L119",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1213.00-L119r2.json",
+  "sha256": "9dc24df617d556b7093d658a65b3a31c6d2928687055a424b9f631bcd98a9bb1"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "3a26e5a7a77f6266c776c58c894ad8d09a1536a7d211c0a427fa4d32a8032252"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1213.00-L119-reviewer-sonnet-L119.json",
+  "sha256": "1c31b5a608a1c4eab11365ff18780a82fced9d81275af7d9d9b7ad4c779bb928",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of r2 against r1, field by field on origin/main c29862dc1 (unchanged); unchanged rows not re-reviewed",
+ "result": "PASS",
+ "checked": "Dermatologists r2: hashes matched, lean_check LEAN_OK. Field-by-field diff r1 to r2: changes confined to batch, revision, productGapsNote, rows 17093, 17094, 17078, 17087, approvals[3], ttNote, scopeStatement, roleAccess rows 6-8 and roleAccessNote, timing.r2Utc; all listed in revision.changes; counts unchanged (1 partial, 15 missing, recounted). New cites read: review-solicitation.service.ts:138 is 'if (!contact?.email) return false' (the email is not tied to price); ContactTask.dueDate and remindAt at schema.prisma:3302, 3305; KeyInboxInsight.keyFindings at schema.prisma:12001 is the only 'finding' match (and 'prescri'/'diagnos' match only GenomeRecommendation.diagnosis); healthcare-privacy.controller.ts:69 is the only updatePrivacyTier caller; bookings module has 0 stockMovement or inventoryStock lines; Front desk preset code at team/page.tsx:154-158 (bookings and crm only); concierge matcher callers as for the projectionists (622, 687, 958; conciergeDetectType uncalled; intake-chat-step.tsx imported by no file). Row 17093 now lists the 42-day reminder, a hand-set dated contact task with remindAt and a calendar event, 'not held' restated as a per-service automatic recall; status stays missing (counselling). The statute name is gone from ttNote and nothing is asserted. 7811 vs 17078: L118 7811 reads 'collect, record and maintain patient information, such as medical histories, reports, or examination results' and was rated partial on the non-clinical contact data it also names; 17078 is 'record patients' health histories' only, clinical and held out by D-395 and D-396 (1), so missing is consistent and the explanation holds. Truncation scan clean.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All r1 minors addressed ('only recall' corrected, statute removed, review email needs a contact email, L118 sentence fixed). Approval row 4 no longer says 'only'. The 7811 versus 17078 distinction is sound. No new false claim found.",
+   "fix": "none"
+  }
+ ]
+}

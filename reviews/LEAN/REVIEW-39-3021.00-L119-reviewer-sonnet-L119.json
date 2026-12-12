@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L119",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3021.00-L119.json",
+  "sha256": "c320c9943d5d2bc2df0c6321fcc3c2a9a843dfb7ef1abc16f0c2703319d51f06"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ffad874d6a244992f1f646f981f1f258758e975c915283c4a09b937b3d2b2edb"
+ },
+ "result": "PASS",
+ "checked": "Motion Picture Projectionists 39-3021.00: hash matched; lean_check LEAN_OK. O*NET replayed against the pinned CSVs: 17 tasks (11 Core, 6 Supplemental, 08/2020), every Task ID, statement, type, importance and both line numbers of all 12 rated rows; the 5 left-out Supplemental tasks and their importances; 11 software rows (8 Hot, 0 In Demand), the 6 listed rows and the 5 left-out names; emerging_tasks.csv:240-241; occupation_data.csv:593; relevance.csv:593 (52.7, B); CSV sha prefixes. Status recount by script: 2 partial (8039, 8048), 10 missing, 0 covered; no scheduling or record duty rated missing (8040 follows a schedule, 8046 is live operation on cue). Every cited path:line (83) exists on the commit and the key ones were read: calendar.controller.ts:448-450 (bookings write), create-event-dialog.tsx:165-174 (no contact or assignee; no web caller passes assigneeId to a contact task or calendar event), bookings.service.ts:1366-1373 (staff-less Service is the resource), commerce.controller.ts:1588-1600 (Gmail send at revenue write, to/subject/body only), event-drawer.tsx:303-306 (Mark done), documents.controller.ts:21 (operations write; only the manager is given it), business-assets.controller.ts:19 and the asset panel form, plans.ts:357 (FREE warehouses 0) and 405/453 (paid), marketplace.controller.ts:531-542, v1-modules.ts rows 222/235/306/512/817/488, Staff preset page.tsx:114/126. Absolute claims reproduced: the term searches (projectionist, xenon, kdm, dcp, theater, auditorium 0; projector 1, cinema 3, movie 1, theatre 1, screening 4, showtime 2, film 116 lines in 19 files, reel 24 in 14 files) match exactly; the onboarding matcher replay sends cinema, movie theatre, film screening and projection to Consulting; no emit in calendar-query.service.ts or the calendar controller, and calendar_event.* come from the Google Calendar connector (google-calendar.connector.ts:244, 260), so ownedEvents [] is honest. roleAccess, approvals and money-limit text agree with the code and with the Autonomy and Authority Grants facts. ttNote and licensing state nothing unsourced (no film classification, licence or safety rule asserted). No hidden module is called unreachable or counted as coverage. Truncation scan of every string clean.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "No wrong O*NET fact, wrong status, false product claim or missing field found. All rows, the journey, roles, approvals, ownedEvents (empty, with reasons) and licensing check out against c29862dc1.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-SCREENING-PROGRAMME is new. WORK-LEDGER on main (361 follow_ups, 106 in_flight, 171 owner_queue) has no row for a cinema, show, screening or film booking; the author's keyword hits (projector, projection, skin, lamp) are all unrelated and re-verified. No followups.json, followups-r2.json or followups-r3.json in /home/user/work/lean-L0*, lean-L1* or rp-dossier-purpose contains cinema, auditorium, showtime, running order or key validity. The nearest drafts do not cover it: L060 BROADCAST-PROGRAMME-LOG (a station's slots, as-run log, rights register; its owner ruling is about radio and TV audience), L002 SLOT-CAPACITY (seats and named resources on a bookable slot), L029 ENGAGEMENT-RECORD run-of-show amendment (a DJ gig), L020 COUNTER-CHECKOUT count per performance. The per-show log with interruptions, minutes lost and lamp hours, and the distributor film booking with key windows, have no earlier draft. No hold; owner ruling first on scope is stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The follow-up row cross-references BROADCAST-PROGRAMME-LOG and COUNTER-CHECKOUT but not L002 FU-ATLAS-SLOT-CAPACITY (seats and named resources per slot, with its L003 and L106 attendance and roster amendments) or the L029 ENGAGEMENT-RECORD run-of-show amendment, which overlap part (1) (auditoriums with seats) and part (2) (running order).",
+   "fix": "Add one sentence to the row note naming SLOT-CAPACITY and the L029 run-of-show amendment as related, and say which parts stay new."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 'there is no L118 physician dossier (L118 is 43-4021.00)'. L118 also holds LEAN-29-1218.00 (obstetricians and gynecologists, r1 and r2, reviewed). No row or status here depends on it.",
+   "fix": "Correct the sentence when filing the draft."
+  },
+  {
+   "severity": "minor",
+   "text": "The Asset Registry form has a URL field as well as name, provider, identifier, owner and expiry (asset-registry-panel.tsx:110-118); the rows list the other five. No effect on any status.",
+   "fix": "Optional: add URL to the field list."
+  }
+ ]
+}

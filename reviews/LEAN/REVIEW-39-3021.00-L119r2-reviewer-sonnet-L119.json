@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L119",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3021.00-L119r2.json",
+  "sha256": "6df6d6fca76c1cd31e98e057309925a57ab908f60c18812f7310f5b0a005f48a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "3a26e5a7a77f6266c776c58c894ad8d09a1536a7d211c0a427fa4d32a8032252"
+ },
+ "priorReview": {
+  "file": "REVIEW-39-3021.00-L119-reviewer-sonnet-L119.json",
+  "sha256": "89ff5562a17178994f60f14f000067c4428164e94a72975bc0e6f416cb5568d3",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of r2 against r1, field by field on origin/main c29862dc1 (unchanged); unchanged rows not re-reviewed",
+ "result": "PASS",
+ "checked": "Projectionists r2: hashes matched, lean_check LEAN_OK. Field-by-field diff r1 to r2: changes confined to batch, revision, productGaps 8029, 8031, 8039, 8046 (and their followUp ids to followups-r2.json), approvals[2], records[0], scopeStatement, timing.r2Utc and productGapsNote; every change is listed in revision.changes; counts unchanged (2 partial, 10 missing, recounted). New cites all read: tasks-tab.tsx:323-327 is the AssigneeSelect on a project task and projects is deferred (v1-modules.ts:512); no web caller of addContactTask or createCalendarEvent passes an assignee (use-contact-actions.ts:217-221, tasks/page.tsx:64, create-event-dialog.tsx:165-174); onboarding-concierge.service.ts:622 is the only matchIndustryTemplate call, reached from detectBusinessType (687, 958 via generateConciergeResponse and getWelcomeMessage); web callers of those routes are conciergeDetectType (client.ts:10739, no caller) and intake-chat-step.tsx:27, 60, imported by no file; row 8031 now says a projector can be an Asset Registry entry, true. Remaining 'no v1 record' phrasings carry 'beyond free text' or name the deferred Events module. Truncation scan clean (all string ends are complete phrases).",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All r1 minors addressed: the 'can only be free text' claims in 8029, 8031, 8046 are restated and no longer absolute; 'no projector is a v1 record' corrected; the assignee claim now names the deferred project task picker; matcher callers are named and true. FU-ATLAS-SCREENING-PROGRAMME now cites L002 SLOT-CAPACITY and the L029 run-of-show amendment, which I confirmed is part (2) of the L029 amendment to FU-ATLAS-ENGAGEMENT-RECORD (lean-L029/followups.json). Title drops 'can only'; the L118 sentence is corrected. No new false claim found.",
+   "fix": "none"
+  }
+ ]
+}
