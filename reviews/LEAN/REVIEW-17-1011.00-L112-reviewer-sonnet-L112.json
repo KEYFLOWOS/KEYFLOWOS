@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L112",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-1011.00-L112.json",
+  "sha256": "48c1b3c86a3a40c8f416208bd398495b123f691a16c977290c2dc455bd081166"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c27f956e0d62d3395b2338ab5d4fd6abc0d032ce7a562c4c4fa2aaf598c5b404"
+ },
+ "result": "PASS",
+ "checked": "Architects (17-1011.00). Hashes of both payloads and followups.json matched the brief; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: all 25 task ids, statements, Core type, importances (task_statements.csv:2973-2997, task_ratings IM rows), 18 tool rows (software_skills.csv, example and category per row), 71 software rows (12259-12329), description row occupation_data.csv:149, no emerging task, relevance.csv:149; the 25 gap rows match the 25 duties, recount 13 partial and 12 missing. Product: every path:line (about 180 refs) re-read with git show or a git archive of origin/main c29862dc1 and of the author's 3603e636e; each guard, scope, event emitter, schema model and hidden-module key read against packages/shared/src/v1-modules.ts (projects, contracts, time_tracking, procurement, presence_pages, marketing, advanced_crm, crm_network, assets are never counted as coverage and are never called unreachable). Absolute claims tested against code: no Gmail attachment (SendGmailMessageDto), rich-text composer, no attendee or contact in the event dialog, no recurrence in event dialog or booking form, Complete only on CONFIRMED, the in-app booking form requires staff, no document contact link (DocumentInstance), generator needs operations write (documents.controller.ts:21) and the Architect role holds operations write plus settings read, 'no v1 upload is filed against a contact, quote, booking or job' (uploads and contact scan reads: the scan does not store the image). roleAccess, approvals, ownedEvents (quote. has emitters at commerce.service.ts:2477, 2480, 3431) and licensing (UNVERIFIED, nothing stated) read. Follow-ups: FU-ATLAS-CONTRACT-ADMINISTRATION searched against WORK-LEDGER follow_ups, research followups, every followups*.json and amendsDrafts in lean-L0* and lean-L1* (tender, bid, certificate, observation, instruction, variation, defects, architect): no existing draft covers it; PROGRESS-CLAIM (L061) is the builder side, SITE-DIARY the contractor's log, MD-PROC-SUPPLIER-QUOTES-SERVER is for the business's own purchases.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong or fabricated fact, false product claim or missing field found. Every O*NET fact, row number and count reproduces by script; every cited path:line exists and says what the row says at 3603e636e.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rating judgement, not a fact error. 20484 (site observation) is partial on 'the visit schedule' although a visit is a physical act and its siblings 24016 and 20487 are missing; the event dialog and booking form have no recurrence, so the partial rests on one-off events and notes around the act. 20485 and 20480 likewise rest on contacts, bills, events and bookings around a judgement or supervision act. The count 13 partial and 12 missing is as stated and the rows are alike for free-text recording duties (130, 131, 138, 139, 140, 19594, 19595).",
+   "fix": "Optional: say in productGapsNote that 20484, 20485 and 20480 are the three borderline partials."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote says the authority matrix holds spend tiers (off by default, authority-matrix.types.ts:95-101, correct) but omits the money limits a business can set today: Settings > Autonomy 'Max daily spend (TTD)' (enforced on KEY) and Settings > KEY AI > Authority Grants Max Amount (stored, not enforced for members). moneyLimit null is still right.",
+   "fix": "Add the two settings to approvalsNote."
+  },
+  {
+   "severity": "minor",
+   "text": "The upload sentence repeated in nine rows reads 'v1 uploads include ...', which is open-ended and so not written as complete. Other file inputs exist (contact CSV import, product import, bank reconciliation page); none files a document on a contact, quote, booking or job (the business-card scan reads the image and does not store it, crm-import.service.ts:672-684). An expense receipt can sit on an expense linked to a client (expense-form-sidesheet.tsx:1002-1008), so 'none of them filed on a client's record' is true for drawings and documents, not literally for receipts.",
+   "fix": "Optional wording: 'no v1 upload is a document filed on a client's record'."
+  },
+  {
+   "severity": "minor",
+   "text": "Cite drift only: origin/main is now c29862dc1 (PR #582). The quote.created emit cited as commerce.service.ts:3431 is at 3443 there (correct at 3603e636e); quote.sent 2477 and quote.accepted 2480 are unchanged; schema.prisma Quote and QuoteItem line positions are unchanged.",
+   "fix": "none needed if the record names the pinned commit; else update 3431 to 3443."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-CONTRACT-ADMINISTRATION is new: no filed or drafted row holds a tender record, instructions, certificates or practical completion. Its relations are stated correctly (L061 PROGRESS-CLAIM point 2 sends a valuation to the client's architect to certify; SITE-DIARY is the builder's log; DELIVERABLE-REVISION, RECORD-FILING and the RR-CHANGE-ORDER-APPROVE-COMMAND plan item exist at the cited places; 'contract.' routes to CONTRACT_ADMINISTRATOR at flow-signal/flow-router.service.ts:32). Suggestion: point (1) overlaps in mechanics with planned MD-PROC-SUPPLIER-QUOTES-SERVER (request quotes, compare, choose), so the note could say to share that engine.",
+   "fix": "Optional note line; no change needed for novelty."
+  }
+ ]
+}

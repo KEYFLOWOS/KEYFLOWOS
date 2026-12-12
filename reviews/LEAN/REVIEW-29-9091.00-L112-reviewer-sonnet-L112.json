@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L112",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-9091.00-L112.json",
+  "sha256": "8c50614c46d485ec0d8ee44998dbce0dbcfebfa48110e60e06278f42fbe5c88b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c27f956e0d62d3395b2338ab5d4fd6abc0d032ce7a562c4c4fa2aaf598c5b404"
+ },
+ "result": "PASS",
+ "checked": "Athletic Trainers (29-9091.00). Hashes of both payloads and followups.json matched the brief; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: all 22 listed task ids, statements, Core or Supplemental type, importances and rows (task_statements.csv:9930-9952, task_ratings IM rows); 23 tasks, 20 Core and 3 Supplemental, with 18693 (row 9951) correctly left out; 18692 at 3.71 is above 7 of the 20 Core and equal to 4227 (recounted by script); 10 tool rows (software_skills.csv:24321-24335, 15 rows); emerging task emerging_tasks.csv:199; description occupation_data.csv:504; relevance.csv:504; 22 gap rows match the 22 listed duties, recount 11 partial and 11 missing. Product: every path:line (about 190 refs) read at origin/main c29862dc1 and 3603e636e, including bookings.controller guards, event-drawer.tsx:104, 136-138, 302-306, booking-detail-drawer.tsx:656-664, the slot check bookings.service.ts:1371-1383, reminders 396-452, the review request on booking.completed, Inventory and Add Stock Record scopes (storefront write; Sales hub door at revenue read), Free plan warehouses: 0 (plans.ts:357 inside FREE 320-369), Asset Registry (content write via HiddenModuleWrites, updateBusinessAsset has no web caller), ContactRelationship API-only (network-tab-panel imported by no page), the privacy tier PUT with no web caller, and every hidden-module key. D-395, D-396 (1) and (5), OQ-A2-02, OQ-A2-03 and OQ-A2-07 read at BUILD-MAP-001.md:1400-1401 and WORK-LEDGER.json:9180, 9188, 9220: health data is not called 'regulated' anywhere (regulatedIndustry is the product's checklist flag, trinidad-compliance-rules.ts:60-67), licensing and T&T are UNVERIFIED with nothing stated, and no clinical feature is proposed. roleAccess: only the Head athletic trainer (operations write plus settings read) and the owner use the generator; the trainer cannot send Gmail (revenue read) and the rows say so. ownedEvents booking. has emitters (bookings.service.ts:691, 713, 735, 760, 1939) and a flow-bridge pattern. Rating rule applied row by row; physical and clinical acts (4221, 4222, 4223, 4224, 4235, 4237, 4239, 23925, 4232, 4225, 4234) are missing; compared with L074 346, L080 4261 and L101 for partials. Follow-ups: FU-ATLAS-TRAINING-PROGRAMME searched against WORK-LEDGER follow_ups, research followups, every followups*.json and amendsDrafts in lean-L0* and lean-L1*, the L003 fitness dossier (4566 and 4565 rated partial, only SERVICE-RECORD and SERVICE-CONSENT amended), MEMBERSHIPS, SLOT-CAPACITY, GROUP-CLASSES, ROUTINE-CHECKLIST, CLIENT-MENU-PLAN and the L106 animal-trainer SERVICE-RECORD amendment: no draft holds a programme with phases, sessions by day and exercises with sets and load.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong or fabricated fact, false product claim or missing field found in the dossier. O*NET facts, counts and every cited line reproduce; clinical rows follow D-395 and D-396 and nothing health-related is called regulated without a source.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Wrong path in followups.json, FU-ATLAS-TRAINING-PROGRAMME note: 'training.' routes to SAAS_LMS_TRAINING_ADMINISTRATOR at apps/server/src/modules/flow-signal/flow-router.service.ts:35, not at apps/server/src/modules/key-cortex/flow-router.service.ts:35 (no such file at c29862dc1 or 3603e636e). The fact is true; the path is wrong.",
+   "fix": "Correct the path to flow-signal/flow-router.service.ts:35 before the row is filed."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-TRAINING-PROGRAMME says a programme 'can only be free text in a dated contact note or an email'. It can also sit in a booking's notes, a calendar event's description, or a generated business document that keeps versions (no client link). The substance holds (no programme, exercise or session-plan record), but the list is narrower than the product.",
+   "fix": "Reword to 'free text in a contact note, a booking's notes, an event description or an email'."
+  },
+  {
+   "severity": "minor",
+   "text": "Novelty note: the row builds on L003 SERVICE-RECORD and CLIENT-MENU-PLAN but does not cite the L106 animal-trainer amendment of FU-ATLAS-SERVICE-RECORD (a training plan with goals and skills, skills and level reached per session against the plan, homework sent to the owner), which has the same plan-then-session shape. It does not cover the human exercise programme (phases, exercises with sets, repetitions and load, versions), so the row stands as new.",
+   "fix": "Add the L106 amendment to the note's 'build with' list."
+  },
+  {
+   "severity": "minor",
+   "text": "Rating judgement, not a fact error. 4226 (rehabilitation programmes with physicians) is partial on session bookings while scopeStatement says rehabilitation programmes are 'rated missing or not held by ruling' and 4222 is missing on the same booking-around-an-act reasoning; reviewed L080 4261 and L074 346 rated the scheduling side partial, so there is precedent. 4230 (travel) is partial on coverage bookings, a physical act with a booking around it, while 4232 and 4237 are missing. Recount by script is 11 partial and 11 missing as stated.",
+   "fix": "Optional: reword scopeStatement so 4226 is named as the partial exception, and name 4226 and 4230 as the borderline partials."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote omits the money limits a business can set today: Settings > Autonomy 'Max daily spend (TTD)' (enforced on KEY) and Settings > KEY AI > Authority Grants Max Amount (stored, not enforced for members). moneyLimit null stays right.",
+   "fix": "Add the two settings to approvalsNote."
+  },
+  {
+   "severity": "minor",
+   "text": "The repeated upload sentence says 'v1 uploads include ...', which is open-ended, so not written as complete; other file inputs exist (contact CSV import, product import, bank reconciliation page) and none files a document on a contact or booking. D-395 also keeps uploads of medical documents out of a healthcare business.",
+   "fix": "none required."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: roleAccess gives the Athletic trainer no operations entry, so only the Head athletic trainer (operations write, settings read) drafts the prevention programme, the emergency plan and the Insurance Claim Checklist; the trainer's Gmail rows are sent by revenue write holders. FU-ATLAS-TRAINING-PROGRAMME is otherwise new: not covered by any existing draft, the plan items MD-REV-PLANS-SERVER (memberships) or H1 and MD-HR rows, or the L003 fitness dossier.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,154 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A127-r1",
+  "ledgerSequence": "A127",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L112",
+  "timestampUtc": "2026-12-12T17:05:42Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L112",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "17-1011.00",
+    "29-9091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-1011.00",
+      "title": "Architects, Except Landscape and Naval",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L112",
+      "authorBatch": "L112",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-17-1011.00-L112.json",
+        "sha256": "48c1b3c86a3a40c8f416208bd398495b123f691a16c977290c2dc455bd081166",
+        "bytes": 67259,
+        "driveFileId": "11a5Ph7DLYSReJuFfcZRumB8cOoWsCbNL",
+        "receiptFile": "LEAN-17-1011.00-L112-receipt.json",
+        "receiptSha256": "53ffbaf755f5366ac6340c6cfa6d0af509f3246754233b692561f30f2133c946",
+        "receiptDriveFileId": "1T6CDAFvhSPAcCRJe_IQgkgpFovl6h6f-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L112",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-1011.00-L112-reviewer-sonnet-L112.json",
+        "sha256": "12b19a95fbcc10a6bf7f56b9546df2248aaae85cc8ab3183943f0e3f4a7f23b1",
+        "branchPath": "reviews/LEAN/REVIEW-17-1011.00-L112-reviewer-sonnet-L112.json",
+        "driveFileId": "1m6dhssBl4VXQoxW4pt9gbWRTeAdsBpAc",
+        "receiptSha256": "2dbacc849646877cf60b99d21c59d5d7057b728b33a7ed6e298774e59f776d77",
+        "receiptDriveFileId": "1RFeCqXcBjyajrHJqmj8U2RcBqzP1aGlQ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 54.8, relevance.csv:149). Rated set: all 25 tasks, every one Core; this occupation has no Supplemental task, none left out. Rating rule stated in productGapsNote (a physical, clinical or design act is missing unless keeping a record or schedule is itself part of the duty). Gaps (from the dossier): 13 partial (20481, 134, 20484, 131, 20480, 130, 138, 20485, 19595, 20482, 19594, 139, 140), 12 missing (20479, 19596, 20483, 136, 20486, 20488, 19592, 24016, 19591, 20487, 19593, 19590); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: the partial ratings of 20484, 20485 and 20480 are borderline (each rests on events, bookings, contacts or notes around a physical or judgement act); the count of 13 partial and 12 missing is as stated.",
+          "Reviewer minor, left as a note: the wording \"only free text in a note or email\" is narrower than the product.",
+          "Reviewer minor, left as a note: approvalsNote omits Settings > Autonomy \"Max daily spend (TTD)\" and the Authority Grants Max Amount; moneyLimit null stays right.",
+          "Reviewer minor, left as a note: cite drift only: the quote.created emit is at commerce.service.ts:3443 on current main (3431 at the pinned commit 3603e636e4, where it is correct).",
+          "The reviewer's other minor (the open-ended 'v1 uploads include ...' sentence) and its suggestion to share the supplier-quotes engine with FU-ATLAS-CONTRACT-ADMINISTRATION point (1) stay in the review file as backlog."
+        ]
+      }
+    },
+    {
+      "id": "29-9091.00",
+      "title": "Athletic Trainers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L112",
+      "authorBatch": "L112",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-9091.00-L112.json",
+        "sha256": "8c50614c46d485ec0d8ee44998dbce0dbcfebfa48110e60e06278f42fbe5c88b",
+        "bytes": 64915,
+        "driveFileId": "15Id-OKvLc0qon2GaSBqljNuYAWwWRj3_",
+        "receiptFile": "LEAN-29-9091.00-L112-receipt.json",
+        "receiptSha256": "f9d771c44f02afa953784c1d8f4c7a628fb5e505d81b3c0f778715578165878e",
+        "receiptDriveFileId": "1Cwj5iqPQV3oncY2emBLl6NGF_h1ep7ns"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L112",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-9091.00-L112-reviewer-sonnet-L112.json",
+        "sha256": "e2e06f13f2fcf563c6be84d13f6e31f321eeb4bd7c32496995e1f58c8571635f",
+        "branchPath": "reviews/LEAN/REVIEW-29-9091.00-L112-reviewer-sonnet-L112.json",
+        "driveFileId": "1AMLV6koDPG5ODqQ-c4L58udnH-r8b0oC",
+        "receiptSha256": "f3498bdec270adc06516d04c54505c06b46881088da5b3dbcba510813daef19a",
+        "receiptDriveFileId": "1qZNFNUtP-Cv8gjOTh5cEX-zJo5Iyclrb",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 54.8, relevance.csv:504). Rated set: all 20 Core tasks and the 2 Supplemental tasks that leave a business record (18692 insurance claims, 4238 supplies and equipment): 22 of 23 tasks; the Supplemental task 18693 (teaching sports medicine courses) is left out with its reason. Rating rule stated in productGapsNote (a physical or clinical act is missing unless keeping a record or schedule is itself part of the duty). Clinical rows are missing under owner rulings D-395 and D-396. Gaps (from the dossier): 11 partial (18691, 4231, 4226, 4230, 4228, 4227, 4236, 4229, 4233, 18692, 4238), 11 missing (4221, 4225, 4222, 4223, 23925, 4224, 4232, 4235, 4237, 4239, 4234); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: the partial ratings of 4226 (rehabilitation programmes, partial on session bookings) and 4230 (travel, partial on coverage bookings) are borderline; the count of 11 partial and 11 missing is as stated.",
+          "Reviewer minor, left as a note: the wording \"only free text\" (a programme only as free text in a contact note or an email) is narrower than the product (a booking's notes, an event description).",
+          "Reviewer minor, left as a note: approvalsNote omits Settings > Autonomy \"Max daily spend (TTD)\" and the Authority Grants Max Amount; moneyLimit null stays right.",
+          "Clinical rows are missing under owner rulings D-395 and D-396; the reviewer found nothing health-related called regulated without a source.",
+          "Supplemental task 18693 (teach sports medicine courses) is left out with a reason: instruction like Core task 4233, whose gap is cited there.",
+          "The reviewer's other minors (the open-ended 'v1 uploads include ...' sentence; the L106 FU-ATLAS-SERVICE-RECORD amendment to add to the training-programme note's 'build with' list) stay in the review file as backlog."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L112-followups.json",
+    "sourceFile": "followups.json (batch folder L112; the batch's only followups file)",
+    "sha256": "c27f956e0d62d3395b2338ab5d4fd6abc0d032ce7a562c4c4fa2aaf598c5b404",
+    "driveFileId": "1ERvduLR1W98Gu9X3iCTo8mxvIp_LOnhK",
+    "receiptSha256": "7cc92c994bdc219d92acb2cb277659e588960e7d23d5c85ef635fdb1cd98ff2e",
+    "receiptDriveFileId": "1oLSMhlzAKyirJiM-tDulMoEqetrMRn4J",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Two new follow-up rows, both accepted as new by the reviewer:",
+      "FU-ATLAS-CONTRACT-ADMINISTRATION: tenders, site observation reports, instructions and variations, and payment, completion and defects certificates (architect tasks 134, 20484, 138, 139). It differs from FU-ATLAS-PROGRESS-CLAIM, which is the builder's side.",
+      "FU-ATLAS-TRAINING-PROGRAMME: a non-clinical conditioning programme per client or squad, with sessions, exercises and sets, sent and versioned, and session completion (athletic trainer task 4229). Reviewer minor: its cite of the flow router should be flow-signal/flow-router.service.ts:35, not key-cortex.",
+      "followups.json is the batch's follow-up file. Cites were checked at origin/main 3603e636e4."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:149 and :504); tier B counts as tier A does in v1_leanCertified.",
+    "Both dossiers were certified from r1 with a single PASS review each; there is no r2 and no hold. The PASS reviews are kept in reviews/LEAN.",
+    "Two new follow-up rows, both accepted as new by the reviewer:",
+    "FU-ATLAS-CONTRACT-ADMINISTRATION: tenders, site observation reports, instructions and variations, and payment, completion and defects certificates (architect tasks 134, 20484, 138, 139). It differs from FU-ATLAS-PROGRESS-CLAIM, which is the builder's side.",
+    "FU-ATLAS-TRAINING-PROGRAMME: a non-clinical conditioning programme per client or squad, with sessions, exercises and sets, sent and versioned, and session completion (athletic trainer task 4229). Reviewer minor: its cite of the flow router should be flow-signal/flow-router.service.ts:35, not key-cortex.",
+    "followups.json is the batch's follow-up file, recorded as LEAN-L112-followups.json. Cites were checked at origin/main 3603e636e4."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 222,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A126-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 224
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
