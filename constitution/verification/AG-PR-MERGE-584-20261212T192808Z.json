@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T19:28:08Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 584,
+  "prTitle": "feat(commerce): pre-harden non-commerce Invoice money readers for Decimal (Wave 37n-prep, EG-018)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/584",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave37n-prep-invoice-decimal-coercion-eg018",
+  "headRefOid": "44ec53cf7b0e4952f394421c26f9c2dcd66b7f56",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
