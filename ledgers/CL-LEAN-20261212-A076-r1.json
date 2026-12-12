@@ -1,0 +1,193 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A076-r1",
+  "ledgerSequence": "A076",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L061",
+  "timestampUtc": "2026-12-12T09:31:43Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L061",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9021.00",
+    "35-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9021.00",
+      "title": "Construction Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L061",
+      "authorBatch": "L061",
+      "payload": {
+        "file": "LEAN-11-9021.00-L061r3.json",
+        "sha256": "bcbb891779059e44059c0d221ff826ed6b6b8117f50e1cafec9189f04e1379b0",
+        "bytes": 54502,
+        "driveFileId": "1LXMGP4sMXHBAOGo5nXPmBsxex4QusfNl",
+        "receiptFile": "LEAN-11-9021.00-L061r3-receipt.json",
+        "receiptSha256": "c655cd624b3b9a25f3d28896547fe3468b60a86b5735bd417a0cc111a1cddd5f",
+        "receiptDriveFileId": "1_pS73TTs3yMTXJhGKHNXNBJdQO9z9DgG"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L061",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9021.00-L061r3-reviewer-sonnet-L061.json",
+        "sha256": "1a284df2272c2b5bae427ff5a7eef452e4cf0d2a9a6f2c65bc06d9710eb9572b",
+        "branchPath": "reviews/LEAN/REVIEW-11-9021.00-L061r3-reviewer-sonnet-L061.json",
+        "driveFileId": "1tpFVzeJFTIa4us2J3Y9WQNqu6W5VK6c8",
+        "receiptSha256": "0408744c5202c6a18d7822b5c4040f2a131d112513fe22a4b9a11f9b53ecdcf8",
+        "receiptDriveFileId": "1HJocQvcSUL6tDZ-1Nt6U_R5w_eujqxtr",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. The r1 payload (LEAN-11-9021.00-L061.json, sha256 0276d4fdce9e8f99400b506059e2f94c3563fb8a4a27ac8044685c07b3efa99a, not certified) was held by the same reviewer: rows 20332, 3326, 20340, 3315 and 20335, the projects roleAccess row, the Job (project) file record basis and ownedEventsNote called Projects hidden, while it is reachable today: NAV-B-HIDE is not applied (apps/web/src/lib/nav-config.ts:82), Work > Projects is in the nav (nav-config.ts:334), and the gate's route /app/projects only redirects to the real page /app/work/projects (apps/web/next.config.ts:232-233). Coordinator ruling: under authoring/LEAN_BRIEF.md line 54, V1_HIDDEN_MODULES is the gate, so Projects (defer-v1plus, V1.2) never counts as coverage and the ratings stand; the fix is wording: 'deferred by the v1 gate; reachable today under More; the gate's route list misses /app/work/projects'. r2 (LEAN-11-9021.00-L061r2.json, sha256 f53c0e73315dc58f9ae7ef973d6aa79b7d36198753e4767f6c7a592c5ae6778c, not certified) applied that wording and also fixed minors: settings read added as the door to the document generator and Asset Registry, the expense form's Project selector cited, and the loose 'only' dropped on the booking and BusinessAsset field lists; ratings unchanged. The same reviewer passed r2 with one minor: the record basis called the draft FU-ATLAS-HIDE-ROUTE-GAP new. r3 (revision {of L061r2, r 3}): FU-ATLAS-HIDE-ROUTE-GAP was withdrawn as a duplicate of the filed WORK-LEDGER row NAV-B-HIDE-ALIASES (docs/reconstruction/WORK-LEDGER.json:5898, P1, todo, D-405 (a)) and references were repointed to it and to followups-r3.json; nothing else changed. The same reviewer passed r3 by delta recheck. The r1 HOLD review is kept as notes.holdReview and the r2 PASS as notes.priorReview (the ledger schema has no field for a second prior review). Pre-certification fix, not a supersession: 11-9021.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r2 recheck minor (record basis called FU-ATLAS-HIDE-ROUTE-GAP new) fixed in r3 by repointing to WORK-LEDGER NAV-B-HIDE-ALIASES."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9021.00-L061-reviewer-sonnet-L061.json",
+          "result": "HOLD",
+          "sha256": "f92764cb8672a27b9a63a5fb98cbaab31df0c62df2f2f0e850f05872d4b31adc",
+          "payloadSha256": "0276d4fdce9e8f99400b506059e2f94c3563fb8a4a27ac8044685c07b3efa99a",
+          "branchPath": "reviews/LEAN/REVIEW-11-9021.00-L061-reviewer-sonnet-L061.json",
+          "driveFileId": "1nv4gvTJHBDVx12c1FBpfxK4DyaXn_4Lo",
+          "receiptSha256": "13149ce486137c701e163417e9dfa8d0d6f175dcc407f1ee7935a5f8d3a0952d",
+          "receiptDriveFileId": "1VXDYUj1Mf6I1IynohFZyVybkhiEfQTCo"
+        },
+        "priorReview": {
+          "file": "REVIEW-11-9021.00-L061r2-reviewer-sonnet-L061.json",
+          "result": "PASS",
+          "sha256": "d64c49e7a5c1e91351b97b4058785b0d5320218ea7ad689c978c68151dfedc72",
+          "payloadSha256": "f53c0e73315dc58f9ae7ef973d6aa79b7d36198753e4767f6c7a592c5ae6778c",
+          "branchPath": "reviews/LEAN/REVIEW-11-9021.00-L061r2-reviewer-sonnet-L061.json",
+          "driveFileId": "19Q51PhNrBTUaE2rkrgimmA4gq9C9P_zF",
+          "receiptSha256": "d977634dc7a366e6cd57f4cfdd3c1a07cd51b8330aa132debdfc27945d210f6d",
+          "receiptDriveFileId": "1y3Bpj93LWwJcU4YkohI5SFn_xJCt2DMY",
+          "note": "r2 PASS with one minor on the r2 payload; superseded by the r3 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9021.00-L061r3-reviewer-sonnet-L061.json",
+          "result": "PASS",
+          "sha256": "1a284df2272c2b5bae427ff5a7eef452e4cf0d2a9a6f2c65bc06d9710eb9572b",
+          "payloadSha256": "bcbb891779059e44059c0d221ff826ed6b6b8117f50e1cafec9189f04e1379b0"
+        }
+      }
+    },
+    {
+      "id": "35-1011.00",
+      "title": "Chefs and Head Cooks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L061",
+      "authorBatch": "L061",
+      "payload": {
+        "file": "LEAN-35-1011.00-L061r3.json",
+        "sha256": "37f098b2a299e10831e4389356d4a3f5915d66d9cffd8d76d52b9cc84cf42215",
+        "bytes": 43861,
+        "driveFileId": "1wiyCJvt_bEk09ok_4MsH_R_Zna9_Uvxg",
+        "receiptFile": "LEAN-35-1011.00-L061r3-receipt.json",
+        "receiptSha256": "22f7b3d679450628e0bae91e3b64b603f970f632362b83b5921979b7bb6ec5ec",
+        "receiptDriveFileId": "1FuxhGcvkps4zBwPO5vzG8m14SxaI1umK"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L061",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-1011.00-L061r3-reviewer-sonnet-L061.json",
+        "sha256": "7182594e399360575b993671392617c11530ad65ad31ca544543f10cb43c885c",
+        "branchPath": "reviews/LEAN/REVIEW-35-1011.00-L061r3-reviewer-sonnet-L061.json",
+        "driveFileId": "1uDi1__uFeXzLoOIDku2T0N_-Bd9vTPmM",
+        "receiptSha256": "3780126ca41caa8e5959e763059eb9fd10ae7cff1f40fee4044e7adb1f605686",
+        "receiptDriveFileId": "1jZVpHUifyQ1FQkQugWGro7VY77XnIp2n",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. The r1 payload (LEAN-35-1011.00-L061.json, sha256 9348b2aa09c1fd37dbaa7346f28d788720285fc55d622137b530e9b1f5784acf, not certified) was held by the same reviewer on row 11132 ('task assignment hidden with Projects'), while Projects is reachable today (nav-config.ts:82, 334; next.config.ts:232-233). Fixed with the same coordinator ruling as 11-9021.00 (LEAN_BRIEF.md line 54: V1_HIDDEN_MODULES is the gate, Projects never counts as coverage, ratings stand; wording 'deferred by the v1 gate; reachable today under More; the gate's route list misses /app/work/projects'). r2 (LEAN-35-1011.00-L061r2.json, sha256 4bfd74cceae0aca1f5d5122663cc72bc688ba9adae196e6f2a92014f42605d25, not certified) applied that wording, dropped 'only' in row 11133 and added settings read as the Asset Registry door; the chef does not hold operations write. The same reviewer passed r2. r3 (revision {of L061r2, r 3}) repointed the HIDE-ROUTE-GAP reference in row 11132 to WORK-LEDGER NAV-B-HIDE-ALIASES (WORK-LEDGER.json:5898) and the followUp pointers to followups-r3.json; nothing else changed. The same reviewer passed r3 by delta recheck. The r1 HOLD review is kept as notes.holdReview and the r2 PASS as notes.priorReview (the ledger schema has no field for a second prior review). Pre-certification fix, not a supersession: 35-1011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r1 minor (Asset Registry and document generator reached through Settings) fixed in r2 by adding settings read."
+        ],
+        "holdReview": {
+          "file": "REVIEW-35-1011.00-L061-reviewer-sonnet-L061.json",
+          "result": "HOLD",
+          "sha256": "5e618f81c5600c7dfa2207b3ce66fac44a283d50c35ae826b1b0755a1e633a9e",
+          "payloadSha256": "9348b2aa09c1fd37dbaa7346f28d788720285fc55d622137b530e9b1f5784acf",
+          "branchPath": "reviews/LEAN/REVIEW-35-1011.00-L061-reviewer-sonnet-L061.json",
+          "driveFileId": "1gldtGWkJe_L784QeLBx8d33koCqPANTd",
+          "receiptSha256": "ab5892766eb326360d48c7c6350dc39aca7e1640336ea688f6bd1e6ac260f72e",
+          "receiptDriveFileId": "1IfEPUnc2aD76wjxf6DiNh2pjxQnfAAPA"
+        },
+        "priorReview": {
+          "file": "REVIEW-35-1011.00-L061r2-reviewer-sonnet-L061.json",
+          "result": "PASS",
+          "sha256": "84dff6725f14e2175d7e929bc6602930611591c950b98075f8c7a4f618448846",
+          "payloadSha256": "4bfd74cceae0aca1f5d5122663cc72bc688ba9adae196e6f2a92014f42605d25",
+          "branchPath": "reviews/LEAN/REVIEW-35-1011.00-L061r2-reviewer-sonnet-L061.json",
+          "driveFileId": "1MtnQZ5EWBFxy24CidFnTi2CmP6L4zlfA",
+          "receiptSha256": "613f8b44549550e478f3ea807b4f2bce39a66b8a2b0c287244d729f20fe083ca",
+          "receiptDriveFileId": "1RkPQEbs2kJINIV5q9XaZmvufgtcRdMJy",
+          "note": "r2 PASS on the r2 payload; superseded by the r3 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-1011.00-L061r3-reviewer-sonnet-L061.json",
+          "result": "PASS",
+          "sha256": "7182594e399360575b993671392617c11530ad65ad31ca544543f10cb43c885c",
+          "payloadSha256": "37f098b2a299e10831e4389356d4a3f5915d66d9cffd8d76d52b9cc84cf42215"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L061-followups.json",
+    "sourceFile": "followups-r3.json (batch folder L061; replaces followups.json, sha256 71c1f212046307d4b7862bf41a0eb1a044d15ec72bd3c43bc004cdf8b45f6dd7, and followups-r2.json, sha256 0a19ca139cc53e220c02b4528e71626fb021bdd075a6c409b7f6647a309e004c: r2 reworded Projects as deferred by the gate and added FU-ATLAS-HIDE-ROUTE-GAP; r3 withdrew FU-ATLAS-HIDE-ROUTE-GAP as a duplicate of WORK-LEDGER NAV-B-HIDE-ALIASES and recorded it in notDrafted with the two mismatches as evidence)",
+    "sha256": "e1cd41052741f2f1102e0f32a09ba526ad14ef443cf22274ad1f0f51d89549c6",
+    "driveFileId": "1vXi67idCSF_RRHiGT7dPqf43SK3Fh-n7",
+    "receiptSha256": "5e929aa25655d368c0a67f729f76698982d2f0221b31d2e46ce4e901a8a89e0c",
+    "receiptDriveFileId": "1cj8JJ6NU2SL76RfS0FBdOvfrnpJb1rV_",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-SITE-DIARY, FU-ATLAS-PROGRESS-CLAIM and FU-ATLAS-OUTLET-SPLIT are verified new by the reviewer; the FU-ATLAS-ENGAGEMENT-RECORD (L002) amendment (permits per job) is additive.",
+      "FU-ATLAS-HIDE-ROUTE-GAP (drafted in r2) was withdrawn in r3 as a duplicate of WORK-LEDGER NAV-B-HIDE-ALIASES.",
+      "Two verified gate-route mismatches, evidence for WORK-LEDGER NAV-B-HIDE-ALIASES (docs/reconstruction/WORK-LEDGER.json:5898, P1, todo, D-405 (a)): Projects (V1_HIDDEN_MODULES names /app/projects, v1-modules.ts:517, a permanent redirect to /app/work/projects, next.config.ts:232-233, listed in the nav, nav-config.ts:334) and Accounting sync (names /app/accounting, v1-modules.ts:293, a permanent redirect to /app/money/books, next.config.ts:217-218, listed in the nav, nav-config.ts:262)."
+    ]
+  },
+  "batchNotes": [
+    "Both r1 dossiers held by the same reviewer (reviewer-sonnet-L061) for calling Projects hidden while it is reachable today; the coordinator ruled that under LEAN_BRIEF.md line 54 V1_HIDDEN_MODULES is the gate, Projects (defer-v1plus, V1.2) never counts as coverage, and the ratings stand; the fix is wording ('deferred by the v1 gate; reachable today under More; the gate's route list misses /app/work/projects'). r2 applied it and passed; r3 withdrew FU-ATLAS-HIDE-ROUTE-GAP as a duplicate of NAV-B-HIDE-ALIASES and passed. Each entry keeps its r1 HOLD as notes.holdReview and its r2 PASS as notes.priorReview. All six reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-SITE-DIARY, FU-ATLAS-PROGRESS-CLAIM and FU-ATLAS-OUTLET-SPLIT are verified new; the FU-ATLAS-ENGAGEMENT-RECORD amendment (permits per job) is additive.",
+    "Two verified gate-route mismatches, evidence for WORK-LEDGER NAV-B-HIDE-ALIASES (docs/reconstruction/WORK-LEDGER.json:5898, P1, todo, D-405 (a)): Projects (V1_HIDDEN_MODULES names /app/projects, v1-modules.ts:517, a permanent redirect to /app/work/projects, next.config.ts:232-233, listed in the nav, nav-config.ts:334) and Accounting sync (names /app/accounting, v1-modules.ts:293, a permanent redirect to /app/money/books, next.config.ts:217-218, listed in the nav, nav-config.ts:262)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 120,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A075-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 122
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L061",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-1011.00-L061r3.json",
+  "sha256": "37f098b2a299e10831e4389356d4a3f5915d66d9cffd8d76d52b9cc84cf42215"
+ },
+ "followupsPayload": {
+  "file": "followups-r3.json",
+  "sha256": "e1cd41052741f2f1102e0f32a09ba526ad14ef443cf22274ad1f0f51d89549c6"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-1011.00-L061r2-reviewer-sonnet-L061.json",
+  "sha256": "84dff6725f14e2175d7e929bc6602930611591c950b98075f8c7a4f618448846",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta r3 vs r2: hashes match, lean_check LEAN_OK. Only the revision's listed fields differ: batch, timing.r3Utc, revision, followUp pointers to followups-r3.json and the HIDE-ROUTE-GAP reference repointed to WORK-LEDGER NAV-B-HIDE-ALIASES (cite docs/reconstruction/WORK-LEDGER.json:5898 verified, P1, todo, D-405 (a)); ratings and every other field unchanged. Remaining 'HIDE-ROUTE-GAP' strings are only in the revision/timing text recording the withdrawal. Only productGaps 11132 (reference repointed) and the followUp pointers of 11148 and 11147 changed.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": {
+  "followups-r3.json": "As in the 11-9021 review; OUTLET-SPLIT unchanged."
+ }
+}

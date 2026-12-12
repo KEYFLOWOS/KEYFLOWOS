@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L061",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9021.00-L061r2.json",
+  "sha256": "f53c0e73315dc58f9ae7ef973d6aa79b7d36198753e4767f6c7a592c5ae6778c"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "0a19ca139cc53e220c02b4528e71626fb021bdd075a6c409b7f6647a309e004c"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9021.00-L061-reviewer-sonnet-L061.json",
+  "sha256": "f92764cb8672a27b9a63a5fb98cbaab31df0c62df2f2f0e850f05872d4b31adc",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta check of r2 against r1: lean_check LEAN_OK; hashes match; O*NET, coreDuties, tools, journey, ttNote, licensing and ownedEvents unchanged. No row in r2 still calls Projects unreachable or counts it as coverage; the grep for 'hidden'/'not reachable' near Projects finds none, and each Projects row now says deferred by the gate, not counted as coverage, reachable today under More until NAV-B-HIDE lands. The diff against r1 shows changes only in the rows its revision.changes lists (productGaps 20332, 3326, 3315, 20335, 20340, 20334, 3327, 19524 and the followUp pointers to followups-r2.json; scopeStatement; records Job file and Change order; roleAccess settings read added and the projects row reworded, other roleAccess rows only shifted; approvals variation row; ownedEventsNote; batch and timing). New cites verified: nav-config.ts:82, 276-279, 334; next.config.ts:232-233; work/projects/page.tsx re-export; project-detail.tsx:40 (setProjectTaskAssignee); expense-form-sidesheet.tsx:984-995 (Project selector); schema.prisma:839-856 and 4366-4369; v1-modules.ts:511-530. The 3327 booking-field list and the 19524 BusinessAsset field list are now right. roleAccess settings read answers my earlier minor. ownedEvents unchanged and still emitted.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The Job (project) file record basis names 'new FU-ATLAS-HIDE-ROUTE-GAP'. FU-ATLAS-HIDE-ROUTE-GAP is not new. WORK-LEDGER.json on origin/main already holds NAV-B-HIDE-ALIASES (P1, todo, depends on NAV-B-HIDE and NAV-B-HIDE-2, accepted by D-405 (a)): 'Gates the alias pages and redirect targets of hidden modules the same way as their source pages, and adds a census: every re-exported page and every redirect target inherits the gate of its source', with a RED census spec of alias pages whose source is hidden. The draft's accuracy is fine (I re-ran the audit: of 28 next.config redirects exactly two have a gated source and an ungated destination, /app/projects -> /app/work/projects and /app/accounting -> /app/money/books; /app/marketing -> /app/communicate/campaigns is covered because /app/communicate is gated, v1-modules.ts:729; the re-export pages are money/books, money/expenses, money/revenue, schedule/calendar, work/projects, only accounting and projects gated; next.config.ts:217-218, 232-233, 245-246, nav-config.ts:262 and 334 and v1-modules.ts:293 are right), but the gap is the one NAV-B-HIDE-ALIASES exists to close.",
+   "fix": "When the row is withdrawn, change the reference to the filed NAV-B-HIDE-ALIASES and say the two concrete mismatches (/app/work/projects, /app/money/books) are evidence for it."
+  }
+ ],
+ "followUpVerdicts": {
+  "FU-ATLAS-SITE-DIARY": "New, wording now correct.",
+  "FU-ATLAS-PROGRESS-CLAIM": "New, wording now correct.",
+  "FU-ATLAS-OUTLET-SPLIT": "New, unchanged.",
+  "ENGAGEMENT-RECORD amendment": "Additive, unchanged.",
+  "FU-ATLAS-HIDE-ROUTE-GAP": "NOT NEW: duplicates filed NAV-B-HIDE-ALIASES (P1). Accurate on the two mismatches and on /app/marketing. Withdraw as a new row; cite NAV-B-HIDE-ALIASES instead (it needs no new FU). Overlap check also run against every lean-L0*/followups*.json: no other draft covers it (L062 text mentions the gate only in passing)."
+ }
+}

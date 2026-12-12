@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L061",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9021.00-L061r3.json",
+  "sha256": "bcbb891779059e44059c0d221ff826ed6b6b8117f50e1cafec9189f04e1379b0"
+ },
+ "followupsPayload": {
+  "file": "followups-r3.json",
+  "sha256": "e1cd41052741f2f1102e0f32a09ba526ad14ef443cf22274ad1f0f51d89549c6"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9021.00-L061r2-reviewer-sonnet-L061.json",
+  "sha256": "d64c49e7a5c1e91351b97b4058785b0d5320218ea7ad689c978c68151dfedc72",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta r3 vs r2: hashes match, lean_check LEAN_OK. Only the revision's listed fields differ: batch, timing.r3Utc, revision, followUp pointers to followups-r3.json and the HIDE-ROUTE-GAP reference repointed to WORK-LEDGER NAV-B-HIDE-ALIASES (cite docs/reconstruction/WORK-LEDGER.json:5898 verified, P1, todo, D-405 (a)); ratings and every other field unchanged. Remaining 'HIDE-ROUTE-GAP' strings are only in the revision/timing text recording the withdrawal. The r2 minor (record basis calling HIDE-ROUTE-GAP new) is fixed.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": {
+  "followups-r3.json": "FU-ATLAS-HIDE-ROUTE-GAP row removed; notDrafted entry 8 is accurate (NAV-B-HIDE-ALIASES covers alias pages and redirect targets; the two mismatches /app/projects to /app/work/projects and /app/accounting to /app/money/books, v1-modules.ts:517, 293, next.config.ts:232-233, 217-218, nav-config.ts:334, 262 and the /app/marketing exception, next.config.ts:245-246 with gated /app/communicate, all verified). SITE-DIARY, PROGRESS-CLAIM, OUTLET-SPLIT and the ENGAGEMENT-RECORD amendment unchanged and new."
+ }
+}

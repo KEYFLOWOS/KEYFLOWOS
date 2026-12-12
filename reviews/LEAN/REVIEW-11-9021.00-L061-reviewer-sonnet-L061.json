@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L061",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9021.00-L061.json",
+  "sha256": "0276d4fdce9e8f99400b506059e2f94c3563fb8a4a27ac8044685c07b3efa99a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "71c1f212046307d4b7862bf41a0eb1a044d15ec72bd3c43bc004cdf8b45f6dd7"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim: Projects is called hidden and its facts 'not reachable' in rows 20332, 3326, 20340, 3315 and 20335 (productGaps), in roleAccess 'projects' ('the level has no v1 door today'), in the Job (project) file record ('hidden until V1.2'), in ownedEventsNote ('hidden until V1.2') and in the followups.json checkedAgainst text, SITE-DIARY and PROGRESS-CLAIM rows, notDrafted. Projects is reachable and usable in v1 on origin/main 9f09892fa7, so any row that calls it hidden is a false product claim. (1) Nav: apps/web/src/lib/nav-config.ts:334 lists Work > Projects at /app/work/projects with only module:'projects' (a permission level, hidden only on a known 'none', canOpenModule :441-446) and no dormantFlag; the file's own header says 'NAV-B-HIDE hides the screens v1 does not promise (D-152); until then they stay reachable under More' (:82), and no hide code exists in the web app (v1HiddenModuleForPath has no caller under apps/web/src; module-visibility.ts covers only procurement and waitlist). (2) Route guard: V1_HIDDEN_MODULES 'projects' lists routes /app/projects, /app/plans, /app/change-orders (v1-modules.ts:517); /app/projects is a permanent redirect to /app/work/projects (next.config.ts:232-233), and v1HiddenModuleForPath('/app/work/projects') matches nothing, so even the finished hide would miss the real page. (3) The page: apps/web/src/app/app/work/projects/page.tsx re-exports apps/web/src/app/app/projects/page.tsx, which has no flag or hidden-module gate and renders Board, List, Intelligence, Plans, Templates and Playbooks; project-detail.tsx has tasks (with setProjectTaskAssignee, project-detail.tsx:40), milestones, timeline, notes, client, revenue (expenses by project), calendar and deliverables tabs. (4) The server: ProjectsController (projects.controller.ts:47-58) needs only projects read/write scope; the v1 expense form offers a Project selector when projects exist (expense-form-sidesheet.tsx:985-995, projectId sent at :429, :469); Project.startDate, endDate, budgetAmount, budgetHours (schema.prisma:4366-4369) are therefore reachable. Caveat for the owner: nav-config.ts:82 means every V1_HIDDEN_MODULES entry is still reachable in the build until NAV-B-HIDE lands; only Projects is held here because its actual page is also missing from the hide list's routes, and because the brief asked for this determination. Other modules that rows call hidden (Time tracking, Contracts, Helpdesk, Evidence, Budgets) match their real routes in the list and were accepted on the list.",
+   "fix": "Re-rate the Projects-dependent rows against what the reachable Projects module holds: a project with start and end dates, budget amount and hours, tasks with assignee and status, milestones, timeline, deliverables and an expenses-by-project revenue tab (project-detail.tsx tabs; schema.prisma:4366-4369; expense-form-sidesheet.tsx:985-995). Keep the genuinely missing parts as the gap (programme with dependencies and critical path, budget by cost code, committed cost, percent complete and valuation, retention, site diary, snag list; check the project detail tabs and project-budget-view.tsx for each before saying 'not held'). Reword the roleAccess projects row (door is Work > Projects, projects module), the record basis, ownedEventsNote (project.created is emitted by a reachable path, projects.service.ts:176; the dossier may still decline to list project. if it chooses) and the follow-up texts. Row 20340 'task assignment is hidden with Projects' must go. Submit as a new batch revision."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the generator (Settings > Business profile > Outputs) and the Asset Registry (Business profile panel) are both reached through the Settings hub, which needs the settings module (nav-config.ts:270-279), but the Construction manager has no settings entry; the same gap held L048 as minor. The operations write for the generator itself is correct (documents.controller.ts:21).",
+   "fix": "Add settings read for the Construction manager as the nav door."
+  },
+  {
+   "severity": "minor",
+   "text": "Loose 'only': 'a booking holds times, status, staff, notes and location only' (row 3327) omits contact, service, payment status, invoice and org unit (schema.prisma:3858-3899); 'a name, provider, identifier and date only' for a BusinessAsset (row 19524) omits url, owner, status and metadata (schema.prisma:839-856). The substance of both gaps holds.",
+   "fix": "Drop 'only' or list the fields."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3326 lists the expense form's Client and Service links but not its Project link, which exists (see the hold).",
+   "fix": "Add it when re-rating."
+  },
+  {
+   "severity": "note",
+   "text": "O*NET: all task texts, Task IDs, task types, importances and both row numbers per task, the left-out tasks, and all 10 tool rows (software_skills.csv) verified against the pinned CSVs; lean_check printed LEAN_OK. Every other path:line I read (about 190) is right on 9f09892fa7, including document-taxonomy lines, documents.controller.ts:21 (operations write), the document generator route, event-drawer.tsx:302-306 Mark done, email-editor.tsx:146-170, settings/team/page.tsx:114,126,609-616, the four invite presets (no preset gives operations, expenses and revenue write short of Admin), approvals page 146-155 and 387-390, approval-request.service.ts:16-17, bills.controller.ts:26-31 and 51-56, expenses.service.ts:687,692,894, commerce.service.ts:2477,2480,3431, bridge lines 43,45,76, business-assets.service.ts:70-81, the T&T rules, and the plan items (all todo). ownedEvents quote., bill., expense. all have v1 emitters. Upload statements hold (v1 uploads are receipts, payment evidence, product images, logo, avatar, KEY chat, imports; none is filed on a contact, quote, booking or job). No absolute claim on the brief's trap list (payment terms, bookable resource, Gmail formatting, byContact, Mark done, Only their book, weekly briefing, document generator) is wrong here: byContact is acknowledged as API-only, Mark done and the rich-text editor are cited, a Service with no staff is not denied. Licensing and T&T are properly UNVERIFIED. Journey and records are true to the work.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": {
+  "FU-ATLAS-SITE-DIARY": "New: no earlier draft or WORK-LEDGER row covers a daily site log, weather, workers on site or a snag list (L003 INCIDENT, ROUTINE-CHECKLIST, L024/L057/L059 WORK-ORDER amendments, L054 INSURED-REPAIR, L058 PROJECT-RISK-LOG, L046 PRODUCTION-ORDER checked); point 4 overlaps ROUTINE-CHECKLIST and the WORK-ORDER inspection step only in part. Accurate except the 'Projects hidden' framing (see hold); the cites are right.",
+  "FU-ATLAS-PROGRESS-CLAIM": "New: L002 INSTALMENT-PLAN has fixed amounts with no valuation or retention; no draft or ledger row holds retention or a valuation. Accurate except 'change orders hidden with Projects' wording and 'Projects hidden'. Reword after re-rating.",
+  "FU-ATLAS-OUTLET-SPLIT": "New and accurate: Invoice (schema.prisma:3609-3671) and Expense (:4932-4990) carry no location, outlet or org unit; Expense.tags exists (:4949); Booking.orgUnitId exists (:3872) and Structure is hidden (v1-modules.ts:469-473). No earlier draft covers it (BOOKING-REASSIGN, PARTS-CATALOG and ROUTE-SETTLEMENT only mention stock locations). Note Expense.projectId exists (:4932+), a project is not an outlet.",
+  "amendment FU-ATLAS-ENGAGEMENT-RECORD (permits per job)": "Additive and accurate: L002's documents checklist has status but no permit authority, reference, conditions, expiry or required inspections; the asset.expiring_soon 30-day reminder cite is right. Several earlier batches (L016, L018, L023, L025, L029, L049, L050, L055) already amend this draft with different content.",
+  "referenced IDs": "All referenced draft IDs and amendment claims (L004 food-safety on ROUTINE-CHECKLIST, L023 function sheet, L025 delivery check, L017 fault log, L024 on WORK-ORDER) exist; plan ids exist with status todo."
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L061",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-1011.00-L061r2.json",
+  "sha256": "4bfd74cceae0aca1f5d5122663cc72bc688ba9adae196e6f2a92014f42605d25"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "0a19ca139cc53e220c02b4528e71626fb021bdd075a6c409b7f6647a309e004c"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-1011.00-L061-reviewer-sonnet-L061.json",
+  "sha256": "5e618f81c5600c7dfa2207b3ce66fac44a283d50c35ae826b1b0755a1e633a9e",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta check of r2 against r1: lean_check LEAN_OK; hashes match; O*NET, coreDuties, tools, journey, ttNote, licensing and ownedEvents unchanged. No row in r2 still calls Projects unreachable or counts it as coverage; the grep for 'hidden'/'not reachable' near Projects finds none, and each Projects row now says deferred by the gate, not counted as coverage, reachable today under More until NAV-B-HIDE lands. Only the rows in revision.changes differ: productGaps 11132 (task assignment now deferred by the gate, reachable today, with project-detail.tsx:40 cited), 11133 ('only' dropped), the two followUp pointers, and roleAccess (chef settings read added, other rows shifted). All ratings unchanged. Row 11132 now also says the Projects tasks are reachable, which is true.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": {
+  "FU-ATLAS-OUTLET-SPLIT": "New and accurate.",
+  "FU-ATLAS-HIDE-ROUTE-GAP": "Not referenced by this dossier; verdict in the 11-9021 review (duplicate of NAV-B-HIDE-ALIASES)."
+ }
+}
