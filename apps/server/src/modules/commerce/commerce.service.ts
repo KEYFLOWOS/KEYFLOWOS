@@ -4306,7 +4306,7 @@ export class CommerceService {
    */
   private static markPaidRemaining(
     total: number,
-    rows: Array<{ amount: number; status: string }>,
+    rows: Array<{ amount: number | { toNumber(): number }; status: string }>,
     currency?: string | null,
     credited = 0,
   ): number {
@@ -4726,7 +4726,7 @@ export class CommerceService {
       select: { id: true },
     });
     if (!preInvoice) throw new NotFoundException('Invoice not found');
-    const refusal = (row: { status: string; amount: number }) =>
+    const refusal = (row: { status: string; amount: number | { toNumber(): number } }) =>
       new ConflictException(
         row.status !== 'REFUNDED'
           ? `Only a successful payment can be refunded (this payment is ${row.status})`

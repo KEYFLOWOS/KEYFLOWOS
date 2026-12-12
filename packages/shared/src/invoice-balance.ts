@@ -20,7 +20,7 @@
 
 /** A Payment row as the balance reads it. `amount` may arrive as text (a Decimal read as a string). */
 export interface InvoiceBalancePayment {
-  amount: number | string | null | undefined;
+  amount: number | string | { toNumber(): number } | null | undefined;
   status: string; // 'SUCCESSFUL' | 'PENDING' | 'FAILED' | 'REFUNDED'
 }
 
