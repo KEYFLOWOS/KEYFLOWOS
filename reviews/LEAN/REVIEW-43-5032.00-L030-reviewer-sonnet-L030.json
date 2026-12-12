@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L030",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5032.00-L030.json",
+  "sha256": "4141dfe2085806163dd6c06975eb8dcdb3045835ae55f35e05da10bae2314b2b"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "major",
+   "text": "Wrong fact about the E3 plan. followups.json planNotes[0] says 'the design keeps job state in the booking status only (docs/reconstruction/programme-designs/E3-DISPATCH-BOOKING-DESIGN.md:109)' and proposes field status steps (on the way, on site, done, could not complete) as a scope addition to H1-E3-CREW-MOBILE-WEB and H1-E3-DISPATCH-BOARD-WEB. The design says at lines 109-110: the job does not keep its own scheduled or done state, 'the job adds only fieldState (ASSIGNED, EN_ROUTE, ON_SITE, DONE, COULD_NOT_COMPLETE), shown on the board'. The plan items cite that design (H1-E3-DISPATCH-SCHEMA at PROGRAMME-PLAN-001.json:1820 and the board and crew packets). So the status steps are already in the plan of record; only the time and author of each step, job messages with acknowledgement, and the run order are new. The dossier's row 2730 followUp ('Field status steps with times are a proposed scope addition') repeats the overstated premise.",
+   "fix": "Reword scope addition (1) in followups.json: the design already carries fieldState (E3-DISPATCH-BOOKING-DESIGN.md:109-110, shown on the board); the addition is when each state was set and by whom. Cite :109-110. Reword the 2730 followUp to say the same."
+  },
+  {
+   "severity": "info",
+   "text": "Payload hash matches; lean_check prints LEAN_OK. O*NET checked by script: all 12 tasks of 43-5032.00 (task_statements.csv:13031-13042, 10 Core and 2 Supplemental) have exact text, type, IM importance and line numbers; the 10 software rows cited (27591, 27592, 27594, 27599, 27600, 27604, 27606, 27612, 27615, 27619) match and the occupation has 33 rows at 27588-27620; occupation_data.csv:675 and relevance.csv:675 match.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Product rows read with git show 77e04ae52. All 12 statuses (all partial) are truthful and no hidden capability is called usable: FixedAsset (v1-modules.ts:306-310), Structure (469-473), Time tracking (235-239), Procurement (658-662) and the continental-ops dispatch routes are named hidden or not used; Staff, Bookings, Calendar, the Performance tab (bookings/page.tsx:906) and Inventory (/app/inventory) are reachable. Absence claims searched and hold: no vehicle or fleet model (only an asset category string, schema.prisma:10301); no map, directions or geolocation in apps/web; no print or export in the bookings or calendar pages; the dispatch routes (dispatch-qr.controller.ts) are called by no web file; nothing emits field_service., dispatch. or technician.; PATCH booking changes location only (bookings.controller.ts:183-198) and reschedule takes a start time only (160-167), so a worker cannot be changed.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents ['booking.'] has real emitters (bookings.service.ts:691, 713, 735, 760, 1784, 1939) and is forwarded (event-emitter-flow-bridge.service.ts:32); the unemitted router prefixes (flow-router.service.ts:80-82) are correctly not claimed. roleAccess, approvals (null limits; authority matrix off, authority-matrix.types.ts:98) and licensing (UNVERIFIED, null body) are plausible and labelled as judgement; the Front desk preset (team/page.tsx:154-157) matches.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "PROGRAMME-PLAN-001.json lines 1820, 1855, 1891, 1924, 2068 and 2137 are H1-E3-DISPATCH-SCHEMA, BOARD-SERVER, RESCHEDULE-SERVER, CREW-ACCESS-SERVER, BOARD-WEB and CREW-MOBILE-WEB, all todo; 1785 DISPATCH-BOOKING-DESIGN is done; StaffMember.membershipId is in the 1820 scope. Plan items named correctly.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups verified. FU-ATLAS-SCHEDULE-STAFF-TRUTH is new (absent from WORK-LEDGER on origin/main, from the followups of L001r2 and L002-L029 and from the research draft; L012 cites workload-view.tsx:19 only for an assignee nobody can set). (a) YES: the Email input (catalog-capacity-tab.tsx:1264-1272) is sent by bookings/page.tsx:615-619 and client.ts:3679-3683, but CreateBookingStaffDto has name only (bookings-catalog-calendar.dto.ts:120-124), the global ValidationPipe uses whitelist true (app-bootstrap.ts:10-13, 32), the create stores businessId and name (bookings.controller.ts:560-564) and StaffMember has no email column (schema.prisma:3769-3792), while the list shows s.email when present (catalog-capacity-tab.tsx:1317-1319). (b) YES: workload-view.tsx:19 keys by assigneeId or staffId and :55 prints that key; event-card.tsx:151-152 shows the first 8 characters of the assignee id and event-drawer.tsx:362, 368 the full id. (c) YES: workload-view.tsx:34-35 sets capacity to days x 8 x 60 and :40-41 states it; StaffMember.maxHoursPerWeek (schema.prisma:3777) and Availability (3829-3840) exist.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2735 says a van or store can be a warehouse at storefront write; warehouse create is plan-guarded (marketplace.controller.ts:125-129), so it needs a plan that allows warehouses. The followups say the event card shows a 'raw assignee id'; it shows the first 8 characters, still an id.",
+   "fix": "Optional: add the plan caveat to 2735; say 'an id' for the event card."
+  }
+ ]
+}

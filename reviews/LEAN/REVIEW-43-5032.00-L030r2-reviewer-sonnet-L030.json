@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L030",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5032.00-L030r2.json",
+  "sha256": "f4d474773ee60dd2f4d6f7079f7cd82ffb156deef8cc701caa9a85fa15120593"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta review of r2 against r1 (my r1 HOLD file is kept). Hashes match for the r2 dossier and followups-r2.json (edbe93a0...1ed); lean_check prints LEAN_OK. A field-by-field diff of r2 against r1 shows only the listed changes: batch, revision, timing.revisionUtc, sources.product (re-check note), productGaps rows 2725, 2727, 2730 and 2733 (followUp links to followups-r2.json; 2730 product and followUp), and ownedEventsNote. O*NET duties, tools, records, journey, roleAccess, approvals and licensing are byte-equal to r1.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "The HOLD reason is fixed. Row 2730 now says booking status is today's only job state and cites packages/db/prisma/schema.prisma:3862 (read on aa96dcd04e: the Booking.status line listing PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW, UNCONFIRMED); its followUp cites the planned fieldState at E3-DISPATCH-BOOKING-DESIGN.md:109-110, which I read and which matches (ASSIGNED, EN_ROUTE, ON_SITE, DONE, COULD_NOT_COMPLETE, shown on the board). The ownedEventsNote addition (fieldState as the natural source of crew.en_route and crew.on_site) is accurate and still claims no unemitted prefix.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "followups-r2.json: planNotes[0] now credits the design for the field states and proposes only the time and author of each step, crew messages with acknowledgement, and run order, which is accurate (the design has no timestamp field). Plan items are unchanged and correct.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "followups-r2.json also differs from r1 in notDrafted (first entry now says 'the planned fieldState steps with the times proposed above', consistent with the fix), in batch (L030r2) and in checkedAgainst (r2 re-check note). The revision.changes list names only planNotes and checkedAgainst, so the notDrafted edit is unlisted. Not a wrong fact.",
+   "fix": "Optional: add the notDrafted edit to followups-r2.json revision.changes."
+  }
+ ]
+}

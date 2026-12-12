@@ -1,0 +1,145 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A045-r1",
+  "ledgerSequence": "A045",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L030",
+  "timestampUtc": "2026-12-12T05:46:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L030",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-3012.00",
+    "43-5032.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-3012.00",
+      "title": "Gambling and Sports Book Writers and Runners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L030",
+      "authorBatch": "L030",
+      "payload": {
+        "file": "LEAN-39-3012.00-L030.json",
+        "sha256": "5f77e8eeaff947cecaf72ef3079e96ec6135d2f9a771efc5c3d5d5687d21d22a",
+        "bytes": 22508,
+        "driveFileId": "1CwOaD2S_dn24tPZWAXdI1txW_AlB1egH",
+        "receiptFile": "LEAN-39-3012.00-L030-receipt.json",
+        "receiptSha256": "5ec45442e6f88b888c63da3f4407feec6f0591293c0bca18bb32bc2dacb0c3e6",
+        "receiptDriveFileId": "1bdMLx5OHAg-JNRxPkxcD-Nfhxht_GS0K"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L030",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-3012.00-L030-reviewer-sonnet-L030.json",
+        "sha256": "9a3049940c7f8fc4d1fd39be97f28c5df6ddc775d4fdbce9b9f3fdd6287c003a",
+        "branchPath": "reviews/LEAN/REVIEW-39-3012.00-L030-reviewer-sonnet-L030.json",
+        "driveFileId": "1rMMgp9bCWSKYYd8quCiYzxrBTRJxP5OL",
+        "receiptSha256": "19a9a0715c1dff848b108fc6b9240b4afd388307574afe0ce11174616d4615f1",
+        "receiptDriveFileId": "1WOPhn5RitMtXgBsMoLX0ot8C5d3zZFFD",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Rows 8013, 8025 and 8017 route through manual journal entries and a chart the business adds; the nav (nav-config.ts:249) says the books rows are unusable until 'Accounts & tax setup' exists. Not a wrong fact; optional fix: add 'once the chart of accounts is set up' to those rows."
+        ]
+      }
+    },
+    {
+      "id": "43-5032.00",
+      "title": "Dispatchers, Except Police, Fire, and Ambulance",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L030",
+      "authorBatch": "L030",
+      "payload": {
+        "file": "LEAN-43-5032.00-L030r2.json",
+        "sha256": "f4d474773ee60dd2f4d6f7079f7cd82ffb156deef8cc701caa9a85fa15120593",
+        "bytes": 30418,
+        "driveFileId": "1rk4dhjpobvKJkme6lrqDt_ZpUymxV2pP",
+        "receiptFile": "LEAN-43-5032.00-L030r2-receipt.json",
+        "receiptSha256": "4505e038aa8436698e3fabc763bca2850a078074d0413bf94f55ea86d4016938",
+        "receiptDriveFileId": "1o9MV9808z_BmXWdDFVA014JsNay334tN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L030",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-5032.00-L030r2-reviewer-sonnet-L030.json",
+        "sha256": "6b13ce720e800d9513c8dde35b80e4ce5a5ce9eb600233762291562af1ad6fef",
+        "branchPath": "reviews/LEAN/REVIEW-43-5032.00-L030r2-reviewer-sonnet-L030.json",
+        "driveFileId": "1UuRCKDXWaMaQgUHksLtg3HOOBMUgbXJ8",
+        "receiptSha256": "0edb44a246ec19e0fae9821ef52c5348c54498c312d64bf36ac0c7c146753331",
+        "receiptDriveFileId": "1hPDwJZFfbm1HtdhsiE0X1hZj-Y964ze9",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-5032.00-L030.json, sha256 4141dfe2085806163dd6c06975eb8dcdb3045835ae55f35e05da10bae2314b2b, not certified) was held by the same reviewer: a plan note (followups.json planNotes[0]) falsely said the E3 dispatch design has no field status steps, keeping job state in the booking status only, and proposed field status steps as a scope addition; row 2730's followUp repeated that premise. The design plans them: E3-DISPATCH-BOOKING-DESIGN.md:109-110 adds fieldState (ASSIGNED, EN_ROUTE, ON_SITE, DONE, COULD_NOT_COMPLETE), shown on the board. The author corrected it as r2 (revision {of L030, r 2, reason 'Review HOLD'}): row 2730 now says booking status is today's only job state (schema.prisma:3862) and its followUp cites the planned fieldState at :109-110, proposing only the time and author of each step; ownedEventsNote names fieldState as the source of crew.* events; followUp references point to followups-r2.json. The followups were re-issued the same way: followups-r2.json, recorded as LEAN-L030-followups.json, replaces r1's followups.json; its planNotes[0] credits the design for the field states and proposes only the time and author of each step, crew messages with acknowledgement, and run order. The same reviewer passed r2. This is a pre-certification fix, not a supersession: 43-5032.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r2: followups-r2.json also changed notDrafted (its first entry now says 'the planned fieldState steps with the times proposed above', consistent with the fix), but its revision.changes list names only planNotes and checkedAgainst, so the notDrafted edit is unlisted. Not a wrong fact."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-5032.00-L030-reviewer-sonnet-L030.json",
+          "result": "HOLD",
+          "sha256": "72548d0b4e19414116e4721529f495d49bc6ade7be1028582bac3fca6869c617",
+          "payloadSha256": "4141dfe2085806163dd6c06975eb8dcdb3045835ae55f35e05da10bae2314b2b",
+          "branchPath": "reviews/LEAN/REVIEW-43-5032.00-L030-reviewer-sonnet-L030.json",
+          "driveFileId": "1HqDZ8JtAJOcmMp8WcmUctZSV5I9Ht_1L",
+          "receiptSha256": "7b7242bd446e8b4082d4ccae74bd1f5936d9e573f3d934528395f9ed82aa30ec",
+          "receiptDriveFileId": "11bsN51m_drxEvGuzKUP74TVUEMMoxE2Q"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-5032.00-L030r2-reviewer-sonnet-L030.json",
+          "result": "PASS",
+          "sha256": "6b13ce720e800d9513c8dde35b80e4ce5a5ce9eb600233762291562af1ad6fef",
+          "payloadSha256": "f4d474773ee60dd2f4d6f7079f7cd82ffb156deef8cc701caa9a85fa15120593"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L030-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L030; replaces r1's followups.json: planNotes[0] now credits the E3 design's planned fieldState (E3-DISPATCH-BOOKING-DESIGN.md:109-110) and proposes only the time and author of each step, crew messages with acknowledgement, and run order; notDrafted, batch and checkedAgainst also updated; rows and amendments unchanged)",
+    "sha256": "edbe93a0f0f58978f74442a934da5b1aaaf214ac84607dc6def9027aedabf1ed",
+    "driveFileId": "1SGroj7t4LOqJ5t4RUnLUBxT25ZZ2s1M5",
+    "receiptSha256": "e81f9b210e63914d38c0a51973b0ed4ee28a4b355d3a6ac8e4be192cb517fc6f",
+    "receiptDriveFileId": "1MKCQo6fIUzYw9GvB3oZydP5Kdr2nr8O3",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 58,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A044-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 60
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

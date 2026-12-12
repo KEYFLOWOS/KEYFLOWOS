@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L030",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3012.00-L030.json",
+  "sha256": "5f77e8eeaff947cecaf72ef3079e96ec6135d2f9a771efc5c3d5d5687d21d22a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 17 tasks of 39-3012.00 (task_statements.csv:11510-11526, 3 Core and 14 Supplemental) are accounted for, 9 as duties and 8 as exclusions; every Task ID, text, task type, IM importance and task_statements and task_ratings line number matches; the 7 software rows 25462-25468 match; occupation_data.csv:591, emerging tasks 238-239 and relevance.csv:591 (tier A, 77.5) match.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "The 8 physical-work exclusions are honest: 8008 collect cards or tickets, 8014 pay off or move bets on the table, 8012 conduct games, 8018 start the ball machine and announce numbers, 8011 check bets are down, 8015 inspect cards and equipment, 8020 spin the wheel, 8010 compare hands. Each is hands-on or spoken, its type and importance are right, and each names where its record lives (8007, 20596, the amendment, FU-ATLAS-ROUTINE-CHECKLIST).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Every cited path:line was read with git show 77e04ae52 (origin/main is now aa96dcd04e, one later commit that only turns Float money columns into Decimal; no cited line moves). All 9 statuses are truthful: 8 partial, 1 missing (8016). No row calls a hidden capability usable: Events (v1-modules.ts:222-227), Helpdesk (189-199) and Exchange rates (333-337) are named hidden; quick sale is gated by D-263 (357-372) and the row says so; Journal entries, Expenses, Payments, Calendar, CRM notes are not in V1_HIDDEN_MODULES.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Absence claims searched and hold: casino, gambl, jackpot, wager, betting, slot machine, lotter, bookmaker, keno, bingo, roulette, sportsbook, parimutuel, totalizator and whole-word gaming give only the spam word 'lottery' (interaction-classifier.service.ts:162); whole words chip and chips in server src, prisma and shared give only screen chips in comments; no odds, raffle or winnings model.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are plausible and labelled author judgement; ownedEvents is empty, which is right (no gaming emitter, no gaming ROLE_HINTS rule; invoice. and expense. belong to other roles at flow-router.service.ts:27, 25). Licensing and T&T are UNVERIFIED with a null body. Preset claims match team/page.tsx:114, 126, 154-166; authority matrix off at authority-matrix.types.ts:98.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups verified. FU-ATLAS-SCHEDULE-STAFF-TRUTH is new (absent from WORK-LEDGER on origin/main, from the followups of L001r2 and L002-L029 and from the research draft; L012 cites workload-view.tsx:19 only for an assignee nobody can set). (a) YES: the Email input (catalog-capacity-tab.tsx:1264-1272) is sent by bookings/page.tsx:615-619 and client.ts:3679-3683, but CreateBookingStaffDto has name only (bookings-catalog-calendar.dto.ts:120-124), the global ValidationPipe uses whitelist true (app-bootstrap.ts:10-13, 32), the create stores businessId and name (bookings.controller.ts:560-564) and StaffMember has no email column (schema.prisma:3769-3792), while the list shows s.email when present (catalog-capacity-tab.tsx:1317-1319). (b) YES: workload-view.tsx:19 keys by assigneeId or staffId and :55 prints that key; event-card.tsx:151-152 shows the first 8 characters of the assignee id and event-drawer.tsx:362, 368 the full id. (c) YES: workload-view.tsx:34-35 sets capacity to days x 8 x 60 and :40-41 states it; StaffMember.maxHoursPerWeek (schema.prisma:3777) and Availability (3829-3840) exist.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-GAMING-SCOPE amendment is accurate: tasks 8013 (3.94), 8025 (3.24), 8017 (3.22) and 8018 (4.63) are Supplemental with those importances; the L017 draft exists and covers a bank per table and bets per race, and L019 amends credit and markers, but none covers the writer's window balance, the house take per pot or the draw record; gaming.* is L017's prefix.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 8013, 8025 and 8017 route through manual journal entries and a chart the business adds; the nav (nav-config.ts:249) says the books rows are unusable until 'Accounts & tax setup' exists. Not a wrong fact.",
+   "fix": "Optional: add 'once the chart of accounts is set up' to those rows."
+  }
+ ]
+}
