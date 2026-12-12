@@ -3545,13 +3545,13 @@ model Quote {
   id             String      @id @default(cuid())
   quoteNumber    String      @map("quote_number")
   status         QuoteStatus @default(DRAFT) // DRAFT, SENT, ACCEPTED, REJECTED, VIEWED, EXPIRED, INVOICED, PAID, CONVERTED
-  subtotal       Float       @default(0)
+  subtotal       Decimal     @default(0) @db.Decimal(18, 4)
   taxRate        Float?      @default(0) @map("tax_rate")
-  taxAmount      Float?      @default(0) @map("tax_amount")
+  taxAmount      Decimal?    @default(0) @map("tax_amount") @db.Decimal(18, 4)
   discountType   String?     @map("discount_type") // PERCENT or FIXED
-  discountValue  Float?      @default(0) @map("discount_value")
-  discountAmount Float?      @default(0) @map("discount_amount")
-  total          Float
+  discountValue  Decimal?    @default(0) @map("discount_value") @db.Decimal(18, 4)
+  discountAmount Decimal?    @default(0) @map("discount_amount") @db.Decimal(18, 4)
+  total          Decimal     @db.Decimal(18, 4)
   currency       String      @default("TTD")
   notes          String?
   issueDate      DateTime    @default(now()) @map("issue_date")
@@ -3590,11 +3590,11 @@ model Quote {
 }
 
 model QuoteItem {
-  id          String @id @default(cuid())
+  id          String  @id @default(cuid())
   description String
   quantity    Float
-  unitPrice   Float  @map("unit_price")
-  total       Float
+  unitPrice   Decimal @map("unit_price") @db.Decimal(18, 4)
+  total       Decimal @db.Decimal(18, 4)
 
   quoteId   String   @map("quote_id")
   quote     Quote    @relation(fields: [quoteId], references: [id], onDelete: Cascade) // Safe to cascade

@@ -162,10 +162,11 @@ async function expectReloadEqualsResponse(kind: 'invoice' | 'quote', body: any) 
     : await db.quote.findUnique({ where: { id: body.id }, include: { items: { orderBy: { id: 'asc' } } } });
   expect(row, `${kind} ${body.id} reload`).not.toBeNull();
   for (const f of AMOUNT_FIELDS) {
-    expect(row[f], `${kind}.${f}: reload equals response`).toBe(body[f]);
+    const actual = typeof body[f] === 'number' && row[f] != null ? Number(row[f]) : row[f];
+    expect(actual, `${kind}.${f}: reload equals response`).toBe(body[f]);
   }
   const respItems = [...body.items].sort((a: any, b: any) => (a.id < b.id ? -1 : 1));
-  expect(row.items.map((i: any) => [i.id, i.quantity, i.unitPrice, i.total])).toEqual(
+  expect(row.items.map((i: any) => [i.id, Number(i.quantity), Number(i.unitPrice), Number(i.total)])).toEqual(
     respItems.map((i: any) => [i.id, i.quantity, i.unitPrice, i.total]),
   );
   return row;
@@ -173,11 +174,12 @@ async function expectReloadEqualsResponse(kind: 'invoice' | 'quote', body: any) 
 
 /** Every figure is an exact cent value and subtotal + tax - discount == total in cents. */
 function expectCentsIdentity(doc: any) {
-  for (const v of [doc.subtotal, doc.taxAmount, doc.discountAmount, doc.total, ...doc.items.map((i: any) => i.total)]) {
+  for (const raw of [doc.subtotal, doc.taxAmount, doc.discountAmount, doc.total, ...doc.items.map((i: any) => i.total)]) {
+    const v = Number(raw);
     expect(cents(v) / 100, `${v} is a cent value`).toBe(v);
   }
-  expect(cents(doc.subtotal) + cents(doc.taxAmount) - cents(doc.discountAmount)).toBe(cents(doc.total));
-  expect(doc.items.reduce((s: number, i: any) => s + cents(i.total), 0)).toBe(cents(doc.subtotal));
+  expect(cents(Number(doc.subtotal)) + cents(Number(doc.taxAmount)) - cents(Number(doc.discountAmount))).toBe(cents(Number(doc.total)));
+  expect(doc.items.reduce((s: number, i: any) => s + cents(Number(i.total)), 0)).toBe(cents(Number(doc.subtotal)));
 }
 
 /** All postings of an invoice: its own (Invoice source) and its payments' (Payment source), with entries and accounts. */

@@ -151,7 +151,7 @@ export class CommerceAiService {
       const contactName = q.contact
         ? `${q.contact.firstName ?? ''} ${q.contact.lastName ?? ''}`.trim() || q.contact.email || 'Unknown'
         : 'No contact';
-      parts.push(`  - #${q.quoteNumber} | ${q.status} | $${q.total} ${q.currency} | ${contactName}`);
+      parts.push(`  - #${q.quoteNumber} | ${q.status} | $${Number(q.total)} ${q.currency} | ${contactName}`);
     });
 
     parts.push(`\nContacts (${contacts.length}):`);
@@ -619,10 +619,18 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
       else if (filters.sortBy === 'amount') orderBy.total = 'desc';
       else if (filters.sortBy === 'expiryDate') orderBy.expiryDate = 'asc';
       else orderBy.createdAt = 'desc';
-      return this.db.quote.findMany({
+      const rows = await this.db.quote.findMany({
         where, orderBy, take: 50,
         include: { contact: { select: { id: true, firstName: true, lastName: true, email: true } } },
       });
+      return rows.map((q) => ({
+        ...q,
+        subtotal: Number(q.subtotal),
+        taxAmount: q.taxAmount != null ? Number(q.taxAmount) : null,
+        discountValue: q.discountValue != null ? Number(q.discountValue) : null,
+        discountAmount: q.discountAmount != null ? Number(q.discountAmount) : null,
+        total: Number(q.total),
+      }));
     }
 
     return [];
@@ -888,7 +896,7 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
         id: q.id,
         quoteNumber: q.quoteNumber,
         status: q.status,
-        total: q.total,
+        total: Number(q.total),
         currency: q.currency,
         contactName: q.contact ? `${q.contact.firstName ?? ''} ${q.contact.lastName ?? ''}`.trim() || 'Unknown' : 'No contact',
         createdAt: q.createdAt,
@@ -1248,19 +1256,19 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${i.total})`).join(',
       : null;
 
     const contextBlock = `Quote #${quote.quoteNumber}
-Amount: $${quote.total} ${quote.currency}
+Amount: $${Number(quote.total)} ${quote.currency}
 Status: ${quote.status}
 Created: ${daysSinceCreated} days ago
 Expiry: ${daysUntilExpiry !== null ? `${daysUntilExpiry} days ${daysUntilExpiry < 0 ? 'ago (expired)' : 'remaining'}` : 'No expiry set'}
 Contact: ${contactName}
-Items: ${(quote.items ?? []).map((i: any) => `${i.description} ($${i.total})`).join(', ')}${historyContext}`;
+Items: ${(quote.items ?? []).map((i: any) => `${i.description} ($${Number(i.total)})`).join(', ')}${historyContext}`;
 
     const result = await this.aiUsage.callAi({
       businessId,
       feature: 'commerce_quote_followup',
       messages: [
         { role: 'system', content: buildQuoteFollowUpPrompt(contextBlock) },
-        { role: 'user', content: `What's the best follow-up strategy for this $${quote.total} quote?` },
+        { role: 'user', content: `What's the best follow-up strategy for this $${Number(quote.total)} quote?` },
       ],
       maxTokens: 1500,
       temperature: 0.4,

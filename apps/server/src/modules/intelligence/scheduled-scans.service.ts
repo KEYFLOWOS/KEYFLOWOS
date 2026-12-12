@@ -208,7 +208,7 @@ export class ScheduledScansService implements OnModuleInit {
                 sourceType: 'quote',
                 sourceId: q.id,
                 contactId: q.contactId ?? undefined,
-                title: `Follow up on quote (${q.total?.toFixed(2) ?? '0.00'})`,
+                title: `Follow up on quote (${Number(q.total ?? 0).toFixed(2)})`,
                 category: 'MONEY',
                 actionType: 'FOLLOW_UP_QUOTE',
                 priority: 60,

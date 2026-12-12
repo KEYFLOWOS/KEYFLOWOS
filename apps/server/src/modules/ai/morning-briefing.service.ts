@@ -502,11 +502,12 @@ export class MorningBriefingService implements OnModuleInit {
     });
 
     for (const quote of staleQuotes) {
+      const quoteTotal = quote.total != null ? Number(quote.total) : 0;
       cards.push({
         stepOrder: cards.length + 1,
-        title: `Quote ${quote.quoteNumber} has been stale for 7+ days (${quote.total})`,
+        title: `Quote ${quote.quoteNumber} has been stale for 7+ days (${quoteTotal})`,
         impact: 'MEDIUM',
-        impactScore: 30 + (quote.total ? quote.total / 100 : 0),
+        impactScore: 30 + (quoteTotal ? quoteTotal / 100 : 0),
         role: 'sales',
         suggestedAction: 'Send follow-up',
         toolName: 'send_message_with_approval',

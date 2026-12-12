@@ -86,7 +86,7 @@ export class QuoteNotificationsListener {
           templateData: {
             quoteNumber: quote.quoteNumber,
             contactDisplayName: this.contactDisplayName(quote.contact),
-            total: quote.total,
+            total: Number(quote.total),
             currency: quote.currency,
             viewedAt,
             quoteUrl: this.buildQuoteUrl(quote.viewToken),
@@ -121,7 +121,7 @@ export class QuoteNotificationsListener {
           templateData: {
             quoteNumber: quote.quoteNumber,
             contactDisplayName: contactName,
-            total: quote.total,
+            total: Number(quote.total),
             currency: quote.currency,
             acceptedAt,
             quoteUrl,
@@ -146,7 +146,7 @@ export class QuoteNotificationsListener {
           dedupeKey: `quote-accepted-customer:${quote.id}`,
           templateData: {
             quoteNumber: quote.quoteNumber,
-            total: quote.total,
+            total: Number(quote.total),
             currency: quote.currency,
             acceptedAt,
             quoteUrl,
@@ -181,7 +181,7 @@ export class QuoteNotificationsListener {
           templateData: {
             quoteNumber: quote.quoteNumber,
             contactDisplayName: contactName,
-            total: quote.total,
+            total: Number(quote.total),
             currency: quote.currency,
             rejectedAt,
             reason: reason ?? null,
@@ -207,7 +207,7 @@ export class QuoteNotificationsListener {
           dedupeKey: `quote-rejected-customer:${quote.id}`,
           templateData: {
             quoteNumber: quote.quoteNumber,
-            total: quote.total,
+            total: Number(quote.total),
             currency: quote.currency,
             rejectedAt,
             reason: reason ?? null,

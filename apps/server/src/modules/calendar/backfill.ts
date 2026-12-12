@@ -315,7 +315,7 @@ export class CalendarBackfillService {
       sourceType: 'quote',
       sourceId: q.id,
       contactId: q.contactId,
-      amount: q.total,
+      amount: Number(q.total),
       currency: q.currency,
       meta: { status: q.status },
     }));

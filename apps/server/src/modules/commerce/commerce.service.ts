@@ -266,6 +266,76 @@ function withoutViewToken<Q extends { viewToken?: string | null }>(quote: Q): Om
   return served as Omit<Q, 'viewToken'>;
 }
 
+type SerializedQuoteItem<T> = Omit<T, 'unitPrice' | 'total'> & { unitPrice: number; total: number };
+type SerializedQuote<T> = Omit<T, 'subtotal' | 'taxAmount' | 'discountValue' | 'discountAmount' | 'total' | 'items'> & {
+  subtotal: number;
+  taxAmount?: number | null;
+  discountValue?: number | null;
+  discountAmount?: number | null;
+  total: number;
+} & (T extends { items: Array<infer I> }
+  ? { items: Array<SerializedQuoteItem<I>> }
+  : T extends { items?: Array<infer I> }
+    ? { items?: Array<SerializedQuoteItem<I>> }
+    : {});
+
+function serializeQuoteItem<T extends { unitPrice?: unknown; total?: unknown }>(item: T): SerializedQuoteItem<T> {
+  const needsUnitPrice = item.unitPrice !== undefined && typeof item.unitPrice !== 'number';
+  const needsTotal = item.total !== undefined && typeof item.total !== 'number';
+  if (!needsUnitPrice && !needsTotal) {
+    return item as unknown as SerializedQuoteItem<T>;
+  }
+  return {
+    ...item,
+    ...(item.unitPrice !== undefined ? { unitPrice: Number(item.unitPrice) } : {}),
+    ...(item.total !== undefined ? { total: Number(item.total) } : {}),
+  } as unknown as SerializedQuoteItem<T>;
+}
+
+function serializeQuote<
+  T extends {
+    subtotal?: unknown;
+    taxAmount?: unknown;
+    discountValue?: unknown;
+    discountAmount?: unknown;
+    total?: unknown;
+    items?: Array<{ unitPrice?: unknown; total?: unknown }>;
+  },
+>(quote: T): SerializedQuote<T> {
+  const needsSubtotal = quote.subtotal !== undefined && typeof quote.subtotal !== 'number';
+  const needsTax = quote.taxAmount !== undefined && quote.taxAmount !== null && typeof quote.taxAmount !== 'number';
+  const needsDiscountVal =
+    quote.discountValue !== undefined && quote.discountValue !== null && typeof quote.discountValue !== 'number';
+  const needsDiscountAmt =
+    quote.discountAmount !== undefined && quote.discountAmount !== null && typeof quote.discountAmount !== 'number';
+  const needsTotal = quote.total !== undefined && typeof quote.total !== 'number';
+  let serializedItems: Array<SerializedQuoteItem<{ unitPrice?: unknown; total?: unknown }>> | undefined;
+  let itemsChanged = false;
+  if (Array.isArray(quote.items)) {
+    serializedItems = quote.items.map((item) => {
+      const next = serializeQuoteItem(item);
+      if (next !== (item as unknown)) itemsChanged = true;
+      return next;
+    });
+  }
+  if (!needsSubtotal && !needsTax && !needsDiscountVal && !needsDiscountAmt && !needsTotal && !itemsChanged) {
+    return quote as unknown as SerializedQuote<T>;
+  }
+  return {
+    ...quote,
+    ...(quote.subtotal !== undefined ? { subtotal: Number(quote.subtotal) } : {}),
+    ...(quote.taxAmount !== undefined ? { taxAmount: quote.taxAmount != null ? Number(quote.taxAmount) : null } : {}),
+    ...(quote.discountValue !== undefined
+      ? { discountValue: quote.discountValue != null ? Number(quote.discountValue) : null }
+      : {}),
+    ...(quote.discountAmount !== undefined
+      ? { discountAmount: quote.discountAmount != null ? Number(quote.discountAmount) : null }
+      : {}),
+    ...(quote.total !== undefined ? { total: Number(quote.total) } : {}),
+    ...(itemsChanged && serializedItems ? { items: serializedItems } : {}),
+  } as unknown as SerializedQuote<T>;
+}
+
 /** Older invoices stored subtotal 0 with priced items; derive it so totals render. */
 function withLegacySubtotal<
   T extends { subtotal: number; taxRate: number | null; taxAmount: number | null; items: Array<{ total: number }> },
@@ -2426,7 +2496,7 @@ export class CommerceService {
         });
         if (!current) throw new NotFoundException('Quote not found');
         if (current.status === target && (!params.viewToken || current.viewToken === params.viewToken)) {
-          return withTenantContact(current);
+          return serializeQuote(withTenantContact(current));
         }
         throw new ConflictException({
           code: 'quote_status_changed',
@@ -2458,7 +2528,7 @@ export class CommerceService {
         }
         const current = await this.prisma.client.quote.findUnique({ where: { id: params.quoteId }, include: { contact: true } });
         if (!current) throw new NotFoundException('Quote not found');
-        return withTenantContact(current);
+        return serializeQuote(withTenantContact(current));
       }
       const moved = await this.moveQuoteStatus(
         existingQuote,
@@ -2466,15 +2536,15 @@ export class CommerceService {
         now,
         termsBound ? { termsVersion: params.termsVersion as string } : undefined,
       );
-      if (!moved.moved) return withTenantContact(moved.row);
+      if (!moved.moved) return serializeQuote(withTenantContact(moved.row));
       row = moved.row;
       priorStatus = existingQuote.status;
     }
-    const quote = withTenantContact(row);
+    const quote = serializeQuote(withTenantContact(row));
     const eventQuote = forQuoteEvent(row, quote);
     const source = params.source ?? 'internal';
     if (target === 'SENT' && priorStatus !== 'SENT') {
-      this.events.emit('quote.sent', { quote: eventQuote, businessId: quote.businessId } as QuoteSentPayload);
+      this.events.emit('quote.sent', { quote: eventQuote, businessId: quote.businessId } as unknown as QuoteSentPayload);
     }
     if (target === 'ACCEPTED' && priorStatus !== 'ACCEPTED') {
       this.events.emit('quote.accepted', {
@@ -2482,7 +2552,7 @@ export class CommerceService {
         businessId: quote.businessId,
         acceptedAt: now,
         source,
-      } as QuoteAcceptedPayload);
+      } as unknown as QuoteAcceptedPayload);
     }
     if (target === 'REJECTED' && priorStatus !== 'REJECTED') {
       this.events.emit('quote.rejected', {
@@ -2491,7 +2561,7 @@ export class CommerceService {
         rejectedAt: now,
         source,
         reason: params.reason ?? null,
-      } as QuoteRejectedPayload);
+      } as unknown as QuoteRejectedPayload);
     }
     await this.logQuoteMoveOnTimeline(eventQuote, target, { actorId: params.actorId, source, reason: params.reason });
     this.statsCache.invalidateCache(existingQuote.businessId);
@@ -2601,7 +2671,7 @@ export class CommerceService {
       type: `quote.${target.toLowerCase()}`,
       data: {
         quoteId: eventQuote.id,
-        total: eventQuote.total,
+        total: eventQuote.total != null ? Number(eventQuote.total) : undefined,
         currency: eventQuote.currency,
         source: opts.source,
         reason: opts.reason ?? undefined,
@@ -2799,7 +2869,13 @@ export class CommerceService {
     rejectedAt?: Date | null;
     invoiceId?: string | null;
     invoice?: { status?: string | null } | null;
-  }>(quote: T, now: Date = new Date()): T & { isStale: boolean; isExpired: boolean; lifecycleStep: string } {
+    subtotal?: unknown;
+    taxAmount?: unknown;
+    discountValue?: unknown;
+    discountAmount?: unknown;
+    total?: unknown;
+    items?: Array<{ unitPrice?: unknown; total?: unknown }>;
+  }>(quote: T, now: Date = new Date()): SerializedQuote<T & { isStale: boolean; isExpired: boolean; lifecycleStep: string }> {
     const isExpired =
       !!quote.expiryDate &&
       new Date(quote.expiryDate).getTime() < now.getTime() &&
@@ -2812,12 +2888,12 @@ export class CommerceService {
     else if (quote.status === 'REJECTED') lifecycleStep = 'REJECTED';
     else if (quote.viewedAt && quote.status === 'SENT') lifecycleStep = 'VIEWED';
     else if (quote.status === 'SENT') lifecycleStep = 'SENT';
-    return {
+    return serializeQuote({
       ...quote,
       isStale: this.isStaleQuote(quote, now),
       isExpired,
       lifecycleStep,
-    };
+    });
   }
 
   async updateInvoiceStatus(params: {
@@ -3031,7 +3107,7 @@ export class CommerceService {
         businessId,
         sentAt: event.sentAt ?? now,
         daysSinceSent: event.daysSinceSent,
-      } as QuoteStalePayload);
+      } as unknown as QuoteStalePayload);
     }
     // V1-52 review (SEC-V52-1): the revenue:read stale list serves no viewToken;
     // the quote.stale events above keep the quote as before.
@@ -3340,8 +3416,13 @@ export class CommerceService {
       quoteNumber: input.quoteNumber ?? null,
       ...createActorMaterial(input.actorUserId),
     });
-    const loadCreated = (id: string) =>
-      this.prisma.client.quote.findFirst({ where: { id, businessId: input.businessId }, include: { items: true, contact: true } });
+    const loadCreated = async (id: string) => {
+      const row = await this.prisma.client.quote.findFirst({
+        where: { id, businessId: input.businessId },
+        include: { items: true, contact: true },
+      });
+      return row ? serializeQuote(row) : null;
+    };
     const prior = claim ? await this.usedCreateSlot(input.businessId, 'quote', claim, loadCreated) : null;
     if (prior) return prior;
 
@@ -3426,21 +3507,22 @@ export class CommerceService {
       if (claim && err instanceof CreateSlotTaken) return this.takenCreateSlot(input.businessId, 'quote', claim, loadCreated);
       throw err;
     }
+    const serialized = serializeQuote(quote);
     // W3-V1-45c-EVENT-REPLAY review CR-V45c-1: the create that wrote it claims its one event too.
-    if (claim) this.withCreateEventClaim(quote, input.businessId, claim);
-    this.events.emit('quote.created', { quote, businessId: input.businessId } as QuoteCreatedPayload);
+    if (claim) this.withCreateEventClaim(serialized, input.businessId, claim);
+    this.events.emit('quote.created', { quote: serialized, businessId: input.businessId } as unknown as QuoteCreatedPayload);
     if (input.contactId) {
       await this.crm.logContactEvent({
         businessId: input.businessId,
         contactId: input.contactId,
         type: 'quote.created',
-        data: { quoteId: quote.id, total: quote.total, currency: quote.currency },
+        data: { quoteId: serialized.id, total: serialized.total, currency: serialized.currency },
         actorType: 'SYSTEM',
         source: 'commerce',
       });
     }
     this.statsCache.invalidateCache(input.businessId);
-    return quote;
+    return serialized;
   }
 
   async updateQuote(input: {
@@ -3511,12 +3593,12 @@ export class CommerceService {
     // Get items for recalculating totals
     const currentItems = input.items ?? storedItems;
     // V1-22 (D-13): each line is quantity x unitPrice in cents, as stored below.
-    const lineTotals = currentItems.map((item) => lineAmount(item.quantity, item.unitPrice));
+    const lineTotals = currentItems.map((item) => lineAmount(item.quantity, Number(item.unitPrice)));
 
     // Handle tax/discount updates
     const taxRate = input.taxRate ?? quote.taxRate ?? 0;
     const discountType = input.discountType ?? quote.discountType;
-    const discountValue = input.discountValue ?? quote.discountValue ?? 0;
+    const discountValue = input.discountValue ?? (quote.discountValue != null ? Number(quote.discountValue) : 0);
     // V1-51 review (CR51-1): the resolved values are checked as they are priced,
     // before anything is written. A PATCH of { discountType: 'PERCENT' } alone
     // turned a stored FIXED 150 into an uncapped PERCENT 150 (a negative quote).
@@ -3597,7 +3679,7 @@ export class CommerceService {
           quoteStatus: now.status,
         });
       });
-    const updated = withTenantContact(row);
+    const updated = serializeQuote(withTenantContact(row));
     const eventQuote = forQuoteEvent(row, updated);
     const prevExp = quote.expiryDate ? new Date(quote.expiryDate).getTime() : null;
     const newExp = updated.expiryDate ? new Date(updated.expiryDate).getTime() : null;
@@ -3649,7 +3731,7 @@ export class CommerceService {
       });
     this.events.emit('quote.deleted', { businessId, quoteId });
     this.statsCache.invalidateCache(businessId);
-    return result;
+    return serializeQuote(result);
   }
 
   async convertQuoteToInvoice(input: {
@@ -3705,7 +3787,7 @@ export class CommerceService {
     // turned into a negative total.
     const taxRate = input.taxRate ?? quote.taxRate ?? 0;
     const bodyDiscount = input.discountType !== undefined || input.discountValue !== undefined;
-    const discountValue = bodyDiscount ? input.discountValue ?? null : quote.discountValue ?? null;
+    const discountValue = bodyDiscount ? input.discountValue ?? null : (quote.discountValue != null ? Number(quote.discountValue) : null);
     const discountType: 'PERCENT' | 'FIXED' | null = bodyDiscount
       ? discountValue
         ? quotePricedDiscountType(input.discountType)
@@ -3726,7 +3808,7 @@ export class CommerceService {
     // subtotal + tax - discount = total exactly. The quote's stored line totals
     // (legacy rows may hold the raw float product) are read in cents.
     const amounts = computeDocumentAmounts({
-      lines: quote.items.map((item) => item.total),
+      lines: quote.items.map((item) => Number(item.total)),
       taxRate,
       discountType,
       discountValue,
@@ -3785,7 +3867,7 @@ export class CommerceService {
             create: quote.items.map((item, i) => ({
               description: item.description,
               quantity: item.quantity,
-              unitPrice: item.unitPrice,
+              unitPrice: Number(item.unitPrice),
               total: amounts.lineTotals[i],
               productId: item.productId ?? null,
             })),
