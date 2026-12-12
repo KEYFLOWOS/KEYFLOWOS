@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A054-r1",
+  "ledgerSequence": "A054",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L039",
+  "timestampUtc": "2026-12-12T06:53:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L039",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4041.00",
+    "41-9021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4041.00",
+      "title": "Credit Authorizers, Checkers, and Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L039",
+      "authorBatch": "L039",
+      "payload": {
+        "file": "LEAN-43-4041.00-L039r2.json",
+        "sha256": "76c1ca3b8b6696b5b3eb0555299fd31ef03ff54fc972f84a8b4fe344511f3734",
+        "bytes": 37399,
+        "driveFileId": "1Jqky-tjBySDVEyS8cSmDb06VE_jfuwCR",
+        "receiptFile": "LEAN-43-4041.00-L039r2-receipt.json",
+        "receiptSha256": "cb93f68f82a5e9d9a50d9fc912c637578214f659c98fac13a7ee1d03a9dfc1f8",
+        "receiptDriveFileId": "1WGCMuc-I_DZ_k6Js0a58OC7nQq_a5uEQ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L039",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4041.00-L039r2-reviewer-sonnet-L039.json",
+        "sha256": "fa2404971427d7db63d69de94a5d4c58891e898b47b736bfa1ed6ba5171bcd94",
+        "branchPath": "reviews/LEAN/REVIEW-43-4041.00-L039r2-reviewer-sonnet-L039.json",
+        "driveFileId": "1T4kLot0gTL0q40XET6RvuI6BizhasZyd",
+        "receiptSha256": "45d7042c967f227a19be75753645019c17067c63d325b813ef337263b2f4326d",
+        "receiptDriveFileId": "1vtQH5OqSG6yuwIn2D3qbuvPlinGQAcef",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-4041.00-L039.json, sha256 e161c03e6ca6a3de26a394e409c6e39f2ff5254b9cd18581e308986a47d428c8, not certified) was held by the same reviewer: row 23302 falsely said a signed slip or delivery docket cannot be filed against the invoice because 'document writes are hidden' (documents.controller.ts:21). The fix: @HiddenModuleWrites('legal','operations') at documents.controller.ts:21 only adds an operations-write scope check (@RequireModuleScope('operations','write') on member write routes, hidden-module-writes.decorator.ts); it is not a v1 hide. v1-modules.ts:578-582 says v1 lists and opens document_instances in Settings > Business profile (generate call documents-tab.tsx:287-296, POST /documents/businesses/:id/generate, documents.controller.ts:71-72). The real limits are: no contact link (DocumentInstance has no contact, invoice or record link, schema.prisma:7016-7040), a catalogue of the business's own documents, and no upload (the controller has no FileInterceptor or UploadedFile route). The author corrected it as r2 (revision {of L039, r 2}): row 23302 now names the v1 document path and those limits; status partial and followUp unchanged. The same reviewer passed r2 (full structural diff matched revision.changes; taxonomy cites document-taxonomy.ts:200, 276, 283 resolve). Pre-certification fix, not a supersession: 43-4041.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, not applied in r2 (not required): rows 23297 and 23304 call the per-customer balance 'API-only' / 'no web caller'; true for web pages, but the KEY chat tool finance_customer_balance (flow-tool-registry.ts:5517, flow-orchestrator.service.ts:8574) reads getCustomerBalance. Conclusion (partial, no account view or statement) unaffected.",
+          "followups-r2 adds to the FU-ATLAS-CUSTOMER-CREDIT-TERMS amendment that the B2B credit check is reachable only as a raw API route (relationship-crm.controller.ts:166-167), with no web page or KEY tool calling it; reviewer confirmed."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-4041.00-L039-reviewer-sonnet-L039.json",
+          "result": "HOLD",
+          "sha256": "adb58b5bbbac9ce92a838f6e72b6c5747350d1337b076c2fa9f2b6bdf0635328",
+          "payloadSha256": "e161c03e6ca6a3de26a394e409c6e39f2ff5254b9cd18581e308986a47d428c8",
+          "branchPath": "reviews/LEAN/REVIEW-43-4041.00-L039-reviewer-sonnet-L039.json",
+          "driveFileId": "1S09DODmtinMZ1iOogC0OxCU2WxW9tWi1",
+          "receiptSha256": "a277b9f07f8f9ab5ce815da09cf7d731e05206c84bde567ccf6a6ac5144562b8",
+          "receiptDriveFileId": "1LhAb3fn-5FHH1hx-JmCTFtMlx9EJ1S73"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-4041.00-L039r2-reviewer-sonnet-L039.json",
+          "result": "PASS",
+          "sha256": "fa2404971427d7db63d69de94a5d4c58891e898b47b736bfa1ed6ba5171bcd94",
+          "payloadSha256": "76c1ca3b8b6696b5b3eb0555299fd31ef03ff54fc972f84a8b4fe344511f3734"
+        }
+      }
+    },
+    {
+      "id": "41-9021.00",
+      "title": "Real Estate Brokers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L039",
+      "authorBatch": "L039",
+      "payload": {
+        "file": "LEAN-41-9021.00-L039r2.json",
+        "sha256": "7e2e801c35fc94099d07559e7e69f9ce6c898d1ef35ca773314bc7b9e4fe56c2",
+        "bytes": 37686,
+        "driveFileId": "11J2FfFGn6YpPNP-Jc83hlDldDdUuJK0o",
+        "receiptFile": "LEAN-41-9021.00-L039r2-receipt.json",
+        "receiptSha256": "042015c26f765779058e854f5a0faf44bec93d9e3539010c870d924e4d04383a",
+        "receiptDriveFileId": "111vh3MfiGaBBjV1xkI0bSgDqUiaWzIG2"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L039",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-9021.00-L039r2-reviewer-sonnet-L039.json",
+        "sha256": "1a99678f9528b1efa47820a796ec6dc496b636d51230f0d4f323a96d6872e80d",
+        "branchPath": "reviews/LEAN/REVIEW-41-9021.00-L039r2-reviewer-sonnet-L039.json",
+        "driveFileId": "1d0uwR11mvyHSY7c_Bu1Ace37X7NNPgzv",
+        "receiptSha256": "99108bf87da94c6e72c447df6d0ee9b5d90a67d63ff4a628ab8ebe023382950a",
+        "receiptDriveFileId": "1ojsomL2yLECPmMXRPtSG_pH8O4ecAZ9a",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-41-9021.00-L039.json, sha256 c7f523275c06786491a9c98e613433cc3c94ef132c1cc51b43f3fac808ecb8bd, not certified) was held by the same reviewer: rows 4600, 4606 and 4613 falsely said documents cannot be filed (listing agreement, transaction documents, title report) because 'document writes are hidden' (documents.controller.ts:21). The fix: @HiddenModuleWrites('legal','operations') at documents.controller.ts:21 only adds an operations-write scope check (@RequireModuleScope('operations','write') on member write routes, hidden-module-writes.decorator.ts); it is not a v1 hide. v1-modules.ts:578-582 says v1 lists and opens document_instances in Settings > Business profile (generate call documents-tab.tsx:287-296, POST /documents/businesses/:id/generate, documents.controller.ts:71-72). The real limits are: no contact link (DocumentInstance has no contact, invoice or record link, schema.prisma:7016-7040), a catalogue of the business's own documents, and no upload (the controller has no FileInterceptor or UploadedFile route). The author corrected it as r2 (revision {of L039, r 2}): rows 4600, 4606 and 4613 now name the v1 document path and those limits (4600 names the catalogue's Service Agreement, document-taxonomy.ts:207, as the office's standard terms, not an agreement for a named owner and property); statuses (4600 and 4606 partial, 4613 missing) and followUps unchanged. The same reviewer passed r2 (full structural diff matched revision.changes). Pre-certification fix, not a supersession: 41-9021.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, applied in r2: row 4611 (supervise agents) now names Contact.ownerId (schema.prisma:2539) and Settings > Team 'Only their book' (team/page.tsx:603-616, crm_view owned) as real partial support; status stays partial.",
+          "Reviewer minor note on r1, applied in r2: ownedEventsNote no longer proposes a bare 'listing.' prefix, which flow-router.service.ts:84 already routes to ECOMMERCE_MANAGER."
+        ],
+        "holdReview": {
+          "file": "REVIEW-41-9021.00-L039-reviewer-sonnet-L039.json",
+          "result": "HOLD",
+          "sha256": "943cace084222858bfdfaccb201f9edcf96d28cbc462401008564fe47a901da0",
+          "payloadSha256": "c7f523275c06786491a9c98e613433cc3c94ef132c1cc51b43f3fac808ecb8bd",
+          "branchPath": "reviews/LEAN/REVIEW-41-9021.00-L039-reviewer-sonnet-L039.json",
+          "driveFileId": "1R2v6-6muYqZ_f7SOjnQzQhbaC7WKryeo",
+          "receiptSha256": "650f7b29163a746c0c2459ef267aad497f1c15981ca88aaae05623fc633b38cb",
+          "receiptDriveFileId": "1cL9bE_reOMlYHDarOKk_bWOlEtjwOgkI"
+        },
+        "fixReview": {
+          "file": "REVIEW-41-9021.00-L039r2-reviewer-sonnet-L039.json",
+          "result": "PASS",
+          "sha256": "1a99678f9528b1efa47820a796ec6dc496b636d51230f0d4f323a96d6872e80d",
+          "payloadSha256": "7e2e801c35fc94099d07559e7e69f9ce6c898d1ef35ca773314bc7b9e4fe56c2"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L039-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L039; replaces r1's followups.json: the FU-ATLAS-CUSTOMER-CREDIT-TERMS amendment now says the B2B check is reachable only as a raw API route with no web page or KEY tool calling it; checkedAgainst gains an r2 note on origin/main 6a29120308; rows FU-ATLAS-PAYMENT-RELIABILITY-SCALE and FU-ATLAS-PROPERTY-MANAGEMENT, planNotes, referencedNotRedrafted and notDrafted unchanged)",
+    "sha256": "6c46a6049b80664d904cd67365e3047b6680dc35d2f1aad2de357417debadc2e",
+    "driveFileId": "1mQ8k3llOw5Ia3ZHfGHYbqqrt6sLexoSY",
+    "receiptSha256": "979e1bd6e799464e0a720ac9c4eb5607769030fad3126113f69f72bf8f3c8d94",
+    "receiptDriveFileId": "1YrqHq1UfdFCexrpY52IiooeboNXahivr",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "New rows FU-ATLAS-PAYMENT-RELIABILITY-SCALE (a live display bug, see batchNotes) and FU-ATLAS-PROPERTY-MANAGEMENT (owner ruling first); the reviewer found both new against WORK-LEDGER (origin/main 6a29120308) and every lean followups file (L001r2, L002 to L038) plus the research draft. Amends FU-ATLAS-CUSTOMER-CREDIT-TERMS (L006): evaluateB2bPricing compares one order's net total with the limit and ignores the open balance (relationship-crm.service.ts:864-873); the reviewer found the amendment correct."
+    ]
+  },
+  "batchNotes": [
+    "FU-ATLAS-PAYMENT-RELIABILITY-SCALE verified YES by the reviewer and the orchestrator: crm-revenue.service.ts:279-282 sends received/(received+FAILED) as a 0-1 fraction, returned unscaled through crm.controller.ts:2069-2077 and client.ts:4181-4185, and money/page.tsx:155-164 prints it as a percent (and colours it at 80/50), so a perfect payer shows '1%' in red.",
+    "The same false 'document writes hidden' wording (documents.controller.ts:21 read as a v1 hide) sits in about 20 earlier certified dossiers (see the A052 batch note and the A053 recorder note). A correction sweep, as revisions under the LEAN_BRIEF revision rule, is pending an owner decision; no earlier dossier is changed by this ledger."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 76,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A053-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 78
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

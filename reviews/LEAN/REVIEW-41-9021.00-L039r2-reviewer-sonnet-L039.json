@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L039",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9021.00-L039r2.json",
+  "sha256": "7e2e801c35fc94099d07559e7e69f9ce6c898d1ef35ca773314bc7b9e4fe56c2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6c46a6049b80664d904cd67365e3047b6680dc35d2f1aad2de357417debadc2e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check prints LEAN_OK. Full structural diff against r1 shows only the changes the revision block lists, plus batch, sources.product, timing.revisionUtc and revision. New document wording verified on origin/main 6a29120308: v1-modules.ts:578-582 (legal note: documents listed in Business profile, opened at /app/documents/<id>); documents.controller.ts:71-72 generate route; @HiddenModuleWrites is a scope check (decorator header); documents-tab.tsx:287-296 generate call; DocumentInstance (schema.prisma:7016-7040) has no contact, invoice or record link; controller has no FileInterceptor or UploadedFile, so 'no route takes an uploaded file' holds (the only file path is import-from-drive for an existing instance from Google Drive, documents/[instanceId]/page.tsx:751; Connections other than Gmail are hidden, so not an upload). Statuses unchanged. Changed rows 4600, 4606, 4613 (document path), 4611 (Contact.ownerId at schema.prisma:2539; 'Only their book' at team/page.tsx:607-615, crm_view owned at module-vocabulary.ts:242 all verified) and ownedEventsNote (listing. avoided; flow-router.service.ts:84 routes it to ECOMMERCE_MANAGER). 4600 'Service Agreement' type is document-taxonomy.ts:207 (standard terms for client engagements), correctly described as not an owner/property agreement.",
+   "fix": "none"
+  }
+ ]
+}

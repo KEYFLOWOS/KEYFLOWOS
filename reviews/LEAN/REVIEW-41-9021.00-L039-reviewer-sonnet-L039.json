@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L039",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9021.00-L039.json",
+  "sha256": "c7f523275c06786491a9c98e613433cc3c94ef132c1cc51b43f3fac808ecb8bd"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0aae0ca1dd25b8d08981a79564ff5068edd9a156cd5a4e370ed1e7c22227da4e"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "high",
+   "text": "Gap rows 4600, 4606 and 4613 state 'document writes are hidden' / 'their documents cannot be filed in v1' / 'the title report cannot be filed (document writes hidden, documents.controller.ts:21)'. False reason: documents.controller.ts:21 is @HiddenModuleWrites('legal','operations'), which per hidden-module-writes.decorator.ts only adds an operations-write scope check and nothing else; it is not a v1 hide. v1-modules.ts:571-583 says v1 still lists and opens document_instances in Settings > Business profile, and Outputs generates them (documents-tab.tsx:291, POST /documents/businesses/:id/generate). The catalogue also has a Lease Agreement Summary and service-agreement types (document-taxonomy.ts:294), so for 4600 an agreement can at least be drafted from the profile, though not as a listing agreement tied to an owner.",
+   "fix": "Reword the three rows: Outputs can generate AI business documents (operations write), but a DocumentInstance has no contact, deal or transaction link and nothing uploads a title report or signed listing agreement, so filing against the owner or sale remains missing/partial (L011 FU-ATLAS-RECORD-FILING). Keep the statuses unless the reword changes them; drop 'document writes hidden' and the documents.controller.ts:21 cite as a hide."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: every duty text, task type, importance (task_ratings.csv IM row) and row number matches. All 14 listed tasks match (task_statements.csv:12329-12346 and importance rows 107829-107982); the occupation has no unrated task. 59 cited path:line ranges all resolve on origin/main.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Other rows verified and no other hidden capability is called usable: deals only with the Advanced CRM switch (v1-modules.ts:124-129; toggle at my-business-section.tsx:297-300), Contracts, Helpdesk, Projects, Payroll, Marketing, Social, Contact network, Sales team and Team performance are in V1_HIDDEN_MODULES at the cited lines; Recurring tab and recurring invoice route (recurring-invoice.controller.ts:150-153) are v1; Product has name, description, price, category, one imageUrl, sku (schema.prisma:3470-3480), custom fields attach to contacts only; Deal has one contactId and one value; Booking has staffId and no property; no onboarding keyword matches 'real estate brokerage' and 'real estate agency' hits the consulting keyword 'agency'. ownedEvents deal., contact., booking., invoice. all have emitters (crm-deals.service.ts:253, 343, 386, 440; crm.service.ts:989; bookings.service.ts:1939; commerce.service.ts:1227; recurring-invoice.service.ts:785) and the deal. caveat (Advanced CRM only) is stated. roleAccess, approvals and licensing UNVERIFIED are honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4611 (supervise agents) omits that Contact.ownerId plus Settings > Team 'Only their book' (CRM view 'owned', team/page.tsx:603-616) gives each agent a private book of clients in v1, a real partial support. Status stays partial.",
+   "fix": "Mention the owner field and the 'Only their book' view in 4611."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote lists listing. as an intended prefix, but flow-router.service.ts:84 already routes 'listing.' to ECOMMERCE_MANAGER (and line 112 lists it), so that prefix is not free.",
+   "fix": "Choose another prefix (for example property_listing.) or note the existing routing."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main 6a29120308 (main moved from the author's 16695fb780 by an unrelated PR touching only finance-genome, time-cost, keystore, retainer, storefront-conversion, schema.prisma money columns; no cited line moved) and every followups(-r2).json in lean-L001r2 and L002 to L038 plus the research draft. FU-ATLAS-PAYMENT-RELIABILITY-SCALE: answer YES, the bug is real. crm-revenue.service.ts:279-282 computes received/(received+FAILED) as a 0-1 fraction, returned unchanged at :310 through crm.controller.ts:2069-2077 (no mapping), client.ts:4181-4185 (type only, no scaling), and money/page.tsx:155-164 prints it with '%', sets width to that many percent and colours at 80/50; tests pin 1 and 0.5 (crm-revenue-net.integration.test.ts:443, 471). So one clean payment shows '1%' in red. Not in WORK-LEDGER or any lean followups ('reliab' finds nothing). FU-ATLAS-PROPERTY-MANAGEMENT: new; no earlier draft or ledger row has rent roll, landlord, tenancy or property management, and L007 RENTAL-AGREEMENT (own items), L008 PROPERTY-LISTING (listing/offers) and L018 AGENCY-SALE (supplier sales) do not cover lease per unit, rent roll, owner statement or maintenance. Its cites hold (recurring-invoice.controller.ts:150-153, create-contract.dto.ts:22/24, v1-modules.ts contracts 558-569, helpdesk 188-199, bills.controller.ts:26-30). CUSTOMER-CREDIT-TERMS amendment: correct. relationship-crm.service.ts:864-873 compares only netTotalCents (one order, after discount) with creditLimitCents and never reads an open balance; the only caller is the GET b2b-profiles/:contactId/pricing route (relationship-crm.controller.ts:166-167), and a search of apps/web/src and apps/server/src finds no other caller or b2b-profiles client, so it is reachable only as a raw API call in v1, not from any page or invoice path. getCustomerBalance (receivables.service.ts:449) exists as stated.",
+   "fix": "none"
+  }
+ ]
+}

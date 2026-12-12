@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L039",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4041.00-L039.json",
+  "sha256": "e161c03e6ca6a3de26a394e409c6e39f2ff5254b9cd18581e308986a47d428c8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0aae0ca1dd25b8d08981a79564ff5068edd9a156cd5a4e370ed1e7c22227da4e"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "high",
+   "text": "Gap row 23302 says 'A signed paper slip or delivery docket cannot be filed against the invoice in v1 (document writes hidden, apps/server/src/modules/documents/documents.controller.ts:21)'. That reason is false. @HiddenModuleWrites('legal','operations') at documents.controller.ts:21 is the SWP-CENSUS-HIDDEN gate: per hidden-module-writes.decorator.ts it only adds @RequireModuleScope('operations','write') to member write routes; it is a scope check, not a v1 hide. v1-modules.ts:571-583 (legal) hides only /app/legal and says v1 still lists and opens document_instances in Settings > Business profile; Outputs is mounted and POST /documents/businesses/:id/generate is called from documents-tab.tsx:291. A hidden-looking cite is being used to call a reachable capability hidden.",
+   "fix": "Reword 23302: documents can be generated in Settings > Business profile > Outputs (operations write; Staff preset is operations read), but a DocumentInstance has no contact or invoice link (schema.prisma DocumentInstance) and there is no upload of a signed slip against an invoice, so filing the slip stays a gap (L011 FU-ATLAS-RECORD-FILING). Keep partial."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: every duty text, task type, importance (task_ratings.csv IM row) and row number matches. Tasks 23308-23312 have no Task Type and no rating row (task_statements.csv:12712, 12713, 12715, 12716 with empty type; no task_ratings.csv row for them), as the dossier states. Software rows 27148-27164 match. 81 cited path:line ranges all resolve on origin/main.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Product rows otherwise truthful and no hidden capability is called usable. Checked in context: Collections tab (commerce/page.tsx:76, 610) and invoice list default pageSize 50 (commerce.controller.ts:838-842); Money tab invoices fetched with ?contactId (money/page.tsx:91); automatic invoice.overdue email (flow.listener.ts:210-235) and hourly due-soon sweep (:99-106); BillingPanel/CollectionsPanel imported by no page (only tests and billing-panel.tsx); logCommunication has no web caller; no bureau, Equifax, Experian or statement-of-account code in apps/server/src, apps/web/src or the schema; Credit notes and Approvals pages are not in V1_HIDDEN_MODULES; ConsentRecord types at schema.prisma:11397; no onboarding keyword matches 'building supply wholesaler' so it falls to consulting. roleAccess, approvals (money limits null, named person) and licensing UNVERIFIED are honest; ownedEvents 'invoice.' has emitters (commerce.service.ts:1227, 5236, 5641; invoice-workflow.service.ts:664-667) and 'application.' is correctly avoided (routes to RECRUITER).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 23297 and 23304 call the per-customer balance 'API-only' / 'no web caller'. True for web pages, but KEY chat has the tool finance_customer_balance (flow-tool-registry.ts:5517, flow-orchestrator.service.ts:8574) that reads getCustomerBalance, so a v1 user can ask KEY for a customer's balance. Conclusion (partial, no account view or statement) is unaffected.",
+   "fix": "Add 'except through the KEY chat tool finance_customer_balance'."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main 6a29120308 (main moved from the author's 16695fb780 by an unrelated PR touching only finance-genome, time-cost, keystore, retainer, storefront-conversion, schema.prisma money columns; no cited line moved) and every followups(-r2).json in lean-L001r2 and L002 to L038 plus the research draft. FU-ATLAS-PAYMENT-RELIABILITY-SCALE: answer YES, the bug is real. crm-revenue.service.ts:279-282 computes received/(received+FAILED) as a 0-1 fraction, returned unchanged at :310 through crm.controller.ts:2069-2077 (no mapping), client.ts:4181-4185 (type only, no scaling), and money/page.tsx:155-164 prints it with '%', sets width to that many percent and colours at 80/50; tests pin 1 and 0.5 (crm-revenue-net.integration.test.ts:443, 471). So one clean payment shows '1%' in red. Not in WORK-LEDGER or any lean followups ('reliab' finds nothing). FU-ATLAS-PROPERTY-MANAGEMENT: new; no earlier draft or ledger row has rent roll, landlord, tenancy or property management, and L007 RENTAL-AGREEMENT (own items), L008 PROPERTY-LISTING (listing/offers) and L018 AGENCY-SALE (supplier sales) do not cover lease per unit, rent roll, owner statement or maintenance. Its cites hold (recurring-invoice.controller.ts:150-153, create-contract.dto.ts:22/24, v1-modules.ts contracts 558-569, helpdesk 188-199, bills.controller.ts:26-30). CUSTOMER-CREDIT-TERMS amendment: correct. relationship-crm.service.ts:864-873 compares only netTotalCents (one order, after discount) with creditLimitCents and never reads an open balance; the only caller is the GET b2b-profiles/:contactId/pricing route (relationship-crm.controller.ts:166-167), and a search of apps/web/src and apps/server/src finds no other caller or b2b-profiles client, so it is reachable only as a raw API call in v1, not from any page or invoice path. getCustomerBalance (receivables.service.ts:449) exists as stated.",
+   "fix": "none"
+  }
+ ]
+}
