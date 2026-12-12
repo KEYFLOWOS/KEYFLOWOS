@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L017",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-1013.00-L017.json",
+  "sha256": "ae187115d9fd44164b7411c8e6c772c82ddd3dbfae25ada85defadaaa0756881"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hash matches the brief; lean_check prints LEAN_OK; origin/main fetched, still 8d25008ea (the author's base). O*NET checked by script against the pinned CSVs: all 30 tasks of 39-1013.00 accounted for across coreDuties and the out-of-scope and unrated lists; every id, exact text, Task Type, IM importance and both row numbers match; the Core/Supplemental counts in sources.onet are right; tools rows match example and category; relevance.csv row and score match; source-file hash prefixes match; not already in leanCertifiedIds.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every path:line cite re-read on origin/main 8d25008ea and says what is claimed. Statuses are truthful: the 3 partial-by-workaround rows name the generic route (contact note, custom field, calendar event, journal entry, invoice discount) and say why it is not the record; the missing rows (23127, 23131, 23140, 23141, 23143, 23144, 23146, 23148, 23151) have no model on main, and the gaming search claim is true (one hit, the spam word list). No hidden capability is called usable: Helpdesk, Evidence, Governance, Fixed assets, Exchange rates, Team performance, Time tracking, Budgets and Events are cited as hidden; manual journal, custom fields, calendar and contact notes are v1-visible. roleAccess, approvals (limits null, authority matrix off by default) and licensing/T&T (UNVERIFIED, nothing asserted) are honest. ownedEvents [] is right: no gaming, incident or shift emitter on main.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups verified. FU-ATLAS-GAMING-SCOPE is new: absent from WORK-LEDGER.json on origin/main (361 follow_ups) and from every followups*.json in lean-L001r2, L002 to L016 and the research set (only L010's 1014 title says 'Except Gambling Services'); premises hold (git grep of apps and packages for casino, gambl, gaming, jackpot, wager, betting, slot machine, lotter, bookmaker finds only the spam word 'lottery' at interaction-classifier.service.ts:162; industry-templates has salon, fitness, photography, consulting, food, retail; trinidad-compliance-rules.ts:60-67 and blueprint-onboarding.service.ts:642 say what is claimed; D-395 and OQ-A2-03 exist). Amendments to INCIDENT and EQUIPMENT-REGISTER (L003), SHIFT-ROTA (L004), COUNTER-CHECKOUT (L001) and STAY-RATES (L015) each reference a draft that exists, and the amendments restate the facts truthfully. All referencedNotRepeated drafts exist in L001 to L015; FU-ATLAS-PRESET-SCOPES, FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN and OQ-A2-03 are filed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote misstates two small things: it says payment. belongs to the BOOKKEEPER hint at flow-router.service.ts:48, but line 48 is transaction.; payment. has no ROLE_HINTS rule (it is only in FINANCIAL_PREFIXES, line 99). It also says calendar events are not among bridged prefixes citing bridge lines 32-40, but /^calendar\\./ is bridged (about line 91); the conclusion holds because nothing emits calendar.* for a manually created event.",
+   "fix": "optional: reword to 'no emitter on main' and cite the full pattern list"
+  },
+  {
+   "severity": "minor",
+   "text": "Status consistency: 23127, 23131 and 23144 are missing although the same free-text calendar event or journal workaround that makes 23138 and 23139 partial applies; the rows explain why (no game, jackpot or station record to check against), so the status stands. Also 23144 says the only staff time is weekly Availability; CalendarEvent has staffId and assigneeId (schema 3029-3089, settable by API, not by the web create dialog create-event-dialog.tsx:165-174), so a dated staff block is possible by API only.",
+   "fix": "optional: one clause"
+  },
+  {
+   "severity": "minor",
+   "text": "approvals: the comp is approved by the Gaming floor supervisor, whose roleAccess is revenue read; giving a discount needs revenue write (commerce.controller.ts:915-921). The note says revenue write is kept back by author judgement, so this is a stated tension, not a false fact. 23153 'no collection reports' means gaming cash collections; a receivables Collections panel exists in Billing. tools lists 6 of the 8 O*NET software rows for this occupation (all listed rows are correct). Timing spans overlap through the stated joint repair; nothing is misstated.",
+   "fix": "optional"
+  }
+ ]
+}

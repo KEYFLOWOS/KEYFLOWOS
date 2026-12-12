@@ -1,0 +1,133 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A032-r1",
+  "ledgerSequence": "A032",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L017",
+  "timestampUtc": "2026-12-12T03:58:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L017",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-1013.00",
+    "39-3091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-1013.00",
+      "title": "First-Line Supervisors of Gambling Services Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L017",
+      "authorBatch": "L017",
+      "payload": {
+        "file": "LEAN-39-1013.00-L017.json",
+        "sha256": "ae187115d9fd44164b7411c8e6c772c82ddd3dbfae25ada85defadaaa0756881",
+        "bytes": 34810,
+        "driveFileId": "17hZZmySwxb9935nxbIbRYeTW0ZUkjgda",
+        "receiptFile": "LEAN-39-1013.00-L017-receipt.json",
+        "receiptSha256": "5f469b0ce383a2aceadfe229ce45e17e9bfee2a3631174f9941f5e4a67119ce1",
+        "receiptDriveFileId": "1wVTXXecXP-1b1FspjBGKCWAf0-H3Qg6v"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L017",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-1013.00-L017-reviewer-sonnet-L017.json",
+        "sha256": "0bc39d80e134aee2bd9576ca58e73ecaedabefafa8664a19225a44d5e86a5316",
+        "branchPath": "reviews/LEAN/REVIEW-39-1013.00-L017-reviewer-sonnet-L017.json",
+        "driveFileId": "1WQ-7qKDQFDaCnfxsVEIlExXTqhGErNhC",
+        "receiptSha256": "604868f22b3ce80e105b6803c4f15c082b051eb6b4376c236c271c0a4aa5fcdf",
+        "receiptDriveFileId": "1dLZsa8SrDrBuemtdFvXPprPLVV1H0mmA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "The ownedEventsNote cites flow-router line 48 for `payment.`, but that line is `transaction.`.",
+          "'Calendar events are not bridged' is loose: `/^calendar\\./` is bridged, though nothing emits it for a manual event.",
+          "Rows 23127, 23131 and 23144 could be partial, given the calendar workaround.",
+          "The supervisor approves comps while holding only revenue read.",
+          "The timing spans overlap because of a stated joint repair."
+        ]
+      }
+    },
+    {
+      "id": "39-3091.00",
+      "title": "Amusement and Recreation Attendants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L017",
+      "authorBatch": "L017",
+      "payload": {
+        "file": "LEAN-39-3091.00-L017.json",
+        "sha256": "31c0d725f47157766c73610267024730b169b3525852c7d4150e5a15c2484787",
+        "bytes": 25043,
+        "driveFileId": "1UH07F0qe5wLDpSQtICW2GmJ5jbg4oxAz",
+        "receiptFile": "LEAN-39-3091.00-L017-receipt.json",
+        "receiptSha256": "2194a052f40e4fd9d06545b1c6935b766976383bcb7f7f889209c6081b8566ae",
+        "receiptDriveFileId": "1_wTUfruQ1J92XKrTVOGACq6JBR1OBcK3"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L017",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-3091.00-L017-reviewer-sonnet-L017.json",
+        "sha256": "a0d1a4901029737284eb35fdcba1c81f29ced09c77c8e94f1e9be49c0f427618",
+        "branchPath": "reviews/LEAN/REVIEW-39-3091.00-L017-reviewer-sonnet-L017.json",
+        "driveFileId": "1iyaaHCu6UFh4-zHP4FaxqTbAaIEF58uZ",
+        "receiptSha256": "a2d86ad6f0ffeca1d84f126f5e9db988c5a4f446dc47f2bd7937e6e0749dce1e",
+        "receiptDriveFileId": "1jVgOprRsBUlHsucEanYixLLbuSKClzBK",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "Row 5133 omits one-service-per-rate as a workaround."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L017-followups.json",
+    "sourceFile": "followups.json (batch folder L017)",
+    "sha256": "8c9a9cf0e3168a0d139a7314b7acd2b770e9aca5b02e43e65af612b5723d0fab",
+    "driveFileId": "1i6cwJZEvgoxHkYoSGXAgeCOIZP3TBr3c",
+    "receiptSha256": "45b504262c2daa8510401953b3032a02722861c93d2be060a47bca7cd2dc7322",
+    "receiptDriveFileId": "11yn0suwjB3BGuiEdcf1e7KI53S-yd0G1",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 32,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A031-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 34
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

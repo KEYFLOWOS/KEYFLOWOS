@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L017",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3091.00-L017.json",
+  "sha256": "31c0d725f47157766c73610267024730b169b3525852c7d4150e5a15c2484787"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hash matches the brief; lean_check prints LEAN_OK; origin/main fetched, still 8d25008ea (the author's base). O*NET checked by script against the pinned CSVs: all 17 tasks of 39-3091.00 accounted for across coreDuties and the out-of-scope and unrated lists; every id, exact text, Task Type, IM importance and both row numbers match; the Core/Supplemental counts in sources.onet are right; tools rows match example and category; relevance.csv row and score match; source-file hash prefixes match; not already in leanCertifiedIds.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 10 partial rows checked and none is really missing; each cites a usable v1 route: bookings write for a ticket as a booking and for facility booking and status COMPLETED/NO_SHOW (bookings.controller.ts:138-140, 204-207), invoice line and payment at revenue write, public booking page services/FAQ/policies (page.tsx:654-657, 1499-1505, 1528-1532), contact note or calendar event, stock adjust at storefront write, service as the single overlap resource (bookings.service.ts:1371-1373). Hidden items are cited as hidden (Events V1.3, Fixed assets, Helpdesk, Evidence, Flows, Campaigns, Social) and quick sale is correctly described as offered only to a business that has already sold online (D-263, v1-modules.ts:357-371). The journey, records, booking fields (contact required, one service, status, notes), fixed slot length (bookings.service.ts:1304, 1312), one-price invoice (996), quick-sale cash/bank_transfer only (quick-sale.service.ts:22) and invoice lines not leaving stock (consistent with the L002 FU-ATLAS-INVOICE-STOCK draft) all check out. roleAccess, approvals and licensing are honest. ownedEvents ['booking.'] has real emitters (bookings.service.ts 691, 713, 735, 760, 1784, 1939, 2603), forwarded by bridge line 32; invoice. is correctly not claimed; check_in. has no emitter on main (confirmed).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups verified. FU-ATLAS-GAMING-SCOPE is new: absent from WORK-LEDGER.json on origin/main (361 follow_ups) and from every followups*.json in lean-L001r2, L002 to L016 and the research set (only L010's 1014 title says 'Except Gambling Services'); premises hold (git grep of apps and packages for casino, gambl, gaming, jackpot, wager, betting, slot machine, lotter, bookmaker finds only the spam word 'lottery' at interaction-classifier.service.ts:162; industry-templates has salon, fitness, photography, consulting, food, retail; trinidad-compliance-rules.ts:60-67 and blueprint-onboarding.service.ts:642 say what is claimed; D-395 and OQ-A2-03 exist). Amendments to INCIDENT and EQUIPMENT-REGISTER (L003), SHIFT-ROTA (L004), COUNTER-CHECKOUT (L001) and STAY-RATES (L015) each reference a draft that exists, and the amendments restate the facts truthfully. All referencedNotRepeated drafts exist in L001 to L015; FU-ATLAS-PRESET-SCOPES, FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN and OQ-A2-03 are filed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "5133 says an hourly or peak rate needs a hand-priced invoice; a business could also define one service per length or rate, but each then becomes its own resource for the overlap check, so it does not give one court with several rates; the row's point stands. tools lists 6 of the 9 O*NET software rows (all listed are correct). Timing spans overlap through the stated joint repair; nothing is misstated.",
+   "fix": "optional"
+  }
+ ]
+}
