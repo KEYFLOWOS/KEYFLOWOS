@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L083",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.00-L083r2.json",
+  "sha256": "f6dd8150adf96dd89a0ebca956e973c2f572b2795037ac5084f2f8d3c7d2a8ca"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "3c2b899a9eb4a57c00379a30d781a78729685a57a8c5cf19219a02cc2e53b679"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-3051.00-L083-reviewer-sonnet-L083.json",
+  "sha256": "df0ee1d122e0c2854cfd796a9a5644a1497b23524158c2188f0c6d30f6d5d5f2",
+  "result": "PASS"
+ },
+ "checked": "Hash verified. Field-by-field diff of 11-3051.00 r2 against r1: changed are batch, the revision block (reason and 7 listed changes, every one matches a real diff), timing.r2Utc, the finalCheckUtc note (cite count method), roleAccess (new Production manager settings read row, other rows only moved), and productGaps 32, 33, 43 and 21336 text. Nothing else differs (O*NET rows, tools, records, journey, other gaps, approvals, ownedEvents, licensing identical), and statuses are unchanged (0 covered, 14 partial, 1 missing). New cites read on 961cb09097: nav-config.ts:276-279 (Settings nav item requires module settings, Business profile under it); team/page.tsx:114, 126 (STAFF_DENIED includes settings, Staff default none); commerce.service.ts:888-897 (whole-units check only); the claim that InventoryStock and StockMovement writes live only in marketplace, fulfilment-routing, store-order, Continental operations and Google Drive services is true (grep of apps/server/src: none in commerce); v1-modules.ts:512 (projects deferred) for the picker; business-assets.service.ts:154-166 (risks list includes entries already expired). All four r1 minors are fixed and the wording is accurate. The Production manager now has settings read so roleAccess is honest about the door. Followups-r2 diffed against followups.json: only batch, writtenUtc, the revision block, the WASTE-LOAD-DISPOSAL title (workaround now 'an invoice made by hand', invoices/new/page.tsx:305, with the completion invoice one line of quantity 1) and the WORK-ORDER amendment (now names L024 (1), L064 (1) and the L045 site diagram) changed; nothing else. lean_check printed LEAN_OK; no long string ends mid-sentence.",
+ "result": "PASS",
+ "findings": [],
+ "minorFindings": [],
+ "followupVerdicts": "Unchanged from r1: PRODUCTION-ORDER quality amendment additive; no new row from this dossier. The followups-r2 changes affect only the septic dossier's rows."
+}

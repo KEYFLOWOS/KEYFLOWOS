@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L083",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4071.00-L083.json",
+  "sha256": "d63af3914e590cddc7555108d6e60f57837ca931d3b8606727a8df3987ae771f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7d10917ec8472f3f328dabe9a6fa3031e9651a096d6d5ce5cb8085c4e8d5013d"
+ },
+ "checked": "Hashes matched the brief. lean_check.py printed LEAN_OK. From the pinned O*NET 31.0 CSVs I scripted a check of all 22 tasks of 47-4071.00 (10 Core, 12 Supplemental; 9 covered, 13 left out; text, type, IM importance, task_statements rows 14499-14520 and task_ratings rows), the 6 software rows 29228-29233 (3 Hot Technology, none In Demand), the occupation title, and the emerging_tasks.csv:278 revision of task 11610 ('Pump' added): all match. Relevance (relevance.csv:758, tier A, 59.2) matches; id not yet certified. Product: git fetch origin main, cites at 961cb09097; all 89 distinct path:line cites exist and are in range and I read about 60: bookings.service.ts clash check (1366-1373: staffId when set, else serviceId), public booking page posting staffId || undefined (book/[slug]/page.tsx:966), in-app booking form requiring a staff member (booking-form.tsx:245) and createBooking(staffId: string) in both callers, Booking, StaffMember (no email or phone), ContactCustomFieldValue (one value per contact and field), Availability, RecurringInvoice, FixedAsset 'vehicle' category (10301) and no vehicle model, status, notes and create-invoice routes at bookings write, completion path (bookings.service.ts:713-727) and issueFinalInvoice (927-1020) and autoGenerate (2719-2745), REBOOK_AFTER_DAYS 42 and its 'placeholder' comment (87, 510-517), Booking Reminders needing Gmail (394-403), Due this week panel and its operations none gate (command-center/page.tsx:384, 455), contact Bookings tab with notes (page.tsx:40-45, 104), expense form Client and Service pickers (1002-1026), recurring-invoice and payment-link and quote routes at revenue write, expenses and bills at expenses write, approval request types and decide at operations write, Staff preset and 'Only their book' scope (team/page.tsx:126, 615), Asset Registry and BusinessAsset claims (match L080), dispatch-qr.controller routes under continental-ops (no apps/web caller; only the four continental-ops pages call other routes), the continental_ops gate (v1-modules.ts:342-354), emitters booking.created (bookings.service.ts:1939) and booking.completed (:713) forwarded by the bridge (:32), field_service., dispatch. and technician. routed (flow-router.service.ts:80-82) with no emitter found. ownedEvents 'booking.' is real. The booking-with-no-staff truck claim is honest and not over-stated: a Service with no staff member is bookable from the public page, not from the in-app form; the document generator is not used by the crew (operations none). Environmental permits and T&T licensing are UNVERIFIED and nothing is stated. Brief items checked: no payment-terms, Gmail-formatting, calendar-status or contact-scope claim is made; the 'v1 uploads include ... not a complete list' clause at row 11613 is honest, but see finding 2. Timing spans are sequential and honest (shared 12:10:15-12:15:20; dossier 12:19:22-12:21:35, after the other dossier; separate final check 12:21:35-12:23:52 covering followups.json written at 12:23:20).",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Completion-invoice claims are unconditional and partly wrong. scopeStatement says a firm can 'mark the job completed so the invoice is raised'; row 11603 says the job 'is invoiced from the booking or automatically on completion ... with lines whose quantity may be a decimal, so gallons pumped can be a quantity'; row 11610 says 'completed and invoiced'. issueFinalInvoice (bookings.service.ts:927-1020) raises an invoice only when the booking has a contact and service, the service has a price (:983 'Service has no price configured'), a balance remains after any deposit (:997), and no invoice exists yet (the existing one is returned); a failure returns FAILED, not an invoice (autoGenerateInvoiceForCompletedBooking, :2719-2745). The invoice it draws up is one line of quantity 1 at the service price (commerce.service.ts:672, createInvoiceForService), so gallons or loads as a quantity applies only to a quote or an invoice typed by hand (QuoteItem and InvoiceItem quantity are decimals to two places), not to the completion invoice. A flat-priced pump-out raises its invoice; a quote-priced repair or an unpriced service does not.",
+   "fix": "Reword the three places: 'completion raises the final invoice when the service has a price, a balance remains after any deposit and no invoice exists (bookings.service.ts:927-1020, 2719-2745), as one line at the service price (commerce.service.ts:672); a price by the gallon or load is a quote or invoice made by hand, with decimal quantities'. Keep the 11603 'not held' list."
+  },
+  {
+   "severity": "hold",
+   "text": "An upload list is written as complete when it is not. Row 11613: 'a photo can reach a customer only as the receipt of an expense linked to them as Client', and row 11622: 'a file reaches a customer only as the receipt of an expense linked to them as Client'. A payment's evidence is also a file (image or PDF) stored on the payment of a customer's invoice (standalone-payment-recorder.tsx:119-133, 158; Payment.evidenceUrl written at commerce.service.ts:4101), and the dossier itself lists payment evidence earlier in the same row 11613, so the two statements contradict each other. The substance (no upload is filed against a booking, a job or the customer's system, so a sketch or photo of the site has no home) holds.",
+   "fix": "Say 'no v1 upload is filed against a booking, a job or a customer's system; the files v1 keeps are an expense receipt (which can name a client), a payment's evidence on an invoice, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list', and drop both 'only' clauses."
+  }
+ ],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "Rows 11601 and the scopeStatement say 'a booking carries a worker or the service, never both'. Every Booking row has a required serviceId and an optional staffId (schema.prisma:3868-3870); what is exclusive is the resource the clash check uses (staffId when set, else the service, bookings.service.ts:1371-1373). The meaning is right, the wording is not.",
+   "fix": "Say 'a booking is checked against its worker or, with none, against its service, never both'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11602 says no message reaches the crew, searching bookings.service.ts only. The owner is alerted of a new booking (notifications/owner-alerts.listener.ts:181) and WhatsApp and calendar listeners also react to booking.created; none messages the booked crew member, so the gap holds, but the search scope was narrow. Row 11602 is also the weakest partial (shared booking list as 'communication').",
+   "fix": "Widen the stated search to the booking.created listeners and say the owner, not the crew, is alerted."
+  },
+  {
+   "severity": "minor",
+   "text": "The WORK-ORDER amendment overlaps in part with L024 point (1) and L064 point (1) (the unit or system of several units worked on, linked to customer and site), and L045 FU-ATLAS-PESTICIDE-USE-RECORD (site diagram and photos, station positions on the diagram). It is still additive: tank, cesspit, soakaway, grease trap and lateral types, lids and manholes with positions, the dated site chart, findings per access point and the pump-out interval are named nowhere earlier.",
+   "fix": "Reference L024 (1), L064 (1) and the L045 diagram so a build shares one 'subject of service' record and one diagram."
+  },
+  {
+   "severity": "minor",
+   "text": "The final-check note says 'all 140 cites' were checked; the two dossiers together hold 135 and 89 distinct path:line cites by my count (ranges counted separately), so the figure is not reproducible. Not a fact about the product.",
+   "fix": "State the count method or drop the number."
+  }
+ ],
+ "followupVerdicts": "FU-ATLAS-WASTE-LOAD-DISPOSAL: new and not a duplicate. WORK-LEDGER.json on origin/main (now a34a5d716d, 361 follow_ups) has no row on waste, septic, sewer, septage, disposal, hauling or load records (the 'load' and 'manifest' hits are test-load and proof-manifest rows); no followups.json or followups-r2.json of /home/user/work/lean-L0* has one (L045 PESTICIDE-USE-RECORD is chemicals applied; L004 RECIPE-STOCK and L076 PRODUCTION-ORDER 'waste' is food wasted; L056 and L077 'disposal' is surplus equipment and records; L040 PRODUCE-INTAKE is produce lots; L062 TIP-RECORD is tips; research REFRIGERANT-LOG is refrigerant recovered per unit; L032 ROUTE-SETTLEMENT and L055 METER-READINGS do not fit; the research SERVICE-RECORD is a per-visit note with photos and covers neither load totals against tank capacity, disposal site and ticket, nor a period register). Its schema claim is true: waste, septage, manifest and disposal appear in schema.prisma only as FixedAsset disposalDate and disposalProceeds (10311-10312). FU-ATLAS-WORK-ORDER amendment (septic system record, site chart, findings per access point, pump-out interval): additive over L024, L057, L059, L063, L064, L069, L071, L075, L080 and L082, none of which names a tank, manhole or chart (see minor finding 3); it correctly leaves volume and disposal to the new row and the crew and truck on one job to L064 (4) and L069r2 (2). FU-ATLAS-PRODUCTION-ORDER amendment is in the other dossier's review. The rows keep to the FU shape. All cited draft ids exist."
+}

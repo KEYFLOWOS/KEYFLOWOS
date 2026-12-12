@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L083",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4071.00-L083r2.json",
+  "sha256": "b433dc566c27dedfc6152d1fa315a45d9902ba61007af5089edd4e559b26d177"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "3c2b899a9eb4a57c00379a30d781a78729685a57a8c5cf19219a02cc2e53b679"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-4071.00-L083-reviewer-sonnet-L083.json",
+  "sha256": "77b09b0f5cb6f38209ca12e66848e17012535a1f68eeebcbbcba50d8383eb68a",
+  "result": "HOLD"
+ },
+ "checked": "Hash verified. Field-by-field diff of 47-4071.00 r2 against r1: changed are batch, the revision block (reason and 11 listed changes, each matching a real diff), timing.r2Utc and the finalCheckUtc note, scopeStatement, productGapsNote and productGaps 11602, 11601, 11613, 11603, 11610, 11612 and 11622. Nothing else differs (O*NET rows, tools, records, journey, ttNote, roleAccess, approvals, ownedEvents, licensing identical) and statuses are unchanged (0 covered, 8 partial, 1 missing). HOLD 1 fixed: completion invoice now conditional (contact, priced service, balance after deposit, no invoice yet, FAILED outcome; bookings.service.ts:927-1020, 2719-2745), one line of quantity 1 (commerce.service.ts:672 re-read), gallons only on a quote or hand-made invoice with decimals to 0.01 (invoices/new/page.tsx:305 re-read; convert route commerce.controller.ts:1359-1362 re-read); the three places (scopeStatement, 11603, 11610) and productGapsNote are consistent. HOLD 2 fixed: both 'only' clauses are gone, rows 11613 and 11622 now say the file list is not complete and name the expense receipt and payment evidence (Payment.evidenceUrl, commerce.service.ts:4101 re-read). Minors fixed: resource wording (schema.prisma:3868-3870 Booking has serviceId and staffId; clash check 1371-1373), the 11602 search widened and its new cites read and true: owner-alerts.listener.ts:181, flow.listener.ts:170-190 (one business-wide 'New Booking' notification naming the customer, not the worker), calendar bookings.listener.ts:26, ai.listener.ts:45, automation-executor.service.ts:647 (flows and automations are hidden modules, v1-modules.ts), none addressed to the booked staff member; row 11612 Genome wording matches business-assets.service.ts:154-166; the cite-count note states its method. No new false absolute found in the changed rows. Followups-r2 diffed against followups.json: only batch, writtenUtc, the revision block, the WASTE-LOAD-DISPOSAL title (workaround now 'an invoice made by hand', invoices/new/page.tsx:305, with the completion invoice one line of quantity 1) and the WORK-ORDER amendment (now names L024 (1), L064 (1) and the L045 site diagram) changed; nothing else. lean_check printed LEAN_OK; no long string ends mid-sentence.",
+ "result": "PASS",
+ "findings": [],
+ "minorFindings": [],
+ "followupVerdicts": "FU-ATLAS-WASTE-LOAD-DISPOSAL still new and not a duplicate (r1 search stands; the title fix is now correct against the completion invoice). WORK-ORDER amendment still additive and now references L024 (1), L064 (1) and the L045 diagram. PRODUCTION-ORDER amendment verdict is in the other review."
+}

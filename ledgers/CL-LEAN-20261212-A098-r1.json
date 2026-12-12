@@ -1,0 +1,172 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A098-r1",
+  "ledgerSequence": "A098",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L083",
+  "timestampUtc": "2026-12-12T12:37:33Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L083",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-3051.00",
+    "47-4071.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-3051.00",
+      "title": "Industrial Production Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L083",
+      "authorBatch": "L083",
+      "payload": {
+        "file": "LEAN-11-3051.00-L083r2.json",
+        "sha256": "f6dd8150adf96dd89a0ebca956e973c2f572b2795037ac5084f2f8d3c7d2a8ca",
+        "bytes": 55177,
+        "driveFileId": "1tR69sdOxQax9MR6hsRkX4cNI-8Ycf9Yh",
+        "receiptFile": "LEAN-11-3051.00-L083r2-receipt.json",
+        "receiptSha256": "277651e57d396ae29d62d7e3b4ffc14e443b457f287e1324526a7211de9d6639",
+        "receiptDriveFileId": "1W8WiyXwb9a_T1vJ-82uFlxaZJ3Tt-Prw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L083",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3051.00-L083r2-reviewer-sonnet-L083.json",
+        "sha256": "348eadb7df2842b9e309ce5b2728b9f59adfeb95074f2d3c9c64494f33eb7d0a",
+        "branchPath": "reviews/LEAN/REVIEW-11-3051.00-L083r2-reviewer-sonnet-L083.json",
+        "driveFileId": "1fml1setUarMnj-Wp2nnIpDyHZRPNrC02",
+        "receiptSha256": "bf8dcb2f3caafe692968091916044645761b17cec4b9cb23bd9ba493b1f89188",
+        "receiptDriveFileId": "1qwEdxBN3LeyDokYj6REr7gfI6pDjx1LZ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-3051.00-L083.json, sha256 0942e4e1518e55ea0cd1a80620b85d38f207a85b7952f3247c8540a527fa82d8, not certified) passed review first time with four minor findings, which the author fixed as r2 (revision {of L083, r 2}). The fixes: roleAccess gains a Production manager settings read row, the nav door to the document generator (Outputs) and the Asset Registry (nav-config.ts:276-279; Staff default for settings is none, team/page.tsx:114, 126); the row 32 stock cite is narrowed: the invoice path only checks whole units (commerce.service.ts:888-897) and no commerce file writes InventoryStock or StockMovement; the row 33 expense-form Project picker shows only when a project exists, rare in v1 because Projects are deferred (v1-modules.ts:512); rows 43 and 21336 say the Genome summary lists expiry dates due within 30 days or already past expiry (business-assets.service.ts:154-166). All statuses unchanged. The same reviewer rechecked r2 by field-by-field diff and passed it (only the listed changes plus timing differ). Gaps: 14 partial, 1 missing (task 40: no production, inspection or maintenance record to analyse); MES, ERP, SCADA and SPC are outside the product and not rated. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 11-3051.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (roleAccess missing the settings door to the generator and Asset Registry; the stock cite showed only the whole-units check; the Project picker offered without saying Projects are deferred; Genome expiry wording) were all fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-3051.00-L083-reviewer-sonnet-L083.json",
+          "result": "PASS",
+          "sha256": "df0ee1d122e0c2854cfd796a9a5644a1497b23524158c2188f0c6d30f6d5d5f2",
+          "payloadSha256": "0942e4e1518e55ea0cd1a80620b85d38f207a85b7952f3247c8540a527fa82d8",
+          "branchPath": "reviews/LEAN/REVIEW-11-3051.00-L083-reviewer-sonnet-L083.json",
+          "driveFileId": "1Hj2_UN2kmqBa97YVnAFrcftpMCeKNpEf",
+          "receiptSha256": "6e798a5b9329e4536b114ae1a3e8629cd37ce5f90b01b4d5d44293cafa9ec1c9",
+          "receiptDriveFileId": "1qMl0L22gv9BPq9lmnpA168yLaBVzFZ6O",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3051.00-L083r2-reviewer-sonnet-L083.json",
+          "result": "PASS",
+          "sha256": "348eadb7df2842b9e309ce5b2728b9f59adfeb95074f2d3c9c64494f33eb7d0a",
+          "payloadSha256": "f6dd8150adf96dd89a0ebca956e973c2f572b2795037ac5084f2f8d3c7d2a8ca"
+        }
+      }
+    },
+    {
+      "id": "47-4071.00",
+      "title": "Septic Tank Servicers and Sewer Pipe Cleaners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L083",
+      "authorBatch": "L083",
+      "payload": {
+        "file": "LEAN-47-4071.00-L083r2.json",
+        "sha256": "b433dc566c27dedfc6152d1fa315a45d9902ba61007af5089edd4e559b26d177",
+        "bytes": 44308,
+        "driveFileId": "15nb_3xxb9D6R_pQJy7w7Ai2RloBuC09_",
+        "receiptFile": "LEAN-47-4071.00-L083r2-receipt.json",
+        "receiptSha256": "29c2a57c86e9773a105184b876d52e6f11758495b451bca1f50edd082ad1014f",
+        "receiptDriveFileId": "1gUr7rtrklai5X8kEy-XCGXIe-HUw7Tpa"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L083",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-4071.00-L083r2-reviewer-sonnet-L083.json",
+        "sha256": "c9b0d5032d7d66de7dd59f8a41dc814d3ae0deec6a41c804c992ce0fce86fcdd",
+        "branchPath": "reviews/LEAN/REVIEW-47-4071.00-L083r2-reviewer-sonnet-L083.json",
+        "driveFileId": "1CY2mO_gphZzPUy0wPBWPF7x8fpYEY8y-",
+        "receiptSha256": "e60670f1d11bb3c68ae4654a3102e2bbd8d41a91d16d2ad0f3bf1b8a27b5fe4a",
+        "receiptDriveFileId": "1FmKcIqO2ytwuwL8Rhcpc86bq992P1CJE",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-47-4071.00-L083.json, sha256 d63af3914e590cddc7555108d6e60f57837ca931d3b8606727a8df3987ae771f, not certified) was held by the same reviewer on two claims: the completion-invoice claims were unconditional (scopeStatement, rows 11603 and 11610) and row 11603 said the completion invoice could carry gallons as a quantity; rows 11613 and 11622 said a file reaches a customer 'only as an expense receipt', though a payment's evidence is also stored on a customer's invoice. The fix: the author corrected it as r2 (revision {of L083, r 2}): completion raises an invoice only for a booking with a contact, a priced service, a balance after any deposit and no existing invoice (bookings.service.ts:927-1020; a failure returns FAILED, :2719-2745), as one line of quantity 1 at the service price (commerce.service.ts:672); a price by the gallon or load goes on a quote or a hand-made invoice (decimals to 0.01, invoices/new/page.tsx:305); payment evidence is stored on the customer's invoice (commerce.service.ts:4101) and the upload lists in rows 11613 and 11622 are now non-exhaustive, with both 'only' clauses dropped. Extra fixes from the r1 minors: row 11601 booking resource wording (schema.prisma:3868-3870; clash check bookings.service.ts:1371-1373), row 11602 search widened to the booking.created listeners (the owner is alerted, owner-alerts.listener.ts:181; none messages the crew), row 11610 conditional completion invoice or a hand-made invoice from the accepted quote, row 11612 Genome expiry wording. All statuses unchanged. The same reviewer passed r2 (field-by-field diff; only the listed changes differ). Gaps: 8 partial, 1 missing (11622). Pre-certification fix, not a supersession: 47-4071.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (booking resource wording, the narrow crew-message search, the WORK-ORDER overlap with L024/L064 point 1 and the L045 diagram, the cite-count method) were all fixed in r2 or followups-r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-47-4071.00-L083-reviewer-sonnet-L083.json",
+          "result": "HOLD",
+          "sha256": "77b09b0f5cb6f38209ca12e66848e17012535a1f68eeebcbbcba50d8383eb68a",
+          "payloadSha256": "d63af3914e590cddc7555108d6e60f57837ca931d3b8606727a8df3987ae771f",
+          "branchPath": "reviews/LEAN/REVIEW-47-4071.00-L083-reviewer-sonnet-L083.json",
+          "driveFileId": "145EW5B2WDk65zr4WM54s4ksjy4oX9HBS",
+          "receiptSha256": "e8edb92123969ed925c44a1cd08fb912dcc1886b278edb28f1f00bfe65254c50",
+          "receiptDriveFileId": "1guPM3Rgb6cMrS43lSbc1hluvYoBeoJ9p"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-4071.00-L083r2-reviewer-sonnet-L083.json",
+          "result": "PASS",
+          "sha256": "c9b0d5032d7d66de7dd59f8a41dc814d3ae0deec6a41c804c992ce0fce86fcdd",
+          "payloadSha256": "b433dc566c27dedfc6152d1fa315a45d9902ba61007af5089edd4e559b26d177"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L083-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L083; supersedes r1's followups.json: the FU-ATLAS-WASTE-LOAD-DISPOSAL title's workaround is now an invoice made by hand (invoices/new/page.tsx:305), not the completion invoice (one line of quantity 1, commerce.service.ts:672); the FU-ATLAS-WORK-ORDER amendment names its overlap with L024 point (1), L064 point (1) and the L045 site diagram)",
+    "sha256": "3c2b899a9eb4a57c00379a30d781a78729685a57a8c5cf19219a02cc2e53b679",
+    "driveFileId": "1Z6OglxFw8OIYfcmK3CFnraCNTh1XSUQn",
+    "receiptSha256": "725561e28ccbe4cbe36ba957b644fea37066bc8f2d0d2e87383b73b7e6a7cc0e",
+    "receiptDriveFileId": "15rgug4S4dIj32xm-0lkdfMtXL35IS4G-",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-WASTE-LOAD-DISPOSAL: volume per job, loads per truck, the disposal site with its ticket and fee, and loads collected against loads disposed; the reviewer found no waste, septage, disposal or load row on WORK-LEDGER or in any lean followups file.",
+      "Two additive amendments: FU-ATLAS-PRODUCTION-ORDER (quality standard, inspection per batch, hold or release) and FU-ATLAS-WORK-ORDER (septic or sewer system record, site chart, findings, pump-out interval; overlaps L024 and L064 point (1) and the L045 site diagram, as named).",
+      "followups-r2.json supersedes followups.json; the r2 reviews passed it.",
+      "Cites were checked at origin/main 961cb09097."
+    ]
+  },
+  "batchNotes": [
+    "11-3051.00 r1 passed with four minor findings and was reissued as r2; its entry keeps the r1 PASS as notes.priorReview. 47-4071.00 r1 was held and fixed as r2; its entry keeps the r1 HOLD as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-WASTE-LOAD-DISPOSAL (volume per job, loads per truck, disposal site with ticket and fee, loads collected against loads disposed); two additive amendments, FU-ATLAS-PRODUCTION-ORDER (quality, inspection per batch, hold or release) and FU-ATLAS-WORK-ORDER (septic or sewer system record, site chart, findings, pump-out interval; overlaps L024/L064 point 1 and the L045 diagram, as named). followups-r2 supersedes followups. Cites were checked at origin/main 961cb09097."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 164,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A097-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 166
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

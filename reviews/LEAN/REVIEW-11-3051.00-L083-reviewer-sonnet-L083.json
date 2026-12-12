@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L083",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.00-L083.json",
+  "sha256": "0942e4e1518e55ea0cd1a80620b85d38f207a85b7952f3247c8540a527fa82d8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7d10917ec8472f3f328dabe9a6fa3031e9651a096d6d5ce5cb8085c4e8d5013d"
+ },
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check.py printed LEAN_OK. Independently from the pinned O*NET 31.0 CSVs I scripted a check of all 21 tasks of 11-3051.00 (15 covered, 6 left out: text, task type, IM importance, task_statements and task_ratings row numbers, null importance for the 8 untyped tasks), the 14 tool rows (category, example, row), the 58 software rows 1150-1207, the 14 Hot Technology rows and 5 In Demand rows, the 44 not listed, and the ERP, SCADA, DCS, SPC, MES-type rows named in scopeStatement: all match. Relevance row (relevance.csv:18, tier A, 59.5) matches and the id is in neither certified list. Product: git fetch origin main (now a34a5d716d, 961cb09097 and 9f09892fa7 both resolve); every one of the 135 distinct path:line cites exists and is in range at 961cb09097, and I read about 80 of them: documents.controller.ts:21 (HiddenModuleWrites legal/operations), document-taxonomy rows 201, 224-226, 238-243, 274-277, 281-282, 296-312, documents-tab generate flow and Draft/In Review/Approved select, BusinessAsset schema 839-861, business-assets controller (content write on create/update/delete), service 154-166, status-patch-census 'hidden-in-v1' wording and the linked Asset Registry tab (genome-quick-launcher, business-genome-tab) which agree with L080, Product, StaffMember, InventoryStock and StockMovement models, inventory page tabs (Valuation, Alerts, Below Reorder, Add Stock Record, reason codes incl. DAMAGE 'Damaged/Expired'; the Purchase Orders tab is not rendered while procurement is hidden), marketplace adjust and transfer at storefront write, product create at revenue write, cost-profile route (server serves GET and PATCH on commerce, web posts, so a save fails), calendar create at bookings write, event dialog payload (no assignee or attendees), 'Mark done' (event-drawer.tsx:305), quote, convert and Gmail send at revenue write, bills and expenses at expenses write, approval request types and decide at operations write, CRM notes and contact tasks, team presets (Staff = read, bookings write, settings/team/ai none), identity invite at team write, bookings staff and availability at bookings write, reports P&L at revenue read, Top Vendors, Revenue by Service/Product (paid invoices only), Weekly Financial Briefing to the owner (named at row 38), trinidad-compliance-rules, industry-template keywords (manufacturing, factory, garment, plant words match nothing and fall back to consulting; 'shop' and 'product' match retail), authority matrix default off, Free plan warehouses 0, and every V1_HIDDEN_MODULES key and line named (time_tracking, payroll, budgets, fixed_assets, continental_ops, structure, projects, performance, procurement, suppliers, assets, evidence). Searched schema.prisma for production, inspection, quality, equipment, machine, maintenance, recipe, component, bundle, permit, waste models: only AiQualitySignal, as the dossier says. MES, ERP, SCADA, SPC and CMMS are called outside the product and not rated; no partial row is a stretch beyond tasks 41 and 45, which are weak but each names a real v1 workaround; task 40 missing is right (no production, inspection or maintenance record to analyse). ownedEvents: product.created (catalog.service.ts:432-433, via commerce.service.ts:601) and bill.created and bill.paid (expenses.service.ts:692, 894) are emitted from v1 paths and forwarded (event-emitter-flow-bridge.service.ts:45, 77); inventory. fires only on store-order fulfilment and stock. and operations. have no emitter, as stated. Document generator: the manager holds operations write. BusinessAsset claims match L080 (content write, hidden-in-v1 controller, tab linked). roleAccess, approvals (null limits, any approval a named person) and licensing UNVERIFIED are honest. Timing spans are sequential and consistent (shared survey 12:10:15-12:15:20, dossier 12:15:40-12:18:55, final check 12:21:35-12:23:52 separate and after both). No payment-terms, upload, scheduled-report, note-field, Gmail-formatting or resource-booking claim is made in this dossier.",
+ "result": "PASS",
+ "findings": [],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the Production manager no settings entry, but the document generator (Outputs) and the Asset Registry are both reached through Settings > Business profile (apps/web/src/lib/nav-config.ts:277-279; /app/profile needs settings, nav-member-scope.spec.ts:285), and the Staff default for settings is none (apps/web/src/app/app/settings/team/page.tsx:114, 126). The rows say operations write and content write but the door is missing.",
+   "fix": "Add Production manager settings read (the nav door) with a why naming the Outputs tab and the Asset Registry."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 32 cites commerce.service.ts:888-897 for 'an invoice line naming a stock product does not take it out of stock'. Those lines are the whole-units check for tracked products, not a stock write. I found no stock decrement on the invoice path (stock is written by store-order fulfilment, quick sale, delivery notes and adjustments), so the claim holds, but the cite does not show it.",
+   "fix": "Cite the L002 draft only, or point at the absence of an inventoryStock write in the invoice path."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 33 offers the expense form's Project picker as a workaround, but it appears only when a project exists and Projects is deferred by the v1 gate (v1-modules.ts:512), so in v1 it is usually absent. The row's status is unaffected.",
+   "fix": "Say the picker shows only when a project exists, which the deferred Projects module makes rare in v1."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 43 and row 21336 say the Asset Registry 'lists when due within 30 days' (business-assets.service.ts:154-166). That is the Genome summary's risks list, which also includes entries already past expiry; wording only.",
+   "fix": "Say 'due within 30 days or already past expiry'."
+  }
+ ],
+ "followupVerdicts": "FU-ATLAS-PRODUCTION-ORDER amendment (quality standard, inspection per batch and incoming material, non-conformance with hold and rework/scrap/release decision, quality line in the report): additive. L046r2 names scrap and a production report but no standard, inspection, hold or disposition (checked its text); L076 is a prep list; L003 ROUTINE-CHECKLIST and its L027, L059 and L076 amendments check units, premises and food batches on a schedule, not a product's acceptance per order, and the amendment correctly reuses L027's reading item and the planned S3-E6-INCIDENT-CAPA and HSSE-IPC items instead of a third list. All cited draft ids exist in the latest followups file of their batch. No new row from this dossier, which is right: every other gap is an existing draft, a plan item or a deferred module."
+}
