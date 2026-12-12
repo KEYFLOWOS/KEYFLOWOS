@@ -3688,7 +3688,7 @@ model InvoiceItem {
 
 model Payment {
   id                String   @id @default(cuid())
-  amount            Float
+  amount            Decimal  @db.Decimal(18, 4)
   currency          String
   status            String // PENDING, SUCCESSFUL, FAILED
   provider          String // "wipay", "paypal", "cash", "bank_transfer", "card"
@@ -3699,7 +3699,7 @@ model Payment {
   recordedBy        String?  @map("recorded_by")
   /// FIN2: processor fee retained by Stripe/PayPal/WiPay etc. Posted to
   /// EXPENSE_BANK_FEES on payment recording so cash-deposit math is net.
-  processorFee      Float?   @default(0) @map("processor_fee")
+  processorFee      Decimal? @default(0) @map("processor_fee") @db.Decimal(18, 4)
   evidenceUrl       String?  @map("evidence_url")
   evidenceMimeType  String?  @map("evidence_mime_type")
   createdAt         DateTime @default(now()) @map("created_at")

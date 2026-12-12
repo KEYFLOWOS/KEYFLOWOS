@@ -248,7 +248,7 @@ describe('P120 R1 review regressions (FU-MARKETPLACE-PAID-PAYMENT-ROW)', () => {
       where: { businessId: ID.bizLive, invoiceId: invNegRefund, status: 'SUCCESSFUL' },
     });
     expect(negSuccessful).toHaveLength(1);
-    expect(negSuccessful[0].amount).toBe(500);
+    expect(Number(negSuccessful[0].amount)).toBe(500);
     expect(negSuccessful[0].providerPaymentId).toBe(backfillProviderPaymentId(ID.bizLive, invNegRefund));
 
     // Net revenue is unchanged: 0 (pos refund) + 400 (500 - 100) = 400

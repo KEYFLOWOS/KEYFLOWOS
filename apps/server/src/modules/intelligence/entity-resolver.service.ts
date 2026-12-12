@@ -132,7 +132,7 @@ export class EntityResolverService {
       type: 'payment',
       id,
       label: p.reference ?? p.notes ?? `Payment #${id.slice(0, 8)}`,
-      subtitle: `${p.status} · ${p.currency ?? ''}${p.amount ?? 0}`,
+      subtitle: `${p.status} · ${p.currency ?? ''}${Number(p.amount ?? 0)}`,
       href: `/app/payments/${id}`,
       workspace: 'commerce',
     };

@@ -223,7 +223,8 @@ async function invoiceRow(id: string): Promise<any> {
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+  const rows = await db.payment.findMany({ where: { invoiceId }, orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] });
+  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
 }
 
 async function pendingOf(invoiceId: string): Promise<any[]> {

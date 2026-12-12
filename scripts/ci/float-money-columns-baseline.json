@@ -10,8 +10,6 @@
     "Invoice.taxAmount",
     "Invoice.total",
     "InvoiceItem.total",
-    "InvoiceItem.unitPrice",
-    "Payment.amount",
-    "Payment.processorFee"
+    "InvoiceItem.unitPrice"
   ]
 }

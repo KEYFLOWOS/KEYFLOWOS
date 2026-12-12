@@ -245,7 +245,8 @@ async function itemsOf(table: 'quote_items' | 'invoice_items', column: 'quote_id
 }
 
 async function paymentsOf(invoiceId: string): Promise<any[]> {
-  return db.$queryRawUnsafe(`SELECT id, status::text AS status, amount FROM payments WHERE invoice_id = $1`, invoiceId);
+  const rows: any[] = await db.$queryRawUnsafe(`SELECT id, status::text AS status, amount FROM payments WHERE invoice_id = $1`, invoiceId);
+  return rows.map((r) => ({ ...r, amount: Number(r.amount) }));
 }
 
 /** Every FinancialTransaction the invoice or its payments sourced, with entries and account system keys. */

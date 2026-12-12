@@ -499,7 +499,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
       where: { businessId: ID.bizA, invoiceId: raceInvoices[0].id },
     });
     expect(racePayments, 'concurrent paid events must produce exactly 1 payment row').toHaveLength(1);
-    expect(racePayments[0].amount).toBe(310);
+    expect(Number(racePayments[0].amount)).toBe(310);
     expect(racePayments[0].method).toBe('card');
   });
 
@@ -804,7 +804,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
       where: { businessId: ID.bizD, invoiceId: C_INV.bizDRowless, status: 'SUCCESSFUL' },
     });
     expect(bizDPayments).toHaveLength(1);
-    expect(bizDPayments[0].amount).toBe(410);
+    expect(Number(bizDPayments[0].amount)).toBe(410);
     expect(monthKeyOf(new Date(bizDPayments[0].createdAt))).toBe(monthKeyOf(LAST_MONTH));
 
     // Re-running CLI --apply on bizD is idempotent

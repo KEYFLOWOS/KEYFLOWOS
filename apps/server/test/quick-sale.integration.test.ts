@@ -448,7 +448,7 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
     expect(invoice.contact.lastName).toBe('customer');
     expect(invoice.payments).toHaveLength(1);
     expect(invoice.payments[0].status).toBe('SUCCESSFUL');
-    expect(invoice.payments[0].amount).toBe(320);
+    expect(Number(invoice.payments[0].amount)).toBe(320);
     expect(invoice.payments[0].method).toBe('cash');
     expect(invoice.payments[0].recordedBy).toBe(ID.ownerA);
 
