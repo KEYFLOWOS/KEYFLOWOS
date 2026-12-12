@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L118",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4021.00-L118.json",
+  "sha256": "72e1a132c16c118d59408b3286dbd4d94e0182893da509eb67550be55af86c4f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5ce63bf6c64654e7fe366d7a1b8fb5ec4f809bf1fe8c3ce02ad964b33abf23f1"
+ },
+ "result": "PASS",
+ "checked": "Correspondence Clerks 43-4021.00 on origin/main c29862dc1 (fetched, unchanged), read via git archive, no tree touched. Hashes verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: occupation_data.csv:655, all 17 task rows (12655-12671) and the 7 Core importances (task_ratings.csv:110763-110817), the ten Supplemental importances quoted in the selection note (110826-110907), 15 software rows (27114-27128) with Hot 10 and In Demand 5, no emerging tasks, relevance.csv:655. About 85 cited path:line ranges read; status counts recounted by script (0 covered, 6 partial, 1 missing, all 7 Core rows present). 11273 incoming-email claim tested hard: gmail/threads has one web hit (compose-modal.tsx:401, reply path, no caller passes threadId or inReplyTo); Gmail inbox ingestion (gmail-ingestion.service.ts:85) writes only key_inbox rows (hidden 'key_inbox', v1-modules.ts:806-814); the message intake inbox is hidden (:201-209); no KEY chat tool reads Gmail; the contact Timeline has an Email filter but nothing writes Gmail receipts to it; the reconciliation page sweeps statement attachments only. Claim and rating hold. Composer sends: emitMessageSent carries no contactId (gmail.service.ts:1027-1031, gmail.connector.ts:233-245), no message.sent listener writes a contact event, EMAIL_SENT has one writer (autopilot.service.ts:441), send-reminder writes invoice.payment_reminder_sent (commerce.service.ts:5230-5235), contact-composer sendContactReply component is imported by no page. Document generator: clerk has operations read only, generator given to the office manager with operations write and settings read; Incident Report and Insurance Claim templates are the only claim-like templates in the insurance-risk category. Role presets (team/page.tsx:114-166), approvals, money limits, authority matrix default off, ownedEvents emitters (message.sent, contact_task.* four events), ROLE_HINTS and flow-bridge patterns, 'inbox.' has no emitter. Follow-up amendment checked against WORK-LEDGER (361 rows) and every followups*.json of lean-L001 to L117. Absolute claims (only, no, cannot, nothing, none) each checked.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts, row numbers and counts; the 11273 missing rating and its incoming-email claim (see checked); 6 partial and 1 missing recounted by script and consistent with the rating rule (reading and disposition is judgement; the other six are record, drafting and sending duties that a reachable page does part of); every status is truthful; the clerk gets operations read only and the document generator goes to a role with operations write; ownedEvents message. and contact_task. both have real v1 emitters; no hidden module is called usable or counted as coverage; T&T and licensing are UNVERIFIED and no legal claim is made.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The 11273 text says the KEY inbox is where incoming email 'is read' and that no page shows it. True, but it omits two facts a reader may trip on: Gmail inbox ingestion already runs (gmail-ingestion.service.ts:85, into key_inbox rows only), and a signed provider webhook POST communications/inbound/email (inbound-communications.controller.ts:30-47) emits message.received, which the omnichannel processor writes to a matched contact as a message_received event (omnichannel-processor.service.ts:200-213) that the contact Timeline's Email filter would show. No customer-facing setup page exists for that webhook and Gmail does not call it, so the claim and the rating stand.",
+   "fix": "Optional: add one clause naming the inbound email webhook (provider-fed, no setup page, Gmail not wired to it) beside the Gmail thread routes."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json says no earlier draft keeps letters or emails as a register with reply-due dates. Broadly true for general business correspondence, but three earlier drafts are close and the amendment should cross-reference them: L033 FU-ATLAS-PUBLIC-BODY-SCOPE (one clause, 'a correspondence register for requests from the public...'), L088 FU-ATLAS-MEDIA-RELATIONS point (3) (media enquiry log with deadline, answer, listed open until answered) and L093 FU-ATLAS-ITEM-CUSTODY point (1)-(2) (incoming post logged, routed to a member with status; L118 point 2 repeats part of that for customer letters). The amendment stays additive (no earlier INTERACTION-LOG or RECORD-FILING amendment covers email in and out or the composer's sends), so this is not a hold.",
+   "fix": "Add the three cross-references to followups.json notes at the next touch; no re-review needed."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row (correct, every gap is an existing draft or planned item; all cited draft ids exist as rows in earlier batches and none is withdrawn). The FU-ATLAS-INTERACTION-LOG (L005) amendment is NEW against WORK-LEDGER.json origin/main (no correspondence, reply-due or inbound-email row; FU-L-037 and FU-KTDH-READ-FAMILY are unrelated) and ADDITIVE against L005, L056 and L070 (calls) and L011/L013 RECORD-FILING (attachments). Its code claims match: message.sent from the composer has address, subject and Gmail id and no contact; nothing writes it to the timeline; send-reminder already logs invoice.payment_reminder_sent; log-communication has no web caller (client.ts:1156-1170); a contact task needs a contact (schema.prisma:3299) and no v1 task form sends an assignee; Reports has no correspondence tab (report-types.ts:8-24); the KEY inbox returns in V1.1 (D-153); correspondence.received and .answered have no emitter on main.",
+   "fix": "none"
+  }
+ ]
+}

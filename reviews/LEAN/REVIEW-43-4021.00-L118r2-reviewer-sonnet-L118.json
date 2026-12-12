@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L118",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4021.00-L118r2.json",
+  "sha256": "a299f595318697c6f10cf469e7d67a82175913c4aee5a7ede82b5a7d02e47f27"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a75b1df425780ed4073f4bbf039d83b3029688a1b4855a0078e49e12616aed2b"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-4021.00-L118-reviewer-sonnet-L118.json",
+  "sha256": "d52467b3137d712004d6117da8d5ebca08a4052140e6897b7a74f2b2269d9426",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the clerks r2 against r1, field by field by script: only batch, productGaps[0].followUp (now names followups-r2.json), productGaps[1].product (11273), ttNote.text, revision and timing.r2Utc differ. Hash verified, lean_check LEAN_OK, no truncated string. New 11273 cites read on c29862dc1: gmail-ingestion.service.ts:85 (syncInbox, writes key_inbox rows only), inbound-communications.controller.ts:28-46 (signed public POST communications/inbound/email), omnichannel-processor.service.ts:200-214 (contactEvent message_received when a contact matched). No web page sets up the webhook and Gmail does not call it (checked in r1). followups-r2.json diff against followups.json: only checkedAgainst, batch, revision and the INTERACTION-LOG amendment differ; rows still empty. Cross-references L033 PUBLIC-BODY-SCOPE, L088 MEDIA-RELATIONS (3) and L093 ITEM-CUSTODY (1)-(2) match those drafts' text. Scan of both r2 payloads outside the revision blocks: no Act, statute, TTPost or 'regulated' claim remains except 'No data is called regulated' in scopeStatement.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck PASS. The r1 minor items are repaired: ttNote names no statute and no postal operator (still UNVERIFIED, counsel), row 11273 states the Gmail sync and inbound webhook accurately and stays missing, the amendment cross-references L033, L088 and L093 and stays additive. Ratings unchanged (6 partial, 1 missing). Nothing else differs from r1; every change is listed in the revision block.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L118",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1218.00-L118r2.json",
+  "sha256": "cf8756258133de3b5c4b97a28205fe9c696925f542a0726d1fb0e333a1352a54"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a75b1df425780ed4073f4bbf039d83b3029688a1b4855a0078e49e12616aed2b"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json",
+  "sha256": "0f39eb9433a5fff835ce9d5c2240fc7e757f57d0a14c750f0125d3cebd3fbcbb",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the obstetricians r2 against r1, field by field by script: only batch, ttNote.text, revision and timing.r2Utc differ; all 14 rows, ratings (3 partial 7811 7813 7815, 11 missing), roleAccess, approvals, ownedEvents and licensing are identical. Hash verified, lean_check LEAN_OK, no truncated string. ttNote now says 'with which body' and 'any data-protection law'; D-396 (5) (BUILD-MAP-001.md:1401) does state the owner's fact that both beta businesses operate under the Medical Board of Trinidad and Tobago, which is the only place the body is named. Revision.answeredNotChanged records the rating-rule discrepancy as a correction-sweep item; its cite of L116 7740 (partial) is correct. Scan outside the revision blocks: no Act, statute or 'regulated' claim remains except 'No data is called regulated' in scopeStatement.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck PASS. The r1 minor item is repaired (no named statute; Medical Board of Trinidad and Tobago kept only as D-396 (5)'s owner fact). No other change; ratings unchanged.",
+   "fix": "none"
+  }
+ ]
+}

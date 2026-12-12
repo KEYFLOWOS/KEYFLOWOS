@@ -1,0 +1,180 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A133-r1",
+  "ledgerSequence": "A133",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L118",
+  "timestampUtc": "2026-12-12T18:11:10Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L118",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4021.00",
+    "29-1218.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4021.00",
+      "title": "Correspondence Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L118",
+      "authorBatch": "L118",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-4021.00-L118r2.json",
+        "sha256": "a299f595318697c6f10cf469e7d67a82175913c4aee5a7ede82b5a7d02e47f27",
+        "bytes": 41063,
+        "driveFileId": "1tr5TNGHlj6HVFKgQmobiuMAIuBhqLFD6",
+        "receiptFile": "LEAN-43-4021.00-L118r2-receipt.json",
+        "receiptSha256": "da255220d8d73e7b4b9a7e2bfba3d79177409aa30ac6e4413a3ea4e78071bc81",
+        "receiptDriveFileId": "1WpdRwy1M_Q5jMXYDiEAhQG_3l915e3pH"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L118",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4021.00-L118r2-reviewer-sonnet-L118.json",
+        "sha256": "43da056504ba9fbf204c0381e6c78229576df24e7c156c3b436da1c9dce01b88",
+        "branchPath": "reviews/LEAN/REVIEW-43-4021.00-L118r2-reviewer-sonnet-L118.json",
+        "driveFileId": "1HUUXFJSDxOcSpZPf0ap3UB6wF5eJlqtH",
+        "receiptSha256": "5f7631e4317c345ef76db96ca9ccf983d47e85ea26d39c750906b2e9c50f8b4f",
+        "receiptDriveFileId": "1hSQa1_757RNkcLI4w_RicLoYYgfp1NCF",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.3, relevance.csv:655). The r1 payload (LEAN-43-4021.00-L118.json, sha256 72e1a132c16c118d59408b3286dbd4d94e0182893da509eb67550be55af86c4f, not certified and not uploaded) passed review first time with minor findings. Why r2: a statute grep found the Data Protection Act named in the ttNote without a source, and the postal operator TTPost was also unsourced; we certify no unsourced legal reference. The r2 change (revision {of L118, r 2}): the ttNote names no statute and stays UNVERIFIED (counsel); TTPost is removed; row 11273 says Gmail inbox sync writes only to the hidden KEY inbox (gmail-ingestion.service.ts:85), and a signed inbound-email webhook (inbound-communications.controller.ts:28-46; omnichannel-processor.service.ts:200-214) can write message_received on a matched contact but has no v1 setup page and Gmail does not call it, so the row stays missing. Ratings are unchanged. The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it. Rated set: all 7 Core tasks (task_statements.csv:12655-12661); the 10 Supplemental tasks are left out. Gaps (from the r2 dossier): 6 partial (11276, 11277, 11270, 11271, 11280, 11279), 1 missing (11273); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 43-4021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 11273 omitted the Gmail inbox sync and the inbound-email webhook; the FU-ATLAS-INTERACTION-LOG amendment should cross-reference L033 PUBLIC-BODY-SCOPE, L088 MEDIA-RELATIONS (3) and L093 ITEM-CUSTODY (1)-(2)) were repaired in r2 and in followups-r2.json; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T correspondence retention, data protection, complaint reply times, registered post and licensing are UNVERIFIED (ttNote and licensing) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-43-4021.00-L118-reviewer-sonnet-L118.json",
+          "result": "PASS",
+          "sha256": "d52467b3137d712004d6117da8d5ebca08a4052140e6897b7a74f2b2269d9426",
+          "payloadSha256": "72e1a132c16c118d59408b3286dbd4d94e0182893da509eb67550be55af86c4f",
+          "branchPath": "reviews/LEAN/REVIEW-43-4021.00-L118-reviewer-sonnet-L118.json",
+          "driveFileId": "1Uk9iG2Erla3YmsdcRr-TNdreNdWwLCQA",
+          "receiptSha256": "6ba1acc4ca06b8ce013ae761b203cedfaa9d3203ce3db7b2482fed506793a9f7",
+          "receiptDriveFileId": "11CeLYddbc5QdcGSZXHx_krj_KkUOaa6E",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-4021.00-L118r2-reviewer-sonnet-L118.json",
+          "result": "PASS",
+          "sha256": "43da056504ba9fbf204c0381e6c78229576df24e7c156c3b436da1c9dce01b88",
+          "payloadSha256": "a299f595318697c6f10cf469e7d67a82175913c4aee5a7ede82b5a7d02e47f27"
+        }
+      }
+    },
+    {
+      "id": "29-1218.00",
+      "title": "Obstetricians and Gynecologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L118",
+      "authorBatch": "L118",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1218.00-L118r2.json",
+        "sha256": "cf8756258133de3b5c4b97a28205fe9c696925f542a0726d1fb0e333a1352a54",
+        "bytes": 64927,
+        "driveFileId": "1sGFDeMjBHCR3FNzoXW0evnn0eoauC-yL",
+        "receiptFile": "LEAN-29-1218.00-L118r2-receipt.json",
+        "receiptSha256": "8e8480369ae4904aa8728f15e4e93d9fcc73e40131a00128974581e463bd83ed",
+        "receiptDriveFileId": "1_ot6IXLynptAXLweshgQYVn6XxSifJro"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L118",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1218.00-L118r2-reviewer-sonnet-L118.json",
+        "sha256": "945ef2eb8569543fb1d654174ee02cc97f8e4e14d525925e5c3d1ef4c213a07e",
+        "branchPath": "reviews/LEAN/REVIEW-29-1218.00-L118r2-reviewer-sonnet-L118.json",
+        "driveFileId": "1WENutx-O_i52Jfw89zbmUTvPEjy6OsBB",
+        "receiptSha256": "338b24888ef42063473c917fb53d68d0c8251e6d433a637f641d2f2aa5410c58",
+        "receiptDriveFileId": "1cZ4u5qBdhxB02UVvupv-ZTijP9p6swk7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.7, relevance.csv:453). The r1 payload (LEAN-29-1218.00-L118.json, sha256 bff6c05244c217f682dcd9108bf6dd1f075707a4011e3e5d495f4fba164932a2, not certified and not uploaded) passed review first time with minor findings. Why r2: the ttNote named a \"Medical Board Act\" and the Data Protection Act without a source; we certify no unsourced legal reference. The r2 change (revision {of L118, r 2}): no statute is named; the Medical Board of Trinidad and Tobago remains only as D-396 (5)'s owner fact (docs/reconstruction/BUILD-MAP-001.md:1401). Ratings are unchanged. The same reviewer rechecked r2 (on origin/main c29862dc1) and passed it. Rated set: all 14 Core tasks (task_statements.csv:9084-9097); Supplemental 7818 is left out. Gaps (from the r2 dossier): 3 partial (7811, 7813, 7815), 11 missing (7806, 7804, 7810, 7808, 7805, 7809, 7807, 7814, 7812, 7816, 7817); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1218.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer finding for the correction sweep (a note, not a hold): rows 7809, 7807, 7805, 7812 and 7816 are missing here under the rating rule, while certified L075r2 (29-1215.00) and L102 (29-1216.00) rated the same task statements partial (also L102 7785, 7787, 7799); referral 7813 is partial here but missing in L075r2 7777. This dossier is right under the rule; the older ones are left for the sweep.",
+          "Reviewer minor on r1 (the ttNote named the Medical Board Act without a source) was repaired in r2; it stays in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T registration, records, consent, data protection and licensing are UNVERIFIED (ttNote and licensing) and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json",
+          "result": "PASS",
+          "sha256": "0f39eb9433a5fff835ce9d5c2240fc7e757f57d0a14c750f0125d3cebd3fbcbb",
+          "payloadSha256": "bff6c05244c217f682dcd9108bf6dd1f075707a4011e3e5d495f4fba164932a2",
+          "branchPath": "reviews/LEAN/REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json",
+          "driveFileId": "1UUrPf2x6slGagjP4OX2CYVkhr4V1slCc",
+          "receiptSha256": "e175aa92deecea2060daea4cbeefbf6cc5e742094072582fadada02b33faf9c0",
+          "receiptDriveFileId": "1HVoAMgKwVYlTpTzfPsQ0kA9HoHtOpFsd",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1218.00-L118r2-reviewer-sonnet-L118.json",
+          "result": "PASS",
+          "sha256": "945ef2eb8569543fb1d654174ee02cc97f8e4e14d525925e5c3d1ef4c213a07e",
+          "payloadSha256": "cf8756258133de3b5c4b97a28205fe9c696925f542a0726d1fb0e333a1352a54"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L118-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L118)",
+    "sha256": "a75b1df425780ed4073f4bbf039d83b3029688a1b4855a0078e49e12616aed2b",
+    "driveFileId": "1joCXBB8YsIGZC4hz44_t02pmTiNTrrNq",
+    "receiptSha256": "ab96e766adf027a33a0c759fb8d4633c54e65d1fa91c37af6514aed62403644b",
+    "receiptDriveFileId": "1O4aJywxusghfuL8Nq7CbCBxqaAUQuGoc",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row.",
+      "One amendment, FU-ATLAS-INTERACTION-LOG (L005) (43-4021.00): a register of letters and emails in and out, with reply-due dates and status; the Gmail composer's sends logged on the contact; and counts for period reports. It cross-references L033 FU-ATLAS-PUBLIC-BODY-SCOPE, L088 FU-ATLAS-MEDIA-RELATIONS point (3) and L093 FU-ATLAS-ITEM-CUSTODY points (1)-(2), and names the inbound-email webhook as a future way in.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L118-followups.json; followups.json (r1) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:655 and :453); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 so that no unsourced legal reference is certified (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row.",
+    "One amendment, FU-ATLAS-INTERACTION-LOG (L005) (43-4021.00): a register of letters and emails in and out, with reply-due dates and status; the Gmail composer's sends logged on the contact; and counts for period reports. It cross-references L033 FU-ATLAS-PUBLIC-BODY-SCOPE, L088 FU-ATLAS-MEDIA-RELATIONS point (3) and L093 FU-ATLAS-ITEM-CUSTODY points (1)-(2), and names the inbound-email webhook as a future way in.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L118-followups.json; followups.json (r1) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 234,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A132-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 236
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

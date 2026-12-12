@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L118",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1218.00-L118.json",
+  "sha256": "bff6c05244c217f682dcd9108bf6dd1f075707a4011e3e5d495f4fba164932a2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5ce63bf6c64654e7fe366d7a1b8fb5ec4f809bf1fe8c3ce02ad964b33abf23f1"
+ },
+ "result": "PASS",
+ "checked": "Obstetricians and Gynecologists 29-1218.00 on origin/main c29862dc1 via git archive, no tree touched. Hashes verified; lean_check LEAN_OK. O*NET by script: occupation_data.csv:453, 14 Core rows (task_statements.csv:9084-9097) with text and importance against task_ratings.csv:79452-79569, the Supplemental 7818 (9098, 79578, 3.67), 21 software rows 23087-23107 with Hot (23096, 23098, 23102, 23103, 23104) and In Demand (23098), no emerging tasks, relevance.csv:453. About 120 cited path:line ranges read. Status counts recounted by script (0 covered, 3 partial 7811 7813 7815, 11 missing, all 14 Core rows present). Domain-term search repeated over apps and packages excluding tests: 0 hits for each of the 14 terms, maternity 5 hits in 2 files (document-blueprints.ts, document-taxonomy.ts). Onboarding matcher replayed on the six phrases: none matches any keyword in the six templates, fallback consulting (industry-templates.ts:182-195). Checked D-395, D-396 (1) and (5), OQ-A2-02, -03, -07 and OQ-MD-02 (answered D-399) text in BUILD-MAP-001.md:1400-1401 and WORK-LEDGER.json. Checked healthcare-privacy tier default and API-only setter (no web caller), consent route (no web caller), HEALTHCARE_STRICT prescribing guard, network-tab-panel imported by no page, booking reminder (needs bookingReminderMins>0 and Gmail), Complete only on CONFIRMED, invoice on completion, 42-day rebook obligation, review-request email (booking.completed, contact email, 3 days, no price condition: review-solicitation.service.ts:38-44, 144, 216-228), public booking staffId || undefined, in-app form requires staff, service-as-resource when no staff (bookings.service.ts:1371-1373), plan limits (Free 1 staff, 0 warehouses, no recurring invoices), uploads list wording, 'Only their book' (team/page.tsx:615), calendar create dialog fields and Mark done (event-drawer.tsx:302-306), role presets, document generator only for the owner (operations write plus settings read), approvals, ownedEvents booking. and quote. emitters. Rating-rule discrepancy against L075r2 (29-1215.00) and L102 (29-1216.00) read row by row. Follow-ups: no row or amendment drafted; every cited draft id exists as a row in an earlier batch.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; every status is truthful against the cited code; no hidden module is called usable or counted; the clinical rows are missing by the rating rule and the rulings, with what the product holds around them listed accurately; roleAccess gives the document generator only to the owner (operations write plus settings read) and the nurse and receptionist rows are consistent with the Staff and Front desk presets; approvals and money-limit wording is accurate; ownedEvents booking. and quote. both have v1 emitters; the review-request wording is not tied to price; the upload list is explicitly 'not a complete list'; no licensing, regulated or legal claim beyond the cited rulings.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Rating-rule discrepancy for the correction sweep (not a hold; this dossier applies the rule as the brief states it). The same task statements are rated partial in certified L075r2 (29-1215.00): 7771 prescribe or administer, 7773 monitor, 7775 explain, 7776 advise, 7782 health programs, and in certified L102 (29-1216.00): 7787 prescribe, 7790 monitor, 7793 explain, 7794 advise; L118 rates the five identical statements 7809, 7807, 7805, 7812, 7816 missing. Two near-identical statements also differ: L102 7785 treat internal disorders (partial) against 7806 treat diseases of female organs (missing), and L102 7799 consult with other doctors (partial) against 7814 (missing). Each is a clinical act, a judgement or counselling, so missing is what the rule gives, and L100, L115 and L116 already rate it that way; L075r2 and L102 are the lenient ones. Reverse direction: 7813 refer patient is partial here and in L102 7795 and L116, but missing in L075r2 7777; under a strict reading a referral is a clinical judgement and could be missing, though the dossier rates only its sending and follow-up (email plus dated task), which is defensible.",
+   "fix": "Correction sweep: re-rate L075r2 7771, 7773, 7775, 7776, 7782 and L102 7785, 7787, 7790, 7793, 7794, 7799 under the same rule, and settle 7813 versus L075r2 7777 and L102 7795 one way."
+  },
+  {
+   "severity": "minor",
+   "text": "ttNote names 'the Medical Board Act' in its list of things not checked. The rulings (D-396 (5)) name only the Medical Board of Trinidad and Tobago, so the Act's name is itself unsourced, though the text states nothing as a rule.",
+   "fix": "Optional: drop 'the Medical Board Act and' from the ttNote."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row and no amendment drafted; correct. Every gap is held by a ruling (D-395, D-396 (1)), an existing draft (all ids found as rows in earlier batches, none withdrawn) or a planned PROGRAMME-PLAN item; nothing new for a core duty was found that an existing draft does not hold (visit series, rebook interval, instalments, insurer share, slot capacity, prep instructions, stock use, programme participation, rota, staff file, work assignment, booking reassign).",
+   "fix": "none"
+  }
+ ]
+}
