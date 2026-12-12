@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L115",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1141.03-L115.json",
+  "sha256": "215fcdd5f9468fde4e636ee2eac90f25b20b4d98046e00da69c7ddf70e35fbd9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "91f46722c51afff650129883d44d5067a810d2c137d3591b9559862058c33d70"
+ },
+ "result": "PASS",
+ "checked": "29-1141.03 critical care nurses, against origin/main c29862dc1 (fetched; unchanged): lean_check LEAN_OK; all 29 tasks (task_statements.csv:8796-8824, all Core), their Task IDs, text, IM importances and the 29 task_ratings row cites re-read from the pinned CSVs by script, order and the 4.11 tie; 25 software rows (22801-22825), the 11 listed tools, the 18 Medical and 13 other counts, Hot Technology (22808, 22809, 22813, 22816, 22817), no In Demand, occupation_data.csv:440, relevance.csv:440 (54.1, B); status count recounted by script (0 covered, 3 partial 18351, 18349, 18352, 26 missing) and the rating-rule scope (nurses placed by a private agency, no invented hospital customer) judged honest and disclosed; every one of about 105 path:line cites read with git archive of origin/main, including bookings.service.ts:1588-1598 (same-day window), booking-form.tsx:245, performance-view.tsx, documents.service.ts:499-505 (approvedAt, no approver), documents.controller.ts:21, create-event-dialog.tsx:165-174, event-drawer.tsx:302-306, asset-registry-panel and BusinessAsset (status values), StaffMember fields, healthcare-privacy (no web caller, by search), review-solicitation.service.ts, flow-router and flow-bridge prefixes, plans.ts staff seats; the scopeStatement code searches (ventilat, sepsis, specimen, transfus, post-mortem, mortuary, sedation, blood product, pulmonary, respirat, vital sign, cardiac, fluid intake, intensive care, critical care, ICU, oxygen, nurs, medication) re-run and match; onboarding matching re-computed with the real keyword lists ('nursing agency' to consulting through 'agency'; 'critical care nursing', 'home care', 'private nursing', 'nurse staffing' fall back to consulting); every v1 hidden module the rows name (Events, Time tracking, Payroll, Connections, Team performance, Evidence) read in v1-modules.ts and none counted as coverage; the document-generator rows (18351, 18349, 18352) sit with a role holding operations write and settings read; Gmail rows with revenue write; ownedEvents 'booking.' has real emitters (bookings.service.ts:1939, 691, 713, 735, 760); licensing and T&T are UNVERIFIED with nothing stated; no new follow-up row is claimed and none is needed (every gap is ruled out by D-395/D-396, held by an existing draft or planned item; every referenced FU id, amendment batch and PROGRAMME-PLAN id exists); the batch's two amendments in followups.json belong to 43-5031.00 and are judged in that dossier's review.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Result PASS. Every O*NET fact, every gap status, the 3 partial / 26 missing split, every cite and every absolute claim I tested (search-result statements, 'no web page calls', 'no attendees', 'no repeat field', 'only ACTIVE, PENDING, EXPIRED or ARCHIVED', 'approval recording the time, not who approved') holds on c29862dc1. No row calls a hidden capability usable, no ownedEvents prefix lacks an emitter, no role uses the generator without operations write.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the 'Owner or placement coordinator' holds content write for the Asset Registry (tasks 18350, 18332) but no settings read, and the Registry sits under Settings > Business profile whose door needs settings read (nav-config.ts:276-279); the nurse lead has it. Course fees (row 18350) are an expense at expenses write with no expenses entry for any role.",
+   "fix": "Add settings read (and expenses write if the fee row stays) for the coordinator; the owner holds both by default so no row is wrong."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote words the invoice draft and the review-request email as if both followed 'a priced service with a contact and no invoice yet'. Only the invoice draft depends on a price and no prior invoice; the review-request email is scheduled on every booking.completed whose contact has an email (review-solicitation.service.ts:38-44, scheduleReviewRequest returns only if contact.email is missing). Row 18326 states it correctly.",
+   "fix": "Say the review email follows any completed shift booking with a contact email, priced or not."
+  },
+  {
+   "severity": "note",
+   "text": "Booking form requires a staff member (booking-form.tsx:245) as the dossier says; a Service with no staff member is also bookable (bookings.service.ts:1366-1373), which suits agency shifts less well than a named nurse, so rating is unaffected.",
+   "fix": "none"
+  }
+ ]
+}

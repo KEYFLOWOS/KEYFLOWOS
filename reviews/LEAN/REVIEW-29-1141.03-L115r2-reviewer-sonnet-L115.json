@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L115",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1141.03-L115r2.json",
+  "sha256": "bfc85f39d97ed18240a147623ab51110583e848c8412da537d3df1cc12473f14"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "91f46722c51afff650129883d44d5067a810d2c137d3591b9559862058c33d70"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1141.03-L115-reviewer-sonnet-L115.json",
+  "sha256": "47e74cdcbb1809f339cda0b5580d0c02c42856b1164ab6f537cc6f9e49d2847c",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 29-1141.03 r2 on origin/main c29862dc1 (re-fetched, unchanged): sha256 verified; lean_check LEAN_OK; r1 and r2 diffed field by field by script: only batch, derivedFrom, timing.r2Utc, revision, ownedEventsNote, productGaps 18344, 18346, 18347, 18350, 18326, records[2].basis and roleAccess (two entries added, the last one shifted) differ, each listed in the revision block; O*NET facts, tools, all 29 duties and importances, journey, approvals, ttNote, licensing and every other row are byte-identical to r1; statuses recounted (0 covered, 3 partial 18351, 18349, 18352, 26 missing); the only '...' strings are sha256 prefixes in sources, nothing truncated. Cites read in code: review-solicitation.service.ts:38-44, 132-144 and 216-228 (review email needs only a contact email, no price test); bookings.service.ts:727 and 983-1012 (invoice draft needs a price, a contact, a balance left and no invoice); nav-config.ts:276-279 (settings door); expenses.controller.ts:163-168 and bills.controller.ts:26-31, 51-56 (expenses write); schema.prisma:839-861 BusinessAsset (fields type, name, status, provider, url, identifier, owner, metadata, verifiedAt, expiresAt; no location, fault or test-result column; status values ACTIVE, PENDING, EXPIRED, ARCHIVED, no out-of-use); create-event-dialog.tsx:165-174 (no attendees sent); asset-registry-panel.tsx:37, 110-118. followups.json is unchanged (hash 91f46722...) and still adds no row for this dossier.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 minor findings are repaired and no new defect was introduced. ownedEventsNote and row 18326 now say only the invoice draft depends on price, a contact, a balance and no prior invoice, and that the review email follows every completed booking whose contact has an email; both match the code. The coordinator gains settings read and expenses write (the Asset Registry door and course fees), so no role lacks a door it uses and the generator rows still sit with operations write plus settings read. Rows 18344, 18346, 18347, 18350 and records[2] are reworded accurately (BusinessAsset has no location, fault or test-result field and no out-of-use status; the free-text Owner can name a person or holder; the v1 dialog sends no attendees). Ratings unchanged.",
+   "fix": "none"
+  }
+ ]
+}

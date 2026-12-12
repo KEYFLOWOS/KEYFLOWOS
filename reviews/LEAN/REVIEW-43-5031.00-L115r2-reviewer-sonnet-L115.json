@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L115",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5031.00-L115r2.json",
+  "sha256": "2f3fe9c11657a3dbbdb44a0ef03448be686ccd2a0d6a802a1d7024ca51365bc6"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "a5ae5b71b45cacf6e898650b6c8175bf4d46c89ceadeb00b41657d86a817275a"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-5031.00-L115-reviewer-sonnet-L115.json",
+  "sha256": "3b562cbb3a1093648f1d7bc2ee97a17b31e5f51aafe1a5cec4d1dd0d19e13524",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 43-5031.00 r2 on origin/main c29862dc1 (re-fetched, unchanged): hashes verified; lean_check LEAN_OK; r1 and r2 diffed field by field by script: only batch, derivedFrom, timing.r2Utc, revision, productGaps 2719/2707/2711/2710/2706/2717/2712/2709/2718/2716, approvals[1], roleAccess (one entry inserted), records[2].basis and ownedEventsNote differ, each listed in the revision block, nothing else; the only '...' strings are sha256 prefixes in sources (as in r1), no truncated text; statuses recounted by script, 6 partial (2710, 2706, 2712, 2709, 2714, 2721) and 12 missing; every new cite read in code: review-solicitation.service.ts:38-44 and 132-144 (only a missing contact email stops the review email), bookings.service.ts:983 (price gates the invoice only), schema.prisma:3304 ContactTask.priority, 3050 CalendarEvent.priority, no Booking priority, 2714-2726 custom field value (one per contact and definition), crm-custom-fields.controller.ts:44-47 and the TEXT field type, schema.prisma:3881 Booking.paymentStatus, 2540 Contact.visibility default TEAM, crm-access.ts:203-212 (PRIVATE hidden from viewAll members), no apps/web contact page sets PRIVATE (search finds calendar and partner options only), create-event-dialog.tsx:128 and 269 (Private default and option), calendar-permission.service.ts:47-53, today-strip.tsx:85-98 and 276-279 (warning at six or more), document status Approved with approvedAt only (documents.service.ts:499-505), asset-registry Owner free text, expenses controller and bills cites for the new supervisor expenses write; followups-r2.json diffed against followups.json: only the INCIDENT amendment's 'today' sentence, batch label and revision note changed, PUBLIC-BODY-SCOPE amendment byte-identical.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are repaired. (1) ownedEventsNote now says a zero price avoids the invoice draft only and the review email is still scheduled for any completed booking whose contact has an email (review-solicitation.service.ts:38-44, 132-144), which the code confirms. (2) The INCIDENT amendment and rows 2719, 2706 (and the 2707 shared text) now list all six write-up places and drop 'only'. The author's refusal of my 'none holds priority' wording is correct: ContactTask.priority (schema.prisma:3304) and CalendarEvent.priority (:3050) exist; the new claim 'none holds several units with status times, an append-only message timeline or a call-out order' is true (a contact task, note, custom field, calendar event, booking note and generated document hold one value or free text; a Contact List holds people with no order or answer record) and the booking still has no priority, as stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "All other r2 changes are accurate: rows 2709 (warning at six, payment status), 2710 (Contact List exists, nothing sends to it), 2711 and 2719 (reworded absolutes), 2717, 2712 (Private calendar event and Contact.visibility, still partial), 2716 (License Owner free text), roleAccess expenses write for the supervisor, and the approvals row (Approved records the time, not who). No hidden module is counted, no role uses the generator without operations write, ownedEvents stays empty, licensing and T&T stay UNVERIFIED. Both followup amendments remain additive.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2712 has a lowercase fragment after a full stop ('. a call written up as a calendar event can be made Private'), a cosmetic join error.",
+   "fix": "Capitalise or join with a semicolon."
+  }
+ ]
+}

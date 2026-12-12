@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L115",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5031.00-L115.json",
+  "sha256": "97424cc07fa149cebff26260d312f45a8493b02f134bfa7fb242c3b1deac5ec6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "91f46722c51afff650129883d44d5067a810d2c137d3591b9559862058c33d70"
+ },
+ "result": "HOLD",
+ "checked": "43-5031.00 public safety telecommunicators, against origin/main c29862dc1 (fetched; unchanged): lean_check LEAN_OK; all 18 tasks (task_statements.csv:13013-13030, 16 Core and 2 Supplemental 2722 and 2720), Task IDs, text, IM importances and the 18 task_ratings row cites re-read from the pinned CSVs by script, descending order, the 4.60 and 4.31 ties, 'above 7 of 16' and 'above 2' recomputed; 18 software rows (27570-27587), the 12 listed tools, the 6 left out, Hot Technology and the two In Demand rows (27577, 27578), occupation_data.csv:674, relevance.csv:674 (53.4, B); statuses recounted by script (0 covered, 6 partial 2710, 2706, 2712, 2709, 2714, 2721, 12 missing) and checked against the rating rule in both directions (no row missing where a page does part of it; the private control room scope is disclosed as author judgement and UNVERIFIED, no customer invented); about 95 path:line cites read from a git archive of origin/main, including crm.controller.ts:1042-1046, 1279-1284, 1676-1698 (log-communication, client.ts:1156 has no caller), dispatch-qr.controller.ts routes (no web caller), contact-detail-header.tsx call and WhatsApp links, compose-modal.tsx (one send per recipient, no attachment control), master-calendar and workload-view labels, today-strip.tsx, team/page.tsx:603-616 and crm-access.ts:215-221 ('Only their book'), identity.controller.ts:1332 (team admin), bookings.service.ts:1371-1373 and 1588-1598, review-solicitation.service.ts, event-emitter-flow-bridge and flow-router prefixes; v1-modules.ts for Call tasks, Helpdesk, Continental operations, Team performance, WhatsApp and KEY voice (all hidden, none counted); the onboarding finding re-computed with the real keyword lists ('emergency dispatch' and 'dispatch centre' pick salon through 'spa' in dispatch; 'security company', 'alarm monitoring', 'alarm response', 'private ambulance', 'ambulance service', 'control room', 'monitoring centre', 'emergency response' fall back to consulting) and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING found in L031 followups-r2.json; code searches (teletype, alarm, radio, serviceArea, emit of dispatch., technician., field_service., incident.) re-run; roleAccess (generator at operations write plus settings read for the supervisor, Gmail at revenue write, Asset Registry at content write) and ownedEvents (empty, honest); every referenced FU id and amendment batch (L003, L004, L005, L009, L013, L019, L020, L029, L030, L031, L038, L059, L064, L080, L087, L099, L100, L113) and PROGRAMME-PLAN id located; the two amendments compared against every earlier FU-ATLAS-PUBLIC-BODY-SCOPE (L033, L105, L108) and FU-ATLAS-INCIDENT (L003, L017, L020, L025, L035, L042, L059, L084, L087, L096) text.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in ownedEventsNote: 'a zero-priced response service avoids both' the invoice draft and the review-request email. A zero price avoids only the invoice (bookings.service.ts:983, 'Service has no price configured'). booking.completed is emitted for any COMPLETED booking with a contact (bookings.service.ts:708-722) and review-solicitation.service.ts:38-44 schedules the three-day review email whenever the contact has an email (scheduleReviewRequest, :132-144), with no price test.",
+   "fix": "Say a zero-priced response service avoids the invoice draft only; the review-request email is still scheduled for any completed booking whose contact has an email."
+  },
+  {
+   "severity": "hold",
+   "text": "False absolute in the FU-ATLAS-INCIDENT amendment (followups.json): 'Today a call can only be written up afterwards as free text in a contact note, a calendar event or booking notes'. A v1 member can also write it as a dated contact task (crm.controller.ts:1279-1284, which row 2718 itself cites), in a contact Text custom field (crm-custom-fields.controller.ts), or as a generated document, the Incident Report Template (document-taxonomy.ts:282, at operations write; cited as such in the L087 and L096 amendments). The conclusion (no structured call record) stands.",
+   "fix": "Reword to 'free text in a contact note, task or Text custom field, a calendar event, booking notes or a generated Incident Report Template; none holds priority, several units with status times, a timeline or a call-out order'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2709 says the Bookings today strip 'counts each staff member's bookings'; today-strip.tsx:86-98 builds the counts but shows only staff at six or more bookings as an overbooked warning. The partial rating is unaffected (staff filter and calendar workload view carry it).",
+   "fix": "Say it warns when a staff member has six or more bookings today."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2710 lists 'a saved notification list per client site' as not held while row 2714 says call-out people can be gathered in a static or smart Contact List. A Contact List is a saved per-site list of people, though nothing sends to it.",
+   "fix": "Say a Contact List can hold the people per site but cannot send to them."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2722 uses fuel and repair expenses and bills at expenses write, but no role in roleAccess has expenses write (the owner holds it by default).",
+   "fix": "Add expenses write for the supervisor or name the owner."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts and counts; the 6 partial and 12 missing split and its scope choice (private security or ambulance control room, disclosed, UNVERIFIED); the claim of no new row (the control-room call record is not in WORK-LEDGER or any L001-L113 followups file); the onboarding 'dispatch' contains 'spa' finding and L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING; calendar emits calendar_event.* not calendar.* so the /^calendar\\./ statement is right; no legal, licensing or regulated claim is stated (all UNVERIFIED). FU-ATLAS-PUBLIC-BODY-SCOPE amendment: additive to L033, L105 and L108 (emergency communications, private control room, caller health and suspect data, onboarding) and does not duplicate them. FU-ATLAS-INCIDENT amendment: additive in substance to L059 and L087 (priority with response due, several units each with status times, an append-only message timeline, call-out order with code word, closed record unchanged); points (1) and (6) partly restate L087 (time received, agencies called), acceptable; it is verdict ACCEPT once the false absolute above is repaired.",
+   "fix": "none"
+  }
+ ]
+}

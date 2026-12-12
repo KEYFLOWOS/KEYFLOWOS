@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A130-r1",
+  "ledgerSequence": "A130",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L115",
+  "timestampUtc": "2026-12-12T17:36:04Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L115",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-5031.00",
+    "29-1141.03"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-5031.00",
+      "title": "Public Safety Telecommunicators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L115",
+      "authorBatch": "L115",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-5031.00-L115r2.json",
+        "sha256": "2f3fe9c11657a3dbbdb44a0ef03448be686ccd2a0d6a802a1d7024ca51365bc6",
+        "bytes": 56120,
+        "driveFileId": "1tINecoyFR3RrIUPqXjtUlrffXjCSTMSp",
+        "receiptFile": "LEAN-43-5031.00-L115r2-receipt.json",
+        "receiptSha256": "1eabf43a01e7d9b706c68a5d4ee710d1c455ffc04740d69feab40f8d8b7ebc0e",
+        "receiptDriveFileId": "1y4LssgbhaWJZlkipDnySp72uoMBdq89D"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L115",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-5031.00-L115r2-reviewer-sonnet-L115.json",
+        "sha256": "2510dac72841747c81265f479f2df9c0d831cb558a9ef80d10eee7735bdb6a2e",
+        "branchPath": "reviews/LEAN/REVIEW-43-5031.00-L115r2-reviewer-sonnet-L115.json",
+        "driveFileId": "1FiP3aMxz_f06eqGJrN3A638_tnYJlKZx",
+        "receiptSha256": "09f55eb62e7b3f6401340a67a5c8b6f320bc821549b989f7baf55856ac5f3e24",
+        "receiptDriveFileId": "1pDEV25V8-nv_6o2mE7VWIVTISGw01dHc",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.4, relevance.csv:674). The r1 payload (LEAN-43-5031.00-L115.json, sha256 97424cc07fa149cebff26260d312f45a8493b02f134bfa7fb242c3b1deac5ec6, not certified and not uploaded) was held by the same reviewer: the ownedEventsNote said a zero-priced response service avoids both the invoice draft and the review-request email, but the review email is scheduled on any completed booking whose contact has an email (review-solicitation.service.ts:38-44, 132-144); and the FU-ATLAS-INCIDENT amendment said a call 'can only' be written up as a contact note, a calendar event or booking notes. The fix: the author corrected it as r2 (revision {of L115, r 2}): only the invoice draft depends on price; the amendment and rows 2719, 2707 and 2706 list six places (contact note, dated contact task, contact Text custom field, calendar event, booking notes, a generated Incident Report Template), none of which holds several units with status times, an append-only timeline or a call-out order (ContactTask.priority, schema.prisma:3304, and CalendarEvent.priority, :3050, exist). Further absolutes were corrected in rows 2709, 2710, 2711, 2712 (Private calendar events), 2716, 2717, 2722 (expenses write) and the approvals row. Ratings are unchanged. The same reviewer passed r2 (delta recheck on origin/main c29862dc1). Scope: rated for a private security or ambulance control room, as public emergency centres are public bodies. Rated set: all 16 Core tasks plus both Supplemental tasks (2722, 2720). Gaps (from the r2 dossier): 6 partial (2710, 2706, 2712, 2709, 2714, 2721), 12 missing (2719, 2707, 2705, 2711, 2715, 2717, 2722, 2708, 2718, 2716, 2713, 2720); 0 covered. Pre-certification fix, not a supersession: 43-5031.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor on r2, left as a note: row 2712 has a lowercase fragment after a full stop ('. a call written up as a calendar event can be made Private'), a cosmetic join error.",
+          "Reviewer minors on r1 (today strip, saved notification list per client site, expenses write for row 2722) were addressed in r2 rows 2709, 2710 and 2722 and roleAccess; they stay in the r1 HOLD review as backlog."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-5031.00-L115-reviewer-sonnet-L115.json",
+          "result": "HOLD",
+          "sha256": "3b562cbb3a1093648f1d7bc2ee97a17b31e5f51aafe1a5cec4d1dd0d19e13524",
+          "payloadSha256": "97424cc07fa149cebff26260d312f45a8493b02f134bfa7fb242c3b1deac5ec6",
+          "branchPath": "reviews/LEAN/REVIEW-43-5031.00-L115-reviewer-sonnet-L115.json",
+          "driveFileId": "1ME02PMCdJCI2kqLI7fpXq3YR3Js5NHwz",
+          "receiptSha256": "6f2abfa63d77e3d05b72862b8874bf1cb97141b21c29642ac1dd80edf2b592b2",
+          "receiptDriveFileId": "1Oz-DCXZO2saELzmOXKajHzoFAfO4eOSI"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-5031.00-L115r2-reviewer-sonnet-L115.json",
+          "result": "PASS",
+          "sha256": "2510dac72841747c81265f479f2df9c0d831cb558a9ef80d10eee7735bdb6a2e",
+          "payloadSha256": "2f3fe9c11657a3dbbdb44a0ef03448be686ccd2a0d6a802a1d7024ca51365bc6"
+        }
+      }
+    },
+    {
+      "id": "29-1141.03",
+      "title": "Critical Care Nurses",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L115",
+      "authorBatch": "L115",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1141.03-L115r2.json",
+        "sha256": "bfc85f39d97ed18240a147623ab51110583e848c8412da537d3df1cc12473f14",
+        "bytes": 102232,
+        "driveFileId": "1Xu0HZPKvfV6UqnrjQjaBiTAlbsUkMF9G",
+        "receiptFile": "LEAN-29-1141.03-L115r2-receipt.json",
+        "receiptSha256": "d6be205f5681127e3d8770ca52ef87252b90886f8334d4a2e332d3d32470a6ab",
+        "receiptDriveFileId": "1aRBt8Fo7LMShGUcmsdrP3plfiHFi-gI8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L115",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1141.03-L115r2-reviewer-sonnet-L115.json",
+        "sha256": "80165291d70bd339053e056a02864a9c46c33b776249e1926fa5acdd73a4d591",
+        "branchPath": "reviews/LEAN/REVIEW-29-1141.03-L115r2-reviewer-sonnet-L115.json",
+        "driveFileId": "1DvSKXuwaicBn0gCPGJnzEJnIAEPfeWUm",
+        "receiptSha256": "e04a7f86b82ac8268820e9f83602f00e50631cc9b21f2c38c3df6bae839f769e",
+        "receiptDriveFileId": "1Jke5FZCdVJdsdTk3O5c4eP98lg2V59r8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 54.1, relevance.csv:440). The r1 payload (LEAN-29-1141.03-L115.json, sha256 215fcdd5f9468fde4e636ee2eac90f25b20b4d98046e00da69c7ddf70e35fbd9, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 PASS carried the same review-email error as the 43-5031.00 hold, so it was fixed for consistency. The r2 change (revision {of L115, r 2}): ownedEventsNote and row 18326 say only the invoice draft depends on price; the owner or placement coordinator gains settings read (nav-config.ts:276-279) and expenses write; rows 18344, 18346, 18347 and 18350 and records[2] drop or correct absolute claims (BusinessAsset fields, schema.prisma:839-861; free-text Owner; the v1 calendar dialog sends no attendees). Ratings are unchanged. The same reviewer rechecked r2 (delta recheck on origin/main c29862dc1) and passed it. Scope: rated as nurses placed by a private nursing agency; clinical rows are missing under the rating rule or D-395/D-396. Rated set: all 29 tasks (all Core; O*NET lists no Supplemental task). Gaps (from the r2 dossier): 3 partial (18351, 18349, 18352), 26 missing (18327, 18334, 18330, 18333, 18344, 18339, 18340, 18335, 18337, 18341, 18338, 18332, 18329, 18331, 18348, 18328, 18345, 18353, 18347, 18342, 18343, 18336, 18325, 18350, 18326, 18346); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1141.03 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (coordinator lacked settings read and expenses write; ownedEventsNote tied the review email to a priced service) were repaired in r2; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Clinical content is held out under D-395/D-396."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1141.03-L115-reviewer-sonnet-L115.json",
+          "result": "PASS",
+          "sha256": "47e74cdcbb1809f339cda0b5580d0c02c42856b1164ab6f537cc6f9e49d2847c",
+          "payloadSha256": "215fcdd5f9468fde4e636ee2eac90f25b20b4d98046e00da69c7ddf70e35fbd9",
+          "branchPath": "reviews/LEAN/REVIEW-29-1141.03-L115-reviewer-sonnet-L115.json",
+          "driveFileId": "1egidGbW0Zw1tCJNR9F9IX63AbVwAjtal",
+          "receiptSha256": "561ed72e34c2dd69ddc285f9cf62cdbaa2d0af66952401e0426a70d75c489c35",
+          "receiptDriveFileId": "1XEwHIAJu51Aj6rr_ECCK_kVpTgg82qIq",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1141.03-L115r2-reviewer-sonnet-L115.json",
+          "result": "PASS",
+          "sha256": "80165291d70bd339053e056a02864a9c46c33b776249e1926fa5acdd73a4d591",
+          "payloadSha256": "bfc85f39d97ed18240a147623ab51110583e848c8412da537d3df1cc12473f14"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L115-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L115; supersedes followups.json, sha256 91f46722c51afff650129883d44d5067a810d2c137d3591b9559862058c33d70, which was neither uploaded nor recorded: only the INCIDENT amendment's write-up list, batch label and revision note changed)",
+    "sha256": "a5ae5b71b45cacf6e898650b6c8175bf4d46c89ceadeb00b41657d86a817275a",
+    "driveFileId": "1CsHG8MlDA8Sy1xBbNB89FsIsSjVuqWNu",
+    "receiptSha256": "efdc90df341691adb49baa3fa456313cbf3e2019b0faacac66a348029055c736",
+    "receiptDriveFileId": "1gx1_9Vd1Ofzle2Sq1htMFUBvEr4deSXY",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Two amendments, both accepted by the reviewer: FU-ATLAS-PUBLIC-BODY-SCOPE (L033: public emergency call-taking and dispatch, whether private control rooms are in scope, and who may hold callers' data) and FU-ATLAS-INCIDENT (L003: a control-room call record with priority, several units with status times, a message timeline and call-out order).",
+      "Finding: onboarding matches 'emergency dispatch' and 'dispatch centre' to the salon template, because 'dispatch' contains 'spa' (industry-templates.ts:67, 182-183); it is noted under FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031).",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L115-followups.json. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:674 and :440); tier B counts as tier A does in v1_leanCertified.",
+    "43-5031.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 29-1141.03 r1 passed and was corrected as r2 for consistency with the same review-email error (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row. Two amendments, both accepted by the reviewer: FU-ATLAS-PUBLIC-BODY-SCOPE (L033: public emergency call-taking and dispatch, whether private control rooms are in scope, and who may hold callers' data) and FU-ATLAS-INCIDENT (L003: a control-room call record with priority, several units with status times, a message timeline and call-out order).",
+    "Finding: onboarding matches 'emergency dispatch' and 'dispatch centre' to the salon template, because 'dispatch' contains 'spa' (industry-templates.ts:67, 182-183); it is noted under FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031).",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L115-followups.json. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 228,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A129-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 230
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
