@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L127",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9081.00-L127.json",
+  "sha256": "ac3a05c76d6fcdab34bb4d2f4a089028f8d0f7ec77e5df67192d74c7affe27fd"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f37fbd5a34bf94678233df126f92da48e17b951f3b311ab879167b2b1301fffb"
+ },
+ "result": "HOLD",
+ "checked": "Proofreaders and copy markers 43-9081.00 only. Hashes verified first; lean_check.py LEAN_OK against the pinned CSVs. By script: all 11 tasks (9 Core, 2 Supplemental, 07/2016 Incumbent), the 10 selected rows (ids, exact text, type, importance, task_statements 13378-13388 and task_ratings 117189-117279 line numbers), Supplemental rule (20910 4.26 beats 3 Core; 5165 3.33 beats none), all 38 software rows, the 14 tools listed, Hot Technology 15 rows and In Demand 9 rows (counts and lines), the two emerging tasks (emerging_tasks.csv:264-265), occupation_data.csv:694. Product: archived origin/main eb57145971 (equal to origin/main), 59 path:line cites exist and are in range; read documents.controller.ts:21/71/92-111/162-170, document-taxonomy rows, documents.service 66-78/430-440/470-508 (hand edit makes no version, logChange stores before/after, approval stamps a time only), the document page (status select, Version History, Audit Log, print, no comment/highlight/annotat/diff/compare match), google-drive buildDocumentHtml, DocumentInstance (no contact link), uploads.controller allowed types (no Word), commerce.controller Gmail send (revenue write; to, subject, htmlBody), compose-modal (one send per recipient, no attachment), contact-detail-info useCompose, email-editor toolbar, crm note (10,000), custom-field types (nine), calendar create dialog, outputs-tab/documents-tab, nav-config settings hub, team presets, v1-modules hidden ranges (Projects, Portal, Content, Social, KEY inbox), the message.sent emitter chain and flow-bridge pattern, trinidad-compliance-rules list. Reran the proofreading-term searches (no file for proofread, manuscript, track changes, style guide, house style, typeset, copy edit; annotat 6, redline 1, spellcheck 1, grammar 2: counts reproduced) and the industry-keyword scorer by script for all 7 proofreading phrases plus 'print shop' (Retail) and 'newspaper' (Salon). Rating rule recounted: 0 covered, 5 partial, 5 missing as written; tested each partial hard against the dossier's own rule that consulting and checking are reading judgements. 5158, 5163, 20908 and 20909 each have a reachable page that does part of the duty itself (a record, a message send, a document archive, AI-drafted copy); 5162 does not (see HOLD). Reverse error: 5159, 5160, 5161, 20907 and 20910 are correctly missing. roleAccess: the proofreader uses the generator with operations write and settings read; Gmail needs revenue write; Staff preset cannot do either, stated correctly. ownedEvents 'message.' has a v1 emitter. T&T and licensing UNVERIFIED, no copyright or publishing-law claim anywhere. Follow-ups: the one amendment to FU-ATLAS-PROOF-APPROVAL compared with L027 (r1 and r2) and every amendment of it (only L078 and L086 r1/r2 exist): additive, adds the correction and query sheet, revise check, per-client style sheet and error counts, none of which L027, L078 or L086 holds; rows is empty and no draft elsewhere covers proofreading, query sheets or client style sheets (searched all lean-L0*/L1* followups and the 361 WORK-LEDGER rows).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong gap status on 5162 (Consult reference books or secure aid of readers to check references with rules of grammar and composition), rated partial. productGapsNote itself says consulting is a reading judgement that is missing unless keeping the record is the duty, and that 'a note, event or email that merely exists around the act does not make it partial'. The page it relies on is the business's own generated Tone of Voice Guide or Brand Guidelines document (brand voice, typography); it is not a grammar or composition reference, nothing on any page consults or checks anything against it, and it exists around the act exactly as a note does. No v1 page does any part of the consulting; the style sheet per client is a follow-up point, not a covered part. Under the rating rule, and for consistency with 5160 and 5161 which the dossier rates missing, 5162 is missing. This changes the recount to 0 covered, 4 partial, 6 missing.",
+   "fix": "Rate 5162 missing; keep the Tone of Voice Guide and Brand Guidelines facts in the product text as 'around the act'; update productGapsNote (4 partial: 5158, 5163, 20908, 20909; 6 missing: 5159, 5160, 5161, 5162, 20907, 20910; remove 5162 from the partial list and the 'house style as a generated document' clause); keep the amendment point (3) in followups.json unchanged."
+  },
+  {
+   "severity": "minor",
+   "text": "5163 lists the composer's formatting as '(bold, italic, underline, links, headings, lists, alignment; email-editor.tsx:146-170)' as if complete. The toolbar also has divider, undo, redo and an HTML preview, and the cited lines stop at headings (lists and alignment are at about 173-190). The point (it is rich text, not plain) is right.",
+   "fix": "Write 'including bold, ... alignment' and cite email-editor.tsx:146-212."
+  },
+  {
+   "severity": "minor",
+   "text": "20908 is partial because the generated-documents list keeps the business's own papers with an Archived status. That is the business's own SOPs and brand papers, not a proofreader's job files, so the partial is the generous end; it holds because keeping documents is the duty and a reachable page does part of it. The row already says a client's copy cannot be filed.",
+   "fix": "None required; optionally say in the row that the partial covers the business's own papers only."
+  },
+  {
+   "severity": "minor",
+   "text": "The page also shows pending review tasks on a generated document with a Resolve button, and Approved is refused while one is pending (documents.service.ts:484-492; page.tsx:1138-1152). Row 5160 does not mention it. It does not check a correction on a client's proof, so the missing status holds.",
+   "fix": "Optional: add one clause to 5160 that review tasks on a generated document exist and are resolved by hand."
+  },
+  {
+   "severity": "note",
+   "text": "The L127 amendment to FU-ATLAS-PROOF-APPROVAL passes: additive to L078 and L086, accurate as read (Audit Log lists type, section, maker, time and reason without text; approval stamps a time only; hand edit makes no version), says 'trade practice (UNVERIFIED)' for the field lists, makes no legal claim. Overlap with L086 point (3), the printer's proof checked against the approved version, is partial and the amendment says 'build on, not beside'. The base L027 row still carries the known-false 'document writes are hidden'; the amendment does not repeat it, and it is not this batch's to fix.",
+   "fix": "none"
+  }
+ ],
+ "followupsVerdict": {
+  "result": "PASS",
+  "text": "No new row is correct. The single amendment to FU-ATLAS-PROOF-APPROVAL is additive and new against L027, L078 and L086. If 5162 is re-rated missing, point (3) still stands unchanged."
+ }
+}

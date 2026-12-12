@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L127",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2022.00-L127.json",
+  "sha256": "79d25ecd3e4f10f6b7bdc03693832b64b2442544bf6a39fa9449c474d5051f70"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f37fbd5a34bf94678233df126f92da48e17b951f3b311ab879167b2b1301fffb"
+ },
+ "result": "PASS",
+ "checked": "Physical therapist aides 31-2022.00 only. Hashes verified before reading; lean_check.py LEAN_OK against /tmp/claude-0/onet31/db_31_0_csv. By script against the pinned CSVs: all 19 tasks (13 Core, 6 Supplemental, 08/2023 Incumbent), the 16 selected rows (ids, exact task text, type, importance, task_statements and task_ratings line numbers), the Supplemental rule (4279 beats 6 Core, 4286 beats 5, 4287 beats 3 and ties 1; 4290 beats 2, 4288 and 4289 beat none), all 9 software rows and their lines (Hot: Epic, MEDITECH, Excel, Office, Outlook, Word; none In Demand), occupation_data.csv:517, no emerging task. Product: archived origin/main eb57145971 (equal to origin/main after fetch) and read about 80 cites (83 path:line cites exist and are in range): booking-form.tsx:245, bookings.controller 170-179/204-215/595, bookings.service 1364-1383 and 1545-1553, public booking page staffId || undefined, event-drawer Complete/No-show/Mark done, booking-detail-drawer, availability editor, schema Booking/Availability/InventoryStock/ContactTask, inventory-command-center, marketplace and expenses and commerce controllers, plans.ts FREE warehouses 0, nav-config hub gates, team presets (Staff = bookings write, read elsewhere, settings/team/ai none; Front desk = bookings write + crm read), documents.controller.ts:21, document taxonomy, asset registry and updateBusinessAsset (no web caller), healthcare-privacy route (no web caller, grep of apps/web), review-solicitation.service (all booking.completed with a contact email, 3 days, not tied to price), flow-bridge patterns, calendar_event.* emitters, trinidad-compliance-rules, D-395/D-396 at BUILD-MAP-001.md:1400-1401, OQ-A2-02/03/07 and the two FU-ATLAS rows at the cited WORK-LEDGER lines, five PROGRAMME-PLAN items (all todo). Rating rule: 3 partial (4280, 15251, 4279) and 13 missing recounted by script; each missing row is a physical act or a clinical content/reading item with only records existing around it; 4277 (transport) missing is right under the rule and the note states honestly that L105r3 row 9409 rated the matching row partial on the schedule (confirmed in LEAN-31-2012.00-L105r3.json). Reverse error tested (no missing row has a page doing part of its own duty). V1 gate: no row counts a V1_HIDDEN_MODULES module (Procurement, Suppliers, Fixed assets, Projects, Flows named as not counted; Assets library is a different table from the Asset Registry). Absolute claims searched and held: Free plan no warehouse, dated day off (no time off/blackout in bookings or calendar), bookings module has no inventory call, no web caller for privacyTier, industry keyword fallback re-run by script. roleAccess: no role uses the document generator without operations write (the aide has operations read only; the owner has write and settings read). ownedEvents 'booking.' has v1 emitters at the cited lines; calendar_event.* correctly not claimed. T&T and licensing are UNVERIFIED with no legal claim. Follow-ups: rows is empty; compared with WORK-LEDGER (361 follow_ups) and every lean-L0*/L1* followups file.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "15251 names a real gap as not held, a dated day off for a therapist (a search of the bookings and calendar code finds no time-off or blackout; nothing in availability or slot checks reads calendar events), but its followUp cites only REPEAT-BOOKING, SLOT-CAPACITY and WORK-ORDER, none of which covers a staff member's dated absence, and productGapsNote says 'the gaps are held by existing drafts'. I searched WORK-LEDGER and every followups file: no draft holds it (FU-ATLAS-STAFF-HOURS-OVERNIGHT is about hours that cross midnight, FU-ATLAS-SHIFT-ROTA about shifts). The status and the product fact are right; only the coverage sentence overstates.",
+   "fix": "Say in 15251 and productGapsNote that the dated day off is not drafted, or add it as an amendment to FU-ATLAS-STAFF-HOURS-OVERNIGHT or FU-ATLAS-SHIFT-ROTA."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 4278, 4274, 4286 and 4279 end their product text with the clause 'that is a risk, not coverage' without a final full stop, after a long run-on sentence ('...no match); that is a risk'). Not a truncation (the clause is complete), but it reads as cut off.",
+   "fix": "Add the full stop; no status change."
+  },
+  {
+   "severity": "minor",
+   "text": "4281 lists the Asset Registry entry as 'a provider, identifier, free-text Owner and an expiry date'; the add form also has type, name and URL (asset-registry-panel.tsx:106-118), so the list is not complete and should say 'including'.",
+   "fix": "Write 'including a provider, identifier, ...'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, with no change needed: tasks, importances and lines; selection rule; tools; every status (4280, 15251, 4279 partial are each a record or schedule duty with a reachable page doing part of it; the physical and clinical rows are missing); Inventory door needs revenue read and Add Stock Record storefront write; the Staff and Front desk preset levels; operations read for the aide with the SOP generator kept by the owner; the review-request email wording (every completed booking whose contact has an email, 3 days later); D-395/D-396 text and open questions quoted correctly and not reopened; hidden modules stated honestly. The L105r3 transport row (9409) is the generous one under the current rule and may deserve a revision in a later batch; that is outside this batch.",
+   "fix": "none"
+  }
+ ],
+ "followupsVerdict": {
+  "result": "PASS",
+  "text": "rows is empty. 'No new row' is right for every gap except the dated day off (minor, above); every draft id referenced exists with status todo in the named lean batch followups files (SERVICE-CONSUMPTION L001r2, SLOT-CAPACITY L002, ROUTINE-CHECKLIST and EQUIPMENT-REGISTER L003, PHONE-MESSAGE L009, WORK-ASSIGNMENT L012, SUPPLIER-BILL-DETAIL L023, REPEAT-BOOKING L050, BILL-PAY-APPROVAL L001r2, research WORK-ORDER); PROGRAMME-PLAN items exist and are todo."
+ }
+}

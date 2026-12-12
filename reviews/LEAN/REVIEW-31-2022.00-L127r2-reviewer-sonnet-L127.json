@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L127",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2022.00-L127r2.json",
+  "sha256": "dbd2e318c8312c85f0c99cb88e745a188c454649cc85597093fd5b09d8fdcd80"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f37fbd5a34bf94678233df126f92da48e17b951f3b311ab879167b2b1301fffb"
+ },
+ "result": "PASS",
+ "reviewOf": "REVIEW-31-2022.00-L127-reviewer-sonnet-L127.json",
+ "checked": "Physical therapist aides r2. Hash verified, LEAN_OK, counts by script 0/3/13 (partial 4280, 15251, 4279). Field-level diff against r1: only authorSession/batch, 15251 product and followUp, productGapsNote, 4281 field list, rows 4278/4274/4279/4286 sentence rewrite, two records' 'for example', and the revision block; no status or O*NET change. Read at eb57145971: Time Off type at approvals/page.tsx:391, create-approval-request.dto.ts:10, approval-request.service.ts:23 and 111-122 (operations write); a grep of apps/server and apps/web for time_off/timeoff/time-off finds it only in approvals, today.service.ts:95, genome-finance-scope.ts:466, proposal-money-tag.ts:89, flow-tool-registry.ts:3736/3758 (the other hits are unrelated 'limited time offers' and the KEY block_time description), none in bookings or calendar code; availability and overlap check do not read it. MD-HR-LEAVE-SERVER at PROGRAMME-PLAN-001.json:17333-17334 has the cited title ('approved leave blocks availability and dispatch'), status todo at :17361, phase 7; L090 followups names it, and the L100 amendment names FU-ATLAS-SHIFT-ROTA. 15251 stays honestly partial: bookings, staff hours and overlap check do part of the scheduling itself. No new false absolute or complete-looking list found.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "15251 says nothing keeps a therapist's slots closed; true for bookings. Note that KEY's block_time tool (key-cortex/adapters/bookings-adapter.service.ts:181-203) creates a BLOCK calendar event for a staff member, but nothing reads it for availability (its own comment at :223 says so), so the statement holds. The aide has ai none.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "All r1 minors fixed: day-off coverage now stated truthfully (planned item, no draft), 4281 says 'including', sentences complete, record lists say 'for example'. Follow-ups unchanged: PASS.",
+   "fix": "none"
+  }
+ ]
+}

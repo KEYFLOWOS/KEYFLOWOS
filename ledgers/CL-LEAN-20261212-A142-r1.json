@@ -1,0 +1,180 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A142-r1",
+  "ledgerSequence": "A142",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L127",
+  "timestampUtc": "2026-12-12T19:43:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L127",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-9081.00",
+    "31-2022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-9081.00",
+      "title": "Proofreaders and Copy Markers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L127r2",
+      "authorBatch": "L127",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-9081.00-L127r2.json",
+        "sha256": "c35f281a6ff68ef2cd3775e804dfb984aaa4f6095b8767395ddba2998c08cded",
+        "bytes": 44109,
+        "driveFileId": "1pvW9tcXAgPIHAcsR2-NLoNkgmONC2wz8",
+        "receiptFile": "LEAN-43-9081.00-L127r2-receipt.json",
+        "receiptSha256": "8d5a994516552a8270fd1537dc4cb0948c835b82d937641980644598c9c7a443",
+        "receiptDriveFileId": "1X_d17kWEMcYbFc5ZRxwmIEkIZQdMGahZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L127",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9081.00-L127r2-reviewer-sonnet-L127.json",
+        "sha256": "34cc3e7c326f6296e08a8a0b3503509af32c13f9e6f69b8b3068eff9efa9b059",
+        "branchPath": "reviews/LEAN/REVIEW-43-9081.00-L127r2-reviewer-sonnet-L127.json",
+        "driveFileId": "1oAP7kZ70Dwy6DNs_3jLEmPxl7Yssl6R_",
+        "receiptSha256": "eec049333b3d3f83fed37e69d2fe9a9c543958177d2b5a364aac0760f0ee1ddf",
+        "receiptDriveFileId": "1DuilzX0lToR4MuHpu3GayW5prngO1cxM",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.0, relevance.csv:694). The r1 payload (LEAN-43-9081.00-L127.json, sha256 ac3a05c76d6fcdab34bb4d2f4a089028f8d0f7ec77e5df67192d74c7affe27fd, not certified and not uploaded) was held by the same reviewer: 5162 (consult reference books) was rated partial on the business's own Tone of Voice Guide, a document that only exists around the act, contrary to the dossier's own productGapsNote. The fix: the author corrected it as r2 (revision {of L127, r 2}): 5162 is missing (the generated Tone of Voice Guide and Brand Guidelines, document-taxonomy.ts:219, 287, exist around the act, not the consulting). The r1 minors were also fixed: 5163's composer toolbar list says \"includes\" (email-editor.tsx:146-210); 5160 names the pending review task with Resolve and the refusal of Approved while one is pending (documents.service.ts:460-470, 484-492; apps/web/src/app/app/documents/[instanceId]/page.tsx:1138-1156) and stays missing; 20908 says these are the business's own papers, not a client's job files; the O*NET software lists say \"including\". Counts moved from 5 partial / 5 missing (r1) to 4 partial / 6 missing (r2). The same reviewer passed r2. Rated set: all 9 Core tasks plus Supplemental 20910 (rule: a Supplemental task rated above at least 3 Core tasks); 5165 is left out below the rule. Gaps (from the r2 dossier): 4 partial (5158, 5163, 20908, 20909), 6 missing (5159, 5160, 5161, 5162, 20907, 20910); 0 covered. Pre-certification fix, not a supersession: 43-9081.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "No minor finding on r2 (the r2 review's only finding is a note that the hold and the r1 minors are fixed). The r1 HOLD review's minors stay in that review as backlog."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-9081.00-L127-reviewer-sonnet-L127.json",
+          "result": "HOLD",
+          "sha256": "ea4d19c22ebeeb4bc13f047c0596b9f2d9ea7bbc1dbcc7adee37157d97ea25f4",
+          "payloadSha256": "ac3a05c76d6fcdab34bb4d2f4a089028f8d0f7ec77e5df67192d74c7affe27fd",
+          "branchPath": "reviews/LEAN/REVIEW-43-9081.00-L127-reviewer-sonnet-L127.json",
+          "driveFileId": "1xEUm17jWjYgIoUW1Rp2g6YwAbUW7n1YD",
+          "receiptSha256": "c5395b6e03bb3c8d567f613f17df292455452fe5d6095a72d8060667525e91c0",
+          "receiptDriveFileId": "1kQcNNAv5CBhPfKjCtbmhFrc-CIjyv0UJ"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9081.00-L127r2-reviewer-sonnet-L127.json",
+          "result": "PASS",
+          "sha256": "34cc3e7c326f6296e08a8a0b3503509af32c13f9e6f69b8b3068eff9efa9b059",
+          "payloadSha256": "c35f281a6ff68ef2cd3775e804dfb984aaa4f6095b8767395ddba2998c08cded"
+        }
+      }
+    },
+    {
+      "id": "31-2022.00",
+      "title": "Physical Therapist Aides",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L127r2",
+      "authorBatch": "L127",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-31-2022.00-L127r2.json",
+        "sha256": "dbd2e318c8312c85f0c99cb88e745a188c454649cc85597093fd5b09d8fdcd80",
+        "bytes": 59119,
+        "driveFileId": "11COwhBWq_OvPFAj1jSq6x3z42MALaX8v",
+        "receiptFile": "LEAN-31-2022.00-L127r2-receipt.json",
+        "receiptSha256": "3ae726e8dff1b37b1d9dc115135fa5762a8d6fe65ae0fb08390e8abf8daa02ce",
+        "receiptDriveFileId": "1hEQg9pEZZnsCeYj1TQtSDRSynK_cgMqo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L127",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-2022.00-L127r2-reviewer-sonnet-L127.json",
+        "sha256": "83232fca7b9acc90cd7eba8ba94249dc86ca98635093c0e8013589114f4c03b4",
+        "branchPath": "reviews/LEAN/REVIEW-31-2022.00-L127r2-reviewer-sonnet-L127.json",
+        "driveFileId": "1JZGt2DCKTXr1NShuNkJCBoS45yhS_3vD",
+        "receiptSha256": "b3cc889c3a4f47b38cb98c79f6e56f82efa4d436b5d191664d308a14242c4fd2",
+        "receiptDriveFileId": "16ziop1j-xI2sjdEn6sHQVRPVUW2uspKb",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.0, relevance.csv:517). The r1 payload (LEAN-31-2022.00-L127.json, sha256 79d25ecd3e4f10f6b7bdc03693832b64b2442544bf6a39fa9449c474d5051f70, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were productGapsNote saying existing drafts hold every gap although none held the dated day off in 15251, an incomplete Asset Registry field list (4281), and four rows that read as cut off. The r2 change (revision {of L127, r 2}): 15251 (still partial) says the Time Off approval type exists (filing needs operations write, approval-request.service.ts:111-122) but approving it changes no hours or bookings, and availability and the overlap check do not read it; the day off that blocks bookings is held by the planned item MD-HR-LEAVE-SERVER (PROGRAMME-PLAN-001.json:17333-17334, todo at 17361); productGapsNote corrected; 4281 lists fields with \"including\" (asset-registry-panel.tsx:106-118); 4278, 4274, 4279 and 4286 rewritten as full sentences. Ratings are unchanged. The same reviewer rechecked r2 and passed it. 4277 (transport) is missing under the physical-act rule while certified L105r3 rated the matching row (9409) partial; productGapsNote states this; it is a candidate for the owner's correction pass. Rated set: all 13 Core tasks plus Supplemental 4279, 4286, 4287 (rule: a Supplemental task rated above at least 3 Core tasks); 4290, 4288 and 4289 are left out below the rule. Gaps (from the r2 dossier): 3 partial (4280, 15251, 4279), 13 missing (4273, 4276, 4275, 4278, 4274, 4283, 4282, 4277, 4284, 4285, 4281, 4286, 4287); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 31-2022.00 was never lean-certified before.",
+        "minorFindings": [
+          "r2 reviewer minor, left as a note (payload not edited, fix none): KEY's block_time tool (key-cortex/adapters/bookings-adapter.service.ts:181-203) creates a BLOCK calendar event for a staff member, but nothing reads it for availability (its own comment at :223), so 15251's statement holds; the aide has ai none.",
+          "Reviewer minors on r1 (day-off coverage claim, 4281 field list, four cut-off rows) were repaired in r2; they stay in the r1 PASS review as backlog.",
+          "4277 (transport) missing here vs partial in certified L105r3 (row 9409): a candidate for the owner's correction pass, not decided here."
+        ],
+        "priorReview": {
+          "file": "REVIEW-31-2022.00-L127-reviewer-sonnet-L127.json",
+          "result": "PASS",
+          "sha256": "b8975aa44804a8fb7048c8dec31adf3dfeae2e30337323bab9070eabaaf6c6ed",
+          "payloadSha256": "79d25ecd3e4f10f6b7bdc03693832b64b2442544bf6a39fa9449c474d5051f70",
+          "branchPath": "reviews/LEAN/REVIEW-31-2022.00-L127-reviewer-sonnet-L127.json",
+          "driveFileId": "1IyvsubgTWsjKZDIXhGhPeSzWUh2yTu2J",
+          "receiptSha256": "ada79bbe3c50bd06567a5c5d993b74149035da3b2ca1002546df2d84728d0e1f",
+          "receiptDriveFileId": "1ljGD7zusFVCKScY8Sz-7FfcZqWDpgm4O",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-2022.00-L127r2-reviewer-sonnet-L127.json",
+          "result": "PASS",
+          "sha256": "83232fca7b9acc90cd7eba8ba94249dc86ca98635093c0e8013589114f4c03b4",
+          "payloadSha256": "dbd2e318c8312c85f0c99cb88e745a188c454649cc85597093fd5b09d8fdcd80"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L127-followups.json",
+    "sourceFile": "followups.json (batch folder L127)",
+    "sha256": "f37fbd5a34bf94678233df126f92da48e17b951f3b311ab879167b2b1301fffb",
+    "driveFileId": "1hbqvqiWDMRP5mVFpwBoynGLYgX20D-QA",
+    "receiptSha256": "0ee4544563d1edfd2d40d40147f7866bf2e3d04db6a715c8e51b79b26a41efc4",
+    "receiptDriveFileId": "13CK7pjCApO2QnqssTQoRFQHzA5Wt9HzC",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row.",
+      "One amendment, accepted: FU-ATLAS-PROOF-APPROVAL (L027, extended by L078 and L086) adds the proofreader's correction and query sheet per proof version, the check of the revised proof before release, a style sheet per client, and error counts per job; field lists are trade practice (UNVERIFIED).",
+      "followups.json is recorded as LEAN-L127-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit eb57145971 (origin/main at writing; it moved from c29862dc1 in payment money column types only, PR #583)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:694 and :517); tier B counts as tier A does in v1_leanCertified.",
+    "43-9081.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 31-2022.00 r1 passed with minors and was corrected as r2 (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Both r2 payloads name their authorSession as session_017o9EBhgSujo8htk3tDp9Gr/author-L127r2 (the L127 author's revision pass; r1 by author-L127). Neither is the reviewer or the recorder.",
+    "No new follow-up row.",
+    "One amendment, accepted: FU-ATLAS-PROOF-APPROVAL (L027, extended by L078 and L086) adds the proofreader's correction and query sheet per proof version, the check of the revised proof before release, a style sheet per client, and error counts per job; field lists are trade practice (UNVERIFIED).",
+    "31-2022.00 row 4277 (transport) is missing under the physical-act rule while certified L105r3 rated the matching row partial; a candidate for the owner's correction pass.",
+    "followups.json is recorded as LEAN-L127-followups.json. Cites were checked at KEYFLOWOS commit eb57145971 (origin/main at writing; it moved from c29862dc1 in payment money column types only, PR #583)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 252,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A141-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 254
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

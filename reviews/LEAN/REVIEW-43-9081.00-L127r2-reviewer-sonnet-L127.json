@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L127",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9081.00-L127r2.json",
+  "sha256": "c35f281a6ff68ef2cd3775e804dfb984aaa4f6095b8767395ddba2998c08cded"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f37fbd5a34bf94678233df126f92da48e17b951f3b311ab879167b2b1301fffb"
+ },
+ "result": "PASS",
+ "reviewOf": "REVIEW-43-9081.00-L127-reviewer-sonnet-L127.json",
+ "checked": "Proofreaders r2. Hash verified, LEAN_OK, counts by script 0/4/6 (partial 5158, 5163, 20908, 20909; missing 5159, 5160, 5161, 5162, 20907, 20910). Field-level diff against r1: 5162 status partial to missing with 'exists around the act' wording, productGapsNote lists updated, records/2 basis, 5163 toolbar list, 5160 review-task clause, 20908 wording, 'including' in scopeStatement and toolsNote, revision block; nothing else. Verified at eb57145971: document-taxonomy.ts:219 and 287 (Tone of Voice Guide, Brand Guidelines); email-editor toolbar 146-210 (bold, italic, underline, link, H1-3, bullet and ordered lists, three alignments, divider, undo, redo, HTML preview: complete); documents.service.ts:460-470 (RESTRICTED section edit creates a PENDING INLINE_EDIT_REVIEW task) and 484-492; page.tsx:1138-1156 and :650 Resolve button; documents.controller.ts:205-211 resolve route; WhiteSmoke 28428 and After the Deadline 28402 exist as the 'including' examples. Followups unchanged, amendment still PASS.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The 5162 hold is resolved; the other minors (5163 list and cite, 5160 review tasks, 20908 scope) are fixed and accurate. No new false absolute or complete-looking list found.",
+   "fix": "none"
+  }
+ ]
+}
