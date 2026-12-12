@@ -145,7 +145,7 @@ let dispatcher: any;
 let projects: any;
 let callLogs: any;
 let callScripts: any;
-let gateway: { complete: ReturnType<typeof vi.fn> };
+let gateway: { trackAndComplete: ReturnType<typeof vi.fn> };
 /** KEY's LLM turn as the bridge reaches it (FlowOrchestratorService.chat), and the real bridge. */
 let orchestratorChat: { chat: ReturnType<typeof vi.fn>; getConversationHistory: ReturnType<typeof vi.fn> };
 let bridge: any;
@@ -404,7 +404,7 @@ beforeAll(async () => {
       if (!c) throw new NotFoundException('Contact not found');
     }),
   };
-  gateway = { complete: vi.fn(async () => ({ content: JSON.stringify({ greeting: 'Hi', talkingPoints: ['a'], ask: 'b', close: 'c', durationEstimate: 3 }) })) };
+  gateway = { trackAndComplete: vi.fn(async () => ({ content: JSON.stringify({ greeting: 'Hi', talkingPoints: ['a'], ask: 'b', close: 'c', durationEstimate: 3 }) })) };
   projects = new ProjectsService(prisma as any, { emit: vi.fn() } as any, stub(), stub(), stub());
   callLogs = new CallLogService(prisma as any, { emit: vi.fn() } as any);
   callScripts = new CallScriptService(prisma as any, gateway as any);
@@ -935,10 +935,10 @@ describe("TD9-2 — a call log names only the business's own contact, and B's sc
 
   it("B's call script never reads a task another business put on B's contact (a row written before this repair)", async () => {
     await db.contactTask.create({ data: { id: `${P}legacy_task`, businessId: ID.bizA, contactId: ID.contactB, title: 'planted-via-own-log', status: 'OPEN' } });
-    gateway.complete.mockClear();
+    gateway.trackAndComplete.mockClear();
     await callScripts.generateScript(ID.bizB, ID.callLogB, ID.contactB);
-    expect(gateway.complete).toHaveBeenCalledTimes(1);
-    expect(JSON.stringify(gateway.complete.mock.calls)).not.toContain('planted-via-own-log');
+    expect(gateway.trackAndComplete).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(gateway.trackAndComplete.mock.calls)).not.toContain('planted-via-own-log');
   });
 });
 

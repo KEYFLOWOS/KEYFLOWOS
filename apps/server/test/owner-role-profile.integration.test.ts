@@ -431,6 +431,7 @@ beforeAll(async () => {
     },
     // Not on the answers or apply path (no model call, no generated documents).
     { provide: ModelGatewayService, useValue: {} },
+    { provide: AiUsageService, useValue: {} },
     { provide: GenesisActionPlanBuilder, useValue: {} },
     { provide: GenesisDocumentPackService, useValue: {} },
     { provide: GenesisRiskRegisterService, useValue: {} },

@@ -876,7 +876,7 @@ describe('CL-05 KEY call-log write tools (review ST-2, W9-KEY-OBLIGATIONS-CALLS)
     // reached a prompt is seen (the recorder stands in for the service, not for its contact read)
     const prompts: string[] = [];
     const gateway = {
-      complete: async (req: any) => {
+      trackAndComplete: async (_biz: string, _uid: string | undefined, _feat: string, req: any) => {
         prompts.push(String(req.messages?.[1]?.content ?? ''));
         return { content: JSON.stringify({ greeting: 'v84d-real-script', talkingPoints: ['x'], ask: 'a', close: 'c', durationEstimate: 1 }) };
       },

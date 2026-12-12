@@ -5,7 +5,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 
 export interface CallScriptResult {
   greeting: string;
@@ -21,7 +21,7 @@ export class CallScriptService {
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
+    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}
 
   /**
@@ -126,8 +126,7 @@ Goal: ${goal}
 Return a JSON object with these exact keys: { "greeting": string, "talkingPoints": string[], "ask": string, "close": string, "durationEstimate": number }
 Keep the script concise (under 200 words total). Be natural and conversational.`;
 
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'call_script', {
       taskCategory: 'content-generation',
       messages: [
         {

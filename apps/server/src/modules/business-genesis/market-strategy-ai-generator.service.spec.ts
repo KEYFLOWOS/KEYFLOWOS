@@ -1,16 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
 import { MarketStrategyAiGenerator } from './market-strategy-ai-generator.service';
-import type { ModelGatewayService } from '../ai/model-gateway.service';
+import type { AiUsageService } from '../ai/ai-usage.service';
 
 function makeGateway(response?: { content: string | null }) {
   return {
-    complete: vi.fn().mockResolvedValue({
+    trackAndComplete: vi.fn().mockResolvedValue({
       content: response?.content ?? null,
       provider: 'openai/gpt-4o-mini',
       model: 'gpt-4o-mini',
       usage: { promptTokens: 100, completionTokens: 50, totalTokens: 150 },
     }),
-  } as unknown as ModelGatewayService;
+  } as unknown as AiUsageService;
 }
 
 const swotPayload = {
@@ -41,11 +41,11 @@ describe('MarketStrategyAiGenerator', () => {
     expect(result.swot.strengths).toEqual(['s1']);
     expect(result.positioning.tagline).toBe('tag');
     expect(result.analysisSummary.marketOpportunityScore).toBe(72);
-    expect(gateway.complete).toHaveBeenCalledOnce();
+    expect(gateway.trackAndComplete).toHaveBeenCalledOnce();
   });
 
   it('returns safe fallback when model gateway throws', async () => {
-    const gateway = { complete: vi.fn().mockRejectedValue(new Error('Provider down')) } as unknown as ModelGatewayService;
+    const gateway = { trackAndComplete: vi.fn().mockRejectedValue(new Error('Provider down')) } as unknown as AiUsageService;
     const gen = new MarketStrategyAiGenerator(gateway);
     const result = await gen.generateSwotPestlePositioning('biz_1', 'context');
 
@@ -73,7 +73,7 @@ describe('MarketStrategyAiGenerator', () => {
   });
 
   it('returns empty competitors fallback on gateway error', async () => {
-    const gateway = { complete: vi.fn().mockRejectedValue(new Error('Provider down')) } as unknown as ModelGatewayService;
+    const gateway = { trackAndComplete: vi.fn().mockRejectedValue(new Error('Provider down')) } as unknown as AiUsageService;
     const gen = new MarketStrategyAiGenerator(gateway);
     const result = await gen.generateCompetitors('biz_1', 'context');
 

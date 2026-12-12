@@ -78,14 +78,14 @@ function makePrisma() {
 }
 
 let prisma: ReturnType<typeof makePrisma>;
-let gateway: { complete: ReturnType<typeof vi.fn> };
+let gateway: { trackAndComplete: ReturnType<typeof vi.fn> };
 let emitter: { emit: ReturnType<typeof vi.fn> };
 let svc: FlowOrchestratorService;
 
 beforeEach(() => {
   prisma = makePrisma();
   gateway = {
-    complete: vi.fn(async () => ({
+    trackAndComplete: vi.fn(async () => ({
       content: JSON.stringify({ greeting: 'Hi', talkingPoints: ['a'], ask: 'b', close: 'c', durationEstimate: 3 }),
     })),
   };
@@ -136,20 +136,20 @@ describe("the call tools refuse another business's rows with no tenant context (
 
   it('call_generate_script: their call log is not found, and nothing is generated or written', async () => {
     await expect(run('call_generate_script', { callLogId: 'cl_theirs', contactId: 'c_mine' })).rejects.toThrow('Call log not found');
-    expect(gateway.complete).not.toHaveBeenCalled();
+    expect(gateway.trackAndComplete).not.toHaveBeenCalled();
     expect(prisma.client.callLog.update).not.toHaveBeenCalled();
   });
 
   it('call_generate_script: their contact never reaches the prompt', async () => {
     await expect(run('call_generate_script', { callLogId: 'cl_mine', contactId: 'c_theirs' })).rejects.toThrow('Contact not found');
-    expect(gateway.complete).not.toHaveBeenCalled();
+    expect(gateway.trackAndComplete).not.toHaveBeenCalled();
     expect(prisma.callLogs.get('cl_mine').script).toBeUndefined();
   });
 
   it('call_generate_script: its own rows make a script', async () => {
     const out = await run('call_generate_script', { callLogId: 'cl_mine', contactId: 'c_mine' });
     expect(out).toMatchObject({ callLogId: 'cl_mine', greeting: 'Hi' });
-    expect(JSON.stringify(gateway.complete.mock.calls)).not.toContain(SECRET);
+    expect(JSON.stringify(gateway.trackAndComplete.mock.calls)).not.toContain(SECRET);
     expect(prisma.callLogs.get('cl_mine').script).toBeTruthy();
   });
 });

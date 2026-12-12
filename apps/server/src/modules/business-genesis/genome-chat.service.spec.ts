@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { GenomeChatService } from './genome-chat.service';
 import type { PrismaService } from '../../core/prisma/prisma.service';
 import type { BlueprintService } from '../blueprint/blueprint.service';
-import type { ModelGatewayService } from '../ai/model-gateway.service';
+import type { AiUsageService } from '../ai/ai-usage.service';
 import type { GenomeIntegrityResult } from '../blueprint/blueprint.types';
 import type { GenomeFactService } from '../business-genome/key-genome/genome-fact.service';
 import type { GenomeEvidenceService } from '../business-genome/key-genome/genome-evidence.service';
@@ -77,7 +77,7 @@ function makeService(responseContent: string) {
   } as unknown as BlueprintService;
 
   const gateway = {
-    complete: vi.fn().mockResolvedValue({
+    trackAndComplete: vi.fn().mockResolvedValue({
       content: responseContent,
       provider: 'openai',
       model: 'gpt-4o',
@@ -85,7 +85,7 @@ function makeService(responseContent: string) {
       latencyMs: 200,
       fallbackUsed: false,
     }),
-  } as unknown as ModelGatewayService;
+  } as unknown as AiUsageService;
 
   const genomeFact = {
     upsertFact: vi.fn().mockImplementation((input) =>
