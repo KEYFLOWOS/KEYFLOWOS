@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L025",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2082.00-L025r2.json",
+  "sha256": "9917a7b35113cbe4d9fe4e099ff3a8c9a51f1fd466200a7d2724f9496efa430e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes of both r2 payloads and followups-r2.json match the brief; lean_check prints LEAN_OK. A field-by-field diff of r1 against r2 shows only: batch id, the revision block (reason and 3 change lines, all accurate), row 7358 product text, and followUp/ownedEventsNote references changed from followups.json to followups-r2.json. No O*NET field, other row, journey, role, approval, event or licensing text changed, so the r1 O*NET and other checks stand.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Row 7358 new claims verified on origin/main 77e04ae52: the scheduler is registered at finance.module.ts:35, 86; it has a 24-hour setInterval started in onModuleInit with no immediate run (tax-liability-rollup.scheduler.ts:6, 23-34) and is off when schedulers are disabled; runAll recomputes every non-deleted business (41-50); the button calls recompute at finance.controller.ts:1212-1219; recompute takes only 'now' and periodsFor builds the month and quarter containing it (tax-liability.service.ts:72-82, 212-213), so an ended period is never recomputed and later payments never reach its row. All true; the false 'only caller' and 'nobody pressed' statements are gone and no other row repeated them (searched the file for Recompute).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up references all point to followups-r2.json, which exists with that hash.",
+   "fix": "none"
+  }
+ ]
+}

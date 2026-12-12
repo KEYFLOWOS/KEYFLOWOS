@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L025",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9051.00-L025r2.json",
+  "sha256": "038bdf7da7923d1f0f917e813169082420758a70882062c4b63210b3eec7974b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match the brief; lean_check prints LEAN_OK. Field diff r1 to r2: batch id, revision block (5 change lines, accurate), productGaps 1087, 1094, 1100 product and followUp text, and followUp references to followups-r2.json on 1079, 1097, 1099, 1100. Nothing else changed, so the r1 O*NET checks (26 core plus 2 justified physical exclusions, 10 tools, relevance row) and all other row, role, approval, event and licensing checks stand.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Rows 1087, 1094, 1100 verified: the Revenue Reports tab (report-types.ts:12; reports/page.tsx:414-420; nav-config.ts:247) has the 'Revenue by Service / Product' panel with Units (revenue-reports-view.tsx:224-241); the service sums InvoiceItem quantity and total on invoices with status PAID (so part-paid are left out) and counts a paid booking as one unit (revenue-reporting.service.ts:654-742); revenue read at the controller (30-32). margin-by-product is a valid preset (controller:16) returning units, revenue, cost, profit and marginPct (service 183-258); a line with no MarginSnapshot gets cost 0 (service 225-227); snapshots are written on invoice.paid (margin-on-payment.listener.ts:45-53) from the cost profile (landed-cost-engine.service.ts:39, 55, 93). 'No page requests it' holds: a search of apps/web for margin-by-product and marginBy finds only the type list (client.ts:13750); REVENUE_PRESETS has eight entries ending at recurring-expected. Minor: the page's ?rev= query could pass the preset name, but no panel renders for it, so nothing usable. The POST versus PATCH cost-save defect text is unchanged and still holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "The false 'not reported' claims are gone from 1087, 1094 and 1100; no other row repeats them (the rows that mention the report now cite the panel). Follow-up references updated.",
+   "fix": "none"
+  }
+ ]
+}

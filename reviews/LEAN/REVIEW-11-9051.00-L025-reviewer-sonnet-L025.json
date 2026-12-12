@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L025",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9051.00-L025.json",
+  "sha256": "74974a7bad86c7436c6df8a03afb0ee75638511af1966e8205f988cc24dbac77"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Rows 1094, 1087 and 1100 (and the FU-ATLAS-ITEM-SALES-MIX title) say 'the number of each item sold is not reported', that the only product report counts 'one per posting, not quantity', and that popularity 'has only the revenue-by-product report'. A search finds the v1 Reports page, tab 'Revenue Reports' (report-types.ts:12; reached at /app/reports, nav-config.ts:247, revenue read), which has a 'Revenue by Service / Product' panel with columns Item, Type, Revenue, Units and Invoices (apps/web/src/app/app/reports/components/revenue-reports-view.tsx:37, 224-241). It reads revenue-reports/by-product (apps/server/src/modules/commerce/revenue-reporting.service.ts:654-733, revenue read at revenue-reporting.controller.ts:25-27), where Units is InvoiceItem.quantity summed per product (service line 689) and rows are sorted by revenue. So quantity sold per item and revenue per item are reported to a v1 business. The reports.controller.ts:180-181 revenue-by report the author read is a different report. What is still true: there is no cost or margin per item in the web, because the server's 'margin-by-product' preset (units, revenue, cost, profit, marginPct from margin snapshots, revenue-reporting.service.ts:183-250, allowed at controller line 16) is not among the eight REVENUE_PRESETS the page offers (revenue-reports-view.tsx:34-43), and the cost behind it comes from the product cost profile whose save is broken.",
+   "fix": "Reword 1094, 1087 and 1100: the Revenue Reports tab lists units sold and revenue per item for the period (revenue-reports-view.tsx:224-241; revenue-reporting.service.ts:654-733); what is missing is cost and margin per item in the web (margin-by-product exists on the API only, revenue-reporting.service.ts:183-250, not offered in REVENUE_PRESETS) and a least-sold view. Keep the rows partial. Rewrite FU-ATLAS-ITEM-SALES-MIX as 'offer the existing margin-by-product report on the Revenue Reports tab and let it sort the other way', size XS, lane web, and drop the claim that quantity is not counted."
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-COST-PROFILE-SAVE claim in row 1094/1093 holds (see the followups verdicts): the cost-save call is POST to a path the server serves only as GET and PATCH. The 'not run' hedge is right.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "lean_check prints LEAN_OK; payload hash matches the brief. O*NET checked by script against the pinned CSVs: the occupation has 28 tasks (19 Core, 9 Supplemental); 26 are in coreDuties and 2 in physicalDutiesOutOfProductScope (1089 'Perform some food preparation or service tasks, such as cooking, clearing tables...', IM 4.35, task_statements.csv:762; 1077 'Test cooked food by tasting and smelling it...', IM 4.09, :771); none missing or extra; for all 26 the id, exact text, Task Type, IM importance and both row numbers match; 10 tools rows match software_skills.csv; relevance row 38 matches (A, 79.1). The exclusions are allowed and justified: cooking, clearing and serving and tasting and smelling are physical acts that leave no record of their own, and what a recorded check would be is already covered by 1082 and 1080 (the note names them). Minor: 1077 could in principle have a tasting-log record, but the note's choice to fold it into 1080 is reasonable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Partial rows checked against the cited code and all resolve (about 90 path:line cites spot-checked): Inventory page and adjustments with reason codes including Theft / Loss (marketplace.controller.ts:523-542; inventory-command-center.tsx:1965-1972), whole-number stock (schema.prisma:5853), bills and expenses at expenses write (bills.controller.ts:26-55), invoice payments with method (commerce.controller.ts:2026-2028; schema.prisma:3695), manual journal for the deposit (finance.controller.ts:153-155; Journal entries and Reconcile bank are in nav-config.ts:250-255 and not in V1_HIDDEN_MODULES), Booking has no party size or table (schema.prisma:3858-3899), no-staff bookings clash by service (bookings.service.ts:1359-1373). Every hidden thing is cited as hidden (Helpdesk, Events, Time tracking, Payroll, Expense budgets, Fixed assets, Procurement, Suppliers, Continental operations, Contracts, Legal, Evidence, Flows, Operations hubs, Campaigns, Social, Team performance). The allergen, nutrition and age-restriction field claims hold (searched schema.prisma, apps and packages: no such field). 0 missing of 26 is plausible and every partial rests on something a v1 business can reach.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: canonical modules, the note says the manager fits the Admin invite and that roles are author judgement (FU-ATLAS-PRESET-SCOPES exists in WORK-LEDGER); approvals null limits with product single-scope cites; licensing unknown/UNVERIFIED and ttNote states nothing as law. ownedEvents booking., bill., expense., inventory. all have emitters on main (bookings.service.ts:691, 713, 735, 760, 1939; expenses.service.ts:687, 692, 894; fulfillment-routing.service.ts:1581, 1595; store-order.service.ts:2372), and the note correctly says they are rare for an invoice-only v1 restaurant; restaurant., shift., candidate. and reservation. have no emit call (searched).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups. FU-ATLAS-COST-PROFILE-SAVE and FU-ATLAS-ITEM-SALES-MIX are new ids (no hit in WORK-LEDGER on 77e04ae52 or in L001r2 and L002-L024). The four amendments are real earlier drafts and their added content is not in them (searched L007 and L023 for receiving temperature and goods receipt: L023 SUPPLIER-BILL-DETAIL covers lines and bill number, not receiving checks; no earlier draft covers allergens or refusals of service). FU-ATLAS-ITEM-SALES-MIX has a false premise (see the hold).",
+   "fix": "none"
+  }
+ ]
+}

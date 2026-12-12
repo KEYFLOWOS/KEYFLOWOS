@@ -1,0 +1,159 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A040-r1",
+  "ledgerSequence": "A040",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L025",
+  "timestampUtc": "2026-12-12T05:05:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L025",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-2082.00",
+    "11-9051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-2082.00",
+      "title": "Tax Preparers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L025",
+      "authorBatch": "L025",
+      "payload": {
+        "file": "LEAN-13-2082.00-L025r2.json",
+        "sha256": "9917a7b35113cbe4d9fe4e099ff3a8c9a51f1fd466200a7d2724f9496efa430e",
+        "bytes": 30704,
+        "driveFileId": "1fhnULiu0kg30-comEry2pRjxkOq7krWr",
+        "receiptFile": "LEAN-13-2082.00-L025r2-receipt.json",
+        "receiptSha256": "7e2327c9f5a224dedb327f08fe3e89e390c106b419322ca1c23846a5328634fe",
+        "receiptDriveFileId": "1PDZAnKPXkx8YNexlvT2dWWPAMCCKGQy4"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L025",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2082.00-L025r2-reviewer-sonnet-L025.json",
+        "sha256": "c36c3a3de7b35dec8b0cca72ab110628f0a31bbe95b36de87a26ce5cfc083ba5",
+        "branchPath": "reviews/LEAN/REVIEW-13-2082.00-L025r2-reviewer-sonnet-L025.json",
+        "driveFileId": "1pwluOoyLfuMir2i6_4faoW6c9WJ0aJCG",
+        "receiptSha256": "d9629cf43bf62bf900c731d52f1759c5cefd10c35b84b9924042878367625c05",
+        "receiptDriveFileId": "1DTh4EdAdg4jS61r5yoD7itLKum4rF-GL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-2082.00-L025.json, sha256 daa09f752e574aafcdef0440b2de2c9ecf02fdee1c0a1a3e8bf191dcf9ea8168, not certified) was held by the same reviewer on row 7358, which said tax periods are recomputed only from the Tax page's Recompute button. That was false: finance/tax-liability-rollup.scheduler.ts (registered at finance.module.ts:35, 86) recomputes every business on a 24-hour interval. The author corrected it as r2 (revision {of L025, r 2, reason 'Review HOLD on row 7358'}): the row is restated (the scheduler and the button both compute only the current month and quarter, tax-liability.service.ts:72-82, 212-213, so an ended period is never recomputed), and followUp references point to followups-r2.json. The same reviewer passed r2 after a field-by-field r1/r2 diff. This is a pre-certification fix, not a supersession: 13-2082.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-13-2082.00-L025-reviewer-sonnet-L025.json",
+          "result": "HOLD",
+          "sha256": "106d128133e591b8f54e5c5a828450ac7f6acee40886707a292cf7bc02e8668d",
+          "payloadSha256": "daa09f752e574aafcdef0440b2de2c9ecf02fdee1c0a1a3e8bf191dcf9ea8168",
+          "branchPath": "reviews/LEAN/REVIEW-13-2082.00-L025-reviewer-sonnet-L025.json",
+          "driveFileId": "1-0wqbAR5kntInhpXo1oLp3MWb5pLlo2r",
+          "receiptSha256": "33d8334da823dded20a36a39a789e06f5f9e56e9e979b0a20c614312e1d91cac",
+          "receiptDriveFileId": "1rE2VKjJloaUSNFfiwqSEyrvtvR_U4tMC"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-2082.00-L025r2-reviewer-sonnet-L025.json",
+          "result": "PASS",
+          "sha256": "c36c3a3de7b35dec8b0cca72ab110628f0a31bbe95b36de87a26ce5cfc083ba5",
+          "payloadSha256": "9917a7b35113cbe4d9fe4e099ff3a8c9a51f1fd466200a7d2724f9496efa430e"
+        }
+      }
+    },
+    {
+      "id": "11-9051.00",
+      "title": "Food Service Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L025",
+      "authorBatch": "L025",
+      "payload": {
+        "file": "LEAN-11-9051.00-L025r2.json",
+        "sha256": "038bdf7da7923d1f0f917e813169082420758a70882062c4b63210b3eec7974b",
+        "bytes": 44400,
+        "driveFileId": "1uDkavJCLq_tesqPH_62iYDWbjaGdQ-zc",
+        "receiptFile": "LEAN-11-9051.00-L025r2-receipt.json",
+        "receiptSha256": "0b05309ce39ebe78d514c6f0b75400692a95b47d4b3e1fd46f3ae6bb56ebdffa",
+        "receiptDriveFileId": "153zANIkw8GD9gV12A4UOsNT-1TIFH5F9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L025",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9051.00-L025r2-reviewer-sonnet-L025.json",
+        "sha256": "15a5ddd328961edc13741b54f64716650734f539ef6cda8e5e553cd839cfcbaa",
+        "branchPath": "reviews/LEAN/REVIEW-11-9051.00-L025r2-reviewer-sonnet-L025.json",
+        "driveFileId": "1Dofpo6gR7Q3GCbipkMrHrXZfKaeJyfL7",
+        "receiptSha256": "328f47a0de3d7d88a208188c0744131c466af01c8a0ca6f81728aaa872d6032f",
+        "receiptDriveFileId": "1Xm0UwUBRJIftrLcQGUzUxd_VF4M08FUb",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9051.00-L025.json, sha256 74974a7bad86c7436c6df8a03afb0ee75638511af1966e8205f988cc24dbac77, not certified) was held by the same reviewer on rows 1094, 1087 and 1100, which said units sold per item are not reported. That was false: the v1 Revenue Reports tab's 'Revenue by Service / Product' panel has a Units column (revenue-reports-view.tsx:224-241; revenue-reporting.service.ts:654-742). The author corrected it as r2 (revision {of L025, r 2, reason 'Review HOLD on rows 1094, 1087 and 1100'}): the rows are restated (units and revenue per item are reported; margin-by-product exists on the server, but no page requests it, so cost and margin per item stay unreported), and followUp references point to followups-r2.json. The followups were corrected the same way: followups-r2.json, recorded as LEAN-L025-followups.json, replaces r1's followups.json, whose FU-ATLAS-ITEM-SALES-MIX and FU-ATLAS-TAX-PERIOD-ROLLUP titles carried the false premises. The same reviewer passed r2 after a field-by-field r1/r2 diff. This is a pre-certification fix, not a supersession: 11-9051.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Residual: the page's ?rev= query can pass the margin-by-product preset name, but no panel renders it, so nothing usable; 'no page requests it' stands."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9051.00-L025-reviewer-sonnet-L025.json",
+          "result": "HOLD",
+          "sha256": "c334636bf0e3a57cc6c43ae728b08f82e80388ac74d6de4d3822ace7ba2dbe6d",
+          "payloadSha256": "74974a7bad86c7436c6df8a03afb0ee75638511af1966e8205f988cc24dbac77",
+          "branchPath": "reviews/LEAN/REVIEW-11-9051.00-L025-reviewer-sonnet-L025.json",
+          "driveFileId": "1qBu-Xs5voc7HC_3GI_9D0nqj3nsp11Rc",
+          "receiptSha256": "88a51faa4535e6d94f97091ac6a3724716f9dd34c20f9e5fe15d1d690eadd886",
+          "receiptDriveFileId": "1bpSBmENL98QqOS9nc9ydCPZdoV3-X2k7"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9051.00-L025r2-reviewer-sonnet-L025.json",
+          "result": "PASS",
+          "sha256": "15a5ddd328961edc13741b54f64716650734f539ef6cda8e5e553cd839cfcbaa",
+          "payloadSha256": "038bdf7da7923d1f0f917e813169082420758a70882062c4b63210b3eec7974b"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L025-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L025; replaces r1's followups.json, which carried the same false premises in the FU-ATLAS-TAX-PERIOD-ROLLUP and FU-ATLAS-ITEM-SALES-MIX titles)",
+    "sha256": "b28c175468530dfbea513065dbb8a8a1f92735bfe4adec39d77868bed2c74ff5",
+    "driveFileId": "12PUtMcOCeP_ac9xJpF2x0AJ6woLT8CyF",
+    "receiptSha256": "6433e30fbe4d3c85203c045df47969f6293dc1514924a7c799e8ac7447d06452",
+    "receiptDriveFileId": "10Mk74U0sOT81j3jaIzRrSSoy4jRibHwS",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 48,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A039-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 50
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

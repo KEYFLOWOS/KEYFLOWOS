@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L025",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2082.00-L025.json",
+  "sha256": "daa09f752e574aafcdef0440b2de2c9ecf02fdee1c0a1a3e8bf191dcf9ea8168"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 7358 (and the FU-ATLAS-TAX-PERIOD-ROLLUP title in followups.json) says tax periods are 'created only when a member presses Recompute (the only caller of recompute is finance.controller.ts:1219)' and that 'a month in which nobody pressed it has no row and payments in a month after its last press are never added'. A search for callers of recompute finds a second one: TaxLiabilityRollupScheduler (apps/server/src/modules/finance/tax-liability-rollup.scheduler.ts:6-59, registered at finance.module.ts:35, 86) runs tax.recompute(b.id) for every business that is not deleted on a 24-hour setInterval, unless schedulers are disabled by env (core/config/env.ts:270-276). Its own comment says 'Nightly tax liability rollup'. So the current month and quarter rows are created and refreshed without anyone pressing the button, and the 'no scheduled run in apps/server/src/modules/finance' statement is false. What does hold: recompute still only covers the month and quarter containing today (tax-liability.service.ts:72-82, 212-213), so a payment after the period ends is not added to it, and the interval has no run at start-up (first tick 24 hours after boot, so a server restarted more often than daily never runs it).",
+   "fix": "Rewrite row 7358 to: periods are made by a 24-hour rollup (tax-liability-rollup.scheduler.ts:6-59) and by the Recompute button (finance.controller.ts:1219), only for the month and quarter containing today (tax-liability.service.ts:72-82), so a payment made after a period ends is not added to it and a past period cannot be recomputed; drop the 'only caller' and 'nobody pressed' sentences. Rewrite the followups.json FU-ATLAS-TAX-PERIOD-ROLLUP title the same way (see followups verdicts)."
+  },
+  {
+   "severity": "info",
+   "text": "The reminder half of the author's bug claim holds. The 'tax_period_due_soon' scan reads only rows with status OPEN and a dueDate between now and 14 days ahead (intelligence/scheduled-scans.service.ts:353-357); TaxLiability.dueDate is nullable with no default (schema.prisma:10063-10075); recompute creates and updates rows without a dueDate (tax-liability.service.ts:232-243, 295-302); the only writer of dueDate is file(), which also sets status FILED (tax-liability.service.ts:389-395), and a search of apps/server/src and packages/db finds no other create or update of taxLiability. So no OPEN row can carry a due date and the 'File tax return' item cannot be raised; the filing calendar's periodEnd+15 days default (tax-liability.service.ts:336) is not read by the scan. This part may stay in the follow-up.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "lean_check prints LEAN_OK; payload hash matches the brief. O*NET checked by script against the pinned CSVs: all 12 tasks (12 Core, 0 Supplemental) present, none missing or extra; id, exact text, Task Type, IM importance and both row numbers match for all 12; the 9 tools rows match software_skills.csv (occupation, category, example); relevance row 107 matches (A, 79.5). No task is excluded, so nothing to justify.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Covered row checked hard: 21165 (schedule appointments) is covered and holds. Staff booking is bookings write (bookings.controller.ts:204-207), clients book on the public page (public create, 326-329; public slots, 289-291) and per-staff weekly availability is set at bookings write (594-596). Bookings is not in V1_HIDDEN_MODULES (only the waitlist tab, v1-modules.ts:245), and the Booking model has contact, service, staff, start and end (schema.prisma:3858-3899).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Absolute claims searched and holding: nothing on main holds a client's tax return, tax year, filing reference, deduction or allowance (searched schema.prisma for taxReturn, taxYear, filingRef, income tax, taxpayer, deduction, allowance: only unrelated 'allowance' comments on AI usage; searched server and web for tax return, taxpayer: none). The Tax page, Tax centre text, tax summary report, nav entry, accountant export ZIP, Bookkeeper preset (revenue read and expenses read, team/page.tsx:160-166), 'file' only sets status and an optional due date, 'tax.' event prefix has no emitter, the Tax Calendar and International Tax Compliance Guide blueprints (document-taxonomy.ts:198, 318) and the planned 'Tax filing preparation' capability (capability-map.seed.ts:1720-1732) all resolve. The upload claim holds: file fields exist only on expense receipt (schema.prisma:4946), payment evidence (3703), and models behind hidden modules (ContractVersion, Opportunity, community).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 12 other rows are partial or missing with usable, visible product only (Contacts, notes, tasks, Gmail, calendar events, FAQ on the booking page, quotes and invoices; Time tracking cited as hidden, v1-modules.ts:234-242; document writes cited as hidden). 7364 'missing' is right: no tax reference content for the preparer exists. Not one row calls a hidden capability usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: modules canonical, the note says the split is author judgement and that 'approve' is unused; approval limits null with the authority matrix cited as off by default; licensing unknown/UNVERIFIED and ttNote states no law (the advisor-prompt rates are cited as unsourced). ownedEvents booking. and invoice. have real emitters (bookings.service.ts:691, 713, 735, 1939; commerce.service.ts:1227) and are forwarded by the bridge (booking. at line 32); 'tax.' and 'return.' have no emitter (searched).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups. FU-ATLAS-TAX-PRACTICE-SCOPE is new (no hit in WORK-LEDGER on origin/main 77e04ae52 or in any followups file in L001r2 and L002-L024) and its premises hold, including the hedged selectBusiness remark (only removed-business-notice.tsx:62 calls it among the cited files). The four amendments (ENGAGEMENT-RECORD, SUPPLIER-BILL-DETAIL, RECIPE-STOCK, INCIDENT) are real earlier drafts (L002/L004/L008/L016/L018/L023, L023, L004, L003/L005/L017/L020) and the added content is not already in them; the 13-2082 ones cite bookings.service.ts:87, 524-560 correctly. FU-ATLAS-TAX-PERIOD-ROLLUP is new as an id but its premise is partly false (see the hold).",
+   "fix": "none"
+  }
+ ]
+}
