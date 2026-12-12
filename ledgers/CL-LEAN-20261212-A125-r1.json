@@ -1,0 +1,174 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A125-r1",
+  "ledgerSequence": "A125",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L110",
+  "timestampUtc": "2026-12-12T16:52:42Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L110",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-3031.01",
+    "13-1051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-3031.01",
+      "title": "Treasurers and Controllers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L110",
+      "authorBatch": "L110",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-11-3031.01-L110r2.json",
+        "sha256": "0b7356bca0218de7dceab17b90a1f2fe1d8c77b68c47e7620d8ced8463b38ee6",
+        "bytes": 61525,
+        "driveFileId": "1YqT54efqv06xoI9H5wu0VXF7gSfIs9HC",
+        "receiptFile": "LEAN-11-3031.01-L110r2-receipt.json",
+        "receiptSha256": "ab2f38b17452afd1cff56809821805b258acef71a4a1913dc1fe835ad85a8fbd",
+        "receiptDriveFileId": "1z8-3zsGulQI7AjEBru4-tDtndmPyK8K6"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L110",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3031.01-L110r2-reviewer-sonnet-L110.json",
+        "sha256": "96d4e5f93246e4880fee2e7c5c11567a4d55a6363a62e2818797efb0b43890b1",
+        "branchPath": "reviews/LEAN/REVIEW-11-3031.01-L110r2-reviewer-sonnet-L110.json",
+        "driveFileId": "1gClsZWvhs5F5R-RQUMy5cs2GYD-FYiOd",
+        "receiptSha256": "a5ee93da6d7284637b08185e45ae631e59a40418b468fbdeb93c749363fcc0bf",
+        "receiptDriveFileId": "1q9pBJ6vp2q61HhV0zQwVqRhOgeesB84R",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 54.8, relevance.csv:16). The r1 payload (LEAN-11-3031.01-L110.json, sha256 e089fca1dd519c1a2e68bdf684ebafa9ae32a81fd7fa66940f6b2788c538177f, not certified) was held by the same reviewer: row 8858 said money limits exist \"only in the authority matrix\", but Settings > Autonomy has \"Max daily spend (TTD)\", which the server enforces on KEY, and Authority Grants take a Max Amount; row 8875 rested on a manual journal, an Asset Registry with no cost or rate, and a generic document. The fix: the author corrected it as r2 (revision {of LEAN-11-3031.01-L110.json, r 2}): 8858 lists all four places a money limit can be set (the authority matrix, API-only and unenforced; Settings > Autonomy, enforced for KEY only; Settings > KEY AI > Authority Grants, Max Amount stored and shown; the amount-less Approvals request) and says none limits a member's spending (the server loads a member's grants with maxAmount, effective-authority.resolver.ts:428-440 and :500, but nothing compares it with a payment; the r2 reviewer accepted the author's correction of the r1 wording); one rating rule is stated in productGapsNote, and nine rows are now missing; each remaining partial row names the page that does part of the duty; 8870 (Money > Overview computes the shortfall or surplus) and 8873 (the Journal entries page does the \"account for\" part) stay partial, and the reviewer accepted both. The same reviewer passed r2. Rated set: all 13 Core tasks and 6 of the 9 Supplemental tasks (19 of 22); the 3 Supplemental tasks left out are listed with their reasons. Gaps (from the r2 dossier): 10 partial (20168, 8870, 8858, 8861, 8856, 8866, 8872, 8867, 8855, 8873), 9 missing (8864, 8868, 8865, 8859, 8863, 8857, 20169, 8860, 8875); 0 covered. Pre-certification fix, not a supersession: 11-3031.01 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r2 reviewer minor, left as a note (not a hold): followUpsNote still names followups.json, where the file is now followups-r2.json."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-3031.01-L110-reviewer-sonnet-L110.json",
+          "result": "HOLD",
+          "sha256": "2d30973e4e9bb2c33dfee8b07a4281ae34b01c5ad7ec6b8fc7be996158d1cce6",
+          "payloadSha256": "e089fca1dd519c1a2e68bdf684ebafa9ae32a81fd7fa66940f6b2788c538177f",
+          "branchPath": "reviews/LEAN/REVIEW-11-3031.01-L110-reviewer-sonnet-L110.json",
+          "driveFileId": "1a3MQTCyLpt1c4amZJy0NufvtlMG08oIl",
+          "receiptSha256": "11b88dbee670d7925d592cb66e99e3bcd6ec3ce6042a3abcd4cfaea6ae53cfdd",
+          "receiptDriveFileId": "1ihz5d2G21lLHq2zLn6NLsvdlEayBbXv0"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3031.01-L110r2-reviewer-sonnet-L110.json",
+          "result": "PASS",
+          "sha256": "96d4e5f93246e4880fee2e7c5c11567a4d55a6363a62e2818797efb0b43890b1",
+          "payloadSha256": "0b7356bca0218de7dceab17b90a1f2fe1d8c77b68c47e7620d8ced8463b38ee6"
+        }
+      }
+    },
+    {
+      "id": "13-1051.00",
+      "title": "Cost Estimators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L110",
+      "authorBatch": "L110",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-13-1051.00-L110r2.json",
+        "sha256": "3c8479a50ac09f1b5910be3e6aa3b63eb7f4cd54351e7f30266775830bae656d",
+        "bytes": 46502,
+        "driveFileId": "1fm9zTkhcrkAEtJGnlspX1EHXoKSv43oi",
+        "receiptFile": "LEAN-13-1051.00-L110r2-receipt.json",
+        "receiptSha256": "f8cd0aee46c1d935809d35ef1c22fe326f27303c09361af555c7f2e8de891a52",
+        "receiptDriveFileId": "1u4TAXyk0F3Tppn0iCkffDi85YlsQ1lqE"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L110",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1051.00-L110r2-reviewer-sonnet-L110.json",
+        "sha256": "09c9735d634ae7bff6e30c19fc6128e8d1c5097cde030ef58c241dbb6337ab70",
+        "branchPath": "reviews/LEAN/REVIEW-13-1051.00-L110r2-reviewer-sonnet-L110.json",
+        "driveFileId": "1WThChkvxNLPKixoMJ-aPQZILMYHR-dHr",
+        "receiptSha256": "64af9af938123a875e7f68388089384bc9bbfcde776a3ce5aa047a290cfe4afd",
+        "receiptDriveFileId": "1XYHwXrWEYs7ZLzTlzsNVvvU4gJHb62ZH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 54.5, relevance.csv:74). The r1 payload (LEAN-13-1051.00-L110.json, sha256 a9fc308d2069596c8ff67c9466a8d86003b9d715346ee8db259b4f9ec5918514, not certified) was held by the same reviewer: rows 82, 85 and 86 were rated partial on contacts, notes, a directory and a cost profile that cannot be saved from the page; row 88 said a trade, a rating and an expiry date are \"not held\", though a contact Tag or a custom field (Text, Number, Date or Select) holds them. The fix: the author corrected it as r2 (revision {of LEAN-13-1051.00-L110.json, r 2}): 82, 84, 85, 86 and 91 are missing under the stated rule; row 88 says a Tag or custom field can hold the trade, the rating and one expiry date (not held: per-item rates, several certificates with their own expiry, an expiry alert, filtering by a custom field, L091); each remaining partial row names its page. The same reviewer passed r2. Rated set: all 14 tasks (all Core; there are no Supplemental tasks). Gaps (from the r2 dossier): 9 partial (80, 83, 20846, 81, 90, 89, 87, 92, 88), 5 missing (82, 85, 84, 86, 91); 0 covered. Pre-certification fix, not a supersession: 13-1051.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-13-1051.00-L110-reviewer-sonnet-L110.json",
+          "result": "HOLD",
+          "sha256": "ddac2cc76d2216c0c8ebdd6e38658119dfc95de037dbe9f5ee7379d9b0767424",
+          "payloadSha256": "a9fc308d2069596c8ff67c9466a8d86003b9d715346ee8db259b4f9ec5918514",
+          "branchPath": "reviews/LEAN/REVIEW-13-1051.00-L110-reviewer-sonnet-L110.json",
+          "driveFileId": "1AyqqQWrSmyFe3k2x68-rs3DcGHnGtXfw",
+          "receiptSha256": "e7e6a4f1c5bffd44b5b53b1e458aa31145962a1bf388e73850929141e62b1d0a",
+          "receiptDriveFileId": "1ww1_YRwEOwY5Hg3jujRPPXusVcCLDVm5"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1051.00-L110r2-reviewer-sonnet-L110.json",
+          "result": "PASS",
+          "sha256": "09c9735d634ae7bff6e30c19fc6128e8d1c5097cde030ef58c241dbb6337ab70",
+          "payloadSha256": "3c8479a50ac09f1b5910be3e6aa3b63eb7f4cd54351e7f30266775830bae656d"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L110-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L110; supersedes followups.json)",
+    "sha256": "b768381088234598dde93aa1eb338b68b070960de760d9ce8410a7dd7e7c2ab9",
+    "driveFileId": "1OYwMQNHrLjNaqgBstYDrUZAnfLYwXr4Y",
+    "receiptSha256": "4940606845f46a351c1bdb58f3804b76edf9a0dcf28f170a9d0a377e14bbdd6b",
+    "receiptDriveFileId": "1HnVfE7_vTbIP4vEgmJBiE9p-Q_i_tLUc",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up: FU-ATLAS-ESTIMATE-BUILDUP: the cost behind each quote line, kept internal with markup and margin; costed alternatives; a unit-rate library. Its rnd is {cluster: null, state: \"needed\"}.",
+      "One amendment: FU-ATLAS-WORK-ORDER: the estimate handed to the job for comparison with the actual cost (moved out of the new row in r2, because WORK-ORDER has held estimate against actual since L024 point 4).",
+      "followups-r2.json supersedes followups.json (sha256 781161605967ba62a3c752f958d90c28538b0c7ea31da40bfc8daaedc38b501e, the file the r1 HOLD reviews named) and is recorded as LEAN-L110-followups.json. Cites were checked at origin/main 3603e636e4."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:16 and :74); tier B counts as tier A does in v1_leanCertified.",
+    "11-3031.01 and 13-1051.00 r1 were held and fixed as r2; each r1 HOLD is kept as notes.holdReview. The PASS reviews and both HOLD reviews are kept in reviews/LEAN.",
+    "The rating rule is stated in each r2 dossier's productGapsNote; each remaining partial row names the page that does part of the duty.",
+    "One new follow-up: FU-ATLAS-ESTIMATE-BUILDUP: the cost behind each quote line, kept internal with markup and margin; costed alternatives; a unit-rate library. Its rnd is {cluster: null, state: \"needed\"}.",
+    "One amendment: FU-ATLAS-WORK-ORDER: the estimate handed to the job for comparison with the actual cost (moved out of the new row in r2, because WORK-ORDER has held estimate against actual since L024 point 4).",
+    "followups-r2.json supersedes followups.json (sha256 781161605967ba62a3c752f958d90c28538b0c7ea31da40bfc8daaedc38b501e, the file the r1 HOLD reviews named) and is recorded as LEAN-L110-followups.json. Cites were checked at origin/main 3603e636e4."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 218,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A124-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 220
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

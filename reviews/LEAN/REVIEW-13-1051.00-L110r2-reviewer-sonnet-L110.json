@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L110",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1051.00-L110r2.json",
+  "sha256": "3c8479a50ac09f1b5910be3e6aa3b63eb7f4cd54351e7f30266775830bae656d"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b768381088234598dde93aa1eb338b68b070960de760d9ce8410a7dd7e7c2ab9"
+ },
+ "result": "PASS",
+ "checked": "Cost Estimators r2. Delta recheck: sha256 of the r2 dossier and followups-r2.json verified; lean_check LEAN_OK; field-by-field diff against r1 by script; new cites run through a resolver (none missing or out of range); truncation and stale-count scan clean. Only batch, timing, scopeStatement, records, productGapsNote, followUpsNote, revision and productGaps product/status/followUp changed; roleAccess, approvals, ownedEvents, licensing, tools and journey identical to r1. Status changes match the revision list (82, 85, 84, 86, 91 to missing); counts by script 9 partial, 5 missing, 0 covered, equal in productGaps, scopeStatement and revision.counts. New cites read: expenses/page.tsx:50, expense-categories-tab.tsx:62, expenses-view.tsx:27, 71-74, contact-form.tsx:597, 936, custom-fields/page.tsx:37-42, settings/layout.tsx:26. Follow-ups: followups-r2.json rows[0] FU-ATLAS-ESTIMATE-BUILDUP compared with followups.json and with the WORK-ORDER amendments in lean-L024 to L095.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "(1) Hold points fixed. 82, 85, 86 are missing with workarounds kept as uncounted text; 84 and 91 also moved under the same rule (no page prepares a planning estimate or a standard-data study); row 88 now says trade can be a Tag and a rating and one expiry date a business-defined contact field, and lists what is truly not held (per-item rates, several certificates, expiry alert, custom-field filter L091), with search fields completed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "(2) Remaining partial rows 80, 83, 20846, 81, 90, 89, 87, 92, 88 each open by naming the reachable page and its part. 87 now rests on the Expenses & Profitability period statement, not the CSV; 92 on structured contact fields, not notes; 83 on Edit and Duplicate of a quote. No row relies on the document generator.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "(5) Follow-ups: rnd is now {cluster: null, state: needed}. Point 4 of ESTIMATE-BUILDUP is removed and filed as an amendment to FU-ATLAS-WORK-ORDER; the amendment is additive (it asks that the L024 point 4 comparison use the accepted quote's cost build-up line by line, add an interval cost statement per job, and tie to L061 PROGRESS-CLAIM), restates nothing already in the lean-L0*/L1* amendments, and the row keeps only build-up, alternatives and rate library. Row 80's followUp and the other rows now point to followups-r2.json.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "(6) lean_check LEAN_OK, no truncated string, counts agree everywhere.",
+   "fix": "none"
+  }
+ ]
+}

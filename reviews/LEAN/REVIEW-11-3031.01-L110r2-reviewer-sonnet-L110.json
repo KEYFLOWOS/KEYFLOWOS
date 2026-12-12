@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L110",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3031.01-L110r2.json",
+  "sha256": "0b7356bca0218de7dceab17b90a1f2fe1d8c77b68c47e7620d8ced8463b38ee6"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b768381088234598dde93aa1eb338b68b070960de760d9ce8410a7dd7e7c2ab9"
+ },
+ "result": "PASS",
+ "checked": "Treasurers and Controllers r2. Delta recheck: sha256 of the r2 dossier and followups-r2.json verified; lean_check LEAN_OK; field-by-field diff against r1 by script; new cites run through a resolver (none missing or out of range); truncation and stale-count scan clean. Only batch, timing, scopeStatement, emergingTaskNote, productGapsNote, revision and productGaps product/status changed; roleAccess, approvals, ownedEvents, licensing, tools, journey, records are identical to r1. Status changes match the revision list exactly (9 partial to missing: 8864, 8868, 8865, 8859, 8863, 8857, 20169, 8860, 8875). Counts by script: 10 partial, 9 missing, 0 covered, equal in productGaps, scopeStatement and revision.counts. Code read: effective-authority.resolver.ts:428-440, 484-500 (a member's USER grants and their maxAmount are loaded into effective authority) and a grep of apps/server/src core and modules for maxAmount (only the authority matrix tiers, ai-settings storage, the resolver's carrying of the value and an invoice list filter: no comparison of a grant amount with any payment); key-autonomy-safety.service.ts:101-110; settings/layout.tsx:33-34; settings/ai/page.tsx:85, 881-891.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "(1) Hold points fixed. 8858 now lists the matrix (API-only, unenforced), Settings > Autonomy (enforced for KEY only), Settings > KEY AI > Authority Grants (Max Amount stored and shown) and the amount-less Approvals request, and says no limit on a member's spending is enforced; 8875 is missing and the journal, Asset Registry and Asset Register document are kept as uncounted text; 8872 now says a cheque number can go in the free Reference; the emerging-task note is narrowed to what the forecast code does.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "(4) The author's correction is right and my r1 sentence was too narrow: the resolver reads a member's grants (granteeType USER) and carries maxAmount (resolver.ts:428-440, 500); nothing compares it with a payment, so 'stored and shown, not enforced on a member's payment' is true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "(2) and (3) Every remaining partial row (20168, 8870, 8858, 8861, 8856, 8866, 8872, 8867, 8855, 8873) opens by naming a reachable page and the part it does. 8870 holds: Money > Overview computes the coming shortfall or surplus, which is part of evaluating the need for funds, and the recommendation is stated as not counted. 8873 holds: the duty includes 'account for', which the Journal entries page does by posting wages and deductions owed as liabilities, and the row says computing and withholding are outside by D-399. 8873 and 8875 are consistent: the same journal workaround counts only where posting is part of the duty, and productGapsNote states that rule. Minor: followUpsNote still says 'followups.json lists them under referenced' where the file is now followups-r2.json.",
+   "fix": "Optional: say followups-r2.json."
+  },
+  {
+   "severity": "note",
+   "text": "The strict r2 rule is applied evenly: rows moved to missing keep their workaround as text marked not counted and keep their follow-up references; no false absolute introduced; hidden modules are still never counted as coverage and never called unreachable.",
+   "fix": "none"
+  }
+ ]
+}

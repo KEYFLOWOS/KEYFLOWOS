@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L110",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3031.01-L110.json",
+  "sha256": "e089fca1dd519c1a2e68bdf684ebafa9ae32a81fd7fa66940f6b2788c538177f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "781161605967ba62a3c752f958d90c28538b0c7ea31da40bfc8daaedc38b501e"
+ },
+ "result": "HOLD",
+ "checked": "Treasurers and Controllers (11-3031.01): sha256 of the dossier and followups.json verified; lean_check LEAN_OK. By script against the pinned CSVs (csv-parsed, line numbers counted as physical lines): all 22 task rows 292-313 (13 Core, 9 Supplemental), the 13 Core and 6 Supplemental IDs, texts, types and IM importances with both row numbers (task_ratings 2259-2439), the 3 left-out Supplemental rows 310, 311, 313, occupation_data.csv:16, emerging_tasks.csv:10, the 17 listed tools of 50 (software_skills 1076-1125) with their Hot and In Demand flags, relevance.csv:16 (tier B, 54.8). Product: git fetch origin main = 3603e636e49efcb63694d148bd34117efff677e9; extracted with git archive to a scratch dir (no checkout) and read about 140 path:line cites, every one resolving. Read closely: nav-config.ts 218-257, 276-279; v1-modules.ts hidden keys (payroll, budgets, accounting_sync, fixed_assets, accounting_periods, recurring_journals, exchange_rates, goals, governance, procurement, suppliers, performance, key_flows) and their line ranges; safe-to-spend.service.ts 56-145, 207; cashflow-forecast.service.ts 55-175 (outflows are recurring expenses and OPEN/FILED tax only, inflows open invoices due from today); finance-intelligence.service.ts 306-345; financial-briefing-scheduler.service.ts 150-263 (owner-only Monday email); tax/page.tsx 141, 361 and the tax-calendar route (no web caller); approvals/page.tsx 130-160, 383-392 and approval.controller.ts 134-160 (no amount, no linked bill); team/page.tsx 108-170, 605-672; authority-matrix controller and types (no apps/web reference found by grep); ai-oversight.service.ts 636-650; bills.controller.ts, commerce.controller.ts payment and refund scopes; documents.controller.ts:21 (operations write) and documents-tab.tsx; document-taxonomy.ts rows; reports.controller.ts and report-types.ts tabs; margin-analysis (only tests call fetchMarginAnalysis); trinidad-compliance-rules.ts; expense-posting.service.ts; bill.created/bill.paid emitters, bridge regex and FINANCIAL_PREFIXES. Roles: the treasurer holds operations write and settings read for the generator, Accounts clerk does not use it. Counts by script: 19 partial, 0 covered, 0 missing, duties and rows align. All FU ids and Lnnn draft references exist in the named batches or WORK-LEDGER; plan items MD-COMP-REGISTER-TYPES, H1-E4-*, S3-E5-*, S3-E6-HR-REGISTER-SERVER, MD-HR-PAY-INPUTS-SERVER, MD-PROC-SUPPLIER-QUOTES-SERVER, MD-BI-* exist and are todo; OQ-SPEND-BATCH4 open, OQ-MD-07 answered (a), OQ-ALB-03 open. No amount-precision claim, no legal claim stated as fact, no truncated string.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 8858 row: 'Money limits exist only in the authority matrix (spend tiers, single-signer limit ...), which is off by default and ... API-only'. Two v1 web pages carry a money limit. (1) Settings > Autonomy has 'Max daily spend (TTD, 0 = unlimited)' (apps/web/src/app/app/settings/autonomy/page.tsx:156-163, linked from settings/layout.tsx:33), and the server enforces it on KEY's automatic actions (apps/server/src/modules/key-autonomy/key-autonomy-safety.service.ts:101-106). (2) Settings > KEY AI > Authority Grants (needs operations; settings/ai/page.tsx:52, 263, 713-730, 777, 808, 886-891) lets the owner grant a team member or KEY a 'Financial' (tier4_financial) authority with a Max Amount and validity dates. The grant's amount is stored and shown but only KEY grants are read by the server (ai-oversight.service.ts:862-880, authority-grant-rule.service.ts:16-27), so it limits nothing for a person. The row's conclusion (no enforced limit on a member's payments) holds, but the sentence is wrong as written and the same row calls Settings > Team the delegation door while naming neither page.",
+   "fix": "Reword to: no limit on a member's spending is enforced; the authority matrix is the only spend-limit policy for people and is API-only; Settings > Autonomy caps KEY's own daily spend; Settings > KEY AI > Authority Grants records a financial grant with a maximum amount for a member or KEY that the server does not enforce for members. Name both pages in the row."
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, 8875 (Determine depreciation rates ... and advise management on purchase, lease or disposal). The row is partial on three supports: a hand-posted journal entry, an equipment line in the Asset Registry and a generated 'Asset Register' document. None does part of the duty itself. The journal entry (finance.controller.ts:153-155) is a generic posting of an amount the controller worked out elsewhere; the Asset Registry holds type, name, provider, URL, identifier, owner and expiry only, with no cost, date, life or rate (asset-registry-panel.tsx:38-90); a generated document naming no record is not the duty's record. Fixed assets, the only place a rate or schedule lives, is deferred (v1-modules.ts:306-313) and the row correctly does not count it. By the brief's rule (a generic document, notes or a manual journal do not make a judgement partial) and by sibling consistency with certified L066, which rated 'Oversee training programs' missing with a handbook draft plus a calendar event as workaround, this row is missing. 8873 shares the journal workaround but its duty includes 'account for', which the journal does, so it can stay partial.",
+   "fix": "Rate 8875 missing (counts become 18 partial, 1 missing) and update scopeStatement 'No row is covered and none missing: 19 are partial' and productGapsNote ('Every row here is partial'); keep the workaround as text, or state which v1 page does part of the duty."
+  },
+  {
+   "severity": "minor",
+   "text": "8872 says 'Not held: ... cheque numbers'. The payment form the row itself cites has a free-text Reference (optional) field (apps/web/src/app/app/commerce/invoices/[id]/page.tsx:920-925), where a cheque number can be typed. Only a cheque register is missing.",
+   "fix": "Say a cheque number can only go in the free Reference and no cheque register or drawer list exists."
+  },
+  {
+   "severity": "minor",
+   "text": "emergingTaskNote says the cash forecast 'sums amounts across currencies' (WORK-LEDGER FU-SERVER-CASHFLOW-FORECAST-CURRENCY, todo). The forecast opens on business-currency ledger cash and reports other-currency cash apart, never converted or projected (cashflow-forecast.service.ts:64-71, 104-107); only the open-invoice and recurring amounts are summed without a currency test (:108-135). The WORK-LEDGER row is as quoted, so no hold, but the sentence is wider than the code.",
+   "fix": "Say the forecast's invoice, recurring and tax lines are summed without a currency test while its opening cash is business-currency only."
+  },
+  {
+   "severity": "minor",
+   "text": "Borderline partial ratings that pass but rest on thin support: 8859 (generated policy documents plus the business-level T&T checklist; the duty is personal study), 8860 (audit-log.csv and the activity feed are the audit trail an auditor uses, not an audit), 20169 (an Insurance Policy Register draft plus premiums as expenses). Each is defensible because keeping the register or trail is itself part of the duty, and each row says what is missing, so no hold; the dossier would be stronger if each named which v1 page does the partial work.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; every status claim that rests on a hidden module (payroll, budgets, accounting periods, fixed assets, exchange rates, procurement, goals, performance, governance) is a 'reachable under More until NAV-B-HIDE, not counted' statement and none says unreachable or counts it; Weekly Financial Briefing named correctly (owner only, fixed content); 'document generation' is described as Settings > Business profile > Outputs at operations write; safe-to-spend, forecast, Tax page and approvals-form limits are true as read; the Max Approval Tier is the KEY-item risk tier and not a money limit (ai-oversight.service.ts:646-648); ownedEvents 'bill.' has real emitters (expenses.service.ts:692, 894); no row relies on a role lacking operations write; no legal, audit or tax-compliance fact is stated (T&T UNVERIFIED, licensing unknown); no new follow-up is drafted and every referenced draft exists.",
+   "fix": "none"
+  }
+ ]
+}

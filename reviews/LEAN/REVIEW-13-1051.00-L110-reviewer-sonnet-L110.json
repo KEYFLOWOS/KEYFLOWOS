@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L110",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1051.00-L110.json",
+  "sha256": "a9fc308d2069596c8ff67c9466a8d86003b9d715346ee8db259b4f9ec5918514"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "781161605967ba62a3c752f958d90c28538b0c7ea31da40bfc8daaedc38b501e"
+ },
+ "result": "HOLD",
+ "checked": "Cost Estimators (13-1051.00): sha256 of the dossier and followups.json verified; lean_check LEAN_OK. By script against the pinned CSVs: all 14 task rows 1455-1468 (all Core, none Supplemental), every Task ID, text, type and IM importance with both row numbers (task_ratings 12474-12591), occupation_data.csv:74, emerging_tasks.csv:30 (05/2025), the 15 listed tools of 65 (software_skills 3448-3512) with Hot and In Demand flags (Excel, Office, Outlook, PlanSwift, On-Screen Takeoff In Demand), relevance.csv:74 (tier B, 54.5). Product on origin/main 3603e636e49efcb63694d148bd34117efff677e9, read from a git archive scratch copy (no checkout): all 99 path:line cites resolve. Read closely: Quote and QuoteItem models (schema 3544-3602, no cost, markup or hours field; grep of schema for markup, overhead, estimated* finds only project tasks, plan events and other models); commerce.controller.ts quote create, edit, convert, public accept and reject, stale list and follow-up routes; commerce.service.ts 2480-2488, 2592-2607, 3273-3276, 3572-3573, 3678-3688; the cost-profile routes (GET and PATCH in commerce.controller.ts:492, 524; PUT in the deferred supplier controller; product-cost.ts:49-56 sends POST, so the page's Save cannot reach it); MarginSnapshot written only by that PATCH; expenses.service search (description, vendor, notes) and byContact summary; margin-analysis and fetchExpensesByProject (callers only in tests and the deferred Projects tabs); approvals page type list and approval-request.service.ts create scopes; bookings.service.ts 727, 983, 1012; contacts-database relationship filter, use-database-state search, contact-lists smart-list rules; Settings > Custom Fields types (TEXT, NUMBER, DATE, SELECT and more) and the contact form tags field; v1-modules.ts keys time_tracking, projects, procurement, suppliers, budgets; ownedEvents quote.accepted and quote.rejected emitters and the bridge regex. Counts by script: 14 partial, 0 covered, 0 missing. Roles: no row relies on the document generator, none uses it. Follow-up novelty: searched WORK-LEDGER follow_ups, owner_queue and in_flight, PROGRAMME-PLAN titles, and every followups*.json and amends* key under lean-L0*, L1* (171 files, including L108, L109, L111 in progress) for build-up, markup, unit rate, job cost, estimate, takeoff, costed, margin.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, rows 82, 85 and 86. The brief's test is that a v1 page a user can reach does part of the duty itself, and free-text notes, contacts or a generic record do not make a consultation, a judgement or an analysis partial. Row 82 (consult with clients, vendors and foremen to formulate estimates): the only support is contacts with notes, tasks and Gmail, plus a Quote Discount approval request that 'names no quote' and holds nothing; the row itself says 'the discussion itself is the estimator's spoken work'. Row 85 (prepare estimates for use in selecting vendors or subcontractors): the support is a contact directory filtered by relationship type, notes holding what each quoted, and Top Vendors (what was paid); nothing prepares or compares an estimate, and the procurement and suppliers modules that would are deferred. Row 86 (decide whether to make or buy): its support is the product cost profile, which the dossier itself says cannot be saved from the page (POST to a GET/PATCH route), plus 'can be worked from a member's hourly rate', which is the judgement done outside; no v1 page does part of the decision. Sibling rows 83 (edited or duplicated quote revises the estimate) and 90 (public link, accept, reject with reason, expiry, stale follow-up, conversion funnel) do have a page doing the duty's own work and stay partial.",
+   "fix": "Rate 82, 85 and 86 missing (counts become 11 partial, 3 missing) with the workarounds kept as text, or name for each the v1 page that does part of the duty itself. Update scopeStatement ('No row is covered and none missing: 14 are partial') and productGapsNote."
+  },
+  {
+   "severity": "hold",
+   "text": "False 'Not held' claim in row 88 (supplier directory): 'Not held: each supplier's trade, the items and rates they supply, their insurance and trade certificates with expiry, and a rating'. v1 holds the first, third and fourth in part. A supplier's trade can be a contact Tag (searched and filterable by Contact Lists smart lists, per the row's own use-database-state.ts:480-490 and contact-lists.tsx:265-269), and Settings > Custom Fields lets the business define TEXT, NUMBER, DATE and SELECT fields entered on the contact form (apps/web/src/app/app/settings/custom-fields/page.tsx:38-42; settings/layout.tsx:26; contact-form.tsx), so an insurance or certificate expiry date and a rating are one value per contact and field. Row 92 of the same dossier uses exactly that custom field, so the dossier contradicts itself. What is truly not held is a per-supplier price list, per-item rates, more than one certificate per supplier, an expiry alert, and filtering by a custom field (L091).",
+   "fix": "Reword: trade, a rating and one expiry date can be a Tag or a business-defined contact field (one value per field); not held are a price list or rates per item, several certificates with their own expiry, an expiry alert, and filtering contacts by a custom field (L091 FU-ATLAS-CONTACT-FIELD-FILTER). Update the 'Supplier and subcontractor directory' record basis if it says the same."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json: the row's 'rnd' is the string 'Not run: a read of origin/main only.'. Every other draft in lean-L0*/L1* (223 rows) uses the WORK-LEDGER shape {\"cluster\": null, \"state\": \"needed\"}, and the ledger's own rows do too. Filed as is it would not match the FU schema.",
+   "fix": "Set rnd to {\"cluster\": null, \"state\": \"needed\"} and keep the 'not run' wording in note."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 91 lists 'margin snapshots per product (schema.prisma:7453-7460)' among the standard data the product holds, but snapshots are written only by the PATCH cost-profile route (commerce.controller.ts:571-583) which the product page never calls (the dossier's own finding in rows 80 and 86). Row 20846 words it correctly ('saved through PATCH').",
+   "fix": "Drop margin snapshots from row 91's held list or add 'not reachable from the page'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 80's schema search sentence says the cost fields found are on 'project tasks and plan events and procurement requests'. A search also finds estimatedHours on ContentRequest (schema.prisma:10546) and estimated* on other models; none is on a quote, so the conclusion holds.",
+   "fix": "Say 'none on a quote or quote item' instead of listing owners."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 88 lists contact search as 'name, company, job title, city, source and tags'; search also matches email, phone and country. Not an absolute claim, so no hold.",
+   "fix": "Add email, phone and country."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-ESTIMATE-BUILDUP is ACCEPTED as new. No WORK-LEDGER follow_up, owner_queue or in-flight row and no PROGRAMME-PLAN item (MD-BI-SERVICE-PROFITABILITY-SERVER covers actuals per service) names a cost build-up on a quote, an in-house unit-rate library or side-by-side costed alternatives. Nearest drafts: L094 FU-ATLAS-PRECIOUS-ITEM-SPEC point 3 (a metal-and-stone build-up, and its note says it adds only the precious-metal fields and the price-per-gram build-up), L071 FU-ATLAS-ENGAGEMENT-RECORD point 1 (event budget, estimate against committed and actual with a markup) and the L024 and later amendments of FU-ATLAS-WORK-ORDER point 4 (estimate against actual per job); the row cites all three and says 'design as one'. Its point 4 restates the estimate-versus-actual part of those two, so the recorder may prefer that part filed as an amendment to FU-ATLAS-WORK-ORDER instead of a second owner of it; points 1 to 3 are new. The row's code claims are true (QuoteItem is description, quantity, unit price, product; no cost, markup or hours on Quote; the Save sends POST to a GET and PATCH route; margin analysis is API-only and covers actuals). The referencedNotRedrafted ids all exist in the named batches or WORK-LEDGER; notDrafted lines are accurate (MD-PROC-SUPPLIER-QUOTES-SERVER exists, todo).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; hidden-module treatment of Projects, change orders, time tracking, procurement, suppliers and budgets (reachable under More until NAV-B-HIDE, not counted, never called unreachable); the quote lifecycle facts (public link, terms version, rejection reason on the timeline, expiry refusal, stale list, once-only conversion, Duplicate, edit deletes and recreates lines, edit now present in the quotes panel); the booking double-invoice finding and the zero-price workaround (bookings.service.ts:983); expense form Client and Service links and Project only when a project exists; Expenses page has no client or project filter; margin-by-contact is API-only; ownedEvents 'quote.' has real emitters (commerce.service.ts:2480, 2488); roleAccess is consistent with the cited scopes and no role uses the document generator; no legal, licensing or regulated claim is stated (T&T UNVERIFIED, licensing unknown); no claim about amount precision; no truncated string.",
+   "fix": "none"
+  }
+ ]
+}
