@@ -1196,7 +1196,7 @@ export class MarketplaceService {
     order: {
       id: string;
       businessId: string;
-      total: number;
+      total: number | { toNumber(): number };
       customerEmail: string | null;
       customerPhone: string | null;
     },
@@ -2541,7 +2541,7 @@ export class MarketplaceService {
    * the order total; otherwise a number above 0 and up to the order total
    * (400 otherwise). It was the client's refundAmount as sent, any amount.
    */
-  private expenseRefundAmount(order: { total: number; currency: string }, requested: unknown): number {
+  private expenseRefundAmount(order: { total: number | { toNumber(): number }; currency: string }, requested: unknown): number {
     const total = Number(order.total);
     if (requested === undefined || requested === null || requested === '') return total;
     const amount = typeof requested === 'number' || typeof requested === 'string' ? Number(requested) : Number.NaN;
@@ -2580,7 +2580,7 @@ export class MarketplaceService {
    */
   private async refundThroughDoor(
     businessId: string,
-    order: { id: string; orderNumber: string; total: number; currency: string; paymentStatus: string },
+    order: { id: string; orderNumber: string; total: number | { toNumber(): number }; currency: string; paymentStatus: string },
     data: { refundAmount?: unknown; currency?: unknown; reason?: unknown; note?: unknown } | undefined,
     actorId: string | null,
   ) {
@@ -2664,7 +2664,7 @@ export class MarketplaceService {
    */
   private async partialRefundOf(
     businessId: string,
-    order: { total: number; currency: string },
+    order: { total: number | { toNumber(): number }; currency: string },
     data: { refundAmount?: unknown; currency?: unknown; reason?: unknown } | undefined,
     door: { paymentId: string | null; leftCents: number } | null,
   ): Promise<{ cents: number; paymentId: string; once: { providerPaymentId: string; refusal: string; reported?: string } } | null> {

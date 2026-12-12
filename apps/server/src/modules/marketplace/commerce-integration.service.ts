@@ -382,10 +382,10 @@ export class CommerceIntegrationService {
       paymentMethod: string | null;
       paymentRef: string | null;
       currency: string;
-      total: number;
-      subtotal: number;
-      taxAmount: number;
-      discountAmount: number;
+      total: number | { toNumber(): number };
+      subtotal: number | { toNumber(): number };
+      taxAmount: number | { toNumber(): number };
+      discountAmount: number | { toNumber(): number };
     },
     invoiceId: string | null,
   ) {

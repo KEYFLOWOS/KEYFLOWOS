@@ -98,12 +98,12 @@ export interface OrderItemShape {
   id: string;
   productId: string;
   quantity: number;
-  unitPrice: number;
+  unitPrice: number | { toNumber(): number };
   listingId?: string | null;
   variantId?: string | null;
   name?: string | null;
   sku?: string | null;
-  total?: number | null;
+  total?: number | { toNumber(): number } | null;
 }
 
 export interface MarketplaceOrderShape {

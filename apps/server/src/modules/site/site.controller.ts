@@ -247,10 +247,10 @@ export class SiteController {
     // CASH, MANUAL, BANK_TRANSFER and no method start no provider session (D-18; CHECKOUT-GETTING-PAID adds
     // BANK_TRANSFER, whose order the business completes when the transfer arrives).
     const startPayment = paymentMethod && !isOfflineCheckoutMethod(paymentMethod)
-      ? (order: { id: string; total: number; currency: string }) =>
+      ? (order: { id: string; total: number | { toNumber(): number }; currency: string }) =>
           this.paymentsService.createStorePayment({
             orderId: order.id,
-            amount: order.total,
+            amount: Number(order.total),
             currency: order.currency,
             method: paymentMethod,
             businessId,
