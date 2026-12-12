@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L016",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-3021.00-L016.json",
+  "sha256": "ec0cc4ca8bc89ab613eab2d87b64f982e1ffea9db4ab3c36436765c94fe08a6b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Verified: hashes match; lean_check LEAN_OK; independent O*NET check of all 19 tasks of 41-3021.00 (13 listed, 6 out-of-scope, none missing or extra, Core and Supplemental types right, 730 is Supplemental 3.93), text, IM importance and both row numbers exact; 10 software rows match; relevance.csv:627 is this occupation. All cited path:line resolve on origin/main 8d25008ea.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Covered row 723 holds for the part the product can do: prospects are contacts with status default LEAD, source, sourceDetail and marketing and do-not-contact flags (schema.prisma:2515-2516, 2542, 2546-2547), created or imported at crm write (crm.controller.ts:600-606, 1492-1495) and listed by status at crm read (511-518). Contacts, notes and import are not in V1_HIDDEN_MODULES (only Deals board and Companies, sequences, network, intelligence are); the networking itself is stated as done in person.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Absolute product claims searched on main and hold: schema.prisma has no model or field for policy, premium, binder, claim, commission receivable, beneficiary, underwriting or insurer (only hasBusinessInsurance and insuranceTypes at 6493-6494 and Partner commissionRate at 8677); server, web and shared code have no policyholder, insurer, policy number, underwriting or insurance-claim feature (hits are the business's own insurance prompts, an Insurance expense category, a Contract clause label, the document templates at document-taxonomy.ts:280-284, and an unrelated 'binder' meaning connector owner). The v1 'claim' is invoice.payment_claimed (commerce.service.ts:6691-6693) and the claim. hint and bridge pattern are at flow-router.service.ts:78 and event-emitter-flow-bridge.service.ts:129. Document writes are hidden (documents.controller.ts:21).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents contact. and contact_task. have emitters (crm.service.ts:989, 1664; crm-timeline.service.ts:706); contact. is bridged (line 34) and contact_task. has no bridge pattern, as stated; policy and insurance_claim prefixes have no emitter and no event literal exists on main. roleAccess, approvals (insurer binds, insurer settles, null limits) and licensing (UNVERIFIED, no regulator named) invent no legal fact. The Staff-preset sentence (STAFF crm read, revenue read; only Admin gives crm write) matches team/page.tsx:122-167. OQ-ALA-R9 and OQ-A2-03 are open in WORK-LEDGER.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Manual workarounds are only partly accounted for. The dossier credits contact tasks, contact notes, custom fields (722) and the invoice for the agency's own premium (721), but not: an invoice to the insurer's contact for commission earned (so 721's 'no record names ... a commission due' is true only of a purpose-built record); a revenue-write manual journal (finance.controller.ts:154-156, v1 Journal page) that could carry a commission receivable or premiums payable; or a contact custom field holding one policy's number, insurer and expiry. None makes a duty usable as the work needs (no policy, binder or claim is linked, and nothing drives renewal), so the 'missing' statuses stand, but the absolute wording should say 'no purpose-built record'.",
+   "fix": "Optional: in 720, 721 and the followup, add 'a business can approximate this with contact custom fields, notes, an invoice to the insurer or a manual journal, none tied to a policy' and soften 'nothing records any of it'."
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 728 says a renewal 'can be remembered only as a contact task'. A calendar event at bookings write (calendar.controller.ts:448-450, which the dossier itself uses for 718) or a date custom field would also do. Status partial is unaffected.",
+   "fix": "Optional: drop 'only'."
+  },
+  {
+   "severity": "minor",
+   "text": "Document-taxonomy.ts:284 also offers an 'Insurance Claim Checklist' template beside the register at :280; same hidden-write gate, so claim 727 stands.",
+   "fix": "Optional: cite 280-284."
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-POLICY-BOOK is new: absent from WORK-LEDGER.json on origin/main (grep 0), and no draft in lean-L001r2, L002 to L015 (including followups-r2) or RP-DOSSIER-PURPOSE holds an insurer, policy, binder, claim or commission-receivable record (nearest are FU-ATLAS-LOAN-ACCOUNT, FU-ATLAS-CLIENT-PORTFOLIO, FU-ATLAS-PROPERTY-LISTING, FU-ATLAS-MEMBERSHIPS, FU-ATLAS-COMMISSION and FU-ATLAS-SALES-REP-ATTRIBUTION, all different). Premises hold: cites 6493-6494, 8677, 3544-3576, 3609-3632, 865-880, 2690-2701, commerce.service 6691-6693, flow-router 78, bridge 129, document-taxonomy 280 and the industry-templates list (no insurance) all verify. BUILD-MAP-001.md:1270 D-263 sets the T&T service-business WhatsApp wedge and does not mention insurance or regulated finance; the note says only that the likely ruling is a non-goal, which is a fair inference, not a quoted rule. The draft keeps counsel and OQ-ALA-R9 ahead of any build and does not rate premiums.",
+   "fix": "none"
+  }
+ ]
+}

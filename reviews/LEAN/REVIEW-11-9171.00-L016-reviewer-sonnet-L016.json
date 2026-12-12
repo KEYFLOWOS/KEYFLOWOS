@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L016",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9171.00-L016.json",
+  "sha256": "65ff06d7d47921bd54333f1fac483457e519f9418c23df6d334b18ab7efc940f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Verified: hashes match; lean_check LEAN_OK; independent O*NET check of all 23 tasks of 11-9171.00 (20 listed core duties plus 3 out-of-scope, none missing or extra), text, Task Type, IM importance and both CSV row numbers exact; 9 software rows match; relevance.csv:50 is this occupation. origin/main is 8d25008ea; every path:line in the dossier and followups.json resolves and says what is claimed (checked by script for range and by hand for roughly 60 ranges).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Covered row 18838 holds: services are created and changed at storefront write or bookings admin (bookings.controller.ts:462-465, 486-489), products and packages at revenue write (commerce.controller.ts:359-364, 383-386), and sales by service or product are readable at revenue read both through reports revenue-by and through the web Revenue by Service / Product view (revenue-reporting.controller.ts 'by-product'; revenue-reports-view.tsx:37). None of these is in V1_HIDDEN_MODULES (services, products, reports are not listed; the package-contents limit is stated). No cited controller carries a HiddenModuleWrites gate.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Hidden-module cites all land: fixed_assets 305-313, time_tracking 234-242, budgets 278-287, helpdesk 188-199, events 221-233, projects 511-530, performance 531-547, contracts 558-569, legal 570-583, governance 602-610, market 611-622, goals 623-646, suppliers 675-686, marketing 724-739, social 752-763, store 356-372 (D-263), and documents.controller.ts:21 is HiddenModuleWrites('legal'). No hidden capability is called usable. Absolute claims searched and hold: no funeral, deceased, casket or obituary term in schema or code; no commerce code writes stock (commerce, credit-note, expense-posting and catalog only read inventoryStock); no industry template is a funeral home; candidate. and application. have no emitter.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents booking., quote., invoice., recurring_invoice., bill. each has an emitter on main at the cited lines (bookings.service 1939/691/713/735, commerce.service 3431/1465/2480/1227, recurring-invoice.service 194, expenses.service 692/894) and bridge pattern lines 32/76/75/131/45 match; the unemitted funeral case prefix and shift. are correctly marked intended. roleAccess is labelled author judgement and the Admin-preset note matches team/page.tsx:122-167; approvals have null limits and the authority matrix is off by default (authority-matrix.types.ts:95-101); licensing is UNVERIFIED with no legal claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 23984 (death certificate) is 'missing' and says the only place is a contact task. A contact task with due date, assignee, status and completedAt (schema.prisma:3296-3306) or a contact custom field does let a manager track sent and signed by hand, so 'partial' (as 18833 is) would be more even-handed. The row does state the task and why it does not tie to a case, so the status is defensible as a case-level gap.",
+   "fix": "Optional: set 23984 to partial, or say a contact task can carry the reminder by hand."
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 18846 and the funeral record basis note documents.controller.ts:21 as the reason filed copies cannot be kept; correct, but the Insurance and legal document templates are not the only hidden writes: the same gate hides the document upload for any record, which the row already implies. No change needed.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up amendment to FU-ATLAS-ENGAGEMENT-RECORD (certificate step, staff-with-duty per case, case activity) is consistent with the L002 draft, uses true premises (Booking.staffId schema.prisma:3870; revenue-by dimensions reports.controller.ts:192) and nothing on main emits a funeral case prefix.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A031-r1",
+  "ledgerSequence": "A031",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L016",
+  "timestampUtc": "2026-12-12T03:49:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L016",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9171.00",
+    "41-3021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9171.00",
+      "title": "Funeral Home Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L016",
+      "authorBatch": "L016",
+      "payload": {
+        "file": "LEAN-11-9171.00-L016.json",
+        "sha256": "65ff06d7d47921bd54333f1fac483457e519f9418c23df6d334b18ab7efc940f",
+        "bytes": 32422,
+        "driveFileId": "1G0X72fcClJxEpYwgblbUNVppOQOi3Azc",
+        "receiptFile": "LEAN-11-9171.00-L016-receipt.json",
+        "receiptSha256": "276c49d439ffb8db74354a3f0ff1533f51837a6bad98fa40a9e95d07522a4190",
+        "receiptDriveFileId": "1an1keFSSDgajNdozOPehoIKiH1sJNx-D"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L016",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9171.00-L016-reviewer-sonnet-L016.json",
+        "sha256": "7c242d2d7f5544e8faf8d00d37c5f1c651797991bca7ac142cbd31c8dc97e64e",
+        "branchPath": "reviews/LEAN/REVIEW-11-9171.00-L016-reviewer-sonnet-L016.json",
+        "driveFileId": "1Z1YftRR7bsN1GZseYh_LpER1KgNqoHYy",
+        "receiptSha256": "5be03e77f8e349411fbdb43d3411eab6fd4b43f38b682522dff1120680d946b2",
+        "receiptDriveFileId": "1j8Rg9oVcWR5AnbqdefpNH7QKwA9cnY2R",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "Row 23984 (death certificate) could be partial rather than missing."
+        ]
+      }
+    },
+    {
+      "id": "41-3021.00",
+      "title": "Insurance Sales Agents",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L016",
+      "authorBatch": "L016",
+      "payload": {
+        "file": "LEAN-41-3021.00-L016.json",
+        "sha256": "ec0cc4ca8bc89ab613eab2d87b64f982e1ffea9db4ab3c36436765c94fe08a6b",
+        "bytes": 25014,
+        "driveFileId": "1U4jHz6EbMiLengxU-RGHcy1sxiPb1xGu",
+        "receiptFile": "LEAN-41-3021.00-L016-receipt.json",
+        "receiptSha256": "31424dec30882367d7f91731f120e47adbe699d80853184c18a7d759189981f5",
+        "receiptDriveFileId": "12ljpuBgZDGU3_GAa9LfLNqJHFF_nwovg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L016",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-3021.00-L016-reviewer-sonnet-L016.json",
+        "sha256": "ade0a4e86993b20840515fd6f01f4fa2b7c4659443b9c3447f02c91114ed5201",
+        "branchPath": "reviews/LEAN/REVIEW-41-3021.00-L016-reviewer-sonnet-L016.json",
+        "driveFileId": "1isC-OkHAlCgMfsw3APb1Zm2Cs6cDcgiB",
+        "receiptSha256": "2fdeee26979ac5c596b05f852bbc4cb5b151e9fc2f4e568d6fcf293ffb367d3c",
+        "receiptDriveFileId": "1fCKOiIwZhzBI2X6JFbFGUhZqwuCN4k25",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "The dossier does not mention manual workarounds (an invoice to the insurer for commission, a manual journal, a custom field for a policy), though none makes the duty usable.",
+          "Gap 728's 'only a contact task' is loose: a calendar event would also do.",
+          "FU-ATLAS-POLICY-BOOK's 'likely non-goal' is an inference; D-263 does not mention insurance."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L016-followups.json",
+    "sourceFile": "followups.json (batch folder L016)",
+    "sha256": "4f29283d0fff0c9fd99a56bbef0aee3e9d2d34cbc01d466e303e14d2cf16a669",
+    "driveFileId": "14F4w4moVHrwnkWeNMBqL6aPyUJLyHuq5",
+    "receiptSha256": "aa203329883f1683a421795db8658b42fb5df534902b484bf6775c3b57057595",
+    "receiptDriveFileId": "1UZxKoQ5kC66r6q011Ks0nEFzUk9zd7X9",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 30,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A030-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 32
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
