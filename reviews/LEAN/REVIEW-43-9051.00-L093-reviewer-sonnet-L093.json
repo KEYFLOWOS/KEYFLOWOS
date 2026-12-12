@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L093",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9051.00-L093.json",
+  "sha256": "2025c27b37048272edbe05ba42e4bf6ff26b35a6abf558f6c45e9625d96761a0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8c4966afd17b9de8e855de9012cca41b6a0dcc19e82dabc9ababb5e2f0a020d9"
+ },
+ "result": "PASS",
+ "checked": "Mail clerks 43-9051.00 only. Hashes verified; lean_check LEAN_OK. O*NET against the pinned CSVs: all 29 task rows (task_statements.csv:13311-13339, 17 Core / 12 Supplemental), every importance and task_ratings row (116586-116838), the three Recommend Suppress rows (116811, 116829, 116838), the 6 tool rows and the 13-row category counts (8 Hot, 3 In Demand), occupation_data.csv:691. Product cites read at 3c68a2345: the four missing rows (13283, 13264, 13265, 13282) have no v1 record (no mail model; contact notes and tasks need a contact; ContactTask.assigneeId is sent by no v1 form: addContactTask callers, calendar create-event dialog and Projects/Content ops checked; ShippingZone perKgRate never read by store checkout); standalone POST shipments has one web caller, marketplace/page.tsx:274, behind the marketplaceBrowsing gate and in the hidden Community module (/app/marketplace); Gmail threads have no web reader, composer sends one rich-text email per recipient with no attachment; stock, expense, bill, approval-request and Inventory page cites; roleAccess (document generator needs operations write plus settings door, both held by the office manager); empty ownedEvents with grep for shipment., mail., parcel., order. emits; hidden-module wording. Followups: FU-ATLAS-ITEM-CUSTODY amendment checked for additivity against all nine earlier amendments (L007, L008, L021, L042, L047, L049, L073, L074, L077, all present) and the Shipment reuse claim.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: missing statuses are consistent with the L008 precedent (release, held parcel and received item rated missing despite a contact-note workaround); 13279 partial is justified by the note's author and time. Shipment fields (tracking, carrier, weight, shippingCost) at schema.prisma:5953-5975 and its only standalone web caller are as stated, and the Marketplace route is hidden for rating, not counted. No v1 task form sends an assignee. Incoming Gmail cannot be read (GET gmail/threads has no web caller; reply path unreachable because no page passes a thread id). The ITEM-CUSTODY amendment is additive: it adds staff addressees, routing to a member, a postage account and the outgoing log, none of which L007-L077 cover (L077 covers a file lent to a member, which it does not duplicate). No truncated strings.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "bills.controller.ts:51-54 for 'the same scope pays supplier bills' covers the guard lines; the route is :55 (POST bills/:billId/pay). Harmless.",
+   "fix": "Optionally cite :51-55."
+  }
+ ]
+}

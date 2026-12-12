@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L093",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9051.00-L093r2.json",
+  "sha256": "6f63ac0ea7461a680ac12aaf1d79e9155cedda8b386a42704b69ceb23804c23a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8c4966afd17b9de8e855de9012cca41b6a0dcc19e82dabc9ababb5e2f0a020d9"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-9051.00-L093-reviewer-sonnet-L093.json",
+  "sha256": "2f25f51863bc2c41a126c1449db4c50e32ac531e357d313d4e8bc50c196414e3",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Mail clerks r2 delta only: field-by-field diff of r1 against r2 (batch, revision block, roleAccess[1] why, timing.r2Utc; nothing else differs), lean_check LEAN_OK, and bills.controller.ts:51-55 read at 3c68a2345 (guards, expenses write, audit, bill_paid, POST bills/:billId/pay at :55).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck passes: the pay-bill cite now spans :51-55 and includes the pay route; the only content change; the revision field lists it; no truncation.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L093",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1013.00-L093r2.json",
+  "sha256": "e41ac05a3b8f7a911256627cfc27757ef44e7f074f316e519ee31f0d7e14b7ac"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8c4966afd17b9de8e855de9012cca41b6a0dcc19e82dabc9ababb5e2f0a020d9"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-1013.00-L093-reviewer-sonnet-L093.json",
+  "sha256": "6ea6bc83efac9d16b77766c18f906975473f9a719cf7c7d898d00c1d60d5a4b1",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Fine artists r2 delta only: field-by-field diff of r1 against r2 (batch, revision block, productGaps[4] 10993, scopeStatement, timing.r2Utc; nothing else differs), lean_check LEAN_OK, truncation scan of the changed strings, and the new cites read at 3c68a2345: revenue-reports-view.tsx:37 (by-product preset), industry-templates.ts:103 (portrait in photography), :121 (design in consulting), :157 (retail keywords), :180-191 (highest score wins, substring match), :193-195 (consulting fallback).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck at 3c68a2345 passes. The r1 hold is repaired: row 10993 now says the upload 'takes a fixed list of types, among them image and PDF types', which is non-exhaustive and true (the allow-list also holds CSV, Excel and vCard). Revenue cite is now :37, correct. The onboarding claim is now accurate on all points: no-match consulting fallback, portrait picks photography, design picks consulting, retail keywords pick retail, most hits wins. The revision field lists every change; status and followUp of 10993 are unchanged; followups.json stands (its onboarding statement 'craft' and 'handmade' pick retail is still correct).",
+   "fix": "none"
+  }
+ ]
+}

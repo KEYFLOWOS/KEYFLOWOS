@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L093",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1013.00-L093.json",
+  "sha256": "21fc1e9320d799eff9c5ec996a97ad20044c3b7117b3c68743beb34f7f1ba10f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8c4966afd17b9de8e855de9012cca41b6a0dcc19e82dabc9ababb5e2f0a020d9"
+ },
+ "result": "HOLD",
+ "checked": "Fine artists 27-1013.00 only. Hashes verified; lean_check LEAN_OK. O*NET against the pinned CSVs: all 28 task rows (task_statements.csv:7533-7560), 8 Core / 20 Supplemental, every importance and task_ratings row, Recommend Suppress on 11013 (66069), the 11 tool rows and the 53-row category counts (17 graphics, 4 database, 4 CAD ... 19 Hot, 3 In Demand), occupation_data.csv:370. Product cites read at 3c68a2345: store/D-263, stock locations and Free warehouses 0, transfer movements, invoice lines moving no stock, quotes and public acceptance, document generator (operations write, Outputs tab), Gmail DTO and rich-text composer, expenses margin-analysis with no web caller, booking overlap refusal (a service with no staff is the resource), deposit invoice on public bookings only, booking form needing staff, upload surfaces, v1-modules hidden entries, team presets, owned-event emitters, T&T rules, onboarding keywords. Follow-up FU-ATLAS-CONSIGNMENT-OUT checked for novelty against WORK-LEDGER and every lean-L0* followups file, and for zero consign hits in apps and packages.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong upload fact in productGaps 10993: 'The web app's upload takes image and PDF types of at most 10 MB (use-upload.ts:51-61; uploads.controller.ts:9-22)'. The cited allow-list (uploads.controller.ts:9-20) also accepts text/csv, both Excel spreadsheet types and text/vcard, and use-upload.ts adds no client-side restriction. The type list is written as complete and is not. The earlier L078r2 dossier states it correctly ('image, PDF, spreadsheet and vCard types'). The gap status is unaffected.",
+   "fix": "Say 'image, PDF, spreadsheet (CSV, xlsx, xls) and vCard types of at most 10 MB'."
+  },
+  {
+   "severity": "minor",
+   "text": "Cite off by one: the Revenue by Service / Product report (10993) is revenue-reports-view.tsx:37; line 36 is Revenue by Contact.",
+   "fix": "Cite :37."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says an art description falls back to the consulting template unless it holds a retail keyword. Other keywords also catch it: 'portrait' and 'photo' and 'media' pick the photography template (industry-templates.ts:103), 'design' picks consulting by score. The core claim (no art template, no art keyword) is right.",
+   "fix": "Say 'falls to consulting or another template by substring (for example 'portrait' picks photography) unless a retail keyword scores higher'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all roleAccess (owner has operations write and settings read for the generator; Staff presets at team/page.tsx:114,126), approvals, ownedEvents (quote., invoice., booking. all emitted, bridge forwards them; inventory. correctly omitted), the class-booking gap (overlap refusal at bookings.service.ts:1358-1383 uses the service as resource when no staff, public page posts staffId || undefined at page.tsx:966, in-app form needs staff at booking-form.tsx:245), deposits only on public bookings (publicCreateBooking), margin-analysis API-only, hidden-module wording (hidden for rating, not counted as coverage), and no truncated strings. FU-ATLAS-CONSIGNMENT-OUT is new: no WORK-LEDGER row or earlier followups row covers it (only L020's AGENCY-SALE amendment, the reverse direction), grep for consign in apps and packages at 3c68a2345 finds nothing, and every cited draft id exists.",
+   "fix": "none"
+  }
+ ]
+}

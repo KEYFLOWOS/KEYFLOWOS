@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A108-r1",
+  "ledgerSequence": "A108",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L093",
+  "timestampUtc": "2026-12-12T14:05:52Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L093",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-1013.00",
+    "43-9051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-1013.00",
+      "title": "Fine Artists, Including Painters, Sculptors, and Illustrators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L093",
+      "authorBatch": "L093",
+      "payload": {
+        "file": "LEAN-27-1013.00-L093r2.json",
+        "sha256": "e41ac05a3b8f7a911256627cfc27757ef44e7f074f316e519ee31f0d7e14b7ac",
+        "bytes": 42814,
+        "driveFileId": "1RdyFyJLgcdAWOqvuV2BAJquN6v-yz5mD",
+        "receiptFile": "LEAN-27-1013.00-L093r2-receipt.json",
+        "receiptSha256": "d30f11566047c3974961b9724bb897306d5472bcfd06f7bf3da2c55b80de8b9d",
+        "receiptDriveFileId": "1FRhdc4mmqB5JeWIpGaBP6nluNTTHkZcl"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L093",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1013.00-L093r2-reviewer-sonnet-L093.json",
+        "sha256": "e1a63ba76e9a8f8e8e1fab29cddbef90b0db3bd59959a8db933815a0234fa1d4",
+        "branchPath": "reviews/LEAN/REVIEW-27-1013.00-L093r2-reviewer-sonnet-L093.json",
+        "driveFileId": "1QlKIOEbZK7qRtAPqiy4NPwlRKxSQGB5b",
+        "receiptSha256": "e872164bbd28ba6fdbb913026bcff322bef7511ab8d2ab2ea7fd635122c55516",
+        "receiptDriveFileId": "1MzuTA3XY9WKmedvf-vjDJ5EDO0EqeFms",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-27-1013.00-L093.json, sha256 21fc1e9320d799eff9c5ec996a97ad20044c3b7117b3c68743beb34f7f1ba10f, not certified) was held by the same reviewer: productGaps row 10993 said the web upload 'takes image and PDF types', written as a complete list; the cited allow-list (uploads.controller.ts:9-20) also allows CSV, Excel and vCard. The fix: the author corrected it as r2 (revision {of L093, r 2}): the list is now non-exhaustive ('a fixed list of types, among them image and PDF types'); status and followUp unchanged. Both r1 minors were also fixed: the Revenue by Service / Product cite is now revenue-reports-view.tsx:37; the scopeStatement onboarding claim now matches industry-templates.ts (no-match fallback to consulting :193-195; 'portrait' picks photography :103; 'design' picks consulting :121; retail keywords pick retail :157; most keyword hits wins :180-191). The same reviewer passed r2 (delta recheck at origin/main 3c68a23450; only the rows listed in revision.changes differ). Gaps (from the r2 dossier): 8 partial (20992, 10991, 20994, 10992, 10993, 11002, 20990, 20995), 0 missing; 0 covered. 8 kept + 20 bench = 28 O*NET tasks. Deferred modules are named deferred by the v1 gate and none is counted. Pre-certification fix, not a supersession: 27-1013.00 was never lean-certified before, so no supersedes.",
+        "holdReview": {
+          "file": "REVIEW-27-1013.00-L093-reviewer-sonnet-L093.json",
+          "result": "HOLD",
+          "sha256": "6ea6bc83efac9d16b77766c18f906975473f9a719cf7c7d898d00c1d60d5a4b1",
+          "payloadSha256": "21fc1e9320d799eff9c5ec996a97ad20044c3b7117b3c68743beb34f7f1ba10f",
+          "branchPath": "reviews/LEAN/REVIEW-27-1013.00-L093-reviewer-sonnet-L093.json",
+          "driveFileId": "1GMwxEvyla_E8tNsS0wP5LAPlKfoSz_mO",
+          "receiptSha256": "3e056afe377ea67b733ff5e169c8e73a8a8516c5cea3e426f89f014b217498c1",
+          "receiptDriveFileId": "1tQyunidkMTSoD_QYXmaonfkdqE_yW-f0"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-1013.00-L093r2-reviewer-sonnet-L093.json",
+          "result": "PASS",
+          "sha256": "e1a63ba76e9a8f8e8e1fab29cddbef90b0db3bd59959a8db933815a0234fa1d4",
+          "payloadSha256": "e41ac05a3b8f7a911256627cfc27757ef44e7f074f316e519ee31f0d7e14b7ac"
+        }
+      }
+    },
+    {
+      "id": "43-9051.00",
+      "title": "Mail Clerks and Mail Machine Operators, Except Postal Service",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L093",
+      "authorBatch": "L093",
+      "payload": {
+        "file": "LEAN-43-9051.00-L093r2.json",
+        "sha256": "6f63ac0ea7461a680ac12aaf1d79e9155cedda8b386a42704b69ceb23804c23a",
+        "bytes": 40679,
+        "driveFileId": "1FLPY4Al3nw-CSfP0_djlEVlf-9WPGIuX",
+        "receiptFile": "LEAN-43-9051.00-L093r2-receipt.json",
+        "receiptSha256": "d9897ff06dc4fd3b492d09951f22f657ac5a49a40d7ee3df28d38544339bff60",
+        "receiptDriveFileId": "1AD6lqLqwg7niGu6AK9b4hK4WQ3v5Jlxj"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L093",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9051.00-L093r2-reviewer-sonnet-L093.json",
+        "sha256": "dc68d64c89ff203650fd6fafd1fd027bcdd1b728318213e22aa2f17d0358b52b",
+        "branchPath": "reviews/LEAN/REVIEW-43-9051.00-L093r2-reviewer-sonnet-L093.json",
+        "driveFileId": "1FShJsq3ZrzW3rZij4s8KxR8dUi8FxR4G",
+        "receiptSha256": "49598e5e9a12738ce64d15db4370910fa6950580725d1df7f113994452d0238e",
+        "receiptDriveFileId": "1u6PIpSi5TLag4cnrcz4YcVkIqOM4w3jj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-9051.00-L093.json, sha256 2025c27b37048272edbe05ba42e4bf6ff26b35a6abf558f6c45e9625d96761a0, not certified) passed review first time with one minor finding. r2 (revision {of L093, r 2}) fixed that minor: the pay-bill cite in roleAccess is now bills.controller.ts:51-55, which includes the POST bills/:billId/pay route at :55 (r1 cited only the guard lines :51-54); no other change. The same reviewer rechecked r2 by field-by-field diff at origin/main 3c68a23450 and passed it. Gaps (from the r2 dossier): 6 partial (13266, 13279, 13271, 13260, 13277, 13274), 4 missing (13283, 13264, 13265, 13282); 0 covered. 10 kept + 19 bench = 29 O*NET tasks. The standalone shipment create route (POST shipments) has only the dormant marketplace web caller (marketplace/page.tsx:274, behind the marketplaceBrowsing gate in the hidden Community module), so it is not counted. Deferred modules are named deferred by the v1 gate and none is counted. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 43-9051.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor finding on r1 (the pay-bill cite bills.controller.ts:51-54 covered only the guard lines) was fixed in r2 (:51-55); no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-43-9051.00-L093-reviewer-sonnet-L093.json",
+          "result": "PASS",
+          "sha256": "2f25f51863bc2c41a126c1449db4c50e32ac531e357d313d4e8bc50c196414e3",
+          "payloadSha256": "2025c27b37048272edbe05ba42e4bf6ff26b35a6abf558f6c45e9625d96761a0",
+          "branchPath": "reviews/LEAN/REVIEW-43-9051.00-L093-reviewer-sonnet-L093.json",
+          "driveFileId": "1iOKp_F2ObvpRGXP5k2jsxXxQffROl5vZ",
+          "receiptSha256": "eba99b5155f4a11c7abc8b50e134f6facb57a18ae205ab6cfe84745dfa8190ca",
+          "receiptDriveFileId": "1DqlFl-7zMr6FYoK0G7Uhgdeax8__Kw40",
+          "note": "r1 PASS with one minor note on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9051.00-L093r2-reviewer-sonnet-L093.json",
+          "result": "PASS",
+          "sha256": "dc68d64c89ff203650fd6fafd1fd027bcdd1b728318213e22aa2f17d0358b52b",
+          "payloadSha256": "6f63ac0ea7461a680ac12aaf1d79e9155cedda8b386a42704b69ceb23804c23a"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L093-followups.json",
+    "sourceFile": "followups.json (batch folder L093; the only followups file of the batch, unchanged by r2; both r2 reviews name this sha256)",
+    "sha256": "8c4966afd17b9de8e855de9012cca41b6a0dcc19e82dabc9ababb5e2f0a020d9",
+    "driveFileId": "1DWTt0eJeHjcl8VLK236-PkMVZ8Li7kBu",
+    "receiptSha256": "36cf4efe803663f917806fc2f78c047f020a21e67b1e527307776a81d900a2e3",
+    "receiptDriveFileId": "1hobd4vNFNUPkWEV3nRcMsB6WtmNKPeV4",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up: FU-ATLAS-CONSIGNMENT-OUT (works placed with a gallery, shop or show, with per-work status, the commission and settlement, returns, and the show as a record); no code on main mentions consignment.",
+      "One amendment: ITEM-CUSTODY (L004): an office mailroom where the addressee is a team member, with an incoming log and routing, an outgoing log with postage charged to a client, a postage account, and reuse of Shipment.",
+      "There is no followups-r2. Cites were checked at origin/main 3c68a23450."
+    ]
+  },
+  "batchNotes": [
+    "27-1013.00 r1 was held by the same reviewer (row 10993 gave the upload type list as complete) and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. 43-9051.00 r1 passed with one minor (the pay-bill cite), fixed as r2; its entry keeps the r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "One new follow-up: FU-ATLAS-CONSIGNMENT-OUT (works placed with a gallery, shop or show, with per-work status, the commission and settlement, returns, and the show as a record); no code on main mentions consignment.",
+    "One amendment: ITEM-CUSTODY (L004): an office mailroom where the addressee is a team member, with an incoming log and routing, an outgoing log with postage charged to a client, a postage account, and reuse of Shipment.",
+    "There is no followups-r2. Cites were checked at origin/main 3c68a23450."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 184,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A107-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 186
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
