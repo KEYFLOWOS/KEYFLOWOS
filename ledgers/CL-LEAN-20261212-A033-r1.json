@@ -1,0 +1,130 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A033-r1",
+  "ledgerSequence": "A033",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L018",
+  "timestampUtc": "2026-12-12T04:03:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L018",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "41-4011.00",
+    "41-3041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "41-4011.00",
+      "title": "Sales Representatives, Wholesale and Manufacturing, Technical and Scientific Products",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L018",
+      "authorBatch": "L018",
+      "payload": {
+        "file": "LEAN-41-4011.00-L018.json",
+        "sha256": "544870740fe152701ccb97ee8d8feae04085206b69c8e989e5c65497874e5ec8",
+        "bytes": 37110,
+        "driveFileId": "14aBq3nSOW-xoS70QiNTP7_gpQDQs0W6C",
+        "receiptFile": "LEAN-41-4011.00-L018-receipt.json",
+        "receiptSha256": "a341e31de50d41588bb3b682f857ffda498f1c225a53c35e975b467fce6283a2",
+        "receiptDriveFileId": "1F66QZDMB4xAR9ZFa3Ep-mOh1FhV1fiJQ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L018",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-4011.00-L018-reviewer-sonnet-L018.json",
+        "sha256": "97d8d6d42c612b4081344b010c3cb085d52f4b6377c7174fddbf0c83b84141c2",
+        "branchPath": "reviews/LEAN/REVIEW-41-4011.00-L018-reviewer-sonnet-L018.json",
+        "driveFileId": "1R5ru9B7YGucdcpuW5gOaCfUrkLhxBC2d",
+        "receiptSha256": "f4da5e0bdb35b3b267c1948231293a4f83ee1c6bd941834ac25b64effab70127",
+        "receiptDriveFileId": "1ORZoS8SJI5tsMnJ8Af57EetbcZYA6zhe",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "Gap 11257: Booking has invoiceId and depositInvoiceId, but they are set only by the booking's own invoicing; the 'not linked to the sale's invoice' claim still holds.",
+          "The 'Customer account' record lists payment terms, credit limit and rating, which the product holds only as custom fields; roleAccessNote should say front desk has bookings write and crm read."
+        ]
+      }
+    },
+    {
+      "id": "41-3041.00",
+      "title": "Travel Agents",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L018",
+      "authorBatch": "L018",
+      "payload": {
+        "file": "LEAN-41-3041.00-L018.json",
+        "sha256": "7b798b12a447b581fcd1e0f4551802782510dc45a9442fb71239f4362d0eef96",
+        "bytes": 23195,
+        "driveFileId": "1-qm4ftE9-eCHwtur_IAkbirqezqEKLCx",
+        "receiptFile": "LEAN-41-3041.00-L018-receipt.json",
+        "receiptSha256": "2d9615ad48f6e9a6df528c9a872414801b454d27ccb7cd3435ff3078bc2f2d81",
+        "receiptDriveFileId": "1TqjEc0r9F0AzbsFey07JZHJQiwywzvFi"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L018",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-3041.00-L018-reviewer-sonnet-L018.json",
+        "sha256": "1670347453da35b68469b98b301ba3d4fe13048234b107078e6c4144c1d60cd7",
+        "branchPath": "reviews/LEAN/REVIEW-41-3041.00-L018-reviewer-sonnet-L018.json",
+        "driveFileId": "1NtmXNZ2pZaK-tmsB0e5j3dbbBnsU9J_q",
+        "receiptSha256": "d9116c992f572d0085c3459a71548b1019d36a4e91fd44b8ea03c5daf1b959f6",
+        "receiptDriveFileId": "1qau92QnafKoLpv-xo-hc8lU9XPGYVEcn",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "OQ-ALA-R9 is 'Client money (trust accounts) for professional services': it is the nearest open ruling, not the same question."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L018-followups.json",
+    "sourceFile": "followups.json (batch folder L018)",
+    "sha256": "3b62b55fa94c12b610d5905b0b8d69b829866ebecedd962764ab3df2b57b2edb",
+    "driveFileId": "1R_MeYQX0iSLbMgAnZF5dgLuyIA0waCaW",
+    "receiptSha256": "bad0677e11c27f7f1f506e2070591f281f22f786eb708f52decbbe05de8c7573",
+    "receiptDriveFileId": "1ihBgy6SS3w48qABm1xSPRFAHl_hThr9s",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 34,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A032-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 36
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

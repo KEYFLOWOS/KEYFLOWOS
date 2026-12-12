@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L018",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-3041.00-L018.json",
+  "sha256": "7b798b12a447b581fcd1e0f4551802782510dc45a9442fb71239f4362d0eef96"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK; origin/main is 8d25008ea. O*NET checked by script: all 8 tasks (all Core) match id, exact text, type, IM importance and both row numbers; the 11 tools rows match; relevance row 629 (A, 81.8) matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All path:line cites re-read and truthful. Statuses: 1 covered (738), 6 partial, 1 missing (743), 0 hidden-called-usable. 738 is covered: wishes live in business-defined custom fields (Settings > Custom fields page exists) and contact notes; the conversation is not a product duty. 743 missing is right: nothing issues or requests a carrier ticket; the only ticket code is Events and tickets, which is hidden; the Gmail send takes no attachment; document writes are hidden. Package products (category PACKAGE offered in the v1 product form), the supplier bill with vendor, due date and contactId, and the PARTIALLY_PAID payment path all exist as cited. The industry-template list (salon, fitness, photography, consulting, food, retail) is exact.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents quote. and contact. have real emitters and bridge forwarding; bill.* correctly excluded from the role; reservation.* and commission.* correctly declared as emitted by nothing (no literal on main); 'reservation.' hint routes to RESERVATION_AGENT (flow-router:37). roleAccess, approvals (limits null) and licensing (unknown, UNVERIFIED) are honest; T&T text states nothing as fact.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 737 and the follow-up say client money held for suppliers 'is owner question OQ-ALA-R9, open'. R9 exists and is open, but its text is 'Client money (trust accounts) for professional services: build it?', so it is the nearest open ruling, not the same question.",
+   "fix": "optional: say 'closest open ruling is OQ-ALA-R9 (client money for professional services)'"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L018",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-4011.00-L018.json",
+  "sha256": "544870740fe152701ccb97ee8d8feae04085206b69c8e989e5c65497874e5ec8"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK; origin/main is 8d25008ea (the author's base). O*NET checked by script against the pinned CSVs: all 33 tasks accounted for (19 listed + 14 out-of-scope = 21 Core + 12 Supplemental); every id, exact text, Task Type, IM importance and both row numbers match; the 11 tools rows match category and example; relevance row 631 (A, 81.9) and the three CSV sha prefixes match.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All path:line cites re-read on origin/main and truthful. Statuses are right: 2 covered (11241, 20612), 17 partial, 0 missing. 11241 and 20612 are the record-side duties and the product does them (contacts with company, industry, owner, price tier, status LEAD, source, import, custom fields defined on the v1 Settings > Custom fields page, notes, tasks, crm_view 'owned'). No partial row is really missing: 20611 and 11261 are the weakest, but a dated contact task and quote lines/notes do carry some of the duty. No hidden capability is called usable (Contracts, Helpdesk, Continental ops, Retainers, Campaigns, Social, Sales team, budgets, Procurement are all cited as hidden). Absolute claims checked and hold: log-communication has no web caller; B2B profile API (b2b-profiles) and serial-warranty API have no web caller; SendGmailMessageDto is to, subject, htmlBody only; no commission field except partner commissionRate (schema 8677); ContactTask has no recurrence; Quote and Invoice have no rep, delivery or deadline field.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents quote. and contact. have real emitters (commerce.service.ts quote.created/sent/rejected/accepted/viewed/stale; crm.service.ts contact.created and others) and are forwarded by the bridge (:33-34, :76); no ROLE_HINTS rule for either. warranty., installation. and contract.-as-service-contract are correctly not listed (no emitter; 'contract.' routes to CONTRACT_ADMINISTRATOR at flow-router:32). crm.deal.* normalises to 'deal.' (bridge strips 'crm.'), so the Advanced CRM note is right. Roadmap refs exist and say what is claimed: PACKET-MAP.md:305 H1-E1-IMPORT-ORDER-SCHEMA, :444 H1-E2-SERIAL-SCHEMA, :461 AFTERCARE-TRIGGERS, :466 H1-E2-WARRANTY-WEB, :486 H1-E3-DISPATCH-SCHEMA. roleAccess, approvals (limits null) and licensing (unknown, UNVERIFIED) are honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 11257 says the booking is 'not linked to the sale's quote or invoice'. Booking has invoiceId and depositInvoiceId (schema.prisma:3875-3880), but they are set only by the booking's own invoicing on completion (bookings.service.ts:1012), never to the sale's invoice from a quote conversion, so the claim holds in substance. A completed installation booking would also raise its own separate invoice.",
+   "fix": "optional: say 'not linked to the sale's quote or invoice (a completed booking raises its own invoice)'"
+  },
+  {
+   "severity": "minor",
+   "text": "The 'Customer account' record lists payment terms, credit limit and rating, which the product holds only as business-defined custom fields; 11241 is still fairly covered because those fields belong to 11240 and 20620, which are marked partial. roleAccessNote 'Front desk has crm read only' should read 'bookings write and crm read'.",
+   "fix": "optional wording"
+  }
+ ]
+}
