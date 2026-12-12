@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L001r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-5012.00-L001r2.json",
+  "sha256": "6eca22f782e162a9e7a54d9801428b8849ceec61d6809f7df074bb82db9141fd"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Checked clean: payload sha256 matches the instructed hash; lean_check LEAN_OK; r1->r2 diff fully accounted for by revision.changes (the booking.reminder line in ownedEventsNote and the sources.product re-pin to bdb9d351ea are covered by the 638 entry and the revision reason; no cited file changed between 8c73a95f9 and origin/main bdb9d351ea); O*NET fields (duties, types, importance, tools rows) unchanged from r1 and re-spot-checked against the pinned CSVs; WORK-LEDGER holds 359 FU rows and none of the drafted FU-ATLAS ids is filed.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Status changes verified against origin/main bdb9d351ea: 635 missing (automations 817-838, operations hubs 549-556, evidence 585-600 all defer-v1plus; sop.controller and automation.controller carry HiddenModuleWrites); 643 partial (quick sale and public store checkout are the D-263 'store' entry, v1-modules.ts:357-371; commerce code has no stockMovement write, invoice lines only whole-unit checked at commerce.service.ts:888-897). 638, 642, 20899 keep their status with hidden support removed (waitlist 244-252, purchase orders 658-673, Inventory page PO tab gated). Invoice call is at bookings.service.ts:727; reminder scheduler is Gmail-gated at 386-400; licensing text is UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Residual non-gap text still names hidden things: journey step 'Client books (online page, phone, WhatsApp ...)' (WhatsApp is a hidden module) and the 'Supply stock' record lists a 'purchase order' field (procurement hidden). These are trade-practice record/journey text, not product claims, so not a hold.",
+   "fix": "Optional: drop WhatsApp from the booking-channel list and mark the purchase-order field as v1.5."
+  }
+ ]
+}

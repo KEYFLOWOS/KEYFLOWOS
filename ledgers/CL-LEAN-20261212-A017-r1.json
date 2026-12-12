@@ -1,0 +1,131 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A017-r1",
+  "ledgerSequence": "A017",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L001r2",
+  "timestampUtc": "2026-12-12T02:09:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section and 'Correcting a certified lean dossier (revision)': LEAN_OK + one independent PASS review of the full revision",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L001r2",
+  "revisionOf": "L001",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-5012.00",
+    "43-3031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-5012.00",
+      "title": "Hairdressers, Hairstylists, and Cosmetologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L001r2",
+      "authorBatch": "L001r2",
+      "payload": {
+        "file": "LEAN-39-5012.00-L001r2.json",
+        "sha256": "6eca22f782e162a9e7a54d9801428b8849ceec61d6809f7df074bb82db9141fd",
+        "bytes": 24266,
+        "driveFileId": "1dqvHEo1JE-TjOc9FMLMBbPHbUKQtJUN7",
+        "receiptFile": "LEAN-39-5012.00-L001r2-receipt.json",
+        "receiptSha256": "a16c8f572e02b5470eb71eada127e5e01439985e07e34dc06639160ce3ffece4",
+        "receiptDriveFileId": "1wZDwxLp_TErXpI_5QpXLCmj6yY-ogi3p"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L001r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-5012.00-L001r2-reviewer-sonnet-L001r2.json",
+        "sha256": "f60b9135cd1cea25937ffc90d433cd06e29b036ff49456f9b61b038f4d9a7b1c",
+        "branchPath": "reviews/LEAN/REVIEW-39-5012.00-L001r2-reviewer-sonnet-L001r2.json",
+        "driveFileId": "1T9Bu-qms4VJjASPH_03mhd0A03O4ZTIC",
+        "receiptSha256": "2cd37d3bfe6ab9c1d2b53910336b946df558f4e1b55764ae61484d931ddf29a3",
+        "receiptDriveFileId": "16KxE9zrNLUWA-8ke_CNOCONguqduOgkH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A015-r1.json",
+        "payloadSha256": "664efdb331c31f006edbf8fc0fd3ebd35178135c754f1ddf58d3d1309ca9790f",
+        "reason": "v1 visibility: rows relied on capabilities v1 hides (V1_HIDDEN_MODULES, D-263); plus L001 review minors"
+      }
+    },
+    {
+      "id": "43-3031.00",
+      "title": "Bookkeeping, Accounting, and Auditing Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L001r2",
+      "authorBatch": "L001r2",
+      "payload": {
+        "file": "LEAN-43-3031.00-L001r2.json",
+        "sha256": "bc497d3b05658ed940e234a21e8cd58cdd419455e1e1e7e195a54f5168e36d93",
+        "bytes": 23665,
+        "driveFileId": "1HUtV15bDl8UhDZqtM5E46pQBnHoBq-mU",
+        "receiptFile": "LEAN-43-3031.00-L001r2-receipt.json",
+        "receiptSha256": "8b1c592e59993d1b0f808d8f4b831a312466b07d875285c44b6c5e067e5095f2",
+        "receiptDriveFileId": "1PhfMnK1PZein8RHhWFWzAqUljSo7n_5A"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L001r2",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-3031.00-L001r2-reviewer-sonnet-L001r2.json",
+        "sha256": "a994bff46d8941aee7cf8e1a9a7e5248a5ecc4a7ec0100d603f8370b4275bc1f",
+        "branchPath": "reviews/LEAN/REVIEW-43-3031.00-L001r2-reviewer-sonnet-L001r2.json",
+        "driveFileId": "1b0_6PqQZrDSVKjWiiV3HvOxTr7aIurQA",
+        "receiptSha256": "bbdf105fb6b4cdb34aa18fab1c6e07c593021d5268f25a049bac82c3ecefab5d",
+        "receiptDriveFileId": "1-jNFKtCuQPRu5jEkcE9cmifWQMY044C1",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A015-r1.json",
+        "payloadSha256": "d918f8538f7c2b4f1bf1ce9e189d144aad443e7edd83fc56a8f77759e3eb2652",
+        "reason": "v1 visibility: rows relied on capabilities v1 hides (V1_HIDDEN_MODULES, D-263); plus L001 review minors"
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L001r2-followups.json",
+    "sourceFile": "followups.json (batch folder L001r2)",
+    "sha256": "7e68baf5f575928598ee4935c1604f5c04cd90a19924e41a0eacd90cd986eeb8",
+    "driveFileId": "1AhqxhKJHKbTYJecjPUSqMMVyBwSFx9mR",
+    "receiptSha256": "6bc80930c04c7816245f9490cf377af0e58289760ee5cc90ad87fcdb92131481",
+    "receiptDriveFileId": "1UYu45VfKrMwcjO9e0FfIFBkF4ptwICbT",
+    "supersedesFollowups": "LEAN-L001-followups.json",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 0,
+    "leanSuperseded": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 4,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A016-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 4
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false,
+    "priorLedgerEdited": false
+  }
+}

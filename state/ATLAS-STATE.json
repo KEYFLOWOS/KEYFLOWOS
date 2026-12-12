@@ -40,7 +40,8 @@
   "CL-ADMIT-20261212-A013-r1.json",
   "CL-ADMIT-20261212-A014-r1.json",
   "CL-LEAN-20261212-A015-r1.json",
-  "CL-LEAN-20261212-A016-r1.json"
+  "CL-LEAN-20261212-A016-r1.json",
+  "CL-LEAN-20261212-A017-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -545,6 +546,14 @@
   },
   {
    "file": "CL-LEAN-20261212-A016-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261212-A017-r1.json",
    "before": 705,
    "after": 705,
    "admitted": 0,

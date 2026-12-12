@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L001r2",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3031.00-L001r2.json",
+  "sha256": "bc497d3b05658ed940e234a21e8cd58cdd419455e1e1e7e195a54f5168e36d93"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Checked clean: payload sha256 matches the instructed hash; lean_check LEAN_OK; r1->r2 diff fully accounted for by revision.changes (the booking.reminder line in ownedEventsNote and the sources.product re-pin to bdb9d351ea are covered by the 638 entry and the revision reason; no cited file changed between 8c73a95f9 and origin/main bdb9d351ea); O*NET fields (duties, types, importance, tools rows) unchanged from r1 and re-spot-checked against the pinned CSVs; WORK-LEDGER holds 359 FU rows and none of the drafted FU-ATLAS ids is filed.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Status changes verified: 18561 missing (payroll defer-v1plus V1.2, v1-modules.ts:256-276; payroll.controller page hidden); 2507 missing (expense budgets V1.2, 279-286). 2486, 2500, 2505, 2506 keep partial with hidden support dropped (accounting periods 315-322, recurring journals 324-331, continental_ops 342-353, automations 817-838). 2500: the receipts table is written only by PaymentReceiptService, used only by continental-ops (receipt.controller.ts is @HiddenModuleWrites('continental_ops')); no other server code creates Receipt rows; invoice.paid listener only emails. Payment cite (schema 3689-3699, recordPayment commerce.controller.ts:2026-2028) is exact. licensing.required is \"unknown\". Bank import, rules, reconciliation, bills, accountant export are not in V1_HIDDEN_MODULES.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Journey steps still say 'Prepare payroll inputs' and 'close the period' (both v1-hidden) and records include a payroll-adjacent flow; these are trade-practice journey text, with the gaps rows correctly stating the v1 gate, so not a hold.",
+   "fix": "Optional: annotate those two journey steps as 'not in v1'."
+  }
+ ]
+}
