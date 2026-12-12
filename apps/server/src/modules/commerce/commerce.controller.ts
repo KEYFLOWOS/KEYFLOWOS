@@ -806,8 +806,7 @@ export class CommerceController {
    * scope admits no one the owner rule refuses.
    * GET .../document-templates above stays open to every member.
    */
-  @UseGuards(AuthGuard, BusinessGuard, PlanLimitGuard)
-  @RequirePlanLimit('custom_branding')
+  @UseGuards(AuthGuard, BusinessGuard)
   @Patch('businesses/:businessId/document-templates')
   async setDocumentTemplate(
     @Param('businessId') businessId: string,

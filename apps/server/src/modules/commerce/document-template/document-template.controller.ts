@@ -2,6 +2,7 @@ import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards } f
 import { AuthGuard } from '../../../core/auth/auth.guard';
 import { BusinessGuard } from '../../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../../core/auth/module-scope.guard';
+import { PlanLimitGuard, RequirePlanLimit } from '../../subscriptions/plan-limit.guard';
 import { CrmRateLimit, CrmRateLimitGuard } from '../../crm/guards/rate-limit.guard';
 import { DocumentTemplateService } from './document-template.service';
 import { CreateDocumentTemplateDto } from './dto/create-document-template.dto';
@@ -20,16 +21,18 @@ export class DocumentTemplateController {
   }
 
   @Post('businesses/:businessId')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
   @RequireModuleScope('revenue', 'write')
+  @RequirePlanLimit('custom_branding')
   @CrmRateLimit(30, 60_000)
   async create(@Param('businessId') businessId: string, @Body() dto: CreateDocumentTemplateDto) {
     return this.service.create(businessId, dto);
   }
 
   @Patch('businesses/:businessId/:id')
-  @UseGuards(BusinessGuard, ModuleScopeGuard)
+  @UseGuards(BusinessGuard, ModuleScopeGuard, PlanLimitGuard)
   @RequireModuleScope('revenue', 'write')
+  @RequirePlanLimit('custom_branding')
   @CrmRateLimit(30, 60_000)
   async update(@Param('businessId') businessId: string, @Param('id') id: string, @Body() dto: UpdateDocumentTemplateDto) {
     return this.service.update(businessId, id, dto);
