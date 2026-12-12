@@ -233,7 +233,7 @@ export class KeyCortexContextService {
             where: { businessId, status: 'PAID' },
             _sum: { total: true },
           })
-          .then((r) => r._sum?.total ?? 0),
+          .then((r) => Number(r._sum?.total ?? 0)),
 
         this.prisma.client.contact.count({
           where: { businessId, status: 'active' as any },

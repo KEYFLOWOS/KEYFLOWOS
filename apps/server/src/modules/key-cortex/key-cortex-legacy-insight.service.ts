@@ -204,7 +204,7 @@ Generate insights in this JSON format:
 
       const totalInvoiceValue = invoices
         .filter((i: any) => i.status === 'sent' || i.status === 'paid')
-        .reduce((sum: any, i: any) => sum + (i.total || 0), 0);
+        .reduce((sum: any, i: any) => sum + Number(i.total ?? 0), 0);
 
       const overdueInvoices = invoices.filter(
         (i: any) =>
@@ -212,7 +212,7 @@ Generate insights in this JSON format:
       );
 
       const overdueValue = overdueInvoices.reduce(
-        (sum: any, i: any) => sum + (i.total || 0),
+        (sum: any, i: any) => sum + Number(i.total ?? 0),
         0,
       );
 

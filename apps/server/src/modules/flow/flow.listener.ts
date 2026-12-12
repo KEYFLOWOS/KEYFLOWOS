@@ -152,7 +152,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       JSON.stringify({
         event: 'invoice.paid',
         invoiceId: payload.invoice.id,
-        total: payload.invoice.total,
+        total: Number(payload.invoice.total),
         currency: payload.invoice.currency,
         contactId: payload.invoice.contact?.id,
       }),
@@ -163,7 +163,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       type: 'invoice.paid',
       title: 'Invoice Paid',
       body: `Invoice ${payload.invoice.invoiceNumber ?? payload.invoice.id.slice(-6).toUpperCase()} has been paid.`,
-      data: { invoiceId: payload.invoice.id, total: payload.invoice.total },
+      data: { invoiceId: payload.invoice.id, total: Number(payload.invoice.total) },
     }).catch((e) => this.logger.error('Failed to create notification', e));
   }
 
@@ -228,7 +228,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       : 1;
     await this.sendCustomerNotification(payload.businessId, 'invoice_overdue', inv.contact, {
       invoiceNumber: inv.invoiceNumber ?? inv.id.slice(-6).toUpperCase(),
-      total: inv.total,
+      total: Number(inv.total),
       currency: inv.currency,
       dueDate: inv.dueDate,
       invoiceUrl: await this.customerInvoiceUrl(inv.id, payload.businessId, { retryOnceOnConflict: true }),
@@ -358,7 +358,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
     try {
       const milestone = await this.financialCopilot.checkRevenueMilestoneOnPayment(
         payload.businessId,
-        payload.invoice.total,
+        Number(payload.invoice.total),
       );
       if (milestone) {
         await this.createNotification({
@@ -505,7 +505,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
     const inv = payload.invoice;
     await this.sendCustomerNotification(payload.businessId, 'invoice_sent', inv.contact, {
       invoiceNumber: inv.invoiceNumber ?? inv.id.slice(-6).toUpperCase(),
-      total: inv.total,
+      total: Number(inv.total),
       currency: inv.currency,
       dueDate: inv.dueDate,
       items: inv.items,
@@ -521,7 +521,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       inv.contact,
       {
         invoiceNumber: inv.invoiceNumber ?? inv.id.slice(-6).toUpperCase(),
-        total: inv.total,
+        total: Number(inv.total),
         currency: inv.currency,
         paidAt: inv.paidAt ?? new Date(),
       },
@@ -552,7 +552,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       inv.contact,
       {
         invoiceNumber: inv.invoiceNumber ?? inv.id.slice(-6).toUpperCase(),
-        total: payload.amount ?? inv.total,
+        total: Number(payload.amount ?? inv.total),
         currency: payload.currency ?? inv.currency,
         paidAt: new Date(),
       },
@@ -686,7 +686,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
 
           await this.sendCustomerNotification(inv.businessId, 'invoice_due_soon', inv.contact, {
             invoiceNumber: inv.invoiceNumber ?? inv.id.slice(-6).toUpperCase(),
-            total: inv.total,
+            total: Number(inv.total),
             currency: inv.currency,
             dueDate: inv.dueDate,
             invoiceUrl,
@@ -773,7 +773,7 @@ export class FlowListener implements OnModuleInit, OnModuleDestroy {
       inv.contact,
       {
         invoiceNumber: inv.invoiceNumber ?? inv.id.slice(-6).toUpperCase(),
-        total: payload.amount ?? inv.total,
+        total: Number(payload.amount ?? inv.total),
         currency: payload.currency ?? inv.currency,
         retryUrl,
         errorMessage: payload.error,

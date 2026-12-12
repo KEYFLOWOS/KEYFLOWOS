@@ -1692,7 +1692,7 @@ export class ExpensesService {
         for (const item of svcInvoiceItems) {
           const sid = item.productId ? productIdToServiceId.get(item.productId) : undefined;
           if (sid && byService[sid]) {
-            byService[sid].revenue += item.total;
+            byService[sid].revenue += Number(item.total);
           }
         }
       }

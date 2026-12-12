@@ -545,7 +545,7 @@ export class KeyProactiveEngineService {
         },
         _sum: { total: true },
       });
-      return result._sum?.total ?? 0;
+      return Number(result._sum?.total ?? 0);
     } catch {
       return 0;
     }

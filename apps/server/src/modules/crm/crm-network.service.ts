@@ -428,9 +428,9 @@ export class CrmNetworkService {
     await runForTenant(businessId, async () => {
     try {
       if ((await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') return;
-      const { edges, bumped } = await this.bumpReferrersOf(businessId, contactId, invoiceId, payload?.invoice?.total);
+      const { edges, bumped } = await this.bumpReferrersOf(businessId, contactId, invoiceId, payload?.invoice?.total != null ? Number(payload.invoice.total) : undefined);
       if (bumped > 0 && (await this.invoiceStatus(businessId, invoiceId)) !== 'PAID') {
-        await this.takeBackDealWonBumps(businessId, invoiceId, null, payload?.invoice?.total);
+        await this.takeBackDealWonBumps(businessId, invoiceId, null, payload?.invoice?.total != null ? Number(payload.invoice.total) : undefined);
       }
       // Refresh the business-level community reputation score so the
       // referrals-converted signal is reflected when contact referrals
@@ -476,7 +476,7 @@ export class CrmNetworkService {
     try {
       const status = await this.invoiceStatus(businessId, invoiceId);
       if (status == null || status === 'PAID') return;
-      const reversed = await this.takeBackDealWonBumps(businessId, invoiceId, payload?.previousStatus ?? null, payload?.invoice?.total);
+      const reversed = await this.takeBackDealWonBumps(businessId, invoiceId, payload?.previousStatus ?? null, payload?.invoice?.total != null ? Number(payload.invoice.total) : undefined);
       let reapplied = 0;
       if (reversed > 0) {
         const now = await this.db.invoice.findFirst({
@@ -484,7 +484,7 @@ export class CrmNetworkService {
           select: { status: true, contactId: true, total: true },
         });
         if (now?.status === 'PAID' && now.contactId) {
-          reapplied = (await this.bumpReferrersOf(businessId, now.contactId, invoiceId, now.total)).bumped;
+          reapplied = (await this.bumpReferrersOf(businessId, now.contactId, invoiceId, Number(now.total))).bumped;
         }
       }
       if (reversed > 0 || reapplied > 0) {

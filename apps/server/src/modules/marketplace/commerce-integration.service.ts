@@ -1185,7 +1185,7 @@ export class CommerceIntegrationService {
         : Promise.resolve(null),
     ]);
 
-    const margin = invoices.reduce((s, i) => s + (i.total ?? 0), 0) -
+    const margin = invoices.reduce((s, i) => s + Number(i.total ?? 0), 0) -
       expenses.reduce((s, e) => s + Number(e.amount ?? 0), 0);
 
     return {

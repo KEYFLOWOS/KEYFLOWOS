@@ -2053,7 +2053,7 @@ Return JSON array of emerging themes:
       });
 
       const paidInvoices = invoices.filter((i: { status: string }) => i.status === 'paid');
-      const totalRevenue = paidInvoices.reduce((s: number, i: { total: number }) => s + i.total, 0);
+      const totalRevenue = paidInvoices.reduce((s: number, i: { total: number | { toNumber(): number } }) => s + Number(i.total), 0);
       const avgMonthly = totalRevenue / 5; // 5 months baseline
 
       return {
@@ -2079,7 +2079,7 @@ Return JSON array of emerging themes:
       });
 
       const paidInvoices = invoices.filter((i: { status: string }) => i.status === 'paid');
-      const totalRevenue = paidInvoices.reduce((s: number, i: { total: number }) => s + i.total, 0);
+      const totalRevenue = paidInvoices.reduce((s: number, i: { total: number | { toNumber(): number } }) => s + Number(i.total), 0);
 
       return {
         total_revenue: totalRevenue,

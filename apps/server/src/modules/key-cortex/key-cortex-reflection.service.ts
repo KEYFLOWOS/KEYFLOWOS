@@ -1074,7 +1074,7 @@ Return JSON: { "actualOutcome": "string", "delta": number } where delta is -1 to
             where: { businessId, createdAt: { gte: since } },
             select: { total: true, paidAt: true },
           });
-          return invoices.map((i: { total: number; paidAt: Date | null }) => (i.paidAt ? 1 : 0) * i.total);
+          return invoices.map((i: { total: number | { toNumber(): number }; paidAt: Date | null }) => (i.paidAt ? 1 : 0) * Number(i.total));
         }
         case 'support_tickets': {
           const tickets = await this.prisma.client.supportTicket

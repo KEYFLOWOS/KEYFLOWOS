@@ -262,14 +262,14 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
     }
     for (const [contactId, group] of contactInvoiceGroups.entries()) {
       if (group.length >= 2) {
-        const total = group.reduce((sum, inv) => sum + (inv.total ?? 0), 0);
+        const total = group.reduce((sum, inv) => sum + Number(inv.total ?? 0), 0);
         patterns.push({
           id: `overdue_cluster_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
           category: 'overdue_invoice_cluster',
           severity: 'critical',
           title: `Repeat late payer detected`,
           description: `${group.length} overdue invoices totaling ${total}. This customer may need a payment plan or collection follow-up.`,
-          affectedEntities: group.map((inv) => ({ type: 'invoice', id: inv.id, label: `Overdue: ${inv.total}` })),
+          affectedEntities: group.map((inv) => ({ type: 'invoice', id: inv.id, label: `Overdue: ${Number(inv.total)}` })),
           confidence: 0.85,
           suggestedAction: 'Send payment reminder and consider payment plan',
           suggestedTool: 'commerce_send_payment_reminder',
@@ -288,8 +288,8 @@ export class PatternDetectorService implements OnModuleInit, OnModuleDestroy {
       const now14 = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000);
       return d >= now14 && d < now7;
     });
-    const thisWeekRevenue = thisWeekInvoices.reduce((sum, inv) => sum + (inv.total ?? 0), 0);
-    const lastWeekRevenue = lastWeekInvoices.reduce((sum, inv) => sum + (inv.total ?? 0), 0);
+    const thisWeekRevenue = thisWeekInvoices.reduce((sum, inv) => sum + Number(inv.total ?? 0), 0);
+    const lastWeekRevenue = lastWeekInvoices.reduce((sum, inv) => sum + Number(inv.total ?? 0), 0);
     if (lastWeekRevenue > 0 && thisWeekRevenue < lastWeekRevenue * 0.8) {
       const drop = Math.round(((lastWeekRevenue - thisWeekRevenue) / lastWeekRevenue) * 100);
       patterns.push({

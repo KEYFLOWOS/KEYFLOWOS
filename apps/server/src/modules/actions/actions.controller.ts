@@ -67,7 +67,7 @@ export class ActionsController {
       executed: false,
       message: `Receipt prepared for invoice ${invoice.invoiceNumber ?? invoice.id}`,
       contactEmail: contactEmail ?? null,
-      total: invoice.total,
+      total: Number(invoice.total),
       currency: invoice.currency,
     };
   }

@@ -693,13 +693,13 @@ export class AutomationExecutorService {
     await this.executePlaybooks(payload.businessId, 'invoice.paid', {
       contactId: inv.contact?.id,
       invoiceId: inv.id,
-      total: inv.total,
+      total: Number(inv.total),
       trigger: 'invoice.paid',
     });
     await this.executeFlows(payload.businessId, 'invoice.paid', {
       contactId: inv.contact?.id,
       invoiceId: inv.id,
-      total: inv.total,
+      total: Number(inv.total),
       trigger: 'invoice.paid',
     });
 

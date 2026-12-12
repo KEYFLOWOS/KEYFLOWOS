@@ -542,8 +542,8 @@ export class KeyCortexInsightService {
         .filter((i) => i.status === InvoiceStatus.PARTIALLY_CREDITED)
         .map((i) => i.id);
       const creditedOf = await this.appliedCreditsByInvoice(businessId, creditedIds);
-      const billedOf = (inv: { id: string; total: number | null; status: InvoiceStatus }): number => {
-        const total = inv.total || 0;
+      const billedOf = (inv: { id: string; total: number | { toNumber(): number } | null; status: InvoiceStatus }): number => {
+        const total = Number(inv.total ?? 0);
         if (inv.status !== InvoiceStatus.PARTIALLY_CREDITED) return roundMoney(total);
         return fromCents(Math.max(0, toCents(total) - toCents(creditedOf.get(inv.id) ?? 0)));
       };
@@ -743,8 +743,8 @@ export class KeyCortexInsightService {
               .filter((inv) => !NON_REVENUE_STATUSES.has(inv.status))
               .map((inv) =>
                 inv.status === InvoiceStatus.PARTIALLY_CREDITED
-                  ? fromCents(Math.max(0, toCents(inv.total) - toCents(creditedOf.get(inv.id) ?? 0)))
-                  : inv.total,
+                  ? fromCents(Math.max(0, toCents(Number(inv.total)) - toCents(creditedOf.get(inv.id) ?? 0)))
+                  : Number(inv.total),
               ),
           );
           const recoveryValue = roundMoney(custTotalRevenue * 0.3);

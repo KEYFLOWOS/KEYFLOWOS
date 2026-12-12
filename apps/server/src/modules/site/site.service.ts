@@ -463,7 +463,7 @@ export class SiteService {
         inPeriod: invoicesInPeriod,
       },
       revenue: {
-        inPeriod: paidInvoices.reduce((sum, inv) => sum + (inv.total ?? 0), 0),
+        inPeriod: paidInvoices.reduce((sum, inv) => sum + Number(inv.total ?? 0), 0),
       },
     };
   }

@@ -84,7 +84,7 @@ export class SalesTeamService {
         select: { total: true, currency: true },
       });
 
-      const revenue = invoices.reduce((sum, inv) => sum + (inv.total ?? 0), 0);
+      const revenue = invoices.reduce((sum, inv) => sum + Number(inv.total ?? 0), 0);
       reps.push({
         id: s.id,
         name: s.name,
