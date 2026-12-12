@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L135",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1223.00-L135.json",
+  "sha256": "f96cbe487b8c02429d6ac0b49d23dd883610319a76df473b194a6eb3cabd1669"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "98159f644c6bd295a3e9187a0abdcef676db77bc02cb959660c3f1821305643f"
+ },
+ "result": "PASS",
+ "checked": "Psychiatrists 29-1223.00. Hash verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 12 tasks (task_statements.csv:9135-9146, all Core, no Supplemental), text, Task ID, row numbers and IM values (task_ratings.csv 79911-80010) match; ranks 1828 first, 1830 second, 1829 third, 1838 lowest reproduce; 31 software rows 23230-23260, the 8 listed tools match, Hot rows 23236, 23239, 23246-23250 and no In Demand; emerging_tasks.csv:184-185 and occupation_data.csv:456 match. Product: origin/main fetched, still 0c7e9a74ba; extracted the tree and verified all 140 distinct path:line cites exist within file length, then read about 90 of them (crm 600-606, 1042-1045, 1279-1282, 395-397; bookings.controller 138-207, 539-542; calendar 448-450; approval-request.service 15-25, 103-122; approval.controller 134-135; documents.controller 21, 36, 71-72; team/page.tsx 113-126, 615; nav-config 82, 216-220, 270-290, 335; v1-modules ranges for crm_network, community/Learn, connectors, portal; booking emits 691, 713, 735, 760, 1939 and bridge :32; rebook 42 days; review-solicitation 38-66, 132-145, 262-271; Do Not Contact 465-468, 489-492; Post-Booking Feedback and Suggest rebooking tasks; consent service, omnichannel cast, ConsentRecord comment, recordConsent with no web caller; caregiver route with 0 web lines; healthcare-privacy 477-486, types:81, controller 54-55, 72-73; asset registry and reminder-on-create; document taxonomy 224 and 302; approval records time only; custom-field nine types; uploads list among others; D-381, D-395, D-396 (1) and (5), OQ-A2-02, -03, -07, OQ-ALB-01 and FU-REVIEW-REQUEST-CONSENT at the cited ledger lines). Search counts reproduced by script over 3,368 files: psychiatr 0, psychotherap 0, next of kin 0, mental health 1, therapist 14 in MECHANISM-MAP.json only, prescri 22 in 3 files, guardian 2, caregiver 0 in apps/web. Onboarding matcher replayed for the 11 phrases: Consulting for all but 'counselling and therapy' (Retail, via 'sell'). Rating: 12 rows, 0 covered, 1 partial (1830), 11 missing, recounted by script and equal to the stated ids. 1830 tested against L124r2 276 (partial), L125r2 22819 (partial, 'record, process and maintain patient data'), L129r2 17212 (missing, histories only), L130r2 18524 (partial) and L133r2 19238 (missing, no non-clinical half): the partial is consistent with L125r2 22819 and the stated reverse check against 17212 is sound. Hidden modules (crm_network, community/Learn, connectors, portal) are used only as not counted. roleAccess: document generator only for the owner who holds operations write and settings read; nurse has operations read and no generator; Time Off filing needs operations write; filing levels correct. ownedEvents ['booking.'] has real emitters; ownedEventsNote ties the review email to a contact email and 'whatever the price', not to price. No named statute, board rule, medical licence or 'regulated' claim: the Medical Board appears only as D-396 (5)'s owner fact, ttNote and licensing UNVERIFIED. Truncation scan of all 53 long strings: none. followups.json (sha256 98159f64...): rows [] and one amendsDrafts entry. Searched WORK-LEDGER.json on 0c7e9a74ba (106 in_flight, 361 follow_ups, 171 owner_queue) by script: psychiatr, mental, mobile home, manufactured, modular, prefab, plumb, prescri, guardian find no row; work order 5, trailer 1, install 3, leak 5, counsel 8 reproduce as the author lists them. Indexed 209 followups files (lean-L001 to L134 plus L001r2) = 637 row and amendment entries plus the research file, none of them a unit moved between sites, sections with serials or a set-up checklist. The author's psychiatrists claim that every gap is a ruling or an existing draft holds: L129 SENSITIVE-SERVICE-FOLLOWUPS, L050 REPEAT-BOOKING, L013 MEETING-SCHEDULE, L104 JOINT-SESSION and SLIDING-FEE-SCALE, L004 STAFF-FILE, L031 INDUSTRY-MATCH-SUBSTRING and L006 BOOKING-REASSIGN exist in their named batches with the described subject, and the 12 planned items exist and are todo at the cited plan lines. No new row and no amendment is accepted.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Journey step 2 and step 4 decision questions are labelled '(author judgement)' and approvals row 1 says '(clinical decision, outside KEYFLOW)'; the brief asks clinical branches and approvals to be labelled 'clinical; author judgement'. The content states no clinical rule and ttNote says none was checked, so nothing is invented.",
+   "fix": "Write 'clinical; author judgement' on the two journey decisions and on approvals row 1."
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] lists the booking status as '(confirmed, completed, cancelled, no-show)' without 'including'; BookingStatus also has Pending and Unconfirmed (schema.prisma:3862). The roleAccessNote cites team/page.tsx:582-589 for the Front desk preset having no revenue access; that range is the permission grid, and the preset text is at team/page.tsx:139 (the fact is true).",
+   "fix": "Say 'including confirmed, completed, cancelled and no-show'; cite team/page.tsx:139 for the preset."
+  },
+  {
+   "severity": "note",
+   "text": "Rows 1829, 1834 and 1837 name MD-PARTY-ROLES-DESIGN, S3-E7 consent items and MD-INT-CONTRACT-DESIGN but not L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) (referrals in and out with the participant's consent to share with the receiving agency). It is not required: the clinical content is excluded by D-395 and D-396 (1), and the sentence that every gap is restricted by ruling or held by a draft, filed row or planned item stays true.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all statuses are truthful and no absolute product claim is contradicted ('no web caller' for the caregiver, contact-link, consent-write and healthcare-privacy routes, '0 lines' counts, 'nothing in v1 stops clinical text', 'API-only'); the Gmail composer is correctly called rich text; calendar_event.* is correctly not matched by /^calendar\\./; money limits are described correctly (Autonomy enforced on KEY, Authority Grants stored not enforced).",
+   "fix": "none"
+  }
+ ]
+}

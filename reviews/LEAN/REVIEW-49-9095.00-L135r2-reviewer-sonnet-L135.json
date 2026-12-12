@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L135",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9095.00-L135r2.json",
+  "sha256": "75abb34fdd7d1add2b660d5dbb608e4f47c9f79592b6c2409c27a2140c556539"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b83c51c5830411c1724d15f6e39cf6f7e12c4f97ca8d3ff6ee046ec469a71684"
+ },
+ "priorReview": {
+  "file": "review/REVIEW-49-9095.00-L135-reviewer-sonnet-L135.json",
+  "sha256": "40b9a324db76d8e2342cc2edbdc19489e32f0fbb9ea694333e2fe63d2b235d5c",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Installers 49-9095.00 r2. Delta recheck by script of r2 against r1 (flattened field diff), pin 0c7e9a74ba (origin/main refetched, unchanged), lean_check LEAN_OK. Absolute-word scan of every changed string: only 'new here only' and the pre-existing reasoned 'no ... ' statements; no new absolute claim. The only differing fields are batch, authorSession, derivedFrom, timing/r2Utc, revision (reason and 5 changes, each matching a real diff), scopeStatement, productGapsNote and the followUp of rows 13879, 13878 and 13881 (and the product text of 13879). Searches restated with exact case-insensitive patterns and the file set and rerun by me over 3,368 files: 'mobile home', 'manufactured (home|housing|building)', 'modular (home|unit|building)', 'prefab', 'gas line', 'tie-?down' all 0; trailer 1, plumbing 1, '\\\\bleak' 132 lines in 53 files, 1 after the filter, as stated. followups-r2.json differs from r1 only in batch, authorSession, writtenUtc, revisionNote and amendsDrafts: the FU-ATLAS-WORK-ORDER amendment now lists L092 point (1) (restated by L120 point (3)), L092 point (3), L064 and L114 as already held, and claims as new only two sites on one job with move date and transport, a home of sections each with its own serial, and the typed set-up checklist in the L114 shape; I reread L092 and L120 and the overlap on the unit's current site is gone (the set-up site becomes the current site under L092 (1)). Statuses unchanged (0 covered, 1 partial 13883, 9 missing, recounted); rows, roleAccess, approvals, ownedEvents and licensing untouched.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Every r1 minor is fixed and nothing else changed; the 13884 note stands as an author-disclosed divergence from L108r2 13793, not a defect.",
+   "fix": "none"
+  }
+ ]
+}

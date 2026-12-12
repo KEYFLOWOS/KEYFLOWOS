@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L135",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9095.00-L135.json",
+  "sha256": "d9888f46a307dfc8af94b34a9f80a25ce825659d04ec94196fc7a346f51765d6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "98159f644c6bd295a3e9187a0abdcef676db77bc02cb959660c3f1821305643f"
+ },
+ "result": "PASS",
+ "checked": "Manufactured building and mobile home installers 49-9095.00. Hash verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: 14 tasks (task_statements.csv:15706-15719, 10 Core 15706-15715 and 4 Supplemental 15716-15719); the 10 listed rows match text, Task ID, row numbers and IM values (task_ratings.csv 137943-138060); the 3 software rows 29991-29993 match, Hot only 29992, no In Demand; no emerging task; occupation_data.csv:822 matches. Product on 0c7e9a74ba (still origin/main): all 100 distinct path:line cites exist within file length and about 70 were read (Booking schema 3862-3886 with one staffId, one location and latLng, notes 3883; no multi-staff booking field; booking-form.tsx:245 staff required; clash check bookings.service.ts:1359-1373; quote create 1291-1298, public accept 1254-1263, convert 1359-1363, quotes-panel 716-735; QuoteItem 3592-3597; InventoryStock 5844-5856, inventory add storefront write 162-163, adjust with reasonCode 531-542, Free plan warehouses 0 at plans.ts:357; bills.controller 26-31, 51-56 expenses write; PO and Time Off filing levels; Asset Registry License at content write with settings door; document generator operations write and its read route operations read at :36; Booking.invoiceId written at bookings.service.ts:1012 and :2555 with no other booking write; completion invoice only for a priced service; uploads wording 'include ... not a complete list'; Staff preset facts; v1-modules ranges for projects, procurement, suppliers, contracts, portal). Searches reproduced over 3,368 files: mobile home, manufactured home, prefab, tie-down, gas line, 'manufactured (home|housing|building)' and 'modular (home|unit|building)' all 0; trailer 1 (pdf-builder.ts:134); plumbing 1 (calendar-sync comment); leak as a word start 132 lines in 53 files, 1 left after the water/pipe/roof/plumb/gas/repair/hvac/refrig filter (vitest.unit.config.ts:32). Matcher replayed for the 11 installer phrases: all Consulting. Rating recounted by script: 10 rows, 0 covered, 1 partial (13883), 9 missing, equal to the stated ids. 13883 consistent with L126r2 13779, L108r2 13796 and L111 11425 (estimates partial); the missing install, repair and test rows are consistent with L131r2 47-2221.00 and 47-4021.00 (A145, install and erect rows all missing) and L111; the reverse check on 13884 is stated (see findings). Hidden modules used only as not counted. roleAccess: crew has operations read and no generator, the owner and estimator holds operations write, settings read and content write; filing levels (PO at expenses write, decided at operations write) correct; ownedEvents ['booking.'] emitted at 1939, 691, 713, 735. No building code, permit, licence, inspection body or 'regulated' claim: ttNote and licensing UNVERIFIED, trinidad-compliance-rules.ts:60-76 read. Truncation scan of 54 long strings: none. followups.json (sha256 98159f64...): rows [] and one amendsDrafts entry. Searched WORK-LEDGER.json on 0c7e9a74ba (106 in_flight, 361 follow_ups, 171 owner_queue) by script: psychiatr, mental, mobile home, manufactured, modular, prefab, plumb, prescri, guardian find no row; work order 5, trailer 1, install 3, leak 5, counsel 8 reproduce as the author lists them. Indexed 209 followups files (lean-L001 to L134 plus L001r2) = 637 row and amendment entries plus the research file, none of them a unit moved between sites, sections with serials or a set-up checklist. FU-ATLAS-WORK-ORDER amendment: read every existing WORK-ORDER amendment that could hold it (L024, L064, L080, L083, L088, L091, L092, L111, L114, L120, L121). None holds a job that moves a unit from a pick-up site to a set-up site, a home of several sections with a serial per section, or a set-up checklist for it, so it is additive; overlaps noted in findings.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The search label 'mobile home, manufactured home, housing or building, modular home, unit or building, prefab, gas line and tie-down' (scopeStatement; the same compressed form in followups.json and row 13879) cannot be reproduced as written: 'building' alone finds 185 lines, 'unit' 249 and 'housing' 1 (warehousing-tab.tsx:9). The intended terms reproduce at 0: manufactured home, manufactured housing, manufactured building, modular home, modular unit, modular building, prefab, tie-down, gas line.",
+   "fix": "Spell the terms out, for example 'manufactured (home|housing|building)' and 'modular (home|unit|building)'."
+  },
+  {
+   "severity": "minor",
+   "text": "The FU-ATLAS-WORK-ORDER amendment is additive but narrower than it reads. 'The unit's current site kept on the unit afterwards' is already L092 point (1) ('the work site where it is now, which changes as it moves between projects', restated by L120 point (3)), and point (3) is the L114 checklist shape (the author says so). New and not held anywhere: (1) two sites on one job with the move date and transport, and (2) one home made of sections, each with its own serial (L064 and L092 point (3) hold units and components, not sections of one unit). L092 is not named in the 'additive to' list.",
+   "fix": "Name L092 point (1) and L120 point (3) in the amendment and mark the new content as the two sites per job and the sections with serials."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13884 (confer with customers or read work orders to determine nature and extent of damage) is missing, while certified L108r2 13793 ('talk to customers or refer to work orders to establish the nature of appliance malfunctions') is partial; L109 13740 and L130r2 11835 are missing. The author states the divergence and the reverse check, and 'determine the extent of damage' is a diagnostic judgement under the rating rule, so the status stands; the expected count (1 partial, 9 missing) matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: every status is truthful; no absolute product claim is contradicted (no unit record, a crew is one booking per member, no job linked to a quote, no upload filed against a contact, booking or quote with the v1 uploads named as not complete, Booking.invoiceId written at two places only); the document generator is used only by the role with operations write; the Gmail composer is called rich text; calendar_event.* is correctly not matched by /^calendar\\./.",
+   "fix": "none"
+  }
+ ]
+}

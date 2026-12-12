@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L135",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1223.00-L135r2.json",
+  "sha256": "d763e55679905269723efa6593ed2b6faef6ba83848158c23c79041760afad9b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b83c51c5830411c1724d15f6e39cf6f7e12c4f97ca8d3ff6ee046ec469a71684"
+ },
+ "priorReview": {
+  "file": "review/REVIEW-29-1223.00-L135-reviewer-sonnet-L135.json",
+  "sha256": "d74b981584fe7b0739e5b84cc175486500caa5e079f252c96bc83865c5e3aae1",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Psychiatrists 29-1223.00 r2. Delta recheck by script of r2 against r1 (flattened field diff), pin 0c7e9a74ba (origin/main refetched, unchanged), lean_check LEAN_OK. Absolute-word scan of every changed string: only 'new here only' and the pre-existing reasoned 'no ... ' statements; no new absolute claim. The only differing fields are batch, authorSession, derivedFrom, timing/r2Utc, revision (reason and 6 changes, each matching a real diff) and exactly these: journey steps 2 and 4 decision questions now '(clinical; author judgement)'; approvals rows 1 and 2 approverRole end with 'clinical; author judgement'; records fields now 'including' or 'for example' (consent records 'including marketing and recording', service 'for example', status 'including confirmed, completed, cancelled and no-show', clinical record gains a last field saying the list is not complete); roleAccessNote cites team/page.tsx:153-159 for Front desk, which I read (FRONT_DESK onlyModules bookings and crm). Statuses unchanged (0 covered, 1 partial, 11 missing, recounted); coreDuties, productGaps, roleAccess, approvals content, ownedEvents and licensing untouched. All three r1 minors are fixed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Every r1 minor is fixed and nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}

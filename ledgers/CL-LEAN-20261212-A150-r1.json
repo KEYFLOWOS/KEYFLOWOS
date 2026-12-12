@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A150-r1",
+  "ledgerSequence": "A150",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L135",
+  "timestampUtc": "2026-12-12T21:07:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L135",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1223.00",
+    "49-9095.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1223.00",
+      "title": "Psychiatrists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L135r2",
+      "authorBatch": "L135",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1223.00-L135r2.json",
+        "sha256": "d763e55679905269723efa6593ed2b6faef6ba83848158c23c79041760afad9b",
+        "bytes": 70404,
+        "driveFileId": "1CwhKQoE_MYGOhK9_6_k-u32kkVOazBfV",
+        "receiptFile": "LEAN-29-1223.00-L135r2-receipt.json",
+        "receiptSha256": "bd5da96e1090e045d278bc83770d3cfbbef8334244f3a8f87d00465009f0ea75",
+        "receiptDriveFileId": "1Tda4lj-4GDkKVW8pcgpPSVKlNzgTxFU0"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L135",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1223.00-L135r2-reviewer-sonnet-L135.json",
+        "sha256": "b131e8386900a7fdc29685ef939c2e32015c746d51581e812d6b9490a11d3549",
+        "branchPath": "reviews/LEAN/REVIEW-29-1223.00-L135r2-reviewer-sonnet-L135.json",
+        "driveFileId": "1pg6plcfIAUbtFqyjUZ1uvOQa8UWHuHgo",
+        "receiptSha256": "f2d95b0ea4c3099f8dbc6a17bd29d28dd4cf2bacfe2557dbe6f7324c2bdaecc7",
+        "receiptDriveFileId": "1rfiaggh4Ck9W3KWYzHnDG7cTC9KoInh_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.0, relevance.csv:456). The r1 payload (LEAN-29-1223.00-L135.json, sha256 f96cbe487b8c02429d6ac0b49d23dd883610319a76df473b194a6eb3cabd1669, by author-L135, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included clinical journey branches and approvals not labelled author judgement ('clinical; author judgement'), and a booking status list written as complete (BookingStatus also has Pending and Unconfirmed, schema.prisma:3862); we certify no incomplete list written as complete. The r2 change (revision {of L135, r 2}): journey steps 2 and 4 and approvals rows 1 and 2 are labelled 'clinical; author judgement'; the booking status list says 'including confirmed, completed, cancelled and no-show', the service list 'for example', consent types 'including', and the clinical-record field list says it is not complete; the Front desk preset cite moved from the permission grid (team/page.tsx:582-589) to the preset's code at team/page.tsx:153-159. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 12 Core tasks (task_statements.csv:9135-9146); the occupation has no Supplemental task. Clinical work and clinical records stay in the clinical application by D-395 and D-396 (1); row 1830 is partial on its non-clinical half, consistent with the certified L125r2 22819 and L124r2 276. The dossier adds no follow-up row or amendment: every gap maps to a ruling (D-395, D-396), an existing draft or a planned item. Gaps (from the r2 dossier): 1 partial (1830), 11 missing (1828, 1829, 1831, 1827, 1833, 1832, 1834, 15230, 1835, 1837, 1838); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1223.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (clinical journey branches and approvals not labelled 'clinical; author judgement'; the booking status list written as complete; the Front desk preset cite pointing to the permission grid) were repaired in r2 and stay in the r1 PASS review as backlog, with its notes (L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) not named on rows 1829, 1834 and 1837, not required). No minor finding on r2.",
+          "T&T rules for the registration of psychiatrists, recognition of the specialty, involuntary admission and treatment, disclosure to relatives or guardians, case reports, record retention and health data protection are UNVERIFIED and not certified; no body, code or law is named as a rule (D-396 (5) owner's fact only)."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1223.00-L135-reviewer-sonnet-L135.json",
+          "result": "PASS",
+          "sha256": "d74b981584fe7b0739e5b84cc175486500caa5e079f252c96bc83865c5e3aae1",
+          "payloadSha256": "f96cbe487b8c02429d6ac0b49d23dd883610319a76df473b194a6eb3cabd1669",
+          "branchPath": "reviews/LEAN/REVIEW-29-1223.00-L135-reviewer-sonnet-L135.json",
+          "driveFileId": "1_r7pr6-zIkHf6SXzoyJgkmxFo1hWhGoW",
+          "receiptSha256": "d9f30d381b9851d486339af7038ebdbb85f348ab4d59ff1c66ba7fa000dc9e46",
+          "receiptDriveFileId": "1Lkc235pZOaYy4AzXB1yOgjXYEflbf9R4",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1223.00-L135r2-reviewer-sonnet-L135.json",
+          "result": "PASS",
+          "sha256": "b131e8386900a7fdc29685ef939c2e32015c746d51581e812d6b9490a11d3549",
+          "payloadSha256": "d763e55679905269723efa6593ed2b6faef6ba83848158c23c79041760afad9b"
+        }
+      }
+    },
+    {
+      "id": "49-9095.00",
+      "title": "Manufactured Building and Mobile Home Installers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L135r2",
+      "authorBatch": "L135",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-9095.00-L135r2.json",
+        "sha256": "75abb34fdd7d1add2b660d5dbb608e4f47c9f79592b6c2409c27a2140c556539",
+        "bytes": 51424,
+        "driveFileId": "1sVdgxzSFm4wEYdmcSFE08217iznfY7Lq",
+        "receiptFile": "LEAN-49-9095.00-L135r2-receipt.json",
+        "receiptSha256": "e361513ea3e0e12fb32cc80e2f37e897a5ae3485bcf2f23d5735e88959d4f251",
+        "receiptDriveFileId": "12c7o_k2AC5VMVXEpRKCFpQJSHRxepiQl"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L135",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9095.00-L135r2-reviewer-sonnet-L135.json",
+        "sha256": "2553e5555f6b3490bb67e762a6ad86e3f11eb2f16f6acb7a3c079e10030c52eb",
+        "branchPath": "reviews/LEAN/REVIEW-49-9095.00-L135r2-reviewer-sonnet-L135.json",
+        "driveFileId": "1oQhm4Qy4pkqykO5RuCGQBjaklU0Goc_C",
+        "receiptSha256": "8fabec13eb6577f47d57fe4fc792459007de44f7ad20e30cd93261a1fe8f6809",
+        "receiptDriveFileId": "1rX_U1BgKxoFUewY305WReO8VjCbeDxwX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.0, relevance.csv:822). The r1 payload (LEAN-49-9095.00-L135.json, sha256 d9888f46a307dfc8af94b34a9f80a25ce825659d04ec94196fc7a346f51765d6, by author-L135, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a search label that did not reproduce as written, and a FU-ATLAS-WORK-ORDER amendment whose 'current site' overlapped L092 point (1) and L120 point (3); we certify no unreproducible statement. The r2 change (revision {of L135, r 2}): every search is restated with its exact case-insensitive pattern and file set, reproduced by the reviewer over 3,368 files: 'mobile home', 'manufactured (home|housing|building)', 'modular (home|unit|building)', 'prefab', 'gas line' and 'tie-?down' 0 lines; 'trailer' 1; 'plumbing' 1; '\\bleak' 132 lines in 53 files; the amendment credits L092 (1), L120 (3), L064, L092 (3) and L114 as already held. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 10 Core tasks (task_statements.csv:15706-15715); the Supplemental 13888, 13886, 13890 and 13891 (:15716-15719) are left out by the selection rule. Every install act is physical, so only the parts list and estimate as a quote (13883) is partial. Gaps (from the r2 dossier): 1 partial (13883), 9 missing (13879, 13878, 13887, 13881, 13885, 13880, 13884, 13882, 13889); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-9095.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the search label that did not reproduce as written; the FU-ATLAS-WORK-ORDER amendment's 'current site' overlapping L092 (1) and L120 (3); row 13884 missing where L108r2 13793 is partial, kept as an author-disclosed divergence) were repaired or disclosed in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T rules for installer licensing, moving a wide unit on public roads, building, plumbing, gas or electrical rules for set-up and connection, inspection and planning approval are UNVERIFIED and not certified; no body, code or law is named."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-9095.00-L135-reviewer-sonnet-L135.json",
+          "result": "PASS",
+          "sha256": "40b9a324db76d8e2342cc2edbdc19489e32f0fbb9ea694333e2fe63d2b235d5c",
+          "payloadSha256": "d9888f46a307dfc8af94b34a9f80a25ce825659d04ec94196fc7a346f51765d6",
+          "branchPath": "reviews/LEAN/REVIEW-49-9095.00-L135-reviewer-sonnet-L135.json",
+          "driveFileId": "1jg7mgNL5PvL2KehFV5XxeE2lF81u7tY9",
+          "receiptSha256": "6bb0378f7f6d942e5c52837ddfb2b08a0b2b49817bfacf131f0f6e4603cfa106",
+          "receiptDriveFileId": "12xzzfLlBLMJlX-b6sr2xXiER_m0bvv6c",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9095.00-L135r2-reviewer-sonnet-L135.json",
+          "result": "PASS",
+          "sha256": "2553e5555f6b3490bb67e762a6ad86e3f11eb2f16f6acb7a3c079e10030c52eb",
+          "payloadSha256": "75abb34fdd7d1add2b660d5dbb608e4f47c9f79592b6c2409c27a2140c556539"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L135-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L135; supersedes followups.json)",
+    "sha256": "b83c51c5830411c1724d15f6e39cf6f7e12c4f97ca8d3ff6ee046ec469a71684",
+    "driveFileId": "184AzHQtXGnb02w13sezfGoNcFGW0ppdz",
+    "receiptSha256": "21ee8cd092d83e0041b5c48faccc20796ccf0b05f51edf4a7951c4bda0c3b13f",
+    "receiptDriveFileId": "1riW067RFXDrQB0H-34N8q4n-IGqJ2-_0",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer as additive: FU-ATLAS-WORK-ORDER (research draft, with its install amendments, among them L092 and L120) adds, as new only, two sites (the pick-up site and the set-up site) on one move job, a home made of several sections each with its own serial, and the stages of a typed set-up checklist in the L114 shape. It credits as already held L092 point (1) (the unit's current site, restated by L120 point (3)), L064 (several units on one job), L092 point (3) (components with their own serials) and L114 (the checklist kind).",
+      "The psychiatrists dossier adds no row or amendment; every gap maps to a ruling (D-395, D-396), an existing draft or a planned item.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L135-followups.json. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; 0 bad cites)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:456 and :822); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L135 (r1) and author-L135r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L135 (claude-sonnet-5-5); recorder recorder-L135. No session is two of these.",
+    "Row 1830 partial (29-1223.00) is partial on its non-clinical half, consistent with the certified L125r2 22819 and L124r2 276; clinical work and clinical records stay in the clinical application by D-395 and D-396.",
+    "No new follow-up row. One amendment, accepted by the reviewer as additive: FU-ATLAS-WORK-ORDER (research draft, with its install amendments, among them L092 and L120) adds, as new only, two sites (the pick-up site and the set-up site) on one move job, a home made of several sections each with its own serial, and the stages of a typed set-up checklist in the L114 shape. It credits as already held L092 point (1) (the unit's current site, restated by L120 point (3)), L064 (several units on one job), L092 point (3) (components with their own serials) and L114 (the checklist kind).",
+    "The psychiatrists dossier adds no row or amendment; every gap maps to a ruling (D-395, D-396), an existing draft or a planned item.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L135-followups.json. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; 0 bad cites)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 268,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A149-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 270
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
