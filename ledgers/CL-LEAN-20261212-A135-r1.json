@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A135-r1",
+  "ledgerSequence": "A135",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L120",
+  "timestampUtc": "2026-12-12T18:25:39Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L120",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1224.00",
+    "49-3051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1224.00",
+      "title": "Radiologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L120",
+      "authorBatch": "L120",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1224.00-L120r2.json",
+        "sha256": "6cae8f2d5221ca9a9eb2a46f3136c34b978c6543b88f836aa593363f0415aed4",
+        "bytes": 68659,
+        "driveFileId": "12GXihM-7rm-x_zBTVs4dO5MSUoFFAYf8",
+        "receiptFile": "LEAN-29-1224.00-L120r2-receipt.json",
+        "receiptSha256": "e97a7e4e03b4bbd12ee065546c53af5532a9c41033f853f8a5b28f48860ac912",
+        "receiptDriveFileId": "1ERpuTwFFitdi4EZP77wvrtLr5Ii8hwoo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L120",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1224.00-L120r2-reviewer-sonnet-L120.json",
+        "sha256": "2f74d7e5b165a8722f3cede8ab5d1ea40556213c431074e92f27eca5e51e57ff",
+        "branchPath": "reviews/LEAN/REVIEW-29-1224.00-L120r2-reviewer-sonnet-L120.json",
+        "driveFileId": "15UFHoSjBwEpT8gshxk-trNQTAlXhxLMm",
+        "receiptSha256": "6afd8c64b4370223983c9ff0706a64793eb37fedef12c4a44248e6df03f1bcb7",
+        "receiptDriveFileId": "1QqhkwY2x_Np8lHQTPqSnmkNpU7g4ovtK",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.1, relevance.csv:457). The r1 payload (LEAN-29-1224.00-L120.json, sha256 aa94a53a5148ef4fce3c7fd5c531a028fd63bcedbf19cf240478ae226441cbd6, not certified and not uploaded) was held by the same reviewer: row 17251 and the approvals row 'Share a patient's report or images' said consent records in the product are an API route with no web caller, but Settings > Compliance ('Compliance & Consent', nav-config.ts:288; compliance/page.tsx:59-60, 121) lists consent records in v1. The fix: the author corrected it as r2 (revision {of L120, r 2}): both places and productGapsNote say Settings > Compliance lists consent records, whose types (ConsentRecord.consentType, schema.prisma:11397) include no consent to a procedure or to sharing a report; only the healthcare-privacy consent route (healthcare-privacy.controller.ts:72-73), the contact-link route and the privacy-tier route are API-only. The author's self-check also corrected the StaffMember and Skill wording (rows 17236 and 17246) and replaced a 'no record exists' claim in row 17249 with a scripted schema check. Ratings are unchanged. The same reviewer passed r2 (delta recheck on origin/main c29862dc1). Rated set: all 15 Core tasks (task_statements.csv:9147-9161); the 2 Supplemental tasks (17253, 17235) and the 13 untyped Analyst tasks are left out. Gaps (from the r2 dossier): 3 partial (17249, 17236, 17250), 12 missing (17242, 17254, 17248, 17252, 17243, 17239, 17245, 17241, 17251, 17246, 17234, 17231); 0 covered. Pre-certification fix, not a supersession: 29-1224.00 was never lean-certified before.",
+        "minorFindings": [
+          "No minor finding on r2. The r1 HOLD review's notes (follow-up verdict no new row and no amendment; the rest of the dossier checked and correct) stay in that review as backlog.",
+          "Clinical content (reading and reporting images, interventional procedures, treatment plans) is held out by D-395 and D-396 (1) and no clinical feature is proposed; T&T registration and licensing are UNVERIFIED (ttNote and licensing) and not certified."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1224.00-L120-reviewer-sonnet-L120.json",
+          "result": "HOLD",
+          "sha256": "27ba4513b59ec7b8fef08c28caf3ff84c0c6af417f47169c3cb9a01ae26e8a35",
+          "payloadSha256": "aa94a53a5148ef4fce3c7fd5c531a028fd63bcedbf19cf240478ae226441cbd6",
+          "branchPath": "reviews/LEAN/REVIEW-29-1224.00-L120-reviewer-sonnet-L120.json",
+          "driveFileId": "1Jzzywv1zUSkHeb8btUv7lSt6XlqHIwa8",
+          "receiptSha256": "94dc618943e70339804b8fa59afc6d99fdbf8cd2df4c86fb64e601408369b94e",
+          "receiptDriveFileId": "1oeQ7e3qWofjYdFHCDQdmb3Wp3Pth5fYK"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1224.00-L120r2-reviewer-sonnet-L120.json",
+          "result": "PASS",
+          "sha256": "2f74d7e5b165a8722f3cede8ab5d1ea40556213c431074e92f27eca5e51e57ff",
+          "payloadSha256": "6cae8f2d5221ca9a9eb2a46f3136c34b978c6543b88f836aa593363f0415aed4"
+        }
+      }
+    },
+    {
+      "id": "49-3051.00",
+      "title": "Motorboat Mechanics and Service Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L120",
+      "authorBatch": "L120",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-3051.00-L120r2.json",
+        "sha256": "778684d189dbda0fff31479ba24b60a3edad375abaaa22a159cd63dff8169e45",
+        "bytes": 66855,
+        "driveFileId": "1vG-n96N6BDnIp-vF2HlpyUvucA0ypd4G",
+        "receiptFile": "LEAN-49-3051.00-L120r2-receipt.json",
+        "receiptSha256": "cb324db3c28c19d9129bcf66322eff5982a8dd99599ae6ffa011f3dc3c595d28",
+        "receiptDriveFileId": "1mXi9q0Io-dPbBJEQC-kU0JhiQp20fg1A"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L120",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3051.00-L120r2-reviewer-sonnet-L120.json",
+        "sha256": "7fb1e1f7998d899a2683ee71572e0515e5b88624e753ba44882bb6705cee4516",
+        "branchPath": "reviews/LEAN/REVIEW-49-3051.00-L120r2-reviewer-sonnet-L120.json",
+        "driveFileId": "1BXXT5pWCDb7q8ThTIQbKEtJOZNPxX4It",
+        "receiptSha256": "84cc33df454f075a67c1280c94372ffaef1f8436a980480fd5cce7ce227b9e14",
+        "receiptDriveFileId": "1z7Qp8fqTUfx3lJHEzPV0UWjSrU0RuBlx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.4, relevance.csv:796). The r1 payload (LEAN-49-3051.00-L120.json, sha256 fe59e1c0391a408352d3fa8221d229a02af733e6833aac7c8328f730a8febd82, not certified and not uploaded) passed review first time with minor findings. Why r2: the mandatory self-check after the 29-1224.00 hold found 'cannot' claims about where boat and engine details can be held. The r2 change (revision {of L120, r 2}): row 13765, scopeStatement and the boat record's basis list every place those details can be held (contact custom fields, one value per contact and field, schema.prisma:2714-2726, with a new hours reading overwriting the last; or free text in a contact note, booking notes, a contact task or a calendar event description); every followUp and productGapsNote now name the FU-ATLAS-WORK-ORDER amendment as in followups-r2.json. Ratings are unchanged and are consistent with certified L114r2 49-3023.00 and L117r2 49-3031.00. The same reviewer rechecked r2 (delta recheck on origin/main c29862dc1) and passed it. Rated set: all 13 tasks (task_statements.csv:15211-15223), all Core; there is no Supplemental task. Gaps (from the r2 dossier): 1 partial (13765), 12 missing (13764, 13763, 13770, 20801, 13766, 13767, 13771, 13769, 13768, 13762, 13773, 13772); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-3051.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors and notes on r1 (followups.json said a boat 'can only be contact custom fields'; the amendment should name L092 points (1) and (3) as the base for its points (3) and (2)) were repaired in r2 and in followups-r2.json; they stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Licensing and the T&T ttNote are UNVERIFIED and not certified."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-3051.00-L120-reviewer-sonnet-L120.json",
+          "result": "PASS",
+          "sha256": "3d3bff1494d29cb409804c4a1d3de5f19405a0253453ff69407df769b67f2556",
+          "payloadSha256": "fe59e1c0391a408352d3fa8221d229a02af733e6833aac7c8328f730a8febd82",
+          "branchPath": "reviews/LEAN/REVIEW-49-3051.00-L120-reviewer-sonnet-L120.json",
+          "driveFileId": "1y9Tk9hVD1OQB4YRDRaBEZHfpQp1zdQkB",
+          "receiptSha256": "2204ca4320985a48a489cd99e4295eeffa24803ef1ef2bb4f7bb5871ddeb21aa",
+          "receiptDriveFileId": "12zLS1syWoG7xpGpXgLQivi31IJ6ewOXG",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3051.00-L120r2-reviewer-sonnet-L120.json",
+          "result": "PASS",
+          "sha256": "7fb1e1f7998d899a2683ee71572e0515e5b88624e753ba44882bb6705cee4516",
+          "payloadSha256": "778684d189dbda0fff31479ba24b60a3edad375abaaa22a159cd63dff8169e45"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L120-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L120; supersedes followups.json, sha256 d0cbcf70893383b9016c47acf50c0e862fbb4647493f39edbd0b3ba3ac6cd47b, which was neither uploaded nor recorded)",
+    "sha256": "f5eaedc9b25ea053a3217c6f5f443f1215b1cdf561bc3b25d21c81935f0c9419",
+    "driveFileId": "18NbKFc1BlvrnuRAQMUezbxiLW7xicgZr",
+    "receiptSha256": "b7d9e3b38cd9ff8ba679837074e3b7847ac211ca0d7c7832ce56dfee224c3811",
+    "receiptDriveFileId": "18SZkmCN2AWj88Lb_A6K4EC8gEU6C6UwV",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer as additive: FU-ATLAS-WORK-ORDER (boats, 49-3051.00). It credits L082 point (1) (the motor vehicle record shape) and L092 points (1) to (3) (the work site, one hour meter per machine, components with their own serials fitted and removed with dates) and keeps as new only the hours per engine, a marina berth as a kind of site, and the water test as typed results.",
+      "Finding for the correction sweep: certified L117r2 (49-3031.00) cites an L082 amendment of FU-ATLAS-MAINTENANCE-PLAN that does not exist; L082 amended only FU-ATLAS-WORK-ORDER, and L092 amended FU-ATLAS-MAINTENANCE-PLAN (confirmed by the r1 reviewer of 49-3051.00). L120 does not repeat the error.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L120-followups.json; followups.json (r1, sha256 d0cbcf70893383b9016c47acf50c0e862fbb4647493f39edbd0b3ba3ac6cd47b) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:457 and :796); tier B counts as tier A does in v1_leanCertified.",
+    "29-1224.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 49-3051.00 r1 passed and was corrected as r2 after the mandatory self-check (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row. One amendment, accepted by the reviewer as additive: FU-ATLAS-WORK-ORDER (boats, 49-3051.00). It credits L082 point (1) (the motor vehicle record shape) and L092 points (1) to (3) (the work site, one hour meter per machine, components with their own serials fitted and removed with dates) and keeps as new only the hours per engine, a marina berth as a kind of site, and the water test as typed results.",
+    "Finding for the correction sweep: certified L117r2 (49-3031.00) cites an L082 amendment of FU-ATLAS-MAINTENANCE-PLAN that does not exist; L082 amended only FU-ATLAS-WORK-ORDER, and L092 amended FU-ATLAS-MAINTENANCE-PLAN (confirmed by the r1 reviewer of 49-3051.00). L120 does not repeat the error.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L120-followups.json; followups.json (r1, sha256 d0cbcf70893383b9016c47acf50c0e862fbb4647493f39edbd0b3ba3ac6cd47b) was neither uploaded nor recorded. Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 238,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A134-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 240
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

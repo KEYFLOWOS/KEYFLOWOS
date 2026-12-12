@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L120",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1224.00-L120r2.json",
+  "sha256": "6cae8f2d5221ca9a9eb2a46f3136c34b978c6543b88f836aa593363f0415aed4"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f5eaedc9b25ea053a3217c6f5f443f1215b1cdf561bc3b25d21c81935f0c9419"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1224.00-L120-reviewer-sonnet-L120.json",
+  "sha256": "27ba4513b59ec7b8fef08c28caf3ff84c0c6af417f47169c3cb9a01ae26e8a35",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the radiologists r2 against r1, field by field by script. Hash verified, lean_check LEAN_OK, no truncated string. Differences: batch, productGapsNote, rows 17251 (17251's product), 17236, 17246, 17249 and the sharing approval, plus the revision and timing.r2Utc blocks; O*NET, tools, records, journey, roleAccess, ownedEvents, licensing and all 15 statuses are identical (0 covered, 3 partial, 12 missing). The r1 hold is repaired: Settings > Compliance (nav-config.ts:288; compliance/page.tsx:59-60 fetch, :121 heading) is named as v1; ConsentRecord.consentType at schema.prisma:11397 is 'marketing | transactional | call_recording | whatsapp | sms | email', so 'no type for consent to a procedure or to sharing a report' is true; the page shows contact, channel, type, status, source and grant date; apps/web/src has 0 lines for healthcare-privacy, privacyTier and consents, so the healthcare-privacy consent route (controller:72-73) has no web caller. productGapsNote now says healthcare-privacy consent and keeps Settings > Compliance as v1. New StaffMember wording (name, weekly hours, hourly rate, skills, services, bookings, availability; no training or dose field; schema.prisma:3769-3792) and Skill wording (no date, provider, credits, trainer or assessment; 3843-3847) are true; row 17249's scripted schema check (only model with 'check' in its name is EventCheckIn, an event check-in; none for checklist, inspection or reading) holds. Revision.changes lists every change; keptAfterRecheck re-verified (network-tab-panel imported by no file, no work_order. emitter). Follow-ups-r2 for this dossier: no new row, no amendment.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (consent records said to have no web caller) is repaired and no new defect was introduced. Follow-up verdict: no new row and no amendment, accepted.",
+   "fix": "none"
+  }
+ ]
+}

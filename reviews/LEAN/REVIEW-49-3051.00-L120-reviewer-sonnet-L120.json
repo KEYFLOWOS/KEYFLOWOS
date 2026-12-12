@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L120",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3051.00-L120.json",
+  "sha256": "fe59e1c0391a408352d3fa8221d229a02af733e6833aac7c8328f730a8febd82"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d0cbcf70893383b9016c47acf50c0e862fbb4647493f39edbd0b3ba3ac6cd47b"
+ },
+ "result": "PASS",
+ "checked": "Motorboat mechanics, against origin/main c29862dc1 (git show and a git archive copy, no checkout). Hash verified, lean_check LEAN_OK. O*NET by script against the pinned CSVs: 13 tasks, all Core, ids, text, importance, task_statements 15211-15223 and task_ratings rows, 7 of 10 software rows with their categories (29692-29701), Hot Technology 29694/29696-29699, 0 In Demand, occupation_data 796, emerging_tasks 288-289; relevance.csv:796 tier B 52.4. All 98 path:line cites read on main; status count by script 0 covered, 1 partial (13765), 12 missing, consistent with certified L114r2 49-3023.00 (23523 partial, the physical-act rows missing) and L117r2 49-3031.00 (all missing). Reverse check: no missing row's task names a record, schedule or estimate. Domain-term search replayed by script (outboard, inboard, propell, watercraft, carburet, yacht, motorboat 0; boat 1, marine 6, vessel 1, marina 4, hull 3, bilge 6, all in the memory-eval-suite fixtures) and the onboarding matcher replayed (all boat phrases fall to Consulting, 'boat repair shop' to Retail). Completion follow-ups on row 20801 verified (rebook 42 days, invoice only if priced with a balance, default feedback CRM task, review email 3 days later for any completed booking whose contact has an email, not tied to price); Complete button only for CONFIRMED; staff-less Service as bookable resource (bookings.service.ts:1371-1373); document generator needs operations write and only the Owner row holds it; ownedEvents booking. and quote. all have emitters; hidden modules (Fixed assets, Continental operations, Procurement, Suppliers, Social, Connections, Client portal) are not counted as coverage; licensing and ttNote UNVERIFIED with no statute named. Follow-ups: no new row; the FU-ATLAS-WORK-ORDER amendment checked against every WORK-ORDER amendment L024-L117, EQUIPMENT-REGISTER and MAINTENANCE-PLAN in all 188 followups files and WORK-LEDGER (361 rows, no boat, marine, vessel, hull or outboard row): additive. L092 did amend FU-ATLAS-MAINTENANCE-PLAN (hours-or-months plan); L082 amended only WORK-ORDER, so the L117r2 citation of a 'L082' MAINTENANCE-PLAN amendment is wrong and L120 correctly cites L092 plus L082's WORK-ORDER point (2).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row, accepted; FU-ATLAS-WORK-ORDER amendment accepted as additive. Two points are partly already held and should read 'extends': point (3) where the boat lies overlaps L092 point (1), which already holds the machine's work site that changes as it moves; point (2) 'an engine moved between hulls' is largely L092 point (3), components with their own serials fitted and removed and dated with hours, so 'new here' is slightly wide (the boat as hull and the engine's history across hulls is the real addition). Point (5) next service by engine hours per engine extends L092's MAINTENANCE-PLAN hours rule to several engines on one boat.",
+   "fix": "Optional: name L092 point (1) and (3) as the base for points (3) and (2)."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json says a boat 'can only be contact custom fields' (as L082 said for a motorcycle). A boat can also be typed into a contact note, a booking note or a dedicated contact. The dossier rows themselves say 'the nearest being contact custom fields', which is right.",
+   "fix": "Say 'the nearest is contact custom fields' in the amendment."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: every status, journey, record, roleAccess (mechanic bookings write, revenue read, storefront read, crm read; owner operations write, settings read, content write, team write), approvals (Staff, Front desk and Bookkeeper presets, money limits per Settings > Autonomy and Authority Grants as known), ownedEvents and licensing. The L117r2 non-existent 'L082 MAINTENANCE-PLAN amendment' is confirmed and not repeated here.",
+   "fix": "none"
+  }
+ ]
+}

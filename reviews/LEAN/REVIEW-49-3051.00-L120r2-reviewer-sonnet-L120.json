@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L120",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3051.00-L120r2.json",
+  "sha256": "778684d189dbda0fff31479ba24b60a3edad375abaaa22a159cd63dff8169e45"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f5eaedc9b25ea053a3217c6f5f443f1215b1cdf561bc3b25d21c81935f0c9419"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3051.00-L120-reviewer-sonnet-L120.json",
+  "sha256": "3d3bff1494d29cb409804c4a1d3de5f19405a0253453ff69407df769b67f2556",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the motorboat r2 against r1, field by field by script. Hash verified, lean_check LEAN_OK, no truncated string. Differences: batch, productGapsNote and every followUp (amendment name -r2 and the new cross-referenced summary), row 13765 product, scopeStatement, records[1].basis, and the revision and timing.r2Utc blocks; coreDuties, tools, journey, roleAccess, approvals, ownedEvents, licensing and all 13 statuses are identical (0 covered, 1 partial 13765, 12 missing). The 'cannot' wording is gone from 13765, scopeStatement and the boat basis; the new text (contact custom fields, one value per contact and field, a new hours reading overwrites the last, free text in a contact note, booking notes, a contact task or a calendar event description) is true (ContactCustomFieldValue unique on contact and definition, schema.prisma:2714-2726). Revision.changes lists every changed field. keptAfterRecheck re-verified: schema 'vehicle' one line, bookings 0 stockMovement/inventoryStock, 0 'work_order.' lines, bookings.service.ts:611-617, the matcher's only server caller onboarding-concierge.service.ts:622. Follow-up cross-references checked against the L082 and L092 WORK-ORDER amendments: L082 point (1) vehicle record, L092 point (1) work site, (2) one hour meter per machine, (3) components fitted and removed with dates; the boat amendment now keeps as new only engine type, horsepower and position, an hours reading per engine, a marina berth as a kind of site, and the water test.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors are repaired: the amendment now credits L092 points (1) and (3) and L082 point (1), and 'can only be contact custom fields' is replaced by every place the details can be held. Follow-up verdict: no new row, amendment additive. No new defect found.",
+   "fix": "none"
+  }
+ ]
+}

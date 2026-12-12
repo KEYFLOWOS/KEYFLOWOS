@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L120",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1224.00-L120.json",
+  "sha256": "aa94a53a5148ef4fce3c7fd5c531a028fd63bcedbf19cf240478ae226441cbd6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d0cbcf70893383b9016c47acf50c0e862fbb4647493f39edbd0b3ba3ac6cd47b"
+ },
+ "result": "HOLD",
+ "checked": "Radiologists, against origin/main c29862dc1 (git show and a git archive copy, no checkout). Hash verified, lean_check LEAN_OK. O*NET by script against the pinned CSVs: 30 tasks, 15 Core (task_statements 9147-9161), 2 Supplemental (9162-9163) and 13 untyped Analyst tasks, ids, text, importance and task_ratings rows for all 15; 9 of 56 software rows (23261-23316) with categories, Hot Technology 23276/23279/23294/23297/23298, In Demand 23279; occupation_data 457; relevance.csv:457 tier B 52.1. All 101 path:line cites read on main; BUILD-MAP D-395, D-396 (1) and (5), D-399 lines 1400-1404, OQ-A2-02/03/07 and OQ-MD-02 ledger lines and the PROGRAMME-PLAN ids read. Status count by script 0 covered, 3 partial (17249, 17236, 17250), 12 missing, as briefed; report, documentation, history, results and communication rows (17242, 17248, 17243, 17252) missing by D-395/D-396 consistent with certified L118r2 29-1218.00 (7805, 7810 missing) and L119 29-1213.00 (17078 missing, 17077 referral partial, 17079, 17081, 17082 missing); 17250 consistent with L116r2 7740; generator rows with L113 22944 and L087r2 21290 (partial). Reverse check done. Document generator needs operations write: only the owner row holds it, the radiographer is operations read and says so. ownedEvents booking. has emitters (created, confirmed, completed, cancelled, no_show); review email wording not tied to price. Domain-term and onboarding-matcher searches replayed by script (all 0; all radiology phrases fall to Consulting). Hidden modules not counted. T&T: only D-396 (5)'s Medical Board fact is cited and caveated; no statute named. Follow-ups: no new row, no amendment; notDrafted lines checked against rulings and drafts.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim, twice: row 17251 says 'consent records in the product are an API route with no web caller (healthcare-privacy.controller.ts:72-73)' and the approvals row 'Share a patient's report or images' says 'consent records are an API route with no web caller'. v1 has a Settings > Compliance page ('Compliance & Consent', nav-config.ts:288; apps/web/src/app/app/settings/compliance/page.tsx:9-13, 59-61, 121-123) that lists consent records across channels from /api/communications/businesses/:id/consent. Only the healthcare-privacy governance consents (POST governance/businesses/:id/privacy/consents) have no web caller. productGapsNote's 'the contact-link, consent and privacy-tier routes are API-only' has the same width.",
+   "fix": "Reword to: the healthcare consent route (healthcare-privacy.controller.ts:72-73) has no web caller; Settings > Compliance lists channel communication-consent records, not consent to a procedure or to sharing a report. Same fix in productGapsNote ('the healthcare consent route')."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict: no new row and no amendment, accepted. Every gap is held by D-395/D-396 (1), an existing draft (SERVICE-PREP-INSTRUCTIONS, SLOT-CAPACITY, PROGRAMME-PARTICIPATION, INCIDENT, ROUTINE-CHECKLIST, EQUIPMENT-REGISTER, STAFF-FILE all exist) or a planned item that exists at the cited line; the radiology and imaging terms find nothing new in WORK-LEDGER or any followups file (only veterinary and dental mentions).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct apart from the hold: every status and rating, roleAccess, approvals other than the consent sentence, ownedEvents, licensing and ttNote (UNVERIFIED), the upload wording ('not a complete list'), 'Only their book' (team/page.tsx:615), Gmail DTO to/subject/htmlBody only, rich text editor, one message per recipient, calendar dialog sends no contact or assignee, Contact network and ContactRelationship API-only and hidden, StaffMember and Skill fields.",
+   "fix": "none"
+  }
+ ]
+}
