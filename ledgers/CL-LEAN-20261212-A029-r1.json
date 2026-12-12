@@ -1,0 +1,130 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A029-r1",
+  "ledgerSequence": "A029",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L015",
+  "timestampUtc": "2026-12-12T03:41:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L015",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "41-9011.00",
+    "43-4181.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "41-9011.00",
+      "title": "Demonstrators and Product Promoters",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L015",
+      "authorBatch": "L015",
+      "payload": {
+        "file": "LEAN-41-9011.00-L015.json",
+        "sha256": "bdbcd2f1c6fa1cc364f2e259a6da72d25960f38d71ba53a3de3889cab9540034",
+        "bytes": 22117,
+        "driveFileId": "1l3HPoki9p9XPEvjWgezXBizMhQDBcLLt",
+        "receiptFile": "LEAN-41-9011.00-L015-receipt.json",
+        "receiptSha256": "e93dd17ea7b5e14e3a9f71bc1a6f10faa755268bc409c9189de37055afd50e37",
+        "receiptDriveFileId": "1tUO_wg_U1hk8qUukv6_EE5_84JpaqImh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L015",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-9011.00-L015-reviewer-sonnet-L015.json",
+        "sha256": "628b463800f9d9a5554f30398e50a4b79887514e2de6f933dedb275924939ced",
+        "branchPath": "reviews/LEAN/REVIEW-41-9011.00-L015-reviewer-sonnet-L015.json",
+        "driveFileId": "1rB7rBkjerN8fVFydkg3l5t9HHjRk-0E_",
+        "receiptSha256": "2e362eb34b110f44ddb5685fead35deb64b3b19783886acdb4575f617705b6e8",
+        "receiptDriveFileId": "1ba3NvtGr3VAK3rZwTCGuPcZ1nO9jGngG",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "The timing blocks overlap, but only because of a stated reopen; no change needed."
+        ]
+      }
+    },
+    {
+      "id": "43-4181.00",
+      "title": "Reservation and Transportation Ticket Agents and Travel Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L015",
+      "authorBatch": "L015",
+      "payload": {
+        "file": "LEAN-43-4181.00-L015.json",
+        "sha256": "3f964e2a25e521e28c585e4877093bb06ebb02c52ee30856515b9e56774acf9f",
+        "bytes": 25156,
+        "driveFileId": "1Dh0fdbGU-ODScjG28dXejuOSGllSQneA",
+        "receiptFile": "LEAN-43-4181.00-L015-receipt.json",
+        "receiptSha256": "5ea0ef93224bba3061b33cc8ef1d9f4222ed77b54172c1d4c3efe62aba52e7fe",
+        "receiptDriveFileId": "13OgdiZqSOfPZmnd6OK0gR8agM-4GmcDB"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L015",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4181.00-L015-reviewer-sonnet-L015.json",
+        "sha256": "f8c902a04f1676257b04f6cab6c439ce8fceb124bdc93dc2b0f34348d54fbafe",
+        "branchPath": "reviews/LEAN/REVIEW-43-4181.00-L015-reviewer-sonnet-L015.json",
+        "driveFileId": "1gKRAxyn2TB7dcUyqfRkrcp9Qlbn3KlY5",
+        "receiptSha256": "241afafb1d269f6ce5e4e57bb63f47bcde7d113d41c4731e2635b56ed85f42c0",
+        "receiptDriveFileId": "1qU_K-2zPwPi7PJkoQnyPW2prqti9wxaR",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "Row 9750's 'cannot be booked' needs the business-hours qualifier that FU-ATLAS-STAY-RATES carries.",
+          "FU-ATLAS-STAY-RATES and FU-ATLAS-RENTAL-AGREEMENT overlap on car and boat hire."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L015-followups.json",
+    "sourceFile": "followups.json (batch folder L015)",
+    "sha256": "a20cdd6f40dfa9dd6ff9fa8535655242cdc9e7378a99faa7bd1b5891bdf57b21",
+    "driveFileId": "1Ct1IW5AaEnt6Vd8TDCWsNgIHBHxBIWnF",
+    "receiptSha256": "5eead9aec2e40c87b0f88a64eb8b3ece80f8d3845742f70064125427cdd85505",
+    "receiptDriveFileId": "1jGaBwOyVmK4DBF9rLHXi1jMOiMvmL3Fz",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 26,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A028-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 28
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

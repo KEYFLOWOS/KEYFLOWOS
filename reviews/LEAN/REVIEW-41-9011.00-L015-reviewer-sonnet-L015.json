@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L015",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9011.00-L015.json",
+  "sha256": "bdbcd2f1c6fa1cc364f2e259a6da72d25960f38d71ba53a3de3889cab9540034"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches the brief; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs (file hashes match the stated prefixes): all 21 tasks (15 Core, 6 Supplemental, task_statements.csv:12298-12318) are accounted for across the 7 coreDuties and 14 out-of-scope tasks; every id, exact text, Task Type, IM importance, both row numbers, the importances quoted in the out-of-scope notes, and all 6 software_skills rows (occupation, example, category) match. Relevance row 634 is this occupation.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every cite re-read with git show on origin/main (now 8d25008eae, two commits past the author's 1ebd44cd4, touching only key-cortex AI metering; every cited line matched). Statuses are truthful. Partial rows: reason codes have no sample (inventory-command-center.tsx:1965-1972); promo codes created at storefront write (site.controller.ts:491-493) but read only by store checkout (site.controller.ts:238), refused on quick sale (quick-sale.service.ts:95-97), and a search of apps/server finds no quote, invoice or booking reader of promoCode; invoice and payment at revenue write with refunds and the journal on the same scope (commerce.controller.ts:2231, finance.controller.ts:154-155); invoice lines check whole units only (commerce.service.ts:888-897) and no seller field exists on Invoice. Missing rows (13193, 13204) hold: no demonstration record, StaffMember is name, hours, rate, skills only (schema 3769-3792), Events and Campaigns hidden (v1-modules.ts events V1.3, marketing). No hidden capability is called usable: lead forms (Marketing, hidden), Events, Time tracking, Market, store checkout and quick sale (D-263) are all stated as hidden or gated. The only management route for lead forms is the Marketing page (LeadFormsPanel is imported nowhere else), so that 'only' holds.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing honest: modules are canonical keys, levels none|read|write|admin, money limits null, spend tiers off by default (authority-matrix.types.ts:98 enabled false), licensing unknown/UNVERIFIED with no invented T&T claim. The Staff and Front desk preset statements hold (STAFF default bookings write, others read; Front desk is bookings and crm only, team/page.tsx:151-157). ownedEvents contact. is emitted (crm.service.ts:989) and bridged (event-emitter-flow-bridge.service.ts:34); no ROLE_HINTS rule names it. The claim that nothing emits demo. holds (only router, subscription and bridge pattern mention it); invoice. correctly left out.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: FU-ATLAS-PROMOTION-REPORT is new. Nothing on main records a demonstration with its results (calendar event DTO has title, description, type, times, visibility, and the v1 dialog sends no assignee or place; Revenue by takes customer, product, service or source only). Absent from WORK-LEDGER.json on origin/main (361 follow_ups) and from every followups file in lean-L001r2 and L002 to L014 and L016. Amendments to FU-ATLAS-SHIFT-ROTA, FU-ATLAS-FLOW-ROLE-HINT-REACH and FU-ATLAS-PRESET-SCOPES point at existing rows and their cites hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Timing blocks overlap: this dossier ends 03:34:13 (reopened at 03:34 for a follow-up reference) while 43-4181.00 runs 03:32:42-03:34:00. The note states the reopen, so nothing is misstated.",
+   "fix": "none needed"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13194 and the roleAccess for Demonstrator revenue write say the same scope 'opens refunds and the Books' journal'; true, but the preset amendment correctly names it as the remedy. No change needed.",
+   "fix": "none"
+  }
+ ]
+}

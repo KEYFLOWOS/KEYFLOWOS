@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L015",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4181.00-L015.json",
+  "sha256": "3f964e2a25e521e28c585e4877093bb06ebb02c52ee30856515b9e56774acf9f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches the brief; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 19 tasks (6 Core, 13 Supplemental, task_statements.csv:12923-12941) are accounted for across the 12 coreDuties and 7 out-of-scope tasks; every id, exact text, Task Type, IM importance, both row numbers and all 7 software_skills rows match. Relevance row 669 is this occupation.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Covered rows hold. 9757: contact custom-field definitions at crm write (crm-custom-fields.controller.ts:45-47), values per contact (schema 2714-2721), Booking.notes at bookings write (controller 171-172) and contact notes (crm.controller.ts:1043-1045) do carry preferences and needs. 9751: the booking invoice (controller 150-151) is the service price less the deposit (bookings.service.ts:996), payment status UNPAID/DEPOSIT_PAID/PAID is on Booking, and payment is recorded at revenue write (commerce.controller.ts:2026-2028); standalone invoices with lines also exist at revenue write, so preparing the invoice and accepting payment is done in full, and the variable fare is correctly left to 9749. Partial and missing rows hold: no seats or units, party size or check-in on Booking or Service (schema 3794-3820; check-ins only on hidden Events); WhatsApp hidden until V1.1; confirmation email carries service, times, staff, id and location only (flow.listener.ts:455-470); the customer emails go only through the business Gmail (transactional-email.service.ts:642-644; bookings.service.ts:396-400). Waitlist, Events, Campaigns, Social and Time tracking are hidden in v1 and are not called usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-STAY-RATES premises verified: bookings.service.ts:1612 and 1636-1640 end a booking inside one day's opening window (the comment at 1556-1558 says a booking past midnight is outside every day's hours), and a booking always bills Service.price less the deposit (service.price at 996; no price field on CreateBookingDto 24-74; the only other price read is the public-booking invoice at 2640). Absent from WORK-LEDGER.json and from every followups file in L001r2 and L002 to L016. Amendments to FU-ATLAS-SLOT-CAPACITY and FU-ATLAS-PRESET-SCOPES hold: Front desk is bookings write plus crm read (STAFF default crm read), staff booking needs an existing contactId (bookings.controller.ts:213-215), and the only contact-create route is crm write (crm.controller.ts:600-606).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing honest: canonical modules and levels, author-judgement labels, money limits null, authority matrix off by default, licensing unknown/UNVERIFIED with nothing invented. ownedEvents booking. has real emitters (bookings.service.ts:691, 735, 1784, 1939, bridged at event-emitter-flow-bridge.service.ts:32); the note that booking.requested and reservation. have no emitter holds (searched apps/server and packages, only router, subscription and bridge mention them), and departure.changed / stay.* are correctly marked intended only. The flow-signal write gate is hidden-module (flow-signal.controller.ts:25).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The one-day window rule is stated without condition in gap 9750 ('a stay of one or more nights cannot be booked'; the same in the journey basis), but assertWithinSchedule returns without any end check when the day has no business hours configured and the staff member has no availability rows (bookings.service.ts:1613-1634, status 'unconfigured'), so such a business can enter a multi-night booking in-app. The follow-up already says 'with business hours set'. Status partial is still right.",
+   "fix": "add 'where business hours or staff availability are set' to the 9750 row"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 9750 says the second passenger on a departure is refused; true per staff member or service, though a business could model each seat as a staff member. The gap stands.",
+   "fix": "optional"
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-STAY-RATES names car or boat hire, which overlaps the L007 draft FU-ATLAS-RENTAL-AGREEMENT (rates per hour, day or week for items). The rows differ (bookable stays with date rates against item rental with condition and return) but neither references the other.",
+   "fix": "cross-reference FU-ATLAS-RENTAL-AGREEMENT"
+  },
+  {
+   "severity": "minor",
+   "text": "Timing block 03:32:42-03:34:00 overlaps the 41-9011.00 block (ends 03:34:13 after a stated reopen); nothing misstated. origin/main has moved to 8d25008eae since the author's 1ebd44cd4; every cited line was read at the new head and matches.",
+   "fix": "none needed"
+  }
+ ]
+}
