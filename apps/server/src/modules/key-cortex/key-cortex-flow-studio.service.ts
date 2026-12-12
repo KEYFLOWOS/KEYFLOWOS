@@ -14,7 +14,7 @@
  *   - Nodes are vertices, edges are directed connections
  *   - Execution follows edges depth-first with context persistence
  *   - Action nodes delegate to KeyCortexConnectorService
- *   - AI decision nodes call ModelGatewayService
+ *   - AI decision nodes call AiUsageService
  *   - Events emitted via EventEmitter2 for real-time UI updates
  */
 
@@ -29,7 +29,6 @@ import { randomUUID } from 'node:crypto';
 
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { KeyCortexConnectorService } from './key-cortex-connector.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 
 import {
@@ -61,7 +60,6 @@ export class KeyCortexFlowStudioService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly connector: KeyCortexConnectorService,
-    private readonly modelGateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
     private readonly eventEmitter: EventEmitter2,
   ) {}
@@ -103,8 +101,7 @@ export class KeyCortexFlowStudioService {
     });
 
     // ── 1.2 Call AI to generate structured flow ──
-    const aiResponse = await this.modelGateway.complete({
-      businessId,
+    const aiResponse = await this.aiUsage.trackAndComplete(businessId, undefined, 'automation_generate', {
       taskCategory: 'tool-calling',
       model: 'gpt-4o',
       messages: [
@@ -1986,8 +1983,7 @@ export class KeyCortexFlowStudioService {
 
     const enrichedPrompt = `${prompt}\n\nContext: ${JSON.stringify(context)}\n\nChoose one of: ${options.join(', ')}. Respond with ONLY the chosen option.`;
 
-    const aiResponse = await this.modelGateway.complete({
-      businessId: context.businessId as string,
+    const aiResponse = await this.aiUsage.trackAndComplete(context.businessId as string, undefined, 'key_flow_interpret', {
       taskCategory: 'classification',
       model: 'gpt-4o-mini',
       messages: [

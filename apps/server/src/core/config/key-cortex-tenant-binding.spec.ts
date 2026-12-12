@@ -797,7 +797,7 @@ describe('KeyCortexDocumentService builds no OpenAI client with a sentinel key (
   const build = async () => {
     const { KeyCortexDocumentService } = await import('../../modules/key-cortex/key-cortex-document.service');
     const deps = documentServiceDeps();
-    const service = new KeyCortexDocumentService(deps.prisma as any, deps.redis as any, deps.gateway as any, {} as any, {} as any);
+    const service = new KeyCortexDocumentService(deps.prisma as any, deps.redis as any, {} as any, {} as any);
     return { service, ...deps };
   };
   const textFile = () => ({ buffer: Buffer.from('k34b document text', 'utf8'), originalname: 'k34b.txt', mimetype: 'text/plain', size: 18 });

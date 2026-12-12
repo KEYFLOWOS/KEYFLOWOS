@@ -296,13 +296,13 @@ beforeAll(async () => {
   const writer = new UnifiedMemoryWriterService(memory);
   // The document service's extraction: the real extractData over the real writer; no chunks in the stand-in Redis, and
   // the model's answer is the extracted invoice.
-  const gateway = {
-    complete: async () => ({
+  const docAiUsage = {
+    trackAndComplete: async () => ({
       content: JSON.stringify({ data: { total: Number(INVOICE_TOTAL), number: INVOICE_NUMBER, vendor: 'V71S Supplies' }, confidence: 0.92 }),
     }),
   };
   const redisStandIn = { redis: { scan: async () => ['0', []] }, getJson: async () => null };
-  documents = new KeyCortexDocumentService(prisma, redisStandIn as any, gateway as any, {} as any, writer);
+  documents = new KeyCortexDocumentService(prisma, redisStandIn as any, docAiUsage as any, writer);
 
   // The flow orchestrator: the real chat() and buildPerceptionSection over the real memory stores.
   const prompts: string[] = [];

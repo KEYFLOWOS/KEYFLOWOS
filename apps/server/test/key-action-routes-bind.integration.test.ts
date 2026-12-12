@@ -754,8 +754,8 @@ beforeAll(async () => {
   };
   // The model gateway the flow engine's AI decision calls: records the tenant it was named, answers an option.
   const modelGateway = {
-    complete: async (req: { businessId?: unknown }) => {
-      modelGatewayCalls.push({ businessId: req?.businessId });
+    trackAndComplete: async (businessId: unknown) => {
+      modelGatewayCalls.push({ businessId });
       return { content: 'yes' };
     },
   };
@@ -789,7 +789,7 @@ beforeAll(async () => {
       {
         provide: KeyCortexFlowStudioService,
         inject: [PrismaService],
-        useFactory: (prisma: any) => new KeyCortexFlowStudioService(prisma, connector as any, modelGateway as any, off('aiUsage') as any, new EventEmitter2()),
+        useFactory: (prisma: any) => new KeyCortexFlowStudioService(prisma, connector as any, modelGateway as any, new EventEmitter2()),
       },
       { provide: KeyCortexCommandService, useValue: command },
       { provide: KeyCortexContextV2Service, useValue: { getFullContext: async () => ({}) } },

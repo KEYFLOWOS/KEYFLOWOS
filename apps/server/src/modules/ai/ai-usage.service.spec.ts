@@ -1363,7 +1363,6 @@ describe('KEY_DISABLED stops every direct AI provider path, and a refused stream
       new KeyCortexDocumentService(
         prisma as any,
         untouchable('redis') as any,
-        untouchable('gateway') as any,
         untouchable('aiUsage') as any,
         untouchable('memoryWriter') as any,
       );

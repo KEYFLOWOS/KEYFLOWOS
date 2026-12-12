@@ -266,7 +266,6 @@ describe('P446 (KEY-CORTEX-DEAD-ROUTES, D-342 Phase 1.5) — census & anti-regre
       { client: { flowDefinition: { upsert } } } as never,
       {} as never,
       {} as never,
-      {} as never,
       { emit } as never,
     );
 

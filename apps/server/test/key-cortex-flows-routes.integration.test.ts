@@ -238,7 +238,7 @@ beforeAll(async () => {
   const off = (name: string) => new Proxy({}, {
     get: (_t, prop) => (prop === 'then' ? undefined : () => { throw new Error(`k13g: ${name}.${String(prop)} is off this path`); }),
   });
-  const reference = new KeyCortexFlowStudioService({} as any, off('connector') as any, off('modelGateway') as any, off('aiUsage') as any, new EventEmitter2());
+  const reference = new KeyCortexFlowStudioService({} as any, off('connector') as any, off('aiUsage') as any, new EventEmitter2());
   expectedTemplates = json(reference.getTemplates());
   expectedNodes = json(reference.getNodeRegistry());
 
@@ -251,7 +251,7 @@ beforeAll(async () => {
       {
         provide: KeyCortexFlowStudioService,
         useFactory: (prisma: any) => new KeyCortexFlowStudioService(
-          prisma, off('connector') as any, off('modelGateway') as any, off('aiUsage') as any, new EventEmitter2(),
+          prisma, off('connector') as any, off('aiUsage') as any, new EventEmitter2(),
         ),
         inject: [PrismaService],
       },

@@ -112,17 +112,16 @@ describe('P119 (V1-84, FU-CORTEX-INSIGHT-CASH-TRUTH): KeyCortexInsightService ca
     await prismaService.onModuleInit();
     db = prismaService.client;
 
-    const gatewayStub = {
-      complete: async () => {
+    const aiUsageStub = {
+      track: async () => undefined,
+      trackAndComplete: async () => {
         throw new Error('v84k: model gateway must not be called in cash-truth integration suite');
       },
     };
-    const aiUsageStub = { track: async () => undefined };
     const contextStub = { getFullContext: async () => ({}) };
 
     insightService = new KeyCortexInsightService(
       prismaService,
-      gatewayStub as any,
       aiUsageStub as any,
       contextStub as any,
     );

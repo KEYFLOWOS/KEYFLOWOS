@@ -4,7 +4,6 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { KeyCortexVoiceService } from './key-cortex-voice.service';
 
@@ -130,7 +129,6 @@ export class KeyCortexPhoneService {
 
   constructor(
     private readonly prisma: PrismaService,
-    private readonly gateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
     private readonly voiceService: KeyCortexVoiceService,
   ) {
@@ -396,8 +394,7 @@ export class KeyCortexPhoneService {
       select: { name: true, industry: true, phoneNumber: true },
     });
 
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'conversation_handle', {
       taskCategory: 'content-generation',
       messages: [
         {
@@ -535,8 +532,7 @@ Generate a call script for this purpose.`,
       .map((t) => `${t.speaker === 'key' ? 'KEY' : 'Customer'}: ${t.text}`)
       .join('\n');
 
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'crm_conversation_analyze', {
       taskCategory: 'analysis',
       messages: [
         {
@@ -1003,8 +999,7 @@ Respond ONLY with valid JSON in this exact shape:
 
     const isInbound = session.direction === 'inbound';
 
-    const response = await this.gateway.complete({
-      businessId: session.businessId,
+    const response = await this.aiUsage.trackAndComplete(session.businessId, undefined, 'conversation_handle', {
       taskCategory: 'reasoning',
       messages: [
         {

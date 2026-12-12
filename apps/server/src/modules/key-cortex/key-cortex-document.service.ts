@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { RedisService } from '../../core/redis/redis.service';
-import { ModelGatewayService, keyDisabledRefusal } from '../ai/model-gateway.service';
+import { keyDisabledRefusal } from '../ai/model-gateway.service';
 import { AiUsageService, directOpenAiKey, directOpenAiNotConfigured } from '../ai/ai-usage.service';
 import { keyDisabled } from '../../core/config/env';
 import { UnifiedMemoryWriterService } from './unified-memory-writer.service';
@@ -124,7 +124,6 @@ export class KeyCortexDocumentService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly redis: RedisService,
-    private readonly gateway: ModelGatewayService,
     private readonly aiUsage: AiUsageService,
     private readonly memoryWriter: UnifiedMemoryWriterService,
   ) {
@@ -362,8 +361,7 @@ export class KeyCortexDocumentService {
       .join('\n\n---\n\n');
 
     // Send to AI with question + context
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'document_extract', {
       taskCategory: 'reasoning',
       messages: [
         {
@@ -481,8 +479,7 @@ export class KeyCortexDocumentService {
       .map((c, idx) => `[Source ${idx + 1} from ${c.fileName}] ${c.text}`)
       .join('\n\n---\n\n');
 
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'document_extract', {
       taskCategory: 'reasoning',
       messages: [
         {
@@ -563,8 +560,7 @@ export class KeyCortexDocumentService {
       .map(([field, spec]) => `- ${field}: ${spec.description} (type: ${spec.type})`)
       .join('\n');
 
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'document_extract', {
       taskCategory: 'extraction',
       messages: [
         {
@@ -663,8 +659,7 @@ Respond in this exact shape:
     const text1 = chunks1.map((c) => c.text).join('\n').substring(0, 6000);
     const text2 = chunks2.map((c) => c.text).join('\n').substring(0, 6000);
 
-    const response = await this.gateway.complete({
-      businessId,
+    const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'document_extract', {
       taskCategory: 'analysis',
       messages: [
         {
@@ -890,8 +885,7 @@ Respond in this exact shape:
     const base64 = buffer.toString('base64');
     const dataUrl = `data:${mimeType};base64,${base64}`;
 
-    const response = await this.gateway.complete({
-      businessId: 'system',
+    const response = await this.aiUsage.trackAndComplete('system', undefined, 'vision_extract', {
       taskCategory: 'extraction',
       messages: [
         {

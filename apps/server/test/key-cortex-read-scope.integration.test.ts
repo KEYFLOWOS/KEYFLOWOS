@@ -668,13 +668,13 @@ describe('W11-CORTEX-INSIGHT-QUERIES (SEC-W11CRR-2): the REAL insight service an
       formatContextForPrompt: () => '',
     };
     // No provider traffic: the gateway refuses, so the report writes its fallback narrative.
-    const gateway = {
-      complete: async (...args: unknown[]) => {
+    const aiUsage = {
+      trackAndComplete: async (...args: unknown[]) => {
         gatewayCalls.push(args);
         throw new Error('v97o: the model gateway is not reached in this suite');
       },
+      track: async (...args: unknown[]) => { usageCalls.push(args); },
     };
-    const aiUsage = { track: async (...args: unknown[]) => { usageCalls.push(args); } };
     // insights/profit falls back to the reasoning engine only when the insight service throws.
     const reasoning = {
       findProfitOpportunities: async (businessId: unknown) => {
@@ -698,7 +698,7 @@ describe('W11-CORTEX-INSIGHT-QUERIES (SEC-W11CRR-2): the REAL insight service an
         {
           provide: KeyCortexInsightService,
           useFactory: (prisma: InstanceType<typeof PrismaService>) =>
-            new KeyCortexInsightService(prisma, gateway as any, aiUsage as any, contextV2 as any),
+            new KeyCortexInsightService(prisma, aiUsage as any, contextV2 as any),
           inject: [PrismaService],
         },
         { provide: KeyCortexReasoningService, useValue: reasoning },
