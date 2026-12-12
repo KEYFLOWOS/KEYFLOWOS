@@ -160,25 +160,36 @@ function isTrashed(row: { deletedAt?: unknown } | null | undefined): boolean {
  */
 const WITHHELD_FIELDS: Partial<Record<TrashableModel, readonly string[]>> = { quote: ['viewToken'] };
 
-/** `row` as the trash serves it: without `model`'s WITHHELD_FIELDS. */
+/** `row` as the trash serves it: without `model`'s WITHHELD_FIELDS, with Decimal columns as numbers. */
 function served<R>(model: TrashableModel, row: R): R {
+  if (row == null || typeof row !== 'object') return row;
   const withheld = WITHHELD_FIELDS[model];
-  if (!withheld || row == null || typeof row !== 'object') return row;
-  const copy = { ...(row as Record<string, unknown>) };
-  for (const field of withheld) delete copy[field];
-  return copy as R;
+  const decimalFields = datamodelOf(model).decimalFields;
+  let copy: Record<string, unknown> | null = null;
+  if (withheld) {
+    copy = { ...(row as Record<string, unknown>) };
+    for (const field of withheld) delete copy[field];
+  }
+  for (const field of decimalFields) {
+    const val = (copy ?? (row as Record<string, unknown>))[field];
+    if (val != null && typeof val !== 'number') {
+      copy ??= { ...(row as Record<string, unknown>) };
+      copy[field] = Number(val);
+    }
+  }
+  return (copy ?? row) as R;
 }
 
 /** A Prisma model's datamodel entry, by its client name (contact, staffMember, ...). */
 function datamodelOf(model: string) {
   const meta = Prisma.dmmf.datamodel.models.find((m) => m.name.charAt(0).toLowerCase() + m.name.slice(1) === model);
   if (!meta) throw new Error(`No datamodel for the model '${model}'`);
-  const decimalFields = new Set(meta.fields.filter((f) => f.kind === 'scalar' && f.type === 'Decimal').map((f) => f.name));
+  const decimalFields = meta.fields.filter((f) => f.kind === 'scalar' && f.type === 'Decimal').map((f) => f.name);
   return {
     table: `"${meta.dbName ?? meta.name}"`,
     column: (field: string) => `"${meta.fields.find((f) => f.name === field)?.dbName ?? field}"`,
     scalars: meta.fields.filter((f) => f.kind === 'scalar' || f.kind === 'enum').map((f) => f.name),
-    isDecimal: (field: string) => decimalFields.has(field),
+    decimalFields,
   };
 }
 
@@ -273,7 +284,7 @@ function trashedSql(model: TrashableModel, read: 'list' | 'count' | 'find', visi
   if (!parts) {
     const meta = datamodelOf(model);
     parts = {
-      select: meta.scalars.map((field) => `${meta.column(field)}${meta.isDecimal(field) ? '::float8' : ''} AS "${field}"`).join(', '),
+      select: meta.scalars.map((field) => `${meta.column(field)} AS "${field}"`).join(', '),
       table: meta.table,
       where: `${meta.column(TENANT_COLUMN[model] ?? 'businessId')} = $1 AND ${meta.column('deletedAt')} IS NOT NULL` +
         (model === 'contact' ? ` AND ${heldContactSql()}` : ''),

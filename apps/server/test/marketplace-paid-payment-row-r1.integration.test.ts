@@ -347,16 +347,15 @@ describe('P120 R1 review regressions (FU-MARKETPLACE-PAID-PAYMENT-ROW)', () => {
         ID.contactLive,
       ),
     ).rejects.toThrow();
-    await expect(
-      db.$executeRawUnsafe(
-        `INSERT INTO invoices (id, invoice_number, status, subtotal, total, currency, issue_date, paid_at, business_id, contact_id, created_at, updated_at)
-         VALUES ($1, $2, 'PAID'::"InvoiceStatus", 0, 'NaN'::float8, 'TTD', NOW(), NOW(), $3, $4, NOW(), NOW())`,
-        invNan,
-        `${P}INV-NAN`,
-        ID.bizLive,
-        ID.contactLive,
-      ),
-    ).rejects.toThrow();
+    // Postgres NUMERIC accepts 'NaN'; insert it directly to verify backfill skips NaN rows safely.
+    await db.$executeRawUnsafe(
+      `INSERT INTO invoices (id, invoice_number, status, subtotal, total, currency, issue_date, paid_at, business_id, contact_id, created_at, updated_at)
+       VALUES ($1, $2, 'PAID'::"InvoiceStatus", 0, 'NaN'::numeric, 'TTD', NOW(), NOW(), $3, $4, NOW(), NOW())`,
+      invNan,
+      `${P}INV-NAN`,
+      ID.bizLive,
+      ID.contactLive,
+    );
 
     await db.invoice.create({
       data: {

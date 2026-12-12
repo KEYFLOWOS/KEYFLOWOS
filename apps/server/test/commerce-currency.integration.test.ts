@@ -2061,7 +2061,11 @@ describe('V1-37d recurring schedules are held to D-13 when created and when they
     expect(billed.map((r: any) => r.recurringId)).toEqual([id]);
     expect(mine('recurring_invoice.due')).toHaveLength(1);
     expect(mine('recurring_invoice.failed')).toHaveLength(0);
-    expect(await db.invoice.findMany({ where: { recurringInvoiceId: id }, select: { status: true, currency: true, total: true } })).toEqual([
+    expect(
+      (await db.invoice.findMany({ where: { recurringInvoiceId: id }, select: { status: true, currency: true, total: true } })).map(
+        (b: { status: string; currency: string; total: unknown }) => ({ ...b, total: Number(b.total) }),
+      ),
+    ).toEqual([
       { status: 'SENT', currency: 'TTD', total: 75 },
     ]);
     const after = await db.recurringInvoice.findUnique({ where: { id }, select: { status: true, nextRunDate: true, generatedCount: true, failureCount: true } });

@@ -1044,7 +1044,7 @@ describe("step 6 — the second tenant's owner is denied on every step-2..5 reso
     const contact = await db.contact.findUnique({ where: { id: S.contactId } });
     expect(contact).toMatchObject({ businessId: S.bizA, lastName: 'Byron', status: 'CLIENT', deletedAt: null });
     const invoice = await db.invoice.findUnique({ where: { id: S.invoiceId } });
-    expect(invoice).toMatchObject({ businessId: S.bizA, status: 'PAID', total: 250, deletedAt: null, notes: null });
+    expect({ ...invoice, total: Number(invoice?.total) }).toMatchObject({ businessId: S.bizA, status: 'PAID', total: 250, deletedAt: null, notes: null });
     expect(await db.invoice.count({ where: { businessId: S.bizB } })).toBe(0);
     expect(await db.contact.count({ where: { businessId: S.bizB } })).toBe(0);
     expect(await db.payment.count({ where: { businessId: S.bizB } })).toBe(0);
