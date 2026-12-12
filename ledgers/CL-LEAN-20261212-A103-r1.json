@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A103-r1",
+  "ledgerSequence": "A103",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L088",
+  "timestampUtc": "2026-12-12T13:24:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L088",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-3031.00",
+    "49-9011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-3031.00",
+      "title": "Public Relations Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L088",
+      "authorBatch": "L088",
+      "payload": {
+        "file": "LEAN-27-3031.00-L088r2.json",
+        "sha256": "ce2b952b852e095392699b724ab1268564b61afd283e7dcc1c2bf846f38ab51c",
+        "bytes": 49394,
+        "driveFileId": "1Hqbdxes5-eLqVB148DIzkrx_7Unddjaa",
+        "receiptFile": "LEAN-27-3031.00-L088r2-receipt.json",
+        "receiptSha256": "76d2e53b057e70f9885d2fb01eb3bdad005624362bb3e28f29b5e86a8d49a6c0",
+        "receiptDriveFileId": "1Bjg5a-s4npUwWLERZ8_90l5HmSgX9KrY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L088",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-3031.00-L088r2-reviewer-sonnet-L088.json",
+        "sha256": "fa623d277beb8b134c14352f505337e273360f600d38438cfd4c5e3ffb3be702",
+        "branchPath": "reviews/LEAN/REVIEW-27-3031.00-L088r2-reviewer-sonnet-L088.json",
+        "driveFileId": "1xGVzgIfzN8_ltFKu-yEJKYVsZVtiIRaE",
+        "receiptSha256": "4d03100f20e759652ab202a2bfed9aa59eb3c4a5a33c5346c0811a6fc1a01b74",
+        "receiptDriveFileId": "1Ajjwt3kK3ahMhrjuEKgpoZdQoFwCvwQy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-27-3031.00-L088.json, sha256 55c710bdad7a3a963e816de74a46eb36b8030eaac0cb573d546b3bfb6b7d2d6f, not certified) was held by the same reviewer on two points: row 1774 said 'no report sets media cost against what was billed per client', which was false: the expenses API returns byClient margin (GET expenses/margin-analysis) and the expense summary returns byContact; and the PR specialist or account executive used the document generator with no settings read, so the role could not reach the generator under Settings > Business profile. The fix: the author corrected it as r2 (revision {of L088, r 2}): row 1774 now says the API computes byClient (expenses.service.ts:1590-1600, 1746-1748) and byContact (:1551), but no v1 web screen reads either (client.ts:6158-6163, fetchMarginAnalysis, has no caller); a settings read row was added for the PR specialist (nav-config.ts:276-279), with a roleAccessNote sentence that the Staff preset denies settings; five followUp strings now name followups-r2.json. The same reviewer passed r2 (field-level delta recheck on origin/main a34a5d716d; only row 1774, roleAccess, roleAccessNote, five followUp strings, batch, revision and timing differ, each listed in revision.changes). Gaps: 16 partial (1764, 20555, 23951, 20554, 1765, 1770, 1772, 1769, 20557, 1768, 1775, 19811, 1767, 1771, 19809, 1774), 0 missing; 0 covered. Pre-certification fix, not a supersession: 27-3031.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, no fix needed: calendar events have no guests (create-event-dialog.tsx:165-174) and the contacts bulk Compose 'Content is coming soon' door holds for a business without legacy marketing data; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-3031.00-L088-reviewer-sonnet-L088.json",
+          "result": "HOLD",
+          "sha256": "c56b68ea9dac602fa7c88029860072e4dc688d05ff97267cfb7f38d7c20f6de5",
+          "payloadSha256": "55c710bdad7a3a963e816de74a46eb36b8030eaac0cb573d546b3bfb6b7d2d6f",
+          "branchPath": "reviews/LEAN/REVIEW-27-3031.00-L088-reviewer-sonnet-L088.json",
+          "driveFileId": "1Qa8kg9DSIbZO7ytAxI-A_hXJgBeG1JXL",
+          "receiptSha256": "85dd7cfbc57172e5ef3edf5cdc2f75e79b625915443e2d7040c9c0fc4faa40a3",
+          "receiptDriveFileId": "1zi31rj94jlYG2hL10LTylObtJzVIU5Ma"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-3031.00-L088r2-reviewer-sonnet-L088.json",
+          "result": "PASS",
+          "sha256": "fa623d277beb8b134c14352f505337e273360f600d38438cfd4c5e3ffb3be702",
+          "payloadSha256": "ce2b952b852e095392699b724ab1268564b61afd283e7dcc1c2bf846f38ab51c"
+        }
+      }
+    },
+    {
+      "id": "49-9011.00",
+      "title": "Mechanical Door Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L088",
+      "authorBatch": "L088",
+      "payload": {
+        "file": "LEAN-49-9011.00-L088r2.json",
+        "sha256": "bdd4de88b6be1d99e62addc090c6edbdaf05635ea86b78efaf3830d0982a9403",
+        "bytes": 42771,
+        "driveFileId": "1RE3eVAs6XbAS7SonthfXBJ1puK411bKH",
+        "receiptFile": "LEAN-49-9011.00-L088r2-receipt.json",
+        "receiptSha256": "bdc87d5e7a84cee63be785bf3603b15ae28dc088686a6369d78dc22a3d21f6ef",
+        "receiptDriveFileId": "1lHnEPRKwCEeIKDc6iDb-uOZhUpPetR8d"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L088",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9011.00-L088r2-reviewer-sonnet-L088.json",
+        "sha256": "4b770fbdd608cf2e095db69b44c1230bafa6bbb14481ba74d0e26f8fe0f227c3",
+        "branchPath": "reviews/LEAN/REVIEW-49-9011.00-L088r2-reviewer-sonnet-L088.json",
+        "driveFileId": "1irDPUyIkQPk9Zr_rbTzNR9RU9Yy7qBn-",
+        "receiptSha256": "30a65dc1a57b6031eeb8eb6bb2b2f3bc51e2312787ee86b8bb2b1c16fff315d9",
+        "receiptDriveFileId": "1Tn9BTDOu2_0I99gZi34qsjVU_Oylon1J",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-9011.00-L088.json, sha256 194d89d7347abbbd1f2703f6ad3e89861a0fcf16247ca86c8b2a904408261aef, not certified) passed review first time with minor findings, and the author fixed them as r2 (revision {of L088, r 2}). The minors r2 fixed: productGaps 8391 now says the in-app Complete button shows only for a CONFIRMED booking (booking-detail-drawer.tsx:656-663), so a pending booking is confirmed first; productGaps 8397 now cites both Booking.invoiceId writes, bookings.service.ts:1012 (completion) and :2555 (public booking page, service invoiced at booking), so the quote-converted invoice is still not linked; the followUp strings of rows 8387, 8389, 8391, 8393 and 8397 now cite the WORK-ORDER amendment in followups-r2.json. The same reviewer rechecked r2 by field-level diff and passed it (only rows 8391 and 8397, the followUp strings, batch, revision and timing differ, each listed in revision.changes; cites rechecked on origin/main a34a5d716d). Gaps: 8 partial (8391, 8393, 8404, 8397, 8387, 8389, 8390, 8402), 0 missing; 0 covered; 17 physical tasks are out of product scope (benchDutiesOutOfProductScope). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-9011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1: the Complete button needs a Confirmed booking (fixed in r2, booking-detail-drawer.tsx:656-663) and the upload allow-list also holds csv, xlsx and vcard (optional, not applied; the row already says the upload list is not complete); no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-9011.00-L088-reviewer-sonnet-L088.json",
+          "result": "PASS",
+          "sha256": "8876fe34df906e91956c0a1c856ae01a590c2135f77de9df288f2b4eb9cc7194",
+          "payloadSha256": "194d89d7347abbbd1f2703f6ad3e89861a0fcf16247ca86c8b2a904408261aef",
+          "branchPath": "reviews/LEAN/REVIEW-49-9011.00-L088-reviewer-sonnet-L088.json",
+          "driveFileId": "14Q_xTMC-Tqtz7bYSn2HRrKleiAias6p0",
+          "receiptSha256": "9550a68bf1cc1732ec9b5e147f609774663d3cee22faa1ea063c2dd8f63e4760",
+          "receiptDriveFileId": "1V-ob7UNaQSHrjqgPLoKuAh4C8TTnOT1M",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9011.00-L088r2-reviewer-sonnet-L088.json",
+          "result": "PASS",
+          "sha256": "4b770fbdd608cf2e095db69b44c1230bafa6bbb14481ba74d0e26f8fe0f227c3",
+          "payloadSha256": "bdd4de88b6be1d99e62addc090c6edbdaf05635ea86b78efaf3830d0982a9403"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L088-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L088; supersedes r1's followups.json, sha256 b2025dfb39ae7966905b720f128e0d5bf03ecf40ae418c69a8a400d6bc1db841: only the FU-ATLAS-WORK-ORDER amendment point (6) changes, now citing both Booking.invoiceId writes, bookings.service.ts:1012 and :2555, plus the batch, revision and timing fields; FU-ATLAS-MEDIA-RELATIONS unchanged)",
+    "sha256": "ca75ba6a2f5cb1ae72cc381208aa41bd3172da8ec877027cc2a2bf38d2ff35c3",
+    "driveFileId": "1vPAEuCrOB83NkxtDTY4S-LY1yoas9J5V",
+    "receiptSha256": "790b9593bf39d1bdf8b753f0d604d1977087bb5fa421d73d246996d5810617fc",
+    "receiptDriveFileId": "1XPHxzLGQMzolAX3_BfxqJVIvZ_gXaDMP",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up, FU-ATLAS-MEDIA-RELATIONS: journalists by outlet and beat; releases with approval, embargo and distribution; a media enquiry log; a coverage log and report. It needs an owner ruling first. The reviewer found it new against WORK-LEDGER and every lean followups file.",
+      "One amendment, WORK-ORDER amendment: the door, gate or operator at a site, with its springs, settings and typed safety tests. It also records a product finding, confirmed by the reviewer: an invoice converted from a quote is not linked to the booking, because Booking.invoiceId is written only at bookings.service.ts:1012 and :2555, so completing a visit on a priced service drafts a second invoice.",
+      "followups-r2 supersedes followups. Cites were checked at origin/main a34a5d716d."
+    ]
+  },
+  "batchNotes": [
+    "27-3031.00 r1 was held and fixed as r2; its entry keeps the r1 HOLD as notes.holdReview. 49-9011.00 r1 passed with minor findings and was reissued as r2; its entry keeps the r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-MEDIA-RELATIONS: journalists by outlet and beat; releases with approval, embargo and distribution; a media enquiry log; a coverage log and report. It needs an owner ruling first.",
+    "One amendment, WORK-ORDER amendment: the door, gate or operator at a site, with its springs, settings and typed safety tests. It also records a product finding, confirmed by the reviewer: an invoice converted from a quote is not linked to the booking, because Booking.invoiceId is written only at bookings.service.ts:1012 and :2555, so completing a visit on a priced service drafts a second invoice.",
+    "followups-r2 supersedes followups. Cites were checked at origin/main a34a5d716d."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 174,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A102-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 176
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

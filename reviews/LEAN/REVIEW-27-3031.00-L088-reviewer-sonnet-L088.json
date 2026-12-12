@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L088",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3031.00-L088.json",
+  "sha256": "55c710bdad7a3a963e816de74a46eb36b8030eaac0cb573d546b3bfb6b7d2d6f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b2025dfb39ae7966905b720f128e0d5bf03ecf40ae418c69a8a400d6bc1db841"
+ },
+ "result": "HOLD",
+ "checked": "Hashes verified; lean_check LEAN_OK. O*NET 27-3031.00: 18 tasks (task_statements.csv:8026-8043, 15 Core / 3 Supplemental, Occupational Expert 08/2022), the 16 core and 2 bench importances and row numbers against the IM rows (task_ratings.csv:70299-70452), occupation_data.csv:397, the 11 listed software rows (21713-21782 range) and the In Demand rows 21722, 21733, 21761, 21781. All 75 path:line cites exist at origin/main a34a5d716d; read in full: Gmail composer (compose-modal.tsx:399-412 one email per recipient, rich text email-editor.tsx:146-170, dto 117-127 no attachment, commerce.controller.ts:1588-1590 revenue write), Compose and Broadcast in bulk-action-bar and broadcast-drawer, use-open-composer to the deferred marketing page, document taxonomy lines (no press release type), documents.controller.ts:21, status page and approvedAt (no approvedBy writer), DocumentInstance (no contact), Only their book (team/page.tsx:603-616), merchandising FAQ and banner, calendar create and Mark done, bookings completion invoice, Revenue by dimensions, hidden-module keys and lines in v1-modules.ts, flow-router prefixes, contact.created/updated emitters, roleAccess and presets. FU-ATLAS-MEDIA-RELATIONS novelty searched in WORK-LEDGER (361 rows) and every lean-L0*/followups*.json including amends keys, and every referenced draft id and status.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in row 1774: 'no report sets media cost against what was billed per client'. GET expenses/businesses/:id/expenses/margin-analysis (expenses.controller.ts:80-88, expenses read) returns byClient with each client's expenses, revenue, profit and margin (expenses.service.ts:1590-1660, 1746), and the expense summary returns byContact (expenses.service.ts:1478-1551). Only the web side is empty: no screen reads either (fetchMarginAnalysis is called only by the hidden-store profit panel, which uses its products; fu-expenses-dead-surfaces.test.tsx:85 pins that the expenses page does not read it). A search for byClient disproves the sentence as written. The gap status (partial) is unaffected.",
+   "fix": "Reword: the Revenue by and Expense by reports have no client dimension (reports.controller.ts:192, 215: customer/product/service/source and vendor/category/project); a per-client expenses against revenue figure exists only as an API (expenses/margin-analysis byClient, expenses.service.ts:1746) that no v1 screen shows."
+  },
+  {
+   "severity": "hold",
+   "text": "roleAccess: the 'PR specialist or account executive' role is the one whose rows 20555, 1769, 19811, 20557, 1770 and 19809 use the document generator, and it has operations write, but no settings entry. The generator is reached only through Settings > Business profile > Outputs (nav-config.ts:270-279; outputs-tab.tsx:213), the Staff preset gives settings none (team/page.tsx:114, 126), and the brief for this batch requires settings read wherever a role uses the generator. As written the role cannot reach the work the rows give it.",
+   "fix": "Add settings read for the PR specialist (nav door to Business profile > Outputs, nav-config.ts:270-279) and say in roleAccessNote that the Staff preset gives settings none."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1768 and others rely on calendar events having no guests: confirmed (create-event-dialog.tsx:165-174 sends no attendees). Contacts bulk Compose 'Content is coming soon' is pinned by marketing-redirect-gate.test.ts:245, true for a business without legacy marketing data; fine as stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; the Gmail composer claims (one email per typed recipient, rich text, no attachment, revenue write); no press release type in the catalogue; the document 'Approved' status records a time and no approver; DocumentInstance names no contact and its email button goes to the sender or first member; 'Only their book'; hidden modules (Campaigns, Content, Social, Website pages, SEO, Events, Retainers, Contracts, Projects, Portal, Assets, Procurement, Suppliers, Advanced CRM, crm_network, key_flows) are never counted; ownedEvents 'contact.' has real emitters; PROOF-APPROVAL is cited with L027 and L078 only and the uncertified L086 amendment is not relied on; licensing and T&T are UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up FU-ATLAS-MEDIA-RELATIONS is new: no WORK-LEDGER row, no earlier followups or amends key names journalists, media lists, releases with embargo, media enquiries or coverage logs (hits are 'press' as button press, 'coverage' as test coverage, L020's event accreditation list for press, L027's insertion order, L031's 'media' keyword and L063's press kit file, none the same). Its 'no X' statements are accurate: contact fields (schema.prisma:2517, 2535-2536), custom field one value per contact and field (:2726), list filters (contact-lists.tsx:264-277), Gmail one per recipient with no attachment, bulk Compose door deferred, Companies hidden, flow-router prefixes 57-60. It also claims no 'media list in one action' which is true. Plan items and statuses cited exist and are todo/done as stated.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L088",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9011.00-L088r2.json",
+  "sha256": "bdd4de88b6be1d99e62addc090c6edbdaf05635ea86b78efaf3830d0982a9403"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ca75ba6a2f5cb1ae72cc381208aa41bd3172da8ec877027cc2a2bf38d2ff35c3"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9011.00-L088-reviewer-sonnet-L088.json",
+  "sha256": "8876fe34df906e91956c0a1c856ae01a590c2135f77de9df288f2b4eb9cc7194",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the mechanical door repairers dossier at origin/main a34a5d716d: lean_check LEAN_OK; field-level diff of r1 against r2 (only rows 8391 and 8397, four followUp strings now naming followups-r2.json, batch, revision and timing changed; no role, O*NET, record or journey field moved); Complete button condition re-read at booking-detail-drawer.tsx:655-663 (status CONFIRMED only) and the week calendar CONFIRMED to COMPLETED action at week-calendar.tsx:18; Booking.invoiceId writers :1012 and :2555 with the invoice-at-booking branch at bookings.service.ts:2542-2543; the quote conversion still links no booking; WORK-ORDER amendment point (6) in followups-r2.json (hash ca75ba6a...) carries the same fix; truncation scan.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors are repaired and accurate. The week calendar label is 'Check in' for a CONFIRMED booking, as stated. The :2555 write is the booking's own invoice, so the second-invoice claim for a quote-converted invoice stands. The revision field lists every change; nothing else differs from r1.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L088",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3031.00-L088r2.json",
+  "sha256": "ce2b952b852e095392699b724ab1268564b61afd283e7dcc1c2bf846f38ab51c"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ca75ba6a2f5cb1ae72cc381208aa41bd3172da8ec877027cc2a2bf38d2ff35c3"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-3031.00-L088-reviewer-sonnet-L088.json",
+  "sha256": "c56b68ea9dac602fa7c88029860072e4dc688d05ff97267cfb7f38d7c20f6de5",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the PR specialists dossier at origin/main a34a5d716d: lean_check LEAN_OK; field-level diff of r1 against r2 (only row 1774, roleAccess, roleAccessNote, five followUp strings, batch, revision and timing changed; roleAccess entries re-ordered but otherwise identical); row 1774 claims re-read: expenses.controller.ts:79-87 and expenses.service.ts:1590-1600, 1746-1748 (byClient with expenses, revenue, profit, margin) and :1551 (byContact); client.ts:6158-6163 fetchMarginAnalysis for expenses/margin-analysis, searched apps/web/src/app, components and hooks with no caller; the web readers of the expense summary (use-expenses-data.ts:214, use-money-hub.ts:45, and budgeting/page.tsx:54) never read byContact; the store profit panel calls store.ts:260-265 which is commerce insights/margins (commerce-insights.controller.ts:47-49), a different route; settings read row against nav-config.ts:276-279, 474-476 and team/page.tsx:114, 126; followups-r2.json hash and truncation scan of every string.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are repaired. Row 1774 no longer says no report does this: it states that the API returns per-client expenses against revenue (byClient) and byContact, and that no v1 web screen shows either, which my search confirms (fetchMarginAnalysis in client.ts has no app caller; the profit panel uses a different route, so my r1 remark that it called the expenses route was wrong and the author's correction is right). The PR specialist now has settings read with the correct nav-door cite, operations write is still present, and the Staff note is right. The revision field lists every change; five followUp strings now name followups-r2.json, which exists with that hash and holds FU-ATLAS-MEDIA-RELATIONS unchanged. No truncated string; O*NET fields unchanged.",
+   "fix": "none"
+  }
+ ]
+}

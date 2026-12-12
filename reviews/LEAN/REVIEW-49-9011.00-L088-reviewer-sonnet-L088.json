@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L088",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9011.00-L088.json",
+  "sha256": "194d89d7347abbbd1f2703f6ad3e89861a0fcf16247ca86c8b2a904408261aef"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b2025dfb39ae7966905b720f128e0d5bf03ecf40ae418c69a8a400d6bc1db841"
+ },
+ "result": "PASS",
+ "checked": "Hashes verified; lean_check LEAN_OK. O*NET 49-9011.00: all 25 tasks (task_statements.csv:15311-15335, 19 Core / 6 Supplemental), the 8 core and 17 bench importances against the IM rows (task_ratings.csv:134388-134604), occupation_data.csv:802, the 5 listed software rows (29744-29752; Hot Technology Y, no In Demand). All 67 path:line cites exist at origin/main a34a5d716d and the load-bearing ones were read: booking controller and form (staff required, booking-form.tsx:245), completion invoicing (bookings.service.ts:712-727, 952-1020), the quote convert path (commerce.service.ts:3655, no booking link; Invoice.quoteId unique), Booking.invoiceId writers (only :1012 and the public-page :2555, both the booking's own invoice), stock (no stock write anywhere in bookings; adjust and transfer need storefront write; Free 0 and Flow 3 warehouses, plans.ts:357, 405), onboarding keyword fall-through (no keyword matches any door phrase), uploads, hidden-module treatment and lines in v1-modules.ts, roleAccess and presets (team/page.tsx:126, 150-166, 603-616), approvals, ownedEvents (booking.created/confirmed/completed emitted; field_service., dispatch., technician. emitted by nothing), plan-item ids and statuses in PROGRAMME-PLAN-001.json, and every referenced draft id and status in earlier followups files.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The WORK-ORDER amendment claim holds. convertQuoteToInvoice (commerce.service.ts:3655) creates the invoice with Invoice.quoteId and never touches a booking; Booking.invoiceId is written only by issueFinalInvoice (bookings.service.ts:1012) and, for an invoice-at-booking service, by the public booking page (:2555), both the booking's own invoice. updateBookingStatus COMPLETED calls issueFinalInvoice (:727), which returns NOT_REQUIRED only for a missing contact or service, a price of 0 (:983) or a deposit covering the price, so a priced visit does draft a second invoice beside the converted quote. Not overstated: the dossier says 'priced service', names the zero-priced workaround, and does not claim anything about the public page path.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The Complete button in the booking drawer appears only for a CONFIRMED booking (booking-detail-drawer.tsx:659 region); the dossier says only that a booking is 'marked completed through its status', which is true through the API. A PENDING visit has to be confirmed first.",
+   "fix": "Optionally say that the in-app Complete button needs a Confirmed booking."
+  },
+  {
+   "severity": "minor",
+   "text": "'a member can upload an image or PDF of at most 10 MB' (uploads.controller.ts:9-22): the allow-list also holds csv, xlsx and vcard. The row already says the upload list is not complete, so no hold.",
+   "fix": "Optionally say 'an allowed file type'."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess is honest: no role uses the document generator and operations is none, so the generator rule does not apply. ownedEvents 'booking.' has real emitters. Licensing and T&T are UNVERIFIED and state nothing. 17 physical tasks are listed out of scope and no row is called covered. Follow-up: no new row and the WORK-ORDER amendment is accurate and adds door, counterbalance and safety-test content that no L024/L057/L071/L075 note holds.",
+   "fix": "none"
+  }
+ ]
+}
