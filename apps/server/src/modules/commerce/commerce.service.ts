@@ -277,7 +277,7 @@ type SerializedQuote<T> = Omit<T, 'subtotal' | 'taxAmount' | 'discountValue' | '
   ? { items: Array<SerializedQuoteItem<I>> }
   : T extends { items?: Array<infer I> }
     ? { items?: Array<SerializedQuoteItem<I>> }
-    : {});
+    : Record<never, never>);
 
 function serializeQuoteItem<T extends { unitPrice?: unknown; total?: unknown }>(item: T): SerializedQuoteItem<T> {
   const needsUnitPrice = item.unitPrice !== undefined && typeof item.unitPrice !== 'number';
