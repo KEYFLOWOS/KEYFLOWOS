@@ -1,0 +1,172 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A119-r1",
+  "ledgerSequence": "A119",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L104",
+  "timestampUtc": "2026-12-12T15:50:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L104",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2099.08",
+    "21-1013.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2099.08",
+      "title": "Patient Representatives",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L104",
+      "authorBatch": "L104",
+      "payload": {
+        "file": "LEAN-29-2099.08-L104r2.json",
+        "sha256": "4021d0c7b7b5189c05b7d5854fc98a0133be5cd68f63fde496e94eca98cd68f0",
+        "bytes": 59716,
+        "driveFileId": "1PYdzsN_7NqOEUQaFGAztvgC0cOeRcfPc",
+        "receiptFile": "LEAN-29-2099.08-L104r2-receipt.json",
+        "receiptSha256": "d5eadbe7f468eec345158d3069332b6d61ff97155c55d104241fd64a6c380163",
+        "receiptDriveFileId": "19suHfRrxoAnZi4HpiK2sbjgE38rSwH0n"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L104",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2099.08-L104r2-reviewer-sonnet-L104.json",
+        "sha256": "59bc788fef9ee3049effb5a672d229db28fcd007c29b906335ebb6b9cab19a4f",
+        "branchPath": "reviews/LEAN/REVIEW-29-2099.08-L104r2-reviewer-sonnet-L104.json",
+        "driveFileId": "18gLL1KG4hePQmnoCfxfMQoa6dziZo64n",
+        "receiptSha256": "5d0c2ff5bbe7dac9bc319b05905a5275919ceb477a3b722e642515256be5d3fd",
+        "receiptDriveFileId": "1r6heRPALyk0PlOnxGMGsLrEIHSL6q1_a",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-2099.08-L104.json, sha256 1b236887142ad7da56d96f69a3cafac1c082f8fa79b5bbc964efb37d5338b88f, not certified) was held by the same reviewer: row 17678 said the Contacts page cannot filter by tag, which was false: the Contacts search matches tags (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:480-490) and Contact Lists builds a smart list filtered by tags (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:265-269, 489-495). The fix: the author corrected it as r2 (revision {of L104, r 2}). Row 17678 names tag search and the tag smart list and stays partial, because a directory entry's own fields and custom fields still cannot be searched or filtered. Also fixed: 17670, 17669 and 17673 add the complaint-tag smart list; 17672 corrects the tier-price prefill (the Sales page's quote and invoice forms, revenue-composer.tsx:113, 121) and adds a one-Service-per-band workaround; 17677 and roleAccess give the practice manager expenses write. The same reviewer passed r2 (flattened diff against r1: only the fields listed in revision.changes differ; checked at origin/main 0e48dcfa74). Rated set: the 12 Core tasks; Supplemental 17675 is left out with its reason. Gaps (from the r2 dossier): 12 partial (17668, 17670, 17678, 17671, 17667, 17677, 17673, 17669, 17672, 17676, 17674, 17679), 0 missing; 0 covered. Pre-certification fix, not a supersession: 29-2099.08 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor on r2, left as a note (optional): the follow-up rows' source fields in followups-r2.json still name the r1 payload files (LEAN-...-L104) rather than L104r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-2099.08-L104-reviewer-sonnet-L104.json",
+          "result": "HOLD",
+          "sha256": "0d1844def7d433bb7595b06f4aadc90959e0c948ddd20f71dc68921f27acfa2d",
+          "payloadSha256": "1b236887142ad7da56d96f69a3cafac1c082f8fa79b5bbc964efb37d5338b88f",
+          "branchPath": "reviews/LEAN/REVIEW-29-2099.08-L104-reviewer-sonnet-L104.json",
+          "driveFileId": "1uyXK1GW-FJEmbTlZXHjIBw1Adrb57Td5",
+          "receiptSha256": "bdf722ac746ea9d968c0afe7052aff28f84f733b26662040bb1b60b26d06090e",
+          "receiptDriveFileId": "1T2sK34T-AybLC9okoxadNKoe8BK8G55R"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2099.08-L104r2-reviewer-sonnet-L104.json",
+          "result": "PASS",
+          "sha256": "59bc788fef9ee3049effb5a672d229db28fcd007c29b906335ebb6b9cab19a4f",
+          "payloadSha256": "4021d0c7b7b5189c05b7d5854fc98a0133be5cd68f63fde496e94eca98cd68f0"
+        }
+      }
+    },
+    {
+      "id": "21-1013.00",
+      "title": "Marriage and Family Therapists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L104",
+      "authorBatch": "L104",
+      "payload": {
+        "file": "LEAN-21-1013.00-L104r2.json",
+        "sha256": "e632ed4882bd3f6d290aa6fe88fb684c0712261d8ebbda049d1dfabf3f2f85ba",
+        "bytes": 70600,
+        "driveFileId": "1CFkk4b695Xnmav3pifCaZjRU4OinNrcf",
+        "receiptFile": "LEAN-21-1013.00-L104r2-receipt.json",
+        "receiptSha256": "5147ff982a6a2ffea20c56fa1621f8bf30750f0d95f5dba03c52ceab615198df",
+        "receiptDriveFileId": "1hP_rLLyUEToibG_926Xyu_wugtDLb8pL"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L104",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1013.00-L104r2-reviewer-sonnet-L104.json",
+        "sha256": "df1fee9fd8453cb978e6c7926c854d3a4ba76b4f61a25b288c675ef4155216d6",
+        "branchPath": "reviews/LEAN/REVIEW-21-1013.00-L104r2-reviewer-sonnet-L104.json",
+        "driveFileId": "1j8N1GSx15a7QiWICI3-lmw4EC1GERC1h",
+        "receiptSha256": "4953e7119a7de75307e636074bb728abe2ba58da8afad70cdbaf118b091d451c",
+        "receiptDriveFileId": "1DRsFP6mT7cF6lEJvWh32AmYqMB7RvtoN",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-21-1013.00-L104.json, sha256 5f4fd66b941e1d0a0b4383e469f2df0fd857a0a57d252b4388ae1af6384014a2, not certified) was held by the same reviewer: row 9194 made the same false claim that the Contacts page cannot filter by tag (the Contacts search matches tags, use-database-state.ts:480-490; Contact Lists has a tag smart list, contact-lists.tsx:265-269, 489-495), and the billing note understated where tier prices prefill. The fix: the author corrected it as r2 (revision {of L104, r 2}). Row 9194 is fixed as in 29-2099.08 row 17678 and stays partial, because a directory entry's own fields and custom fields still cannot be searched or filtered; 9187 adds tag search and the Status filter; the billing note is corrected (the Sales page's quote and invoice forms, revenue-composer.tsx:113, 121; a service line keeps no product; one Service per band as a workaround); roleAccess gives the practice owner bookings write. The same reviewer passed r2 (flattened diff against r1: only the fields listed in revision.changes differ; checked at origin/main 0e48dcfa74). Rated set: all 17 Core tasks (no Supplemental task exists). The missing rows are clinical records held out by D-395/D-396, applied to a therapy practice by author judgement, not an owner ruling. Gaps (from the r2 dossier): 14 partial (9184, 9186, 9187, 9185, 9190, 9197, 20233, 9191, 9188, 9195, 9198, 9196, 9193, 9194), 3 missing (20232, 24023, 9199); 0 covered. Pre-certification fix, not a supersession: 21-1013.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor on r2, left as a note (optional): the follow-up rows' source fields in followups-r2.json still name the r1 payload files (LEAN-...-L104) rather than L104r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-21-1013.00-L104-reviewer-sonnet-L104.json",
+          "result": "HOLD",
+          "sha256": "9f183a634cfa7ce3214e656866e50fa0ad17904f4d726eaace2e636ac6c8ca5f",
+          "payloadSha256": "5f4fd66b941e1d0a0b4383e469f2df0fd857a0a57d252b4388ae1af6384014a2",
+          "branchPath": "reviews/LEAN/REVIEW-21-1013.00-L104-reviewer-sonnet-L104.json",
+          "driveFileId": "188KZlYVDMwGZRQF7LVKHMfBiywq1PMG3",
+          "receiptSha256": "9ac0b7ef946e56115f5ef5db0a5d410691791c99bf1c5dcdec2defdf9d616c09",
+          "receiptDriveFileId": "17YMOV_SFg7uwzbPAsaHoz7_JXjPbyHXD"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-1013.00-L104r2-reviewer-sonnet-L104.json",
+          "result": "PASS",
+          "sha256": "df1fee9fd8453cb978e6c7926c854d3a4ba76b4f61a25b288c675ef4155216d6",
+          "payloadSha256": "e632ed4882bd3f6d290aa6fe88fb684c0712261d8ebbda049d1dfabf3f2f85ba"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L104-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L104; supersedes r1's followups.json, sha256 56cf2b56b59c818c3ccf64fc93548ca6640af7a353e861cc3421fb49455b024a, held with both dossiers)",
+    "sha256": "b8e85870c21e7a78d1e01244d49952e5263983de8b9c58cc09917023fbcdff30",
+    "driveFileId": "1cs_NTa7fpuuVYMftay78tIIMzULfZ1a-",
+    "receiptSha256": "16b5dcf474b1460e857ccfd4225ab8442f207f8a641a2190b6e020e50776d755",
+    "receiptDriveFileId": "145ivnPxTgJyzzhYmRWfMvkJg2OgmbTJH",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Two new follow-ups, verified new by the reviewer: FU-ATLAS-SLIDING-FEE-SCALE (fee bands, a dated means assessment per client, the band applied to bookings and completion invoices, and approval for reductions; today a contact's pricing tier is one of four fixed trade tiers that price product lines only, and a discount is typed by hand with no approval; it builds on H1-E8-TIER-PRICING-SERVER) and FU-ATLAS-JOINT-SESSION (one session for several linked clients with attendance per person, a reminder to each and one invoice; today a booking holds one contact; cross-references the L004 and L010 SLOT-CAPACITY amendments).",
+      "One amendment, FU-ATLAS-COMPLAINT-LOG (L004): clinic-complaint fields, linked to the planned MD-CS-CASES-SERVER.",
+      "followups-r2.json supersedes the batch's followups.json (sha256 56cf2b56b59c818c3ccf64fc93548ca6640af7a353e861cc3421fb49455b024a): the SLIDING-FEE-SCALE prefill 'only' is corrected, JOINT-SESSION cross-references the SLOT-CAPACITY amendments and the COMPLAINT-LOG amendment adds the tag workaround. Cites were checked at origin/main 0e48dcfa74."
+    ]
+  },
+  "batchNotes": [
+    "Both r1 dossiers held by the same reviewer (the false tag-filter claim, and the tier-price prefill) and fixed as r2; each entry keeps its r1 HOLD review as notes.holdReview. The r2 PASS reviews and r1 HOLD reviews are kept in reviews/LEAN.",
+    "Two new follow-ups, verified new by the reviewer: FU-ATLAS-SLIDING-FEE-SCALE (fee bands, a dated means assessment per client, the band applied to bookings and completion invoices, and approval for reductions; today a contact's pricing tier is one of four fixed trade tiers that price product lines only, and a discount is typed by hand with no approval; it builds on H1-E8-TIER-PRICING-SERVER) and FU-ATLAS-JOINT-SESSION (one session for several linked clients with attendance per person, a reminder to each and one invoice; today a booking holds one contact; cross-references the L004 and L010 SLOT-CAPACITY amendments).",
+    "One amendment, FU-ATLAS-COMPLAINT-LOG (L004): clinic-complaint fields, linked to the planned MD-CS-CASES-SERVER.",
+    "followups-r2.json supersedes the batch's followups.json (sha256 56cf2b56b59c818c3ccf64fc93548ca6640af7a353e861cc3421fb49455b024a): the SLIDING-FEE-SCALE prefill 'only' is corrected, JOINT-SESSION cross-references the SLOT-CAPACITY amendments and the COMPLAINT-LOG amendment adds the tag workaround. Cites were checked at origin/main 0e48dcfa74."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 206,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A118-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 208
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

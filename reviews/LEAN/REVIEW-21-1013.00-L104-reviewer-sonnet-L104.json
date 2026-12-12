@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L104",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1013.00-L104.json",
+  "sha256": "5f4fd66b941e1d0a0b4383e469f2df0fd857a0a57d252b4388ae1af6384014a2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "56cf2b56b59c818c3ccf64fc93548ca6640af7a353e861cc3421fb49455b024a"
+ },
+ "checked": "Marriage and Family Therapists (21-1013.00): lean_check LEAN_OK; independently re-read task_statements.csv:5504-5520 (17 tasks, all Core, no Supplemental), all 17 task texts, IM importances and row numbers (task_ratings.csv:47799-47943), the 10 listed tools of 32 software rows (18304-18335) with the Hot Technology (9) and In Demand (Google Meet, Zoom) lists, occupation_data.csv:276 and relevance.csv:276. On origin/main 0e48dcfa74: all 139 distinct path:line cites resolve; re-read the load-bearing ones for this dossier: booking holds one contact and one staff member required by the in-app form (schema.prisma:3866; booking-form.tsx:245), reminder and Bookings tab follow booking.contactId (bookings.service.ts:396-403, 446-452; contacts/[contactId]/bookings/page.tsx:42-45), completion invoice at the service's full price as a one-line draft (bookings.service.ts:995-1006; commerce.service.ts:662, 672), deposit only on the public path (bookings.service.ts:2390, 2532-2540), the 42-day rebook (:87, 726), the Complete button for CONFIRMED only (booking-detail-drawer.tsx:656-663), ownedEvents 'booking.' emitters (:1939, 691, 713, 735) and the bridge pattern (event-emitter-flow-bridge.service.ts:32), contact Status, Lifecycle Stage, Tags and Next Scheduled Interaction (contact-form.tsx:596-599, 623-641, 699-703, 747-750), 'Only their book', Gmail at revenue write with no attachment, create-event-dialog payload with no contact or assignee, ContactRelationship API-only, Events, Projects, Helpdesk and Contact network hidden, the onboarding fallback and the 'sell' inside 'counselling' substring case (industry-templates.ts:157, 182-196), D-395 and D-396 (1). Checked the roles: the therapist holds bookings, crm and revenue write with ai none and no operations, so no row has a therapist using the generator; the practice owner holds operations write and settings read for it. Checked the three missing rows (20232, 24023, 9199) against the L074, L075, L076, L080 and L102 clinical dossiers (care plans, diagnosis and evaluations missing, with scheduling and billing noted as workarounds in L080) and against certified L101 21-1015.00 9205 (a vocational plan, partial, free text; distinguished in derivedFrom); tested each partial row for a workaround the stated role can reach. Checked the two new follow-ups, which this dossier cites, against WORK-LEDGER, PROGRAMME-PLAN-001.json, BUILD-MAP-001.md and every followups*.json in lean-L0* and lean-L1*.",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 9194 says a directory searchable by service type is not held because 'the Contacts page cannot filter by tag or custom field (none of its filters, contacts-database.tsx:199-658, is on either)'. A search disproves the absolute for tags: the Contacts search box matches tags (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:486), and the Contact Lists panel on the same page (contacts-database.tsx:753-785) builds smart lists with a 'Filter by tags' field (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:267, 491-495). Only a custom field is neither searchable nor filterable (L091 says the same). Free-text Tags are therefore a real find-by-service-type workaround that the row's 'Not held' text denies.",
+   "fix": "State that tags are searchable and a smart list can filter by tag, and that a custom field cannot be searched or filtered; keep the row partial and the L091 follow-up for the custom-field case."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json FU-ATLAS-SLIDING-FEE-SCALE says the contact tier price 'is prefilled on product lines of the new-invoice page only'. False: the Sales page's RevenueComposer, mounted at apps/web/src/app/app/commerce/page.tsx:633, calls the same useTierPricePrefill for both its quote form and its invoice form (apps/web/src/app/app/finance/components/revenue-composer.tsx:113, 121). The other points hold: four fixed tiers (pricing.service.ts:13), product lines only (a service line keeps productId empty, use-line-item-handlers.ts:9-10, 94-95), discount typed by hand with no approval (invoices/new/page.tsx:339-345; approval-request.service.ts:15-25).",
+   "fix": "Reword to 'prefilled on product lines of the new-invoice page and of the Sales page's quote and invoice forms (revenue-composer.tsx:113, 121)'. Also name planned H1-E8-TIER-PRICING-SERVER (PROGRAMME-PLAN-001.json:2808, todo, 'tier price, else tier discount') as the item to build on, since band percentages overlap its tier-discount rule."
+  },
+  {
+   "severity": "minor",
+   "text": "'filled in on the contact page (contact-detail-info.tsx:526)': that line renders the values read-only (ContactCustomFields ... readOnly). Values are entered in the contact form (apps/web/src/components/contacts/contact-form.tsx:936). A member with crm write can still fill them in, so the substance holds.",
+   "fix": "Cite contact-form.tsx:936 for entry."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9187 rates progress notes and evaluations partial because the 'activities' half of the case file is held, while L080 4254 and L076 6916 rate 'record progress' and 'maintain case histories' missing. The split is explained in the row (activity half held, clinical half left to the clinical record), so it is consistent enough; keep the wording that the progress notes themselves are not held.",
+   "fix": "none required."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9197 offers a supervision meeting as a calendar event at bookings write, but the practice owner's roleAccess lists no bookings entry; only the therapist and administrator hold bookings write. An owner-level member holds it, so substance holds.",
+   "fix": "Add bookings write to the practice owner or say the owner holds every module."
+  },
+  {
+   "severity": "minor",
+   "text": "The reduced-fee workaround in the billing note omits one Service per fee band at the reduced price (it shows on the public booking page).",
+   "fix": "Add it."
+  },
+  {
+   "severity": "note",
+   "text": "Verified and accurate: all 17 Core tasks, the three missing rows (20232, 24023, 9199) are applied consistently with L074 to L102 under D-395 and D-396 (1) and the dossier says the therapy-practice reading is author judgement and not ruled; 9199 stays missing although a court date can be a calendar event and the fee an invoice, matching L080 18701; the joint-session absence (a booking holds one contact) is true and also found under 9184, 9185, 9186 and 9198; Events (workshop seats) is hidden to V1.3 so 9196 is correctly partial and not covered; ownedEvents lists only 'booking.', which has real emitters; no uploads list, no document-generator-without-operations-write use and no mid-sentence string found. Follow-up verdicts are the same as in the L104 29-2099.08 review: SLIDING-FEE-SCALE new but one false 'only' (hold above); JOINT-SESSION new, accurate, cross-reference L004 party size and L010 check-in; COMPLAINT-LOG amendment (patient representatives) not relevant to this dossier.",
+   "fix": "none"
+  }
+ ]
+}

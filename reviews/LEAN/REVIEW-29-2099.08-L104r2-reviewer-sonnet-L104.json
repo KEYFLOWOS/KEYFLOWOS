@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L104",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2099.08-L104r2.json",
+  "sha256": "4021d0c7b7b5189c05b7d5854fc98a0133be5cd68f63fde496e94eca98cd68f0"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b8e85870c21e7a78d1e01244d49952e5263983de8b9c58cc09917023fbcdff30"
+ },
+ "checked": "Delta recheck against r1. Verified the three r2 hashes, ran lean_check from tools extracted from origin/atlas-coordination (LEAN_OK), and ran a flattened JSON diff of LEAN-29-2099.08-L104.json against LEAN-29-2099.08-L104r2.json: only batch, revision, timing.r2Utc and the listed rows changed, apart from array index shifts caused by an inserted roleAccess row. Re-read every new or changed cite at 0e48dcfa74: Contacts search fields (use-database-state.ts:480-490: name, email, phone, company, job title, city, country, source, tags; no custom field, Lifecycle Stage or segment), smart list rules (contact-lists.tsx:265-269, 489-495: status, tags, source, dates, score; panel mounted at contacts-database.tsx:774), saved views including My Book, Status, age group, relationship, priority, favourites, unread, best time, best channel and archived filters, custom field entry in the contact form (contact-form.tsx:934-936), RevenueComposer tier prefill (revenue-composer.tsx:113, 121; mounted commerce/page.tsx:633), service line keeps no product (use-line-item-handlers.ts:9-10, 94-95), completion invoice takes the service price (bookings.service.ts:995-1006), public page service list (book/[slug]/page.tsx:652-657), expense create at expenses write (expenses.controller.ts:163-168), H1-E8-TIER-PRICING-SERVER at PROGRAMME-PLAN-001.json:2808, Front desk preset 153-159. Checked that no string ends mid-sentence and that the false phrases ('cannot filter by tag', 'new-invoice page only', 'filled in on the contact page') survive only inside quoted revision notes. For 29-2099.08: row 17678 now names tag search and the tag smart list and keeps partial for what is truly absent (entry fields and custom fields); 17670, 17669 and 17673 add the complaint-tag smart list; 17672 corrects the prefill and adds one Service per band; 17677 and roleAccess give the practice manager expenses write; records 'only' rewordings and the Front desk cite fixed. All r1 minors are fixed (17672 workaround, 17677 expenses role, page.tsx:139, contact-form cite).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are fixed: the tag-filter absolute (17678) now matches the code, and the follow-up prefill 'only' is corrected with H1-E8-TIER-PRICING-SERVER cited and the Service-per-band workaround added.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts: FU-ATLAS-SLIDING-FEE-SCALE accurate and new; FU-ATLAS-JOINT-SESSION accurate, new, now cross-references L004 party size and L010 check-in; COMPLAINT-LOG amendment accurate with the tag workaround.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups-r2.json row sources still name LEAN-...-L104 rather than L104r2.",
+   "fix": "Optional: name the r2 files."
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L104",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2099.08-L104.json",
+  "sha256": "1b236887142ad7da56d96f69a3cafac1c082f8fa79b5bbc964efb37d5338b88f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "56cf2b56b59c818c3ccf64fc93548ca6640af7a353e861cc3421fb49455b024a"
+ },
+ "checked": "Patient Representatives (29-2099.08): lean_check LEAN_OK; independently re-read task_statements.csv:9901-9913 (13 tasks, 12 Core, 1 Supplemental 17675 left out with its importance 3.54 at task_ratings.csv:86391), all 12 task texts, IM importances and row numbers, the 11 listed tools of 38 software rows (24174-24211) with the Hot Technology and In Demand lists, occupation_data.csv:502 and relevance.csv:502. On origin/main 0e48dcfa74: all 139 distinct path:line cites across both dossiers and the follow-ups resolve; re-read the load-bearing ones: Gmail send at revenue write with to, subject and body only (commerce.controller.ts:1588-1600), the rich-text composer and one send per recipient (compose-modal.tsx:399-406, 719; email-editor.tsx:146-170), invoice read at revenue read (:851-853), refund at revenue write with no approval (:2230-2232), the four fixed tiers, tier price on product lines only, whole-invoice discount by hand on new and edit pages, Quote Discount as the only discount approval type, the Front desk preset (bookings write, crm read, nothing else, team/page.tsx:153-159), 'Only their book' (:609-616), document generator at operations write (documents.controller.ts:21) and its taxonomy (no complaint, patient, newsletter or brochure paper; Incident Report Template and Health & Safety Policy exist and are cited truthfully), contact Status, Lifecycle Stage and Tags (contact-form.tsx:596, 623, 748), contact tasks with no assignee sent by any v1 form, the ReviewSolicitationService 3-day request and the verified-review rule (review-solicitation.service.ts:38-61, 216-230; site.service.ts:1122-1126, 1166-1214), ReviewsPanel imported by no file, log-communication with no web caller, ContactRelationship API-only (network-tab-panel imported by no page), Helpdesk, Contact network, Events, Projects, Marketing and Learn in V1_HIDDEN_MODULES (v1-modules.ts), ownedEvents emitters (contact.created/updated crm.service.ts:989, 1505; contact_task.created/completed crm-timeline.service.ts:706, 945) and the absence of any support./ticket./helpdesk. emitter, the onboarding keyword fallback to Consulting (industry-templates.ts:67-157, 182-196), D-395 and D-396 (BUILD-MAP-001.md:1400-1401), OQ-A2-02/03/07 and the three WORK-LEDGER rows, and 28 plan-item ids at their cited lines. Every row's workaround was tested against the stated role's module access (patient representative holds crm, revenue, bookings write; no row depends on the generator for that role). Checked consistency of the Core/Supplemental split and the partial ratings against L101, L075, L076, L080, L098 to L102. Checked follow-ups for novelty against WORK-LEDGER (361 follow-ups, 106 in-flight, 171 owner-queue), PROGRAMME-PLAN-001.json, BUILD-MAP-001.md and every followups*.json in lean-L0* and lean-L1*.",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 17678 says a directory searchable by service type is not held because 'the Contacts page cannot filter by tag or custom field (none of its filters, contacts-database.tsx:199-658, is on either)'. A search disproves the absolute for tags: the Contacts search box matches tags (apps/web/src/app/app/crm/pipeline/hooks/use-database-state.ts:486), and the Contact Lists panel on the same page (contacts-database.tsx:753-785) builds smart lists with a 'Filter by tags' field (apps/web/src/app/app/crm/pipeline/contact-lists.tsx:267, 491-495). Only a custom field is neither searchable nor filterable (L091 says the same). Free-text Tags are therefore a real find-by-service-type workaround that the row's 'Not held' text denies.",
+   "fix": "State that tags are searchable and a smart list can filter by tag, and that a custom field cannot be searched or filtered; keep the row partial and the L091 follow-up for the custom-field case."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json FU-ATLAS-SLIDING-FEE-SCALE says the contact tier price 'is prefilled on product lines of the new-invoice page only'. False: the Sales page's RevenueComposer, mounted at apps/web/src/app/app/commerce/page.tsx:633, calls the same useTierPricePrefill for both its quote form and its invoice form (apps/web/src/app/app/finance/components/revenue-composer.tsx:113, 121). The other points hold: four fixed tiers (pricing.service.ts:13), product lines only (a service line keeps productId empty, use-line-item-handlers.ts:9-10, 94-95), discount typed by hand with no approval (invoices/new/page.tsx:339-345; approval-request.service.ts:15-25).",
+   "fix": "Reword to 'prefilled on product lines of the new-invoice page and of the Sales page's quote and invoice forms (revenue-composer.tsx:113, 121)'. Also name planned H1-E8-TIER-PRICING-SERVER (PROGRAMME-PLAN-001.json:2808, todo, 'tier price, else tier discount') as the item to build on, since band percentages overlap its tier-discount rule."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17672 lists the reduced-fee workarounds (Wholesale tier, hand-typed discount) but not the simplest one: a separate Service per fee band at the reduced price, which the completion invoice then takes (bookings.service.ts:995-1006). It would also show on the public booking page, which may be unwanted. Not a wrong fact.",
+   "fix": "Add 'or one Service per band, visible on the public booking page' to the workaround list."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17677 says the fee for a course is an expense 'recorded by whoever holds expenses write', but no role in roleAccess holds expenses. The calendar-event half of the workaround is reachable by the patient representative (bookings write), so the row stays partial.",
+   "fix": "Say the expense is the practice manager's or owner's to record, or give a role expenses write."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess cites the Front desk preset as 'page.tsx:139, 153-159'; the preset is at 153-159 only (139 is not part of it).",
+   "fix": "Drop 139."
+  },
+  {
+   "severity": "note",
+   "text": "Verified and accurate: all 12 Core tasks and importances, the 11 tools, 'Only their book', that nobody in roleAccess uses the generator without operations write (the practice manager holds operations write and settings read), that ownedEvents lists only prefixes with real emitters (the note itself says contact_task. never reaches the router), and the claims that a service deposit applies only to the public page and that a booking holds one contact (schema.prisma:3866). Follow-up verdicts are in the follow-up findings above and below.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. FU-ATLAS-SLIDING-FEE-SCALE: new against WORK-LEDGER, plan, BUILD-MAP and all followups (the FU-TIER-* ledger rows and L085 QUANTITY-PRICE-BREAKS are about review defects and quantity bands, not means); one false 'only' (hold above); should cite H1-E8-TIER-PRICING-SERVER. FU-ATLAS-JOINT-SESSION: new; a booking holds one contact, reminders, completion invoice and the Bookings tab all follow that contact; no group or class booking in v1 (Events hidden to V1.3); distinct from SLOT-CAPACITY (L002 holds seats and a participant list, L004 a party size, L010 per-participant check-in) but its item (2) overlaps L010 and its item (1) the L004 party size, so cross-reference both. COMPLAINT-LOG amendment: accurate; adds category, due dates, per-category counts and the recommendation beyond L004, L005, L006, L018 and L055; MD-CS-CASES-SERVER (PROGRAMME-PLAN-001.json:18033, todo, builds on SupportTicket) and -WEB (:18064) exist as cited.",
+   "fix": "none"
+  }
+ ]
+}
