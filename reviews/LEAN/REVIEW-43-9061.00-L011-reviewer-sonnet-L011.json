@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L011",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9061.00-L011.json",
+  "sha256": "e2714830ed49de2116dec8f74834aa893249fcd066f441343e0054e6ec72d0e5"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief; lean_check prints LEAN_OK; origin/main fetched, still 1ebd44cd4 (the author's base). O*NET checked by script against the pinned CSVs: every task of the occupation is accounted for (4121: 32 tasks, 25 Core, 7 Supplemental; 9061: 20 tasks, 12 Core, 8 Supplemental); each id, exact text, Task Type, IM importance and both row numbers match; every tools row matches example and category; Supplemental 825 (4.14) and 829 (4.11) are correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong fact in productGaps 832 (and repeated in followups.json FU-ATLAS-RECORD-FILING): 'the only uploads are imports' and 'there is no filing system' as the evidence that no file is kept. On main there is a real file upload path that keeps files: POST /uploads/request-url (apps/server/src/modules/uploads/uploads.controller.ts:25-30, presigned PUT to object storage, pdf/image/csv allowed, 10 MB) used by v1 screens: the expense form uploads a receipt photo (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:32, 69 'the save makes its Drive copy'), the payment record modal attaches an uploaded or Drive file (apps/web/src/app/app/finance/components/payment-record-modal.tsx:143, 257-263), KEY chat takes attachments (components/key/chat/key-chat-input.tsx:29, 58). Models also exist that the text does not mention: MediaAsset with linkedEntityType, linkedEntityId and contactId (schema.prisma:11428; written only by the Capture module, writes hidden in v1, device.controller.ts:19), KeyDocument (12263) and Document (12774) written by KEY only, GeneratedDocument (3735). The conclusion (partial; no v1 way to file a letter or form against a contact, invoice or job) still holds, but the premise stated as fact is false.",
+   "fix": "Reword 832, 828 and 843 and the FU row: uploads exist (expense receipt, payment proof, KEY chat) but each is one field on its own record or a KEY attachment; MediaAsset links a file to a contact or entity but only through hidden Capture; nothing in v1 lets a clerk file a document against a contact, invoice, booking or job. Drop 'every upload is an import' and 'no document model exists'."
+  },
+  {
+   "severity": "info",
+   "text": "All other cites re-read and truthful: contact tasks and notes need an existing contact (schema.prisma:3282, 3299); AI phone receptionist, Helpdesk, Marketing, Assets, time tracking, Projects, Procurement/Suppliers and Contracts are hidden and are cited as hidden; contact lists live on the CRM pipeline page (not hidden); Gmail stays in v1 (connectors note) and needs revenue write; reorderAt low_stock signal; cash expense posts to Cash; Staff and Bookkeeper presets match. Statuses (all partial) are truthful; no hidden capability is called usable. roleAccess, approvals (limits null) and licensing (unknown, UNVERIFIED) are honest. ownedEvents prefixes contact_task. (crm-timeline.service.ts:706), booking. (bookings.service.ts:1939) and expense. (expenses.service.ts:687) all have real emitters; document., file. and phone_message. are correctly marked not emitted for v1.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 835 says 'the assignee gets no alert of their own'; not evidenced by a cite.",
+   "fix": "optional: cite or drop"
+  }
+ ]
+}

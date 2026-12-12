@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L011",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4121.00-L011.json",
+  "sha256": "e658c35f142875a3abb876b9dfeef8a4274b67b6c88ce9e22ae9e36ec88fa3af"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief; lean_check prints LEAN_OK; origin/main fetched, still 1ebd44cd4 (the author's base). O*NET checked by script against the pinned CSVs: every task of the occupation is accounted for (4121: 32 tasks, 25 Core, 7 Supplemental; 9061: 20 tasks, 12 Core, 8 Supplemental); each id, exact text, Task Type, IM importance and both row numbers match; every tools row matches example and category; Supplemental 825 (4.14) and 829 (4.11) are correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Every path:line cite re-read with git show origin/main and matches its claim (Product price required with SKU and category, InventoryStock, Warehouse, Booking with contact/service/time and no item, Payment, Contact with name, email, phone and address lines, REASON_CODES incl. INITIAL_COUNT, Contracts hidden with RENTAL only a contract type, waitlist hidden, time tracking hidden, presets Front desk and Staff, STAFF defaults). Task 2643 'patron records' covered is confirmed: contact create (crm.controller.ts:601-606) and update (739-743) with address fields and custom fields; advanced_crm hides only deals and companies, so contacts are v1-visible. Other statuses (3 partial-heavy, 18773, 18774, 2648, 2661 missing) are truthful, and no hidden module is called usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest (author judgement stated, money limits null, licensing unknown/UNVERIFIED). ownedEvents contact. has a real emitter (crm.service.ts:989, 1505) and bridge pattern (event-emitter-flow-bridge.service.ts:34); loan. and hold. are correctly stated as not emitted. The RENTAL-AGREEMENT lending amendment is accurate: FU-ATLAS-RENTAL-AGREEMENT is a P3 row in L007, and the amendment's cites hold; FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN and FU-ATLAS-PRESET-SCOPES exist in WORK-LEDGER.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 2646 says the product list has 'no search'; only the controller (page, pageSize) was read, not the service. Not decisive since the gap is partial for other, verified reasons.",
+   "fix": "optional: cite or soften"
+  }
+ ]
+}

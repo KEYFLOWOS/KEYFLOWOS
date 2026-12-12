@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L011",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9061.00-L011r2.json",
+  "sha256": "9fc076034dea90c19e3f91c8ce67ce20d8ae4a9c937eb7f92335e86f53ad1168"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "r2 payload and followups-r2.json hashes match; lean_check LEAN_OK. A field-by-field diff of r1 against r2 shows changes only in productGaps 832, 828 and 835, timing.revisionR2Utc, sources.product and the new revision block, each listed in revision.changes; nothing else changed, so the O*NET facts, rows, roleAccess, approvals, ownedEvents and licensing are unchanged from the r1 review.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "The prior HOLD (false 'only uploads are imports') is repaired. New cites re-read on origin/main 1ebd44cd4 and hold: uploads.controller.ts:9-20 allow-list and 28-30 request-url route; expense-form-sidesheet.tsx:318 useUpload and :626 uploadFile; payment-record-modal.tsx:143, 257-263; schema.prisma:11428, 11441-11442 (MediaAsset links), 12263, 12774; device.service.ts:60 and device.controller.ts:19 (Capture, hidden, v1-modules.ts:706-713); key-cortex-document.service.ts:229 and key-cortex-actions.service.ts:666 (KEY only); crm.listener.ts:37 and crm-timeline.service.ts:706. Status stays partial and is truthful. The FU-ATLAS-RECORD-FILING premise in followups-r2.json now states the upload exists and the gap is general filing and retrieval.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 835 says the only consumer of contact_task.created is the calendar listener; crm.service.ts:1664 is a second emit site of the same event (not a second consumer), so the claim holds.",
+   "fix": "none"
+  }
+ ]
+}

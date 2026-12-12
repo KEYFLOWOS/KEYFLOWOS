@@ -1,0 +1,136 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A026-r1",
+  "ledgerSequence": "A026",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L011",
+  "timestampUtc": "2026-12-12T03:14:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L011",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4121.00",
+    "43-9061.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4121.00",
+      "title": "Library Assistants, Clerical",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L011",
+      "authorBatch": "L011",
+      "payload": {
+        "file": "LEAN-43-4121.00-L011.json",
+        "sha256": "e658c35f142875a3abb876b9dfeef8a4274b67b6c88ce9e22ae9e36ec88fa3af",
+        "bytes": 26509,
+        "driveFileId": "18JMveyil7Z3X9b2TpX_0W9M9t2skxAP3",
+        "receiptFile": "LEAN-43-4121.00-L011-receipt.json",
+        "receiptSha256": "9459441f36aa28c3957f7ef5b8e3ffec4c8af6aa59360608504a663238281852",
+        "receiptDriveFileId": "1rd_YNy85g74NZm_B7ry9JObX9OZd5_Sc"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L011",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4121.00-L011-reviewer-sonnet-L011.json",
+        "sha256": "bb6cd0df59a3098232f7e133856ccce61418bb6008f8e95f6550805f20f0e7f3",
+        "branchPath": "reviews/LEAN/REVIEW-43-4121.00-L011-reviewer-sonnet-L011.json",
+        "driveFileId": "17FK6DsXCDdYHbMZ2_qIujA6kJJVveNRg",
+        "receiptSha256": "77c58bd054900266763a2a8ed3d36d0965f20be45fbe810fc783cbeeefd9211c",
+        "receiptDriveFileId": "1Iq9dF7tomzIxtH2ykRa9PCUv6DomlXlD",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    },
+    {
+      "id": "43-9061.00",
+      "title": "Office Clerks, General",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L011",
+      "authorBatch": "L011",
+      "payload": {
+        "file": "LEAN-43-9061.00-L011r2.json",
+        "sha256": "9fc076034dea90c19e3f91c8ce67ce20d8ae4a9c937eb7f92335e86f53ad1168",
+        "bytes": 27787,
+        "driveFileId": "1GpU9G58O81qn7HsXhPrBc3XWOv_1XVM3",
+        "receiptFile": "LEAN-43-9061.00-L011r2-receipt.json",
+        "receiptSha256": "57202a34f60d27f40846ff44b71302435be18a12d19284550635e684b1ea2f02",
+        "receiptDriveFileId": "1R99HPJ380-l9xp89pO3Rc_xr4u1b5scM"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L011",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9061.00-L011r2-reviewer-sonnet-L011.json",
+        "sha256": "9a57c44fabe820300d4e0148bf574e0aeb8510eda101baa80a00767ce995a279",
+        "branchPath": "reviews/LEAN/REVIEW-43-9061.00-L011r2-reviewer-sonnet-L011.json",
+        "driveFileId": "1EiLD1aN_r-YunhIoJQD3W7VR_vMw4BxT",
+        "receiptSha256": "67ef3da104799e9479a17a7f550dc741fb0fe0a0947504f070c94856d2a09911",
+        "receiptDriveFileId": "1zhcMCdvN8ft5u7s5-Z_bt_ih06Yv1ViR",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-9061.00-L011.json, sha256 e2714830ed49de2116dec8f74834aa893249fcd066f441343e0054e6ec72d0e5, not certified) was held by the same reviewer: productGaps 832 (and FU-ATLAS-RECORD-FILING) stated as fact that the only uploads are imports and no filing system exists, but main has a presigned upload route used by v1 screens. The author corrected it as r2 (revision {of L011, r 2, reason 'review hold: gap 832 upload claim'}; changes to productGaps 832, 828, 835, timing and sources.product, and followups-r2.json), and the same reviewer passed r2 after a field-by-field r1/r2 diff. This is a pre-certification fix, not a supersession: 43-9061.00 was never lean-certified before, so no supersedes.",
+        "holdReview": {
+          "file": "REVIEW-43-9061.00-L011-reviewer-sonnet-L011.json",
+          "result": "HOLD",
+          "sha256": "9890795c54a1bc47495cc68c6eb13615b51ac9b1b2520dc23e1245b0e61e5e70",
+          "payloadSha256": "e2714830ed49de2116dec8f74834aa893249fcd066f441343e0054e6ec72d0e5",
+          "branchPath": "reviews/LEAN/REVIEW-43-9061.00-L011-reviewer-sonnet-L011.json",
+          "driveFileId": "1zJmNKLsQwG7hnfmNboBCapmG7T2nuhm1",
+          "receiptSha256": "0ae8dde09854374c1680d35d17408c963fa2145b9f8cc571805f2bc354913759",
+          "receiptDriveFileId": "1U2GOpTDMJTSJ0EoUy9GxToYZ8pqCAQmK"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9061.00-L011r2-reviewer-sonnet-L011.json",
+          "result": "PASS",
+          "sha256": "9a57c44fabe820300d4e0148bf574e0aeb8510eda101baa80a00767ce995a279",
+          "payloadSha256": "9fc076034dea90c19e3f91c8ce67ce20d8ae4a9c937eb7f92335e86f53ad1168"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L011-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L011; supersedes the r1 followups.json, whose FU-ATLAS-RECORD-FILING premise was held)",
+    "sha256": "138d6a48cc36143e4469a33e13d0ea054f0e72df62931fc3fb28b898fc4227d6",
+    "driveFileId": "1Rpkjtn7CR3mcL6yoSmCQ-e2vzO4A6euo",
+    "receiptSha256": "c8d766a0a9c81401668bea962f030996b83ebb9e7b636101596e2594fd559109",
+    "receiptDriveFileId": "1ggchLs7qi2Pp-ws3_MqeAlGveEhX_YJu",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 20,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A025-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 22
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
