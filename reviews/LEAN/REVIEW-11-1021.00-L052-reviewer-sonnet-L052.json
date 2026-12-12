@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L052",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-1021.00-L052.json",
+  "sha256": "cebba6ea97c99f5015ec25155b7bf6d29b65865326c5c5ffc67a3642f9bb9243"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b7051ead78f5cc97d5f66c0ac4f657e01d7f007e86a6058584169fb3bf52f876"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in row 20707 (and repeated in records 'Price list and credit terms' basis 'no terms or limit', and approvals 'no terms or limit exist'): 'credit terms: only a due date typed on each invoice (invoices/new/page.tsx:258) ... there are no payment terms in days'. The same page offers payment-terms buttons from PAYMENT_TERMS (apps/web/src/app/app/commerce/components/commerce-types.ts:114-121: Due on Receipt, Net 7, 15, 30, 60, 90) at apps/web/src/app/app/commerce/invoices/new/page.tsx:273, each calling getDueDateFromTerms (commerce-types.ts:123-135) to fill the due date; the invoice panel does the same (invoices-panel.tsx:485-488, billing-form-modal.tsx:535). Only the due date is stored (Invoice.dueDate), so the real gap is narrower: terms are not saved per customer, nothing defaults them, and there is no credit limit (a search of schema.prisma and apps/web/src finds no creditLimit).",
+   "fix": "Reword 20707, the record basis and the approval: 'Net 7/15/30/60/90 buttons on the new invoice page (page.tsx:273; commerce-types.ts:114-135) fill that invoice's due date; the terms are not stored, there is no per-customer default and no credit limit'. Status stays partial. Also tell the L006 owner of FU-ATLAS-CUSTOMER-CREDIT-TERMS that its 'payment terms in days that set an invoice's due date' part already exists as buttons."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20708: 'a second warehouse needs a paid plan (warehouses 0 on Free, plans.ts:357)'. With limit 0 the plan guard (subscriptions.service.ts:464-467, count < limit) refuses the first warehouse too, and createWarehouse (marketplace.service.ts:460) is the only creator, so a Free business has no warehouse.",
+   "fix": "Say 'creating any warehouse needs a paid plan (warehouses 0 on Free)'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 17 tasks selection (13 rows, 9 Core and the four Supplemental rated above 3.55; 4 left out listed correctly), task types, importances and rows (task_statements.csv:51-67; task_ratings IM rows), 10 tools and software_skills rows, In Demand rows 137, 141, 144, relevance row 4 (68.3, A); lean_check LEAN_OK. About 120 path:line cites read on 9f09892fa7; hidden-module ranges match v1-modules.ts. Weekly Financial Briefing is real, owner-only, Monday (financial-briefing-scheduler.service.ts:244-261). lateCorrectionNote for row 20704 is honest and the row is true: updateSection (documents.service.ts:450-480) edits in place and logs INLINE_EDIT with the previous text and creates no version; versions come from generation (:303-304) and AI tweak (:430). Approvals can be raised at operations write or the type's module (approval-request.service.ts:18, 104-122); decided at operations write (approval.controller.ts:134-135). Promo side finding CONFIRMED: PromosPanel is mounted only at performance-tab.tsx:629, and PerformanceTab is exported at :511 but imported by no web file (only a comment in no-fabricated-screens.spec.ts); the web promo-code client (lib/api/store.ts:203-222) is called only by promos-panel.tsx. PromoCode.orders is MarketplaceOrder (schema.prisma:6848). roleAccess, approvals and licensing are honest (author judgement flagged); ownedEvents approval., expense., bill. all have emitters, bridge omission of approval. stated correctly. Follow-ups: no new rows; all references in followups.json for this dossier exist and fit (L029 REPORT-TABS-TRUTH, L046 PRODUCTION-ORDER, L006 ORDER-DELIVERY, L002 INVOICE-STOCK, L012 WORK-ASSIGNMENT, L004 SHIFT-ROTA and STAFF-FILE, L030 SCHEDULE-STAFF-TRUTH, L013 MEETING-SCHEDULE, L001 COUNTER-CHECKOUT and BILL-PAY-APPROVAL, L023 SUPPLIER-BILL-DETAIL; plan MD-HR-ROSTER-SERVER :17364, RECRUIT-SERVER :17425, REVIEWS-SERVER :17485, LEAVE-SERVER :17333, MD-PROC-SUPPLIER-QUOTES-SERVER :17728, all todo).",
+   "fix": "none"
+  }
+ ]
+}

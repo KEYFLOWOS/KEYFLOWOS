@@ -1,0 +1,155 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A067-r1",
+  "ledgerSequence": "A067",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L052",
+  "timestampUtc": "2026-12-12T08:21:02Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L052",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4011.00",
+    "11-1021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4011.00",
+      "title": "Brokerage Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L052",
+      "authorBatch": "L052",
+      "payload": {
+        "file": "LEAN-43-4011.00-L052.json",
+        "sha256": "4ab179db6a2ba7512bedf1f73d2cf1c6db2e816bcaa18cad810450ecb92fcbaf",
+        "bytes": 28162,
+        "driveFileId": "1Hoc7jNh9LNHXFK9kCMj9ldx_KreUSoXG",
+        "receiptFile": "LEAN-43-4011.00-L052-receipt.json",
+        "receiptSha256": "b2642dad7f04240b511ce70e9ca845b8f5d05542d8dc7930ea9891a7030f27cb",
+        "receiptDriveFileId": "1F4YO2aQLRIrJ09Rc4NCWpWBXrKclr8nv"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L052",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4011.00-L052-reviewer-sonnet-L052.json",
+        "sha256": "d54a78812ba32bd36f735e29ef954641d7759c34eae541e80d7afd7652de72b2",
+        "branchPath": "reviews/LEAN/REVIEW-43-4011.00-L052-reviewer-sonnet-L052.json",
+        "driveFileId": "1YA7JBcmPB9LOUEUlxBHkD4TyMEGht-i6",
+        "receiptSha256": "d636628e1b0669f0c27dba10ad1822ac157bc1b3fb61fce870dcd5e2bbb06763",
+        "receiptDriveFileId": "1nuLawdx2eBDwjKEV4Ssy86CeyLzI_yLq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. The reviewer checked all 10 tasks, the 9 software rows, the 5 In Demand rows and about 100 path:line cites on origin/main 9f09892fa7, and found all 10 statuses right (0 covered, 6 partial, 4 missing). Securities duties stay out of scope under L009 FU-ATLAS-CLIENT-PORTFOLIO (owner ruling first); no securities feature is proposed or claimed.",
+        "minorFindings": [
+          "Reviewer minor note: the scopeStatement claim that a search for dividend, collateral and brokerage anywhere finds none is literally false: apps/server/src/modules/governance/meeting-secretary.service.ts:88 (and :215) has a keyword regex hit on 'dividend'. No feature exists, so the substance (no securities, dividend or collateral record) holds. Optional fix: say 'no model, route or page for dividends, collateral or brokerage (only a keyword regex in meeting-secretary.service.ts:88)'.",
+          "Reviewer minor note: the Operations supervisor has no settings read for the Outputs door, though the document generator is reached through Settings > Business profile > Outputs (nav-config.ts:270-279). Optional fix: add settings read for the supervisor as the nav door."
+        ],
+        "scope": "Securities duties (tasks 20622, 8150, 8153, 8151, 8152, 8148, 8147, 8145) stay out of scope under L009 FU-ATLAS-CLIENT-PORTFOLIO, pending the owner's ruling."
+      }
+    },
+    {
+      "id": "11-1021.00",
+      "title": "General and Operations Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L052",
+      "authorBatch": "L052",
+      "payload": {
+        "file": "LEAN-11-1021.00-L052r2.json",
+        "sha256": "73de83be4d7199ffb7440745c979302c1fc8186f3cad460f1fc6a6c9d9ffd3fd",
+        "bytes": 41006,
+        "driveFileId": "11olA_w3a23KGdmtqAzyRtg29OpWK9fGe",
+        "receiptFile": "LEAN-11-1021.00-L052r2-receipt.json",
+        "receiptSha256": "f3aeaf78065ca01b2fc8e2e8e7858417911974b2d2ad5287f5629db479c3e759",
+        "receiptDriveFileId": "1lmtZUjLhhppC_V6aMCTC2Cn3pjz5K0-q"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L052",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-1021.00-L052r2-reviewer-sonnet-L052.json",
+        "sha256": "977a9d4dbb6f292b2b228e468b3d7c79a5be0db7c163063b273e7d08487918e5",
+        "branchPath": "reviews/LEAN/REVIEW-11-1021.00-L052r2-reviewer-sonnet-L052.json",
+        "driveFileId": "1909_tSTe-mycnl_nSoy7x5efj60Lx9yQ",
+        "receiptSha256": "8bf1c8e74680577a6c0a14e0bf34ac4f860087b7df154097c39282b01b00c57b",
+        "receiptDriveFileId": "1XNi3HzSiBLVyG1_N2Bps1yIKEI8of5G5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-1021.00-L052.json, sha256 cebba6ea97c99f5015ec25155b7bf6d29b65865326c5c5ffc67a3642f9bb9243, not certified) was held by the same reviewer: row 20707, the 'Price list and credit terms' record basis and the credit-terms approval said there are no payment terms in days (only a typed due date), but the new-invoice page has Net 7/15/30/60/90 and Due on Receipt buttons (invoices/new/page.tsx:273; PAYMENT_TERMS commerce-types.ts:114-121, getDueDateFromTerms :123-135) that fill the due date. The fix: the author corrected it as r2 (revision {of L052, r 2}): the terms set the due date, but they are not stored (createInvoice sends dueDate only, page.tsx:198-205; schema.prisma has no paymentTerms field), there is no per-customer default and no credit limit (no creditLimit field); status stays partial, and the 20707 followUp notes that L006 FU-ATLAS-CUSTOMER-CREDIT-TERMS's due-date-from-terms point is already met by the Net buttons. The same reviewer passed r2 (delta recheck on origin/main 9f09892fa7; a full structural diff shows only the changes listed in revision.changes). Pre-certification fix, not a supersession: 11-1021.00 was never lean-certified before, so no supersedes.",
+        "timing": "The r1 timing.lateCorrectionNote, kept unchanged in r2, discloses that after the recorded end (08:11:53Z) row 20704 gained one sentence at 08:12:21Z after the coordinator's note on document hand edits: a hand edit of a section changes it in place and logs it with the previous text (documents.service.ts:450, 474-479) but creates no version; only generation and an AI tweak create one (documents.service.ts:303-304, 430). The reviewer found the note honest and the row true. r2 adds timing.r2 08:17:08Z-08:17:28Z.",
+        "minorFindings": [
+          "Reviewer minor note on r1, fixed in r2: row 20708 said a second warehouse needs a paid plan, but warehouses is 0 on Free (plans.ts:357) and the guard (count < limit, subscriptions.service.ts:464-467) refuses the first one, so creating any warehouse needs a paid plan."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-1021.00-L052-reviewer-sonnet-L052.json",
+          "result": "HOLD",
+          "sha256": "7e6ae57891bbbd3cea1968834fb830e034f733a28000044a4e1949a3e18d05b6",
+          "payloadSha256": "cebba6ea97c99f5015ec25155b7bf6d29b65865326c5c5ffc67a3642f9bb9243",
+          "branchPath": "reviews/LEAN/REVIEW-11-1021.00-L052-reviewer-sonnet-L052.json",
+          "driveFileId": "1_zzciV6yKyrJ8wKqlKk-PvUEkQ9athCN",
+          "receiptSha256": "e86f66757728e86ed0aaed71fd7c111b347c5fb81cc0b16787e8cb1bd4683f6c",
+          "receiptDriveFileId": "11ie88Aq1Ff_kCethbyD8pRfgHB4Za2G_"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-1021.00-L052r2-reviewer-sonnet-L052.json",
+          "result": "PASS",
+          "sha256": "977a9d4dbb6f292b2b228e468b3d7c79a5be0db7c163063b273e7d08487918e5",
+          "payloadSha256": "73de83be4d7199ffb7440745c979302c1fc8186f3cad460f1fc6a6c9d9ffd3fd"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L052-followups.json",
+    "sourceFile": "followups.json (batch folder L052; no r2: the r1 HOLD on 11-1021.00 did not touch the followups)",
+    "sha256": "b7051ead78f5cc97d5f66c0ac4f657e01d7f007e86a6058584169fb3bf52f876",
+    "driveFileId": "1dpsT5No8cBPQ_9IdAtUg4IbodLGXvCqI",
+    "receiptSha256": "882d382ba564195baa8bf29828509f9396c0dba787c23d7fae1ca56c7605fddc",
+    "receiptDriveFileId": "1YmFvp_hBBlmVoNjcRKDoc6n0iTBg2SJK",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new row and no amendment; every gap of both dossiers is referenced to an earlier draft, a plan item or a recorded not-drafted decision. The reviewer found every reference that touches each dossier exists and fits."
+    ]
+  },
+  "batchNotes": [
+    "43-4011.00 passed first time from its original payload; 11-1021.00 r1 was held by the same reviewer and fixed as r2, and its entry keeps the r1 HOLD review as notes.holdReview. The PASS reviews and the r1 HOLD review are kept in reviews/LEAN.",
+    "Verified by the reviewer: no v1 page can create a promo code. PromosPanel is mounted only at performance-tab.tsx:629 (apps/web/src/app/app/store/components), and nothing imports PerformanceTab (exported at :511; only a comment in no-fabricated-screens.spec.ts names it); the web promo-code client (lib/api/store.ts:203-222) is called only by promos-panel.tsx."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 102,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A066-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 104
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

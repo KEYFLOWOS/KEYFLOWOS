@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L052",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4011.00-L052.json",
+  "sha256": "4ab179db6a2ba7512bedf1f73d2cf1c6db2e816bcaa18cad810450ecb92fcbaf"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b7051ead78f5cc97d5f66c0ac4f657e01d7f007e86a6058584169fb3bf52f876"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "scopeStatement says a search 'for dividend, collateral and brokerage anywhere, finds none'. Literally false: apps/server/src/modules/governance/meeting-secretary.service.ts:88 and :215 match 'dividend' in a keyword regex. No feature exists, so the substance (no securities, dividend or collateral record) holds.",
+   "fix": "Say 'no model, route or page for dividends, collateral or brokerage (only a keyword regex in meeting-secretary.service.ts:88)'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the Operations supervisor reaches the document generator through Settings > Business profile > Outputs (nav-config.ts:270-279), but has no settings entry.",
+   "fix": "Add settings read for the supervisor as the nav door."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 10 tasks, task types, importances and row numbers (task_statements.csv:12645-12654, task_ratings.csv IM rows 110673-110754), the 9 software rows (27087-27113 span, 27094/27098/27100/27102/27105/27108/27109/27111) and the 5 In Demand rows, relevance row 654 (68.6, A); lean_check LEAN_OK. Every path:line read on origin/main 9f09892fa7 (about 100). All 10 statuses are right (0 covered, 6 partial, 4 missing). Securities duties are kept out of scope and point to L009 FU-ATLAS-CLIENT-PORTFOLIO (owner ruling first); no securities feature is proposed or claimed. Verified: log-communication has no web caller (client.ts:1156 only); useOpenComposer routes to /app/marketing (hidden); DocumentInstance has no contact or transaction field; uploads wording is 'among the other v1 uploads' and correct; generator needs operations write (documents.controller.ts:21) and the clerk is given operations none, so no false generator use; Staff preset, Front desk and Bookkeeper presets, authority matrix off by default, 'contact.' emitted and bridged, KEY flows and voice hidden. ttNote and licensing are properly UNVERIFIED. No new follow-up rows. All 15 references in followups.json that touch this dossier exist and fit (L009 CLIENT-PORTFOLIO and PHONE-MESSAGE, L014 LOAN-ACCOUNT, L005 INTERACTION-LOG, L049 COMPOSER-HIDDEN-ROUTE, L011 RECORD-FILING, L004 ITEM-CUSTODY, L024 CONTACT-OWED-TRUTH, L006 CUSTOMER-CREDIT-TERMS, plus filed PRESET-SCOPES and HUMAN-APPROVAL-NOT-HUMAN).",
+   "fix": "none"
+  }
+ ]
+}
