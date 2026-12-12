@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A160-r1",
+  "ledgerSequence": "A160",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L145",
+  "timestampUtc": "2026-12-12T22:48:20Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L145",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "31-9099.02",
+    "25-4031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "31-9099.02",
+      "title": "Endoscopy Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L145r2",
+      "authorBatch": "L145",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-31-9099.02-L145r2.json",
+        "sha256": "26458f4a04fe5af9685fbf1e9c343f4c792c4d7ee1569c238b37cc4490b50aa0",
+        "bytes": 58787,
+        "driveFileId": "1XQsjlcxtJEna9eKxxKytGOhe9mYbtfyI",
+        "receiptFile": "LEAN-31-9099.02-L145r2-receipt.json",
+        "receiptSha256": "3230d22ca01963d3bfe657b483be83807c83da97dc9f86480cde30e84443adbc",
+        "receiptDriveFileId": "101LgUiWgFcO88ZxAfqs1-NjnmWbKdVzY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L145",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-9099.02-L145r2-reviewer-sonnet-L145.json",
+        "sha256": "9a94026fe2a603de1fb2a0a6058161500753de990be6b4028ff5e12facc1eb7b",
+        "branchPath": "reviews/LEAN/REVIEW-31-9099.02-L145r2-reviewer-sonnet-L145.json",
+        "driveFileId": "1vsxh14D06QdiZpa32UytKQJ9qOofy9mj",
+        "receiptSha256": "480bf561fe606580da1d903d485ebae772b60bbdc47e1a1427bbd94ceef778d8",
+        "receiptDriveFileId": "1b0LqsyCf7xb07czls0ma2xTBQjWSdg1m",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.8, relevance.csv:528). The r1 payload (LEAN-31-9099.02-L145.json, sha256 b6a1a643108a8dbe7897dac71cab690ffad605d28ed8240d03c010eff2538d7d, by author-L145, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included \"nothing linking the two\" bookings (an absolute) and a safety-check calendar event the technician, who holds bookings read, could not mark done. The r2 change (revision {of L145, r 2}, author-L145r2): row 17525 says no field links the two, though a booking or contact note can name the other worker; row 17521 and journey step 2 say Mark done patches the event at bookings write (event-drawer.tsx:250; calendar.controller.ts:463-465), so the receptionist writes and closes it or the owner grants the technician bookings write (settings/team/page.tsx:582-589). Ratings are unchanged. The same reviewer rechecked r2 (scripted structural diff against r1, the three changed strings checked on KEYFLOWOS f5039c63dc) and passed it with no minor finding. Rated set: all 12 tasks, all Core (task_statements.csv:10371-10382); there is no Supplemental task. Clinical and reprocessing acts are missing under D-395/D-396. Gaps (from the r2 dossier): 0 covered; 1 partial (17520); 11 missing (17519, 17527, 17521, 17523, 17525, 17530, 17522, 17526, 17528, 17524, 17529). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 31-9099.02 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 ('nothing linking the two' bookings; a safety-check calendar event the technician, at bookings read, could not mark done) were repaired in r2 and stay in the r1 PASS review as backlog, with the r1 minor on the FU-ATLAS-INSTRUMENT-SET item (2) wording overlap, repaired in followups-r2.json. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-31-9099.02-L145-reviewer-sonnet-L145.json",
+          "result": "PASS",
+          "sha256": "a48a99a3cfa02066288b613edf0eb0d53a0218f1cdd1f094450fffcd6ca72ba2",
+          "payloadSha256": "b6a1a643108a8dbe7897dac71cab690ffad605d28ed8240d03c010eff2538d7d",
+          "branchPath": "reviews/LEAN/REVIEW-31-9099.02-L145-reviewer-sonnet-L145.json",
+          "driveFileId": "1i-NLnXFzjW7w6dYXjGxarXPjzqQEFepM",
+          "receiptSha256": "1b36059961d7284b90fe6ff4e36d5ba408fab9527de4ea060f632bc4d4577cfc",
+          "receiptDriveFileId": "1M-TXuj67Qq-Lj71dtZoMj90dETHOQgBA",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-31-9099.02-L145r2-reviewer-sonnet-L145.json",
+          "result": "PASS",
+          "sha256": "9a94026fe2a603de1fb2a0a6058161500753de990be6b4028ff5e12facc1eb7b",
+          "payloadSha256": "26458f4a04fe5af9685fbf1e9c343f4c792c4d7ee1569c238b37cc4490b50aa0"
+        }
+      }
+    },
+    {
+      "id": "25-4031.00",
+      "title": "Library Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L145r2",
+      "authorBatch": "L145",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-25-4031.00-L145r2.json",
+        "sha256": "7b3719f9a8ac2bfd868ceb26eba2eedc8c9b2e361bb5d3bc9bbdbe6166583ca9",
+        "bytes": 57756,
+        "driveFileId": "1RXE0WJuP6-CXQCosj6KJd-aPOSHsUbnQ",
+        "receiptFile": "LEAN-25-4031.00-L145r2-receipt.json",
+        "receiptSha256": "604eeceab4cd7947c53cbdb55da7d1d0846e899e793f04ab4da441dc2899de1e",
+        "receiptDriveFileId": "1_fmZBoEbOawiljq6j1brMqpVH332c4D9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L145",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-4031.00-L145r2-reviewer-sonnet-L145.json",
+        "sha256": "1664542317a25380e71fa372790f48aa06b1bbfbb75ab44a7a80daaff956f082",
+        "branchPath": "reviews/LEAN/REVIEW-25-4031.00-L145r2-reviewer-sonnet-L145.json",
+        "driveFileId": "1paf1MYUpec7d6Cbc-l0OphQrcir6zLvP",
+        "receiptSha256": "4a861e9dfc1cad83ed345f55cc92c576a463572d8e5ae238bf04c26e7bdeae1a",
+        "receiptDriveFileId": "1cSTqcyJzGpLvAWQaJIff6gqHHPcA-2Mx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.7, relevance.csv:360). The r1 payload (LEAN-25-4031.00-L145.json, sha256 2dffdfdf71a17898f5368ea72c2557f9e3bfedcdbe5e01df15b8dca23434601e, by author-L145, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included a false event claim (notes emit contact_task.*) and \"no reachable page counts the library's use\" (an absolute). The r2 change (revision {of L145, r 2}, author-L145r2): ownedEventsNote says a task emits contact_task.* (crm-timeline.service.ts:706, 945) and a note logs crm.contact_event.logged (:404); row 18518 says no page counts loans, renewals or visits, while an hourly public-computer booking shows as a booking. Ratings are unchanged. The same reviewer rechecked r2 (scripted structural diff against r1, the changed strings checked on KEYFLOWOS f5039c63dc) and passed it with no minor finding. Rated set: all 17 Core tasks (task_statements.csv:7347-7363); the 14 Supplemental tasks (:7364-7377) are not rated. Gaps (from the r2 dossier): 1 covered (1689, tested hard by the reviewer: the contact form with custom fields keeps the patron record, matching certified L011 row 2643); 4 partial (1688, 18512, 1702, 1703); 12 missing (18511, 18510, 1696, 1699, 1690, 1697, 18513, 18515, 1693, 1695, 18518, 1717). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 25-4031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (notes said to emit contact_task.*; 'no reachable page counts the library's use') were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-25-4031.00-L145-reviewer-sonnet-L145.json",
+          "result": "PASS",
+          "sha256": "7917dae42d84ed5cefb3370a1fe573a17f2a0aee4a148ab79f4eb8984ec83f35",
+          "payloadSha256": "2dffdfdf71a17898f5368ea72c2557f9e3bfedcdbe5e01df15b8dca23434601e",
+          "branchPath": "reviews/LEAN/REVIEW-25-4031.00-L145-reviewer-sonnet-L145.json",
+          "driveFileId": "1-0Djrn5OvkVEKtXp6cL-arI2ojPsyPPf",
+          "receiptSha256": "716e4779aad4f44b1247e46c99dd6169f21392a0a9a9cb2207036e69c9432fd8",
+          "receiptDriveFileId": "18ji79_yRmbZ-EYpTyEkYZGHP6Z0MVNzo",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-4031.00-L145r2-reviewer-sonnet-L145.json",
+          "result": "PASS",
+          "sha256": "1664542317a25380e71fa372790f48aa06b1bbfbb75ab44a7a80daaff956f082",
+          "payloadSha256": "7b3719f9a8ac2bfd868ceb26eba2eedc8c9b2e361bb5d3bc9bbdbe6166583ca9"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L145-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L145; supersedes followups.json)",
+    "sha256": "bf234fb03679d69305e043e4f0041671bd6e746dd19c5008ae863a6e45638914",
+    "driveFileId": "1I1GiAQ6vwv_nHlMx3x3aHBM4Jo7dGVtM",
+    "receiptSha256": "37c88c4b5674802caad0eeefb0563bd92bc62416ca78b89734b4eef04b434159",
+    "receiptDriveFileId": "11tsQiwT5TYgy2jX86z_ZaPPC9TLdXQcy",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Three amendments, accepted by the reviewer as new: FU-ATLAS-INSTRUMENT-SET (L101: a reprocessing record per flexible scope, out of use after a failure, bookings served by reference only; the cycle record of the L099 ROUTINE-CHECKLIST amendment of L003 is referenced, not repeated), FU-ATLAS-RENTAL-AGREEMENT (L007/L011: a scannable number per copy, usage statistics from the loan record), FU-ATLAS-PUBLIC-BODY-SCOPE (L033: public and state-school libraries; the owner question on private-school and in-house libraries is posed, not answered).",
+      "followups-r2.json supersedes the r1 followups.json (sha256 33653331c8494c1b84a5f80d2c8f6b3ce931efa8b01c9ad1e5cbd2656852fcb6) and is recorded as LEAN-L145-followups.json: it carries fix 5 and the same \"use\" absolute narrowed in RENTAL-AGREEMENT, both rechecked by the reviewer. The reviewer confirmed the Asset Registry status wording (the v1 panel neither shows nor sets a status). The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:528 and :360); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 (only three wording strings changed in each; ratings, counts and cites unchanged); r1 PASS reviews kept as notes.priorReview. r1 payload sha256: 31-9099.02 b6a1a643108a8dbe7897dac71cab690ffad605d28ed8240d03c010eff2538d7d, 25-4031.00 2dffdfdf71a17898f5368ea72c2557f9e3bfedcdbe5e01df15b8dca23434601e; neither r1 payload was uploaded or certified. The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN.",
+    "Authors: author-L145 (r1) and author-L145r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L145 (claude-sonnet-5-5); recorder recorder-L145. No session is two of these.",
+    "31-9099.02: clinical and reprocessing acts are missing under D-395/D-396; 17520 is the one partial. 25-4031.00: 1689 is the one covered row, tested hard by the reviewer.",
+    "No new follow-up row. Three amendments, accepted by the reviewer as new: FU-ATLAS-INSTRUMENT-SET (L101: a reprocessing record per flexible scope, out of use after a failure, bookings served by reference only; the cycle record of the L099 ROUTINE-CHECKLIST amendment of L003 is referenced, not repeated), FU-ATLAS-RENTAL-AGREEMENT (L007/L011: a scannable number per copy, usage statistics from the loan record), FU-ATLAS-PUBLIC-BODY-SCOPE (L033: public and state-school libraries; the owner question on private-school and in-house libraries is posed, not answered).",
+    "followups-r2.json supersedes the r1 followups.json (sha256 33653331c8494c1b84a5f80d2c8f6b3ce931efa8b01c9ad1e5cbd2656852fcb6) and is recorded as LEAN-L145-followups.json: it carries fix 5 and the same \"use\" absolute narrowed in RENTAL-AGREEMENT, both rechecked by the reviewer. The reviewer confirmed the Asset Registry status wording (the v1 panel neither shows nor sets a status). The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 288,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A159-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 290
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

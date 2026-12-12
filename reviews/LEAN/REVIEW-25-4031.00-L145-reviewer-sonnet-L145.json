@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L145",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-4031.00-L145.json",
+  "sha256": "2dffdfdf71a17898f5368ea72c2557f9e3bfedcdbe5e01df15b8dca23434601e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "33653331c8494c1b84a5f80d2c8f6b3ce931efa8b01c9ad1e5cbd2656852fcb6"
+ },
+ "result": "PASS",
+ "checked": "Library Technicians only. Hashes matched the brief; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: 31 tasks (17 Core 7347-7363, 14 Supplemental), 17 Core statements, IDs, task types, IM importances and rows (64386 every ninth to 64530, block 64379-64657, 279 rows) all exact; the rank claims for 1704, 1706, 1698, 18514, 1707, 1700, 1705, 18517, 1701, 18516, 1714, 20989, 1710, 1718 recomputed (all Supplemental, the 'above N Core tasks' counts match); emerging_tasks.csv:152 'Open and close the library.'; 29 software rows (20550-20578), 11 Hot Technology and 2 In Demand (Excel, Office) exact; the 9 listed tools match example and category by row; description occupation_data.csv:360. Every path:line cite (102 distinct) read from a git archive of f5039c63dc: crm write on contact create/update/notes/tasks, the 10,000-character note cap, the contact Tasks page (title-only add, tick complete), plans.ts contacts 50/500/-1 and products 25/100/-1, Product fields (name, free-text description, category SERVICE/PRODUCT/PACKAGE, SKU, required price), products-panel search fields, contact-form Status/Lifecycle Stage/Tags, nine custom-field types (custom-field-definition.dto.ts:3-13), contact search fields (use-database-state.ts:480-490), Equipment Loan Agreement (document-taxonomy.ts:298) and Incident Report Template (:282) which exist, document generator at operations write held only by the librarian role, invoice/payment/refund scopes at revenue write, approval filing levels (refund revenue, expense expenses) and decide at operations write, revenue-by-product panel and its PAID-invoice counting (revenue-reporting.service.ts:658-709), nav doors, v1 hidden entries (Events V1.3, Procurement, Suppliers, Assets library, Marketing, Content operations, Portal) none counted as coverage. Search counts reproduced by script over the 858,001 lines: 0 for patron, borrower, interlibrary, inter-library, isbn, call number, bibliograph, circulat, librarian, library card, bookmobile, shelv, overdue fine, reading program, oclc, worldcat; borrow 5, periodical 5, late fee 2, librar 34 (all 34 listed and none is a lending feature). Onboarding replay of 10 phrases by script: no keyword match. Rating rule recounted: 17 rows, 1 covered (1689), 4 partial (1688, 18512, 1702, 1703), 12 missing. Tested 1689 hard: the whole duty (enter and update a patron's record) is kept by the contact form with custom fields for card number, expiry and borrower category, matching certified L011 row 2643; loans and fines are rated on 1688 and 1703. Each partial is a record duty with a reachable page keeping part of it; reverse check: 18518 stays missing (no loan record, so nothing counts use), 1699 and 18515 missing as physical acts. Missing rows 1693, 1690, 1697 follow L123r2, L125r2, L128r2, L129r2 and L132r2 precedents (statuses read in those files). Nothing names a library standard, cataloguing scheme, classification body or copyright law; ttNote is UNVERIFIED and names no body. ownedEvents is empty and the note claims no prefix. followups.json: no new row; three amendments. FU-ATLAS-INSTRUMENT-SET (base L101 followups-r2.json): adds a per-scope reprocessing trail (leak test, cycle, stored-until, out of use after a failure, procedures served by booking reference only); no earlier amendment (L107, L141 only reference it) or WORK-LEDGER row (0 hits for endoscop, reprocess, disinfect) holds it, and the cycle-record overlap with the L099 ROUTINE-CHECKLIST amendment is named by the base note: new, right base row, no standard named. FU-ATLAS-RENTAL-AGREEMENT (L007 + L011 r2): a copy number printed as a scannable label and usage statistics are not in L007, L011, L026, L035, L042 or L097, and L005 PRICE-LABELS is per product: new, right base row. FU-ATLAS-PUBLIC-BODY-SCOPE (L033 + 8 amendments): none of them names libraries; the owner question on private-school and in-house libraries is posed, not answered: new, right base row.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified: 1689 covered holds. Name, email, phone, address, Status, free-text Lifecycle Stage and Tags are on the contact form and custom fields (Text, Number, Date, Select among nine types) hold card number, card expiry and borrower category; the Free plan cap of 50 contacts is stated. Rows 1688, 1702, 1703 and 18512 are rightly partial, and no row calls a hidden module coverage.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says 'the notes and tasks written on a member emit contact_task.* events (crm-timeline.service.ts:706, 945)'; only tasks emit contact_task.* (a note logs crm.contact_event.logged at :404). No prefix is claimed, so nothing rests on it.",
+   "fix": "Say 'tasks written on a member emit contact_task.*'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18518 and the note say 'no reachable page counts the library's use'; a public computer booked by the hour (row 18510's own workaround) would show in booking counts. The loan, renewal and visit counts the row names are rightly not held.",
+   "fix": "Optional: say 'no page counts loans, renewals or visits'."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L145",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-4031.00-L145r2.json",
+  "sha256": "7b3719f9a8ac2bfd868ceb26eba2eedc8c9b2e361bb5d3bc9bbdbe6166583ca9"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "bf234fb03679d69305e043e4f0041671bd6e746dd19c5008ae863a6e45638914"
+ },
+ "followupsVerdict": "followups-r2.json (sha256 bf234fb03679d69305e043e4f0041671bd6e746dd19c5008ae863a6e45638914) verdict PASS: only the listed strings changed; INSTRUMENT-SET item (2) now references the L099 ROUTINE-CHECKLIST amendment of L003 (exists, read in lean-L099/followups.json); RENTAL-AGREEMENT 'Today no page counts loans, renewals or visits' is true (no loan record exists; the revenue panel counts paid invoice lines) and narrower than 'a library's use'; amendments name the r2 dossiers; PUBLIC-BODY-SCOPE unchanged apart from dossier name; still new against WORK-LEDGER and all followups files.",
+ "result": "PASS",
+ "checked": "Library r2: crm-timeline.service.ts:404 emits crm.contact_event.logged from the note/event log path, and :706/:945 are task events, so the ownedEventsNote correction is true and no prefix is claimed; 18518 wording narrowed to 'loans, renewals or visits' (true; no loan record exists) with the staff-less computer booking conceded; productGapsNote edit matches; all status, count and cites unchanged. lean_check printed LEAN_OK. Hashes matched the brief. Scripted structural diff against the r1 payload: only /batch, /authorSession, timing.r2Utc, revision and the strings listed in revision.changes differ; no status, count, importance, row or earlier cite changed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r2 edits are accurate and narrower than r1; my r1 minors are closed.",
+   "fix": "none"
+  }
+ ]
+}

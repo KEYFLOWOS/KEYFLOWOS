@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L145",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9099.02-L145.json",
+  "sha256": "b6a1a643108a8dbe7897dac71cab690ffad605d28ed8240d03c010eff2538d7d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "33653331c8494c1b84a5f80d2c8f6b3ce931efa8b01c9ad1e5cbd2656852fcb6"
+ },
+ "result": "PASS",
+ "checked": "Endoscopy Technicians only. Hashes of both payloads and followups.json matched the brief; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: all 12 Core task statements, task IDs and file lines (task_statements.csv:10371-10382), the 12 IM importance values and rows (task_ratings.csv, every ninth row from 90369), description occupation_data.csv:528, 8 software rows (24684-24691) with 5 Hot Technology and 0 In Demand, no emerging_tasks row. Every path:line cite (97 distinct) read from a git archive of f5039c63dc (origin/main, fetched; HEAD untouched): documents.controller.ts:21 operations write held only by the unit manager and technician has operations read with 'no document generator'; Asset Registry panel and schema status field (the panel neither shows nor sets status, the service sets it only via the API at business-assets.service.ts:59, 99: the new wording is true); booking-form.tsx:245, bookings.service.ts:396-439 reminder conditions, 727/927-1020 invoice conditions, 1366-1373 resource rule, review-solicitation.service.ts:38-44/138 (email on every booking.completed with a contact email, price-independent), CONFIRMED-only Complete button, plans.ts 357/405/453, 6 stock reasons, Staff preset (team/page.tsx:114,126), approval filing levels (approval-request.service.ts:16-19, decide at operations write approval.controller.ts:134-135), v1-modules.ts hidden entries (Fixed assets, Procurement, Community/Learn, Portal) and that none is counted as coverage, D-381/D-395/D-396 and OQ-A2-02/03/06/07 lines, plan items S3-E6-HSSE-IPC-SERVER, S3-E6-CREDENTIAL-SERVER, MD-INV-EQUIPMENT-*, MD-INV-BATCH-*, MD-KNOW-SOP-REGISTER-SERVER (all todo). Search counts reproduced by script over the same 858,001 lines (git grep -I -n -e . with the stated exclusions): 0 for endoscop, colonoscop, gastroscop, bronchoscop, leak test, disinfect, steriliz, sterilis, decontamin, specimen, biops, sedat, oximet, vital sign, cauter, cannula, electrode, in-service; reprocess 1 (statement-source.service.ts:59); patient 13. Onboarding replay of 8 phrases by script: no keyword, Consulting fallback. Rating rule: 12 rows, 0 covered, 1 partial (17520), 11 missing, recounted by script; 17519 and 17521 stay missing (act, not a record), consistent with certified L141r2 19243/19247/19255, L133r2 19237 and L125r2 17097 (statuses read in those files). ownedEvents 'asset.' has real emitters (asset.created, asset.expiring_soon). Clinical journey branches and approvals are labelled 'clinical; author judgement'. No standard, law or body is named beyond D-396 (5), and health data is not called regulated. Referenced draft ids and amendment batches exist in the lean-L0* followups files. followups.json: no new row; three amendments. FU-ATLAS-INSTRUMENT-SET (base L101 followups-r2.json): adds a per-scope reprocessing trail (leak test, cycle, stored-until, out of use after a failure, procedures served by booking reference only); no earlier amendment (L107, L141 only reference it) or WORK-LEDGER row (0 hits for endoscop, reprocess, disinfect) holds it, and the cycle-record overlap with the L099 ROUTINE-CHECKLIST amendment is named by the base note: new, right base row, no standard named. FU-ATLAS-RENTAL-AGREEMENT (L007 + L011 r2): a copy number printed as a scannable label and usage statistics are not in L007, L011, L026, L035, L042 or L097, and L005 PRICE-LABELS is per product: new, right base row. FU-ATLAS-PUBLIC-BODY-SCOPE (L033 + 8 amendments): none of them names libraries; the owner question on private-school and in-house libraries is posed, not answered: new, right base row.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified: the status wording is true. An Asset Registry entry has a status field (ACTIVE, PENDING, EXPIRED, ARCHIVED, schema.prisma:846) that the v1 panel neither shows nor sets (asset-registry-panel.tsx has no status; it only creates and deletes), and the dossier no longer says an entry has no status. The document generator is attached only to the unit manager (operations write, settings read, content write); the technician holds operations read and the rows say so. No hidden module is counted as coverage.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17525 says the assisting technician's booking has 'nothing linking the two' bookings; a booking note or the contact note can name the other worker, so 'no field linking' is the safe reading.",
+   "fix": "Optional: say 'no field linking the two'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17521 and the journey put the safety check in a calendar event that is marked done at bookings write (calendar.controller.ts:448-450), while the technician role holds bookings read only; the receptionist or a lifted grant would do it.",
+   "fix": "Optional: name who writes the event."
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment of FU-ATLAS-INSTRUMENT-SET lists the cycle number and reprocessor in item (2), which the L099 amendment of FU-ATLAS-ROUTINE-CHECKLIST already holds for steriliser loads; the base note says the cycle record stays in L099, so this is an overlap in wording, not a duplicate.",
+   "fix": "Optional: say 'the cycle record of L099 is referenced, not repeated'."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L145",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9099.02-L145r2.json",
+  "sha256": "26458f4a04fe5af9685fbf1e9c343f4c792c4d7ee1569c238b37cc4490b50aa0"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "bf234fb03679d69305e043e4f0041671bd6e746dd19c5008ae863a6e45638914"
+ },
+ "followupsVerdict": "followups-r2.json (sha256 bf234fb03679d69305e043e4f0041671bd6e746dd19c5008ae863a6e45638914) verdict PASS: only the listed strings changed; INSTRUMENT-SET item (2) now references the L099 ROUTINE-CHECKLIST amendment of L003 (exists, read in lean-L099/followups.json); RENTAL-AGREEMENT 'Today no page counts loans, renewals or visits' is true (no loan record exists; the revenue panel counts paid invoice lines) and narrower than 'a library's use'; amendments name the r2 dossiers; PUBLIC-BODY-SCOPE unchanged apart from dossier name; still new against WORK-LEDGER and all followups files.",
+ "result": "PASS",
+ "checked": "Endoscopy r2: three changed strings checked on f5039c63dc: PATCH events/:eventId is @RequireModuleScope('bookings','write') (calendar.controller.ts:463-465) and event-drawer.tsx:248-250 markComplete calls patchCalendarEvent with status COMPLETED; :448-450 is the create route; per-module grant at settings/team/page.tsx:582-589; roleAccess gives the technician bookings read and the receptionist bookings write; 'no field linking' is true (Booking has one staff and a contact, notes are free text). lean_check printed LEAN_OK. Hashes matched the brief. Scripted structural diff against the r1 payload: only /batch, /authorSession, timing.r2Utc, revision and the strings listed in revision.changes differ; no status, count, importance, row or earlier cite changed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r2 edits are accurate and closes my r1 minors; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}
