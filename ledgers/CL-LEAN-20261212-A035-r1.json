@@ -1,0 +1,159 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A035-r1",
+  "ledgerSequence": "A035",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L020",
+  "timestampUtc": "2026-12-12T04:20:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L020",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-3031.00",
+    "11-9179.02"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-3031.00",
+      "title": "Ushers, Lobby Attendants, and Ticket Takers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L020",
+      "authorBatch": "L020",
+      "payload": {
+        "file": "LEAN-39-3031.00-L020r2.json",
+        "sha256": "f59381cc796d468c88782749b9d9fd8e6b1f2d5056dcba8c082ea6e6aca578c9",
+        "bytes": 29645,
+        "driveFileId": "1OWl948f5X0dmNQ64bauoT90mXVxUJVYx",
+        "receiptFile": "LEAN-39-3031.00-L020r2-receipt.json",
+        "receiptSha256": "49a1e930882b8611a45c961770543a175130fadef4fc14d1af9c2cbeea549008",
+        "receiptDriveFileId": "1DCxQ_tJWSAOblGa0XcQ_-Rco6ka9O-HC"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L020",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-3031.00-L020r2-reviewer-sonnet-L020.json",
+        "sha256": "cca6f4768f764eeb79d2450c522f9615c6e07990d9678b6cb1ca5c4b2dad6d48",
+        "branchPath": "reviews/LEAN/REVIEW-39-3031.00-L020r2-reviewer-sonnet-L020.json",
+        "driveFileId": "1KCLOUZiMVXYi8ue54r6mbql5A9csBY3R",
+        "receiptSha256": "58b087107f24ad01a0ed470baaa203bd72bd3ca43c112bb20b61ec76fe6df24f",
+        "receiptDriveFileId": "1j644-hd5WqARdNGJBOR94NqrtkbNduUL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-39-3031.00-L020.json, sha256 b5a028e6b28631419d60781d4fbdf4a85844a62b1fa9fc91d8c8cf0bf611c491, not certified) was held by the same reviewer on gap 5106, which said tickets sold are 'invoice quantities reported by product'. That was false: the revenue-by-product report (ledger-reporting.service.ts:1069-1073, 1086-1094) never reads InvoiceItem.quantity; it returns revenue allocated from payments and a count of allocations, not tickets. The author corrected it as r2 (revision {of L020, r 2, reason 'Review HOLD on 39-3031.00, gap 5106'}): 5106 is restated (quantities are stored on invoice lines but no v1 report sums them; status stays partial) and its followUp names this batch's COUNTER-CHECKOUT amendment. The same reviewer passed r2 after a field-by-field r1/r2 diff. This is a pre-certification fix, not a supersession: 39-3031.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-39-3031.00-L020-reviewer-sonnet-L020.json",
+          "result": "HOLD",
+          "sha256": "48d33ac98ff4c0dad3fede5cc6fa29977bb9ce2cc802d45f0bb2df5b3f09ed27",
+          "payloadSha256": "b5a028e6b28631419d60781d4fbdf4a85844a62b1fa9fc91d8c8cf0bf611c491",
+          "branchPath": "reviews/LEAN/REVIEW-39-3031.00-L020-reviewer-sonnet-L020.json",
+          "driveFileId": "1whBzIiu8uuBRvGlEEIIfP1loztTssaHO",
+          "receiptSha256": "a90d3f14a5810adb7ea66ba506e434f9d8ef68ac94037926eb8073eba012b1b3",
+          "receiptDriveFileId": "1FMtsVvW41Op8-H3vremg_WVYarvoqVs4"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-3031.00-L020r2-reviewer-sonnet-L020.json",
+          "result": "PASS",
+          "sha256": "cca6f4768f764eeb79d2450c522f9615c6e07990d9678b6cb1ca5c4b2dad6d48",
+          "payloadSha256": "f59381cc796d468c88782749b9d9fd8e6b1f2d5056dcba8c082ea6e6aca578c9"
+        }
+      }
+    },
+    {
+      "id": "11-9179.02",
+      "title": "Spa Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L020",
+      "authorBatch": "L020",
+      "payload": {
+        "file": "LEAN-11-9179.02-L020r2.json",
+        "sha256": "64b7f661b3502787252ed29286f9c9be8a8f983a1ad4898d3d5ada7ffb967cfb",
+        "bytes": 38019,
+        "driveFileId": "12UuS1imzRwNwGGHTxqAnoBuTiEm737lU",
+        "receiptFile": "LEAN-11-9179.02-L020r2-receipt.json",
+        "receiptSha256": "0372a3fcb69e058d1de5c0f6348e623d0d046c658cfe6df8b0ad447f4fa61bc8",
+        "receiptDriveFileId": "1AKm6dQjmCm-9FXVP6YMaCI9rfQOzMrRP"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L020",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9179.02-L020r2-reviewer-sonnet-L020.json",
+        "sha256": "fc24f9c21228450b17489c4a96aa806f8e36f5c076d8ee81ebb3e4b25148d3ed",
+        "branchPath": "reviews/LEAN/REVIEW-11-9179.02-L020r2-reviewer-sonnet-L020.json",
+        "driveFileId": "1wZs9rqAP4Kf6uSZSpJ3aKQeeew0WbO5G",
+        "receiptSha256": "1af757a252c69f73c601f8692d59ca6e537c18a49217ce53f3f4d092b4ab36d0",
+        "receiptDriveFileId": "1ouBK_-xUayTj4SfKdDJymhKgSTT7m4Me",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9179.02-L020.json, sha256 e77d9eda7c41f3d814e8c0cbe4dbfcb15f94eb6ef591e84a1b2e35f2de81ef92, not certified) was held by the same reviewer on gap 17619 and FU-ATLAS-MULTI-SERVICE-VISIT, which said a guest's treatments are 'several bookings made one by one'. That was false: the v1 public booking page has a multi-service cart that books several services, each with its own date, time and staff, in one checkout (apps/web/src/app/book/[slug]/page.tsx:944-1003; public-create-booking.dto.ts:130-145). The author corrected it as r2 (revision {of L020, r 2, reason 'Review HOLD on 11-9179.02, gap 17619 and FU-ATLAS-MULTI-SERVICE-VISIT'}): 17619 and 17601 are restated (there is no single visit record or invoice, and the back office books one service at a time, create-booking.dto.ts:28; status stays partial), 17605 is fixed (utilisation is reported weekly, pooled across staff, not per therapist or room), and the intended event is renamed booking.visit_created. The followups were corrected the same way: followups-r2.json, recorded as LEAN-L020-followups.json, replaces r1's followups.json, which carried the same false premise. The same reviewer passed r2 after a field-by-field r1/r2 diff. This is a pre-certification fix, not a supersession: 11-9179.02 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Residual: 'each answered with its own booking and its own invoice' holds at booking only with a deposit or BOOKING invoice timing; the default invoiceTiming is COMPLETION (bookings.service.ts:2527-2542), so the invoice then appears at completion. Still one invoice per booking, so the gap stands."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9179.02-L020-reviewer-sonnet-L020.json",
+          "result": "HOLD",
+          "sha256": "c13822f403b8e861f19ecd6773cc84f1e12dd392dbcd1de879bfbadc1ec42757",
+          "payloadSha256": "e77d9eda7c41f3d814e8c0cbe4dbfcb15f94eb6ef591e84a1b2e35f2de81ef92",
+          "branchPath": "reviews/LEAN/REVIEW-11-9179.02-L020-reviewer-sonnet-L020.json",
+          "driveFileId": "1630SumAZdXg4J4598Tk0iMPHM-oF1WUV",
+          "receiptSha256": "d707b0a70e495219bc5dd8c8a7ecaa4e71a49144bc6d4c6b784a4d3c1fd8cff7",
+          "receiptDriveFileId": "1OVuMVKe_P3vjtqEc1-cslfcqJ_sSY4oT"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9179.02-L020r2-reviewer-sonnet-L020.json",
+          "result": "PASS",
+          "sha256": "fc24f9c21228450b17489c4a96aa806f8e36f5c076d8ee81ebb3e4b25148d3ed",
+          "payloadSha256": "64b7f661b3502787252ed29286f9c9be8a8f983a1ad4898d3d5ada7ffb967cfb"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L020-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L020; replaces r1's followups.json, which carried the same false one-by-one premise in FU-ATLAS-MULTI-SERVICE-VISIT)",
+    "sha256": "0be11a6a6e50e79d427b1066692ed37e7657bb5e639bf9bace706d9f0994d74f",
+    "driveFileId": "1qh-VkjAOMSKpefOK3CDAeP9gtoqICH8K",
+    "receiptSha256": "9c8c85296752b050159ffd4d7bba95445d49570314c225af367334b58f1cce09",
+    "receiptDriveFileId": "15vB-ZNsmcAsNelHNVvVQEsnPTT7EDQGg",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 38,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A034-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 40
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

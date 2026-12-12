@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3031.00-L020.json",
+  "sha256": "b5a028e6b28631419d60781d4fbdf4a85844a62b1fa9fc91d8c8cf0bf611c491"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief (all three); lean_check prints LEAN_OK. origin/main fetched: now d54df7dfe (the author used 8d25008ea; every cited file still exists and every cite re-read on d54df7dfe matches). O*NET checked by script against the pinned CSVs: all 23 tasks of the occupation are accounted for (11 Core, 12 Supplemental; every task is in coreDuties or physicalDutiesOutOfProductScope, none missing or extra); each id, exact text, Task Type, IM importance and both row numbers match; tools rows match example and category (software_skills.csv:25480-25487, all 8); description and relevance rows match.",
+   "fix": "none"
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong product fact in productGaps 5106: 'tickets sold are invoice quantities (InvoiceItem.quantity) reported by product at revenue read (reports.controller.ts:180-181, 192)'. The revenue-by report with dimension product (ledger-reporting.service.ts getRevenueBy, product branch, about lines 1075-1105) returns, per product, a revenue total allocated from payments and a 'count' that is one per payment allocation (cur.count += 1); it selects item.total, productId and description only, never InvoiceItem.quantity. So v1 reports revenue per product, not the number of tickets sold, and the count is not tickets. The row presents a number-sold report that does not exist. The status (partial) still stands.",
+   "fix": "Reword 5106: quantities are stored on invoice lines but no v1 report sums them (revenue-by product gives money and a transaction count); the count of tickets sold per performance is also a gap. Keep the COUNTER-CHECKOUT reference."
+  },
+  {
+   "severity": "info",
+   "text": "All other cites re-read with git show origin/main and true: Events and ticket types/check-ins hidden until V1.3 (v1-modules.ts:222-225; EventTicketType schema 776-786, Event.checkIns 768); store/quick sale gated to businesses that have sold online (v1-modules.ts:357-371, quick-sale.service.ts:261); Helpdesk and time tracking hidden; invoice needs contact (schema 3633); booking needs contact (controller 213-215); booking COMPLETED and NO_SHOW exist; confirmation message fields (flow.listener 462-470); contact tags and tag filter (crm.controller 511-525, 738-743); CalendarEvent free text (calendar.controller 448-450); StaffMember/Availability; Booking.notes; refund and discount at revenue write; recurring invoice. No hidden capability is called usable. No search disproves the other absolute claims (no ticket code, no seat field, no incident model, no check-in outside Events). Statuses (all partial) are truthful; no covered row.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals (limits null) and licensing (unknown, UNVERIFIED) are honest and marked author judgement. ownedEvents 'booking.' has real emitters (bookings.service.ts:1939, 691, 713, 735, 760, 1784) and is forwarded (bridge line 32); check_in., visitor. and shift. hints have no emitter, and invoice. is correctly not claimed. Amendments (COUNTER-CHECKOUT L001, VISITOR-LOG L009, INCIDENT L003, AGENCY-SALE L018, SHIFT-ROTA L004) all exist as rows in their cited drafts; referenced drafts (MEMBERSHIPS, ITEM-CUSTODY, INVOICE-STOCK, COMPLAINT-LOG, SLOT-CAPACITY, RECORD-FILING, ROUTINE-CHECKLIST) exist; PRESET-SCOPES and HUMAN-APPROVAL-NOT-HUMAN are in WORK-LEDGER.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 5097 offers 'set the booking COMPLETED' as the entry mark; completing a booking also fires booking.completed side effects (invoice and follow-up flows), which the row does not mention. Gap 5107 and 5112 cite commerce.service.ts:888-897 for 'an invoice line does not take the item out of stock', but those lines only check whole units; the claim holds (no decrement path in commerce) but the cite does not show it.",
+   "fix": "optional: soften or cite"
+  }
+ ]
+}

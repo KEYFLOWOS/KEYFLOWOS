@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9179.02-L020.json",
+  "sha256": "e77d9eda7c41f3d814e8c0cbe4dbfcb15f94eb6ef591e84a1b2e35f2de81ef92"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief (all three); lean_check prints LEAN_OK. origin/main fetched: now d54df7dfe (the author used 8d25008ea; every cited file still exists and every cite re-read on d54df7dfe matches). O*NET checked by script against the pinned CSVs: all 21 tasks of the occupation are accounted for (21 Core, 0 Supplemental; every task is in coreDuties or physicalDutiesOutOfProductScope, none missing or extra); each id, exact text, Task Type, IM importance and both row numbers match; tools rows match example and category (software_skills.csv:2755-2790 has 36 rows, 8 listed); description and relevance rows match.",
+   "fix": "none"
+  },
+  {
+   "severity": "hold",
+   "text": "False product claim in productGaps 17619 (and repeated in the new FU-ATLAS-MULTI-SERVICE-VISIT): 'a guest's day of several treatments is several separate bookings made one by one' and the FU's premise that booking several services 'in one step ... on the public page' does not exist. On main the public booking page has a multi-service cart: a guest adds several services, picks a date, time and staff per service, and one checkout books them all (apps/web/src/app/book/[slug]/page.tsx about lines 940-1005 loops over serviceItemsInCart and posts one booking per service; checkout-flow.tsx lines 340-430 schedules each cart row; public-create-booking.dto.ts:130-146 'multi-service checkout' with replaceBookingId and releaseBookingIds; test public-booking-rebook-release.integration.test.ts:487 'multi-service rebook releases multiple holds'; docs/KEYFLOWOS_FEATURE_AUDIT.md:440 'multi-service cart'). What is true: each service is still its own booking, own invoice, with no sequencing, no shared room, no package price and no joint move or cancel (the rebook release does free the whole set). The status (partial) is right, but the stated reason and the FU's premise are wrong, and the FU's 'by staff or on the public page' framing is half already built.",
+   "fix": "Reword 17619, 17601 and the FU: the public page already books several services in one checkout as separate bookings each scheduled independently; the gap is a sequenced visit with one therapist/room plan, one invoice and deposit, package pricing, joint move or cancel, and the same for staff booking in the app (which has no multi-service path). Also note docs/reconstruction/research/RESEARCH-2026-12-04.md:165 already names an unfiled A2-BOOKING-MULTI-SERVICE packet, so the FU is new against WORK-LEDGER but not against that research row."
+  },
+  {
+   "severity": "info",
+   "text": "17617 'Maintain client databases' covered: confirmed. Contacts are v1-visible (advanced_crm hides only deals and companies; custom fields are explicitly not hidden, v1-modules.ts:11), create (crm.controller 600-606), update with tags (738-743), tag-filtered list (511-525), notes (1042-1045), custom field definitions (crm-custom-fields.controller 44-47), booking tied to contact (schema 3866); a duplicates page also exists (apps/web/src/app/app/crm/duplicates/page.tsx) and the dossier splits treatment record and health intake into separate gaps. No partial row is really missing; every partial cites something usable in v1. All hidden modules (Helpdesk, Team performance, Evidence, Flows, Fixed assets, Budgets until V1.2, Goals, Procurement, Campaigns, Social, document writes) are cited as hidden.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Other cites re-read and true: overlap check holds staff or service, never both (bookings.service.ts:1371-1373); Booking has one serviceId and one staffId (schema 3868, 3870); Skill is name, category, description (3843-3847); retail InvoiceItem has no seller; revenue-by dimensions customer, product, service, source (reports.controller:192); salon template keyword 'spa' and Bridal Package (industry-templates.ts:65-67, 73); the in-app Bookings page has no multi-service path; no calendar-event read in the slot overlap check (Google conflict scan is separate, calendar.service.ts:353+, a sync tool). roleAccess, approvals (limits null) and licensing (unknown, UNVERIFIED) are honest. ownedEvents 'booking.' and 'contact.' have real emitters (bookings.service.ts:1939 etc.; crm.service.ts:989, 1505) and are forwarded (bridge 32, 34); booking.requested, employee., hr., shift., candidate. have no emitter; invoice., expense. and inventory. are correctly not claimed. The 17605 amendment (SLOT-CAPACITY) and the other amendments (STAFF-FILE, SALES-REP-ATTRIBUTION) reference existing drafts in L002, L004 and L006.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "17605 and the SLOT-CAPACITY amendment say usage is not reported and booking stats are counts for today, the week and pending only. The Bookings Performance view (apps/server/src/modules/bookings/booking-optimizer.service.ts getWeeklyUtilization, controller schedule-health at bookings.controller.ts:1032; web performance-view.tsx) reports utilisation per day for the coming week, pooled across all staff, counting bookings against slots. It is not per therapist or room, so the gap stands, but 'not reported' should say 'not per therapist or room'. Task 17618 (a Core task) is put under physical duties although the dossier gives it a credential entry; harmless.",
+   "fix": "optional: reword"
+  }
+ ]
+}

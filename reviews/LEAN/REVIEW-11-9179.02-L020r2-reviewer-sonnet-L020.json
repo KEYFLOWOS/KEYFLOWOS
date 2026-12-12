@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9179.02-L020r2.json",
+  "sha256": "64b7f661b3502787252ed29286f9c9be8a8f983a1ad4898d3d5ada7ffb967cfb"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match (r2 payloads and followups-r2 all as given); lean_check prints LEAN_OK on r2. Field diff r1 to r2 by script: coreDuties, physicalDuties, tools, relevance, roles, approvals, licensing, ttNote, other gaps unchanged, so my r1 O*NET verification (every task accounted for, all rows and importances match) stands. Changes: records[0] basis, journey step 3, productGaps 17605, 17619, 17601 (product and followUp), ownedEventsNote (booking.package_created renamed booking.visit_created), plus listed batch, timing, sources.product relabel. Nothing else changed; 17617 covered row unchanged and still sound (re-checked).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "r1 HOLD resolved. Checked on origin/main d54df7dfe: the cart keeps service lines whether or not the store is offered (page.tsx:191, 277); each cart row has its own date, time and staff request (checkout-flow.tsx:359-361); checkout loops one POST /bookings/public/businesses/:id per service and collects each bookingId and invoiceId/invoiceUrl (page.tsx:944-967, 998-1003); dto multi-service release (public-create-booking.dto.ts:130-145). The public page is v1-visible: v1-modules.ts lists no /book route and says /app/store also manages the booking page (line 369). Back office takes one service: CreateBookingDto.serviceId is a single string (create-booking.dto.ts:28) and booking-form.tsx keeps one bookingServiceId (lines 121, 384, 390). Performance view: weekly utilisation counts the day's bookings against open-hours slots times staff count, pooled (booking-optimizer.service.ts:156-175, 195-198; performance-view.tsx:107, 213-215; controller 1032). All true; statuses partial are right; no hidden capability called usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "'each answered with its own booking and its own invoice' is exact only for a service invoiced at booking or with a deposit; the default invoiceTiming is COMPLETION (bookings.service.ts:2527-2542), so the invoice then appears at completion. Still one invoice per booking, so the gap stands.",
+   "fix": "optional: add 'at booking or at completion'"
+  },
+  {
+   "severity": "info",
+   "text": "followups-r2.json: PASS. MULTI-SERVICE-VISIT restated to the true premise (one visit record and invoice, back-office assembly, package definition), new against WORK-LEDGER and L001r2 to L019, tied to RESEARCH-2026-12-04.md:165 A2-BOOKING-MULTI-SERVICE (exists, 'One appointment with several services in a row'). SALES-REP-ATTRIBUTION cites A2-REPORT-DAY-PACK at :166 (exists, takings by staff). SLOT-CAPACITY wording now accurate. Only rows, amendsDrafts (2 of 8), batch, checkedAgainst and revision changed; referencedNotRepeated and notDrafted identical. Event booking.visit_created has no emitter, stated as intended, under the emitted booking. prefix.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L020",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3031.00-L020r2.json",
+  "sha256": "f59381cc796d468c88782749b9d9fd8e6b1f2d5056dcba8c082ea6e6aca578c9"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match (r2 payloads and followups-r2 all as given); lean_check prints LEAN_OK on r2. Field diff r1 to r2 by script: coreDuties, physicalDuties, tools, relevance, roles, approvals, licensing, ttNote, other gaps unchanged, so my r1 O*NET verification (every task accounted for, all rows and importances match) stands. Changes: only productGaps 5106 (product and followUp) plus listed batch, timing, sources.product relabel. Nothing else changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "r1 HOLD resolved. Re-read on origin/main d54df7dfe: the revenue-by product branch splits each payment's net ledger income across invoice items by item.total over subtotal (ledger-reporting.service.ts:1037-1044, 1086-1094), the invoice read selects total, productId and description, not quantity (1069-1073), and count increments once per allocation. reports.controller.ts:196 is the getRevenueBy call. So 'no report adds quantities up' and 'the count is allocations, not tickets' are true; 5106 stays partial. Booking stats cite (bookings.service.ts:1815-1830) is true. No false claim remains.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "followups-r2.json: the COUNTER-CHECKOUT amendment is unchanged from r1 and now correctly named in the 5106 followUp. Ushers' amendments (VISITOR-LOG, INCIDENT, AGENCY-SALE, SHIFT-ROTA) unchanged and exist in their drafts.",
+   "fix": "none"
+  }
+ ]
+}
