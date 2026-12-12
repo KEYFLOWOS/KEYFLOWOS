@@ -4828,7 +4828,7 @@ model SubscriptionPayment {
   subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
   businessId     String       @map("business_id")
 
-  amount       Decimal @db.Decimal(18, 4)
+  amount       Float
   currency     String                    @default("TTD")
   method       String // wipay, paypal, bank_transfer, cash, manual
   status       SubscriptionPaymentStatus @default(COMPLETED) // COMPLETED, PENDING, FAILED

@@ -1,5 +1,5 @@
 -- LC-D41 Wave 37e (EG-018): Migrate Batch 4a of legacy IEEE-754 Float money columns to exact DECIMAL(18,4).
--- Covers 10 columns across 10 Project/Shipping/Expense/Subscription/Course/Revenue models (68 -> 58 locked Float money columns).
+-- Covers 9 columns across 9 Project/Shipping/Expense/Subscription/Course/Revenue models (68 -> 59 locked Float money columns).
 -- Reversal: ALTER COLUMN ... TYPE DOUBLE PRECISION.
 
 ALTER TABLE "project_plan_events"
@@ -12,9 +12,6 @@ ALTER TABLE "shipping_zones"
   ALTER COLUMN "base_fee" TYPE DECIMAL(18,4) USING ROUND("base_fee"::numeric, 4);
 
 ALTER TABLE "expense_budgets"
-  ALTER COLUMN "amount" TYPE DECIMAL(18,4) USING ROUND("amount"::numeric, 4);
-
-ALTER TABLE "subscription_payments"
   ALTER COLUMN "amount" TYPE DECIMAL(18,4) USING ROUND("amount"::numeric, 4);
 
 ALTER TABLE "recurring_expenses"
