@@ -23,7 +23,7 @@ function createMockPrisma(memories: any[] = []) {
 }
 
 const mockModelGateway = {
-  complete: vi.fn().mockResolvedValue({ text: 'Users prefer shorter responses.\nAvoid aggressive upsells.' }),
+  trackAndComplete: vi.fn().mockResolvedValue({ content: 'Users prefer shorter responses.\nAvoid aggressive upsells.' }),
 };
 
 function createService(mockPrisma: any, withGateway = true) {
