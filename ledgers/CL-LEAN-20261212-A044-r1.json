@@ -1,0 +1,133 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A044-r1",
+  "ledgerSequence": "A044",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L029",
+  "timestampUtc": "2026-12-12T05:36:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L029",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "53-1044.00",
+    "27-2091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-1044.00",
+      "title": "First-Line Supervisors of Passenger Attendants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L029",
+      "authorBatch": "L029",
+      "payload": {
+        "file": "LEAN-53-1044.00-L029.json",
+        "sha256": "05af8409027b7d785081c06ca811266189d76718d5f1f5dbbeb0865793d2b92b",
+        "bytes": 40987,
+        "driveFileId": "1HRb6LBZmJV36aFRSeNKuSecMzSHFpRIG",
+        "receiptFile": "LEAN-53-1044.00-L029-receipt.json",
+        "receiptSha256": "bdffb60257bbc0491a8e0935295c33445ca05c593ca5a4fa69936f82fcd9a7f6",
+        "receiptDriveFileId": "1468-5ReTyNOBlMv-VPHJIsocgObpLu8_"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L029",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-1044.00-L029-reviewer-sonnet-L029.json",
+        "sha256": "39f013e32e99d374c7018383dba3506ea047f6c5fe0732a10c26a5db33bf3c2e",
+        "branchPath": "reviews/LEAN/REVIEW-53-1044.00-L029-reviewer-sonnet-L029.json",
+        "driveFileId": "1Ogibj__rf0FCCB8hRmMCd9E2d83CIVXf",
+        "receiptSha256": "ba7ddd250f6adee3bf566b191d933ecf37d9999d16939df722bec562f8148f42",
+        "receiptDriveFileId": "1Xxs6a5CyIEQIDL7XaUEj86ZSV6qsqZ5n",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "None on the dossier beyond PASS. The reviewer's one minor note is on the shared follow-up FU-ATLAS-REPORT-TABS-TRUTH: the row should say L020's Performance view does report pooled weekly utilisation."
+        ]
+      }
+    },
+    {
+      "id": "27-2091.00",
+      "title": "Disc Jockeys, Except Radio",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L029",
+      "authorBatch": "L029",
+      "payload": {
+        "file": "LEAN-27-2091.00-L029.json",
+        "sha256": "b0ec170f0abeac9d09aac79e498a9c49b6ffad148f0c1b7daa6ec931a86a9b08",
+        "bytes": 31303,
+        "driveFileId": "1czTmT0URGqgmrL2DlbTDG0lH7bgXkzIj",
+        "receiptFile": "LEAN-27-2091.00-L029-receipt.json",
+        "receiptSha256": "213022336d6febf94539d9a6278d3e95cc4bfda0543609d9acc786874588b9f3",
+        "receiptDriveFileId": "1_UyNqgC-k7alKe8thXJTvcH6GACficxw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L029",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2091.00-L029-reviewer-sonnet-L029.json",
+        "sha256": "92a85657286033bfedd0a3e091e836598cce43d138f3712cd1215fa50bb2a14c",
+        "branchPath": "reviews/LEAN/REVIEW-27-2091.00-L029-reviewer-sonnet-L029.json",
+        "driveFileId": "1fRzgxmZ58-48r8iFFhB7Mnqx-ABEF7Xa",
+        "receiptSha256": "7f1bcd7aa543c420173527446ffbfff90a1ba752109eeabbd235c71d4d271548",
+        "receiptDriveFileId": "1kpBlgolQ24Gb600wFEYZJzo6hvbPNbA9",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "None on the dossier beyond PASS. The reviewer's one minor note is on the shared follow-up FU-ATLAS-REPORT-TABS-TRUTH: the row should say L020's Performance view does report pooled weekly utilisation."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L029-followups.json",
+    "sourceFile": "followups.json (batch folder L029)",
+    "sha256": "9605da6b67e6baafc2812aa0b0c7fb2d8632bc1624ba3baa7b2dabe134a40b2b",
+    "driveFileId": "1dbzpVyY_1iTnYmN8fDP5y1Ppx5TwNi5Y",
+    "receiptSha256": "0ace022f02b0144e848f01c0306615e7a44c76d80e5197a30aad335b625b6362",
+    "receiptDriveFileId": "1okOWw9-cjsvKw4if9cGYAq_LH3VAC2ak",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Reviewer minor note on FU-ATLAS-REPORT-TABS-TRUTH: the row should say L020's Performance view (the bookings-page Performance view) does report pooled weekly utilisation; only the Reports-page tab's Utilization is always 0%.",
+      "Orchestrator check: the Reports-page No-Show Rate card reads apps/server/src/modules/reports/reports.service.ts:402, where cancelled bookings are divided by all bookings. analytics-engine.service.ts:225 counts NO_SHOW, but it is a different endpoint. The follow-up claim stands."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 56,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A043-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 58
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
