@@ -271,7 +271,7 @@ export function notCountedCashNote(cashCurrency: string, other: OtherCurrencyCas
  * order; non-code labels remain unlabelled entries so SEC-W10LR-1 counts them without echoing.
  */
 export function splitExpensesByCurrency(
-  rows: ReadonlyArray<{ currency: string | null | undefined; _sum: { amount: number | null } }>,
+  rows: ReadonlyArray<{ currency: string | null | undefined; _sum: { amount: number | { toNumber(): number } | null } }>,
   businessCurrency: string,
 ): { businessTotal: number; otherExpenses: OtherCurrencyCash[] } {
   const target = normalizeCurrency(businessCurrency) || 'TTD';

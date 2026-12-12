@@ -202,7 +202,7 @@ export class ReferralRewardService {
         where: { id: booking.serviceId },
         select: { price: true },
       }).catch(() => null);
-      await this.checkAndAwardReward(payload.businessId, booking.contactId, service?.price ?? 0);
+      await this.checkAndAwardReward(payload.businessId, booking.contactId, Number(service?.price ?? 0));
     });
   }
 

@@ -186,7 +186,7 @@ export class StoreReadinessService {
       const isLive = !!matchedService;
 
       const priceDrift = isLive
-        ? Math.abs(product.price - matchedService!.price) > 0.01
+        ? Math.abs(Number(product.price) - Number(matchedService!.price)) > 0.01
         : false;
       const durationDrift = isLive && product.duration != null && matchedService!.duration != null
         ? product.duration !== matchedService!.duration
@@ -203,8 +203,8 @@ export class StoreReadinessService {
         isLive,
         priceDrift,
         durationDrift,
-        commercePrice: product.price,
-        servicePrice: matchedService?.price ?? null,
+        commercePrice: Number(product.price),
+        servicePrice: matchedService?.price != null ? Number(matchedService.price) : null,
         commerceDuration: product.duration,
         serviceDuration: matchedService?.duration ?? null,
         category: product.category,

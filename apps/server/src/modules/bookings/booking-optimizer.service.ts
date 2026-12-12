@@ -274,7 +274,7 @@ export class BookingOptimizerService {
     });
 
     if (bookings.length === 0) return 0;
-    const totalRevenue = bookings.reduce((sum, b) => sum + (b.service?.price ?? 0), 0);
+    const totalRevenue = bookings.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0);
     return totalRevenue / bookings.length;
   }
 

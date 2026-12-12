@@ -51,7 +51,7 @@ interface InvoiceRow {
 }
 
 interface ExpenseRow {
-  amount: number | string;
+  amount: number | string | { toNumber(): number };
   date?: Date;
   contactId?: string | null;
   category?: { name: string } | null;
@@ -66,7 +66,7 @@ interface BookingRow {
 interface ServiceRow {
   id: string;
   name: string;
-  price: number | string;
+  price: number | string | { toNumber(): number };
   duration: number;
   description?: string | null;
 }
