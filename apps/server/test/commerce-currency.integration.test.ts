@@ -2019,7 +2019,7 @@ describe('V1-37d recurring schedules are held to D-13 when created and when they
 
     // The TTD schedule: one SENT TTD invoice.
     const billed = await db.invoice.findMany({ where: { recurringInvoiceId: `${P}recTtd` }, select: { status: true, currency: true, total: true } });
-    expect(billed).toEqual([{ status: 'SENT', currency: 'TTD', total: 75 }]);
+    expect(billed.map((b: { status: string; currency: string; total: unknown }) => ({ ...b, total: Number(b.total) }))).toEqual([{ status: 'SENT', currency: 'TTD', total: 75 }]);
   }, 60_000);
 
   it('LC-07e RED-BEFORE (ST-V37D-2 / CR-V37D-2): a legacy JMD schedule never emits recurring_invoice.due; it is reported once and paused; edited to TTD and resumed, it bills the period that was due', async () => {
@@ -2061,7 +2061,11 @@ describe('V1-37d recurring schedules are held to D-13 when created and when they
     expect(billed.map((r: any) => r.recurringId)).toEqual([id]);
     expect(mine('recurring_invoice.due')).toHaveLength(1);
     expect(mine('recurring_invoice.failed')).toHaveLength(0);
-    expect(await db.invoice.findMany({ where: { recurringInvoiceId: id }, select: { status: true, currency: true, total: true } })).toEqual([
+    expect(
+      (await db.invoice.findMany({ where: { recurringInvoiceId: id }, select: { status: true, currency: true, total: true } })).map(
+        (b: { status: string; currency: string; total: unknown }) => ({ ...b, total: Number(b.total) }),
+      ),
+    ).toEqual([
       { status: 'SENT', currency: 'TTD', total: 75 },
     ]);
     const after = await db.recurringInvoice.findUnique({ where: { id }, select: { status: true, nextRunDate: true, generatedCount: true, failureCount: true } });

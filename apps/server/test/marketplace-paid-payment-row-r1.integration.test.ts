@@ -336,14 +336,21 @@ describe('P120 R1 review regressions (FU-MARKETPLACE-PAID-PAYMENT-ROW)', () => {
     const invNullPaidAt = `${P}inv_null_paid_at`;
     const customCreatedAt = new Date('2025-07-14T09:30:00.000Z');
 
-    // Insert Infinity and NaN directly into Postgres float8 via raw SQL
+    // EG-018: invoices.total is DECIMAL(18,4), which physically rejects IEEE-754 Infinity and NaN at the DB engine level.
+    await expect(
+      db.$executeRawUnsafe(
+        `INSERT INTO invoices (id, invoice_number, status, subtotal, total, currency, issue_date, paid_at, business_id, contact_id, created_at, updated_at)
+         VALUES ($1, $2, 'PAID'::"InvoiceStatus", 0, 'Infinity'::float8, 'TTD', NOW(), NOW(), $3, $4, NOW(), NOW())`,
+        invInf,
+        `${P}INV-INF`,
+        ID.bizLive,
+        ID.contactLive,
+      ),
+    ).rejects.toThrow();
+    // Postgres NUMERIC accepts 'NaN'; insert it directly to verify backfill skips NaN rows safely.
     await db.$executeRawUnsafe(
       `INSERT INTO invoices (id, invoice_number, status, subtotal, total, currency, issue_date, paid_at, business_id, contact_id, created_at, updated_at)
-       VALUES
-         ($1, $2, 'PAID'::"InvoiceStatus", 0, 'Infinity'::float8, 'TTD', NOW(), NOW(), $5, $6, NOW(), NOW()),
-         ($3, $4, 'PAID'::"InvoiceStatus", 0, 'NaN'::float8, 'TTD', NOW(), NOW(), $5, $6, NOW(), NOW())`,
-      invInf,
-      `${P}INV-INF`,
+       VALUES ($1, $2, 'PAID'::"InvoiceStatus", 0, 'NaN'::numeric, 'TTD', NOW(), NOW(), $3, $4, NOW(), NOW())`,
       invNan,
       `${P}INV-NAN`,
       ID.bizLive,

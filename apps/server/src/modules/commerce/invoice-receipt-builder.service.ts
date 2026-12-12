@@ -73,15 +73,15 @@ export class InvoiceReceiptBuilderService {
     return {
       invoiceNumber: invoice.invoiceNumber,
       status: invoice.status,
-      total: invoice.total,
+      total: Number(invoice.total),
       currency: invoice.currency,
       contact: invoice.contact ? { name: `${invoice.contact.firstName ?? ''} ${invoice.contact.lastName ?? ''}`.trim(), email: invoice.contact.email } : null,
       business: invoice.business ? { name: invoice.business.name, ...(vat ? { vatNumber: vat } : {}) } : null,
       items: invoice.items?.map((item: any) => ({
         description: item.description,
         quantity: item.quantity,
-        unitPrice: item.unitPrice,
-        total: item.total,
+        unitPrice: Number(item.unitPrice),
+        total: Number(item.total),
       })),
       issuedAt: invoice.issueDate,
       paidAt: invoice.paidAt,
@@ -160,13 +160,17 @@ export class InvoiceReceiptBuilderService {
       invoiceNumber: invoice.invoiceNumber,
       status: invoice.status,
       currency: invoice.currency,
-      total: invoice.total,
+      total: Number(invoice.total),
       amountPaid: balance.net,
       ...(balance.credited > 0 ? { credited: balance.credited } : {}),
       amountDue: balance.remaining,
       paidAt: invoice.status === 'PAID' ? invoice.paidAt ?? null : null,
       issuedAt: invoice.issueDate,
-      items: invoice.items,
+      items: invoice.items?.map((item: any) => ({
+        ...item,
+        unitPrice: Number(item.unitPrice),
+        total: Number(item.total),
+      })),
       contact: invoice.contact ? { firstName: invoice.contact.firstName, lastName: invoice.contact.lastName } : null,
       business: invoice.business
         ? {

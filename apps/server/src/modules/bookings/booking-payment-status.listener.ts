@@ -150,7 +150,7 @@ function paidInFullSinceReopened(rows: SettlementInvoice['payments'], billedCent
  *           invoice, so it covers what it bills.
  */
 export function depositPosition(deposit: SettlementInvoice): { billedCents: number; heldCents: number; coversCents: number } {
-  const totalCents = toCents(deposit.total);
+  const totalCents = toCents(Number(deposit.total));
   const appliedCents = deposit.creditNotes.reduce((sum, cn) => sum + toCents(Number(String(cn.amount))), 0);
   const creditedCents = deposit.status === 'FULLY_CREDITED' ? totalCents : Math.min(totalCents, appliedCents);
   const billedCents = Math.max(0, totalCents - creditedCents);

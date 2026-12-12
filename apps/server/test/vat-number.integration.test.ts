@@ -729,8 +729,8 @@ describe('Controls: D-60 immutability, PUBLIC_BUSINESS_FIELDS slug privacy, cros
       select: { taxRate: true, taxAmount: true, total: true },
     });
     expect(stored?.taxRate).toBe(12.5);
-    expect(stored?.taxAmount).toBe(12.5);
-    expect(stored?.total).toBe(112.5);
+    expect(Number(stored?.taxAmount)).toBe(12.5);
+    expect(Number(stored?.total)).toBe(112.5);
   });
 
   it('[V66B-C02] GET /identity/businesses/slug/:slug (PUBLIC_BUSINESS_FIELDS) does NOT expose vatNumber', async () => {

@@ -165,7 +165,7 @@ export class ClientMomentumService {
     return base;
   }
 
-  private calcMonetaryScore(invoices: { total: number; status: string; createdAt: Date; paidAt: Date | null }[]): number {
+  private calcMonetaryScore(invoices: { total: number | { toNumber(): number }; status: string; createdAt: Date; paidAt: Date | null }[]): number {
     const paidInvoices = invoices.filter(i => i.status === 'PAID');
     if (paidInvoices.length === 0) return 0;
 

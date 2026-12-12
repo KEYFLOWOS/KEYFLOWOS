@@ -153,19 +153,19 @@ export class FinancialCopilotService {
       }),
     ]);
 
-    const weeklyRev = weeklyPaid._sum.total ?? 0;
-    const lastWeekRev = lastWeekPaid._sum.total ?? 0;
-    const monthlyRev = monthlyPaid._sum.total ?? 0;
+    const weeklyRev = Number(weeklyPaid._sum.total ?? 0);
+    const lastWeekRev = Number(lastWeekPaid._sum.total ?? 0);
+    const monthlyRev = Number(monthlyPaid._sum.total ?? 0);
     const monthlyExp = Number(monthlyExpenses._sum.amount ?? 0);
     const netIncome = monthlyRev - monthlyExp;
 
-    const outstandingTotal = outstandingInvoices.reduce((s, i) => s + (i.total ?? 0), 0);
+    const outstandingTotal = outstandingInvoices.reduce((s, i) => s + Number(i.total ?? 0), 0);
     const overdueInvs = outstandingInvoices.filter(
       i => i.status === 'OVERDUE' || (i.dueDate && new Date(i.dueDate) < now),
     );
-    const overdueTotal = overdueInvs.reduce((s, i) => s + (i.total ?? 0), 0);
+    const overdueTotal = overdueInvs.reduce((s, i) => s + Number(i.total ?? 0), 0);
 
-    const recentRev = recentPaidTotal._sum.total ?? 0;
+    const recentRev = Number(recentPaidTotal._sum.total ?? 0);
     const recentExp = Number(recentExpenseTotal._sum.amount ?? 0);
     const cashPosition = recentRev - recentExp;
 
@@ -195,7 +195,7 @@ export class FinancialCopilotService {
       return {
         id: inv.id,
         invoiceNumber: inv.invoiceNumber,
-        total: inv.total,
+        total: Number(inv.total),
         daysOverdue,
         contactName,
         priority: (daysOverdue > 30 ? 'high' : daysOverdue > 14 ? 'medium' : 'low') as 'high' | 'medium' | 'low',
@@ -349,7 +349,7 @@ export class FinancialCopilotService {
       if (!inv.paidAt) continue;
       const d = new Date(inv.paidAt);
       const weekKey = `${d.getFullYear()}-W${Math.ceil((d.getDate() + new Date(d.getFullYear(), d.getMonth(), 1).getDay()) / 7)}`;
-      weeklyTotals.set(weekKey, (weeklyTotals.get(weekKey) ?? 0) + inv.total);
+      weeklyTotals.set(weekKey, (weeklyTotals.get(weekKey) ?? 0) + Number(inv.total));
     }
 
     const maxPrevious = Math.max(0, ...Array.from(weeklyTotals.values()));
@@ -421,7 +421,7 @@ export class FinancialCopilotService {
       }),
     ]);
 
-    const totalRev90 = paidInvoices.reduce((s, i) => s + i.total, 0);
+    const totalRev90 = paidInvoices.reduce((s, i) => s + Number(i.total), 0);
     const totalExp90 = expenses.reduce((s, e) => s + Number(e.amount), 0);
     const dailyRevRate = totalRev90 / 90;
     const dailyExpRate = totalExp90 / 90;
@@ -456,7 +456,7 @@ export class FinancialCopilotService {
       return sum + amt;
     }, 0);
 
-    const outstandingTotal = outstandingInvoices.reduce((s, i) => s + i.total, 0);
+    const outstandingTotal = outstandingInvoices.reduce((s, i) => s + Number(i.total), 0);
 
     const dailyRecurringRev = monthlyRecurringRev / 30;
     const dailyRecurringExp = monthlyRecurringExp / 30;
@@ -519,7 +519,7 @@ export class FinancialCopilotService {
         : 'Unknown';
       return {
         invoiceNumber: inv.invoiceNumber,
-        total: inv.total,
+        total: Number(inv.total),
         daysOverdue,
         contactName,
       };
@@ -579,11 +579,11 @@ export class FinancialCopilotService {
       }),
     ]);
 
-    const rev = lastWeekPaid._sum.total ?? 0;
+    const rev = Number(lastWeekPaid._sum.total ?? 0);
     const exp = Number(lastWeekExpenses._sum.amount ?? 0);
     const net = rev - exp;
-    const outstanding = outstandingInvs._sum.total ?? 0;
-    const cashPosition = (recentRev._sum.total ?? 0) - Number(recentExp._sum.amount ?? 0);
+    const outstanding = Number(outstandingInvs._sum.total ?? 0);
+    const cashPosition = Number(recentRev._sum.total ?? 0) - Number(recentExp._sum.amount ?? 0);
 
     // FIN8 — Pull the open finance action queue + this-week money so the
     // weekly briefing names what to chase, not just what happened.
@@ -753,7 +753,7 @@ ${finActionLines}`;
       _sum: { total: true },
     });
 
-    const currentWeekRev = (weeklyPaid._sum.total ?? 0);
+    const currentWeekRev = Number(weeklyPaid._sum.total ?? 0);
     return this.checkRevenueMilestone(businessId, currentWeekRev);
   }
 }

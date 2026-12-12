@@ -185,7 +185,13 @@ export class FlowController {
       }),
     ]);
 
-    return { contacts, invoices, bookings, products, projects };
+    return {
+      contacts,
+      invoices: invoices.map((inv) => ({ ...inv, total: Number(inv.total) })),
+      bookings,
+      products: products.map((p) => ({ ...p, price: Number(p.price) })),
+      projects,
+    };
   }
 
   // ─── Automation Flow Studio ───

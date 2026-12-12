@@ -158,7 +158,20 @@ async function billedInvoice(scheduleId: string) {
   const match = results.find((r) => r.recurringId === scheduleId);
   const schedule = await db.recurringInvoice.findUnique({ where: { id: scheduleId }, select: { lastError: true } });
   expect(match, `schedule ${scheduleId} was not billed: ${schedule?.lastError ?? 'no error recorded'}`).toBeTruthy();
-  return db.invoice.findUniqueOrThrow({ where: { id: match!.invoiceId }, include: { items: true } });
+  const inv = await db.invoice.findUniqueOrThrow({ where: { id: match!.invoiceId }, include: { items: true } });
+  return {
+    ...inv,
+    subtotal: Number(inv.subtotal),
+    taxAmount: inv.taxAmount != null ? Number(inv.taxAmount) : null,
+    discountValue: inv.discountValue != null ? Number(inv.discountValue) : null,
+    discountAmount: inv.discountAmount != null ? Number(inv.discountAmount) : null,
+    total: Number(inv.total),
+    items: inv.items.map((it: any) => ({
+      ...it,
+      unitPrice: Number(it.unitPrice),
+      total: Number(it.total),
+    })),
+  };
 }
 
 beforeAll(async () => {

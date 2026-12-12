@@ -72,7 +72,7 @@ export class RevenueBriefingService {
   }
 
   async generate(businessId: string): Promise<RevenueBriefingSnapshot> {
-    const [forecast, slowPayers, pricingSignals, biz, openInvoices, rawPendingQuotes] = await Promise.all([
+    const [forecast, slowPayers, pricingSignals, biz, rawOpenInvoices, rawPendingQuotes] = await Promise.all([
       this.forecastSvc.compute(businessId),
       this.slowPayerSvc.detect(businessId),
       this.pricingSvc.detect(businessId),
@@ -97,6 +97,7 @@ export class RevenueBriefingService {
       }),
     ]);
 
+    const openInvoices = rawOpenInvoices.map((inv) => ({ ...inv, total: Number(inv.total ?? 0) }));
     const pendingQuotes = rawPendingQuotes.map((q) => ({ ...q, total: Number(q.total ?? 0) }));
     const now = new Date();
     const overdueInv = openInvoices.filter(

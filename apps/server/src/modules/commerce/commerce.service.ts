@@ -268,15 +268,15 @@ function withoutViewToken<Q extends { viewToken?: string | null }>(quote: Q): Om
 
 /** Older invoices stored subtotal 0 with priced items; derive it so totals render. */
 function withLegacySubtotal<
-  T extends { subtotal: number; taxRate: number | null; taxAmount: number | null; items: Array<{ total: number }> },
+  T extends { subtotal: number | { toNumber(): number }; taxRate: number | null; taxAmount?: number | { toNumber(): number } | null; items: Array<{ total: number | { toNumber(): number } }> },
 >(invoice: T): T {
-  if ((!invoice.subtotal || invoice.subtotal === 0) && invoice.items?.length > 0) {
-    const computedSubtotal = invoice.items.reduce((sum, item) => sum + (item.total || 0), 0);
+  if ((!Number(invoice.subtotal ?? 0) || Number(invoice.subtotal ?? 0) === 0) && invoice.items?.length > 0) {
+    const computedSubtotal = invoice.items.reduce((sum, item) => sum + Number(item.total ?? 0), 0);
     const computedTaxAmount = invoice.taxRate ? computedSubtotal * (invoice.taxRate / 100) : 0;
     return {
       ...invoice,
       subtotal: computedSubtotal,
-      taxAmount: invoice.taxAmount ?? computedTaxAmount,
+      taxAmount: invoice.taxAmount != null ? Number(invoice.taxAmount) : computedTaxAmount,
     };
   }
   return invoice;
@@ -677,7 +677,7 @@ export class CommerceService {
         },
       },
       include: { items: true, contact: true },
-    })));
+    }))).then(serializeInvoice);
   }
 
   /**
@@ -1123,7 +1123,7 @@ export class CommerceService {
       ...createActorMaterial(input.actorUserId),
     });
     const loadCreated = (id: string) =>
-      this.prisma.client.invoice.findFirst({ where: { id, businessId: input.businessId }, include: { items: true, contact: true } });
+      this.prisma.client.invoice.findFirst({ where: { id, businessId: input.businessId }, include: { items: true, contact: true } }).then((r) => (r ? serializeInvoice(r) : null));
     const prior = claim ? await this.usedCreateSlot(input.businessId, 'invoice', claim, loadCreated) : null;
     if (prior) return prior;
 
@@ -1206,7 +1206,7 @@ export class CommerceService {
         include: { items: true, contact: true },
       });
       if (claim) await this.settleCreateSlot(tx, input.businessId, claim, { invoiceId: created.id });
-      return created;
+      return serializeInvoice(created);
     });
     const allocated = () => retryDocumentNumber('invoice', () => create());
     const named = input.invoiceNumber;
@@ -1229,7 +1229,7 @@ export class CommerceService {
       businessId: input.businessId,
       source: 'manual',
       quoteId: null,
-    } as InvoiceCreatedPayload);
+    } as unknown as InvoiceCreatedPayload);
     this.statsCache.invalidateCache(input.businessId);
     return invoice;
   }
@@ -1308,7 +1308,7 @@ export class CommerceService {
       const ownPayments = ownTenantPayments(row);
       const credited = creditedByInvoice.get(row.id) ?? 0;
       return {
-        ...row,
+        ...serializeInvoice(row),
         payments: ownPayments.map(serializePayment),
         ...CommerceService.computeInvoiceMoneySummary({ ...row, payments: ownPayments }, credited),
       };
@@ -1573,7 +1573,7 @@ export class CommerceService {
       const reason = await CommerceService.invoiceDeleteRefusal(txClient, invoice);
       if (reason) return { kind: 'refused' as const, status: invoice.status, reason };
       const row = await tx.invoice.update({ where: { id: invoiceId }, data: { deletedAt: new Date() } });
-      return { kind: 'deleted' as const, row };
+      return { kind: 'deleted' as const, row: serializeInvoice(row) };
     });
   }
 
@@ -1595,7 +1595,7 @@ export class CommerceService {
    */
   private static async invoiceDeleteRefusal(
     tx: Prisma.TransactionClient,
-    invoice: { id: string; businessId: string; status: string; total: number; currency: string | null },
+    invoice: { id: string; businessId: string; status: string; total: number | { toNumber(): number }; currency: string | null },
   ): Promise<string | null> {
     if (invoice.status === 'PAID' || invoice.status === 'PARTIALLY_PAID') {
       return 'Cannot delete a paid or partially paid invoice';
@@ -1661,7 +1661,7 @@ export class CommerceService {
     }
     const reverted = await this.invoiceWorkflow.returnToDraftOnUndo(invoiceId);
     this.statsCache.invalidateCache(businessId);
-    return { id: invoiceId, status: 'reverted_to_draft', invoice: reverted };
+    return { id: invoiceId, status: 'reverted_to_draft', invoice: reverted ? serializeInvoice(reverted) : reverted };
   }
 
   /**
@@ -1689,7 +1689,7 @@ export class CommerceService {
       include: OPERATOR_INVOICE_INCLUDE,
     });
     if (!invoice) return null;
-    return { ...invoice, payments: ownTenantPayments(invoice).map(serializePayment) };
+    return serializeInvoice({ ...invoice, payments: ownTenantPayments(invoice).map(serializePayment) });
   }
 
   async getInvoiceWithBusiness(invoiceId: string, requireShareable = false) {
@@ -1955,13 +1955,13 @@ export class CommerceService {
     // Same legacy-row fallback as getInvoiceWithBusiness: older invoices stored
     // subtotal 0 with priced items.
     const subtotal =
-      (!invoice.subtotal || invoice.subtotal === 0) && invoice.items.length > 0
-        ? invoice.items.reduce((sum, item) => sum + (item.total || 0), 0)
-        : invoice.subtotal;
+      (!Number(invoice.subtotal) || Number(invoice.subtotal) === 0) && invoice.items.length > 0
+        ? invoice.items.reduce((sum, item) => sum + Number(item.total ?? 0), 0)
+        : Number(invoice.subtotal);
     const taxAmount =
-      (!invoice.subtotal || invoice.subtotal === 0) && invoice.items.length > 0
-        ? invoice.taxAmount ?? (invoice.taxRate ? subtotal * (invoice.taxRate / 100) : 0)
-        : invoice.taxAmount;
+      (!Number(invoice.subtotal) || Number(invoice.subtotal) === 0) && invoice.items.length > 0
+        ? (invoice.taxAmount != null ? Number(invoice.taxAmount) : (invoice.taxRate ? subtotal * (invoice.taxRate / 100) : 0))
+        : (invoice.taxAmount != null ? Number(invoice.taxAmount) : null);
     const vat = visibleVatNumber(invoice.business?.vatNumber, taxAmount);
 
     return {
@@ -1971,7 +1971,7 @@ export class CommerceService {
       businessId: invoice.businessId,
       invoiceNumber: invoice.invoiceNumber,
       status: invoice.status,
-      total: invoice.total,
+      total: Number(invoice.total),
       currency: invoice.currency,
       issueDate: invoice.issueDate,
       dueDate: invoice.dueDate,
@@ -1980,9 +1980,9 @@ export class CommerceService {
       taxRate: invoice.taxRate,
       taxAmount,
       discountType: invoice.discountType,
-      discountValue: invoice.discountValue,
-      discountAmount: invoice.discountAmount,
-      items: invoice.items,
+      discountValue: invoice.discountValue != null ? Number(invoice.discountValue) : null,
+      discountAmount: invoice.discountAmount != null ? Number(invoice.discountAmount) : null,
+      items: invoice.items.map(serializeInvoiceItem),
       contact: invoice.contact ? { firstName: invoice.contact.firstName, lastName: invoice.contact.lastName } : null,
       business: invoice.business
         ? {
@@ -2182,8 +2182,8 @@ export class CommerceService {
         // while PARTIALLY_CREDITED with nothing left owing.
         if (err instanceof ConflictException) {
           const now = await reload();
-          if (now?.status === 'PAID') return now;
-          if (now && (await this.isSettledPartiallyCredited(now))) return now;
+          if (now?.status === 'PAID') return serializeInvoice(now);
+          if (now && (await this.isSettledPartiallyCredited(now))) return serializeInvoice(now);
         }
         throw err;
       }
@@ -2200,7 +2200,7 @@ export class CommerceService {
       // PARTIALLY_CREDITED with nothing owing); anything else is the 409.
       const settled = await reload();
       if (!settled) throw new NotFoundException('Invoice not found');
-      if (settled.status === 'PAID' || (await this.isSettledPartiallyCredited(settled))) return settled;
+      if (settled.status === 'PAID' || (await this.isSettledPartiallyCredited(settled))) return serializeInvoice(settled);
       throw new ConflictException(`Invoice is ${settled.status}, not PAID; reload it and try again`);
     } else {
       // Nothing left to collect (a zero-total invoice, or payment rows that
@@ -2214,7 +2214,7 @@ export class CommerceService {
         // nothing. Any other refusal is the answer.
         if (err instanceof ConflictException) {
           const now = await reload();
-          if (now?.status === 'PAID') return now;
+          if (now?.status === 'PAID') return serializeInvoice(now);
         }
         throw err;
       }
@@ -2226,7 +2226,7 @@ export class CommerceService {
     // nothing owing. That is a 200; it is not PAID, so no invoice.paid entry
     // (the payment's own invoice.payment_recorded entry stands).
     if (await this.isSettledPartiallyCredited(invoice)) {
-      return invoice;
+      return serializeInvoice(invoice);
     }
     // R0-PL-04 review (ST-PL04-1 / CR-PL04-2): mark-paid answers 200 and logs
     // invoice.paid only for an invoice that is PAID now. Anything else (the
@@ -2243,7 +2243,7 @@ export class CommerceService {
         type: 'invoice.paid',
         data: {
           invoiceId: invoice.id,
-          total: invoice.total,
+          total: Number(invoice.total),
           currency: invoice.currency,
           paidAt: invoice.paidAt,
           bookingId: invoice.booking?.id,
@@ -2259,7 +2259,7 @@ export class CommerceService {
       });
     }
     
-    return invoice;
+    return serializeInvoice(invoice);
   }
 
   /**
@@ -2317,7 +2317,7 @@ export class CommerceService {
         source: 'commerce',
       });
     }
-    return invoice;
+    return serializeInvoice(invoice);
   }
 
   async updateQuoteStatus(params: {
@@ -2939,7 +2939,7 @@ export class CommerceService {
         type: `invoice.${params.status.toLowerCase()}`,
         data: {
           invoiceId: invoice.id,
-          total: invoice.total,
+          total: Number(invoice.total),
           currency: invoice.currency,
           dueDate: invoice.dueDate,
           bookingId: invoice.booking?.id,
@@ -2956,7 +2956,7 @@ export class CommerceService {
     // (Event emission is handled inside InvoiceWorkflowService.transition.)
 
     this.statsCache.invalidateCache(existingInvoice.businessId);
-    return invoice;
+    return serializeInvoice(invoice);
   }
 
   // ========== QUOTES ==========
@@ -3815,7 +3815,7 @@ export class CommerceService {
         data: { invoiceId: created.id },
       });
       if (linked.count !== 1) throw new QuoteConvertRaceLost();
-      return created;
+      return serializeInvoice(created);
     })).catch(async (err: unknown) => {
       if (err instanceof QuoteConvertRaceLost || (err as { code?: string } | null)?.code === 'P2002') {
         // The quote as it now stands (the read hides a deleted one).
@@ -3829,13 +3829,13 @@ export class CommerceService {
       throw err;
     });
 
-    this.events.emit('quote.converted', { quote, invoice, businessId: quote.businessId } as QuoteConvertedPayload);
+    this.events.emit('quote.converted', { quote, invoice, businessId: quote.businessId } as unknown as QuoteConvertedPayload);
     this.events.emit('invoice.created', {
       invoice,
       businessId: quote.businessId,
       source: 'quote',
       quoteId: quote.id,
-    } as InvoiceCreatedPayload);
+    } as unknown as InvoiceCreatedPayload);
 
     if (quote.contactId) {
       await this.crm.logContactEvent({
@@ -4209,7 +4209,7 @@ export class CommerceService {
           method: input.method,
           reference: input.reference,
           totalPaid: newPaidTotal,
-          invoiceTotal: invoice.total,
+          invoiceTotal: Number(invoice.total),
           newStatus,
           overPaid,
           recordedBy: actorId,
@@ -4233,7 +4233,7 @@ export class CommerceService {
 
     return {
       payment: serializePayment(payment),
-      invoice: updatedInvoice ? { ...updatedInvoice, payments: updatedInvoice.payments.map(serializePayment) } : updatedInvoice,
+      invoice: updatedInvoice ? serializeInvoice({ ...updatedInvoice, payments: updatedInvoice.payments.map(serializePayment) }) : updatedInvoice,
       paidAmount: newPaidTotal,
       remaining: remainingMoney(invoiceTotal, newPaidTotal),
     };
@@ -4258,7 +4258,7 @@ export class CommerceService {
    * part-credited invoice to. It stays PARTIALLY_CREDITED; no credited invoice
    * is PAID.
    */
-  private async isSettledPartiallyCredited(invoice: { id: string; businessId: string; status: string; total: number; currency: string }): Promise<boolean> {
+  private async isSettledPartiallyCredited(invoice: { id: string; businessId: string; status: string; total: number | { toNumber(): number }; currency: string }): Promise<boolean> {
     if (invoice.status !== 'PARTIALLY_CREDITED') return false;
     const rows = await this.prisma.client.payment.findMany({
       where: { invoiceId: invoice.id, businessId: invoice.businessId },
@@ -4448,7 +4448,7 @@ export class CommerceService {
     const balance = balanceOfStoredRows(Number(updatedInvoice?.total ?? 0), updatedInvoice?.payments ?? [], updatedInvoice?.currency);
     return {
       payment: serializePayment(existing),
-      invoice: updatedInvoice ? { ...updatedInvoice, payments: updatedInvoice.payments.map(serializePayment) } : updatedInvoice,
+      invoice: updatedInvoice ? serializeInvoice({ ...updatedInvoice, payments: updatedInvoice.payments.map(serializePayment) }) : updatedInvoice,
       paidAmount: balance.net,
       remaining: balance.remaining,
     };
@@ -4536,7 +4536,13 @@ export class CommerceService {
     // email) are not served with it. The relation include is not narrowed by
     // the tenant extension, hence the check here.
     return payments.map((payment) =>
-      serializePayment(payment.invoice && payment.invoice.businessId !== businessId ? { ...payment, invoice: null } : payment),
+      serializePayment(
+        payment.invoice && payment.invoice.businessId !== businessId
+          ? { ...payment, invoice: null }
+          : payment.invoice
+            ? { ...payment, invoice: serializeInvoice(payment.invoice) }
+            : payment,
+      ),
     );
   }
 
@@ -4961,7 +4967,7 @@ export class CommerceService {
       type: 'invoice.created',
       label: 'Invoice created',
       at: invoice.createdAt,
-      data: { total: invoice.total, currency: invoice.currency },
+      data: { total: Number(invoice.total), currency: invoice.currency },
     });
     if (invoice.sentAt) {
       entries.push({
@@ -5353,7 +5359,7 @@ export class CommerceService {
       payments: payments.filter((p) => p.status !== 'CONFIRMED').map(serializePayment),
       paidAmount: balance.net,
       remaining: balance.remaining,
-      invoiceTotal: invoice.total,
+      invoiceTotal: Number(invoice.total),
     };
   }
 
@@ -5583,7 +5589,7 @@ export class CommerceService {
         await this.assertDocumentLineItems(input.items, input.businessId, txClient);
         const taxRate = input.taxRate ?? current.taxRate ?? 0;
         const discountType = input.discountType !== undefined ? input.discountType : current.discountType;
-        const discountValue = input.discountValue !== undefined ? input.discountValue : current.discountValue;
+        const discountValue = input.discountValue !== undefined ? input.discountValue : (current.discountValue != null ? Number(current.discountValue) : null);
         // V1-22 (D-13): in integer cents, the same rules as create.
         const amounts = computeDocumentAmounts({
           lines: input.items.map((item) => lineAmount(item.quantity, item.unitPrice)),
@@ -5618,11 +5624,11 @@ export class CommerceService {
       } else if (!issued && (input.taxRate !== undefined || input.discountType !== undefined || input.discountValue !== undefined)) {
         const taxRate = input.taxRate ?? current.taxRate ?? 0;
         const discountType = input.discountType !== undefined ? input.discountType : current.discountType;
-        const discountValue = input.discountValue !== undefined ? input.discountValue : current.discountValue;
+        const discountValue = input.discountValue !== undefined ? input.discountValue : (current.discountValue != null ? Number(current.discountValue) : null);
         // V1-22 (D-13): recomputed in cents from the stored subtotal (a legacy
         // row may hold the raw float sum; it is rewritten in cents with the rest).
         const { subtotal, taxAmount, discountAmount, total } = computeDocumentAmounts({
-          lines: [current.subtotal],
+          lines: [Number(current.subtotal)],
           taxRate,
           discountType,
           discountValue,
@@ -5645,7 +5651,7 @@ export class CommerceService {
         data: updateData,
         include: { items: true, contact: true },
       });
-      return { result: updated, previousDueDate: current.dueDate };
+      return { result: serializeInvoice(updated), previousDueDate: current.dueDate };
     });
     // Events and the cache follow the commit, so no listener reads a refused
     // or rolled-back edit.
@@ -5848,7 +5854,7 @@ export class CommerceService {
    */
   private static async assertTotalCoversHeldMoney(
     tx: Prisma.TransactionClient,
-    invoice: { id: string; businessId: string; currency: string | null; total: number },
+    invoice: { id: string; businessId: string; currency: string | null; total: number | { toNumber(): number } },
     newTotal: number,
   ): Promise<void> {
     const storedCents = toCents(Number(invoice.total));
@@ -5890,7 +5896,7 @@ export class CommerceService {
    */
   private async assertIssuedInvoiceAmountsRestated(
     tx: Prisma.TransactionClient,
-    invoice: { id: string; taxRate: number | null; discountType: string | null; discountValue: number | null },
+    invoice: { id: string; taxRate: number | null; discountType: string | null; discountValue: number | { toNumber(): number } | null },
     issuedAs: string,
     input: {
       items?: { description: string; quantity: number; unitPrice: number; productId?: string }[];
@@ -5908,8 +5914,8 @@ export class CommerceService {
     const discount = (type: string | null | undefined, value: number | null | undefined) =>
       (type === 'PERCENT' || type === 'FIXED') && value ? `${type}:${Number(value)}` : 'none';
     const discountType = input.discountType !== undefined ? input.discountType : invoice.discountType;
-    const discountValue = input.discountValue !== undefined ? input.discountValue : invoice.discountValue;
-    if (discount(discountType, discountValue) !== discount(invoice.discountType, invoice.discountValue)) throw changed();
+    const discountValue = input.discountValue !== undefined ? input.discountValue : (invoice.discountValue != null ? Number(invoice.discountValue) : null);
+    if (discount(discountType, discountValue) !== discount(invoice.discountType, invoice.discountValue != null ? Number(invoice.discountValue) : null)) throw changed();
 
     if (!input.items) return;
     const stored = await tx.invoiceItem.findMany({
@@ -7108,4 +7114,78 @@ function serializePayment<T extends { amount?: unknown; processorFee?: unknown }
       ? { processorFee: payment.processorFee != null ? Number(payment.processorFee) : null }
       : {}),
   } as unknown as SerializedPayment<T>;
+}
+
+type SerializedInvoiceItem<T> = Omit<T, 'unitPrice' | 'total'> & {
+  unitPrice: number;
+  total: number;
+};
+
+type SerializedInvoice<T> = Omit<T, 'subtotal' | 'taxAmount' | 'discountValue' | 'discountAmount' | 'total' | 'items'> & {
+  subtotal: number;
+  taxAmount?: number | null;
+  discountValue?: number | null;
+  discountAmount?: number | null;
+  total: number;
+} & (T extends { items: Array<infer I> }
+  ? { items: Array<SerializedInvoiceItem<I>> }
+  : T extends { items?: Array<infer I> }
+    ? { items?: Array<SerializedInvoiceItem<I>> }
+    : Record<never, never>);
+
+function serializeInvoiceItem<T extends { unitPrice?: unknown; total?: unknown }>(item: T): SerializedInvoiceItem<T> {
+  const needsUnitPrice = item.unitPrice !== undefined && typeof item.unitPrice !== 'number';
+  const needsTotal = item.total !== undefined && typeof item.total !== 'number';
+  if (!needsUnitPrice && !needsTotal) {
+    return item as unknown as SerializedInvoiceItem<T>;
+  }
+  return {
+    ...item,
+    ...(item.unitPrice !== undefined ? { unitPrice: Number(item.unitPrice) } : {}),
+    ...(item.total !== undefined ? { total: Number(item.total) } : {}),
+  } as unknown as SerializedInvoiceItem<T>;
+}
+
+function serializeInvoice<
+  T extends {
+    subtotal?: unknown;
+    taxAmount?: unknown;
+    discountValue?: unknown;
+    discountAmount?: unknown;
+    total?: unknown;
+    items?: Array<{ unitPrice?: unknown; total?: unknown }>;
+  },
+>(invoice: T): SerializedInvoice<T> {
+  const needsSubtotal = invoice.subtotal !== undefined && typeof invoice.subtotal !== 'number';
+  const needsTax = invoice.taxAmount !== undefined && invoice.taxAmount !== null && typeof invoice.taxAmount !== 'number';
+  const needsDiscountVal =
+    invoice.discountValue !== undefined && invoice.discountValue !== null && typeof invoice.discountValue !== 'number';
+  const needsDiscountAmt =
+    invoice.discountAmount !== undefined && invoice.discountAmount !== null && typeof invoice.discountAmount !== 'number';
+  const needsTotal = invoice.total !== undefined && typeof invoice.total !== 'number';
+  let serializedItems: Array<SerializedInvoiceItem<{ unitPrice?: unknown; total?: unknown }>> | undefined;
+  let itemsChanged = false;
+  if (Array.isArray(invoice.items)) {
+    serializedItems = invoice.items.map((item) => {
+      const next = serializeInvoiceItem(item);
+      if (next !== (item as unknown)) itemsChanged = true;
+      return next;
+    });
+  }
+  if (!needsSubtotal && !needsTax && !needsDiscountVal && !needsDiscountAmt && !needsTotal && !itemsChanged) {
+    return invoice as unknown as SerializedInvoice<T>;
+  }
+  return {
+    ...invoice,
+    ...(invoice.subtotal !== undefined ? { subtotal: Number(invoice.subtotal) } : {}),
+    ...(invoice.taxAmount !== undefined ? { taxAmount: invoice.taxAmount != null ? Number(invoice.taxAmount) : null } : {}),
+    ...(invoice.discountValue !== undefined
+      ? { discountValue: invoice.discountValue != null ? Number(invoice.discountValue) : null }
+      : {}),
+    ...(invoice.discountAmount !== undefined
+      ? { discountAmount: invoice.discountAmount != null ? Number(invoice.discountAmount) : null }
+      : {}),
+    ...(invoice.total !== undefined ? { total: Number(invoice.total) } : {}),
+    ...(itemsChanged && serializedItems ? { items: serializedItems } : {}),
+  } as unknown as SerializedInvoice<T>;
 }

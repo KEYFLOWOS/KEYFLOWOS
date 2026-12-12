@@ -38,12 +38,12 @@ interface SeasonalBucket {
 
 interface InvoiceRow {
   id?: string;
-  total?: number | string;
+  total?: number | string | { toNumber(): number };
   status?: string;
   createdAt?: Date;
   paidAt?: Date | null;
   contact?: { id: string; firstName?: string | null; lastName?: string | null } | null;
-  items?: Array<{ productId?: string | null; total: number | string; quantity: number; description?: string }>;
+  items?: Array<{ productId?: string | null; total: number | string | { toNumber(): number }; quantity: number; description?: string }>;
   lineItems?: unknown;
   frequency?: string;
   name?: string;

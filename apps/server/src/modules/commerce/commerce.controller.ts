@@ -1962,12 +1962,12 @@ export class CommerceController {
         id: invoice.id,
         invoiceNumber: invoice.invoiceNumber,
         status: invoice.status,
-        total: invoice.total,
+        total: Number(invoice.total),
         currency: invoice.currency,
         issueDate: invoice.issueDate,
         dueDate: invoice.dueDate,
         notes: invoice.notes,
-        items: invoice.items,
+        items: invoice.items?.map((it: any) => ({ ...it, unitPrice: Number(it.unitPrice), total: Number(it.total) })),
         contact: invoice.contact ? { firstName: invoice.contact.firstName, lastName: invoice.contact.lastName } : null,
         business: invoice.business
           ? {

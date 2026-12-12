@@ -3610,17 +3610,17 @@ model Invoice {
   id             String        @id @default(cuid())
   invoiceNumber  String        @map("invoice_number")
   status         InvoiceStatus @default(DRAFT) // DRAFT, SENT, PAID, VOID, OVERDUE, FAILED, PENDING, PARTIALLY_PAID, FULLY_CREDITED, PARTIALLY_CREDITED, PARTIAL
-  subtotal       Float         @default(0)
+  subtotal       Decimal       @default(0) @db.Decimal(18, 4)
   taxRate        Float?        @default(0) @map("tax_rate")
-  taxAmount      Float?        @default(0) @map("tax_amount")
+  taxAmount      Decimal?      @default(0) @map("tax_amount") @db.Decimal(18, 4)
   // FIN7 — Canonical TaxRate FK. Numeric `taxRate` retained as legacy
   // fallback for older rows that pre-date the picker.
   taxRateId      String?       @map("tax_rate_id")
   taxRateRef     TaxRate?      @relation("InvoiceTaxRate", fields: [taxRateId], references: [id], onDelete: SetNull)
   discountType   String?       @map("discount_type") // PERCENTAGE or FIXED
-  discountValue  Float?        @default(0) @map("discount_value")
-  discountAmount Float?        @default(0) @map("discount_amount")
-  total          Float
+  discountValue  Decimal?      @default(0) @map("discount_value") @db.Decimal(18, 4)
+  discountAmount Decimal?      @default(0) @map("discount_amount") @db.Decimal(18, 4)
+  total          Decimal       @db.Decimal(18, 4)
   currency       String        @default("TTD")
   notes          String?
   issueDate      DateTime      @default(now()) @map("issue_date")
@@ -3673,8 +3673,8 @@ model InvoiceItem {
   id          String @id @default(cuid())
   description String
   quantity    Float
-  unitPrice   Float  @map("unit_price")
-  total       Float
+  unitPrice   Decimal @map("unit_price") @db.Decimal(18, 4)
+  total       Decimal @db.Decimal(18, 4)
 
   invoiceId String   @map("invoice_id")
   invoice   Invoice  @relation(fields: [invoiceId], references: [id], onDelete: Cascade) // Safe to cascade

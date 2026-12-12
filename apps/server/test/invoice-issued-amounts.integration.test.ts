@@ -233,14 +233,14 @@ async function sent100(biz: string, label: string) {
 /** The invoice row and its lines as stored, read raw (updated_at included: a refused edit writes nothing). */
 async function snapshot(invoiceId: string) {
   const [row]: any[] = await db.$queryRawUnsafe(
-    `SELECT status::text AS status, subtotal, tax_rate AS "taxRate", tax_amount AS "taxAmount",
-            discount_type AS "discountType", discount_value AS "discountValue", discount_amount AS "discountAmount",
-            total, currency, notes, due_date::text AS "dueDate", paid_at::text AS "paidAt", updated_at::text AS "updatedAt"
+    `SELECT status::text AS status, subtotal::float8 AS subtotal, tax_rate AS "taxRate", tax_amount::float8 AS "taxAmount",
+            discount_type AS "discountType", discount_value::float8 AS "discountValue", discount_amount::float8 AS "discountAmount",
+            total::float8 AS total, currency, notes, due_date::text AS "dueDate", paid_at::text AS "paidAt", updated_at::text AS "updatedAt"
        FROM invoices WHERE id = $1`,
     invoiceId,
   );
   const items: any[] = await db.$queryRawUnsafe(
-    `SELECT id, description, quantity, unit_price AS "unitPrice", total, product_id AS "productId"
+    `SELECT id, description, quantity, unit_price::float8 AS "unitPrice", total::float8 AS total, product_id AS "productId"
        FROM invoice_items WHERE invoice_id = $1 ORDER BY id`,
     invoiceId,
   );

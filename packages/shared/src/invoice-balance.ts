@@ -133,7 +133,7 @@ function readTotalCents(total: number): { cents: number; settleCents: number; ma
  * comparisons; `remaining` is never negative.
  */
 export function computeInvoiceBalance(
-  total: number,
+  total: number | { toNumber(): number },
   payments: ReadonlyArray<InvoiceBalancePayment>,
   currency?: string | null,
 ): InvoiceBalance {
@@ -142,7 +142,7 @@ export function computeInvoiceBalance(
   const refunded = sumMoney(
     payments.filter((p) => p.status === 'REFUNDED').map((p) => Math.abs(Number(p.amount) || 0)),
   );
-  const t = readTotalCents(total);
+  const t = readTotalCents(Number(total));
   const netCents = toCents(paid) - toCents(refunded);
   const isFullyPaid = netCents >= t.settleCents;
   return {

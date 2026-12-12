@@ -256,7 +256,7 @@ async function rawInvoice(invoiceId: string) {
   const rows: Array<Record<string, unknown>> = await db.$queryRawUnsafe(
     'SELECT * FROM invoices WHERE id = $1', invoiceId,
   );
-  return rows[0] ?? null;
+  return rows[0] ? { ...rows[0], total: Number(rows[0].total) } : null;
 }
 
 /**

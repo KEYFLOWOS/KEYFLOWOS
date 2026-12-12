@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import type { CanonicalModule } from '../../core/authority/module-vocabulary';
 import { webhookEventReads } from './webhook-events';
 
@@ -127,7 +128,13 @@ const relationModuleOf = (key: string): CanonicalModule | undefined => {
 /** The payload as it is delivered: its JSON form (class instances and toJSON values read as what they serialise to). */
 function asDelivered(data: unknown): unknown {
   try {
-    return JSON.parse(JSON.stringify(data, (_key, value) => (typeof value === 'bigint' ? value.toString() : value)));
+    return JSON.parse(
+      JSON.stringify(data, function (this: unknown, key: string, value: unknown) {
+        const raw = this && typeof this === 'object' && key !== '' ? (this as Record<string, unknown>)[key] : undefined;
+        if (Prisma.Decimal.isDecimal(raw)) return raw.toNumber();
+        return typeof value === 'bigint' ? value.toString() : value;
+      }),
+    );
   } catch {
     return {};
   }

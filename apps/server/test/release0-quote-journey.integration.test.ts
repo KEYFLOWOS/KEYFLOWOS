@@ -223,8 +223,8 @@ async function quoteRow(id: string): Promise<any> {
 async function invoiceRow(id: string): Promise<any> {
   const rows: any[] = await db.$queryRawUnsafe(
     `SELECT id, status::text AS status, business_id AS "businessId", contact_id AS "contactId", quote_id AS "quoteId",
-            subtotal, tax_rate AS "taxRate", tax_amount AS "taxAmount", discount_type AS "discountType",
-            discount_value AS "discountValue", discount_amount AS "discountAmount", total, currency, paid_at AS "paidAt"
+            subtotal::float8 AS subtotal, tax_rate AS "taxRate", tax_amount::float8 AS "taxAmount", discount_type AS "discountType",
+            discount_value::float8 AS "discountValue", discount_amount::float8 AS "discountAmount", total::float8 AS total, currency, paid_at AS "paidAt"
        FROM invoices WHERE id = $1`,
     id,
   );
