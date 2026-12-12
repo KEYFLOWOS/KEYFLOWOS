@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L036",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-5092.00-L036.json",
+  "sha256": "9d02aee1b45a5c7c93a4e08629f1f3a47c73ec0147916fa500a5617bd81c25bb"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 8 listed duties match task_statements.csv row, task ID, text and type and task_ratings.csv IM row and value; the occupation has 18 Core tasks and the 10 not listed are named in the selection note; the 9 software rows (25590-25598) match occupation and example; relevance.csv:606 matches (A, 75.1).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "All 8 product rows (partial) are truthful against origin/main; every cited path:line was read. No hidden capability is called usable: Flows, Evidence, Campaigns and the store/quick sale are named hidden or gated (v1-modules.ts:585-601, 725-739, 817-821, 357-371). Stock writers: stockMovement/inventoryStock writes exist only in marketplace, site/store-order, continental-ops and google-drive (none in bookings or commerce); no tip or gratuity in schema.prisma; the booking form shows only the booking's own notes; Staff preset (bookings write, crm/revenue/storefront read) holds at team/page.tsx:126.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-REBOOK-INTERVAL verified: REBOOK_AFTER_DAYS = 42 (bookings.service.ts:87) is the only interval used by raiseRebookObligation (524-560, called at 726 on COMPLETED with a contact); no per-service, settings or genome override exists; the code calls it 'a deliberate, temporary lie' and 'a stated placeholder' (513-517); shown on Today's 'Due this week' panel (command-center/page.tsx:454-456, due-obligations-panel.tsx:84), which is not hidden. Service carries bufferMins and leadTimeMins at schema.prisma:3800-3801 (the follow-up cites 3798-3801, fine). roleAccess, approvals, ownedEvents ('booking.', emitted at bookings.service.ts:713, 735 and forwarded at the bridge line 32) and licensing (UNVERIFIED) are honest.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "The dossier and follow-up do not mention that the Bookings Insights tab already shows learned 'Rebooking Suggestions' for repeat clients (booking-optimizer.service.ts:404-470, 528-590; bookings-insights-tab.tsx:620), computed from a client's own average gap (needs 2 or more completed bookings of the same service within 90 days, average 7 to 90 days) and a notification on booking.completed. It is not a business-set interval and does not make the 42-day claim false, so the gap stands.",
+   "fix": "Optional: add one sentence to FU-ATLAS-REBOOK-INTERVAL's note naming the learned suggestion so the fix reuses it."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8754 says there is 'no aftercare message tied to the service'. Narrowly true, but a review-request email is scheduled on booking.completed (conversion/review-solicitation.service.ts:38) and the autopilot has thank-you messages (delegation-loop.service.ts:74). Neither carries service advice.",
+   "fix": "Optional: say 'no service-specific aftercare advice message (a generic review request is sent)'."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main (16695fb780 = origin/main at review) and the followups(-r2).json of lean-L001r2 and L002 to L035: FU-ATLAS-REBOOK-INTERVAL, FU-ATLAS-QUOTE-REVIEW and FU-ATLAS-DELIVERABLE-REVISION are new ids with new content (the only draft touching quote revisions is L026 FU-ATLAS-SOLUTION-QUOTE; no ledger row on rebook, quote review or deliverable revision).",
+   "fix": ""
+  }
+ ]
+}

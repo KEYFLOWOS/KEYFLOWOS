@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L036",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9041.00-L036.json",
+  "sha256": "9b8a3bf716bff7e031a8efa4217cb66f5c0514ae36e01d4aec58471da6e21b88"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script: all 10 listed duties match task_statements.csv and task_ratings.csv IM rows (14 Core, 5 Supplemental in all, 19 tasks, rows 719-737); 12 software rows across the 7 chosen categories match the occupation and example; the 127-row range 2073-2199 is right; relevance.csv:36 matches (A, 74.7).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Rows 20170 and 20171 (missing) and the 8 partial rows are truthful. Projects, milestones, deliverables, change orders and task assignment are hidden until V1.2 (v1-modules.ts:512-530, D-178) and no row calls them usable; the roleAccess 'projects' rows are explicitly 'when Projects returns'. Budgets, contracts, procurement, suppliers, structure, performance, operations and Advanced CRM deals are correctly named hidden or switched. Schema cites hold (ProjectDeliverable has title, url, kind, status PENDING/DELIVERED/ACCEPTED, dates and no revision, checker or history; ChangeOrder has approvedBy and no deliverable link; Quote has no version, reviewer or approver; StaffMember skills only).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-QUOTE-REVIEW verified: createQuote, the public link and send-email all need only revenue write (commerce.controller.ts:1291-1297, 1405-1408, 1621-1623); nothing in commerce or expenses reads an approval (grep: only the stale-quote AI items at 1162-1204); the Approvals page creates a free-standing request with a type such as quote_discount and typed user IDs, sending no payload (approvals/page.tsx:146-155, 386, 397-398), so it names no quote; ApprovalRequest.payload exists (schema.prisma:10623) but nothing links it to a quote and a decision does not hold a send. No approval-rule or threshold model gates quotes; the authority matrix's spend tiers apply to approval requests, are off by default (authority-matrix.types.ts:95-101) and are acknowledged in the follow-up note. Sound.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-DELIVERABLE-REVISION is new and correctly framed as post-V1.2 (hidden, v1-modules.ts:512-530; D-178). Plan item RR-CHANGE-ORDER-APPROVE-COMMAND exists in docs/reconstruction/V1-PLAN-RECUT.json:10864-10865 and is cited accurately (change-order PATCH takes status and approvedBy from the body, change-order.controller.ts:76-85, 135-145; web approves at change-orders/page.tsx:59). The FU-ATLAS-SOLUTION-QUOTE amendment is accurate (L026 draft exists; quote converts to one invoice at commerce.controller.ts:1357-1362; ProjectMilestone.amount and invoiceId at schema.prisma:10699, 10702). Follow-ups checked against WORK-LEDGER.json on origin/main (16695fb780 = origin/main at review) and the followups(-r2).json of lean-L001r2 and L002 to L035: FU-ATLAS-REBOOK-INTERVAL, FU-ATLAS-QUOTE-REVIEW and FU-ATLAS-DELIVERABLE-REVISION are new ids with new content (the only draft touching quote revisions is L026 FU-ATLAS-SOLUTION-QUOTE; no ledger row on rebook, quote review or deliverable revision).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess uses canonical modules and levels (module-vocabulary.ts:46-61, 72) and says it is judgement; approvals have null money limits and say so; ownedEvents quote., expense., bill. all have real emitters (commerce.service.ts 3431, 2477, 3200, 2480, 2488, 3820; expenses.service.ts:687, 692, 894) and bridge entries (lines 43, 45, 76); project./task. are correctly left out as hidden; 'candidate.' has no emitter on main (checked). Licensing and T&T are UNVERIFIED and state nothing.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1071 and the records list read slightly broad ('No specification record per project') but are true for v1; a contact note and field workaround is named. No change needed.",
+   "fix": ""
+  }
+ ]
+}

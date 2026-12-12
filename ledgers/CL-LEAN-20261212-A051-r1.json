@@ -1,0 +1,135 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A051-r1",
+  "ledgerSequence": "A051",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L036",
+  "timestampUtc": "2026-12-12T06:31:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L036",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-5092.00",
+    "11-9041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-5092.00",
+      "title": "Manicurists and Pedicurists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L036",
+      "authorBatch": "L036",
+      "payload": {
+        "file": "LEAN-39-5092.00-L036.json",
+        "sha256": "9d02aee1b45a5c7c93a4e08629f1f3a47c73ec0147916fa500a5617bd81c25bb",
+        "bytes": 25158,
+        "driveFileId": "1u4pM9dFh9GaJorq_QRdThyd6JZiclf4z",
+        "receiptFile": "LEAN-39-5092.00-L036-receipt.json",
+        "receiptSha256": "75b03f4a3b7c2ba5df5f50b9e4ec4aeeebfcd0c2b155b457f02cee05776e135e",
+        "receiptDriveFileId": "1rqCp-4czTFUDVw9nTHy6E3Kba2eSTsYN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L036",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-5092.00-L036-reviewer-sonnet-L036.json",
+        "sha256": "be6ea3f203d5d958c15fc875308a709f4c39a2c98f69f8f6597a27cbd56d04d8",
+        "branchPath": "reviews/LEAN/REVIEW-39-5092.00-L036-reviewer-sonnet-L036.json",
+        "driveFileId": "1gkcUtmEvOLh1yeRFtM0WUOUvJ1dTe608",
+        "receiptSha256": "e9c0d9dcc7ff965df141c1470b3d6dbc9172f55888e417f39393ad860113befb",
+        "receiptDriveFileId": "1uxXbC5PpH8bFLnxvQdwQJZ40m1817XVW",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: the Bookings Insights tab already shows learned Rebooking Suggestions for repeat clients (booking-optimizer.service.ts:404-470), which FU-ATLAS-REBOOK-INTERVAL does not mention; it is not a business-set interval, so the 42-day gap stands.",
+          "Reviewer minor note: row 8754 overlooks the generic review-request email sent on booking completion (review-solicitation.service.ts:38); it carries no service-specific aftercare advice, so the row stays true."
+        ]
+      }
+    },
+    {
+      "id": "11-9041.00",
+      "title": "Architectural and Engineering Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L036",
+      "authorBatch": "L036",
+      "payload": {
+        "file": "LEAN-11-9041.00-L036.json",
+        "sha256": "9b8a3bf716bff7e031a8efa4217cb66f5c0514ae36e01d4aec58471da6e21b88",
+        "bytes": 29966,
+        "driveFileId": "1y2DXmCgZSBgpl2dAxMmPYIaMIiEfvB1y",
+        "receiptFile": "LEAN-11-9041.00-L036-receipt.json",
+        "receiptSha256": "a1d5552e215ad9cd5ad6eae1cf2e2ac7ed0ead80aa85b5013a08cde73f1cd102",
+        "receiptDriveFileId": "10QFO7ldML38KCfD6nL-oz5Y-bBTMdI7j"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L036",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9041.00-L036-reviewer-sonnet-L036.json",
+        "sha256": "292dce26b80c65dadabb4770b386d694fce6bee580b3370ec3bd5730a723e516",
+        "branchPath": "reviews/LEAN/REVIEW-11-9041.00-L036-reviewer-sonnet-L036.json",
+        "driveFileId": "1N5uwJaCVZLAUHIAlTmeiUnb1VVReGPMi",
+        "receiptSha256": "4325deafd0429a44819d66428350a315b25f7b8375317a1d6cb5d26a9b451222",
+        "receiptDriveFileId": "1EGXJRZjwQsffcJImErkslt8yhhJ2yFeP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "None on the dossier beyond PASS that needs a change; the reviewer's batch minor notes are on 39-5092.00 (Rebooking Suggestions not mentioned in FU-ATLAS-REBOOK-INTERVAL; row 8754's generic review-request email)."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L036-followups.json",
+    "sourceFile": "followups.json (batch folder L036)",
+    "sha256": "f9d83dfe9043c7547a418bcc1b8ac9155802eab00975f9369dcf307cc64f6a1a",
+    "driveFileId": "1h6Qn2Itd0roKu_u9WV50KplcWDzMft2j",
+    "receiptSha256": "aa9ca52657ad758fb9319b2b573ae43252b69f90ffd3c179959463f1e1262bb6",
+    "receiptDriveFileId": "1j6RCEAT7Z8akV6EpAku9wAS7aHgSi3fz",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Rows FU-ATLAS-REBOOK-INTERVAL, FU-ATLAS-QUOTE-REVIEW and FU-ATLAS-DELIVERABLE-REVISION; amends FU-ATLAS-SOLUTION-QUOTE (L026).",
+      "Reviewer minor note on FU-ATLAS-REBOOK-INTERVAL: the Bookings Insights tab already shows learned Rebooking Suggestions (booking-optimizer.service.ts:404-470), which the row does not mention; naming it would let the fix reuse it.",
+      "Reviewer minor note on 39-5092.00 row 8754: it overlooks the generic review-request email sent on completion (review-solicitation.service.ts:38)."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 70,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A050-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 72
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
