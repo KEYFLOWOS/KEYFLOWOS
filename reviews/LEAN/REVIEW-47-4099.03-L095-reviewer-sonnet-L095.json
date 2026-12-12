@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L095",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4099.03-L095.json",
+  "sha256": "1cca30039cc350a15d297d6bf0d5c198953added6a9d67553d2a8ed8cb398075"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "afefdb4a087c1d3f173997826cd505aad0bf763d4914aabf0141faf1cd0fd978"
+ },
+ "result": "HOLD",
+ "checked": "47-4099.03 (weatherization installers and technicians): sha256 of payload and followups.json; lean_check LEAN_OK; by script against the pinned CSVs all 10 kept and 10 left-out Core task ids, text, importance and row cites, 20 Core and 0 Supplemental, the 6 tool rows with categories, the 15-row software block and the Hot Technology and In Demand lists, rating block 127541-127720 and the 3.65-4.60 range; on origin/main 3c68a23450 the cites of all 10 productGaps rows, roleAccess, approvals, ownedEvents, including quote.created, sent and accepted emitters, Booking.invoiceId writers (bookings.service.ts:1012 and 2555 only) and the double-invoice finding, Gmail send path (multipart/alternative, no attachment), onboarding keyword matching including 'spa' in 'crawl spaces' (rerun on all 6 templates), the full-text search claim rerun with git grep -i on apps and packages, Asset Registry content write, document generator operations write, plan items and the three amendments against every earlier followups file.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute search claim in productGaps 21204 and 21205 (and repeated in the followups.json WORK-ORDER amendment): 'a case-insensitive search of apps and packages ... finds only the word whistleblower (...) and a test fixture id containing bLowered'. Rerunning it with git grep -i on 3c68a23450 with the same ten terms finds a third match: 'r-value' inside 'prior-value' in apps/web/src/app/app/marketing/case-studies/__tests__/case-studies-optional-metrics-r1.test.tsx:64 and :71 (test comments). The product gap itself is right (no test-result, blower door, combustion or insulation feature exists) and statuses are unaffected, but the post-end edit (timing.postEndEdit) claimed to name every match and the sentence is still wrong.",
+   "fix": "In 21204, 21205 and the followups.json WORK-ORDER amendment, say the search finds no product feature, only the word whistleblower (document-taxonomy.ts:313; document-blueprints.ts:219, 227) and two test files: the fixture id 'bLowered' (contacts-import-write-scope.integration.test.ts:1128) and the comment 'prior-value' (case-studies-optional-metrics-r1.test.tsx:64, 71). Update postEndEdit to say so, and the sha256 changes."
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct: all O*NET facts; the double-invoice finding (a quote converts once, commerce.controller.ts:1359-1361; Booking.invoiceId is written only at bookings.service.ts:1012 and 2555; completion drafts a line of quantity 1 at the service price, commerce.service.ts:668-676; zero-priced service drafts nothing, bookings.service.ts:983); the in-app form requires a staff member and the public page posts staffId || undefined (book/[slug]/page.tsx:966); Complete only for CONFIRMED; Gmail send carries no attachment; whole-unit stock (InventoryStock.quantity Int, and invoice lines of stock-tracked products must be whole); crawl spaces matches salon through 'spa'; roleAccess has content write, settings read and operations write for the owner who uses the Asset Registry and generator; ownedEvents booking. and quote. have v1 emitters; hidden modules rated hidden, none counted; upload list written as incomplete; no truncated string; licensing and T&T UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up WORK-ORDER amendment (building as the serviced item, test-in and test-out with target and test pressure, a failed combustion safety test holding the job open, measures installed, job report): additive over L024, L057, L064, L075, L082, L087 and L088 (L075 readings are per HVAC unit, L064 commissioning is for a new system, L087 and L088 tag a device or door out of service, none holds a job open or takes a building as subject); accurate except for the search sentence in the hold finding. INSURED-REPAIR amendment (programme as third-party payer, approved scope, split invoices, completion package): additive to L054 (insurer) and distinct from L078 FU-ATLAS-PROGRAMME-PARTICIPATION; cites accurate (schema.prisma:3625, 3633; plan 16992, 17054, both todo). No new rows; nothing in WORK-LEDGER (361 follow-ups) covers any of the three.",
+   "fix": "none beyond the sentence fix above"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L095",
+ "reviewerModel": "claude-sonnet-5-5",
+ "priorReview": {
+  "file": "REVIEW-37-1011.00-L095-reviewer-sonnet-L095.json",
+  "sha256": "492ae3cf3bff150ceff02d9f507888c01ee9356abe210eb0ee4f4a7003ebf214",
+  "result": "PASS"
+ },
+ "payload": {
+  "file": "LEAN-37-1011.00-L095r2.json",
+  "sha256": "783588d26fee24dd8b7a94f536be98381ae080067e01e6e8a768f5363f66dad1"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "033d7019e7ec19db3ee9cdd81ac3f587ca23ff94609b7296456cbd1e9643e0a9"
+ },
+ "result": "PASS",
+ "checked": "37-1011.00 r2 delta: hashes of r2 payload and followups-r2.json; lean_check --onet LEAN_OK; a field-by-field diff of r1 against r2 shows changes only in batch, productGaps 9523, 9524 and 9536, roleAccess (supervisor analytics read added, revenue-read why reworded, cleaner rows moved down), revision and timing.r2Utc; O*NET sections untouched; at 3c68a23450 nav-config.ts:247 module [revenue, analytics] and the 'every one named must be open' comment at :130, Staff preset analytics read (team/page.tsx:126), and fulfillment-routing.service.ts:2041-2043 (reorderAt unset or 0 skipped), 2061 (available <= 0 out of stock) and 2076 (available <= reorderAt) read and correct; no truncated string; revision changes list matches the diff.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors are repaired accurately: the supervisor now has analytics read with a correct why, the revenue-read wording separates the report route from the menu entry, and the Alerts wording (available quantity at or below the level, items with no level skipped even when out of stock) matches the code. Statuses and followUps unchanged. Follow-up SERVICE-RECORD amendment unchanged and still accepted.",
+   "fix": "none"
+  }
+ ]
+}

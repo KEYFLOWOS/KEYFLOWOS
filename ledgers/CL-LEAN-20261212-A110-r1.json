@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A110-r1",
+  "ledgerSequence": "A110",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L095",
+  "timestampUtc": "2026-12-12T14:27:46Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L095",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-4099.03",
+    "37-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-4099.03",
+      "title": "Weatherization Installers and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L095",
+      "authorBatch": "L095",
+      "payload": {
+        "file": "LEAN-47-4099.03-L095r2.json",
+        "sha256": "6c7adb143cfa178b919c2c526a62ee419fe42514e878af44b92d08637aa4a143",
+        "bytes": 37702,
+        "driveFileId": "1cES9vdfTJwhM0OTC9oJjM5GZIPXLlb4X",
+        "receiptFile": "LEAN-47-4099.03-L095r2-receipt.json",
+        "receiptSha256": "b47e03ad20790830e9ff4ae737b32eef60a30e6d0b6dd5a4bf86c98f78824cdb",
+        "receiptDriveFileId": "1FItO_Y5j2CxLg0KACA360f80t_qisfq5"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L095",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-4099.03-L095r2-reviewer-sonnet-L095.json",
+        "sha256": "248d3f6d6f0f785df7171f315648e56f5cd693b80c768d0bf7b6e9fcbc8ce17a",
+        "branchPath": "reviews/LEAN/REVIEW-47-4099.03-L095r2-reviewer-sonnet-L095.json",
+        "driveFileId": "1lqhGSeP6rOGPemWM0gji8KM5NDhVYaUe",
+        "receiptSha256": "9d0d8460e1588d8cebe6e4ac28a27f8ecd535dd4a5a9e8e248c40ee1737188f1",
+        "receiptDriveFileId": "1ED0BvyHnYIHhFA6L3J8FTjxjdV4gm_UF",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-47-4099.03-L095.json, sha256 1cca30039cc350a15d297d6bf0d5c198953added6a9d67553d2a8ed8cb398075, not certified) was held by the same reviewer: productGaps rows 21204 and 21205 (and the same sentence in the followups.json FU-ATLAS-WORK-ORDER amendment) said a case-insensitive search of apps and packages for the test-reading terms finds 'only' the word whistleblower and the bLowered test fixture id, but a third match exists: 'r-value' inside 'prior-value' in the test comments at apps/web/src/app/app/marketing/case-studies/__tests__/case-studies-optional-metrics-r1.test.tsx:64, 71; the product gap itself was right (no test-result, blower door, combustion or insulation feature) and statuses were unaffected. The fix: the author corrected it as r2 (revision {of L095, r 2}): rows 21204 and 21205 and the WORK-ORDER amendment now say the search, over every file under apps and packages, finds no product feature and name all three kinds of match (whistleblower in document-taxonomy.ts:313 and document-blueprints.ts:219, 227; the bLowered fixture at contacts-import-write-scope.integration.test.ts:1128-1129; 'prior-value' at case-studies-optional-metrics-r1.test.tsx:64, 71); statuses and followUps unchanged. The r1 timing record, including timing.postEndEdit (the earlier wording correction that claimed to name every match), is kept as history; r2 adds timing.r2Utc. The same reviewer passed r2 (delta recheck at origin/main 3c68a23450; git grep -i rerun over apps and packages finds exactly the four files named). Gaps (from the r2 dossier): 10 partial (21204, 21205, 17787, 17788, 17790, 17796, 17801, 17800, 17803, 17804), 0 missing; 0 covered. 10 kept + 10 left out = 20 O*NET tasks (20 Core, 0 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted. Pre-certification fix, not a supersession: 47-4099.03 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "No minor finding on r1 or r2 beyond the hold, which r2 fixed."
+        ],
+        "holdReview": {
+          "file": "REVIEW-47-4099.03-L095-reviewer-sonnet-L095.json",
+          "result": "HOLD",
+          "sha256": "882bd26d7ad342fd6999af34e8ec9e5d2dcc95697a1fc69f05b1973e4303df30",
+          "payloadSha256": "1cca30039cc350a15d297d6bf0d5c198953added6a9d67553d2a8ed8cb398075",
+          "branchPath": "reviews/LEAN/REVIEW-47-4099.03-L095-reviewer-sonnet-L095.json",
+          "driveFileId": "1CWpsDwY_I5t-P9vq2NG2SZtLgUhNByno",
+          "receiptSha256": "93eb62f47cdda4eac67b39adf19af9a7406df5d3bbf88e69de0cad00b092c114",
+          "receiptDriveFileId": "1EUJ4vppU7W6jwMdIa-6RJMuJrmspwa8E"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-4099.03-L095r2-reviewer-sonnet-L095.json",
+          "result": "PASS",
+          "sha256": "248d3f6d6f0f785df7171f315648e56f5cd693b80c768d0bf7b6e9fcbc8ce17a",
+          "payloadSha256": "6c7adb143cfa178b919c2c526a62ee419fe42514e878af44b92d08637aa4a143"
+        }
+      }
+    },
+    {
+      "id": "37-1011.00",
+      "title": "First-Line Supervisors of Housekeeping and Janitorial Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L095",
+      "authorBatch": "L095",
+      "payload": {
+        "file": "LEAN-37-1011.00-L095r2.json",
+        "sha256": "783588d26fee24dd8b7a94f536be98381ae080067e01e6e8a768f5363f66dad1",
+        "bytes": 44848,
+        "driveFileId": "1UVS4k_0l2YybLan0HZH2fjpY8MbxneDC",
+        "receiptFile": "LEAN-37-1011.00-L095r2-receipt.json",
+        "receiptSha256": "6a2dde72b1863bc9dfb4df5af02cadf02e53be22e07bbcf6a15fbd60d8c1084d",
+        "receiptDriveFileId": "1wlTKV2egkbdH1rvNYyE4fkVZQRUf3T64"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L095",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-37-1011.00-L095r2-reviewer-sonnet-L095.json",
+        "sha256": "9da5154f9af14c04caed06a1e1f3d95f1a420250d258d3320abeae31212f9a8d",
+        "branchPath": "reviews/LEAN/REVIEW-37-1011.00-L095r2-reviewer-sonnet-L095.json",
+        "driveFileId": "1IFKyRwaUJfXUipK5k7Iw5kEU2ZDunmXO",
+        "receiptSha256": "9943807d1a4260d08478322e55b7246429d9619389afe10f3eeda956422c46b8",
+        "receiptDriveFileId": "1SKzRlXADYKa2nzCXl6s0Fc7QJ7nIQpEB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-37-1011.00-L095.json, sha256 81bf8dc7980f7f10e84cc6c705bb353165b153184cb808d30dd15966092fb650, not certified) passed review first time with two minor findings. r2 (revision {of L095, r 2}) fixed them: (1) a roleAccess row Housekeeping or janitorial supervisor / analytics / read was added, because the Reports door needs revenue and analytics (nav-config.ts:247; every module named must be open, :130; the Staff preset gives analytics read, team/page.tsx:126); the supervisor's revenue-read why now separates the report route (reports.controller.ts:57-58) from the menu entry, and productGaps 9536 says the same; (2) productGaps 9524 and 9523 now say the stock Alerts tab lists items whose available quantity (on hand less reserved) is at or below their reorder level and skips any item with no reorder level set, even when out of stock (fulfillment-routing.service.ts:2041-2043, 2061, 2076). Statuses and followUps unchanged. The same reviewer rechecked r2 at origin/main 3c68a23450 and passed it with no new issue. Gaps (from the r2 dossier): 12 partial (9513, 9514, 9527, 9519, 9524, 9522, 9523, 20130, 9531, 9516, 9536, 9525), 0 missing; 0 covered. 12 kept + 11 left out = 23 Core O*NET tasks, and 3 Supplemental not rated (26 in all). Deferred modules are named deferred by the v1 gate and none is counted. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 37-1011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (the supervisor lacked analytics read for the Reports door, nav-config.ts:247; the Alerts tab wording missed that items with no reorder level are skipped, fulfillment-routing.service.ts:2042) were fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-37-1011.00-L095-reviewer-sonnet-L095.json",
+          "result": "PASS",
+          "sha256": "492ae3cf3bff150ceff02d9f507888c01ee9356abe210eb0ee4f4a7003ebf214",
+          "payloadSha256": "81bf8dc7980f7f10e84cc6c705bb353165b153184cb808d30dd15966092fb650",
+          "branchPath": "reviews/LEAN/REVIEW-37-1011.00-L095-reviewer-sonnet-L095.json",
+          "driveFileId": "1W2LoL1mKDjn2siQZZ5hUOpWWwq-3yQaF",
+          "receiptSha256": "aff520f9d516f03e139ac102188aef744fcbc57577682a1974d102a45a4297bd",
+          "receiptDriveFileId": "1MDLONiKyja6dU-JwLQFw72s5GRqsIG19",
+          "note": "r1 PASS with two minor findings on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-37-1011.00-L095r2-reviewer-sonnet-L095.json",
+          "result": "PASS",
+          "sha256": "9da5154f9af14c04caed06a1e1f3d95f1a420250d258d3320abeae31212f9a8d",
+          "payloadSha256": "783588d26fee24dd8b7a94f536be98381ae080067e01e6e8a768f5363f66dad1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L095-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L095; replaces r1's followups.json, sha256 afefdb4a087c1d3f173997826cd505aad0bf763d4914aabf0141faf1cd0fd978: the FU-ATLAS-WORK-ORDER amendment's search sentence now says the search finds no product feature and names all three kinds of match, adding 'prior-value' at case-studies-optional-metrics-r1.test.tsx:64, 71)",
+    "sha256": "033d7019e7ec19db3ee9cdd81ac3f587ca23ff94609b7296456cbd1e9643e0a9",
+    "driveFileId": "1GXIGTXc-0788uUF-lCK627k7LuxbZXZO",
+    "receiptSha256": "f2ec3ca3a98e9c1278a4b75e9f6234cf4ee5d95961dd0ef845e271e57006ca7a",
+    "receiptDriveFileId": "1uapfjkKeUWsfY6Rsq_4xdyG73QG_99hJ",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-ups: followups-r2.json has no new row; every gap the two dossiers found is an existing draft, a planned item or a module deferred by the v1 gate.",
+      "Three amendments: FU-ATLAS-SERVICE-RECORD (L001r2; supervisor inspection with pass or fail per item, re-cleans linked to the visit, pass rates per site and cleaner); FU-ATLAS-WORK-ORDER (research draft; the building as the serviced item, test readings before and after, a failed safety test holds the job open, measures installed, job report); FU-ATLAS-INSURED-REPAIR (L054; a programme as third-party payer, approved scope, split invoices, completion package).",
+      "followups-r2.json supersedes the batch's followups.json (sha256 afefdb4a087c1d3f173997826cd505aad0bf763d4914aabf0141faf1cd0fd978); only the FU-ATLAS-WORK-ORDER amendment's search sentence changed (it now names all three kinds of match); both r2 reviews name the followups-r2 sha256. Cites were checked at origin/main 3c68a23450."
+    ]
+  },
+  "batchNotes": [
+    "47-4099.03 r1 was held by the same reviewer (the search sentence in rows 21204 and 21205 and the WORK-ORDER amendment said it found only whistleblower and the bLowered fixture, missing 'prior-value' at case-studies-optional-metrics-r1.test.tsx:64, 71) and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. 37-1011.00 r1 passed with two minors, fixed as r2; its entry keeps the r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "No new follow-ups: followups-r2.json has no new row; every gap the two dossiers found is an existing draft, a planned item or a module deferred by the v1 gate.",
+    "Three amendments: FU-ATLAS-SERVICE-RECORD (L001r2; supervisor inspection with pass or fail per item, re-cleans linked to the visit, pass rates per site and cleaner); FU-ATLAS-WORK-ORDER (research draft; the building as the serviced item, test readings before and after, a failed safety test holds the job open, measures installed, job report); FU-ATLAS-INSURED-REPAIR (L054; a programme as third-party payer, approved scope, split invoices, completion package).",
+    "followups-r2.json supersedes the batch's followups.json (sha256 afefdb4a087c1d3f173997826cd505aad0bf763d4914aabf0141faf1cd0fd978); only the FU-ATLAS-WORK-ORDER amendment's search sentence changed (it now names all three kinds of match); both r2 reviews name the followups-r2 sha256. Cites were checked at origin/main 3c68a23450."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 188,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A109-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 190
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L095",
+ "reviewerModel": "claude-sonnet-5-5",
+ "priorReview": {
+  "file": "REVIEW-47-4099.03-L095-reviewer-sonnet-L095.json",
+  "sha256": "882bd26d7ad342fd6999af34e8ec9e5d2dcc95697a1fc69f05b1973e4303df30",
+  "result": "HOLD"
+ },
+ "payload": {
+  "file": "LEAN-47-4099.03-L095r2.json",
+  "sha256": "6c7adb143cfa178b919c2c526a62ee419fe42514e878af44b92d08637aa4a143"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "033d7019e7ec19db3ee9cdd81ac3f587ca23ff94609b7296456cbd1e9643e0a9"
+ },
+ "result": "PASS",
+ "checked": "47-4099.03 r2 delta: hashes of r2 payload and followups-r2.json; lean_check --onet LEAN_OK; a field-by-field diff of r1 against r2 shows changes only in batch, productGaps 21204 and 21205, revision and timing.r2Utc (r1 timing and postEndEdit kept), and in followups-r2 only batch, revision, timing and the WORK-ORDER amendment search sentence (the rest of that amendment identical); reran git grep -i over every file under apps and packages at 3c68a23450 with the ten terms: exactly four files match (document-taxonomy.ts:313, document-blueprints.ts:219 and 227, contacts-import-write-scope.integration.test.ts:1128-1129, case-studies-optional-metrics-r1.test.tsx:64 and 71), all named in the new sentences with correct lines; no truncated string; revision changes list matches the diff.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired: rows 21204 and 21205 and the WORK-ORDER amendment now say the search finds no product feature and name all three kinds of match with correct cites. Statuses and followUps unchanged; no other change outside the listed ones. The followups-r2 verdicts stand: SERVICE-RECORD, WORK-ORDER and INSURED-REPAIR amendments additive and accurate.",
+   "fix": "none"
+  }
+ ]
+}

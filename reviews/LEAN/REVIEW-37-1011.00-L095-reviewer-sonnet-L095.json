@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L095",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-1011.00-L095.json",
+  "sha256": "81bf8dc7980f7f10e84cc6c705bb353165b153184cb808d30dd15966092fb650"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "afefdb4a087c1d3f173997826cd505aad0bf763d4914aabf0141faf1cd0fd978"
+ },
+ "result": "PASS",
+ "checked": "37-1011.00 (housekeeping and janitorial supervisors): sha256 of payload and followups.json; lean_check LEAN_OK; by script against the pinned CSVs all 12 kept and 11 left-out Core task ids, text, Core type, IM importance values and task_statements and task_ratings row cites, 23 Core and 3 Supplemental counts, the three Supplemental ratings rows (98235, 98244, 98253), the 7 tool rows and their categories, the 15-row software block and the Hot Technology and In Demand lists, and the rating block 98021-98254; on origin/main 3c68a23450 the cites of all 12 productGaps rows, journey, roleAccess, approvals and ownedEvents (bookings controller and service, booking drawer and form, document taxonomy and controller, Outputs tab, Asset Registry panel and content-write rule, marketplace inventory, adjust and transfer, plan limits, Reports and Bookings Performance tab, workload view, nav-config, v1-modules hidden keys, approval-request map, team presets, onboarding keywords, T&T rules, flow router, event emitters, plan items); the three amendments against every earlier followups file.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess supervisor row 'revenue read' for tasks 9536 and 9519 cites reports.controller.ts:57-58 (the legacy generate route). The Reports door itself needs revenue and analytics: nav-config.ts:247 module [\"revenue\",\"analytics\"], where the type comment says every named module must be open to the member (D-179). The supervisor has no analytics entry, so by the dossier's own scope the Reports page would not open. The Staff preset gives analytics read.",
+   "fix": "Add a supervisor row analytics read (why: Reports door, nav-config.ts:246-247) and cite reports.controller.ts:73-74 or the revenue-by routes for the data."
+  },
+  {
+   "severity": "minor",
+   "text": "productGaps 9524 says the Alerts tab lists items 'at or below its reorder level'. fulfillment-routing.service.ts:2042 skips any stock row whose reorderAt is unset or 0, so an item with no level never alerts, even at zero.",
+   "fix": "Add 'only for an item that has a reorder level set'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct: all O*NET facts (no mismatch in text, type, importance or rows); the Bookings report Utilization and Staff Performance sections are empty (the server report returns neither utilizationRate nor topStaff; bookings-view.tsx:22-25, reports.service.ts:398-405); Asset Registry writes need content write (business-assets.controller.ts:18) and the supervisor row carries content write and settings read; the document generator needs operations write (documents.controller.ts:21) and the supervisor has it; Complete shows only for CONFIRMED (booking-detail-drawer.tsx:656-663); the in-app form requires a staff member (booking-form.tsx:245); overnight is refused when weekly hours are set (bookings.service.ts:1574-1598); Free plan limits and the warehouse limit; no booking or commerce path writes stock; 'Only their book' (team/page.tsx:615); janitorial, commercial cleaning and housekeeping match no concierge keyword (6 templates checked). ownedEvents 'booking.' has real emitters. Hidden modules are all rated hidden, none counted as coverage; the upload list is written as incomplete; no truncated string; licensing and T&T are UNVERIFIED with nothing stated as fact.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up SERVICE-RECORD amendment (supervisor inspection per item, re-clean linked to the visit, pass rates per site and cleaner): additive. L086 is the cleaner's ticked checklist, L003 FU-ATLAS-ROUTINE-CHECKLIST is the business's own checklist, and no earlier SERVICE-RECORD amendment (L003, L022, L033, L086) or WORK-ORDER amendment (L024's completed-work check is a released unit) covers an inspector's pass or fail, a linked re-clean or pass rates. Its as-read cites are accurate (bookings.controller.ts:170-179, schema.prisma:3858-3899, document-taxonomy.ts:302). Nothing in WORK-LEDGER (361 follow-ups) covers it. Accept.",
+   "fix": "none"
+  }
+ ]
+}
