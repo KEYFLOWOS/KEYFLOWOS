@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L024",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-1011.00-L024.json",
+  "sha256": "e4cdd8a78cbbea740cdfbf4b583b6fbd8ba893c58bd986bdd5d84e0b3f07387a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check.py prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 22 tasks (17 Core, 5 Supplemental) are accounted for (19 duties plus 3 out of scope), none missing or extra; id, exact text, Task Type, IM importance and both row numbers (task_statements.csv:14770-14791, IM rows in task_ratings.csv) match; all 9 tools rows match software_skills.csv; relevance row 776 matches (A, 80.1). The 3 out-of-scope tasks (2925 repair with tools, 2920 blueprint layout, 2932 equipment design) are physical or engineering work and each note is justified.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Product cites: about 110 path:line cites re-read on origin/main (77e04ae, two commits after the author's d54df7dfe; the cited lines still resolve to the described code, schema.prisma included). All 19 rows are partial, none covered; each partial names a v1 workaround that is real and reachable (booking with staff, quote, expense or bill, calendar event, contact note, Inventory page). Hidden modules are used honestly: Time tracking, Budgets, Fixed assets, Procurement, Suppliers, Performance, Flows and automations, Evidence, documents writes and Continental operations are in V1_HIDDEN_MODULES and no row calls any of them usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Absolute claims searched and they hold: no apps/web caller of the dispatch board (no web file references the dispatch route); no page calls fetchLedgerExpenseBy and the expenses controller and Expenses page have no contactId filter; CalendarEvent has no recurrence field and the web create-event dialog sends no repeat or attendees; reschedule takes startTime only (bookings.controller.ts:165); StaffMember holds name, hours, rate, skills and no notes; PayBillDto has no cheque or reference field.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents booking., quote., inventory. all have real emitters on main (booking.created/completed/rescheduled/cancelled in bookings.service.ts; quote.* in commerce.service.ts; inventory.low/out in fulfillment-routing.service.ts:1581/1595 and store-order.service.ts:2372). field_service., dispatch., technician. are in ROLE_HINTS (flow-router.service.ts:80-82) and the bridge, with no emitter anywhere (searched); work_order. has no occurrence. All correctly stated as intended-only.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing are honest: modules canonical, preset facts match team/page.tsx (Staff bookings write, others read, with STAFF_DENIED); money limits null; approver roles labelled author judgement; licensing unknown/UNVERIFIED and the T&T note states no rule.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: no new row; amendments reference research drafts and earlier lean drafts that all exist (FU-ATLAS-WORK-ORDER, MAINTENANCE-PLAN, ESIGN, REFRIGERANT-LOG in the research followups; the L001-L023 ids exist in earlier followups files). Plan packet ids and statuses (all todo, DISPATCH-BOOKING-DESIGN done) match PROGRAMME-PLAN-001.json. The FU-ATLAS-WORK-ORDER amendment is consistent with the dossier gaps.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement cites PROGRAMME-PLAN-001.json:1785 for Continental HVAC as a beta business; line 1785 is the start of the H1-E3-DISPATCH-BOOKING-DESIGN packet and its beta_businesses list (continental-hvac) is about 1811-1813. The fact is true.",
+   "fix": "Optional: cite :1811."
+  }
+ ]
+}

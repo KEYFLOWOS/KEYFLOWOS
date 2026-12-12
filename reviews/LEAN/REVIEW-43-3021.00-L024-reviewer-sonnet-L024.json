@@ -1,0 +1,62 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L024",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3021.00-L024.json",
+  "sha256": "96e541dd2dc42e38f3b20c207f08b16696b5dc0fd6592edd4746f4fdefa3f21f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check.py prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 26 tasks (7 Core, 19 Supplemental) are accounted for (21 duties plus 5 out of scope), none missing or extra; id, exact text, Task Type, IM importance and both row numbers match; all 9 tools rows match software_skills.csv; relevance row 647 matches (A, 79.6). The 5 out-of-scope tasks (23242 typing and billing machines, 23259 load machines and stuff envelopes, 23248 monitor equipment, 23250 weigh and stamp envelopes, 23249 clear equipment jams) are physical or paper handling and each is justified.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Covered rows hold. 23238 (verify billing data and revise errors): draft edit page and PATCH exist (invoices/[id]/edit/page.tsx calls updateInvoice), issued invoices are locked (D-60), the invoice page's Void calls updateInvoiceStatus VOID (page.tsx:361-364), and the Credit notes page is in the Money nav and calls create/apply/void (lib/api/finance.ts:235-247). 23243 (resolve discrepancies in accounting records): the Reconcile bank page exists and the web client calls bank-transactions import, auto-match, match, unmatch, ignore and reconciliations create/complete (client.ts:14350-14416); the Journal entries page exists. None of these are in V1_HIDDEN_MODULES (hidden: accounting periods, recurring journals, exchange rates, fixed assets).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 19 partial rows cite something usable in v1 (invoices with lines, quotes, bookings, payments with evidence upload, refunds, credit notes, reports, contact notes, Gmail send). Hidden items are named as hidden: Time tracking, Retainers, Projects, Payroll, Fixed assets, Procurement, Continental operations (delivery notes), documents writes. Absolute claims searched and hold: no web caller of customers/:contactId/balance; no page sends log-communication (client.ts:1167 logCommunication has no caller); no web caller of invoices/from-time; no statement-of-account feature in apps/web or apps/server; the record-payment METHODS list has no cheque; TaxRate and ProductTierPrice have no effective-date field; PayBillDto has no cheque number.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents invoice., quote., recurring_invoice. have real emitters (commerce.service.ts 1227/5647/5236/3431/3820; recurring-invoice.service.ts:194 and more). Credit notes emit nothing (credit-note.service.ts has no emit; no credit_note. emit anywhere; temporal-flow.service.ts:169 only lists it as a prefix); credit_note. and statement. are correctly listed as intended-only. ROLE_HINTS invoice. to ACCOUNTS_RECEIVABLE_CLERK at flow-router.service.ts:27 is correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing honest: author-judgement splits labelled; Bookkeeper and Staff preset facts match team/page.tsx:126,164; authority matrix off by default (authority-matrix.types.ts:98); approver roles and null limits labelled; licensing UNVERIFIED, T&T note states no rule.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-CONTACT-OWED-TRUTH: the bug is REAL and P1 is justified. Chain verified on origin/main: money/page.tsx:109 renders 'Outstanding Balance' from summary.outstandingBalance; the page fetches fetchContactRevenueSummary (revenue-summary route, crm.controller.ts:2069-2071); crm-revenue.service.ts:274-275 sums i.total over invoices whose status is in OPEN_RECEIVABLE_STATUSES = PENDING, SENT, OVERDUE, PARTIALLY_PAID, PARTIALLY_CREDITED (commerce-stats.service.ts:20), and the invoice select (lines 213-223) carries no payment or credit amount. A 1,000 invoice with 600 paid shows 1,000. The correct read is ReceivablesService.getCustomerBalance (receivables.service.ts:449-500; balanceOfStoredRows net of payments and refunds) behind finance.controller.ts:395-396; a search of apps/web for customers/.../balance and customerBalance finds no caller. The Money tab is v1 visible: the 'money' tab is in the contact layout (layout.tsx:22), CRM contacts are not hidden (advanced_crm hides only deals and companies), and the figure is a money number on the getting-paid journey. Not a duplicate: WORK-LEDGER has no hit; FU-PENDING-OWED-SERVER (V1-PLAN-RECUT.json:7499) lists crm-revenue.service.ts only for the PENDING and DRAFT status list, and FU-LIST-CREDIT-AWARE-REMAINING covers the web list rows; no L001-L023 draft covers it (L014 PAYMENT-PLAN-TRUTH is the AI plan, a different surface). The same wrong sum also exists in crm-ai.service.ts:437,1127 and commerce-ai.service.ts:749, as the row notes.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Amendments: FU-ATLAS-WORK-ORDER (research draft), FU-ATLAS-CUSTOMER-CREDIT-TERMS (L006), FU-ATLAS-CHEQUE-REGISTER (L001, with L022 amendment) all exist as drafts; FU-ATLAS-PRESET-SCOPES is filed at WORK-LEDGER.json:6666 (todo) and the amendment cites hold. Every referenced id exists in earlier followups or the ledger; no id collides. The statement-of-account amendment correctly notes the per-customer balance read already exists.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess row (Billing clerk, settings, none) has an unresolved template placeholder: 'tax rates are added and changed at revenue write, not settings ({FC}:644-645, 656-657)'. The cites are true (finance.controller.ts:644-645, 656-657) but the path is a literal {FC}.",
+   "fix": "Replace {FC} with apps/server/src/modules/finance/finance.controller.ts."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23244 says the summary 'reads no payment or credit amounts (crm-revenue.service.ts:215-223)'. The same function does read up to 50 payments (for lifetime revenue and reliability), but not per invoice for the outstanding figure; the mechanism and conclusion are right, and the followUp wording ('selects no payment or credit amount for them') is accurate.",
+   "fix": "Say: the invoice select (213-223) carries no paid or credited amount, and outstanding ignores the payments the same function reads."
+  },
+  {
+   "severity": "minor",
+   "text": "origin/main has moved two commits past the author's d54df7dfe (a migration and schema.prisma edit); every schema.prisma cite in both dossiers still resolves to the described line on 77e04ae.",
+   "fix": "none"
+  }
+ ]
+}

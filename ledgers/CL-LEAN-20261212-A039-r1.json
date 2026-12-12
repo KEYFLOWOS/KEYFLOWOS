@@ -1,0 +1,132 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A039-r1",
+  "ledgerSequence": "A039",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L024",
+  "timestampUtc": "2026-12-12T04:55:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L024",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-1011.00",
+    "43-3021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-1011.00",
+      "title": "First-Line Supervisors of Mechanics, Installers, and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L024",
+      "authorBatch": "L024",
+      "payload": {
+        "file": "LEAN-49-1011.00-L024.json",
+        "sha256": "e4cdd8a78cbbea740cdfbf4b583b6fbd8ba893c58bd986bdd5d84e0b3f07387a",
+        "bytes": 40649,
+        "driveFileId": "19XB2Jo7B0c4BhjXTeCt_IMoI-Ej7ppJI",
+        "receiptFile": "LEAN-49-1011.00-L024-receipt.json",
+        "receiptSha256": "7a3e1e5085d9c4330ae3816d478a73a3cf657893c571f77a878d6a0967fff6f8",
+        "receiptDriveFileId": "1hU5wmZQrcAwZx132w2Q8E7n9dWXQar_a"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L024",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-1011.00-L024-reviewer-sonnet-L024.json",
+        "sha256": "1602cce86bb7cb675bb04ec489186eb5e1f4b3968bc762d3e6c4d2c509482086",
+        "branchPath": "reviews/LEAN/REVIEW-49-1011.00-L024-reviewer-sonnet-L024.json",
+        "driveFileId": "11AuqNH0L497fGcF3muZGimHdT93jPftq",
+        "receiptSha256": "5e1103c5bfe31027bb2327ba99c8f51a70efd8330ab4634ded21801d73dfc35f",
+        "receiptDriveFileId": "11Pgv59TTffBezZ7PQ9OtlkAYY2tRg3Fd",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "The Continental HVAC beta cite should be line 1811, not 1785.",
+          "The author made a one-line roleAccessNote repair at 04:47:31Z, after timing ended (the follow-up search found the filed FU-ATLAS-PRESET-SCOPES); the timing note records it, and nothing else changed."
+        ]
+      }
+    },
+    {
+      "id": "43-3021.00",
+      "title": "Billing and Posting Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L024",
+      "authorBatch": "L024",
+      "payload": {
+        "file": "LEAN-43-3021.00-L024.json",
+        "sha256": "96e541dd2dc42e38f3b20c207f08b16696b5dc0fd6592edd4746f4fdefa3f21f",
+        "bytes": 37663,
+        "driveFileId": "10k0l4RTp2u3ZGYNPGghzpXFqcvnLQ9mx",
+        "receiptFile": "LEAN-43-3021.00-L024-receipt.json",
+        "receiptSha256": "5fc5d63e4bb65d9f0e40f122e5b0583470c498dcca04de1238ef107f8bd575a8",
+        "receiptDriveFileId": "1ykZkj71EuDynhTHdXxqql9ppQosWKFh_"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L024",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-3021.00-L024-reviewer-sonnet-L024.json",
+        "sha256": "7652786019588a07276f4d988d1c2617b566f076e6e1dd54bd47b9207988eb30",
+        "branchPath": "reviews/LEAN/REVIEW-43-3021.00-L024-reviewer-sonnet-L024.json",
+        "driveFileId": "1lKEc2yyf2DfYEcu3KfA2Xb6qaZ0AKfdH",
+        "receiptSha256": "5cd46ccf49d4a09342467475485ac399486489d635907a7acd09b22506503a8c",
+        "receiptDriveFileId": "1ZA7pqUO6OfEAww-X8mGXsfDnRBV2hVVE",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "One roleAccess cite has an unresolved {FC} placeholder.",
+          "Row 23244's 'reads no payment or credit amounts' is imprecise.",
+          "The author made a one-line roleAccessNote repair at 04:47:31Z, after timing ended (the follow-up search found the filed FU-ATLAS-PRESET-SCOPES); the timing note records it, and nothing else changed."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L024-followups.json",
+    "sourceFile": "followups.json (batch folder L024)",
+    "sha256": "56b6241e8b176f60a17022afc722c7bddea218add29158cdad874dccd476c602",
+    "driveFileId": "1TKO0z05LemmkJueldheMP9i0a74bQBmD",
+    "receiptSha256": "79437fd0bec13786822d43fea1cb838916f27b61489182e551162511ae0e2954",
+    "receiptDriveFileId": "14hjnHWGKZ3bCx5t2MlEFW62UN8l6I_vk",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 46,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A038-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 48
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
