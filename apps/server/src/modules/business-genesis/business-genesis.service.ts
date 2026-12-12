@@ -9,7 +9,7 @@ import type {
   BlueprintRecommendedEntityType,
   BlueprintRiskItem,
 } from '../blueprint/blueprint.types';
-import { ModelGatewayService } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import { coerceToContractState } from '../ai/ai-output-contracts';
 import type { GenesisIdeaExtractionContract } from '../ai/ai-output-contracts';
 import {
@@ -229,7 +229,7 @@ export class BusinessGenesisService {
   constructor(
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
     @Inject(PrismaService) private readonly prisma: PrismaService,
-    @Inject(ModelGatewayService) private readonly modelGateway: ModelGatewayService,
+    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
     @Inject(GenesisProjectionService) private readonly projection: GenesisProjectionService,
     @Inject(GenesisReadinessScorer) private readonly readiness: GenesisReadinessScorer,
     @Inject(GenesisActionPlanBuilder) private readonly actionPlanBuilder: GenesisActionPlanBuilder,
@@ -279,8 +279,7 @@ Use null or omit fields when unknown. Keep the summary concrete and actionable.`
 
     let raw: unknown;
     try {
-      const response = await this.modelGateway.complete({
-        businessId,
+      const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'genesis_idea_extraction', {
         taskCategory: 'extraction',
         messages: [
           { role: 'system', content: systemPrompt },

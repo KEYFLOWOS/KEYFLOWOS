@@ -8,8 +8,8 @@ vi.mock('../../core/prisma/prisma.service', () => ({
   PrismaService: class {},
 }));
 
-vi.mock('../ai/model-gateway.service', () => ({
-  ModelGatewayService: class {},
+vi.mock('../ai/ai-usage.service', () => ({
+  AiUsageService: class {},
 }));
 
 import { CallScriptService } from './call-script.service';
@@ -55,7 +55,7 @@ describe('CallScriptService', () => {
 
   function createMockGateway() {
     return {
-      complete: vi.fn(async () => ({
+      trackAndComplete: vi.fn(async () => ({
         content: JSON.stringify({
           greeting: 'Hi John!',
           talkingPoints: ['How are you?', 'Wanted to follow up'],
@@ -165,8 +165,8 @@ describe('CallScriptService', () => {
     });
 
     await svc.generateScript('biz_1', 'cl_1', 'contact_1');
-    expect(gateway.complete).toHaveBeenCalled();
-    const prompt = (gateway.complete.mock.calls as any)[0][0].messages[1].content;
+    expect(gateway.trackAndComplete).toHaveBeenCalled();
+    const prompt = (gateway.trackAndComplete.mock.calls as any)[0][3].messages[1].content;
     expect(prompt).toContain('Follow up on open deal');
   });
 
@@ -190,22 +190,22 @@ describe('CallScriptService', () => {
     it("their call log: nothing generated, nothing written", async () => {
       const { prisma, gateway, svc } = seeded();
       await expect(svc.generateScript('biz_1', 'cl_theirs', 'contact_mine')).rejects.toThrow('Call log not found');
-      expect(gateway.complete).not.toHaveBeenCalled();
+      expect(gateway.trackAndComplete).not.toHaveBeenCalled();
       expect(prisma.client.callLog.update).not.toHaveBeenCalled();
     });
 
     it('their contact: it never reaches the prompt', async () => {
       const { prisma, gateway, svc } = seeded();
       await expect(svc.generateScript('biz_1', 'cl_mine', 'contact_theirs')).rejects.toThrow('Contact not found');
-      expect(gateway.complete).not.toHaveBeenCalled();
+      expect(gateway.trackAndComplete).not.toHaveBeenCalled();
       expect(prisma.client.callLog.update).not.toHaveBeenCalled();
     });
 
     it('its own rows still make a script', async () => {
       const { gateway, svc } = seeded();
       await svc.generateScript('biz_1', 'cl_mine', 'contact_mine');
-      expect(gateway.complete).toHaveBeenCalledTimes(1);
-      expect(JSON.stringify((gateway.complete.mock.calls as any)[0][0])).not.toContain('THEIR-SECRET');
+      expect(gateway.trackAndComplete).toHaveBeenCalledTimes(1);
+      expect(JSON.stringify((gateway.trackAndComplete.mock.calls as any)[0][3])).not.toContain('THEIR-SECRET');
     });
   });
 });

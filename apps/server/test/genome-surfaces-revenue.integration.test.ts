@@ -541,7 +541,7 @@ beforeAll(async () => {
       live(ConstitutionVersionService, constitutionOf),
       live(BusinessCommandCenterService, commandCenterOf),
       live(GenomeDocumentPackService, documentPackOf),
-      live(GenomeChatService, (prisma: any) => new GenomeChatService(prisma, blueprintOf(prisma), offRoute('ModelGatewayService') as any)),
+      live(GenomeChatService, (prisma: any) => new GenomeChatService(prisma, blueprintOf(prisma), offRoute('AiUsageService') as any)),
     ],
   })
     .overrideGuard((await import('../src/core/guards/rate-limit.guard')).RateLimitGuard)
@@ -1167,7 +1167,7 @@ describe('FU-GENOME-SURFACES-REVENUE: the genome surfaces serve finance-derived 
   it('SR-18 (R1-SEC-01) POST genome-chat/messages projects genome & history into LLM prompt and withholds money proposals for non-revenue readers', async () => {
     const { GenomeChatService } = await import('../src/modules/business-genesis/genome-chat.service');
     const chatService = moduleRef.get(GenomeChatService);
-    const originalGateway = (chatService as any).gateway;
+    const originalAiUsage = (chatService as any).aiUsage;
     const capturedCalls: Array<{ messages: Array<{ role: string; content: string }> }> = [];
 
     await db.genomeChatMessage.create({
@@ -1178,19 +1178,26 @@ describe('FU-GENOME-SURFACES-REVENUE: the genome surfaces serve finance-derived 
       },
     });
 
-    (chatService as any).gateway = {
-      complete: vi.fn(async (req: { messages: Array<{ role: string; content: string }> }) => {
-        capturedCalls.push(req);
-        return {
-          content:
-            'Recorded your update. Genome Integrity is now 57%.\n```json\n{"genome_update":{"section":"financial","data":{"avgTicket":4500.25},"summary":"Average ticket 4500.25"}}\n```',
-          provider: 'openai',
-          model: 'gpt-4o',
-          usage: { promptTokens: 10, completionTokens: 10, totalTokens: 20, estimatedCost: 0 },
-          latencyMs: 1,
-          fallbackUsed: false,
-        };
-      }),
+    (chatService as any).aiUsage = {
+      trackAndComplete: vi.fn(
+        async (
+          _biz: string,
+          _uid: string | undefined,
+          _feat: string,
+          req: { messages: Array<{ role: string; content: string }> },
+        ) => {
+          capturedCalls.push(req);
+          return {
+            content:
+              'Recorded your update. Genome Integrity is now 57%.\n```json\n{"genome_update":{"section":"financial","data":{"avgTicket":4500.25},"summary":"Average ticket 4500.25"}}\n```',
+            provider: 'openai',
+            model: 'gpt-4o',
+            usage: { promptTokens: 10, completionTokens: 10, totalTokens: 20, estimatedCost: 0 },
+            latencyMs: 1,
+            fallbackUsed: false,
+          };
+        },
+      ),
     };
 
     try {
@@ -1220,7 +1227,7 @@ describe('FU-GENOME-SURFACES-REVENUE: the genome surfaces serve finance-derived 
       expect(ownerPromptText).toMatch(/Current Genome Integrity:/);
       expect(ownerPromptText).toMatch(/Financial DNA/);
     } finally {
-      (chatService as any).gateway = originalGateway;
+      (chatService as any).aiUsage = originalAiUsage;
     }
   });
 

@@ -1,5 +1,5 @@
 import { Injectable, Inject, Logger } from '@nestjs/common';
-import { ModelGatewayService } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import { coerceToContractState } from '../ai/ai-output-contracts';
 import type {
   GenesisSwotPestlePositioningResult,
@@ -25,7 +25,7 @@ export class MarketStrategyAiGenerator {
   private readonly logger = new Logger(MarketStrategyAiGenerator.name);
 
   constructor(
-    @Inject(ModelGatewayService) private readonly modelGateway: ModelGatewayService,
+    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
   ) {}
 
   async generateSwotPestlePositioning(businessId: string, context: string): Promise<GenesisSwotPestlePositioningResult> {
@@ -154,13 +154,13 @@ Return ONLY valid JSON matching this schema:
   private async safeComplete(
     businessId: string,
     label: string,
-    params: Omit<Parameters<ModelGatewayService['complete']>[0], 'businessId'>,
+    params: Parameters<AiUsageService['trackAndComplete']>[3],
   ): Promise<string | null> {
     try {
-      const response = await this.modelGateway.complete({ businessId, ...params });
+      const response = await this.aiUsage.trackAndComplete(businessId, undefined, 'marketing_strategy', params);
       return response.content ?? null;
     } catch (err: any) {
-      this.logger.warn(`Model gateway call failed for ${label}: ${(err as Error).message}; using fallback`);
+      this.logger.warn(`AI usage call failed for ${label}: ${(err as Error).message}; using fallback`);
       return null;
     }
   }

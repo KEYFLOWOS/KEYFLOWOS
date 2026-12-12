@@ -268,6 +268,7 @@ beforeAll(async () => {
   const { CatalogService } = await import('../src/modules/catalog/catalog.service');
   const { BlueprintService } = await import('../src/modules/blueprint/blueprint.service');
   const { ModelGatewayService } = await import('../src/modules/ai/model-gateway.service');
+  const { AiUsageService } = await import('../src/modules/ai/ai-usage.service');
 
   /** The blueprint stand-in: the identity an inference would record, never a business_blueprints row. */
   const blueprintOf = (businessId: string, a: Record<string, unknown> = {}) => ({
@@ -305,6 +306,7 @@ beforeAll(async () => {
       },
       // Not on the answers or apply path (no model call, no generated documents).
       { provide: ModelGatewayService, useValue: {} },
+      { provide: AiUsageService, useValue: {} },
       { provide: GenesisActionPlanBuilder, useValue: {} },
       { provide: GenesisDocumentPackService, useValue: {} },
       { provide: GenesisRiskRegisterService, useValue: {} },

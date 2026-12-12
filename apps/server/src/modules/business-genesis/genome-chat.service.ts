@@ -1,7 +1,8 @@
 import { Injectable, Logger, Inject, BadRequestException, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BlueprintService } from '../blueprint/blueprint.service';
-import { ModelGatewayService, type GatewayMessage } from '../ai/model-gateway.service';
+import type { GatewayMessage } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import type { DnaSectionKey, GenomeIntegrityResult } from '../blueprint/blueprint.types';
 import { GenomeFactService } from '../business-genome/key-genome/genome-fact.service';
 import { GenomeEvidenceService } from '../business-genome/key-genome/genome-evidence.service';
@@ -53,7 +54,7 @@ export class GenomeChatService {
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(BlueprintService) private readonly blueprint: BlueprintService,
-    @Inject(ModelGatewayService) private readonly gateway: ModelGatewayService,
+    @Inject(AiUsageService) private readonly aiUsage: AiUsageService,
     @Optional()
     @Inject(GenomeFactService)
     private readonly genomeFactService?: GenomeFactService,
@@ -221,8 +222,7 @@ export class GenomeChatService {
 
     let assistantContent: string;
     try {
-      const response = await this.gateway.complete({
-        businessId,
+      const response = await this.aiUsage.trackAndComplete(businessId, userId, 'genome_chat', {
         taskCategory: 'extraction',
         messages,
         temperature: 0.4,

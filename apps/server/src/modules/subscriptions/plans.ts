@@ -97,6 +97,9 @@ export const AI_CREDIT_COSTS: Record<string, number> = {
   // change: they were being charged 1. genome_extraction is exempt anyway
   // (SYSTEM_AI_FEATURES) but is priced so its cost stays visible.
   genome_extraction: 1,
+  genesis_idea_extraction: 1,
+  genome_chat: 1,
+  call_script: 1,
   financial_weekly_briefing: 2,
   revenue_briefing: 2,
 

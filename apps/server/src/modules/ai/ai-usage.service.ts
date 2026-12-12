@@ -118,6 +118,9 @@ export const FEATURE_TASK_MAP: Record<string, TaskCategory> = {
   // were billed at gpt-4o rates that nobody chose. Both pull structured fields
   // out of free text, which is what 'extraction' already covers.
   genome_extraction: 'extraction',
+  genesis_idea_extraction: 'extraction',
+  genome_chat: 'extraction',
+  call_script: 'content-generation',
   contract_clause_extract: 'extraction',
   strategic_dashboard: 'reasoning',
   revenue_forecast: 'reasoning',
