@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L049",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1131.00-L049.json",
+  "sha256": "b8f47bf8d39ad6c9bc9efa236fe9a868c641ee49eb963ef737b8ae2de67fde2d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "aadf2e1a143e0362a323bb54f746ce9ba0d924bdf36c87f9caeec18d365a1e47"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess: the Fundraiser has operations write for the document generator (18925) but no settings entry, and the generator is reached through Settings > Business profile > Outputs (nav-config.ts:270-282; the Settings group needs the settings module). Same defect the L048 review noted. roleAccessNote also says Staff gives 'read elsewhere'; the Staff default is none for settings, team and ai (team/page.tsx:114-126).",
+   "fix": "Add settings read for the Fundraiser as the nav door and correct the Staff description."
+  },
+  {
+   "severity": "minor",
+   "text": "18911 says Revenue by Source groups by campaign, 'else by the contact's free-text source'; the code has a staff step between them (revenue-reporting.service.ts:583-587, an invoice from a booking is grouped by staff), though it does not touch gifts invoiced without a booking. 18923 says 'the only way goods come in is a stock adjustment'; purchase orders also receive stock where Procurement is on (inventory/page.tsx:224), though none names a donor. 18926 says a search of apps/web for enrich finds only the edit form's key; contact-sync-settings.tsx:200 also says 'matched & enriched' (Key Connect contact sync, a different feature; the POST contacts/:id/enrich route does have no v1 caller).",
+   "fix": "Soften 'only' in these three places."
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct: lean_check LEAN_OK; the 18 listed tasks (text, type, importance, both row numbers) and all 27 software rows incl. flags (Raiser's Edge, DonorPerfect, Tessitura, Foundation Directory Online, WealthEngine) against the pinned CSVs; all cited paths and lines in range (about 75 here); hidden-module statuses (Events V1.3, Goals, Expense budgets V1.2, Campaigns/marketing, Contact network, Customer insights, Contracts, Store, Website pages, Social, Content, Projects) match v1-modules.ts; Reports page content (Revenue by Contact top 25 from paid invoices, Collected vs Expected, Recurring Expected), the Monday Weekly Financial Briefing to the owner (financial-briefing-scheduler.service.ts:244-261), the document taxonomy lines, Broadcast templates, Money tab, 'Only their book' and the Advanced CRM Deals gate all correct. No document-generation, reminder, report-email or bookable-resource absolute is wrong. ownedEvents contact., invoice., recurring_invoice. all have real emitters and bridge prefixes; the ROLE_HINTS invoice. note is right; licensing, T&T and approvals are UNVERIFIED or null, not invented. Statuses (0 covered, 17 partial, 1 missing) are truthful; 18915 missing is right.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts for this batch: Follow-ups checked against WORK-LEDGER.json (361 rows) on 6a2912030 and every followups*.json in lean-L0*: FU-ATLAS-DONATIONS is new and accurate (no donation, pledge or gift model on main; the pledge-as-invoice claim holds: flow.listener.ts:643-667 is the due-soon job, wired at :104 to an hourly interval, and :210-232 is the overdue email fed by InvoiceOverdueScheduler; receipt :514-529; ROLE_HINTS invoice. to ACCOUNTS_RECEIVABLE_CLERK at flow-router.service.ts:27; trinidad-compliance-rules.ts declares entityType at :6 and never reads it). FU-ATLAS-COMPOSER-HIDDEN-ROUTE is new and accurate from both sides: use-open-composer.ts:18-30 always pushes /app/marketing?tab=social&compose=true; marketing/layout.tsx wraps it in DormantFeatureGate contentScheduler; the flag defaults off in production (feature-flags.ts:69-71, no NEXT_PUBLIC_FF_* set in any deploy file) and the gate renders 'Content is coming soon'; next.config.ts 308s /app/marketing to /app/communicate/campaigns, which wears the same gate (marketing-redirect-gate.test.ts). The Contacts bulk Compose (bulk-action-bar.tsx:209-217, pipeline-tab-content.tsx:218-222 passes subject only, no recipients), the next-action email (use-contacts-pipeline.ts:101-108), the Bookings share button (bookings/page.tsx:686-693) and store Promote (performance-tab.tsx:481) all use it. The Invoices Send reminder path is different and does not conflict: it uses useCompose (invoices/page.tsx:433, compose-modal.tsx), the Gmail window, not useOpenComposer. Amendments to ENGAGEMENT-RECORD (L002), ITEM-CUSTODY (L004) and VISITOR-LOG (L009) are accurate: the drafts exist; schema.prisma:3866 one contact, 3870 one staffId, 3883 notes, Quote.notes at 3556; contact tasks and notes cites correct.",
+   "fix": "none"
+  }
+ ]
+}

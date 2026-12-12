@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L049",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-4021.00-L049r2.json",
+  "sha256": "7f75665c23122c7a2fea1838eab073056caef30500640de17297fa00610641b4"
+ },
+ "priorReview": {
+  "file": "REVIEW-39-4021.00-L049-reviewer-sonnet-L049.json",
+  "sha256": "e5a63d7271951f79478bd3eb9679a41ef106bb5160d143010913dba7a8425b48",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 6a2912030, lean_check LEAN_OK. A structural diff of r1 and r2 shows exactly the listed changes and nothing else: productGaps 4519 product and followUp, approvals[0] product, timing (r1 kept under timing.r1, r2 span added) and the revision field. The r1 hold is repaired and every new claim is true: with no staffId the service is the resource and an overlapping second booking is refused (bookings.service.ts:1371-1373); the public booking page posts staffId || undefined (book/[slug]/page.tsx:966); the in-app form requires a staff member (booking-form.tsx:245, isComplete), so overlap is checked on that person; Fixed assets are hidden (v1-modules.ts:306-313). The approvals row no longer claims no vehicle booking exists. Status stays partial; the followUp now matches (SLOT-CAPACITY for in-app vehicle booking and the link to the funeral, EQUIPMENT-REGISTER for the record). The revision field lists every change.",
+   "fix": "none"
+  }
+ ]
+}

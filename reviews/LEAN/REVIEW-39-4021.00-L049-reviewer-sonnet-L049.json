@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L049",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-4021.00-L049.json",
+  "sha256": "d684042f16dd49eba6864a1324fe1468aaa286a7307a5f04d59532ed543851e0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "aadf2e1a143e0362a323bb54f746ce9ba0d924bdf36c87f9caeec18d365a1e47"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 4519 row: 'a vehicle cannot be booked as a resource (the overlap rule, bookings.service.ts:1371-1373, as in 4517)'. The same lines say the opposite: with no staffId the service itself is the resource (comment at 1371-1372, `{ serviceId: params.serviceId }` at 1373), and the v1 public booking page posts `staffId: bd.staffId || undefined` (apps/web/src/app/book/[slug]/page.tsx:966; staff defaults to empty in its tests) while createBooking takes staffId as optional (bookings.service.ts:1913 `if (input.staffId)`). So a Service named for a hearse or limousine with no staff chosen is a bookable resource with its own overlap check. Only the in-app booking form forces a staff member (booking-form.tsx:245). This is the same class of error as the earlier 'a bed, table or room cannot be booked' hold. The 4517 row words it correctly (in-app form always sends staff); 4519 does not, and its followUp text ('vehicles booked per service' as a missing capability) rests on the wrong claim.",
+   "fix": "Reword 4519 to: a vehicle can be a Service with no staff member, which makes the service the resource (bookings.service.ts:1371-1373) and is reachable on the public booking page (book/[slug]/page.tsx:966); the in-app form requires a staff member (booking-form.tsx:245), so the director cannot book it that way internally, and it has no holder, mileage, service log or driver. Keep the gap partial."
+  },
+  {
+   "severity": "minor",
+   "text": "4519 and 4517 present vehicles and chapels as missing resources while FU-ATLAS-SLOT-CAPACITY is cited as the fix; after the repair, say the gap is the in-app form and the driver link, not the overlap rule.",
+   "fix": "Align the followUp wording with the repaired 4519 text."
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct: lean_check LEAN_OK; all 24 tasks (text, type, importance, task_statements and task_ratings row numbers) and all 5 software rows incl. Hot Technology and In Demand flags against the pinned CSVs; the funeral-term search is empty on main (bereave only in document-blueprints.ts:64, 353); no industry keyword matches funeral home, parlour, mortuary or undertaker (falls back to consulting); every path:line read (about 60 here, none out of range) incl. crm write routes, calendar events at bookings write, inventory adjust at storefront write, Gmail send at revenue write, document generator needing operations write (documents.controller.ts:21; Staff has operations read), Staff preset (bookings write, read elsewhere except settings, team, ai), Fixed assets and Evidence hidden; booking emits and bridge prefix; flow-signal writes hidden; ownedEvents booking. is emitted; approvals and licensing are honestly null and UNVERIFIED; T&T note is UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts for this batch: Follow-ups checked against WORK-LEDGER.json (361 rows) on 6a2912030 and every followups*.json in lean-L0*: FU-ATLAS-DONATIONS is new and accurate (no donation, pledge or gift model on main; the pledge-as-invoice claim holds: flow.listener.ts:643-667 is the due-soon job, wired at :104 to an hourly interval, and :210-232 is the overdue email fed by InvoiceOverdueScheduler; receipt :514-529; ROLE_HINTS invoice. to ACCOUNTS_RECEIVABLE_CLERK at flow-router.service.ts:27; trinidad-compliance-rules.ts declares entityType at :6 and never reads it). FU-ATLAS-COMPOSER-HIDDEN-ROUTE is new and accurate from both sides: use-open-composer.ts:18-30 always pushes /app/marketing?tab=social&compose=true; marketing/layout.tsx wraps it in DormantFeatureGate contentScheduler; the flag defaults off in production (feature-flags.ts:69-71, no NEXT_PUBLIC_FF_* set in any deploy file) and the gate renders 'Content is coming soon'; next.config.ts 308s /app/marketing to /app/communicate/campaigns, which wears the same gate (marketing-redirect-gate.test.ts). The Contacts bulk Compose (bulk-action-bar.tsx:209-217, pipeline-tab-content.tsx:218-222 passes subject only, no recipients), the next-action email (use-contacts-pipeline.ts:101-108), the Bookings share button (bookings/page.tsx:686-693) and store Promote (performance-tab.tsx:481) all use it. The Invoices Send reminder path is different and does not conflict: it uses useCompose (invoices/page.tsx:433, compose-modal.tsx), the Gmail window, not useOpenComposer. Amendments to ENGAGEMENT-RECORD (L002), ITEM-CUSTODY (L004) and VISITOR-LOG (L009) are accurate: the drafts exist; schema.prisma:3866 one contact, 3870 one staffId, 3883 notes, Quote.notes at 3556; contact tasks and notes cites correct.",
+   "fix": "none"
+  }
+ ]
+}

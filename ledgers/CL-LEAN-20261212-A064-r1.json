@@ -1,0 +1,157 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A064-r1",
+  "ledgerSequence": "A064",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L049",
+  "timestampUtc": "2026-12-12T07:59:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L049",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1131.00",
+    "39-4021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1131.00",
+      "title": "Fundraisers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L049",
+      "authorBatch": "L049",
+      "payload": {
+        "file": "LEAN-13-1131.00-L049.json",
+        "sha256": "b8f47bf8d39ad6c9bc9efa236fe9a868c641ee49eb963ef737b8ae2de67fde2d",
+        "bytes": 46602,
+        "driveFileId": "1Z5Q1poRbWO1X2BDbT_cUdQ7pCG3p63Tu",
+        "receiptFile": "LEAN-13-1131.00-L049-receipt.json",
+        "receiptSha256": "2804dc74df70e1af8d01e26153b3bb4a57e6673e17eefc155b0e39729368b1d6",
+        "receiptDriveFileId": "1BEv4g5T8PmlH3Hpb18vOhPnsJZ3WxNeC"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L049",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1131.00-L049-reviewer-sonnet-L049.json",
+        "sha256": "b8a6bbeaff1604450428c9f8cc449bb924dc4471a60197992ae260cfaf086561",
+        "branchPath": "reviews/LEAN/REVIEW-13-1131.00-L049-reviewer-sonnet-L049.json",
+        "driveFileId": "1yoQbgZjmFHhWSCtSc4AJ9d6bjQRg1IwB",
+        "receiptSha256": "3710caea9a608abb017fbd2a8d034ea9ecfbc27c511c1a9be93e8e49da032622",
+        "receiptDriveFileId": "1g8HzL5eT3d9JnXCgCef3PUupracBjqEA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. Both new follow-ups drafted in this batch (FU-ATLAS-DONATIONS, FU-ATLAS-COMPOSER-HIDDEN-ROUTE) were verified by the reviewer.",
+        "minorFindings": [
+          "Reviewer minor note: the Fundraiser has operations write (for the document generator, row 18925) but no settings read, though the generator is reached through Settings > Business profile > Outputs (nav-config.ts:270-282; the Settings group needs the settings module). Optional fix: add settings read as the nav door.",
+          "Reviewer minor note: roleAccessNote says Staff gives 'read elsewhere'; the Staff default is none for settings, team and ai (team/page.tsx:114-126). Optional fix: correct the Staff description.",
+          "Reviewer minor note: 'only' is too wide in three rows: 18911 (Revenue by Source has a staff step between campaign and the contact's free-text source, revenue-reporting.service.ts:583-587), 18923 (purchase orders also receive stock where Procurement is on, inventory/page.tsx:224) and 18926 (contact-sync-settings.tsx:200 also says 'matched & enriched', a different feature). Optional fix: soften 'only' in these three places."
+        ],
+        "verifiedFollowups": [
+          "FU-ATLAS-DONATIONS (new, verified accurate): nothing on main records a donation, pledge or gift; a pledge sent as an invoice gets due-soon emails (flow.listener.ts:104, the hourly job at :643-667) and overdue emails (fed by InvoiceOverdueScheduler, flow.listener.ts:210-232).",
+          "FU-ATLAS-COMPOSER-HIDDEN-ROUTE (new, verified accurate): useOpenComposer always opens /app/marketing (use-open-composer.ts:18-30) behind the contentScheduler flag, which is off in production (feature-flags.ts:69-71) and shows 'Content is coming soon'. The Invoices Send reminder uses useCompose (invoices/page.tsx:433), so it is not affected."
+        ]
+      }
+    },
+    {
+      "id": "39-4021.00",
+      "title": "Funeral Attendants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L049",
+      "authorBatch": "L049",
+      "payload": {
+        "file": "LEAN-39-4021.00-L049r2.json",
+        "sha256": "7f75665c23122c7a2fea1838eab073056caef30500640de17297fa00610641b4",
+        "bytes": 36875,
+        "driveFileId": "1zBB0pQZcrZi1sdxM3sp_z5az5wEw63UR",
+        "receiptFile": "LEAN-39-4021.00-L049r2-receipt.json",
+        "receiptSha256": "bfcaf5913852278061e81290f9402b0872509da15b4ad38c7a62287708ec9c83",
+        "receiptDriveFileId": "18L6YTBJYSzXRqZNR5077zxoOq1HCF2sT"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L049",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-4021.00-L049r2-reviewer-sonnet-L049.json",
+        "sha256": "8b48ff2584481580b77ed38b23e220b37ba9de6bcf87393694a1185fd8087fff",
+        "branchPath": "reviews/LEAN/REVIEW-39-4021.00-L049r2-reviewer-sonnet-L049.json",
+        "driveFileId": "1JtXCPu8c5eWjDXKKhSKAKeFz6ZdvkWe5",
+        "receiptSha256": "fd3dc78c3791f66c0dcf1c6b525cd415d02609949de6fcfad69723b745ea17fc",
+        "receiptDriveFileId": "1wZ-z0X5RtCrRd4vCzAtYYKJKPwbFJF-u",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-39-4021.00-L049.json, sha256 d684042f16dd49eba6864a1324fe1468aaa286a7307a5f04d59532ed543851e0, not certified) was held by the same reviewer: row 4519 said 'a vehicle cannot be booked as a resource'. With no staff member the service itself is the resource (bookings.service.ts:1371-1373), and the public booking page sends no staff member (book/[slug]/page.tsx:966); only the in-app form forces a staff member (booking-form.tsx:245). The fix: the author corrected it as r2 (revision {of L049, r 2}): row 4519 is restated (a vehicle can be a service with no staff member, booked from the public booking page with overlaps refused, not from the in-app form; the gap is the vehicle record and its link to the funeral's booking; status stays partial) and its followUp aligned; the approvals row ('Take a funeral vehicle out other than for a scheduled service') that repeated the claim no longer says no vehicle booking exists. The same reviewer passed r2 (delta recheck on origin/main 6a2912030; the revision lists every change; nothing else differs from r1). Pre-certification fix, not a supersession: 39-4021.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1, fixed in r2: the 4519 followUp now matches the restated row (FU-ATLAS-SLOT-CAPACITY for in-app vehicle booking and the link to the funeral, FU-ATLAS-EQUIPMENT-REGISTER for the vehicle record)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-39-4021.00-L049-reviewer-sonnet-L049.json",
+          "result": "HOLD",
+          "sha256": "e5a63d7271951f79478bd3eb9679a41ef106bb5160d143010913dba7a8425b48",
+          "payloadSha256": "d684042f16dd49eba6864a1324fe1468aaa286a7307a5f04d59532ed543851e0",
+          "branchPath": "reviews/LEAN/REVIEW-39-4021.00-L049-reviewer-sonnet-L049.json",
+          "driveFileId": "1Amv_lascMxYrpMlTvGoiwKyuc6C9C5jd",
+          "receiptSha256": "22ab21a74e7723a387d938b4424141d1277d2e21cc8a0e67c6701021e69cce2d",
+          "receiptDriveFileId": "1S99dXQAtl2nheIgZWZG2_r3eeoQjKiC3"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-4021.00-L049r2-reviewer-sonnet-L049.json",
+          "result": "PASS",
+          "sha256": "8b48ff2584481580b77ed38b23e220b37ba9de6bcf87393694a1185fd8087fff",
+          "payloadSha256": "7f75665c23122c7a2fea1838eab073056caef30500640de17297fa00610641b4"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L049-followups.json",
+    "sourceFile": "followups.json (batch folder L049; one issue, no r2: the r1 HOLD on 39-4021.00 did not touch the followups)",
+    "sha256": "aadf2e1a143e0362a323bb54f746ce9ba0d924bdf36c87f9caeec18d365a1e47",
+    "driveFileId": "18ciNT1k2lebSv6g2HgkSoH0z2aUlqpob",
+    "receiptSha256": "e6d4df0ea3fa042b72621a4514708819348e719882dbfd5da48a4e801bf500ab",
+    "receiptDriveFileId": "1ineB7_SPTdPFipPzGTFMds2JytmkhEuC",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Two new rows, both verified accurate and new by the reviewer: FU-ATLAS-DONATIONS (gifts, pledges and grants for a non-profit, owner ruling first) and FU-ATLAS-COMPOSER-HIDDEN-ROUTE (v1 buttons that open the composer on a hidden page). Amends FU-ATLAS-ENGAGEMENT-RECORD (L002), FU-ATLAS-ITEM-CUSTODY (L004) and FU-ATLAS-VISITOR-LOG (L009); the reviewer found the amendments accurate. Other funeral gaps are referenced, not redrafted."
+    ]
+  },
+  "batchNotes": [
+    "13-1131.00 passed first time; 39-4021.00 r1 was held by the same reviewer and fixed as r2, and its entry keeps the r1 HOLD review as notes.holdReview. The PASS reviews and the r1 HOLD review are kept in reviews/LEAN."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 96,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A063-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 98
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
