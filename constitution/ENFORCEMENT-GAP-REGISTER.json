@@ -177,8 +177,8 @@
    "chapter": "C06.19",
    "ruleRef": "RND-P / LIB-01204 / LC-D41",
    "title": "Single Metered AI Gateway Door (Eliminate Direct ModelGatewayService Callers)",
-   "evidence": "MERGED onto origin/main in PR #526 (shrink-only cap 49), PR #534 (a16d85ab2, MeteredAiGatewayFacade), PR #552 (24ecc082f, -11 dead -> 38), PR #560 (bdb9d351e, -8 dead -> 25 / 19 live), and PR #567 (1ebd44cd4, receipt AG-PR-MERGE-567-20261212T022356Z.json: routed BusinessGenesisService, GenomeChatService, MarketStrategyAiGenerator, and CallScriptService through AiUsageService.trackAndComplete with explicit FEATURE_TASK_MAP + AI_CREDIT_COSTS pricing, leaving 15 live callers; Wave 36c #568 & Wave 36d #570 open).",
-   "fixToEnforceInCode": "Merge Waves 36c (#568, -6) + 36d (#570, -6) and ship final Wave 36e (QueryPipeline, Suggestion, dead FlowOrchestrator injection + ratchet closure -> 0 live callers)."
+   "evidence": "MERGED onto origin/main in PR #526 (cap 49), PR #534 (a16d85ab2, MeteredAiGatewayFacade), PR #552 (24ecc082f, -11 dead -> 38), PR #560 (bdb9d351e, -8 dead -> 25 / 19 live), PR #567 (1ebd44cd4, -4 -> 15 live), and PR #568 (8d25008ea, receipt AG-PR-MERGE-568-20261212T030336Z.json: routed 6 key-cortex services / 18 live call sites — Command, Document, Evolution, FlowStudio, Phone, Insight — through AiUsageService.trackAndComplete, leaving 9 live callers; Wave 36d #570 rebased & running CI).",
+   "fixToEnforceInCode": "Merge Wave 36d (#570, -6 -> 3) and ship final Wave 36e (QueryPipeline, Suggestion, dead FlowOrchestrator injection + ratchet closure -> 0 live callers) to close EG-014."
   },
   {
    "id": "EG-015",
