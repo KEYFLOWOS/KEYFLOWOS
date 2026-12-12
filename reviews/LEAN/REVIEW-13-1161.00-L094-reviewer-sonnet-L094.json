@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L094",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1161.00-L094.json",
+  "sha256": "401fd2f0d353d38a0703fda44bc9e15ecbce650272990848e5c6ce764199341f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "766c03ba6e973044180552e45209c290b3ae056afc24f3e7cf4856b5f8761c5f"
+ },
+ "result": "HOLD",
+ "checked": "13-1161.00 only: hashes; lean_check LEAN_OK; O*NET against the pinned CSVs with a csv parser (13 tasks at task_statements 1735-1747, 11 Core and 2 Supplemental, all 10 core-duty and 3 out-of-scope importances and task_ratings rows, emerging_tasks:34, 149 software rows 4438-4586 with 51 Hot and 9 In Demand, all 10 tools rows, occupation_data:87); all 151 path:line cites exist at 3c68a23450 and were read for the Reports tabs and exports, Revenue Reports presets, Customer dashboard presence widget and its routes, Revenue by Source precedence, storefront source stamping, public review route and service/product verification, ReviewsPanel and the CRM insights-tab (no importer in apps/web/src), review-display.tsx error path, Contact schema, custom fields, contact import/export/filters/smart-list rules, Gmail composer and revenue-write send, document generator (operations write, Settings > Business profile > Outputs), Growth projection plan gate, team presets and 'Only their book', onboarding template matching (run), v1 gate entries for every deferred module named, and ownedEvents emitters (contact.created/updated). Follow-ups novel: none of the six ids appears in WORK-LEDGER (361 rows) or any followups*.json / amendsDrafts key of lean-L001..L095 or research; referenced ids all exist. Compared the six new rows with L006 VISIT-FEEDBACK, L029 REPORT-TABS-TRUTH, L025 ITEM-SALES-MIX, L060, L091, L088, L038 and the L006/L026 notDrafted competitor notes.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute in followups.json FU-ATLAS-CUSTOMER-PROFILE-BREAKDOWN: 'Today the Contacts page filters by status and age group only'. The page also filters by relationship type, priority, relationship health and best channel, plus favourites, best time now and 'owned by me' (contacts-database.tsx:447-552 group labels 'Filter by status/age group/relationship type/priority'; use-database-state.ts:357-366 sends ageGroups, relationshipTypes, priorities, relationshipHealth, bestChannels, bestTimeNow, favorite, ownedByMe). Row 5433's 'filters by status and age group' omits the same filters.",
+   "fix": "Reword to 'filters by status, age group, relationship type, priority, relationship health and best channel, but not by city, country, segment, source, tag or a business-defined field' (check that list before writing it) in the follow-up and in row 5433; the gap itself (no counts or revenue per group) stands."
+  },
+  {
+   "severity": "hold",
+   "text": "roleAccess omits the document generator for the freelance 'Research analyst or agency owner' role. Rows 5434 and 5437 describe, for role (b), a report or strategy drafted by the generator for a client (documents.service.ts:742-776 emails the member), yet that role has only revenue write and crm write, and roleAccessNote says only the in-house specialist uses the generator. Generating needs operations write (documents.controller.ts:21) and Settings > Business profile needs settings read (nav-config.ts:276-279); Reports would also need analytics read (nav-config.ts:247).",
+   "fix": "Either add operations write and settings read (and analytics read if Reports is used) to the freelance role with a why, or reword rows 5434 and 5437 so that (b) does not use the generator and say the freelance report is written outside KEYFLOW."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 5433/5434 and the follow-up say revenue is 'never' grouped by a contact's attributes; Revenue by Source falls back to contact.source (revenue-reporting.service.ts:591-593) and Average Days to Pay is grouped per contact segment (revenue-reporting.service.ts:837).",
+   "fix": "Say 'revenue is not grouped by age group, city, segment or tag; only by campaign, staff member and the contact's free-text source'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5441 'no v1 record of competitors or their prices' omits Settings > Business profile > Intelligence > Business Builder, an AI-written plan with a competitorLandscape that includes a pricing comparison (ai-advisor.service.ts:1034; business-builder-card.tsx:810, 1647; intelligence-tab.tsx:340). It is generated text, not gathered observations, so 'missing' stands.",
+   "fix": "Name it in 5441 and 5437 as AI-generated, not observed."
+  },
+  {
+   "severity": "minor",
+   "text": "Cash Flow Forecast (row 5436) is a net cash projection (daily revenue rate minus daily expense rate from the current balance, ai-advisor.service.ts:694-709), not a revenue trend.",
+   "fix": "Say so."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-COMPETITOR-WATCH: L006 and L026 deliberately listed competitor tracking as notDrafted because Market strategy returns by release decision; row 5437's followUp here also says 'not drafted' while COMPETITOR-WATCH is drafted. Not a duplicate of any draft row.",
+   "fix": "Add the L006/L026 notDrafted lines to the row's note and make the 5437 wording consistent."
+  },
+  {
+   "severity": "note",
+   "text": "Verified true: ReviewsPanel is imported by no file; CRM insights-tab.tsx is imported by no page; the public review form shows the thank-you after a refusal because apiPost returns {error} (api.ts:208-216, review-display.tsx:100-111, 163); ownedEvents 'contact.' has real emitters; no ledger or earlier-batch row covers any of the six new rows; document-generator role for the in-house specialist carries operations write and settings read.",
+   "fix": "none"
+  }
+ ]
+}

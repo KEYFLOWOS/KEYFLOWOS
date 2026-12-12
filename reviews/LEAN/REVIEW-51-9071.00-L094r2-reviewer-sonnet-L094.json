@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L094",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9071.00-L094r2.json",
+  "sha256": "a962613e9103d92ec5e0a77995f4bbaddcb2a7b7478a4c6e1c8b8cce2b16bb6b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "5f84303d740744429c7146306a9693048e00278ef9674e3bdbbcaae7ed6d2dbd"
+ },
+ "priorReview": "34c76297a0628e6865ce91997bd132a3cebe2022aa5a7bbed330fb700ccaf821",
+ "result": "PASS",
+ "checked": "51-9071.00 r2 delta: hashes; lean_check LEAN_OK; field-level diff of r1 vs r2 (only: records[1] basis and productGaps 23635 reworded to 'among its fields ... no metal, weight or stone field' citing schema.prisma:3470-3524, row 23638 Upload-mode clause, batch, revision and timing.r2Utc; nothing else moved); all cites exist at 3c68a23450; verified product-detail-panel.tsx:116, 196-206, 443-457 (Upload mode, '__local__' marker) and use-products.ts:28-36 (browser-only image refused on save), and the Product model has no metal, weight or stone field; followups-r2 PURCHASE-FROM-PUBLIC note references L038 SERVICE-CONSENT accurately. No truncated string found.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 minor findings are addressed accurately; no new issue.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L094",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1161.00-L094r2.json",
+  "sha256": "642b31e8f7b9708061cff800c54214191d84b8ad0bc728daeb3fc79c2ba9ae32"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "5f84303d740744429c7146306a9693048e00278ef9674e3bdbbcaae7ed6d2dbd"
+ },
+ "priorReview": "0bc297c67ec9c9f688c4be4dee499115d80684b4dc04c0cc6c2e007f9f4dea85",
+ "result": "PASS",
+ "checked": "13-1161.00 r2 delta: hashes; lean_check LEAN_OK; field-level diff of r1 vs r2 (only the nine listed changes plus batch, revision and timing.r2Utc; roleAccess re-indexed with no row lost; no unlisted field moved); all cites in r2 files exist at 3c68a23450. Verified at that commit: contacts-database.tsx filter controls (search, saved views, status, age group, relationship type, priority, favourites, unread, best time now, best channel) and the sent params at use-database-state.ts:357-364; relationship health is state (250), sent (361) and saved in views, but no web file calls setRelationshipHealthFilter outside the hook, so the author is right that it is not a filter control (my r1 listing it was wrong on that point); revenue-reporting.service.ts:590-593 and 836-839; Business Builder cites (profile/page.tsx:73, intelligence-tab.tsx:340, ai-advisor.service.ts:1034); net-cash wording against ai-advisor.service.ts:694-707; freelance analyst now has operations write and settings read (documents.controller.ts:21, nav-config.ts:276-279); followups-r2 CUSTOMER-PROFILE-BREAKDOWN no longer says 'only', COMPETITOR-WATCH note cites L006, L026 and D-152, PURCHASE-FROM-PUBLIC note cites L038 SERVICE-CONSENT (id confirmed in lean-L038/followups-r2.json). No truncated string found.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are fixed: the false 'only' filter claim and the freelance analyst's missing operations write and settings read. Minor: Reports (analytics read) is still not in the analyst's access, but r2 does not make the analyst use Reports.",
+   "fix": "none"
+  }
+ ]
+}

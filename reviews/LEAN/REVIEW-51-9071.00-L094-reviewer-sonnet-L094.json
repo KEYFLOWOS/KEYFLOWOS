@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L094",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9071.00-L094.json",
+  "sha256": "d4208bd0cdc4fa0a8aeaaf43df37f01714030cdddfd02f67f4972b31de48d857"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "766c03ba6e973044180552e45209c290b3ae056afc24f3e7cf4856b5f8761c5f"
+ },
+ "result": "PASS",
+ "checked": "51-9071.00 only: hashes; lean_check LEAN_OK; O*NET against the pinned CSVs with a csv parser (30 tasks at task_statements 17459-17488, 21 Core and 9 Supplemental, Incumbent 08/2025; the 11 core-duty and 19 bench rows with types, importances and task_ratings rows 153632-153901; emerging_tasks:314 task 23625; 13 software rows 30866-30878, 6 Hot and 0 In Demand; description at occupation_data:918); all cites exist at 3c68a23450 and were read for booking creation (staff required in booking-form.tsx:245; public page posts staffId||undefined), status set, notes, completion invoice and rebook reminder, Booking.invoiceId writers, deposit rule (public-page path only), quote create/accept/convert and in-place line replacement, invoice and payment scopes, bills, Product/ProductVariant/InventoryStock/MarketplaceListing/Shipment schema (no metal, weight or stone field; variants written by no web page), Free plan limits (products 25, warehouses 0, enforced in subscriptions.service.ts:463), whole-unit stock rule, Inventory page and stock routes, product image form and detail panel, upload hooks across apps/web/src, team presets, ownedEvents emitters (booking.created/completed, quote.created/accepted via the flow bridge), onboarding template matching (run), v1 gate entries named. Follow-ups: the five jewellery-related rows (PRECIOUS-ITEM-SPEC, PURCHASE-FROM-PUBLIC) and the three amendments (WORK-ORDER, CLIENT-MEASUREMENTS ring sizes, ITEM-VALUATION gems) checked as additive to L024/L057/L091/L057/L085 and accurate; none duplicates an earlier draft. All five missing rows (23628, 23635, 23638, 23640, 23634) hold: no check, grade, design file, weight or valuation record exists in v1.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Records basis says a Product holds 'name, description, price, category, one image link and SKU only'; it also has duration, compareAtPrice, executionMeta JSON and a cost profile (schema.prisma:3470-3524). No weight, metal or stone field exists, so the gaps stand.",
+   "fix": "Drop 'only' or say 'no metal, weight or stone field'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 23638 says the product image is a hand-typed link; the product detail panel also has an image Upload mode (product-detail-panel.tsx:116, 196-206, 443-457) but it stores a device-local '__local__' marker that use-products.ts:31 refuses to save, so no file reaches the server.",
+   "fix": "Add one clause so the claim is not read as 'no upload control'."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-PURCHASE-FROM-PUBLIC overlaps the identity-document check of the L038 amendment to FU-ATLAS-SERVICE-CONSENT (same check 'serves a car rental or a pawn counter') without referencing it. Not a duplicate: this row adds the item, weight, price per gram and hold period.",
+   "fix": "Reference L038's amendment in the row's note."
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess is honest: no role uses the document generator or Asset Registry, none needs operations write; revenue write also opens refunds is stated; ownedEvents 'booking.' and 'quote.' have real emitters; deposits are correctly limited to public-page bookings; stock is correctly a paid-plan feature; licensing is UNVERIFIED and nothing legal is asserted.",
+   "fix": "none"
+  }
+ ]
+}

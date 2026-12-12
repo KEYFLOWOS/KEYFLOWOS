@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A109-r1",
+  "ledgerSequence": "A109",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L094",
+  "timestampUtc": "2026-12-12T14:22:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L094",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1161.00",
+    "51-9071.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1161.00",
+      "title": "Market Research Analysts and Marketing Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L094",
+      "authorBatch": "L094",
+      "payload": {
+        "file": "LEAN-13-1161.00-L094r2.json",
+        "sha256": "642b31e8f7b9708061cff800c54214191d84b8ad0bc728daeb3fc79c2ba9ae32",
+        "bytes": 45674,
+        "driveFileId": "14djeZDYkxFgyJWj_V-1Z6JiViABRibwB",
+        "receiptFile": "LEAN-13-1161.00-L094r2-receipt.json",
+        "receiptSha256": "3a3f4d9be76efdb9f4245952383bb19f65cfc365f469a8eaa5bd9f708b830c00",
+        "receiptDriveFileId": "1k4gs8N0IiN6XZfF9tPeDX1n_E98R7cwg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L094",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1161.00-L094r2-reviewer-sonnet-L094.json",
+        "sha256": "02330f4ab5afde204bc4a8b1649ba3c3ca6f97aa16f4b755f01f4a2e1c6cf2b5",
+        "branchPath": "reviews/LEAN/REVIEW-13-1161.00-L094r2-reviewer-sonnet-L094.json",
+        "driveFileId": "1gG8ybpZdwgB5dPVbiOf6LvpBKVmO9JJh",
+        "receiptSha256": "03e05662cd25901277ff40ed319dcf44519f0061c1bccace4426cda236f43a0f",
+        "receiptDriveFileId": "1qFpbtjuEUWLXkerPjAimFX1H9mjg0XHV",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-1161.00-L094.json, sha256 401fd2f0d353d38a0703fda44bc9e15ecbce650272990848e5c6ce764199341f, not certified) was held by the same reviewer on two findings: (1) FU-ATLAS-CUSTOMER-PROFILE-BREAKDOWN and productGaps row 5433 said the Contacts page filters 'by status and age group only', which was false; (2) the freelance 'Research analyst or agency owner' role drafted client reports and strategies with the document generator (rows 5434 and 5437 (b)) but roleAccess gave it no operations write or settings read. The fix: the author corrected it as r2 (revision {of L094, r 2}): row 5433 and the follow-up now give the full list of the Contacts page's filter controls (search; saved views incl. My Book; status, age group, relationship type, priority; favourites, unread, best time now, best channel, archived; contacts-database.tsx:199-658) and what it cannot filter on (city, country, industry, segment, source, tag, custom field); relationship health is in state sent to the server but no control sets it (use-database-state.ts:250, 361), so it is not counted as a filter; the freelance analyst gains operations write (documents.controller.ts:21, 71-72) and settings read (nav-config.ts:276-279), and rows 5434 and 5437 (b) say it drafts with the generator at those levels. The r1 minors were also fixed: revenue by source falls back to contact.source (revenue-reporting.service.ts:590-593) and Average Days to Pay groups by segment (:836-839), so 'never by a contact's attributes' is gone; rows 5437 and 5441 name the Business Builder's competitor landscape and pricing comparison as AI-generated text, not observed records (ai-advisor.service.ts:1034; business-builder-card.tsx:810, 1647; intelligence-tab.tsx:340), statuses unchanged; Cash Flow Forecast (row 5436) is described as a net cash projection (revenue rate less expense rate from the current balance, ai-advisor.service.ts:694-707), not a revenue trend; the 5437 followUp wording now matches COMPETITOR-WATCH being drafted. The same reviewer passed r2 (recheck at origin/main 3c68a23450). Gaps (from the r2 dossier): 9 partial (5434, 5437, 5439, 5433, 5443, 5435, 5445, 5438, 5436), 1 missing (5441); 0 covered. 10 kept + 3 out of product scope = 13 O*NET tasks (11 Core, 2 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted. Pre-certification fix, not a supersession: 13-1161.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r2, not applied (acceptable): Reports (analytics read) is still not in the freelance analyst's access, but r2 does not make the analyst use Reports."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1161.00-L094-reviewer-sonnet-L094.json",
+          "result": "HOLD",
+          "sha256": "0bc297c67ec9c9f688c4be4dee499115d80684b4dc04c0cc6c2e007f9f4dea85",
+          "payloadSha256": "401fd2f0d353d38a0703fda44bc9e15ecbce650272990848e5c6ce764199341f",
+          "branchPath": "reviews/LEAN/REVIEW-13-1161.00-L094-reviewer-sonnet-L094.json",
+          "driveFileId": "10pW3rCZwVCj1an0_6uP-AVl6Pxq2-Wm-",
+          "receiptSha256": "40cc4db8d7575f21d13d9782b2b147f395b7c567886d0e05a63018d565f017f5",
+          "receiptDriveFileId": "1M9ophjggCKVFVGQZ5ifeMkYH9zbfgJKM"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1161.00-L094r2-reviewer-sonnet-L094.json",
+          "result": "PASS",
+          "sha256": "02330f4ab5afde204bc4a8b1649ba3c3ca6f97aa16f4b755f01f4a2e1c6cf2b5",
+          "payloadSha256": "642b31e8f7b9708061cff800c54214191d84b8ad0bc728daeb3fc79c2ba9ae32"
+        }
+      }
+    },
+    {
+      "id": "51-9071.00",
+      "title": "Jewelers and Precious Stone and Metal Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L094",
+      "authorBatch": "L094",
+      "payload": {
+        "file": "LEAN-51-9071.00-L094r2.json",
+        "sha256": "a962613e9103d92ec5e0a77995f4bbaddcb2a7b7478a4c6e1c8b8cce2b16bb6b",
+        "bytes": 43535,
+        "driveFileId": "133ITz3ULTYxW7JKAj_xnA2MeQa62NOJr",
+        "receiptFile": "LEAN-51-9071.00-L094r2-receipt.json",
+        "receiptSha256": "6f0390f0cec0247aa61d9ee0ae4843039c8f0fa77fa1dfe0ec56f5be5dac6f43",
+        "receiptDriveFileId": "1QF4vv8EeAlSLrLgmWkjwBRE2gmC0DMCH"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L094",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-9071.00-L094r2-reviewer-sonnet-L094.json",
+        "sha256": "cb95da343f4f98b97edb8e31749e3a826e18b33837cee5e116139f3a2f8d5738",
+        "branchPath": "reviews/LEAN/REVIEW-51-9071.00-L094r2-reviewer-sonnet-L094.json",
+        "driveFileId": "1L-CyT1yL4_Da0E4psUShE01CCeg3aA7a",
+        "receiptSha256": "e7260ee248436039274ecb190e0b17413cd1a6b4a7cdce518176e27ba7fe31fa",
+        "receiptDriveFileId": "17sPG9Ylpoifdc8Slv7yNDJbnL_IbH3N7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-51-9071.00-L094.json, sha256 d4208bd0cdc4fa0a8aeaaf43df37f01714030cdddfd02f67f4972b31de48d857, not certified) passed review first time with three minor findings. r2 (revision {of L094, r 2}) fixed them: the records basis and productGaps row 23635 no longer call the Product fields a complete list ('one image link and SKU only'); they say Product has no metal, weight or stone field among its fields (schema.prisma:3470-3524); row 23638 names the product detail panel's Upload mode (product-detail-panel.tsx:116, 196-206, 443-457), whose browser-only '__local__' image is refused on save (use-products.ts:28-36), so no file reaches the server and the status stays missing; the FU-ATLAS-PURCHASE-FROM-PUBLIC note now references L038's identity-check amendment to FU-ATLAS-SERVICE-CONSENT. The same reviewer rechecked r2 at origin/main 3c68a23450 and passed it with no new issue. Gaps (from the r2 dossier): 6 partial (23623, 23627, 23626, 23639, 23637, 23645), 5 missing (23628, 23635, 23634, 23638, 23640); 0 covered. 11 kept + 19 bench = 30 O*NET tasks (21 Core, 9 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 51-9071.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (Product fields given as a complete list; the Upload mode not named; PURCHASE-FROM-PUBLIC not referencing L038 SERVICE-CONSENT) were fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-51-9071.00-L094-reviewer-sonnet-L094.json",
+          "result": "PASS",
+          "sha256": "34c76297a0628e6865ce91997bd132a3cebe2022aa5a7bbed330fb700ccaf821",
+          "payloadSha256": "d4208bd0cdc4fa0a8aeaaf43df37f01714030cdddfd02f67f4972b31de48d857",
+          "branchPath": "reviews/LEAN/REVIEW-51-9071.00-L094-reviewer-sonnet-L094.json",
+          "driveFileId": "10OPjYGIr557lve1mY2dDf38siEPSN-gC",
+          "receiptSha256": "d57a7f14fdf8cac66a540721089f5feeb20451a9d41e742528fd4bad262e0d05",
+          "receiptDriveFileId": "11xv_VbxaQRCdHQ3JV1LGZL9HtiBRzKJu",
+          "note": "r1 PASS with three minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-51-9071.00-L094r2-reviewer-sonnet-L094.json",
+          "result": "PASS",
+          "sha256": "cb95da343f4f98b97edb8e31749e3a826e18b33837cee5e116139f3a2f8d5738",
+          "payloadSha256": "a962613e9103d92ec5e0a77995f4bbaddcb2a7b7478a4c6e1c8b8cce2b16bb6b"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L094-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L094; replaces r1's followups.json, sha256 766c03ba6e973044180552e45209c290b3ae056afc24f3e7cf4856b5f8761c5f: FU-ATLAS-CUSTOMER-PROFILE-BREAKDOWN's false 'status and age group only' filter claim replaced by the full filter list; FU-ATLAS-COMPETITOR-WATCH notes why it is drafted after L006 and L026 left it undrafted; FU-ATLAS-PURCHASE-FROM-PUBLIC references L038 SERVICE-CONSENT)",
+    "sha256": "5f84303d740744429c7146306a9693048e00278ef9674e3bdbbcaae7ed6d2dbd",
+    "driveFileId": "1kB4ntYq6C2HqWih58Ae0WWBkTQBL634W",
+    "receiptSha256": "a7eb78bdfd18b8a106acbb034372c3585438956788c7b43e3f871df351852bfb",
+    "receiptDriveFileId": "1VyexKTDVfZwqGJKZFhLe2KfEEU_7SwA4",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Six new follow-ups: FU-ATLAS-CUSTOMER-PROFILE-BREAKDOWN (customer counts and revenue by customer group; a CRM Insights tab exists that no page uses); FU-ATLAS-COMPETITOR-WATCH (dated competitor price records; L006 and L026 left competitor tracking undrafted under D-152, and it is drafted now for rated task 5441); FU-ATLAS-REVIEWS-OWNER-VIEW (P2: ReviewsPanel is used by no page, and the public review form says 'Thank you' when the server rejects a review, review-display.tsx:100-111); FU-ATLAS-MARKETING-MEASURES (where customers and revenue came from, by channel); FU-ATLAS-PRECIOUS-ITEM-SPEC (metal, weight and stones on a product and a job); FU-ATLAS-PURCHASE-FROM-PUBLIC (buying goods from members of the public; needs an owner ruling first; references L038's amendment to FU-ATLAS-SERVICE-CONSENT).",
+      "Three amendments: FU-ATLAS-WORK-ORDER (jewellery repair or commission intake and job), FU-ATLAS-CLIENT-MEASUREMENTS (L091; ring sizes) and FU-ATLAS-ITEM-VALUATION (L057; gems and jewellery valuation).",
+      "followups-r2.json supersedes the batch's followups.json (sha256 766c03ba6e973044180552e45209c290b3ae056afc24f3e7cf4856b5f8761c5f); both r2 reviews name the followups-r2 sha256. Cites were checked at origin/main 3c68a23450."
+    ]
+  },
+  "batchNotes": [
+    "13-1161.00 r1 was held by the same reviewer (the Contacts filter list given as 'status and age group only'; the freelance analyst used the document generator without operations write or settings read) and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. 51-9071.00 r1 passed with three minors, fixed as r2; its entry keeps the r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "Six new follow-ups: FU-ATLAS-CUSTOMER-PROFILE-BREAKDOWN (customer counts and revenue by customer group; a CRM Insights tab exists that no page uses); FU-ATLAS-COMPETITOR-WATCH (dated competitor price records; L006 and L026 left competitor tracking undrafted under D-152, and it is drafted now for rated task 5441); FU-ATLAS-REVIEWS-OWNER-VIEW (P2: ReviewsPanel is used by no page, and the public review form says 'Thank you' when the server rejects a review, review-display.tsx:100-111); FU-ATLAS-MARKETING-MEASURES (where customers and revenue came from, by channel); FU-ATLAS-PRECIOUS-ITEM-SPEC (metal, weight and stones on a product and a job); FU-ATLAS-PURCHASE-FROM-PUBLIC (buying goods from members of the public; needs an owner ruling first; references L038's amendment to FU-ATLAS-SERVICE-CONSENT).",
+    "Three amendments: FU-ATLAS-WORK-ORDER (jewellery repair or commission intake and job), FU-ATLAS-CLIENT-MEASUREMENTS (L091; ring sizes) and FU-ATLAS-ITEM-VALUATION (L057; gems and jewellery valuation).",
+    "followups-r2.json supersedes the batch's followups.json (sha256 766c03ba6e973044180552e45209c290b3ae056afc24f3e7cf4856b5f8761c5f); both r2 reviews name the followups-r2 sha256. Cites were checked at origin/main 3c68a23450."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 186,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A108-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 188
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
