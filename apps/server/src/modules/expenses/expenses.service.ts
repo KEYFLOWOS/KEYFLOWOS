@@ -315,19 +315,6 @@ export class ExpensesService {
     @Inject(PostingService) private readonly ledger: PostingService,
   ) {}
 
-  /** Serialize Prisma Decimal money columns on Expense rows to JSON numbers for API compatibility (EG-018). */
-  private serializeExpense<T extends { amount: unknown; taxAmount?: unknown }>(
-    row: T,
-  ): Omit<T, 'amount' | 'taxAmount'> & { amount: number; taxAmount?: number | null } {
-    return {
-      ...row,
-      amount: Number(row.amount),
-      ...(row.taxAmount !== undefined
-        ? { taxAmount: row.taxAmount != null ? Number(row.taxAmount) : null }
-        : {}),
-    };
-  }
-
   /**
    * SEC-B4B7-3 (FOLLOW3-B4B7 review): an expense's category, and each split
    * item's, belongs to its business, as its project, contact and service must.
@@ -417,11 +404,10 @@ export class ExpensesService {
   }
 
   async getExpense(businessId: string, expenseId: string) {
-    const row = await this.prisma.client.expense.findFirst({
+    return this.prisma.client.expense.findFirst({
       where: { id: expenseId, businessId, deletedAt: null },
       include: { category: true },
-    });
-    return row ? this.serializeExpense(row) : null;
+    }).then((row) => (row ? this.serializeExpense(row) : null));
   }
 
   /**
@@ -695,17 +681,16 @@ export class ExpensesService {
       } else {
         await this.posting.onBillCreated(postPayload, tx);
       }
-      return created;
+      return this.serializeExpense(created);
     });
 
-    const serializedExpense = this.serializeExpense(expense);
     this.events.emit('expense.created', {
-      expense: { id: serializedExpense.id, businessId: input.businessId, amount: serializedExpense.amount, description: serializedExpense.description, categoryId: serializedExpense.categoryId },
+      expense: { id: expense.id, businessId: input.businessId, amount: expense.amount, description: expense.description, categoryId: expense.categoryId },
       businessId: input.businessId,
     } as ExpenseCreatedPayload);
     if (status === 'BILL') {
       this.events.emit('bill.created', {
-        bill: serializedExpense,
+        bill: expense,
         businessId: input.businessId,
       });
     }
@@ -714,14 +699,14 @@ export class ExpensesService {
       module: 'EXPENSE',
       action: 'created',
       entityType: 'expense',
-      entityId: serializedExpense.id,
-      title: `${status === 'BILL' ? 'Bill' : 'Expense'} created: ${serializedExpense.description}`,
-      detail: `${serializedExpense.currency} ${serializedExpense.amount}`,
-      data: { amount: serializedExpense.amount, currency: serializedExpense.currency, status, vendor: serializedExpense.vendor },
+      entityId: expense.id,
+      title: `${status === 'BILL' ? 'Bill' : 'Expense'} created: ${expense.description}`,
+      detail: `${expense.currency} ${expense.amount}`,
+      data: { amount: expense.amount, currency: expense.currency, status, vendor: expense.vendor },
       occurredAt: new Date(),
     });
 
-    return serializedExpense;
+    return expense;
   }
 
   /**
@@ -854,7 +839,7 @@ export class ExpensesService {
       }
       if (existing.deletedAt) throw new NotFoundException('Expense not found');
       if (existing.status === 'PAID') {
-        return { expense: existing, newlyPaid: false };
+        return { expense: this.serializeExpense(existing), newlyPaid: false };
       }
 
       const paymentCoaId = trimmedPaymentAccountId
@@ -877,7 +862,7 @@ export class ExpensesService {
         }
         if (current.deletedAt) throw new NotFoundException('Expense not found');
         if (current.status === 'PAID') {
-          return { expense: current, newlyPaid: false };
+          return { expense: this.serializeExpense(current), newlyPaid: false };
         }
         throw new ConflictException('Bill changed status concurrently');
       }
@@ -902,12 +887,11 @@ export class ExpensesService {
         },
         tx,
       );
-      return { expense: u, newlyPaid: true };
+      return { expense: this.serializeExpense(u), newlyPaid: true };
     });
 
-    const serializedUpdated = this.serializeExpense(updated);
     if (newlyPaid) {
-      this.events.emit('bill.paid', { bill: serializedUpdated, businessId: input.businessId });
+      this.events.emit('bill.paid', { bill: updated, businessId: input.businessId });
       await this.timeline.recordEvent({
         businessId: input.businessId,
         module: 'EXPENSE',
@@ -915,16 +899,16 @@ export class ExpensesService {
         entityType: 'expense',
         entityId: input.expenseId,
         title: 'Bill marked as paid',
-        detail: serializedUpdated.description,
+        detail: updated.description,
         data: {
-          amount: serializedUpdated.amount,
-          currency: serializedUpdated.currency,
+          amount: updated.amount,
+          currency: updated.currency,
           ...(trimmedPaymentAccountId ? { paymentAccountId: trimmedPaymentAccountId } : {}),
         },
         occurredAt: new Date(),
       });
     }
-    return serializedUpdated;
+    return updated;
   }
 
   /**
@@ -1989,5 +1973,24 @@ export class ExpensesService {
     }
 
     return { candidates: candidates.sort((a, b) => b.occurrences - a.occurrences) };
+  }
+
+  /** Serialize Prisma Decimal money columns on Expense rows to JSON numbers for API compatibility (EG-018). */
+  private serializeExpense<T extends { amount?: unknown; taxAmount?: unknown }>(
+    row: T,
+  ): Omit<T, 'amount' | 'taxAmount'> & { amount: number; taxAmount?: number | null } {
+    const needsAmount = row.amount !== undefined && typeof row.amount !== 'number';
+    const needsTax =
+      row.taxAmount !== undefined && row.taxAmount !== null && typeof row.taxAmount !== 'number';
+    if (!needsAmount && !needsTax) {
+      return row as unknown as Omit<T, 'amount' | 'taxAmount'> & { amount: number; taxAmount?: number | null };
+    }
+    return {
+      ...row,
+      ...(row.amount !== undefined ? { amount: Number(row.amount) } : {}),
+      ...(row.taxAmount !== undefined
+        ? { taxAmount: row.taxAmount != null ? Number(row.taxAmount) : null }
+        : {}),
+    } as Omit<T, 'amount' | 'taxAmount'> & { amount: number; taxAmount?: number | null };
   }
 }

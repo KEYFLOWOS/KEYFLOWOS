@@ -34,14 +34,22 @@ function withStaffIds<T extends { staff: Array<{ id: string }> }>(row: T): Omit<
 }
 
 /** Serialize Prisma Decimal money columns on Service rows to JSON numbers for API compatibility (EG-018). */
-function serializeService<T extends { price: unknown; depositValue?: unknown }>(
+function serializeService<T extends { price?: unknown; depositValue?: unknown }>(
   row: T,
 ): Omit<T, 'price' | 'depositValue'> & { price: number; depositValue: number | null } {
+  const needsPrice = row.price !== undefined && typeof row.price !== 'number';
+  const needsDeposit =
+    row.depositValue !== undefined && row.depositValue !== null && typeof row.depositValue !== 'number';
+  if (!needsPrice && !needsDeposit) {
+    return row as unknown as Omit<T, 'price' | 'depositValue'> & { price: number; depositValue: number | null };
+  }
   return {
     ...row,
-    price: Number(row.price),
-    depositValue: row.depositValue != null ? Number(row.depositValue) : null,
-  };
+    ...(row.price !== undefined ? { price: Number(row.price) } : {}),
+    ...(row.depositValue !== undefined
+      ? { depositValue: row.depositValue != null ? Number(row.depositValue) : null }
+      : {}),
+  } as Omit<T, 'price' | 'depositValue'> & { price: number; depositValue: number | null };
 }
 
 import {
