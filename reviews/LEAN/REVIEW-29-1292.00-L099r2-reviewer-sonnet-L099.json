@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L099",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1292.00-L099r2.json",
+  "sha256": "f1c1943e68bf3b03a16328253b381dcc3f0dbc208359752b512f1984ce0abf31"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2f94dfaa3f94f09379485c588edad56cc8d05a79e5cd90628578a9d53fa8b7e8"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1292.00-L099-reviewer-sonnet-L099.json",
+  "sha256": "b593f4684a9a7072d56a55d0b066a69efe63ff4cd4f7e3477c5509d99b2710c7",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the hygienist dossier r2 against r1 by JSON diff: only batch, timing.r2Utc, revision, roleAccess (one new Front desk revenue write row, the hygienist revenue-none reason, and the shifted owner rows) and productGaps row 18539 changed; nothing else. lean_check from tools extracted from origin/atlas-coordination printed LEAN_OK. Every new cite read at 3c68a23450: performance-view.tsx:145 and 395-400 (label 'Rebooking Opportunities'), bookings/page.tsx:80 and 906-907, nav-config.ts:226-229 (Schedule hub, module bookings), bookings.controller.ts:1031-1032 (AuthGuard and BusinessGuard only, so 'checks membership only' is right), booking-optimizer.service.ts:67-75, 119, 406-413, 438, 446, 451-453, 463, commerce.controller.ts:1589-1590 and 2027-2028, team/page.tsx:151-157. A search of apps/web/src finds no link to /app/bookings/insights, only the route list at app-page-routes.ts:20, so 'not a tab, no link found' is right. No string ends mid-sentence (the list items that lack a full stop are phrases).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired: row 18539 no longer calls the suggestions API-only. It says where they show (Performance tab as Rebooking Opportunities, and the unlinked Insights page), who reaches the Bookings door, and why a six-monthly recall never qualifies (two or more completed bookings of the same service by the same contact in 90 days, average gap 7 to 90 days, due within 14 days or overdue by at most twice the interval). The remaining API-only sentence is now limited to the due-obligations windowDays beyond 7, which is true (the panel asks for 7 only). Status stays partial. The r1 minor is repaired: a Front desk revenue write row (per-module grant beyond the preset) is added and the hygienist's revenue-none reason points to it. The revision block lists every change and the diff shows no others.",
+   "fix": "none"
+  }
+ ]
+}

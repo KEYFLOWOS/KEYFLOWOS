@@ -1,0 +1,158 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261212-A114-r1",
+ "ledgerSequence": "A114",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L099",
+ "timestampUtc": "2026-12-12T14:59:29Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L099",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "29-1292.00",
+  "31-9091.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "29-1292.00",
+   "title": "Dental Hygienists",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L099",
+   "authorBatch": "L099",
+   "payload": {
+    "file": "LEAN-29-1292.00-L099r2.json",
+    "sha256": "f1c1943e68bf3b03a16328253b381dcc3f0dbc208359752b512f1984ce0abf31",
+    "bytes": 50353,
+    "driveFileId": "1JgEAlO79IDTUP7dkB-NwWK8dTtNT5ENb",
+    "receiptFile": "LEAN-29-1292.00-L099r2-receipt.json",
+    "receiptSha256": "943f4f73e41e4f84f0a79030fa910cbaa173b11253b9c0e2dcb83a0a3b617d98",
+    "receiptDriveFileId": "1TPAVk1k7qXjBmG0YXiAlCMMIIKP8s0b1"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L099",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-29-1292.00-L099r2-reviewer-sonnet-L099.json",
+    "sha256": "b081bc7cc306a3528488716a7568a14cab75a5398ff9f4a14f3e972d4a8f6fe9",
+    "branchPath": "reviews/LEAN/REVIEW-29-1292.00-L099r2-reviewer-sonnet-L099.json",
+    "driveFileId": "1gatwPLw_kxKnZMBYVyrG7fjpz3sPJYUu",
+    "receiptSha256": "83721c3c7dde96f540a97a49fcf162716f5728e199a37da9e9cb0e87afeff62c",
+    "receiptDriveFileId": "1WS00kpR_I2WZTLL-XbHtD-g7ZsRbZKHe",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-1292.00-L099.json, sha256 b5a2bdc64f37e8bf3e9cb0121dde41fba8ee6c095123034c45e1f232b9b3928f, not certified) was held by the same reviewer: row 18539 said the optimizer's rebooking suggestions were API-only (bookings.controller.ts:1050 has no web caller), but the same suggestions reach the web through schedule-health. The fix: the author corrected it as r2 (revision {of L099, r 2}): the row now says they show as 'Rebooking Opportunities' on Bookings > Performance (apps/web/src/app/app/bookings/components/performance-view.tsx:145, 395-400), and that /app/bookings/insights also renders them but nothing in the web app links to it. Status stays partial: a suggestion needs two or more completed bookings of the same service by the same contact within 90 days, so a six-monthly recall never appears (booking-optimizer.service.ts:406-413). The reviewer's minor finding was also fixed: roleAccess gains a Front desk revenue write row, granted per module because the preset has no revenue access. The same reviewer passed r2 (delta recheck by JSON diff at origin/main 3c68a23450: only batch, timing.r2Utc, revision, roleAccess and productGaps row 18539 differ; followups.json unchanged). Gaps (from the r2 dossier): 5 partial (416, 18537, 23921, 18538, 18539), 9 missing (18536, 417, 421, 418, 422, 420, 419, 427, 424; clinical duties missing under D-395/D-396, OQ-A2-06 cited, not reopened); 0 covered. 14 kept + 2 left out = 16 O*NET tasks (14 Core, 2 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted. Pre-certification fix, not a supersession: 29-1292.00 was never lean-certified before, so no supersedes.",
+    "minorFindings": [
+     "Reviewer minor note on r1, applied in r2: the front desk was given fee and Gmail duties without revenue access (the Front desk preset is bookings write and crm read, team/page.tsx:151-157); r2 adds a Front desk revenue write row granted per module beyond the preset."
+    ],
+    "holdReview": {
+     "file": "REVIEW-29-1292.00-L099-reviewer-sonnet-L099.json",
+     "result": "HOLD",
+     "sha256": "b593f4684a9a7072d56a55d0b066a69efe63ff4cd4f7e3477c5509d99b2710c7",
+     "payloadSha256": "b5a2bdc64f37e8bf3e9cb0121dde41fba8ee6c095123034c45e1f232b9b3928f",
+     "branchPath": "reviews/LEAN/REVIEW-29-1292.00-L099-reviewer-sonnet-L099.json",
+     "driveFileId": "1oBy1fwLc5wTiJkJ4vEFfGc5ic8DEwiAY",
+     "receiptSha256": "9d8589e1ec0fc11c7b04e6d2233d6b2a0bbf8e1bf73dbba1d691c9547454b26e",
+     "receiptDriveFileId": "1ZnxQkA9-qrzjbpRRfMYvedDPPFjgLqlY"
+    },
+    "fixReview": {
+     "file": "REVIEW-29-1292.00-L099r2-reviewer-sonnet-L099.json",
+     "result": "PASS",
+     "sha256": "b081bc7cc306a3528488716a7568a14cab75a5398ff9f4a14f3e972d4a8f6fe9",
+     "payloadSha256": "f1c1943e68bf3b03a16328253b381dcc3f0dbc208359752b512f1984ce0abf31"
+    }
+   }
+  },
+  {
+   "id": "31-9091.00",
+   "title": "Dental Assistants",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L099",
+   "authorBatch": "L099",
+   "payload": {
+    "file": "LEAN-31-9091.00-L099.json",
+    "sha256": "4b1741d3fb42904099d50dd325dfb57ca236ef4a1691e759aaee0e791c88d0cb",
+    "bytes": 51440,
+    "driveFileId": "1ocpOzbAr8lg1iyQZUdtNtXsq2Y5Mg0xK",
+    "receiptFile": "LEAN-31-9091.00-L099-receipt.json",
+    "receiptSha256": "ca3cb1990d5ebc1452ba9fcbe344652c5fa80af0e5a8628036a662782c0c3920",
+    "receiptDriveFileId": "1KfjpwqL6YD3c2mVythpUYIsoHWDFHXOg"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L099",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-31-9091.00-L099-reviewer-sonnet-L099.json",
+    "sha256": "ba0e221b9a33a16029395b223a9cb97c53784b24cb2872639fb79cf987871ca9",
+    "branchPath": "reviews/LEAN/REVIEW-31-9091.00-L099-reviewer-sonnet-L099.json",
+    "driveFileId": "1mxRahMqHUT-egESu2nazVInOZlrHUyGz",
+    "receiptSha256": "9e5058553e1e8b68df4c5cea1f78e251b2234cc6e282d527ebf5adfcb276be93",
+    "receiptDriveFileId": "1IEOcTcbzr2UEzg6tcjFJx-Gl7MVKJadM",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Gaps (from the dossier): 5 partial (550, 18552, 554, 557, 563), 9 missing (552, 555, 551, 553, 561, 558, 556, 562, 559); 0 covered. Clinical duties are missing under D-395/D-396; OQ-A2-06 is cited, not reopened. 14 kept + 2 left out = 16 O*NET tasks (14 Core, 2 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted.",
+    "minorFindings": [
+     "Reviewer note, no fix needed: the ROUTINE-CHECKLIST and STAFF-FILE amendments were checked as accurate and new; this dossier does not repeat the hygienist dossier's rebooking-suggestions claim."
+    ]
+   }
+  }
+ ],
+ "followups": {
+  "file": "LEAN-L099-followups.json",
+  "sourceFile": "followups.json (batch folder L099; the batch's only followups file, no followups-r2)",
+  "sha256": "2f94dfaa3f94f09379485c588edad56cc8d05a79e5cd90628578a9d53fa8b7e8",
+  "driveFileId": "1PhCBNoFGm3BvpSqhhS6BVFYXhCQz7896",
+  "receiptSha256": "fe06ba62729593c6d94b6dd276c5c76ec34d1155ea462b67e09a425c9c7e506b",
+  "receiptDriveFileId": "1HBqyelfyNyoaCZZIvReU3zyI5iUV3X0_",
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "No new follow-ups.",
+   "Two amendments: ROUTINE-CHECKLIST (L003; steriliser cycle log, spore test awaiting its lab result, failed-cycle corrective action, daily surgery and emergency-kit checks); STAFF-FILE (L004; continuing-education hours per member, totalled against each licence renewal period).",
+   "Author note for later: the public booking page's asset intake (asset-intake.tsx:69) takes free-text values and declares a 'file' field type, but nothing uploads a file. No row is false without it.",
+   "Cites were checked at origin/main 3c68a23450."
+  ]
+ },
+ "batchNotes": [
+  "29-1292.00 is certified from r2 after an r1 HOLD (rebooking suggestions wrongly called API-only) and keeps the r1 HOLD as notes.holdReview; 31-9091.00 is certified from r1 with a single PASS review and no r2. All three reviews are kept in reviews/LEAN.",
+  "No new follow-ups.",
+  "Two amendments: ROUTINE-CHECKLIST (L003; steriliser cycle log, spore test awaiting its lab result, failed-cycle corrective action, daily surgery and emergency-kit checks); STAFF-FILE (L004; continuing-education hours per member, totalled against each licence renewal period).",
+  "Author note for later: the public booking page's asset intake (asset-intake.tsx:69) takes free-text values and declares a 'file' field type, but nothing uploads a file. No row is false without it.",
+  "Cites were checked at origin/main 3c68a23450."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 196,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A113-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 198
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}
