@@ -98,7 +98,7 @@ Generate insights in this JSON format:
         maxTokens: 2000,
       });
 
-      const jsonMatch = result.content.match(/\[[\s\S]*\]/);
+      const jsonMatch = (result.content ?? '').match(/\[[\s\S]*\]/);
       if (!jsonMatch) {
         this.logger.warn('[generateInsights] No JSON array found in response');
         return [];
@@ -291,7 +291,7 @@ Rank by estimated revenue impact (highest first).
         maxTokens: 4000,
       });
 
-      const jsonMatch = result.content.match(/\[[\s\S]*\]/);
+      const jsonMatch = (result.content ?? '').match(/\[[\s\S]*\]/);
       if (!jsonMatch) {
         this.logger.warn(
           '[findProfitOpportunities] No JSON array found in response',
