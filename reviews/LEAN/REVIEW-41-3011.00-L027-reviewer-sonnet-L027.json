@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L027",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-3011.00-L027.json",
+  "sha256": "a83fdf057cd697ad131c60fd01fb8d850870fed6e097c0b260c447e852e80bda"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches the brief; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 20 tasks of the occupation are accounted for (core plus out-of-scope), every Task ID, text, type, IM importance and task_statements/task_ratings line number matches, and all 9 software rows (category, example, line) match.",
+   "fix": ""
+  },
+  {
+   "severity": "hold",
+   "text": "Row 4581 (covered) presents a next action date and type (Contact.nextActionAt and nextActionType, schema.prisma:2554-2555) as something a new account has. No v1 page sets them: a search of apps/web/src finds them only in type definitions (client.ts, contacts-db.ts) and in the Accounts page and account detail (apps/web/src/app/app/crm/accounts, hidden with advanced_crm, v1-modules.ts:122-140); the only other writers are the create and update contact DTOs, so it is API-only. The follow-up tasks it cites are also thinner than the row implies: the contact tasks page adds a task by title only (tasks/page.tsx:64, addContactTask(contactId, title)) with no due date or reminder input, and the one other caller (recommendations/page.tsx:71) sends only a priority. Calling an API-only field usable is a false product claim, and it carries the 'covered' status for 'maintain assigned account bases'.",
+   "fix": "Remove the next-action claim. Describe the follow-up as title-only contact tasks and the Customers 'next action queue' only if you verify what feeds it. Then re-decide the status: ownership, bulk reassign, the own-book crm_view limit, LEAD status and title-only tasks may still be enough for covered, but the row has to say that no follow-up date or cadence can be set, or it should become partial citing FU-ATLAS-CALL-CYCLE."
+  },
+  {
+   "severity": "info",
+   "text": "Covered row 4586 (estimates) checked hard and holds: quote create at revenue write (commerce.controller.ts:1291-1297) with lines, expiry and percent or fixed discount (create-quote.dto.ts:77,87,95,99), product list and per-contact tier price (pricing.service.ts:13; pricing.ts resolveProductPrice feeds the quote line price; ContactPricingTier mounted in contact-detail-info.tsx:486), send by email (1621-1623) and the public view and accept links (1243, 1259-1261). No quote route is in V1_HIDDEN_MODULES. Accepted.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Covered row 4598 (sales outlines) accepted: business notes are listed to every member (keyflow-command.controller.ts:50-58, keyflow-notes.service.ts list is by business) and written at ai write (61-64); the notes drawer is mounted for every app page and opens by the ? shortcut and the notes tab; SOPs, call scripts and Operations hubs are hidden as stated. Writing the outline is the whole duty, so covered is fair.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "All other cited path:line pairs were read on origin/main (still 77e04ae52) and match. Absence claims searched and holding: no web caller of logCommunication (client.ts:1156 is the only reference); Gmail send DTO is to, subject, htmlBody only (commerce-actions.dto.ts:117-127); Contracts, Content operations, Client portal, Campaigns, Market strategy, flow hubs and Call tasks are hidden at the cited lines; document writes are hidden (documents.controller.ts:21); the contact detail tabs have no files tab. Every partial row cites something usable in v1; none is missing, and none claims a hidden capability (the hidden ones are named as hidden).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents contact., quote. and invoice. all have real emitters (crm.service.ts:989, commerce.service.ts:1465-1480, 1227). roleAccess and approvals are plausible; 'no approval step' is true of the quote and credit-note paths. A general manual Approvals page exists (/app/approvals) with member-only approvers, which the approvals text could mention (minor). licensing UNVERIFIED with null body: honest.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4590 and 4594 honestly state that KEY chat drafting of a client's ad was not run; keep as is.",
+   "fix": ""
+  }
+ ]
+}

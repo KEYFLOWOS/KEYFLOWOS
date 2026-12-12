@@ -1,0 +1,146 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A042-r1",
+  "ledgerSequence": "A042",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L027",
+  "timestampUtc": "2026-12-12T05:24:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L027",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "35-3023.01",
+    "41-3011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "35-3023.01",
+      "title": "Baristas",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L027",
+      "authorBatch": "L027",
+      "payload": {
+        "file": "LEAN-35-3023.01-L027.json",
+        "sha256": "f56953b9b16087a792c4422960216a9e943b402dd87a99e33549f188614dc6ed",
+        "bytes": 30095,
+        "driveFileId": "1VV-GdVLdBA8fv9eIY-fIOXUaAUXOk2Mm",
+        "receiptFile": "LEAN-35-3023.01-L027-receipt.json",
+        "receiptSha256": "150f8e18a26027bc5e77baec8d1658bc3e2650285c2ab3141b26344a31131027",
+        "receiptDriveFileId": "1-AYXbs0OyWzPeM1WGLJCV1Vp7f9lsi0y"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L027",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-3023.01-L027-reviewer-sonnet-L027.json",
+        "sha256": "06d667cb250bd7130ecc9f8191c974c3845a3f5756bf7a5aebcae4c6119f7b41",
+        "branchPath": "reviews/LEAN/REVIEW-35-3023.01-L027-reviewer-sonnet-L027.json",
+        "driveFileId": "1kBok-tLzleTXgf6y4LVQCn5qeR5g3K7r",
+        "receiptSha256": "389fa87a68220f9e1995b3176dc14568e2eb468fef7fc2555e589908bb7dee08",
+        "receiptDriveFileId": "14YYC9zYygcdf4LgkTW-3R2znA0yCvkoA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. Every product row is partial, none covered, so no capability is over-claimed; the reviewer checked all 19 O*NET tasks and 3 software rows against the pinned CSVs and the v1 visibility gate.",
+        "minorFindings": [
+          "Row 17591 says no web page writes a ProductVariant; it should say no v1 page (the dormant marketplace page has a Variants tab, but the marketplace route is hidden in v1), so the conclusion stands.",
+          "The approvals text says there is no approval step; it could mention the general manual approval request at /app/approvals, which is visible in v1 but names no return and is not forced."
+        ]
+      }
+    },
+    {
+      "id": "41-3011.00",
+      "title": "Advertising Sales Agents",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L027",
+      "authorBatch": "L027",
+      "payload": {
+        "file": "LEAN-41-3011.00-L027r2.json",
+        "sha256": "c01a42fd50d0dfcd0d9fcdb6e0b0be5bde05e4e28909eaec5344dcdd031d3e35",
+        "bytes": 41030,
+        "driveFileId": "14bzZIc8H9ZWFmAh0CUpnG9iyYpERVvBo",
+        "receiptFile": "LEAN-41-3011.00-L027r2-receipt.json",
+        "receiptSha256": "852131f8652b6be270a630484ed1871c04ed2116a7a8f25cb3529560a2785024",
+        "receiptDriveFileId": "14mpfBRNzHBC1NcPqsQzk1HMPpE5Z9szW"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L027",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-3011.00-L027r2-reviewer-sonnet-L027.json",
+        "sha256": "3ae4bb9c725c33b68da5c9b9b9e0c5bda0ea37af9d218543dcd71d516999fca7",
+        "branchPath": "reviews/LEAN/REVIEW-41-3011.00-L027r2-reviewer-sonnet-L027.json",
+        "driveFileId": "1BvDugWc0xE2shDzbtkIker3DjHtC4CfV",
+        "receiptSha256": "9032e517631a70d339a7b014b23103ba22f181c7fc66c11e23a4874ae4ede795",
+        "receiptDriveFileId": "1nN7EXWehOnQDHP5NcQYvUX0fqLcLZPLp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-41-3011.00-L027.json, sha256 a83fdf057cd697ad131c60fd01fb8d850870fed6e097c0b260c447e852e80bda, not certified) was held by the same reviewer on row 4581, which was marked covered and cited Contact.nextActionAt and nextActionType (schema.prisma:2554-2555) as usable; no v1 page sets them (web uses are client types and the hidden Accounts page only, v1-modules.ts:122-140). The author corrected it as r2 (revision {of L027, r 2, reason 'Review HOLD'}): row 4581 is now partial, states the next-action fields as unset by any v1 page, and cites FU-ATLAS-CALL-CYCLE and FU-ATLAS-INTERACTION-LOG. On review it was also confirmed that dated follow-ups do exist in v1: the contact form's 'Next Scheduled Interaction' date (contact-form.tsx:699-703) becomes a task due that day through the side panel's 'Add task' (contact-detail-info.tsx:232-238, 465-477); fixed one-day and two-day task buttons exist (contact-detail-stats.tsx:76-81, contact-detail-header.tsx:176-187); and the Customer dashboard lists due tasks (crm/dashboard/page.tsx:65, 192-210). r2 cites these; the contact's Tasks page still adds and edits by title only. The followups were re-issued the same way: followups-r2.json, recorded as LEAN-L027-followups.json, replaces r1's followups.json. The same reviewer passed r2 after a field-by-field r1/r2 diff. This is a pre-certification fix, not a supersession: 41-3011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "None beyond PASS. The reviewer noted its r1 wording that tasks have no due date was too broad for the side panel; its core finding on nextActionAt/nextActionType stands."
+        ],
+        "holdReview": {
+          "file": "REVIEW-41-3011.00-L027-reviewer-sonnet-L027.json",
+          "result": "HOLD",
+          "sha256": "10c1ac725db3c5f76c01835a2d21593238b7b859a7bb926e34c39608a85e9774",
+          "payloadSha256": "a83fdf057cd697ad131c60fd01fb8d850870fed6e097c0b260c447e852e80bda",
+          "branchPath": "reviews/LEAN/REVIEW-41-3011.00-L027-reviewer-sonnet-L027.json",
+          "driveFileId": "1GTMwZz6phxEsXQSVQSmSQzx8dvRbo6V9",
+          "receiptSha256": "56320ec114261300679c7961d31d936059d6e42b4584c90d27cf981b950cef0a",
+          "receiptDriveFileId": "1eK_7ApjMByTtxO7EfGjUwwLHC77_9nc8"
+        },
+        "fixReview": {
+          "file": "REVIEW-41-3011.00-L027r2-reviewer-sonnet-L027.json",
+          "result": "PASS",
+          "sha256": "3ae4bb9c725c33b68da5c9b9b9e0c5bda0ea37af9d218543dcd71d516999fca7",
+          "payloadSha256": "c01a42fd50d0dfcd0d9fcdb6e0b0be5bde05e4e28909eaec5344dcdd031d3e35"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L027-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L027; replaces r1's followups.json: FU-ATLAS-ORDER-TICKET event sentence reworded to the storelink-adapter order.created publication behind the never-emitted storefront.order_created; re-issued with the 41-3011.00 r2 hold fix, which adds no new row)",
+    "sha256": "721abb70e4c9b7bda98c68aa18adbd6eb1b7e4e213e854d035e4eb2a7632948d",
+    "driveFileId": "1x8qD_uTWt6zddrlWiLy2KH9dHfiBQ1DW",
+    "receiptSha256": "61f0e01e2316a76a984b1ba1c3f30af937bcb33661cabce69c7e47401060cf69",
+    "receiptDriveFileId": "1E8rtaeztT3ZImJ5aZbh0cclRupL8V2ZH",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 52,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A041-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 54
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

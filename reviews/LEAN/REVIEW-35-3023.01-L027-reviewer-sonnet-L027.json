@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L027",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-3023.01-L027.json",
+  "sha256": "f56953b9b16087a792c4422960216a9e943b402dd87a99e33549f188614dc6ed"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches the brief; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 19 tasks of the occupation are accounted for (core plus out-of-scope), every Task ID, text, type, IM importance and task_statements/task_ratings line number matches, and all 3 software rows (category, example, line) match.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "All cited path:line pairs were read with git show origin/main (origin/main is still 77e04ae52, no drift) and match. Every row is partial and none is covered, so no capability is over-claimed. The absence claims were searched and hold: no tip or gratuity in schema.prisma; no kitchen display, order ticket or prep queue anywhere in apps or packages; no expiry, batch or prepared-on field on Product, InventoryStock or StockMovement; no recurrence rule on CalendarEvent (and no repeat model for events or tasks); stock writers on main are marketplace, fulfillment-routing, store-order, continental-ops and Google Drive only, and no invoice or payment path writes stock; the whole-unit rule for tracked products is at commerce.service.ts:888-897.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "v1 visibility checked against packages/shared/src/v1-modules.ts: quick sale and the store are D-263 gated (store entry, lines 356-373) and the row says so; the Inventory page (/app/inventory) is not in the hidden list (only its purchase-order tab hides with procurement) and the row relies on adjustments and transfers there, which is usable; automations, evidence, events, procurement, campaigns and social are hidden and the rows do not lean on them. Staff preset lines 114 and 126 confirm that a Staff barista has revenue read only and no ai scope, as roleAccess states.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17591 says no web page writes a ProductVariant. The dormant marketplace page (apps/web/src/app/app/marketplace/components/product-editor-modal.tsx, mounted at marketplace/page.tsx:602) has a Variants tab, but the marketplace route is hidden in v1 and the only server productVariant writes are in the supplier service, so the conclusion stands. Say 'no v1 page' to be exact.",
+   "fix": "Optional wording only."
+  },
+  {
+   "severity": "minor",
+   "text": "approvals product text says no approval step. That is true of refund, discount, write-off and bill pay, but a general manual approval request exists at /app/approvals (not in V1_HIDDEN_MODULES). It names no return and nobody is forced to use it; other dossiers (for example L024 and L025) mention it.",
+   "fix": "Optional: mention the general Approvals page."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents lists only invoice., which has real emitters (commerce.service.ts:1227, invoice-workflow.service.ts:664). That is honest. inventory.out and inventory.low also have emitters (fulfillment-routing.service.ts:1581, 1595) but could be left out.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "licensing UNVERIFIED with null body: honest. roleAccess and approvals are plausible and flagged as author judgement where appropriate. Journey matches the duties.",
+   "fix": ""
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L027",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-3011.00-L027r2.json",
+  "sha256": "c01a42fd50d0dfcd0d9fcdb6e0b0be5bde05e4e28909eaec5344dcdd031d3e35"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches the brief; lean_check prints LEAN_OK. origin/main is still 77e04ae52. Diffed r1 against r2 field by field: the only changes are batch, the revision and timing.revisionUtc fields, row 4581, and the followUp text of rows 4580, 4589, 4584, 4583 and 4592 (followups.json to followups-r2.json). O*NET facts, records, journey, roleAccess, approvals, ownedEvents and licensing are byte-identical to r1, so the r1 O*NET check stands.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "The author's correction of my r1 hold is right in part: dated follow-ups do exist in v1. Verified on origin/main: the contact form has a 'Next Scheduled Interaction' date (contact-form.tsx:699-703) stored in custom data (contact-edit.ts:25, 189-190, 235, 306); the side panel shows it with an 'Add task' button creating a task due that day (contact-detail-info.tsx:232-238, 465-477); the panel is mounted via ContactDetail from PipelineDetailPanel with onAddTask wired; fixed-offset task buttons are at contact-detail-header.tsx:176-187 (two days) and contact-detail-stats.tsx:76-81 (one day); the Customer dashboard lists due tasks (crm/dashboard/page.tsx:65, 192-210) from tasks/due scoped to the member's visible contacts (crm.controller.ts:1249-1261); /app/crm/dashboard is not in V1_HIDDEN_MODULES. My r1 wording that tasks have no due date was too broad for the side panel; my core finding stands (nextActionAt and nextActionType are set by no v1 page: client types only, plus the hidden Accounts page, v1-modules.ts:129).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Row 4581 as r2 now partial: also confirmed that the contact's Tasks page adds by title only (tasks/page.tsx:64) and edits only the title (122), and that tasks-tab-panel.tsx (free due-date field, 110-114, 296) is imported by no page. The row states these accurately and does not call any hidden capability usable. Partial with FU-ATLAS-CALL-CYCLE and FU-ATLAS-INTERACTION-LOG is the right status. No false claim found in the other rows: the revision notes that no other row, the records or the journey make a next-action claim, which matches my read.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "The other two covered rows, 4586 and 4598, stand as accepted in r1. The 0-missing rule still holds: every partial row cites something usable in v1.",
+   "fix": ""
+  }
+ ]
+}
