@@ -6,6 +6,8 @@ import {
   ForbiddenException,
   Get,
   Headers,
+  HttpException,
+  HttpStatus,
   Inject,
   Logger,
   Optional,
@@ -24,6 +26,8 @@ import type { V1HiddenModuleKey } from '@keyflow/shared';
 import { IdentityService } from './identity.service';
 import { IdentitySignupService, isEmailVerificationRequired } from './identity-signup.service';
 import { AuthSecurityService, type RateLimitRule } from './auth-security.service';
+import { TenantMfaService } from './tenant-mfa.service';
+import { AccountLockoutService } from '../../core/auth/account-lockout.service';
 import { IdentityPasswordService } from './identity-password.service';
 import { LegacyModulesService } from './legacy-modules.service';
 import { allowedCorsOrigins } from '../../core/config/runtime-urls';
@@ -218,6 +222,8 @@ export class IdentityController {
     @Inject(SupabaseAdminService) private readonly supabaseAdmin: SupabaseAdminService,
     @Inject(REDIS_CLIENT) private readonly redis: Redis,
     @Optional() @Inject(LegacyModulesService) private readonly legacyModules?: LegacyModulesService,
+    @Optional() @Inject(AccountLockoutService) private readonly accountLockout?: AccountLockoutService,
+    @Optional() @Inject(TenantMfaService) private readonly tenantMfa?: TenantMfaService,
   ) {}
 
   /**
@@ -417,8 +423,37 @@ export class IdentityController {
       await this.authSec.audit({ event: 'rate_limited', outcome: 'rate_limited', email, ip, userAgent: ua, reason: 'login' });
       throw rateErr;
     }
+    // LC-D41 Wave 41b (EG-017): Enforce progressive per-account lockout isolated
+    // from shared IP/NAT rate-limit buckets BEFORE contacting Supabase Auth.
+    if (this.accountLockout) {
+      const lockStatus = this.accountLockout.checkStatus(email);
+      if (lockStatus.locked) {
+        await this.authSec.audit({ event: 'account_locked', outcome: 'rate_limited', email, ip, userAgent: ua, reason: 'login_lockout' });
+        throw new HttpException(
+          {
+            statusCode: HttpStatus.TOO_MANY_REQUESTS,
+            code: 'ACCOUNT_LOCKED',
+            error: 'ACCOUNT_LOCKED',
+            message: 'Account is temporarily locked due to repeated failed login attempts.',
+            retryAfterSeconds: lockStatus.retryAfterSeconds,
+          },
+          HttpStatus.TOO_MANY_REQUESTS,
+        );
+      }
+    }
     try {
       const session = await this.signupSvc.signInWithPassword(email, body.password);
+      // LC-D41 Wave 41b (EG-017): When tenant TOTP MFA is enabled on the account,
+      // require a valid RFC 6238 TOTP code or single-use recovery code before
+      // issuing session tokens (checked after password verification so MFA
+      // enrollment status is never disclosed to unauthenticated callers).
+      if (this.tenantMfa) {
+        await this.tenantMfa.verifyForLogin(
+          email,
+          { totpCode: body.totpCode, recoveryCode: body.recoveryCode },
+          { ip, userAgent: ua },
+        );
+      }
       // Login deliberately leaves the logout revocation marker alone (ST-4,
       // R0-ID-F3-REVOCATION-IAT-CUTOFF). It used to delete it, because the
       // marker was a bare flag that refused every token including this fresh
@@ -435,6 +470,7 @@ export class IdentityController {
       // 'authenticated' and not audited as login_success: the 401 names why
       // (password_reset_required until a password reset after the cutoff).
       await this.refuseSessionAfterSignInCutoff(session.accessToken);
+      this.accountLockout?.recordSuccess(email);
       await this.authSec.audit({ event: 'login_success', outcome: 'success', email, ip, userAgent: ua });
       return {
         status: 'authenticated',
@@ -444,7 +480,12 @@ export class IdentityController {
       };
     } catch (err: any) {
       // D-113: the sign-in cutoff refusal is a 401, audited by its code.
-      const reason = signInCutoffRefusalCodeOf(err) ?? (err instanceof BadRequestException
+      const errResp = err instanceof HttpException ? err.getResponse() : null;
+      const errCode = errResp && typeof errResp === 'object' ? (errResp as { code?: string }).code : undefined;
+      if (errCode !== 'mfa_required') {
+        this.accountLockout?.recordFailure(email);
+      }
+      const reason = signInCutoffRefusalCodeOf(err) ?? errCode ?? (err instanceof BadRequestException
         ? (((err.getResponse() as { code?: string })?.code) ?? err.message)
         : err instanceof Error ? err.message : 'unknown');
       await this.authSec.audit({ event: 'login_failure', outcome: 'failure', email, ip, userAgent: ua, reason });
