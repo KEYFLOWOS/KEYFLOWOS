@@ -133,7 +133,7 @@ export class ReferralRewardService {
         select: { status: true, total: true },
       });
       if (now?.status === 'PAID') {
-        await this.checkAndAwardReward(businessId, reversed.contactId, now.total ?? 0, invoiceId);
+        await this.checkAndAwardReward(businessId, reversed.contactId, Number(now.total ?? 0), invoiceId);
       }
     } catch (err) {
       this.logger.warn(`D-102 referral reward reversal failed for invoice ${invoiceId}: ${(err as Error).message}`);

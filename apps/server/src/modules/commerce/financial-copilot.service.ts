@@ -583,7 +583,7 @@ export class FinancialCopilotService {
     const exp = Number(lastWeekExpenses._sum.amount ?? 0);
     const net = rev - exp;
     const outstanding = Number(outstandingInvs._sum.total ?? 0);
-    const cashPosition = (recentRev._sum.total ?? 0) - Number(recentExp._sum.amount ?? 0);
+    const cashPosition = Number(recentRev._sum.total ?? 0) - Number(recentExp._sum.amount ?? 0);
 
     // FIN8 — Pull the open finance action queue + this-week money so the
     // weekly briefing names what to chase, not just what happened.

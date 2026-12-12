@@ -268,7 +268,7 @@ function withoutViewToken<Q extends { viewToken?: string | null }>(quote: Q): Om
 
 /** Older invoices stored subtotal 0 with priced items; derive it so totals render. */
 function withLegacySubtotal<
-  T extends { subtotal: number | { toNumber(): number }; taxRate: number | null; taxAmount: number | { toNumber(): number } | null; items: Array<{ total: number | { toNumber(): number } }> },
+  T extends { subtotal: number | { toNumber(): number }; taxRate: number | null; taxAmount?: number | { toNumber(): number } | null; items: Array<{ total: number | { toNumber(): number } }> },
 >(invoice: T): T {
   if ((!Number(invoice.subtotal ?? 0) || Number(invoice.subtotal ?? 0) === 0) && invoice.items?.length > 0) {
     const computedSubtotal = invoice.items.reduce((sum, item) => sum + Number(item.total ?? 0), 0);
@@ -1229,7 +1229,7 @@ export class CommerceService {
       businessId: input.businessId,
       source: 'manual',
       quoteId: null,
-    } as InvoiceCreatedPayload);
+    } as unknown as InvoiceCreatedPayload);
     this.statsCache.invalidateCache(input.businessId);
     return invoice;
   }
@@ -1595,7 +1595,7 @@ export class CommerceService {
    */
   private static async invoiceDeleteRefusal(
     tx: Prisma.TransactionClient,
-    invoice: { id: string; businessId: string; status: string; total: number; currency: string | null },
+    invoice: { id: string; businessId: string; status: string; total: number | { toNumber(): number }; currency: string | null },
   ): Promise<string | null> {
     if (invoice.status === 'PAID' || invoice.status === 'PARTIALLY_PAID') {
       return 'Cannot delete a paid or partially paid invoice';
@@ -2182,8 +2182,8 @@ export class CommerceService {
         // while PARTIALLY_CREDITED with nothing left owing.
         if (err instanceof ConflictException) {
           const now = await reload();
-          if (now?.status === 'PAID') return now;
-          if (now && (await this.isSettledPartiallyCredited(now))) return now;
+          if (now?.status === 'PAID') return serializeInvoice(now);
+          if (now && (await this.isSettledPartiallyCredited(now))) return serializeInvoice(now);
         }
         throw err;
       }
@@ -2200,7 +2200,7 @@ export class CommerceService {
       // PARTIALLY_CREDITED with nothing owing); anything else is the 409.
       const settled = await reload();
       if (!settled) throw new NotFoundException('Invoice not found');
-      if (settled.status === 'PAID' || (await this.isSettledPartiallyCredited(settled))) return settled;
+      if (settled.status === 'PAID' || (await this.isSettledPartiallyCredited(settled))) return serializeInvoice(settled);
       throw new ConflictException(`Invoice is ${settled.status}, not PAID; reload it and try again`);
     } else {
       // Nothing left to collect (a zero-total invoice, or payment rows that
@@ -2214,7 +2214,7 @@ export class CommerceService {
         // nothing. Any other refusal is the answer.
         if (err instanceof ConflictException) {
           const now = await reload();
-          if (now?.status === 'PAID') return now;
+          if (now?.status === 'PAID') return serializeInvoice(now);
         }
         throw err;
       }
@@ -3829,13 +3829,13 @@ export class CommerceService {
       throw err;
     });
 
-    this.events.emit('quote.converted', { quote, invoice, businessId: quote.businessId } as QuoteConvertedPayload);
+    this.events.emit('quote.converted', { quote, invoice, businessId: quote.businessId } as unknown as QuoteConvertedPayload);
     this.events.emit('invoice.created', {
       invoice,
       businessId: quote.businessId,
       source: 'quote',
       quoteId: quote.id,
-    } as InvoiceCreatedPayload);
+    } as unknown as InvoiceCreatedPayload);
 
     if (quote.contactId) {
       await this.crm.logContactEvent({
@@ -4258,7 +4258,7 @@ export class CommerceService {
    * part-credited invoice to. It stays PARTIALLY_CREDITED; no credited invoice
    * is PAID.
    */
-  private async isSettledPartiallyCredited(invoice: { id: string; businessId: string; status: string; total: number; currency: string }): Promise<boolean> {
+  private async isSettledPartiallyCredited(invoice: { id: string; businessId: string; status: string; total: number | { toNumber(): number }; currency: string }): Promise<boolean> {
     if (invoice.status !== 'PARTIALLY_CREDITED') return false;
     const rows = await this.prisma.client.payment.findMany({
       where: { invoiceId: invoice.id, businessId: invoice.businessId },
@@ -5848,7 +5848,7 @@ export class CommerceService {
    */
   private static async assertTotalCoversHeldMoney(
     tx: Prisma.TransactionClient,
-    invoice: { id: string; businessId: string; currency: string | null; total: number },
+    invoice: { id: string; businessId: string; currency: string | null; total: number | { toNumber(): number } },
     newTotal: number,
   ): Promise<void> {
     const storedCents = toCents(Number(invoice.total));
@@ -5890,7 +5890,7 @@ export class CommerceService {
    */
   private async assertIssuedInvoiceAmountsRestated(
     tx: Prisma.TransactionClient,
-    invoice: { id: string; taxRate: number | null; discountType: string | null; discountValue: number | null },
+    invoice: { id: string; taxRate: number | null; discountType: string | null; discountValue: number | { toNumber(): number } | null },
     issuedAs: string,
     input: {
       items?: { description: string; quantity: number; unitPrice: number; productId?: string }[];

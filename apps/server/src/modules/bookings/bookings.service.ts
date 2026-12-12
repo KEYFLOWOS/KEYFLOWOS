@@ -1010,7 +1010,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
         // taken before the booking row the link writes (invoices, then bookings).
         if (deposit) await this.assertLinkedFinalKeepsDepositCurrency(tx, businessId, deposit, invoice);
         await tx.booking.update({ where: { id: booking.id }, data: { invoiceId: invoice.id } });
-        created = { invoice, booking: { ...booking, invoiceId: invoice.id } };
+        created = { invoice: invoice as unknown as Invoice, booking: { ...booking, invoiceId: invoice.id } };
         return {
           status: 'CREATED' as const,
           invoiceId: invoice.id,

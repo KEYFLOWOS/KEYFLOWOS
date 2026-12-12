@@ -459,7 +459,7 @@ export class KeyCortexInsightService {
             ? differenceInDays(now, lastInvoice.createdAt)
             : 0;
           if (daysSincePurchase > 30 && daysSincePurchase < 90) {
-            const avgValue = lastInvoice.total || 500;
+            const avgValue = Number(lastInvoice.total ?? 0) || 500;
             opportunities.push({
               id: `upsell-${customer.id}`,
               type: 'upsell',
