@@ -1,0 +1,146 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A068-r1",
+  "ledgerSequence": "A068",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L053",
+  "timestampUtc": "2026-12-12T08:25:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L053",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-2072.00",
+    "31-2021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-2072.00",
+      "title": "Loan Officers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L053",
+      "authorBatch": "L053",
+      "payload": {
+        "file": "LEAN-13-2072.00-L053.json",
+        "sha256": "a22b5ac5b60e7443045fe7b7aec21b80bc80a9852d6e0302539a24302d7aea9a",
+        "bytes": 32982,
+        "driveFileId": "1-YROkzP5xfUBFQRjiJnOqUX31g3rx5MW",
+        "receiptFile": "LEAN-13-2072.00-L053-receipt.json",
+        "receiptSha256": "6eb4936a1347308063b3ee9b8d6581c81ac456d71bf0c8de7acc3d33d4d82421",
+        "receiptDriveFileId": "1ciLq076RUI3HWlo2bH5DrScXGGBReUAv"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L053",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2072.00-L053-reviewer-sonnet-L053.json",
+        "sha256": "f4dbb6e1bdd1c2f727a58bd04a4034a893f800618b9e80b5a15282a9e950431c",
+        "branchPath": "reviews/LEAN/REVIEW-13-2072.00-L053-reviewer-sonnet-L053.json",
+        "driveFileId": "16ItyWCUSnTvm5kFbE9rOiz2VDdJrpExh",
+        "receiptSha256": "60641c5e0ff85152b2cd9848f6619c2beb55164e9a25d7fae1c8b8753c144ff9",
+        "receiptDriveFileId": "1KfQuA9OPz_qixwQosfw8WlZ_5RQJjAyA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time (r1), no hold. The reviewer found no holds and no false absolute claims.",
+        "minorFindings": [
+          "None on the dossier beyond PASS. The reviewer's one minor note: the settings none entry for the loan officer is author judgement, consistent with the 3413 row (generator makes no client document); not a defect."
+        ],
+        "verified": [
+          "Approvals page (verified by the reviewer on origin/main 9f09892fa7): the v1 Approvals page can raise a general request (title, description, a type from a fixed list, approvers typed as user IDs), but it carries no payload and approvers are typed as user IDs.",
+          "13-2072 keeps lending (origination, underwriting, loan account) out of scope under L014 FU-ATLAS-LOAN-ACCOUNT; no lending feature is proposed.",
+          "FU-ATLAS-ESIGN exists only as a research draft (work/rp-dossier-purpose/followups.json), as the dossier says."
+        ]
+      }
+    },
+    {
+      "id": "31-2021.00",
+      "title": "Physical Therapist Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L053",
+      "authorBatch": "L053",
+      "payload": {
+        "file": "LEAN-31-2021.00-L053.json",
+        "sha256": "81209863119fd408b1f94e500f1dda9773bd1e769ce2480c88343cc47ec808b3",
+        "bytes": 31531,
+        "driveFileId": "1O7b35lMCavC5VQQEJgF5o6ZUQKq17S_6",
+        "receiptFile": "LEAN-31-2021.00-L053-receipt.json",
+        "receiptSha256": "e08065b7c5eba178d2c697b11e4aa2d2dc95526f7bc6e5b3e9d4c21762fa9535",
+        "receiptDriveFileId": "1ku-87u_87DU0zh-c0r462SHq4lMmcA2y"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L053",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-31-2021.00-L053-reviewer-sonnet-L053.json",
+        "sha256": "1240100101ef6b4a2e2edf522a338059c42dfd0ec36cdc0cf98f892d8b78b2a3",
+        "branchPath": "reviews/LEAN/REVIEW-31-2021.00-L053-reviewer-sonnet-L053.json",
+        "driveFileId": "1wy2t9cLURYbwKSpZgL_zST2BRuFBahfD",
+        "receiptSha256": "d25b727a8cdddee2d04656e334efec942f90348811bcb32fa0215f8ebde22a59",
+        "receiptDriveFileId": "1_mI4f4cCFn8HCjh6x2gCMgT81u44vI4D",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time (r1), no hold. The reviewer found no holds and no false absolute claims.",
+        "minorFindings": [
+          "None; the reviewer recorded no minor finding."
+        ],
+        "verified": [
+          "Approvals page (verified by the reviewer on origin/main 9f09892fa7): the v1 Approvals page can raise a general request (title, description, a type from a fixed list, approvers typed as user IDs), but it carries no payload and approvers are typed as user IDs.",
+          "31-2021 proposes no clinical-record feature (D-395, D-396, OQ-A2-02, OQ-A2-03, OQ-A2-07); the clinical-core rows are missing by ruling."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L053-followups.json",
+    "sourceFile": "followups.json (batch folder L053)",
+    "sha256": "fa3a070213cfdeb5b51e9f4bf87120161ab7162af106d1e8493ec1cddb17e71a",
+    "driveFileId": "14K1GfOmn48jdyeng3HExlIjQFheO5rLe",
+    "receiptSha256": "5c2d96e05295d3286b9672f6abeff8b6855170c93d9e7f79631bb74be5f90e86",
+    "receiptDriveFileId": "16SnCIXimUuMsBTSQRBLZdXF1xdPQ3Rjo",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new row: every gap found in L053 is already drafted, planned, held for a regulated-scope owner ruling, or restricted by ruling (D-395, D-396).",
+      "The reviewer found no holds and no false absolute claims in either dossier.",
+      "Approvals page (verified by the reviewer on origin/main 9f09892fa7): the v1 Approvals page can raise a general request (title, description, a type from a fixed list, approvers typed as user IDs), but it carries no payload and approvers are typed as user IDs.",
+      "13-2072 keeps lending out of scope under L014 FU-ATLAS-LOAN-ACCOUNT.",
+      "31-2021 proposes no clinical-record feature (D-395, D-396, OQ-A2-02, OQ-A2-03, OQ-A2-07).",
+      "FU-ATLAS-ESIGN exists only as a research draft (work/rp-dossier-purpose/followups.json), as the dossier says."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 104,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A067-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 106
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

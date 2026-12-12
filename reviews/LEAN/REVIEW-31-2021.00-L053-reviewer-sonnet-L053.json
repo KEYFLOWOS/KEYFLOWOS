@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L053",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-2021.00-L053.json",
+  "sha256": "81209863119fd408b1f94e500f1dda9773bd1e769ce2480c88343cc47ec808b3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fa3a070213cfdeb5b51e9f4bf87120161ab7162af106d1e8493ec1cddb17e71a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hashes match, lean_check LEAN_OK. All 11 selected tasks, 7 hands-on tasks, 8 tools and the 'no In Demand row' claim checked against the pinned CSVs (task_statements 10171-10191, software_skills 24485-24514). D-395 and D-396 (1), (5), (7) are quoted accurately from BUILD-MAP-001.md:1400-1401; OQ-A2-02, OQ-A2-03, OQ-A2-07 are open and OQ-HB-06 is answered D-394 (a) in WORK-LEDGER. No clinical-record feature is proposed; the four clinical-core rows are missing by ruling. Product cites read on origin/main 9f09892fa7 and true, including: service with no staff member is the bookable resource (bookings.service.ts:1359-1373) and public page posts staffId || undefined (page.tsx:966); the in-app form requires a staff member (booking-form.tsx:245); Gmail composer is rich text (email-editor.tsx:146-170) and sends one message per recipient; caregiver link API and healthcare privacy consents/tier have no web caller; 10,000-char note cap; Staff preset (bookings write, settings/team/ai none) and Front desk preset; Flows, Fixed assets, Performance, Structure, Procurement and Suppliers hidden; inventory adjust at storefront write; 42-day rebook. Statuses (0 covered, 5 partial, 6 missing) are right. ownedEvents booking. is emitted. Licensing and T&T are UNVERIFIED.",
+   "fix": "none"
+  }
+ ]
+}

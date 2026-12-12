@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L053",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2072.00-L053.json",
+  "sha256": "a22b5ac5b60e7443045fe7b7aec21b80bc80a9852d6e0302539a24302d7aea9a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fa3a070213cfdeb5b51e9f4bf87120161ab7162af106d1e8493ec1cddb17e71a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hashes match, lean_check LEAN_OK. All 13 selected tasks (ids, text, importance, task_statements 2096-2112 and task_ratings rows), 9 tools and occupation_data row checked against the pinned CSVs. About 60 path:line cites read on origin/main 9f09892fa7 and found true: Approvals page form (146-155 sends title, description, type, approver IDs, no payload; type list has no loan type; 'Approver IDs' input), approval.controller create (no payload sent by page, DTO payload optional) and approve at operations write, nav-config Approvals gated on operations, ApprovalRequest.payload, Gmail send at revenue write, crm/bookings/refund/journal scopes, Contracts/Helpdesk/Marketing/Contact network/Advanced CRM/Referrals/KEY flows hidden in v1-modules, document generator operations write and Equipment Loan Agreement, authority matrix off by default, approval.created/step events emitted with no bridge pattern. Absolute claims hold (no lending feature; no v1 upload filed against a contact; network panel imported by no page). Statuses (0 covered, 9 partial, 4 missing) are right; the lending core is kept out of scope and no lending feature is proposed. ownedEvents contact., booking., approval. all have emitters. Licensing and T&T are UNVERIFIED and state nothing as fact.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The settings none entry for the loan officer is author judgement and consistent with the 3413 row (generator makes no client document); not a defect.",
+   "fix": "none"
+  }
+ ]
+}
