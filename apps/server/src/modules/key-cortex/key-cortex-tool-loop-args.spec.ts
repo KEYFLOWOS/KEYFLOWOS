@@ -44,7 +44,7 @@ describe('KeyCortexToolLoopService: malformed tool arguments never run (RR-TOOL-
       check: vi.fn().mockResolvedValue({ allowed: true }),
       recordExecution: vi.fn().mockResolvedValue(undefined),
     };
-    modelGateway = { complete: vi.fn().mockResolvedValue({ content: 'Done' }) };
+    modelGateway = { trackAndComplete: vi.fn().mockResolvedValue({ content: 'Done' }) };
     service = new KeyCortexToolLoopService(
       modelGateway,
       { client: {} } as any,
@@ -71,7 +71,7 @@ describe('KeyCortexToolLoopService: malformed tool arguments never run (RR-TOOL-
     expect(result?.actions[0].error).toBe(NOT_RUN('crm.create_contact'));
 
     // the model is told through the tool message of that call
-    const finalMessages = modelGateway.complete.mock.calls[0][0].messages as Array<Record<string, any>>;
+    const finalMessages = modelGateway.trackAndComplete.mock.calls[0][3].messages as Array<Record<string, any>>;
     const toolMessages = finalMessages.filter((m) => m.role === 'tool');
     expect(toolMessages.map((m) => m.tool_call_id)).toEqual(['tc_bad', 'tc_ok']);
     expect(JSON.parse(toolMessages[0].content)).toMatchObject({ success: false, error: NOT_RUN('crm.create_contact') });
@@ -110,7 +110,7 @@ describe('KeyCortexToolLoopService: malformed tool arguments never run (RR-TOOL-
     expect(result?.actions).toHaveLength(1);
     expect(result?.actions[0].status).toBe('error');
     expect(JSON.stringify(result)).not.toMatch(/IGNORE PREVIOUS/);
-    const finalMessages = modelGateway.complete.mock.calls[0][0].messages as Array<Record<string, any>>;
+    const finalMessages = modelGateway.trackAndComplete.mock.calls[0][3].messages as Array<Record<string, any>>;
     expect(JSON.stringify(finalMessages.filter((m) => m.role === 'tool'))).not.toMatch(/IGNORE PREVIOUS/);
   });
 });

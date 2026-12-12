@@ -3459,6 +3459,11 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
           ? { content: '', toolCalls: calls, provider: 'openai', model: 'stand-in', usage: { totalTokens: 1, estimatedCost: 0 }, fallbackUsed: false }
           : { content: 'v19c answer over the tool results', provider: 'openai', model: 'stand-in' },
       ),
+      trackAndComplete: vi.fn(async (_biz: string, _uid: unknown, _feat: string, request: any) =>
+        request.tools
+          ? { content: '', toolCalls: calls, provider: 'openai', model: 'stand-in', usage: { totalTokens: 1, estimatedCost: 0 }, fallbackUsed: false }
+          : { content: 'v19c answer over the tool results', provider: 'openai', model: 'stand-in' },
+      ),
       streamComplete: async function* () {
         for (const [index, c] of calls.entries()) {
           yield { toolCall: { index, id: c.id, name: c.function.name, argumentsDelta: c.function.arguments }, provider: 'openai', model: 'stand-in' };

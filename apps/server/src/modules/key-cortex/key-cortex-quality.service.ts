@@ -4,10 +4,8 @@
 // ============================================================
 
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
-import {
-  ModelGatewayService,
-  TaskCategory,
-} from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
+import type { TaskCategory } from '../ai/model-gateway.service';
 import { redactSensitiveText } from '../../core/security/redaction';
 import type { InputSafetyFinding } from './key-cortex-input-safety-policy';
 
@@ -34,7 +32,7 @@ const SEVERITY_RANK: Readonly<Record<'low' | 'medium' | 'high', number>> = {
  *
  * Provides thin, latency-safe safety and quality checks for KEY Cortex inputs
  * and outputs. Rule-based checks are the source of truth; an injected
- * ModelGatewayService may be used for a lightweight LLM second opinion when
+ * AiUsageService may be used for a lightweight LLM second opinion when
  * available.
  */
 @Injectable()
@@ -43,8 +41,8 @@ export class KeyCortexQualityService {
 
   constructor(
     @Optional()
-    @Inject(ModelGatewayService)
-    private readonly modelGateway?: ModelGatewayService,
+    @Inject(AiUsageService)
+    private readonly aiUsage?: AiUsageService,
   ) {}
 
   // ── Safety / input guardrails ─────────────────────────────
@@ -136,11 +134,10 @@ export class KeyCortexQualityService {
     }
 
     // Optional LLM second opinion (receives redacted text; failure leaves rule findings intact)
-    if (this.modelGateway) {
+    if (this.aiUsage) {
       try {
         const redactedForClassifier = redactSensitiveText(text);
-        const result = await this.modelGateway.complete({
-          businessId: input.businessId,
+        const result = await this.aiUsage.trackAndComplete(input.businessId, undefined, 'intent_parse', {
           taskCategory: 'classification',
           messages: [
             {

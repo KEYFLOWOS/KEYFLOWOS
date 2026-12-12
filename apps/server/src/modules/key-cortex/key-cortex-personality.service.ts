@@ -14,7 +14,7 @@ import {
   CortexSession,
 } from './key-cortex.types';
 import { BlueprintService } from '../blueprint/blueprint.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 
 // ─────────────────────────────────────────────────────────────
 // Role Expertise Mapping — each persona's module specializations
@@ -249,7 +249,7 @@ export class KeyCortexPersonalityService {
 
   constructor(
     @Optional() @Inject(BlueprintService) private readonly blueprint?: BlueprintService,
-    @Optional() @Inject(ModelGatewayService) private readonly modelGateway?: ModelGatewayService,
+    @Optional() @Inject(AiUsageService) private readonly aiUsage?: AiUsageService,
   ) {}
 
   // ── Retrieval ─────────────────────────────────────────────
@@ -282,7 +282,7 @@ export class KeyCortexPersonalityService {
     queryText: string,
     businessId: string,
   ): Promise<CortexPersona | null> {
-    if (!this.modelGateway) {
+    if (!this.aiUsage) {
       return null;
     }
 
@@ -306,8 +306,7 @@ Persona sketches:
 Respond with ONLY the persona name (lowercase). If the query is ambiguous or general, respond with "ambiguous".`;
 
     try {
-      const result = await this.modelGateway.complete({
-        businessId,
+      const result = await this.aiUsage.trackAndComplete(businessId, undefined, 'intent_parse', {
         taskCategory: 'classification',
         messages: [
           { role: 'system', content: classifierPrompt },

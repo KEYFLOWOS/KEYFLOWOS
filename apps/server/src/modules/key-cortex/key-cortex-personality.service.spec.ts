@@ -35,7 +35,7 @@ describe('KeyCortexPersonalityService', () => {
 
     it('returns the LLM-chosen persona when valid', async () => {
       const gateway = {
-        complete: vi.fn().mockResolvedValue({ content: 'titan' }),
+        trackAndComplete: vi.fn().mockResolvedValue({ content: 'titan' }),
       };
       const serviceWithGateway = new KeyCortexPersonalityService(undefined, gateway as any);
 
@@ -44,9 +44,11 @@ describe('KeyCortexPersonalityService', () => {
         'biz-1',
       );
 
-      expect(gateway.complete).toHaveBeenCalledWith(
+      expect(gateway.trackAndComplete).toHaveBeenCalledWith(
+        'biz-1',
+        undefined,
+        'intent_parse',
         expect.objectContaining({
-          businessId: 'biz-1',
           taskCategory: 'classification',
           temperature: 0,
           maxTokens: 20,
@@ -57,7 +59,7 @@ describe('KeyCortexPersonalityService', () => {
 
     it('returns null for ambiguous classifications', async () => {
       const gateway = {
-        complete: vi.fn().mockResolvedValue({ content: 'ambiguous' }),
+        trackAndComplete: vi.fn().mockResolvedValue({ content: 'ambiguous' }),
       };
       const serviceWithGateway = new KeyCortexPersonalityService(undefined, gateway as any);
 
@@ -67,7 +69,7 @@ describe('KeyCortexPersonalityService', () => {
 
     it('returns null when LLM returns an unknown persona', async () => {
       const gateway = {
-        complete: vi.fn().mockResolvedValue({ content: 'batman' }),
+        trackAndComplete: vi.fn().mockResolvedValue({ content: 'batman' }),
       };
       const serviceWithGateway = new KeyCortexPersonalityService(undefined, gateway as any);
 
@@ -77,7 +79,7 @@ describe('KeyCortexPersonalityService', () => {
 
     it('returns null when LLM call fails', async () => {
       const gateway = {
-        complete: vi.fn().mockRejectedValue(new Error('timeout')),
+        trackAndComplete: vi.fn().mockRejectedValue(new Error('timeout')),
       };
       const serviceWithGateway = new KeyCortexPersonalityService(undefined, gateway as any);
 
