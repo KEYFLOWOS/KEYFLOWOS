@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "scripts/agent-memory/next.mjs",
-  "v1_main_sha": "4225f85764dd6777cafa25a70980cb8fdbb2c7da"
+  "v1_main_sha": "d8b7f1353ef8925a8dae58f6aad5ad1552aa8674"
  },
  "actions": {
   "claude": {
@@ -556,6 +556,11 @@
     "state": "needed"
    },
    {
+    "id": "FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN",
+    "priority": "P1",
+    "state": "needed"
+   },
+   {
     "id": "FU-ATTACHED-ASSETS-DRIVE-REVIEW",
     "priority": "P1",
     "state": "not_needed"
@@ -677,6 +682,11 @@
    },
    {
     "id": "FU-ATLAS-PRESET-SCOPES",
+    "priority": "P2",
+    "state": "needed"
+   },
+   {
+    "id": "FU-ATLAS-VOICE-BOOKING-UNVERIFIED",
     "priority": "P2",
     "state": "needed"
    },
@@ -1515,7 +1525,7 @@
  "unresolvable": [],
  "counts": {
   "in_flight_open": 22,
-  "follow_ups_todo": 286,
+  "follow_ups_todo": 288,
   "owner_open": 53
  }
 }

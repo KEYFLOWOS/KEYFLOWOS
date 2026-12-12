@@ -33,7 +33,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | lane: both | 24 | 4 | 20 |
 | lane: docs | 58 | 10 | 48 |
 | lane: gate | 82 | 12 | 70 |
-| lane: server | 213 | 41 | 172 |
+| lane: server | 215 | 41 | 174 |
 | lane: web | 199 | 31 | 168 |
 | package: db | 6 | 3 | 3 |
 | package: shared | 5 | 4 | 1 |
@@ -1322,6 +1322,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-069 | One commerce insights route needs revenue read (D-100; private detail, D-24) | M2 | todo | - | - |
 | FU-QUICK-SALE-L3-LEDGER | Journey step L3 fails in the whole journey L run at web head 5b347eec3: the ledger revenue read through the order's i... | M2 | todo | - | - |
 | FU-REPORTS-ZONED-RANGE-SERVER | The reports controller reads a date-only from/to as 00:00 UTC instead of the business-zone day (root cause of live jo... | M2 | in-progress | - | - |
+| FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN | An approval meant to need a person can be completed with no person. KEY's approval_create_request and approval_decide... | M2 | todo | - | - |
 | FU-AUDIT-DECISIONS-ADMIN-SCOPE | The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861... | M2 | todo | - | - |
 | FU-CED-CUSTOM-SERVER-MERGE | Contact custom values: the server owns its own entries, merges an edit per key and keeps each stored value's type (ro... | M2 | todo | - | - |
 | FU-E4-PRIVATE-FINDING-1 | A private finding from the E4 enforcement design trace (detail with the owner, not on GitHub, D-24) | M2 | todo | - | - |
@@ -1351,6 +1352,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-102 | KEY action boundary has no reachable capability in v1 once KEY-TOOL-DOMAIN-HIDE hides its one adopted tool, and the R... | M2 | todo | - | - |
 | FU-REPORTS-ASOF-ZONED | A date-only asOf on the balance sheet and AR/AP aging is read as 00:00 UTC instead of the business-zone day (reports.... | M2 | todo | - | - |
 | GUARD-KEY-TOOL-SIGHT | Census guard that every KEY tool menu, executor and writer reads the business's tool sight (RND-I-KEY-SURFACE packet ... | M2 | in-progress | - | - |
+| FU-ATLAS-VOICE-BOOKING-UNVERIFIED | Phone receptionist booking has no caller verification: RECEPTIONIST_TOOLS offers the model bookings_create_booking wi... | M2 | todo | - | - |
 | FU-BOOKINGS-LIST-SCOPE | Pre-existing: the bookings list route checks business membership but not the module permission scope the other bookin... | M2 | todo | - | - |
 | FU-CED-SERVER-CLEAR-INTERNAL-NOTE | The server's contact update cannot empty the internal note (the web says so since FU-CONTACT-EDIT-DOOR): accept an em... | M2 | todo | - | - |
 | FU-COMMERCE-STATS-CACHE-WRITERS | Commerce stats cache: at least eight services outside the commerce service write invoice or payment rows without clea... | M2 | todo | - | - |
@@ -3459,7 +3461,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 
 ### M2 v1 follow-on: KEY's internals made safe and honest while it stays off
 
-355 of 413 packets left.
+357 of 415 packets left.
 
 - Research-recommendation packets (RR-*): tool effects declared, writes sequential, no blind retries, tenant-bound jobs, model lifecycle guarded
 - Memory packets (MEM-*): memory classes, expiry honoured, an evaluation suite
