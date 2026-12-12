@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L023",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3061.00-L023.json",
+  "sha256": "f359d061dbd5f556feb5a5b7321da7faeba117209058f99cc3549e64c6a6bcce"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 2542 says 'no supplier bill number, so a bill entered twice is not caught'. A search finds duplicate checks on main that a v1 business reaches: the Expenses page raises a 'Duplicate suspected' attention item when two listed expenses share vendor and amount (apps/web/src/app/app/expenses/page.tsx:353-366), and finance intelligence emits DUPLICATE_EXPENSE for the same vendor and amount within 3 days (apps/server/src/modules/finance/finance-intelligence.service.ts:695-725, shown on the finance intel panel, apps/web/src/app/app/finance/_intel-panel.tsx:188). They are weak (vendor text and amount, no bill number) but the absolute 'not caught' is false. The absence of a bill-number field is true (Expense schema.prisma:4932-4979 and CreateBillDto have no reference field). The same overstated premise is in the row 2542 followUp text ('bill number with duplicate warning') and in followups.json FU-ATLAS-SUPPLIER-BILL-DETAIL title.",
+   "fix": "Reword to: a bill has no field for the supplier's bill number, so the only duplicate check is a vendor-and-amount match (expenses/page.tsx:353-366; finance-intelligence.service.ts:695-725), which cannot tell two bills of the same amount from one bill entered twice. Align followups.json."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote says inventory.low and inventory.out are emitted 'only after a store order is routed or shipped (fulfillment-routing.service.ts:854; marketplace.service.ts:2461-2466)'. A search finds a third emitter: store-order.service.ts:2372 emits `inventory.${signal.type}` (low_stock, out_of_stock) after a store order is paid at checkout. The conclusion holds (no manual adjustment or set-quantity path emits; checkAndAlertReorderThreshold has only the two callers cited, so a business without store orders gets none), and 'inventory.' is a real emitter prefix, so ownedEvents is right. Repair in the same pass as the hold.",
+   "fix": "Say 'after a store order is paid, routed or shipped' and add store-order.service.ts:2372."
+  },
+  {
+   "severity": "info",
+   "text": "O*NET checked by script against the pinned CSVs: all 19 tasks (16 Core, 3 Supplemental) present, none missing or extra; id, exact text, Task Type, IM importance and both row numbers (task_statements.csv:12598-12616, task_ratings.csv IM rows) match; the 8 tools rows match software_skills.csv (occupation, category, example); relevance row 651 matches (A, 80.5).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Hidden-module handling is honest. Procurement (657-674), Suppliers (675-686), Continental operations (341-354), Contracts (558-569), Projects, Structure, Performance are in V1_HIDDEN_MODULES; no row calls any usable. 'Supplier contacts' means a contact (CRM, visible) marked Supplier (contact-relationship.ts:6, set from the bulk bar 343-347), not SupplierConnection, which is cited as hidden. The Purchasing menu entry at nav-config.ts:242 is real (module operations) and is cited only as a caveat (FU-L-044 todo, confirmed in WORK-LEDGER); no row relies on it, and the Inventory page's PO tab and create door are cited as dropped while hidden (inventory-command-center.tsx:224-226, confirmed). All 19 rows are partial, none covered; every partial rests on reachable features (expenses and bills, Inventory page and adjustments, contacts and notes, tasks, Gmail at revenue write, calendar events). No missed gap and no hidden capability rated usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Other absolute claims hold: Expense has no reference field; the bill line shape is amount, categoryId, description, taxRateId (expenses.dto.ts:3-8; CreateBillDto has no lines; the items Json passes extra keys through the API but no screen offers them); reorder suggestion uses 30 days of store order lines, 14-day lead time, fallback max(reorderAt x 3, 10) (fulfillment-routing.service.ts:2015-2045); approve and pay is one step (page.tsx:311, bills.controller.ts:51-55; status PAID/BILL/VOID). About 60 path:line cites spot-checked and all resolve. bill.created/bill.paid emit (expenses.service.ts:692, 894), expense.created at 687; bridge and ROLE_HINTS lines match; procurement., purchase_order., vendor. have no emitter on main (searched).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: modules canonical; Bookkeeper is revenue read and expenses read, Staff has settings, team and ai none (team/page.tsx:114, 160-166); Gmail send needs revenue write (commerce.controller.ts:1588-1590); approver roles and null limits are labelled author judgement; matrix off by default; licensing unknown/UNVERIFIED and ttNote is business-level only.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups. FU-ATLAS-SUPPLIER-BILL-DETAIL is new: absent from WORK-LEDGER on origin/main (hits are only FU-L-042/044/045/047) and from every followups file in L001r2 and L002-L022; nearest are BILL-PAY-APPROVAL and CHEQUE-REGISTER (L001), AGENCY-SALE (L018), EXPENSE-CLAIM (L006), none about bill number or bill lines. Premises: no bill-number field and no lines on the bill door hold; getVendorBalance match (expenses.service.ts:1057-1072) and the sidesheet writing extras after the bill (expense-form-sidesheet.tsx:499-500) are true. The one premise to fix is 'the same bill entered twice is not caught' (see hold); the bill-number idea itself stays new. FU-ATLAS-PRESET-SCOPES exists in WORK-LEDGER (todo) and the amendment's cites hold; the other referenced ids exist in earlier batches or WORK-LEDGER.",
+   "fix": "Reword the title premise as in the hold."
+  },
+  {
+   "severity": "minor",
+   "text": "Timing spans overlap the other L023 dossier; the note says so and nothing is misstated.",
+   "fix": "none"
+  }
+ ]
+}

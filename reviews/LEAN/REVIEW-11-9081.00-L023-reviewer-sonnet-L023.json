@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L023",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9081.00-L023.json",
+  "sha256": "cc40abb22de5d6dfa0852d778b4242a8c531387852f589f5744f579550b36825"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief (all three); lean_check prints LEAN_OK for both payloads. origin/main is d54df7dfe. O*NET checked by script: 24 tasks; 23 in coreDuties plus 1125 in physicalDutiesOutOfProductScope, none missing or extra; id, exact text, Task Type, IM importance and both row numbers match for all 23; 1125 (Core, 'Provide assistance to staff members by inspecting rooms, setting tables, or doing laundry', task_statements.csv:840) is excluded as physical work with no record of its own, and the inspection record it overlaps is covered by 1116, so the exclusion is allowed and justified. Tools rows match software_skills.csv; relevance row 41 matches (A, 80.3).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 23 rows are partial and none claims a hidden capability usable: Helpdesk, Events (V1.3), Expense budgets (V1.2), Fixed assets, Time tracking, Team performance, Evidence, Contracts, Campaigns, Social, pages builder, Flows, Procurement and Suppliers are all in V1_HIDDEN_MODULES and cited as hidden. The no-multi-night-stay claim holds (bookings.service.ts:1612, 1636-1640: end must fall inside one opening window), as do BookingStatus values (schema.prisma:43-50) and the absence of room units on Service. The deposit and confirmation-email rows hold (flow.listener.ts:455, transactional-email.service.ts:642-643 Gmail check). Row 1119 uses supplies as expenses and bills and a contact marked Supplier, and cites Procurement and Suppliers as hidden. No missed gap for a core duty found.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: the roleAccessNote says a non-owner manager fits Admin and the split is author judgement; approvals have null limits and cite refund, bill pay and invite as single-scope; licensing unknown/UNVERIFIED and the ttNote states nothing as law. ownedEvents booking. and bill. have real emitters (bookings.service.ts:691, 735, 1784, 1939 and others; expenses.service.ts:692, 894); the unemitted hints (reservation., guest., check_in., shift., candidate., booking.requested) were searched and have no emitter.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up amendments: FU-ATLAS-STAY-RATES (L015) and FU-ATLAS-ENGAGEMENT-RECORD (L002) are existing drafts, and the added occupancy/ADR/RevPAR report and function sheet are not already in them or in the L017, L018 or L021 amendments; cites (reports.controller.ts:73-74, 192; schema.prisma:3794-3822; commerce.controller.ts:1290-1297; calendar.controller.ts:448-450; Events hidden until V1.3) resolve. FU-ATLAS-PRESET-SCOPES amendment is covered in the other dossier's review. Row 1119 points to FU-ATLAS-SUPPLIER-BILL-DETAIL only as a referenced draft and makes no duplicate claim, so the hold on the sibling does not touch this payload.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Timing: startUtc 04:30:23 overlaps the sibling dossier's window, and the note says small corrections overlap; nothing is misstated.",
+   "fix": "none"
+  }
+ ]
+}

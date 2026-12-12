@@ -1,0 +1,145 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A038-r1",
+  "ledgerSequence": "A038",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L023",
+  "timestampUtc": "2026-12-12T04:43:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L023",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9081.00",
+    "43-3061.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9081.00",
+      "title": "Lodging Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L023",
+      "authorBatch": "L023",
+      "payload": {
+        "file": "LEAN-11-9081.00-L023.json",
+        "sha256": "cc40abb22de5d6dfa0852d778b4242a8c531387852f589f5744f579550b36825",
+        "bytes": 37763,
+        "driveFileId": "1ndlx1gRD4HFwEHGxiL0A6ilL5q5nP8as",
+        "receiptFile": "LEAN-11-9081.00-L023-receipt.json",
+        "receiptSha256": "a9d1ca4ddbe5bc601c47fdb15b57288d52a619c2b25214d610a5a9e500c9842f",
+        "receiptDriveFileId": "15Ay9yMExImK9nuvFmJv8VPeS_5Nsz1jx"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L023",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9081.00-L023-reviewer-sonnet-L023.json",
+        "sha256": "20f78c50f03d669676e31e3b589cf24800b55480801e6ce2cb5e06e1ab74e765",
+        "branchPath": "reviews/LEAN/REVIEW-11-9081.00-L023-reviewer-sonnet-L023.json",
+        "driveFileId": "1QEdIZh_hcv6wdUxnAe26rF3ReevkVd5f",
+        "receiptSha256": "ef4aae8eeee1367b4b8b8e49226b89f1df92e62c92aac361855dc993a7918309",
+        "receiptDriveFileId": "117SxURu760MTRG9vOj5yr0l5gkMh2_j2",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold. The reviewer checked all 24 O*NET tasks: 23 are core duties and task 1125 (inspecting rooms, setting tables or doing laundry) is excluded as physical work with no record of its own; the reviewer found that exclusion allowed and justified, since the inspection record it overlaps is covered by task 1116.",
+        "minorFindings": [
+          "Timing: startUtc 04:30:23 overlaps the sibling dossier's window; the notes say small corrections overlap, so nothing is misstated."
+        ]
+      }
+    },
+    {
+      "id": "43-3061.00",
+      "title": "Procurement Clerks",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L023",
+      "authorBatch": "L023",
+      "payload": {
+        "file": "LEAN-43-3061.00-L023r2.json",
+        "sha256": "409e7ce097197009dd71f868a3813b3defc7fa1f8d8e0597d52618cd3aee96dd",
+        "bytes": 45004,
+        "driveFileId": "19WK0uYEI9hbDzyDzcc6eFPcc8N9NFK82",
+        "receiptFile": "LEAN-43-3061.00-L023r2-receipt.json",
+        "receiptSha256": "543869c0d0f067446c0ff535ea94bd0bf4bce03afb0b9f2d8f2ee32ebd868d7b",
+        "receiptDriveFileId": "1rNzYAwUuX16DHBtiOjL3_logzzZ49rvd"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L023",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-3061.00-L023r2-reviewer-sonnet-L023.json",
+        "sha256": "b64caca13eee9b8b0b9f51b75820da789d9a49cdcabb852bc487caa7a77fff87",
+        "branchPath": "reviews/LEAN/REVIEW-43-3061.00-L023r2-reviewer-sonnet-L023.json",
+        "driveFileId": "13G9VhRdPTKfT-_peyx0-G-XUATkH-egY",
+        "receiptSha256": "d1aac7cda86a72b9db3262edcb1166027433358a0345e940a4aaa25c18c58057",
+        "receiptDriveFileId": "1WIWWZ3WhQgb8-Ezrb8E8bS6-FvtQdQhA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-3061.00-L023.json, sha256 f359d061dbd5f556feb5a5b7321da7faeba117209058f99cc3549e64c6a6bcce, not certified) was held by the same reviewer on row 2542, which said \"no supplier bill number, so a bill entered twice is not caught\". That was false: the Expenses page shows \"Duplicate suspected\" (expenses/page.tsx:353-366) and finance intelligence flags DUPLICATE_EXPENSE (finance-intelligence.service.ts:695-725). The author corrected it as r2 (revision {of L023, r 2, reason 'Review HOLD'}): row 2542 now states that both checks match only vendor text and amount and that both include bills; the page check sees only the 20 loaded rows, and the 3-day flag shows on /app/money/actions; status stays partial. r2 also fixes the inventory event note (a paid store order emits inventory.low_stock and inventory.out_of_stock, store-order.service.ts:2366-2372) and rewords FU-ATLAS-SUPPLIER-BILL-DETAIL as a duplicate check on the bill number. The followups were corrected the same way: followups-r2.json, recorded as LEAN-L023-followups.json, replaces r1's followups.json. The same reviewer passed r2 after a full structural r1/r2 diff. This is a pre-certification fix, not a supersession: 43-3061.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Residual: the Money hub's compact intelligence panel (/app/money) also lists open DUPLICATE_EXPENSE items (top five), so the flag is reachable there as well, not only through the panel's See all link to /app/money/actions."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-3061.00-L023-reviewer-sonnet-L023.json",
+          "result": "HOLD",
+          "sha256": "e8f3073aebfccab0e17e946453d43b446493748bcade1159670b1f2ac16a8003",
+          "payloadSha256": "f359d061dbd5f556feb5a5b7321da7faeba117209058f99cc3549e64c6a6bcce",
+          "branchPath": "reviews/LEAN/REVIEW-43-3061.00-L023-reviewer-sonnet-L023.json",
+          "driveFileId": "17pp2qWIcPnVMSDnTTMy_RbsmLciLr62b",
+          "receiptSha256": "ba5434c42976c20061d0e9ba65343209e7986c764ca1cf356bdb0551d8529abc",
+          "receiptDriveFileId": "15_Q9pEOY8IwL11yJGDqiRICIvuDIRex2"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-3061.00-L023r2-reviewer-sonnet-L023.json",
+          "result": "PASS",
+          "sha256": "b64caca13eee9b8b0b9f51b75820da789d9a49cdcabb852bc487caa7a77fff87",
+          "payloadSha256": "409e7ce097197009dd71f868a3813b3defc7fa1f8d8e0597d52618cd3aee96dd"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L023-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L023; replaces r1's followups.json: FU-ATLAS-SUPPLIER-BILL-DETAIL reworded as a duplicate check on the supplier's bill number, since vendor-and-amount duplicate checks already exist)",
+    "sha256": "e9ce4e87067f8f9d9198a33b82dc10389d14925be52b3f11e37cc045b69e32ff",
+    "driveFileId": "1hsp60Lv38blO0xl6C0Q6vdEV2BSG3g3G",
+    "receiptSha256": "e84a9a826951f4403dc2b0041276d3e26de2c17532fef688cb435837f807a58d",
+    "receiptDriveFileId": "1CTVpvc844Q8tYdnfe6EjVz62-hqOSMqZ",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 44,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A037-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 46
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L023",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3061.00-L023r2.json",
+  "sha256": "409e7ce097197009dd71f868a3813b3defc7fa1f8d8e0597d52618cd3aee96dd"
+ },
+ "supersedesReview": "REVIEW-43-3061.00-L023-reviewer-sonnet-L023.json",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match (r2 409e7ce0..., followups-r2 e9ce4e87...); lean_check prints LEAN_OK on r2. Full structural diff of r1 against r2: the only differences are batch, revision, timing.r2, the sources.product r2 note, productGaps 2542 product and followUp, productGaps 2534 and 2540 followUp (followups.json renamed followups-r2.json), roleAccessNote (same rename) and ownedEventsNote. Every change is listed in revision.changes and nothing else moved: coreDuties, tools, records, journey, every other gap row, roleAccess, approvals, ownedEvents and licensing are byte-identical, so the r1 O*NET check and hidden-module check carry over.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Row 2542 new claims, each verified on d54df7dfe: /app/money/expenses re-exports the expenses page (money/expenses/page.tsx:1); the page check keys lower-cased vendor plus amount over d.expenses (expenses/page.tsx:353-366); filterStatus defaults to '' and status is sent only when set (use-expenses-data.ts:81, 212; expenses.service.ts:384-385), so bills are included; pageSize defaults to 20 (use-expenses-data.ts:83), so the check sees only the loaded 20 rows. DUPLICATE_EXPENSE: detector has no status filter (vendor not null, take 500, pairs within 3 days; finance-intelligence.service.ts:697-725), registered at :223, run by a scheduler (finance-intelligence.scheduler.ts:55) and by POST intelligence/scan (finance.controller.ts:494-498), listed at revenue read (473-474). /app/money/actions re-exports the actions page (money/actions/page.tsx:18); the only href to it is the panel's 'See all' (_intel-panel.tsx:119; the only other hit is the page-route registry), and /app/finance/actions redirects to /app/money (next.config.ts:199-202). The limits stated (another spelling or over 3 days is missed, two real bills of one amount are flagged) follow from the code. The files named are unchanged on current origin/main.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "ownedEventsNote: store-order.service.ts:2366-2372 emits `inventory.${signal.type}` for signal types 'low_stock' and 'out_of_stock', so inventory.low_stock and inventory.out_of_stock after a store order is paid is correct; fulfillment-routing 1581, 1595 and the routed or shipped paths are unchanged, and the conclusion (no manual adjustment path emits; none without store orders, D-263 at v1-modules.ts:356-372) holds. The 'inventory.' prefix remains a real emitter prefix.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The panel's compact form on /app/money (the Money hub) also lists open DUPLICATE_EXPENSE items (top five), so the finding is reachable there as well, not only by following See all. The r2 text says it is 'listed ... on /app/money/actions, which only the panel's own See all links to', which is true and does not say it appears nowhere else; the status stays partial either way.",
+   "fix": "optional: add 'and in the panel's compact list on the Money hub'"
+  },
+  {
+   "severity": "info",
+   "text": "followups-r2.json: diff against followups.json shows only batch, revision, and FU-ATLAS-SUPPLIER-BILL-DETAIL title, source and note. The restated premise is now true (bill number absent; the two checks match only vendor text and amount, miss another spelling or date, and flag two real bills of one amount; lines hold amount, category, description and tax only). The idea stays new against WORK-LEDGER and L001r2, L002-L022 (my r1 search); the note keeps the bill-number check as an addition to the existing checks. amendsDrafts, amendsFiled, referencedNotRepeated and notDrafted are unchanged and were accepted in r1. No false claim remains.",
+   "fix": "none"
+  }
+ ]
+}
