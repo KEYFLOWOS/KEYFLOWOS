@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L096",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-1043.00-L096r2.json",
+  "sha256": "f238f71148688a615fb5177fbdef4f4d0363bb2da74ee6f2198f9dab64d7a356"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "025c70bade4b07c7dfa2f1016f57fb50fe5636b63eb169af5c519c26b60c78e9"
+ },
+ "priorReview": {
+  "file": "REVIEW-53-1043.00-L096-reviewer-sonnet-L096.json",
+  "sha256": "aa97a56c123da5304c33b82cd110a06dfaa4b57bf38b047ec736efc5dce62a53",
+  "result": "HOLD"
+ },
+ "checked": "53-1043.00 r2 delta at 3c68a23450: lean_check LEAN_OK; a key-by-key diff of r2 against r1 shows only batch, timing, toolsNote, revision and productGaps 8584, 8585, 8595, 8599, 8600, 8601, 8602 plus four roleAccess rows changed, matching the revision.changes list; the core duties, O*NET rows, journey, approvals, ownedEvents and licensing are unchanged; no truncated string; gap counts 14 partial and 1 missing re-counted. Read: calendar.controller.ts:448-451 and crm.controller.ts:1042-1045 (8595 and 8584 workarounds, 'only' removed); bookings.controller.ts:204-208 (bookings write, plan-limited), schema.prisma:3870 staffId and :3884 location, booking-form.tsx:245 (isComplete needs bookingStaffId; the form is at components/booking-form.tsx), plans.ts:341 (25 a month Free) for 8601; expenses-view.tsx:71-74 and reports/page.tsx:459 and nav-config.ts:247 with canOpenModule .every at :443-448 for 8600 and the new supervisor analytics read; nav-config.ts:216, 220, 452-454 (Sales hub door revenue) and marketplace.controller.ts:120, 153, 518 (stock reads carry no module scope) for the operator's revenue read; schema.prisma:850 and asset-registry-panel.tsx:116 for the Owner wording in 8585, 8599, 8602; followups-r2.json diff (only INCIDENT and EQUIPMENT-REGISTER text, batch, timing, revision).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired: 8595 now says an accident can be written up as the template, calendar event text or a contact note, calls it the workaround and the 'only' is gone; 8584 reads as a hazard-report-record gap; the INCIDENT amendment in followups-r2.json no longer says 'only'. 8601 missing to partial is right: a booking at bookings write names a staff member and a place (staffId, location), the in-app form requires staff, and the not-held part (emergency dispatch, vehicle, priority, response time) is stated, so partial is truthful and not covered. The minors are fixed: supervisor analytics read added and both Reports doors are stated as needing revenue and analytics read; the operator has revenue read as the Sales hub door and the storefront row says it opens no page by itself; Owner is described as free text, not a link to a member or shift.",
+   "fix": "none"
+  }
+ ]
+}

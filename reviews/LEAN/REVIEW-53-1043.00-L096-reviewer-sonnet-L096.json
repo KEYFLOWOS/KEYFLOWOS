@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L096",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-1043.00-L096.json",
+  "sha256": "2fd09e11a74cb7154186a8d126c6de7fb2cd6305e6b53c2e68a6d8d39376fda0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3c38032cd3f40ec54162250a761aec0823402120fa59ee4c9b2c050145b29d5f"
+ },
+ "checked": "53-1043.00 First-Line Supervisors of Material-Moving Machine and Vehicle Operators: lean_check LEAN_OK; all 22 task rows (17 Core, 2 Supplemental, 3 untyped Analyst tasks without ratings), the 15 listed duties' importances and rating-row cites (task_ratings.csv rows 158247-158409; 19 rated), the 7 out-of-scope entries, the selection-note ranks (8584 4.51, 8593 4.17, 8588 4.11) and all 34 software_skills rows (31231-31264) including the counts (20 logistics, 2 mobile, 12 singles), the 13 listed tools, Hot Technology (7) and In Demand (5) flags; about 95 path:line cites read at 3c68a23450; every one of the 15 productGaps rows against the code and v1-modules.ts (time_tracking, payroll, fixed_assets, performance, projects, structure, evidence, procurement, helpdesk, continental_ops, store are all deferred and not counted); Asset Registry door (business-genome-tab.tsx:160, asset-registry-panel.tsx:38, 110-117, content write via HiddenModuleWrites at business-assets.controller.ts:19, settings read nav door nav-config.ts:276-279; status ACTIVE, PENDING, EXPIRED, ARCHIVED so no out-of-service state); stock transfers keep the business total (marketplace.service.ts:3191-3196); the missing 8603 (Product has no weight, dimension or hazard field, schema.prisma:3470-3524; Shipment weight sits behind D-263; delivery notes sit in the deferred Continental operations page) and 8601 rows; the Reports door (nav-config.ts:247 module [revenue, analytics] is evaluated with .every, nav-config.ts:445); document generator rows (operations write plus settings read held by the supervisor); approvals (General and Time Off at operations write, Purchase Order at expenses write, auto-approve rule approval.controller.ts:72 and approval-request.service.ts:100-125); ownedEvents expense. (expenses.service.ts:687, bridge :43, router :25) and the no-emitter claims for calendar events, stock adjustment, transfer and dispatch.; follow-up FU-ATLAS-WAREHOUSE-DETAILS-DOOR claim and the four amendments.",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 8595 row: 'an accident can be written up only as a generated Incident Report Template (document-taxonomy.ts:282)'. The dossier's own rows and its followups.json say otherwise: a dated calendar event takes free text in its description (calendar.controller.ts:448-451; the 8584 row uses exactly this for a safety walk, and followups.json INCIDENT says 'or free text on a calendar event'), and a contact note (crm.controller.ts:1042-1045) or a General approval request description can carry the same text. The status (partial) and the gap (no accident record naming unit, operator, injured, damage, police or insurer reference) are right; only the 'only' is false.",
+   "fix": "Reword 8595 to: an accident can be written up as a generated Incident Report Template (needs operations write and the Settings door), as free text in a calendar event's description, or as a contact note; none names the machine or vehicle, operator, injured, damage, police or insurer reference or the corrective action. If the author also widens the followups.json INCIDENT sentence ('can only be ... or free text on a calendar event', minor) the followups hash changes and the review file's followupsPayload must be re-pinned."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess honesty: rows 8595 and 8600 present the Reports page (revenue and expense views, expenses by category and vendor, nav-config.ts:247) as what the product offers this role, and 8595 correctly says the door is 'revenue and analytics read'; but the Yard or warehouse supervisor is given revenue read and no analytics entry, and the nav evaluates the array with .every (nav-config.ts:445), so that role cannot open Reports as listed. 8600 does not state the analytics requirement at all.",
+   "fix": "Add analytics read for the supervisor (why: the Reports door, nav-config.ts:247) and state 'revenue and analytics read' in 8600."
+  },
+  {
+   "severity": "minor",
+   "text": "8601 says 'no v1 record sends a person or vehicle to a job or an emergency'. A Booking assigns a bookable staff member to a contact and a service with a location (Booking.staffId, location, schema.prisma:3866-3885). The gap for radio or telephone emergencies is real and 'missing' stands, but the sentence is wider than the evidence.",
+   "fix": "Say: no v1 record dispatches a person or vehicle in response to an emergency call; a booking assigns a staff member to a customer's appointment only."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 8585 and the EQUIPMENT-REGISTER amendment say an Asset Registry entry 'names no holder'; the entry has a free-text Owner field (asset-registry-panel.tsx:307-311, BusinessAsset.owner schema.prisma:850) that the dossier lists elsewhere as 'owner'. The true gap (no allocation per shift, no credential check) stands.",
+   "fix": "Say 'owner is free text, not a per-shift allocation'."
+  },
+  {
+   "severity": "minor",
+   "text": "The Forklift operator or driver role lists storefront read 'reading stock locations', but the Inventory door sits in the Sales nav section whose door is revenue (nav-config.ts:208-221), which that role is not given; the Staff preset itself holds revenue read.",
+   "fix": "Add revenue read to the operator or drop the stock-reading claim."
+  },
+  {
+   "severity": "note",
+   "text": "Verified correct: all O*NET facts; statuses of all 15 rows (8603 and 8601 missing, rest partial, none covered); stock transfers keep the total (TRANSFER_OUT and TRANSFER_IN, marketplace.service.ts:3191-3196); Asset Registry needs settings read for the Settings door (held); document generator rows rely on operations write plus settings read (held by the supervisor, not by the operator); ownedEvents 'expense.' is emitted from the v1 expense and bill path; 'dispatch.' has a router and bridge entry and no emitter; no Gmail, upload, note-field or reminder claim is made; licensing and T&T are UNVERIFIED. Follow-ups checked against WORK-LEDGER.json on origin/main 3c68a23450 (361 follow_ups) and every followups*.json in lean-L001r2 and lean-L002..L095. FU-ATLAS-WAREHOUSE-DETAILS-DOOR is new (no earlier row or amends* key names warehouse capacity or the warehouse form; WORK-LEDGER hits are FU-CATALOG-GAPS-MINORS only, unrelated) and its claim is true: inventory/page.tsx:115-131 creates and renames with window.prompt, name only; marketplace.service.ts:460-471 stores address, city, country, type, capacity; schema.prisma:5821-5832; the only senders of those fields are the /app/marketplace modal (page.tsx:296-298, route in the deferred community entry, v1-modules.ts:769) and CommerceInventoryWrapper (imported only by its test); the capacity bar is inventory-command-center.tsx:1185-1207. The ORDER-TICKET, EQUIPMENT-REGISTER and ORDER-DELIVERY amendments are additive and accurate (no earlier amendment covers cook time per item, fire time per line, per-shift allocation with a credential check, or consignment weight, size and handling class; the L041 'assigned driver' and L027 'ready' status overlap only in part). The INCIDENT amendment is additive on vehicle and machine accidents but says an accident 'can only be' a generated template or calendar free text; a contact note also holds free text (minor, see findings).",
+   "fix": "none"
+  }
+ ]
+}

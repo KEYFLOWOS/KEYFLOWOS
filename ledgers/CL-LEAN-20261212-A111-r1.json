@@ -1,0 +1,169 @@
+{
+ "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+ "admissionId": "CL-LEAN-20261212-A111-r1",
+ "ledgerSequence": "A111",
+ "program": "LC-D52a",
+ "workerName": "Claude",
+ "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L096",
+ "timestampUtc": "2026-12-12T14:35:49Z",
+ "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+ "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+ "batch": "L096",
+ "exactIdCount": 2,
+ "exactIdList": [
+  "53-1043.00",
+  "35-2015.00"
+ ],
+ "admitted": [],
+ "reversals": [],
+ "leanCertified": [
+  {
+   "id": "53-1043.00",
+   "title": "First-Line Supervisors of Material-Moving Machine and Vehicle Operators",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L096",
+   "authorBatch": "L096",
+   "payload": {
+    "file": "LEAN-53-1043.00-L096r2.json",
+    "sha256": "f238f71148688a615fb5177fbdef4f4d0363bb2da74ee6f2198f9dab64d7a356",
+    "bytes": 59438,
+    "driveFileId": "1cHUgq1SgNK8ejnHn9Qx9XVNK9qYTeYAq",
+    "receiptFile": "LEAN-53-1043.00-L096r2-receipt.json",
+    "receiptSha256": "36bc155faaa542787a47d7d13d606a1c36140572ae9debf43ea47ed270b7a152",
+    "receiptDriveFileId": "1tZK6TZ8LZ_e4CSOTAdqd3xnRXwkZlmls"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L096",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-53-1043.00-L096r2-reviewer-sonnet-L096.json",
+    "sha256": "fa88e25f1ad4778d6ad820097b5ee96c6646f6018386d97581aa5c0646d55faa",
+    "branchPath": "reviews/LEAN/REVIEW-53-1043.00-L096r2-reviewer-sonnet-L096.json",
+    "driveFileId": "1Eln73Q9nT25uXc-ytMEf9I_YL8VmziIt",
+    "receiptSha256": "bc0807e6e969d9249cadb495a058d23114d2b210f29f1615c52e5099e3d27100",
+    "receiptDriveFileId": "1QMYWZv7u0thgdYrYIoK4_BVC5KFPHH_u",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the r2 payload. The r1 payload (LEAN-53-1043.00-L096.json, sha256 2fd09e11a74cb7154186a8d126c6de7fb2cd6305e6b53c2e68a6d8d39376fda0, not certified) was held by the same reviewer: productGaps row 8595 (and row 8584 and the followups.json INCIDENT amendment) said an accident 'can be written up only as a generated Incident Report Template' (document-taxonomy.ts:282), but a calendar event description (calendar.controller.ts:448-451) or a contact note (crm.controller.ts:1042-1045) can carry it too; the status (partial) and the gap were right, only the 'only' was false. The fix: the author corrected it as r2 (revision {of L096, r 2}): rows 8595 and 8584 name all three (the generated template, calendar event text, a contact note) as workarounds, without 'only', and the INCIDENT amendment in followups-r2 says the same. The r1 minors were also fixed: row 8601 moved from missing to partial, because a booking at bookings write names a staff member and a place (Booking.staffId and location, schema.prisma:3870, 3884; the in-app form requires staff, apps/web/src/app/app/bookings/components/booking-form.tsx:245), with emergency dispatch, vehicle, priority and response time not held; an analytics read row was added for the Yard or warehouse supervisor (the Reports door needs revenue and analytics, nav-config.ts:247, 443-448); a revenue read row was added for the Forklift operator or driver as the Sales hub door to Inventory (nav-config.ts:216, 220, 452-454); rows 8585, 8599 and 8602 say the Asset Registry Owner field is free text (BusinessAsset.owner, schema.prisma:850), not linked to a member or shift. The same reviewer passed r2 (delta recheck at origin/main 3c68a23450; only the rows listed in revision.changes differ); the reviewer noted that one booking-form path is cited in short form (booking-form.tsx:245 sits at apps/web/src/app/app/bookings/components/booking-form.tsx). Gaps (from the r2 dossier): 14 partial (8584, 8593, 8586, 8585, 8594, 8589, 8599, 8592, 8597, 8595, 8601, 8596, 8602, 8600), 1 missing (8603); 0 covered. 15 kept + 7 left out = 22 O*NET tasks (17 Core, 2 Supplemental, 3 untyped Analyst tasks). Deferred modules are named deferred by the v1 gate and none is counted. Pre-certification fix, not a supersession: 53-1043.00 was never lean-certified before, so no supersedes.",
+    "minorFindings": [
+     "Reviewer minor findings on r1 (the supervisor lacked analytics read for the Reports door; 8601 was wider than the evidence, since a booking assigns a staff member and a place; the Asset Registry Owner is free text; the operator lacked the revenue door to Inventory) were fixed in r2.",
+     "Reviewer note on r2, no fix needed: one booking-form path is cited in short form (booking-form.tsx:245; the file is apps/web/src/app/app/bookings/components/booking-form.tsx)."
+    ],
+    "holdReview": {
+     "file": "REVIEW-53-1043.00-L096-reviewer-sonnet-L096.json",
+     "result": "HOLD",
+     "sha256": "aa97a56c123da5304c33b82cd110a06dfaa4b57bf38b047ec736efc5dce62a53",
+     "payloadSha256": "2fd09e11a74cb7154186a8d126c6de7fb2cd6305e6b53c2e68a6d8d39376fda0",
+     "branchPath": "reviews/LEAN/REVIEW-53-1043.00-L096-reviewer-sonnet-L096.json",
+     "driveFileId": "1eRdndBBsHK_tz69h5j67ItWHjJp_UFNJ",
+     "receiptSha256": "8a7d35e3f5aa2efa645d84ed5d1525f00330098bb70b002c4854477cbfa7f84c",
+     "receiptDriveFileId": "1nUrf6b_9wgmFGuUODEwAnW74B9rWPARR"
+    },
+    "fixReview": {
+     "file": "REVIEW-53-1043.00-L096r2-reviewer-sonnet-L096.json",
+     "result": "PASS",
+     "sha256": "fa88e25f1ad4778d6ad820097b5ee96c6646f6018386d97581aa5c0646d55faa",
+     "payloadSha256": "f238f71148688a615fb5177fbdef4f4d0363bb2da74ee6f2198f9dab64d7a356"
+    }
+   }
+  },
+  {
+   "id": "35-2015.00",
+   "title": "Cooks, Short Order",
+   "program": "LC-D52a",
+   "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L096",
+   "authorBatch": "L096",
+   "payload": {
+    "file": "LEAN-35-2015.00-L096.json",
+    "sha256": "c42a04992ac7e5c94e476bf6cd237ca3a2e242be705703f030909f9455462314",
+    "bytes": 34341,
+    "driveFileId": "1RKuXz1wbePG03dq7UredZWRXY-csLZSr",
+    "receiptFile": "LEAN-35-2015.00-L096-receipt.json",
+    "receiptSha256": "8af9c657ba7344d985442002d7035323ebdb2a7e51566e753316c8c4252b6897",
+    "receiptDriveFileId": "1LEksFShMe7fqXEyRbKK8OjniT2Jw7BVY"
+   },
+   "leanCheck": "LEAN_OK",
+   "review": {
+    "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L096",
+    "model": "claude-sonnet-5-5",
+    "result": "PASS",
+    "file": "REVIEW-35-2015.00-L096-reviewer-sonnet-L096.json",
+    "sha256": "1c2b766c5fc2f08e5c8e1e3cd2a0ed1ad74790834f3cddef0f77ef517e428977",
+    "branchPath": "reviews/LEAN/REVIEW-35-2015.00-L096-reviewer-sonnet-L096.json",
+    "driveFileId": "1VLOtD08vy2FckhW6xbjyj9rRoHCqoeUO",
+    "receiptSha256": "16a1560f9a32534fe68cd3b458965913eb467f949711134145f56a95b23024e3",
+    "receiptDriveFileId": "1WtwFBWbOpbm0YCS4g9gjeqbkZbQPU892",
+    "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+   },
+   "notes": {
+    "summary": "Certified from the original (r1) payload, which is unchanged in r2 (same sha256); the r1 PASS review is the primary review, with no hold. The batch's r2 changed only 53-1043.00 and the follow-ups file, so the same reviewer rechecked this payload against followups-r2 and passed it again (notes.confirmReview): every follow-up pointer in it (the ORDER-TICKET amendment for 2188, 2190 and 2192, the referenced earlier drafts and KP2-STORE-ENTITLEMENT-DECISION) resolves in followups-r2, whose ORDER-TICKET amendment is unchanged from followups.json. Gaps (from the dossier): 7 partial (2187, 18725, 2192, 18727, 2190, 2194, 2195), 1 missing (2188); 0 covered. 8 kept + 3 left out = 11 O*NET tasks (8 Core, 3 Supplemental). Deferred modules are named deferred by the v1 gate and none is counted.",
+    "minorFindings": [
+     "No minor finding on r1 or r2; both reviews carry notes only."
+    ],
+    "confirmReview": {
+     "file": "REVIEW-35-2015.00-L096r2-reviewer-sonnet-L096.json",
+     "result": "PASS",
+     "sha256": "4d8a17dd31ebe5ee1a13fee4daf9c25495d3fad6b0c07d885c67fd84792bfbd2",
+     "payloadSha256": "c42a04992ac7e5c94e476bf6cd237ca3a2e242be705703f030909f9455462314",
+     "followupsSha256": "025c70bade4b07c7dfa2f1016f57fb50fe5636b63eb169af5c519c26b60c78e9",
+     "branchPath": "reviews/LEAN/REVIEW-35-2015.00-L096r2-reviewer-sonnet-L096.json",
+     "driveFileId": "13b70s0ESfBWPiagtvhlhjzG_ieDMGZBa",
+     "receiptSha256": "1350f0f157396476fc2a20e8e7904448637993156ab37181a8ef2538b6c334f5",
+     "receiptDriveFileId": "1G5syxNQz8_dr9lurWrSx-HXfQ1-fFBJq",
+     "role": "confirms that the unchanged r1 payload stands with followups-r2"
+    }
+   }
+  }
+ ],
+ "followups": {
+  "file": "LEAN-L096-followups.json",
+  "sourceFile": "followups-r2.json (batch folder L096; supersedes r1's followups.json, sha256 3c38032cd3f40ec54162250a761aec0823402120fa59ee4c9b2c050145b29d5f: the FU-ATLAS-INCIDENT amendment no longer says an accident 'can only be' a template or calendar text and names the template, calendar event description and contact note, none holding unit, operator, parties, status or corrective action; the FU-ATLAS-EQUIPMENT-REGISTER amendment says the Owner field is free text, not linked to a member or shift; the row and the ORDER-TICKET and ORDER-DELIVERY amendments are unchanged)",
+  "sha256": "025c70bade4b07c7dfa2f1016f57fb50fe5636b63eb169af5c519c26b60c78e9",
+  "driveFileId": "1L2aF4TYJrZx2-MHPTfZG2WAaSNsYx-nZ",
+  "receiptSha256": "aa9421d566d2de2cddd06488bb0c74db09cae8bb0f185f3a442bce2a2bf40176",
+  "receiptDriveFileId": "1Jd_2cWNbHQc8RZDrr7WCdgVPrZ3DhaQ_",
+  "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+  "notes": [
+   "One new follow-up: FU-ATLAS-WAREHOUSE-DETAILS-DOOR (the v1 Inventory page creates a warehouse with a name only, so capacity cannot be set and the capacity bar never shows).",
+   "Four amendments: ORDER-TICKET (L027; cook time per item and fire timing); EQUIPMENT-REGISTER (L003; a machine allocated per shift to a certified operator; the Owner field is free text, not linked to a member or shift); INCIDENT (L003; vehicle and machine accidents; no record holds unit, operator, parties, status or corrective action); ORDER-DELIVERY (L006; consignment weight, size and handling class).",
+   "followups-r2 supersedes followups (sha256 3c38032cd3f40ec54162250a761aec0823402120fa59ee4c9b2c050145b29d5f); only the INCIDENT and EQUIPMENT-REGISTER amendment text changed; both r2 reviews name the followups-r2 sha256. Cites were checked at origin/main 3c68a23450."
+  ]
+ },
+ "batchNotes": [
+  "53-1043.00 r1 was held by the same reviewer (row 8595, with 8584 and the INCIDENT amendment, said an accident can be written up only as a generated Incident Report Template, but a calendar event description or a contact note can carry it too) and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. 35-2015.00 is certified from its unchanged r1 payload with the r1 PASS as the primary review; the r2 PASS, which confirms it against followups-r2, is kept as notes.confirmReview. All four reviews are kept in reviews/LEAN.",
+  "One new follow-up: FU-ATLAS-WAREHOUSE-DETAILS-DOOR (the v1 Inventory page creates a warehouse with a name only, so capacity cannot be set and the capacity bar never shows).",
+  "Four amendments: ORDER-TICKET (L027; cook time per item and fire timing); EQUIPMENT-REGISTER (L003; a machine allocated per shift to a certified operator; the Owner field is free text, not linked to a member or shift); INCIDENT (L003; vehicle and machine accidents; no record holds unit, operator, parties, status or corrective action); ORDER-DELIVERY (L006; consignment weight, size and handling class).",
+  "followups-r2 supersedes followups (sha256 3c38032cd3f40ec54162250a761aec0823402120fa59ee4c9b2c050145b29d5f); only the INCIDENT and EQUIPMENT-REGISTER amendment text changed; both r2 reviews name the followups-r2 sha256. Cites were checked at origin/main 3c68a23450."
+ ],
+ "counts": {
+  "admitted": 0,
+  "leanCertified": 2,
+  "leanCertifiedNetNew": 2,
+  "reversed": 0,
+  "netChange": 0
+ },
+ "baseline": {
+  "before": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 190,
+   "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A110-r1"
+  },
+  "after": {
+   "combined": 705,
+   "depthCertified": 21,
+   "leanCertified": 192
+  },
+  "denominator": 2211
+ },
+ "truthBoundaries": {
+  "selfAdmission": false,
+  "selfReview": false,
+  "employerValidated": false,
+  "implementationClaimed": false,
+  "peerFilesModified": false,
+  "payloadsEdited": false
+ }
+}

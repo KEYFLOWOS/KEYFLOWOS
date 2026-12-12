@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L096",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2015.00-L096.json",
+  "sha256": "c42a04992ac7e5c94e476bf6cd237ca3a2e242be705703f030909f9455462314"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "3c38032cd3f40ec54162250a761aec0823402120fa59ee4c9b2c050145b29d5f"
+ },
+ "checked": "35-2015.00 Cooks, Short Order: lean_check LEAN_OK; all 11 task statements, task types (8 Core, 3 Supplemental), 8 importances and rating-row cites, the 3 out-of-scope tasks (2189 4.54, 18726 4.43, 2191 4.73), the selection-note rankings and the 5 software_skills rows (25241-25245, none Hot or In Demand) re-read from the pinned CSVs; about 60 path:line cites read with git show 3c68a23450:<path> (origin/main equals the author commit); every row status; the v1-modules.ts gate rows (store D-263, evidence, procurement, automations, key_flows); Free-plan stock claim (warehouse create is behind RequirePlanLimit('warehouses'), Free = 0, marketplace.controller.ts:126, plans.ts:357, subscriptions.service.ts:463-466; the only server warehouse create is marketplace.service.ts:461, and the web 'Main' warehouse goes through the same door); quick sale and store order gate; the repeated searches (haccp, food safety, temperature log, hot holding, use-by, batch and lot, kitchen display and ticket, tendered, change due) all return 0 hits on that commit; recordedBy appears in apps/web/src only in a test; ownedEvents invoice. (commerce.service.ts:1227, bridge :75, router :27) and the claims that payment. is emitted only by connectors and restaurant. and shift. have no emitter; document generator role handling (operations write at documents.controller.ts:21 plus settings read for the nav door; the cook holds operations read only and the dossier relies on the generator only for the owner or head cook); refund approval claim (nothing in the refund route or markPaymentRefunded reads an approval); compared with the L089 35-2014.00 r2 rows.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All O*NET facts verified against the pinned CSVs (task_statements.csv:11019-11029, importances at task_ratings.csv rows 96201-96291, software_skills.csv:25241-25245). Every product row status is truthful: no row is covered, 2188 is correctly missing (no per-line start or ready time; Product.duration is the only time on a product, schema.prisma:3477, the Product model has no other time field), and the rest are partial with the gap named. Hidden modules (Evidence, Flows and automations, Procurement, Suppliers, Continental operations, Store) are marked not counted, none is called unreachable. Role access is honest: the Staff preset (settings, team, ai none; bookings write; others read; team/page.tsx:114, 126) is described correctly, the cook is not given the document generator, and the head cook has operations write and settings read. ownedEvents 'invoice.' has a real v1 emitter. Licensing and T&T are UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Absolute claims tested and true on 3c68a23450: 'a diner on the Free plan keeps no stock at all' (warehouses 0, create refused by the plan guard); 'diner' and 'short order' are not onboarding keywords (industry-templates.ts:139, 157, 193-196); 'payment.' emitted only by connectors (paypal, stripe, wipay, quickbooks, xero); quick sale takes cash or bank_transfer only (quick-sale.service.ts:100-103); No claim of 'no note field', 'no reminders' or 'no upload' appears.",
+   "fix": "none"
+  }
+ ]
+}

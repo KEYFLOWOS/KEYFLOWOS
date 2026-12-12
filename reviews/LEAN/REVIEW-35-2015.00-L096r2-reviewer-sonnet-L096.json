@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L096",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2015.00-L096.json",
+  "sha256": "c42a04992ac7e5c94e476bf6cd237ca3a2e242be705703f030909f9455462314"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "025c70bade4b07c7dfa2f1016f57fb50fe5636b63eb169af5c519c26b60c78e9"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-2015.00-L096-reviewer-sonnet-L096.json",
+  "sha256": "1c2b766c5fc2f08e5c8e1e3cd2a0ed1ad74790834f3cddef0f77ef517e428977",
+  "result": "PASS"
+ },
+ "checked": "35-2015.00 r2 confirmation: the payload hash is still c42a0499... (unchanged, my r1 review of it stands); every follow-up pointer in it (ORDER-TICKET amendment with 2188, 2190, 2192; the referenced L001, L003, L004, L005, L006, L023, L027, L028, L031, L035, L046, L059 drafts and KP2-STORE-ENTITLEMENT-DECISION) resolves against followups-r2.json, whose ORDER-TICKET amendment is unchanged from followups.json (only INCIDENT, EQUIPMENT-REGISTER, batch, timing and revision differ, and those concern 53-1043.00).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 payload stands with followups-r2.json; no change affects 35-2015.00.",
+   "fix": "none"
+  }
+ ]
+}
