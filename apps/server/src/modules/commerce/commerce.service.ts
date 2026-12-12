@@ -266,76 +266,6 @@ function withoutViewToken<Q extends { viewToken?: string | null }>(quote: Q): Om
   return served as Omit<Q, 'viewToken'>;
 }
 
-type SerializedQuoteItem<T> = Omit<T, 'unitPrice' | 'total'> & { unitPrice: number; total: number };
-type SerializedQuote<T> = Omit<T, 'subtotal' | 'taxAmount' | 'discountValue' | 'discountAmount' | 'total' | 'items'> & {
-  subtotal: number;
-  taxAmount?: number | null;
-  discountValue?: number | null;
-  discountAmount?: number | null;
-  total: number;
-} & (T extends { items: Array<infer I> }
-  ? { items: Array<SerializedQuoteItem<I>> }
-  : T extends { items?: Array<infer I> }
-    ? { items?: Array<SerializedQuoteItem<I>> }
-    : Record<never, never>);
-
-function serializeQuoteItem<T extends { unitPrice?: unknown; total?: unknown }>(item: T): SerializedQuoteItem<T> {
-  const needsUnitPrice = item.unitPrice !== undefined && typeof item.unitPrice !== 'number';
-  const needsTotal = item.total !== undefined && typeof item.total !== 'number';
-  if (!needsUnitPrice && !needsTotal) {
-    return item as unknown as SerializedQuoteItem<T>;
-  }
-  return {
-    ...item,
-    ...(item.unitPrice !== undefined ? { unitPrice: Number(item.unitPrice) } : {}),
-    ...(item.total !== undefined ? { total: Number(item.total) } : {}),
-  } as unknown as SerializedQuoteItem<T>;
-}
-
-function serializeQuote<
-  T extends {
-    subtotal?: unknown;
-    taxAmount?: unknown;
-    discountValue?: unknown;
-    discountAmount?: unknown;
-    total?: unknown;
-    items?: Array<{ unitPrice?: unknown; total?: unknown }>;
-  },
->(quote: T): SerializedQuote<T> {
-  const needsSubtotal = quote.subtotal !== undefined && typeof quote.subtotal !== 'number';
-  const needsTax = quote.taxAmount !== undefined && quote.taxAmount !== null && typeof quote.taxAmount !== 'number';
-  const needsDiscountVal =
-    quote.discountValue !== undefined && quote.discountValue !== null && typeof quote.discountValue !== 'number';
-  const needsDiscountAmt =
-    quote.discountAmount !== undefined && quote.discountAmount !== null && typeof quote.discountAmount !== 'number';
-  const needsTotal = quote.total !== undefined && typeof quote.total !== 'number';
-  let serializedItems: Array<SerializedQuoteItem<{ unitPrice?: unknown; total?: unknown }>> | undefined;
-  let itemsChanged = false;
-  if (Array.isArray(quote.items)) {
-    serializedItems = quote.items.map((item) => {
-      const next = serializeQuoteItem(item);
-      if (next !== (item as unknown)) itemsChanged = true;
-      return next;
-    });
-  }
-  if (!needsSubtotal && !needsTax && !needsDiscountVal && !needsDiscountAmt && !needsTotal && !itemsChanged) {
-    return quote as unknown as SerializedQuote<T>;
-  }
-  return {
-    ...quote,
-    ...(quote.subtotal !== undefined ? { subtotal: Number(quote.subtotal) } : {}),
-    ...(quote.taxAmount !== undefined ? { taxAmount: quote.taxAmount != null ? Number(quote.taxAmount) : null } : {}),
-    ...(quote.discountValue !== undefined
-      ? { discountValue: quote.discountValue != null ? Number(quote.discountValue) : null }
-      : {}),
-    ...(quote.discountAmount !== undefined
-      ? { discountAmount: quote.discountAmount != null ? Number(quote.discountAmount) : null }
-      : {}),
-    ...(quote.total !== undefined ? { total: Number(quote.total) } : {}),
-    ...(itemsChanged && serializedItems ? { items: serializedItems } : {}),
-  } as unknown as SerializedQuote<T>;
-}
-
 /** Older invoices stored subtotal 0 with priced items; derive it so totals render. */
 function withLegacySubtotal<
   T extends { subtotal: number; taxRate: number | null; taxAmount: number | null; items: Array<{ total: number }> },
@@ -7085,4 +7015,74 @@ export class CommerceService {
 
     return { dismissed: true, claimId: claim.id, invoiceId: claim.invoiceId };
   }
+}
+
+type SerializedQuoteItem<T> = Omit<T, 'unitPrice' | 'total'> & { unitPrice: number; total: number };
+type SerializedQuote<T> = Omit<T, 'subtotal' | 'taxAmount' | 'discountValue' | 'discountAmount' | 'total' | 'items'> & {
+  subtotal: number;
+  taxAmount?: number | null;
+  discountValue?: number | null;
+  discountAmount?: number | null;
+  total: number;
+} & (T extends { items: Array<infer I> }
+  ? { items: Array<SerializedQuoteItem<I>> }
+  : T extends { items?: Array<infer I> }
+    ? { items?: Array<SerializedQuoteItem<I>> }
+    : Record<never, never>);
+
+function serializeQuoteItem<T extends { unitPrice?: unknown; total?: unknown }>(item: T): SerializedQuoteItem<T> {
+  const needsUnitPrice = item.unitPrice !== undefined && typeof item.unitPrice !== 'number';
+  const needsTotal = item.total !== undefined && typeof item.total !== 'number';
+  if (!needsUnitPrice && !needsTotal) {
+    return item as unknown as SerializedQuoteItem<T>;
+  }
+  return {
+    ...item,
+    ...(item.unitPrice !== undefined ? { unitPrice: Number(item.unitPrice) } : {}),
+    ...(item.total !== undefined ? { total: Number(item.total) } : {}),
+  } as unknown as SerializedQuoteItem<T>;
+}
+
+function serializeQuote<
+  T extends {
+    subtotal?: unknown;
+    taxAmount?: unknown;
+    discountValue?: unknown;
+    discountAmount?: unknown;
+    total?: unknown;
+    items?: Array<{ unitPrice?: unknown; total?: unknown }>;
+  },
+>(quote: T): SerializedQuote<T> {
+  const needsSubtotal = quote.subtotal !== undefined && typeof quote.subtotal !== 'number';
+  const needsTax = quote.taxAmount !== undefined && quote.taxAmount !== null && typeof quote.taxAmount !== 'number';
+  const needsDiscountVal =
+    quote.discountValue !== undefined && quote.discountValue !== null && typeof quote.discountValue !== 'number';
+  const needsDiscountAmt =
+    quote.discountAmount !== undefined && quote.discountAmount !== null && typeof quote.discountAmount !== 'number';
+  const needsTotal = quote.total !== undefined && typeof quote.total !== 'number';
+  let serializedItems: Array<SerializedQuoteItem<{ unitPrice?: unknown; total?: unknown }>> | undefined;
+  let itemsChanged = false;
+  if (Array.isArray(quote.items)) {
+    serializedItems = quote.items.map((item) => {
+      const next = serializeQuoteItem(item);
+      if (next !== (item as unknown)) itemsChanged = true;
+      return next;
+    });
+  }
+  if (!needsSubtotal && !needsTax && !needsDiscountVal && !needsDiscountAmt && !needsTotal && !itemsChanged) {
+    return quote as unknown as SerializedQuote<T>;
+  }
+  return {
+    ...quote,
+    ...(quote.subtotal !== undefined ? { subtotal: Number(quote.subtotal) } : {}),
+    ...(quote.taxAmount !== undefined ? { taxAmount: quote.taxAmount != null ? Number(quote.taxAmount) : null } : {}),
+    ...(quote.discountValue !== undefined
+      ? { discountValue: quote.discountValue != null ? Number(quote.discountValue) : null }
+      : {}),
+    ...(quote.discountAmount !== undefined
+      ? { discountAmount: quote.discountAmount != null ? Number(quote.discountAmount) : null }
+      : {}),
+    ...(quote.total !== undefined ? { total: Number(quote.total) } : {}),
+    ...(itemsChanged && serializedItems ? { items: serializedItems } : {}),
+  } as unknown as SerializedQuote<T>;
 }

@@ -367,11 +367,11 @@ describe('GDPR forget purge is honest (CF-48, D-25)', () => {
   });
 
   it('invoices, quotes and bookings are intact and still reference the contact', async () => {
-    const inv = await db.$queryRawUnsafe(`SELECT contact_id, total, deleted_at FROM invoices WHERE id = $1`, ID.inv);
-    const quote = await db.$queryRawUnsafe(`SELECT contact_id, total, deleted_at FROM quotes WHERE id = $1`, ID.quote);
+    const inv: Array<{ contact_id: string; total: unknown; deleted_at: Date | null }> = await db.$queryRawUnsafe(`SELECT contact_id, total, deleted_at FROM invoices WHERE id = $1`, ID.inv);
+    const quote: Array<{ contact_id: string; total: unknown; deleted_at: Date | null }> = await db.$queryRawUnsafe(`SELECT contact_id, total, deleted_at FROM quotes WHERE id = $1`, ID.quote);
     const booking = await db.$queryRawUnsafe(`SELECT contact_id, deleted_at FROM bookings WHERE id = $1`, ID.booking);
-    expect(inv).toEqual([{ contact_id: ID.subject, total: 120, deleted_at: null }]);
-    expect(quote).toEqual([{ contact_id: ID.subject, total: 80, deleted_at: null }]);
+    expect(inv.map((r) => ({ ...r, total: Number(r.total) }))).toEqual([{ contact_id: ID.subject, total: 120, deleted_at: null }]);
+    expect(quote.map((r) => ({ ...r, total: Number(r.total) }))).toEqual([{ contact_id: ID.subject, total: 80, deleted_at: null }]);
     expect(booking).toEqual([{ contact_id: ID.subject, deleted_at: null }]);
   });
 
