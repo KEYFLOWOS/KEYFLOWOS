@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A089-r1",
+  "ledgerSequence": "A089",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L074",
+  "timestampUtc": "2026-12-12T11:17:14Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L074",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1081.00",
+    "29-1041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1081.00",
+      "title": "Logisticians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L074",
+      "authorBatch": "L074",
+      "payload": {
+        "file": "LEAN-13-1081.00-L074r2.json",
+        "sha256": "eb2fc7c8a6d19ea37263c4106814cbf61373cd93380dac2b44a0544188807c75",
+        "bytes": 47851,
+        "driveFileId": "1k1jQ4ckL-F78N2J-oQAF2RrgWU_kHoTq",
+        "receiptFile": "LEAN-13-1081.00-L074r2-receipt.json",
+        "receiptSha256": "a028c00bcd11de836fc0aa649e5b517d751ccf61a86e8a79faefcef0f493ab49",
+        "receiptDriveFileId": "1fbX6aES2qI34NM3ZK37lRIufBVjkPa4H"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L074",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1081.00-L074r2-reviewer-sonnet-L074.json",
+        "sha256": "c6c4f6bc0a4a11defd5302b5cd346641ad930bd9f4feb1f2799f6a15ac9b018f",
+        "branchPath": "reviews/LEAN/REVIEW-13-1081.00-L074r2-reviewer-sonnet-L074.json",
+        "driveFileId": "1AFTQU8920TNwFlpRYoNtes0JcxoYirck",
+        "receiptSha256": "55303e0c60279c2070250213a9ffabb89a6fab97404da7b2772309f380f6604b",
+        "receiptDriveFileId": "1t_Bwjv7qHowW6KLBS4rji4z8binqHUJ8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-1081.00-L074.json, sha256 c9edb527469ff16026a217606d14143b2d4a3760de3e3c74599117f3195405e8, not certified) was held by the same reviewer: row 8939's productGaps text was cut off at the front by a generator bug (it began mid-sentence with an unmatched bracket), never said what v1 holds for directing team activities and tracking assignments, and cited no covered path:line, so its partial status could not be checked. The fix: the author corrected it as r2 (revision {of L074, r 2}): row 8939 is rewritten whole, stating what v1 holds (team invite and per-module levels, bookings with a staff member, calendar events marked done, contact tasks) with path:line cites, then what is not held; status stays partial. The reviewer's truncation scan of every string over 80 characters in all three r2 files found nothing else cut. The r1 minor findings were fixed: the warehouse or delivery worker gets revenue read, since the Inventory page sits in the Sales hub (nav-config.ts:216, 220); row 8943 now says shipping zones are in the public site payload (site.service.ts:206, 283) and are charged only in store checkout (store-order.service.ts:717-719), not by quotes; row 8937 is softened (a review meeting can be held as a calendar event, which records the meeting but not the targets or results); MD-PARTY-ROLES-DESIGN is called the nearest-fit plan item (row 8932). The same reviewer passed r2 by field-by-field diff on origin/main 2476b5bfb (only the rows listed in revision.changes differ). Gaps: 0 covered, 11 partial, 1 missing (8937). Pre-certification fix, not a supersession: 13-1081.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer optional note on r1, not applied: the toolsNote 'Left out' list omits IBM Power Systems, PowerPoint, Word and Access (no effect on the nine kept tool rows). Reviewer minor note on r2, no action needed: row 8939's 'Not held' part names a task with an assignee from a v1 page, while the row also names the calendar event and booking as holders of dated work, which is accurate."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1081.00-L074-reviewer-sonnet-L074.json",
+          "result": "HOLD",
+          "sha256": "a66decc67d558de6f825c29ff8aec8bb3ef02a2e9e2798312db2f19d8f6f79d9",
+          "payloadSha256": "c9edb527469ff16026a217606d14143b2d4a3760de3e3c74599117f3195405e8",
+          "branchPath": "reviews/LEAN/REVIEW-13-1081.00-L074-reviewer-sonnet-L074.json",
+          "driveFileId": "10XQc2yrDygEH5KmUfHqnHflNtdhBKDpe",
+          "receiptSha256": "77537e95017bf450f8e022ad01f6416290ddb1147e9463b48cbf66eac84b3bd8",
+          "receiptDriveFileId": "1ykD0emnmmnFq0galwo-j_Sx1faOjvW1T"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1081.00-L074r2-reviewer-sonnet-L074.json",
+          "result": "PASS",
+          "sha256": "c6c4f6bc0a4a11defd5302b5cd346641ad930bd9f4feb1f2799f6a15ac9b018f",
+          "payloadSha256": "eb2fc7c8a6d19ea37263c4106814cbf61373cd93380dac2b44a0544188807c75"
+        }
+      }
+    },
+    {
+      "id": "29-1041.00",
+      "title": "Optometrists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L074",
+      "authorBatch": "L074",
+      "payload": {
+        "file": "LEAN-29-1041.00-L074r2.json",
+        "sha256": "684d790176bae98175031e89372cba6f292fd3a21a4c3d4c28dd283c647f4ef2",
+        "bytes": 40767,
+        "driveFileId": "10ffXB4InCbOCChIbSSPFPrMIlKeG0TP3",
+        "receiptFile": "LEAN-29-1041.00-L074r2-receipt.json",
+        "receiptSha256": "6817020c2d0ce71432a5846e3ce4e614524f1a215aba5c74c33af59548bdbd66",
+        "receiptDriveFileId": "1wpPSXZaAWLdROW1dp3QgKTe4P7MF8Tk_"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L074",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1041.00-L074r2-reviewer-sonnet-L074.json",
+        "sha256": "70acef570e4a5bba10d139bcb72b31797c3f9d66ec085b2f55cab3fd80ce85e6",
+        "branchPath": "reviews/LEAN/REVIEW-29-1041.00-L074r2-reviewer-sonnet-L074.json",
+        "driveFileId": "1upb5DP9auJVA80IzHnSpTyIfNJR7rUml",
+        "receiptSha256": "4adff88d851272e838f89e9e9f7fc771abb0b91f72c9c8846aeff18d0bccd36f",
+        "receiptDriveFileId": "1NWCn2ZclLtk0132cV1gnJ-C09_-K2Qcy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-1041.00-L074.json, sha256 4b727968e223668fb493d4f762613602278a6b25d73dfae2f5ec3982cb73df38, not certified) passed review first time with three minor findings; the author reissued it as r2 (revision {of L074, r 2}) to fix them: the scope statement and the shared followUp text of nine rows now apply D-395 as the restrictive default until the owner rules, so the L067 FU-ATLAS-OPTICAL-DISPENSARY-SCOPE question stays open and is not pre-answered; row 337's recall interval is hedged and marked UNVERIFIED; MD-PARTY-ROLES-DESIGN is called the nearest-fit plan item (rows 344 and 342). The same reviewer passed r2 by field-by-field diff on origin/main 2476b5bfb (only the rows listed in revision.changes differ). Gaps: 0 covered, 6 partial, 4 missing; the four missing rows are clinical (338, 340, 343, 345) and are missing under D-395 and D-396 (1); no clinical feature is proposed. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1041.00 was never lean-certified before.",
+        "minorFindings": [
+          "All three reviewer minor notes on r1 (the amendment pre-answering the L067 scope question, the unhedged recall interval in row 337, MD-PARTY-ROLES-DESIGN as an exact plan item) were fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1041.00-L074-reviewer-sonnet-L074.json",
+          "result": "PASS",
+          "sha256": "95812ddc5bfcc916ad8293bf8c304340072cbdf7510eb1ce23a80e1815e19d04",
+          "payloadSha256": "4b727968e223668fb493d4f762613602278a6b25d73dfae2f5ec3982cb73df38",
+          "branchPath": "reviews/LEAN/REVIEW-29-1041.00-L074-reviewer-sonnet-L074.json",
+          "driveFileId": "1GXfOUDvmFeh4_6DyXwCvjidDw4AvMhfu",
+          "receiptSha256": "7cb4720afa1acd99088cfd213de211450bcbd3c64f9460591ed2c0d168475b43",
+          "receiptDriveFileId": "1gfUAu0NZsAb5_qJ9trPDB5K7gDYH1Q0T",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1041.00-L074r2-reviewer-sonnet-L074.json",
+          "result": "PASS",
+          "sha256": "70acef570e4a5bba10d139bcb72b31797c3f9d66ec085b2f55cab3fd80ce85e6",
+          "payloadSha256": "684d790176bae98175031e89372cba6f292fd3a21a4c3d4c28dd283c647f4ef2"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L074-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L074; supersedes r1's followups.json: only the FU-ATLAS-OPTICAL-DISPENSARY-SCOPE amendment is reworded so it no longer pre-answers the open L067 question, plus the batch label; FU-ATLAS-SERVICE-LEVEL-REVIEW, ITEM-CUSTODY and REBOOK-INTERVAL are unchanged)",
+    "sha256": "cb107106f6c570a78c40ae3cf4a1d31d7f56696256075b55c68c4d62f520c4fe",
+    "driveFileId": "1ramvA1_d5iCVQvc3oCFV40jQlIYutlgO",
+    "receiptSha256": "6d61296c3e0722a1797d643f8bf8720e498469f0ad207bfd217ff5d0b46471a7",
+    "receiptDriveFileId": "1SEuvJS2sCY31H_aowxwvOqxnSy_UzPDf",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up row, FU-ATLAS-SERVICE-LEVEL-REVIEW (lane both, size M, P3), verified new against WORK-LEDGER (origin/main 2476b5bfb) and every lean followups file; FU-ATLAS-QUOTE-REVIEW (L036) covers quotes and H1-E1-SLA-WATCHER watches import orders only.",
+      "Three additive amendments: FU-ATLAS-ITEM-CUSTODY (bulk client stock held for an owner, with the owner-scope question), FU-ATLAS-REBOOK-INTERVAL (eye-care recalls in months and consent-only reminders, stated as a requirement, not as current code) and FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067; the examining practice, question left open; reworded in r2); the reviewer found all three additive."
+    ]
+  },
+  "batchNotes": [
+    "13-1081.00 r1 was held (row 8939's productGaps text was cut at the front by a generator bug, never said what v1 holds and cited no covered path:line) and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview. 29-1041.00 r1 passed with minor notes and was reissued as r2 (D-395 applied as the restrictive default until the owner rules, row 337 hedged, nearest-fit wording); its entry keeps the r1 PASS review as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "One new follow-up row, FU-ATLAS-SERVICE-LEVEL-REVIEW (lane both, M, P3); three additive amendments, FU-ATLAS-ITEM-CUSTODY (bulk client stock, owner-scope question), FU-ATLAS-REBOOK-INTERVAL (eye-care recalls in months, consent-only reminders, stated as a requirement) and FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (the examining practice, question left open). followups-r2.json supersedes followups.json and is recorded as LEAN-L074-followups.json. Cites were checked at origin/main 2476b5bfb."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 146,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A088-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 148
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

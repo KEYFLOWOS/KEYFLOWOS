@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L074",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1041.00-L074.json",
+  "sha256": "4b727968e223668fb493d4f762613602278a6b25d73dfae2f5ec3982cb73df38"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fe1af0e217b8b03afc117c4296b87ca354cf06ff27ef1bc3fccf76bf5f53a0e0"
+ },
+ "checked": "lean_check.py printed LEAN_OK. All 10 task rows and IM ratings, the 9 tool rows, the sixteen Medical software row list, the In Demand and Hot Technology claims and the left-out counts match the pinned O*NET 31.0 CSVs. Cites re-read on origin/main 2476b5bfb: D-395 and D-396 (1), (5) text at BUILD-MAP-001.md:1400-1401 is real and quoted accurately; OQ-A2-03, -06 and -07 are at WORK-LEDGER.json:9188, 9212, 9220 (owner_queue, restrictive default); no clinical feature is proposed and the four clinical rows are missing by ruling; the healthcare privacy tier and consent routes have no web caller; booking.created/confirmed/completed are emitted and forwarded; rebook obligation is fixed at 42 days (bookings.service.ts:87, 524-528, 726); review-request email 3 days after a completed booking (review-solicitation.service.ts:38-44, 144); rich-text composer (email-editor.tsx, used at compose-modal.tsx:719); the operations role is none and no row uses the document generator; the optional upload claim is limited to the D-395 quotation.",
+ "result": "PASS",
+ "findings": [],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "The REBOOK-INTERVAL and OPTICAL-DISPENSARY-SCOPE amendments say an optometry practice is a healthcare business under D-395 'without any further ruling'. D-395 does not define which businesses are healthcare, and L067's open question (1) asks exactly whether an optical business is one. The scopeStatement hedges ('in that sense'); the amendment does not. It reads as pre-answering part of the open question although the open part is correctly left open.",
+   "fix": "Reword the amendment as the author's reading: 'an examining practice reads as a healthcare business under D-395; the owner ruling on L067 should confirm it'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 337 states 'far sooner than an eye-examination recall' as fact; the interval is trade practice and is marked UNVERIFIED only in the Recall record.",
+   "fix": "Mark it UNVERIFIED in the row."
+  },
+  {
+   "severity": "minor",
+   "text": "MD-PARTY-ROLES-DESIGN (PROGRAMME-PLAN-001.json:16716) is about care and payer party roles; citing it for the patient-to-surgeon contact link (rows 342, 344) is the nearest planned item, not an exact one.",
+   "fix": "Say 'nearest planned item'."
+  }
+ ],
+ "followupVerdicts": "FU-ATLAS-SERVICE-LEVEL-REVIEW: new and not a duplicate. A search of WORK-LEDGER.json (361 follow_ups, in_flight, owner_queue) and every followups*.json in /home/user/work/lean-L0* for service level, SLA, scorecard, performance review and agreed levels finds no existing row; FU-ATLAS-QUOTE-REVIEW (L036) is about quotes and H1-E1-SLA-WATCHER (PROGRAMME-PLAN-001.json:1273, todo) watches import orders only. Row shape, lane both, size M, P3 are valid. Amendments are additive: FU-ATLAS-ITEM-CUSTODY adds bulk client stock with an owner; the L021, L042, L047, L049 and L073 amendments (hotel safe, claim checks, mail scans, tributes, office counts) do not cover owner-scoped bulk stock, so no duplicate. FU-ATLAS-REBOOK-INTERVAL adds months-scale recalls and consent-only reminders; the consent claim matches the plan scope of H1-E2-AFTERCARE-TRIGGERS (PROGRAMME-PLAN-001.json:1624, todo) and is stated as a requirement, not as current code (today's booking reminder email has no consent gate and the dossier does not claim one). FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067) is cited with OQ-A2-06 and not reopened (see the minor finding on wording). Every referenced draft id exists in an earlier followups file or the WORK-LEDGER and none is a withdrawn row."
+}

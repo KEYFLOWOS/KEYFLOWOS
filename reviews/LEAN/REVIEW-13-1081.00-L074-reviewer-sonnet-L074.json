@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L074",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1081.00-L074.json",
+  "sha256": "c9edb527469ff16026a217606d14143b2d4a3760de3e3c74599117f3195405e8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fe1af0e217b8b03afc117c4296b87ca354cf06ff27ef1bc3fccf76bf5f53a0e0"
+ },
+ "checked": "lean_check.py printed LEAN_OK. All 22 task rows, 12 core duties with IM ratings, 10 out-of-scope rows with importance, 9 tool rows and the software_skills ranges match the pinned O*NET 31.0 CSVs. Every path:line cite (full and short form) re-read on origin/main 2476b5bfb (the same main the author named in the payload; the brief's 9f09892fa7 is an earlier commit): statuses, v1-modules.ts keys and line ranges, plan item ids and lines (all todo), ownedEvents emitters (quote.created/sent/accepted, bill.created/paid exist and the flow bridge forwards both), inventory.* only from store-order paths, document-generator rows all sit with a role that has operations write, no payment-terms, formatting, bookable-resource, calendar-status or uploads-only claim is made.",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "The 8939 productGaps row is truncated at the front. Its product text begins mid-sentence ('the dispatch job routes, apps/server/src/modules/continental-ops/dispatch-qr.controller.ts:85, 158-198, have no web caller, so they are API-only), and Time tracking is deferred ...') with an unmatched closing bracket. It never says what the product does hold for directing team activities, scheduling and tracking assignments (the roleAccess row for bookings write cites bookings.controller.ts:204-209 and calendar.controller.ts:448-451 for task 8939, and the row cites no covered path:line of its own). The status 'partial' therefore has no stated or cited covered part, so the gap status cannot be checked against code. lean_check does not catch it.",
+   "fix": "Restore the leading clause: what is held (a booking or calendar event for customer work at bookings write, bookings.controller.ts:204-209 and calendar.controller.ts:448-451, and dated tasks on a contact, crm.controller.ts:1279-1282, with the assignee only if the code supports it, to be re-read) and the 'Not held:' part, then the existing dispatch, Time tracking and Projects text. Re-run lean_check."
+  }
+ ],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess 'Warehouse or delivery worker' lists storefront write only. The Inventory entry sits under the Sales hub and takes the hub's module (revenue): nav-config.ts:306, and /app/inventory is listed as modules ['revenue'] (apps/web/src/lib/__tests__/nav-member-scope.spec.ts:253) because the page reads GET commerce products. A worker with storefront write and no revenue read cannot open the page.",
+   "fix": "Add revenue read to the worker row, or say the worker needs it to open the Inventory page."
+  },
+  {
+   "severity": "minor",
+   "text": "8943 says shipping zones 'are read only by store checkout'. The public site payload also reads them (apps/server/src/modules/site/site.service.ts:206-220) and the Store page edits them (apps/web/src/app/app/store/components/shipping-zones-panel.tsx). The conclusion (they do not fill a quote line) stands.",
+   "fix": "Say 'read by the public site and store checkout, not by quotes'."
+  },
+  {
+   "severity": "minor",
+   "text": "8937 says a review meeting 'can only be' a calendar event. A booking (bookings.controller.ts:204-209) or a dated task would also record it.",
+   "fix": "Drop 'only' or list the alternatives."
+  },
+  {
+   "severity": "minor",
+   "text": "MD-PARTY-ROLES-DESIGN (PROGRAMME-PLAN-001.json:16716) is scoped to care and payer party roles (client, booking contact, payer, beneficiary, caregiver; organisation payers). Citing it as the plan item for 'the people of one customer tied to the account' is the nearest item, not an exact one.",
+   "fix": "Add 'nearest planned item' or cite no plan item."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote 'Left out' omits IBM Power Systems, PowerPoint, Word and Access (software_skills.csv:3721, 3728, 3733, 3723). No effect on the nine kept rows.",
+   "fix": "Optional."
+  }
+ ],
+ "followupVerdicts": "FU-ATLAS-SERVICE-LEVEL-REVIEW: new and not a duplicate. A search of WORK-LEDGER.json (361 follow_ups, in_flight, owner_queue) and every followups*.json in /home/user/work/lean-L0* for service level, SLA, scorecard, performance review and agreed levels finds no existing row; FU-ATLAS-QUOTE-REVIEW (L036) is about quotes and H1-E1-SLA-WATCHER (PROGRAMME-PLAN-001.json:1273, todo) watches import orders only. Row shape, lane both, size M, P3 are valid. Amendments are additive: FU-ATLAS-ITEM-CUSTODY adds bulk client stock with an owner; the L021, L042, L047, L049 and L073 amendments (hotel safe, claim checks, mail scans, tributes, office counts) do not cover owner-scoped bulk stock, so no duplicate. FU-ATLAS-REBOOK-INTERVAL adds months-scale recalls and consent-only reminders; the consent claim matches the plan scope of H1-E2-AFTERCARE-TRIGGERS (PROGRAMME-PLAN-001.json:1624, todo) and is stated as a requirement, not as current code (today's booking reminder email has no consent gate and the dossier does not claim one). FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067) is cited with OQ-A2-06 and not reopened (see the minor finding on wording). Every referenced draft id exists in an earlier followups file or the WORK-LEDGER and none is a withdrawn row."
+}

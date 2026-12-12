@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L074",
+ "reviewerModel": "claude-sonnet-5-5",
+ "priorReview": {
+  "file": "REVIEW-13-1081.00-L074-reviewer-sonnet-L074.json",
+  "sha256": "a66decc67d558de6f825c29ff8aec8bb3ef02a2e9e2798312db2f19d8f6f79d9",
+  "result": "HOLD"
+ },
+ "payload": {
+  "file": "LEAN-13-1081.00-L074r2.json",
+  "sha256": "eb2fc7c8a6d19ea37263c4106814cbf61373cd93380dac2b44a0544188807c75"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cb107106f6c570a78c40ae3cf4a1d31d7f56696256075b55c68c4d62f520c4fe"
+ },
+ "checked": "lean_check printed LEAN_OK. Field-by-field diff against r1: only the changes the revision block lists differ (plus batch, revision and timing.r2Utc); O*NET fields, journey, approvals, ownedEvents, licensing and all other rows are identical. New cites re-read on origin/main 2476b5bfb: nav-config.ts:216-220 (Inventory under the Sales hub, module revenue), site.service.ts:206 and 283 (shippingZones in the public payload), store-order.service.ts:717-719 (zone fee charged at store checkout), schema.prisma:3870 and 3884 (Booking.staffId, location), event-drawer.tsx:302-306 ('Mark done'), booking-form.tsx:245, team page 582-589, identity.controller.ts:1303-1306, calendar.controller.ts:448-451, crm.controller.ts:1279-1282; the 'no assignee from a v1 page' claim matches L012. Truncation scan of every string over 80 characters in all three r2 files: no front-cut text, no unbalanced brackets, no mid-sentence ends.",
+ "result": "PASS",
+ "findings": [],
+ "minorFindings": [
+  {
+   "severity": "minor",
+   "text": "The 8939 row's 'Not held' part says 'a task with an assignee from a v1 page'; the row also names the calendar event and booking as holders of dated work, which is accurate. No action needed.",
+   "fix": "None."
+  }
+ ],
+ "holdResolved": "The 8939 row is rewritten whole with what v1 holds, cited and verified, then what is not held; status partial is supported. All four r1 minor findings (warehouse worker revenue read, shipping zones, 'can only be', nearest-fit plan item) are addressed; the knock-on followups text is unchanged and r1 follow-up verdicts stand.",
+ "followupVerdicts": "followups-r2.json is not reviewed for this dossier beyond r1: FU-ATLAS-SERVICE-LEVEL-REVIEW, ITEM-CUSTODY and REBOOK-INTERVAL are byte-identical to r1 and the r1 verdicts stand."
+}

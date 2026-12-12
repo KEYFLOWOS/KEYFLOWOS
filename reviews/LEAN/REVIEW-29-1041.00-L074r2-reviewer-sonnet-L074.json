@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L074",
+ "reviewerModel": "claude-sonnet-5-5",
+ "priorReview": {
+  "file": "REVIEW-29-1041.00-L074-reviewer-sonnet-L074.json",
+  "sha256": "95812ddc5bfcc916ad8293bf8c304340072cbdf7510eb1ce23a80e1815e19d04",
+  "result": "PASS"
+ },
+ "payload": {
+  "file": "LEAN-29-1041.00-L074r2.json",
+  "sha256": "684d790176bae98175031e89372cba6f292fd3a21a4c3d4c28dd283c647f4ef2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cb107106f6c570a78c40ae3cf4a1d31d7f56696256075b55c68c4d62f520c4fe"
+ },
+ "checked": "lean_check printed LEAN_OK. Field-by-field diff against r1: only the changes the revision block lists differ (plus batch, revision and timing.r2Utc); O*NET fields, journey, approvals, ownedEvents, licensing and all other rows are identical. New cites re-read on origin/main 2476b5bfb: nav-config.ts:216-220 (Inventory under the Sales hub, module revenue), site.service.ts:206 and 283 (shippingZones in the public payload), store-order.service.ts:717-719 (zone fee charged at store checkout), schema.prisma:3870 and 3884 (Booking.staffId, location), event-drawer.tsx:302-306 ('Mark done'), booking-form.tsx:245, team page 582-589, identity.controller.ts:1303-1306, calendar.controller.ts:448-451, crm.controller.ts:1279-1282; the 'no assignee from a v1 page' claim matches L012. Truncation scan of every string over 80 characters in all three r2 files: no front-cut text, no unbalanced brackets, no mid-sentence ends.",
+ "result": "PASS",
+ "findings": [],
+ "minorFindings": [],
+ "resolved": "D-395 is now applied as the restrictive default until the owner rules and the L067 question stays open in the scope statement and in all nine row followUps (341 carries no shared text and is correctly unchanged); the amendment in followups-r2.json no longer pre-answers it, still cites OQ-A2-06, -03 and -07 and proposes no clinical feature. Row 337 recall wording is hedged and marked UNVERIFIED; MD-PARTY-ROLES-DESIGN is called nearest-fit in rows 344 and 342; followUp references now name followups-r2.json, which exists and carries the reworded amendment. Only the OPTICAL-DISPENSARY-SCOPE amendment differs from r1; SERVICE-LEVEL-REVIEW, ITEM-CUSTODY and REBOOK-INTERVAL are unchanged and the r1 follow-up verdicts stand."
+}
