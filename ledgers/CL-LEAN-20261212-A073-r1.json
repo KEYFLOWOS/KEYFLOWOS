@@ -1,0 +1,167 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A073-r1",
+  "ledgerSequence": "A073",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L058",
+  "timestampUtc": "2026-12-12T09:03:43Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L058",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1051.00",
+    "15-1299.09"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1051.00",
+      "title": "Pharmacists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L058",
+      "authorBatch": "L058",
+      "payload": {
+        "file": "LEAN-29-1051.00-L058r2.json",
+        "sha256": "51dff4e78dbf8ecb792ca6c2411247f61aaf8675377af2de3066e812f3328049",
+        "bytes": 49661,
+        "driveFileId": "1Ei4nKX7pcEffnESuNR-eTaCyVPM-Sj8g",
+        "receiptFile": "LEAN-29-1051.00-L058r2-receipt.json",
+        "receiptSha256": "4f653d2bd725f1cd6ea55b3f0cf450fa14601064e579699c3e242949ec1cfe98",
+        "receiptDriveFileId": "1wzTqGF2KzXfL0kjRt_M6Xh3U_yffiHOX"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L058",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1051.00-L058r2-reviewer-sonnet-L058.json",
+        "sha256": "e67e4b7fe7d1d29c29f755fc9b1656ea582095869fed28afb4ee281d02c4cb17",
+        "branchPath": "reviews/LEAN/REVIEW-29-1051.00-L058r2-reviewer-sonnet-L058.json",
+        "driveFileId": "1jsmRoLOTIH4Nu2E_6ZTpt-AKGNesM2k-",
+        "receiptSha256": "2d56744a4507367db088c5c10bf98f429db1aa2306ea86735057705cd8bd6a6d",
+        "receiptDriveFileId": "1E03t24kXrLIt2KQtWVA4kEm5W2tVIfaU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-1051.00-L058.json, sha256 327441d49236e9b3ade6d52342e4872eb8709e6d60f915294aec4ffdea63e00d, not certified) passed review first time with three minor findings. r2 exists because the coordinator turned those r1 minor findings, of the kind that had held earlier batches, into fixes (revision {of L058, r 2}). The fixes: the Pharmacist roleAccess now has operations write for the generator rows 1820 and 1826 (document generator, documents.controller.ts:21); 'inventory.' is dropped from ownedEvents (its emitters, store-order.service.ts:2372 and fulfillment-routing.service.ts:1581, 1595, are only on hidden store and fulfilment paths), leaving product. and booking.; the scopeStatement now says no pharmacy or medicine word is an onboarding keyword and names the fitness template's 'wellness' keyword (industry-templates.ts:85). The same reviewer rechecked r2 by full structural diff and passed it (only the listed changes plus timing.r2 differ; no O*NET, gap, journey or approval field changed). Dispensing, prescription and clinical-record rows are missing by ruling (D-395, D-396; OQ-A2-06 open); no such feature is proposed. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1051.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (roleAccess missing operations write for the generator; 'inventory.' owned with no v1 emitter; scopeStatement too wide on health keywords) were all fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1051.00-L058-reviewer-sonnet-L058.json",
+          "result": "PASS",
+          "sha256": "507ad38b8dd22755f41d5a6bf539b013995370bd709e3cfc78d624ad0e2806ff",
+          "payloadSha256": "327441d49236e9b3ade6d52342e4872eb8709e6d60f915294aec4ffdea63e00d",
+          "branchPath": "reviews/LEAN/REVIEW-29-1051.00-L058-reviewer-sonnet-L058.json",
+          "driveFileId": "1CgxelgzcreevxPBilodPTWAZoVDa5lWT",
+          "receiptSha256": "0cecb34ccbe5a8b3c65d1522bab83f3bb6072121e53b7ba66591fa77ffa4ca57",
+          "receiptDriveFileId": "1kwZ7EOni-QfwPaqc2j3hQ15hOGJ1-cMY",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1051.00-L058r2-reviewer-sonnet-L058.json",
+          "result": "PASS",
+          "sha256": "e67e4b7fe7d1d29c29f755fc9b1656ea582095869fed28afb4ee281d02c4cb17",
+          "payloadSha256": "51dff4e78dbf8ecb792ca6c2411247f61aaf8675377af2de3066e812f3328049"
+        }
+      }
+    },
+    {
+      "id": "15-1299.09",
+      "title": "Information Technology Project Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L058",
+      "authorBatch": "L058",
+      "payload": {
+        "file": "LEAN-15-1299.09-L058r2.json",
+        "sha256": "56cb87ea39df07c3301c8a4d4620ebc0a13016a3c8d2bf6bb573e23f69244ff1",
+        "bytes": 42692,
+        "driveFileId": "1d-MeWbD5oRwz9E8ihGMNt3D5A_TNddq1",
+        "receiptFile": "LEAN-15-1299.09-L058r2-receipt.json",
+        "receiptSha256": "d2e73fa581d297f54fb4bc19d649f1b73638d527e760a91320c320eabe810c4b",
+        "receiptDriveFileId": "1YqgxEOT_tQep1D9tHYHXK1jqsOBEfqdw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L058",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1299.09-L058r2-reviewer-sonnet-L058.json",
+        "sha256": "b92cd28c8baa0a6220d75dfb3ae2eda4b99b189dce3ede064833a9e213826009",
+        "branchPath": "reviews/LEAN/REVIEW-15-1299.09-L058r2-reviewer-sonnet-L058.json",
+        "driveFileId": "1M9KzpBpCgyFjuljjLIMJdgIUEeShBxwg",
+        "receiptSha256": "83b9ac69d5a8566b6b5f520f34140e52f301466c2165d3c6b6037ed437933b0a",
+        "receiptDriveFileId": "1uNWAdgeGXD6Kow6YyCBaMDlU5B3FLuC_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-15-1299.09-L058.json, sha256 d21ba2dfcfe9e3c6aa81421f456e04b6f13e495fc11c5d730aff01f1676631d6, not certified) passed review first time with two minor findings, which the coordinator turned into fixes as r2 (revision {of L058, r 2}). The fixes: the row 16152 v1 upload list is no longer written as complete ('the v1 uploads include ... besides import and scan files'; status stays missing), and the followUp references in rows 16151 and 16154 are repointed to followups-r2.json. The same reviewer rechecked r2 by full structural diff and passed it (only the listed changes plus timing.r2 differ). Projects, task assignment, Time tracking and Governance stay hidden in v1 (Projects V1.2, D-178); no row calls them usable, and the 'projects write' roleAccess row says it has no v1 door. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 15-1299.09 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 16152 upload list read as complete; FU-ATLAS-PROJECT-RISK-LOG title too wide) were fixed in r2 and followups-r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-15-1299.09-L058-reviewer-sonnet-L058.json",
+          "result": "PASS",
+          "sha256": "0863c760a928a0fb9857c0ee68403c8c040c5826c1ad11fa7ae2945a96aa538d",
+          "payloadSha256": "d21ba2dfcfe9e3c6aa81421f456e04b6f13e495fc11c5d730aff01f1676631d6",
+          "branchPath": "reviews/LEAN/REVIEW-15-1299.09-L058-reviewer-sonnet-L058.json",
+          "driveFileId": "1ZIbKi-90L2occZaxQ63IbJiM5KP2u-qD",
+          "receiptSha256": "df02062e51eb454d3b4a60749a7170325dde26860e24ca0c8b4c54f8283b6db9",
+          "receiptDriveFileId": "1H1KOAZ2ZWv-ua5U3rCbknAmBz82K0u3d",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1299.09-L058r2-reviewer-sonnet-L058.json",
+          "result": "PASS",
+          "sha256": "b92cd28c8baa0a6220d75dfb3ae2eda4b99b189dce3ede064833a9e213826009",
+          "payloadSha256": "56cb87ea39df07c3301c8a4d4620ebc0a13016a3c8d2bf6bb573e23f69244ff1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L058-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L058; replaces r1's followups.json: only the FU-ATLAS-PROJECT-RISK-LOG title is narrowed, plus the revision block and an extra writtenUtc field)",
+    "sha256": "64c4496978a8b04bb659b53964d86b6eb6c128ba569cf73aa637bc84c84bcc8a",
+    "driveFileId": "1iU7ZzcOiBs4cBk-VVXEy2GKZsynr8SeK",
+    "receiptSha256": "17277dd7cf5299fcc13a012fb41bff97128fb3e39c21f77c441e9c8f1c88af58",
+    "receiptDriveFileId": "1Ecw-pkZDzZcO7VvJ2gB8RmpLSajQBdX0",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-PROJECT-RISK-LOG is new (the reviewer found no risk-log row on main or in any lean followups file). Its wording was narrowed in r2: v1 has no risk register; a risk can be written into a generated draft (document-taxonomy.ts:281), a contact note (crm.controller.ts:1042-1045) or a contact task (crm.controller.ts:1279-1282), none with a likelihood, impact, response or review date.",
+      "followups-r2.json carries an extra top-level writtenUtc field (2026-12-12T08:57:47Z) not listed in its revision.changes; the reviewer found it harmless metadata."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 114,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A072-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 116
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

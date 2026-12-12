@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L058",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1051.00-L058r2.json",
+  "sha256": "51dff4e78dbf8ecb792ca6c2411247f61aaf8675377af2de3066e812f3328049"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "64c4496978a8b04bb659b53964d86b6eb6c128ba569cf73aa637bc84c84bcc8a"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1051.00-L058-reviewer-sonnet-L058.json",
+  "sha256": "507ad38b8dd22755f41d5a6bf539b013995370bd709e3cfc78d624ad0e2806ff",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck against r1 by full structural diff: lean_check LEAN_OK; r2 differs from r1 only in the listed changes plus the timing.r2 span. Pharmacist operations write row is true (documents.controller.ts:21; Approvals decided at operations write, approval.controller.ts:134-135; no invite preset short of Admin gives it, team/page.tsx:124, 150-166). The later roleAccess rows only shifted down. 'inventory.' removal is right (emitters only on store-order and fulfilment paths; store hidden, v1-modules.ts:356-372); ownedEvents now product. and booking., both emitted, bridge cites 32 and 77 correct. scopeStatement now says no pharmacy or medicine word and names 'wellness' (industry-templates.ts:85), true. No O*NET, gap, journey or approval field changed.",
+   "fix": "none"
+  }
+ ]
+}

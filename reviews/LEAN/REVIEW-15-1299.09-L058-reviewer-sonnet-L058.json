@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L058",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.09-L058.json",
+  "sha256": "d21ba2dfcfe9e3c6aa81421f456e04b6f13e495fc11c5d730aff01f1676631d6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "70a1e73869dc7a00abd2e48c194d37aad30200d85ea0c09c0f1ef572c1e9ad5d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: payload hash; lean_check LEAN_OK; all 21 tasks (importance, type, row numbers) and the 12 tools against the pinned CSVs (334 software rows, 67 project-management). Every path:line read on origin/main 9f09892fa7 (about 110) matches its claim. No row calls Projects, task assignment, plans, change orders, deliverables, Time tracking, Expense budgets, Governance or Procurement usable: all are marked hidden (Projects V1.2, D-178) and the 'projects write' roleAccess row says it has no v1 door. Statuses are truthful (0 covered, 18 partial, 3 missing). The Approvals page needs operations write to raise a General request and to decide (approval-request.service.ts:24, 106-108; approval.controller.ts:134-135), approvers are typed IDs (approvals/page.tsx:397), no invite preset short of Admin gives operations write, and the roleAccessNote says so. ownedEvents quote. and approval. have real v1 emitters. The byContact total is computed but rendered by no web file (checked), so the claim holds. Referenced draft IDs all exist in the cited earlier batches.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16152 lists v1 uploads as receipts, payment evidence, product images, logo, avatars and KEY chat attachments. The list reads as complete; other file inputs exist (product and contact import, contact card scan, reconciliation import). None is filed against a contact or document, so the substance holds.",
+   "fix": "Say 'the uploads include' or add imports and scans."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json FU-ATLAS-PROJECT-RISK-LOG is new and accurate (no risk-log row on main or in any lean-L0* followups; BusinessRisk fields, Governance hidden, and no emitter of project.risk or budget.variance all confirmed; S3-E6-RISK-REGISTER-PROOF is todo at line 6485). One wording slip: 'in v1 a risk can only be a generated Risk Assessment Report draft or a contact note' is too wide, since a contact task, calendar event or Approvals request could also carry one; the gap itself stands.",
+   "fix": "Say 'has no register; it can be a generated draft, a contact note or a task'."
+  }
+ ]
+}

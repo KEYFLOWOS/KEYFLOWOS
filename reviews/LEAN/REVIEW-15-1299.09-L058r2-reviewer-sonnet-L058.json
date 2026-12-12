@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L058",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.09-L058r2.json",
+  "sha256": "56cb87ea39df07c3301c8a4d4620ebc0a13016a3c8d2bf6bb573e23f69244ff1"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "64c4496978a8b04bb659b53964d86b6eb6c128ba569cf73aa637bc84c84bcc8a"
+ },
+ "priorReview": {
+  "file": "REVIEW-15-1299.09-L058-reviewer-sonnet-L058.json",
+  "sha256": "0863c760a928a0fb9857c0ee68403c8c040c5826c1ad11fa7ae2945a96aa538d",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck against r1 by full structural diff: lean_check LEAN_OK; r2 differs only in the listed changes plus timing.r2. Row 16152 upload list is now non-exhaustive ('include ... besides import and scan files'), true (product, contact and expense imports and contact scan exist); status stays missing. Two followUp references repoint to followups-r2.json. followups-r2.json differs from followups.json only in the revision block, the narrowed risk-log title (a risk can be a generated draft, contact note or contact task, none with likelihood, impact, response or review date; crm.controller.ts:1042-1045, 1279-1282 confirmed) and the unlisted writtenUtc timestamp, which is harmless metadata. FU-ATLAS-PROJECT-RISK-LOG stays new and accurate.",
+   "fix": "none"
+  }
+ ]
+}

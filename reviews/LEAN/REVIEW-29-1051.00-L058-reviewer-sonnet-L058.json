@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L058",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1051.00-L058.json",
+  "sha256": "327441d49236e9b3ade6d52342e4872eb8709e6d60f915294aec4ffdea63e00d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "70a1e73869dc7a00abd2e48c194d37aad30200d85ea0c09c0f1ef572c1e9ad5d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: payload hash; lean_check LEAN_OK; all 16 listed tasks (importance and row numbers), the 4 out-of-scope Core tasks, the Supplemental 20405 and the 9 tools against the pinned CSVs (21 tasks, 21 software rows, description row 421). Every path:line read on origin/main 9f09892fa7 (about 120) matches its claim, including D-395/D-396 text, OQ-A2-06/03/07 (all open), the plan items (all todo), v1-modules hidden entries (Procurement, Suppliers, Events V1.3, Campaigns, Content, Social, Team performance, store/Quick sale D-263, KEY flows), Free plan products 25 and warehouses 0, service-as-resource booking (bookings.service.ts:1371-1373), the document generator at Settings > Business profile > Outputs at operations write, and the rich-text Gmail composer. The invoice-does-not-decrement-stock claim holds (no SALE/INVOICE stock movement on a v1 path; the only SALE movement is continental-ops, hidden). No dispensing, prescription or clinical-record feature is proposed; the restricted rows say so with D-395/D-396 and OQ-A2-06.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess lists no operations entry for the Pharmacist, yet rows 1820 and 1826 use the document generator, which needs operations write (documents.controller.ts:21). The rows state 'at operations write' so no claim is false; the role grid is just incomplete.",
+   "fix": "Add operations write for the Pharmacist (tasks 1820, 1826)."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents lists 'inventory.', but its emitters (store-order.service.ts:2372; fulfillment-routing.service.ts:1581, 1595) sit on the hidden store and fulfilment paths; the note admits a pharmacy selling on invoices raises none. The emitters are real, so this is not invented, but ownership is of an event this role cannot raise in v1.",
+   "fix": "Say in the note that no v1 path emits inventory.low or inventory.out, or drop the prefix until MD-INV-BATCH-EXPIRY-SERVER."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says no health word is an onboarding keyword; 'wellness' is a fitness keyword (industry-templates.ts:85), so a 'health and wellness pharmacy' description would match fitness. The retail 'store' match and consulting fallback are right.",
+   "fix": "Say 'no pharmacy or medicine word'."
+  }
+ ]
+}
