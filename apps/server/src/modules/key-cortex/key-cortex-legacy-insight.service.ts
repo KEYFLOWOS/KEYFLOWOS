@@ -1,5 +1,5 @@
 import { Injectable, Logger, Optional, Inject } from '@nestjs/common';
-import { ModelGatewayService } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { KeyCortexContextService } from './key-cortex-context.service';
 import { KeyCortexInsightService } from './key-cortex-insight.service';
@@ -19,8 +19,8 @@ export class KeyCortexLegacyInsightService {
   private readonly logger = new Logger(KeyCortexLegacyInsightService.name);
 
   constructor(
-    @Inject(ModelGatewayService)
-    private readonly modelGateway: ModelGatewayService,
+    @Inject(AiUsageService)
+    private readonly aiUsage: AiUsageService,
     private readonly prisma: PrismaService,
     private readonly contextService: KeyCortexContextService,
     @Optional()
@@ -90,7 +90,8 @@ Generate insights in this JSON format:
   }
 ]`;
 
-      const result = await (this.modelGateway as any).complete({
+      const result = await this.aiUsage.trackAndComplete(businessId, undefined, 'growth_insight', {
+        taskCategory: 'reasoning',
         messages: [{ role: 'user', content: insightsPrompt }],
         model: 'gpt-4o-mini',
         temperature: 0.7,
@@ -282,7 +283,8 @@ Rank by estimated revenue impact (highest first).
   }
 ]`;
 
-      const result = await (this.modelGateway as any).complete({
+      const result = await this.aiUsage.trackAndComplete(businessId, undefined, 'growth_insight', {
+        taskCategory: 'reasoning',
         messages: [{ role: 'user', content: profitPrompt }],
         model: 'gpt-4o',
         temperature: 0.8,

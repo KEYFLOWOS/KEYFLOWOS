@@ -108,6 +108,9 @@ function createMocks() {
         },
         fallbackUsed: false,
       }),
+      trackAndComplete: vi.fn(function (this: any, _b: string, _u: unknown, _f: string, req: any) {
+        return this.complete(req);
+      }),
       streamComplete: vi.fn().mockImplementation(async function* () {
         yield { content: 'Focus on retention.' };
       }),

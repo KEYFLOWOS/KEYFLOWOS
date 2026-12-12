@@ -9,7 +9,7 @@
 
 import { Injectable, Logger, Optional } from '@nestjs/common';
 import { PrismaService } from '../../../core/prisma/prisma.service';
-import { ModelGatewayService } from '../../ai/model-gateway.service';
+import { AiUsageService } from '../../ai/ai-usage.service';
 import { capUntrusted, fenceUntrusted, withUntrustedContentRule, withoutInvisible } from '../../ai/untrusted-content';
 import { KeyCortexEventBusService } from '../key-cortex-event-bus.service';
 
@@ -67,7 +67,7 @@ export class SentimentWatcherService {
     private readonly prisma: PrismaService,
     private readonly eventBus: KeyCortexEventBusService,
     @Optional()
-    private readonly modelGateway?: ModelGatewayService,
+    private readonly aiUsage?: AiUsageService,
   ) {}
 
   /**
@@ -83,7 +83,7 @@ export class SentimentWatcherService {
       const text = (message.contentText ?? message.content ?? '').toLowerCase();
       if (!text.trim()) continue;
 
-      const detection = await this.detectSentiment(text);
+      const detection = await this.detectSentiment(text, businessId);
       if (!detection.detected) continue;
 
       await this.eventBus.publish({
@@ -137,7 +137,7 @@ export class SentimentWatcherService {
   /**
    * Rule-based sentiment detection with optional LLM confirmation.
    */
-  async detectSentiment(text: string): Promise<SentimentDetectionResult> {
+  async detectSentiment(text: string, businessId = 'system'): Promise<SentimentDetectionResult> {
     const lower = text.toLowerCase();
     const keywords = this.negativeKeywords.filter((k) => lower.includes(k));
 
@@ -148,9 +148,9 @@ export class SentimentWatcherService {
     let score = Math.min(1, 0.4 + keywords.length * 0.15);
     let llmReason: string | undefined;
 
-    if (this.modelGateway) {
+    if (this.aiUsage) {
       try {
-        const llmResult = await this.classifyWithLlm(text);
+        const llmResult = await this.classifyWithLlm(text, businessId);
         if (llmResult.negative) {
           score = Math.max(score, llmResult.confidence);
           llmReason = llmResult.reason;
@@ -286,6 +286,7 @@ export class SentimentWatcherService {
 
   private async classifyWithLlm(
     text: string,
+    businessId = 'system',
   ): Promise<{ negative: boolean; confidence: number; reason: string }> {
     const fenced = fenceUntrusted('inbound_message', capUntrusted(withoutInvisible(text), 500));
     if (!fenced) {
@@ -297,13 +298,15 @@ export class SentimentWatcherService {
     );
     const prompt = `${instructions}\n\nMessage:\n${fenced}`;
 
-    const result = await (this.modelGateway as any).complete(prompt, {
+    const result = await this.aiUsage!.trackAndComplete(businessId, undefined, 'emotion_detection', {
+      taskCategory: 'emotion-analysis',
       model: 'gpt-4o-mini',
+      messages: [{ role: 'user', content: prompt }],
       maxTokens: 80,
       temperature: 0,
     });
 
-    const response = ((result as any).text ?? '').trim();
+    const response = (result.content ?? (result as any).text ?? '').trim();
     const negativeMatch = response.match(/NEGATIVE:([0-9.]+):(.+)/i);
     if (negativeMatch) {
       return {

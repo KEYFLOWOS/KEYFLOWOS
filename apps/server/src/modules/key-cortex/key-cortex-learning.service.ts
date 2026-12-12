@@ -17,7 +17,7 @@ import {
   Optional,
 } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { ModelGatewayService } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import { Prisma, type PromptVariant } from '@prisma/client';
 import {
   evaluateMemoryClassAccess,
@@ -82,8 +82,8 @@ export class KeyCortexLearningService {
   constructor(
     private readonly prisma: PrismaService,
     @Optional()
-    @Inject(ModelGatewayService)
-    private readonly modelGateway?: ModelGatewayService,
+    @Inject(AiUsageService)
+    private readonly aiUsage?: AiUsageService,
   ) {}
 
   // ═══════════════════════════════════════════════════════════
@@ -200,6 +200,7 @@ export class KeyCortexLearningService {
         existing?.recommendation ?? '',
         input.userResponse,
         input.actualOutcome,
+        input.businessId,
       );
 
       const confidenceDelta = this.computeConfidenceDelta(
@@ -555,17 +556,20 @@ export class KeyCortexLearningService {
     recommendation: string,
     userResponse: UserResponse,
     actualOutcome?: string,
+    businessId = 'system',
   ): Promise<string[]> {
-    // Attempt LLM-based lesson extraction if gateway is available
-    if (this.modelGateway) {
+    // Attempt LLM-based lesson extraction if AI usage gateway is available
+    if (this.aiUsage) {
       try {
         const prompt = this.buildLessonPrompt(query, recommendation, userResponse, actualOutcome);
-        const result = await (this.modelGateway as any).complete(prompt, {
+        const result = await this.aiUsage.trackAndComplete(businessId, undefined, 'feedback_loop', {
+          taskCategory: 'analysis',
           model: 'gpt-4o-mini',
+          messages: [{ role: 'user', content: prompt }],
           maxTokens: 300,
           temperature: 0.3,
         });
-        const text = (result as any).text ?? '';
+        const text = result.content ?? (result as any).text ?? '';
         const lessons = text
           .split('\n')
           .map((line: string) => line.replace(/^[-\d.\s]+/, '').trim())

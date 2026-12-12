@@ -1,6 +1,7 @@
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
-import { ModelGatewayService, GatewayMessage, TaskCategory } from '../ai/model-gateway.service';
+import type { GatewayMessage, TaskCategory } from '../ai/model-gateway.service';
+import { AiUsageService } from '../ai/ai-usage.service';
 import { KeyCortexToolRegistryService } from './key-cortex-tool-registry.service';
 import { KeyCortexLifecycleService } from './key-cortex-lifecycle.service';
 import { RouteDecision } from './adaptive-router.service';
@@ -49,7 +50,7 @@ export class KeyCortexToolLoopService {
   private readonly logger = new Logger(KeyCortexToolLoopService.name);
 
   constructor(
-    private readonly modelGateway: ModelGatewayService,
+    private readonly aiUsage: AiUsageService,
     private readonly prisma: PrismaService,
     @Optional()
     @Inject(KeyCortexToolRegistryService)
@@ -252,8 +253,7 @@ export class KeyCortexToolLoopService {
     ];
 
     try {
-      const finalResult = await this.modelGateway.complete({
-        businessId: query.businessId,
+      const finalResult = await this.aiUsage.trackAndComplete(query.businessId, query.userId, 'flow_chat', {
         taskCategory,
         messages: finalMessages,
         temperature: routeDecision.temperatureOverride ?? personalityConfig.temperature,

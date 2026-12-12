@@ -816,9 +816,9 @@ describe('V1-86 (FU-UNTRUSTED-INBOUND-FENCE): inbound customer messages & storef
     it('scan() reads persisted inbound message with spoofed markers and passes it only inside an inbound_message fence with UNTRUSTED_CONTENT_RULE', async () => {
       const capturedPrompts: string[] = [];
       const modelGateway = {
-        complete: vi.fn().mockImplementation(async (prompt: string) => {
-          capturedPrompts.push(prompt);
-          return { text: 'NEGATIVE:0.92:customer complained about service' };
+        trackAndComplete: vi.fn().mockImplementation(async (_biz: string, _uid: unknown, _feat: string, req: { messages: Array<{ content: string }> }) => {
+          capturedPrompts.push(req.messages[0].content);
+          return { content: 'NEGATIVE:0.92:customer complained about service' };
         }),
       };
       const eventBus = { publish: vi.fn().mockResolvedValue(undefined) };

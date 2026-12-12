@@ -40,6 +40,9 @@ const mockRedis = {
 
 const mockModelGateway = {
   complete: vi.fn(),
+  trackAndComplete: vi.fn(function (this: any, _b: string, _u: unknown, _f: string, req: any) {
+    return this.complete(req);
+  }),
   streamComplete: vi.fn(),
   getProviderHealth: vi.fn(),
 };

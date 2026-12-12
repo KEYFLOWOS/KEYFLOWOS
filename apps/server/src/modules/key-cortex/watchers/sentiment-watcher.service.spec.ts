@@ -109,7 +109,7 @@ describe('SentimentWatcherService', () => {
 
   it('optionally boosts score when LLM confirms negative sentiment', async () => {
     const modelGateway = {
-      complete: vi.fn().mockResolvedValue({ text: 'NEGATIVE:0.95:customer is angry about refund' }),
+      trackAndComplete: vi.fn().mockResolvedValue({ content: 'NEGATIVE:0.95:customer is angry about refund' }),
     };
     const service = new SentimentWatcherService({} as any, {} as any, modelGateway as any);
     const result = await service.detectSentiment('I want a refund, this is fraud!');

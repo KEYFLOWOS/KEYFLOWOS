@@ -51,7 +51,7 @@ describe('KeyCortexToolLoopService', () => {
     };
 
     modelGateway = {
-      complete: vi.fn().mockResolvedValue({ content: 'Done' } as any),
+      trackAndComplete: vi.fn().mockResolvedValue({ content: 'Done' } as any),
     };
 
     service = new KeyCortexToolLoopService(
