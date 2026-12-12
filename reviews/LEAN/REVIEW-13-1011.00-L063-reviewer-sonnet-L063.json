@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L063",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1011.00-L063.json",
+  "sha256": "e5e8abccef10ff761db242b4e57946d33bacbe1a032b40d152fb68b878da744e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d671971a9bb3777f1059051ac51e34658af15aea6ff397c339cb20a8060eb11b"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim: 'A client can be put on the booking calendar only as a staff member' (scopeStatement), repeated as the only door in row 12868 and as 'the only way to put a client on the booking calendar is as a staff member' in FU-ATLAS-REPRESENTED-CLIENT (followups.json), whose item (3) then asks for a resource that needs no seat. A Service with no staff member is the bookable resource: the server accepts a booking without staffId (create-booking.dto.ts:33-36, spec 'staff is optional since V1-06'; Booking.staffId is optional, schema.prisma:3868), assertSlotFree checks the service instead of a person (bookings.service.ts:1366-1373), and the public booking page posts staffId || undefined (apps/web/src/app/book/[slug]/page.tsx:966). So a Service named for the client, with no staff, is booked by the counterparty on the public page with overlaps refused and no plan seat. What is true is narrower: the agency's own in-app booking form requires a staff member (booking-form.tsx:245), so the owner cannot book that Service from the app, and the client-named Service would itself be listed as a service on the public page.",
+   "fix": "Reword scopeStatement, row 12868 and the FU: 'the in-app booking form requires a staff member; a client-named Service with no staff is a bookable resource (overlaps refused, no seat) but only the counterparty can book it, from the public booking page, and it shows there as a service'. Redraft FU item (3) as: let the owner book such a Service from the app, and keep it off the public page, with the reminder going to the client."
+  },
+  {
+   "severity": "minor",
+   "text": "timing: bookings.service.ts:439-452 was added to row 12868 after the recorded endUtc 09:31:51 (the file was last written 09:36:35 and the brief puts the cite at about 09:37), and the timing block has no lateCorrectionUtc and no note saying so. The cite itself is correct (line 439 skips a booking with no contact email; the reminder goes to the booking's contact).",
+   "fix": "Add timing.lateCorrectionUtc (about 09:36 to 09:37) and a note that the 439-452 cite in row 12868 was added after endUtc."
+  },
+  {
+   "severity": "minor",
+   "text": "coreDutiesSelectionNote says 'all 7 business Core tasks and 3 of the 5 Supplemental'. The occupation has 9 Core tasks; 8 are listed (12870 is the one left out), so 8 Core plus 3 Supplemental = 11 listed duties, and 'one Core task and two Supplemental tasks left out' is right.",
+   "fix": "Say 'all 8 business Core tasks'."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote lists 11 'other' rows of the 23 but there are 12; Microsoft Office software (software_skills.csv:3033) is not named. The 11 listed rows and their row numbers are right.",
+   "fix": "Add Microsoft Office software to the others."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess for the agency owner lists no settings entry, though the document generator is reached through Settings > Business profile > Outputs. The note says the owner role holds every module at admin (team/page.tsx:123), so the claim is honest, and operations write is present for the generator (documents.controller.ts:21).",
+   "fix": "Optionally add settings read as the nav door."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 14 tasks, types (9 Core, 5 Supplemental), importances and row numbers (task_statements 1215-1228, task_ratings IM rows 10368-10485), 11 tools with rows, description and the absence of emerging tasks match the pinned CSVs. Row 12874 is truly missing: no per-client statement exists (contact Money tab shows only that contact's invoices and quotes, money/page.tsx:89-111; Revenue by Contact reads the invoice's contact; expenses byContact, expenses.service.ts:1478-1551, is rendered by no web page, a grep of apps/web finds none). About 110 path:line cites read on 9f09892fa: statuses are truthful (10 partial, 1 missing, no row counts a hidden module as coverage: Contracts, Portal, Marketing, Events, Contact network, Sales team, Community are in V1_HIDDEN_MODULES); staff caps Free 1 and Flow 5 (plans.ts:342, 394); public page lists staff (book/[slug]/page.tsx:451); Staff preset (team/page.tsx:126); no email attachment in the Gmail send DTO and composer; the rich-text editor is not denied; commission search finds only the Sales team and Partners rates; onboarding fallback to consulting is right (computed against all six templates); ownedEvents quote., booking., invoice. all have v1 emitters (invoice.created commerce.service.ts:1227); upload wording is qualified and not claimed complete; the document generator row names operations write. No invoice-terms, Gmail-formatting, expense-by-client, mark-done or read-scope false claim found.",
+   "fix": "none"
+  }
+ ]
+}

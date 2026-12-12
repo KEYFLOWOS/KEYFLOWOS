@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L063",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1011.00-L063r3.json",
+  "sha256": "6c6c9cde48aba0c2419b48d1f6b6a9be59fb4ce9c5d8979c9f702740c675ca88"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ee469af42fce7c3a71547f09a12b98cf95835fcff0854a72fa2e33d4669fbf1b"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1011.00-L063r2-reviewer-sonnet-L063.json",
+  "sha256": "a0ed207e438facb2eac0bb812d91fbabe84881f679d587deb03c4b955ea7a680",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 9f09892fa. Hash matches, lean_check LEAN_OK. Against r2 only batch, productGaps (row 12868 alone), revision, previousRevision and timing (revisionR3Utc added) differ. The r2 hold is repaired: row 12868 now says the client-named Service uses no staff seat and no plan cap applies, citing bookings.controller.ts:462-465 and catalog.controller.ts:91-94 (both POST businesses/:id/services routes carry storefront write or bookings admin and no PlanLimitGuard) and subscriptions.service.ts:437-441 (the products limit counts Product rows only); the plans.ts:275 and catalogue-slot wording is gone. All three cites read correctly. previousRevision holds r2's reason and change list with the plan-cap cite removed from the 12868 line, which is accurate; the r3 changes list states this and the unchanged followups-r2.json. No new claim introduced.",
+   "fix": "none"
+  }
+ ]
+}

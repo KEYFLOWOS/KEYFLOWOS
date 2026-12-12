@@ -1,0 +1,182 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A078-r1",
+  "ledgerSequence": "A078",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L063",
+  "timestampUtc": "2026-12-12T09:49:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L063",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1011.00",
+    "49-3091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1011.00",
+      "title": "Agents and Business Managers of Artists, Performers, and Athletes",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L063",
+      "authorBatch": "L063",
+      "payload": {
+        "file": "LEAN-13-1011.00-L063r3.json",
+        "sha256": "6c6c9cde48aba0c2419b48d1f6b6a9be59fb4ce9c5d8979c9f702740c675ca88",
+        "bytes": 43790,
+        "driveFileId": "1_6xYCsmu_BsCNSacm8S0ljV___fDvsDE",
+        "receiptFile": "LEAN-13-1011.00-L063r3-receipt.json",
+        "receiptSha256": "dbad6f3ae77a3b096d6e1f3e63ec8cce2fe1435ba24910211c5f2ae1dc0b99e0",
+        "receiptDriveFileId": "1aSHxawgNnyYbhc128qpQ7XKaQUmkQKYN"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L063",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1011.00-L063r3-reviewer-sonnet-L063.json",
+        "sha256": "86ca319b220bffcf3c96691f385886c87dec20115a20ec461268f1a4dbe98fff",
+        "branchPath": "reviews/LEAN/REVIEW-13-1011.00-L063r3-reviewer-sonnet-L063.json",
+        "driveFileId": "1HrTASAxwb9-QlswRtUgImB-3ErbDCgO7",
+        "receiptSha256": "7a9a02fc4d390a606306642e7a0ca3bd1b297c570a126e1529d0f160425100d0",
+        "receiptDriveFileId": "1OO46XXAppKAowBL8rBy_gv_WaNXYI1x2",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. The r1 payload (LEAN-13-1011.00-L063.json, sha256 e5e8abccef10ff761db242b4e57946d33bacbe1a032b40d152fb68b878da744e, not certified) was held by the same reviewer: 'a client can go on the calendar only as a staff member' (scopeStatement, row 12868 and FU-ATLAS-REPRESENTED-CLIENT) was false; a Service with no staff member is bookable (create-booking.dto.ts:33-36; bookings.service.ts:1366-1373; book/[slug]/page.tsx:966). What is true is narrower: the in-app booking form requires staff (booking-form.tsx:245). r2 (LEAN-13-1011.00-L063r2.json, sha256 f5f5ea4d6c9dbdcbd789438c9ad7a1f78d12a6385f0dcf6ac806703829056fc2, not certified; revision {of L063, r 2}) stated both workarounds: a staff member uses a seat and is listed publicly; a client-named Service uses no seat, is bookable only by the counterparty from the public page, and its creation needs storefront write or bookings admin; neither links the client's contact, terms or commission. r2 also fixed the r1 minors: timing.lateCorrectionUtc added (the bookings.service.ts:439-452 cite was added after endUtc), 'all 8 business Core tasks', Microsoft Office software named in the tools note, and settings read for the agency owner. The same reviewer held r2 (a second hold): row 12868 newly claimed that such a Service takes a capped catalogue slot (plans.ts:275), which was false; the products guard counts Product rows only (subscriptions.service.ts:437-441), and no POST services route has a plan-limit guard (bookings.controller.ts:462-466, catalog.controller.ts:91-95). r3 (revision {of L063, r 3}) says 'no plan cap applies' in row 12868, citing bookings.controller.ts:462-465, catalog.controller.ts:91-94 and subscriptions.service.ts:437-441; the previousRevision field keeps r2's change list without the false cite; nothing else changed. The same reviewer passed r3 by delta recheck (origin/main 9f09892fa; only row 12868, batch, revision, previousRevision and timing differ). The r1 HOLD review is kept as notes.holdReview and the r2 HOLD as notes.priorReview, a second hold (the ledger schema has no field for a second prior review; as in A076, where priorReview held an r2 PASS). Pre-certification fix, not a supersession: 13-1011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r1 minors (timing lateCorrectionUtc; 'all 8 business Core tasks'; Microsoft Office in the tools note; settings read for the owner) were fixed in r2; no minor finding on r2 or r3."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1011.00-L063-reviewer-sonnet-L063.json",
+          "result": "HOLD",
+          "sha256": "43a4f97ae1a74af2e9bf759a2089cca3e34e7d8bdf9671016b50f5e032c64b05",
+          "payloadSha256": "e5e8abccef10ff761db242b4e57946d33bacbe1a032b40d152fb68b878da744e",
+          "branchPath": "reviews/LEAN/REVIEW-13-1011.00-L063-reviewer-sonnet-L063.json",
+          "driveFileId": "1A8vVCfg3T7XxpFFELwmteSQaJVTfW10O",
+          "receiptSha256": "b9223dd90f8821837a656abe9ff39abf096890d6156be63f57ddf63f0dc6c8e1",
+          "receiptDriveFileId": "18MUrvy4njITPJTnPQrOOtRIrDEh1VbVD"
+        },
+        "priorReview": {
+          "file": "REVIEW-13-1011.00-L063r2-reviewer-sonnet-L063.json",
+          "result": "HOLD",
+          "sha256": "a0ed207e438facb2eac0bb812d91fbabe84881f679d587deb03c4b955ea7a680",
+          "payloadSha256": "f5f5ea4d6c9dbdcbd789438c9ad7a1f78d12a6385f0dcf6ac806703829056fc2",
+          "branchPath": "reviews/LEAN/REVIEW-13-1011.00-L063r2-reviewer-sonnet-L063.json",
+          "driveFileId": "1829P7hZCXL7q1iAJJM18Vq1HxMVJboUL",
+          "receiptSha256": "72904a8c8be87f2747cd0458c26773304be785ed7c70dea8bb8cbfc44a5e4911",
+          "receiptDriveFileId": "15WhryXUdrVTfdB-w9uDv8NFTVtUy67q-",
+          "note": "second hold: r2 HOLD on the r2 payload (false plan-cap claim, plans.ts:275); repaired in r3 and superseded by the r3 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1011.00-L063r3-reviewer-sonnet-L063.json",
+          "result": "PASS",
+          "sha256": "86ca319b220bffcf3c96691f385886c87dec20115a20ec461268f1a4dbe98fff",
+          "payloadSha256": "6c6c9cde48aba0c2419b48d1f6b6a9be59fb4ce9c5d8979c9f702740c675ca88"
+        }
+      }
+    },
+    {
+      "id": "49-3091.00",
+      "title": "Bicycle Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L063",
+      "authorBatch": "L063",
+      "payload": {
+        "file": "LEAN-49-3091.00-L063r2.json",
+        "sha256": "4a5b0b1f2eab74b6b152d7dfc9dc0214dd42db4802fc3596e72b6d52249d6f14",
+        "bytes": 33051,
+        "driveFileId": "10B4ky7G1ZJCmncYr2U1NgZN4MmRoEuz5",
+        "receiptFile": "LEAN-49-3091.00-L063r2-receipt.json",
+        "receiptSha256": "5da8cd0393822c0f3812002e39b7bac0239a0df287d3121b750cc338dfebd3a4",
+        "receiptDriveFileId": "1DmVUEDIUulZUXf4KwKxCtoKcJoPBT8r6"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L063",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3091.00-L063r2-reviewer-sonnet-L063.json",
+        "sha256": "995e90fb33540d5aa6beac9a5a81c414862ae8fa30582794476b3702b487e0be",
+        "branchPath": "reviews/LEAN/REVIEW-49-3091.00-L063r2-reviewer-sonnet-L063.json",
+        "driveFileId": "1aNKpf62cPqRvbxMX4gs9RVXU_Rr6BI7z",
+        "receiptSha256": "7540bd5637fdd8b5a724f4b1c0368a1fbc1563578c55b141bc746253b5adcdba",
+        "receiptDriveFileId": "1YtBn9dIJU6u8cb6y2ssJo1geVDLmpstK",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-3091.00-L063.json, sha256 ed45de75db04b766cc1af1d40cbb7f22d18ffe14010433b9de0dc74287b268ae, not certified) passed review first time with two minor findings. r2 (revision {of L063, r 2}) fixed minors only, re-issued alongside the 13-1011.00 hold so the batch's follow-ups move to followups-r2.json: row 5186 states that a paid invoice posts cost of goods sold at average cost while the unit count does not move (invoice-workflow.service.ts:475, 489-498, 657; expense-posting.service.ts:441-449), so the gap is the count, not the value; status stays partial; FU-ATLAS-PRODUCT-SIZES now cross-references L031 FU-ATLAS-PARTS-CATALOG. The same reviewer passed r2 by delta recheck (origin/main 9f09892fa; only row 5186 changed in content). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-3091.00 was never lean-certified before.",
+        "minorFindings": [
+          "r1 minors (row 5186 cost of goods sold; FU-ATLAS-PRODUCT-SIZES cross-reference to L031 FU-ATLAS-PARTS-CATALOG) were fixed in r2; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-3091.00-L063-reviewer-sonnet-L063.json",
+          "result": "PASS",
+          "sha256": "194c575b66c7c607f7e965e836ca9a995be24da3c3f40545a217c614ad1f8515",
+          "payloadSha256": "ed45de75db04b766cc1af1d40cbb7f22d18ffe14010433b9de0dc74287b268ae",
+          "branchPath": "reviews/LEAN/REVIEW-49-3091.00-L063-reviewer-sonnet-L063.json",
+          "driveFileId": "1pj4fbEwfygCHDJ1aSHPbt92AJxJbHM6m",
+          "receiptSha256": "b2833c25ed7e2ef6dd5d13a898610c02ed8b673279b25f3bc2bd9979ad4919ec",
+          "receiptDriveFileId": "1VFWNO-q6u-QMppS2qenLxqmx68UOFxyb",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3091.00-L063r2-reviewer-sonnet-L063.json",
+          "result": "PASS",
+          "sha256": "995e90fb33540d5aa6beac9a5a81c414862ae8fa30582794476b3702b487e0be",
+          "payloadSha256": "4a5b0b1f2eab74b6b152d7dfc9dc0214dd42db4802fc3596e72b6d52249d6f14"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L063-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L063; replaces r1's followups.json, sha256 d671971a9bb3777f1059051ac51e34658af15aea6ff397c339cb20a8060eb11b: FU-ATLAS-REPRESENTED-CLIENT reworded to name both workarounds (staff member, or a staff-less client-named Service bookable only from the public page) with item (3) redrafted, and the FU-ATLAS-PRODUCT-SIZES note cross-references L031 FU-ATLAS-PARTS-CATALOG)",
+    "sha256": "ee469af42fce7c3a71547f09a12b98cf95835fcff0854a72fa2e33d4669fbf1b",
+    "driveFileId": "1TRctVI1cDcISkxesXtDPTGUAmhpd9jDh",
+    "receiptSha256": "16891a98a73df552d70e5508dd7bcc016e46220973fbb5fa5b6bd433966aa531",
+    "receiptDriveFileId": "15TLvAFb_YRaZWv-zZoqX1h5ds_C5twNv",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-REPRESENTED-CLIENT (reworded in r2) and FU-ATLAS-PRODUCT-SIZES (cross-references L031 FU-ATLAS-PARTS-CATALOG) are verified new.",
+      "The FU-ATLAS-AGENCY-SALE (L018) and FU-ATLAS-WORK-ORDER amendments are additive.",
+      "Serial numbers point to plan items H1-E2-SERIAL-SCHEMA and H1-E2-WARRANTY-WEB (docs/reconstruction/PROGRAMME-PLAN-001.json:1525, 1720); not redrafted."
+    ]
+  },
+  "batchNotes": [
+    "13-1011.00 was held twice by the same reviewer (reviewer-sonnet-L063): r1 for the false 'only as a staff member' claim, r2 for a new false plan-cap claim; r3 passed. It keeps the r1 HOLD as notes.holdReview and the r2 HOLD as notes.priorReview (a second hold). 49-3091.00 r1 passed with minors (kept as notes.priorReview) and r2 passed. All five reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-REPRESENTED-CLIENT (reworded in r2) and FU-ATLAS-PRODUCT-SIZES (cross-references L031 PARTS-CATALOG) are verified new; the FU-ATLAS-AGENCY-SALE (L018) and FU-ATLAS-WORK-ORDER amendments are additive; serial numbers point to H1-E2-SERIAL-SCHEMA and H1-E2-WARRANTY-WEB."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 124,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A077-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 126
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

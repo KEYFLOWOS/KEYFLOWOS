@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L063",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1011.00-L063r2.json",
+  "sha256": "f5f5ea4d6c9dbdcbd789438c9ad7a1f78d12a6385f0dcf6ac806703829056fc2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ee469af42fce7c3a71547f09a12b98cf95835fcff0854a72fa2e33d4669fbf1b"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1011.00-L063-reviewer-sonnet-L063.json",
+  "sha256": "43a4f97ae1a74af2e9bf759a2089cca3e34e7d8bdf9671016b50f5e032c64b05",
+  "result": "HOLD"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "New false product claim in row 12868 (and the revision changes line for it): a client-named Service 'uses no staff seat, only a catalogue slot (products and services are capped at 25 on Free and 100 on Flow, plans.ts:275)'. No cap applies to such a Service. The plans.ts:275 row is only the registry label 'Products & Services'; the guard that enforces it counts Product rows alone (subscriptions.service.ts:437-441, product.count), is attached only to POST products (catalog.controller.ts:50-52, commerce.controller.ts:363), and neither POST businesses/:id/services endpoint (bookings.controller.ts:462-466, catalog.controller.ts:91-95) carries a PlanLimitGuard; a Service created without sourceProductId writes one Service row only (catalog.service.ts createService). The web calls the bookings endpoint (client.ts:3598-3603). So the plan limits a Service does not meet are none (a booking still counts against bookingsPerMonth).",
+   "fix": "Replace with 'it uses no staff seat and no plan cap is applied to a Service created this way (the products cap counts Product rows, subscriptions.service.ts:437-441)'; drop plans.ts:275 and the 'catalogue slot' wording from row 12868 and the revision changes line."
+  },
+  {
+   "severity": "note",
+   "text": "Delta recheck on 9f09892fa. Hashes match, lean_check LEAN_OK. Only the keys named in revision changed (batch, coreDutiesSelectionNote, productGaps, revision, roleAccess, roleAccessNote, scopeStatement, timing, toolsNote); other productGaps rows differ only in followups.json becoming followups-r2.json, which the changes list states. Verified and correct: create-booking.dto.ts:30-36 (staffId optional, service is the resource); bookings.controller.ts:462-465 (Service create needs storefront write or bookings admin; owner holds admin, team/page.tsx:123); schema.prisma:3794-3818 Service has no contact link; book/[slug]/page.tsx:650-660, 964-966 (public page lists services, posts staffId || undefined); 'only the counterparty can book it, from the public page' is right for the app (the in-app form requires staff, booking-form.tsx:245); nav-config.ts:276-279 for the new owner settings read row; coreDutiesSelectionNote 8 Core; toolsNote 12 others with Microsoft Office software (software_skills.csv:3033); timing.lateCorrectionUtc 09:36:35 with a note, and revisionR2Utc recorded. In followups-r2.json the REPRESENTED-CLIENT title and redrafted item (3) are accurate and carry no plan-cap claim; the PRODUCT-SIZES L031 cross-reference is added; nothing else in the rows changed.",
+   "fix": "none"
+  }
+ ]
+}

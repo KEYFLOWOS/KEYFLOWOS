@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L063",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3091.00-L063.json",
+  "sha256": "ed45de75db04b766cc1af1d40cbb7f22d18ffe14010433b9de0dc74287b268ae"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d671971a9bb3777f1059051ac51e34658af15aea6ff397c339cb20a8060eb11b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 5186 says an invoice leaves the stock count untouched, which is right (the only InventoryStock writers are marketplace, store order, continental-ops, google-drive and fulfilment-routing services). The reader may also want to know that an invoice does post cost of goods sold against the inventory asset account when a product has a cost (expense-posting.service.ts:443-458, source type Invoice), so the books reduce inventory value while the unit count does not move.",
+   "fix": "Optionally add this to row 5186 so the gap is stated as count, not value."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-PRODUCT-SIZES item (3) (fit attributes: frame size, wheel size, type, rider-height range) is close to L031 FU-ATLAS-PARTS-CATALOG (what a part fits, product-level fit fields) and the row says nothing of it; L031's note says 'no web page writes' a ProductVariant, which the marketplace editor cite here corrects.",
+   "fix": "Add a one-line cross-reference to L031 FU-ATLAS-PARTS-CATALOG in the PRODUCT-SIZES note."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 18 tasks (15 Core, 3 Supplemental, 08/2026), importances and rows (task_statements 15251-15268, task_ratings IM 133848-134001), 8 tools (software_skills 29722-29729), description line 799 and emerging_tasks 291-292 match the pinned CSVs. The seven rows are truthfully partial: booking with optional staff and the public page, quote revised in place (commerce.service.ts:3573), booking status limited to five values (bookings.service.ts:611-617), InventoryStock needs a warehouse and Free has none (plans.ts:357), Procurement and Suppliers hidden (the inventory page offers no PO door while procurement is hidden), PreOrdersTab imported by no page, Continental ops and the serial register hidden, quick sale hidden by D-263. No false 'no X' about bays, lifts, payment terms or uploads; the upload list is qualified. roleAccess is honest (no role uses the document generator and the note says so); ownedEvents booking. and quote. are emitted; approvals and licensing are UNVERIFIED and not invented. Plan items H1-E2-SERIAL-SCHEMA (PROGRAMME-PLAN-001.json:1525) and H1-E2-WARRANTY-WEB (:1720) exist and are described accurately. Timing has no late edit.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts (followups.json). FU-ATLAS-PRODUCT-SIZES: new (no hit in WORK-LEDGER or any other batch for sizes, colours or product options) and accurate: the v1 product form edits one name, price, SKU and image link (product-form-modal.tsx:777-793), ProductVariant holds attributes, SKU, price override and stock (schema.prisma:7382-7394), and the only web variant editor is ProductEditorModal on /app/marketplace (marketplace/page.tsx:602), a route in the hidden Community module (v1-modules.ts:764-778; its note calls it the dormant page); no other apps/web file edits variants. FU-ATLAS-AGENCY-SALE (L018) amendment: additive (the talent-agency collect, withhold, pay-out and statement shape; L018's row is travel) and its cites are accurate. FU-ATLAS-WORK-ORDER amendment: additive and accurate, including the serial-number references to H1-E2-SERIAL-SCHEMA and H1-E2-WARRANTY-WEB and the 'serial' search of schema.prisma finding none. FU-ATLAS-REPRESENTED-CLIENT: new (FU-ATLAS-COMMISSION is staff pay; no other draft names a represented client) but its 'only way ... is a staff member' claim and item (3) are wrong as written, see the hold on LEAN-13-1011.00-L063; the seat cap, public-page listing and absence of a commission rate are accurate.",
+   "fix": "none for this dossier"
+  }
+ ]
+}

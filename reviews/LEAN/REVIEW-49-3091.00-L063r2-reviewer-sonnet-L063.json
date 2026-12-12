@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L063",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3091.00-L063r2.json",
+  "sha256": "4a5b0b1f2eab74b6b152d7dfc9dc0214dd42db4802fc3596e72b6d52249d6f14"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ee469af42fce7c3a71547f09a12b98cf95835fcff0854a72fa2e33d4669fbf1b"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3091.00-L063-reviewer-sonnet-L063.json",
+  "sha256": "194c575b66c7c607f7e965e836ca9a995be24da3c3f40545a217c614ad1f8515",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 9f09892fa. Hashes match, lean_check LEAN_OK. Only batch, productGaps, revision and timing changed; the only content change is row 5186 (the other productGaps rows differ only in followups-r2.json references). The new cost-of-goods claim is accurate: when an invoice moves to PAID, postCogsForPaidInvoice posts Dr COGS / Cr Inventory for its product lines (invoice-workflow.service.ts:467-498, called at :657), through ExpensePostingService.onProductSold (expense-posting.service.ts:441-449) at the weighted-average costPerUnit of the stock rows and skipped when no cost exists; the unit count still does not move, so 'the gap is the count, not the value' holds. The followups-r2.json PRODUCT-SIZES L031 cross-reference is present and no other follow-up row text changed.",
+   "fix": "none"
+  }
+ ]
+}
