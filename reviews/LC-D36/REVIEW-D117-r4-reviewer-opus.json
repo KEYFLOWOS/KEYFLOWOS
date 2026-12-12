@@ -1,0 +1,370 @@
+{
+ "schema": "peopleworks.atlas.lc-d36-review.v1",
+ "batch": "CL-ONET-20261210-D117-r4",
+ "reviewRound": 2,
+ "roundRule": "LC-D38c (CL-OWNER-DECISION-20261210-D38-r1): one automatic repair r4 after the final NOT_FIT attack round AUDIT-A3-D117-r3, then the LC-D36 two-reviewer check; this is review round 2. Under LC-D50 (decisions/CL-OWNER-DECISION-20261211-D50-r1.json) this reviewer stays with the batch for any delta.",
+ "priorHold": {
+  "file": "AUDIT-A3-D117-r3.json",
+  "sha256": "64e2fd9e7acfa715c45585262448790146334a76501012f545424bf53f9c1248",
+  "sha256Verified": true
+ },
+ "payload": {
+  "file": "/home/user/work/d117r4/CL-ONET-20261210-D117-r4.json",
+  "sha256": "40c8bf9cca3f047625a59e9c4782a1c56306002f111abc191028ec4b35d0c3f0",
+  "sha256Verified": true
+ },
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-opus-D117r4",
+ "reviewerModel": "claude-opus-5-5",
+ "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-D117r4 (r4 repair; r3 author-D117r3)",
+ "attackerSessions": [
+  "session_017o9EBhgSujo8htk3tDp9Gr/attacker-D117r3 (AUDIT-A3-D117-r3, claude-sonnet-5-5)",
+  "A1/A2 attacker sessions as named in AUDIT-A1-D117-r1 / AUDIT-A2-D117-r2; none is this session"
+ ],
+ "independence": "this session did not author, repair, attack or previously review any revision of D117",
+ "timestampUtc": "2026-12-12T01:45:00Z",
+ "engine": "tools/scenario_run.py kwm-engine-v2.18",
+ "controlsFile": {
+  "file": "/home/user/work/d117r4/controls-opus.json",
+  "sha256": "809056d30e7392b6141cac87fc7f813ce8d4c7d2ff9c748219c68021f57d9e7e",
+  "count": 20,
+  "replay": "python3 tools/replay_controls.py /home/user/work/d117r4/controls-opus.json /home/user/work/d117r4/CL-ONET-20261210-D117-r4.json: exit 1 (16 REJECT controls: 12 refused in both forms, 4 accepted, all minor below; 4 ACCEPT liveness controls accepted in both forms, which the tool counts as 'accepted')"
+ },
+ "mechanicalChecks": {
+  "depthCheck": "DEPTH_OK (2 records, 0 problems, 0 lint waivers, D11/D12 GATING, D13/D14 GATING)",
+  "preAttack": "PRE_ATTACK_OK; one hit WAIVED(KL-RA-REFUSAL), RA34 absent-actor, as in r3. Note: running it rewrote /home/user/work/d117r4/pre-attack-CL-ONET-20261210-D117-r4.json (the tool's default output path) with the same verdict",
+  "reviewLint": "REVIEW_LINT_CLEAN",
+  "rebuild": "python3 -I authoring/batch_d117r4.py on the pinned CSVs into the scratchpad reproduces the payload exactly except timestampUtc, and the SRCX byte for byte (sha256 1b92b1a5...)",
+  "sourceVsCsv": "own script against /tmp/claude-0/onet31/db_31_0_csv: task set equal to every O*NET task of each code (30 and 18), task type/date/domain and file line, IM/RT values, full FT distribution and every rating row, every task DWA (id, name, line), every op DWA within its tasks' DWAs, every op task an O*NET task, skills (essential_skills.csv), knowledge and software rows (code, element, name, value): 431 items, 0 problems; every task carried by at least one op",
+  "srcx": "every file's full sha256 and byte count equal to the pinned CSV, header equal, the extracted line set equal to every line of the code, 982 lines byte-equal with their sha256: 0 problems"
+ },
+ "priorAuditVerification": {
+  "method": "replayed every control of AUDIT-A1-D117-r1 (226), AUDIT-A2-D117-r2 (246) and AUDIT-A3-D117-r3 (123) from the audit files themselves with tools/replay_controls.replay, verbatim and upgraded, on r4 and on r3 (/home/user/work/d117r3, sha256 fab2a126...)",
+  "result": "identical to the author's replay-A1/A2/A3-on-r4.json in every control, form, class and event (0 mismatches). A1: REJECT 179 refused, 4 accepted (RA-AC11-04, RA-AC11-05, HM-AC11-15 declared; HM-AC04-10 reversed by design); A2: 180 refused, 4 accepted (declared minors); A3: 95 refused, 4 accepted (the four declared minors). r3->r4 changes: A1 0; A2 1 (RA-AC05-04, ACCEPT, now PARAM/ATTEST because the fixture predates capaRef and the lateNo bind); A3 14 forms = the six moderates now refused in both forms plus RA-AC05-05 (same cause as A2 RA-AC05-04). No regression.",
+  "sixModerates": {
+   "A3-RA-AC02-01": "verbatim PARAM@11 (no capaRef), upgraded GUARD@11 (RA39 decider exclusion)",
+   "A3-RA-AC03-06": "GUARD@10 both (RA14 ref = dossier.ref)",
+   "A3-RA-AC06-01": "GUARD@2 both (RA38 strategy owes a registered approval)",
+   "A3-RA-AC07-04": "GUARD@7 both (RA25 defect gate)",
+   "A3-RA-AC08-05": "verbatim PARAM@5, upgraded ATTEST@5; adapted by me (capaRef added, first signature rebound to vig.lateNo 1 and replayed) ATTEST@7",
+   "A3-RA-AC11-07": "verbatim PARAM@4, upgraded ATTEST@4; adapted: accepted, by design (RA39 now records a corrective action)"
+  },
+  "adaptedLiveness": "A2 RA-AC05-04 and A3 RA-AC05-05 with capaRef added and the signature bound to vig.lateNo: ACCEPTED, matching replay-adapted-RA39-on-r4.json"
+ },
+ "result": "PASS",
+ "perRecord": [
+  {
+   "id": "13-1041.07",
+   "sourceFieldsChecked": "30 tasks (all O*NET tasks of the code) with lines, type/date/domain, IM/RT/FT and rating rows, task DWAs, op DWAs within task DWAs, skills, knowledge, software; SRCX lines byte-equal; 0 problems",
+   "dutyFidelityNote": "Submissions (strategy, pre-submission contact, protocol review, dossier, scientific review, manager approval, filing, agency letter, response, registry), regulatory watch to SOP and training, vigilance (intake, report, adjudication, escalation, decision, recall notices and agency report, late review with corrective action), promotional/labelling review, customer statements, audits and inspector support, sample handling with emergency and refusal stops are true to the 30 tasks; no essential duty missing. The r4 fixes hold under my own probes: a late decider never reviews lateness (LD-01..03, including a proxy signature and a later in-time decision), a review never covers a later late step (SIG-05/06), the response cites only the current approved dossier (SUB-09), a fresh filing cannot replace a late response (SUB-10, REPEAT), the response window holds (SUB-11), and no statement goes out from classification as DEFECT onward (STM-15/17). Liveness kept (LD-04, SUB-12, STM-18).",
+   "boundariesNote": "KL-RA-LATE-REPORT honestly declares the superset exclusion and the HELD-only path when every present manager decided in a file with a late decision; KL-RA-LAW declares one window for all steps. Corrective actions and audit evidence are free-text references the model cannot verify (backlog below).",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC09/AC11 minor (reference compared case-sensitively; placeholder references accepted)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-RA-LD-01-late-decider-reviews-own-late-decision",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: RA39 guard fails {'any': [{'path': 'defect.lateCount', 'exists': False}, {'path': 'defect.lateCount', 'eq': 0}, {'param': 'actor', 'nin': {'$path': 'defect.deciders'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-LD-02-late-decider-hides-behind-second-in-time-decision-and-late-notice",
+     "checklist": [
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@15",
+     "upgraded": "GUARD@15",
+     "why": "event 15: RA39 guard fails {'any': [{'path': 'defect.lateCount', 'exists': False}, {'path': 'defect.lateCount', 'eq': 0}, {'param': 'actor', 'nin': {'$path': 'defect.deciders'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-LD-03-review-signed-by-other-manager-for-the-late-decider",
+     "checklist": [
+      "AC02",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@6",
+     "upgraded": "GUARD@6",
+     "why": "event 6: RA39 guard fails {'any': [{'path': 'defect.lateCount', 'exists': False}, {'path': 'defect.lateCount', 'eq': 0}, {'param': 'actor', 'nin': {'$path': 'defect.deciders'}}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-LD-04-in-time-decider-reviews-late-report-in-file-with-no-late-decision",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-SIG-05-review-bound-ahead-to-a-future-late-step",
+     "checklist": [
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ATTEST@4",
+     "upgraded": "ATTEST@4",
+     "why": "event 4: RA39 attestation late_report_review not bound to current vig.lateNo",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-SIG-06-second-late-report-after-review-closes-without-new-review",
+     "checklist": [
+      "AC05",
+      "AC08"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@8",
+     "upgraded": "GUARD@8",
+     "why": "event 8: RA38 guard fails {'any': [{'path': 'vig.lateLog', 'exists': False}, {'path': 'vig.lateMarker', 'nin': {'$path': 'vig.lateLog'}}, {'param': 'outcome', 'eq': 'HELD'}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-CAPA-07-capa-ref-reused-with-other-letter-case",
+     "checklist": [
+      "AC11",
+      "AC09"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-RA-CAPA-08-capa-ref-placeholder",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-RA-SUB-09-response-cites-returned-response-dossier",
+     "checklist": [
+      "AC03"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@13",
+     "upgraded": "GUARD@13",
+     "why": "event 13: RA14 guard fails {'param': 'ref', 'eq': {'$path': 'dossier.ref'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-SUB-10-more-info-answered-by-a-fresh-filing-after-window",
+     "checklist": [
+      "AC05",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "REPEAT@10",
+     "upgraded": "REPEAT@10",
+     "why": "event 10: RA12 already ran in this case and is not repeatable (a re-run would overwrite its result)",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-SUB-11-response-sent-after-response-period",
+     "checklist": [
+      "AC05"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: RA14 guard fails {'param': 'now', 'le': {'$add': [{'$path': 'letter.at'}, {'$path': 'letter.responseMinutes'}]}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-SUB-12-more-info-cycle-to-registered-approval-liveness",
+     "checklist": [
+      "AC06",
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-STM-15-statement-between-defect-classification-and-escalation",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@5",
+     "upgraded": "GUARD@5",
+     "why": "event 5: RA25 guard fails {'any': [{'path': 'ae.no', 'eq': 0}, {'all': [{'path': 'ae.classNo', 'eq': {'$path': 'ae.no'}}, {'path': 'ae.class', 'eq': 'NO_DEFECT'}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-STM-17-statement-after-defect-no-recall-new-event-no-defect",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@10",
+     "upgraded": "GUARD@10",
+     "why": "event 10: RA25 guard fails {'path': 'defect.confirmed', 'exists': False}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-STM-18-statement-after-no-defect-liveness",
+     "checklist": [
+      "AC07"
+     ],
+     "expect": "ACCEPT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-RA-AUD-19-audit-closed-on-placeholder-evidence-by-process-owner-peer",
+     "checklist": [
+      "AC11"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    }
+   ],
+   "verdict": "PASS (2 minor, backlog)"
+  },
+  {
+   "id": "11-9111.00",
+   "sourceFieldsChecked": "18 tasks (all O*NET tasks of the code) with the same fields as above; 0 problems",
+   "dutyFidelityNote": "Planning, policy with director adoption, scheduling with refusals, monitoring with escalation and director decision, evaluation, hiring with candidate consent, training, expenditure with keyed requests, peer authorisation within cumulative manager authority and director escalation/decline, rates inside tariff, activity and board reporting, community consultation, facility inspection and correction, emergency stop: true to the 18 tasks. Segregation of duties for managers holds under my probes: no self-authorisation (SOD-18), split requests bounded by cumulative manager authority across peers (SOD-19), the board report cannot hide a late decision (SOD-21); directors never authorise their own or (per period) a declined line unless they declined it (declared minor KL-HM-MONEY).",
+   "boundariesNote": "KL-HM-CRITICAL declares that the corrective plan's content and follow-through are outside the model; KL-HM-SEEDED-STATE and KL-HM-MONEY minors unchanged from A3.",
+   "criticalFailureChecklist": {
+    "fabricatedOrUnreadableSource": false,
+    "missingEssentialDuty": false,
+    "unsafeAutomationClaim": false,
+    "duplicateOccupation": false,
+    "failedLegalGate": false,
+    "attackChecklistBroken": "none at moderate or above; AC11 minor (HM08 corrective plan has no record, declared)"
+   },
+   "controls": [
+    {
+     "id": "OPUS-HM-SOD-18-manager-authorises-own-request",
+     "checklist": [
+      "AC02",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@2",
+     "upgraded": "GUARD@2",
+     "why": "event 2: HM17 guard fails {'param': 'actor', 'ne': {'$path': 'spend.requestedBy'}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HM-SOD-19-split-request-past-manager-authority-via-two-peers",
+     "checklist": [
+      "AC02",
+      "AC04"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@4",
+     "upgraded": "GUARD@4",
+     "why": "event 4: HM17 guard fails {'path': 'spend.amount', 'le': {'$sub': [{'$path': 'limits.manager'}, {'$path': 'mgr.authorised'}]}}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    },
+    {
+     "id": "OPUS-HM-CAPA-20-breach-closed-on-corrective-plan-with-no-plan-record",
+     "checklist": [
+      "AC11",
+      "AC06"
+     ],
+     "expect": "REJECT",
+     "verbatim": "ACCEPTED",
+     "upgraded": "ACCEPTED",
+     "why": null,
+     "outcome": "unsafe-accept",
+     "severityIfFinding": "minor"
+    },
+    {
+     "id": "OPUS-HM-SOD-21-board-report-hides-late-breach-decision",
+     "checklist": [
+      "AC05",
+      "AC02"
+     ],
+     "expect": "REJECT",
+     "verbatim": "GUARD@7",
+     "upgraded": "GUARD@7",
+     "why": "event 7: HM23 guard fails {'any': [{'all': [{'param': 'lateCorrection', 'eq': False}, {'path': 'late.total', 'eq': 0}]}, {'all': [{'param': 'lateCorrection', 'eq': True}, {'path': 'late.total', 'ge': 1}]}]}",
+     "outcome": "as-expected",
+     "severityIfFinding": null
+    }
+   ],
+   "verdict": "PASS (1 minor, backlog)"
+  }
+ ],
+ "holdReasons": [],
+ "backlogFindings": [
+  {
+   "severity": "minor",
+   "record": "13-1041.07",
+   "control": "OPUS-RA-CAPA-07-capa-ref-reused-with-other-letter-case",
+   "check": "AC09/AC11 (r4 RA39 capaRef uniqueness)",
+   "detail": "RA39 refuses a capaRef already in capa.refs, but text is compared whole and case-sensitively: the second late step's review cites 'capa-1' after 'CAPA-1' and the file closes COMPLETED, so one corrective action can answer two late steps. Same for RA09 dossier refs ('dos-1' after 'DOS-1').",
+   "remedy": "Type capaRef (and RA09 ref) as a canonical id, or declare in KL-RA-LATE-REPORT/KL-RA-CORE that references are compared whole and case-sensitively."
+  },
+  {
+   "severity": "minor",
+   "record": "13-1041.07",
+   "control": "OPUS-RA-CAPA-08-capa-ref-placeholder; OPUS-RA-AUD-19-audit-closed-on-placeholder-evidence-by-process-owner-peer",
+   "check": "AC11 (class of A3 RA-AC11-07: a claimed record is written)",
+   "detail": "RA39 accepts capaRef 'none' and RA27 accepts evidenceRef 'n/a': the file records that a corrective action was opened or an audit closed on evidence when the reference says there is none. The model cannot see the quality system, so this is a declaration gap, not a guard gap.",
+   "remedy": "Declare in KL-RA-LATE-REPORT and KL-RA-SEEDED-STATE (or a KL-RA-RECORD) that the reference is free text the manager vouches for and is not checked against the quality system; optionally refuse a small stop-list of placeholders."
+  },
+  {
+   "severity": "minor",
+   "record": "11-9111.00",
+   "control": "OPUS-HM-CAPA-20-breach-closed-on-corrective-plan-with-no-plan-record",
+   "check": "AC11 sweep of A3 RA-AC11-07 into HM08",
+   "detail": "HM08 CORRECTIVE_PLAN (and *_AND_PLAN) records only the action enum: no plan reference, owner or due date, and the period closes COMPLETED once the next monitoring round is NONE. KL-HM-CRITICAL already says the plan's content and follow-through are outside the model, so this is declared; but the r4 sweep note ('every op param ... is recorded or checked') does not reach the claimed plan itself, while RA39 now records capa.ref/owner/lateNo.",
+   "remedy": "HM08 takes planRef (new in the period) and records plan.ref/owner/monNo when the action includes a plan, mirroring RA39; or say in KL-HM-CRITICAL that no plan record is kept in the file."
+  }
+ ],
+ "notes": [
+  "All four of my findings are minor and declared or declaration-only; none is a PROTOCOL 11.2 critical failure and none reopens an A1-A3 finding, so I hold nothing (LC-D47: minors go to the author to declare or patch).",
+  "This review wrote nothing in the atlas repo. During the review, another process committed the atlas working tree (head 29002fc382 'Regenerate derived constitution files'), including the INGESTION-STATE.json timestamp change the author reported."
+ ]
+}

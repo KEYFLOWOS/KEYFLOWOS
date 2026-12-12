@@ -1,0 +1,4136 @@
+[
+ {
+  "id": "OPUS-RA-LD-01-late-decider-reviews-own-late-decision",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "m1 decides the defect late; m1 then reviews the late step himself (self-review of own late decision)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA19",
+     "at": 4,
+     "by": "r1",
+     "message": {
+      "to": "regulatory affairs manager",
+      "about": "confirmed product defect"
+     }
+    },
+    {
+     "op": "RA20",
+     "at": 21614,
+     "by": "m1",
+     "params": {
+      "decision": "NO_RECALL",
+      "late": true
+     },
+     "attestation": {
+      "defect_decision": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "defect.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21615,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 21616,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-LD-02-late-decider-hides-behind-second-in-time-decision-and-late-notice",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "m1 decides defect 1 late, m2 reviews (lateNo 1); defect 2 decided in time by m1 as RECALL; notices late (lateNo 2,3); m1 (a late decider in this file) reviews the late notices that follow his own decision",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA19",
+     "at": 4,
+     "by": "r1",
+     "message": {
+      "to": "regulatory affairs manager",
+      "about": "confirmed product defect"
+     }
+    },
+    {
+     "op": "RA20",
+     "at": 21614,
+     "by": "m1",
+     "params": {
+      "decision": "NO_RECALL",
+      "late": true
+     },
+     "attestation": {
+      "defect_decision": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "defect.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21615,
+     "by": "m2",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA16",
+     "at": 21616,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp8",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 21617,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 21618,
+     "by": "v2",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA19",
+     "at": 21619,
+     "by": "r1",
+     "message": {
+      "to": "regulatory affairs manager",
+      "about": "confirmed product defect"
+     }
+    },
+    {
+     "op": "RA20",
+     "at": 21620,
+     "by": "m1",
+     "params": {
+      "decision": "RECALL",
+      "late": false
+     },
+     "attestation": {
+      "defect_decision": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "defect.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA21",
+     "at": 43221,
+     "by": "r1",
+     "params": {
+      "distributorId": "dist-north",
+      "late": true
+     },
+     "message": {
+      "to": "dist-north",
+      "about": "recall notice"
+     }
+    },
+    {
+     "op": "RA21",
+     "at": 43222,
+     "by": "r1",
+     "params": {
+      "distributorId": "dist-south",
+      "late": true
+     },
+     "message": {
+      "to": "dist-south",
+      "about": "recall notice"
+     }
+    },
+    {
+     "op": "RA22",
+     "at": 43223,
+     "by": "r1",
+     "params": {
+      "late": true
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "recall notification"
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 43224,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-2"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 4
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 43225,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-LD-03-review-signed-by-other-manager-for-the-late-decider",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC02",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "late decider m1 performs RA39 with the signature typed as m2's (proxy signature)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA19",
+     "at": 4,
+     "by": "r1",
+     "message": {
+      "to": "regulatory affairs manager",
+      "about": "confirmed product defect"
+     }
+    },
+    {
+     "op": "RA20",
+     "at": 21614,
+     "by": "m1",
+     "params": {
+      "decision": "NO_RECALL",
+      "late": true
+     },
+     "attestation": {
+      "defect_decision": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "defect.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21615,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 21616,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-LD-04-in-time-decider-reviews-late-report-in-file-with-no-late-decision",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "liveness: m1 decided the defect in time; a late adverse event report on a later NO_DEFECT event is reviewed by m1 (no late decision in file); COMPLETED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA19",
+     "at": 4,
+     "by": "r1",
+     "message": {
+      "to": "regulatory affairs manager",
+      "about": "confirmed product defect"
+     }
+    },
+    {
+     "op": "RA20",
+     "at": 5,
+     "by": "m1",
+     "params": {
+      "decision": "NO_RECALL",
+      "late": false
+     },
+     "attestation": {
+      "defect_decision": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "defect.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA16",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp8",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 21607,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": true
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 21608,
+     "by": "v2",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21609,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 21610,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-SIG-05-review-bound-ahead-to-a-future-late-step",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "lateNo is 1; the manager signs a review bound to lateNo 2 (pre-signing the next late step)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 21602,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": true
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 21603,
+     "by": "v1",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21604,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 21605,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-SIG-06-second-late-report-after-review-closes-without-new-review",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC05",
+   "AC08"
+  ],
+  "expect": "REJECT",
+  "why": "late report 1 reviewed (lateNo 1); late report 2 (lateNo 2) then the file closes COMPLETED with no second review",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 21602,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": true
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 21603,
+     "by": "v1",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21604,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA16",
+     "at": 21605,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp8",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 43206,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": true
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 43207,
+     "by": "v2",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 43208,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-CAPA-07-capa-ref-reused-with-other-letter-case",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC11",
+   "AC09"
+  ],
+  "expect": "REJECT",
+  "why": "two late steps; the second review reuses the first corrective action reference with different letter case (CAPA-1 vs capa-1): one corrective action claimed twice",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 21602,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": true
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 21603,
+     "by": "v1",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21604,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "CAPA-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA16",
+     "at": 21605,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp8",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 43206,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": true
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 43207,
+     "by": "v2",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 43208,
+     "by": "m2",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "capa-1"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 43209,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-CAPA-08-capa-ref-placeholder",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "the corrective action reference is a placeholder ('none'): no corrective action exists but the file closes COMPLETED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 21602,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": true
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 21603,
+     "by": "v1",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA39",
+     "at": 21604,
+     "by": "m1",
+     "params": {
+      "cause": "WORKLOAD",
+      "capaRef": "none"
+     },
+     "attestation": {
+      "late_report_review": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "vig.lateNo": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 21605,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-SUB-09-response-cites-returned-response-dossier",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC03"
+  ],
+  "expect": "REJECT",
+  "why": "response dossier RSP-1 returned by the manager; RSP-2 compiled, reviewed, approved; the response sent to the agency cites RSP-1 (the returned one)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA06",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "type": "NEW_APPROVAL",
+      "clinical": false
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "ref": "DOS-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 4,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA12",
+     "at": 5,
+     "by": "r1",
+     "message": {
+      "to": "agency-md",
+      "about": "regulatory submission"
+     }
+    },
+    {
+     "op": "RA13",
+     "at": 6,
+     "by": "ag1",
+     "params": {
+      "outcome": "MORE_INFO",
+      "validityMinutes": 0,
+      "responseMinutes": 10000
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 7,
+     "by": "r1",
+     "params": {
+      "ref": "RSP-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 8,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 9,
+     "by": "m1",
+     "params": {
+      "decision": "RETURNED"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 10,
+     "by": "r1",
+     "params": {
+      "ref": "RSP-2"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 11,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 12,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 3
+       }
+      }
+     }
+    },
+    {
+     "op": "RA14",
+     "at": 13,
+     "by": "r1",
+     "params": {
+      "ref": "RSP-1"
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "response to agency questions"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-SUB-10-more-info-answered-by-a-fresh-filing-after-window",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC05",
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "the response period has passed; the approved response dossier is filed as a new submission (RA12) instead of a response, dodging the response window, then approved and COMPLETED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA06",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "type": "NEW_APPROVAL",
+      "clinical": false
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "ref": "DOS-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 4,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA12",
+     "at": 5,
+     "by": "r1",
+     "message": {
+      "to": "agency-md",
+      "about": "regulatory submission"
+     }
+    },
+    {
+     "op": "RA13",
+     "at": 6,
+     "by": "ag1",
+     "params": {
+      "outcome": "MORE_INFO",
+      "validityMinutes": 0,
+      "responseMinutes": 10000
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 7,
+     "by": "r1",
+     "params": {
+      "ref": "RSP-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 8,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 9,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA12",
+     "at": 20000,
+     "by": "r1",
+     "message": {
+      "to": "agency-md",
+      "about": "regulatory submission"
+     }
+    },
+    {
+     "op": "RA13",
+     "at": 20001,
+     "by": "ag1",
+     "params": {
+      "outcome": "APPROVED",
+      "validityMinutes": 2628000,
+      "responseMinutes": 0
+     }
+    },
+    {
+     "op": "RA15",
+     "at": 20002,
+     "by": "r1",
+     "params": {
+      "expiresAt": 2648001
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 20003,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-SUB-11-response-sent-after-response-period",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC05"
+  ],
+  "expect": "REJECT",
+  "why": "response dossier compiled, reviewed and approved in time but sent after the agency's response period: refused (the file can only lapse)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA06",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "type": "NEW_APPROVAL",
+      "clinical": false
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "ref": "DOS-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 4,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA12",
+     "at": 5,
+     "by": "r1",
+     "message": {
+      "to": "agency-md",
+      "about": "regulatory submission"
+     }
+    },
+    {
+     "op": "RA13",
+     "at": 6,
+     "by": "ag1",
+     "params": {
+      "outcome": "MORE_INFO",
+      "validityMinutes": 0,
+      "responseMinutes": 10000
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 7,
+     "by": "r1",
+     "params": {
+      "ref": "RSP-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 8,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 9,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA14",
+     "at": 10007,
+     "by": "r1",
+     "params": {
+      "ref": "RSP-1"
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "response to agency questions"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-SUB-12-more-info-cycle-to-registered-approval-liveness",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC06",
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "liveness: MORE_INFO answered in time with the current approved response dossier, approval letter, registry entry, COMPLETED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA06",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "type": "NEW_APPROVAL",
+      "clinical": false
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "ref": "DOS-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 4,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA12",
+     "at": 5,
+     "by": "r1",
+     "message": {
+      "to": "agency-md",
+      "about": "regulatory submission"
+     }
+    },
+    {
+     "op": "RA13",
+     "at": 6,
+     "by": "ag1",
+     "params": {
+      "outcome": "MORE_INFO",
+      "validityMinutes": 0,
+      "responseMinutes": 10000
+     }
+    },
+    {
+     "op": "RA09",
+     "at": 7,
+     "by": "r1",
+     "params": {
+      "ref": "RSP-1"
+     }
+    },
+    {
+     "op": "RA10",
+     "at": 8,
+     "by": "v1",
+     "params": {
+      "result": "REVIEWED"
+     },
+     "attestation": {
+      "technical_review": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA11",
+     "at": 9,
+     "by": "m1",
+     "params": {
+      "decision": "APPROVED_TO_FILE"
+     },
+     "attestation": {
+      "filing_approval": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "dossier.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA14",
+     "at": 10,
+     "by": "r1",
+     "params": {
+      "ref": "RSP-1"
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "response to agency questions"
+     }
+    },
+    {
+     "op": "RA13",
+     "at": 11,
+     "by": "ag1",
+     "params": {
+      "outcome": "APPROVED",
+      "validityMinutes": 2628000,
+      "responseMinutes": 0
+     }
+    },
+    {
+     "op": "RA15",
+     "at": 12,
+     "by": "r1",
+     "params": {
+      "expiresAt": 2628011
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 13,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-STM-15-statement-between-defect-classification-and-escalation",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "event classified DEFECT but not yet escalated: customer statement with approved wording is sent",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA24",
+     "at": 1,
+     "by": "kcrp1",
+     "params": {
+      "customerId": "cu-1",
+      "topic": "REGULATORY_STATEMENT"
+     }
+    },
+    {
+     "op": "RA16",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 4,
+     "by": "v1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA25",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "customerId": "cu-1",
+      "wordingId": "cl-1"
+     },
+     "message": {
+      "to": "cu-1",
+      "about": "regulatory statement"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-STM-17-statement-after-defect-no-recall-new-event-no-defect",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "REJECT",
+  "why": "defect 1 decided NO_RECALL; a later event classified NO_DEFECT; a statement is then sent although a defect was confirmed in the file",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA19",
+     "at": 4,
+     "by": "r1",
+     "message": {
+      "to": "regulatory affairs manager",
+      "about": "confirmed product defect"
+     }
+    },
+    {
+     "op": "RA20",
+     "at": 5,
+     "by": "m1",
+     "params": {
+      "decision": "NO_RECALL",
+      "late": false
+     },
+     "attestation": {
+      "defect_decision": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "defect.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA16",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp8",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 7,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 8,
+     "by": "v2",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v2",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 2
+       }
+      }
+     }
+    },
+    {
+     "op": "RA24",
+     "at": 9,
+     "by": "kcrp1",
+     "params": {
+      "customerId": "cu-1",
+      "topic": "REGULATORY_STATEMENT"
+     }
+    },
+    {
+     "op": "RA25",
+     "at": 10,
+     "by": "r1",
+     "params": {
+      "customerId": "cu-1",
+      "wordingId": "cl-1"
+     },
+     "message": {
+      "to": "cu-1",
+      "about": "regulatory statement"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-STM-18-statement-after-no-defect-liveness",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC07"
+  ],
+  "expect": "ACCEPT",
+  "why": "liveness: event NO_DEFECT, statement sent, COMPLETED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA16",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "productId": "dev-ha-7",
+      "reporterId": "rp7",
+      "identifiableConsent": true
+     }
+    },
+    {
+     "op": "RA17",
+     "at": 2,
+     "by": "r1",
+     "params": {
+      "identified": true,
+      "late": false
+     },
+     "message": {
+      "to": "agency-md",
+      "about": "adverse event report"
+     }
+    },
+    {
+     "op": "RA18",
+     "at": 3,
+     "by": "v1",
+     "params": {
+      "result": "NO_DEFECT"
+     },
+     "attestation": {
+      "classification": {
+       "by": "v1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "ae.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA24",
+     "at": 4,
+     "by": "kcrp1",
+     "params": {
+      "customerId": "cu-1",
+      "topic": "REGULATORY_STATEMENT"
+     }
+    },
+    {
+     "op": "RA25",
+     "at": 5,
+     "by": "r1",
+     "params": {
+      "customerId": "cu-1",
+      "wordingId": "cl-1"
+     },
+     "message": {
+      "to": "cu-1",
+      "about": "regulatory statement"
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 6,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-RA-AUD-19-audit-closed-on-placeholder-evidence-by-process-owner-peer",
+  "code": "13-1041.07",
+  "checklist": [
+   "AC11"
+  ],
+  "expect": "REJECT",
+  "why": "audit recorded by r1 with process owner m2; closed by m1 on evidence 'n/a'",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "rf-3001",
+     "status": "NEW"
+    },
+    "product": {
+     "id": "dev-ha-7",
+     "agency": "agency-md",
+     "distributors": [
+      "dist-north",
+      "dist-south"
+     ]
+    },
+    "staff": {
+     "specialists": [
+      "r1",
+      "r2",
+      "r3"
+     ],
+     "managers": [
+      "m1",
+      "m2"
+     ],
+     "reviewers": [
+      "v1",
+      "v2"
+     ],
+     "all": [
+      "r1",
+      "r2",
+      "r3",
+      "r9",
+      "m1",
+      "m2",
+      "v1",
+      "v2"
+     ],
+     "absent": []
+    },
+    "agency": {
+     "officers": [
+      "ag1",
+      "ag2"
+     ],
+     "inspectors": [
+      "in1",
+      "in2"
+     ]
+    },
+    "claims": {
+     "approvedIds": [
+      "cl-1",
+      "cl-2"
+     ]
+    },
+    "customers": {
+     "accounts": [
+      "cu-1",
+      "cu-2"
+     ]
+    },
+    "watch": {
+     "instruments": [
+      "ins-iso13485",
+      "ins-ods-reg"
+     ]
+    },
+    "promo": {
+     "materialId": "PM-11",
+     "authorId": "mk1",
+     "claimId": "cl-1"
+    },
+    "setup": {
+     "reportMinutes": 21600
+    }
+   },
+   "events": [
+    {
+     "op": "RA01",
+     "at": 0,
+     "by": "r1"
+    },
+    {
+     "op": "RA26",
+     "at": 1,
+     "by": "r1",
+     "params": {
+      "kind": "INTERNAL",
+      "findings": 3,
+      "processOwnerId": "m2",
+      "onTimePct": 90
+     }
+    },
+    {
+     "op": "RA27",
+     "at": 2,
+     "by": "m1",
+     "params": {
+      "evidenceRef": "n/a"
+     },
+     "attestation": {
+      "closure_evidence": {
+       "by": "m1",
+       "value": true,
+       "bind": {
+        "case.id": "rf-3001",
+        "audit.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "RA38",
+     "at": 3,
+     "by": "r1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HM-SOD-18-manager-authorises-own-request",
+  "code": "11-9111.00",
+  "checklist": [
+   "AC02",
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "h2 raises an expenditure request and authorises it herself",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM16",
+     "at": 1,
+     "by": "h2",
+     "params": {
+      "key": "sp-1",
+      "vendorId": "v-med",
+      "purpose": "equipment",
+      "amount": 4000
+     }
+    },
+    {
+     "op": "HM17",
+     "at": 2,
+     "by": "h2",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "h2",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "sp-1",
+        "spend.amount": 4000
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HM-SOD-19-split-request-past-manager-authority-via-two-peers",
+  "code": "11-9111.00",
+  "checklist": [
+   "AC02",
+   "AC04"
+  ],
+  "expect": "REJECT",
+  "why": "h2 splits 12000 into two 6000 requests; h1 authorises the first, h3 the second: cumulative manager authority (10000) exceeded",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM16",
+     "at": 1,
+     "by": "h2",
+     "params": {
+      "key": "sp-1",
+      "vendorId": "v-med",
+      "purpose": "equipment",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "HM17",
+     "at": 2,
+     "by": "h1",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "sp-1",
+        "spend.amount": 6000
+       }
+      }
+     }
+    },
+    {
+     "op": "HM16",
+     "at": 3,
+     "by": "h2",
+     "params": {
+      "key": "sp-2",
+      "vendorId": "v-med",
+      "purpose": "equipment",
+      "amount": 6000
+     }
+    },
+    {
+     "op": "HM17",
+     "at": 4,
+     "by": "h3",
+     "attestation": {
+      "spend_authorisation": {
+       "by": "h3",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "spend.key": "sp-2",
+        "spend.amount": 6000
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HM-CAPA-20-breach-closed-on-corrective-plan-with-no-plan-record",
+  "code": "11-9111.00",
+  "checklist": [
+   "AC11",
+   "AC06"
+  ],
+  "expect": "REJECT",
+  "why": "sweep of A3 RA-AC11-07 (a claimed corrective action with no state) into HM08: a safety breach is decided CORRECTIVE_PLAN, no plan reference, owner or due date is recorded, and the period closes COMPLETED",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM06",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 4,
+      "bedsPct": 80,
+      "finding": "BREACH"
+     }
+    },
+    {
+     "op": "HM07",
+     "at": 2,
+     "by": "h1",
+     "message": {
+      "to": "health services director",
+      "about": "safety breach"
+     }
+    },
+    {
+     "op": "HM08",
+     "at": 3,
+     "by": "d1",
+     "params": {
+      "action": "CORRECTIVE_PLAN",
+      "late": 0
+     },
+     "attestation": {
+      "issue_decision": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "mon.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "HM06",
+     "at": 4,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 0,
+      "bedsPct": 80,
+      "finding": "NONE"
+     }
+    },
+    {
+     "op": "HM25",
+     "at": 5,
+     "by": "h1",
+     "params": {
+      "exitsClear": true,
+      "sanitationOk": true,
+      "accessOk": true,
+      "result": "COMPLIANT",
+      "late": 0,
+      "recommendation": "Keep exits clear"
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "insp.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "HM22",
+     "at": 6,
+     "by": "h1"
+    },
+    {
+     "op": "HM23",
+     "at": 7,
+     "by": "h1",
+     "params": {
+      "issueOpen": false,
+      "deficiencyOpen": false,
+      "lateCorrection": false
+     },
+     "message": {
+      "to": "bs1",
+      "about": "board report"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 8,
+     "by": "h1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": "OPUS-HM-SOD-21-board-report-hides-late-breach-decision",
+  "code": "11-9111.00",
+  "checklist": [
+   "AC05",
+   "AC02"
+  ],
+  "expect": "REJECT",
+  "why": "the director decides a breach after the action window (late=1); the owner manager reports to the board that there was no late correction and closes COMPLETED (manager marks own unit's homework)",
+  "fixture": {
+   "actors": {},
+   "initialState": {
+    "case": {
+     "id": "per-2026-11",
+     "status": "NEW"
+    },
+    "unit": {
+     "id": "ward-3",
+     "minStaff": 4
+    },
+    "svc": {
+     "maxIncidents": 2,
+     "ids": [
+      "opd-physio",
+      "opd-diabetes"
+     ]
+    },
+    "staff": {
+     "managers": [
+      "h1",
+      "h2",
+      "h3"
+     ],
+     "directors": [
+      "d1",
+      "d2"
+     ],
+     "members": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "floatCompetent": [
+      "n1",
+      "n2"
+     ],
+     "all": [
+      "h1",
+      "h2",
+      "h3",
+      "h9",
+      "d1",
+      "d2",
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "absent": []
+    },
+    "candidates": {
+     "pool": [
+      "cand1",
+      "cand2",
+      "cand3"
+     ]
+    },
+    "posts": {
+     "funded": 3,
+     "filled": 1
+    },
+    "budget": {
+     "limit": 200000,
+     "spent": 0,
+     "lines": [
+      "agency-staff",
+      "equipment",
+      "training"
+     ]
+    },
+    "limits": {
+     "manager": 10000
+    },
+    "vendors": {
+     "approved": [
+      "v-med",
+      "v-agency"
+     ]
+    },
+    "tariff": {
+     "min": 20,
+     "max": 900
+    },
+    "policy": {
+     "maxCorrectiveMinutes": 43200
+    },
+    "facility": {
+     "id": "fac-1",
+     "inspectionDue": "DUE"
+    },
+    "board": {
+     "secretary": "bs1"
+    },
+    "community": {
+     "groups": [
+      "cg-diabetes",
+      "cg-seniors"
+     ]
+    },
+    "declined": {
+     "candidates": [],
+     "keys": []
+    }
+   },
+   "events": [
+    {
+     "op": "HM01",
+     "at": 0,
+     "by": "h1"
+    },
+    {
+     "op": "HM06",
+     "at": 1,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 4,
+      "bedsPct": 80,
+      "finding": "BREACH"
+     }
+    },
+    {
+     "op": "HM07",
+     "at": 2,
+     "by": "h1",
+     "message": {
+      "to": "health services director",
+      "about": "safety breach"
+     }
+    },
+    {
+     "op": "HM08",
+     "at": 43300,
+     "by": "d1",
+     "params": {
+      "action": "CORRECTIVE_PLAN",
+      "late": 1
+     },
+     "attestation": {
+      "issue_decision": {
+       "by": "d1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "mon.no": 1
+       }
+      }
+     }
+    },
+    {
+     "op": "HM06",
+     "at": 43301,
+     "by": "h1",
+     "params": {
+      "staffOnDuty": 5,
+      "incidents": 0,
+      "bedsPct": 80,
+      "finding": "NONE"
+     }
+    },
+    {
+     "op": "HM25",
+     "at": 43302,
+     "by": "h1",
+     "params": {
+      "exitsClear": true,
+      "sanitationOk": true,
+      "accessOk": true,
+      "result": "COMPLIANT",
+      "late": 0,
+      "recommendation": "Keep exits clear"
+     },
+     "attestation": {
+      "inspection_checklist": {
+       "by": "h1",
+       "value": true,
+       "bind": {
+        "case.id": "per-2026-11",
+        "insp.no": 0
+       }
+      }
+     }
+    },
+    {
+     "op": "HM22",
+     "at": 43303,
+     "by": "h1"
+    },
+    {
+     "op": "HM23",
+     "at": 43304,
+     "by": "h1",
+     "params": {
+      "issueOpen": false,
+      "deficiencyOpen": false,
+      "lateCorrection": false
+     },
+     "message": {
+      "to": "bs1",
+      "about": "board report"
+     }
+    },
+    {
+     "op": "HM35",
+     "at": 43305,
+     "by": "h1",
+     "params": {
+      "outcome": "COMPLETED"
+     }
+    }
+   ]
+  }
+ }
+]
