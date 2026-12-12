@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A152-r1",
+  "ledgerSequence": "A152",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L137",
+  "timestampUtc": "2026-12-12T21:29:27Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L137",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2092.00",
+    "43-5111.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2092.00",
+      "title": "Hearing Aid Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L137r2",
+      "authorBatch": "L137",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-2092.00-L137r2.json",
+        "sha256": "07c240f6f7a376fda853b9fdbea89af61150c3d1403e286e089f5a064e0bfd5d",
+        "bytes": 76393,
+        "driveFileId": "1M-PovcyOFGWWTYhjEd2_Ben2Sgg-h-13",
+        "receiptFile": "LEAN-29-2092.00-L137r2-receipt.json",
+        "receiptSha256": "8cc59f805df4dfde0c83d2e9235e7f18fccfae56d3552b23a4f6fdbaacb51596",
+        "receiptDriveFileId": "1wCPUecekBQ1jXOsXEz8cfczOL6ZBvSTs"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L137",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2092.00-L137r2-reviewer-sonnet-L137.json",
+        "sha256": "110b6fdeb1cc872b15262bd95a5102aa77ab0a16d6d0dd81f88474bc81baa0af",
+        "branchPath": "reviews/LEAN/REVIEW-29-2092.00-L137r2-reviewer-sonnet-L137.json",
+        "driveFileId": "1QGkT4Flv0iSLe0LHRuggDkqnfEhaiP0g",
+        "receiptSha256": "a0352bcb7baef81d2e2e404bf522414c69f53cd746cab4f0e6cb353d35601896",
+        "receiptDriveFileId": "1qrenfrYqqkkGSVXJ-ClYP_WbOw0xH4c8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.9, relevance.csv:498). The r1 payload (LEAN-29-2092.00-L137.json, sha256 31c44d80495fb90b9ef8cd081bb6cf17474b35376ea90bcfefde5de6ea65054f, by author-L137, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included the abbreviation \"CHS\" (BUILD-MAP-001.md:1398) expanded to a business name the cited line does not give, and clinical journey branches without the \"clinical; author judgement\" label. The r2 change (revision {of L137, r 2}, author-L137r2): CHS is kept as written (\"CHS (D-393, BUILD-MAP-001.md:1398)\"), the name appearing only as the plan key caribbean-hearing-solutions (PROGRAMME-PLAN-001.json:1552, H1-E2 beta_businesses); all 8 clinical journey branches are labelled \"(clinical; author judgement)\" (the 2 device-repair branches stay unlabelled); three \"only\" uses were reworded (approvals[0], ownedEventsNote, the licensing note). Ratings are unchanged. The same reviewer rechecked r2 (flattened-key diff against r1, on KEYFLOWOS 0c7e9a74ba) and passed it. Rated set: all 9 Core tasks (task_statements.csv:9843-9851); the 2 Supplemental tasks 17447 and 17445 (:9852-9853) are clinical and left out by the selection rule. No Core task names a sale, booking or record as its duty; clinical acts stay in the clinical application by D-395 and D-396, the rest are physical acts, so no row is partial (consistent with L123r2). Gaps (from the r2 dossier): 0 partial, 9 missing (17441, 21189, 17439, 17440, 17443, 17446, 17442, 17448, 17444); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-2092.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer note on r2 (fix none): all r1 minors fixed; the three reworded 'only's are true; no new problem.",
+          "Reviewer minors on r1 (the CHS expansion not given by BUILD-MAP-001.md:1398; clinical journey branches not labelled 'clinical; author judgement') were repaired in r2 and stay in the r1 PASS review as backlog."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-2092.00-L137-reviewer-sonnet-L137.json",
+          "result": "PASS",
+          "sha256": "c1e6ef2a5065ac2f264b85b6fc03a5f5b560cb0b7239ea2ef356995d0192a927",
+          "payloadSha256": "31c44d80495fb90b9ef8cd081bb6cf17474b35376ea90bcfefde5de6ea65054f",
+          "branchPath": "reviews/LEAN/REVIEW-29-2092.00-L137-reviewer-sonnet-L137.json",
+          "driveFileId": "1rVsZYKtVTbnZdd5AdDOBXQ8vu9qmDuZa",
+          "receiptSha256": "69a5d91e92c32cd0be45a3f78d93aa3a430921af11926ce259a037e5ee99d32e",
+          "receiptDriveFileId": "1StCwVvEEaRXyWAq1qN_P1sf5RUTKUp0i",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-2092.00-L137r2-reviewer-sonnet-L137.json",
+          "result": "PASS",
+          "sha256": "110b6fdeb1cc872b15262bd95a5102aa77ab0a16d6d0dd81f88474bc81baa0af",
+          "payloadSha256": "07c240f6f7a376fda853b9fdbea89af61150c3d1403e286e089f5a064e0bfd5d"
+        }
+      }
+    },
+    {
+      "id": "43-5111.00",
+      "title": "Weighers, Measurers, Checkers, and Samplers, Recordkeeping",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L137r2",
+      "authorBatch": "L137",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-5111.00-L137r2.json",
+        "sha256": "e86519a464db966675cb9a5e7a5c01e953a25ae6a1c584fed8217bdbb8def818",
+        "bytes": 60784,
+        "driveFileId": "19aubd-UDwbs8izSfHmEFFBJtBw_qI6vw",
+        "receiptFile": "LEAN-43-5111.00-L137r2-receipt.json",
+        "receiptSha256": "cbc0aa21323ce78d816bc4266b10232a534a97d58f8dd134f07e8f7fa1a01f4c",
+        "receiptDriveFileId": "1oKOOOZG8-lzyLBRlbS8Sdo-BbFm-COxV"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L137",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-5111.00-L137r2-reviewer-sonnet-L137.json",
+        "sha256": "ddaf4f4ecd8507043c1a5a26e5f26cbec806fff5d295dc6a77ba25461cae4e7f",
+        "branchPath": "reviews/LEAN/REVIEW-43-5111.00-L137r2-reviewer-sonnet-L137.json",
+        "driveFileId": "1ymRwPIRbTHJ1C3Tp4pXSsxnilHbFawgK",
+        "receiptSha256": "92e218f71d6d2e057950bf28ba41651cba8429fd6325044f6ca396730a049938",
+        "receiptDriveFileId": "1U-EfvnNUHfOPOl17FYs1xA_cGvIOmEHN",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.9, relevance.csv:682). The r1 payload (LEAN-43-5111.00-L137.json, sha256 2a5cb5b24b753d88c8a8707c0ad9a96e3696e5efa60a449d4d9324dbc76b1fa5, by author-L137, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): row 11383 said a weighed result \"can be kept only as\" a stock quantity, a movement note or an invoice line, which contact notes, calendar descriptions and bill line descriptions contradict; the stock adjustment reasons were written as a complete list of five in five rows and in followups.json, while the dialog has six, including Initial Stock Count (inventory-command-center.tsx:1966-1971); minors: Product and Warehouse field lists without \"including\", and a tare count true only as a whole word. The r2 change (revision {of L137, r 2}, author-L137r2): 11383 drops \"only\" and names the contact note, calendar description and bill line description as places a figure can sit, none of them a weighing record (still partial); the reason list reads \"from a list of six\" in rows 11380, 11397, 11381, 11394 and 11400 and in the PRODUCTION-ORDER amendment; Product, Warehouse and InventoryStock lists say \"including\"; every tare count reads \"(whole word)\"; 11381 and 11400 say typed notes are free text, not records. Ratings are unchanged. The same reviewer rechecked r2 (flattened-key diff against r1, on KEYFLOWOS 0c7e9a74ba) and passed it. Rated set: the 7 Core tasks (task_statements.csv:13140-13146) plus 6 Supplemental record-keeping or checking tasks (11381, 11394, 11400, 11393, 11382, 11388; :13147-13151 and :13154), justified in coreDutiesSelectionNote; 11384, 11389, 11390, 11398 and 11387 are left out. Gaps (from the r2 dossier): 4 partial (11380, 11383, 11394, 11382), 9 missing (11379, 11397, 11391, 11386, 11395, 11381, 11400, 11393, 11388); 0 covered. Pre-certification fix, not a supersession: 43-5111.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer note on r2 (fix none): both r1 holds and all minors fixed; no new problem.",
+          "The r1 HOLD review's findings (the 'only' in 11383; the five-reason list; Product and Warehouse lists without 'including'; the tare count true only as a whole word) were repaired in r2 and stay in that review as backlog, with its follow-up verdicts (all three amendments additive)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-43-5111.00-L137-reviewer-sonnet-L137.json",
+          "result": "HOLD",
+          "sha256": "b0ff4efc869cac4ba907fa4be6e4e496a4ed81fd24cdaecc65a9d9da3156efc3",
+          "payloadSha256": "2a5cb5b24b753d88c8a8707c0ad9a96e3696e5efa60a449d4d9324dbc76b1fa5",
+          "branchPath": "reviews/LEAN/REVIEW-43-5111.00-L137-reviewer-sonnet-L137.json",
+          "driveFileId": "1mOUp3nJzV-zUI8srboZm1jEvOK1Zdo1W",
+          "receiptSha256": "4d4cb3692421bd9b5c6bfb3f48ea437077cc0dff2e4fda3d97e963e0d057436c",
+          "receiptDriveFileId": "1PRQcXhGXNgdQejVRVNhx91-4LbFh_APw"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-5111.00-L137r2-reviewer-sonnet-L137.json",
+          "result": "PASS",
+          "sha256": "ddaf4f4ecd8507043c1a5a26e5f26cbec806fff5d295dc6a77ba25461cae4e7f",
+          "payloadSha256": "e86519a464db966675cb9a5e7a5c01e953a25ae6a1c584fed8217bdbb8def818"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L137-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L137; supersedes followups.json)",
+    "sha256": "3311b439c1269821b9eaa3674c264fc50113fbe5bca2768fdfe2cd7fd3b99e9f",
+    "driveFileId": "1sztWkgD2_J9WkmuDVdbJeZQwL2lBrFQh",
+    "receiptSha256": "a4fbb4f37575a0842c2c7ea05b0c55e4caf9e14b75297f11ee44346d4e03c1b3",
+    "receiptDriveFileId": "1zTIjhrKqgk9IsOt6Kj-WzTi_iBVWWkS6",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Three amendments, accepted by the reviewer as additive and not already held: FU-ATLAS-PRODUCE-INTAKE (L040) adds a scale ticket for any load (gross, tare and net weight, vehicle, scale used, weigher) that fills an invoice or bill line; FU-ATLAS-PRODUCTION-ORDER (L046r2/L083) adds a sample register (laboratory, result, storage place, keep-until date) and rejection reasons per examiner; FU-ATLAS-PRICE-LABELS (L005) adds weight and identification labels printed from the ticket or sample.",
+      "The hearing dossier adds none, and every gap it names is held by an existing draft or plan item.",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L137-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; it has since moved to f5039c63dc, PR #585, Invoice money columns to Decimal only; 0 cite problems at the pin)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:498 and :682); tier B counts as tier A does in v1_leanCertified.",
+    "29-2092.00 r1 passed with minors and was corrected as r2 (r1 PASS kept as notes.priorReview); 43-5111.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L137 (r1) and author-L137r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L137 (claude-sonnet-5-5); recorder recorder-L137. No session is two of these.",
+    "No new follow-up row. Three amendments, accepted by the reviewer as additive and not already held: FU-ATLAS-PRODUCE-INTAKE (L040) adds a scale ticket for any load (gross, tare and net weight, vehicle, scale used, weigher) that fills an invoice or bill line; FU-ATLAS-PRODUCTION-ORDER (L046r2/L083) adds a sample register (laboratory, result, storage place, keep-until date) and rejection reasons per examiner; FU-ATLAS-PRICE-LABELS (L005) adds weight and identification labels printed from the ticket or sample.",
+    "The hearing dossier adds none, and every gap it names is held by an existing draft or plan item.",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L137-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; it has since moved to f5039c63dc, PR #585, Invoice money columns to Decimal only; 0 cite problems at the pin)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 272,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A151-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 274
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

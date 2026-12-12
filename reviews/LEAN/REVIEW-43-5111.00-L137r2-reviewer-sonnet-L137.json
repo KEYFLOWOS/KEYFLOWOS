@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L137",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5111.00-L137r2.json",
+  "sha256": "e86519a464db966675cb9a5e7a5c01e953a25ae6a1c584fed8217bdbb8def818"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "3311b439c1269821b9eaa3674c264fc50113fbe5bca2768fdfe2cd7fd3b99e9f"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck against r1 by script (flattened-key diff): no key added or removed apart from the revision and r2 timing blocks, and every changed string is a listed change. lean_check LEAN_OK. Pin 0c7e9a74ba kept; the PR #585 move (decimal money columns) does not affect the cites, read at the pin. Absolute-word scan (only, no, none, nothing, cannot, never, every, all) over the inserted text. Weighers r2: row 11383 'only' is gone; it lists stock quantity, movement note and invoice line quantity and adds free text such as a contact note (create-note.dto.ts:6), a calendar event description (create-event-dialog.tsx:165-174) and a bill line description (expenses.dto.ts:3-8), none a weighing record (true). The reason list reads 'from a list of six' with Initial Stock Count and cites 1966-1971 in rows 11380, 11397, 11381, 11394, 11400 (5 occurrences by script; no 'five' left in the dossier and the PRODUCTION-ORDER amendment now says six with the names). 11382 names only one reason and was unchanged. Product, Warehouse (city, country, capacity named) and InventoryStock (currency) lists say 'including' or 'include'; every 'tare' search count reads '(whole word)' in the dossier and the PRODUCE-INTAKE amendment; 11381 and 11400 now say typed note text is free text, not a record or comparison; records[1] 'only' removed. followups-r2.json differs from followups.json only in the r2 labels, the six-reason text, the whole-word label, the 'fields include' wording and timing; the three amendments remain additive. Ratings unchanged (0 covered, 4 partial, 9 missing).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds and all minors fixed; no new problem.",
+   "fix": "none"
+  }
+ ]
+}

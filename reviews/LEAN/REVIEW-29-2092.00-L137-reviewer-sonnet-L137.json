@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L137",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2092.00-L137.json",
+  "sha256": "31c44d80495fb90b9ef8cd081bb6cf17474b35376ea90bcfefde5de6ea65054f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6b781e8c9ad9000db69a6e1cdf0bac766c999709a925ca9f876eb2e720c2c1bf"
+ },
+ "result": "PASS",
+ "checked": "Hearing aid specialists 29-2092.00. Hashes of both payloads and followups.json matched; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: all 9 Core tasks (task_statements.csv:9843-9851) with exact text, Task IDs, importances and IM rows (85761 to 85833 every ninth line), the 2 left-out Supplemental tasks (9852-9853; IM 85842 4.35 and 85851 4.27, and the 'above 2 of the 9' claim), the 7 software rows (24130-24136: 5 Hot, 0 In Demand), occupation_data.csv:498, relevance.csv:498 (47.9, B). Product on origin/main 0c7e9a74ba (still the head after git fetch), read from a git archive: every one of 121 path:line cites resolves; read the booking controller, Booking model (no field linking visits), public booking page (staffId || undefined), booking-form staff requirement, reminder gate (reminder minutes and Gmail connected), Complete button on CONFIRMED only, the 42-day rebook obligation, the default Post-Booking Feedback Request task, the 3-day review email gated on a contact email and not on price, the Gmail composer (rich text, one message per recipient, SendGmailMessageDto to, subject, htmlBody, no attachment), the Asset Registry panel and BusinessAsset model, the document generator at operations write (documents.controller.ts:21) with its Settings > Business profile > Outputs door, serial-warranty types and service (HEARING_AID, 30-day and six-monthly checkups) and the continental_ops and crm_network and portal entries in v1-modules.ts, the healthcare privacy tier route (PUT tier at settings admin, no web caller; service used only by governance code), the 10,000-character note limit, StaffMember and Skill models (no credential field), approval types and filing levels (approval-request.service.ts:15-24, decide at operations write), roleAccess against the Staff and Front desk presets, and the booking. and quote. emitters (bookings.service.ts 691, 713, 735, 760, 1939; commerce.service.ts 3443, 2477, 2480). Search counts reproduced by script with the stated terms and file types: 'hearing' 16 lines in 5 files (13 in serial-warranty, 1 comment, 1 privacy filter, 1 email template), 'audiolog' 3, 'audiogram|audiometr' 1, otoscop, ear mold or mould, cochlear, tinnitus, noah, otosuite 0, 'warrant' and 'caregiver' 0 in apps/web/src, 'serial' 0 in schema.prisma. Rating: re-read each of the 9 rows against the rating rule and the reverse error (selling, invoicing, booking, non-clinical record): no Core task names a sale, booking or record as its duty, so 0 covered, 0 partial, 9 missing is right and consistent with L123r2 (9385, 9388, 9391, 9394, 9395 missing). No unsourced health, dispenser-licence, hearing-device, calibration or 'regulated' claim: the Medical Board fact is D-396 (5) and is stated as not a licensing rule. followups.json: hearing adds no row; every FU id and plan item it references exists (FU ids in earlier followups files, plan ids at the cited PROGRAMME-PLAN-001.json lines), nothing duplicates WORK-LEDGER.json.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified clean: no document-generator use without operations write (only the owner holds it; the employed specialist has operations read, stated as no generator); ownedEvents booking. and quote. both have real v1 emitters and the note ties no email to price; the receptionist's revenue write is flagged as author judgement; the 'only' and 'never' words are all in code facts beside their cites or in the rulings' own words; Do Not Contact is not mentioned, so nothing to correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement cites docs/reconstruction/BUILD-MAP-001.md:1398 for 'CHS, Caribbean Hearing Solutions'. Line 1398 (D-393) says only 'CHS first'; the full name is in PROGRAMME-PLAN-001.json (the 'caribbean-hearing-solutions' business key) and apps/server/src/modules/governance/relationship-crm.controller.ts:66.",
+   "fix": "Cite one of those for the expansion, or say 'CHS (D-393)'."
+  },
+  {
+   "severity": "minor",
+   "text": "The brief asks clinical journey branches to be labelled 'clinical; author judgement'. Three are; the other clinical branches (go on to the full test, choose the aid and quote it, counsel and offer a recheck, fine-tune at a follow-up) carry no label.",
+   "fix": "Add the label to the remaining clinical branches."
+  }
+ ]
+}

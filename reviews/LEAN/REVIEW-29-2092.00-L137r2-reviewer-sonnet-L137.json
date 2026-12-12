@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L137",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2092.00-L137r2.json",
+  "sha256": "07c240f6f7a376fda853b9fdbea89af61150c3d1403e286e089f5a064e0bfd5d"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "3311b439c1269821b9eaa3674c264fc50113fbe5bca2768fdfe2cd7fd3b99e9f"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck against r1 by script (flattened-key diff): no key added or removed apart from the revision and r2 timing blocks, and every changed string is a listed change. lean_check LEAN_OK. Pin 0c7e9a74ba kept; the PR #585 move (decimal money columns) does not affect the cites, read at the pin. Absolute-word scan (only, no, none, nothing, cannot, never, every, all) over the inserted text. Hearing r2: CHS no longer expanded in scopeStatement (now 'CHS (D-393...)'); the business key caribbean-hearing-solutions is cited at PROGRAMME-PLAN-001.json:1552 and line 1552 is that key in H1-E2's beta_businesses list (true). All 8 journey decision branches about clinical care now carry '(clinical; author judgement)'; the two repair branches are about the device and stay unlabelled, acceptable. approvals[0] 'only' reworded (fit-or-refer has no field; quote acceptance recorded; a typed note is free text, true), approvals[2] labelled, ownedEventsNote 'Only' now 'Listed: ... that', licensing note 'only' removed (names no licensing rule, true), 17448 Skill list says 'fields include'. Ratings unchanged (0 covered, 0 partial, 9 missing); no other field changed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors fixed; three reworded 'only's are true; no new problem.",
+   "fix": "none"
+  }
+ ]
+}

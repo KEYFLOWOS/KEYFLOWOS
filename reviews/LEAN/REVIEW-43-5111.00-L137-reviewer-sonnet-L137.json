@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L137",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5111.00-L137.json",
+  "sha256": "2a5cb5b24b753d88c8a8707c0ad9a96e3696e5efa60a449d4d9324dbc76b1fa5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6b781e8c9ad9000db69a6e1cdf0bac766c999709a925ca9f876eb2e720c2c1bf"
+ },
+ "result": "HOLD",
+ "checked": "Weighers, measurers, checkers and samplers, recordkeeping 43-5111.00. Hashes matched; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: all 13 rows (7 Core 13140-13146, 6 Supplemental 13147-13151 and 13154) with exact text, importances and IM rows (115083 to 115209), the 18-task range 13140-13157 and 162 rating rows 115076-115237, the five left-out Supplemental tasks and their importances, the selection note's 'above N Core tasks' counts (11381 above 7, 11394 and 11400 above 4, 11393 above 3, 11382 and 11388 above 2: all true), the 20 software rows (8 Hot, 1 In Demand, tool rows 27818, 27821, 27823, 27825, 27832, 27833), occupation_data.csv:682, relevance.csv:682 (47.9, B). Brief allows the Supplemental rows (it only asks for duties sourced from the pinned CSVs; the note justifies each). Product on origin/main 0c7e9a74ba: all 64 path:line cites resolve; read the Inventory page and its tabs, adjust route (reason code required, note required for MANUAL), InventoryStock, StockMovement, Warehouse, Product (no weight or unit field; weight only on MarketplaceListing and Shipment), the Free plan warehouses 0, the invoice line (2 decimals, whole units when stock-tracked, InvoiceItem.quantity Float), supplier bill lines (no quantity), Asset Registry (one expiry date, reminder at creation), document generator at operations write with Quality Control Checklist and Supplier Quality Agreement, approval types and levels, the Staff and Front desk presets, calendar event and Mark done, goods receipts and stock counts (continental_ops) and procurement as deferred in v1-modules.ts, and the inventory.low and inventory.out emitters (called only from order routing and fulfilment, store orders deferred under D-263; ownedEvents is empty, which is honest). Search counts reproduced by script: whole-word tare, net weight, gross weight, caliper, weighbridge, scale house or scalehouse, weigh station, bill of lading, spec sheet, retained sample or sample register, lab test or laboratory result, unit of measure all 0; barcode 2 lines in the two named files; quarantin 12 lines in 3 files, all key-cortex; WORK-LEDGER.json follow_ups searches reproduce (weigh, tare, scale ticket, weighbridge, inspection, bill of lading, goods receipt 0; sample 2 and label 13, none relevant). Rating: 4 partial (11380, 11383, 11394, 11382) and 9 missing as expected; reverse error tested for 11381, 11400, 11393 and 11388: each is missing because v1 holds neither the documents compared, an inspection record, a sample location, nor the scale's system, consistent with L121r2 43-5053.00 and L127r2 43-9081.00 (5161 compare records, missing). Follow-ups: indexed all 215 followups files (lean-L001r2, L001-L136, research) for FU-ATLAS-PRODUCE-INTAKE, PRODUCTION-ORDER and PRICE-LABELS and for tare, gross, scale ticket, sample register, weight label and rejection reasons: no amendment on any of the three already holds a scale ticket for any load, a sample register with laboratory, result, storage place and keep-until, rejection reasons per examiner, or a weight or identification label.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 11383 says the weighed result 'can be kept only as a whole-unit stock quantity ... or written into a movement's note, or ... an invoice line'. A v1 page contradicts 'only': a contact note (up to 10,000 characters, create-note.dto.ts:6), a booking note, a calendar event description (create-event-dialog.tsx:165-174), a supplier bill line description (expenses.dto.ts:3-8) all hold free text. The partial rating still stands on the Inventory page keeping the count; only the absolute wording is false.",
+   "fix": "Reword to 'can be kept as a whole-unit stock quantity, in a stock movement's note or as an invoice line quantity, or typed into free text such as a contact note, a calendar event description or a bill line description'."
+  },
+  {
+   "severity": "hold",
+   "text": "The five stock-adjustment reasons are listed as if complete in rows 11380, 11397, 11381, 11394 and 11400 (and the 11382 and 11394 reason cites 1966-1970), and followups.json says 'a write-off records a reason code from a fixed list of five' in the FU-ATLAS-PRODUCTION-ORDER amendment. The dialog's REASON_CODES has six: Physical Count Correction, Damaged/Expired, Customer Return, Theft / Loss, Manual Adjustment and Initial Stock Count (inventory-command-center.tsx:1966-1971). A reason list written as complete when it is not, and a wrong count in a follow-up.",
+   "fix": "Say 'its reason (including ...)' in each row, cite 1966-1971, and write 'a fixed list of six' (or 'a fixed list') in the PRODUCTION-ORDER amendment; the followups.json hash will change, so re-hash."
+  },
+  {
+   "severity": "minor",
+   "text": "Field lists stated without 'including': Product 'has a name, description, price, category, SKU and stock settings' (also currency, duration, image, compare-at price, execution and resource fields, schema.prisma:3470-3524) and Warehouse 'a name, address and type' (also city, country, capacity, schema.prisma:5821-5842). The conclusions (no weight or unit field, no shelf or bin) hold.",
+   "fix": "Add 'including' to both lists."
+  },
+  {
+   "severity": "minor",
+   "text": "The PRODUCE-INTAKE amendment says a search for 'tare, net weight, gross weight, weighbridge, scale house and scalehouse finds 0 lines'. A plain substring search of 'tare' finds 327 lines (declare, etc.); it is 0 only as a whole word, which only the checkedAgainst text says.",
+   "fix": "Write 'tare (whole word)' in the amendment and in the dossier's search sentences."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. FU-ATLAS-PRODUCE-INTAKE amendment (scale ticket for any load, gross, tare, net, vehicle, scale, weigher, filling an invoice or bill line): additive. L040 holds a produce intake ticket for growers (gross, tare, net, vehicle, sample tests, bill and lot); the amendment widens to any load in or out, a ticket number, a stored tare, the scale as a register unit, the weigher, an invoice line for a sale or tipping fee and a day list. No other amendment holds it. FU-ATLAS-PRODUCTION-ORDER amendment (sample register, rejection reasons per examiner): additive to L083, which names 'the sample taken' inside an inspection and a scrap-only quality line but no laboratory, result, storage place, keep-until or rejections per examiner; accept once the 'five' error above is fixed. FU-ATLAS-PRICE-LABELS amendment (weight and identification labels): additive; the L005, L027, L050, L051 and L092 amendments hold price, date, meal, care and sign labels, none weight or sample labels. No new row is claimed and none is duplicated in WORK-LEDGER.json.",
+   "fix": "none beyond the 'five' correction"
+  }
+ ]
+}
