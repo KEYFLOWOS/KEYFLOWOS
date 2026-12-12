@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L042",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-9041.00-L042.json",
+  "sha256": "6aa8e3bbdf036f75447d80fe8e43ece8d1c09e3386b74b99bc5c7ff94fcd945b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40abbd26f3a0d195c8e3306e0fbb6509e45dadf3f47ffd0b6799b05ae62c0edf"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "high",
+   "text": "Gap row 6983 (and the FU-ATLAS-RENTAL-AGREEMENT amendment in followups.json) states 'a room is not a bookable unit (Service has no units)', that 'nothing lists the rooms and beds, which are free, or stops two residents being given one bed', and that 'the room can only be a contact field'. A search of the booking path disproves it: with no staff member the service itself is the resource (bookings.service.ts:1366-1369, comment 'Without a staff member the service itself is the resource being consumed'), so a Service per room or bed (created at storefront write, bookings.controller.ts:463-465) is bookable, appears in the Services list and the calendar, and a second overlapping booking of that bed is refused (assertSlotFree, 'That time slot has already been booked'). The dossier itself relies on this same rule to say a programme session cannot take a second resident (row 20137), so it cannot also say nothing stops a bed being double-assigned. The real limits are a booking's one contact and a duration taken from the service, no deposit, condition or agreement; those are what to state.",
+   "fix": "Reword 6983 and the RENTAL-AGREEMENT amendment: a bed can be a Service (one per bed) booked for a resident, which stops double assignment for the booked interval, with the limits above (term-length duration, one contact per booking, no condition-at-move-in, no waiting list, no deposit); keep the contact field as the lighter workaround. Status can stay partial. Also drop 'a room is not a bookable unit' from the scope statement if repeated."
+  },
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: every duty text, task type, importance (task_ratings.csv IM row), row number and software row matches; all tasks of the occupation are accounted for (listed or out-of-scope); occupation_data and relevance.csv rows match. Every path:line cite resolves on origin/main 6a29120308 (re-fetched). v1 visibility otherwise holds: Contact network (160-168), Helpdesk, Time tracking (234-242), Events V1.3 (221-233), Fixed assets (305-313), Team performance (531-547), Contracts (558-569), Procurement and Suppliers (657-686), Client portal (696-704), Budgets V1.2 (278-287) are all in V1_HIDDEN_MODULES and named only as hidden; recurring invoices are the v1 Recurring tab (commerce/page.tsx:77, 619); caregiver routes have no apps/web caller (search for caregiver in apps/web/src finds none) and H1-E8-RELATIONSHIP-SCHEMA, -CAREGIVER-SERVER and -CAREGIVER-WEB are all status todo at PROGRAMME-PLAN-001.json:2739, 2773, 2915. 'Only their book' (team/page.tsx:603-616) is described correctly as hiding whole contacts, not notes. Counts 0/20/2 match, 17 Core and 5 Supplemental as stated. Stock adjustment reasons and 100-movement default verified (inventory-command-center.tsx:1965-1972; marketplace.controller.ts:528-541). roleAccess, approvals, ownedEvents (booking.* emitters 691, 713, 735, 760, 1939 verified) and licensing UNVERIFIED are honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20139 says the expense-by report is 'API-only'. No web page calls fetchLedgerExpenseBy (client.ts:7874), but the KEY chat tool finance_expense_breakdown reads it (flow-orchestrator.service.ts:8032-8041), and KEY chat is v1 (v1-modules.ts note on key_extras). 'Only from the hidden Budgeting planner' holds for the web (upsertExpenseBudget is called only at planner/page.tsx:171) and for chat tools; a Cortex capability create_budget exists (key-cortex-capability-registry.service.ts:2101, finance-adapter.service.ts:35) but I found no chat tool that reaches it. Status partial is unaffected.",
+   "fix": "Say 'no web page calls it; KEY chat can read it through finance_expense_breakdown'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 6993 and 6988 say there is no parent permission slip and no residence agreement; a Liability Waiver and a Service Agreement / Lease Agreement Summary can be generated from Outputs (document-taxonomy.ts:207, 283, 294) as unlinked documents. Not a record of who signed, so statuses stand, but the path is unmentioned.",
+   "fix": "Add one clause naming the generated templates and that a DocumentInstance has no contact link."
+  }
+ ]
+}

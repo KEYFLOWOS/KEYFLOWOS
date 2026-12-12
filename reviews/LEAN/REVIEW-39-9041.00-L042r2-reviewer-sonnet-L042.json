@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L042",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-9041.00-L042r2.json",
+  "sha256": "2eb2d82d1ab05ccc30023c684532ece26457b796c25e8f25bc174a6a9f400cc9"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "535deeed53b56c9ff922ea2861971fb3921a53308459a1cdd96e8c7e9f450b4d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check prints LEAN_OK. Full structural diff against r1: only productGaps 6970, 20139, 6983 (product, followUp), productGapsNote, timing.revisionUtc, revisionNote and revision changed, each listed in revision.changes; the 20 partial / 2 missing counts are unchanged. 6983 verified on origin/main 6a29120308: bookings.service.ts:1366-1369 (service is the resource without staff), booking-form.tsx:245 (isComplete requires bookingStaffId), bookings.service.ts:1612-1640 (with hours set a booking must end inside one opening window; an unconfigured schedule returns early, so 'with business hours set' is correctly worded), page.tsx:966 (public page sends staffId only when chosen), v1-modules.ts:243-253 (waitlist hidden, V1.2). 20139 now cites finance_expense_breakdown (flow-orchestrator.service.ts:8032-8041); 6970 names the Liability Waiver template (document-taxonomy.ts:283) as recording no acceptance. followups-r2.json differs from followups.json only in the RENTAL-AGREEMENT amendment and the revision block; the amendment is accurate.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 6993 and 6988 still do not name the generated Liability Waiver and Service Agreement templates (the revision names the waiver only in 6970). Statuses stand.",
+   "fix": "Optional one clause."
+  }
+ ]
+}

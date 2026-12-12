@@ -1,0 +1,155 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A057-r1",
+  "ledgerSequence": "A057",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L042",
+  "timestampUtc": "2026-12-12T07:12:56Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L042",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-6011.00",
+    "39-9041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-6011.00",
+      "title": "Baggage Porters and Bellhops",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L042",
+      "authorBatch": "L042",
+      "payload": {
+        "file": "LEAN-39-6011.00-L042.json",
+        "sha256": "d30e1418f45d5b1ab56a62a4ca6009510a649a9d025e84907a8bcd6cafe5eead",
+        "bytes": 31411,
+        "driveFileId": "1uehQKiTHDVDDaaQsnrLUNT1CkDJuX8Qn",
+        "receiptFile": "LEAN-39-6011.00-L042-receipt.json",
+        "receiptSha256": "343d314b5de76a52981c972a5fab0238b29d45617fddc4d6cb7dde910c82ce60",
+        "receiptDriveFileId": "1HIQvsfk0iByP0NESTkhchwGSJwF7A6BM"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L042",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-6011.00-L042-reviewer-sonnet-L042.json",
+        "sha256": "3aad60708546a92c2d167069a147dc11135706230692f666a9026c8f73bf7976",
+        "branchPath": "reviews/LEAN/REVIEW-39-6011.00-L042-reviewer-sonnet-L042.json",
+        "driveFileId": "1BnQ3okWs33DamfAB94gXzCJHUVO2EDQx",
+        "receiptSha256": "26b408b9f49092dcc917f4576c6f3f8abb2c40deca544ff42ed20a445ed17fd3",
+        "receiptDriveFileId": "1D8oAVBW4QKamoLIMs4E4SESCu4nzYL0_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: row 2329 (missing) and the scope statement do not mention the generated 'Insurance Claim Checklist' and 'Liability Waiver' templates (document-taxonomy.ts:283-284), reachable from Business profile > Outputs like the Incident Report Template. They are templates, not a record of the claim, so 'missing' stands.",
+          "Reviewer minor note: row 2328 and the scope statement do not name the service-per-room workaround: a Service per room holds a resource with no staff member (assertSlotFree falls back to serviceId, bookings.service.ts:1369), so a room can exist as a service; what is missing is a ready/dirty status, which the row states. Optional wording, status unchanged."
+        ]
+      }
+    },
+    {
+      "id": "39-9041.00",
+      "title": "Residential Advisors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L042",
+      "authorBatch": "L042",
+      "payload": {
+        "file": "LEAN-39-9041.00-L042r2.json",
+        "sha256": "2eb2d82d1ab05ccc30023c684532ece26457b796c25e8f25bc174a6a9f400cc9",
+        "bytes": 47814,
+        "driveFileId": "1CuZucmSPkimlJi0s6AbIpaWSSJMxCpEq",
+        "receiptFile": "LEAN-39-9041.00-L042r2-receipt.json",
+        "receiptSha256": "e50ad641e853abcec8290259164fa79091715c718549b08adcd78872c10d42d4",
+        "receiptDriveFileId": "1rLVQJFBrkAuad15PFLHhejgqEGZPA9yu"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L042",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-9041.00-L042r2-reviewer-sonnet-L042.json",
+        "sha256": "e2535da6aa228f3c58e1aaa63ce2b46bfecf5521d422b1bd29c3eb7413969e65",
+        "branchPath": "reviews/LEAN/REVIEW-39-9041.00-L042r2-reviewer-sonnet-L042.json",
+        "driveFileId": "1QsPEtrmrQbDkZmg6Z08idbcEL-Bdk_Vl",
+        "receiptSha256": "e0a1052b9d6ed4b27cf7eb25e90196de016c28aaeb1f1bc3ef67cd1b28a0d8a7",
+        "receiptDriveFileId": "1HX4I5JwHHBhrASS8FmhvSw3IXc6snBtP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-39-9041.00-L042.json, sha256 6aa8e3bbdf036f75447d80fe8e43ece8d1c09e3386b74b99bc5c7ff94fcd945b, not certified) was held by the same reviewer: productGaps row 6983 and the FU-ATLAS-RENTAL-AGREEMENT amendment in followups.json falsely said a room or bed is not a bookable unit and that nothing stops two residents being given one bed (a double booking). The fix: with no staff member the Service itself is the resource of the overlap check (bookings.service.ts:1366-1369), so a Service per bed is bookable and a second overlapping booking of that bed is refused. r2 (revision {of L042, r 2, reason 'Review HOLD on row 6983'}) rewords 6983 to name this workaround and its limits: the in-app staff booking form requires a staff member, who then becomes the resource (booking-form.tsx:245); with business hours set a booking must end inside one day's opening window (bookings.service.ts:1612-1640), so a term is not one booking; and there is no tenancy record (no term, deposit, condition or notice, no bed view across a term). Status of 6983 stays partial. r2 also rewords 20139 (expense-by read by the KEY chat tool finance_expense_breakdown, not 'API-only'), adds the Liability Waiver template to 6970, and followups-r2.json rewords the RENTAL-AGREEMENT amendment the same way. The same reviewer passed r2 (structural diff matched revision.changes). Pre-certification fix, not a supersession: 39-9041.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor note on r1 and r2: rows 6993 and 6988 do not name the generated Liability Waiver and Service Agreement / Lease Agreement Summary templates (document-taxonomy.ts:207, 283, 294), which are unlinked documents, not a record of who signed; statuses stand (r2 names the waiver only in 6970)."
+        ],
+        "holdReview": {
+          "file": "REVIEW-39-9041.00-L042-reviewer-sonnet-L042.json",
+          "result": "HOLD",
+          "sha256": "aa01619d1f8d32832247e013a242c0e599a10deb2fdb6c8ce77c1dd87eef3b5d",
+          "payloadSha256": "6aa8e3bbdf036f75447d80fe8e43ece8d1c09e3386b74b99bc5c7ff94fcd945b",
+          "branchPath": "reviews/LEAN/REVIEW-39-9041.00-L042-reviewer-sonnet-L042.json",
+          "driveFileId": "12YIhwafBXEBc-btdj48MmH8E2kMXfqB0",
+          "receiptSha256": "6c6399c165afc01ccb42671f5a319c338a75faf5f954d074ee97aa4a3a16f632",
+          "receiptDriveFileId": "1gBQIkDrwv_7tjB6DmmNnJfUr-JPrMk8l"
+        },
+        "fixReview": {
+          "file": "REVIEW-39-9041.00-L042r2-reviewer-sonnet-L042.json",
+          "result": "PASS",
+          "sha256": "e2535da6aa228f3c58e1aaa63ce2b46bfecf5521d422b1bd29c3eb7413969e65",
+          "payloadSha256": "2eb2d82d1ab05ccc30023c684532ece26457b796c25e8f25bc174a6a9f400cc9"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L042-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L042; replaces r1's followups.json: the FU-ATLAS-RENTAL-AGREEMENT amendment now names the service-per-bed workaround and its limits (staff required in the in-app form, one-day window with hours set, no tenancy fields, no bed view across a term) instead of 'the room can only be a contact field ... with nothing listing free beds'; rows otherwise unchanged; adds a revision block)",
+    "sha256": "535deeed53b56c9ff922ea2861971fb3921a53308459a1cdd96e8c7e9f450b4d",
+    "driveFileId": "1_IlMBKhR3HVWdDCybDhXlsNFra9XrVXO",
+    "receiptSha256": "2bff6b41867d7babe71f33b147283eca760343ca91555525a1833d34ce1c5be5",
+    "receiptDriveFileId": "1aVqXrgYeVwEdGLKqSqeR-0fNn9_2V0z-",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "This batch drafts no new FU row; every gap is already drafted in L001r2 to L041 drafts, which it amends (per followups-r2.json checkedAgainst)."
+    ]
+  },
+  "batchNotes": [
+    "Reviewer side-claim verdict: Gmail send IS v1-reachable (compose-modal.tsx:402, opened from invoices/page.tsx:433), so the L029 dossiers that rely on it stand.",
+    "Reviewer side-claim verdict: expense budgets are set only in the hidden Budgeting planner (upsertExpenseBudget called only at planner/page.tsx:171).",
+    "Reviewer side-claim verdict: the expense-by report is read by the KEY chat tool finance_expense_breakdown (flow-orchestrator.service.ts:8032-8041); no web page calls fetchLedgerExpenseBy.",
+    "Reviewer side-claim verdict: no web caller passes an assignee to addContactTask (tasks/page.tsx:64, use-contact-actions.ts:217-221, recommendations/page.tsx:71 sends priority only)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 82,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A056-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 84
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

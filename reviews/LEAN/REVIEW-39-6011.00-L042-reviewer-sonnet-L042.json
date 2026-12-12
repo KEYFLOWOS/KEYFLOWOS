@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L042",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-6011.00-L042.json",
+  "sha256": "d30e1418f45d5b1ab56a62a4ca6009510a649a9d025e84907a8bcd6cafe5eead"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40abbd26f3a0d195c8e3306e0fbb6509e45dadf3f47ffd0b6799b05ae62c0edf"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: every duty text, task type, importance (task_ratings.csv IM row), row number and software row matches; all tasks of the occupation are accounted for (listed or out-of-scope); occupation_data and relevance.csv rows match. Every path:line cite resolves on origin/main 6a29120308 (re-fetched). v1 visibility: no row relies on a hidden module; Helpdesk (v1-modules.ts:188-199), Automations (816-839), Evidence (584-601) and store/quick sale (356-372) are named only as hidden; the Incident Report Template is correctly a generated document in Business profile > Outputs (document-taxonomy.ts:282, profile/page.tsx:74, documents.controller.ts:72), not a record. Front desk preset (team/page.tsx:153-159: bookings write, crm read, all else none) and Staff preset (:126) are quoted correctly; 'no v1 caller sends an assignee' on a contact task holds (tasks/page.tsx:64, use-contact-actions.ts:217-221, recommendations/page.tsx:71 sends priority only). Service overlap rule (bookings.service.ts:1359-1373) and one contact per booking (schema.prisma:3866) as stated. No emitter for visitor./guest./check_in. found by search of apps/server/src, so ownedEvents [] is honest. roleAccess, approvals (money limits null, named roles) and licensing UNVERIFIED are honest. Counts 0/10/3 match the rows.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2329 (missing) and scope statement do not mention the generated 'Insurance Claim Checklist' and 'Liability Waiver' templates (document-taxonomy.ts:283-284), reachable like the Incident Report Template. They are templates, not a record of the claim, so 'missing' for the record stands.",
+   "fix": "Add one clause naming the templates, as row 2319 does for the incident template."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2328 says there is no room record to mark ready (Service has no units) and the scope says v1 has no room. A Service per room does hold a resource with no staff member (assertSlotFree falls back to serviceId, bookings.service.ts:1369), so a room can exist as a service; what is missing is a ready/dirty status, which the row does state.",
+   "fix": "Optionally name the service-per-room workaround, as L035 TABLE-FLOOR does."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2315 and others rely on the public page's FAQ and policies; confirmed rendered (book/[slug]/page.tsx:1499-1505, 1528-1534) and policies editable in v1 (policy-editor.tsx:199).",
+   "fix": "none"
+  }
+ ]
+}
