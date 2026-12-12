@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L131",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4021.00-L131.json",
+  "sha256": "afc6d30dcabef95adb306b67f9ca1b15cf4ad3948dd6cca629583d312f6fec97"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1cbdec2ee0d275da6524d9b22386d523242eae8dc6b088f813866f1f558fd111"
+ },
+ "checked": "Elevator and Escalator Installers and Repairers (47-4021.00). Hashes matched; lean_check printed LEAN_OK. By script against the pinned O*NET CSVs: all 16 Core task texts, Task IDs, lines (14395-14410) and importance (IM rows 126306-126441), the 4 Supplemental tasks and ranks (11578 4.50 above 12, 11577 4.45 above 11, 11583 4.11 above 2, 11581 3.77 above 1), all 8 software rows (29193-29200), the 3 Hot Technology rows (29195-29197) and that the 7 listed tools omit only Word 29197 as the toolsNote says, occupation_data.csv:753, no emerging_tasks row. All 98 path:line cites exist in range and I read the substantive ones on the pin (booking status/notes/invoice routes, contact bookings tab and notes display, custom-field-definition types (nine: TEXT, TEXTAREA, NUMBER, DATE, SELECT, MULTI_SELECT, CHECKBOX, URL, EMAIL), ContactCustomFieldValue unique per contact and field, RecurringInvoice and Free plan recurringInvoices false, document-taxonomy 217/224/296/302, compose-modal payload, nav-config Inventory under Sales, v1-modules entries for Contracts, Continental ops, Learn, Portal, KEY flows, rebook 42 days at bookings.service.ts:87/524-528/726, serial-warranty.service.ts:375). Re-ran the term searches (escalator 0, dumbwaiter 0, hoistway 0, 'building code' 0, conformance 0, service report 3 comments, elevator 3, lift(s) 19, counterweight 1, inspection 7) and replayed the onboarding matcher over all 10 lift phrases (all Consulting). Recounted statuses by script (0 covered, 2 partial 11567 and 11573, 14 missing) and checked consistency against L126r2 (11743 inspect missing, 11747 records partial, 13780 test missing), L111 49-9052 (11847 inspect-and-record partial because the task names recording), L109 13745 and L130 11830/11834, and L125r2 for the training row 11574 (missing, same as 29-1229.02 continuing education). Checked roleAccess (generator at operations write plus settings read only for the service manager; technician operations read; storefront write grant stated), approvals, ownedEvents (booking. emitted; calendar_event. not matched by /^calendar\\./; inventory.low/out emitted only in store-order fulfilment; no technician./dispatch./field_service. emitter), licensing and ttNote (UNVERIFIED, nothing named). Checked the FU-ATLAS-MAINTENANCE-PLAN amendment against the research row and its L018, L071, L087 and L092 amendments, the L041/L087 certificate rows, L095/L083 inspector wording, WORK-LEDGER (361 rows; no elevator, escalator, lift, inspector, certificate or periodic-inspection row) and PROGRAMME-PLAN (no third-party inspection item). origin/main was fetched and equals the pin 0c7e9a74ba (git archive into a scratch folder; HEAD of the working repos never moved).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "v1 visibility rule applied to every row against v1-modules.ts. Projects (:511-518), Contracts (:558-563), Procurement (:657-662), Suppliers (:675-680), Connections other than Gmail (:487-492), Continental operations (:342-346), Learn (:764-769), Client portal (:697-704) and KEY flows (:840-849) are hidden and none is counted as coverage. Document generator: only the service manager or owner is given operations write and settings read; the technician has operations read and is stated not to use it. ownedEvents 'booking.' has real emitters; the calendar_event. and inventory. notes are accurate. The rating (0 covered, 2 partial, 14 missing) is right and consistent with certified rows: 11567 and 11573 name a report and a log book, so they are partial (L126r2 11747, L109 13745, L130 11834); the inspect, test, diagnose, install and adjust rows are acts on the equipment with no named record (L126r2 11743, L130 11830, L126r2 13780); 11570 reading blueprints is missing as in L111 11424 and L109 13744; 11574 training is missing as in L125r2. No row is wrongly partial and no missing row names a record. The L111 47-1011 20291 'inspect work progress' partial is a supervisor's inspection rated on the finding it records and is not a conflict with the technician's inspection rows.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Records and row 11567 say the report is emailed 'as text' (compose-modal.tsx:403-405). The same lines send htmlBody and the composer is the rich-text EmailEditor (compose-modal.tsx:719; email-editor.tsx has bold, italic, underline, link and headings). The substance holds (no attachment control exists, so a report cannot be sent as a file) but 'as text' reads as plain text.",
+   "fix": "Say 'as the message body (the composer is rich text) with no attachment'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11567 and the MAINTENANCE-PLAN amendment say the nearest expiry with a reminder is an Asset Registry entry of the business's own 'not a client's unit'. A registry entry has a free name, an Identifier, a free-text Owner and one expiry date with the 30-day reminder (asset-registry-panel.tsx:110-118, 391), so a client's lift certificate can be keyed that way as a workaround, as row 11574 already does for a training certificate. The gap (no per-unit record, certificate number field, defect list or per-visit log) is unchanged. Also the reminder is set only when the entry is created (business-assets.service.ts:71-80; update() schedules none).",
+   "fix": "Name the Asset Registry workaround for a certificate expiry and its limits (one date, no history, reminder set at creation)."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11567 and 11573 cite crm-custom-fields.controller.ts:44-47 for writing a contact Text custom field; those lines are the definition-create route (POST custom-field-definitions at crm write). The value is written through the contact update. Also roleAccessNote says no preset gives a sending scope without invoices and refunds and cites FU-ATLAS-PRESET-SCOPES, whose text is about Front desk and Bookkeeper being too narrow, not about a send-only scope.",
+   "fix": "Cite the definition route as 'defining the field' and drop or reword the PRESET-SCOPES support."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-MAINTENANCE-PLAN amendment verified additive: L018 holds the service contract, L071 the monitoring and the contractor's own periodic test visit, L087 the due list per client and PM interval, L092 hours-based plans, none a third-party inspector, a certificate number with expiry and reminder, defects with deadlines tracked to closure, or an out-of-service state driven by an expired certificate; it points the unit state to L088 and filing to L011 rather than restating them, and the L087 certificate and L041 certificate rows are of the business's own equipment, as the amendment says. WORK-LEDGER and PROGRAMME-PLAN hold nothing equivalent. 'elevator 3 lines, all the Elevator Pitch' is true (taxonomy:217, label constant, slug list). No code, body, authority or licence is named. Verdict: follow-up new and additive.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L131",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4021.00-L131r2.json",
+  "sha256": "b5d09387abdd7103bf8ab2a49988cb6b2df5f0cdf061cbe0e02259c2bc8de8e0"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "9ff2811c6dd05cca74a7e4b0533052cfa951d42c2f7224e3581defeebe639559"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-4021.00-L131-reviewer-sonnet-L131.json",
+  "sha256": "8f0f7c4bdff5d1e459721e45fccd4ba3c1cfe52cdea0bf9f856b23a003dd306d",
+  "result": "PASS"
+ },
+ "checked": "Delta recheck of Elevator and Escalator Installers and Repairers r2: the eight revision.changes against the r1 diff (rich-text Gmail body at compose-modal.tsx:719 and email-editor.tsx:146-210 with no attachment; Asset Registry certificate workaround with Identifier, free-text Owner, one expiry date and creation-only reminder at asset-registry-panel.tsx:110-118/389-395 and business-assets.service.ts:71-80/94-111/135-149; custom-field value cites contact-form.tsx:189,227, crm.controller.ts:739-743 PATCH contact at crm write, update-contact.dto.ts:52; PRESET-SCOPES removed and the revenue-write cites commerce.controller.ts:1588-1590, 914-921, 2026-2029). 0 covered, 2 partial (11567, 11573), 14 missing unchanged. Pin 0c7e9a74ba unchanged; lean_check LEAN_OK; Core and status counts recounted by script; all new cites exist in range; field-level diff against r1 shows only the listed changes plus batch, authorSession, revision and timing housekeeping; followups-r2.json diffed against followups.json (two amendments reworded, checkedAgainst trimmed, nothing added or removed).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors are repaired and every listed change is true; statuses unchanged. The rewritten 11567 gap ('not linked to the client's contact or a job, one date, no inspection history and no defect list') is accurate for the registry entry, and the MAINTENANCE-PLAN amendment now states what v1 already holds before the remaining gap, so it stays additive to L018, L071, L087, L092 and the research row. No new false absolute or unsourced regulatory term; the ttNote still names no body, code or law.",
+   "fix": "none"
+  }
+ ]
+}

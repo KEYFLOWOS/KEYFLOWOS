@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L131",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2221.00-L131.json",
+  "sha256": "6645f879df0c2599c46ae9ad8a344c7a6caeeafe20e05e3e74d117772c129493"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1cbdec2ee0d275da6524d9b22386d523242eae8dc6b088f813866f1f558fd111"
+ },
+ "checked": "Structural Iron and Steel Workers (47-2221.00). Hashes of both payloads and followups.json matched; lean_check printed LEAN_OK. By script against the pinned O*NET CSVs: all 16 Core task texts, Task IDs, line numbers (14206-14221) and importance values (IM rows 124605-124740), the 4 Supplemental tasks and their ranks against Core (11560 3.75 above 3 and equal to 1; 11562, 11563, 11561 below all), all 5 software rows (29020-29024) with the single Hot Technology row 29022, occupation_data.csv:742, no emerging_tasks row. All 85 path:line cites exist and in-range, and I read the substantive ones on the pin (bookings, calendar, crm notes/tasks, documents controller operations write at :21, business-assets content write and 30-day reminder, marketplace inventory write/adjust, bills, approvals filing scopes and decide at operations write, plans.ts warehouses 0, Staff preset, nav-config, schema models). Re-ran the term searches over apps and packages (steel, girder, beam, ironwork, erect, rigging, crane, scaffold, rivet, turnbuckle, drift pin, precast, forklift, fall protection, work at height, shop drawing all 0; hoist 1, weld 1, plumb 1, sling 0, shackle 0, lift plan 0, lifting 7 non-lifting senses) and replayed the onboarding matcher over all 10 steel phrases: 9 fall back to Consulting, 'rebar and structural steel' goes to Food through 'bar'. Recounted statuses by script (0 covered, 0 partial, 16 missing) and checked the claim that no Core task names a record, schedule or message, and compared the ratings with the certified L126r2, L111 (49-9052, 47-1011), L109 and L130 rows and L125r2 for training. Checked roleAccess (generator only at operations write, settings read as nav door, content write for the Asset Registry), approvals, ownedEvents (booking. emitted at bookings.service.ts:1939/691/713/735 and bridged at :32; calendar_event. vs /^calendar\\./ at bridge :91; no technician./dispatch./field_service. emitter), licensing and the ttNote (UNVERIFIED, no body or law named). Checked the FU-ATLAS-PERMIT-TO-WORK amendment against L097, L111 and L126 and the EQUIPMENT-REGISTER amendments, and the new-ness of the follow-up wording against WORK-LEDGER (361 rows, 0 hits for lift, rigging, crane, steel, permit, certificate) and every followups*.json in lean-L001..L130. origin/main was fetched and equals the pin 0c7e9a74ba (git archive into a scratch folder; HEAD of the working repos never moved).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "v1 visibility rule applied. Every row's product claim was checked against packages/shared/src/v1-modules.ts. Projects (:511-518), Procurement (:657-662), Suppliers (:675-680), Connections other than Gmail (:487-492), Fixed assets (:306-312), Time tracking (:234-242), Client portal (:697-704) and KEY flows (:840-849) are hidden and none is counted as coverage or called unreachable in a way that matters (the 'reachable today under More' wording follows nav-config.ts:82). The document generator is used only by the roles holding operations write plus settings read (Owner or foreman); the ironworker holds operations read only and is stated not to use it. The ownedEvents prefix 'booking.' has real emitters. No uploads list is written as complete. The 16-row rating (0 covered, 0 partial, 16 missing) is right: no Core task names a record or schedule (11544 reading drawings and 11545 alignment checks are acts of judgement or measurement, consistent with L126r2 11743, L130 11830 and L109 13744), so nothing deserves partial, and no row is wrongly missing. The rebar finding is recorded only as an instance inside the scopeStatement and referenced to L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING, with no new row.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11556: 'A staff-less Service can stand for the business's own machine' omits that a Service with no staff member is bookable from the public booking pages only (book/[slug]/page.tsx:966 posts staffId || undefined); the in-app booking form the foreman would use requires a staff member (booking-form.tsx:245, which the row does cite). 'a booking carries a worker or the resource, never both' is true only of the clash check (bookings.service.ts:1371-1373); every booking still names a service (schema.prisma:3868).",
+   "fix": "Say the staff-less Service is a public-booking-page route and that the clash check uses the staff member when there is one, the service otherwise."
+  },
+  {
+   "severity": "minor",
+   "text": "Approvals row 'Approve a lift plan' names the approver as 'the contractor's appointed person' and the amendment text repeats 'appointed person'. It is an author role label, but it is the name of a defined role in some lifting rules; no source is given and the ttNote correctly says no body or rule is named.",
+   "fix": "Either drop 'appointed person' or mark the term as trade usage (UNVERIFIED) in the row."
+  },
+  {
+   "severity": "minor",
+   "text": "Asset Registry reminder: business-assets.service.ts:71-80 emits asset.expiring_soon only inside create(); update() (:90-110) emits asset.updated and schedules no new reminder, so editing an expiry after entry does not move it. The rows say 'a reminder 30 days before it' without that limit (rows 24053, amendment point (2) context).",
+   "fix": "Add 'set when the entry is created; editing the date does not reschedule it'."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-PERMIT-TO-WORK amendment verified additive: L097 holds permit types (work at height, electrical isolation, confined space, hot work, general), isolations, credentials, issuer and a live board; L111 adds excavation and locate; L126 adds shutdown notices. None holds a lifting-operation type, a lift plan per lift, a working load limit, or a rigging item checked against examination date; 'working load' appears in no other draft and 'lift plan', 'rigging', 'crane' (as an operation), 'sling' and 'shackle' appear in none. It correctly reuses L087 (examination and certificate) and L096 (pre-use check, failed item out of service) of FU-ATLAS-EQUIPMENT-REGISTER and L072 (crane hired in) rather than a second register. WORK-LEDGER on origin/main has no lift, rigging, crane, steel or permit row. Every referenced draft id and amendment batch exists in lean-L0*/L1* followups. Verdict: follow-up new and additive.",
+   "fix": "none"
+  }
+ ]
+}

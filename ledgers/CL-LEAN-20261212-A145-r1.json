@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A145-r1",
+  "ledgerSequence": "A145",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L131",
+  "timestampUtc": "2026-12-12T20:19:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L131",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2221.00",
+    "47-4021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2221.00",
+      "title": "Structural Iron and Steel Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L131r2",
+      "authorBatch": "L131",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-2221.00-L131r2.json",
+        "sha256": "6733d22d9cb5e744dff83d23e9cf63a5ea6f1320d6a45bc1fb241a2912ec80db",
+        "bytes": 52335,
+        "driveFileId": "1LjjzUwdWBN7QyugW5HWNkApYSJEsnBsd",
+        "receiptFile": "LEAN-47-2221.00-L131r2-receipt.json",
+        "receiptSha256": "42d3daae7114a7e9585396bcefddcb25af5f6037549086be67f4eaa0c4e4c69c",
+        "receiptDriveFileId": "1drekSBAEUTbXyItjD1Ipf4sBUUU2ThYE"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L131",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2221.00-L131r2-reviewer-sonnet-L131.json",
+        "sha256": "38d9662399793b24001c7532405b500953f873a94d684c9005a7f186839b49cf",
+        "branchPath": "reviews/LEAN/REVIEW-47-2221.00-L131r2-reviewer-sonnet-L131.json",
+        "driveFileId": "1DqK7pm2Ui34ysyUQVQ8Z6DK3EUWoJaQg",
+        "receiptSha256": "0ff8197ec6ecf670e8ce07154cd87f9650026c8d92ed63aa644c4f4b62c9687a",
+        "receiptDriveFileId": "1lvtEyclgHj673OYfnfIAccoy-BJf73CG",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 49.1, relevance.csv:742). The r1 payload (LEAN-47-2221.00-L131.json, sha256 6645f879df0c2599c46ae9ad8a344c7a6caeeafe20e05e3e74d117772c129493, by author-L131, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included an unsourced regulatory term ('appointed person'), the staff-less Service booking wording (row 11556), and an Asset Registry reminder claimed without saying it is set only on create (row 24053); we certify no unsourced term of law and no false product claim. The r2 change (revision {of L131, r 2}): 11556 says among web pages only the public booking pages book a staff-less Service (book/[slug]/page.tsx:966; the in-app form requires a staff member, booking-form.tsx:245; KEY's booking adapter passes an empty staffId); 24053 says the Asset Registry reminder is set only when the entry is created (business-assets.service.ts:71-80, 94-111); the lift-plan approver is 'Owner or foreman'. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 16 Core tasks (task_statements.csv:14206-14221); the 4 Supplemental tasks (11560, 11562, 11563, 11561; :14222-14225) are left out with reasons. Every Core task is a physical act and none names a record or schedule, so every row is missing. Gaps (from the r2 dossier): 0 partial, 16 missing (11544, 11545, 11556, 11548, 24053, 24054, 11550, 11546, 11551, 11557, 11553, 11552, 11555, 11549, 11558, 11559); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-2221.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the unsourced 'appointed person'; row 11556's staff-less Service wording; the Asset Registry reminder not said to be set only on create) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Side finding, recorded only as an instance of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING: the onboarding matcher sends 'rebar and structural steel' to the Food template because 'bar' matches inside 'rebar' (verified by the reviewer).",
+          "T&T rules for lifting operations, work at height and ironworker licensing are UNVERIFIED and not certified; no body, code or law is named."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2221.00-L131-reviewer-sonnet-L131.json",
+          "result": "PASS",
+          "sha256": "3140a93aef4ce923c487d6f2c8d267f6bc753812c38be368fae2845b327820cc",
+          "payloadSha256": "6645f879df0c2599c46ae9ad8a344c7a6caeeafe20e05e3e74d117772c129493",
+          "branchPath": "reviews/LEAN/REVIEW-47-2221.00-L131-reviewer-sonnet-L131.json",
+          "driveFileId": "1EMSgpIC9k8TPO6WDzD0tCyfGSI35pmn7",
+          "receiptSha256": "a4bf5bb826510f8626bb1be13de70290c15b54a09c33fba62c406ff5836d9cfa",
+          "receiptDriveFileId": "1gcfXFL0k6-aD71KJ87doxvstfF6m1E6x",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2221.00-L131r2-reviewer-sonnet-L131.json",
+          "result": "PASS",
+          "sha256": "38d9662399793b24001c7532405b500953f873a94d684c9005a7f186839b49cf",
+          "payloadSha256": "6733d22d9cb5e744dff83d23e9cf63a5ea6f1320d6a45bc1fb241a2912ec80db"
+        }
+      }
+    },
+    {
+      "id": "47-4021.00",
+      "title": "Elevator and Escalator Installers and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L131r2",
+      "authorBatch": "L131",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-4021.00-L131r2.json",
+        "sha256": "b5d09387abdd7103bf8ab2a49988cb6b2df5f0cdf061cbe0e02259c2bc8de8e0",
+        "bytes": 62783,
+        "driveFileId": "1scdDkXlrgvi29ymi_Kbm7qrxwJEi_9dG",
+        "receiptFile": "LEAN-47-4021.00-L131r2-receipt.json",
+        "receiptSha256": "4f680c204bbe365475886dd4f273a0cfc91c40cd80f396f783a8e78f8a5529a1",
+        "receiptDriveFileId": "1Jt3QdIp3k8PNXaHxxAFRidksSBPD6pDz"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L131",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-4021.00-L131r2-reviewer-sonnet-L131.json",
+        "sha256": "0d95cef169e488c0f5d80e8dd3fbe1cbe67a8035a7fcc5b982d72b6f6eaac1a3",
+        "branchPath": "reviews/LEAN/REVIEW-47-4021.00-L131r2-reviewer-sonnet-L131.json",
+        "driveFileId": "12FY6Wy0StGB8j7KnMEDOrxBZvBpVc54E",
+        "receiptSha256": "cf6bd68314f1ee2663e6684b489660e87a38c39521edaf4e74b2967f57571932",
+        "receiptDriveFileId": "15GBzWZNmQqAUJ1DADnMQQcLRPQ-JrlKd",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 49.1, relevance.csv:753). The r1 payload (LEAN-47-4021.00-L131.json, sha256 afc6d30dcabef95adb306b67f9ca1b15cf4ad3948dd6cca629583d312f6fec97, by author-L131, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included 'emailed as text' (the Gmail composer is rich text), a certificate gap stated without noting the Asset Registry can hold an expiry, and two weak cites; we certify no false product claim. The r2 change (revision {of L131, r 2}): 11567 names the rich-text Gmail body (compose-modal.tsx:403-405, 719; email-editor.tsx:146-210) and that an Asset Registry entry can hold a lift's certificate with one expiry date and a creation-only reminder (asset-registry-panel.tsx:110-118, 389-395), the remaining gap being no link to client or job, one date, no inspection history or defect list; the weak cites replaced (contact-form.tsx:189, 227; crm.controller.ts:739-743; update-contact.dto.ts:52; commerce.controller.ts:1588-1590, 914-921, 2026-2029), FU-ATLAS-PRESET-SCOPES no longer cited. Ratings are unchanged (statusChanges none). The same reviewer rechecked r2 (on KEYFLOWOS 0c7e9a74ba) and passed it with no minor finding. Rated set: all 16 Core tasks (task_statements.csv:14395-14410); the 4 Supplemental tasks (11578, 11577, 11583, 11581; :14411-14414) are left out with reasons. Gaps (from the r2 dossier): 2 partial (11567, 11573), 14 missing (11571, 11564, 11572, 11566, 11569, 11570, 11576, 11568, 11565, 11574, 11582, 11580, 11575, 11579); 0 covered. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-4021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 ('emailed as text' though the Gmail composer is rich text; the certificate gap stated without the Asset Registry expiry workaround; the custom-field definition route cited for writing a value; FU-ATLAS-PRESET-SCOPES cited for a send-only scope) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "T&T lift and escalator inspection, certification and installer licensing are UNVERIFIED and not certified; no body, code or law is named."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-4021.00-L131-reviewer-sonnet-L131.json",
+          "result": "PASS",
+          "sha256": "8f0f7c4bdff5d1e459721e45fccd4ba3c1cfe52cdea0bf9f856b23a003dd306d",
+          "payloadSha256": "afc6d30dcabef95adb306b67f9ca1b15cf4ad3948dd6cca629583d312f6fec97",
+          "branchPath": "reviews/LEAN/REVIEW-47-4021.00-L131-reviewer-sonnet-L131.json",
+          "driveFileId": "1EOJYz2IlZ3tvk0utkOv6rDJnxCTEToDH",
+          "receiptSha256": "a565623b84d664a31c366ab17bcf59a05dae51ace1f007f28c95d77d690e2980",
+          "receiptDriveFileId": "1jrAfaHarKjUxkK0q8eIJe23EhN04zCrK",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-4021.00-L131r2-reviewer-sonnet-L131.json",
+          "result": "PASS",
+          "sha256": "0d95cef169e488c0f5d80e8dd3fbe1cbe67a8035a7fcc5b982d72b6f6eaac1a3",
+          "payloadSha256": "b5d09387abdd7103bf8ab2a49988cb6b2df5f0cdf061cbe0e02259c2bc8de8e0"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L131-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L131; supersedes followups.json)",
+    "sha256": "9ff2811c6dd05cca74a7e4b0533052cfa951d42c2f7224e3581defeebe639559",
+    "driveFileId": "1bWefNaijniJXoi5UrlO4iOq_yC44Sttr",
+    "receiptSha256": "3e0959ce3c6cd60798fac4f48a0b4a9b2aacc0e6c36f8fa5259b4a6cc0fffe31",
+    "receiptDriveFileId": "1JdqZUd3O2NW8P_fcIMm3lV1FKP8Q7FOx",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Two amendments, both accepted by the reviewer as additive: FU-ATLAS-PERMIT-TO-WORK (L097, extended by L111 and L126) adds a lifting-operation permit with a lift plan per lift, each rigging item checked against the equipment register's examination date and pre-use check; FU-ATLAS-MAINTENANCE-PLAN adds periodic third-party inspection of each covered lift, stating first what v1 holds (an Asset Registry entry with a creation-only reminder, an event of the business's own, business-assets.service.ts:135-149), then the gap: certificate number and expiry per lift linked to the client, reminders, and listed defects tracked to closure.",
+      "Side finding, recorded only as an instance of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (no new row): the onboarding matcher sends 'rebar and structural steel' to the Food template because 'bar' matches inside 'rebar' (verified by the reviewer).",
+      "followups-r2.json supersedes followups.json and is recorded as LEAN-L131-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; it moved from eb57145971 in invoice money readers only, PR #584)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:742 and :753); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L131 (r1) and author-L131r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L131 (claude-sonnet-5-5); recorder recorder-L131. No session is two of these.",
+    "No new follow-up row. Two amendments, both accepted by the reviewer as additive: FU-ATLAS-PERMIT-TO-WORK (L097, extended by L111 and L126) adds a lifting-operation permit with a lift plan per lift, each rigging item checked against the equipment register's examination date and pre-use check; FU-ATLAS-MAINTENANCE-PLAN adds periodic third-party inspection of each covered lift, stating first what v1 holds (an Asset Registry entry with a creation-only reminder, an event of the business's own, business-assets.service.ts:135-149), then the gap: certificate number and expiry per lift linked to the client, reminders, and listed defects tracked to closure.",
+    "Side finding, recorded only as an instance of L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (no new row): the onboarding matcher sends 'rebar and structural steel' to the Food template because 'bar' matches inside 'rebar' (verified by the reviewer).",
+    "followups-r2.json supersedes followups.json and is recorded as LEAN-L131-followups.json; the r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 0c7e9a74ba (origin/main at writing; it moved from eb57145971 in invoice money readers only, PR #584)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 258,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A144-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 260
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

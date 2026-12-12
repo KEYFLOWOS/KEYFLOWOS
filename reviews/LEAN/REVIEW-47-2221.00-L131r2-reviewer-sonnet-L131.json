@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L131",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2221.00-L131r2.json",
+  "sha256": "6733d22d9cb5e744dff83d23e9cf63a5ea6f1320d6a45bc1fb241a2912ec80db"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "9ff2811c6dd05cca74a7e4b0533052cfa951d42c2f7224e3581defeebe639559"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-2221.00-L131-reviewer-sonnet-L131.json",
+  "sha256": "3140a93aef4ce923c487d6f2c8d267f6bc753812c38be368fae2845b327820cc",
+  "result": "PASS"
+ },
+ "checked": "Delta recheck of Structural Iron and Steel Workers r2: the three revision.changes against the r1 diff (row 11556 staff-less Service wording, row 24053 reminder-at-create limit, approver role without 'appointed person'). Verified the public booking page posts staffId || undefined (book/[slug]/page.tsx:966), the in-app form requires staff (booking-form.tsx:245), the clash check (bookings.service.ts:1371-1373), that business-assets update() emits only asset.updated (:94-111), and that no unsourced 'appointed person' term remains outside the revision notes (dossier and followups-r2). 16 missing, 0 partial, 0 covered unchanged. Pin 0c7e9a74ba unchanged; lean_check LEAN_OK; Core and status counts recounted by script; all new cites exist in range; field-level diff against r1 shows only the listed changes plus batch, authorSession, revision and timing housekeeping; followups-r2.json diffed against followups.json (two amendments reworded, checkedAgainst trimmed, nothing added or removed).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 minors are repaired and every listed change is true; no status changed and no new absolute or unsourced term appears. The PERMIT-TO-WORK amendment stays additive to L097, L111, L126 and EQUIPMENT-REGISTER. Note: 'among the web pages only the public booking pages book a staff-less Service' holds (the other web createBooking callers, bookings/page.tsx and social-tab-content.tsx, pass a staffId from the staff-required form); KEY's adapter passes staffId ?? '' (key-cortex/adapters/bookings-adapter.service.ts:83), which is the empty staffId the r2 text describes.",
+   "fix": "none"
+  }
+ ]
+}
