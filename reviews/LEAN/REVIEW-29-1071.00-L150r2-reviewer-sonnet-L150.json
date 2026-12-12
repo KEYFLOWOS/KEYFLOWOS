@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L150",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1071.00-L150r2.json",
+  "sha256": "8d2e10500365739c0cafd23723df48140f1b6629c27dff5f4bf8f49da34f29d5"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "bf3854794a4d7d72e47e9ae5601da01ecf23b77d191773cf26279549d575ada9"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1071.00-L150-reviewer-sonnet-L150.json",
+  "sha256": "f85104922f94251a562d5f51c6b4121a75e9fe90b2e7cf51aa3c52dc6d5f92e0",
+  "result": "HOLD"
+ },
+ "followupsVerdict": "PASS: followups-r2.json differs from r1 only in revision, batch, authorSession, writtenUtc, checkedAgainst (traffic now 10 files in 6 batches; file count 238 in 152 folders, with L149 and L151 holding no rows or amendments) and the INCIDENT amendment's custom-field cite; rows stay empty, the amendment's substance is unchanged and still acceptable.",
+ "checked": "PA delta recheck only: diffed r2 against r1 by script, reproduced the new search counts over 3,335 files and 931,089 lines, read the new cites, ran lean_check, confirmed no productGaps status changed.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on f5039c63dc, lean_check LEAN_OK. Row 4079 and the storefront roleAccess now say the note is required for the Manual reason (marketplace.controller.ts:539-540, confirmed; my r1 line numbers were off by one). All 9 listed changes are the only differences from r1 beyond revision, timing, batch, authorSession and statusChanges (none); no status changed (4082 and 4084 partial, 10 missing). Reproduced by script: prescri 6/1 (lookbehind with underscore), 10/2 (no letter or digit), 22/3 (bare substring); diagnos 181/59 and 185/60. New cites read: bills.controller.ts:51-56 (payBill at expenses write), custom-field-definition.dto.ts:3-13 (nine types), crm-custom-fields.controller.ts:44-47. 'CONFIRMED' dropped from 4075 correctly.",
+   "fix": "none"
+  }
+ ]
+}

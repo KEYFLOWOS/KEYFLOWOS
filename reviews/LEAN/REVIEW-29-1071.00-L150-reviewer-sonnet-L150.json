@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L150",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1071.00-L150.json",
+  "sha256": "7cc53a25dd2e095e4e50401b7ff66ff13105b296c120cc34cd77ca811119ddb6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d69eb37c1e37bdadf37a53ee1a76fd629f954ed2f7b961e965a80060b4958a8c"
+ },
+ "checked": "Physician Assistants (29-1071.00) only. Hashes verified. lean_check LEAN_OK. O*NET against the pinned CSVs by script: all 12 task statements, types, Task IDs, 12 importances and the task_ratings row numbers, rank counts (4075 above 11; the 4.92 tie above 7 each; 4082 above 1), the 7 chosen of 17 software rows (22445-22461; 10 Medical software, 7 Hot, 1 In Demand), emerging_tasks.csv:171, occupation_data.csv:422 and relevance.csv:422. Product on origin/main f5039c63dc (equal to the pinned commit after git fetch), read from a git archive: about 75 cites of the 148 path:line cites in both dossiers read for content, the rest range-checked by script (0 out of range). These include bookings.controller 170-179, 204-207, 539-542, 595-597, booking-form:245, bookings.service emits 691/713/735/760/1939 and 983-1012, review-solicitation 38-66 and 132-145, flow.listener 421 and 705-718, cross-module-agent 69-76 and 932-968, booking-optimizer 528-596, transactional-email 465-492, marketplace.controller 161-166 and 531-542, marketplace.service 599-604 and 3037-3065, plans.ts 342/357/366/394/405/442/453, approval-request.service 15-25 and 105-121, approval.controller 134-135, documents.controller 21 and 71-72, document taxonomy, commerce.controller 358-364, 914-921, 1588-1590 and 2026-2028, team/page.tsx presets 110-159 and 582-615, crm-access 42-49 and 203-221, schema (StaffMember, Booking, BookingStatus, ContactNote, InventoryStock), custom-field DTO (nine types), nav-config 216-220, 276-279, 335 and 452-454, v1-modules hidden entries (procurement, suppliers, portal, time_tracking, payroll, performance), healthcare-privacy types, controller and service, uploads.controller, flow-router and flow-bridge prefixes, the industry matcher (re-run on the 6 phrases), BUILD-MAP D-381, D-395, D-396 (1) and (5), WORK-LEDGER OQ-A2-02, -03, -07, FU-REVIEW-REQUEST-CONSENT and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN, and the 11 plan items (all todo, titles match the gap named). Searches re-run by script over 3,335 files and 931,089 lines (apps and packages, the stated extensions and exclusions): every 0-count and the counts for physician (1), diagnos (181 lines, 59 files), flagging, detour reproduce; 'prescri' reproduces at 6 lines in 1 file only with regex \\b (underscore as a word character), 10 lines in 2 files under the letter-or-digit rule. Rating: the 2 partials 4082 and 4084 tested against certified L146 17286, L129r2 17214, L118r2 7815, L136r2 22721, L101r2 18703 and L113 22952 (all partial) and the missing conferring or training rows L123r2 9393, L125r2 17098 and 17101; the 10 missing rows tested for a missed partial (4076 against L118r2 7811 and L136r2 22717 is explained by a reverse check). Counts recounted: 0 covered, 2 partial, 10 missing. Absolute-word sentences (no, only, cannot, nothing, none) sampled by script, 20 checked against code: no warehouse on Free, the privacy tier route with no web caller, nothing stops clinical text in notes, no training field on StaffMember, no contact or attendee in the calendar dialog, one staff per booking, Gmail send with no attachment, ContactNote with no visibility or release field, the asset reminder only on create, Time Off needs operations write, the review and Do Not Contact paths, the Staff and Front desk presets, and others. roleAccess: the document generator is used only by the owner with operations write and settings read; the PA holds operations read and does not use it; no ownedEvents prefix without an emitter (booking. is emitted). Clinical branches and approvals are labelled 'clinical; author judgement'; no diagnosis or finding is placed in KEYFLOW (D-395, D-396); no health law, council or 'regulated' claim is made as fact (the Medical Board of Trinidad and Tobago is quoted from D-396 (5) as the owner's fact and not as a rule). The follow-ups file was read in full for this dossier: it adds no row and no amendment for the PA, and every draft or plan item the PA rows cite exists in the named batch (checked by script).",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong stock claim in the 4079 row: 'an item used leaves stock as an adjustment with a reason, an optional note and the member who made it' (marketplace.controller.ts:531-542). The note is not always optional: the controller refuses an adjustment whose reasonCode is MANUAL without a note (marketplace.controller.ts:538, 'A note is required for manual adjustments'), and refuses any adjustment with no reasonCode (:537). The note is optional only for the other reasons.",
+   "fix": "Say 'with a required reason, a note that is required for the Manual reason, and the member who made it, and no client or booking field'."
+  },
+  {
+   "severity": "minor",
+   "text": "Search-count convention: scopeStatement says each term is 'matched from the start of a word' and that 'prescri' finds 6 lines in one file. That reproduces only with regex \\b (underscore counts as a word character). Under the letter-or-digit rule that followups.json uses, 'prescri' finds 10 lines in 2 files (also healthcare-privacy.types.ts:54 and service.ts:481, 486, all AUTONOMOUS_PRESCRIBING identifiers). The conclusion (no feature for a physician assistant; KEY refusal patterns only) is unchanged.",
+   "fix": "Name the rule (regex \\b) or give both counts."
+  },
+  {
+   "severity": "minor",
+   "text": "4075 says 'completing a CONFIRMED booking with a contact emits booking.completed'. The server emits it for any status change to COMPLETED on a booking with a contact (bookings.service.ts:712-717; allowed statuses :611); CONFIRMED is only what the drawer's Complete button is offered for.",
+   "fix": "Say 'completing a booking with a contact'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the PA expenses write 'to enter bills and file approval requests' and says 'paying a bill is the owner's (author judgement)'. Expenses write also opens the bill-pay route (bills.controller.ts:51-56), so the grant allows paying. It is labelled author judgement, so only a note.",
+   "fix": "Add 'expenses write also pays a bill (bills.controller.ts:51-56)'."
+  },
+  {
+   "severity": "note",
+   "text": "Ratings concur: 4082 partial (coordinating technicians' bookings, tasks and availability is the schedule itself, as certified L146 17286, L129r2 17214, L118r2 7815, L136r2 22721 and not a conferring row), 4084 partial (supply stock with reorder levels needs storefront write, bills and expenses at expenses write, an Expense or Purchase Order approval request is filed at expenses write and decided at operations write, as L101r2 18703 and L113 22952; the purchase order itself is deferred with Procurement and not counted), 10 missing including every clinical, counselling, charting and assisting row. 4076 missing is a defensible author judgement given L118r2 7811 and L136r2 22717 (partial), explained by a reverse check. No row counts a hidden module as coverage (Procurement, Suppliers, Portal are named as deferred). Every unclassified check in the brief passed: the Do Not Contact paragraph (stops the booking-completed and review emails, not the two CRM tasks, the rebook reminder or the notification) and the invoice.paid review path are right; the review-request email is stated as sent whatever the price and when the contact has an email; the Asset Registry field list is complete; custom-field types are said to be nine; the document generator is used only by a role with operations write.",
+   "fix": "none"
+  }
+ ]
+}

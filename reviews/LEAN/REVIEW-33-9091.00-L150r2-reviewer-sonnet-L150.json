@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L150",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-9091.00-L150r2.json",
+  "sha256": "738af5e80597e2b8e4fe0589f0dada5b3a4f1871c43e6266590b3aae2e52bac9"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "bf3854794a4d7d72e47e9ae5601da01ecf23b77d191773cf26279549d575ada9"
+ },
+ "priorReview": {
+  "file": "REVIEW-33-9091.00-L150-reviewer-sonnet-L150.json",
+  "sha256": "9b4fc879a77db38dd3d7a0f6fdd2f67d7eb3470eb894e535f34c6bbb6c4ae912",
+  "result": "HOLD"
+ },
+ "followupsVerdict": "PASS: followups-r2.json differs from r1 only in revision, batch, authorSession, writtenUtc, checkedAgainst (traffic now 10 files in 6 batches; file count 238 in 152 folders, with L149 and L151 holding no rows or amendments) and the INCIDENT amendment's custom-field cite; rows stay empty, the amendment's substance is unchanged and still acceptable.",
+ "checked": "Crossing guards delta recheck only: diffed r2 against r1 by script, reproduced the search counts, re-ran the traffic and file-count searches over every followups file, read the new cites, ran lean_check, confirmed no productGaps status changed.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on f5039c63dc, lean_check LEAN_OK. The traffic count hold is repaired in followups-r2.json (10 files in 6 batches, reproduced). The 3 listed changes are the only differences from r1 beyond revision, timing, batch, authorSession and statusChanges (none); no status changed (11120 and 11121 partial, 10 missing). ownedEventsNote now conditions the review email on a contact email (review-solicitation.service.ts:138) and Do Not Contact (transactional-email.service.ts:465-468, 489-492), both read and correct. Custom-field cite now names the nine-type DTO. Search rule restated; the licensePlate, plateNumber, vehicleReg and registrationNumber terms find 0 lines even as bare substrings, and all other 0-counts reproduce under both rules.",
+   "fix": "none"
+  }
+ ]
+}

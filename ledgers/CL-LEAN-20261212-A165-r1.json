@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A165-r1",
+  "ledgerSequence": "A165",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L150",
+  "timestampUtc": "2026-12-12T23:31:13Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L150",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1071.00",
+    "33-9091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1071.00",
+      "title": "Physician Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L150r2",
+      "authorBatch": "L150",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1071.00-L150r2.json",
+        "sha256": "8d2e10500365739c0cafd23723df48140f1b6629c27dff5f4bf8f49da34f29d5",
+        "bytes": 72290,
+        "driveFileId": "1YcfHYvZiG6tKtTb85f34KGMBNyBjDKoN",
+        "receiptFile": "LEAN-29-1071.00-L150r2-receipt.json",
+        "receiptSha256": "e5db06dc321ce50944d96190963e5e6b6cb06e442d21ef4443fdaca4bff59f70",
+        "receiptDriveFileId": "1RzwcPP5qnbbHDZJ8WbQZKKMnl-Vi1G-Z"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L150",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1071.00-L150r2-reviewer-sonnet-L150.json",
+        "sha256": "c617b6654047a1f25189b5527c1a7593e831391ec535ad9c3c346096fb55d11d",
+        "branchPath": "reviews/LEAN/REVIEW-29-1071.00-L150r2-reviewer-sonnet-L150.json",
+        "driveFileId": "1DC24uBlEZNOgp4aHHZlOweCCQUjuUzXr",
+        "receiptSha256": "5aa34f152f0949b16fd5f14ad068f2d0218ff4cd9b9334a19a6cdfd88d882f93",
+        "receiptDriveFileId": "1ZdKse3FcrrQFqd618Sv8377wYEtG9cl0",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.5, relevance.csv:422). The r1 payload (LEAN-29-1071.00-L150.json, sha256 7cc53a25dd2e095e4e50401b7ff66ff13105b296c120cc34cd77ca811119ddb6, by author-L150, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): row 4079 called a stock adjustment's note optional; it is required for the Manual reason (marketplace.controller.ts:539-540 on f5039c63dc, corrected by the author from the reviewer's :537/:538, and the reviewer confirmed the off-by-one). Minors: the 'prescri' count (6 lines in 1 file) reproduced only under a boundary rule the dossier did not state; 4075 said 'completing a CONFIRMED booking'; roleAccess did not say that expenses write also pays a bill; the custom-field cite named the definition route, not the types. The r2 change (revision {of L150, r 2}, author-L150r2): row 4079 and the storefront roleAccess state the required reason and the note required for the Manual reason (marketplace.controller.ts:539-540); roleAccess says expenses write also pays a bill (bills.controller.ts:51-56), leaving payment to the owner a practice choice (author judgement); the search rule is stated exactly (lookbehind (?<![A-Za-z0-9_])), with 'prescri' 6 lines in 1 file under it, 10 lines in 2 files with no letter or digit before it (the followups rule) and 22 lines in 3 files as a bare substring, and 'diagnos' 181 lines in 59 files (185 in 60 under the other rule); row 4075 drops \"CONFIRMED\" (any change to COMPLETED on a booking with a contact emits booking.completed); the custom-field cite names the nine-type DTO (custom-field-definition.dto.ts:3-13). Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (script diff against r1, counts reproduced and new cites read, on KEYFLOWOS f5039c63dc) and passed it. Rated set: all 12 tasks (task_statements.csv:8437-8448, all Core; the occupation has no Supplemental task). Clinical acts (diagnosis, test interpretation, prescribing, examination, procedures, charting, counselling, surgical assistance) are missing under D-395 and D-396 (1). Gaps (from the r2 dossier): 0 covered; 2 partial (4082 coordinating technicians, 4084 ordering supplies); 10 missing (4075, 4074, 4078, 4076, 4073, 4077, 4080, 4079, 4083, 4081). The r1 HOLD review is kept as holdReview. Not a supersession: 29-1071.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (row 4079's optional note; the 'prescri' boundary rule; 'completing a CONFIRMED booking'; expenses write also paying a bill; the custom-field cite) were repaired in r2 and stay in that review as backlog. Its note upheld 4076 missing as a defensible author judgement against L118r2 7811 and L136r2 22717 (partial), explained by a reverse check.",
+          "Reviewer note on r2: all 9 listed changes are the only differences from r1; no status changed; the new counts and cites reproduce. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1071.00-L150-reviewer-sonnet-L150.json",
+          "result": "HOLD",
+          "sha256": "f85104922f94251a562d5f51c6b4121a75e9fe90b2e7cf51aa3c52dc6d5f92e0",
+          "payloadSha256": "7cc53a25dd2e095e4e50401b7ff66ff13105b296c120cc34cd77ca811119ddb6",
+          "branchPath": "reviews/LEAN/REVIEW-29-1071.00-L150-reviewer-sonnet-L150.json",
+          "driveFileId": "1urOTWp0_BhkjB_HjljPbI4sdX8kyywIc",
+          "receiptSha256": "a0f295da7bf4b8789687ea75eaa94c576a7973a3bd8430970f4df7f96a67b6b6",
+          "receiptDriveFileId": "1nsKqsiikrTctDu8_2fdSJlsJHyYPu5J2"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1071.00-L150r2-reviewer-sonnet-L150.json",
+          "result": "PASS",
+          "sha256": "c617b6654047a1f25189b5527c1a7593e831391ec535ad9c3c346096fb55d11d",
+          "payloadSha256": "8d2e10500365739c0cafd23723df48140f1b6629c27dff5f4bf8f49da34f29d5"
+        }
+      }
+    },
+    {
+      "id": "33-9091.00",
+      "title": "Crossing Guards and Flaggers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L150r2",
+      "authorBatch": "L150",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-33-9091.00-L150r2.json",
+        "sha256": "738af5e80597e2b8e4fe0589f0dada5b3a4f1871c43e6266590b3aae2e52bac9",
+        "bytes": 51844,
+        "driveFileId": "1a0AhRreeNHDdDMINi0kA545H32aOtLAh",
+        "receiptFile": "LEAN-33-9091.00-L150r2-receipt.json",
+        "receiptSha256": "cfd95a0efa599a3c50aa2c9fa6eaa894628fbe54c0f56b464cc184b1ded6e745",
+        "receiptDriveFileId": "1rwLWfMMZ73xGqhr0hbcuRBzwZJXYg1qh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L150",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-9091.00-L150r2-reviewer-sonnet-L150.json",
+        "sha256": "de186c795a8e7914b2f800312598a0aa2a8365b29bd2bf76dff23b69c1a2a21d",
+        "branchPath": "reviews/LEAN/REVIEW-33-9091.00-L150r2-reviewer-sonnet-L150.json",
+        "driveFileId": "1JslnxIj_GLcfqKyBJ32cOmNAMkvW_QIU",
+        "receiptSha256": "db6826960334e977e668863731e775fa2fbd5d0b2b564fe95178b5a6998d6740",
+        "receiptDriveFileId": "1YDd0Dl6YqCJ7uCnIJMc2oRmYc0CU-gFv",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.4, relevance.csv:551). The r1 payload (LEAN-33-9091.00-L150.json, sha256 7b25ccf807c566c6e6fa8c0fbb4cedead5f3b777cf9c8c5349b7ac1f0e63fede, by author-L150, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): the r1 reviewer held the batch followups.json, which said 'traffic' finds hits in 5 batches while the script finds 6 (L007, L030, L060, L070, L088, L111) and the sentence itself names six; the dossier was held with it. Minors here: the ownedEventsNote review-request email omitted the contact-email condition and Do Not Contact; the custom-field cite named the definition route, not the types; the search boundary rule. The r2 change (revision {of L150, r 2}, author-L150r2): the ownedEventsNote adds that the review-request email needs a contact email and is not sent to a contact marked Do Not Contact (review-solicitation.service.ts:38-44, 138; transactional-email.service.ts:465-468, 489-492); the custom-field cite names the nine-type DTO (custom-field-definition.dto.ts:3-13); the search rule is stated exactly (lookbehind (?<![A-Za-z0-9_])), every count the same with no letter or digit before the term, and licensePlate, plateNumber, vehicleReg and registrationNumber find 0 lines even as bare substrings. The traffic count is fixed in followups-r2.json. Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (script diff against r1, counts reproduced and new cites read, on KEYFLOWOS f5039c63dc) and passed it. Rated set: 12 rows, all tasks of the occupation (task_statements.csv:10810-10821): 7 Core (10810-10816) and 5 Supplemental (10817-10821), labelled in taskType and kept because 11125, 11124 and 11123 rate above Core tasks and the flagger's work-zone tasks are Supplemental. Gaps (from the r2 dossier): 0 covered; 2 partial (11120 report to school officials, 11121 record licence numbers); 10 missing (11117, 11118, 11116, 11119, 11122, 11125, 11124, 11123, 11126, 11127). The r1 HOLD review is kept as holdReview. Not a supersession: 33-9091.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the followups.json 'traffic' batch count; the review-request email conditions; the custom-field cite) were repaired in r2 and followups-r2.json and stay in that review as backlog. Its verdict on the FU-ATLAS-INCIDENT amendment was acceptable, with thin overlap (the police reference and the per-post listing repeat L084 (2) and L087 (1), (3), (4), which it cites).",
+          "Reviewer note on r2: the 3 listed changes are the only differences from r1; no status changed (11120 and 11121 partial, 10 missing); the traffic hold is repaired (10 files in 6 batches, reproduced). No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-33-9091.00-L150-reviewer-sonnet-L150.json",
+          "result": "HOLD",
+          "sha256": "9b4fc879a77db38dd3d7a0f6fdd2f67d7eb3470eb894e535f34c6bbb6c4ae912",
+          "payloadSha256": "7b25ccf807c566c6e6fa8c0fbb4cedead5f3b777cf9c8c5349b7ac1f0e63fede",
+          "branchPath": "reviews/LEAN/REVIEW-33-9091.00-L150-reviewer-sonnet-L150.json",
+          "driveFileId": "1kBMtBkHUKKgpICwi94VTLc8TZVvlHP0R",
+          "receiptSha256": "7e7d20aea70d4bef397670eddda8f3ce1436795b01ddb5e58a91027baa2a94ee",
+          "receiptDriveFileId": "1nZMYKqtYu_m_SzU_GVMmGtz2tox03GLX"
+        },
+        "fixReview": {
+          "file": "REVIEW-33-9091.00-L150r2-reviewer-sonnet-L150.json",
+          "result": "PASS",
+          "sha256": "de186c795a8e7914b2f800312598a0aa2a8365b29bd2bf76dff23b69c1a2a21d",
+          "payloadSha256": "738af5e80597e2b8e4fe0589f0dada5b3a4f1871c43e6266590b3aae2e52bac9"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L150-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L150; supersedes followups.json)",
+    "sha256": "bf3854794a4d7d72e47e9ae5601da01ecf23b77d191773cf26279549d575ada9",
+    "driveFileId": "1kHFP-mUW2WQVyUg8RmdTMDTTeJgtRytc",
+    "receiptSha256": "ca682f9a3104348380127d6c2d7e94698228a985514f5c4743fdb0a3adbe41ed",
+    "receiptDriveFileId": "1vSI_c4_rfeDQVTsa_4mYrcA3i6IvEA5V",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer: FU-ATLAS-INCIDENT (L003) adds an observed traffic infraction whose subject is a vehicle (registration, make, colour), with no accident and no contact, reported to the police with its reference, and a child-safety report passed to the client school; it cites the L084 (2) and L087 points it builds on and names no law or authority rule (whether a guard may record registrations, how the police take a report and what may be recorded about a pupil are UNVERIFIED, counsel).",
+      "followups-r2.json supersedes the r1 followups.json (sha256 d69eb37c1e37bdadf37a53ee1a76fd629f954ed2f7b961e965a80060b4958a8c) and is recorded as LEAN-L150-followups.json: the traffic count reads 10 files in 6 batches, the file count is restated (238 files in 152 folders at r2, with lean-L149 and lean-L151 holding no rows or amendments), and the INCIDENT custom-field cite names the DTO; followupsVerdict PASS on both r2 reviews. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:422 and :551); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads were held by the reviewer and fixed as r2 (each r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 29-1071.00 7cc53a25dd2e095e4e50401b7ff66ff13105b296c120cc34cd77ca811119ddb6, 33-9091.00 7b25ccf807c566c6e6fa8c0fbb4cedead5f3b777cf9c8c5349b7ac1f0e63fede.",
+    "Authors: author-L150 (r1) and author-L150r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L150 (claude-sonnet-5-5); recorder recorder-L150. No session is two of these.",
+    "29-1071.00: clinical acts are missing under D-395/D-396; 4082 and 4084 are the partials. 33-9091.00: 12 rows (7 Core, 5 Supplemental, labelled); 11120 and 11121 are the partials.",
+    "No new follow-up row. One amendment, accepted by the reviewer: FU-ATLAS-INCIDENT (L003) adds an observed traffic infraction whose subject is a vehicle (registration, make, colour), with no accident and no contact, reported to the police with its reference, and a child-safety report passed to the client school; it cites the L084 (2) and L087 points it builds on and names no law or authority rule (whether a guard may record registrations, how the police take a report and what may be recorded about a pupil are UNVERIFIED, counsel).",
+    "followups-r2.json supersedes the r1 followups.json (sha256 d69eb37c1e37bdadf37a53ee1a76fd629f954ed2f7b961e965a80060b4958a8c) and is recorded as LEAN-L150-followups.json: the traffic count reads 10 files in 6 batches, the file count is restated (238 files in 152 folders at r2, with lean-L149 and lean-L151 holding no rows or amendments), and the INCIDENT custom-field cite names the DTO; followupsVerdict PASS on both r2 reviews. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 298,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A164-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 300
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
