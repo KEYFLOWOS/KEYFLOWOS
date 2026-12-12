@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L012",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-1012.00-L012.json",
+  "sha256": "006cb822f9a9a3c3b92f9f186c5c996a730f7117eb67c8e47e81faa9db8d0192"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief; lean_check prints LEAN_OK; origin/main fetched and still 1ebd44cd4 (the author's base). O*NET checked by script against the pinned CSVs: the occupation has 18 tasks (9 Core, 9 Supplemental), all accounted for across coreDuties and physicalDutiesOutOfProductScope; every id, exact text, Task Type, IM importance and both row numbers match; the 4 out-of-scope tasks' types and importances match (9665 4.06); all 8 tools rows match example and category in software_skills.csv.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 92 distinct path:line cites in the batch resolve on 1ebd44cd4 and the ones carrying a claim were re-read: every V1_HIDDEN_MODULES range (sales_team 169-178, call_tasks 179-187, helpdesk 188-199, budgets 278-287, continental_ops 341-355, projects 511-530, performance 531-547, contracts 558-569, goals 623-646, procurement 657-674, marketing 724-739, social 752-763) is the module it is cited as and every one is cited as hidden. Statuses are truthful: 9661, 9677, 9671, 9674, 9675 missing (Quote and Invoice carry no salesperson, schema 3544-3600 and 3609-3665; Revenue by accepts only customer|product|service|source, reports.controller.ts:192; no territory field anywhere in the schema); the rest partial with the usable part true (bulk reassign crm write 758-762 and web 833; crm_view owned/all 610-614 and crm-access.ts:215-221; tier prices revenue write 426-429 with the web setting WHOLESALE only, product-wholesale-price.tsx:59; cost-profile margin 492-508 and product-detail-panel.tsx:161; Inventory page low-stock filter 332, 826, value 1472-1476; adjust needs storefront write, marketplace.controller.ts:532-541).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-WORK-ASSIGNMENT premise verified: crm.controller.ts:1297 passes body.assigneeId into addTask; client.ts:1182,1191 accepts and sends assigneeId; but the only callers of addContactTask (contacts/[contactId]/tasks/page.tsx:64, use-contact-actions.ts:217-220, recommendations/page.tsx:71) never pass one; ContactTask.contactId is required (schema 3299); task-assignment.controller.ts:26 is @HiddenModuleWrites('projects','team') and projects returns V1.2 (v1-modules.ts:511-530). Duty 9666 is partial for the right reasons.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest: module keys are the canonical ones (module-vocabulary.ts:46-61, levels none|read|write|admin at 72), roles are labelled author judgement, no approval claims a product step (every product note says 'no approval step' and cites the writer), moneyLimit null, licensing unknown/UNVERIFIED, T&T note limited to the real business-level rules (trinidad-compliance-rules.ts). Preset claims hold (Staff denies settings/team/ai, page.tsx:114,126; Front desk bookings+crm read, 157; Bookkeeper revenue+expenses read, 164). ownedEvents quote. and invoice. have real emitters (commerce.service.ts 1227, 1465, 1467, 2480, 3029, 3200, 3431, 3820; invoice-workflow.service.ts 664, 916) and bridge patterns (75, 76); no 'quote.' ROLE_HINTS rule exists; deal. is rightly left out.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: FU-ATLAS-WORK-ASSIGNMENT is new: no match in WORK-LEDGER.json on origin/main (361 follow_ups) for assignee, assign, territory, quota, policy acknowledgement, and none in lean-L001r2, L002-L011 followups(-r2).json (L009 FU-ATLAS-PHONE-MESSAGE only notes the unreachable assignee as one input; BOOKING-REASSIGN and SHIFT-ROTA are distinct and are cross-referenced). Amendments are accurate and the referenced drafts exist (STAFF-FILE L004, SALES-REP-ATTRIBUTION L006, RECORD-FILING L011, COMMISSION in research followups, PRESET-SCOPES filed).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 9661 and 9671 say 'no goal or quota record is reachable'. SalesProfile.quotaTarget exists (schema.prisma:6570) as a single business-level number in the guidance profile, not per rep or territory, so the conclusion holds but the sentence is absolute.",
+   "fix": "optional: add 'beyond one business-level SalesProfile.quotaTarget (schema.prisma:6570)'"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 9666 and the followup say the calendar workload view groups by 'an assignee nobody can set'; workload-view.tsx:19 groups by assigneeId OR staffId, and staffId is set for bookings, so the view works for bookable staff.",
+   "fix": "optional: say 'task assignee' not 'assignee'"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 9674 cites v1-modules.ts:356-373 (store entry) for 'store promo codes sit behind the store gate'; that entry names checkout, Orders and Quick sale, not promo codes.",
+   "fix": "optional: soften or cite the promo code route gate"
+  }
+ ]
+}

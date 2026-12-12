@@ -1,0 +1,136 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A027-r1",
+  "ledgerSequence": "A027",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L012",
+  "timestampUtc": "2026-12-12T03:19:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L012",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "41-1012.00",
+    "43-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "41-1012.00",
+      "title": "First-Line Supervisors of Non-Retail Sales Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L012",
+      "authorBatch": "L012",
+      "payload": {
+        "file": "LEAN-41-1012.00-L012.json",
+        "sha256": "006cb822f9a9a3c3b92f9f186c5c996a730f7117eb67c8e47e81faa9db8d0192",
+        "bytes": 27953,
+        "driveFileId": "1OoQQDUvYGs2kxBoxOhfs8pkFKafzrAOK",
+        "receiptFile": "LEAN-41-1012.00-L012-receipt.json",
+        "receiptSha256": "f12a8fb19cf8319513f377651631a7f0a79923b598de0f9069604ff16f7164e1",
+        "receiptDriveFileId": "1DbGn1j88dur-DW8Rl7bhTF3N6oXSQ4Z3"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L012",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-1012.00-L012-reviewer-sonnet-L012.json",
+        "sha256": "269553a68fb277815d58aaac830a1f356710d9fd611e04581abbe2d6c4880f32",
+        "branchPath": "reviews/LEAN/REVIEW-41-1012.00-L012-reviewer-sonnet-L012.json",
+        "driveFileId": "1Byhib-qRFTKfUWExr-95g1jKagk79oE9",
+        "receiptSha256": "c3604dad60e15473dddc2bcf05dae969ca626610609bb4ec8bfd8fc8ebc9c3ce",
+        "receiptDriveFileId": "1G5lSIprp57eNhVzJViDwIZTGimG7FVSZ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    },
+    {
+      "id": "43-1011.00",
+      "title": "First-Line Supervisors of Office and Administrative Support Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L012",
+      "authorBatch": "L012",
+      "payload": {
+        "file": "LEAN-43-1011.00-L012r2.json",
+        "sha256": "aa45dd21e968c48b1ba2b28cd4ed5ff306ab65ce920e9a67ec42eac434f38dc3",
+        "bytes": 28277,
+        "driveFileId": "1kb8YaDbq5J-OUqpJn-JSgtpLDpBHJ4gX",
+        "receiptFile": "LEAN-43-1011.00-L012r2-receipt.json",
+        "receiptSha256": "7ffef56a5bcd35e0235963ab77d8b068393b1e01d93f399b07de73263a8a45ee",
+        "receiptDriveFileId": "1NSiS0HWs67Qdry2Hfmq73s_89HEU0wZO"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L012",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-1011.00-L012r2-reviewer-sonnet-L012.json",
+        "sha256": "f7943a59aa41ec412c079ae3b27bba6c42f37e53d937050828f5aa7b96a5adac",
+        "branchPath": "reviews/LEAN/REVIEW-43-1011.00-L012r2-reviewer-sonnet-L012.json",
+        "driveFileId": "1Eibfa9j8Jb9aqLhWNrDa5c1yPNrC-Tks",
+        "receiptSha256": "30b5e27ce978952e5fbb968941da73059f22ac1f204a5ef949aaecfb54e23313",
+        "receiptDriveFileId": "1i79wx8DMWdtXQLtYZ8EjW_uRk_JgC9sS",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-1011.00-L012.json, sha256 e9b0b1baddaa6931c292ed96272fd74730e504cada84f1ff6963b0b753b56666, not certified) was held by the same reviewer: sources.onet gave the task type count as '20 Core, 8 Supplemental', but the pinned task_statements.csv (rows 12430-12457, 28 tasks) has 19 Core and 9 Supplemental; the dossier's own per-row task types already agreed with 19/9. The author corrected it as r2 (revision {of L012, r 2, reason 'review hold: task type counts'}; the one change is that sentence in sources.onet), and the same reviewer passed r2 after a field-by-field r1/r2 diff and a script re-count. This is a pre-certification fix, not a supersession: 43-1011.00 was never lean-certified before, so no supersedes.",
+        "holdReview": {
+          "file": "REVIEW-43-1011.00-L012-reviewer-sonnet-L012.json",
+          "result": "HOLD",
+          "sha256": "1a5dbd78d60bbc57ec691c747eb1e5dfabaeecffb23e3295a464dc54332290bd",
+          "payloadSha256": "e9b0b1baddaa6931c292ed96272fd74730e504cada84f1ff6963b0b753b56666",
+          "branchPath": "reviews/LEAN/REVIEW-43-1011.00-L012-reviewer-sonnet-L012.json",
+          "driveFileId": "1l_qQsu-6s9njWoa0kX6Z0LWlabRxov2g",
+          "receiptSha256": "094351907c8521e3612d0dbdb03160c9ac6a95f6d0a54db7b43a74f936716a3d",
+          "receiptDriveFileId": "1Ejuf3z93rw4UIBmPwgAUt54UrfrYwyiG"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-1011.00-L012r2-reviewer-sonnet-L012.json",
+          "result": "PASS",
+          "sha256": "f7943a59aa41ec412c079ae3b27bba6c42f37e53d937050828f5aa7b96a5adac",
+          "payloadSha256": "aa45dd21e968c48b1ba2b28cd4ed5ff306ab65ce920e9a67ec42eac434f38dc3"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L012-followups.json",
+    "sourceFile": "followups.json (batch folder L012; unchanged by the r2 fix, which touched only sources.onet)",
+    "sha256": "2c51adb939313592de30530760bec3000a26bdfd18e27e2964a3248e50550220",
+    "driveFileId": "1K52ET-xw-42psUWF7EWE9ZZhBqlhhbmD",
+    "receiptSha256": "5248712efd7ce6773e94ae3e8cc565545f7623646d8a87318155c8c4583e3d00",
+    "receiptDriveFileId": "18SbEys-_YxgEJhTROtU4GbVS8Icbf0Ms",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 22,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A026-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 24
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

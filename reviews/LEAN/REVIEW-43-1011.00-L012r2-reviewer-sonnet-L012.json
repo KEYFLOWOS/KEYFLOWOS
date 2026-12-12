@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L012",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-1011.00-L012r2.json",
+  "sha256": "aa45dd21e968c48b1ba2b28cd4ed5ff306ab65ce920e9a67ec42eac434f38dc3"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Full re-review of r2. Hash matches; lean_check prints LEAN_OK. Field-by-field diff against r1: only the revision block and sources.onet differ, and sources.onet changes only '20 Core, 8 Supplemental' to '19 Core, 9 Supplemental', which matches the pinned CSV (28 tasks, 19 Core, 9 Supplemental, re-counted by script). The revision block lists that one change and nothing else changed. All r1 checks carry over unchanged: every O*NET fact, all cites, statuses, roleAccess, approvals, ownedEvents, licensing and follow-ups were verified in the r1 review and the content is byte-identical.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 9712 and the role rows treat the Employee Handbook as readable by a member; no check that the pack is generated for a v1 business without the legal disclaimer step (generatePack throws until the disclaimer is accepted, genesis-document-pack.service.ts:36). Partial still holds.",
+   "fix": "optional: add 'after the legal disclaimer is accepted'"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L012",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-1011.00-L012.json",
+  "sha256": "e9b0b1baddaa6931c292ed96272fd74730e504cada84f1ff6963b0b753b56666"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong O*NET fact in sources.onet: it says 'the 28 tasks of this occupation are task_statements.csv:12430-12457 (20 Core, 8 Supplemental)'. The pinned CSV has 28 tasks but 19 Core and 9 Supplemental (checked by script; the dossier's own per-row taskType values and out-of-scope list agree with 19/9, only the sentence is wrong). lean_check does not test this prose count.",
+   "fix": "Change to '(19 Core, 9 Supplemental)'. Nothing else needs to change."
+  },
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief; lean_check prints LEAN_OK; origin/main fetched and still 1ebd44cd4 (the author's base). Apart from that count, O*NET checked by script: all 28 tasks accounted for across coreDuties (16) and physicalDutiesOutOfProductScope (12); every id, exact text, Task Type, IM importance and both row numbers match; out-of-scope importances stated in notes match (9730 3.22, 9728 2.96); all 8 tools rows match.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Cites re-read on 1ebd44cd4 and truthful: statuses are right. Missing 9707, 9709, 9708, 9724 (no model for performance, evaluation or training; StaffMember schema 3769-3792; Availability 3829-3840 is bookable hours only; time tracking and Team performance hidden). Partial rows keep the usable part honest: activity feed team read (identity.controller.ts:1364-1377, page.tsx:840), contact task due date (schema 3302, use-contact-actions.ts:217-218), document instances readable (documents.controller.ts:54-55) with every documents write hidden (line 21), handbook proposed by the pack (genesis-document-pack.service.ts:127), reports revenue read (73-74, 92-93, 111-112, 129-130, 147-148), Inventory page reorder filter (332, 826). Payroll, budgets, procurement, Continental ops, fixed assets, Helpdesk hidden and cited as hidden. WORK-ASSIGNMENT premise verified (crm.controller.ts:1297; no v1 caller sends assigneeId; task-assignment.controller.ts:26 hidden; ContactTask needs a contact, schema 3299).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals and licensing are honest (author-judgement labels, money limits null, spend tiers off by default at authority-matrix.types.ts:98, licensing unknown/UNVERIFIED). ownedEvents expense. and bill. have real emitters (expenses.service.ts:687, 692, 894) and bridge entries (43, 45); the note correctly leaves out task., employee., hr., training., shift., candidate., application. as having no v1 emitter or hidden writes (task-assignment.service.ts 153, 194, 503 verified, controller hidden). Preset claims hold (Staff team none; Bookkeeper no crm/team; Admin all but team write, page.tsx:114-126, 164).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: the same WORK-ASSIGNMENT row (new, verified), the STAFF-FILE policy-acknowledgement amendment (accurate; RECORD-FILING L011 is filed on its own) and the PRESET-SCOPES amendment are accurate and not duplicated elsewhere; referenced drafts all exist.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 9712 and the role rows treat the Employee Handbook as readable by a member; no check that the pack is generated for a v1 business without the legal disclaimer step (generatePack throws until the disclaimer is accepted, genesis-document-pack.service.ts:36). Partial still holds.",
+   "fix": "optional: add 'after the legal disclaimer is accepted'"
+  }
+ ]
+}
