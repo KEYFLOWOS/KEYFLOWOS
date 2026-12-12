@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L026",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-9031.00-L026.json",
+  "sha256": "5c4d2fb9d7425ea24008be942d1d665a9443a1f1f2179173b2a973e7063c1f8f"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches the brief; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 25 tasks (19 Core, 6 Supplemental) are accounted for (19 in coreDuties, 6 in learningAndEngineeringDutiesOutOfProductScope); every Task ID, text, type, IM importance and CSV row number matches; all 9 software rows match.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Covered row 9688 (research and identify potential customers) checked hard and holds as scoped: contact create at crm write (crm.controller.ts:600-606), Contact.status default LEAD, source, sourceDetail, companyName, jobTitle, department, industry (schema.prisma:2515-2542), file import (crm.controller.ts:1490-1497, with a web caller in the CRM pipeline hook use-contact-actions.ts:406), and the per-member crm_view limit (team page.tsx:610-611; crm-access.ts:215-221). The row says the research itself is fieldwork, so it claims the record side only. CRM contacts are not in V1_HIDDEN_MODULES. Accepted.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "All 18 partial rows cite something a v1 customer can use: quote (commerce page 'New quote', create-quote DTO, send, public accept, convert), contact notes and tasks, calendar events, bookings, recurring invoices, tier pricing, Gmail send (to, subject, htmlBody only: confirmed, so no attachments), custom fields (contacts only, one value per contact and definition: schema.prisma:2706, 2726 confirmed). Deals and the forecast are correctly counted as reachable only behind the Advanced CRM switch (v1-modules.ts:123-140, route /app/crm/deals) and no row is covered by them. Hidden modules are named as hidden (Sales team, Helpdesk, Retainers, Continental ops, Contracts, Market, Goals, Marketing, Legal for document writes).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Quote claims verified: Quote has no revision, parent or attachment field (schema.prisma:3544-3590); an edit deletes and recreates the lines (commerce.service.ts:3573) and the server allows editing a SENT quote (only ACCEPTED or converted are refused); only a terms version guards acceptance (commerce.controller.ts:1254-1256). The forecast reads open deals only (deal-forecast.service.ts:58-61) and is windowed 30/60/90 days (deals-reports-view.tsx:58-76). Log-communication has no page caller (client.ts:1156 only).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents quote., contact., crm.deal.: every prefix has a real emitter (quote.created/sent/accepted/rejected/viewed/stale/expiry_changed at the cited commerce.service.ts lines; contact.created crm.service.ts:989; crm.deal.created crm-deals.service.ts:253) and each is forwarded by the bridge (patterns quote., contact., crm.deal.). Unemitted installation., warranty. and service-contract prefixes are correctly listed as not emitted. roleAccess, approvals and licensing (UNVERIFIED, body null) are honest and flagged as author judgement.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote: revenue write 'also opens payments, refunds and the manual journal' cites commerce.controller.ts:2026-2028, 2230-2232 which are payment and refund only; the manual journal is finance.controller.ts:153-155 (also revenue write). The fact is true, the cite is incomplete. Also the manager row lists the forecast under crm write; the forecast route needs only crm read (crm-deals.controller.ts:105-110).",
+   "fix": "Optional: add finance.controller.ts:153-155 and say crm read for the forecast."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents note says ROLE_HINTS has a 'deal.' rule to SALES_COORDINATOR; the emitted name is 'crm.deal.created', which would not start with 'deal.' if the router matches by prefix. Wording only, no status or claim depends on it.",
+   "fix": "Optional: say the hint is for deal.* and crm.deal.* is forwarded but not role-hinted."
+  },
+  {
+   "severity": "minor",
+   "text": "Timing: spans and the correction (05:00:30 to 05:00:35) are sequential with the 13-2081 spans and agree with file mtime 05:00:35. Honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups. FU-ATLAS-SOLUTION-QUOTE is new: no WORK-LEDGER row or L001r2/L002-L025 draft holds requirements per opportunity, quote configuration or kept quote revisions; premises verified (contact-only custom fields, one value per contact and definition, QuoteItem fields, Product has no option list, lines deleted and recreated on edit). ProductVariant exists (schema.prisma:7382) with its editor in the store product editor: as stated. The RENTAL-AGREEMENT amendment (free trial unit as a zero-rate loan, Deal.quoteId link) is consistent with the L007 draft and the L014 loan.* prefixes. Minor: SOLUTION-QUOTE should mention WORK-LEDGER FU-QUOTE-EDIT-DRAFTS-ONLY (todo, D-409), which will stop edits to sent quotes in the web and so makes the revision need a new-quote case.",
+   "fix": "Optional note addition."
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L026",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2081.00-L026.json",
+  "sha256": "df6eb69c0f59d9430b04f3a528d9e08d1655be3a935c3d6b3902242b3d7c234a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches the brief; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 21 tasks (6 Core, 15 Supplemental) are accounted for between coreDuties (12) and governmentDutiesOutOfProductScope; every Task ID, text, type, IM importance and task_statements/task_ratings row number matches; all 8 software rows match occupation, category and example.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Honesty about fit: the dossier states plainly that this is a revenue-authority role, that KEYFLOW holds no taxpayer register, return, assessment, audit or enforcement, and marks every row partial (0 covered, 12 partial) as generic tools plus the business's own side. Nothing is called covered. Every product row cites something reachable in v1: contacts, notes and tasks, calendar events, Gmail, invoices, refunds, credit notes, journals, the Tax page (/app/finance/tax is in nav-config.ts:251 and is not in V1_HIDDEN_MODULES), the Tax Summary report and the accountant export. Hidden items are named as hidden (Helpdesk 188-199, Accounting periods 314-322, Legal 570-583).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Absolute claims searched and holding on 77e04ae52d: no web page sets Business.vatNumber (only an e2e spec reads it); 'tax-calendar' in apps/web is only a generated-document title (business-builder-constants.ts:43); the served calendar (finance.controller.ts:1246-1251, revenue read) has no page caller; no emit() with a tax., vat. or finance. literal exists; BUSINESS_LEVY appears only in tax-liability.service.ts; /app/money/actions is linked only from _intel-panel.tsx:119 and FinanceOverviewClient is imported by no page. The tax_period_due_soon scan (scheduled-scans.service.ts:353-374) reads status OPEN with a dueDate in the next 14 days, and file() is the only dueDate writer and sets FILED, so it cannot fire: confirmed.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Tax rows verified in code: Tax centre, tax rates in Accounts & tax setup, Tax Summary (report-types.ts:24) and accountant-export ZIP (accountant-export.service.ts:175-186: P&L, balance sheet and cash flow PDFs, A/R and A/P ageing, tax summary, trial balance, ledger, audit log; no receipts or invoice copies) are described correctly. Mark paid needs expenses write while File and Recompute need revenue write (finance.controller.ts:1254-1256, 1272-1274): correct, and the roleAccess split follows it. The Bookkeeper preset is revenue and expenses read (team page.tsx:160-166, STAFF default read): correct. Amendment-row behaviour (tax-liability.service.ts:249-292) is correctly described.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "ownedEvents is [] with a note: honest, nothing on main emits a tax event. approvals, roleAccess and licensing (UNVERIFIED, body null) are honest and labelled author judgement; money limits null. T&T note is UNVERIFIED and states only what trinidad-compliance-rules.ts:18-67 encodes.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Both money-bug claims in row 5288 are true: (a) tax-liability.service.ts:72-81 makes VAT, SALES_TAX and BUSINESS_LEVY rows for every business on every recompute, with SALES_TAX computed identically to VAT (lines 162-178, 188-199), and the page offers Mark paid on every OPEN row with due > 0 (page.tsx:384-393); (b) pay() posts Dr TAX_PAYABLE / Cr CASH-BANK-PAYMENT_PROCESSOR for every type (lines 421-446) while the levy is only a computed row (lines 179-183), with no levy accrual or expense posting anywhere on main.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Timing: sharedSurveyUtc, the two corrections and the neighbouring 41-9031 spans are sequential and non-overlapping, and file mtimes agree (13-2081 payload 05:01:30, correction2 ended 05:01:26). Honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5301 and 5292 cite finance.controller.ts and tax-liability.service.ts lines correctly; row 20016 says nothing is filed electronically on the basis of a search that held. One nit: the ttNote says VAT is bi-monthly per a code comment (line 69); correct as quoted and labelled unverified.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups. FU-ATLAS-TAX-NOTICE is new: no hit in WORK-LEDGER on origin/main 77e04ae52d or in followups files of L001r2 and L002-L025 (incl. followups-r2 of L025); premises hold (notes-only record on contacts, TaxLiability.notes never written by the v1 page which sends {} at page.tsx:141 and 155, Helpdesk hidden, no tax-notice record). TAX-PERIOD-ROLLUP amendment: (a) duplicate Sales Tax row = YES, proven at tax-liability.service.ts:72-81 and 162-199, shown twice with Mark paid; (b) Business Levy payment debits Tax Payable = YES: pay() posts Dr TAX_PAYABLE / Cr CASH-or-BANK-or-PAYMENT_PROCESSOR (421-446) and there is no levy accrual posting at all (the levy is a computed row only, BUSINESS_LEVY appears only in that service), so no account is credited for it. Both bug claims are true and may be recorded. Other parts hold: no filed date, reference or filer on TaxLiability; amount due can go negative and pay() refuses <= 0; input-tax drill-down reads invoices only (354-377); the calendar endpoint has no web caller. Note: item (1) of the amendment (scheduler exists) is already in L025 followups-r2, so it is redundant, not wrong.",
+   "fix": "Recorder may drop item (1) or keep it as a no-op."
+  }
+ ]
+}

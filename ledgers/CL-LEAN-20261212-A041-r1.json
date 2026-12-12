@@ -1,0 +1,135 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A041-r1",
+  "ledgerSequence": "A041",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L026",
+  "timestampUtc": "2026-12-12T05:10:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L026",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-2081.00",
+    "41-9031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-2081.00",
+      "title": "Tax Examiners and Collectors, and Revenue Agents",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L026",
+      "authorBatch": "L026",
+      "payload": {
+        "file": "LEAN-13-2081.00-L026.json",
+        "sha256": "df6eb69c0f59d9430b04f3a528d9e08d1655be3a935c3d6b3902242b3d7c234a",
+        "bytes": 38192,
+        "driveFileId": "1-BCgjgQMJtrZNhxzgra8bOFtl6G8xT0p",
+        "receiptFile": "LEAN-13-2081.00-L026-receipt.json",
+        "receiptSha256": "2d2415a470b9a8f8f775f9f1fa345fa207d671ce205b429b0431aeae3fa420f6",
+        "receiptDriveFileId": "19GhYm362lBiKOPeo6cts_5o50e-cMJWd"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L026",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2081.00-L026-reviewer-sonnet-L026.json",
+        "sha256": "2b1c03eaf9c7dca59595bc5d5002b4f08c1d06a08c22058d538065305baefc78",
+        "branchPath": "reviews/LEAN/REVIEW-13-2081.00-L026-reviewer-sonnet-L026.json",
+        "driveFileId": "1I7DvMOIZXrjt9kyj31UxeQYkHeK2HCw4",
+        "receiptSha256": "4238702f046761c78123b15226aca5ed6ca4a8fc16c4d6e567190702eca9c3aa",
+        "receiptDriveFileId": "13SYSMgeDDIwyFoVxQlr70JWKODiv6UlX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "None beyond PASS. The correction spans in the timing are separate and honest."
+        ],
+        "followupAmendmentConfirmed": [
+          "The reviewer confirmed both money bugs in the FU-ATLAS-TAX-PERIOD-ROLLUP amendment: tax-liability.service.ts:72-81 creates VAT and SALES_TAX rows computed identically, and both can be marked paid.",
+          "A levy payment posts Dr TAX_PAYABLE / Cr settlement (lines 421-446), but no levy accrual credits TAX_PAYABLE."
+        ]
+      }
+    },
+    {
+      "id": "41-9031.00",
+      "title": "Sales Engineers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L026",
+      "authorBatch": "L026",
+      "payload": {
+        "file": "LEAN-41-9031.00-L026.json",
+        "sha256": "5c4d2fb9d7425ea24008be942d1d665a9443a1f1f2179173b2a973e7063c1f8f",
+        "bytes": 39177,
+        "driveFileId": "1YlqGPk92J5_DOnMfVHpTq5F3MVNnwiH8",
+        "receiptFile": "LEAN-41-9031.00-L026-receipt.json",
+        "receiptSha256": "58261550bbb162db3888219e2276bb2e94134eebb864cadb379797bb78fa39f8",
+        "receiptDriveFileId": "1Gf24VOAUotBiD3hv1frQe7VGRubRKum8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L026",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-9031.00-L026-reviewer-sonnet-L026.json",
+        "sha256": "ab68a8d16b5c3070820253ecaf0ffe2808c1d0b4ed58a43e72a73f48c18ee7cc",
+        "branchPath": "reviews/LEAN/REVIEW-41-9031.00-L026-reviewer-sonnet-L026.json",
+        "driveFileId": "14G15EYqycuX4CAOTiZPHoYMsF5lZcSk6",
+        "receiptSha256": "16b85d1651c36e2597cdf26f5dcbd7d327c18af0b73638f4194d4dba6ab5d955",
+        "receiptDriveFileId": "1trEgW49fvEeyzYVkAcs9C8F60tSmhnNq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "Two incomplete cites in roleAccessNote: the manual journal is finance.controller.ts:153-155, and the forecast needs only crm read.",
+          "The ownedEvents note's 'deal.' role-hint wording is stale: the emitted name is crm.deal.created.",
+          "FU-ATLAS-SOLUTION-QUOTE should mention WORK-LEDGER FU-QUOTE-EDIT-DRAFTS-ONLY."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L026-followups.json",
+    "sourceFile": "followups.json (batch folder L026)",
+    "sha256": "c25a79179a32bb11b40331a70f6721dfaf97b2f7fdc4d2bac12e5b397cab3673",
+    "driveFileId": "1LTcqelicilWPLFWEFMNpZzxXJlHELNEC",
+    "receiptSha256": "002fb9fdc21b787c20dc0ce91695dd09e63e3707b9a674714658a33a0bb00515",
+    "receiptDriveFileId": "1g7gVR-vV-rMmHD_m31J9p1bE0ZLs4nSp",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 50,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A040-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 52
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
