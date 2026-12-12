@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L111",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9052.00-L111.json",
+  "sha256": "293a7d0cd7d8c88798d830aa0f2ad724486d367aa67194b398fa7661fcddbe23"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1d068353a5e5cca88ab7f5654dc023842d04f6f81001a5106a6ac39bc485230d"
+ },
+ "result": "PASS",
+ "checked": "49-9052.00 telecommunications line installers: lean_check printed LEAN_OK; hashes matched the brief. All 20 task rows (task_statements.csv:15517-15536), the 8 Core and 11858 importances (task_ratings.csv:136242-136413, IM rows), the 13 software rows and the 8 chosen with their Hot Technology flags (software_skills.csv:29863-29875), the emerging task (emerging_tasks.csv:298) and the selection-note comparisons (11858 3.59 above 2 Core; 11846 4.06 above 4 Core) recounted from the pinned CSVs; relevance row 811 (B, 55.5). Recount by script: 0 covered, 2 partial (11847, 11858), 7 missing, as the brief expects; sibling rows 11848/11855/20807/20806/24058/11852/11857 share the booking-notes workaround and are all missing, 11847 and 11858 are rated on the record and the billing. All path:line cites (about 50 files) read at 3603e636e4 and spot-diffed against origin/main c29862dc1a: bookings controller and service (notes 171-178, Complete, auto-invoice 979-1006, staff-less resource 1366-1373), schema (Booking, Invoice, InventoryStock, BusinessAsset, QuoteItem), commerce (Gmail send to/subject/body only, invoice, payment, pay link), plans (Free 1 staff, 0 warehouses, 5 invoices; Flow 5 staff), documents.controller.ts:21 operations write, Asset Registry panel and genome tab, v1-modules.ts hidden keys, nav-config door lines, team presets. Searched apps and packages myself for telecom, trench, excavat, utility pole, bucket truck, work at height, manhole, road opening, wayleave, buried, fibre, fiber, cable, splice and serial: every stated result reproduces. Onboarding keywords checked by script: none of the six phrases matches, all fall back to consulting. ownedEvents 'booking.' has real emitters; field_service./dispatch./technician. have no emitter; inventory. only on store fulfilment. Follow-up ids: all 26 FU ids exist in earlier lean followups or WORK-LEDGER on main; WORK-LEDGER (361 rows, new main too) has no row on excavation, cable, splice, telecom, permit or site diary; no earlier followups file carries a cable route, excavation permit or locate; the three amendments are additive except as noted in the findings. Main has advanced from the author's 3603e636e4 to c29862dc1a (20 files: quote and invoice money columns to Decimal, listeners). I read every cite at 3603e636e4 and diffed: no cited path:line in this dossier moved or changed meaning (QuoteItem and the Quote columns changed Float to Decimal at unchanged line numbers).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "followups.json amendment of FU-ATLAS-PERMIT-TO-WORK, point (4) (work in a public road or on a pole another body owns: the authority or owner, permission reference, conditions and dates) restates the L061 amendment of FU-ATLAS-ENGAGEMENT-RECORD (lean-L061 followups-r3.json: permits a public authority issues to the business per job, with issuing authority, application reference, status and conditions). The L097 draft itself says it is not that kind of permit (its note separates authority-issued permits from the internal safe-system-of-work permit). Points (1) to (3), the excavation permit, the locate of buried services before digging and a strike raised to INCIDENT, are new and additive.",
+   "fix": "Replace point (4) with a one-line cross-reference to the L061 FU-ATLAS-ENGAGEMENT-RECORD amendment (road-opening or third-party pole permission as a per-job authority permit), keeping only the traffic-management and on-site arrangements if wanted. Not a dossier hold: no row or status depends on it."
+  },
+  {
+   "severity": "minor",
+   "text": "Approvals door: approvals[2] and the product line 'an Expense approval request can be filed at expenses write' are true at the server (approval-request.service.ts:16), but the Approvals page that files it sits in the Work hub under the operations module (nav-config.ts:335), and canOpenModule hides an entry on a known 'none' (nav-config.ts:443-450). The installer row gives operations none, so that member does not see the page.",
+   "fix": "Say the page needs operations read as the nav door (write is only for deciding), or leave the request to the owner."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11852 says a Service with no staff member can stand for the truck as a bookable resource. True at the server (bookings.service.ts:1371-1373) and on the public booking page (book/[slug]/page.tsx:966 posts staffId || undefined), but the in-app booking form requires a staff member (booking-form.tsx:245), so a crew member cannot book the truck as the resource in the app.",
+   "fix": "Add 'through the public booking page; the in-app form requires a staff member'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 24058 'Not held: the equipment installed with its serial or MAC address' is true of the schema (no 'serial' match), but a business-defined contact custom field (Text, crm-custom-fields.controller.ts:44-48) can hold one serial or MAC per subscriber and field, and row 11424 of the sibling dossier already uses that workaround.",
+   "fix": "Add the custom-field workaround and its one-value limit (ContactCustomFieldValue unique per contact and definition, schema.prisma:2714-2727)."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote says no money limit is set by the product; Settings > Autonomy 'Max daily spend (TTD)' (enforced on KEY) and Settings > KEY AI > Authority Grants Max Amount (stored, not enforced for members) exist. The statement is about member approvals and does not deny them, so it is not wrong, but it omits them.",
+   "fix": "Name both and say neither limits a member's purchase."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no hold: no unsourced licensing, locate or regulated claim (ttNote and the permit amendment say UNVERIFIED and counsel); no 'hidden module counted as coverage' (Projects, Continental operations, Time tracking, Fixed assets, Procurement, Suppliers named as deferred; the Asset Registry is BusinessAsset, not the hidden Assets library); the document generator is attributed only to operations write and the installer row is operations none; the upload list is hedged 'not a complete list'; Gmail 'to, subject and body only' and rich text both hold; Mark done is not denied.",
+   "fix": "none"
+  }
+ ]
+}

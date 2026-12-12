@@ -1,0 +1,154 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A126-r1",
+  "ledgerSequence": "A126",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L111",
+  "timestampUtc": "2026-12-12T16:57:28Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L111",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-9052.00",
+    "47-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-9052.00",
+      "title": "Telecommunications Line Installers and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L111",
+      "authorBatch": "L111",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-9052.00-L111.json",
+        "sha256": "293a7d0cd7d8c88798d830aa0f2ad724486d367aa67194b398fa7661fcddbe23",
+        "bytes": 54205,
+        "driveFileId": "17CuUMIxMxNtjxaHHMF7Wl5FPA2GBlykN",
+        "receiptFile": "LEAN-49-9052.00-L111-receipt.json",
+        "receiptSha256": "3999e81a2f46abcf7c495e223c11eafabd84531962cb3864f5f22ad67c308d33",
+        "receiptDriveFileId": "10Fy8XjUJgosWH8703Or-_mGhCxu4c4i8"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L111",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9052.00-L111-reviewer-sonnet-L111.json",
+        "sha256": "7fb8e797b850007eea3cccdf474ef95e502304cf8bd47c07204144013374d198",
+        "branchPath": "reviews/LEAN/REVIEW-49-9052.00-L111-reviewer-sonnet-L111.json",
+        "driveFileId": "1GT8n4ReXiObdz4b3s1vNgaWse5FLt_3t",
+        "receiptSha256": "e7404a57f702109147c4f2828dd359cdfb5f6298feac268abe922cbf6c366660",
+        "receiptDriveFileId": "1euEYup0lFc29wvB7NQaTgYvXPpFyEU8N",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 55.5, relevance.csv:811). Rated set: all 8 Core tasks and the Supplemental task 11858 (explain the service and collect installation fees, the only task that names a money act); the other 11 Supplemental tasks are left out with their reasons. Rating rule stated in productGapsNote (a physical act is missing unless keeping a record or schedule is itself part of the duty). Gaps (from the dossier): 2 partial (11847, 11858), 7 missing (11848, 11857, 24058, 11852, 11855, 20807, 20806); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: a truck or resource booking with no staff member (row 11852) works only through the public booking page (bookings.service.ts:1371-1373; book/[slug]/page.tsx:966); the in-app booking form requires a staff member (booking-form.tsx:245).",
+          "Reviewer minor, left as a note: a business-defined contact custom field (Text, crm-custom-fields.controller.ts:44-48) can hold a serial number or MAC address per subscriber and field (row 24058); status unaffected.",
+          "The reviewer's other minors (the Approvals page door and the approvalsNote's silence on the Autonomy and Authority Grants limits; the FU-ATLAS-PERMIT-TO-WORK point (4) overlap, recorded in batchNotes) stay in the review file as backlog."
+        ]
+      }
+    },
+    {
+      "id": "47-1011.00",
+      "title": "First-Line Supervisors of Construction Trades and Extraction Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L111",
+      "authorBatch": "L111",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-1011.00-L111.json",
+        "sha256": "16f52c6161e0a8c0784f01bf5845e37edb99faebfa371d26e96ed9e13fb05338",
+        "bytes": 58885,
+        "driveFileId": "1vdlH8oMFsjTf9hnXEgw-_GAyaLNze52b",
+        "receiptFile": "LEAN-47-1011.00-L111-receipt.json",
+        "receiptSha256": "5a07705d89bea28e65fff3d274bff2abe8cad5afbc2c22e38efb7870e05adf2e",
+        "receiptDriveFileId": "1RcE_bGtXoUfFhiX9_ob3GdDJpdpvYK3S"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L111",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-1011.00-L111-reviewer-sonnet-L111.json",
+        "sha256": "2be56a6a76384fbb585bac6e192f9368b99371c01308e39db76210885eae8984",
+        "branchPath": "reviews/LEAN/REVIEW-47-1011.00-L111-reviewer-sonnet-L111.json",
+        "driveFileId": "1eRl9BSq9Sn0C2LlLm8WCZnMsoYn_u7kd",
+        "receiptSha256": "cfe08e1672da43e67b325619489011962a63051053488232c77699ccd0bd0099",
+        "receiptDriveFileId": "1FjNbQ2DAvSESgRUHzkrIjV0NXAby8RtE",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 54.6, relevance.csv:711). Rated set: all 15 tasks, every one Core; this occupation has no Supplemental task, none left out. Rating rule stated in productGapsNote (a physical or reference act is missing unless keeping a record or schedule is itself part of the duty). The reviewer tested all 12 partial rows against the rating rule and found siblings rated alike. Gaps (from the dossier): 12 partial (20291, 11426, 11432, 11428, 11425, 11435, 11429, 11434, 11427, 11436, 11431, 11437), 3 missing (11424, 11430, 11433); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: the Approvals page sits in the Work hub under operations (nav-config.ts:335), yet both roles have no operations access, so neither member sees the page; the request itself is allowed at the server (approval-request.service.ts:17).",
+          "Reviewer minor, left as a note: the approvals notes omit Settings > Autonomy \"Max daily spend (TTD)\" and the Authority Grants Max Amount; neither limits a member's purchase.",
+          "The reviewer's other minor (row 11424: a contact custom field holds one value per field, not per client) stays in the review file as backlog."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L111-followups.json",
+    "sourceFile": "followups.json (batch folder L111; the batch's only followups file)",
+    "sha256": "1d068353a5e5cca88ab7f5654dc023842d04f6f81001a5106a6ac39bc485230d",
+    "driveFileId": "1atkl028_uV3dQ3uLsPIzubvn8jmapwB7",
+    "receiptSha256": "261cac6904517935d14f2f1e3ad6a9404d626ce8a5bf6354ccc6578e1914ccbb",
+    "receiptDriveFileId": "1r1TsXPE5EQ1ja3HiogrR_XISL6U1mr9P",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Three amendments, all accepted:",
+      "FU-ATLAS-WORK-ORDER: a cable route record with segments, splices, test results per fibre or pair, and billed quantities.",
+      "FU-ATLAS-SITE-DIARY (L061): production quantities per activity and crew, against the plan.",
+      "FU-ATLAS-PERMIT-TO-WORK (L097): an excavation permit, with buried services located before anyone digs. The reviewer found that its point (4), permission for work in a road or on a third party's pole, restates the L061 FU-ATLAS-ENGAGEMENT-RECORD amendment, so point (4) is recorded as a cross-reference to that amendment, not as new content.",
+      "Licensing and T&T rules for both occupations are UNVERIFIED and state nothing.",
+      "followups.json is the batch's follow-up file. Cites were checked at origin/main 3603e636e4; main has since moved to c29862dc1a, and no cited line is affected."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:811 and :711); tier B counts as tier A does in v1_leanCertified.",
+    "Both dossiers were certified from r1 with a single PASS review each; there is no r2 and no hold. The PASS reviews are kept in reviews/LEAN.",
+    "No new follow-up row. Three amendments, all accepted:",
+    "FU-ATLAS-WORK-ORDER: a cable route record with segments, splices, test results per fibre or pair, and billed quantities.",
+    "FU-ATLAS-SITE-DIARY (L061): production quantities per activity and crew, against the plan.",
+    "FU-ATLAS-PERMIT-TO-WORK (L097): an excavation permit, with buried services located before anyone digs. The reviewer found that its point (4), permission for work in a road or on a third party's pole, restates the L061 FU-ATLAS-ENGAGEMENT-RECORD amendment, so point (4) is recorded as a cross-reference to that amendment, not as new content.",
+    "The rating rule (a physical act is missing unless keeping a record or schedule is itself part of the duty) is stated in each dossier's productGapsNote.",
+    "Licensing and T&T rules for both occupations are UNVERIFIED and state nothing.",
+    "followups.json is the batch's follow-up file, recorded as LEAN-L111-followups.json. Cites were checked at origin/main 3603e636e4; main has since moved to c29862dc1a, and no cited line is affected."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 220,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A125-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 222
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

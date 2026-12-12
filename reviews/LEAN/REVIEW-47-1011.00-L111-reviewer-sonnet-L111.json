@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L111",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-1011.00-L111.json",
+  "sha256": "16f52c6161e0a8c0784f01bf5845e37edb99faebfa371d26e96ed9e13fb05338"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1d068353a5e5cca88ab7f5654dc023842d04f6f81001a5106a6ac39bc485230d"
+ },
+ "result": "PASS",
+ "checked": "47-1011.00 first-line supervisors of construction trades and extraction workers: lean_check printed LEAN_OK; hash matched. By script, all 15 tasks (task_statements.csv:13630-13644: id, text, Core, 08/2020) and all 15 IM rows (task_ratings.csv:119421-119547) match the dossier's ids, wording, importances and descending order; all 10 chosen software rows match (software_skills.csv:28617-28638, 22 rows; Hot Technology 28617, 28618, 28624, 28626-28631, 28634; In Demand 28626 only; the 12 left-out rows add up to 22); no emerging task for this code; relevance row 711 (B, 54.6). Recount by script: 0 covered, 12 partial (20291, 11426, 11432, 11428, 11425, 11435, 11429, 11434, 11427, 11436, 11431, 11437), 3 missing (11424, 11430, 11433), as the brief expects. Tested the 12 partial rows one by one against the rating rule: each rests on a record or schedule the duty itself keeps (booking per worker, calendar event with Mark done at event-drawer.tsx:302-306, quote lines, bills and stock, Performance Staff Load, the document generator, contact notes), none on a physical act; the three missing rows are the reference act and two hands-on acts, and each lists what exists around it; rows sharing the calendar-event workaround (11426, 11428, 11431, 11434, 11427, 11436, 11435, 20291) are rated alike. Read about 90 path:line cites at 3603e636e4: bookings (Reschedule start time only 161-167, location-only edit 183-193, staff create 539-542), calendar create 448-451 and the dialog payload 165-174 (no attendees), tasks page title only (tasks/page.tsx:64), ContactTask.assigneeId 3300, expense form Client and Project selects, Approvals page PO option and payload (page.tsx:146-155, 390), approval-request.service.ts:16-24, 105-121, approval.controller.ts:134-135, performance-view.tsx Staff Load 124-142, document-taxonomy entries (203, 224, 227, 238-243, 276, 281-282, 296, 302, 310), contact-relationship.ts lines, Asset Registry, plan limits, v1-modules.ts hidden keys (projects 511-530, time_tracking 235, performance 532-547, structure 469, evidence 585, governance 603, helpdesk 189, procurement 658, suppliers 676, assets 688). My own searches for construction site, foreman, site supervisor, toolbox talk and work at height find no match, and no inventoryStock write exists in the commerce module; the 'calendar.' flow-bridge pattern has no emitter; project., task. and milestone. routes exist at flow-router.service.ts:41-43. ownedEvents 'booking.' has real emitters; review-request delay is 3 days (review-solicitation.service.ts:144). Onboarding fall-back to consulting reproduced by script ('construction and design' reaches it through 'design'). Follow-up amendment FU-ATLAS-SITE-DIARY checked against L061 r3 and the L087 amendment: production quantities per activity and crew, planned rate, output per worker-hour and a weekly summary are not in either; FU-ATLAS-PROGRESS-CLAIM values quantity per contract line for billing, a different record, and is referenced; the batch's claim of no new row holds (WORK-LEDGER and all lean followups files searched). Main has advanced from the author's 3603e636e4 to c29862dc1a (20 files: quote and invoice money columns to Decimal, listeners). I read every cite at 3603e636e4 and diffed: no cited path:line in this dossier moved or changed meaning (QuoteItem and the Quote columns changed Float to Decimal at unchanged line numbers).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Approvals door: row 11429 and approvals[0] use a Purchase Order request filed on the Approvals page at expenses write, but that page sits in the Work hub under the operations module (nav-config.ts:335) and an entry is hidden on a known 'none' (nav-config.ts:443-450); the supervisor row gives operations none, so that member does not see the page. The request itself is allowed at the server (approval-request.service.ts:17).",
+   "fix": "Give the supervisor operations read as the nav door (keeping write with the owner), or say the owner files it."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote: money limits are set to null with 'the business sets them'. The product does have Settings > Autonomy 'Max daily spend (TTD)' (enforced on KEY) and Settings > KEY AI > Authority Grants Max Amount (stored, not enforced for members); neither limits a supervisor's purchase. Not wrong, but silent on them.",
+   "fix": "Name both and say neither applies to a member's order."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11424 says a custom contact field 'keeps one value per contact and field, so a second job for the same client overwrites the first'. True per field, but a business can define several fields (Text, Number, Date, Select), so the limit is per field, not per client.",
+   "fix": "Reword to 'one value per field, so each further job needs its own field'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no hold: twelve partial rows each hold under the rule; no hidden module (Projects, Time tracking, Team performance, Structure, Evidence, Governance, Helpdesk, Procurement, Suppliers, Fixed assets, Assets library) is called unreachable or counted as coverage; the generator is attributed to operations write and kept with the owner (supervisor operations none); 'Only their book' is correctly limited to contacts, not bookings; the upload list is hedged; no licensing or legal claim is stated (UNVERIFIED, counsel). The SITE-DIARY amendment is additive and cites correctly.",
+   "fix": "none"
+  }
+ ]
+}
