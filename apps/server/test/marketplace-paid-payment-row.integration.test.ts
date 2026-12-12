@@ -350,7 +350,7 @@ describe('P120 / V1-85 FU-MARKETPLACE-PAID-PAYMENT-ROW (D-249 / D-75 / D-14)', (
     expect(noMethodInv).toBeTruthy();
     const noMethodPayments = await db.payment.findMany({ where: { invoiceId: noMethodInv.id } });
     expect(noMethodPayments).toHaveLength(1);
-    expect(noMethodPayments[0]).toMatchObject({
+    expect({ ...noMethodPayments[0], amount: Number(noMethodPayments[0].amount) }).toMatchObject({
       businessId: ID.bizA,
       status: 'SUCCESSFUL',
       amount: 80,
