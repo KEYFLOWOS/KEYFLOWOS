@@ -221,8 +221,8 @@
    "chapter": "C03.9 / C05.9 / C06.15",
    "ruleRef": "LIB-00424 / LIB-01230 / Spec 02 / LC-D41",
    "title": "Double-Entry Ledger Completeness Across All 18 Money-Touching Modules & Decimal Precision",
-   "evidence": "MERGED onto origin/main across PR #532 (c567cb602, BigInt money-ledger.util.ts), PR #549 (0eb326cbb, blocking shrink-only CI ratchet locking 121 Float money columns), PR #571 (77e04ae52, Batch 1: 121 -> 112), PR #573 (aa96dcd04, Batch 2: 112 -> 86), PR #574 (6a2912030, Batch 3: 86 -> 68), PR #575 (9f09892fa, Batch 4a: 68 -> 59), and PR #576 (2476b5bfb, receipt AG-PR-MERGE-576-20261212T102000Z.json: Batch 4b zero-drift Prisma Decimal migration across 6 models — ProductCostProfile, MarginSnapshot, SupplierProduct, ProductSourceLink, ProductTierPrice, SubscriptionPayment — shrinking Float money columns 59 -> 47, 74/121 = 61.2% eliminated); PostingService is sole ledger insert door across core money modules.",
-   "fixToEnforceInCode": "Continue batched zero-drift Prisma Decimal migrations to drive the remaining 47 locked Float money columns to 0 (Wave 37g Batch 5 next: 47 -> 35 across 8 models)."
+   "evidence": "MERGED onto origin/main across PR #532 (c567cb602, BigInt money-ledger.util.ts), PR #549 (0eb326cbb, blocking shrink-only CI ratchet locking 121 Float money columns), PR #571 (77e04ae52, Batch 1: 121 -> 112), PR #573 (aa96dcd04, Batch 2: 112 -> 86), PR #574 (6a2912030, Batch 3: 86 -> 68), PR #575 (9f09892fa, Batch 4a: 68 -> 59), PR #576 (2476b5bfb, Batch 4b: 59 -> 47), and PR #577 (961cb0909, receipt AG-PR-MERGE-577-20261212T111816Z.json: Batch 5 zero-drift Prisma Decimal migration across 8 models — CalendarEvent, Activity, AiUsageLog, InventoryStock, PurchaseOrder, AuthorityGrant, FinanceActionItem, Opportunity — shrinking Float money columns 47 -> 35, 86/121 = 71.1% eliminated); PostingService is sole ledger insert door across core money modules.",
+   "fixToEnforceInCode": "Continue batched zero-drift Prisma Decimal migrations to drive the remaining 35 locked Float money columns to 0 (Wave 37h Batch 6 next: 35 -> 22 across 7 models)."
   },
   {
    "id": "EG-019",
