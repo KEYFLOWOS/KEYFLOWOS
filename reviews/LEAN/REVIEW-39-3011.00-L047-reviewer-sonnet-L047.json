@@ -1,0 +1,21 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L047",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-3011.00-L047.json",
+  "sha256": "fffc879ebb245f198bfc7809c0684136b9ac40c8a2f50ef497e0ac52ff3724a6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "da61f724799b17db56c61c1e20c5407386320e321b96bc8252a55d283dccb388"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Checked: lean_check LEAN_OK; all 11 duties (text, type, importance, rows), the 10 omitted tasks with importances, 6 software rows with Hot flags, occupation_data:590 and the 21-task split (16 Core, 5 Supplemental) match the pinned CSVs. Gaming floor kept out of scope and pointed to FU-ATLAS-GAMING-SCOPE; no gaming feature proposed or claimed. My own search of apps and packages on origin/main for casino, gambl, gaming, jackpot, wager, roulette, blackjack, baccarat, croupier and poker found nothing, so the absolute claims hold. CalendarEvent has no recurrence, checklist or equipment link (schema.prisma:3029-3089). Journal entries, chart of accounts and custom fields are v1-reachable (not in V1_HIDDEN_MODULES); fixed assets, Helpdesk, Team performance, Evidence and Flows are correctly cited as hidden and not used to make a duty usable. No 'calendar.' event is emitted anywhere on main, so ownedEvents [] is right. Every cited path:line exists and matches; 0 covered / 7 partial / 4 missing is defensible. roleAccess, approvals (limits null), licensing and T&T note are honest and UNVERIFIED.",
+   "fix": "none"
+  }
+ ]
+}

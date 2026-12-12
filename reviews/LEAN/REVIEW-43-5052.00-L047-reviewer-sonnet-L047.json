@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L047",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5052.00-L047.json",
+  "sha256": "08dd5aa9cfb78a9d50b4a2a344a293e0254f62abe022685e40862c1fca53a5b9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "da61f724799b17db56c61c1e20c5407386320e321b96bc8252a55d283dccb388"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "low",
+   "text": "Gap 20906 and the item-record basis say Shipment (schema.prisma:5953-5986) 'belongs to store orders, which a business is offered only once it has sold online (D-263)'. Shipment.orderId is optional (schema.prisma:5957) and the Shipments UI is the fulfilment tab of /app/marketplace (apps/web/src/app/app/marketplace/page.tsx:502), a route hidden by the 'community' module (v1-modules.ts:766-777), not by D-263. The conclusion (no tracking number a v1 business can reach) is still true.",
+   "fix": "Cite v1-modules.ts:766-777 for the hidden Shipments page instead of, or as well as, D-263."
+  },
+  {
+   "severity": "low",
+   "text": "Gap 11346 says a second warehouse 'needs a paid plan'; plans.ts:357 shows warehouses: 0 on Free, so the first one does too.",
+   "fix": "Say a warehouse needs a paid plan."
+  },
+  {
+   "severity": "low",
+   "text": "Gap 11344 says a booking holds 'a contact, service, staff member, time, notes and place only'; Booking (schema.prisma:3858-3890) also holds status, invoice, deposit invoice, payment status and org unit. The point (no item fields) stands.",
+   "fix": "Say 'no field for items'."
+  },
+  {
+   "severity": "info",
+   "text": "Checked: lean_check LEAN_OK; all 16 duties (id, text, type, importance, task_statements and task_ratings rows), the 5 omitted tasks and their importances, 10 software rows with Hot flags, occupation_data:678 and the 21-task split match the pinned CSVs. Every cited path:line on 6a29120308 exists and says what the row claims; 0 covered / 12 partial / 4 missing is defensible. Verified: no barcode or scanner in apps/web/src; Payment.recordedBy is stored (commerce.service.ts:4103) and no non-test file in apps/web/src reads recordedBy or recorded_by; DeliveryNote is written only in continental-ops (hidden, v1-modules.ts:342-354); dispatch jobs only under continental-ops; the clash check keys on staffId when given, else serviceId (bookings.service.ts:1366-1369) and the dossier says only 'one staff member'; custom fields and the journal are v1-reachable. roleAccess, approvals (limits null) and licensing UNVERIFIED are honest. ownedEvents ['booking.'] has real emitters; delivery., dispatch., invoice. correctly not claimed.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A061-r1",
+  "ledgerSequence": "A061",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L047",
+  "timestampUtc": "2026-12-12T07:40:12Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L047",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-5052.00",
+    "39-3011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-5052.00",
+      "title": "Postal Service Mail Carriers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L047",
+      "authorBatch": "L047",
+      "payload": {
+        "file": "LEAN-43-5052.00-L047.json",
+        "sha256": "08dd5aa9cfb78a9d50b4a2a344a293e0254f62abe022685e40862c1fca53a5b9",
+        "bytes": 33634,
+        "driveFileId": "18kqX04cS1yx1aIJD1EOjHFI7X5p-xND9",
+        "receiptFile": "LEAN-43-5052.00-L047-receipt.json",
+        "receiptSha256": "8b45264076458f0196e42b4f3aceb084f61e434d1651325d2262e02258503867",
+        "receiptDriveFileId": "1o9cj0CVzgHhv4ieZXzXcrb97NhH5D_ti"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L047",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-5052.00-L047-reviewer-sonnet-L047.json",
+        "sha256": "0da897dd8a036511c133199f806924718722effd8373512cbbd891fcb3e2db9b",
+        "branchPath": "reviews/LEAN/REVIEW-43-5052.00-L047-reviewer-sonnet-L047.json",
+        "driveFileId": "1unPsOOktJRFTj_oh7lS1u78-PEZeeCp1",
+        "receiptSha256": "596264df6091017abe9ffeb1176008c68007f7a8458ddf9e5c1b1741879ccc5d",
+        "receiptDriveFileId": "1hJipdj4OyRyEqhPe14Wf06AF4GcGhoaj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "The Shipment hiding is credited to D-263, but the Shipments page sits under /app/marketplace, which the 'community' module hides (v1-modules.ts:766-777); the conclusion is unchanged.",
+          "A warehouse needs a paid plan (Free allows 0), not only a \"second\" one.",
+          "The Booking field list is written as complete but leaves out invoice, status and a few others.",
+          "FU-ATLAS-ITEM-CUSTODY amendment: it says a WhatsApp or email link opens \"from a booking only\", but billing-detail-modal.tsx:284 and :497 and booking-list.tsx:174 also open them."
+        ]
+      }
+    },
+    {
+      "id": "39-3011.00",
+      "title": "Gambling Dealers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L047",
+      "authorBatch": "L047",
+      "payload": {
+        "file": "LEAN-39-3011.00-L047.json",
+        "sha256": "fffc879ebb245f198bfc7809c0684136b9ac40c8a2f50ef497e0ac52ff3724a6",
+        "bytes": 25512,
+        "driveFileId": "1Cm4wyselNAIMyz5sAZgj5LhECulxt3Qj",
+        "receiptFile": "LEAN-39-3011.00-L047-receipt.json",
+        "receiptSha256": "52e658038261a0c6d4e14af5270dff649cbf7ec0dc1876e8d424451c6fcbcc72",
+        "receiptDriveFileId": "1vLkQ8KVTbWlWGkgmyfBtSK3o3AmPTcqZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L047",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-3011.00-L047-reviewer-sonnet-L047.json",
+        "sha256": "5ec7d51ef3e7872d14646aa0bea263a7a0586294d18294f6f4542a7df7f6ceed",
+        "branchPath": "reviews/LEAN/REVIEW-39-3011.00-L047-reviewer-sonnet-L047.json",
+        "driveFileId": "1f3bBEliZHIimIyhsc4BZ9yqjhafZQ8CR",
+        "receiptSha256": "adb83d2b848838349a25b801c9fa8cb6a13f2bf8e18a97fe7080619f34548733",
+        "receiptDriveFileId": "1b61N0A9cdhKto6G9tAqTuJTJ5WE5aJ-W",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "None: no findings; the gaming floor stays out of scope under FU-ATLAS-GAMING-SCOPE."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L047-followups.json",
+    "sourceFile": "followups.json (batch folder L047)",
+    "sha256": "da61f724799b17db56c61c1e20c5407386320e321b96bc8252a55d283dccb388",
+    "driveFileId": "1mTKUctJBQeR4ZAHZPVZX3wJF24-6fqfo",
+    "receiptSha256": "42e989b609916190280dccf78a1c3ddcaf6e3c271ed6a9f4b9f543dc187d1736",
+    "receiptDriveFileId": "1GZG0iha-4mrgLwlnbC0IoOZBCb_EPqXa",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "This batch drafts no new FU row and amends two earlier drafts, FU-ATLAS-ITEM-CUSTODY and FU-ATLAS-ROUTE-SETTLEMENT (per followups.json rows, amendsDrafts and referencedNotRedrafted).",
+      "Reviewer minor note on the FU-ATLAS-ITEM-CUSTODY amendment: it says a WhatsApp or email link opens \"from a booking only\", but billing-detail-modal.tsx:284 and :497 and booking-list.tsx:174 also open them.",
+      "39-3011.00: the gaming floor stays out of scope under FU-ATLAS-GAMING-SCOPE; no amendment proposed."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 90,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A060-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 92
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
