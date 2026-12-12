@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L126",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3053.00-L126r2.json",
+  "sha256": "6ddf62f1dfd82263acf69c3bb02f7a66878228ecb6488490d2dc2a4f1c681494"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "66b3787c567e54d6d418096233b39833ab4b30745c384b5df77bb67e52e33839"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3053.00-L126-reviewer-sonnet-L126.json",
+  "sha256": "ecdf7eba2b48f5540efa0976a73665c29288f326c485745cd8250f50ccb5d1f8",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "49-3053.00 r2: hash matched, lean_check LEAN_OK, flattened field diff of r1 against r2 read in full. Only the listed changes plus batch, authorSession, timing and revision block differ; the roleAccess array shift is the inserted mechanic operations-read row. Rechecked on c29862dc1: custom-field-definition.dto.ts:3-13 (nine types), command-center/page.tsx:384 (operations not none), Staff preset team/page.tsx:126 (operations read). Counts 0/3/11 unchanged, statuses unchanged, no 'of type Text' left outside the revision log, new lists use 'for example' or 'including'.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck passes. The r1 hold (custom-field types) is repaired with the nine-type wording and cite; 13778 now states who sees the Due this week panel, correctly (owner at operations write, Staff-preset mechanic at operations read, counter person only with operations read or above); mechanic operations-read row is true for the Staff preset; test and record lists are marked as examples. No new false absolute.",
+   "fix": "none"
+  }
+ ]
+}

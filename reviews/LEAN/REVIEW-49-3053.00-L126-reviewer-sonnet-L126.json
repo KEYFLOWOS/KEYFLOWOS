@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L126",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3053.00-L126.json",
+  "sha256": "1e68ddfa08f787e78f659095f8c9695b26e3a9c1b5b903c3bdd6f9ebaf4249ca"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "66b3787c567e54d6d418096233b39833ab4b30745c384b5df77bb67e52e33839"
+ },
+ "result": "HOLD",
+ "checked": "49-3053.00 small engine mechanics. Hash matched; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 14 tasks (all Core, task_statements.csv:15237-15250), text, type, importance and both row numbers per task, the 9 software rows (29713-29721), 2 Hot Technology and 0 In Demand, description at occupation_data.csv:798, no emerging task. Product: 76 distinct path:line cites resolved on origin/main eb57145971 (schema.prisma lines identical to c29862dc1; the 6 later commits touch only money columns) and about 50 read in full, among them bookings.controller 138-156, 170-179, 204-207, booking-form.tsx:245, booking drawer 347-354, 524-532, 656-663, bookings.service 87, 524-528, 611-617, 713, 727, 952-997, command-center 455, cross-module-agent 69-76, 932-949, review-solicitation 38-44, 138-144, crm note and custom-field routes, commerce quote, invoice, payment, Gmail and pay-link routes, commerce.service 893-897, marketplace 162-163, 532-541, plans.ts:357, nav-config, inventory page, asset registry, business-assets controller, documents.controller:21, approvals, bills, team presets, flow router and bridge patterns, v1-modules (store 357, portal 697, time tracking 235, procurement 658, suppliers 676, key_inbox 806). Absolute claims replayed by script: 0 lines for mower, chainsaw, 'chain saw', 'small engine', lawn, trimmer, brushcutter, carburet, magneto, 'spark plug', compressor and serial in schema.prisma; the onboarding matcher replay (8 phrases fall back to Consulting, 2 score Retail via 'shop'); a booking and its module move no stock; no emitter of work_order.*; stock is not taken by an invoice. Rating by the physical-act rule recounted by script: 0 covered, 3 partial (13777, 13779, 13782), 11 missing, as the brief says, and consistent with L120r2 13765, L114r2 23529 and 23526, L109 13742 and L111 11858. Reverse error checked: no missing row names a record, estimate or money act. roleAccess: the document generator is used only by the owner who holds operations write and settings read; Asset Registry at content write; no ownedEvents prefix without an emitter (booking.created, booking.completed, booking.cancelled, quote.created, quote.accepted); the review email is tied to a contact email, not to price; money limits, T&T and licensing are UNVERIFIED and no statute or regulator is named.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "A custom-field type list is written as complete when it is not. Row 13777 (productGaps) says details can be held in 'contact custom fields of type Text, Number, Date or Select, one value per contact and field'. The field types are nine: TEXT, TEXTAREA, NUMBER, DATE, SELECT, MULTI_SELECT, CHECKBOX, URL, EMAIL (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3-13; the Settings > Custom fields picker lists all nine, apps/web/src/app/app/settings/custom-fields/page.tsx:37-46). The substance (one value per contact and field, so a second machine needs its own fields) is right, but the type list is a false limit.",
+   "fix": "Say 'contact custom fields of nine types, including Text, Number, Date and Select, one value per contact and field' (or list all nine), in row 13777."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13778 says the 42-day rebook reminder is listed on Today's 'Due this week' panel (command-center/page.tsx:455-456). The panel shows only when the member's operations level is not none (page.tsx:384, dueThisWeekShown). True for the owner and for the Staff preset (operations read) but a counter person scoped without operations would not see it.",
+   "fix": "Add 'for a member with operations read or more' to row 13778."
+  },
+  {
+   "severity": "minor",
+   "text": "Search-count drift, no effect: on current main the term counts differ slightly from the author's (for example relay 5, isolat 165, generator 132 against 7, 183, 134); every 0-line claim is unchanged and every nonzero hit is a software sense.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main eb57145971 (361 follow_ups, unchanged since c29862dc1; 0 hits for mower, small engine, chainsaw, lawn, substation, switchgear, shutdown, outage, switching, transformer, insulation, spare part, requisition, warranty, permit, lockout, isolation) and against every followups*.json in /home/user/work/lean-L*/ and rp-dossier-purpose by script. followups.json has no new row (agreed: every gap is held by an existing draft or planned item) and one amendment, to L097 FU-ATLAS-PERMIT-TO-WORK. It exists (L097 followups-r2.json row; the only other amendment is L111, excavation and locate, plus an L121 amendment of WORK-ORDER that only reuses the isolation entries), the L115 FU-ATLAS-INCIDENT amendment point (4) exists as cited (an add-only timeline of messages relayed, with time, to whom, how and by whom), and the shutdown notice with acknowledgement and return-to-service notice is additive to L097 points (1) to (5) and to L111; a script search of all followups files for shutdown, outage, planned downtime, notice to occupants and acknowledgement finds nothing else (L045 pesticide fumigation notice to occupants is a different record). All referenced draft ids and amending batches exist as named. Verdict: no new row, one amendment, accepted.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no action: all three partial rows and the 11 missing rows are rated right under the brief's rule; the 13783 email and document are correctly left as not doing the showing; 13778 follow-up list (rebook reminder, invoice only when the service is priced with a balance, feedback task, review email only with a contact email) matches the code; 13782 correctly notes Quick sale and store checkout are deferred (D-263) and that an invoice needs a named contact; no hidden module is counted as coverage (Time tracking, Fixed assets, Continental operations, Store, Procurement, Suppliers, Client portal all named as deferred).",
+   "fix": "none"
+  }
+ ]
+}

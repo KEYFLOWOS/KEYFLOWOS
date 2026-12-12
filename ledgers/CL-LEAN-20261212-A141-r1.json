@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A141-r1",
+  "ledgerSequence": "A141",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L126",
+  "timestampUtc": "2026-12-12T19:28:25Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L126",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-3053.00",
+    "49-2095.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-3053.00",
+      "title": "Outdoor Power Equipment and Other Small Engine Mechanics",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L126r2",
+      "authorBatch": "L126",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-3053.00-L126r2.json",
+        "sha256": "6ddf62f1dfd82263acf69c3bb02f7a66878228ecb6488490d2dc2a4f1c681494",
+        "bytes": 71744,
+        "driveFileId": "1hUijNMJL81E_WojZsJksThjhSEYlIrS3",
+        "receiptFile": "LEAN-49-3053.00-L126r2-receipt.json",
+        "receiptSha256": "aff0922c4dcde736d49cb8989bbe20128bdea25c3767079548b6faeaa11491bb",
+        "receiptDriveFileId": "1wWyDn2MXYIAxSuJuQSpYK_ntNojfHsmU"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L126",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3053.00-L126r2-reviewer-sonnet-L126.json",
+        "sha256": "742dae7c6be35095cdaadb7ef30c458792e701adb9363eeeeaf1176849faf42d",
+        "branchPath": "reviews/LEAN/REVIEW-49-3053.00-L126r2-reviewer-sonnet-L126.json",
+        "driveFileId": "15YDkvb3YSXmzQACVBsW655VT2dht9k5p",
+        "receiptSha256": "2f1503d98e2783419dbc88d4785a7e7134b012540fd442bdbf4316ea5afa3432",
+        "receiptDriveFileId": "1pxjUrE4XbQIj6s3hbiP-10i6AVQIyI6W",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.7, relevance.csv:798). The r1 payload (LEAN-49-3053.00-L126.json, sha256 1e68ddfa08f787e78f659095f8c9695b26e3a9c1b5b903c3bdd6f9ebaf4249ca, not certified) was held by the same reviewer: row 13777 listed custom-field types as \"Text, Number, Date or Select\", an incomplete list written as complete (there are nine, custom-field-definition.dto.ts:3-13). The fix: the author corrected it as r2 (revision {of L126, r 2}): 13777 says the \"nine types include Text, Number, Date and Select\". The r1 minor was also fixed: 13778 says the Due this week panel shows only when the member's operations level is not none (apps/web/src/app/app/command-center/page.tsx:384), and a mechanic roleAccess row (operations read, Staff preset, team/page.tsx:126) was added; the list in 13780 and the lists in the records are marked as examples. Ratings are unchanged. The same reviewer passed r2. Rated set: all 14 tasks, all Core (no Supplemental or emerging task). Gaps (from the r2 dossier): 3 partial (13777, 13779, 13782), 11 missing (13780, 13784, 13774, 13775, 13781, 13778, 13776, 13785, 13783, 13787, 13786); 0 covered. Pre-certification fix, not a supersession: 49-3053.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-49-3053.00-L126-reviewer-sonnet-L126.json",
+          "result": "HOLD",
+          "sha256": "ecdf7eba2b48f5540efa0976a73665c29288f326c485745cd8250f50ccb5d1f8",
+          "payloadSha256": "1e68ddfa08f787e78f659095f8c9695b26e3a9c1b5b903c3bdd6f9ebaf4249ca",
+          "branchPath": "reviews/LEAN/REVIEW-49-3053.00-L126-reviewer-sonnet-L126.json",
+          "driveFileId": "12NruUmPLXSyNzLMc8aSV51bt4-V39KUv",
+          "receiptSha256": "c31ecbb238cb0f064bcef5472c7666887d7d1b167db621d31f8d3a46d35aad2d",
+          "receiptDriveFileId": "1dA2Fi33LS_2QCkrQBAVwuMr823UXcfwp"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3053.00-L126r2-reviewer-sonnet-L126.json",
+          "result": "PASS",
+          "sha256": "742dae7c6be35095cdaadb7ef30c458792e701adb9363eeeeaf1176849faf42d",
+          "payloadSha256": "6ddf62f1dfd82263acf69c3bb02f7a66878228ecb6488490d2dc2a4f1c681494"
+        }
+      }
+    },
+    {
+      "id": "49-2095.00",
+      "title": "Electrical and Electronics Repairers, Powerhouse, Substation, and Relay",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L126r2",
+      "authorBatch": "L126",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-2095.00-L126r2.json",
+        "sha256": "142024075a7bc4c4a592e3fe4ca1120a5644ff7553c7fed5da111dd87aaa20b8",
+        "bytes": 60719,
+        "driveFileId": "1OZIx5U6M7Jhzfz1XChrT6A3fTBXqE_9I",
+        "receiptFile": "LEAN-49-2095.00-L126r2-receipt.json",
+        "receiptSha256": "144e5f9672addd1c549a1a6b123e5fd43fb35f0b8e8df5802a6fc6f7d8fe6c0f",
+        "receiptDriveFileId": "1OMi4w9NBllK_AC4QznuaKZWjQqrW1z74"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L126",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-2095.00-L126r2-reviewer-sonnet-L126.json",
+        "sha256": "9978131f754c5337e2673028e3c73a8e4daa4ab48ba88f956d2613b8dad44342",
+        "branchPath": "reviews/LEAN/REVIEW-49-2095.00-L126r2-reviewer-sonnet-L126.json",
+        "driveFileId": "1cqEDOkFiJ0CPKq41J8SflcPMKKSoLA-W",
+        "receiptSha256": "f6b2418044dd0ba7ee762cb5af3b96c4b69b04ab803054b51a8970618f696abf",
+        "receiptDriveFileId": "1nDQwTFWqtIfReYCdPmlP2UOxW1XAO8RF",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.2, relevance.csv:784). The r1 payload (LEAN-49-2095.00-L126.json, sha256 1d199d015b50ad8aa9b57431c8a199f036b6e3631aa489c2c9e406983471b5c3, not certified) was held by the same reviewer: row 11747 listed custom-field types as \"Text, Number, Date or Select\", the same incomplete four-type list written as complete (there are nine, custom-field-definition.dto.ts:3-13). The fix: the author corrected it as r2 (revision {of L126, r 2}) with the same nine-type wording (\"nine types include Text, Number, Date and Select\"). The r1 minor was also fixed: 11756 and the requisition approval are filed and decided by the engineer or owner, because the technician holds operations none and so has no Approvals entry (nav-config.ts:335); technician expenses corrected from write to read (Staff preset); the roleAccess note says the spares keeper needs a storefront write grant; apparatus and result lists are marked as examples. Ratings are unchanged. The same reviewer passed r2. Rated set: the 9 Core tasks plus 2 Supplemental tasks (11752, 11754), chosen because they name scheduling; the other 4 Supplemental tasks are left out with their reasons; the reviewer accepted the selection and every partial. Gaps (from the r2 dossier): 6 partial (11747, 11745, 11753, 11756, 11752, 11754), 5 missing (11743, 11744, 11748, 11746, 11750); 0 covered. Pre-certification fix, not a supersession: 49-2095.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-49-2095.00-L126-reviewer-sonnet-L126.json",
+          "result": "HOLD",
+          "sha256": "d5940b56654fc924256febec1e9f1765c523c68c9785239434b27e767a0e6ea3",
+          "payloadSha256": "1d199d015b50ad8aa9b57431c8a199f036b6e3631aa489c2c9e406983471b5c3",
+          "branchPath": "reviews/LEAN/REVIEW-49-2095.00-L126-reviewer-sonnet-L126.json",
+          "driveFileId": "1T-HZ8gQY6-kqgV3DCtOBqG6rb1Y0PVZv",
+          "receiptSha256": "23862cca117ec2c78e7822f0652c623d2ccccdfa562d0779ae0bb3e698a4008a",
+          "receiptDriveFileId": "1EjEuN-bmH2-Xaa4wwyP06_wKoIHTxA5m"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-2095.00-L126r2-reviewer-sonnet-L126.json",
+          "result": "PASS",
+          "sha256": "9978131f754c5337e2673028e3c73a8e4daa4ab48ba88f956d2613b8dad44342",
+          "payloadSha256": "142024075a7bc4c4a592e3fe4ca1120a5644ff7553c7fed5da111dd87aaa20b8"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L126-followups.json",
+    "sourceFile": "followups.json (batch folder L126)",
+    "sha256": "66b3787c567e54d6d418096233b39833ab4b30745c384b5df77bb67e52e33839",
+    "driveFileId": "1Ws01P69qvwOhKFACXSUGgAJ2HSuGz-_P",
+    "receiptSha256": "e70520b865d137679567eb5e49fe32d2dad4c8e706265767156bc60271060777",
+    "receiptDriveFileId": "1QpbHdKXJNEJ5n6Pywb_O-x0odjtIPoOf",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row.",
+      "One amendment, accepted: FU-ATLAS-PERMIT-TO-WORK (L097, extended by L111) adds a planned equipment shutdown notice for the powerhouse, substation and relay repairer (49-2095.00): the people told, each notice's channel and time, the acknowledgement received, and the return-to-service notice, reusing the add-only message-timeline shape of the L115 FU-ATLAS-INCIDENT amendment point (4) rather than a second log.",
+      "Whether any utility or grid operator uses KEYFLOW in Trinidad and Tobago is UNVERIFIED.",
+      "followups.json is recorded as LEAN-L126-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit c29862dc1; origin/main has since moved to eb5714597 (payment money column types only, PR #583)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:798 and :784); tier B counts as tier A does in v1_leanCertified.",
+    "49-3053.00 and 49-2095.00 r1 were held and fixed as r2; each r1 HOLD is kept as notes.holdReview. The r2 PASS reviews and both HOLD reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row.",
+    "One amendment, accepted: FU-ATLAS-PERMIT-TO-WORK (L097, extended by L111) adds a planned equipment shutdown notice for the powerhouse, substation and relay repairer (49-2095.00): the people told, each notice's channel and time, the acknowledgement received, and the return-to-service notice, reusing the add-only message-timeline shape of the L115 FU-ATLAS-INCIDENT amendment point (4) rather than a second log.",
+    "Whether any utility or grid operator uses KEYFLOW in Trinidad and Tobago is UNVERIFIED.",
+    "followups.json is recorded as LEAN-L126-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit c29862dc1; origin/main has since moved to eb5714597 (payment money column types only, PR #583)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 250,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A140-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 252
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

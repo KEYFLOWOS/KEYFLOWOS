@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L126",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2095.00-L126.json",
+  "sha256": "1d199d015b50ad8aa9b57431c8a199f036b6e3631aa489c2c9e406983471b5c3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "66b3787c567e54d6d418096233b39833ab4b30745c384b5df77bb67e52e33839"
+ },
+ "result": "HOLD",
+ "checked": "49-2095.00 powerhouse, substation and relay repairers. Hash matched; lean_check LEAN_OK. O*NET by script against the pinned CSVs: 15 tasks (9 Core at task_statements.csv:14966-14974, 6 Supplemental), text, type, importance and row numbers of all 11 listed tasks, the 4 unlisted Supplementals (11742 4.11, 11749 4.02, 11755 3.88, 11751 3.73) and the 'above N of 9 Core' importance comparisons, the 11 software rows (29533-29543), 6 Hot Technology and 3 In Demand, description at occupation_data.csv:784, 2 emerging tasks. Product: 74 distinct path:line cites resolved on origin/main eb57145971 and about 45 read in full, among them the booking, notes, calendar create (bookings write, calendar.controller:448-450), event Mark done (event-drawer:302-306), create-event visibility (Private, Team, Public), booking drawer Email and WhatsApp buttons, compose-modal one message per recipient, Gmail send DTO (to, subject, body, no attachment), approvals page and service (PO filing at expenses write, deciding at operations write), Approvals nav entry (operations), SOP in the document taxonomy, document status select, Reports types, inventory page reorder and Low Stock filter, InventoryStock.reorderAt, asset registry and BusinessAsset (one expiresAt), calendar_event.actions_suggested emitter and the flow bridge's /^calendar\\./ pattern, booking.confirmed at bookings.service:691, v1-modules (projects 512, procurement 658, suppliers 676, connectors 488, key_inbox 806, fixed assets 306). Absolute claims replayed by script: 0 lines for substation, switchgear, megger, dielectric, insulat, scada, 'tag-out', 'de-energi', energi, voltage, serial (schema); circuit breaker, transformer, relay, shutdown, lockout, outage hits read as software senses; onboarding matcher replay (all electrical phrases fall back to Consulting, 'electrical repair shop' scores Retail via 'shop'); no v1 page lists received email (no web caller of the Gmail thread routes). Rating by the physical-act rule recounted by script: 0 covered, 6 partial (11747, 11745, 11753, 11756, 11752, 11754), 5 missing, as the brief says. Each partial tested: 11747 and 11753 are records by task wording (consistent with L109 13745, L111 11847, L120r2 13765, L121r2 9986); 11756 is the stock record itself; 11745 is a message the Gmail composer sends; 11752 and 11754 name scheduling, which a booking or calendar event does. The 2 Supplemental choices (11752 3.93, 11754 3.92) are justified by scheduling and the four left out are tests or hands-on work rated missing under the same rule. Reverse error checked: 11743, 11744, 11746, 11748, 11750 name no record, schedule or message. roleAccess: the engineer or owner alone holds operations write, content write and settings read for the document generator and Asset Registry, and revenue write for Gmail notices (the technician holds revenue read only, stated); ownedEvents 'booking.' only, all emitted; calendar_event. correctly excluded. No statute, licence, grid operator or regulator is stated as fact; T&T, licensing and the shutdown-notice rule are UNVERIFIED.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "A custom-field type list is written as complete when it is not. Row 11747 (productGaps) says 'contact custom fields of type Text, Number, Date or Select hold one value per contact and field'. The field types are nine: TEXT, TEXTAREA, NUMBER, DATE, SELECT, MULTI_SELECT, CHECKBOX, URL, EMAIL (apps/server/src/modules/crm/dto/custom-field-definition.dto.ts:3-13; apps/web/src/app/app/settings/custom-fields/page.tsx:37-46). The substance (one value per contact and field, so each apparatus needs its own set of fields) is right, but the type list is a false limit.",
+   "fix": "Say 'contact custom fields of nine types, including Text, Number, Date and Select, hold one value per contact and field' (or list all nine), in row 11747."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the Substation technician operations none and expenses write 'for filing a Purchase Order approval request' (row 11756, approvals 'Requisition spare parts'). The server accepts the request at expenses write (approval-request.service.ts:16-17, 105-123), but the Approvals page's nav entry needs operations (nav-config.ts:335), which this role lacks, so the technician has no menu door to the page the row cites (apps/web/src/app/app/approvals/page.tsx:387-390). The engineer, who holds operations write and expenses write, can file and decide it, so the partial rating of 11756 stands.",
+   "fix": "Give the technician operations read as the nav door, or say the engineer files the requisition."
+  },
+  {
+   "severity": "minor",
+   "text": "Search-count drift, no effect: on current main relay is 5 lines (author 7), isolat 165 (183), outage 72 (74), generator 132 (134); every 0-line claim is unchanged and every nonzero hit is a software sense (the 11 'outage' lines in contract-clause.service.ts are clause text, not a notice feature).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups checked against WORK-LEDGER.json on origin/main eb57145971 (361 follow_ups, unchanged since c29862dc1; 0 hits for mower, small engine, chainsaw, lawn, substation, switchgear, shutdown, outage, switching, transformer, insulation, spare part, requisition, warranty, permit, lockout, isolation) and against every followups*.json in /home/user/work/lean-L*/ and rp-dossier-purpose by script. followups.json has no new row (agreed: every gap is held by an existing draft or planned item) and one amendment, to L097 FU-ATLAS-PERMIT-TO-WORK. It exists (L097 followups-r2.json row; the only other amendment is L111, excavation and locate, plus an L121 amendment of WORK-ORDER that only reuses the isolation entries), the L115 FU-ATLAS-INCIDENT amendment point (4) exists as cited (an add-only timeline of messages relayed, with time, to whom, how and by whom), and the shutdown notice with acknowledgement and return-to-service notice is additive to L097 points (1) to (5) and to L111; a script search of all followups files for shutdown, outage, planned downtime, notice to occupants and acknowledgement finds nothing else (L045 pesticide fumigation notice to occupants is a different record). All referenced draft ids and amending batches exist as named. Verdict: no new row, one amendment, accepted.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no action: the 11745 row's absolute claims hold (a reply is read in Gmail itself because no v1 web page lists received email and the KEY inbox is deferred; the facility's people beyond the client contact are separate contacts; sending needs revenue write, which the technician lacks, stated in roleAccess); the document generator is used only by the role that holds operations write; 'one technician per booking' and 'overlap refused' are right (booking-form.tsx:245; one overlap check on every path, bookings.service.ts:1147); no hidden module is counted as coverage.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L126",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2095.00-L126r2.json",
+  "sha256": "142024075a7bc4c4a592e3fe4ca1120a5644ff7553c7fed5da111dd87aaa20b8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "66b3787c567e54d6d418096233b39833ab4b30745c384b5df77bb67e52e33839"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-2095.00-L126-reviewer-sonnet-L126.json",
+  "sha256": "d5940b56654fc924256febec1e9f1765c523c68c9785239434b27e767a0e6ea3",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "49-2095.00 r2: hash matched, lean_check LEAN_OK, flattened field diff of r1 against r2 read in full; only the listed changes plus batch, authorSession, timing and revision block differ. Rechecked on c29862dc1: nine custom-field types (dto:3-13); Staff preset gives expenses read and operations read (team/page.tsx:126), so technician expenses read is the preset default and operations none is a per-module grant; Approvals nav entry needs operations (nav-config.ts:335); PO filing needs expenses write or operations write (approval-request.service.ts:105-123), held by the engineer or owner; storefront write is needed to add stock (marketplace.controller.ts:162-163) while the preset gives read. Counts 0/6/5 and statuses unchanged; lists marked as examples.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck passes. The r1 hold (custom-field types) and the minor (technician cannot reach Approvals) are repaired: the engineer or owner files and decides the requisition, the technician asks the engineer, expenses is lowered to read, and the note says the spares keeper needs a storefront write grant. The 11748 wording fix is accurate. No new false absolute or complete-looking list.",
+   "fix": "none"
+  }
+ ]
+}
