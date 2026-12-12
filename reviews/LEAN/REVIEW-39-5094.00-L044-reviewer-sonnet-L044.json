@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L044",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-5094.00-L044.json",
+  "sha256": "e813653dda1e56a0ed9fb25f1780a0f644e1e146afa04ceaf438200271a7829b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9b3aec615ae8d498f2570ab386ff628a41efacdcc2539b89d2cfc1e9db4188b5"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK; origin/main re-fetched, head 6a29120308. Every path:line cite resolves (script check, 0 out of range), and the decorators and statuses at the cited lines were read. O*NET checked independently against the pinned CSVs: task text, type, IM importance, row numbers, software rows, occupation_data row all match; unlisted tasks are accounted for as physical or covered. v1 visibility: Contact network, Flows and automations, Evidence, Team performance, quick sale/store (D-263) named only as hidden; no row relies on one. Salon template keywords 'spa','lashes','wax' and its five seeded products (industry-templates.ts:67-73) contain no facial/peel/wax service, as stated. Rebook reminder is a fixed 42 days (REBOOK_AFTER_DAYS bookings.service.ts:87, placeholder comment 513-517), raised on completion (726); Insights tab Rebooking Suggestions (bookings-insights-tab.tsx:620-627) correctly named as the learned alternative. ContactMedia written only by crm-import (searched), no stock writer in bookings or commerce (searched), ConsentRecord types messaging only (schema.prisma:11397), Staff preset claims (crm read, revenue read, bookings write) match team/page.tsx:126. Counts 0/13/0 match the rows. roleAccess, approvals (null limits, named roles) and ownedEvents ['booking.'] (real emitters) are honest; licensing UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: no new rows; every referenced FU-ATLAS id exists in an earlier batch followups file (25 ids checked) or in WORK-LEDGER (FU-ATLAS-PRESET-SCOPES, FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN at WORK-LEDGER.json, OQ-A2-03 open). The SERVICE-CONSENT amendment is new: L001 holds only the base pre-service check ('a test before a chemical hair service'), L003 an intake screening with 'clearance needed' plus waiver, L033 condition-found caution, L036/L038/L042 other amendments; none has a dated patch-test result with a wait and expiry, contraindication answers with a clear/postpone/refuse result, or a named doctor's clearance. D-395 (BUILD-MAP-001.md:1400) and OQ-A2-03 are cited at the right line and status.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The amendment paraphrases D-395 as 'contact details and service notes only, with no medical documents'; D-395 also excludes diagnoses, test results and medications. Item (2) offers a yes/no medication question as an example, which a strict-tier rule could bar. The text is hedged by OQ-A2-03 and 'answers not documents', so it is not wrong.",
+   "fix": "Add 'diagnoses and medications' to the D-395 paraphrase, or say the medication example waits on OQ-A2-03."
+  },
+  {
+   "severity": "minor",
+   "text": "Scope statement omits the generated Insurance Claim Checklist and Liability Waiver templates (document-taxonomy.ts:283-284) as reachable documents; templates are not records, so 'partial' for the consent row stands.",
+   "fix": "Optional clause."
+  }
+ ]
+}

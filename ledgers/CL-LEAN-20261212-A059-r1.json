@@ -1,0 +1,136 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A059-r1",
+  "ledgerSequence": "A059",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L044",
+  "timestampUtc": "2026-12-12T07:23:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L044",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9072.00",
+    "39-5094.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9072.00",
+      "title": "Entertainment and Recreation Managers, Except Gambling",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L044",
+      "authorBatch": "L044",
+      "payload": {
+        "file": "LEAN-11-9072.00-L044.json",
+        "sha256": "899a55a685d06b3564f59a0917e25f0c6f7f513cbf8a1484c3874f5209184ef8",
+        "bytes": 37502,
+        "driveFileId": "15dFaFrQ2mhA0B0G9fJn9vDSeBD_V5N5l",
+        "receiptFile": "LEAN-11-9072.00-L044-receipt.json",
+        "receiptSha256": "8f19bfec0904eac156c680e8de8c4b92141865ebebf390103e4029a6deb9aaba",
+        "receiptDriveFileId": "1Qr9y4rxRCUIxP6IjMnt2w8vF506bWNf0"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L044",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9072.00-L044-reviewer-sonnet-L044.json",
+        "sha256": "f2a5353bce142621a7a497fdc5fcc5f52977f7630da91ff0f26be51f4edc0b31",
+        "branchPath": "reviews/LEAN/REVIEW-11-9072.00-L044-reviewer-sonnet-L044.json",
+        "driveFileId": "1mS3iLT7IbRoQBHT5xHJCtLO6SKWx59Fc",
+        "receiptSha256": "ac8ccb5e4785ac598016e75ebdd4c7e02a3724d54322b8f51f019514453d32d6",
+        "receiptDriveFileId": "1qx76V2hTFsvlCL2xxgqDE8b8EKZuF8zA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note (both dossiers): neither dossier says that several staff records could serve as lanes to run concurrent bookings of one service, one participant each; a workaround, not a group capacity, so row statuses stand. (raised on row 21409).",
+          "Verified true: the 'a session cannot take a second participant' claim (row 21409). apps/server/src/modules/bookings/bookings.service.ts:1359-1373 (assertSlotFree) rejects any live booking overlapping the same staffId, or with no staffId the same serviceId; Service has no capacity field; a booking has one contact."
+        ]
+      }
+    },
+    {
+      "id": "39-5094.00",
+      "title": "Skincare Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L044",
+      "authorBatch": "L044",
+      "payload": {
+        "file": "LEAN-39-5094.00-L044.json",
+        "sha256": "e813653dda1e56a0ed9fb25f1780a0f644e1e146afa04ceaf438200271a7829b",
+        "bytes": 31012,
+        "driveFileId": "11RqrPLE1Xrynca95V-z4id7YafWZuVOK",
+        "receiptFile": "LEAN-39-5094.00-L044-receipt.json",
+        "receiptSha256": "5ec2d0ca1edcf5bdf8ed37c5b286d106c1c5c4602ea7273d43c12c1bc7c253ca",
+        "receiptDriveFileId": "12zheBo3Abyr2Vr3YvdOTTMVdsQYlc6wI"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L044",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-5094.00-L044-reviewer-sonnet-L044.json",
+        "sha256": "2a65e54d895c5ff2d0b7ece9b33c1d3a4179189b1845801819b098675e21c170",
+        "branchPath": "reviews/LEAN/REVIEW-39-5094.00-L044-reviewer-sonnet-L044.json",
+        "driveFileId": "1GeiUnPSPPBupo57cmFNQaIpPVzPaA4k3",
+        "receiptSha256": "9fe552bb88b0028bbe685d22e03d138c731e5174b252b6b94d2b95ed69b3454f",
+        "receiptDriveFileId": "1FagVJ2jnIYaZmh46kYqd8n489-o3Blhd",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: the D-395 paraphrase in the FU-ATLAS-SERVICE-CONSENT amendment ('contact details and service notes only, with no medical documents') leaves out D-395's ban on diagnoses and medications, yet the amendment's item (2) example asks a yes/no medication question. Hedged by OQ-A2-03 and 'answers not documents', so not wrong.",
+          "Reviewer minor note (both dossiers): neither dossier says that several staff records could serve as lanes to run concurrent bookings of one service, one participant each; a workaround, not a group capacity, so row statuses stand.",
+          "Reviewer minor note: the scope statement leaves out the generated Insurance Claim Checklist and Liability Waiver templates (document-taxonomy.ts:283-284); templates are not records, so 'partial' for the consent row stands."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L044-followups.json",
+    "sourceFile": "followups.json (batch folder L044)",
+    "sha256": "9b3aec615ae8d498f2570ab386ff628a41efacdcc2539b89d2cfc1e9db4188b5",
+    "driveFileId": "1dEhOSx_htRC2fFDC50MzsAtGaZy8pU_M",
+    "receiptSha256": "dd58f64bdf7c724198df334e2e48fb25ed94b74d4e89671f7b66d3408e850e15",
+    "receiptDriveFileId": "1I3Sy_G_7C7z64qoXHrmaftNMa-7Odz9R",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "This batch drafts no new FU row; both dossiers' gaps are covered by earlier drafts, and it amends FU-ATLAS-SERVICE-CONSENT (L001; per followups.json amendsDrafts and referencedNotRedrafted).",
+      "Reviewer minor note on the FU-ATLAS-SERVICE-CONSENT amendment: its D-395 paraphrase leaves out the ban on diagnoses and medications, yet its example asks a yes/no medication question; add 'diagnoses and medications' or say the medication example waits on OQ-A2-03."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 86,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A058-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 88
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

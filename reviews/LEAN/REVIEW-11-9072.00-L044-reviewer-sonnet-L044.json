@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L044",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9072.00-L044.json",
+  "sha256": "899a55a685d06b3564f59a0917e25f0c6f7f513cbf8a1484c3874f5209184ef8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9b3aec615ae8d498f2570ab386ff628a41efacdcc2539b89d2cfc1e9db4188b5"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hash matches; lean_check prints LEAN_OK; origin/main re-fetched, head 6a29120308. Every path:line cite resolves (script check, 0 out of range), and the decorators and statuses at the cited lines were read. O*NET checked independently against the pinned CSVs: task text, type, IM importance, row numbers, software rows, occupation_data row all match; unlisted tasks are accounted for as physical or covered. v1 visibility: Events (V1.3, v1-modules.ts:221-233), Expense budgets (V1.2), Goals, Time tracking, Team performance, Projects, Structure, Helpdesk, Fixed assets, Evidence, Campaigns, Social, WhatsApp, Contact network are named only as hidden; no row relies on one. Document generation (SOP, Handbook, Incident Report, Liability Waiver) is correctly Business profile > Outputs, with no contact/booking link; Gmail send correctly at revenue write with Gmail the one kept connection; Asset Registry (Business Genome tab, not hidden) correctly rated with no condition field. Counts 0/14/0 match. roleAccess levels match module-vocabulary and the Staff preset (team/page.tsx:114,126); approvals have null limits and named roles; ownedEvents booking./expense./bill. all have real emitters (bookings.service 713/735/760/1939, expenses.service 687/692/894) and unemitted prefixes are listed as not owned; licensing UNVERIFIED is honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Second-participant claim (row 21409, bookings.service.ts:1359-1373) is TRUE as stated. assertSlotFree rejects any live booking overlapping the same staffId, or, with no staffId, the same serviceId; Service (schema.prisma:3794-3818) has no capacity, maxParticipants or party-size field, Booking has one contactId (3866), no group/class or allow-overlap path exists in bookings/ (searched capacity, maxParticipants, party size, attendees, overbook, allowOverlap), and every create/reschedule/claim path calls assertSlotFree. A service CAN carry several concurrent bookings, but only one per leader (or one in total if staffless), so no session takes a second participant. The row names the leader-or-service resource rule correctly.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 21409 could add that several staff records (one per lane) let the same service run concurrent bookings, one participant each; it is a workaround, not a group capacity, so the row's status holds.",
+   "fix": "Optional clause."
+  }
+ ]
+}
