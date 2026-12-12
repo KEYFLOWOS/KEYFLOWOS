@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A139-r1",
+  "ledgerSequence": "A139",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L124",
+  "timestampUtc": "2026-12-12T19:08:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L124",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1299.01",
+    "21-1023.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1299.01",
+      "title": "Naturopathic Physicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L124r2",
+      "authorBatch": "L124",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1299.01-L124r2.json",
+        "sha256": "8abd030d5c7d55ba4cb06dd83e284db734d816e53d41ff568438ee852aaf20f9",
+        "bytes": 96435,
+        "driveFileId": "1sh4KIM9eOT-p7wbYfSTb-njmzSkQo9Qq",
+        "receiptFile": "LEAN-29-1299.01-L124r2-receipt.json",
+        "receiptSha256": "f0d7616edf4815fa62db433f6ebaec3fd392fb9be44a48bed0050f4f736b46d0",
+        "receiptDriveFileId": "1IlfAE03eEIFV82XPeUsJbUKxb0phevvA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L124",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1299.01-L124r2-reviewer-sonnet-L124.json",
+        "sha256": "5702d267ffeefde1eb2fd368f36e40a42c470822f2f4f4d0def454e0d055a975",
+        "branchPath": "reviews/LEAN/REVIEW-29-1299.01-L124r2-reviewer-sonnet-L124.json",
+        "driveFileId": "1Yiv6_j9Hi2fot6kymeVniHJ-wlddfEgK",
+        "receiptSha256": "4ad5ed90a9571ae78314097854ea59ef2b29657e21fe14e64256901420994552",
+        "receiptDriveFileId": "1rntS_oNdPxXVirIinhBFUh2mj55q2cEL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 51.8, relevance.csv:472). The r1 payload (LEAN-29-1299.01-L124.json, sha256 b10d13965cb9073a073462acd3efed8c97fb711ea8b03367d5c88c87a44f2f08, not certified) was held by the same reviewer: row 18418 listed custom-field types as \"Text, Number, Date or Select\", an incomplete list written as complete (there are nine, custom-field-definition.dto.ts:3-13), citing controller lines (crm-custom-fields.controller.ts:44-47) that are only the POST route. The fix: the author corrected it as r2 (revision {of L124, r 2}): 18418 lists all nine types (text, long text, number, date, select, multi-select, checkbox, URL, email), citing the dto, with the controller cite kept for the route only. The r1 minor on the referral rows was also fixed: 18420, 18407 and 18424 say no typed link between two contacts is reachable in v1 (ContactRelationship is API-only; network-tab-panel.tsx is imported by no page), and name the contact panel's Related contacts (same company name, use-contacts-pipeline.ts:156-163, contact-detail-info.tsx:539-553) and the Referred by entry (contact-detail-info.tsx:138-139, 212-229), neither a typed or consented link. Ratings are unchanged. The same reviewer passed r2. Rated set: all 19 Core tasks; the one Supplemental task (18419, minor surgical procedures) is left out with its reason. Gaps (from the r2 dossier): 4 partial (18418, 18420, 18407, 18424), 15 missing (18412, 18413, 18410, 18409, 18411, 18414, 18408, 18406, 18423, 18415, 18422, 18405, 18417, 18421, 18416); 0 covered. Pre-certification fix, not a supersession: 29-1299.01 was never lean-certified before, so no supersedes.",
+        "minorFindings": [],
+        "holdReview": {
+          "file": "REVIEW-29-1299.01-L124-reviewer-sonnet-L124.json",
+          "result": "HOLD",
+          "sha256": "5d93836b5e2e419f69afa064bccead6284489824c8d3474ab952726f4b71e645",
+          "payloadSha256": "b10d13965cb9073a073462acd3efed8c97fb711ea8b03367d5c88c87a44f2f08",
+          "branchPath": "reviews/LEAN/REVIEW-29-1299.01-L124-reviewer-sonnet-L124.json",
+          "driveFileId": "13TnsmqHt9u-SEu9oBy1dYnbchMg8pOMd",
+          "receiptSha256": "e382f1479907cdcb36ea8e8b4860b96016f9cf2a0d4bb5342166fa5715146bf8",
+          "receiptDriveFileId": "11IZb4pthrwKv3YYZU4F_FTQWiwNhor_m"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1299.01-L124r2-reviewer-sonnet-L124.json",
+          "result": "PASS",
+          "sha256": "5702d267ffeefde1eb2fd368f36e40a42c470822f2f4f4d0def454e0d055a975",
+          "payloadSha256": "8abd030d5c7d55ba4cb06dd83e284db734d816e53d41ff568438ee852aaf20f9"
+        }
+      }
+    },
+    {
+      "id": "21-1023.00",
+      "title": "Mental Health and Substance Abuse Social Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L124r2",
+      "authorBatch": "L124",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-1023.00-L124r2.json",
+        "sha256": "117972ef20add13fc4386bedc9e476b65a2d71a036579afe9a2420c4c4276ce2",
+        "bytes": 75434,
+        "driveFileId": "116uqEOnieYv9g9E7O2BTYaAOnwNeYu76",
+        "receiptFile": "LEAN-21-1023.00-L124r2-receipt.json",
+        "receiptSha256": "afdf9f5079b0730b3b2c90f41efa69472fe7a54db351ead9ed30b89f3fdb64d9",
+        "receiptDriveFileId": "15AEI1O24_d098E82_UHQj8jRwU3Xbccz"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L124",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1023.00-L124r2-reviewer-sonnet-L124.json",
+        "sha256": "745cd2bb2f3f33c63460397be178c432e8b6491f13f5cf195ae46cd6faeab394",
+        "branchPath": "reviews/LEAN/REVIEW-21-1023.00-L124r2-reviewer-sonnet-L124.json",
+        "driveFileId": "1do1kv45dkLoHcMXU3BbhHRlckH9zQOcm",
+        "receiptSha256": "63f597dab8da4e09e3f00137498eef8c5fbd2e655e09e5a5d4ccd075981b103c",
+        "receiptDriveFileId": "1d4H8gM7WWcafBQjQJio8Fd7rA79jeKFy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.8, relevance.csv:282). The r1 payload (LEAN-21-1023.00-L124.json, sha256 67fc5f9f68a956d0e0d65ebb138471cac07ebd7e5d598bb35f6e11c6d15da8e3, not certified) was held by the same reviewer: rows 275 and 278 and the Client file record basis said \"nothing links two contacts in v1\" / \"no link between the client and family members\", which is false: the contact panel lists Related contacts (same company name, use-contacts-pipeline.ts:156-163, contact-detail-info.tsx:539-553) and a Referred by entry (contact-detail-info.tsx:138-139, 212-229). The fix: the author corrected it as r2 (revision {of L124, r 2}): those three places say no typed link is reachable in v1 (ContactRelationship is API-only; network-tab-panel.tsx is imported by no page) and name Related contacts and Referred by as neither typed nor consented family links. The absolutes rerun also reworded billingNote: a payer's invoice made by hand is linked to no booking, since Booking.invoiceId is written only by the completion and public-booking paths (bookings.service.ts:1012, 2555). Ratings are unchanged. The same reviewer passed r2. Rated set: all 11 Core tasks; the 2 Supplemental tasks (280, 282) are left out with their reasons. Gaps (from the r2 dossier): 4 partial (276, 281, 18489, 277), 7 missing (273, 275, 18487, 279, 18488, 278, 18490); 0 covered. Pre-certification fix, not a supersession: 21-1023.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "r1 reviewer minor, left as a note for the owner (not a hold): 18490 (reading literature, attending seminars) is missing here and in L123 18400 but partial in L116r2 1607 for the same duty; not a fact error, a candidate for later normalisation."
+        ],
+        "holdReview": {
+          "file": "REVIEW-21-1023.00-L124-reviewer-sonnet-L124.json",
+          "result": "HOLD",
+          "sha256": "985fae277f94882f8956bc0b5b8d2486137822eade4f519efc721775cdb03aa1",
+          "payloadSha256": "67fc5f9f68a956d0e0d65ebb138471cac07ebd7e5d598bb35f6e11c6d15da8e3",
+          "branchPath": "reviews/LEAN/REVIEW-21-1023.00-L124-reviewer-sonnet-L124.json",
+          "driveFileId": "1swmwFTxH4usO0PjF7j0NiI7SNQy-Vh1b",
+          "receiptSha256": "15213cd04f48ab28855e090af119a366bb6a98bcf2d63ab1b208d509b1180ce1",
+          "receiptDriveFileId": "1Gxlh49EUtO5hGjbx3ULR_xRNM3cNqPv-"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-1023.00-L124r2-reviewer-sonnet-L124.json",
+          "result": "PASS",
+          "sha256": "745cd2bb2f3f33c63460397be178c432e8b6491f13f5cf195ae46cd6faeab394",
+          "payloadSha256": "117972ef20add13fc4386bedc9e476b65a2d71a036579afe9a2420c4c4276ce2"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L124-followups.json",
+    "sourceFile": "followups.json (batch folder L124)",
+    "sha256": "16d554249d4512bb023152e01f27fa529eadf2886f8f26bec5be025a5e051d18",
+    "driveFileId": "1bjBQhhBe8fJV5sN7vqktC3v8i54vgf9Y",
+    "receiptSha256": "84bfe3f03474a40f27c862c07ee1064ca99ba0dbc60c88e0887a48c62bb59e39",
+    "receiptDriveFileId": "1irpfIaTYdFcFc5HY-WMe_CNrf1Jf5JK8",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row.",
+      "One amendment, accepted: FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067, extended by L074 and L123) adds the natural-medicine practice with its own remedy dispensary; an invoice line naming a remedy records which patient bought it, close to the medication record D-395 excludes (BUILD-MAP-001.md:1400-1401); the recommended default is to record no remedy against a named patient until counsel rules.",
+      "followups.json is recorded as LEAN-L124-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at origin/main c29862dc1."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:472 and :282); tier B counts as tier A does in v1_leanCertified.",
+    "29-1299.01 and 21-1023.00 r1 were held and fixed as r2; each r1 HOLD is kept as notes.holdReview. The r2 PASS reviews and both HOLD reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "No new follow-up row.",
+    "One amendment, accepted: FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067, extended by L074 and L123) adds the natural-medicine practice with its own remedy dispensary; an invoice line naming a remedy records which patient bought it, close to the medication record D-395 excludes (BUILD-MAP-001.md:1400-1401); the recommended default is to record no remedy against a named patient until counsel rules.",
+    "followups.json is recorded as LEAN-L124-followups.json; the r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at origin/main c29862dc1."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 246,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A138-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 248
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L124",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1299.01-L124.json",
+  "sha256": "b10d13965cb9073a073462acd3efed8c97fb711ea8b03367d5c88c87a44f2f08"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "16d554249d4512bb023152e01f27fa529eadf2886f8f26bec5be025a5e051d18"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both payloads and followups.json matched the brief; lean_check LEAN_OK. All 19 Core tasks of 29-1299.01 (ids, exact text, Core type, importance, task_statements and task_ratings row numbers) and all 10 tools (software_skills rows) checked by script against the pinned CSVs; 18409 importance 4.84 is above 13 of 19 (correct); relevance.csv:472 correct. Status counts recounted: 0 covered, 4 partial (18418, 18420, 18407, 18424), 15 missing; consistent with L118r2 7811/7813, L123 18386/18387 and L114/L116r2 referral rows, no reverse error found. Read on origin/main c29862dc1 (git archive): D-395 and D-396 (BUILD-MAP:1400-1401) say what is claimed; Complete only on CONFIRMED; Due-this-week panel hidden at operations none; Gmail send at revenue write with to/subject/htmlBody only; compose-modal one send per recipient; email-editor rich text; Only their book (team page:615); consent types (schema:11397); booking reminder needs Gmail and reminder time; staff-less Service as resource (bookings.service:1371-1373) and staff required in-app (booking-form:245); public page staffId||undefined; Mark done (event-drawer:305); Free plan 25 products and 0 warehouses; marketplace stock write; onboarding matcher re-run (no keyword matches for naturopath terms, 'wellness clinic' matches fitness); review-request email tied to contact email, not price (correct wording); roleAccess/Staff and Front desk presets, documents controller needs operations write (no role relies on it); ownedEvents booking. has emitters; custom-field types list vs custom-field-definition.dto.ts:3-13; followups.json amendment against WORK-LEDGER (OQ-A2-02/03/06/07 lines, no naturop/herbal rows), every earlier followups file (L067, L074, L123 amendments, additive), OQ-A2-06 recommendation text, Product/Invoice/InvoiceItem schema lines, MD-INV-BATCH-EXPIRY-SERVER :17576.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Incomplete list stated as the full set in the 18418 row: 'business-defined custom fields of type Text, Number, Date or Select such as a date of birth, next of kin or payer (crm-custom-fields.controller.ts:44-47; ...custom-fields/page.tsx:179)'. Custom-field types are nine (TEXT, TEXTAREA, NUMBER, DATE, SELECT, MULTI_SELECT, CHECKBOX, URL, EMAIL; custom-field-definition.dto.ts:3-13), and the Settings page offers more than four (page.tsx:40-43 and following). The cited controller lines 44-47 are only the POST route, not a type list. The list lacks 'including', so it is a false product claim by incompleteness.",
+   "fix": "Reword to 'custom fields of several types, including Text, Number, Date and Select' and cite custom-field-definition.dto.ts:3-13 for the type list; keep the controller cite for the route only."
+  },
+  {
+   "severity": "minor",
+   "text": "All other rows, the journey, roleAccess, approvals, ownedEvents (booking. has emitters at bookings.service.ts:691-760, 1939; forwarded by the flow bridge /^booking\\./), licensing (UNVERIFIED, no source claimed) and the FU-ATLAS-OPTICAL-DISPENSARY-SCOPE amendment check out. No unsourced scope-of-practice, remedy-law or licensing claim found.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18424 and the other referral rows say the provider 'linked to the patient' is not held because the typed ContactRelationship is API-only; the contact panel does show 'Related contacts' (contacts sharing the same company name, use-contacts-pipeline.ts:156-163; contact-detail-info.tsx:539-553) and a 'Referred by' custom-data link, so mention them as the nearest v1 workaround. Status partial is unaffected.",
+   "fix": "Add 'the contact panel's Related contacts (same company name) is not a typed provider link' beside the clause."
+  }
+ ]
+}

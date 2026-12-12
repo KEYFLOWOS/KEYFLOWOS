@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L124",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1299.01-L124r2.json",
+  "sha256": "8abd030d5c7d55ba4cb06dd83e284db734d816e53d41ff568438ee852aaf20f9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "16d554249d4512bb023152e01f27fa529eadf2886f8f26bec5be025a5e051d18"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1299.01-L124-reviewer-sonnet-L124.json",
+  "sha256": "5d93836b5e2e419f69afa064bccead6284489824c8d3474ab952726f4b71e645",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Hash matched; LEAN_OK. Field-by-field diff of r2 against r1: only productGaps 18418, 18420, 18407, 18424 plus revision, timing.r2Utc, batch and authorSession changed, as the revision.changes list states. 18418 now lists all nine types, matching custom-field-definition.dto.ts:3-13. The Related contacts clause (same company name, up to ten loaded contacts, use-contacts-pipeline.ts:156-163, contact-detail-info.tsx:539-553) and the Referred by clause (custom data, :138-139, 212-229) verified in code on c29862dc1. Counts unchanged (0 covered, 4 partial, 15 missing); statuses unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 hold items fixed; no new false absolute or incomplete list found.",
+   "fix": "none"
+  }
+ ]
+}

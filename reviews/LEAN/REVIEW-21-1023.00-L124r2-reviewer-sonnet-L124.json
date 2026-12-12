@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L124",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1023.00-L124r2.json",
+  "sha256": "117972ef20add13fc4386bedc9e476b65a2d71a036579afe9a2420c4c4276ce2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "16d554249d4512bb023152e01f27fa529eadf2886f8f26bec5be025a5e051d18"
+ },
+ "priorReview": {
+  "file": "REVIEW-21-1023.00-L124-reviewer-sonnet-L124.json",
+  "sha256": "985fae277f94882f8956bc0b5b8d2486137822eade4f519efc721775cdb03aa1",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Hash matched; LEAN_OK. Field-by-field diff of r2 against r1: only productGaps 275, 278, records[0] (Client file) basis, billingNote plus revision, timing.r2Utc, batch and authorSession changed, as listed. Related contacts and Referred by clauses verified in code. Booking.invoiceId 'written only at bookings.service.ts:1012 and 2555' checked by grep of every booking create/update in apps/server and packages/api: the final-invoice link (1012) and the public-booking create (2555) are the only writers; the in-app create (1895-1926), edit, status, notes and waitlist paths write none. Counts unchanged (0 covered, 4 partial, 7 missing).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 hold items fixed; no new false absolute or incomplete list found.",
+   "fix": "none"
+  }
+ ]
+}

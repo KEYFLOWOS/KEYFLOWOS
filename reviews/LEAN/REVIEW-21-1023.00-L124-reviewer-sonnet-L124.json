@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L124",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1023.00-L124.json",
+  "sha256": "67fc5f9f68a956d0e0d65ebb138471cac07ebd7e5d598bb35f6e11c6d15da8e3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "16d554249d4512bb023152e01f27fa529eadf2886f8f26bec5be025a5e051d18"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both payloads and followups.json matched the brief; lean_check LEAN_OK. All 11 Core tasks of 21-1023.00 (ids, exact text, importance, row numbers) and the 10 listed tools checked by script against the pinned CSVs; the two Supplemental tasks 280 (3.61) and 282 (2.90) and their rank 'above 0 of 11' verified; relevance.csv:282 correct. Recount: 0 covered, 4 partial (276, 281, 18489, 277), 7 missing; each partial tested against L114 21-1022.00 (267, 268, 265, 260 partial), L116r2 21-1014.00 (18485, 1602 partial; 1595, 1603, 23909 missing) and the counselling/assessment/plan rows (missing in both): consistent; 276 is the weakest (note-keeping around a clinical duty) but matches L114 267. Read on origin/main c29862dc1: D-395/D-396 text, Complete on CONFIRMED, booking notes and status routes, My Book view, Only their book, Performance panels, contact search/lists/tags, ContactTask fields (assigneeId, no repeat rule), calendar dialog, Gmail DTO, consent types, review-email condition (contact email, not price), onboarding matcher re-run ('sell' in 'counselling' scores Retail, 'agency' to Consulting), document-blueprints and trinidad-compliance-rules hits, roleAccess presets and document controller (operations write; no role uses it), ownedEvents booking. emitters, and the 'nothing links two contacts' absolute against the contact panel code (contact-detail-info.tsx, use-contacts-pipeline.ts) and the network-tab-panel import graph. Follow-ups: no row drafted; every gap mapped to an existing draft or plan item; none of the 21-1023 gaps found missing from those drafts.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim, in rows 275 and 278 ('nothing links two contacts in v1') and in the Client file record basis ('no link between the client and family members (Contact network deferred)'). The v1 contact panel shows a 'Related contacts' list under More details: other contacts whose companyName matches the selected contact's (apps/web/src/app/app/crm/pipeline/use-contacts-pipeline.ts:156-163, passed through pipeline-detail-panel.tsx:141 to contact-detail-info.tsx:539-553, each opening the other contact), and a 'Referred by' link held in the contact's custom data (contact-detail-info.tsx:138-139, 212-229). Only the typed ContactRelationship link is API-only (network-tab-panel.tsx is imported by no page; verified). A family or caregiver can therefore be tied to a client today by a shared company name, a weak workaround a search finds.",
+   "fix": "Reword to 'no typed link between two contacts is reachable in v1 (ContactRelationship is API-only, network-tab-panel.tsx is imported by no page); the contact panel lists Related contacts that share a company name and a Referred by entry, neither a typed or consented family link'. Apply it in rows 275 and 278 and the Client file record basis. Row statuses do not change."
+  },
+  {
+   "severity": "minor",
+   "text": "18490 (read literature, attend seminars) is missing here and in L123 18400, but partial in L116r2 1607 for the same duty; the dossiers across batches are not uniform. Not a fact error.",
+   "fix": "none required; the owner may normalise later."
+  },
+  {
+   "severity": "minor",
+   "text": "All other rows, journey, roleAccess (no role uses the document generator), approvals, ownedEvents (booking. only, all emitted), licensing (UNVERIFIED, nothing asserted) and the no-new-row follow-up claim check out; no unsourced mental-health, confidentiality or reporting-law claim found.",
+   "fix": "none"
+  }
+ ]
+}
