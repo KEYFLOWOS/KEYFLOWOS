@@ -472,7 +472,7 @@ describe('V1-64 (MIGRATION-SET-A): v1 hold migration set', () => {
     const rowA2 = await ptp.create({
       data: { id: ID.tierA2, businessId: ID.bizA, productId: ID.prodA2, tier: 'WHOLESALE', price: 199.99 },
     });
-    expect(rowA2.price).toBe(199.99);
+    expect(Number(rowA2.price)).toBe(199.99);
 
     // Seed business B's tier price for tenancy checks in MSA-05.
     const rowB1 = await ptp.create({
@@ -535,7 +535,7 @@ describe('V1-64 (MIGRATION-SET-A): v1 hold migration set', () => {
     const adminPtp = (admin as unknown as Record<string, any>).productTierPrice;
     const stillB = await adminPtp.findUnique({ where: { id: ID.tierB1 } });
     expect(stillB).not.toBeNull();
-    expect(stillB.price).toBe(120);
+    expect(Number(stillB.price)).toBe(120);
     expect(stillB.businessId).toBe(ID.bizB);
   });
 });
