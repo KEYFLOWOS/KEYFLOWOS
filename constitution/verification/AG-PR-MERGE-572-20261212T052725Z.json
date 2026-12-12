@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T05:27:25Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 572,
+  "prTitle": "LC-D41 Wave 36e: Close EG-014 \u2014 zero direct ModelGatewayService callers (25 -> 6 infra-only)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/572",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave36e-close-eg014-zero-direct-model-gateway-callers",
+  "headRefOid": "fece61d44e7df3f8934531697187da5cd6314eda",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
