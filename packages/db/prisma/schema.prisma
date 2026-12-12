@@ -1606,10 +1606,10 @@ model GenomeCustomerSegment {
   segmentType String  @map("segment_type")
 
   estimatedSize   Float?   @map("estimated_size")
-  averageRevenue  Float?   @map("average_revenue")
-  averageCost     Float?   @map("average_cost")
-  lifetimeValue   Float?   @map("lifetime_value")
-  acquisitionCost Float?   @map("acquisition_cost")
+  averageRevenue  Decimal?   @map("average_revenue") @db.Decimal(18, 4)
+  averageCost     Decimal?   @map("average_cost") @db.Decimal(18, 4)
+  lifetimeValue   Decimal?   @map("lifetime_value") @db.Decimal(18, 4)
+  acquisitionCost Decimal?   @map("acquisition_cost") @db.Decimal(18, 4)
   churnRate       Float?   @map("churn_rate")
   conversionRate  Float?   @map("conversion_rate")
   channel         String?
@@ -1644,8 +1644,8 @@ model GenomeSalesMotion {
   cycleDays           Float?  @map("cycle_days")
   volume              Float?  @map("volume")
   channel             String?
-  revenueContribution Float?  @map("revenue_contribution")
-  costPerLead         Float?  @map("cost_per_lead")
+  revenueContribution Decimal?  @map("revenue_contribution") @db.Decimal(18, 4)
+  costPerLead         Decimal?  @map("cost_per_lead") @db.Decimal(18, 4)
   isActive            Boolean @default(true)
 
   confidence Float @default(0.5)
@@ -1677,9 +1677,9 @@ model GenomeCustomerSalesSnapshot {
   churnedCustomers          Float? @map("churned_customers")
   retentionRate             Float? @map("retention_rate")
   conversionRate            Float? @map("conversion_rate")
-  averageRevenuePerCustomer Float? @map("average_revenue_per_customer")
-  lifetimeValue             Float? @map("lifetime_value")
-  customerAcquisitionCost   Float? @map("customer_acquisition_cost")
+  averageRevenuePerCustomer Decimal? @map("average_revenue_per_customer") @db.Decimal(18, 4)
+  lifetimeValue             Decimal? @map("lifetime_value") @db.Decimal(18, 4)
+  customerAcquisitionCost   Decimal? @map("customer_acquisition_cost") @db.Decimal(18, 4)
   ltvCacRatio               Float? @map("ltv_cac_ratio")
 
   revenueQualityScore      Float  @default(0) @map("revenue_quality_score")
@@ -1833,7 +1833,7 @@ model GenomeGrowthChannel {
   channelType String @map("channel_type") // owned | earned | paid
   status      String @default("ACTIVE") // ACTIVE | TESTING | PAUSED | DEPRECATED
 
-  monthlyBudget        Float? @map("monthly_budget")
+  monthlyBudget        Decimal? @map("monthly_budget") @db.Decimal(18, 4)
   currency             String @default("TTD")
   targetCac            Float? @map("target_cac")
   targetConversionRate Float? @map("target_conversion_rate")
@@ -6371,10 +6371,10 @@ model OfferProfile {
   valueProposition  String?  @map("value_proposition")
   differentiators   String[] @default([])
   pricingModel      String?  @map("pricing_model")
-  priceRangeLow     Float?   @map("price_range_low")
-  priceRangeHigh    Float?   @map("price_range_high")
+  priceRangeLow     Decimal?   @map("price_range_low") @db.Decimal(18, 4)
+  priceRangeHigh    Decimal?   @map("price_range_high") @db.Decimal(18, 4)
   deliveryMethod    String?  @map("delivery_method") // IN_PERSON, ONLINE, HYBRID
-  productionCost    Float?   @map("production_cost")
+  productionCost    Decimal?   @map("production_cost") @db.Decimal(18, 4)
   marginPercent     Float?   @map("margin_percent")
   notes             String?
   createdAt         DateTime @default(now()) @map("created_at")
@@ -6397,7 +6397,7 @@ model CustomerProfile {
   customerPainPoints    String[] @default([]) @map("customer_pain_points")
   acquisitionChannels   String[] @default([]) @map("acquisition_channels")
   retentionStrategy     String?  @map("retention_strategy")
-  customerLifetimeValue Float?   @map("customer_lifetime_value")
+  customerLifetimeValue Decimal?   @map("customer_lifetime_value") @db.Decimal(18, 4)
   currentCustomerCount  Int?     @map("current_customer_count")
   monthlyNewCustomers   Int?     @map("monthly_new_customers")
   churnRatePercent      Float?   @map("churn_rate_percent")
@@ -6414,15 +6414,15 @@ model CustomerProfile {
 model RevenueProfile {
   id                   String    @id @default(cuid())
   guidanceProfileId    String    @unique @map("guidance_profile_id")
-  monthlyRevenue       Float?    @map("monthly_revenue")
-  annualRevenue        Float?    @map("annual_revenue")
+  monthlyRevenue       Decimal?    @map("monthly_revenue") @db.Decimal(18, 4)
+  annualRevenue        Decimal?    @map("annual_revenue") @db.Decimal(18, 4)
   revenueStreams       String[]  @default([]) @map("revenue_streams")
   recurringPercent     Float?    @map("recurring_percent")
   seasonalVariation    Boolean?  @default(false) @map("seasonal_variation")
   peakMonths           String[]  @default([]) @map("peak_months")
   averageOrderValue    Float?    @map("average_order_value")
   revenueGrowthRate    Float?    @map("revenue_growth_rate")
-  targetMonthlyRevenue Float?    @map("target_monthly_revenue")
+  targetMonthlyRevenue Decimal?    @map("target_monthly_revenue") @db.Decimal(18, 4)
   breakEvenDate        DateTime? @map("break_even_date")
   notes                String?
   createdAt            DateTime  @default(now()) @map("created_at")
@@ -6440,8 +6440,8 @@ model FinanceProfile {
   startupCapital       Float?   @map("startup_capital")
   currentCashReserve   Float?   @map("current_cash_reserve")
   monthlyBurnRate      Float?   @map("monthly_burn_rate")
-  monthlyFixedCosts    Float?   @map("monthly_fixed_costs")
-  monthlyVariableCosts Float?   @map("monthly_variable_costs")
+  monthlyFixedCosts    Decimal?   @map("monthly_fixed_costs") @db.Decimal(18, 4)
+  monthlyVariableCosts Decimal?   @map("monthly_variable_costs") @db.Decimal(18, 4)
   debtTotal            Float?   @map("debt_total")
   fundingRaised        Float?   @map("funding_raised")
   fundingSources       String[] @default([]) @map("funding_sources")
@@ -6512,8 +6512,8 @@ model GrowthProfile {
   guidanceProfileId       String   @unique @map("guidance_profile_id")
   growthStage             String?  @map("growth_stage") // PRE_LAUNCH, LAUNCH, TRACTION, SCALING, MATURE
   marketingChannels       String[] @default([]) @map("marketing_channels")
-  marketingBudget         Float?   @map("marketing_budget")
-  customerAcquisitionCost Float?   @map("customer_acquisition_cost")
+  marketingBudget         Decimal?   @map("marketing_budget") @db.Decimal(18, 4)
+  customerAcquisitionCost Decimal?   @map("customer_acquisition_cost") @db.Decimal(18, 4)
   brandAwareness          String?  @map("brand_awareness") // LOW, MEDIUM, HIGH
   competitorCount         Int?     @map("competitor_count")
   competitiveAdvantage    String?  @map("competitive_advantage")
@@ -6536,7 +6536,7 @@ model GoalsProfile {
   guidanceProfileId String   @unique @map("guidance_profile_id")
   shortTermGoals    String[] @default([]) @map("short_term_goals")
   longTermGoals     String[] @default([]) @map("long_term_goals")
-  revenueTarget12m  Float?   @map("revenue_target_12m")
+  revenueTarget12m  Decimal?   @map("revenue_target_12m") @db.Decimal(18, 4)
   customerTarget12m Int?     @map("customer_target_12m")
   hiringPlans       String?  @map("hiring_plans")
   expansionPlans    String?  @map("expansion_plans")
@@ -6591,7 +6591,7 @@ model MarketingStrategyProfile {
   emailStrategy      String?  @map("email_strategy")
   seoStrategy        String?  @map("seo_strategy")
   paidAdvertising    String?  @map("paid_advertising")
-  advertisingBudget  Float?   @map("advertising_budget")
+  advertisingBudget  Decimal?   @map("advertising_budget") @db.Decimal(18, 4)
   targetKeywords     String[] @default([]) @map("target_keywords")
   brandGuidelines    String?  @map("brand_guidelines")
   notes              String?
@@ -6641,7 +6641,7 @@ model TechnologyProfile {
   ecommercePlatform    String?  @map("ecommerce_platform")
   automationTools      String[] @default([]) @map("automation_tools")
   analyticsTools       String[] @default([]) @map("analytics_tools")
-  itBudget             Float?   @map("it_budget")
+  itBudget             Decimal?   @map("it_budget") @db.Decimal(18, 4)
   dataBackupStrategy   String?  @map("data_backup_strategy")
   techDebt             String?  @map("tech_debt")
   notes                String?
@@ -7386,7 +7386,7 @@ model ProductVariant {
 
   attributes    Json // e.g. { color: "red", size: "M" }
   sku           String?
-  priceOverride Float?  @map("price_override")
+  priceOverride Decimal?  @map("price_override") @db.Decimal(18, 4)
   imageUrl      String? @map("image_url")
 
   trackStock  Boolean @default(false) @map("track_stock")
@@ -8647,7 +8647,7 @@ model OpportunityApplication {
   applicant           Business    @relation("OpportunityApplicant", fields: [applicantBusinessId], references: [id], onDelete: Cascade)
 
   message          String
-  proposedBudget   Float?    @map("proposed_budget")
+  proposedBudget   Decimal?    @map("proposed_budget") @db.Decimal(18, 4)
   proposedTimeline String?   @map("proposed_timeline")
   attachments      String[]  @default([])
   status           String    @default("SUBMITTED") // SUBMITTED, SHORTLISTED, AWARDED, DECLINED, WITHDRAWN

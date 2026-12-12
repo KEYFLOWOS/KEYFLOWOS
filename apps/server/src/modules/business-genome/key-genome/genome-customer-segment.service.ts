@@ -18,10 +18,10 @@ function toDomain(row: {
   description: string | null;
   segmentType: string;
   estimatedSize: number | null;
-  averageRevenue: number | null;
-  averageCost: number | null;
-  lifetimeValue: number | null;
-  acquisitionCost: number | null;
+  averageRevenue: number | { toNumber(): number } | null;
+  averageCost: number | { toNumber(): number } | null;
+  lifetimeValue: number | { toNumber(): number } | null;
+  acquisitionCost: number | { toNumber(): number } | null;
   churnRate: number | null;
   conversionRate: number | null;
   channel: string | null;
@@ -40,10 +40,10 @@ function toDomain(row: {
     description: row.description,
     segmentType: row.segmentType,
     estimatedSize: row.estimatedSize,
-    averageRevenue: row.averageRevenue,
-    averageCost: row.averageCost,
-    lifetimeValue: row.lifetimeValue,
-    acquisitionCost: row.acquisitionCost,
+    averageRevenue: row.averageRevenue != null ? Number(row.averageRevenue) : null,
+    averageCost: row.averageCost != null ? Number(row.averageCost) : null,
+    lifetimeValue: row.lifetimeValue != null ? Number(row.lifetimeValue) : null,
+    acquisitionCost: row.acquisitionCost != null ? Number(row.acquisitionCost) : null,
     churnRate: row.churnRate,
     conversionRate: row.conversionRate,
     channel: row.channel,

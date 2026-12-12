@@ -575,9 +575,9 @@ export class CustomerSalesGenomeService {
     churnedCustomers: number | null;
     retentionRate: number | null;
     conversionRate: number | null;
-    averageRevenuePerCustomer: number | null;
-    lifetimeValue: number | null;
-    customerAcquisitionCost: number | null;
+    averageRevenuePerCustomer: number | { toNumber(): number } | null;
+    lifetimeValue: number | { toNumber(): number } | null;
+    customerAcquisitionCost: number | { toNumber(): number } | null;
     ltvCacRatio: number | null;
     revenueQualityScore: number;
     revenueConcentrationRisk: string;
@@ -602,9 +602,11 @@ export class CustomerSalesGenomeService {
       churnedCustomers: row.churnedCustomers ?? null,
       retentionRate: row.retentionRate ?? null,
       conversionRate: row.conversionRate ?? null,
-      averageRevenuePerCustomer: row.averageRevenuePerCustomer ?? null,
-      lifetimeValue: row.lifetimeValue ?? null,
-      customerAcquisitionCost: row.customerAcquisitionCost ?? null,
+      averageRevenuePerCustomer:
+        row.averageRevenuePerCustomer != null ? Number(row.averageRevenuePerCustomer) : null,
+      lifetimeValue: row.lifetimeValue != null ? Number(row.lifetimeValue) : null,
+      customerAcquisitionCost:
+        row.customerAcquisitionCost != null ? Number(row.customerAcquisitionCost) : null,
       ltvCacRatio: row.ltvCacRatio ?? null,
       revenueQualityScore: row.revenueQualityScore,
       revenueConcentrationRisk: row.revenueConcentrationRisk as GenomeCustomerSalesSnapshotData['revenueConcentrationRisk'],

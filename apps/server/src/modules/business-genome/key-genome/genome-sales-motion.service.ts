@@ -23,8 +23,8 @@ function toDomain(row: {
   cycleDays: number | null;
   volume: number | null;
   channel: string | null;
-  revenueContribution: number | null;
-  costPerLead: number | null;
+  revenueContribution: number | { toNumber(): number } | null;
+  costPerLead: number | { toNumber(): number } | null;
   isActive: boolean;
   confidence: number;
   sourceModule: string | null;
@@ -45,8 +45,8 @@ function toDomain(row: {
     cycleDays: row.cycleDays,
     volume: row.volume,
     channel: row.channel,
-    revenueContribution: row.revenueContribution,
-    costPerLead: row.costPerLead,
+    revenueContribution: row.revenueContribution != null ? Number(row.revenueContribution) : null,
+    costPerLead: row.costPerLead != null ? Number(row.costPerLead) : null,
     isActive: row.isActive,
     confidence: row.confidence,
     sourceModule: row.sourceModule,
