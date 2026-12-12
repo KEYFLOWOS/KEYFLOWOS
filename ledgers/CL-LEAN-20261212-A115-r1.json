@@ -1,0 +1,145 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A115-r1",
+  "ledgerSequence": "A115",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L100",
+  "timestampUtc": "2026-12-12T15:10:56Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L100",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1211.00",
+    "29-2099.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1211.00",
+      "title": "Anesthesiologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L100",
+      "authorBatch": "L100",
+      "payload": {
+        "file": "LEAN-29-1211.00-L100.json",
+        "sha256": "0c28e66ae260af87fc63fd4729a52ad6df8e25becc5fda83724d25c69d2cceb7",
+        "bytes": 54568,
+        "driveFileId": "18Mkr0Rdu_50fBMsK-aWERl34MTYGV2fn",
+        "receiptFile": "LEAN-29-1211.00-L100-receipt.json",
+        "receiptSha256": "057453a48f34e62ab0bf207561eba4b73d4c0e610480e3c72f151d9734c1e760",
+        "receiptDriveFileId": "1NMvG9tlbntleS2ephax3FE30bfBGdpqq"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L100",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1211.00-L100-reviewer-sonnet-L100.json",
+        "sha256": "f985b59d847513fbc3f73d8b18e9ab9f25b1923439b997e3110edcfb7b66e366",
+        "branchPath": "reviews/LEAN/REVIEW-29-1211.00-L100-reviewer-sonnet-L100.json",
+        "driveFileId": "1OSHHQfUFz5jw1RIbM5m-g-xCEXDiK89S",
+        "receiptSha256": "aefcda4cc5c7136716f6dbf25e93b86c961e7ab38170eb41f10baab2c7e6a90d",
+        "receiptDriveFileId": "1mKBN9ZkQBKmo7Kzsyshc6tFULpEg2VKH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Rated set: 11 of the 19 Core tasks plus Supplemental 7768 = 12 rated duties; the reviewer found that the 8 unrated Core tasks (7760, 7758, 7755, 7761, 24034, 7764, 24035, 7770) are clinical, physical or teaching acts and hide no product gap. Gaps (from the dossier): 8 partial (7753, 7762, 7765, 7763, 7767, 7766, 7769, 7768), 4 missing (7757, 7756, 7754, 7759); 0 covered. Every missing row is a clinical record held out by D-395/D-396. Deferred modules are named deferred by the v1 gate and none is counted.",
+        "minorFindings": [
+          "Reviewer minor note, left as a note: the scopeStatement says a search for 'operating room or theatre' finds nothing, but a search for 'theatre' does find one figurative comment (apps/server/src/modules/key-cortex/cognitive-triage.service.ts:40). The conclusion (no anaesthesia or surgical feature) is unaffected.",
+          "Reviewer note, left as a note: only one of the two scheduled booking-reminder paths is cited (bookings.service.ts); the flow.listener.ts reminder, about 24 hours before, also carries the staff name. The substance (no preparation text in either) holds.",
+          "Reviewer note, left as a note: the confirmation email also carries the business address (email-templates.ts:149-192). The gap (no preparation text) is unaffected."
+        ]
+      }
+    },
+    {
+      "id": "29-2099.01",
+      "title": "Neurodiagnostic Technologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L100",
+      "authorBatch": "L100",
+      "payload": {
+        "file": "LEAN-29-2099.01-L100.json",
+        "sha256": "0fa93861d8282063504a5e0eeb0d670ca87ea774bb8ed3e987b5e35e6131e418",
+        "bytes": 45336,
+        "driveFileId": "1jnHL-w5YYka3TuXIp2U7VRcQoQw5Jeym",
+        "receiptFile": "LEAN-29-2099.01-L100-receipt.json",
+        "receiptSha256": "4d56fe1e765f727f64767c0782c7594c3ffb9acf7d74d8e04abe941f616e1e96",
+        "receiptDriveFileId": "1gjOTlfeb297aqSQkwXKuj6JeAHcHQP-G"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L100",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2099.01-L100-reviewer-sonnet-L100.json",
+        "sha256": "550d4f7e7fa0cc0915751647da9f57fe70a528ae990a4340becff400ac36b668",
+        "branchPath": "reviews/LEAN/REVIEW-29-2099.01-L100-reviewer-sonnet-L100.json",
+        "driveFileId": "1TSFIbw_lSaifgCCcp5XIBwqHpCkDU5zw",
+        "receiptSha256": "ea3c1dc3d8a5a18a114ff262c0cee748da7875b33e57cb7bf0e1011fd7ab6319",
+        "receiptDriveFileId": "1GTyQgm6S_piu1-zA_RZIewGFxnV3pMI7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Rated set: 10 of the 16 Core tasks (the occupation has no Supplemental task); the reviewer found that the 6 unrated Core tasks (17432, 17427, 17430, 17433, 17428, 17438) are clinical or physical and hide no product gap. Gaps (from the dossier): 6 partial (17425, 17437, 17423, 17435, 17426, 17436), 4 missing (17429, 17431, 17434, 17424); 0 covered. Every missing row is a clinical record held out by D-395/D-396. Deferred modules are named deferred by the v1 gate and none is counted.",
+        "minorFindings": [
+          "Reviewer note, left as a note: only one of the two scheduled booking-reminder paths is cited (bookings.service.ts); the flow.listener.ts reminder also carries the staff name. The substance (no preparation text in either) holds.",
+          "Reviewer minor note, left as a note: the dossier omits that a staff member with no availability rows can be booked at any hour (the availability check applies only when at least one Availability row exists, bookings.service.ts:1581), a partial workaround for a night technologist; row 17425 still holds for a weekly-hours window."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L100-followups.json",
+    "sourceFile": "followups.json (batch folder L100; the batch's only followups file, no followups-r2)",
+    "sha256": "42ab9554d704eee883bf638d0bac69b3c83294753333713319cfabb596071138",
+    "driveFileId": "1bucUz2mRspb23SFCxPZJptF4Ee0vAHmB",
+    "receiptSha256": "3658e266d270488c63daa0d6ac6f12b97fefaab68bda95d84371230b3f493dfb",
+    "receiptDriveFileId": "1C96f5begtfaAAsydeq3mZBLjqj98kFFM",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up: FU-ATLAS-SERVICE-PREP-INSTRUCTIONS (preparation instructions per service, sent with every booking; today the confirmation and reminder emails carry no service description or instructions).",
+      "Two amendments: SHIFT-ROTA (on-call periods, lists at outside facilities, swaps and cover); SLOT-CAPACITY (one night technologist watching several beds in overlapping bookings).",
+      "Every missing row in both dossiers is a clinical record held out by D-395/D-396.",
+      "Cites were checked at origin/main 0e48dcfa74 (main moved from 3c68a23450 during the batch)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers were certified from r1 with a single PASS review each; there is no r2.",
+    "One new follow-up: FU-ATLAS-SERVICE-PREP-INSTRUCTIONS (preparation instructions per service, sent with every booking; today the confirmation and reminder emails carry no service description or instructions).",
+    "Two amendments: SHIFT-ROTA (on-call periods, lists at outside facilities, swaps and cover); SLOT-CAPACITY (one night technologist watching several beds in overlapping bookings).",
+    "Every missing row in both dossiers is a clinical record held out by D-395/D-396.",
+    "Cites were checked at origin/main 0e48dcfa74 (main moved from 3c68a23450 during the batch)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 198,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A114-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 200
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

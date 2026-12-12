@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L100",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1211.00-L100.json",
+  "sha256": "0c28e66ae260af87fc63fd4729a52ad6df8e25becc5fda83724d25c69d2cceb7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "42ab9554d704eee883bf638d0bac69b3c83294753333713319cfabb596071138"
+ },
+ "result": "PASS",
+ "checked": "Anesthesiologists 29-1211.00: lean_check LEAN_OK; hash verified. O*NET: all 20 tasks (19 Core, 1 Supplemental 7768) with Task ID, text, type, importance and task_statements/task_ratings row numbers against the pinned CSVs; 11 Core plus 7768 = 12 rated duties, statuses 0 covered, 8 partial, 4 missing (7757, 7756, 7754, 7759); the 8 unrated Core tasks (7760, 7758, 7755, 7761, 24034, 7764, 24035, 7770) are clinical, physical or teaching acts and hide no scheduling, billing, records or equipment gap (those are in 7753, 7765, 7768); 18 software rows, the 7 listed, Hot Technology (7) and In Demand (Epic only). Code at 0e48dcfa74: about 110 path:line cites read with git show, including bookings controller/service (1371-1373, 727, 980-1012, 691/713/735/1939), booking-form.tsx:245/256/257, public page :964-982, booking-detail-drawer Complete for CONFIRMED, Gmail revenue write and DTO (to, subject, htmlBody), email-editor rich text, documents.controller.ts:21 operations write, Asset Registry panel and 30-day expiry, inventory and warehouse limits, plans.ts Free limits, approvals (time_off needs operations write, no effect applied), v1-modules hidden entries (time_tracking, events, fixed_assets, structure, marketing, key_flows), team presets, flow-router hints, schema lines. Re-ran the absolute-claim searches (anesthe/anaesthe/sedation/theatre/controlled drug etc.; 'patient' = exactly the 12 listed hits; healthcare-privacy not called from apps/web; industry-template keywords) and they hold. roleAccess (Gmail needs revenue write, Inventory door revenue read, generator and Asset Registry need settings read plus operations or content write, anaesthesiologist given operations none), approvals and ownedEvents ['booking.'] (all four emitters real) are honest; licensing UNVERIFIED; no string ends mid-sentence. Consistent with certified L076, L098, L099 clinical dossiers. Follow-ups checked against WORK-LEDGER.json on origin/main (361 rows, 0e48dcfa74 is main) and every followups*.json in /home/user/work/lean-L0*, L1*: FU-ATLAS-SERVICE-PREP-INSTRUCTIONS is new (no ledger, plan or draft row covers pre-visit instructions; the only 'aftercare' hits are planned H1-E2 recall reminders, a different thing) and accurate: the confirmation email (flow.listener.ts:462-471, transactional-email.service.ts:678-690, email-templates.ts:149-192) and reminder (bookings.service.ts:453-461; email-templates.ts:194-230) carry service name, times, staff, reference, location and the business address, no Service.description (schema.prisma Service model has description but no template reads it; the description shows only on the public page, page.tsx:654); no booking-instruction field exists in the Business or Service models. SHIFT-ROTA amendment (on-call periods, lists at outside facilities, swaps) is new against L006-L087 amendments and its code claim is true (no on-call feature on main; Time Off needs operations write and applies no change). SLOT-CAPACITY amendment (one staff member over several overlapping beds) is new: L003 is seats in one class, L020 a worker and room together, L021 rooms as units; the code claim is true (assertSlotFree, bookings.service.ts:1371-1373).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All checks pass; no wrong fact, false product claim or missing field found. Every missing row is a clinical record under D-395/D-396 and each partial row names a working workaround.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says a search for 'operating room or theatre' finds nothing; the word 'theatre' does occur once outside tests (apps/server/src/modules/key-cortex/cognitive-triage.service.ts:40, a comment about 'theatre' in the figurative sense). The conclusion (no anaesthesia or surgical feature) is unaffected.",
+   "fix": "Optional: say 'one figurative comment hit'."
+  },
+  {
+   "severity": "note",
+   "text": "Two scheduled booking-reminder paths exist (bookings.service.ts, reminder minutes; flow.listener.ts about 24 hours before, which does include the staff name); both need Gmail connected and a reminder time. The dossier and follow-up cite only the first; the substance (no preparation text in either) holds.",
+   "fix": "none"
+  }
+ ]
+}

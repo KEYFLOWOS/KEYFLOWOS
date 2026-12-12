@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L100",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2099.01-L100.json",
+  "sha256": "0fa93861d8282063504a5e0eeb0d670ca87ea774bb8ed3e987b5e35e6131e418"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "42ab9554d704eee883bf638d0bac69b3c83294753333713319cfabb596071138"
+ },
+ "result": "PASS",
+ "checked": "Neurodiagnostic technologists 29-2099.01: lean_check LEAN_OK; hash verified. O*NET: all 16 tasks (16 Core, 0 Supplemental) with Task ID, text, type, importance and CSV row numbers; 10 rated duties, 0 covered, 6 partial (17425, 17437, 17423, 17435, 17426, 17436), 4 missing (17429, 17431, 17434, 17424); the 6 unrated Core tasks (17432 montages, 17427 brain-death tests, 17430 measuring the head, 17433 adjusting equipment, 17428 evoked potentials, 17438 research) are clinical or physical and hide no scheduling, billing, records or equipment gap; 19 software rows, the 7 listed, the 12 left out, Hot Technology (8) and In Demand (R only). Code at 0e48dcfa74: cites read with git show for the booking, invoice, Gmail, Asset Registry, inventory, approvals, preset, hidden-module and schema rows (shared with the other dossier, plus bookings.service.ts:1575-1600 availability check, reminder cites 396-416, 712-727 completion path, email templates, public page :654). Verified: overlapping bookings for the same staff member are refused and a staff-less booking uses the service as resource (1371-1373); weekly hours are checked as a same-day window (end <= closeMin); completion writes no stock; confirmation and reminder emails hold no service description or instructions. Re-ran the neuro/EEG/polysomnography/electrode/CPAP search (only the four key-cortex comments and ONTOLOGY.json:1959 'neuro' hits, as stated) and the patient search (12 hits). roleAccess (technologist has revenue write for Gmail and the Inventory door, storefront write for stock, operations none; lab manager has operations write, settings read, content write, expenses write), approvals and ownedEvents ['booking.'] are honest; licensing UNVERIFIED; no string ends mid-sentence. Consistent with L076, L098, L099. Follow-ups checked against WORK-LEDGER.json on origin/main (361 rows, 0e48dcfa74 is main) and every followups*.json in /home/user/work/lean-L0*, L1*: FU-ATLAS-SERVICE-PREP-INSTRUCTIONS is new (no ledger, plan or draft row covers pre-visit instructions; the only 'aftercare' hits are planned H1-E2 recall reminders, a different thing) and accurate: the confirmation email (flow.listener.ts:462-471, transactional-email.service.ts:678-690, email-templates.ts:149-192) and reminder (bookings.service.ts:453-461; email-templates.ts:194-230) carry service name, times, staff, reference, location and the business address, no Service.description (schema.prisma Service model has description but no template reads it; the description shows only on the public page, page.tsx:654); no booking-instruction field exists in the Business or Service models. SHIFT-ROTA amendment (on-call periods, lists at outside facilities, swaps) is new against L006-L087 amendments and its code claim is true (no on-call feature on main; Time Off needs operations write and applies no change). SLOT-CAPACITY amendment (one staff member over several overlapping beds) is new: L003 is seats in one class, L020 a worker and room together, L021 rooms as units; the code claim is true (assertSlotFree, bookings.service.ts:1371-1373).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All checks pass; no wrong fact, false product claim or missing field found. Every missing row is a clinical record under D-395/D-396 and each partial row names a working workaround.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17425 says weekly hours that cross midnight cannot be set. True for a window, but the availability check only applies when the staff member has at least one Availability row (bookings.service.ts:1581); a night technologist with none can be booked at any hour, which is a partial workaround not mentioned.",
+   "fix": "Optional: add 'unless the staff member has no weekly hours saved, which lifts the check'."
+  },
+  {
+   "severity": "note",
+   "text": "The booking confirmation email also carries the business address (email-templates.ts:149-192); the row says 'service name, times, staff, booking id and location only', which reads as the booking's own fields. The gap (no preparation text) is unaffected. Reminder staff name: see the note on the anesthesiologist review about the second reminder path.",
+   "fix": "none"
+  }
+ ]
+}
