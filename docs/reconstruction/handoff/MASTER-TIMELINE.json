@@ -1,6 +1,6 @@
 {
  "_generated": "by scripts/agent-memory/master-timeline.mjs; do not edit, change its inputs and re-run",
- "main_sha": "d8b7f1353ef8925a8dae58f6aad5ad1552aa8674",
+ "main_sha": "619d61edc66554dfcbf4991be76a29ed71a575ac",
  "totals": {
   "packets": 1277,
   "left": 902,
@@ -14015,7 +14015,7 @@
    "milestone": "M2",
    "wave": 0,
    "id": "FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN",
-   "title": "An approval meant to need a person can be completed with no person. KEY's approval_create_request and approval_decide_step tools (V1_KEY_TOOLS, apps/server/src/modules/ai/v1-tool-allowlist.ts:39-42) run as 'key_ai' with model-supplied steps and threshold (flow-orchestrator.service.ts:7374-7396), so KEY can name itself as a step's approver and then decide that step (approval-request.service.ts:293-299 checks only that the approver id equals the step's). A threshold auto-approves: allowAutoApprove defaults to true for internal callers (approval-request.service.ts:36-42, 153) and a request at or under the threshold is stored approved with every step 'Auto-approved: under threshold' (:202-223; pinned by approval-request.service.spec.ts:204). The Authority Matrix is off by default (governance/authority-matrix.types.ts:98; evaluateRequest returns allowed and autoApproveAllowed while off, authority-matrix.service.ts:248-253); when on it refuses a non-member approver (:466) and, with blockSelfApproval set, a self approver (:474), but still allows the threshold auto-approve whenever no single-signer limit, multi-approver spend tier, anti-splitting cap or reserved matter applies (:297-317, :398-436), and no executor waits for approval.step_approved (core/config/approval-model-registry.ts:288-290, :316)",
+   "title": "An approval meant to need its named human approver can be completed without that person, by KEY or by a model-chosen threshold. KEY's approval_create_request and approval_decide_step tools (V1_KEY_TOOLS, apps/server/src/modules/ai/v1-tool-allowlist.ts:39-42) run as 'key_ai' with model-supplied steps and threshold (flow-orchestrator.service.ts:7374-7396), so KEY can name itself as a step's approver and then decide that step (approval-request.service.ts:293-299 checks only that the actor is the step's approver or delegate). A threshold auto-approves: allowAutoApprove defaults to true for internal callers (approval-request.service.ts:36-42, 153), and the tool path does not run the HTTP route's per-request-type check that withholds auto-approve from a caller without operations:write (approval.controller.ts:57, :72), so a request at or under the threshold is stored approved with every step 'Auto-approved: under threshold' (approval-request.service.ts:202-223; pinned by approval-request.service.spec.ts:204). The Authority Matrix is off by default (governance/authority-matrix.types.ts:98; evaluateRequest returns allowed and autoApproveAllowed while off, authority-matrix.service.ts:248-253); when on it refuses a non-member approver (:466) and, with blockSelfApproval set, a self approver (:474), but still allows the threshold auto-approve whenever no single-signer limit, spend tier needing more than one or named approvers, anti-splitting cap or reserved matter applies (:297-317, :398-436). No executor waits for approval.step_approved (core/config/approval-model-registry.ts:288-290, :316), so today the harm is a false approval record that any later consumer would inherit",
    "source": "WORK-LEDGER follow_ups",
    "lane": "server",
    "size": "S",
@@ -16315,7 +16315,7 @@
    "milestone": "M2",
    "wave": 0,
    "id": "FU-ATLAS-VOICE-BOOKING-UNVERIFIED",
-   "title": "Phone receptionist booking has no caller verification: RECEPTIONIST_TOOLS offers the model bookings_create_booking with a model-supplied contactName (required) and contactPhone (apps/server/src/modules/phone-voice/phone-voice.service.ts:157-170), and the call maps them straight into the booking tool (:498-511) with no identity step. Today the booking is refused only because PHONE_STREAM is an untrusted-tenant surface (:474-486; key-autonomy/action-boundary/control-clearance.ts:49-56, finding D1, open under VOICE), so trusting that surface as it stands would let any caller book under any name",
+   "title": "Phone receptionist booking has no caller verification: RECEPTIONIST_TOOLS offers the model bookings_create_booking with a model-supplied contactName (required) and contactPhone (apps/server/src/modules/phone-voice/phone-voice.service.ts:157-170); the call books under that name, with the phone number only copied into the notes (:498-511, :505), and no identity step. Today the booking is refused only because PHONE_STREAM is an untrusted-tenant surface (:474-486; key-autonomy/action-boundary/control-clearance.ts:49-56, finding D1, open under VOICE), so classing that surface as trusted as it stands would let any caller book under any name",
    "source": "WORK-LEDGER follow_ups",
    "lane": "server",
    "size": "S",

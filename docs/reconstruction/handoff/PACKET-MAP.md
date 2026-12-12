@@ -1322,7 +1322,7 @@ A packet that changes several areas is listed under each. **Unlocks** counts eve
 | FU-L-069 | One commerce insights route needs revenue read (D-100; private detail, D-24) | M2 | todo | - | - |
 | FU-QUICK-SALE-L3-LEDGER | Journey step L3 fails in the whole journey L run at web head 5b347eec3: the ledger revenue read through the order's i... | M2 | todo | - | - |
 | FU-REPORTS-ZONED-RANGE-SERVER | The reports controller reads a date-only from/to as 00:00 UTC instead of the business-zone day (root cause of live jo... | M2 | in-progress | - | - |
-| FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN | An approval meant to need a person can be completed with no person. KEY's approval_create_request and approval_decide... | M2 | todo | - | - |
+| FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN | An approval meant to need its named human approver can be completed without that person, by KEY or by a model-chosen ... | M2 | todo | - | - |
 | FU-AUDIT-DECISIONS-ADMIN-SCOPE | The four audit routes of one controller need the admin scope their census rows ask for (REST-READ-SCOPE-CENSUS.md:861... | M2 | todo | - | - |
 | FU-CED-CUSTOM-SERVER-MERGE | Contact custom values: the server owns its own entries, merges an edit per key and keeps each stored value's type (ro... | M2 | todo | - | - |
 | FU-E4-PRIVATE-FINDING-1 | A private finding from the E4 enforcement design trace (detail with the owner, not on GitHub, D-24) | M2 | todo | - | - |
