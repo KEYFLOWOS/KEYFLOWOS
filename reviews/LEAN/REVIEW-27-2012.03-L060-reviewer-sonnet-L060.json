@@ -1,0 +1,61 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L060",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2012.03-L060.json",
+  "sha256": "b596ce4013c9e587bd14f88571c71e5e26b5563b083e6e3eeb045795803e73a3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1f830d0b43e9eff07308d48cc7f65592e037fdbcf483e2ec355f24e886259362"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes of the payload and followups.json match the brief. lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 23 tasks of 27-2012.03 (task ids, text, Core/Supplemental type, IM importance, task_statements and task_ratings row numbers), the 10 software rows (example, category, line), the software range 21371-21396 (26 rows), occupation_data.csv:383, relevance.csv:383 (tier A, 66.1) and the absence of emerging tasks all match. The 4 Hot/In-Demand marks are not asserted. All 170 path:line cites in the two payloads and followups.json resolve on origin/main 9f09892fa; I read every product cite below.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "The two missing rows are truly missing. 7665 (check completed program logs) and 7663 (monitor programming against schedule and guidelines): no table, route or page holds an as-run or programme log (whole-word search of schema.prisma, apps/server/src and apps/web/src for as-run, asrun, program log, programme log, traffic log, broadcast log finds none; 'programme' and 'broadcast' hits are only message broadcast code). A calendar event (schema.prisma:3029-3088) holds status and a free description but no aired time, item type or reviewer, and the v1 UI sets only COMPLETED (Mark done, event-drawer.tsx:248-256) or CANCELLED. A done flag is not a check of what aired, so missing is the honest status; 7662 stays partial because the planned slot itself can be a calendar event.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7665 says the calendar event's description 'is edited after air at bookings write (calendar.controller.ts:448-450)'. Lines 448-450 are the POST create route. A description is set only when the event is created: the v1 event drawer (event-drawer.tsx) shows the description read-only and its only writes are Mark done and Cancel event (patchCalendarEvent has two web callers, event-drawer.tsx:250 and master-calendar.tsx:242/281, none sending a description). The PATCH route (calendar.controller.ts:463-465) accepts it, but no v1 screen does. The status stays missing, so nothing changes in the result.",
+   "fix": "Say the description can be written when the event is created (a new event dated after air can serve as a log line), not edited afterwards in the v1 screens; the drawer also offers Cancel event, which is the nearest to 'dropped'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess for the Programming director omits two doors the rows rely on: the Promotions banner (row 7674) is saved at storefront write (site.controller.ts:115-118, with an online_store plan limit), and the document generator (rows 7668, 7672, 7670) is reached through Settings > Business profile > Outputs (nav-config.ts:275-279, Settings needs the settings module) as well as operations write at documents.controller.ts:21. Operations write is present, so the always-hold rule is not triggered. Only the station manager or owner holds settings.",
+   "fix": "Add storefront write and settings read (nav door) to the director, or state that banner and generator are used by the manager or owner."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 7668 and 7672 say a generated document 'names no team member or contact' and 'names no licensor and no title'. DocumentInstance has no such fields (schema.prisma:7016-7045), true, but the generate dialog takes a free title and a free context text (documents-tab.tsx:287-296, additionalContext), so a person or licensor can be typed in as free text; it is a blank form with typed context, not a structured record.",
+   "fix": "Reword to 'no field for the person, licensor or title; free text only'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7669 says 'there is no survey the station can send'. The substance holds (no questionnaire, L019), but v1 does send a review-request email after a paid invoice or completed booking (conversion/review-solicitation.service.ts), which is for the business's customers, not a programme audience.",
+   "fix": "Say 'no audience survey; the only v1 solicitation is the post-payment review request'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified true: team presets (team/page.tsx:150-167, Staff default bookings write, settings/team/ai none at :114,126), team write for invite and removal (identity.controller.ts:1303-1305, 1344-1346), activity feed :1363-1365, weekly bookable hours route at bookings write (bookings.controller.ts:594-596), calendar create at bookings write with no assignee in the v1 dialog (create-event-dialog.tsx:165-175) and no repeat field, workload view grouping (workload-view.tsx:19), document types (taxonomy 201, 238, 241, 242, 291), the operations-write gate (documents.controller.ts:21 is the class-level HiddenModuleWrites scope gate, generate at :72), Gmail send at revenue write with a single recipient string (commerce.controller.ts:1588-1590; SendGmailMessageDto.to), booking drawer Email button (:347-355), banner start and expiry on the public page (book/[slug]/page.tsx:1566-1569), contact note at crm write (crm.controller.ts:1042-1046), bills and expenses at expenses write (bills.controller.ts:26-30,50-55; expenses.controller.ts:163-169), vendor and categoryId (schema.prisma:4945,4964), P&L at reports.controller.ts:73-74, authority matrix off by default (authority-matrix.types.ts:98), 'media' picking Photography & Media (industry-templates.ts:101-103,182-183), T&T checklist items (trinidad-compliance-rules.ts:16-79), every hidden-module range in v1-modules.ts (221-233 events, 234-242 time tracking, 255-277 payroll, 278-287 budgets V1.2, 468-487 structure, 487-510 connections, 511-530 projects V1.2, 531-547 performance, 558-569 contracts, 687-695 assets, 724-763 campaigns/content/social), PROGRAMME-PLAN items MD-HR-ROSTER/RECRUIT/REVIEWS-SERVER (todo).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "roleAccess, approvals, ownedEvents and licensing: ownedEvents is empty, correctly: creating a calendar event emits no event, the flow router's calendar. hints are only scheduling and conflict, and expense.created (expenses.service.ts:687) is rightly not claimed; content. and social. hints route to hidden-module roles (flow-router.service.ts:57,60). Approver roles are author judgement and money limits null with the reason given. licensing required 'unknown', UNVERIFIED, nothing stated as fact. ttNote UNVERIFIED and names no source. No absolute claim was disproved on the points the brief lists (no notes, reminders, invoice terms, formatting, bookable resource, upload list, 'only their book', timed report claims): none is made.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up FU-ATLAS-BROADCAST-PROGRAMME-LOG is new and accurate. No WORK-LEDGER row (361 follow_ups, in_flight, owner_queue) or PROGRAMME-PLAN-001 item names a programme or broadcast log, as-run record or rights register; across all followups/followups-r2 in /home/user/work/lean-L0* and the research drafts no row has licence period, runs allowed, territory, royalty or rights register. L027 FU-ATLAS-AD-INSERTION-ORDER is per advertiser placement (insertion order, run confirmation, make-good, billing), not the station's own schedule, as-run of every item or programme rights; the one overlap, make-good of an advertisement slot, is cross-referenced ('with L027') and the owner-ruling-first note is right. All cites in the row verified. Its claim that the cited calendar fields are the only ones holds, apart from the description-edit point above (not used in the row).",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L060",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6031.00-L060.json",
+  "sha256": "53bee41a74611ed01e4805fed0eb0e0ea503e031ee1745bb3f00de07aa27935d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1f830d0b43e9eff07308d48cc7f65592e037fdbcf483e2ec355f24e886259362"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes of the payload and followups.json match the brief. lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 14 tasks of 53-6031.00 (ids, text, Core/Supplemental, IM importance, task_statements and task_ratings row numbers, 8 Core and 6 Supplemental, date 07/2016), the 5 software rows (31590, 31592, 31593, 31597, 31598) and range 31589-31598 (10 rows), occupation_data.csv:974, relevance.csv:974 (tier A, 66.1) and :1082 (discovered Marina attendant inheriting this occupation) all match. 53-6031.00 appears only in admittedIds of ATLAS-STATE, not in lean or depth certified lists. All cites resolve on origin/main 9f09892fa; I read every product cite below.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "FU-ATLAS-SALES-REPORT-DAY-TRUTH claim (1), a one-day Custom range shows nothing: CONFIRMED as read. reports/page.tsx:353-363 uses type=date inputs (value 'YYYY-MM-DD'); :417-418 sends new Date(customEnd).toISOString(), midnight UTC; fetchRevenueReport passes it unchanged (client.ts:13850-13860); revenue-reporting.controller.ts:43-44 does new Date(endDate) with no end-of-day step, and computeByProduct keeps paidAt gte start, lte end (revenue-reporting.service.ts:668). Same day for start and end means only an invoice paid at exactly 00:00:00.000Z matches; the end day is never included; midnight UTC is 8 p.m. the day before in Trinidad. DATE_PRESETS (report-types.ts:27-35) has no Today or Yesterday. The Books views take the same props (page.tsx:409-410), as the row says.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Claim (2), a booking's invoice is counted twice in Revenue by Service / Product: CONFIRMED as read. createInvoiceForService writes one item with only description, quantity 1, unitPrice and total, no productId (commerce.service.ts:668-677), used for the Bookings page create-invoice (bookings.service.ts:1006, bookings/page.tsx:585-586) and the public booking page (bookings.service.ts:2543). computeByProduct counts every PAID invoice item in range, an item with no productId keyed 'desc:<name>' (revenue-reporting.service.ts:662-702), then loops bookings whose linked invoice is PAID in range and adds the invoice total again under 'svc:<id>' 'Service — <name>' (:705-736); totalRevenue sums all rows (:741). Nothing excludes a booking invoice's items from the first pass. The panel is revenue-reports-view.tsx:224-243. Both claims are right and correctly worded 'as read, not run'.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "SALES-REPORT-DAY-TRUTH cites revenue-reporting.service.ts:667 for 'paid at or before the end'; the paidAt gte/lte line is 668 (667 is status: 'PAID'). Its fix cites FU-EXPENSE-DATE-UTC-MIDNIGHT as the same pattern but not the nearer WORK-LEDGER row FU-REPORTS-ZONED-RANGE-SERVER (in-progress, P0, reports.controller.ts date-only from/to read as 00:00 UTC; docs/reconstruction/rnd/RND-REPORTS-ZONED-RANGE.md), nor FU-REPORTS-ASOF-ZONED. The draft is still new: that fix converts a date-only string in reports.controller.ts, while this page converts the date to a full ISO string in the browser before any request, and revenue-reporting.controller.ts is a different controller, so the in-flight fix as written would not reach the Revenue Reports or the Books views from this page. checkedAgainst says no row names the date range, true, but the neighbour should be listed.",
+   "fix": "Cite :668 and name FU-REPORTS-ZONED-RANGE-SERVER and FU-REPORTS-ASOF-ZONED as the same class, adding that the browser's toISOString on a date-only input defeats a server-side date-only fix."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-FUEL-FORECOURT is new in its fuel-specific parts (pump and nozzle tied to a tank, meter readings per shift, tank dip and delivery against dip, wet-stock variance); no WORK-LEDGER row or draft names them (L055 METER-READINGS is meters at a customer's site; L040, L045, L008 are weight/volume of other goods). But part (1), fractional stock quantity taken off by each sale, is the same prerequisite already asked in L004 FU-ATLAS-RECIPE-STOCK ('fractional units on stock first'), mentioned in L040 FU-ATLAS-PRODUCE-INTAKE, L045 FU-ATLAS-PESTICIDE-USE-RECORD and L046 FU-ATLAS-PRODUCTION-ORDER; the row says 'a schema change beyond fuel' but names none of them, and checkedAgainst says a search for litre found no earlier gap (L045 has litres). Cites StockMovement.quantityChange at schema.prisma:5874; it is 5873 (5853 for InventoryStock.quantity is right).",
+   "fix": "Reference RECIPE-STOCK, PRODUCE-INTAKE and PESTICIDE-USE-RECORD for the decimal-stock prerequisite and keep this row's own scope to forecourt records; cite :5873."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10713 and the follow-up say a 2-decimal line is allowed 'only while the product has no stock record'. The rule is isStockTracked(inventoryMode, hasStock) (core/inventory/inventory-mode.ts:68-74): an explicit inventoryMode counts before the stock-row test, so a product set 'untracked' with stock rows can take decimals, and one set 'tracked' with none cannot. The substance (stock-tracked lines must be whole units, commerce.service.ts:888-896; stock quantity and movement are Int) is verified true.",
+   "fix": "Say 'only while the product is not stock-tracked (inventoryMode, or a stock record when no mode is set)'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the Station manager row says Reports need revenue and analytics (nav-config.ts:247, module ['revenue','analytics']) but gives the manager only analytics read, and the attendant has revenue write with no analytics, so no listed role can open the daily report the 10714 row relies on (the owner can). Row 10714 also says no report gives 'takings by tender'; the Sales > Collections tab shows received money by method (commerce/payments/payments-tab.tsx:396-416, 564-573, no date range), though not against cash counted or per shift, which is what the sentence says.",
+   "fix": "Add revenue read to the manager and mention the Payment Methods panel as the nearest tender view."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 10723 lists custom field types as 'text, number, date or select' citing custom-field-definition.dto.ts:4-9; the DTO also has TEXTAREA, MULTI_SELECT, CHECKBOX, URL and EMAIL. The use made of it (a date field for next service due, one value per contact and field, schema.prisma:2726) is true.",
+   "fix": "Say 'types include text, number, date and select'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified true: invoice create and payment at revenue write (commerce.controller.ts:914-921, 2026-2028) with contactId required (create-invoice.dto.ts:36-42); payment methods Cash, Bank Transfer, Check, Card, PayPal, Other and free reference (invoices/[id]/page.tsx:921-925); over-payment confirm 'It will need a refund' (:387-388); Print :294-296; auto receipt on invoice.paid (invoice-receipt.listener.ts:31-39) and resend at revenue write (:1859-1861); Free plan 5 invoices a month, 1 staff, warehouses 0 (plans.ts:340, 342, 357; subscriptions.service.ts:463-466); Quick sale hidden for new businesses (v1-modules.ts:356-372, D-263); Staff preset revenue read (team/page.tsx:126); refund at revenue write, partial refund door (commerce.service.ts:4663-4702, controller scope at 2231); no commerce or bookings writer of StockMovement or InventoryStock (writers: marketplace, store-order, fulfillment-routing, continental-ops, Drive sheet sync); Inventory page tabs, Add Stock Record, adjust reasons incl. Theft / Loss and Damaged (inventory-command-center.tsx:90, 226, 826, 846, 901, 1965-1972; marketplace.controller.ts:162-164, 531-542, 574-575); Purchase Orders tab dropped, Procurement and Suppliers hidden (v1-modules.ts:657-686); rebook obligation 42 days for any service (bookings.service.ts:87, 524-560); booking status, notes, create-invoice at bookings write (bookings.controller.ts:138-151, 170-174, 204-208); calendar create, no repeat, Mark done (event-drawer.tsx:302-306); SOP and QC Checklist types (taxonomy 224, 302); no shelf or bin field (Warehouse and InventoryStock); whole-word search for fuel, pump, nozzle, totaliser, litre finds only the expense-category regex (chart-of-accounts-seeder.service.ts:117), prose and test data; PROGRAMME-PLAN H1-E1-DAILY-CLOSE-SERVER/-WEB and H1-E2-AFTERCARE-TRIGGERS (todo).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "ownedEvents ['invoice.'] has real emitters (invoice.created commerce.service.ts:1227, invoice.paid invoice-workflow.service.ts:664); inventory.low (only fulfillment-routing.service.ts:1595) and booking. are rightly not claimed or noted. No role uses the document generator, so the operations-write always-hold is not triggered; row 10715 says only 'a member with operations write'. Approvals have null limits with reason, refund 'no second approval' is true. licensing 'unknown' UNVERIFIED, T&T note UNVERIFIED with no regulatory fact stated. No brief-listed absolute claim (invoice terms, resource bookable, upload list, formatting, notes, reminders) is made: the row says a repair is a booking of a service with a staff member, and ownedEventsNote says 'whoever books the bay'.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Other follow-up references checked to exist as drafts or ledger rows: L001 COUNTER-CHECKOUT, CASH-UP, SERVICE-RECORD, BILL-PAY-APPROVAL; L002 INVOICE-STOCK; L003 ROUTINE-CHECKLIST; L005 PRICE-LABELS; L024 WORK-ORDER; L031 PARTS-CATALOG, LINE-PICKER-PAGING; L036 REBOOK-INTERVAL; L018 MAINTENANCE-PLAN; L049 COMPOSER-HIDDEN-ROUTE; L035/L031 INDUSTRY-MATCH-SUBSTRING; WORK-LEDGER PRESET-SCOPES and HUMAN-APPROVAL-NOT-HUMAN. L025 FU-ATLAS-ITEM-SALES-MIX reads the same report service but not the date range or the booking count.",
+   "fix": "none"
+  }
+ ]
+}

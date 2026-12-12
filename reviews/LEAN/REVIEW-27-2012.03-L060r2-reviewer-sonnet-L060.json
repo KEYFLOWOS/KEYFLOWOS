@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L060",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2012.03-L060r2.json",
+  "sha256": "7289101f72e53b6dae3080e3b3c039234e37c763ea9b2527dc8b164ceac11742"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "52aec7396844b6a2153cd9217c990da193d14914f38d06dda6da0b88741136f9"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-2012.03-L060-reviewer-sonnet-L060.json",
+  "sha256": "cc29516b64cbffe250a61ded372f47d8362bfd8745d492f8b39dbbe8655b403f",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of the r2 changes against the r1 minor findings; unchanged rows not re-reviewed",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck on origin/main 9f09892fa. Hashes match the brief; lean_check LEAN_OK. Diffed r2 against r1 structurally: the only changes are the rows named in the revision field plus the added revision and timing.r2Utc; the other fields are identical. Changed productGaps 7665, 7668, 7672, 7669, followUp pointers on 7665, 7663, 7662, 7672, and roleAccess (two rows added); this matches the 7 listed changes.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Fixes true: 7665 now says the description is written at create only, shown read-only in the drawer (event-drawer.tsx:385-390), v1 edits are status and times (event-drawer.tsx:250; master-calendar.tsx:242, 281-284), PATCH at calendar.controller.ts:463-465 is API-only, and Cancel event is at event-drawer.tsx:288-296; status stays missing. 7668 and 7672 now say no field for person, licensor or title, free title and context only (documents-tab.tsx:287-296). 7669 adds the review-request email (review-solicitation.service.ts:10, 110; a service class and its job type, loose but real) and states it is for paying customers. roleAccess adds storefront write (site.controller.ts:116-119) and settings read (nav door; nav-config.ts:276-279 and canOpenModule 443-448 allow any level above none). No new false claim found in the changed rows; the added bill-receipt remark was never put into the dossier.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "7672 keeps 'no v1 upload is filed against a contact, a bill's licensor or a document'; true of those targets, not an upload list.",
+   "fix": "none"
+  }
+ ]
+}

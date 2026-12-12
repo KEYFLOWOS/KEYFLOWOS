@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L060",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6031.00-L060r2.json",
+  "sha256": "7391f6425e8081e4b817c18732046491f505ba9b11013dcad0978d732ed2edc6"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "52aec7396844b6a2153cd9217c990da193d14914f38d06dda6da0b88741136f9"
+ },
+ "priorReview": {
+  "file": "REVIEW-53-6031.00-L060-reviewer-sonnet-L060.json",
+  "sha256": "71f995aeaf43ee6d3ef22434cf69a448a2ddde4cdff1386e89e3f22a98d3a4a7",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of the r2 changes against the r1 minor findings; unchanged rows not re-reviewed",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck on origin/main 9f09892fa. Hashes match the brief; lean_check LEAN_OK. Diffed r2 against r1 structurally: the only changes are the rows named in the revision field plus the added revision and timing.r2Utc; the other fields are identical. Changed productGaps 10714, 10713, 10723 (and 10714/10713 followUp pointers) and roleAccess (one row added); this matches the 6 listed changes.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Fixes true: 10714 cites :668 and adds the Payment Methods panel (payments-tab.tsx:396-416, 564-573), still saying no report gives tender against cash counted or per shift; 10713 now keys decimals on not stock-tracked via inventory-mode.ts:68-74 (explicit mode first, stock rows when no mode), correct; 10723 says types include text, number, date and select; roleAccess adds manager revenue read (nav-config.ts:247, revenue-reporting.controller.ts:30-31). No new false claim found. followups-r2.json: SALES-REPORT-DAY-TRUTH cites :668 and now names FU-REPORTS-ZONED-RANGE-SERVER and FU-REPORTS-ASOF-ZONED with the correct reason it stays new; FUEL-FORECOURT cites schema.prisma:5873 and references RECIPE-STOCK, PRODUCE-INTAKE, PESTICIDE-USE-RECORD and PRODUCTION-ORDER. Both claims in SALES-REPORT-DAY-TRUTH remain confirmed as read.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-FUEL-FORECOURT's title still says a 2-decimal line is allowed 'only for a product with no stock record', the wording the dossier row 10713 corrected (the rule is not stock-tracked). Substance unaffected.",
+   "fix": "Align the title with row 10713."
+  }
+ ]
+}

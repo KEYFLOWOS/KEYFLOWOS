@@ -1,0 +1,175 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A075-r1",
+  "ledgerSequence": "A075",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L060",
+  "timestampUtc": "2026-12-12T09:24:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L060",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-2012.03",
+    "53-6031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-2012.03",
+      "title": "Media Programming Directors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L060",
+      "authorBatch": "L060",
+      "payload": {
+        "file": "LEAN-27-2012.03-L060r2.json",
+        "sha256": "7289101f72e53b6dae3080e3b3c039234e37c763ea9b2527dc8b164ceac11742",
+        "bytes": 37116,
+        "driveFileId": "1Y8cBIfmYyvXurlE_KhCyOA25nPCeDbB6",
+        "receiptFile": "LEAN-27-2012.03-L060r2-receipt.json",
+        "receiptSha256": "7c5e607a1da738982e9b053db7dfc7a62ea8f8d10920d2bee1bcfa61ae70d4bf",
+        "receiptDriveFileId": "17wT3HO9GdghqVnDutF28BMIo6TVYL0HY"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L060",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2012.03-L060r2-reviewer-sonnet-L060.json",
+        "sha256": "f65c2022fd9390c7afa98c71f1fb92460492d1238b0ef16a88a8cf598508ae84",
+        "branchPath": "reviews/LEAN/REVIEW-27-2012.03-L060r2-reviewer-sonnet-L060.json",
+        "driveFileId": "1JduNLxN6OV3wd-iVC2GU0gao-xABlO2j",
+        "receiptSha256": "8ddf6b9edb3d4ac1db4e87ee44bf161edb4a35700af3131b60b4abc2f09ece87",
+        "receiptDriveFileId": "1BLt300VlQYoROsD7HBbao_fvxuRqE2WD",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-27-2012.03-L060.json, sha256 b596ce4013c9e587bd14f88571c71e5e26b5563b083e6e3eeb045795803e73a3, not certified) passed review first time with four minor findings. r2 exists because the coordinator turned those r1 minor findings into fixes (revision {of L060, r 2}). The fixes: row 7665 no longer says a calendar event's description is 'edited after air': v1 screens show it read-only and edit only status and times (event-drawer.tsx:250, 385-390; master-calendar.tsx:242, 281-284); the PATCH that could change it is API-only (calendar.controller.ts:463-465); Cancel event is named as the nearest to dropped; status stays missing. Rows 7668 and 7672 now say a generated document has no field for the person, licensor or title, free title and context text only (documents-tab.tsx:287-296). Row 7669 names the review-request email (review-solicitation.service.ts:10, 110) and says it goes to paying customers, not a programme audience. The Programming director gains storefront write (Promotions banner, site.controller.ts:116-119) and settings read (the Settings nav door to the generator). The same reviewer rechecked r2 by structural diff and passed it (only the 7 listed changes plus timing.r2Utc differ). Rows 7665 (check completed programme logs) and 7663 (monitor programming against schedule and guidelines) are verified missing: no table, route or page holds an as-run or programme log. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 27-2012.03 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 7665 'edited after air'; roleAccess missing storefront write and settings read; rows 7668 and 7672 'names no' instead of 'no field for'; row 7669 omitting the review-request email) were all fixed in r2.",
+          "r2 recheck minor, fix none: row 7672 keeps 'no v1 upload is filed against a contact, a bill's licensor or a document', true of those targets and not an upload list."
+        ],
+        "priorReview": {
+          "file": "REVIEW-27-2012.03-L060-reviewer-sonnet-L060.json",
+          "result": "PASS",
+          "sha256": "cc29516b64cbffe250a61ded372f47d8362bfd8745d492f8b39dbbe8655b403f",
+          "payloadSha256": "b596ce4013c9e587bd14f88571c71e5e26b5563b083e6e3eeb045795803e73a3",
+          "branchPath": "reviews/LEAN/REVIEW-27-2012.03-L060-reviewer-sonnet-L060.json",
+          "driveFileId": "1SkueNQDRz-OLgBkPRMiLE_1gkpc9xO2c",
+          "receiptSha256": "afd5493ab8b07cd6bb8b1e827498acf5830f9afb440a769d21908d34e9a815b3",
+          "receiptDriveFileId": "1eHX6d9dGFdSJdnkRNp6JbO6bqWmqE0u_",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-2012.03-L060r2-reviewer-sonnet-L060.json",
+          "result": "PASS",
+          "sha256": "f65c2022fd9390c7afa98c71f1fb92460492d1238b0ef16a88a8cf598508ae84",
+          "payloadSha256": "7289101f72e53b6dae3080e3b3c039234e37c763ea9b2527dc8b164ceac11742"
+        }
+      }
+    },
+    {
+      "id": "53-6031.00",
+      "title": "Automotive and Watercraft Service Attendants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L060",
+      "authorBatch": "L060",
+      "payload": {
+        "file": "LEAN-53-6031.00-L060r2.json",
+        "sha256": "7391f6425e8081e4b817c18732046491f505ba9b11013dcad0978d732ed2edc6",
+        "bytes": 33801,
+        "driveFileId": "1tf0JZkgW_S7jqPoVDGdMG8aDXgd3SSWQ",
+        "receiptFile": "LEAN-53-6031.00-L060r2-receipt.json",
+        "receiptSha256": "b3461e79a8ed3ae90c666e57068f5447aaffe76f47cd5f515e7f5fb604f1d5db",
+        "receiptDriveFileId": "17OvkB9OI1NLfGNP0cgIBOxA3AfODG3HF"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L060",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-6031.00-L060r2-reviewer-sonnet-L060.json",
+        "sha256": "81912eb9894137db4e4c2ee63c98afbeec892bf0768eb436c528183bb71ba188",
+        "branchPath": "reviews/LEAN/REVIEW-53-6031.00-L060r2-reviewer-sonnet-L060.json",
+        "driveFileId": "1Cb1dzpqvqaN0hjVfaTW9Yh0dqrqwLSis",
+        "receiptSha256": "9c09136a9b26448dc5e01ec9b8a9cecf10bee11e64d75cfaef935caa103e8aec",
+        "receiptDriveFileId": "1yTFV5C4VJAD0uFuGxPvVFP46jxPHCVVo",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-53-6031.00-L060.json, sha256 53bee41a74611ed01e4805fed0eb0e0ea503e031ee1745bb3f00de07aa27935d, not certified) passed review first time with five minor findings, which the coordinator turned into fixes as r2 (revision {of L060, r 2}). The fixes: row 10713 keys decimal lines on the product not being stock-tracked (inventoryMode first, a stock record when no mode is set; inventory-mode.ts:68-74), not on it having no stock record; row 10714 cites revenue-reporting.service.ts:668 (was :667) and names the Payment Methods panel (payments-tab.tsx:396-416, 564-573) as the nearest tender view, still saying no report gives tender against cash counted or per shift; row 10723 says custom field types 'include' text, number, date and select; the Station manager or owner gains revenue read for Reports (nav-config.ts:247, revenue-reporting.controller.ts:30-31). The same reviewer rechecked r2 by structural diff and passed it (only the 6 listed changes plus timing.r2Utc differ). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 53-6031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 10713 decimal rule; row 10714 cite :667 and missing tender panel; row 10723 type list read as complete; manager missing revenue read; SALES-REPORT-DAY-TRUTH and FUEL-FORECOURT followup cites and references) were fixed in r2 and followups-r2.",
+          "Open minor from the r2 recheck: the FU-ATLAS-FUEL-FORECOURT title still says a 2-decimal line is allowed 'only for a product with no stock record', the wording row 10713 corrected (the rule is not stock-tracked). Substance unaffected; left as backlog, followups not edited."
+        ],
+        "priorReview": {
+          "file": "REVIEW-53-6031.00-L060-reviewer-sonnet-L060.json",
+          "result": "PASS",
+          "sha256": "71f995aeaf43ee6d3ef22434cf69a448a2ddde4cdff1386e89e3f22a98d3a4a7",
+          "payloadSha256": "53bee41a74611ed01e4805fed0eb0e0ea503e031ee1745bb3f00de07aa27935d",
+          "branchPath": "reviews/LEAN/REVIEW-53-6031.00-L060-reviewer-sonnet-L060.json",
+          "driveFileId": "1KCpNiSbZE5tCXzHUaK-U0GF4aenS9odo",
+          "receiptSha256": "e4e139b0f0bab16ac0d8ae919b29acf9a155c44d70943a3cedff415d59cd660e",
+          "receiptDriveFileId": "1DtM5iprKzTESr0Mbe9SrEAXu7XK8ldOL",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-6031.00-L060r2-reviewer-sonnet-L060.json",
+          "result": "PASS",
+          "sha256": "81912eb9894137db4e4c2ee63c98afbeec892bf0768eb436c528183bb71ba188",
+          "payloadSha256": "7391f6425e8081e4b817c18732046491f505ba9b11013dcad0978d732ed2edc6"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L060-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L060; replaces r1's followups.json, sha256 1f830d0b43e9eff07308d48cc7f65592e037fdbcf483e2ec355f24e886259362: FU-ATLAS-SALES-REPORT-DAY-TRUTH cites :668 and names FU-REPORTS-ZONED-RANGE-SERVER and FU-REPORTS-ASOF-ZONED; FU-ATLAS-FUEL-FORECOURT cites schema.prisma:5873 and references RECIPE-STOCK, PRODUCE-INTAKE, PESTICIDE-USE-RECORD and PRODUCTION-ORDER; checkedAgainst corrected; BROADCAST-PROGRAMME-LOG unchanged)",
+    "sha256": "52aec7396844b6a2153cd9217c990da193d14914f38d06dda6da0b88741136f9",
+    "driveFileId": "1fV7H_aD1MEksaVXyEcrRDarjG423lLO_",
+    "receiptSha256": "4720c630c9a535beba68368cca534c42901a4b29b564ba8376c76f48433a0004",
+    "receiptDriveFileId": "1-b4VKZTiZCGSGhF14ngysVwJuyGkX09L",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-BROADCAST-PROGRAMME-LOG (P3) and FU-ATLAS-FUEL-FORECOURT (P3) are verified new by the reviewer; both are owner ruling first (whether broadcast stations and fuel retail are in v1's audience).",
+      "FU-ATLAS-SALES-REPORT-DAY-TRUTH (P2) reports two product defects confirmed by reading code, not by running it: a one-day Custom range on Revenue Reports shows nothing (the end date is sent as midnight UTC: reports/page.tsx:417-418, revenue-reporting.controller.ts:43-44, revenue-reporting.service.ts:668), and a booking's invoice is counted twice in Revenue by Service / Product. It names FU-REPORTS-ZONED-RANGE-SERVER and FU-REPORTS-ASOF-ZONED and says that server-side fix would not reach this page (the browser's toISOString on a date-only input defeats it).",
+      "Open minor (r2 recheck of 53-6031.00): the FU-ATLAS-FUEL-FORECOURT title still says 'only for a product with no stock record', which dossier row 10713 corrected to 'not stock-tracked'."
+    ]
+  },
+  "batchNotes": [
+    "Both r1 dossiers passed first time (reviewer-sonnet-L060); the coordinator turned the r1 minor findings into fixes as r2, and the same reviewer passed both r2 payloads by delta recheck on origin/main 9f09892fa. Each entry keeps its r1 PASS review as notes.priorReview. The r2 PASS reviews and r1 PASS reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-BROADCAST-PROGRAMME-LOG and FU-ATLAS-FUEL-FORECOURT are verified new (both owner ruling first).",
+    "FU-ATLAS-SALES-REPORT-DAY-TRUTH (P2) reports two product defects confirmed by reading code, not by running it: a one-day Custom range on Revenue Reports shows nothing (end date sent as midnight UTC), and a booking's invoice is counted twice in Revenue by Service / Product. It names FU-REPORTS-ZONED-RANGE-SERVER and FU-REPORTS-ASOF-ZONED and says that fix would not reach this page."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 118,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A074-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 120
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
