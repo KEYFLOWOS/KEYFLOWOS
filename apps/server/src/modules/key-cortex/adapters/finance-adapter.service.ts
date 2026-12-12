@@ -138,7 +138,7 @@ export class FinanceAdapterService {
     return this.expenses.upsertBudget({
       businessId: input.businessId,
       categoryId: budget.categoryId ?? undefined,
-      amount: input.amount ?? budget.amount,
+      amount: input.amount ?? Number(budget.amount),
       month: budget.month,
       year: budget.year,
     });
