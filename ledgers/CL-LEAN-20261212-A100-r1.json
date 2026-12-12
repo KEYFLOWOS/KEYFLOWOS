@@ -1,0 +1,173 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A100-r1",
+  "ledgerSequence": "A100",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L085",
+  "timestampUtc": "2026-12-12T12:54:51Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L085",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-2023.00",
+    "43-9071.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-2023.00",
+      "title": "Appraisers and Assessors of Real Estate",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L085",
+      "authorBatch": "L085",
+      "payload": {
+        "file": "LEAN-13-2023.00-L085r2.json",
+        "sha256": "df1ac567dac3207069862b4148537b93688f77c5df92a5e4c2ac543aa88b2046",
+        "bytes": 55663,
+        "driveFileId": "1nnUxKMT1hrbBizvnTt7UQs5moM7FWgkG",
+        "receiptFile": "LEAN-13-2023.00-L085r2-receipt.json",
+        "receiptSha256": "6672ee2227eee55d095c53bf97d5f5380c69f2096f329cd25d51e0e12801cb44",
+        "receiptDriveFileId": "17nbPWnZjxCJF4uyQ_v0vLhtMBhif70FK"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L085",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2023.00-L085r2-reviewer-sonnet-L085.json",
+        "sha256": "fceb82fc207f8c484c128e6b84ee9a1244998504ce70ee1c3c82c440d0078b9e",
+        "branchPath": "reviews/LEAN/REVIEW-13-2023.00-L085r2-reviewer-sonnet-L085.json",
+        "driveFileId": "1I0RaIyQiqnobGOWmrWA10mQwz3n5NrBp",
+        "receiptSha256": "7a14dd41713fe07210675cd1efa01d633d02de4d40391eb690b5363993265ef9",
+        "receiptDriveFileId": "1Ib1QNqhwarmdWL1U7Dy8fWY0IyrGQItn",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-2023.00-L085.json, sha256 57fd95fa4abe8eaa0922367d21218604575367b723cd38b662e1a9232d8d02e0, not certified) passed review first time with four minor findings, and the author fixed the two that concerned content as r2 (revision {of L085, r 2}). The fixes: roleAccessNote now says Admin is the only invite preset that gives operations write plus settings read, and that it is far broader than the job needs (admin on every module but team; team/page.tsx:124), while Staff, Front desk and Bookkeeper do not give both (page.tsx:114, 126, 153-165); row 21550 adds the document page's .txt Download (documents/[instanceId]/page.tsx:702-730, :1119) and Print (export-html, which needs operations write: google-drive.controller.ts:29, 264-272; page.tsx:820-840, :1128), which leave no delivery record, and the row stays partial (the 'Appraisal report' record basis names both too); and the Product cite (name to sku) is now schema.prisma:3470-3479 in rows 21549, 21565, 21570, 21556, 21551 and 21567. All statuses unchanged. The same reviewer rechecked r2 by full-field diff and passed it (only the listed changes plus timing.r2Utc and the revision block differ; cites rechecked on origin/main a34a5d716d). Gaps: 5 partial (21550, 21556, 21551, 21568, 21574), 8 missing (21549, 21569, 21565, 21570, 21567, 21562, 21572, 21573): no property record, comparables, value conclusion or signed report tied to client and property; public assessors' tasks stay with L033 FU-ATLAS-PUBLIC-BODY-SCOPE. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 13-2023.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (roleAccessNote read literally said no preset gives operations write plus settings read, but Admin does; row 21550 omitted the document page's Print and .txt Download; FixedAsset 'property' not named in the 21549 search, optional, conclusion stands; the follow-up checkedAgainst said lean-L084 had no followups yet, no effect) were fixed in r2 where they concerned content, with the Product cite corrected to 3470-3479; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-13-2023.00-L085-reviewer-sonnet-L085.json",
+          "result": "PASS",
+          "sha256": "68ee514a6a78b6a38b56b2ac09a5ee21f92614b523bc884ccc2534ce8a1e1ae3",
+          "payloadSha256": "57fd95fa4abe8eaa0922367d21218604575367b723cd38b662e1a9232d8d02e0",
+          "branchPath": "reviews/LEAN/REVIEW-13-2023.00-L085-reviewer-sonnet-L085.json",
+          "driveFileId": "1kF3gpQqkM__Iw0tuZeNdpgQ61MdckKFQ",
+          "receiptSha256": "590312e6c1179adf0098f7294e4b24d085f7e5dd5c75ddf2c20cd28405d5dd30",
+          "receiptDriveFileId": "1cR1b5nlxFfmbsKs6jHGV-somnhIWm0to",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-2023.00-L085r2-reviewer-sonnet-L085.json",
+          "result": "PASS",
+          "sha256": "fceb82fc207f8c484c128e6b84ee9a1244998504ce70ee1c3c82c440d0078b9e",
+          "payloadSha256": "df1ac567dac3207069862b4148537b93688f77c5df92a5e4c2ac543aa88b2046"
+        }
+      }
+    },
+    {
+      "id": "43-9071.00",
+      "title": "Office Machine Operators, Except Computer",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L085",
+      "authorBatch": "L085",
+      "payload": {
+        "file": "LEAN-43-9071.00-L085r2.json",
+        "sha256": "c8214f281d1aed58e05246e4db78f7179f0daea4ccbd8a5317a3d77576d14abe",
+        "bytes": 40541,
+        "driveFileId": "1athN7Dii5Y5eefwK2FPSELRncsoFhv_V",
+        "receiptFile": "LEAN-43-9071.00-L085r2-receipt.json",
+        "receiptSha256": "484bc43bca42cc98f0618f2edfb080f274d7a18631f8225801d63c5cae2819fd",
+        "receiptDriveFileId": "1iDWOYrIK9fqg19UUYfk-G3QU2ofL-5oU"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L085",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9071.00-L085r2-reviewer-sonnet-L085.json",
+        "sha256": "33b9f149e6b13feb053e915ee2f1ee84a6f59ecf3e4b1defda30ec0d88ab74c9",
+        "branchPath": "reviews/LEAN/REVIEW-43-9071.00-L085r2-reviewer-sonnet-L085.json",
+        "driveFileId": "1G6HQ9-7RHAY7nkuXTg306fEU3mTOGmt4",
+        "receiptSha256": "305134a994b9e744bbf3c2a7563b04ac6fc83fc605095106cdbc261042af7433",
+        "receiptDriveFileId": "1AwMK2r79yLat6azJi5kJcA5OhIGXv1MZ",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-43-9071.00-L085.json, sha256 db723ccb0f1319309ca7c969fe9ac58683b05ad84cef6d774eecb42a135b22a5, not certified) passed review first time with three minor findings, which the author fixed as r2 where they concerned content (revision {of L085, r 2}). The fixes: Product.price is cited at schema.prisma:3474 (was 3473, which is description) in row 13291 and the 'Price list' record basis; the Product range (name to sku) is schema.prisma:3470-3479 in rows 13296 and 13304; row 13300's followUp names the METER-READINGS amendments L056, L072, L080 and L084, and row 13298's followUp adds EQUIPMENT-REGISTER's L084 amendment (fault log and out-of-service per machine), both found in the lean-L084 followups-r2.json. All statuses unchanged. The optional Asset Registry read-scope minor (GET routes carry no module scope, business-assets.controller.ts:19-31) is unchanged; its conclusion stands. The same reviewer rechecked r2 by full-field diff and passed it (only the listed changes plus timing.r2Utc and the revision block differ; cites rechecked on origin/main a34a5d716d). Gaps: 6 partial (13288, 13301, 13300, 13291, 13298, 13296), 2 missing (13297, 13304): no job ticket or queue, quantity price breaks, pages run and spoiled per machine, or customer files and masters kept. The Purchase Orders tab (hidden procurement) and the Sheets stock sync (hidden connectors) are not counted. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 43-9071.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (Product.price cited at :3473, which is description; the Asset Registry read said to come from the Staff preset's content read, though its GET routes carry no module scope, optional, conclusion stands; the L084 METER-READINGS amendment not named) were fixed in r2 where they concerned content, with the L084 EQUIPMENT-REGISTER amendment also named; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-43-9071.00-L085-reviewer-sonnet-L085.json",
+          "result": "PASS",
+          "sha256": "53844c586614b7c988cba083dc223b3042e54a081b69b328fda353c6a94a21fb",
+          "payloadSha256": "db723ccb0f1319309ca7c969fe9ac58683b05ad84cef6d774eecb42a135b22a5",
+          "branchPath": "reviews/LEAN/REVIEW-43-9071.00-L085-reviewer-sonnet-L085.json",
+          "driveFileId": "1vuoy6UtJS897ng-h_IB6_h_rZ6rIMi4H",
+          "receiptSha256": "04bedd75ffe9d6b9f8d3e8da86f1e095dfb3681f5b3b1e6502e15049899ecd31",
+          "receiptDriveFileId": "11MBTRvoue3kHv2kqP79RhPMvEiru1AO7",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9071.00-L085r2-reviewer-sonnet-L085.json",
+          "result": "PASS",
+          "sha256": "33b9f149e6b13feb053e915ee2f1ee84a6f59ecf3e4b1defda30ec0d88ab74c9",
+          "payloadSha256": "c8214f281d1aed58e05246e4db78f7179f0daea4ccbd8a5317a3d77576d14abe"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L085-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L085; supersedes r1's followups.json: the FU-ATLAS-QUANTITY-PRICE-BREAKS title cites Product.price at schema.prisma:3474; checkedAgainst now covers the lean-L084 followups-r2.json; the METER-READINGS amendment names the L084 amendment and follows its counter-reset handling; plus the revision block and writtenUtc)",
+    "sha256": "c8f3ac0cf9b8467409e76fa43a7f0ebac9f7fdaa0e92064824441abe7ea2f59e",
+    "driveFileId": "1CP_W60-Tz1JoKzPF_DJeMtNekafSgsta",
+    "receiptSha256": "c67710a01a5171a5ba2bfe9ab273e5a90cfa9f091989df832b7f7a5ef4a927ce",
+    "receiptDriveFileId": "1-_XhM_EvkuD7-Y1a88QSUpaJQLw4ckQP",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new row, FU-ATLAS-QUANTITY-PRICE-BREAKS: prices can vary by customer tier (ProductTierPrice: RETAIL, WHOLESALE, VIP, DISTRIBUTOR; pricing.service.ts:13), but not by quantity; a product has one price (Product.price, schema.prisma:3474) and the price lookup takes the product and contact only (commerce.controller.ts:445-463). Needed: price bands by from-quantity beside the tier prices, picked on invoice and quote lines, the band shown on the line. The reviewer found it new against WORK-LEDGER (FU-TIER-* are tier-price rows) and every lean followups file.",
+      "Four additive amendments, as followups-r2 lists them: from 13-2023.00, FU-ATLAS-ITEM-VALUATION (L057; a valuation record for real property) and FU-ATLAS-PROPERTY-LISTING (L008; a shared property record, existing without a listing, and a comparable-sales register); from 43-9071.00, FU-ATLAS-PRODUCTION-ORDER (L046r2 with the L076 and L083 amendments; a copy or print job as a light production order) and FU-ATLAS-METER-READINGS (L055 with the L056, L072, L080 and L084 amendments; the counters of the shop's own copiers and printers).",
+      "followups-r2.json supersedes followups.json, and it was checked against the L084 followups-r2.json; the r2 reviews passed it.",
+      "Cites were checked at origin/main a34a5d716d."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers passed r1 review with minor findings and were reissued as r2; each entry keeps its r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "One new follow-up, FU-ATLAS-QUANTITY-PRICE-BREAKS: prices can vary by customer tier, but not by quantity. Amendments, as followups-r2 lists them: FU-ATLAS-ITEM-VALUATION, FU-ATLAS-PROPERTY-LISTING, FU-ATLAS-PRODUCTION-ORDER and FU-ATLAS-METER-READINGS. followups-r2 supersedes followups, and it was checked against the L084 followups-r2. Cites were checked at origin/main a34a5d716d."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 168,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A099-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 170
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

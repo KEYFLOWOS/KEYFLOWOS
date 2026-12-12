@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L085",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2023.00-L085.json",
+  "sha256": "57fd95fa4abe8eaa0922367d21218604575367b723cd38b662e1a9232d8d02e0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4e35b90030dc684e4e3bf09e747a72a7c087a9627b381842ce859d3c3c5d7eff"
+ },
+ "checked": "13-2023.00 Appraisers and Assessors of Real Estate, on origin/main a34a5d716d (fetched; equals the author's read). Hashes match; lean_check LEAN_OK. O*NET against the pinned CSVs: all 28 task ids, text, Core/Supplemental type, importance (IM scale) and task_statements/task_ratings row numbers match; 13 listed Core duties, 8 Core and 7 Supplemental left out are exactly the other 15 tasks; the 13 tool rows (software_skills.csv:5116-5164) match category and example; 66 software rows; Hot rows (10) and In Demand rows (5) match; occupation_data.csv:96 and relevance.csv:96 match. Every path:line in the dossier was read with git show origin/main. Searches I ran: schema.prisma for parcel, zoning, legal description, comparable, apprais, valuation, sketch, acreage, real estate (only the exchange-rate comment; FixedAsset category 'property' at :10301 is the business's own hidden fixed asset, not a property record); contactMedia.create has one writer (crm-import.service.ts:706, createContactFromOcr) and the web function (client.ts:2026) has no caller; logCommunication (client.ts:1156) has no caller; no web page GETs a Gmail thread (compose-modal.tsx:401 only posts a reply); upload inputs in web (receipt, payment evidence, product image, logo, avatar, KEY chat, imports, business-card scan) none filed against a property, booking, quote or document, and the Capture page is a hidden module; the document-taxonomy has no appraisal or valuation type; DocumentInstance has no contact, property or quote; the generator needs operations write (documents.controller.ts:21, generate :72 has no scope of its own), the Appraiser role carries it with settings read; Approved records approvedAt only (documents.service.ts:500-506); the booking form requires a staff member (booking-form.tsx:245) and the public page posts staffId || undefined (page.tsx:966), and the dossier makes no no-resource claim; onboarding keyword match for appraisal, valuation, appraiser, valuer returns no keyword (consulting fallback); ownedEvents booking., quote., contact. each have an emitter on a v1 path and a bridge entry; the 8 missing rows (21549, 21569, 21565, 21570, 21567, 21562, 21572, 21573) each have no partial path, and the 5 partial rows (21550, 21556, 21551, 21568, 21574) describe real paths. No row counts a hidden module as coverage. Follow-ups: ITEM-VALUATION and PROPERTY-LISTING amendments checked against L008 and L057 drafts and every followups*.json in lean-L0* (no earlier amendment of either; additive); PUBLIC-BODY-SCOPE and every referenced draft id exist.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match, LEAN_OK, every O*NET fact true, every cited path:line read on origin/main a34a5d716d and the statuses are truthful: 0 covered, 5 partial, 8 missing, each missing row has no partial path. The document generator is stated as needing operations write (documents.controller.ts:21) and the Appraiser role holds operations write plus settings read. Upload wording says 'not a complete list' and the list is accurate. ownedEvents are booking., quote., contact., all with v1 emitters (bookings.service.ts:1939 and :713, commerce.service.ts:1465, crm.service.ts:989). Hidden modules (connectors, procurement not used here) are not counted as coverage.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says an appraiser who drafts reports needs operations write plus settings read 'which no invite preset gives (Staff, Admin, Front desk, Bookkeeper ...)'. Read literally this is false: the Admin preset gives admin on every module but team and connect (team/page.tsx:123-125, 151-152), including operations and settings. The intended point (no narrow preset gives just those two to a Staff-role member) is true.",
+   "fix": "Reword to: no Staff-role preset gives operations write and settings read; the Admin preset gives them with everything else, so the owner sets them per module (page.tsx:582-589)."
+  },
+  {
+   "severity": "minor",
+   "text": "The 21550 row's 'the finished report cannot be sent to the client from the product except as Gmail body text' is true for sending, but the document page also has Print and a .txt Download (documents/[instanceId]/page.tsx:702-730, 820) that the row does not mention.",
+   "fix": "Add 'it can be printed or downloaded as text' to the row."
+  },
+  {
+   "severity": "minor",
+   "text": "The 21549 search of schema.prisma lists its terms but not 'property'; FixedAsset.category can be 'property' (schema.prisma:10301) but it is a depreciation record of the business's own assets in the hidden fixed_assets module, so the conclusion stands.",
+   "fix": "Optionally name FixedAsset as checked and not a subject-property record."
+  },
+  {
+   "severity": "minor",
+   "text": "The author's follow-up checkedAgainst says lean-L084 has no followups yet; it now exists (49-9091 vending counters). It does not touch ITEM-VALUATION or PROPERTY-LISTING, so no effect on this dossier.",
+   "fix": "none"
+  }
+ ]
+}

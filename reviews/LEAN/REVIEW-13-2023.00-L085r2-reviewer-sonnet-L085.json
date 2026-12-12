@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L085",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2023.00-L085r2.json",
+  "sha256": "df1ac567dac3207069862b4148537b93688f77c5df92a5e4c2ac543aa88b2046"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c8f3ac0cf9b8467409e76fa43a7f0ebac9f7fdaa0e92064824441abe7ea2f59e"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-2023.00-L085-reviewer-sonnet-L085.json",
+  "sha256": "68ee514a6a78b6a38b56b2ac09a5ee21f92614b523bc884ccc2534ce8a1e1ae3",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of the r2 changes against the r1 minor findings, on origin/main a34a5d716d (still head); unchanged rows not re-reviewed, but a full-field diff of r1 against r2 was run",
+ "checked": "13-2023.00 r2. Hashes match, lean_check LEAN_OK. A field-by-field diff of r1 against r2 shows only: batch, the revision and timing.r2Utc blocks, the roleAccessNote, row 21550 and the Appraisal report record basis (Download and Print), and the Product cite 3470-3478 to 3470-3479 in rows 21549, 21565, 21570, 21556, 21551, 21567; no field removed, no string truncated, O*NET fields, ownedEvents, roleAccess, approvals untouched. Verified on main: ADMIN preset is admin on all but team at write (team/page.tsx:124); STAFF_DENIED settings, team, ai (:114) and Staff operations read; Front desk bookings and crm, Bookkeeper revenue and expenses (:153-165); Product ends at sku on :3479; document page handleDownload (:702) builds a .txt, Download button :1119, Print posts drive/businesses/:businessId/export-html (:820-840, button :1128); that route (google-drive.controller.ts:264-272) has only AuthGuard and BusinessGuard, and the class decorator @HiddenModuleWrites('connectors','operations') at :29 adds operations write to POST handlers, so Print needs operations write and no Drive connection; the 21550 row stays partial and its absolute is now qualified. followups-r2.json hash matches; its ITEM-VALUATION and PROPERTY-LISTING amendments are unchanged and still additive.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Both r1 minors are fixed and true: roleAccessNote now says only Admin gives operations write plus settings read and names why that is too wide; the 21550 row and report record name Download (.txt) and Print with correct cites and the operations-write requirement for Print. The Product range fix is correct (:3479 is sku). Nothing else moved.",
+   "fix": "none"
+  }
+ ]
+}

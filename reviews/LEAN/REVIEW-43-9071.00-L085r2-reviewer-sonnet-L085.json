@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L085",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9071.00-L085r2.json",
+  "sha256": "c8214f281d1aed58e05246e4db78f7179f0daea4ccbd8a5317a3d77576d14abe"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c8f3ac0cf9b8467409e76fa43a7f0ebac9f7fdaa0e92064824441abe7ea2f59e"
+ },
+ "priorReview": {
+  "file": "REVIEW-43-9071.00-L085-reviewer-sonnet-L085.json",
+  "sha256": "53844c586614b7c988cba083dc223b3042e54a081b69b328fda353c6a94a21fb",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of the r2 changes against the r1 minor findings, on origin/main a34a5d716d (still head); unchanged rows not re-reviewed, but a full-field diff of r1 against r2 was run",
+ "checked": "43-9071.00 r2. Hashes match, lean_check LEAN_OK. A field-by-field diff of r1 against r2 shows only: batch, the revision and timing.r2Utc blocks, Product.price cite 3473 to 3474 (Price list record and row 13291), Product range 3470-3478 to 3470-3479 (rows 13296, 13304), and the follow-up text of rows 13300 (METER-READINGS now L056, L072, L080 and L084) and 13298 (EQUIPMENT-REGISTER adds L084); nothing removed or truncated, O*NET fields, gaps statuses, roleAccess, ownedEvents untouched. Verified: schema.prisma:3474 is price and :3479 is sku; /home/user/work/lean-L084/followups-r2.json (sha256 starts f1b0a893) exists and holds an L084 amendment of FU-ATLAS-METER-READINGS (counter reset or replaced on a repair with last and opening values, own vending machines) and of FU-ATLAS-EQUIPMENT-REGISTER (L017 fault log and out-of-service status per machine), so both parentheticals in rows 13300 and 13298 are accurate. followups-r2.json: price cite now :3474, check now covers lean-L084 followups-r2.json, METER-READINGS amendment gains the L084 reset sentence; the QUANTITY-PRICE-BREAKS row, PRODUCTION-ORDER and other amendments are otherwise unchanged and still additive; L084's own new row FU-ATLAS-COMPLIANCE-OBLIGATIONS is unrelated to price breaks.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All r1 minors that concerned content are fixed: Product.price :3474, the L084 amendments named in rows 13300 and 13298 and in followups-r2. The Asset Registry read-scope minor was optional and is unchanged; the conclusion stands.",
+   "fix": "none"
+  }
+ ]
+}

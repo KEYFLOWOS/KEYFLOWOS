@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L085",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-9071.00-L085.json",
+  "sha256": "db723ccb0f1319309ca7c969fe9ac58683b05ad84cef6d774eecb42a135b22a5"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4e35b90030dc684e4e3bf09e747a72a7c087a9627b381842ce859d3c3c5d7eff"
+ },
+ "checked": "43-9071.00 Office Machine Operators, Except Computer, on origin/main a34a5d716d. Hashes match; lean_check LEAN_OK. O*NET against the pinned CSVs: all 18 task ids, text, type and importance (Incumbent ratings 07/2017) and row numbers match; the 8 listed Core duties plus 8 Core and 2 Supplemental left out equal the 18 tasks; the 9 tool rows (software_skills.csv:28378-28391) match, 14 software rows, 11 Hot rows and no In Demand row match; occupation_data.csv:693 and relevance.csv:693 match. Every path:line read with git show origin/main. Verified: Purchase Orders tab belongs to hidden procurement (v1-modules.ts:673 note names the Inventory tab) and the Spreadsheets/Sheets stock sync needs the hidden connectors module (v1-modules.ts:488; google-drive.service.ts:1555 writes the stock movement), and neither counts as coverage; store checkout and Quick sale are the deferred 'store' module (v1-modules.ts:356-372) and the Free plan has warehouses 0 (plans.ts:357); invoice needs a contact (schema.prisma:3633, new/page.tsx:180); whole-unit check for tracked products (commerce.service.ts:888-897); Revenue by Service/Product counts PAID invoices only (revenue-reporting.service.ts:661-668); onboarding: 'print shop' matches retail via 'shop', 'photocopy service' and 'printing and photocopying' match photography via 'photo', 'copy centre', 'printing', 'reprographics' match nothing; BusinessAsset has provider, identifier, expiresAt and no reading, writes need content scope (business-assets.controller.ts:19, a different table from the hidden Assets library); ownedEvents invoice. (commerce.service.ts:1227, bridge :75) and contact. (crm.service.ts:989, bridge :34) have v1 emitters, inventory./expense./bill. are correctly not claimed. The dossier has no payment-terms, resource-booking, Gmail-formatting, formatting or status absolutes. Uploads are listed as 'not a complete list' and are accurate. Quantity price breaks: Product.price and ProductTierPrice only (RETAIL, WHOLESALE, VIP, DISTRIBUTOR; pricing.service.ts:13), price lookup takes product and contact only (commerce.controller.ts:445-463), schema.prisma has no minQuantity, price break, bulk or fromQuantity field (only tier, ProductVariant, PromoCode, which are not quantity steps), no code outside docs matches price break or quantity discount; WORK-LEDGER (361 follow_ups, FU-TIER-* are tier-price review rows) and every lean-L0* followups file have no price-break row (L055 and L080 only mention per-page billing). PRODUCTION-ORDER amendment is additive to L046 r2, L076 and L083 (none names a copy job); METER-READINGS amendment is additive to L055, L056, L072, L080 (own machines' counters against pages billed; L084 vending counters is a different subject).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match, LEAN_OK, O*NET facts true, every cite read on origin/main a34a5d716d, statuses truthful: 0 covered, 6 partial, 2 missing (13297 and 13304; neither has a partial path, since no upload is filed against a job and no record holds a master). The Purchase Orders tab and the Sheets sync are gated by the v1 hidden modules and not counted. ownedEvents invoice. and contact. have v1 emitters. FU-ATLAS-QUANTITY-PRICE-BREAKS is new and its 'prices vary only by customer tier' claim is true on main.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Product.price is cited as schema.prisma:3473 in the 13291 row, the Price list record and the FU-ATLAS-QUANTITY-PRICE-BREAKS row; line 3473 is Product.description and price is :3474 (the 3470-3478 range cited elsewhere is right).",
+   "fix": "Change :3473 to :3474."
+  },
+  {
+   "severity": "minor",
+   "text": "The 13298 row says the operator only reads the Asset Registry because the Staff preset gives content read. In fact the business-assets GET routes carry no module scope at all (business-assets.controller.ts:19-31, class guards AuthGuard and BusinessGuard only); only writes need content write via HiddenModuleWrites. The conclusion (operator reads, owner writes) stands.",
+   "fix": "Optional: say the list is open to any member and only writes need content write."
+  },
+  {
+   "severity": "minor",
+   "text": "The author's follow-up checkedAgainst says lean-L084 has no followups yet; it now exists with a METER-READINGS amendment for vending machine counters. It does not overlap the copier counters here, but the L085 note could say it should share counter kinds with L084 as well as L080.",
+   "fix": "Add L084 to the 'share counter kinds' sentence."
+  }
+ ]
+}
