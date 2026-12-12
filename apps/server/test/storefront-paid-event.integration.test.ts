@@ -2345,7 +2345,7 @@ describe('V1-18 storefront paid-event integrity (real database, real event bus)'
       const order = await createdPaid(T2N.drop);
       await drain();
       expect(routers.routeOrder, 'both routers reached the routing engine').toHaveBeenCalledTimes(2);
-      expect((await supplierPOs(order.orderNumber)).map((po: any) => po.total), 'one supplier PO').toEqual([25]);
+      expect((await supplierPOs(order.orderNumber)).map((po: any) => Number(po.total)), 'one supplier PO').toEqual([25]);
       expect(await routesOf(order.id), 'one DROPSHIP route').toEqual(['DROPSHIP:PO_RAISED']);
       expect(held.arrivals(), 'one router created routes').toBe(1);
     } finally {

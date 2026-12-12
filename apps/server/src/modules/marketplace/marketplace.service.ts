@@ -1838,7 +1838,7 @@ export class MarketplaceService {
     const total = subtotal + shippingCost + taxAmount;
     if (!Number.isFinite(total)) throw new BadRequestException('Purchase order total must be a finite number; nothing was saved');
 
-    return this.prisma.client.purchaseOrder.create({
+    const created = await this.prisma.client.purchaseOrder.create({
       data: {
         businessId,
         poNumber,
@@ -1856,6 +1856,13 @@ export class MarketplaceService {
         notes: data.notes,
       },
     });
+    return {
+      ...created,
+      subtotal: Number(created.subtotal),
+      shippingCost: Number(created.shippingCost),
+      taxAmount: Number(created.taxAmount),
+      total: Number(created.total),
+    };
   }
 
   async getPurchaseOrders(businessId: string, filters?: { status?: string }, page = 1, pageSize = 50) {
@@ -1875,7 +1882,19 @@ export class MarketplaceService {
       this.prisma.client.purchaseOrder.count({ where }),
     ]);
 
-    return { data, total, page, pageSize, totalPages: Math.ceil(total / pageSize) };
+    return {
+      data: data.map((po) => ({
+        ...po,
+        subtotal: Number(po.subtotal),
+        shippingCost: Number(po.shippingCost),
+        taxAmount: Number(po.taxAmount),
+        total: Number(po.total),
+      })),
+      total,
+      page,
+      pageSize,
+      totalPages: Math.ceil(total / pageSize),
+    };
   }
 
   async updatePurchaseOrder(businessId: string, poId: string, data: any) {
@@ -1905,10 +1924,17 @@ export class MarketplaceService {
       updateData.expectedDelivery = new Date(data.expectedDelivery);
     }
 
-    return this.prisma.client.purchaseOrder.update({
+    const updated = await this.prisma.client.purchaseOrder.update({
       where: { id: poId },
       data: updateData,
     });
+    return {
+      ...updated,
+      subtotal: Number(updated.subtotal),
+      shippingCost: Number(updated.shippingCost),
+      taxAmount: Number(updated.taxAmount),
+      total: Number(updated.total),
+    };
   }
 
   async advancePurchaseOrderStatus(
@@ -2955,7 +2981,7 @@ export class MarketplaceService {
     // products with stock rows, not total stock rows across warehouses.
     const totalSKUs = new Set(inventory.map((inv) => inv.productId)).size;
     const totalStockValue = inventory.reduce((sum, inv) => {
-      const costPerUnit = inv.costPerUnit ?? (inv.product?.costProfile?.landedCostEstimate != null ? Number(inv.product.costProfile.landedCostEstimate) : 0);
+      const costPerUnit = inv.costPerUnit != null ? Number(inv.costPerUnit) : (inv.product?.costProfile?.landedCostEstimate != null ? Number(inv.product.costProfile.landedCostEstimate) : 0);
       return sum + (inv.quantity * costPerUnit);
     }, 0);
     const belowReorderCount = inventory.filter(inv => inv.reorderAt !== null && inv.quantity <= (inv.reorderAt ?? 0)).length;
@@ -3188,7 +3214,7 @@ export class MarketplaceService {
       Reserved: inv.reserved,
       Available: inv.quantity - inv.reserved,
       'Reorder Level': inv.reorderAt ?? '',
-      'Cost Per Unit': inv.costPerUnit ?? (inv.product?.costProfile?.landedCostEstimate != null ? Number(inv.product.costProfile.landedCostEstimate) : ''),
+      'Cost Per Unit': inv.costPerUnit != null ? Number(inv.costPerUnit) : (inv.product?.costProfile?.landedCostEstimate != null ? Number(inv.product.costProfile.landedCostEstimate) : ''),
       Currency: inv.currency,
       Status: inv.quantity <= 0 ? 'Out of Stock' : (inv.reorderAt && inv.quantity <= inv.reorderAt ? 'Low Stock' : 'In Stock'),
     }));

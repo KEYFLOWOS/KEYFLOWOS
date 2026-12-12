@@ -111,27 +111,27 @@ export class AiUsageAdminController {
       totals: {
         calls: totalAgg._count,
         creditsUsed: totalAgg._sum.creditsUsed ?? 0,
-        estimatedCost: Math.round((totalAgg._sum.estimatedCost ?? 0) * 100) / 100,
+        estimatedCost: Math.round(Number(totalAgg._sum.estimatedCost ?? 0) * 100) / 100,
         totalTokens: totalAgg._sum.totalTokens ?? 0,
       },
       topBusinesses: topBusinesses.map((b) => ({
         businessId: b.businessId,
         credits: b._sum.creditsUsed ?? 0,
         calls: b._count,
-        cost: Math.round((b._sum.estimatedCost ?? 0) * 100) / 100,
+        cost: Math.round(Number(b._sum.estimatedCost ?? 0) * 100) / 100,
       })),
       byFeature: byFeature.map((f) => ({
         feature: f.feature,
         credits: f._sum.creditsUsed ?? 0,
         calls: f._count,
-        cost: Math.round((f._sum.estimatedCost ?? 0) * 100) / 100,
+        cost: Math.round(Number(f._sum.estimatedCost ?? 0) * 100) / 100,
       })),
       byProvider: byProvider.map((p) => ({
         provider: p.provider,
         credits: p._sum.creditsUsed ?? 0,
         calls: p._count,
         tokens: p._sum.totalTokens ?? 0,
-        cost: Math.round((p._sum.estimatedCost ?? 0) * 100) / 100,
+        cost: Math.round(Number(p._sum.estimatedCost ?? 0) * 100) / 100,
       })),
       alerts: { total: totalAlerts, unnotified: unnotifiedAlerts },
     };
@@ -199,7 +199,7 @@ export class AiUsageAdminController {
       today: {
         calls: totalCalls,
         creditsUsed: recentLogsAgg._sum.creditsUsed ?? 0,
-        estimatedCost: Math.round((recentLogsAgg._sum.estimatedCost ?? 0) * 100) / 100,
+        estimatedCost: Math.round(Number(recentLogsAgg._sum.estimatedCost ?? 0) * 100) / 100,
         errors: errorLogs,
         errorRate: Math.round(errorRate * 10000) / 10000,
       },

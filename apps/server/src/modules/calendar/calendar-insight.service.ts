@@ -117,7 +117,7 @@ export class CalendarInsightService {
       startAt: e.startAt.toISOString(),
       endAt: e.endAt?.toISOString() ?? null,
       priority: e.priority,
-      amount: e.amount,
+      amount: e.amount != null ? Number(e.amount) : null,
     }));
     const conflictSummary = conflicts.slice(0, 10).map((c) => ({
       kind: c.kind,

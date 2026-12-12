@@ -1781,10 +1781,10 @@ export class FulfillmentRoutingService {
             // not-priced rather than blowing away an established cost).
             // W11-PO-LINES: unitCost is the line's Number(unitCost) when finite and above 0, read once
             // (receivedStockLines), else undefined.
-            let nextCostPerUnit = existing.costPerUnit ?? null;
+            let nextCostPerUnit: number | null = existing.costPerUnit != null ? Number(existing.costPerUnit) : null;
             if (unitCost !== undefined) {
               const oldQty = Math.max(existing.quantity, 0);
-              const oldCost = existing.costPerUnit ?? 0;
+              const oldCost = existing.costPerUnit != null ? Number(existing.costPerUnit) : 0;
               const denom = oldQty + qty;
               nextCostPerUnit = denom > 0
                 ? (oldQty * oldCost + qty * unitCost) / denom
@@ -1887,12 +1887,18 @@ export class FulfillmentRoutingService {
         poNumber: updatedPO.poNumber,
         supplierName: updatedPO.supplierName,
         items: poItems,
-        total: updatedPO.total,
+        total: Number(updatedPO.total),
         currency: updatedPO.currency,
       } as PurchaseOrderReceivedPayload);
     }
 
-    return updatedPO;
+    return {
+      ...updatedPO,
+      subtotal: Number(updatedPO.subtotal),
+      shippingCost: Number(updatedPO.shippingCost),
+      taxAmount: Number(updatedPO.taxAmount),
+      total: Number(updatedPO.total),
+    };
   }
 
   async activatePreorderRoute(businessId: string, routeId: string): Promise<any> {

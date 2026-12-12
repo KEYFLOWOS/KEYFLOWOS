@@ -476,12 +476,12 @@ export class ExpensePostingService {
       if (rows.length === 0) continue;
       const totalQty = rows.reduce((s, r) => s + Math.max(r.quantity, 0), 0);
       if (totalQty > 0) {
-        const wsum = rows.reduce((s, r) => s + Math.max(r.quantity, 0) * (r.costPerUnit ?? 0), 0);
+        const wsum = rows.reduce((s, r) => s + Math.max(r.quantity, 0) * Number(r.costPerUnit ?? 0), 0);
         costByProduct.set(pid, wsum / totalQty);
       } else {
         // No on-hand stock — average the per-warehouse cost rows we do
         // have so a freshly-stocked-then-fully-sold product still posts.
-        const avg = rows.reduce((s, r) => s + (r.costPerUnit ?? 0), 0) / rows.length;
+        const avg = rows.reduce((s, r) => s + Number(r.costPerUnit ?? 0), 0) / rows.length;
         costByProduct.set(pid, avg);
       }
     }

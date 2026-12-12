@@ -2059,11 +2059,11 @@ export class ModelGatewayService {
 
     const byProvider: Record<string, number> = {};
     for (const row of byProviderRaw as any[]) {
-      byProvider[row.provider] = row._sum?.estimatedCost ?? 0;
+      byProvider[row.provider] = Number(row._sum?.estimatedCost ?? 0);
     }
 
     return {
-      total: totalAgg._sum.estimatedCost ?? 0,
+      total: Number(totalAgg._sum.estimatedCost ?? 0),
       byProvider,
     };
   }

@@ -481,7 +481,7 @@ export class EffectiveAuthorityResolver {
         return {
           grantId: r.id,
           scope: r.scope,
-          maxAmount: r.maxAmount ?? null,
+          maxAmount: r.maxAmount != null ? Number(r.maxAmount) : null,
           validUntil: r.validUntil ?? null,
           grantorStatus: 'legacy_unresolvable_grantor' as const,
           grantorMembershipId: null,
@@ -497,7 +497,7 @@ export class EffectiveAuthorityResolver {
       return {
         grantId: r.id,
         scope: r.scope,
-        maxAmount: r.maxAmount ?? null,
+        maxAmount: r.maxAmount != null ? Number(r.maxAmount) : null,
         validUntil: r.validUntil ?? null,
         grantorStatus: bounded ? ('active_grantor' as const) : ('grantor_no_longer_grantable' as const),
         grantorMembershipId: r.grantorId,

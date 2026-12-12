@@ -210,12 +210,12 @@ export class TimelineService {
     end.setHours(23, 59, 59, 999);
 
     const prefilter = activityPrefilter(viewer);
-    const rows: Array<{ revenueImpact?: number | null }> = await (this.prisma.client as any).activity.findMany({
+    const rows: Array<{ revenueImpact?: number | { toNumber(): number } | null }> = await (this.prisma.client as any).activity.findMany({
       where: { businessId, occurredAt: { gte: start, lte: end }, ...(prefilter.length ? { AND: prefilter } : {}) },
       orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }],
     });
     const events = await filterVisibleActivity(this.prisma, viewer, rows);
-    const revenueImpact = events.reduce((sum, e) => sum + (typeof e.revenueImpact === 'number' ? e.revenueImpact : 0), 0);
+    const revenueImpact = events.reduce((sum, e) => sum + (e.revenueImpact != null ? Number(e.revenueImpact) : 0), 0);
 
     return {
       date: start.toISOString(),

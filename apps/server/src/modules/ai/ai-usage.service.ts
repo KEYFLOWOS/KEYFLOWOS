@@ -596,7 +596,7 @@ export class AiUsageService {
     ]);
 
     const creditsUsed = usageAgg._sum.creditsUsed ?? 0;
-    const totalEstimatedCost = totalCostAgg._sum.estimatedCost ?? 0;
+    const totalEstimatedCost = Number(totalCostAgg._sum.estimatedCost ?? 0);
 
     const overageCredits = isUnlimited ? 0 : Math.max(0, creditsUsed - limit);
     const currency = sub.subscription?.currency || 'TTD';
@@ -607,7 +607,7 @@ export class AiUsageService {
       feature: f.feature,
       credits: f._sum.creditsUsed ?? 0,
       calls: f._count,
-      cost: Math.round((f._sum.estimatedCost ?? 0) * 100) / 100,
+      cost: Math.round(Number(f._sum.estimatedCost ?? 0) * 100) / 100,
     }));
 
     let budget: BudgetStatus | undefined;
@@ -661,7 +661,7 @@ export class AiUsageService {
       this.prisma.client.aiUsageLog.count({ where: { businessId } }),
     ]);
 
-    return { logs, total, limit, offset };
+    return { logs: logs.map((l) => ({ ...l, estimatedCost: Number(l.estimatedCost) })), total, limit, offset };
   }
 
   async getProviderStats(businessId: string) {
@@ -701,7 +701,7 @@ export class AiUsageService {
         provider: p.provider,
         calls: p._count,
         credits: p._sum.creditsUsed ?? 0,
-        cost: Math.round((p._sum.estimatedCost ?? 0) * 100) / 100,
+        cost: Math.round(Number(p._sum.estimatedCost ?? 0) * 100) / 100,
         tokens: p._sum.totalTokens ?? 0,
         avgLatencyMs: Math.round(p._avg.latencyMs ?? 0),
         budget: providerBudgetMap.get(p.provider as AiProvider) || null,

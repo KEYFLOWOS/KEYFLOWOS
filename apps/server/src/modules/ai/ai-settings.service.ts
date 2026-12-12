@@ -54,7 +54,7 @@ export class AiSettingsService {
         granteeType: g.granteeType,
         granteeId: g.granteeId,
         scope: g.scope,
-        maxAmount: g.maxAmount,
+        maxAmount: g.maxAmount != null ? Number(g.maxAmount) : null,
         validFrom: g.validFrom,
         validUntil: g.validUntil,
         revokedAt: g.revokedAt,

@@ -58,7 +58,12 @@ export class OpportunityService {
       refId: opp.id,
       title: `New opportunity: ${opp.title}`,
       body: opp.description.slice(0, 240),
-      metadata: { type: opp.type, budgetMin: opp.budgetMin, budgetMax: opp.budgetMax, currency: opp.currency },
+      metadata: {
+        type: opp.type,
+        budgetMin: opp.budgetMin != null ? Number(opp.budgetMin) : null,
+        budgetMax: opp.budgetMax != null ? Number(opp.budgetMax) : null,
+        currency: opp.currency,
+      },
     }).catch(() => {});
 
     return opp;
