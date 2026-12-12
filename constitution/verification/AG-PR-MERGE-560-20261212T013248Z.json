@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-12T01:32:48Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 560,
+  "prTitle": "LC-D41 Wave 36a (EG-014): Remove 8 dead ModelGatewayService injections & shrink ratchet 38 -> 25",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/560",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave36a-remove-8-dead-model-gateway-injections-eg014",
+  "headRefOid": "095901b8ef369d71440b313278be6c8c1afb4835",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

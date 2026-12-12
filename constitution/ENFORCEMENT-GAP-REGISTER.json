@@ -177,8 +177,8 @@
    "chapter": "C06.19",
    "ruleRef": "RND-P / LIB-01204 / LC-D41",
    "title": "Single Metered AI Gateway Door (Eliminate Direct ModelGatewayService Callers)",
-   "evidence": "MERGED onto origin/main in PR #526 (shrink-only cap 49), PR #534 (a16d85ab2, MeteredAiGatewayFacade live on main), and PR #552 (24ecc082f, receipt AG-PR-MERGE-552-20261211T160412Z.json: removed 11 dead unused ModelGatewayService injections, shrinking directModelGatewayCallers cap 49 -> 38).",
-   "fixToEnforceInCode": "Route remaining 38 live ModelGatewayService callers through MeteredAiGatewayFacade and drive cap 38 -> 0."
+   "evidence": "MERGED onto origin/main in PR #526 (shrink-only cap 49), PR #534 (a16d85ab2, MeteredAiGatewayFacade live on main), PR #552 (24ecc082f, -11 dead injections -> 38), and PR #560 (bdb9d351e, receipt AG-PR-MERGE-560-20261212T013248Z.json: removed 8 more dead unused ModelGatewayService injections + comment stripping in ratchet, shrinking directModelGatewayCallers cap 38 -> 25, with only 19 live callers remaining; Waves 36b #567 and 36c #568 open).",
+   "fixToEnforceInCode": "Route remaining 19 live ModelGatewayService callers (Waves 36b/36c/36d/36e) through AiUsageService and drive live callers 19 -> 0."
   },
   {
    "id": "EG-015",
