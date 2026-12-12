@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L056",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-2021.00-L056.json",
+  "sha256": "fc08a3b0c80a3ff9d31ba10391d8937f59d04858e7175ed328d01b28e9dd980f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "230b728210a7b82e3fb4446b42ab26acb59c5ef767414de403c0c481c3acce84"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified independently: hashes match; lean_check LEAN_OK; all 6 selected tasks and 8 excluded tasks (ids, types, importances, rows), the 6 tools rows (software_skills.csv:26759-26767, Office In Demand at 26762, the three left out are Handheld device, Windows, PowerPoint) and the description (occupation_data.csv:644) are exact. Each of the eight excluded tasks (13246, 13247, 13245, 13256, 13250, 13253, 13254, 13255) is stated with a reason, and each is reasonable: switchboard, paging, collect-call, line interruption, relay and emergency placing are equipment or carrier work; promoting products is spoken with the sale left to a quote or invoice at revenue write. Product claims hold: the contact page Call button is a bare tel: link and WhatsApp a wa.me link through buildWhatsAppLink, with no onClick or logging (contact-detail-header.tsx:446-470); the log-communication route (crm.controller.ts:1675-1697) has a web client function (client.ts:1156) that no page calls; CallLog has no direction, number or charge and sits in hidden Call tasks; contact search is case-insensitive substring only over names, email, phone, company, segment, tag and normalised phone (contact-filters.helper.ts:127-141), no city or address, and the list route takes no city parameter (crm.controller.ts:511-544); name distance (Levenshtein) is used only by duplicate detection; no fuzzy search exists elsewhere in web or server. Credit note, invoice edit and refund are revenue write with no approval step (finance.controller.ts:1597-1599, commerce.controller.ts:1112, 2230-2232). Front desk preset is bookings write plus crm read (team/page.tsx:153-159). KEY voice, WhatsApp Cloud inbox, message intake inbox and KEY flows are hidden. The Gmail composer is correctly cited as rich text (email-editor.tsx:146-170). ownedEvents contact. is emitted (crm.service.ts:989, 1505) and bridged; crm.contact_event.logged has no bridge pattern. Statuses (all partial) and licensing (UNVERIFIED) are honest.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "buildContactWhere does have a city filter (contact-filters.helper.ts:209) used by smart lists in the hidden Campaigns module (crm-lists.service.ts:131); no v1 route or screen passes it. The dossier's claim (search box and list route cannot search by city) is true for v1; item (3) of FU-ATLAS-CONTACT-SEARCH-SPELLING could say the helper already supports a city term.",
+   "fix": "Optional wording in the follow-up note."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement cites v1-modules.ts:781-804, 201-208 in the order WhatsApp Cloud then inbox; the inbox is at 781 and WhatsApp Cloud at 201. Both are cited and hidden.",
+   "fix": "Swap order at the next revision."
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A071-r1",
+  "ledgerSequence": "A071",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L056",
+  "timestampUtc": "2026-12-12T08:44:49Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L056",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-3013.00",
+    "43-2021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-3013.00",
+      "title": "Facilities Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L056",
+      "authorBatch": "L056",
+      "payload": {
+        "file": "LEAN-11-3013.00-L056.json",
+        "sha256": "a6b4187b9b1f0c960421bc6a95ba40e1725abfbab7cc3ec044df227d2d5a42ef",
+        "bytes": 33828,
+        "driveFileId": "1KFkocKIouGKmToEs8StvmG2gjGhBtP-r",
+        "receiptFile": "LEAN-11-3013.00-L056-receipt.json",
+        "receiptSha256": "c471669c58bb9ac6f7f15cb4d686b784fa1684c987826efce806876c6da8f416",
+        "receiptDriveFileId": "1jlQ6zzlas5jgLq_SvJgxGy4OSSjJlOJ-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L056",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3013.00-L056-reviewer-sonnet-L056.json",
+        "sha256": "54b992a7efb6eebf8440507f41119eae5c3249cd9f678b03b0face2af7a98c5d",
+        "branchPath": "reviews/LEAN/REVIEW-11-3013.00-L056-reviewer-sonnet-L056.json",
+        "driveFileId": "15evqsju9O9OkP4qOcWyJgoDHdkoj-8su",
+        "receiptSha256": "a907ec9c72d0ac9d6c49a079248ff66d1e192e30e0d3d7f25aa1adeb0fc3fa10",
+        "receiptDriveFileId": "123K6SKC1deyZ0_tfUyk8QVhRHWHRHfwB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: the Asset Registry field list (records basis, row 21278, the FU-ATLAS-EQUIPMENT-REGISTER amendment) leaves out url; the form and BusinessAsset also have a url field (asset-registry-panel.tsx:287-295). The conclusion (no location, condition, interval or history) is unaffected. Fix at the next revision."
+        ]
+      }
+    },
+    {
+      "id": "43-2021.00",
+      "title": "Telephone Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L056",
+      "authorBatch": "L056",
+      "payload": {
+        "file": "LEAN-43-2021.00-L056.json",
+        "sha256": "fc08a3b0c80a3ff9d31ba10391d8937f59d04858e7175ed328d01b28e9dd980f",
+        "bytes": 23250,
+        "driveFileId": "1Rfz0pNzf-MXkkCkFL2klLbxPEWr72-Nk",
+        "receiptFile": "LEAN-43-2021.00-L056-receipt.json",
+        "receiptSha256": "ad437fe120953aafe10ac42f3300c251dbeee3beb1adbcc1c9a7aae30d7380a1",
+        "receiptDriveFileId": "1fpld7R8luT2yrA_pQbundcRsmSHEoM03"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L056",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-2021.00-L056-reviewer-sonnet-L056.json",
+        "sha256": "a76b7a8c9d3d16de450e8c61fbd28cddd665ab57035b80275567030f052650c9",
+        "branchPath": "reviews/LEAN/REVIEW-43-2021.00-L056-reviewer-sonnet-L056.json",
+        "driveFileId": "1bxAmS5s82rf2b1fy0SM7twl6lQ3uDccd",
+        "receiptSha256": "503e6ee4848e210f1534d649a0334cb701994bcd0b36a526b830b3c4c4c92623",
+        "receiptDriveFileId": "1qFEwiN3X2NkD2qRWu7VTqX3fjx3z9syN",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Reviewer minor note: a city filter exists (buildContactWhere, contact-filters.helper.ts:209), but only the hidden Campaigns smart lists use it (crm-lists.service.ts:131); no v1 route or screen passes it, so the dossier's claim that search cannot find a contact by city holds for v1.",
+          "Reviewer minor note: two cite lines in the scopeStatement are in swapped order: the inbox (v1-modules.ts:781-804) and WhatsApp Cloud (v1-modules.ts:201-208) entries. Both are cited and hidden. Swap at the next revision."
+        ],
+        "productNotes": "The contact page's Call (tel:) and WhatsApp (wa.me) buttons record nothing (contact-detail-header.tsx:446-470), and the log-communication client function (client.ts:1156) has no page caller.",
+        "scope": "Eight equipment and carrier tasks stay out of product scope (13246, 13247, 13245, 13256, 13250, 13253, 13254, 13255), each with its reason in the dossier."
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L056-followups.json",
+    "sourceFile": "followups.json (batch folder L056)",
+    "sha256": "230b728210a7b82e3fb4446b42ab26acb59c5ef767414de403c0c481c3acce84",
+    "driveFileId": "17er-pTEfKvedcziyXwu00KKkf37ZLULS",
+    "receiptSha256": "78d320f603d0163e12751444f99d634f1ce135dc5ec49b2247675510244f3577",
+    "receiptDriveFileId": "11nlbC8w0yXNNUEpQ0z7ppvM16y3QWxqn",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "FU-ATLAS-SPACE-REGISTER and FU-ATLAS-CONTACT-SEARCH-SPELLING were verified new.",
+      "Reviewer minor note on FU-ATLAS-CONTACT-SEARCH-SPELLING: item (3) could say the helper already supports a city term (contact-filters.helper.ts:209), used only by the hidden Campaigns smart lists.",
+      "Product note from 43-2021.00: the contact page's Call (tel:) and WhatsApp (wa.me) buttons record nothing, and the log-communication client function has no page caller."
+    ]
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 110,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A070-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 112
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

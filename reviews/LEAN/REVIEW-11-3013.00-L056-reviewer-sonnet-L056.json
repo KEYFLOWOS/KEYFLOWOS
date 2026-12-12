@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L056",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3013.00-L056.json",
+  "sha256": "a6b4187b9b1f0c960421bc6a95ba40e1725abfbab7cc3ec044df227d2d5a42ef"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "230b728210a7b82e3fb4446b42ab26acb59c5ef767414de403c0c481c3acce84"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified independently on origin/main 9f09892fa7 and the pinned CSVs: hashes match; lean_check LEAN_OK; all 11 tasks (ids, text, Core/Supplemental type, importances, task_statements.csv:219-229 and task_ratings rows) and the 10 tools rows exact; 49 software rows (754-802); In Demand rows 778, 780-782, 788 correct. Every path:line cite was re-read: statuses (all partial) are truthful and no capability is called usable that v1 hides (Projects, budgets, Contracts, fixed assets, procurement, Goals, Evidence, Flows, Helpdesk all in V1_HIDDEN_MODULES). Absolute claims checked and hold: no facility/room/lease model in schema.prisma; CalendarEvent has no recurrence field; the Asset Registry (Business Genome tab, reached from the /app/genome hub quick launcher) holds name, provider, url, identifier, owner and expiry with status ACTIVE|PENDING|EXPIRED|ARCHIVED, written at content write via HiddenModuleWrites; a room as a staffless Service is the bookable resource (bookings.service.ts:1373, book/[slug]/page.tsx:966, booking-form.tsx:245) and the dossier says so; document generation correctly at operations write (documents.controller.ts:21); Free plan warehouses 0 (plans.ts:357); bill pay expenses write only (bills.controller.ts:51-56); general approval request needs operations write unless a typed module applies, approvers typed as member IDs (approvals/page.tsx:146-155, 398); stock reason codes (inventory-command-center.tsx:1966-1971) and no sold/donated code; no v1 upload against a contact, place or document (uploads are receipts, payment evidence, avatar, logo, social). Plan items 6519, 6587, 6725, 17668, 17698, 17728, 17972 exist. ownedEvents bill. and expense. have real emitters (expenses.service.ts:687, 692, 894) and bridge patterns; asset.* correctly excluded (temporal stream / hidden library). roleAccess, approvals (null limits, author judgement stated) and licensing (UNVERIFIED) are honest. FU references (L001, L002, L003, L004, L011, L012, L013, L038, L039, research drafts) all exist.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Asset Registry field list says 'name, provider, identifier, owner and expiry only' (records basis, 21278 row, EQUIPMENT-REGISTER amendment); the form and BusinessAsset also have a url field (asset-registry-panel.tsx:287-295). The conclusion (no location, condition, interval, history) is unaffected.",
+   "fix": "Add url to the field list at the next revision."
+  },
+  {
+   "severity": "minor",
+   "text": "Expense carries contactId, serviceId and tags (schema.prisma Expense), so a utility bill could be tied to a client or room-service today; the METER-READINGS amendment says only 'no quantity', which stays true.",
+   "fix": "Optional: mention in a later amendment."
+  }
+ ]
+}
