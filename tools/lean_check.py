@@ -22,6 +22,38 @@ import csv, json, os, re, sys
 SCHEMA = "peopleworks.atlas.lean-dossier.v1"
 CITE = re.compile(r"[\w./-]+\.\w+:\d+")
 TT = {"VERIFIED", "PARTLY_VERIFIED", "UNVERIFIED", "PARTLY_VERIFIED_IN_PRODUCT_ONLY"}
+VALID_MECHANISMS = {f"M{i:02d}" for i in range(1, 13)} | {f"MECH:M{i:02d}" for i in range(1, 13)}
+MECHANISM_CUTOFF_BATCH = 165  # LC-D53c: forward-only from L165+ so active L150-L164 batches never break
+
+
+def _lean_batch_num(d):
+    raw = str(d.get("batch") or d.get("authorBatch") or "")
+    m = re.search(r"L(\d+)", raw)
+    return int(m.group(1)) if m else None
+
+
+def check_lean_mechanisms(d, require_mechanisms=False):
+    """LC-D53c (EG-008): validate computational mechanism (M01-M12) & M11 llmJustification on coreDuties."""
+    out = []
+    bn = _lean_batch_num(d)
+    must_have = bool(require_mechanisms or (bn is not None and bn >= MECHANISM_CUTOFF_BATCH))
+    for x in d.get("coreDuties") or []:
+        did = x.get("id")
+        mech = x.get("mechanism")
+        if mech is None:
+            if must_have:
+                out.append(f"coreDuty {did}: missing mechanism (M01-M12 required under LC-D53c / EG-008)")
+            continue
+        if str(mech) not in VALID_MECHANISMS:
+            out.append(f"coreDuty {did}: invalid mechanism {mech!r} (must be M01-M12 or MECH:M01-MECH:M12)")
+            continue
+        if str(mech) in ("M11", "MECH:M11"):
+            just = str(x.get("llmJustification") or "").strip()
+            if len(just) < 15:
+                out.append(
+                    f"coreDuty {did}: mechanism {mech} requires llmJustification (>= 15 chars proving M01-M10 insufficient per LC-D40a / LC-D53c)"
+                )
+    return out
 
 
 def tasks_for(onet_dir, occ):
@@ -40,7 +72,7 @@ def tasks_for(onet_dir, occ):
     return out
 
 
-def problems(d, onet_dir=None):
+def problems(d, onet_dir=None, require_mechanisms=False):
     out = []
     req = lambda c, m: out.append(m) if not c else None
     req(d.get("schema") == SCHEMA, f"schema must be {SCHEMA}")
@@ -91,6 +123,7 @@ def problems(d, onet_dir=None):
     lic = d.get("licensing") or {}
     req(lic.get("required") in (True, False, "unknown") and lic.get("status") in ("VERIFIED", "UNVERIFIED"),
         "licensing needs required true|false|unknown and status VERIFIED|UNVERIFIED")
+    out.extend(check_lean_mechanisms(d, require_mechanisms=require_mechanisms))
     if onet_dir and occ[:2].isdigit():
         tk = tasks_for(onet_dir, occ)
         for x in duties:
@@ -104,11 +137,15 @@ def problems(d, onet_dir=None):
 
 def main(argv):
     onet = None
+    require_mechanisms = False
+    if "--require-mechanisms" in argv:
+        require_mechanisms = True
+        argv = [a for a in argv if a != "--require-mechanisms"]
     if "--onet" in argv:
         k = argv.index("--onet"); onet = argv[k + 1]; argv = argv[:k] + argv[k + 2:]
     rc = 0
     for f in argv:
-        ps = problems(json.load(open(f)), onet)
+        ps = problems(json.load(open(f)), onet, require_mechanisms=require_mechanisms)
         if ps:
             rc = 1
             print(f"LEAN_PROBLEMS {f}")

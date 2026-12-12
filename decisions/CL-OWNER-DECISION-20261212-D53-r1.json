@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Antigravity",
+ "timestampUtc": "2026-12-12T23:35:00Z",
+ "recordedBy": "Antigravity, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261212-D53-r1",
+ "alias": "LC-D53",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-12 America/Port_of_Spain (live, after EG-018 P0 closure PR #585)",
+   "verbatim": "Lets authorise all 3. Bring to 100%",
+   "question": "Which remaining gaps should we close to bring Living Constitution enforcement from 24/28 (85.7%) to 28/28 (100%): (1) Authorize Track 1 EG-020 (expand KeyActionBoundaryService beyond helpdesk_create_ticket and drive 114 -> 0 via LC-D42 merge train), (2) Authorize Track 2 EG-007/EG-008/EG-009 (forward-only orchestration guards with safe batch cutoff), or (3) Both Track 1 + Track 2 to 100% ENFORCED_IN_CODE?"
+  }
+ ],
+ "basis": "constitution/ENFORCEMENT-GAP-REGISTER.json",
+ "decision": {
+  "LC-D53a": "EG-020 (P1): Lift the single-capability hold on KeyActionBoundaryService (BOUNDARY_CAPABILITIES in action-envelope.ts) and migrate all remaining mutating execute/crud FLOW_TOOLS through KeyActionBoundaryService in domain-batched PRs via the LC-D42 merge train until scripts/ci/action-boundary-baseline.json shrinks 114 -> 0.",
+  "LC-D53b": "EG-007 (P2): Enforce deterministic risk-tiered sha256(occupationId) secondary audit sampling (HIGH 20%, MEDIUM 10%, STANDARD 5%) and automated stale-lease expiry validation in code via tools/audit_sampler.py, invoked by tools/check_orchestration.py and CI.",
+  "LC-D53c": "EG-008 (P1): Enforce computational mechanism ladder (M01-M12) and mandatory M11 llmJustification (>= 15 chars proving M01-M10 insufficient) in tools/depth_check.py (for any new depth/capability packet) and tools/lean_check.py (forward-only on any dossier declaring mechanism or batch L165+ so active L150-L164 batches are never disrupted).",
+  "LC-D53d": "EG-009 (P1): Enforce Workforce Atlas proof-pipeline crash-orphan detection (N09-N12: lock fencing monotonicity, unregistered crash-orphan ledgers, review JSON integrity, state replay parity) via tools/orphan_check.py and extend tools/mutation_check.py (N15) to kill synthetic mutants across both Living Constitution and Workforce Atlas proof guards (10/10 killed in CI)."
+ }
+}

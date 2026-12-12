@@ -1,0 +1,20 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261212T233800Z-001",
+  "type": "DECISION_RECORDED",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-12T23:38:00Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "decisions/CL-OWNER-DECISION-20261212-D53-r1.json",
+      "sha256": "ad72863d9e3208f032254d5c9c16f3604ed7d9eb81004ba4befb1368a33a348c"
+    }
+  ],
+  "summary": "Owner recorded LC-D53 live authorizing 100% Living Constitution code enforcement (28/28). LC-D53b (EG-007): tools/audit_sampler.py wired into check_orchestration.py & CI. LC-D53c (EG-008): M01-M12 mechanism ladder + M11 llmJustification (>=15 chars) wired into tools/depth_check.py (D16_MECHANISM_FROM) and tools/lean_check.py with forward-only cutoff batch L165+ (active L150-L164 batches unaffected). LC-D53d (EG-009): tools/orphan_check.py (N09-N12) + tools/mutation_check.py 10/10 kill tests live in CI. LC-D53a (EG-020): KeyActionBoundaryService expansion authorized on origin/main (114 -> 0 via LC-D42 merge train).",
+  "needsAck": false
+}

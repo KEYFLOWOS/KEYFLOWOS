@@ -135,9 +135,17 @@ from owner_queue import open_questions
 for q in open_questions()[0]:
     warns.append(f"OWNER_QUESTION_OPEN {q['messageId']} from {q['from']}: put it to the owner in the next live session (LC-D16d)")
 
+import audit_sampler
+_audit_report = audit_sampler.compute_secondary_audit_report(ROOT)
+for _le in _audit_report["lockErrors"]:
+    errs.append(f"AUDIT_SAMPLER_{_le}")
+
 for w in warns:
     print("WARN", w)
 for x in errs:
     print("FAIL", x)
-print(f"orchestration: {len(errs)} failures, {len(warns)} warnings, outbox seq 1..{len(seqs)}")
+print(
+    f"orchestration: {len(errs)} failures, {len(warns)} warnings, outbox seq 1..{len(seqs)}, "
+    f"secondarySample={_audit_report['selectedForSecondaryAuditCount']}/{_audit_report['totalUniqueLeanCertified']}"
+)
 sys.exit(1 if errs or ("--strict-stale" in sys.argv and warns) else 0)

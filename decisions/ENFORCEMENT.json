@@ -439,6 +439,21 @@
     "tests/test_orchestration.py"
    ],
    "note": "LC-D52a: tools/lean_check.py checks the lean dossier schema (duties sourced to O*NET with --onet, journey with a decision, product-gap row per core duty citing path:line, role access, approvals, owned events, licensing; test t_d52_lean_check); atlas_state lean_errors counts leanCertified entries in v1_leanCertified only with an independent PASS review under reviews/LEAN for the same payload sha256, reviewer and recorder not the author, once per id (LEAN_*; test t_d52_lean_ledger). LC-D52b/d: atlas_state refuses LC-D36 depth admission of D118+ (LC_D52_DEPTH_CLOSED; test 983). LC-D52c (filing U1/U2 on main): a docs-wave worker, outside this branch's code."
+  },
+  "CL-OWNER-DECISION-20261212-D53-r1": {
+   "enforcedBy": [
+    "tools/audit_sampler.py",
+    "tools/check_orchestration.py",
+    "tools/depth_check.py",
+    "tools/lean_check.py",
+    "tools/orphan_check.py",
+    "tools/mutation_check.py",
+    "tools/enforcement_audit.py",
+    "tests/test_atlas_controls.py",
+    "tests/test_mutation_check.py",
+    ".github/workflows/atlas-check.yml"
+   ],
+   "note": "LC-D53a: authorizes EG-020 KeyActionBoundaryService expansion on origin/main (114 -> 0 via LC-D42 merge train). LC-D53b (EG-007): deterministic risk-tiered sha256(id) secondary audit sampler + lease expiry validator in tools/audit_sampler.py invoked by check_orchestration.py & CI. LC-D53c (EG-008): M01-M12 computational mechanism ladder + M11 llmJustification checks in tools/depth_check.py (D16_MECHANISM_FROM) and tools/lean_check.py (forward-only L165+ cutoff). LC-D53d (EG-009): N09-N12 crash-orphan detector in tools/orphan_check.py + 10/10 guard-mutation kill tests in tools/mutation_check.py."
   }
  }
 }

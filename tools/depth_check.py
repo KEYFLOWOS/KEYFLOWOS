@@ -1019,7 +1019,36 @@ def check_ex(path):
                 for k, spec in (o.get("params") or {}).items():
                     if isinstance(spec, dict) and spec.get("type") == "string":
                         errs.append(f"{r.get('occupationId', '?')} D15_FREE_STRING_PARAM {o.get('id')} param {k} is a bare string: use type id (compared with people or lists) or text (free text)")
+        # D16_MECHANISM (EG-008 / LC-D53c): validate M01-M12 computational mechanism & M11 llmJustification
+        require_mech = (p.get("timestampUtc") or "") >= D16_MECHANISM_FROM
+        errs.extend(check_mechanisms((r.get("depth") or {}).get("operations") or [], r.get("occupationId", "?"), require=require_mech))
     return {"errors": errs, "warnings": warns, "records": len(recs), "waivers": waived, "gated": g, "gated13": g13}
+
+
+VALID_MECHANISMS = {f"M{i:02d}" for i in range(1, 13)} | {f"MECH:M{i:02d}" for i in range(1, 13)}
+D16_MECHANISM_FROM = "2026-12-13T00:00:00Z"
+
+
+def check_mechanisms(ops, oid="?", require=False):
+    """LC-D53c (EG-008): validate computational mechanism (M01-M12) and M11 llmJustification on depth operations."""
+    out = []
+    for o in ops or []:
+        oi = o.get("id", "?")
+        mech = o.get("mechanism")
+        if mech is None:
+            if require:
+                out.append(f"{oid} D16_MECHANISM_MISSING {oi} (LC-D53c / EG-008 requires mechanism M01-M12)")
+            continue
+        if str(mech) not in VALID_MECHANISMS:
+            out.append(f"{oid} D16_MECHANISM_INVALID {oi}:{mech!r} (must be M01-M12 or MECH:M01-MECH:M12)")
+            continue
+        if str(mech) in ("M11", "MECH:M11"):
+            just = str(o.get("llmJustification") or "").strip()
+            if len(just) < 15:
+                out.append(
+                    f"{oid} D16_UNJUSTIFIED_M11 {oi} (LC-D40a / LC-D53c: M11 requires llmJustification >= 15 chars proving M01-M10 insufficient)"
+                )
+    return out
 
 
 def batch_number(p, path=""):

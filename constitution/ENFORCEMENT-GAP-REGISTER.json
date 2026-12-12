@@ -5,15 +5,12 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 24,
-   "PARTIALLY_ENFORCED": 3,
-   "UNENFORCED_PRINCIPLE_ONLY": 1
+   "ENFORCED_IN_CODE": 27,
+   "PARTIALLY_ENFORCED": 1
   },
   "byPlane": {
    "orchestration": {
-    "ENFORCED_IN_CODE": 7,
-    "PARTIALLY_ENFORCED": 2,
-    "UNENFORCED_PRINCIPLE_ONLY": 1
+    "ENFORCED_IN_CODE": 10
    },
    "production-main": {
     "ENFORCED_IN_CODE": 17,
@@ -96,34 +93,34 @@
    "id": "EG-007",
    "plane": "orchestration",
    "severity": "P2",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C02.2 / C10",
-   "ruleRef": "LC-D9",
+   "ruleRef": "LC-D9 / LC-D53b",
    "title": "LC-D9 Adopted-in-Protocol Operational Rules (Risk-Tiered Secondary Audit Sampling & Automated Lease Expiry)",
-   "evidence": "Self-review ban, replay, failure tests, and fencing locks are enforced; risk-tiered sha256(id) secondary audit sampling remains manual/runbook-only.",
-   "fixToEnforceInCode": "Add deterministic secondary-audit sampler script invoked by tools/check_orchestration.py."
+   "evidence": "Self-review ban, replay, failure tests, fencing locks, AND deterministic risk-tiered sha256(id) secondary audit sampler (HIGH 20%, MEDIUM 10%, STANDARD 5%) + automated stale-lease expiry validator/pruner live in tools/audit_sampler.py, invoked by tools/check_orchestration.py, tests/test_atlas_controls.py, and blocking CI (.github/workflows/atlas-check.yml).",
+   "fixToEnforceInCode": "Enforced in code & CI on atlas-coordination (tools/audit_sampler.py + check_orchestration.py + atlas-check.yml)."
   },
   {
    "id": "EG-008",
    "plane": "orchestration",
    "severity": "P1",
-   "status": "UNENFORCED_PRINCIPLE_ONLY",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C07.1 / C01.10",
-   "ruleRef": "LC-D7c / LC-D14 / LC-D15",
+   "ruleRef": "LC-D7c / LC-D14 / LC-D15 / LC-D53c",
    "title": "Per-Operation Computational Mechanism & 5-Way Accounting Fields Inside Workforce Atlas Dossiers",
-   "evidence": "tools/depth_check.py validates AUTOMATE/ASSIST/HUMAN_ONLY only; does not yet require mechanism (M01-M12) or llmJustification on new Atlas dossiers (deferred to avoid breaking active Claude/ChatGPT batches).",
-   "fixToEnforceInCode": "Coordinate with Claude/ChatGPT via schema bump adding optional->required depth.operations[].mechanism (M01-M12) in tools/depth_check.py from next batch cutoff."
+   "evidence": "Enforced in code across tools/depth_check.py (check_mechanisms / D16_MECHANISM_FROM) and tools/lean_check.py (check_lean_mechanisms, forward-only L165+ cutoff requiring M01-M12 and M11 llmJustification >= 15 chars without disrupting active L150-L164 batches), verified by tests/test_atlas_controls.py and mutation tests M7/M8 in tools/mutation_check.py.",
+   "fixToEnforceInCode": "Enforced in code & CI on atlas-coordination (tools/depth_check.py + tools/lean_check.py + tests/test_atlas_controls.py + tools/mutation_check.py)."
   },
   {
    "id": "EG-009",
    "plane": "orchestration",
    "severity": "P1",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C07.10",
-   "ruleRef": "DELTA-00005 / LC-D22a / LC-D41",
+   "ruleRef": "DELTA-00005 / LC-D22a / LC-D41 / LC-D53d",
    "title": "Atlas Proof-Pipeline Controls N09-N12 & N15 (Race Atomicity, Crash Orphan Repair, Guard-Mutation Kill Tests)",
-   "evidence": "N01-N08, N13-N14 enforced in CI under LC-D22a; tools/mutation_check.py enforces 6/6 constitutional guard-mutation kill tests in atlas-check.yml (LC-D41 Phase 5); Atlas crash-orphan repair N09-N12 remains [TARGET].",
-   "fixToEnforceInCode": "Extend guard-mutation runner to Workforce Atlas proof scripts and add crash-recovery orphan detector."
+   "evidence": "N01-N08, N13-N14 enforced in CI under LC-D22a; N09-N12 crash-orphan detector (fencing monotonicity, unregistered crash-orphan ledgers, review JSON integrity, state replay parity) enforced in tools/orphan_check.py; N15 guard-mutation runner tools/mutation_check.py enforces 10/10 kill tests across both Living Constitution (M1-M6) and Workforce Atlas proof guards (M7-M10) in blocking CI (.github/workflows/atlas-check.yml).",
+   "fixToEnforceInCode": "Enforced in code & CI on atlas-coordination (tools/orphan_check.py + tools/mutation_check.py 10/10 + atlas-check.yml)."
   },
   {
    "id": "EG-010",

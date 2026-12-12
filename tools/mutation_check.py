@@ -23,7 +23,16 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-from tools import clause_extractor, enforcement_audit, mechanism_map, ontology  # noqa: E402
+from tools import (  # noqa: E402
+    audit_sampler,
+    clause_extractor,
+    depth_check,
+    enforcement_audit,
+    lean_check,
+    mechanism_map,
+    ontology,
+    orphan_check,
+)
 
 
 def _mutant_unjustified_m11_wp8() -> tuple[str, bool, str]:
@@ -115,6 +124,66 @@ def _mutant_chapter_missing_truth_class() -> tuple[str, bool, str]:
     return ("M6_missing_truth_class_tag", killed, errs[0] if errs else "SURVIVED: check_chapters_truth_classes missed untagged section")
 
 
+def _mutant_depth_unjustified_m11() -> tuple[str, bool, str]:
+    """Mutant 7 (EG-008/EG-009): Inject M11 op without llmJustification into depth_check -> MUST reject."""
+    errs = depth_check.check_mechanisms(
+        [{"id": "op_mutant", "mechanism": "M11", "llmJustification": ""}],
+        oid="99-9999.00",
+        require=True,
+    )
+    killed = len(errs) > 0
+    return ("M7_depth_unjustified_m11", killed, errs[0] if errs else "SURVIVED: depth_check accepted unjustified M11")
+
+
+def _mutant_lean_invalid_mechanism() -> tuple[str, bool, str]:
+    """Mutant 8 (EG-008/EG-009): Inject invalid mechanism M99 into lean_check -> MUST reject."""
+    errs = lean_check.check_lean_mechanisms(
+        {"batch": "L165", "coreDuties": [{"id": "101", "mechanism": "M99"}]},
+        require_mechanisms=True,
+    )
+    killed = len(errs) > 0
+    return ("M8_lean_invalid_mechanism", killed, errs[0] if errs else "SURVIVED: lean_check accepted invalid mechanism M99")
+
+
+def _mutant_audit_sampler_fencing_regression() -> tuple[str, bool, str]:
+    """Mutant 9 (EG-007/EG-009): Corrupt batch lock with token > fencing -> audit_sampler MUST reject."""
+    bad_locks = {
+        "locks": {
+            "D999": {
+                "holder": "live",
+                "session": "sess_mutant",
+                "sinceUtc": "2026-12-12T10:00:00Z",
+                "expiresUtc": "2026-12-12T12:00:00Z",
+                "token": 5,
+            }
+        },
+        "fencing": {"D999": 2},
+    }
+    errs, _warns, _exp = audit_sampler.validate_locks(bad_locks, at_utc="2026-12-12T11:00:00Z")
+    killed = len(errs) > 0
+    return ("M9_audit_sampler_fencing_regression", killed, errs[0] if errs else "SURVIVED: audit_sampler missed fencing regression")
+
+
+def _mutant_orphan_unregistered_ledger() -> tuple[str, bool, str]:
+    """Mutant 10 (EG-009 N10): Plant an unregistered crash-orphan ledger in temp dir -> orphan_check MUST detect."""
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, "ledgers"), exist_ok=True)
+        os.makedirs(os.path.join(tmp, "state"), exist_ok=True)
+        with open(os.path.join(tmp, "ledgers", "MANIFEST.json"), "w", encoding="utf-8") as fh:
+            json.dump({"order": []}, fh)
+        with open(os.path.join(tmp, "state", "ATLAS-STATE.json"), "w", encoding="utf-8") as fh:
+            json.dump({"schema": "peopleworks.atlas.state.v1"}, fh)
+        with open(os.path.join(tmp, "ledgers", "CL-LEAN-20261212-A999-r1.json"), "w", encoding="utf-8") as fh:
+            json.dump({"schema": "peopleworks.atlas.lean-certification-ledger.v1", "leanCertified": []}, fh)
+        rep = orphan_check.check_orphans(tmp)
+    killed = any("N10_UNREGISTERED_ORPHAN_LEDGER" in e for e in rep["errors"])
+    return (
+        "M10_orphan_unregistered_ledger",
+        killed,
+        rep["errors"][0] if rep["errors"] else "SURVIVED: orphan_check missed unregistered ledger",
+    )
+
+
 ALL_MUTANTS = [
     _mutant_unjustified_m11_wp8,
     _mutant_ontology_prohibited_synonym,
@@ -122,6 +191,10 @@ ALL_MUTANTS = [
     _mutant_register_missing_gap_fields,
     _mutant_chapter_privacy_leak,
     _mutant_chapter_missing_truth_class,
+    _mutant_depth_unjustified_m11,
+    _mutant_lean_invalid_mechanism,
+    _mutant_audit_sampler_fencing_regression,
+    _mutant_orphan_unregistered_ledger,
 ]
 
 
