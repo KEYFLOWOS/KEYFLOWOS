@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L059",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9071.00-L059.json",
+  "sha256": "f4473d1552da3e60abbb1755776e3457d3e1acdea64d77286deee9ebc6308043"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "02f19860fa0b3d78c3bd4f8ff4cfc8dca129a6d2573d4e7a135e57491f5b8749"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 3023 (and its place in the batch): The upload list is written as complete ('v1 uploads are an expense receipt, a payment's evidence, a product image, the logo, a member's avatar and KEY chat attachments') and it is not: v1 pages also take a bank statement file (apps/web/src/app/app/finance/reconciliation/page.tsx:230-233, .csv .ofx .qfx .qif .mt940), contacts files (apps/web/src/components/contacts/contact-import.tsx:673-674, csv xlsx vcf) and a business-card photo scan (apps/web/src/components/contacts/contact-scan-button.tsx:155-164), a product import (apps/web/src/app/app/commerce/products/product-import-modal.tsx:579-587) and a stock spreadsheet (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:1853, .xlsx). The narrower claim, that nothing is filed against a contact, asset or job, stands. Always-hold rule: an upload list written as complete when it is not.",
+   "fix": "Say only what holds: 'no v1 upload is filed against a contact, asset, job or document', and either drop the list or complete it: receipt, payment evidence, product image, logo, avatar and KEY chat attachments, plus the import doors (bank statement file on Reconcile bank, contacts CSV/XLSX/vCard and business-card scan, product import, stock spreadsheet)."
+  },
+  {
+   "severity": "hold",
+   "text": "False model and product claims about the calendar event, in rows 3024 and 20671. Row 3024 says a free-text calendar event is 'a model [with] no equipment link or status (packages/db/prisma/schema.prisma:3029-3088)'; CalendarEvent has a status column (schema.prisma:3047-3048, default SCHEDULED), a priority and an assigneeId, and v1 lets a member mark an event done or cancel it (apps/web/src/app/app/calendar/event-drawer.tsx:248-259, 296-307, PATCH status through UpdateCalendarEventDto, calendar.dto.ts). Row 20671 says 'nothing records ... that the task was done'; a planned visit entered as a calendar event can be marked done. The gaps that matter stay true (no equipment link, no repeat, no reading, an Asset Registry entry cannot be set out of order), so the status stays partial. (The same phrase 'no equipment link or status' came in from the reviewed L017 amendment of FU-ATLAS-EQUIPMENT-REGISTER; it is inexact there too.)",
+   "fix": "Row 3024: say the event has no equipment link and no out-of-order state, only a generic scheduled, done or cancelled status (event-drawer.tsx:248-259; schema.prisma:3048). Row 20671: say a visit entered as an event can be marked done, but the event holds no reading, no repeat and no link to the equipment."
+  },
+  {
+   "severity": "minor",
+   "text": "Cites approval-request.service.ts:105-108 for 'deciding' a request; those lines are the create-time gate (assertMayCreateApprovalRequest). Approve and reject need operations write at apps/server/src/modules/approvals/approval.controller.ts:134-136 and 153-155. The substance (operations write, owner holds it) is right.",
+   "fix": "Add the controller cites."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20676 and the Staff-preset helper: the Free plan caps staff at 1 (apps/server/src/modules/subscriptions/plans.ts:331-336), so inviting helpers needs a paid plan; not stated. Not checked whether the cap counts members or bookable staff, so left as a note.",
+   "fix": "Optional: one clause on the plan limit."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; hashes of both payloads and followups.json match the brief; all 27 O*NET tasks of 49-9071.00 (task_statements.csv:15611-15637; 21 Core, 6 Supplemental), the 10 selected duties' text, type, importance and both row numbers, the 17 out-of-scope tasks, the 10 tools and software_skills rows (29914-29948, 35 rows, Microsoft Office the one In Demand at 29935) and relevance.csv:817 and 1182 against the pinned CSVs; the occupation is not yet lean- or depth-certified. About 90 path:line cites read on 9f09892fa794: industry-template fallbacks, Asset Registry fields and Upcoming expirations, asset.expiring_soon, bookings write for calendar events, createBooking requiring an existing contact (so an in-house job cannot be a booking), booking notes and COMPLETED, quotes and QuoteItem, bills and pay at expenses write, Inventory Add Stock Record and reason codes, Purchase Orders tab hidden with Procurement, Free plan warehouses 0, hidden-module keys and lines (time_tracking, fixed_assets, connectors, projects, procurement, suppliers, key_flows), document-taxonomy line 296 and 224, documents.controller.ts:21, approvals page and nav-config:335, authority matrix default off, schema lines. ownedEvents 'booking.' and 'quote.' have real emitters (bookings.service.ts:713, 1939; commerce.service.ts:2480, 3431) forwarded by the bridge (:32, :76); the calendar prefix is rightly left out. roleAccess is honest: no role uses the document generator without operations write (only the owner does), and the roleAccessNote says so. licensing and T&T are UNVERIFIED. gapSummary 0/10/0 matches the rows. Plan items (MD-INV-EQUIPMENT-SERVER, S3-E6-*, MD-PROC-SUPPLIER-QUOTES-SERVER, MD-KNOW-SOP-REGISTER-SERVER) exist with status todo.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups for this dossier: the FU-ATLAS-WORK-ORDER amendment (in-house job with no customer, estimate approved before work, cost per asset and space) and the FU-ATLAS-EQUIPMENT-REGISTER amendment (service log with reading, manual filed on the unit) are additive and accurate against the L024, L057, L017, L041, L056 and L057 text; all referenced draft ids exist in lean-L0* or the research drafts. The WORK-ORDER and EQUIPMENT-REGISTER amendment text itself needs no change.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L059",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9199.08-L059.json",
+  "sha256": "c65c3cfcab56851aef2604ca1b7ba16b4f1465edc9bd88eef1d38d34f7c7ebcb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "02f19860fa0b3d78c3bd4f8ff4cfc8dca129a6d2573d4e7a135e57491f5b8749"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong claims about who can read a case (rows 15800, 15786, 15796, 15785, the Offender log row and the FU-ATLAS-INCIDENT amendment, point 5): the dossier says a contact note is 'not confidential', 'readable by every member with crm read, the Staff preset included', 'a contact is open to every crm reader' and 'nothing limits who reads it'. The code limits it: v1 Settings > Team gives each member 'CRM ownership rules', Can view 'All contacts' or 'Only their book' (apps/web/src/app/app/settings/team/page.tsx:603-616), and a member set to 'Only their book' reads only contacts they own or that are shared with them (packages/db/src/crm-access.ts:196-220; contactVisible gate, apps/server/src/modules/crm/crm-permissions.helper.ts:15-60), so notes on other members' contacts are not read by them. What is true: the default for crm read is all contacts (crm-access.ts:42-49, 77-100), a note has no per-note or per-case reader field (schema.prisma:3279-3294), and Contact.visibility PRIVATE and shares (schema.prisma:2540, 2899) have no v1 control (no web UI sets them). The per-member limit is blunt (it limits by owner, not by case) but it is a real v1 reader limit, so 'nothing limits' and 'open to every crm reader' are false.",
+   "fix": "Reword to: a contact note is read by every member whose CRM access views all contacts (the default for crm read, Staff included); the owner can set a member to 'Only their book' (team/page.tsx:603-616), which limits them to contacts they own or are shared on, but there is no confidentiality per case or per note and no v1 control for a PRIVATE contact. Make point 5 of the FU-ATLAS-INCIDENT amendment say the same: the reader rule is per case, since the per-member 'Only their book' setting is the only v1 limit."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 15796 (and the Offender log row's basis): The upload list is written as complete ('v1 uploads are an expense receipt, a payment's evidence, a product image, the logo, a member's avatar and KEY chat attachments') and it is not: v1 pages also take a bank statement file (apps/web/src/app/app/finance/reconciliation/page.tsx:230-233, .csv .ofx .qfx .qif .mt940), contacts files (apps/web/src/components/contacts/contact-import.tsx:673-674, csv xlsx vcf) and a business-card photo scan (apps/web/src/components/contacts/contact-scan-button.tsx:155-164), a product import (apps/web/src/app/app/commerce/products/product-import-modal.tsx:579-587) and a stock spreadsheet (apps/web/src/app/app/marketplace/components/inventory-command-center.tsx:1853, .xlsx). The narrower claim, that nothing is filed against a contact, asset or job, stands. Always-hold rule: an upload list written as complete when it is not.",
+   "fix": "Say only what holds: 'no v1 upload is filed against a contact, asset, job or document', and either drop the list or complete it: receipt, payment evidence, product image, logo, avatar and KEY chat attachments, plus the import doors (bank statement file on Reconcile bank, contacts CSV/XLSX/vCard and business-card scan, product import, stock spreadsheet)."
+  },
+  {
+   "severity": "hold",
+   "text": "Absolute claim about what writes the Team Activity tab, in rows 15800 and 15781 and in followups.json FU-ATLAS-LOSS-EXCEPTION-REPORT ('written only by @AuditAction routes, which include ...'; dossier: 'the routes that write it are product, invoice and quote creation, recurring invoices, contacts, bills and expenses'). The list is incomplete and 'only' is false: TeamActivityLog is also written by recurring expenses (apps/server/src/modules/expenses/recurring-expenses.controller.ts:68-95), product tier prices and contact pricing tier (commerce.controller.ts:428, 473), contact update, reassign and delete (crm.controller.ts:741, 760, 801), and by services outside @AuditAction: member and permission changes (identity.service.ts:956, 1548; structure.service.ts:620), Gmail (gmail.service.ts:344), plan changes (subscriptions.service.ts:102), onboarding and demo seeding, KEY approvals (ai-oversight.service.ts:500, 746), accounting periods (accounting-period.service.ts:459) and bank import, matching, rules and reconciliation through FinanceAuditService (finance-audit.service.ts:52). The conclusion the dossier needs does hold, and I checked it: no TeamActivityLog write exists in markPaymentRefunded (commerce.service.ts:4692-4850), credit-note.service.ts, updateInvoiceStatus (commerce.controller.ts:736-738) or adjustInventory (marketplace.service.ts:2985-3016), so the tab records no refund, void, credit note or stock adjustment.",
+   "fix": "Say 'among the routes that write it are ...' and state the checked negative: the refund, invoice void, credit note and stock adjust paths write no TeamActivityLog row. Same edit in the FU-ATLAS-LOSS-EXCEPTION-REPORT title text ('written only by' becomes 'written by, among others')."
+  },
+  {
+   "severity": "minor",
+   "text": "A refund is not unrecorded: markPaymentRefunded writes a refund Payment row with recordedBy set to the refunder (commerce.service.ts:4795-4806) and a business-timeline Activity row 'Payment refunded' with data.refundedBy (revenue-posting.service.ts:632-675, auditInTransaction at commerce.service.ts:4813). The timeline feed shows the title and invoice number, not the member (business-timeline.tsx:457-477). The dossier's claims (the Team Activity tab does not see refunds; no per-member report) stay true, but the FU-ATLAS-LOSS-EXCEPTION-REPORT 'smallest first step' (add @AuditAction to the refund route) would duplicate this; better to show the stored refunder on the existing timeline and Payments row.",
+   "fix": "Mention that the refunder is already stored (recordedBy on the refund row, refundedBy on the timeline Activity), and make the first step 'show it', not 'record it'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the Loss prevention manager has team read and operations write but no settings entry, while the Team page and the document generator (Settings > Business profile > Outputs) sit under the Settings hub that needs the settings module (apps/web/src/lib/nav-config.ts:270-279, 284). Operations write is present, so the generator rule is met.",
+   "fix": "Add settings read as the nav door."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json: 'The only exceptions flagged in v1 are the Expenses page's Missing receipts and Duplicate suspected' is an absolute claim; I found no other loss exception flagged (searched apps/web/src/app/app for anomaly, suspicious, unusual, fraud), but the Inventory Alerts tab flags low and out of stock. Say 'the only loss-type exceptions'.",
+   "fix": "Add the qualifier."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; hashes of both payloads and followups.json match; all 27 O*NET tasks of 11-9199.08 (task_statements.csv:1134-1160; 26 Core, 1 Supplemental), the 15 selected duties' text, type, importance and row numbers, the 12 out-of-scope tasks, the 10 tools and software_skills rows (2933-2955, 23 rows; Reporting, Excel, Office, Outlook, PowerPoint, Google Workspace, EAI marked In Demand) and relevance.csv:57 against the pinned CSVs; not yet lean- or depth-certified. FU-ATLAS-STOCK-COUNT-SHRINK claims verified: StockCount (schema.prisma:5102-5122) is written only by apps/server/src/modules/continental-ops/stock-count.service.ts:64, 88, 125 and shown only on apps/web/src/app/app/continental-ops/stock-counts/page.tsx, inside the hidden continental_ops module (v1-modules.ts:341-354); the v1 Inventory page has no count or shrink report (eight tabs, adjust with six reason codes at inventory-command-center.tsx:84-92, 1966-1971; movements limited to 100 with no filter, marketplace.controller.ts:523-528, marketplace.service.ts:3151-3155); any storefront writer can adjust (marketplace.controller.ts:531-542; adjustInventory emits nothing). The claim that Payment.recordedBy and StockMovement.createdBy are shown on no v1 page is correct (apps/web/src has no use of recordedBy outside a test; the Movements row shows product, type, warehouse, reason, note only, :1113-1140; the Payments recorded-by-hand row shows amount, method, date, customer, invoice, :826-856). Refund and credit-note doors need revenue write only (commerce.controller.ts:2230-2241; finance.controller.ts:1597-1600). Accountant ZIP audit-log.csv at revenue read (finance.controller.ts:1353-1355; accountant-export.service.ts:494-526; reports/page.tsx:290-293). ownedEvents empty is right: adjustInventory emits nothing, inventory.out and inventory.low come from the fulfilment reorder check (fulfillment-routing.service.ts:1581, 1595), the 'stock.' and 'inventory.' prefixes route to INVENTORY_MANAGER (flow-router.service.ts:65-66). roleAccess: the Loss prevention manager has operations write for the generator and the Approvals page. Document pack and taxonomy cites (224, 281, 282, 297, 302, 303, 310, 313; 137-145 PHYSICAL_GOODS) correct. licensing and T&T UNVERIFIED; no surveillance of members or customers beyond what v1 records is presented. Plan items exist, status todo (done for H1-E1-CASH-RECON-DECISION). gapSummary 0/15/0 matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. FU-ATLAS-LOSS-EXCEPTION-REPORT: new against WORK-LEDGER on origin/main (only four FU-ATLAS rows filed; no ledger row on exceptions, per-member reports or recordedBy) and against every lean-L0* and research draft (L047 FU-ATLAS-ORDER-DELIVERY note on recordedBy is a delivery-cash point, not this report); accurate except the 'written only by @AuditAction routes' wording (hold above). FU-ATLAS-STOCK-COUNT-SHRINK: new (L004 FU-ATLAS-RECIPE-STOCK, L042's own-use report and L032 FU-ATLAS-STOCK-LEDGER-TIE are different), accurate as written. Amendments: FU-ATLAS-CASH-UP, FU-ATLAS-ROUTINE-CHECKLIST (scored audit with corrective actions) and FU-ATLAS-EQUIPMENT-REGISTER (security systems, test log) are additive and accurate; FU-ATLAS-INCIDENT amendment is additive (investigation case, evidence by id, interviews, outcome, dishonoured cheque, alarm log) but its point 5 reader-rule justification is the false reader claim above.",
+   "fix": "Repair point 5 and the LOSS-EXCEPTION wording, then re-check."
+  }
+ ]
+}

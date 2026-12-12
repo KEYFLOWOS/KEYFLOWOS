@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L059",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9071.00-L059r2.json",
+  "sha256": "edc9320471579b24ab02de58e008b5850d26a32daaa2203245d071a1a955b68b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f2e1012938fe4c3601bc4d87697751c5c06d89cebed228bb64535585feccf5cb"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9071.00-L059-reviewer-sonnet-L059.json",
+  "sha256": "a4f14c1e97d485ba9e21d440507d4bdec90f4ef9ac388bbd74ddace8611899f2",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 9f09892fa, hashes match, lean_check LEAN_OK, only the listed rows differ from r1 (diffed field by field). Both holds repaired: 3023 no longer calls the upload list complete and adds the import doors with correct cites (reconciliation/page.tsx:233, contact-import.tsx:674, contact-scan-button.tsx:155-157, product-import-modal.tsx:580 which is a photo scan, inventory-command-center.tsx:1853); rows 3024 and 20671 now say the event has a generic status and can be marked done (event-drawer.tsx:248-259, 303-306; schema.prisma:3047-3048) while keeping the true gaps (no equipment link, no out-of-order state, no reading, no repeat). Minors fixed: approve and reject cited at approval.controller.ts:133-134, 152-153 with the create-time check named; the Free plan staff limit of 1 (plans.ts:281, 342, 'bookable staff seats') added with the member-cap question honestly marked not checked. No new false claim found; followUp references point to followups-r2.json, whose amendments for this dossier are unchanged.",
+   "fix": "none"
+  }
+ ]
+}

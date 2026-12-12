@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A074-r1",
+  "ledgerSequence": "A074",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L059",
+  "timestampUtc": "2026-12-12T09:13:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L059",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-9071.00",
+    "11-9199.08"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-9071.00",
+      "title": "Maintenance and Repair Workers, General",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L059",
+      "authorBatch": "L059",
+      "payload": {
+        "file": "LEAN-49-9071.00-L059r2.json",
+        "sha256": "edc9320471579b24ab02de58e008b5850d26a32daaa2203245d071a1a955b68b",
+        "bytes": 40346,
+        "driveFileId": "1xEBhg76-VwfkTC87pvxCK-ag3iGo6X5t",
+        "receiptFile": "LEAN-49-9071.00-L059r2-receipt.json",
+        "receiptSha256": "3897f35351c8af4d7d7c010b7a9cb9bbbda1bae667e40449644f422cc729178d",
+        "receiptDriveFileId": "13V6fW3CPUWYhkx78qbrH1lpb_XRZ3Vvf"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L059",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9071.00-L059r2-reviewer-sonnet-L059.json",
+        "sha256": "182898ba9ad865316b4328cef094e1a6e740caa9dbcda146f4ea08cc0dafd9cc",
+        "branchPath": "reviews/LEAN/REVIEW-49-9071.00-L059r2-reviewer-sonnet-L059.json",
+        "driveFileId": "1kxFc7JrSKsBN_us57xr5r0vpes6jCIbW",
+        "receiptSha256": "783e853f79d744257244e065a06bc6ff4c40da347073cc08af8c8aa471dac866",
+        "receiptDriveFileId": "1cP2VHdat9iLWL3g3U_-X9VioLk4k7gCC",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-49-9071.00-L059.json, sha256 f4473d1552da3e60abbb1755776e3457d3e1acdea64d77286deee9ebc6308043, not certified) was held by the same reviewer on two claims: row 3023 wrote the v1 upload list as complete, and it was not: v1 also takes a bank statement file (reconciliation/page.tsx:230-233), contact CSV/XLSX/vCard imports (contact-import.tsx:673-674), a business-card scan (contact-scan-button.tsx:155-164), a product import (product-import-modal.tsx:579-587) and a stock spreadsheet (inventory-command-center.tsx:1853); and rows 3024 and 20671 said a calendar event has no status and nothing records a task as done, which was false: CalendarEvent has a status (schema.prisma:3047-3048) and the event drawer has 'Mark done' (event-drawer.tsx:248-259, 303-306; event-drawer.tsx:305). The fix: the author corrected it as r2 (revision {of L059, r 2}): row 3023 adds the upload doors with cites and keeps the true claim that none files a document against an asset, contact or job; rows 3024 and 20671 now say an event has a generic scheduled, done or cancelled status and can be marked done, keeping the true gaps (no reading, no repeat, no equipment link, no out-of-order state); statuses stay partial. The same reviewer passed r2 (delta recheck on 9f09892fa; only the rows listed in revision.changes differ). Pre-certification fix, not a supersession: 49-9071.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1, both fixed in r2: approve and reject are now cited at approval.controller.ts:133-134, 152-153, with approval-request.service.ts:105-108 named as the create-time check; row 20676 adds the Free plan's staff limit of 1 (plans.ts, 'bookable staff seats'), with whether it caps members marked not checked. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-9071.00-L059-reviewer-sonnet-L059.json",
+          "result": "HOLD",
+          "sha256": "a4f14c1e97d485ba9e21d440507d4bdec90f4ef9ac388bbd74ddace8611899f2",
+          "payloadSha256": "f4473d1552da3e60abbb1755776e3457d3e1acdea64d77286deee9ebc6308043",
+          "branchPath": "reviews/LEAN/REVIEW-49-9071.00-L059-reviewer-sonnet-L059.json",
+          "driveFileId": "1TjZJK8nXt4NG3NxJisNNATdb-E-ahoi8",
+          "receiptSha256": "a42321fd56e2431a7929ed9afdf11faf989bca4853fa6aed262db5a0dda66332",
+          "receiptDriveFileId": "1WcyaqcfAflRUJQPuZ1aoTWDHZKQLiV_S"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9071.00-L059r2-reviewer-sonnet-L059.json",
+          "result": "PASS",
+          "sha256": "182898ba9ad865316b4328cef094e1a6e740caa9dbcda146f4ea08cc0dafd9cc",
+          "payloadSha256": "edc9320471579b24ab02de58e008b5850d26a32daaa2203245d071a1a955b68b"
+        }
+      }
+    },
+    {
+      "id": "11-9199.08",
+      "title": "Loss Prevention Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L059",
+      "authorBatch": "L059",
+      "payload": {
+        "file": "LEAN-11-9199.08-L059r2.json",
+        "sha256": "b4a56e00eaadd9e19918eb4dde1ea50a5c3811f6ea1bb05bb80e387605e26403",
+        "bytes": 48867,
+        "driveFileId": "16mslJIguuf8RucM5fqr5owvKRflx4FYS",
+        "receiptFile": "LEAN-11-9199.08-L059r2-receipt.json",
+        "receiptSha256": "8b99c9c48982b5a6783cf2b5cb0b7108d44c67ef15031a7f1580c736bee3b80c",
+        "receiptDriveFileId": "1TomoIj6x6MQCLHHw5dMEbLO1U9IyhYaS"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L059",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9199.08-L059r2-reviewer-sonnet-L059.json",
+        "sha256": "0c25af296f7c8aae06fbce0eb1a07f32e05b17677495f4f7dbbda074a47027e9",
+        "branchPath": "reviews/LEAN/REVIEW-11-9199.08-L059r2-reviewer-sonnet-L059.json",
+        "driveFileId": "1D_bNd2hRPxlyav6iJfkUi-R6YmqDyJAG",
+        "receiptSha256": "09bba8d37300b0dc3bdc939ec4ec6e1531e7e730f30548e0bbea3aeb70b6b71b",
+        "receiptDriveFileId": "1T9KRA4rO9JKOE-tJsuFcn6wxHmj2qa86",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-11-9199.08-L059.json, sha256 c65c3cfcab56851aef2604ca1b7ba16b4f1465edc9bd88eef1d38d34f7c7ebcb, not certified) was held by the same reviewer on three claims: rows 15800, 15786, 15796, 15785 and the offender log record said nothing limits who reads a case note, that a contact is open to every crm reader and that a note is not confidential, which was false: Settings > Team gives each member a CRM view of All contacts or 'Only their book' (team/page.tsx:603-616, 615; crm-access.ts:196-220); row 15796 carried the same incomplete upload list as 49-9071.00; and rows 15800 and 15781 said the Team Activity tab is written only by @AuditAction routes, which was false: other services also write TeamActivityLog (identity, subscriptions, ai-oversight, accounting-period, finance-audit and others). The fix: the author corrected it as r2 (revision {of L059, r 2}): the reader rows now say CRM view is all contacts by default and 'Only their book' limits per member by contact owner (crm-access.ts:42-49, 194-220), not per case or note; the upload list is repaired with the import doors cited; the TeamActivityLog wording is 'among the writers' with the checked negative that refund, void, credit-note and stock-adjust paths write no TeamActivityLog row. The same reviewer passed r2 (delta recheck on 9f09892fa; only the rows listed in revision.changes differ). Pre-certification fix, not a supersession: 11-9199.08 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1, all fixed in r2: row 15781 states the refunder as stored but not shown (recordedBy on the refund Payment, commerce.service.ts:4803; refundedBy on the timeline Activity, revenue-posting.service.ts:626, 654); the Loss prevention manager gets settings read as the nav door (nav-config.ts), with the roleAccessNote updated; the followups 'only exceptions' claim is qualified as 'only loss-type exceptions found'. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9199.08-L059-reviewer-sonnet-L059.json",
+          "result": "HOLD",
+          "sha256": "967c775cfc79d8737f434b73bbe7dd131b9923d511f25f4e6af36bd5b9aef73c",
+          "payloadSha256": "c65c3cfcab56851aef2604ca1b7ba16b4f1465edc9bd88eef1d38d34f7c7ebcb",
+          "branchPath": "reviews/LEAN/REVIEW-11-9199.08-L059-reviewer-sonnet-L059.json",
+          "driveFileId": "1jBbpu26ZmvHYxV8fGSAXxJH1wXmZUOxv",
+          "receiptSha256": "fce32464bac9bada94152b825f98196c6c8d3b6efcf7a6324fc338d57189fa11",
+          "receiptDriveFileId": "1hp1wSEGlqwwn_6kNXRr0qxkDK4AQ5TaM"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9199.08-L059r2-reviewer-sonnet-L059.json",
+          "result": "PASS",
+          "sha256": "0c25af296f7c8aae06fbce0eb1a07f32e05b17677495f4f7dbbda074a47027e9",
+          "payloadSha256": "b4a56e00eaadd9e19918eb4dde1ea50a5c3811f6ea1bb05bb80e387605e26403"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L059-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L059; replaces r1's followups.json, sha256 02f19860fa0b3d78c3bd4f8ff4cfc8dca129a6d2573d4e7a135e57491f5b8749: the FU-ATLAS-LOSS-EXCEPTION-REPORT title gives TeamActivityLog writers as 'among others' with the checked negative, adds the stored refunder and qualifies 'only loss-type exceptions found'; its first step is reworded; FU-ATLAS-INCIDENT amendment point 5 is restated; sources point at the r2 dossiers)",
+    "sha256": "f2e1012938fe4c3601bc4d87697751c5c06d89cebed228bb64535585feccf5cb",
+    "driveFileId": "1SYkbxMv--DNve6J9WjGSfQ_vha0ZOLqo",
+    "receiptSha256": "a85dd028815e2b78856df8f00714a27660ebc93885791fb3df5ba37857af62a1",
+    "receiptDriveFileId": "1bNPDXVhCbV39NryIRXEQHco_XNO7Rkvt",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "Two new rows, FU-ATLAS-LOSS-EXCEPTION-REPORT and FU-ATLAS-STOCK-COUNT-SHRINK, verified new by the reviewer against WORK-LEDGER on origin/main and every lean followups and research draft (StockCount is written and shown only inside the hidden continental_ops module).",
+      "FU-ATLAS-LOSS-EXCEPTION-REPORT's first step was reworded in r2 to show the already stored refunder (recordedBy, refundedBy) rather than record the refund again.",
+      "Amends FU-ATLAS-INCIDENT (point 5 corrected in r2: the reader rule is per case, against the true per-member 'Only their book' limit), and FU-ATLAS-WORK-ORDER, FU-ATLAS-CASH-UP, FU-ATLAS-ROUTINE-CHECKLIST and FU-ATLAS-EQUIPMENT-REGISTER (verified additive by the reviewer)."
+    ]
+  },
+  "batchNotes": [
+    "Both r1 dossiers held by the same reviewer and fixed as r2; each entry keeps its r1 HOLD review as notes.holdReview. The PASS reviews and r1 HOLD reviews are kept in reviews/LEAN.",
+    "FU-ATLAS-LOSS-EXCEPTION-REPORT and FU-ATLAS-STOCK-COUNT-SHRINK were verified new; LOSS-EXCEPTION-REPORT's first step was reworded in r2 to show the already stored refunder; the FU-ATLAS-INCIDENT amendment point 5 was corrected in r2; the WORK-ORDER, CASH-UP, ROUTINE-CHECKLIST and EQUIPMENT-REGISTER amendments were verified additive."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 116,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A073-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 118
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

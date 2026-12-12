@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L059",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9199.08-L059r2.json",
+  "sha256": "b4a56e00eaadd9e19918eb4dde1ea50a5c3811f6ea1bb05bb80e387605e26403"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f2e1012938fe4c3601bc4d87697751c5c06d89cebed228bb64535585feccf5cb"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9199.08-L059-reviewer-sonnet-L059.json",
+  "sha256": "967c775cfc79d8737f434b73bbe7dd131b9923d511f25f4e6af36bd5b9aef73c",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on 9f09892fa, hashes match, lean_check LEAN_OK, only the listed rows differ from r1. All three holds repaired: reader claims (15800, 15786, 15796, 15785, offender log record) now say a note is read by every member whose CRM view is all contacts (default, Staff included) and that 'Only their book' (team/page.tsx:603-616; crm-access.ts:42-49, 194-220) limits per member by contact owner, with no per-case or per-note rule, which matches the code; the upload list is no longer complete and carries the import doors with correct cites; the TeamActivityLog wording is now 'among the writers' with the checked negative for refund, void, credit note and stock adjust paths (verified r1). Minors fixed: the refunder is stated as stored (commerce.service.ts:4803; revenue-posting.service.ts:626, 654) but not shown, and the FU-ATLAS-LOSS-EXCEPTION-REPORT first step is now 'show what is stored'; settings read added for the Loss prevention manager (nav-config.ts:276-284) with the note updated; the 'only loss-type exceptions found' qualifier added. FU-ATLAS-INCIDENT amendment point 5 now states the per-case reader rule against the true per-member limit. No new false claim found; followups-r2.json changes are limited to those rows.",
+   "fix": "none"
+  }
+ ]
+}
