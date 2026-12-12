@@ -37,7 +37,8 @@
   "CG-FREEZE-20261210-A016-r1.json",
   "CL-ADMIT-20261211-A011-r1.json",
   "CL-ADMIT-20261211-A012-r1.json",
-  "CL-ADMIT-20261212-A013-r1.json"
+  "CL-ADMIT-20261212-A013-r1.json",
+  "CL-ADMIT-20261212-A014-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -215,10 +216,10 @@
  },
  "v1_depthCertified": {
   "standard": "LC-D14, PROTOCOL section 15 (counts only depth-certified records)",
-  "covered": 19,
+  "covered": 21,
   "denominator": 2211,
-  "percent": 0.8593,
-  "admittedDepthPending": 686,
+  "percent": 0.9498,
+  "admittedDepthPending": 684,
   "note": "baseline records (IDs in the manifest since LC-D16a) earn depth by a re-authored deep dossier; they count once, never twice"
  },
  "v1_leanCertified": {
@@ -521,6 +522,14 @@
    "before": 704,
    "after": 705,
    "admitted": 1,
+   "reversed": 0,
+   "declaredAfter": 705
+  },
+  {
+   "file": "CL-ADMIT-20261212-A014-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
    "reversed": 0,
    "declaredAfter": 705
   }
@@ -1221,7 +1230,9 @@
   "11-2032.00",
   "11-2033.00",
   "11-3012.00",
+  "11-9111.00",
   "13-1041.00",
+  "13-1041.07",
   "29-1123.00",
   "29-1141.00",
   "29-2061.00",
