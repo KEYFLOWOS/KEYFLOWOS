@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L147",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1241.00-L147.json",
+  "sha256": "cc5719aaefdf83026cf1ddf603123ce2bfed5ff476f644a4e9547faf36812eda"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b6589dbeffd16308fef1f15af27ca5afae66f7712b79eb5be2d00222bf3f5cee"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched the brief; lean_check printed LEAN_OK for 29-1241.00. O*NET by script against the pinned CSVs: 18 tasks at task_statements.csv:9278-9295 (16 Core, 2 Supplemental 17161 and 17164, 08/2022 Incumbent), all 16 task texts, importances and both row numbers (task_ratings.csv:81081-81234), the rank statements, the Supplemental importances 3.42 and 2.63 at 81225 and 81234, 27 software rows at software_skills.csv:23492-23518 (23 Medical, 1 each analytical, email, spreadsheet, word processing), 4 Hot Technology and 0 In Demand, the eight listed tool rows, occupation_data.csv:465, no emerging task, relevance.csv:465. Status counts by script: 16 rows, 0 covered, 2 partial (17162, 17160), 14 missing, list equals the rows. Product on f5039c63dc (origin/main unchanged): about 250 cited path:line printed and read, with the checks for 29-1161.00 plus the Asset Registry Equipment and License types and one expiry date (asset-registry-panel.tsx:37-38, 108-120), asset.expiring_soon 30 days before (business-assets.service.ts:66-82), the two-resource booking claim (bookings.service.ts:1371-1373, never staff and service together), 'no attachment' on SendGmailMessageDto, the nine custom-field types, the 10,000-character note, the Free plan warehouses 0 and recurring invoices false. Search counts reproduced by script exactly as labelled (3,369 files; all zero counts for ophthalm, optometr, cataract, glaucoma, retina, contact lens, eyeglass|spectacle, visual acuity|eye exam, ocular, laser, surgery|surgical; optician 1 line at public-data-enrichment.provider.ts:604; eye/eyes 158 lines in 68 files; patient 13 in 8) and the matcher replay (every phrase falls to Consulting). Roles: document generator only for operations write; the optometrist, nurse or technician has read only. ownedEvents booking. and quote. have emitters; asset.expiring_soon and calendar_event. are correctly not claimed. Followups: the six rejected candidates are each held or restricted, the WORK-LEDGER search terms reproduced on 361 rows, every FU-ATLAS id and amendment named found in the named batch, plan items named are todo with matching titles, D-399 and OQ-MD-02 read. No pregnancy, birth or clinical data is held or proposed; the rows keep diagnoses, tests, prescriptions and operation notes outside KEYFLOW by D-395 and D-396 (1). No unsourced health law, board or standard is named; the Medical Board of Trinidad and Tobago appears only as D-396 (5)'s owner fact.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No hold. Both rating departures are right. 17175 (comprehensive examination of the visual system) is an examining act and is missing under the rule; the older certified L074r2 row 337 (29-1041.00, 'Examine eyes, using observation, instruments, and pharmaceutical agents ...', partial on its booking side) should be re-rated missing. Correction-sweep note: add L074r2 337. The reverse check found no missing row that should be partial: 17168 (lens prescription only) differs from L074r2 339 (which also names supplying, fitting and adjusting, a retail half); 17166 names directing care, unlike L136r2 22721 (coordinating staff); 17167 names medical histories only, unlike L136r2 22717 and L118r2 7811 (patient information); 17159 and 17165 are clinical opinion and team participation. Partial 17160 (referral, matches L118r2 7813, L130r2 18531, L136r2 22728; L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) holds the record half) and 17162 (procedures from the document generator, matches L143r2 4163, L115r2 18351, L125r2 22823; the owner holds operations write and settings read, the optometrist, nurse or technician has operations read and is said to have no generator; the service-plan half is rated missing in the text) are right."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 4 and the 'Clinic, surgery and review schedule' record put operation and laser session visit types in KEYFLOW bookings. This is an appointment, which D-396 (1) lets the two systems exchange, so it is not a hold; the dossier does not say whether a booking named for an operation or a laser session discloses a condition, as the 29-1161.00 dossier does for antenatal bookings.",
+   "fix": "Add one line that service and booking names are unruled under D-395 and that no diagnosis, procedure code or finding is entered."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17172 treats the laser's calibration record as held by L003 FU-ATLAS-EQUIPMENT-REGISTER with its L087 calibration amendment. The L087 text is about the business's own test and measuring instruments (analysers, meters) and the L041 amendment is vehicles; a treatment laser is not named, though the base register (service or calibration date, next due) plausibly covers it.",
+   "fix": "Say 'held by the register's service and calibration date (L003) and the L087 calibration record, read for a treatment device'."
+  },
+  {
+   "severity": "minor",
+   "text": "Stock is said to be added 'at storefront write' (marketplace.controller.ts:161-166, @RequireModuleScope('storefront','write')) and a stock adjustment is described as having 'an optional note'. No roleAccess entry gives any role storefront write, and the note is optional only for non-MANUAL reasons (marketplace.controller.ts:538 requires a note for reasonCode MANUAL).",
+   "fix": "Say 'a note, required for the Manual reason' and either add a storefront write entry for the owner or name the module in the stock sentence as not assigned in roleAccess."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json says 231 followups*.json files under lean-L* were indexed; by script on the shared folder there are 232 lean-L* files other than L147's own (234 with L147 and rp-dossier-purpose). The extra file is lean-L146/followups-r2.json (written 22:49:00, FU-ATLAS-DATA-EXPORT-GAPS), not relevant to either dossier, so no verdict changes.",
+   "fix": "Say 'about 232' or re-run the count."
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L147",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1161.00-L147r2.json",
+  "sha256": "261198c8d5533c54ed7e442e40c0db968402ec89aa100d89b0b92041ecaa8a57"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cb1604c04182a92c03d25a61744167c9cc43ad0de5377a2b022a8f4b905adb1b"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1161.00-L147-reviewer-sonnet-L147.json",
+  "sha256": "73af4dab902bd820323916bd77ee91dc80ee4b54a2e9c219a2ae8a5c59de5cc8",
+  "result": "HOLD"
+ },
+ "scope": "delta recheck of the r2 changes against the r1 review; unchanged rows not re-reviewed",
+ "result": "PASS",
+ "followupsVerdict": "PASS",
+ "checked": "Verified the three r2 hashes against the brief. Diffed r2 against r1 by script: only the strings listed in revision.changes, the batch, authorSession, timing, revision and statusChanges fields changed; the roleAccess difference is exactly one inserted storefront row; statusChanges is empty; counts unchanged (20 rows, 0 covered, 2 partial, 18 missing); lean_check LEAN_OK on the r2 dossier. Followups-r2 verdict: PASS. It adds no row or amendment, its six rejections are unchanged and still right, item (1) now states that on-call periods name no client and no due date, gestation or birth time is entered, and the 232 count reproduces (232 lean-L* followups files other than L147's own, lean-L148 has none). HOLD recheck: searched all three r2 files by script for due, gestation, estimated, expected, birth time and pregnan. Row 18442 now says a birth is not booked ahead and its time is not held; the 'estimated or actual time' text is gone. Records[1] lost 'birth' from its name and visit types; journey step 1 no longer says 'pregnant client' and step 4 says the birth is not booked or timed. Every remaining hit is a negation ('no due date, gestation or birth time is entered'), an instalment due date set by agreement, the pregnancy record kept outside KEYFLOW (D-395), or the rejected on-call-window candidate; nothing puts a due date, birth time or other pregnancy datum into KEYFLOW. Minors: 18448 now cites L129r2 17212 and L123 18391 (both missing, read) and names L118r2 7811 as the differing partial; the unruled note now covers service, booking, quote and invoice line names in scopeStatement, records and journey; stock note now says required for the Manual reason (marketplace.controller.ts:538 read) and a storefront write roleAccess row exists.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Prior HOLD on row 18442 is resolved by the repair; the hold reason no longer applies. Minors on 18448 precedent, line-name caution, storefront write, Manual-reason note and the 232 count are all fixed. The correction-sweep notes (L115r2 18352) are acknowledged by the author and remain for a sweep."
+  }
+ ]
+}

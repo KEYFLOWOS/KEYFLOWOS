@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L147",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1161.00-L147.json",
+  "sha256": "f803eeb8f54b62488facd3523e3c46e596b2cc3faea59b6fc153aea65893df70"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b6589dbeffd16308fef1f15af27ca5afae66f7712b79eb5be2d00222bf3f5cee"
+ },
+ "result": "HOLD",
+ "checked": "Hashes of both payloads and followups.json matched the brief; lean_check printed LEAN_OK for 29-1161.00. O*NET by script against the pinned CSVs: 21 tasks at task_statements.csv:8879-8899 (20 Core, 1 Supplemental 18451, 08/2021 Occupational Expert), all 20 task texts, importances and both row numbers (task_ratings.csv:77832-78012), the rank statements, 23 software rows at software_skills.csv:22872-22894 (21 Medical software, Excel, Office), 4 Hot Technology and 0 In Demand, the six listed tool rows, occupation_data.csv:443 and the two emerging tasks (emerging_tasks.csv:180-181), relevance.csv:443. Status counts by script: 20 rows, 0 covered, 2 partial (18446, 18458), 18 missing, and the missing list in the note equals the rows. Product on f5039c63dc (origin/main unchanged): about 250 cited path:line were printed and read, including the module scope of every cited controller route, the review-request, booking-completed email, rebook, Do Not Contact and invoice-draft paths, the booking clash check for a service with no staff, booking-form.tsx:245, the public page staffId || undefined, Time Off filing (approval-request.service.ts:15-25, 100-122), Staff and Front desk presets, v1-modules.ts hidden entries, the ownedEvents emitters (booking.*, quote.*) and the calendar_event.* non-match, the document generator gate and document status page, and the D-395, D-396, D-381 text. Search counts reproduced by script exactly as labelled (3,369 files; all zero counts; maternity 5 lines in 2 files; patient 13 in 8, the four hits in healthcare-privacy.service.ts and autopilot.service.ts read) and the onboarding matcher replay (every phrase falls to Consulting). Roles: document generator only for operations write; Staff midwife has read only. Followups: the six rejected candidates, the 361-row WORK-LEDGER search terms (reproduced), every FU-ATLAS id and amendment named found in the named batch, and the plan items named are todo with matching titles. Rating departures from L115r2 18352 and the precedent rows by status were re-read by script. Pregnancy and birth data check: see the hold.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 18442 (29-1161.00) proposes holding birth data in KEYFLOW, against D-395/D-396 (1) and against the author's own rejected candidate (1). The row says: 'a birth, whose time is not known in advance, fits a booking poorly: it can be entered at an estimated or the actual time as a booking whose location names the home or the facility'. A booking entered at an estimated birth time is the client's expected birth date, which followups.json rowsNote (1) and productGapsNote state is 'part of the pregnancy record kept outside KEYFLOW (D-395)' and therefore not drafted. The two statements contradict. The timing.finalCheckNote shows the author changed the wording on 22:50 from 'has no booking shape: it can only be entered after the call' to this text, so the repair moved toward the prohibited use. The brief requires that no row, the journey or a rejected candidate holds or proposes pregnancy, birth or clinical data in KEYFLOW.",
+   "fix": "Delete the 'estimated or the actual time' clause from 18442. Say a birth cannot be booked ahead (its date is the pregnancy record, D-395) and that the actual time is not held in KEYFLOW; keep the on-call rota (L100 amendment of SHIFT-ROTA) as the only scheduling KEYFLOW holds for births. Keep the sentence in scopeStatement that an antenatal-named booking discloses pregnancy and is unruled; add the same one-line caution to the 'Antenatal, birth and postnatal visit schedule' record (visit type values) and to the journey step 1 booking."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18448 cites L118r2 row 7811 as precedent ('left its clinical half outside KEYFLOW'), but 7811 ('Collect, record, and maintain patient information, such as medical histories, reports, or examination results') is rated partial in L118r2, not missing. 18448 (examination findings only) is rightly missing under the rule and L129r2 17212, but the wording makes it look like a precedent for missing.",
+   "fix": "Cite L129r2 17212 and L123 18391 for missing, and name 7811 as the partial row that differs because it names patient information."
+  },
+  {
+   "severity": "minor",
+   "text": "Records, journey step 1 and the 'maternity package' lines (quote and invoice lines naming antenatal visits, the birth and postnatal visits) put pregnancy-revealing service names in KEYFLOW. The scopeStatement flags this as unruled for booking titles; the same caution is not repeated on the quote and invoice lines.",
+   "fix": "Extend the 'unruled' note to quote and invoice line names."
+  },
+  {
+   "severity": "minor",
+   "text": "Stock is said to be added 'at storefront write' (marketplace.controller.ts:161-166, @RequireModuleScope('storefront','write')) and a stock adjustment is described as having 'an optional note'. No roleAccess entry gives any role storefront write, and the note is optional only for non-MANUAL reasons (marketplace.controller.ts:538 requires a note for reasonCode MANUAL).",
+   "fix": "Say 'a note, required for the Manual reason' and either add a storefront write entry for the owner or name the module in the stock sentence as not assigned in roleAccess."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json says 231 followups*.json files under lean-L* were indexed; by script on the shared folder there are 232 lean-L* files other than L147's own (234 with L147 and rp-dossier-purpose). The extra file is lean-L146/followups-r2.json (written 22:49:00, FU-ATLAS-DATA-EXPORT-GAPS), not relevant to either dossier, so no verdict changes.",
+   "fix": "Say 'about 232' or re-run the count."
+  },
+  {
+   "severity": "note",
+   "text": "Departure from the older certified L115r2 row 18352 (29-1141.03, partial) is right: 18460 names planning, providing or evaluating educational programmes, a planning and teaching row, and the rule makes those missing (as L128r2 20866, L129r2 20750, L132r2 1779 and L125r2 17101). Correction-sweep note: add L115r2 18352 (29-1141.03, 'Plan, provide, or evaluate educational programs for nursing staff, interdisciplinary health care team members, or community members', now partial) as a row to re-rate missing. The reverse check found no missing row that should be partial: 18442, 18444, 18443, 18455, 18454, 18447, 18449, 18453, 18450, 18448, 18441, 18445, 18456, 18452, 18459, 23919, 18457 are clinical, teaching, planning, attending or research rows; partial 18446 (referral, matches L118r2 7813, L130r2 18531, L136r2 22728; L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3) holds the record half) and 18458 (practice guidelines from the document generator, matches L143r2 4163, L115r2 18351, L125r2 22823; owner has operations write and settings read, the Staff midwife has operations read and is said to have no generator) are right."
+  }
+ ]
+}

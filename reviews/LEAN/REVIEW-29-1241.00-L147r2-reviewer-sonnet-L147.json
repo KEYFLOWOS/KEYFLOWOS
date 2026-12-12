@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L147",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1241.00-L147r2.json",
+  "sha256": "df24ca8b7331f538293463f42176dad615d9d08ac67863329af22a1a1aea782e"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cb1604c04182a92c03d25a61744167c9cc43ad0de5377a2b022a8f4b905adb1b"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1241.00-L147-reviewer-sonnet-L147.json",
+  "sha256": "669db936ca491240e53c42aa255cb8fbbd1a9ef0e9aacfc4213cbe660aa0516f",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of the r2 changes against the r1 review; unchanged rows not re-reviewed",
+ "result": "PASS",
+ "followupsVerdict": "PASS",
+ "checked": "Verified the three r2 hashes against the brief. Diffed r2 against r1 by script: only the strings listed in revision.changes, the batch, authorSession, timing, revision and statusChanges fields changed; the roleAccess difference is exactly one inserted storefront row; statusChanges is empty; counts unchanged (16 rows, 0 covered, 2 partial, 14 missing); lean_check LEAN_OK on the r2 dossier. Followups-r2 verdict: PASS. It adds no row or amendment, its six rejections are unchanged and still right, item (1) now states that on-call periods name no client and no due date, gestation or birth time is entered, and the 232 count reproduces (232 lean-L* followups files other than L147's own, lean-L148 has none). Pregnancy check by script over the r2 file: no pregnancy datum is present (one 'pregnan' hit is a negation or ruling reference; no due date, gestation or birth time). Minors: the 1241 D-395 unruled note on operation and laser-session names, with no diagnosis, procedure code or finding entered, is in scopeStatement, records[1] and journey step 4; the laser register wording in row 17172 and records[3] now reads the register's service and calibration date plus the L087 record read for a treatment device; storefront write is in roleAccess (owner) and the stock rows 17169 and 17173 carry the Manual-reason note.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All prior minors are fixed as listed in revision.changes. The L074r2 337 correction-sweep note is acknowledged by the author and remains for a sweep."
+  }
+ ]
+}

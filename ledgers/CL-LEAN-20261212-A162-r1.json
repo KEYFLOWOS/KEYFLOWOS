@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A162-r1",
+  "ledgerSequence": "A162",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L147",
+  "timestampUtc": "2026-12-12T23:05:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L147",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1161.00",
+    "29-1241.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1161.00",
+      "title": "Nurse Midwives",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L147r2",
+      "authorBatch": "L147",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1161.00-L147r2.json",
+        "sha256": "261198c8d5533c54ed7e442e40c0db968402ec89aa100d89b0b92041ecaa8a57",
+        "bytes": 98370,
+        "driveFileId": "1sfpqGlVOA1cf5sRluv4d3rpk03T75o__",
+        "receiptFile": "LEAN-29-1161.00-L147r2-receipt.json",
+        "receiptSha256": "ed73214db07ec6756ef23f434db523387e0e16b0c2fdb883f4a6cd5fdb7c58c8",
+        "receiptDriveFileId": "1YWX4QlyCMkk-pUzO2xftqa3oZm1NRAL5"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L147",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1161.00-L147r2-reviewer-sonnet-L147.json",
+        "sha256": "386849f5d5a85ca4960bb059a6280153dc13e9930ffa35b8c1b67adc6e8ef567",
+        "branchPath": "reviews/LEAN/REVIEW-29-1161.00-L147r2-reviewer-sonnet-L147.json",
+        "driveFileId": "11g-SwDue_1eWNZlt9ifARfQ64VKfMyBj",
+        "receiptSha256": "4101d60eb5d9d0e3cbded9fa8c9ad4a40efa77f8d57af1971823f70d97acfd38",
+        "receiptDriveFileId": "1QgYPHfJ2vpumzBQWQq-znGARftda9e3j",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.3, relevance.csv:443). The r1 payload (LEAN-29-1161.00-L147.json, sha256 f803eeb8f54b62488facd3523e3c46e596b2cc3faea59b6fc153aea65893df70, by author-L147, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): row 18442 said a birth 'can be entered at an estimated or the actual time as a booking'; an estimated birth time is the expected birth date, part of the pregnancy record kept outside KEYFLOW under D-395, and the text ran against the author's own rejected candidate (1). Minors: row 18448 cited L118r2 7811 as a precedent for missing though 7811 is rated partial; the unruled note on pregnancy-revealing names did not cover quote and invoice lines; stock added at storefront write had no roleAccess entry; the stock adjustment note is required for the Manual reason (marketplace.controller.ts:538); the followups file count (231, should be 232). The r2 change (revision {of L147, r 2}, author-L147r2): 18442 says a birth is not booked ahead in KEYFLOW, since its expected date is pregnancy record outside KEYFLOW (D-395), and its actual time is not held either; the only birth scheduling KEYFLOW would hold is the on-call rota (the L100 amendment of FU-ATLAS-SHIFT-ROTA), which names no client. 'Birth' left the visit-schedule record (now 'Antenatal and postnatal visit schedule'), row 18447 says visit dates carry no gestational date, and 'pregnant client' left the journey. 18448 cites L129r2 17212 and L123 18391 and names L118r2 7811 as the differing partial row; the unruled note covers quote and invoice line names; a storefront write row was added to roleAccess; the Manual-reason note is stated. Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (script diff against r1 and a pregnancy-datum search, on KEYFLOWOS f5039c63dc) and passed it: the hold is resolved and every minor fixed. The reviewer upheld the departure on 18460 (staff and community education, missing) from the older certified L115r2 18352 (partial); correction-sweep note: L115r2 18352. Rated set: all 20 Core tasks (task_statements.csv:8879-8898); the Supplemental 18451 is not rated. Clinical acts stay outside KEYFLOW by D-395 and D-396 (1). Gaps (from the r2 dossier): 0 covered; 2 partial (18446, 18458); 18 missing (18442, 18444, 18443, 18455, 18454, 18447, 18449, 18453, 18450, 18448, 18441, 18445, 18456, 18452, 18459, 23919, 18460, 18457). The r1 HOLD review is kept as holdReview. Pre-certification fix, not a supersession: 29-1161.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer note on r2: the prior HOLD on row 18442 is resolved; minors on the 18448 precedent, line-name caution, storefront write, Manual-reason note and the 232 count are all fixed.",
+          "The r1 HOLD review's findings (row 18442 proposing an estimated or actual birth time as a booking; minors on 18448, quote and invoice line names, storefront write, the Manual-reason note and the followups count) were repaired in r2 and stay in that review as backlog.",
+          "Correction-sweep note (not a change to that ledger): L115r2 18352 (29-1141.03, educational programmes, now partial) to be re-rated missing in a sweep."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1161.00-L147-reviewer-sonnet-L147.json",
+          "result": "HOLD",
+          "sha256": "73af4dab902bd820323916bd77ee91dc80ee4b54a2e9c219a2ae8a5c59de5cc8",
+          "payloadSha256": "f803eeb8f54b62488facd3523e3c46e596b2cc3faea59b6fc153aea65893df70",
+          "branchPath": "reviews/LEAN/REVIEW-29-1161.00-L147-reviewer-sonnet-L147.json",
+          "driveFileId": "1sh6vRYKd-5XtqifWyJdNoyDuGMUZlv83",
+          "receiptSha256": "3cfd342281e47305e8fd36f445f4f1cf3e08a1641e74b0cb344f2f1f778ef853",
+          "receiptDriveFileId": "1eCLZAiVkKOUNY-g06_rpdyTQWnHWafMi"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1161.00-L147r2-reviewer-sonnet-L147.json",
+          "result": "PASS",
+          "sha256": "386849f5d5a85ca4960bb059a6280153dc13e9930ffa35b8c1b67adc6e8ef567",
+          "payloadSha256": "261198c8d5533c54ed7e442e40c0db968402ec89aa100d89b0b92041ecaa8a57"
+        }
+      }
+    },
+    {
+      "id": "29-1241.00",
+      "title": "Ophthalmologists, Except Pediatric",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L147r2",
+      "authorBatch": "L147",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1241.00-L147r2.json",
+        "sha256": "df24ca8b7331f538293463f42176dad615d9d08ac67863329af22a1a1aea782e",
+        "bytes": 88437,
+        "driveFileId": "10gY3uvFbtlr33wMbYHvfvvUfA2z-r9St",
+        "receiptFile": "LEAN-29-1241.00-L147r2-receipt.json",
+        "receiptSha256": "f75063f3c7552635e605e340d66aa22a4a2d6174d8023c5fac88f62f8ab1f492",
+        "receiptDriveFileId": "1wgxbXmj4LRQF9AR3iE_jY7kXXYum4Ax-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L147",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1241.00-L147r2-reviewer-sonnet-L147.json",
+        "sha256": "cef4d59eb055713366b1541ae8550a647f4fedff3b84e6ae6192771d1c3d30c2",
+        "branchPath": "reviews/LEAN/REVIEW-29-1241.00-L147r2-reviewer-sonnet-L147.json",
+        "driveFileId": "1rBy8nPuEUfKiIv1lS1m5sGOHvU_JdmYg",
+        "receiptSha256": "1a820ed11cc00243c766dd4a747df2e3e0c6666885afb4ab67159558aa733144",
+        "receiptDriveFileId": "1u4cdzVasPj0XK84G5SHURPXZ7qyGMW-a",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.2, relevance.csv:465). The r1 payload (LEAN-29-1241.00-L147.json, sha256 cc5719aaefdf83026cf1ddf603123ce2bfed5ff476f644a4e9547faf36812eda, by author-L147, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors included no D-395 line for operation and laser-session booking names, the laser's calibration record credited to the L087 amendment (written for test and measuring instruments), the storefront write and Manual-reason points, and the followups file count. The r2 change (revision {of L147, r 2}, author-L147r2): a line in scopeStatement, records[1] and journey step 4 says service and booking names are unruled under D-395 and no diagnosis, procedure code or finding is entered; row 17172 (and records[3]) reads the register's service and calibration date (L003 FU-ATLAS-EQUIPMENT-REGISTER) and the L087 record read for a treatment device; storefront write is in roleAccess (owner) and the Manual-reason note is stated, as in 29-1161.00. Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (script diff against r1, on KEYFLOWOS f5039c63dc) and passed it: all prior minors fixed. The reviewer upheld the departure on 17175 (examination, missing) from the older certified L074r2 337 (optometrist examination, partial); correction-sweep note: L074r2 337. Rated set: all 16 Core tasks (task_statements.csv:9278-9293); the Supplemental 17161 and 17164 are not rated. Clinical acts stay outside KEYFLOW by D-395 and D-396 (1). Gaps (from the r2 dossier): 0 covered; 2 partial (17160, 17162); 14 missing (17175, 17176, 17166, 17169, 17171, 17173, 17163, 17167, 17170, 17159, 17172, 17165, 17168, 17174). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1241.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (no D-395 line for operation and laser-session names; the laser calibration record credited to the L087 amendment; storefront write without a roleAccess entry; the Manual-reason note; the followups count) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2.",
+          "Correction-sweep note (not a change to that ledger): L074r2 337 (29-1041.00, eye examination, now partial) to be re-rated missing in a sweep."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1241.00-L147-reviewer-sonnet-L147.json",
+          "result": "PASS",
+          "sha256": "669db936ca491240e53c42aa255cb8fbbd1a9ef0e9aacfc4213cbe660aa0516f",
+          "payloadSha256": "cc5719aaefdf83026cf1ddf603123ce2bfed5ff476f644a4e9547faf36812eda",
+          "branchPath": "reviews/LEAN/REVIEW-29-1241.00-L147-reviewer-sonnet-L147.json",
+          "driveFileId": "1e3N4O8L5A-7gTHvCrBGNcvm3l-u_A6XC",
+          "receiptSha256": "80a2f2a3ddfe85aae9cbbf9fd90f60f8b89caa9de76b374c0af1894ae9b884bb",
+          "receiptDriveFileId": "1A8gCQsqvuBTUZLwtMvxbdkHLbCALe39m",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1241.00-L147r2-reviewer-sonnet-L147.json",
+          "result": "PASS",
+          "sha256": "cef4d59eb055713366b1541ae8550a647f4fedff3b84e6ae6192771d1c3d30c2",
+          "payloadSha256": "df24ca8b7331f538293463f42176dad615d9d08ac67863329af22a1a1aea782e"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L147-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L147; supersedes followups.json)",
+    "sha256": "cb1604c04182a92c03d25a61744167c9cc43ad0de5377a2b022a8f4b905adb1b",
+    "driveFileId": "1EtovVMGb6ZIS4MTqwu8la1jbFgFSF5XT",
+    "receiptSha256": "1213a11839d3644e45c87549cfe0a2465ad80ad01c9074be5845e34a86b0c851",
+    "receiptDriveFileId": "1IrlgsXM2MQ_PeTq16a9eY-YBXn7Ifg6b",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment. followups-r2.json lists six candidates considered and rejected, each held elsewhere or restricted by D-395/D-396: (1) a midwife on call for one named client across her expected birth window (would hold the expected date, pregnancy record outside KEYFLOW under D-395; on-call periods per member, naming no client, are the L100 amendment of FU-ATLAS-SHIFT-ROTA); (2) a surgeon and a theatre or laser room in one booking (L020 amendment of FU-ATLAS-SLOT-CAPACITY); (3) a series of postoperative or antenatal reviews (L050 FU-ATLAS-REPEAT-BOOKING with its L076 amendment); (4) the laser's calibration record (L087 amendment of FU-ATLAS-EQUIPMENT-REGISTER); (5) an ophthalmology practice's in-house dispensary (L067 FU-ATLAS-OPTICAL-DISPENSARY-SCOPE with its L074 amendment); (6) antenatal classes with seats and attendance (L003 group-class amendment of FU-ATLAS-SLOT-CAPACITY and research draft FU-ATLAS-GROUP-CLASSES). All six rejections upheld by the reviewer (followupsVerdict PASS on both r2 reviews).",
+      "followups-r2.json supersedes the r1 followups.json (sha256 b6589dbeffd16308fef1f15af27ca5afae66f7712b79eb5be2d00222bf3f5cee) and is recorded as LEAN-L147-followups.json. Its substantive change is the file count (232 followups*.json files of the earlier batches, lean-L146/followups-r2.json included); its own revisionChanges also record rowsNote item (1) reworded to match the 29-1161.00 row 18442 fix (on-call periods name no client; no due date, gestation or birth time is entered), still with no row and no amendment. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:443 and :465); tier B counts as tier A does in v1_leanCertified.",
+    "29-1161.00 r1 was held by the reviewer and fixed as r2 (r1 HOLD kept as notes.holdReview); 29-1241.00 r1 passed with minors and was corrected as r2 (r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 29-1161.00 f803eeb8f54b62488facd3523e3c46e596b2cc3faea59b6fc153aea65893df70, 29-1241.00 cc5719aaefdf83026cf1ddf603123ce2bfed5ff476f644a4e9547faf36812eda.",
+    "Authors: author-L147 (r1) and author-L147r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L147 (claude-sonnet-5-5); recorder recorder-L147. No session is two of these.",
+    "Rating departures upheld by the reviewer, with correction-sweep notes (not changes to those ledgers): 29-1161.00 row 18460 (missing) against L115r2 18352 (partial); 29-1241.00 row 17175 (missing) against L074r2 337 (partial). Clinical acts stay outside KEYFLOW by D-395 and D-396 (1); no pregnancy datum (due date, gestation, birth time) is entered.",
+    "No new follow-up row and no amendment. followups-r2.json lists six candidates considered and rejected, each held elsewhere or restricted by D-395/D-396: (1) a midwife on call for one named client across her expected birth window (would hold the expected date, pregnancy record outside KEYFLOW under D-395; on-call periods per member, naming no client, are the L100 amendment of FU-ATLAS-SHIFT-ROTA); (2) a surgeon and a theatre or laser room in one booking (L020 amendment of FU-ATLAS-SLOT-CAPACITY); (3) a series of postoperative or antenatal reviews (L050 FU-ATLAS-REPEAT-BOOKING with its L076 amendment); (4) the laser's calibration record (L087 amendment of FU-ATLAS-EQUIPMENT-REGISTER); (5) an ophthalmology practice's in-house dispensary (L067 FU-ATLAS-OPTICAL-DISPENSARY-SCOPE with its L074 amendment); (6) antenatal classes with seats and attendance (L003 group-class amendment of FU-ATLAS-SLOT-CAPACITY and research draft FU-ATLAS-GROUP-CLASSES). All six rejections upheld by the reviewer (followupsVerdict PASS on both r2 reviews).",
+    "followups-r2.json supersedes the r1 followups.json (sha256 b6589dbeffd16308fef1f15af27ca5afae66f7712b79eb5be2d00222bf3f5cee) and is recorded as LEAN-L147-followups.json. Its substantive change is the file count (232 followups*.json files of the earlier batches, lean-L146/followups-r2.json included); its own revisionChanges also record rowsNote item (1) reworded to match the 29-1161.00 row 18442 fix (on-call periods name no client; no due date, gestation or birth time is entered), still with no row and no amendment. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 292,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A161-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 294
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
