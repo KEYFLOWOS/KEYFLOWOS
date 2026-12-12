@@ -478,7 +478,7 @@ describe('V1-66 (TOF-TIER-PRICING-ROUTES): tiered pricing HTTP routes on Postgre
     const unchangedTier = await db.productTierPrice.findFirst({
       where: { businessId: ID.bizA, productId: ID.prodA, tier: 'WHOLESALE' },
     });
-    expect(unchangedTier?.price).toBe(80);
+    expect(Number(unchangedTier?.price)).toBe(80);
     const unchangedContact = await db.contact.findUnique({ where: { id: ID.contactRetailA } });
     expect(unchangedContact?.pricingTier).toBe('RETAIL');
   });

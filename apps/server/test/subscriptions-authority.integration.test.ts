@@ -376,7 +376,8 @@ describe('R0-08c the owner changes the plan, and every change is audited against
     expect(currentAfterOwner.body).toMatchObject({ plan: 'KEYFLOW', status: 'ACTIVE' });
     const pendingPayments = await db.subscriptionPayment.findMany({ where: { businessId: ID.bizPaid }, orderBy: { createdAt: 'asc' } });
     expect(pendingPayments).toHaveLength(paymentsBefore + 1);
-    expect(pendingPayments[pendingPayments.length - 1]).toMatchObject({
+    const lastPendingPayment = pendingPayments[pendingPayments.length - 1];
+    expect({ ...lastPendingPayment, amount: Number(lastPendingPayment.amount) }).toMatchObject({
       subscriptionId: pendingBody.id, method: 'manual', status: 'PENDING', currency: 'USD', amount: 15, reference: `${P}ref-pending`,
     });
     expect(ownerRows).toHaveLength(1);
@@ -395,7 +396,8 @@ describe('R0-08c the owner changes the plan, and every change is audited against
     expect(body).toMatchObject({ businessId: ID.bizPaid, plan: 'FLOW', status: 'ACTIVE', currency: 'USD' });
     const payments = await db.subscriptionPayment.findMany({ where: { businessId: ID.bizPaid }, orderBy: { createdAt: 'asc' } });
     expect(payments).toHaveLength(paymentsBefore + 2);
-    expect(payments[payments.length - 1]).toMatchObject({
+    const lastPayment = payments[payments.length - 1];
+    expect({ ...lastPayment, amount: Number(lastPayment.amount) }).toMatchObject({
       subscriptionId: body.id, method: 'manual', status: 'COMPLETED', currency: 'USD', amount: 15, reference: `${P}ref-1`,
     });
     expect(await db.subscription.count({ where: { businessId: ID.bizPaid, status: { in: ['ACTIVE', 'TRIALING'] } } })).toBe(1);

@@ -3528,7 +3528,7 @@ model ProductTierPrice {
   businessId String   @map("business_id")
   productId  String   @map("product_id")
   tier       String
-  price      Float
+  price      Decimal @db.Decimal(18, 4)
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
@@ -4828,7 +4828,7 @@ model SubscriptionPayment {
   subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
   businessId     String       @map("business_id")
 
-  amount       Float
+  amount       Decimal @db.Decimal(18, 4)
   currency     String                    @default("TTD")
   method       String // wipay, paypal, bank_transfer, cash, manual
   status       SubscriptionPaymentStatus @default(COMPLETED) // COMPLETED, PENDING, FAILED
@@ -7342,7 +7342,7 @@ model SupplierProduct {
 
   normalizedTitle       String?  @map("normalized_title")
   normalizedDescription String?  @map("normalized_description")
-  normalizedPrice       Float?   @map("normalized_price")
+  normalizedPrice       Decimal?   @map("normalized_price") @db.Decimal(18, 4)
   normalizedImages      String[] @map("normalized_images")
 
   availability String @default("unknown") // in_stock, out_of_stock, limited, unknown
@@ -7409,7 +7409,7 @@ model ProductSourceLink {
   supplierProductId String          @map("supplier_product_id")
   supplierProduct   SupplierProduct @relation(fields: [supplierProductId], references: [id], onDelete: Cascade)
 
-  sourceCost          Float? @map("source_cost")
+  sourceCost          Decimal? @map("source_cost") @db.Decimal(18, 4)
   leadTimeDays        Int?   @map("lead_time_days")
   moq                 Int    @default(1) // minimum order quantity
   shippingAssumptions Json?  @map("shipping_assumptions")
@@ -7433,12 +7433,12 @@ model ProductCostProfile {
   productId String  @unique @map("product_id")
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
-  sourceCost         Float   @default(0) @map("source_cost")
+  sourceCost         Decimal   @default(0) @map("source_cost") @db.Decimal(18, 4)
   shippingEstimate   Float   @default(0) @map("shipping_estimate")
   dutiesEstimate     Float   @default(0) @map("duties_estimate")
-  packagingCost      Float   @default(0) @map("packaging_cost")
-  transactionCost    Float   @default(0) @map("transaction_cost")
-  landedCostEstimate Float   @default(0) @map("landed_cost_estimate")
+  packagingCost      Decimal   @default(0) @map("packaging_cost") @db.Decimal(18, 4)
+  transactionCost    Decimal   @default(0) @map("transaction_cost") @db.Decimal(18, 4)
+  landedCostEstimate Decimal   @default(0) @map("landed_cost_estimate") @db.Decimal(18, 4)
   grossMargin        Float?  @map("gross_margin") // as percentage
   marginBand         String? @map("margin_band") // low, medium, high, premium
 
@@ -7455,9 +7455,9 @@ model MarginSnapshot {
   productId String  @map("product_id")
   product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
 
-  sourceCost         Float   @map("source_cost")
-  sellingPrice       Float   @map("selling_price")
-  landedCostEstimate Float   @map("landed_cost_estimate")
+  sourceCost         Decimal   @map("source_cost") @db.Decimal(18, 4)
+  sellingPrice       Decimal   @map("selling_price") @db.Decimal(18, 4)
+  landedCostEstimate Decimal   @map("landed_cost_estimate") @db.Decimal(18, 4)
   grossMargin        Float   @map("gross_margin")
   marginBand         String  @map("margin_band")
   currency           String  @default("TTD")
@@ -7470,7 +7470,7 @@ model MarginSnapshot {
   invoiceId   String? @map("invoice_id")
   orderId     String? @map("order_id")
   quantity    Float? // units sold on the linked revenue event
-  grossProfit Float?  @map("gross_profit")
+  grossProfit Decimal?  @map("gross_profit") @db.Decimal(18, 4)
 
   createdAt DateTime @default(now()) @map("created_at")
 

@@ -153,10 +153,11 @@ export class PricingService {
       throw new NotFoundException('Product not found');
     }
 
-    return this.prisma.client.productTierPrice.findMany({
+    const rows = await this.prisma.client.productTierPrice.findMany({
       where: { businessId: bizId, productId: prodId },
       orderBy: { tier: 'asc' },
     });
+    return rows.map((row) => ({ ...row, price: Number(row.price) }));
   }
 
   /**
@@ -237,10 +238,11 @@ export class PricingService {
         }
       }
 
-      return tx.productTierPrice.findMany({
+      const rows = await tx.productTierPrice.findMany({
         where: { businessId: bizId, productId: prodId },
         orderBy: { tier: 'asc' },
       });
+      return rows.map((row) => ({ ...row, price: Number(row.price) }));
     });
   }
 
@@ -287,10 +289,10 @@ export class PricingService {
         if (!updated) {
           throw new NotFoundException('Product tier price not found');
         }
-        return updated;
+        return { ...updated, price: Number(updated.price) };
       }
 
-      return tx.productTierPrice.create({
+      const created = await tx.productTierPrice.create({
         data: {
           businessId: bizId,
           productId: prodId,
@@ -298,6 +300,7 @@ export class PricingService {
           price: validPrice,
         },
       });
+      return { ...created, price: Number(created.price) };
     });
   }
 
@@ -442,7 +445,7 @@ export class PricingService {
         select: { tier: true, price: true },
       });
       if (tierRow) {
-        const effectivePrice = roundMoney(tierRow.price, product.currency);
+        const effectivePrice = roundMoney(Number(tierRow.price), product.currency);
         return {
           productId: product.id,
           basePrice,

@@ -2955,7 +2955,7 @@ export class MarketplaceService {
     // products with stock rows, not total stock rows across warehouses.
     const totalSKUs = new Set(inventory.map((inv) => inv.productId)).size;
     const totalStockValue = inventory.reduce((sum, inv) => {
-      const costPerUnit = inv.costPerUnit ?? inv.product?.costProfile?.landedCostEstimate ?? 0;
+      const costPerUnit = inv.costPerUnit ?? (inv.product?.costProfile?.landedCostEstimate != null ? Number(inv.product.costProfile.landedCostEstimate) : 0);
       return sum + (inv.quantity * costPerUnit);
     }, 0);
     const belowReorderCount = inventory.filter(inv => inv.reorderAt !== null && inv.quantity <= (inv.reorderAt ?? 0)).length;
@@ -3188,7 +3188,7 @@ export class MarketplaceService {
       Reserved: inv.reserved,
       Available: inv.quantity - inv.reserved,
       'Reorder Level': inv.reorderAt ?? '',
-      'Cost Per Unit': inv.costPerUnit ?? inv.product?.costProfile?.landedCostEstimate ?? '',
+      'Cost Per Unit': inv.costPerUnit ?? (inv.product?.costProfile?.landedCostEstimate != null ? Number(inv.product.costProfile.landedCostEstimate) : ''),
       Currency: inv.currency,
       Status: inv.quantity <= 0 ? 'Out of Stock' : (inv.reorderAt && inv.quantity <= inv.reorderAt ? 'Low Stock' : 'In Stock'),
     }));

@@ -1160,7 +1160,7 @@ describe('VR-05: a refund that reopens an invoice emits a status event its liste
     const p = await paid(ID.invD102Margin, 100, 'V42C-D102-MARGIN');
     await vi.waitFor(async () => expect((await snaps(ID.invD102Margin)).map((s) => s.snapshotReason)).toEqual(['invoice_paid']), WAIT);
     const [snap] = await snaps(ID.invD102Margin);
-    expect(snap).toMatchObject({ productId: D102.product, sellingPrice: TOTAL, quantity: 1 });
+    expect({ ...snap, sellingPrice: Number(snap.sellingPrice) }).toMatchObject({ productId: D102.product, sellingPrice: TOTAL, quantity: 1 });
 
     // RED before: the snapshot stayed invoice_paid for the refunded sale.
     const reopen = await fullRefund(ID.invD102Margin, p.id, 'v42c d102 margin');

@@ -21,10 +21,6 @@
     "Invoice.total",
     "InvoiceItem.total",
     "InvoiceItem.unitPrice",
-    "MarginSnapshot.grossProfit",
-    "MarginSnapshot.landedCostEstimate",
-    "MarginSnapshot.sellingPrice",
-    "MarginSnapshot.sourceCost",
     "MarketplaceOrder.discountAmount",
     "MarketplaceOrder.dutyAmount",
     "MarketplaceOrder.shippingFee",
@@ -39,12 +35,6 @@
     "Payment.processorFee",
     "Product.compareAtPrice",
     "Product.price",
-    "ProductCostProfile.landedCostEstimate",
-    "ProductCostProfile.packagingCost",
-    "ProductCostProfile.sourceCost",
-    "ProductCostProfile.transactionCost",
-    "ProductSourceLink.sourceCost",
-    "ProductTierPrice.price",
     "Project.budgetAmount",
     "PurchaseOrder.shippingCost",
     "PurchaseOrder.subtotal",
@@ -60,8 +50,6 @@
     "RecurringInvoice.amount",
     "Service.depositValue",
     "Service.price",
-    "Subscription.priceMonthly",
-    "SubscriptionPayment.amount",
-    "SupplierProduct.normalizedPrice"
+    "Subscription.priceMonthly"
   ]
 }

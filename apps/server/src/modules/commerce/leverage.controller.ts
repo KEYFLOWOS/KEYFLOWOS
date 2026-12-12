@@ -196,7 +196,7 @@ export class LeverageController {
         },
       });
       const totalGrossProfit = margins.reduce(
-        (s, m) => s + (typeof m.grossProfit === 'number' ? m.grossProfit : 0),
+        (s, m) => s + (m.grossProfit != null ? Number(m.grossProfit) : 0),
         0,
       );
       const avgMargin =
