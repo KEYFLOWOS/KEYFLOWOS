@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L109",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-5011.01-L109.json",
+  "sha256": "7912be5d923ea4f669bb7f36fdcb445cb62f7de67e388bd13894e6c2ff3bbd95"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "48a9c440f10c37bbc36918df978ba1d9fd2b06b7619b5cc1bab787e37973158d"
+ },
+ "result": "PASS",
+ "checked": "43-5011.01 Freight Forwarders, against origin/main 3603e636e4 (git archive read-only tree, no checkout). Hashes verified before review. lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: all 31 tasks (23 Core, 8 Supplemental, task_statements.csv:12966-12996), every coreDuty text, Task ID, type, IM importance and both row numbers (ratings 113510-113788), the 24 software rows (27541-27564) with category, example and Hot/In Demand flags, the sha prefixes of the three CSVs, and every importance quoted in the selection note and follow-up sources. Counts recomputed by script: 13 partial, 10 missing, 23 rows matching the 23 Core ids. Rating rule applied to each partial row and to sibling groups (arrange rows 17684/17683/17700/17695/17694/17682 partial alike; email-as-telling rows 17689/17703/17704 partial alike; record rows 17692/17690 partial alike; judgement rows 17680/17681/19830 and spoken/physical rows 17693/17698 missing alike); 17693 timing note present and consistent (no other text still calls it partial). Product cites read with git-show-equivalent on the archive: bills, notes, tasks, quote, invoice, email-send and payment routes and their module scopes; Quote/Invoice/QuoteItem/InvoiceItem/Expense/Shipment/CustomsDeclaration/ShippingZone/InventoryStock/StockMovement schema; Shipment and CustomsDeclaration routes (customs routes carry no RequireModuleScope; guard returns true at module-scope.guard.ts:94); CustomsTab dormant and imported by no page, no web caller of /customs; Shipment web caller only on the marketplace page; v1-modules.ts continental_ops, suppliers and community entries; ShippingZone per-kg rate applied by no code (checkout uses baseFee); document taxonomy has no bill of lading, packing list or certificate of origin type; byContact rendered by no web page; Free plan limits (5 invoices, 0 warehouses); industry-template fallback reproduced by script for all six quoted business types; ownedEvents emitters (quote.created/sent/accepted, bill.created/paid, flow bridge patterns) and no shipment./customs./freight. emitter; T&T checklist lines; plan items MD-PROC-SUPPLIER-QUOTES-SERVER, H1-E2-* and H1-E3-* exist and are todo. Absolute claims searched: no uploads filed against a contact/quote/invoice/booking (hedged as not a complete list, holds), no weight on Product (holds), no shipment/leg on quote, invoice or bill (holds), no formatting claim made about the Gmail composer. roleAccess: coordinator has operations none and no row relies on the document generator for that role; owner has operations write plus settings read for the generator (documents.controller.ts:21, nav-config.ts:276-279). Licensing and T&T are UNVERIFIED and state nothing. Follow-ups: FU-ATLAS-FORWARDING-FILE checked against WORK-LEDGER follow_ups (361 rows; no freight, shipment, customs or bill of lading hit) and against every followups*.json and amendsDrafts in lean-L0*/L1* (no forwarder/consolidation/house-shipment/bill-of-lading row; closest are L013/L096 ORDER-DELIVERY amendments and L041 CUSTOMS-ENTRY, all referenced); CUSTOMS-ENTRY and AGENCY-SALE amendments are additive (client contact and shipment link, duty-to-bill-to-invoice-line link, own versus passed-through lines) and every referenced FU id exists in its named batch.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Several rows (17684, 17680, 17692, 17682, 17688, 17686) and the FU-ATLAS-FORWARDING-FILE row say the Shipment 'belongs to a store order (Shipment.orderId)'. orderId is optional (schema.prisma:5957 is String?) and createShipment writes data.orderId without requiring it (marketplace.service.ts:1550-1570), so a shipment can exist with no order. Status is unaffected: its only web caller is still the deferred /app/marketplace page.",
+   "fix": "Say 'optionally linked to a store order' in the rows and in the follow-up's 'Today' text and note."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17686 says the one record with weight and dimensions is the store-order Shipment. MarketplaceListing also holds weight, weightUnit, dimensions, hsCode and originCountry (schema.prisma:5739-5741), on the same deferred marketplace area. Product still has none, so the row status holds.",
+   "fix": "Reword to 'weight and dimensions exist only on the deferred marketplace records (Shipment, MarketplaceListing)'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 17683 and 17690 name stock rows, warehouses and stock movements as the workaround, but those writes need storefront write (warehouses marketplace.controller.ts:125-131, inventory set 161-166, adjust 531-542) and neither the coordinator nor the owner has storefront in roleAccess. The sibling AV dossier lists it. No role is said to do the stock work, so no false claim.",
+   "fix": "Add Owner storefront write (tasks 17683, 17690) or state in the rows that only a member with storefront write can do it."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17689 cites email-editor.tsx:146-170 for bold, italic, underline, links, headings, lists and alignment; lists and alignment sit at lines 173-190. The claim is true.",
+   "fix": "Cite 146-190."
+  },
+  {
+   "severity": "note",
+   "text": "Duplicate watch: points (1) and (5) of FU-ATLAS-FORWARDING-FILE (weight, handling class) overlap the L096 and L013 ORDER-DELIVERY amendments. The row names them and builds on them and adds the forwarder-specific parts (parties, legs, bookings, consolidation, insurance, master and house shipment), so it is accepted as new.",
+   "fix": "none"
+  }
+ ]
+}

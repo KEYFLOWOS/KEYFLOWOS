@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L109",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2097.00-L109.json",
+  "sha256": "447f5aefc983fb6be9f824cfb9b29083a97350d113ddde3f05b8829059c3ff71"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "48a9c440f10c37bbc36918df978ba1d9fd2b06b7619b5cc1bab787e37973158d"
+ },
+ "result": "PASS",
+ "checked": "49-2097.00 Audiovisual Equipment Installers and Repairers, against origin/main 3603e636e4 (git archive read-only tree, no checkout). Hashes verified first. lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: the 11 tasks (10 Core, 1 Supplemental 13743, task_statements.csv:14993-15003, Incumbent 08/2023), every duty text, Task ID, type, IM importance and row numbers (ratings 131519-131617), the rank claim (13743 is 2nd of 11 by IM at 4.12), the 5 software rows (29556-29560) with Hot flags on Excel, Office and Word and none In Demand, and the CSV sha prefixes. Counts recomputed by script: 2 partial (13745, 13743), 9 missing, matching the coordinator's expected split. Rating rule: 13745 (record is the duty) and 13743 (estimate is a record the product holds) are the only partials; the booking-with-notes workaround is shared by 13738, 13746 and 13745 and only 13745 is partial; physical rows 13738/13739/13741/13747/13737 and spoken rows 13740/13742 are missing alike, 13746 and 13744 missing with reasons. Product cites read on the archive: booking create/notes/status routes at bookings write; in-app booking form requires a staff member (booking-form.tsx:245) while Booking.staffId is optional in the schema; Booking.location and notes; Complete button only for CONFIRMED (drawer 656-663); second-invoice claim verified in code: completing a booking drafts an invoice at the service price when the booking has no invoiceId (bookings.service.ts:727, 979-1012), Booking.invoiceId is written only at 1012 and 2555, and the quote conversion writes no booking, so a priced install drafts a second invoice beside the converted one, and a zero price returns NOT_REQUIRED (line 983); a search of apps/server/src/modules/bookings for stockMovement and inventoryStock finds none; calendar event create at bookings write, Mark done at event-drawer.tsx:305; contact Bookings tab; no serial or model field in schema.prisma (serial lives in Business.metaData behind the continental-ops serial-warranty routes, no web caller, deferred gate); Asset Registry (BusinessAsset) exists; QuoteItem.productId; plan items H1-E2-* and H1-E3-* exist and are todo; industry-template fallback and the photography match through 'video'/'media' reproduced by script; ownedEvents booking.created/confirmed/completed emitters and bridge pattern, technician./dispatch./field_service. router hints with no emitter; Staff preset defaults (team/page.tsx:126 region: bookings write, others read except settings/team/ai) match roleAccess. roleAccess: technician has operations none and no row relies on the document generator; owner holds storefront write for the stock rows, matching marketplace.controller.ts:125-131, 161-166, 531-542. Licensing and T&T UNVERIFIED and state nothing. Follow-up amendment FU-ATLAS-WORK-ORDER (AV signal path, room, devices, tuning results) is new against WORK-LEDGER (no audiovisual, speaker or calibrat hit) and against lean-L0*/L1* (L071 settings per device, L087 instrument calibration, L064 system at a site do not cover signal path or per-room tuning); FU ids referenced exist in their named batches.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The FU-ATLAS-WORK-ORDER amendment restates the second-invoice finding (completing a priced booking drafts a second invoice beside the quote-converted one). It is accurate, but L088 and L095 already filed the same text as amendments of this draft, so that sentence is not new; the signal path, room and tuning-results content is new.",
+   "fix": "Reduce the sentence to 'see the L088 and L095 amendments' or drop it."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13745 opens with a garbled clause ('each job can be a visit at the customer's address can be booked as a service'). Meaning is clear.",
+   "fix": "Reword to 'each job can be a visit booked as a service at the customer's address'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13747 says a booking names a contact, service and staff member. Booking.staffId is optional (schema.prisma:3870, String?); only the in-app form requires one, as row 13738 says. The point that no room or device is held stands.",
+   "fix": "Say 'a contact, a service and optionally a staff member'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 13739 says the business's own test instruments can be no more than Asset Registry entries with one expiry date. BusinessAsset also has type EQUIPMENT, identifier and metadata (schema.prisma:839-860), but no calibration record, so the conclusion holds and the row is marked not counted.",
+   "fix": "none"
+  }
+ ]
+}

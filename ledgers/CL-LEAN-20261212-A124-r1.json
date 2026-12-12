@@ -1,0 +1,150 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A124-r1",
+  "ledgerSequence": "A124",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L109",
+  "timestampUtc": "2026-12-12T16:34:43Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L109",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-5011.01",
+    "49-2097.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-5011.01",
+      "title": "Freight Forwarders",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L109",
+      "authorBatch": "L109",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-5011.01-L109.json",
+        "sha256": "7912be5d923ea4f669bb7f36fdcb445cb62f7de67e388bd13894e6c2ff3bbd95",
+        "bytes": 56591,
+        "driveFileId": "1ElGzVvv6JL1GVzUM7VIfyXaty1FVyDcV",
+        "receiptFile": "LEAN-43-5011.01-L109-receipt.json",
+        "receiptSha256": "e9b8caec3f027090f647cfb8d6199ee3b7cda458ba2119f37119e81180db4f9d",
+        "receiptDriveFileId": "1Ipt3NhrY4r8snq9AuAThs2PP2XDE14rA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L109",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-5011.01-L109-reviewer-sonnet-L109.json",
+        "sha256": "c8914d259314b9c8751a4ffce4cbbf63246c314b4eb7b870dbe2e96b27c421f2",
+        "branchPath": "reviews/LEAN/REVIEW-43-5011.01-L109-reviewer-sonnet-L109.json",
+        "driveFileId": "106bEH-VqnuIAvNVSaKxgdEfDxcnvwfl7",
+        "receiptSha256": "1477a21bdf3e10c62e95ee5a3c14ab47e6a776b8f1de0d40882f61660560bd5a",
+        "receiptDriveFileId": "1ZWnjkFAqMfhe76UZ_tPa493m5YX6We3U",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 57.2, relevance.csv:672). Rated set: all 23 Core tasks; the 8 Supplemental tasks are left out with their reasons. Rating rule stated in productGapsNote (a physical or spoken act is missing unless keeping a record or schedule is itself part of the duty). Row 17693 (negotiating rates with carriers) moved from partial to missing on the author's own re-check under the rating rule, before review, as its timing note records (2026-12-12T16:23:04Z); no other row changed. Gaps (from the dossier): 13 partial (17684, 17700, 17689, 17696, 17686, 17683, 17695, 17692, 17690, 17682, 17694, 17703, 17704), 10 missing (17693, 17687, 17701, 17680, 19830, 17681, 17688, 17698, 17699, 17691); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: several rows and the FU-ATLAS-FORWARDING-FILE row say a Shipment belongs to a store order, but Shipment.orderId is optional (schema.prisma:5957, String?); status unaffected.",
+          "Reviewer minor, left as a note: row 17686 calls the store-order Shipment the one record with weight and dimensions, but MarketplaceListing has them too (schema.prisma:5739-5741), on the same deferred marketplace area; status holds.",
+          "Reviewer minor, left as a note: rows 17683 and 17690 rely on stock writes (warehouses, stock rows, movements) that need storefront write, which no freight role in roleAccess lists; no role is said to do the stock work, so no false claim.",
+          "Reviewer minor, left as a note: row 17689 cites email-editor.tsx:146-170, which stops short of the list and alignment buttons (173-190); the claim is true."
+        ]
+      }
+    },
+    {
+      "id": "49-2097.00",
+      "title": "Audiovisual Equipment Installers and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L109",
+      "authorBatch": "L109",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-2097.00-L109.json",
+        "sha256": "447f5aefc983fb6be9f824cfb9b29083a97350d113ddde3f05b8829059c3ff71",
+        "bytes": 32667,
+        "driveFileId": "1MDEaC6xffIv4SiY0fMx7amLAOUbGRFtF",
+        "receiptFile": "LEAN-49-2097.00-L109-receipt.json",
+        "receiptSha256": "410c637302fe96395ee759dcf5cb7dc0c6cf751f48ac2f1ac11f631c8e2911e6",
+        "receiptDriveFileId": "1NNEE0jRmZDaPPqA6QUWotf8d0R0Qlbhl"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L109",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-2097.00-L109-reviewer-sonnet-L109.json",
+        "sha256": "3ccc442d06cd3f11e598c18cca75b64620d2d3def6096af311770306bb3b172e",
+        "branchPath": "reviews/LEAN/REVIEW-49-2097.00-L109-reviewer-sonnet-L109.json",
+        "driveFileId": "1F765NfiMwG5vlinSA6vshGLVqphAJufe",
+        "receiptSha256": "feefeb5a354ccc81e1a1e844f4862c20cc0b82fadc12487b6187e557e3ed0f2b",
+        "receiptDriveFileId": "1S7dQNW3YdEcIIdjqF4TH3mCStZWwt1C7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original (r1) payload; passed first time with a single PASS review, no hold and no r2. Tier B (relevance.tier B, score 56.4, relevance.csv:786). Rated set: all 10 Core tasks and the one Supplemental task 13743 (cost estimates), none left out. Rating rule stated in productGapsNote (a physical or spoken act is missing unless keeping a record or schedule is itself part of the duty). Gaps (from the dossier): 2 partial (13745, 13743), 9 missing (13738, 13739, 13740, 13747, 13742, 13746, 13744, 13741, 13737); 0 covered.",
+        "minorFindings": [
+          "Reviewer minor, left as a note: row 13747 implies a booking needs a staff member, but Booking.staffId is optional (schema.prisma:3870); only the in-app form requires one.",
+          "Reviewer minor, left as a note: one clause in row 13745 is garbled ('each job can be a visit at the customer's address can be booked as a service'); the meaning is clear."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L109-followups.json",
+    "sourceFile": "followups.json (batch folder L109; the batch's only followups file)",
+    "sha256": "48a9c440f10c37bbc36918df978ba1d9fd2b06b7619b5cc1bab787e37973158d",
+    "driveFileId": "1jrJmYeDmXQRoPOfdsHcIU4gDfQigsoHQ",
+    "receiptSha256": "6bbfc09d037b66ebaa10ae466d47631ce0b603fa6b7ab57215b12e80884bf41f",
+    "receiptDriveFileId": "1cbdZAT7i0741VJ93pAyq5jusMXb6aIwr",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "One new follow-up: FU-ATLAS-FORWARDING-FILE: a forwarder's shipment file with parties, legs and carrier bookings, chargeable weight, status milestones, consolidation, a documents checklist and cargo insurance.",
+      "Three amendments: FU-ATLAS-CUSTOMS-ENTRY (L041): an entry made on a client's behalf; it is still API-only, and its create and update routes have no module scope; FU-ATLAS-AGENCY-SALE (L018): pass-through freight and duty charges; FU-ATLAS-WORK-ORDER: the AV signal path and tuning results. Its second-invoice sentence repeats what the L088 and L095 amendments already filed (reviewer minor).",
+      "Licensing and T&T rules for both occupations are UNVERIFIED and state nothing.",
+      "followups.json is the batch's follow-up file. Cites were checked at origin/main 3603e636e4."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:672 and :786); tier B counts as tier A does in v1_leanCertified.",
+    "Both dossiers were certified from r1 with a single PASS review each; there is no r2 and no hold. The PASS reviews are kept in reviews/LEAN.",
+    "One new follow-up: FU-ATLAS-FORWARDING-FILE: a forwarder's shipment file with parties, legs and carrier bookings, chargeable weight, status milestones, consolidation, a documents checklist and cargo insurance.",
+    "Three amendments: FU-ATLAS-CUSTOMS-ENTRY (L041): an entry made on a client's behalf; it is still API-only, and its create and update routes have no module scope; FU-ATLAS-AGENCY-SALE (L018): pass-through freight and duty charges; FU-ATLAS-WORK-ORDER: the AV signal path and tuning results. Its second-invoice sentence repeats what the L088 and L095 amendments already filed (reviewer minor).",
+    "The rating rule (a physical or spoken act is missing unless keeping a record or schedule is itself part of the duty) is stated in each dossier's productGapsNote.",
+    "Licensing and T&T rules for both occupations are UNVERIFIED and state nothing.",
+    "followups.json is the batch's follow-up file, recorded as LEAN-L109-followups.json. Cites were checked at origin/main 3603e636e4."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 216,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A123-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 218
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
