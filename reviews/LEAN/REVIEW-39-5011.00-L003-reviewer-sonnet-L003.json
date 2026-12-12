@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L003",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-5011.00-L003.json",
+  "sha256": "6afadaa6767603cd82785b017b893dfb5dfa31971b8a908d0ffe8f7be4f655e4"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Checked clean: payload sha256 matches; lean_check LEAN_OK; all 8 coreDuties (id, exact text, Task Type, importance from task_ratings IM, row cites) and all 12 out-of-scope task rows match O*NET 31.0 CSVs; the 20 tasks are fully partitioned (18 Core); the 5 tools rows match software_skills.csv; relevance row 603 matches relevance.csv. Every path:line product cite opened on origin/main bdb9d351e and supports its claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "v1 gate verified in v1-modules.ts: automations 817-821, evidence 585-601, waitlist 244-252, payroll 256-259, store/quick sale 357-371 (D-263), procurement 658-673, suppliers 676+, marketing 725-729. 8049 missing is truthful (no recurring checklist reachable: automations and Evidence hidden, ContactTask has no recurrence fields). 8065 partial (not covered) and 8054 partial correctly treat quick sale as unreachable for a new business. No hidden capability is called usable. correctionsToL001Reuse is accurate.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess modules match module-vocabulary.ts:46-61 and the levels none|read|write|admin; revenue write opening the Books (finance.controller.ts:83-90) and bookings/crm/storefront/expenses guards confirmed; Staff and Front desk preset claims confirmed (team/page.tsx:126, 150-167). approvals all moneyLimit null, authority matrix off by default (authority-matrix.types.ts:95-101). licensing unknown/UNVERIFIED with no source claimed; T&T note is business-level only and matches trinidad-compliance-rules.ts (VAT test is estimatedAnnualRevenue > 500000).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "invoice.paid emitter cite: the dossier cites apps/server/src/modules/commerce/commerce.service.ts:2243 as an emitter of invoice.paid, but that line is a crm.logContactEvent timeline entry (type 'invoice.paid'), not an event emit. The event itself is real (queued with eventName 'invoice.paid' at apps/server/src/modules/commerce/invoice-workflow.service.ts:664 and 916), so the ownedEvents claim stands.",
+   "fix": "Replace the cite with invoice-workflow.service.ts:664, 916 (or drop it)."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents includes 'inventory.' and the note admits no inventory.* emitter was checked; one exists (fulfillment-routing.service.ts:1581 inventory.out, 1595 inventory.low). The prefix is a proposal so no claim is wrong.",
+   "fix": "Optional: cite the two emitters."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: FU-ATLAS-ROUTINE-CHECKLIST is new (not in WORK-LEDGER on origin/main, L001, L001r2 or L002 drafts) and its claims are true (automations hidden, ContactTask no recurrence, Evidence hidden). Amendments to FU-ATLAS-COUNTER-CHECKOUT (L001 draft) and FU-ATLAS-PRESET-SCOPES (filed) reference real rows.",
+   "fix": "none"
+  }
+ ]
+}

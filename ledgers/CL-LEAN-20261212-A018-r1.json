@@ -1,0 +1,117 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A018-r1",
+  "ledgerSequence": "A018",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L003",
+  "timestampUtc": "2026-12-12T02:14:30Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L003",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-5011.00",
+    "39-9031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-5011.00",
+      "title": "Barbers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L003",
+      "authorBatch": "L003",
+      "payload": {
+        "file": "LEAN-39-5011.00-L003.json",
+        "sha256": "6afadaa6767603cd82785b017b893dfb5dfa31971b8a908d0ffe8f7be4f655e4",
+        "bytes": 21446,
+        "driveFileId": "1afA1OHLIi3q9A7PAfoeQAf4TxgrW6-Q3",
+        "receiptFile": "LEAN-39-5011.00-L003-receipt.json",
+        "receiptSha256": "fe2f775e957f49fbb5be1519d1cef14fec677b64fc8f1516d94a47da2eae4ddf",
+        "receiptDriveFileId": "10I3aV8thsNl6HdYTq2717tgQpLYb1cr9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-5011.00-L003-reviewer-sonnet-L003.json",
+        "sha256": "b0dacc95e6acabac3a53c88ff3601e9d39d1c4cb04e1c090df5964a95ce02c99",
+        "branchPath": "reviews/LEAN/REVIEW-39-5011.00-L003-reviewer-sonnet-L003.json",
+        "driveFileId": "13vjkinbatY6RKMbMHWeY5PuSecL0CGjg",
+        "receiptSha256": "96e9184fe91d87bc2a356cda3667c7e9c1e81934b719d88b0000c952979d4dc5",
+        "receiptDriveFileId": "1PSZCau-LpHkw7if_yE1h7fiX-Q5F2TVa",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    },
+    {
+      "id": "39-9031.00",
+      "title": "Exercise Trainers and Group Fitness Instructors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L003",
+      "authorBatch": "L003",
+      "payload": {
+        "file": "LEAN-39-9031.00-L003.json",
+        "sha256": "3dc15db0b37772d809f30ec0257967c1721ece3f67d20fb21559dffabf2f90a0",
+        "bytes": 23486,
+        "driveFileId": "1tN02-uum-PzTTvhrawYgcrtobQfbANB2",
+        "receiptFile": "LEAN-39-9031.00-L003-receipt.json",
+        "receiptSha256": "b98334c67e292273a887d76cafe359f298487405888dee5a8178180efc735cd4",
+        "receiptDriveFileId": "1qKxD-0Bb_K1hyTTXgFW8uAiLUu9ZKynM"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L003",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-9031.00-L003-reviewer-sonnet-L003.json",
+        "sha256": "76326742d74a1e3edd889e13e6245de190ddb1404ba66f211c71d64147ec505e",
+        "branchPath": "reviews/LEAN/REVIEW-39-9031.00-L003-reviewer-sonnet-L003.json",
+        "driveFileId": "1XJ6HjQkKfIRjpLbfwGMJMagZdK30bWcB",
+        "receiptSha256": "5572dc602f593525383f7949cc30733adcb42d458ccd53834b95dafb1c818227",
+        "receiptDriveFileId": "1nIAmb3Od7q35IGh26erB-tk09BhVZjqq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L003-followups.json",
+    "sourceFile": "followups.json (batch folder L003)",
+    "sha256": "88bc4793674957a5781920e7f1be3f0accea1f187088416615db620a2b8a2ec1",
+    "driveFileId": "1zBS2Wf3E8xURuTlturudRBKsGg5DfabU",
+    "receiptSha256": "c6277e1ab615d645b888328e99eacffd9b9be10f6119b5426386b77e96a7b640",
+    "receiptDriveFileId": "1giPdyAY1ah1o8Ie2Xb24WHMHz-g4dX7q",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 4,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A017-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 6
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L003",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-9031.00-L003.json",
+  "sha256": "3dc15db0b37772d809f30ec0257967c1721ece3f67d20fb21559dffabf2f90a0"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Checked clean: payload sha256 matches; lean_check LEAN_OK; all 8 coreDuties (4564 and 4573 correctly flagged Supplemental; the occupation has 14 Core), texts, importance values, row cites and the 12 out-of-scope rows match O*NET 31.0 CSVs; the 20 tasks are fully partitioned; the 6 tools rows match software_skills.csv (including 25679 and 25684 cited for scheduling); relevance row 615 matches. Every path:line product cite opened on bdb9d351e and supports its claim.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "v1 gate verified: fixed_assets 306-312, helpdesk 189-199, evidence 585-601, events 222-233 (V1.3), waitlist 244-252 (V1.2), retainers 212-219, marketing 725-729, assets 688-693, automations 817-821, payroll 256-259. 4563 and 4569 missing and the partial rows are truthful; no hidden capability is called usable; the pilotCorrections are accurate. Group-class limit confirmed (booking overlap check uses staff or service as the sole resource, bookings.service.ts:1359-1373; Service has no capacity field).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals (all moneyLimit null; refund, pause and cancel need revenue write only: commerce.controller.ts:2230-2232, recurring-invoice.controller.ts:194-197, 215-218), and licensing (unknown/UNVERIFIED) are plausible and not stated as fact. Document taxonomy lines 282-283 and privacy tier types confirmed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "invoice.paid emitter cite: the dossier cites apps/server/src/modules/commerce/commerce.service.ts:2243 as an emitter of invoice.paid, but that line is a crm.logContactEvent timeline entry (type 'invoice.paid'), not an event emit. The event itself is real (queued with eventName 'invoice.paid' at apps/server/src/modules/commerce/invoice-workflow.service.ts:664 and 916), so the ownedEvents claim stands.",
+   "fix": "Replace the cite with invoice-workflow.service.ts:664, 916 (or drop it)."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: FU-ATLAS-MEMBERSHIPS (no member plan, credits or expiry in schema; fitness template seeds Monthly Membership and 10-Class Pack as PACKAGE products, industry-templates.ts:88, 90; recurring invoice is a fixed amount; Subscription is the KEYFLOW plan; AiUsageLog.creditsUsed is AI credits only), FU-ATLAS-INCIDENT (no incident model; Helpdesk and Evidence hidden), FU-ATLAS-EQUIPMENT-REGISTER (FixedAsset has cost and depreciation only and is hidden) are all true and new against WORK-LEDGER, L001, L001r2 and L002. OQ-MD-03 (answered, medical domain) is related but not a duplicate.",
+   "fix": "none"
+  }
+ ]
+}
