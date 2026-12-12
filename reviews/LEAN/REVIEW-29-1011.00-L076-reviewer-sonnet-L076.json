@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L076",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1011.00-L076.json",
+  "sha256": "656762f72846e1d91feb99396c3c64274bd1fa53bcd0c986bb54c95facd8b3d7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b8e278440c0f350fa2400c4f8053a791fe1b9dbb367ad57d86fd8f79d3a68f87"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claims about the public intake door, in rows 6918 and 6919. Row 6919 says 'an image could still be uploaded today through the storefront intake door, which takes uploads'. It does not: the public route (site.controller.ts:589-615, SubmitSiteIntakeDto in site/dto/site.dto.ts:181-228) takes name, email, phone, category, description, budget, urgency, visitorId and referralCode, as JSON; there is no FileInterceptor, multipart or upload handler anywhere in apps/server/src/modules/site; the only web caller is a plain JSON POST (client.ts:10865-10895). The 'uploads' wording was copied from the plan item's existing_state text (PROGRAMME-PLAN-001.json, KP2-HEALTH-INTAKE-BAR-SERVER), which the code does not bear out. Row 6918 says the door takes 'a free-text description and a JSON data field': IntakeSubmission has a data Json? column (schema.prisma:7222-7235), but the public route accepts no such field and intake.service.ts:49-60 never writes it. The framing as 'a risk, not coverage' is right, and the site.controller.ts:589 cite is real, but the stated facts are wrong. Also note: the only web caller of the intake POST is KEYFLOW's own store drawer (keyflowos-store-drawer.tsx:174, KEYFLOWOS_SLUG), so no customer-business page offers it today; the door is reachable by API only, and what it accepts is free text (description up to 5,000 characters stored), not files.",
+   "fix": "Row 6918: say the public intake route stores a free-text description (up to 5,000 characters), category, budget and urgency, and the public booking POST accepts a notes string (public-create-booking.dto.ts:79); drop 'JSON data field'. Row 6919: drop 'which takes uploads' and the sentence that an image could be uploaded there; say no upload path exists on the public intake or booking routes on main, and that the plan item's 'uploads' wording is not borne out by the code. Optionally note that the intake POST has no customer-business web caller."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct on origin/main 2476b5bfb: lean_check LEAN_OK. O*NET: all 13 tasks (text, Core, importance, both rows, task_statements.csv:8307-8319), the 10 listed tools of 34 rows (software_skills.csv:22241-22274), the cited rows 22246, 22248, 22253, 22258, 22262, 22264, Hot Technology flags and 'none In Demand' match the pinned CSVs. Statuses: 7 partial, 6 missing, as stated; no clinical record, treatment-plan or diagnosis feature is proposed anywhere (followups.json rows is empty, clinical rows say 'Not drafted, restricted by ruling'). D-395 and D-396 text (BUILD-MAP-001.md:1400-1401) is quoted accurately; OQ-A2-02, -03 and -07 are real, open, and cited at the right lines; plan items MD-INT-CONTRACT-DESIGN, MD-PARTY-ROLES-DESIGN, MD-REV-PLANS-SERVER, H1-E2-AFTERCARE-TRIGGERS, KP2-HEALTH-INTAKE-BAR-SERVER and -WEB exist at the cited lines, status todo. Other claims verified: 42-day rebook (bookings.service.ts:87, 524-528) and completion invoice (:726-727); reminder email and review-request emails; public booking posts staffId || undefined (book/[slug]/page.tsx:966) and a Service with no staff is the bookable resource (bookings.service.ts:1371-1373), while the in-app form requires staff (booking-form.tsx:245); healthcare privacy tier and consent routes have no web caller; the contact Network panel is imported by no page (the relationships route is API-only); Gmail composer is rich text (email-editor.tsx:146-170) with no attachment control; booking notes and a 10,000-character contact note are unrestricted; strict tier default STANDARD. 'chiropractor' and 'chiropractic' match no template keyword (fallback to consulting). ownedEvents 'booking.' has real emitters (bookings.service.ts:713, 1939). roleAccess gives the chiropractor no document-generator use (operations none) and no row relies on it; settings-door and approvals are honest. No truncation.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 6923 says 'no invoice path writes stock'. True of invoices made on the Invoices page, but a store order or quick sale (D-263 door) creates an invoice and decrements stock in completeCheckout (store-order.service.ts:1554, 2179-2194), so the sentence is literally too wide. The row's status is unaffected.",
+   "fix": "Say 'no invoice made on the Invoices page takes stock out; a store order or quick sale does, for a business that already has one'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: PASS. followups.json adds no row, which is right for a restricted clinical occupation. The REPEAT-BOOKING addition is additive and non-clinical: the L050 draft is a fixed-frequency repeat series, and its note only mentions session credits via L003 FU-ATLAS-MEMBERSHIPS; phased frequency and visits used against a PACKAGE product are new. Code search confirms no package or visit-count feature exists: Product.category PACKAGE (schema.prisma:3476) is a label; nothing counts sessions or visits used. The cites (bookings.controller.ts:204-209, bookings.service.ts:87, 524-528, MD-REV-PLANS-SERVER, D-395/D-396) are real. The two other additions are for the fast-food dossier; draft ids and cites are real.",
+   "fix": "none"
+  }
+ ]
+}

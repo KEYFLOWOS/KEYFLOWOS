@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L076",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2011.00-L076.json",
+  "sha256": "bdbfe7078fbb3ef9b80f2f83181f63f670d3740ef041640182f45f51f8832ba3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b8e278440c0f350fa2400c4f8053a791fe1b9dbb367ad57d86fd8f79d3a68f87"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked on origin/main 2476b5bfb (a descendant of the 9f09892fa7 named in the brief; the author also used 2476b5bfb). lean_check LEAN_OK. O*NET: all 12 rated tasks (text, type, importance, both row numbers), the 8 physical tasks (ids, types, importance, rows), 20 tasks = 15 Core + 5 Supplemental at task_statements.csv:10949-10968, and all 7 software rows (software_skills.csv:25209-25215; Excel, Outlook and Word Hot Technology, none In Demand) match the pinned CSVs. About 90 path:line cites read with git show; none missing or off. Absence claims re-searched and hold: no haccp, food safety, hot holding, temperature log, allergen, ingredient, prep list or par level in apps/server/src, apps/web/src, packages/shared/src or schema.prisma (only the 'Ingredients' expense category, seed.service.ts:338 and templates.service.ts:272); no Recipe, Ingredient, ChecklistItem, ProductionOrder model; CalendarEvent has no recurrence; Mark done exists (event-drawer.tsx:302-306). All 12 partial rows are fair: each names a real v1 piece (invoice lines, calendar event with Mark done, Damaged/Expired adjustment, transfer, Revenue by Service / Product units, bills, Purchase Order approval request) and an honest missing part. Hidden modules (Evidence, Flows and automations, Procurement, Suppliers, Time tracking, Continental ops, store/quick sale per D-263) are used only for 'not counted', never as coverage. Document generator rows are honest: generation needs operations write (documents.controller.ts:21), the cook has operations read only and the generator is left with the manager. ownedEvents 'invoice.' has a real emitter (commerce.service.ts:1227) and the restaurant./shift. prefixes are correctly left out (routed, no emitter). Licensing and T&T are UNVERIFIED and state nothing. No truncation: every long string ends in a complete clause.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5064 says 'no invoice sale takes stock out ... so the line's level is what someone last adjusted'. True for an invoice made on the Invoices page, but a business that already took a store order or quick sale (the D-263 door v1 keeps open) does have stock decremented by that sale (store-order.service.ts completeCheckout, around :1554, :2179-2194; quick-sale.service.ts:69). The listed stock writers already include store-order, so the row is bounded, but the 'so' sentence reads as absolute.",
+   "fix": "Say: 'no sale entered on the Invoices page takes stock out; a store order or quick sale does (D-263 door only), so for other businesses the line's level is what someone last adjusted'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the Shift lead or manager holds operations write for the document generator but no settings entry, while the generator is reached through Settings > Business profile > Outputs (documents-tab.tsx:287-296; Staff default for settings is none, team/page.tsx:114). The cook's 'operations read: reading the business's procedures' has the same door problem. The roleAccessNote 'read elsewhere' for Staff is correct (team/page.tsx:126, 136-137).",
+   "fix": "Add settings read for the manager as the nav door, and drop or qualify the cook's operations read 'why'."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: PASS. No new row, which is right: every gap maps to an existing draft (all 16 cited draft ids exist in lean-L001..L075 followups, none are in WORK-LEDGER.json on main, none are the withdrawn rows). The two 35-2011 note additions are additive. ROUTINE-CHECKLIST: the L027 amendment already covers a reading with a safe range, an out-of-range flag and the corrective action for a fridge or display case; this batch adds per-batch hot-holding, the warmer-in and discard time, and the write-off posted as a Damaged/Expired adjustment. Items (1) and (3) overlap L027 in part. PRODUCTION-ORDER: the L046 draft is production to a customer order with release and scrap; this adds a light daily prep and batch list with no customer. No new row is needed.",
+   "fix": "Optional: in the ROUTINE-CHECKLIST addition say 'as in the L027 readings amendment, plus ...' so the overlap is explicit."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L076",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2011.00-L076r2.json",
+  "sha256": "6ca8c23708124a7b6eb2c969787d8c7ca7098fe1a8bded03b954581a7b903044"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b8e278440c0f350fa2400c4f8053a791fe1b9dbb367ad57d86fd8f79d3a68f87"
+ },
+ "priorReview": {
+  "file": "REVIEW-35-2011.00-L076-reviewer-sonnet-L076.json",
+  "sha256": "2be31f1c8da4897b6968dff107b9d296eeddf56ea7cfbc6dfaa6f5a1f2cff99f",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Field-by-field diff of r2 against r1 (fast food cooks only): changed are productGaps 5064, roleAccess (one new row, Shift lead or manager, settings, read, inserted before the revenue row; the revenue and Owner team rows are unchanged and only shifted position), and the new revision and timing.r2Utc fields; nothing else differs. The revision changes list every edit. lean_check LEAN_OK. Cites re-read on origin/main 2476b5bfb: nav-config.ts:276-279 (Settings entry with module settings and the Business profile item), store-order.service.ts:2179-2189 (decrement and 'sale' movement), v1-modules.ts:356-372 (D-263). No long string is cut off mid-sentence.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors are repaired. Row 5064 now says that for an outlet selling on invoices the line level moves only by hand, and that store orders and quick sales do decrement stock but only for a business that already took one (D-263). The manager now holds settings read as the nav door to the generator alongside operations write. The cook's operations-read 'why' still speaks of reading procedures although the cook has settings none; this was a minor in r1 and does not matter for the result.",
+   "fix": "none"
+  }
+ ]
+}

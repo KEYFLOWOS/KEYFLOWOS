@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L076",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1011.00-L076r2.json",
+  "sha256": "714ffbfe9567b436aa11f6879d73932c4425039496f65ebae76f01b1316a3240"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b8e278440c0f350fa2400c4f8053a791fe1b9dbb367ad57d86fd8f79d3a68f87"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1011.00-L076-reviewer-sonnet-L076.json",
+  "sha256": "a1c6fb35d3eb2454055b7b7ee3d1358ddefe9acd46210dbfe547311e13593178",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Field-by-field diff of r2 against r1 (chiropractors only): changed are productGaps 6918, 6919 and 6923, plus the new revision and timing.r2Utc fields; nothing else differs. The three revision changes list every edit. lean_check LEAN_OK. Cites re-read on origin/main 2476b5bfb: site.controller.ts:589-615 (JSON text DTO, no upload handler), intake.service.ts:48-59 (create writes name, email, phone, category, description, budget, urgency; no data field), keyflowos-store-drawer.tsx:39 (KEYFLOWOS_SLUG) and :174 (submitPublicIntake), store-order.service.ts:2179-2189 (stock decrement and 'sale' movement), v1-modules.ts:356-372 (D-263). No long string is cut off mid-sentence.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is repaired. Row 6918 now says the intake route takes JSON text fields only (description up to 5,000 characters stored, with name, email, phone, category, budget, urgency), no upload, data never written, only web caller KEYFLOW's own store drawer, and keeps 'risk, not coverage'. Row 6919 drops the upload claim and says the route is not a path for images. Row 6923 now says only store orders and quick sales decrement stock, behind the D-263 gate. All statements are accurate on main. The 6918 phrase that a patient reaches the route 'only by a direct call' is correct, since no customer-business page calls it.",
+   "fix": "none"
+  }
+ ]
+}

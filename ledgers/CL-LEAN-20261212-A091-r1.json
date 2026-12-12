@@ -1,0 +1,170 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A091-r1",
+  "ledgerSequence": "A091",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L076",
+  "timestampUtc": "2026-12-12T11:27:43Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L076",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1011.00",
+    "35-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1011.00",
+      "title": "Chiropractors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L076",
+      "authorBatch": "L076",
+      "payload": {
+        "file": "LEAN-29-1011.00-L076r2.json",
+        "sha256": "714ffbfe9567b436aa11f6879d73932c4425039496f65ebae76f01b1316a3240",
+        "bytes": 43400,
+        "driveFileId": "1sUg3GSANA4STij8GM8At2cm_JBI2RrPh",
+        "receiptFile": "LEAN-29-1011.00-L076r2-receipt.json",
+        "receiptSha256": "98cb5055af6eb7749ca578ed107a107519a5a3d8d8579127836db9ae4ba21dc6",
+        "receiptDriveFileId": "1-f277YpzdoZe9TTVC55Xca9bH1AkyJcF"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L076",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1011.00-L076r2-reviewer-sonnet-L076.json",
+        "sha256": "be4db31902b0589108ad0274fdfbcc0c5d71d09f290cfeed054b85deb6091c3d",
+        "branchPath": "reviews/LEAN/REVIEW-29-1011.00-L076r2-reviewer-sonnet-L076.json",
+        "driveFileId": "1a8GBfsKSKwn1hjGbaPKi-ibt_gKvWX3g",
+        "receiptSha256": "39f4eabcbdba7c5316030cbbc8fb9e42e4e3c61eecf045ff6de139a275de4902",
+        "receiptDriveFileId": "1RG4gdyEW5uJ_ly07xwGZ150SzML0GUDw",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-29-1011.00-L076.json, sha256 656762f72846e1d91feb99396c3c64274bd1fa53bcd0c986bb54c95facd8b3d7, not certified) was held by the same reviewer: rows 6918 and 6919 said the public intake route takes uploads and a JSON data field. The fix: the author corrected it as r2 (revision {of L076, r 2}): the route takes JSON text fields only (site.controller.ts:589-615; intake.service.ts:48-59: name, email, phone, category, description up to 5,000 characters, budget, urgency), with no upload handler, and the IntakeSubmission data column is never written; its only web caller is KEYFLOW's own store drawer (keyflowos-store-drawer.tsx:174), so no customer-business page offers it; row 6919 now says the route is not a path for images; the framing stays a risk, not coverage. The minor fixed in r2: row 6923's stock claim is narrowed: invoices made on the Invoices page take no stock, while store orders and quick sales decrement stock (store-order.service.ts:2179-2189), behind the D-263 gate (v1-modules.ts:356-372). The same reviewer passed r2 by field-by-field diff on origin/main 2476b5bfb (only productGaps 6918, 6919 and 6923 plus the revision and timing.r2Utc fields differ). Gaps: 0 covered, 7 partial, 6 missing; the missing ones are clinical and restricted by ruling under D-395 and D-396; no clinical feature is proposed. Not a supersession: 29-1011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor on r1 (row 6923 'no invoice path writes stock' too wide: store orders and quick sales decrement stock behind the D-263 gate) was fixed in r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1011.00-L076-reviewer-sonnet-L076.json",
+          "result": "HOLD",
+          "sha256": "a1c6fb35d3eb2454055b7b7ee3d1358ddefe9acd46210dbfe547311e13593178",
+          "payloadSha256": "656762f72846e1d91feb99396c3c64274bd1fa53bcd0c986bb54c95facd8b3d7",
+          "branchPath": "reviews/LEAN/REVIEW-29-1011.00-L076-reviewer-sonnet-L076.json",
+          "driveFileId": "18HrwZeFmLa8ltV3HDo1WRLH5XH1KgrPV",
+          "receiptSha256": "fc042715ab2f0bb21bda4de4447ada3586477c5315eae3618ee30bf71432f7ae",
+          "receiptDriveFileId": "1Js4psLRC0ZbUTrPK5d8euu7MwSxhETWU"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1011.00-L076r2-reviewer-sonnet-L076.json",
+          "result": "PASS",
+          "sha256": "be4db31902b0589108ad0274fdfbcc0c5d71d09f290cfeed054b85deb6091c3d",
+          "payloadSha256": "714ffbfe9567b436aa11f6879d73932c4425039496f65ebae76f01b1316a3240"
+        }
+      }
+    },
+    {
+      "id": "35-2011.00",
+      "title": "Cooks, Fast Food",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L076",
+      "authorBatch": "L076",
+      "payload": {
+        "file": "LEAN-35-2011.00-L076r2.json",
+        "sha256": "6ca8c23708124a7b6eb2c969787d8c7ca7098fe1a8bded03b954581a7b903044",
+        "bytes": 36276,
+        "driveFileId": "10hLZTcyNScF8sulmeGxkHq7tE0YSJ_98",
+        "receiptFile": "LEAN-35-2011.00-L076r2-receipt.json",
+        "receiptSha256": "7315fdf45aff385e7e3ceffccf1eb2d6b0a02d1708c1bcfcb219fdcca3feebef",
+        "receiptDriveFileId": "1NkmqI4SMSGKrDoMcgXCHJeDdDjkAIuQt"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L076",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-2011.00-L076r2-reviewer-sonnet-L076.json",
+        "sha256": "f653f82abc633ff63b01b6f81d3b3cb711e76d9df92040b81da140431838438a",
+        "branchPath": "reviews/LEAN/REVIEW-35-2011.00-L076r2-reviewer-sonnet-L076.json",
+        "driveFileId": "1fc5h03yfqT5E_4XFBA0QSSCpd1RpZRM0",
+        "receiptSha256": "688d31656632dbcdfc1fb2ef556371cb48ac4eb2c7a3f47d2b6e11d3a185e778",
+        "receiptDriveFileId": "1viiUjHZhILWldT18uI7Mz8uZm_0aC05e",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-35-2011.00-L076.json, sha256 bdbfe7078fbb3ef9b80f2f83181f63f670d3740ef041640182f45f51f8832ba3, not certified) passed review first time with two minor findings, which the author fixed as r2 (revision {of L076, r 2}): row 5064's stock wording now says that for an outlet selling on invoices the line level moves only by hand, while store orders and quick sales decrement stock (store-order.service.ts:2179-2189) behind the D-263 gate; and roleAccess gains a Shift lead or manager row with settings read, because the Settings nav entry is the document generator's door (nav-config.ts:276-279). The same reviewer passed r2 by field-by-field diff on origin/main 2476b5bfb (only productGaps 5064, the new roleAccess row and the revision and timing.r2Utc fields differ). Gaps: 0 covered, all 12 duties partial; no food-safety log, temperature or hot-holding record, or recipe or ingredient record exists on main (the reviewer verified this by search). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 35-2011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (row 5064 stock wording read as absolute; the manager lacked settings read as the nav door to the generator) were fixed in r2. The reviewer's r2 note that the cook's operations-read 'why' still speaks of reading procedures (cook has settings none) stays as backlog; it does not affect the result."
+        ],
+        "priorReview": {
+          "file": "REVIEW-35-2011.00-L076-reviewer-sonnet-L076.json",
+          "result": "PASS",
+          "sha256": "2be31f1c8da4897b6968dff107b9d296eeddf56ea7cfbc6dfaa6f5a1f2cff99f",
+          "payloadSha256": "bdbfe7078fbb3ef9b80f2f83181f63f670d3740ef041640182f45f51f8832ba3",
+          "branchPath": "reviews/LEAN/REVIEW-35-2011.00-L076-reviewer-sonnet-L076.json",
+          "driveFileId": "1IuuwOdBnZbiA_xEY9vJ5CTGm-FBoIs26",
+          "receiptSha256": "618c3ddcaab9ec62571d65484abcd87a52c52b67cbca9460a07876b98948ee24",
+          "receiptDriveFileId": "1knfBSjiiLYjoVH1eVX8cpRoEcZvZnc_-",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-2011.00-L076r2-reviewer-sonnet-L076.json",
+          "result": "PASS",
+          "sha256": "f653f82abc633ff63b01b6f81d3b3cb711e76d9df92040b81da140431838438a",
+          "payloadSha256": "6ca8c23708124a7b6eb2c969787d8c7ca7098fe1a8bded03b954581a7b903044"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L076-followups.json",
+    "sourceFile": "followups.json (batch folder L076; no r2 followups file)",
+    "sha256": "b8e278440c0f350fa2400c4f8053a791fe1b9dbb367ad57d86fd8f79d3a68f87",
+    "driveFileId": "11Q0hov_6Bhk7sfKghaz35El0vGWdE-e7",
+    "receiptSha256": "34d4c78facfd93487a550e4c0293fa95a7824740d07915828d8f00dab3735328",
+    "receiptDriveFileId": "127IMs3KoQGzLTj4RR1s1MLcXgoqGrRt9",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row: every gap the two dossiers found is an existing draft, a planned item or restricted by ruling (checked against WORK-LEDGER on origin/main 2476b5bfb and every lean followups file).",
+      "Three additive note additions: FU-ATLAS-ROUTINE-CHECKLIST (temperatures, discard time, corrective action; overlaps the L027 readings amendment in part, as the reviewer noted), FU-ATLAS-PRODUCTION-ORDER (a daily prep and batch list per daypart) and FU-ATLAS-REPEAT-BOOKING (a course of care in phases with visits counted against a package; non-clinical; Product category PACKAGE is only a label)."
+    ]
+  },
+  "batchNotes": [
+    "29-1011.00 r1 was held by the same reviewer and fixed as r2; its entry keeps the r1 HOLD review as notes.holdReview (A065 model). 35-2011.00 r1 passed with minor notes and was reissued as r2; its entry keeps the r1 PASS review as notes.priorReview (A073 model). All four reviews are kept in reviews/LEAN.",
+    "No new follow-up rows; three additive note additions: FU-ATLAS-ROUTINE-CHECKLIST (temperatures, discard time, corrective action; overlaps the L027 readings amendment in part, as the reviewer noted), FU-ATLAS-PRODUCTION-ORDER (daily prep and batch list per daypart) and FU-ATLAS-REPEAT-BOOKING (course of care in phases with visits against a package; non-clinical; Product category PACKAGE is only a label). followups.json is recorded as LEAN-L076-followups.json. Cites were checked at origin/main 2476b5bfb."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 150,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A090-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 152
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
