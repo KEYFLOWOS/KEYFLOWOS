@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L005",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-4051.00-L005.json",
+  "sha256": "d888f235b5ba892adf76c4af28695383799ed8411faa1d242359d28f5ba64124"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches; lean_check prints LEAN_OK. Every coreDuties row (id, exact text, Task Type, importance, task_statements and task_ratings row numbers), every tools row (software_skills) and the relevance row checked against the pinned O*NET 31.0 CSVs by script: all match, and core plus out-of-scope rows partition the occupation's tasks exactly.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Product cites opened on origin/main bdb9d351e (ContactNote, ContactTask, CreditNote, Invoice, Payment, CRM routes, log-communication route, crm-communication reply, credit-note service, refund route, Gmail send at revenue write, recurring-invoice pause and cancel, documents generate, team presets): each supports its claim. v1 visibility checked: helpdesk, call_tasks, structure, contracts, whatsapp, key_inbox and marketing are hidden and are not called usable; credit notes (/app/finance/credit-notes) and invoice refund (commerce/invoices/[id]) are reachable in v1. All rows are partial except 2583 covered, which the code supports (invoice, full or part payment, pay link, recurring invoice). No gap is missed for a core duty.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals (null limits, matrix off by default) and licensing (unknown, UNVERIFIED) are honest; supervisor role and approvers are labelled author judgement. The storefront read row for the representative is unverified at the route (GET inventory carries no explicit scope decorator, only the controller-level guard) but is plausible and labelled.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents lists 'support.' although no code emits an event with that prefix (Helpdesk emits 'supportTicket.created', which does not start with 'support.'). contact. and contact_task. are real emitters (crm.service.ts:989, 1505; crm-timeline.service.ts:706, 945, 990). The note says the support/ticket/helpdesk hints are not live, so nothing is hidden, but 'support.' is not a real-emitter prefix.",
+   "fix": "drop 'support.' from ownedEvents or state in the note that it has no emitter"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 2578 cites timeline/page.tsx:80 for 'the timeline shows such entries'; that line is a comment in a text-extraction helper (the helper does read notes of a logged communication). Claim acceptable.",
+   "fix": "cite the rendering code if wanted"
+  }
+ ]
+}

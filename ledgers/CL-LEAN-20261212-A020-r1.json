@@ -1,0 +1,117 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A020-r1",
+  "ledgerSequence": "A020",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L005",
+  "timestampUtc": "2026-12-12T02:32:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L005",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "43-4051.00",
+    "41-2031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "43-4051.00",
+      "title": "Customer Service Representatives",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L005",
+      "authorBatch": "L005",
+      "payload": {
+        "file": "LEAN-43-4051.00-L005.json",
+        "sha256": "d888f235b5ba892adf76c4af28695383799ed8411faa1d242359d28f5ba64124",
+        "bytes": 24680,
+        "driveFileId": "1GFLjMp1nlris5h_KgHNknQxF12NU7N5E",
+        "receiptFile": "LEAN-43-4051.00-L005-receipt.json",
+        "receiptSha256": "f421b131e50d21f30be4aab2bfa7eb4bdb105b7c238fd0af3d6c0ea736058490",
+        "receiptDriveFileId": "1qfzsd-ZSnd4QN5KhsDRrTdOsUV0veORR"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L005",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-4051.00-L005-reviewer-sonnet-L005.json",
+        "sha256": "96b91db565d27f71076680438252505a195dcd5ed93d36a8c77ae0e27947b8ed",
+        "branchPath": "reviews/LEAN/REVIEW-43-4051.00-L005-reviewer-sonnet-L005.json",
+        "driveFileId": "14KDMjLygXPXTBDz2Gaow_-mUqPCl61Pu",
+        "receiptSha256": "7315ea7244ded04869453aef6ea7b8816c6191eb1fbc5941bdb7cf8fde94ae98",
+        "receiptDriveFileId": "1hWmGB-ZDK6DYA0hhVxaw5igEo9ooVchL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    },
+    {
+      "id": "41-2031.00",
+      "title": "Retail Salespersons",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L005",
+      "authorBatch": "L005",
+      "payload": {
+        "file": "LEAN-41-2031.00-L005.json",
+        "sha256": "c5a9c7c0d1c71bf136944c7514f9dbd999c5467525c90d0964f8b0ad5dfe399a",
+        "bytes": 25952,
+        "driveFileId": "1aHAalr2ALa4MWUYJN57TDCJEzr58u0yp",
+        "receiptFile": "LEAN-41-2031.00-L005-receipt.json",
+        "receiptSha256": "a651ca53b21dd306a85cc072b0ff9f24b63f4505cdea4e2f9105bfed71253012",
+        "receiptDriveFileId": "1r00IB3q_D91Ph5gw9IjRn7QqEMK3BFUn"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L005",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-2031.00-L005-reviewer-sonnet-L005.json",
+        "sha256": "941d67b24513cf2407586c65b01502ce2aa9a9f68c9122f2e57c8cfcee00b0c1",
+        "branchPath": "reviews/LEAN/REVIEW-41-2031.00-L005-reviewer-sonnet-L005.json",
+        "driveFileId": "1N8d14GnmjGL-khtcb8l0Xj0g3OGZTFXK",
+        "receiptSha256": "83efedcc80f15f5f74954053cf69fd8da0cfd37c8524d694bc40ed1f6b394abd",
+        "receiptDriveFileId": "1MWiG4ANahTgC8H2wPC6zz3KajsGwm0pp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L005-followups.json",
+    "sourceFile": "followups.json (batch folder L005)",
+    "sha256": "0fd907a48f5e5ece026044f6c7f6e0292ce7935eb31144d2c6f379ec4b56e1c6",
+    "driveFileId": "13SXWJrahYttraEDQ23kv4jYfZMcKhAgC",
+    "receiptSha256": "bd9da379ddd6e3a6591fb504a4012bd5ba42c31b1a45f9686964de9686368b41",
+    "receiptDriveFileId": "1thkTtUVM761ZNZshXJRWwhpkbYcmzqbg",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 8,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A019-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 10
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L005",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-2031.00-L005.json",
+  "sha256": "c5a9c7c0d1c71bf136944c7514f9dbd999c5467525c90d0964f8b0ad5dfe399a"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches; lean_check prints LEAN_OK. Every coreDuties row (id, exact text, Task Type, importance, task_statements and task_ratings row numbers), every tools row (software_skills) and the relevance row checked against the pinned O*NET 31.0 CSVs by script: all match, and core plus out-of-scope rows partition the occupation's tasks exactly.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Product cites opened on origin/main bdb9d351e (schema models and lines, commerce, finance, marketplace, quick-sale, recurring-invoice, CRM, team preset, authority matrix, module vocabulary, compliance rules, industry template, flow router and bridge): each supports its claim. v1 visibility checked against V1_HIDDEN_MODULES: no hidden capability is called usable. The Inventory page (/app/inventory, not hidden) mounts InventoryCommandCenter, so adjustments with reason codes (RETURN, THEFT_LOSS, COUNT_CORRECTION at inventory-command-center.tsx:1965-1972) and transfers are reachable; procurement/POs, continental ops, store and quick sale (D-263), /app/marketplace and PreOrdersTab are correctly marked hidden or unreachable. Covered rows (700, 698, 704) and partial and missing rows are truthful.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals (null limits, authority matrix off by default), ownedEvents (invoice. emitted; inventory. emitted only in the store-order path, which the note says) and licensing (unknown, UNVERIFIED, no invented legal claim) are honest. Owner-manager role and approver roles are labelled author judgement.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 697 cites commerce.service.ts:888-897 for 'an invoice line naming a stock product never leaves stock'; those lines are the whole-unit check. The claim itself is true (no decrement or StockMovement write exists on any invoice or finance path; stock writers are continental-ops, marketplace, store-order and fulfillment only).",
+   "fix": "cite the absence (no inventoryStock.update on invoice paths) rather than the whole-unit check"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 703 says the only 'barcode' strings are in commerce-vision.service.ts:141; visual-classifier.service.ts:59 also lists 'barcode' as a keyword. Both are keyword guesses, no barcode field or label printing exists, so the status stands.",
+   "fix": "mention both files"
+  }
+ ]
+}
