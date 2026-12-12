@@ -2791,7 +2791,7 @@ export class MarketplaceService {
    */
   private async refundPartThroughDoor(
     businessId: string,
-    order: { id: string; orderNumber: string; total: number; currency: string },
+    order: { id: string; orderNumber: string; total: number | { toNumber(): number }; currency: string },
     paymentId: string,
     amount: number,
     once: { providerPaymentId: string; refusal: string; reported?: string },
