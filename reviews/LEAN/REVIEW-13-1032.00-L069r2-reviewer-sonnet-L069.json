@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L069",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1032.00-L069r2.json",
+  "sha256": "b819b078493d949fa2e09657c7c7607028b4806cf6623fa82f5784f8227aaf76"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "358e8e3df934fad3995e4c1b4905bda5f6c5b303f4b0ad9b1406fc3ef36edb81"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1032.00-L069-reviewer-sonnet-L069.json",
+  "sha256": "5eadf415e82ac716ba58b3b55270af4f00bc51c97194423cd4403161cd5250ad",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 9f09892fa. lean_check LEAN_OK. A field-level diff against r1 shows only the listed changes: batch, revision, roleAccess (settings read added as the generator's nav door, nav-config.ts:276,279 verified: Settings hub gated on module settings, Business profile item; the operations write row for the firm owner is kept and still states the generator needs it), roleAccessNote (Staff: settings, team, ai none, matches team/page.tsx:114,126) and timing.r2Utc. No new false claim. followups-r2.json changes only batch, revision and the WORK-ORDER amendment, which does not touch this dossier.",
+   "fix": "none"
+  }
+ ]
+}

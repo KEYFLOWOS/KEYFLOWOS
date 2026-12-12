@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L069",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-1012.00-L069r2.json",
+  "sha256": "1dd8d3be62d13258d67e5a0a8c60b42aad249c0e9870ecc7d95f03fc9f7fe565"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "358e8e3df934fad3995e4c1b4905bda5f6c5b303f4b0ad9b1406fc3ef36edb81"
+ },
+ "priorReview": {
+  "file": "REVIEW-37-1012.00-L069-reviewer-sonnet-L069.json",
+  "sha256": "8248f66910c90f1025ed1a5dddbf599434758b40c273afd36a2d33d785124cdf",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on origin/main 9f09892fa. lean_check LEAN_OK. Field-level diff shows only listed changes: batch, revision, row 11202 (now says a machine can be a Service booked with no staff member with overlaps refused, bookings.service.ts:1373 verified; a booking carries a worker or the machine, never both; 'not held' now a machine linked to the job and its crew; no other equipment-unbookable claim remains), productGapsNote, roleAccess (supervisor settings read added, nav-config.ts:276,279 verified; crew and owner rows only shifted position), roleAccessNote (Staff settings, team, ai none, correct) and timing. followups-r2.json: WORK-ORDER point (1) now cites L064 point (4) instead of repeating it, point (2) is reworded accurately and consistently with 11202; points (3) to (5) unchanged; task 11201 dropped from the list, acceptable. No new false claim. The r1 hold is resolved.",
+   "fix": "none"
+  }
+ ]
+}

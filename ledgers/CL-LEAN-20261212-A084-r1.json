@@ -1,0 +1,171 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A084-r1",
+  "ledgerSequence": "A084",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L069",
+  "timestampUtc": "2026-12-12T10:32:01Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L069",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1032.00",
+    "37-1012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1032.00",
+      "title": "Insurance Appraisers, Auto Damage",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L069",
+      "authorBatch": "L069",
+      "payload": {
+        "file": "LEAN-13-1032.00-L069r2.json",
+        "sha256": "b819b078493d949fa2e09657c7c7607028b4806cf6623fa82f5784f8227aaf76",
+        "bytes": 27290,
+        "driveFileId": "1buaB5rlPHiutE9GFzL6VLE9XpVu5DJHM",
+        "receiptFile": "LEAN-13-1032.00-L069r2-receipt.json",
+        "receiptSha256": "0d3d4374aba0e370849157b1b0962993bd1a883c704b2551787e4e56361eba38",
+        "receiptDriveFileId": "1jmcATplYc557e29n5iIS5qEx5I8ziSUw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L069",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1032.00-L069r2-reviewer-sonnet-L069.json",
+        "sha256": "f5f605ae6146d238e7c9e4e44b1d5a6a68b9dd3a957d46d81440cdcdac7959e1",
+        "branchPath": "reviews/LEAN/REVIEW-13-1032.00-L069r2-reviewer-sonnet-L069.json",
+        "driveFileId": "1AaM73h7P6yLAdDSiTkC8ZO6DfVuwvYM7",
+        "receiptSha256": "62d0c54d5f269ddb912b3fe8ffef9b7816747b7f16141d482d4ae8269fab2a59",
+        "receiptDriveFileId": "1UFKmBYyDji4KUkixP8L4btztdOY5wtnM",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-13-1032.00-L069.json, sha256 6b5e1ffb701933efcc0a662aa6cfef36bd027beefa21f643a8653d2ddd7cd009, not certified) passed review first time with minor findings, which the author fixed as r2 (revision {of L069, r 2}). The fixes: roleAccess adds settings read for the appraisal firm owner or office manager as the Settings > Business profile > Outputs door to the document generator (nav-config.ts:276, 279); roleAccessNote now states the Staff preset has settings, team and ai none (team/page.tsx:114, 126). The same reviewer rechecked r2 by field-level diff on origin/main 9f09892fa and passed it (only the listed changes plus timing.r2Utc differ). No insurer claims-adjudication or underwriting feature is proposed; motor damage appraisers join the regulated-scope owner question through the L016 FU-ATLAS-POLICY-BOOK amendment. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 13-1032.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor findings on r1: the generator's settings door and the Staff preset's none levels were fixed in r2; the note that a second appraiser or a repair shop as a staff-less bookable resource is not discussed (rows 7252, 7247) was marked harmless and not applied (no claim says a resource cannot be booked). No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-13-1032.00-L069-reviewer-sonnet-L069.json",
+          "result": "PASS",
+          "sha256": "5eadf415e82ac716ba58b3b55270af4f00bc51c97194423cd4403161cd5250ad",
+          "payloadSha256": "6b5e1ffb701933efcc0a662aa6cfef36bd027beefa21f643a8653d2ddd7cd009",
+          "branchPath": "reviews/LEAN/REVIEW-13-1032.00-L069-reviewer-sonnet-L069.json",
+          "driveFileId": "1sLa5gHjYhujUyODNbitHLsE-7SPK14J7",
+          "receiptSha256": "b45793d77034d334213e93228ec4c17ba6266ae5eaa8cff7bf3fe67c032b0c42",
+          "receiptDriveFileId": "16t0I4gJD5Oggs9blcYD2EYEobC6bjQBi",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1032.00-L069r2-reviewer-sonnet-L069.json",
+          "result": "PASS",
+          "sha256": "f5f605ae6146d238e7c9e4e44b1d5a6a68b9dd3a957d46d81440cdcdac7959e1",
+          "payloadSha256": "b819b078493d949fa2e09657c7c7607028b4806cf6623fa82f5784f8227aaf76"
+        }
+      }
+    },
+    {
+      "id": "37-1012.00",
+      "title": "First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L069",
+      "authorBatch": "L069",
+      "payload": {
+        "file": "LEAN-37-1012.00-L069r2.json",
+        "sha256": "1dd8d3be62d13258d67e5a0a8c60b42aad249c0e9870ecc7d95f03fc9f7fe565",
+        "bytes": 43543,
+        "driveFileId": "1D2fobDw5WqJrQQkd_d49NdfrW7Y_bgSc",
+        "receiptFile": "LEAN-37-1012.00-L069r2-receipt.json",
+        "receiptSha256": "ebe5b64363450248f4f4f3c1106b7756851ba0b62891b68b04efc5d4a341a4da",
+        "receiptDriveFileId": "1FDYXka5KayrqrHKrK-jXZzR3RZfhTigZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L069",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-37-1012.00-L069r2-reviewer-sonnet-L069.json",
+        "sha256": "1f73b81c5a21a899f8151b005524d0cc3d8ae24334584eac9530006da767f7e9",
+        "branchPath": "reviews/LEAN/REVIEW-37-1012.00-L069r2-reviewer-sonnet-L069.json",
+        "driveFileId": "1twGrautdm1YBmbqbDPljDxHHCZCFaeLA",
+        "receiptSha256": "b7858ecb1154391a16471cbcd09ddf534b0c47c8f86641f56971ffd4e852481b",
+        "receiptDriveFileId": "1j50u7pTe7YXPSeoumIqU-2hdNHwRvUH8",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-37-1012.00-L069.json, sha256 bf5194b910c3af8213b11c30e41a54b093fc05a6eb804d1fef678013c3f31800, not certified) was held by the same reviewer: row 11202 said 'Not held: equipment availability', which was false: a Service with no staff member is a bookable resource, and overlaps on it are refused (bookings.service.ts:1373). The fix: the author corrected it as r2 (revision {of L069, r 2}): row 11202 now says a machine can be booked as a staff-less Service, but a booking carries a worker or the machine, never both, so the job does not hold its crew and machines together; productGapsNote matched; the same minors as 13-1032.00 were applied (supervisor settings read as the generator door, nav-config.ts:276, 279; the Staff preset has settings, team and ai none, team/page.tsx:114, 126). The same reviewer passed r2 (field-level delta recheck on origin/main 9f09892fa; only the listed changes differ; the r1 hold is resolved). The continental-ops dispatch crew and job routes (dispatch-qr.controller.ts) have no web caller (API-only, verified) and are not counted. Pre-certification fix, not a supersession: 37-1012.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "Reviewer minor findings on r1 (FU-ATLAS-WORK-ORDER point (1) repeated L064 point (4); Staff preset none levels and the supervisor's settings door) were fixed in r2 and followups-r2; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-37-1012.00-L069-reviewer-sonnet-L069.json",
+          "result": "HOLD",
+          "sha256": "8248f66910c90f1025ed1a5dddbf599434758b40c273afd36a2d33d785124cdf",
+          "payloadSha256": "bf5194b910c3af8213b11c30e41a54b093fc05a6eb804d1fef678013c3f31800",
+          "branchPath": "reviews/LEAN/REVIEW-37-1012.00-L069-reviewer-sonnet-L069.json",
+          "driveFileId": "1L-vDlqchnDMvbotbrKZ8G2lSbyLvQm86",
+          "receiptSha256": "89c9051a39c82db53763f36bf98c7dcf5028f10e3b65a3b7d2bbb6e259a0db1e",
+          "receiptDriveFileId": "1y588YzQH5ikgWj7jSU5V4J9ewIzMPu_w"
+        },
+        "fixReview": {
+          "file": "REVIEW-37-1012.00-L069r2-reviewer-sonnet-L069.json",
+          "result": "PASS",
+          "sha256": "1f73b81c5a21a899f8151b005524d0cc3d8ae24334584eac9530006da767f7e9",
+          "payloadSha256": "1dd8d3be62d13258d67e5a0a8c60b42aad249c0e9870ecc7d95f03fc9f7fe565"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L069-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L069; replaces r1's followups.json, sha256 ffe39baa21e67787fe959e71e3c100d11ffed24b6b09e74414ee580c6465a88d: FU-ATLAS-WORK-ORDER point (1) now references L064 point (4) instead of repeating it, point (2) reworded after the 37-1012.00 hold)",
+    "sha256": "358e8e3df934fad3995e4c1b4905bda5f6c5b303f4b0ad9b1406fc3ef36edb81",
+    "driveFileId": "1nLqfxvXuimzY0n9uOV8pTLW-W5uXVxG3",
+    "receiptSha256": "f9d3e8b09ac25ce87f2b9926bf69198b1aa2972dad29c46c9c1ce26fd101e3ec",
+    "receiptDriveFileId": "1Stc3BTNZOXjCbEAMRWIGpPqEhAuiaLsv",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row: every L069 gap is already held by a draft, a research draft or a planned item.",
+      "Three amendments: FU-ATLAS-POLICY-BOOK (L016, additive: independent motor damage appraisers join the regulated-scope owner question; distinct from the L055 and L062 amendments); FU-ATLAS-WORK-ORDER (point (1) now references L064 point (4); point (2) reworded in r2: a machine can be a staff-less Service, but a booking carries a worker or the machine, never both; points (3) to (5) new); FU-ATLAS-PESTICIDE-USE-RECORD (L045, additive: fertilizer lines, mix records, applier and supervisor, diagnosis)."
+    ]
+  },
+  "batchNotes": [
+    "13-1032.00: r1 PASS with minors, r2 PASS; it keeps the r1 PASS as notes.priorReview. 37-1012.00: r1 HOLD (false 'Not held: equipment availability'), r2 PASS; it keeps the r1 HOLD as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "There are no new follow-up rows. Three amendments: FU-ATLAS-POLICY-BOOK (L016, additive: independent motor damage appraisers join the regulated-scope owner question; distinct from the L055 and L062 amendments); FU-ATLAS-WORK-ORDER (point (1) now references L064 point (4); point (2) reworded in r2: a machine can be a staff-less Service, but a booking carries a worker or the machine, never both; points (3) to (5) new); FU-ATLAS-PESTICIDE-USE-RECORD (L045, additive: fertilizer lines, mix records, applier and supervisor, diagnosis).",
+    "No insurer claims-adjudication or underwriting feature is proposed; motor appraisers join the regulated-scope owner question (L016 POLICY-BOOK amendment). The continental-ops dispatch crew and job routes (dispatch-qr.controller.ts) have no web caller and are not counted."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 136,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A083-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 138
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

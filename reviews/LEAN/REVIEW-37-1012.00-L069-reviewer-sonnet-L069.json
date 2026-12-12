@@ -1,0 +1,41 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L069",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-37-1012.00-L069.json",
+  "sha256": "bf5194b910c3af8213b11c30e41a54b093fc05a6eb804d1fef678013c3f31800"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ffe39baa21e67787fe959e71e3c100d11ffed24b6b09e74414ee580c6465a88d"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in the 11202 row: 'Not held: ... equipment availability'. A Service with no staff member is the bookable resource: bookings.service.ts:1371-1373 refuses an overlap on the serviceId when no staffId is given, and Booking.serviceId is required (schema.prisma:3862-3870 region), so a mower, trailer or vehicle entered as a Service can be booked and its double-booking is refused. What is true is narrower: one booking holds either a worker or the machine as its resource, never both, so a machine cannot be tied to the crew's job in one booking and needs a second, unlinked staff-less booking. The same false premise shapes the FU-ATLAS-WORK-ORDER amendment in followups.json point (2) ('so one machine is not on two jobs at once', stated as impossible today).",
+   "fix": "In the 11202 row say: a machine can be a Service booked with no staff member (overlap refused, bookings.service.ts:1371-1373), but a booking carries a worker or the machine, not both, so equipment is not tied to the crew's job; not held: a crew, a machine linked to the job, a whole-day move, a series. Reword followups.json WORK-ORDER point (2) the same way (the gap is the link between job, crew and machine, not that a machine cannot be booked). Also reword 11207/11217 only if they repeat it (they do not)."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json WORK-ORDER amendment point (1), several members on one job, repeats L064's WORK-ORDER amendment point (4) ('a crew of several installers on one job, since a booking names one staff member (Booking.staffId, schema.prisma:3870)', shared with H1-E3-DISPATCH-SCHEMA). Points (2) to (5) are new. L064 is not cited.",
+   "fix": "Cite L064 point (4) for the crew and keep (2) to (5) as the additive part."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says Staff is 'bookings write and the rest read'; Staff is none for settings, team and ai (team/page.tsx:114, 126). The supervisor row that uses the document generator has operations write (correct) but no settings entry for the Settings > Business profile > Outputs door.",
+   "fix": "Correct the Staff description and add settings read."
+  },
+  {
+   "severity": "minor",
+   "text": "PESTICIDE-USE-RECORD amendment points (1) to (3) partly overlap L045 (inspection findings, applicator, weather); the fertilizer and herbicide scope, the mix record per tank, the supervisor who directed it and the diagnosis linked to the treatment are additive, so it stands.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 21 core tasks and the Supplemental one, importances, the 6 set-aside Core tasks, 5 of 8 tools (none In Demand), emerging row 231 and description :576 against the pinned CSVs; about 90 path:line cites on 9f09892fa. Dispatch routes: dispatch-qr.controller.ts has board, locations, crew, qr-campaigns, qr-bookings, jobs, assign, complete, incomplete; apps/web has no caller (lib/api/continental-ops.ts holds only delivery notes, goods receipts, receipts and stock counts; no dispatch path in any page), so 'API-only, not counted' is true and H1-E3-DISPATCH-BOARD-WEB is todo. Bookings have no recurrence (no recur/repeat/series in bookings or the booking pages). Schema has no pesticide, fertiliser, herbicide or chemical field (only fixed-asset vehicle and salvage matches). byContact is returned by expenses summary and no web page renders it (client.ts:6071 type only). Time Off needs operations write (approval-request.service.ts:23, 105-121), approvers typed as user IDs (approvals/page.tsx:397-398). Hidden-module statuses (Projects, Time tracking, Payroll, Expense budgets, Contracts, Helpdesk, Team performance, Procurement, Suppliers, Automations, Evidence) are right and none is counted as coverage; Projects correctly 'reachable today under More'. ownedEvents booking., quote., expense., approval. all have emitters. No upload list is written as complete. Licensing and T&T UNVERIFIED.",
+   "fix": "none"
+  }
+ ]
+}

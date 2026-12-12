@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L069",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1032.00-L069.json",
+  "sha256": "6b5e1ffb701933efcc0a662aa6cfef36bd027beefa21f643a8653d2ddd7cd009"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "ffe39baa21e67787fe959e71e3c100d11ffed24b6b09e74414ee580c6465a88d"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess: the independent motor appraiser has no settings entry, and the document generator door is Settings > Business profile > Outputs; the generator itself is correctly tied to operations write, held only by the firm owner row, so no role uses it without operations write. roleAccessNote says the Staff preset is bookings write with crm, revenue, expenses and operations read; Staff also has none for settings, team and ai (team/page.tsx:114, 126).",
+   "fix": "Add settings read to the owner row as the nav door and mention the Staff denials."
+  },
+  {
+   "severity": "minor",
+   "text": "7252 and 7247: a second appraiser or a repair shop as a staff-less bookable resource is not discussed; harmless because no claim says a resource cannot be booked.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct on origin/main 9f09892fa: lean_check LEAN_OK; all 7 tasks, importances (task_ratings IM rows), emerging rows 21-23, 8 tools of 21 and the In Demand rows (Disassembler software :3249, Microsoft Office :3254), description :66 and relevance.csv:66 against the pinned CSVs; every path:line I read (about 60) including schema.prisma:2726, 3544-3600, 3870, 3883, 10301, 10304, v1-modules.ts fixed assets 306-312 and connectors 488-503, documents.controller.ts:21, email-editor.tsx:146-170 (rich text, not denied), Insurance Claim Checklist document-taxonomy.ts:284, trinidad-compliance-rules.ts:60-67, and the emitters (contact.created crm.service.ts:989, booking.created bookings.service.ts:1939, quote.sent commerce.service.ts:1465). Statuses (0 covered, 5 partial, 2 missing) are truthful; no absolute claim is disproved; 'claim.' correctly not claimed (no emitter). No insurer claims-adjudication or underwriting feature is proposed anywhere. The two missing rows (7249, 7250) are right: no vehicle, value or salvage model, and FixedAsset.salvageValue sits in the hidden Fixed assets module. Upload wording is 'include ... none is on a contact', not a complete list, and holds (no file upload on contacts, quotes, invoices or bookings). Licensing and T&T are UNVERIFIED and state nothing as fact.",
+   "fix": "none"
+  }
+ ]
+}
