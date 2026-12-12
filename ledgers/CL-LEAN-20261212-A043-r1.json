@@ -1,0 +1,147 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A043-r1",
+  "ledgerSequence": "A043",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L028",
+  "timestampUtc": "2026-12-12T05:30:43Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L028",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "35-3011.00",
+    "41-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "35-3011.00",
+      "title": "Bartenders",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L028",
+      "authorBatch": "L028",
+      "payload": {
+        "file": "LEAN-35-3011.00-L028r2.json",
+        "sha256": "e05701b1dc1ce6c8d0ca9f7e521f096505be17798ef35f50d42c1c6463864eb2",
+        "bytes": 34780,
+        "driveFileId": "1rcrdMwO2v_dyKxQ-8FXt_I8lO5yL2vIm",
+        "receiptFile": "LEAN-35-3011.00-L028r2-receipt.json",
+        "receiptSha256": "0cfb840dcb7b5f99281f9c13fdefa3254f6cae28af9c2c2d062991576de3328e",
+        "receiptDriveFileId": "1Qoc9zmrF6mjlS8uTi73qhLsbD4VMorQd"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L028",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-3011.00-L028r2-reviewer-sonnet-L028.json",
+        "sha256": "81b223364c691b7143822dcb4404e78f5d42c9b0cd1d0855f3650a626f38a93b",
+        "branchPath": "reviews/LEAN/REVIEW-35-3011.00-L028r2-reviewer-sonnet-L028.json",
+        "driveFileId": "1fTK00gobqfUFSPPl4Yuq2pipfhQsoWHw",
+        "receiptSha256": "1c07f6e88dd518def136f91d8c35b1d1f985b0130a890e4f786568c11a823e8f",
+        "receiptDriveFileId": "1qlWCuW2CAv_Xl2Q8HVt_LpHnm3dYeIT6",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. The r1 payload (LEAN-35-3011.00-L028.json, sha256 2408f3a6187a183cd68a539642a789bc40c36fbd5856ec69b0deb36d3f487245, not certified) was held by the same reviewer on row 2239, which said per-item cost and margin exist only on a server margin-by-product report that no page requests. That was false: the v1 Products detail panel shows landed cost and margin from the product's cost profile. The author corrected it as r2 (revision {of L028, r 2, reason 'Review HOLD'}): r2 restates rows 2239 and 2231 and the 'Drink recipe card' basis: cost is shown, but saving it from the panel fails because the panel POSTs to a GET/PATCH-only route (FU-ATLAS-COST-PROFILE-SAVE, cited). r2 also fixes row 18735 (the Free plan lets no location be created) and row 2223 (a tip can be recorded as an invoice line or a payment note, not kept apart). The followups were re-issued the same way: followups-r2.json, recorded as LEAN-L028-followups.json, replaces r1's followups.json; its FU-ATLAS-COUNTER-CHECKOUT addition records that a new Free-plan counter business can record only 5 sales a month (cap named in D-12, set at plans.ts:340; quick sale is withheld by D-263), and that a Flow plan or a live trial lifts the cap. The same reviewer passed r2. This is a pre-certification fix, not a supersession: 35-3011.00 was never lean-certified before, so no supersedes.",
+        "minorFindings": [
+          "None beyond PASS."
+        ],
+        "holdReview": {
+          "file": "REVIEW-35-3011.00-L028-reviewer-sonnet-L028.json",
+          "result": "HOLD",
+          "sha256": "84a3ddc177eba5c47bf5e6bbf9728972f0b950d94049b8b3a8d12fce15ecf6d3",
+          "payloadSha256": "2408f3a6187a183cd68a539642a789bc40c36fbd5856ec69b0deb36d3f487245",
+          "branchPath": "reviews/LEAN/REVIEW-35-3011.00-L028-reviewer-sonnet-L028.json",
+          "driveFileId": "1CC74eJ7twkk6TZv0RWQPsMCV6MkJaHn4",
+          "receiptSha256": "d9b7ff98cd9ae967fcdd21cea05b0b37ec39321e304315214cb34fd0a5785b75",
+          "receiptDriveFileId": "1wAZzTUPbiGw-uMAeUMqDit2TN0MKuvKR"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-3011.00-L028r2-reviewer-sonnet-L028.json",
+          "result": "PASS",
+          "sha256": "81b223364c691b7143822dcb4404e78f5d42c9b0cd1d0855f3650a626f38a93b",
+          "payloadSha256": "e05701b1dc1ce6c8d0ca9f7e521f096505be17798ef35f50d42c1c6463864eb2"
+        }
+      }
+    },
+    {
+      "id": "41-2011.00",
+      "title": "Cashiers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L028",
+      "authorBatch": "L028",
+      "payload": {
+        "file": "LEAN-41-2011.00-L028.json",
+        "sha256": "01727ad7b3b81d6a96cca52069985a6489905cb509b97c07b1f8b680172ec473",
+        "bytes": 39193,
+        "driveFileId": "1SBb3frDga10iz9_OpDYZmhRQeb7L5ZtH",
+        "receiptFile": "LEAN-41-2011.00-L028-receipt.json",
+        "receiptSha256": "efca2f8f875c97556a5fc089e5198319da79e5eaf64bffe645431bb9648f3f10",
+        "receiptDriveFileId": "12BHVpz1Hl5q-36TBY5-y9QEBezFCqMzA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L028",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-41-2011.00-L028-reviewer-sonnet-L028.json",
+        "sha256": "326dc2e9a35fed79bf742ca4a3e3d9d22f16ea4e91d001b4e566179b5517b01a",
+        "branchPath": "reviews/LEAN/REVIEW-41-2011.00-L028-reviewer-sonnet-L028.json",
+        "driveFileId": "1BhdEZe4aongZvtwM_rOTA2JygaUHzSDj",
+        "receiptSha256": "c2e9582d0ec7e1caea3d3f08fec009f93b159c0841aa3cbce8a0f0f5e11324b0",
+        "receiptDriveFileId": "13nU1Pz7CCaMNZzIZHsOM_a-DqPOQzUhV",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the original payload; passed first time, no hold.",
+        "minorFindings": [
+          "Row 2417's wording on credit-note product lines is misleading: the credit-note page takes only a typed invoice ID, number, amount and reason.",
+          "Free has no warehouse and so holds no stock, but only row 21072 says so.",
+          "The timing note says the late edit was at about 05:17, but the file mtime is 05:18:23."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L028-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L028; replaces r1's followups.json: the FU-ATLAS-COUNTER-CHECKOUT note addition cites the Free plan's 5-invoice cap to D-12 and plans.ts:340, describes D-160 as naming bookings and products, and records that a Flow plan or a live trial lifts the cap; rows and other entries unchanged)",
+    "sha256": "f68c8b806d8248eeb41698b55ac5b89ab5a9f4baa6ffa0f5db050a9161853463",
+    "driveFileId": "1AK6chB9h60G7iQyqn5dtD4RqRND4SMDp",
+    "receiptSha256": "055b91cc21e429fdc0acb7024e6f7eae262b6e29b45074a1118c9132cc9ffe32",
+    "receiptDriveFileId": "1dYoGv0vSRkFRqJKRN5e9SfvU0uFsIzLi",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 54,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A042-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 56
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

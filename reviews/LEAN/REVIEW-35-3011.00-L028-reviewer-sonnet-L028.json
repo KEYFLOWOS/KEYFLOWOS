@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L028",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-3011.00-L028.json",
+  "sha256": "2408f3a6187a183cd68a539642a789bc40c36fbd5856ec69b0deb36d3f487245"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hash 2408f3a6... matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 20 tasks of 35-3011.00 accounted for (14 duties plus 6 out of scope; 16 Core and 4 Supplemental in total, 11 and 3 in the duties as the note says); every Task ID, text, type, IM importance and line number matches; the 5 software rows (25262, 25263, 25265, 25266, 25267) match; the occupation has 11 software rows at 25261-25271 as stated.",
+   "fix": ""
+  },
+  {
+   "severity": "hold",
+   "text": "Row 2239 (plan bar menus) says 'cost and margin per item are only on the server's margin-by-product report, which no page requests'. That is false for a v1 user. The Products page opens ProductDetailPanel (products-panel.tsx:904), which shows landed cost, gross margin and margin band per product and has an Edit Cost Profile form (source cost, shipping, duties, packaging, transaction cost) saved through PATCH products/:id/cost-profile at revenue write (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:500-600; apps/server/src/modules/commerce/commerce.controller.ts:490-585; model ProductCostProfile, schema.prisma:7431). A search for 'only ... no page requests' is disproved by this page. The status can stay partial, because the cost is typed and not derived from a recipe.",
+   "fix": "Rewrite 2239: a drink's cost can be typed on the product's cost profile and its margin read on the product's detail panel (revenue write); the margin-by-product report is not on the Reports page; units and revenue per item are on the Revenue Reports tab; cost cannot come from a recipe. Drop 'only'."
+  },
+  {
+   "severity": "hold",
+   "text": "Records 'Drink recipe card' basis says Product has 'name, description, price, image and SKU only' (schema.prisma:3470-3480), and row 2231 says 'pour cost ... cannot be worked out'. Product also has category, currency, duration, compareAtPrice and a ProductCostProfile (schema.prisma:3470-3512, 7431), so a per-drink cost can be typed (see the 2239 finding). The missing piece is the recipe (ingredients and measures) and cost derived from it.",
+   "fix": "Remove 'only' and say a per-drink cost can be typed on the product's cost profile, but no recipe, measures or cost derived from them exist. Same fix in row 2241 if it repeats the claim."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18735: 'moved from the store room to the bar by a transfer where the plan allows a second location (Free plan: none ...)' implies Free has a first location. The Free plan has warehouses 0 (plans.ts:357), the only warehouse create path is plan-guarded (marketplace.controller.ts:125-129; marketplace.service.ts:461) and InventoryStock.warehouseId is required (schema.prisma:5850), so on Free no stock can be held at all.",
+   "fix": "Say 'a paid plan with at least one location; the Free plan allows none, so it holds no stock'. Rows 2233 and 2237 lean on the same page."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2223 says a tip 'has no place' because schema.prisma has no tip, gratuity or service charge field (search confirmed). A service charge or gratuity can still be a free-text invoice line (InvoiceItem, schema.prisma:3672-3682), as the dossier itself says for tab lines.",
+   "fix": "Soften to 'no tip field; a tip can only be a free-text line'."
+  },
+  {
+   "severity": "info",
+   "text": "All other cited path:line were read with git show origin/main (still 77e04ae52) and match. Statuses: all 14 rows partial, none covered; none relies on a hidden capability (Procurement and Suppliers, Time tracking, Team performance, Helpdesk, Flows and Evidence hidden and said so; the store and quick sale D-263 gate stated). Absence claims searched and hold: no tip, gratuity, service charge, date of birth, age-restriction, alcohol, liquor or incident field or model in schema.prisma; CalendarEvent has no repeat field and assigneeId at schema.prisma:3063 but the calendar create dialog sends no assignee; no kitchen display, order ticket or prep queue; stock writers as stated; 2237, 18735 and 2233 pages exist (Inventory page, bills at finance/bills with expenses write, bills.controller.ts:15-30, 51-55).",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing: plausible, author judgement flagged, presets match team/page.tsx. ownedEvents ['invoice.'] real (commerce.service.ts:1227; invoice-workflow.service.ts:664, 670). The note is right that inventory.out/low (fulfillment-routing.service.ts:1581, 1595) fire only on store-order stock moves, and that nothing emits restaurant., shift. or refund. (searched). Licensing UNVERIFIED with null body is honest; the T&T note is UNVERIFIED and states no law.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Timing: file modification 05:19:48 matches the note that the task 2228 follow-up reference was updated at about 05:19, after the span; honest.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups (followups.json, hash f27e8fdb... verified): FU-ATLAS-GIFT-VOUCHER is new: WORK-LEDGER.json on origin/main 77e04ae52 has no gift, voucher or store-credit row (3 'stored value' hits are custom-field text and an answered question; OQ-MD-03 prepaid packages is answered 'no, per-visit billing first'), and no followups.json or followups-r2.json in lean-L001r2 and lean-L002 to lean-L029 mentions gift, voucher (L005 and L009 only mention vouchers as a cash-up tender or petty-cash payout) or stored value. Premises hold: no gift card, voucher or store-credit model or field in schema.prisma, apps/server/src or apps/web/src; PromoCode (schema.prisma:6833-6856) links to MarketplaceOrder only (6848) and quick sale refuses promo codes (quick-sale.service.ts:95-98); a CreditNote applies against its own invoice, not as a transferable balance (schema.prisma:10192-10211); the invoice page offers Cash, Bank Transfer, Check, Card, PayPal, Other with a free reference (page.tsx:922, 925), so nothing checks a voucher; chart-of-accounts create is revenue write (finance.controller.ts:600-602). COUNTER-CHECKOUT Free plan addition: ACCURATE, and 'note, not defect' is the right framing. Verified: getActiveSubscription falls back to PLANS.FREE with no ACTIVE/TRIALING row (subscriptions.service.ts:153-159) and nothing creates a subscription at business creation (the only creates are paid, pending-payment and the opt-in startTrial from the billing tab); FREE.limits.invoicesPerMonth is 5 (plans.ts:340, advertised as '5 invoices per month'); PlanLimitGuard is on the invoice create route and throws when count >= limit (commerce.controller.ts:914, 919; plan-limit.guard.ts); the count excludes quick-sale and storefront invoices and demo invoices but counts drafts (subscriptions.service.ts:382-405); quick sale is not offered to a new business (v1-modules.ts:356-373, D-263; new-entity-menu.tsx:56, 77). So a new Free-plan counter business that sells on invoices can record 5 sales a month. It is an owner-set, advertised plan limit, not a bug, and a Flow plan or trial lifts it. Two wording fixes before recording: (1) D-12 (BUILD-MAP-001.md:926) records the 5-invoice cap and D-160 (line 1167) resolved the plan table, but D-160's own text names bookings and products, not invoices; say 'D-12 records it, D-160 settled the plan table, plans.ts:340 holds it'. (2) Add that a Flow plan or a trial (billing tab) lifts the cap, so 'a new Free-plan' is exact. ORDER-TICKET addition: new and consistent. The L027 row (followups-r2.json) covers a counter customer's own order and a status queue; it does not name orders from table servers or a separate bar station. O*NET task 2228 reads 'Take beverage orders from serving staff or directly from patrons' (importance 4.61, verified). The L004 amendment to COUNTER-CHECKOUT it points to exists (open bill per table, split, tip).",
+   "fix": ""
+  }
+ ]
+}

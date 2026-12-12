@@ -1,0 +1,67 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L028",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-2011.00-L028.json",
+  "sha256": "01727ad7b3b81d6a96cca52069985a6489905cb509b97c07b1f8b680172ec473"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hash 01727ad7... matches; lean_check prints LEAN_OK. O*NET checked by script against the pinned CSVs: all 28 tasks of 41-2011.00 are accounted for (21 duties plus 7 out of scope, 12 Core and 16 Supplemental, 9 and 12 in the duties as the selection note says); every Task ID, text, type, IM importance and task_statements/task_ratings line matches; the 4 software rows (25863, 25865, 25866, 25870) match category and example; the occupation has 12 software rows at 25863-25874 as stated.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Every cited path:line was read with git show origin/main (origin/main is still 77e04ae52, no drift) and matches. Status check: 20 partial rows and one covered row (2412). No partial row cites a hidden capability: Payments, Reports, Inventory, Credit notes and the Journal are not in V1_HIDDEN_MODULES; the store/quick-sale entry is gated by D-263 (v1-modules.ts:356-373, note text read) and the row says so; call tasks, Helpdesk, Time tracking, Events, Flows, Evidence and Team performance are hidden and the rows say so.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Covered row 2412 (compute and record totals of transactions) holds: the invoice create route passes only items, tax rate and discount from the body, so the server computes subtotal, tax, discount and total in integer cents (commerce.controller.ts create route; commerce.service.ts:1139-1144; money.ts:233-240); the overrides at commerce.service.ts:1155-1157 are for internal callers only (document intelligence); the web form shows the same amounts (new/page.tsx:141-144); each payment stores amount and method (schema.prisma:3691, 3695). Totals over a shift or period are correctly left to partial rows 2411 and 2414. Defensible as covered.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Absence claims searched and they hold: no gift card, voucher, store credit or stored-value model or field (only 'stored value' prose; PromoCode is store-order only; a CreditNote applies against its own invoice); no tendered, change due or cash-tendered anywhere in apps or packages (the over-payment confirm at invoices/[id]/page.tsx:386-388 is the only related code); no loyalty or stamp field in schema.prisma; no barcode field on Product (barcode appears only in document-vision column mapping); no aisle or shelf field; Product has sku but no barcode.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Free-plan chain checked in full (plans.ts:340 and 357; subscriptions.service.ts:153-159, 382-405, 449-452, 463-466; commerce.controller.ts:914, 919; plan-limit.guard.ts; BUILD-MAP D-12/D-160). All parts of the 2400 row are accurate, including quick-sale invoices left out of the count.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, licensing: plausible and labelled author judgement. Staff preset (revenue read, bookings write, settings/team/ai none, team/page.tsx:114, 126), Front desk and Bookkeeper presets (153-166) and the canonical module list (module-vocabulary.ts:46-61, levels at 72) match. ownedEvents ['invoice.'] has real emitters (commerce.service.ts:1227; invoice-workflow.service.ts:664, 670 flushed at commerce.service.ts:4161) and the note is right that payment.received/failed are connector-only and that nothing emits 'refund.' (payments.service.ts 'refund.created' is a Stripe webhook type string, not an emit). Licensing UNVERIFIED with null body is honest; T&T note is UNVERIFIED.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2417 says a credit note's 'product lines are checked for whole units only' (credit-note.service.ts:106-112). That is server validation. The web Credit notes page (apps/web/src/app/app/finance/credit-notes/page.tsx:60-100) sends only a typed invoice ID, a number, an amount and a reason, so product lines on a credit note are API-only and a v1 user cannot enter them. The row stays partial either way and is not over-claimed, but the sentence reads as a usable capability.",
+   "fix": "Reword: 'the Credit notes page takes a typed invoice ID, a number, an amount and a reason; line items exist only on the API'."
+  },
+  {
+   "severity": "minor",
+   "text": "Stock rows (2417, 2410, 21074) lean on the Inventory page. The Free plan, which a new business gets, has warehouses 0 (plans.ts:357) and the only warehouse create path is plan-guarded (marketplace.controller.ts:125-129; marketplace.service.ts:461), while InventoryStock.warehouseId is required (schema.prisma:5850), so on Free no stock row can be held at all. Row 21072 says no location can be added; the others do not.",
+   "fix": "Add a short Free-plan caveat to 2417, 2410 and 21074 (stock needs a paid plan with a location), as 21072 already says."
+  },
+  {
+   "severity": "minor",
+   "text": "Timing note says one wording change to row 18768 was made 'at about 05:17'; the file's modification time is 05:18:23, after the stated Bartenders span (05:16:17-05:18:17) and the 05:17 time. Small and recorded openly; the hash reviewed is the final one.",
+   "fix": "None needed; optionally say 'about 05:18'."
+  },
+  {
+   "severity": "minor",
+   "text": "Attribution: D-12 (BUILD-MAP-001.md:926) records the 5-invoice cap; D-160 (line 1167) settles the plan table but its text names bookings and products, not invoices. The row and follow-up say 'D-12 and D-160', which is acceptable.",
+   "fix": "Optional: cite plans.ts:340 as the holder of the number."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups (followups.json, hash f27e8fdb... verified): FU-ATLAS-GIFT-VOUCHER is new: WORK-LEDGER.json on origin/main 77e04ae52 has no gift, voucher or store-credit row (3 'stored value' hits are custom-field text and an answered question; OQ-MD-03 prepaid packages is answered 'no, per-visit billing first'), and no followups.json or followups-r2.json in lean-L001r2 and lean-L002 to lean-L029 mentions gift, voucher (L005 and L009 only mention vouchers as a cash-up tender or petty-cash payout) or stored value. Premises hold: no gift card, voucher or store-credit model or field in schema.prisma, apps/server/src or apps/web/src; PromoCode (schema.prisma:6833-6856) links to MarketplaceOrder only (6848) and quick sale refuses promo codes (quick-sale.service.ts:95-98); a CreditNote applies against its own invoice, not as a transferable balance (schema.prisma:10192-10211); the invoice page offers Cash, Bank Transfer, Check, Card, PayPal, Other with a free reference (page.tsx:922, 925), so nothing checks a voucher; chart-of-accounts create is revenue write (finance.controller.ts:600-602). COUNTER-CHECKOUT Free plan addition: ACCURATE, and 'note, not defect' is the right framing. Verified: getActiveSubscription falls back to PLANS.FREE with no ACTIVE/TRIALING row (subscriptions.service.ts:153-159) and nothing creates a subscription at business creation (the only creates are paid, pending-payment and the opt-in startTrial from the billing tab); FREE.limits.invoicesPerMonth is 5 (plans.ts:340, advertised as '5 invoices per month'); PlanLimitGuard is on the invoice create route and throws when count >= limit (commerce.controller.ts:914, 919; plan-limit.guard.ts); the count excludes quick-sale and storefront invoices and demo invoices but counts drafts (subscriptions.service.ts:382-405); quick sale is not offered to a new business (v1-modules.ts:356-373, D-263; new-entity-menu.tsx:56, 77). So a new Free-plan counter business that sells on invoices can record 5 sales a month. It is an owner-set, advertised plan limit, not a bug, and a Flow plan or trial lifts it. Two wording fixes before recording: (1) D-12 (BUILD-MAP-001.md:926) records the 5-invoice cap and D-160 (line 1167) resolved the plan table, but D-160's own text names bookings and products, not invoices; say 'D-12 records it, D-160 settled the plan table, plans.ts:340 holds it'. (2) Add that a Flow plan or a trial (billing tab) lifts the cap, so 'a new Free-plan' is exact.",
+   "fix": ""
+  }
+ ]
+}

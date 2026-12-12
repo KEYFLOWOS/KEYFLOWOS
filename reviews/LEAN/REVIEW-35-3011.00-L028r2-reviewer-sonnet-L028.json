@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L028",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-3011.00-L028r2.json",
+  "sha256": "e05701b1dc1ce6c8d0ca9f7e521f096505be17798ef35f50d42c1c6463864eb2"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck of r2. Hashes match (LEAN-35-3011.00-L028r2.json e05701b1..., followups-r2.json f68c8b80...); lean_check prints LEAN_OK. A structural diff of r1 against r2 shows only: batch, revision, timing.r2Utc, records[1].basis, and the product text of rows 2223, 18735, 2231, 2239 plus the followUp of 2231 and 2239. Every change is listed in revision.changes. O*NET fields, coreDuties, tools, other rows, roleAccess, approvals, ownedEvents and licensing are byte-identical to r1, so the r1 O*NET check stands.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "Resolves the r1 hold on 2239, 2231 and the recipe basis. Read on origin/main (now aa96dcd04e; the commerce, products, subscriptions and v1-modules files are unchanged since 77e04ae52): the product panel reads the cost profile and shows landed cost and gross margin (product-detail-panel.tsx:161-168, 489-512); ProductCostProfile fields at schema.prisma:7436-7440. The author's new finding is right and corrects my own r1 text: the panel's save goes through updateProductCostProfile, which sends apiPost to .../cost-profile (apps/web/src/lib/api/product-cost.ts:49-57), while commerce.controller.ts serves that path only as GET (492) and PATCH (524); the supplier controller's PUT is under 'supplier' (supplier.controller.ts:227, 235, hidden-module writes). So a v1 user can view but not save a cost; the rows say so and say 'read on both sides, not run', which is honest. Page cites (products/page.tsx:302 ProductsPanel; commerce/page.tsx:518-519 link to /app/commerce/products) match. FU-ATLAS-COST-PROFILE-SAVE exists in L025 followups.json and followups-r2.json. The margin-by-product list is correctly named as not on the Revenue Reports tab.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "18735 now says the Free plan lets no location be created (warehouses 0, plans.ts:357; guard at marketplace.controller.ts:125-129 and subscriptions.service.ts:463-466; the only warehouse create is marketplace.service.ts:461): true. 2223 now says a tip can be a free-text invoice line (InvoiceItem.description, schema.prisma:3674) or the payment's notes (Payment.notes, schema.prisma:3698): both exist; true.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "followups-r2.json: only the COUNTER-CHECKOUT addition and checkedAgainst changed; rows, ORDER-TICKET and GIFT-VOUCHER are unchanged and my r1 verdicts stand. The cap is now cited to D-12 and plans.ts:340, D-160 is described as naming bookings and products, and the lift is exact: Flow has invoicesPerMonth -1 (plans.ts:392); a TRIALING subscription returns its plan's limits (subscriptions.service.ts:176-183), and only no ACTIVE/TRIALING row or an expired trial falls back to Free (153-170), so 'a live trial lifts it' is correct. The 5-sales-a-month claim remains accurate; 'note, not defect' stays right.",
+   "fix": ""
+  },
+  {
+   "severity": "info",
+   "text": "No false claim found in the changed text. Timing: r2Utc added; no evidence against it.",
+   "fix": ""
+  }
+ ]
+}
