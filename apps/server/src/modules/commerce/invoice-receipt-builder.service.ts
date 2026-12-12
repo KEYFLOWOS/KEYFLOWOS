@@ -166,7 +166,11 @@ export class InvoiceReceiptBuilderService {
       amountDue: balance.remaining,
       paidAt: invoice.status === 'PAID' ? invoice.paidAt ?? null : null,
       issuedAt: invoice.issueDate,
-      items: invoice.items,
+      items: invoice.items?.map((item: any) => ({
+        ...item,
+        unitPrice: Number(item.unitPrice),
+        total: Number(item.total),
+      })),
       contact: invoice.contact ? { firstName: invoice.contact.firstName, lastName: invoice.contact.lastName } : null,
       business: invoice.business
         ? {

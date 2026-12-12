@@ -195,7 +195,7 @@ function refund(biz: string, paymentId: string) {
 
 async function invoiceRow(id: string): Promise<any> {
   const rows: any[] = await db.$queryRawUnsafe(
-    `SELECT status::text AS status, paid_at AS "paidAt", total::float8 AS total, currency, business_id AS "businessId" FROM invoices WHERE id = $1`,
+    `SELECT status::text AS status, paid_at AS "paidAt", total, currency, business_id AS "businessId" FROM invoices WHERE id = $1`,
     id,
   );
   return rows[0] ?? null;

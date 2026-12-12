@@ -687,7 +687,7 @@ describe('P108 DECIMALS-SERVER: 4. All document write paths (Quote, Convert, Inv
           items: stillStored.map((it: any) => ({
             description: it.description,
             quantity: it.quantity,
-            unitPrice: it.unitPrice,
+            unitPrice: Number(it.unitPrice),
             ...(it.productId ? { productId: it.productId } : {}),
           })),
         }),

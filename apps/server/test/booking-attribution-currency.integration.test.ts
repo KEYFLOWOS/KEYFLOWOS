@@ -331,7 +331,7 @@ describe('V1-88 PR196-ATTRIB-CURRENCY: storefront booking attribution in the bus
     expect(res.status, JSON.stringify(res.body)).toBe(201);
     expect(res.body.invoiceId).toBeTruthy();
     const invoice = await db.invoice.findFirst({ where: { id: res.body.invoiceId, businessId: ID.bizUsd } });
-    expect(invoice).toMatchObject({ status: 'DRAFT', currency: 'USD', total: 80 });
+    expect({ ...invoice, total: Number(invoice?.total) }).toMatchObject({ status: 'DRAFT', currency: 'USD', total: 80 });
     const booking = await db.booking.findFirst({ where: { id: res.body.bookingId } });
     expect(booking.invoiceId).toBe(invoice.id);
 

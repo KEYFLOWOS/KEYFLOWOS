@@ -219,7 +219,7 @@ async function invoiceRow(id: string) {
 /** Raw columns of an invoice row, as the database holds them. */
 async function rawInvoice(id: string): Promise<{ contact_id: string; subtotal: number; total: number }> {
   const rows: Array<{ contact_id: string; subtotal: number; total: number }> =
-    await db.$queryRawUnsafe(`SELECT contact_id, subtotal, total FROM invoices WHERE id = '${id}'`);
+    await db.$queryRawUnsafe(`SELECT contact_id, subtotal::float8 AS subtotal, total::float8 AS total FROM invoices WHERE id = '${id}'`);
   expect(rows).toHaveLength(1);
   return rows[0];
 }

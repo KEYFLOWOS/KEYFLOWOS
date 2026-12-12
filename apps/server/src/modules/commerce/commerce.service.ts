@@ -4536,7 +4536,13 @@ export class CommerceService {
     // email) are not served with it. The relation include is not narrowed by
     // the tenant extension, hence the check here.
     return payments.map((payment) =>
-      serializePayment(payment.invoice && payment.invoice.businessId !== businessId ? { ...payment, invoice: null } : payment),
+      serializePayment(
+        payment.invoice && payment.invoice.businessId !== businessId
+          ? { ...payment, invoice: null }
+          : payment.invoice
+            ? { ...payment, invoice: serializeInvoice(payment.invoice) }
+            : payment,
+      ),
     );
   }
 

@@ -576,8 +576,8 @@ describe('step 3 — invoice with line items, issued DRAFT -> SENT', () => {
     expect(res.body.items).toHaveLength(2);
 
     const row = await db.invoice.findUnique({ where: { id: S.invoiceId }, include: { items: true } });
-    expect(row).toMatchObject({ businessId: S.bizA, contactId: S.contactId, status: 'DRAFT', total: 250, invoiceNumber: S.invoiceNumber });
-    expect(row.items.map((i: any) => [i.description, i.quantity, i.unitPrice, i.total])).toEqual(
+    expect({ ...row, total: Number(row?.total) }).toMatchObject({ businessId: S.bizA, contactId: S.contactId, status: 'DRAFT', total: 250, invoiceNumber: S.invoiceNumber });
+    expect(row.items.map((i: any) => [i.description, i.quantity, Number(i.unitPrice), Number(i.total)])).toEqual(
       expect.arrayContaining([['Consulting', 2, 100, 200], ['Setup', 1, 50, 50]]),
     );
     note(3, 'create invoice', 'POST /commerce/businesses/:bizA/invoices', res.status, `DRAFT ${S.invoiceNumber} total=250 items=2`);
@@ -595,7 +595,7 @@ describe('step 3 — invoice with line items, issued DRAFT -> SENT', () => {
     expect(res.body).toMatchObject({ id: S.invoiceId, status: 'SENT' });
 
     const row = await db.invoice.findUnique({ where: { id: S.invoiceId } });
-    expect(row).toMatchObject({ status: 'SENT', total: 250, invoiceNumber: S.invoiceNumber });
+    expect({ ...row, total: Number(row?.total) }).toMatchObject({ status: 'SENT', total: 250, invoiceNumber: S.invoiceNumber });
     expect(row.sentAt).not.toBeNull();
 
     // Reload through the tenant list route (there is no business-scoped GET by id).

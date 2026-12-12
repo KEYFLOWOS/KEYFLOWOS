@@ -424,8 +424,8 @@ describe('V1-22 document amounts at the write boundary (real rows)', () => {
     expect(res.body).toMatchObject({ subtotal: 0.3, taxRate: 12.5, taxAmount: 0.04, discountAmount: 0, total: 0.34 });
     expect(res.body.items.map((i: any) => i.total).sort()).toEqual([0.1, 0.2]);
     const row = await expectReloadEqualsResponse('invoice', res.body);
-    expect(row.subtotal).toBe(0.3);
-    expect(row.total).toBe(0.34);
+    expect(Number(row.subtotal)).toBe(0.3);
+    expect(Number(row.total)).toBe(0.34);
     expectCentsIdentity(row);
   });
 
@@ -630,7 +630,7 @@ describe('V1-22 existing rows keep their statuses', () => {
       const after = await db.invoice.findUnique({ where: { id } });
       expect(after.status).toBe(status);
       expect(after.updatedAt.getTime()).toBe(before.updatedAt.getTime());
-      expect(after.total).toBe(before.total);
+      expect(Number(after.total)).toBe(Number(before.total));
     });
   }
 });
@@ -638,7 +638,7 @@ describe('V1-22 existing rows keep their statuses', () => {
 describe('V1-22 review CR-V22-1: a legacy total the base settled shows nothing due on every surface (real rows)', () => {
   it('E1b RED-BEFORE (HEAD be6195d6): the PAID 9.405 row paid 9.40: operator detail, payment list and payment-link balance say 0 due', async () => {
     const id = ID.legPaidHalfDown;
-    expect((await db.invoice.findUnique({ where: { id } })).total).toBe(9.405);
+    expect(Number((await db.invoice.findUnique({ where: { id } })).total)).toBe(9.405);
     const det = await detail(id);
     expect(det.status, JSON.stringify(det.body)).toBe(200);
     expect(det.body).toMatchObject({ status: 'PAID', paidAmount: 9.4, remaining: 0 });

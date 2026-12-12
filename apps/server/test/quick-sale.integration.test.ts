@@ -442,7 +442,7 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
     });
     expect(invoice).not.toBeNull();
     expect(invoice.status).toBe('PAID');
-    expect(invoice.total).toBe(320);
+    expect(Number(invoice.total)).toBe(320);
     expect(invoice.items).toHaveLength(2);
     expect(invoice.contact.firstName).toBe('Walk-in');
     expect(invoice.contact.lastName).toBe('customer');
@@ -826,9 +826,9 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
     const invoice = await db.invoice.findUnique({ where: { id: res.body.invoice.id } });
     expect(invoice).not.toBeNull();
     expect(invoice.taxRate).toBe(12.5);
-    expect(invoice.subtotal).toBe(10.04);
-    expect(invoice.taxAmount).toBe(1.26);
-    expect(invoice.total).toBe(11.3);
+    expect(Number(invoice.subtotal)).toBe(10.04);
+    expect(Number(invoice.taxAmount)).toBe(1.26);
+    expect(Number(invoice.total)).toBe(11.3);
 
     // Quantity cap (> 1_000_000) refused 400
     const hugeQty = await postQuickSale(

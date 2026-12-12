@@ -173,10 +173,12 @@ function served<R>(model: TrashableModel, row: R): R {
 function datamodelOf(model: string) {
   const meta = Prisma.dmmf.datamodel.models.find((m) => m.name.charAt(0).toLowerCase() + m.name.slice(1) === model);
   if (!meta) throw new Error(`No datamodel for the model '${model}'`);
+  const decimalFields = new Set(meta.fields.filter((f) => f.kind === 'scalar' && f.type === 'Decimal').map((f) => f.name));
   return {
     table: `"${meta.dbName ?? meta.name}"`,
     column: (field: string) => `"${meta.fields.find((f) => f.name === field)?.dbName ?? field}"`,
     scalars: meta.fields.filter((f) => f.kind === 'scalar' || f.kind === 'enum').map((f) => f.name),
+    isDecimal: (field: string) => decimalFields.has(field),
   };
 }
 
@@ -271,7 +273,7 @@ function trashedSql(model: TrashableModel, read: 'list' | 'count' | 'find', visi
   if (!parts) {
     const meta = datamodelOf(model);
     parts = {
-      select: meta.scalars.map((field) => `${meta.column(field)} AS "${field}"`).join(', '),
+      select: meta.scalars.map((field) => `${meta.column(field)}${meta.isDecimal(field) ? '::float8' : ''} AS "${field}"`).join(', '),
       table: meta.table,
       where: `${meta.column(TENANT_COLUMN[model] ?? 'businessId')} = $1 AND ${meta.column('deletedAt')} IS NOT NULL` +
         (model === 'contact' ? ` AND ${heldContactSql()}` : ''),

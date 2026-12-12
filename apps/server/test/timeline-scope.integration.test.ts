@@ -1101,7 +1101,7 @@ describe('W10-ADVISOR-TIMELINE (D-63): the AI advisor chat reads only the timeli
 
       // The figures as the business holds them (other cases' rows included), for the OWNER's prompt.
       const money = (n: number) => `$${n.toLocaleString()} TTD`;
-      const paid = (await db.invoice.aggregate({ where: { businessId: ID.bizA, deletedAt: null, status: 'PAID' }, _sum: { total: true } }))._sum.total ?? 0;
+      const paid = Number((await db.invoice.aggregate({ where: { businessId: ID.bizA, deletedAt: null, status: 'PAID' }, _sum: { total: true } }))._sum.total ?? 0);
       expect(paid).toBeGreaterThanOrEqual(9137);
       const startOfMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
       const spent = Number((await db.expense.aggregate({ where: { businessId: ID.bizA, deletedAt: null, date: { gte: startOfMonth } }, _sum: { amount: true } }))._sum.amount ?? 0);
@@ -1339,7 +1339,7 @@ describe('W11-AI-CASHFLOW-REVENUE (D-57, D-100): the AI cash-flow forecast needs
       });
       const outstanding = await db.invoice.aggregate({ where: { businessId: ID.bizA, deletedAt: null, status: { in: ['SENT', 'DRAFT'] } }, _sum: { total: true }, _count: true });
       expect(outstanding._count).toBe(outstandingBefore + 6);
-      const ALERT = `${outstanding._count} outstanding invoices totaling $${(outstanding._sum.total ?? 0).toLocaleString()} TTD.`;
+      const ALERT = `${outstanding._count} outstanding invoices totaling $${Number(outstanding._sum.total ?? 0).toLocaleString()} TTD.`;
 
       // The OWNER: the forecast as before (default days 30).
       const owner = await forecast(ID.owner);
@@ -1535,7 +1535,7 @@ describe('W11-AI-SIMULATE-VIEWER (D-63, D-100): the AI simulation reads only wha
       });
       // Business A holds no other PAID invoice here (each case above removes its own), so the
       // revenue collected is this case's 7777.
-      const paid = (await db.invoice.aggregate({ where: { businessId: ID.bizA, deletedAt: null, status: 'PAID' }, _sum: { total: true } }))._sum.total ?? 0;
+      const paid = Number((await db.invoice.aggregate({ where: { businessId: ID.bizA, deletedAt: null, status: 'PAID' }, _sum: { total: true } }))._sum.total ?? 0);
       expect(paid).toBe(7777);
 
       // The contacts each member may open (the CRM list rule, visibilityClause M7).

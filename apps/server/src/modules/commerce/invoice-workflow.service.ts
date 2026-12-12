@@ -662,9 +662,10 @@ export class InvoiceWorkflowService {
       if (extra.eventBuffer) extra.eventBuffer.push({ name, payload });
       else this.events.emit(name, payload);
     };
+    const serializedUpdated = serializeWorkflowInvoice(updated);
     if (next === 'PAID') {
       queue('invoice.paid', {
-        invoice: updated,
+        invoice: serializedUpdated,
         businessId: updated.businessId,
         eventName: 'invoice.paid',
       });
@@ -684,7 +685,7 @@ export class InvoiceWorkflowService {
       // it is queued on the same post-commit path as invoice.paid and
       // invoice.payment_recorded.
       queue('invoice.reopened', {
-        invoice: updated,
+        invoice: serializedUpdated,
         businessId: updated.businessId,
         status: next,
         previousStatus: current,
@@ -916,20 +917,20 @@ export class InvoiceWorkflowService {
         extra.tx,
       );
       queue('invoice.paid', {
-        invoice: updated,
+        invoice: serializeWorkflowInvoice(updated),
         businessId: updated.businessId,
         eventName: 'invoice.paid',
       });
     } else if (to === 'SENT' || to === 'OVERDUE' || to === 'VOID') {
       queue(`invoice.${lower}`, {
-        invoice: updated,
+        invoice: serializeWorkflowInvoice(updated),
         businessId: updated.businessId,
         status: to,
         eventName: `invoice.${lower}`,
       });
     } else if (to === 'FAILED') {
       queue('invoice.payment_failed', {
-        invoice: updated,
+        invoice: serializeWorkflowInvoice(updated),
         businessId: updated.businessId,
         eventName: 'invoice.payment_failed',
       });
@@ -1161,4 +1162,46 @@ export class InvoiceWorkflowService {
       throw e;
     }
   }
+}
+
+function serializeWorkflowInvoice<
+  T extends {
+    subtotal?: unknown;
+    taxAmount?: unknown;
+    discountValue?: unknown;
+    discountAmount?: unknown;
+    total?: unknown;
+    items?: Array<{ unitPrice?: unknown; total?: unknown }>;
+  },
+>(invoice: T): T {
+  const needsSubtotal = invoice.subtotal !== undefined && typeof invoice.subtotal !== 'number';
+  const needsTax = invoice.taxAmount !== undefined && invoice.taxAmount !== null && typeof invoice.taxAmount !== 'number';
+  const needsDiscountVal =
+    invoice.discountValue !== undefined && invoice.discountValue !== null && typeof invoice.discountValue !== 'number';
+  const needsDiscountAmt =
+    invoice.discountAmount !== undefined && invoice.discountAmount !== null && typeof invoice.discountAmount !== 'number';
+  const needsTotal = invoice.total !== undefined && typeof invoice.total !== 'number';
+  const items = Array.isArray(invoice.items)
+    ? invoice.items.map((item) => ({
+        ...item,
+        ...(item.unitPrice !== undefined ? { unitPrice: Number(item.unitPrice) } : {}),
+        ...(item.total !== undefined ? { total: Number(item.total) } : {}),
+      }))
+    : undefined;
+  if (!needsSubtotal && !needsTax && !needsDiscountVal && !needsDiscountAmt && !needsTotal && !items) {
+    return invoice;
+  }
+  return {
+    ...invoice,
+    ...(invoice.subtotal !== undefined ? { subtotal: Number(invoice.subtotal) } : {}),
+    ...(invoice.taxAmount !== undefined ? { taxAmount: invoice.taxAmount != null ? Number(invoice.taxAmount) : null } : {}),
+    ...(invoice.discountValue !== undefined
+      ? { discountValue: invoice.discountValue != null ? Number(invoice.discountValue) : null }
+      : {}),
+    ...(invoice.discountAmount !== undefined
+      ? { discountAmount: invoice.discountAmount != null ? Number(invoice.discountAmount) : null }
+      : {}),
+    ...(invoice.total !== undefined ? { total: Number(invoice.total) } : {}),
+    ...(items ? { items } : {}),
+  } as T;
 }
