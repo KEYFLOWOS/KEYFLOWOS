@@ -205,7 +205,7 @@ export class CalendarQueryService {
     // `truncated` reflects whether the *unpaged* total exceeds the hard cap.
     const truncated = total > MAX_EVENTS_RETURNED;
     return {
-      events: page as ReturnedEvent[],
+      events: page.map((e) => ({ ...e, amount: e.amount != null ? Number(e.amount) : null })) as ReturnedEvent[],
       total,
       truncated,
       cap: MAX_EVENTS_RETURNED,
@@ -248,7 +248,7 @@ export class CalendarQueryService {
       where: { ...where, endAt: { not: null } },
       orderBy: { startAt: 'asc' },
       take: MAX_EVENTS_RETURNED,
-    })) as ReturnedEvent[];
+    })).map((e) => ({ ...e, amount: e.amount != null ? Number(e.amount) : null })) as ReturnedEvent[];
 
     type Pair = { left: ReturnedEvent; right: ReturnedEvent; reason: string };
     const pairs: Pair[] = [];
@@ -306,7 +306,7 @@ export class CalendarQueryService {
       0,
     );
     const totalRevenue = grouped.reduce(
-      (sum, g) => sum + (g._sum?.amount ?? 0),
+      (sum, g) => sum + Number(g._sum?.amount ?? 0),
       0,
     );
 
@@ -593,7 +593,7 @@ function defaultModuleForType(type: CalendarEventType): CalendarEventModule {
 }
 
 function rollUp(
-  rows: { module: string; type: string; _count?: { _all: number }; _sum?: { amount: number | null } }[],
+  rows: { module: string; type: string; _count?: { _all: number }; _sum?: { amount: number | { toNumber(): number } | null } }[],
   field: 'module' | 'type',
 ): { key: string; count: number; revenue: number }[] {
   const map = new Map<string, { key: string; count: number; revenue: number }>();
@@ -601,7 +601,7 @@ function rollUp(
     const key = r[field];
     const cur = map.get(key) ?? { key, count: 0, revenue: 0 };
     cur.count += r._count?._all ?? 0;
-    cur.revenue += r._sum?.amount ?? 0;
+    cur.revenue += Number(r._sum?.amount ?? 0);
     map.set(key, cur);
   }
   return Array.from(map.values()).sort((a, b) => b.count - a.count);

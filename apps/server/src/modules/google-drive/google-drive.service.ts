@@ -1372,7 +1372,7 @@ export class GoogleDriveService {
         inv.reserved,
         available,
         inv.reorderAt ?? '',
-        invRow.costPerUnit ?? '',
+        invRow.costPerUnit != null ? Number(invRow.costPerUnit) : '',
         invRow.currency || 'TTD',
         status,
         now,

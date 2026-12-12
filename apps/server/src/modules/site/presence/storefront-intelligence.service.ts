@@ -658,7 +658,7 @@ export class StorefrontIntelligenceService {
         quantity: s.quantity ?? 0,
         reserved: s.reserved ?? 0,
         reorderAt: s.reorderAt ?? null,
-        costPerUnit: s.costPerUnit ?? null,
+        costPerUnit: s.costPerUnit != null ? Number(s.costPerUnit) : null,
         currency: s.currency ?? currency,
       }));
 

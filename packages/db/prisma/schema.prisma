@@ -3062,7 +3062,7 @@ model CalendarEvent {
   staffId    String? @map("staff_id")
   assigneeId String? @map("assignee_id")
 
-  amount   Float?
+  amount   Decimal? @db.Decimal(18, 4)
   currency String?
 
   meta Json?
@@ -4336,7 +4336,7 @@ model Activity {
   actorId       String?   @map("actor_id")
   status        String? // SCHEDULED | COMPLETED | CANCELLED | FAILED | PENDING
   priority      String? // LOW | NORMAL | HIGH | URGENT
-  revenueImpact Float?    @map("revenue_impact")
+  revenueImpact Decimal?  @db.Decimal(18, 4) @map("revenue_impact")
   startsAt      DateTime? @map("starts_at")
   endsAt        DateTime? @map("ends_at")
   occurredAt    DateTime  @default(now()) @map("occurred_at")
@@ -4859,7 +4859,7 @@ model AiUsageLog {
   promptTokens     Int     @default(0) @map("prompt_tokens")
   completionTokens Int     @default(0) @map("completion_tokens")
   totalTokens      Int     @default(0) @map("total_tokens")
-  estimatedCost    Float   @default(0) @map("estimated_cost")
+  estimatedCost    Decimal @default(0) @db.Decimal(18, 6) @map("estimated_cost")
   creditsUsed      Int     @default(1) @map("credits_used")
   /// Does this call count against the customer's monthly AI allowance?
   ///
@@ -5853,7 +5853,7 @@ model InventoryStock {
   quantity    Int    @default(0)
   reserved    Int    @default(0)
   reorderAt   Int?   @map("reorder_at")
-  costPerUnit Float? @map("cost_per_unit")
+  costPerUnit Decimal? @db.Decimal(24, 10) @map("cost_per_unit")
   currency    String @default("TTD")
 
   updatedAt DateTime @updatedAt @map("updated_at")
@@ -6075,10 +6075,10 @@ model PurchaseOrder {
   supplierConnection   SupplierConnection? @relation(fields: [supplierConnectionId], references: [id])
 
   items        Json
-  subtotal     Float  @default(0)
-  shippingCost Float  @default(0) @map("shipping_cost")
-  taxAmount    Float  @default(0) @map("tax_amount")
-  total        Float  @default(0)
+  subtotal     Decimal @default(0) @db.Decimal(18, 4)
+  shippingCost Decimal @default(0) @db.Decimal(18, 4) @map("shipping_cost")
+  taxAmount    Decimal @default(0) @db.Decimal(18, 4) @map("tax_amount")
+  total        Decimal @default(0) @db.Decimal(18, 4)
   currency     String @default("TTD")
 
   expectedDelivery DateTime? @map("expected_delivery")
@@ -7849,7 +7849,7 @@ model AuthorityGrant {
   granteeId   String @map("grantee_id") // 'key_ai' or userId
 
   scope      String // 'tier4_financial' | 'tier4_publishing' | 'tier4_hiring' | 'tier4_operations'
-  maxAmount  Float?    @map("max_amount") // For financial scope: max $ amount
+  maxAmount  Decimal?  @db.Decimal(18, 4) @map("max_amount") // For financial scope: max $ amount
   validFrom  DateTime  @default(now()) @map("valid_from")
   validUntil DateTime? @map("valid_until")
   revokedAt  DateTime? @map("revoked_at")
@@ -8195,7 +8195,7 @@ model FinanceActionItem {
   /// Structured datapoints used to compute the detection — exposed by
   /// the API so every action is explainable. Schema varies per kind.
   evidence Json?
-  amount   Float?
+  amount   Decimal? @db.Decimal(18, 4)
 
   /// OPEN | RESOLVED | DISMISSED | SUPERSEDED
   status     String    @default("OPEN")
@@ -8616,8 +8616,8 @@ model Opportunity {
   description         String
   category            String? // industry / domain
   skillsRequired      String[]  @default([]) @map("skills_required")
-  budgetMin           Float?    @map("budget_min")
-  budgetMax           Float?    @map("budget_max")
+  budgetMin           Decimal?  @db.Decimal(18, 4) @map("budget_min")
+  budgetMax           Decimal?  @db.Decimal(18, 4) @map("budget_max")
   currency            String    @default("TTD")
   timeline            String? // free-text (e.g., "2 weeks", "Q3 2026")
   location            String? // optional location preference

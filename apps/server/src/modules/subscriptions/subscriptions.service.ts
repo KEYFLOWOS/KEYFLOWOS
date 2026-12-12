@@ -752,7 +752,7 @@ export class SubscriptionsService {
     ]);
 
     const aiCreditsUsed = aiUsageAgg._sum.creditsUsed ?? 0;
-    const aiCostEstimate = aiUsageAgg._sum.estimatedCost ?? 0;
+    const aiCostEstimate = Number(aiUsageAgg._sum.estimatedCost ?? 0);
     const aiLimit = plan.limits.aiCreditsPerMonth;
     const isAiUnlimited = aiLimit === -1;
     const overageCredits = isAiUnlimited ? 0 : Math.max(0, aiCreditsUsed - aiLimit);
@@ -850,7 +850,7 @@ export class SubscriptionsService {
       feature: f.feature,
       credits: f._sum.creditsUsed ?? 0,
       calls: f._count,
-      cost: Math.round((f._sum.estimatedCost ?? 0) * 100) / 100,
+      cost: Math.round(Number(f._sum.estimatedCost ?? 0) * 100) / 100,
     }));
 
     return {

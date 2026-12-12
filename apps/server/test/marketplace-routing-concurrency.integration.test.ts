@@ -1377,7 +1377,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
     expect(answers, 'each receipt refused').toEqual(Object.fromEntries(Object.keys(pos).map((name) => [name, 400])));
     expect(statuses, 'each purchase order stays SHIPPED').toEqual(Object.fromEntries(Object.keys(pos).map((name) => [name, 'SHIPPED'])));
     const otherStock = await db.inventoryStock.findUnique({ where: { id: ID.stockXB } });
-    expect([otherStock.businessId, otherStock.quantity, otherStock.reserved, otherStock.costPerUnit], "B's stock row as it was").toEqual([ID.bizB, IN_STOCK, 0, 5]);
+    expect([otherStock.businessId, otherStock.quantity, otherStock.reserved, otherStock.costPerUnit != null ? Number(otherStock.costPerUnit) : null], "B's stock row as it was").toEqual([ID.bizB, IN_STOCK, 0, 5]);
     const planted = await db.inventoryStock.findMany({
       where: { OR: [{ productId: { in: [ID.productXB, ID.productXB2] } }, { warehouseId: ID.warehouseB }] },
       select: { id: true },
@@ -1667,7 +1667,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
     });
     expect(JSON.stringify(outcomes), "no answer names an id of the suite's").not.toContain(P);
     const otherStock = await db.inventoryStock.findUnique({ where: { id: ID.stockXB } });
-    expect([otherStock.quantity, otherStock.reserved, otherStock.costPerUnit], "B's own stock row as it was").toEqual([IN_STOCK, 0, 5]);
+    expect([otherStock.quantity, otherStock.reserved, otherStock.costPerUnit != null ? Number(otherStock.costPerUnit) : null], "B's own stock row as it was").toEqual([IN_STOCK, 0, 5]);
   });
 
   it("RC-18 (Z5SEC-2) B's own purchase order received for a (product, warehouse) whose stock row another business holds (planted by the old cross-business receipt) is refused with 409 naming no other business's id, not a 500: the purchase order stays SHIPPED, the planted row is untouched, and nothing is written", async () => {
@@ -1693,7 +1693,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
       );
       expect((await db.purchaseOrder.findUnique({ where: { id: po.id } })).status, 'the purchase order stays SHIPPED').toBe('SHIPPED');
       const planted = await db.inventoryStock.findUnique({ where: { id: ID.plantedXB2InB } });
-      expect([planted.businessId, planted.quantity, planted.reserved, planted.costPerUnit], 'the planted row untouched').toEqual([ID.biz, IN_STOCK, 0, 5]);
+      expect([planted.businessId, planted.quantity, planted.reserved, planted.costPerUnit != null ? Number(planted.costPerUnit) : null], 'the planted row untouched').toEqual([ID.biz, IN_STOCK, 0, 5]);
       expect(await db.stockMovement.count({ where: { referenceId: po.id } }), 'no stock movement').toBe(0);
     } finally {
       await removeRows([ID.plantedXB2InB]);
@@ -1719,7 +1719,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
       const planted = await db.inventoryStock.findUnique({ where: { id: ID.plantedXBInB2 } });
       expect([planted.businessId, planted.quantity, planted.reserved], 'the planted row untouched').toEqual([ID.biz, IN_STOCK, 0]);
       const own = await db.inventoryStock.findUnique({ where: { id: ID.stockXB } });
-      expect([own.quantity, own.reserved, own.costPerUnit], "B's source row as it was").toEqual([IN_STOCK, 0, 5]);
+      expect([own.quantity, own.reserved, own.costPerUnit != null ? Number(own.costPerUnit) : null], "B's source row as it was").toEqual([IN_STOCK, 0, 5]);
     } finally {
       await removeRows([ID.plantedXBInB2]);
     }
@@ -1815,7 +1815,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
     const expected: Record<string, unknown> = {};
     const ownRow = async () => {
       const a = await db.inventoryStock.findUnique({ where: { id: ID.stockA } });
-      return [a.businessId, a.quantity, a.reserved, a.reorderAt, a.costPerUnit, a.currency];
+      return [a.businessId, a.quantity, a.reserved, a.reorderAt, a.costPerUnit != null ? Number(a.costPerUnit) : null, a.currency];
     };
     let before: unknown;
     let after: unknown;
@@ -1853,20 +1853,20 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
         ),
       );
       const a = await db.inventoryStock.findUnique({ where: { id: ID.stockA } });
-      updated = [a.businessId, a.quantity, a.reserved, a.reorderAt, a.costPerUnit, a.currency];
+      updated = [a.businessId, a.quantity, a.reserved, a.reorderAt, a.costPerUnit != null ? Number(a.costPerUnit) : null, a.currency];
 
       outcomes['own new pair'] = await answerAndWrites(() =>
         upsertAnswer(upsertByRoute(ID.biz, { productId: ID.productU, warehouseId: ID.warehouse2, quantity: 3, costPerUnit: '2.5', reorderAt: '1' })),
       );
       const rows = await db.inventoryStock.findMany({ where: { productId: ID.productU, warehouseId: ID.warehouse2 } });
-      created = rows.map((r: any) => [r.businessId, r.quantity, r.reserved, r.reorderAt, r.costPerUnit, r.currency]);
+      created = rows.map((r: any) => [r.businessId, r.quantity, r.reserved, r.reorderAt, r.costPerUnit != null ? Number(r.costPerUnit) : null, r.currency]);
 
       await plantRows([[ID.plantedXB2InB, ID.productXB2, ID.warehouseB]]);
       outcomes["B's own pair, held by a planted row of this business"] = await answerAndWrites(() =>
         upsertAnswer(upsertByRoute(ID.bizB, { productId: ID.productXB2, warehouseId: ID.warehouseB, quantity: 3 })),
       );
       const p = await db.inventoryStock.findUnique({ where: { id: ID.plantedXB2InB } });
-      planted = [p.businessId, p.quantity, p.reserved, p.costPerUnit];
+      planted = [p.businessId, p.quantity, p.reserved, p.costPerUnit != null ? Number(p.costPerUnit) : null];
     } finally {
       await removeRows([ID.plantedXB2InB]);
       await db.inventoryStock.update({ where: { id: ID.stockA }, data: { reorderAt: seeded.reorderAt, costPerUnit: seeded.costPerUnit, currency: seeded.currency } });
@@ -1926,7 +1926,7 @@ describe('W10-Z4-ROUTE-FIX routing beside the order and stock writers (real data
           hook.restore();
         }
         const held = await db.inventoryStock.findMany({ where: { productId: ID.productU, warehouseId: ID.warehouse2 } });
-        rows[name] = held.map((r: any) => [r.businessId, r.quantity, r.reserved, r.reorderAt, r.costPerUnit, r.currency]);
+        rows[name] = held.map((r: any) => [r.businessId, r.quantity, r.reserved, r.reorderAt, r.costPerUnit != null ? Number(r.costPerUnit) : null, r.currency]);
       }
     } finally {
       await resetBusinessStock();
@@ -2104,7 +2104,7 @@ describe('W11-PO-LINES purchase order lines checked at create and at receipt (D-
         const rows = await db.inventoryStock.findMany({
           where: { businessId: ID.biz, productId: { in: [ID.productA, ID.productB, ID.productU] }, warehouseId: { in: [ID.warehouse, ID.warehouse2] } },
         });
-        stockAfter[name] = rows.map((r: any) => `${r.productId}@${r.warehouseId}:${r.quantity}/${r.reserved}/${r.costPerUnit}`).sort();
+        stockAfter[name] = rows.map((r: any) => `${r.productId}@${r.warehouseId}:${r.quantity}/${r.reserved}/${r.costPerUnit != null ? Number(r.costPerUnit) : null}`).sort();
       }
     } finally {
       await db.inventoryStock.update({ where: { id: ID.stockA }, data: { costPerUnit: seededA.costPerUnit } });
@@ -2117,8 +2117,8 @@ describe('W11-PO-LINES purchase order lines checked at create and at receipt (D-
     expect(JSON.stringify(outcomes), 'never a 500').not.toContain('500');
     expect(JSON.stringify(outcomes), "no answer names an id of the suite's").not.toContain(P);
     expect(statuses).toEqual(Object.fromEntries(probes.map(([name, , answer]) => [name, answer === 'committed' ? 'RECEIVED' : 'SHIPPED'])));
-    const seeded = [`${ID.productA}@${ID.warehouse}:${IN_STOCK}/0/${seededA.costPerUnit}`, `${ID.productB}@${ID.warehouse}:${IN_STOCK}/0/${seededB.costPerUnit}`];
-    const withA = (quantity: number) => [`${ID.productA}@${ID.warehouse}:${quantity}/0/${seededA.costPerUnit}`, seeded[1]];
+    const seeded = [`${ID.productA}@${ID.warehouse}:${IN_STOCK}/0/${seededA.costPerUnit != null ? Number(seededA.costPerUnit) : null}`, `${ID.productB}@${ID.warehouse}:${IN_STOCK}/0/${seededB.costPerUnit != null ? Number(seededB.costPerUnit) : null}`];
+    const withA = (quantity: number) => [`${ID.productA}@${ID.warehouse}:${quantity}/0/${seededA.costPerUnit != null ? Number(seededA.costPerUnit) : null}`, seeded[1]];
     expect(stockAfter).toEqual({
       "productId an array of this business's product": seeded,
       "warehouseId an array of this business's warehouse (after a good line)": seeded,
@@ -2208,7 +2208,7 @@ describe('W11-PO-LINES purchase order lines checked at create and at receipt (D-
     // answered 500 (P2020 for an integer out of range, PrismaClientValidationError for 1e300), each rolled back; the
     // overflowing average was received with the row's cost written as NULL.
     expect(outcomes).toEqual(expected);
-    expect((await db.inventoryStock.findUnique({ where: { id: ID.stockA } })).costPerUnit, "stock A's cost as it was").toBe(seededA.costPerUnit);
+    expect(Number((await db.inventoryStock.findUnique({ where: { id: ID.stockA } })).costPerUnit), "stock A's cost as it was").toBe(Number(seededA.costPerUnit));
     expect(JSON.stringify(outcomes), 'never a 500').not.toContain('500');
     expect(JSON.stringify(outcomes), "no answer names an id of the suite's").not.toContain(P);
     expect(statuses).toEqual(expectedStatuses);
@@ -2381,7 +2381,7 @@ describe('W11-PO-RECEIPT-CLAIM a purchase order status change is a compare-and-s
       expect({
         statusesRead: gate.statusesRead(),
         answers: [...answers].sort(),
-        rows: rows.map((r: any) => `${r.quantity}/${r.reserved}/${r.costPerUnit}`),
+        rows: rows.map((r: any) => `${r.quantity}/${r.reserved}/${r.costPerUnit != null ? Number(r.costPerUnit) : null}`),
         receiptMovements: await receiptMovementsOf(po.id),
         ledgerPostings: await ledgerPostingsOf(po.id),
         receivedEvents: received.of(po.id),
@@ -2650,7 +2650,7 @@ describe('W11-STOCK-ROW-RACE a stock row created at once by two writers of the s
       planted = Object.fromEntries(
         (await db.inventoryStock.findMany({ where: { id: { in: [ID.plantedXBInB2, ID.plantedXB2InB] } } })).map((p: any) => [
           p.id,
-          [p.businessId, p.quantity, p.reserved, p.costPerUnit],
+          [p.businessId, p.quantity, p.reserved, p.costPerUnit != null ? Number(p.costPerUnit) : null],
         ]),
       );
     } finally {
@@ -3309,7 +3309,7 @@ async function movementsAddedBy(call: () => Promise<unknown>) {
 /** A stock row as stored: [quantity, reserved, reorderAt, costPerUnit], or null when the pair has no row. */
 const pairRow = async (productId: string, warehouseId: string) => {
   const rows = await db.inventoryStock.findMany({ where: { productId, warehouseId } });
-  return rows.length === 0 ? null : rows.map((r: any) => [r.businessId, r.quantity, r.reserved, r.reorderAt, r.costPerUnit]);
+  return rows.length === 0 ? null : rows.map((r: any) => [r.businessId, r.quantity, r.reserved, r.reorderAt, r.costPerUnit != null ? Number(r.costPerUnit) : null]);
 };
 /**
  * The same, its counts alone: [businessId, quantity, reserved]. For the suite's seeded rows, whose cost and reorder
