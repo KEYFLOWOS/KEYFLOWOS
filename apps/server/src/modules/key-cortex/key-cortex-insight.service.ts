@@ -380,14 +380,15 @@ export class KeyCortexInsightService {
       });
 
       underutilized
-        .filter((p) => (normalizeCurrency(p.currency) || homeCurrency) === homeCurrency && p._count.invoiceItems < 3 && p.price > 100)
+        .filter((p) => (normalizeCurrency(p.currency) || homeCurrency) === homeCurrency && p._count.invoiceItems < 3 && Number(p.price) > 100)
         .forEach((product) => {
+          const prodPrice = Number(product.price ?? 0);
           opportunities.push({
             id: `prod-${product.id}`,
             type: 'underutilized_product',
             title: `Promote "${product.name}" — only sold ${product._count.invoiceItems} times`,
-            description: `Premium product at $${(product.price || 0).toLocaleString()} is underutilized. Create a targeted campaign.`,
-            estimatedValue: roundMoney((product.price || 0) * 10),
+            description: `Premium product at $${prodPrice.toLocaleString()} is underutilized. Create a targeted campaign.`,
+            estimatedValue: roundMoney(prodPrice * 10),
             confidence: 0.6,
             recommendedAction: `Feature ${product.name} in next email campaign. Create bundle with popular products.`,
             sourceData: { productId: product.id, salesCount: product._count.invoiceItems },

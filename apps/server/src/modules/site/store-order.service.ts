@@ -664,13 +664,14 @@ export class StoreOrderService {
       valid: true,
       products: items.map((item) => {
         const product = productMap.get(item.productId)!;
+        const unitPrice = Number(product.price);
         return {
           productId: product.id,
           name: product.name,
           sku: product.sku,
-          unitPrice: product.price,
+          unitPrice,
           quantity: item.quantity,
-          total: product.price * item.quantity,
+          total: unitPrice * item.quantity,
           currency: product.currency,
         };
       }),

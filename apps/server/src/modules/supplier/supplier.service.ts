@@ -494,8 +494,9 @@ export class SupplierService {
     const transactionCost = data.transactionCost ?? 0;
     const landedCostEstimate = sourceCost + shippingEstimate + dutiesEstimate + packagingCost + transactionCost;
 
-    const grossMargin = product.price > 0
-      ? ((product.price - landedCostEstimate) / product.price) * 100
+    const sellingPrice = Number(product.price);
+    const grossMargin = sellingPrice > 0
+      ? ((sellingPrice - landedCostEstimate) / sellingPrice) * 100
       : null;
 
     let marginBand: string | null = null;
@@ -540,7 +541,7 @@ export class SupplierService {
         data: {
           productId: data.productId,
           sourceCost,
-          sellingPrice: product.price,
+          sellingPrice,
           landedCostEstimate,
           grossMargin,
           marginBand,

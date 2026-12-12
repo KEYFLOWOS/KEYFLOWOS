@@ -403,7 +403,7 @@ ${allProducts.map((p) => `  - ${p.name}: $${p.price}`).join('\n')}`;
     try {
       return JSON.parse(result.content);
     } catch {
-      return { currentPrice: product.price, suggestedPrice: product.price, reasoning: result.content, factors: [], strategies: [] };
+      return { currentPrice: Number(product.price), suggestedPrice: Number(product.price), reasoning: result.content, factors: [], strategies: [] };
     }
   }
 
@@ -666,7 +666,7 @@ Only include filters relevant to the query. Set irrelevant filters to null.`;
       if (!p.sku) {
         issues.push({ productId: p.id, productName: p.name, issue: 'No SKU assigned', severity: 'low', suggestion: 'Assign a SKU for better inventory tracking and searchability.' });
       }
-      if (p.price <= 0) {
+      if (Number(p.price) <= 0) {
         issues.push({ productId: p.id, productName: p.name, issue: 'Zero or negative price', severity: 'high', suggestion: 'Set a valid price to enable invoicing.' });
       }
       if (!sales || sales.count === 0) {
@@ -1512,7 +1512,7 @@ Only include items that directly match the conversation. Map to existing product
           if (item.productId) {
             const product = products.find(p => p.id === item.productId);
             if (product && item.unitPrice === 0) {
-              item.unitPrice = product.price;
+              item.unitPrice = Number(product.price);
             }
           }
         }

@@ -255,7 +255,7 @@ describe('P78 — V1-64 (CATALOG-1 server half: SWP-TEMPLATE-APPLY-ONCE, P0, BUG
       where: { businessId: ID.bizPre, deletedAt: null, name: '  hair care bundle  ' },
       select: { price: true },
     });
-    expect(preserved?.price).toBe(99);
+    expect(Number(preserved?.price)).toBe(99);
   });
 
   it('[TA-04] RBAC & tenant isolation: STAFF is refused 403 and tenant B can still apply the same template once independently', async () => {

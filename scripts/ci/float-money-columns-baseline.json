@@ -13,8 +13,6 @@
     "InvoiceItem.unitPrice",
     "Payment.amount",
     "Payment.processorFee",
-    "Product.compareAtPrice",
-    "Product.price",
     "Quote.discountAmount",
     "Quote.discountValue",
     "Quote.subtotal",

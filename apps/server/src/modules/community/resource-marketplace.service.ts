@@ -19,12 +19,25 @@ function isFreeResource(product: { isFree?: boolean | null; price?: unknown }): 
   return product.isFree === true || !(Number(product.price) > 0);
 }
 
-function withoutPaidContent<T extends { isFree?: boolean | null; price?: unknown; downloadUrl?: string | null; businessId?: string }>(
+function withoutPaidContent<T extends { isFree?: boolean | null; price?: unknown; compareAtPrice?: unknown; downloadUrl?: string | null; businessId?: string }>(
   product: T,
   viewerBusinessId?: string | null,
 ): T {
-  if (isFreeResource(product) || (viewerBusinessId && product.businessId === viewerBusinessId)) return product;
-  return { ...product, downloadUrl: null };
+  const needsPrice = product.price !== undefined && typeof product.price !== 'number';
+  const needsCompareAt =
+    product.compareAtPrice !== undefined && product.compareAtPrice !== null && typeof product.compareAtPrice !== 'number';
+  const normalized =
+    needsPrice || needsCompareAt
+      ? ({
+          ...product,
+          ...(product.price !== undefined ? { price: Number(product.price) } : {}),
+          ...(product.compareAtPrice !== undefined
+            ? { compareAtPrice: product.compareAtPrice != null ? Number(product.compareAtPrice) : null }
+            : {}),
+        } as T)
+      : product;
+  if (isFreeResource(normalized) || (viewerBusinessId && normalized.businessId === viewerBusinessId)) return normalized;
+  return { ...normalized, downloadUrl: null };
 }
 
 @Injectable()

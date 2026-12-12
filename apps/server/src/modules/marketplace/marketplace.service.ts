@@ -781,7 +781,7 @@ export class MarketplaceService {
       if (!product) throw new BadRequestException(`Product ${item.productId} not found`);
 
       const quantity = quantities[index];
-      const unitPrice = product.price;
+      const unitPrice = Number(product.price);
       const total = unitPrice * quantity;
       subtotal += total;
 
@@ -1711,7 +1711,7 @@ export class MarketplaceService {
     });
     if (!product) throw new NotFoundException('Product not found');
 
-    const unitPrice = product.price;
+    const unitPrice = Number(product.price);
     const total = unitPrice * (data.quantity || 1);
 
     return this.prisma.client.preOrder.create({

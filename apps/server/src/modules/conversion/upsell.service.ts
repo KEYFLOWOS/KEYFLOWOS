@@ -34,7 +34,7 @@ export class UpsellService {
       select: { id: true, name: true, price: true, currency: true, description: true, imageUrl: true },
     });
 
-    return upsells;
+    return upsells.map((u) => ({ ...u, price: Number(u.price) }));
   }
 
   async getOrderBumpForCart(businessId: string, productIds: string[]): Promise<UpsellItem | null> {

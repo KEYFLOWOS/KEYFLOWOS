@@ -1049,7 +1049,7 @@ export class CommerceIntegrationService {
     const content = [
       `🎉 Introducing ${product.name}!`,
       product.description ? `\n\n${product.description}` : '',
-      `\n\nAvailable now for ${product.currency} ${product.price.toFixed(2)}.`,
+      `\n\nAvailable now for ${product.currency} ${Number(product.price).toFixed(2)}.`,
       `\n\n#${product.name.replace(/\s+/g, '')} #shop #new`,
     ].join('');
 

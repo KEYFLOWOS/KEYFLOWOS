@@ -65,7 +65,7 @@ export class MerchantSubscriptionService {
         return {
           id: p.id,
           name: p.name,
-          price: p.price,
+          price: Number(p.price),
           currency: p.currency,
           config: meta.subscriptionConfig as SubscriptionConfig,
         };
@@ -85,6 +85,7 @@ export class MerchantSubscriptionService {
     });
     if (!product) throw new Error('Product not found');
 
+    const productPrice = Number(product.price);
     // In a full implementation, this would create a Stripe/PayPal subscription
     // For now, create an invoice with subscription metadata
     const invoice = await this.prisma.client.invoice.create({
@@ -93,8 +94,8 @@ export class MerchantSubscriptionService {
         contactId,
         invoiceNumber: `SUB-${Date.now()}`,
         status: 'DRAFT',
-        subtotal: product.price,
-        total: product.price + (config.setupFee ?? 0),
+        subtotal: productPrice,
+        total: productPrice + (config.setupFee ?? 0),
         currency: product.currency,
         notes: `Subscription: ${product.name} (${config.billingInterval}ly)`,
       },
