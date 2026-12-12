@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L022",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-2021.00-L022.json",
+  "sha256": "83db587f989e264ee334bf8d9e6bcb9951e8e4adceeadc3ceb615fca9326e87b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief (all three); lean_check prints LEAN_OK. origin/main fetched: d54df7dfe, the commit the author used. O*NET checked by script against the pinned CSVs: all 22 tasks of the occupation are accounted for (11 Core, 11 Supplemental; 17 in coreDuties, 5 Supplemental in physicalDutiesOutOfProductScope; none missing or extra); each id, exact text, Task Type, IM importance and both row numbers match; the 9 tools rows match example and category; relevance row 589 matches (tier A, 81.0).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "All 17 productGaps rows are partial, none missing, and each cites something a v1 customer can reach: bookings, calendar events, contact notes, contact tasks, contact custom fields, products, draft invoices, payments, Gmail send, stock adjust, bills. None of those keys is in V1_HIDDEN_MODULES (v1-modules.ts key list re-read); every hidden item named is cited as hidden (Flows 817-839, Evidence 584-601, procurement 658-674, Quick sale 357-371 D-263). No hidden capability is called usable. Every path:line cite (64) re-read with git show on d54df7dfe: all resolve to what the text says.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Absolute claims searched and hold. 'Animal' (case-insensitive) finds nothing in apps or packages; pet/pets/grooming/groomer/boarding as words find only PET-01..PET-06 test ids in public-events-track-gate.spec.ts:20-25, which the dossier names; pet, kennel, breed, species, veterinar*, dog, horse, livestock find nothing relevant (patient/MRN hits are healthcare-privacy redaction, not a record). The one 'patient' string in autopilot.service.ts:54 is a setup-task description. CalendarEvent block 3029-3089 has no recurrence field; ContactTask 3296-3306 has none; the public booking page body (book/[slug]/page.tsx:964-982) sends serviceId, staffId, startTime, contact fields, location and payment method, and no notes; a cart loops per item and per quantity as separate bookings (945-964). Industry templates are salon, fitness, photography, consulting, food, retail; consulting fallback at 193-195 and 'spa'/'salon' keywords at 67 confirmed. @@unique([contactId, definitionId]) at schema 2726 confirmed, so one value per contact and field.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, ownedEvents and licensing are plausible and honest. Modules are canonical (module-vocabulary.ts:46-61, levels 72); Front desk preset is bookings write plus crm read (team/page.tsx:157) and Staff preset is bookings write, crm read, settings/team/ai none (126, STAFF_DENIED), so the statement that those presets cannot write the notes that hold care facts is true. Approvals carry null limits and say so; authority matrix enabled:false by default (authority-matrix.types.ts:95-101). ownedEvents 'booking.' and 'contact.' both have real emitters (bookings.service.ts:1939, 713; crm.service.ts:989, 1505) and are forwarded by the bridge (lines 32, 34); no ROLE_HINTS entry has either prefix (only booking.requested to MEETING_SCHEDULER, line 23). animal.* is correctly listed as emitted by nothing. Licensing is unknown/UNVERIFIED and no T&T rule is stated.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: FU-ATLAS-ANIMAL-RECORD is new (not in WORK-LEDGER on origin/main, no animal, pet or subject-of-service row in lean-L001r2 or L002-L021 followups) and its premises hold (no animal model; booking names one contact; custom field one value per contact; public booking sends no notes; MD-PARTY-ROLES-DESIGN at PROGRAMME-PLAN-001.json:16716 and -SERVER at 16748 exist, status todo, and the design scope names 'client receiving care, booking contact, payer'). Amendments to SERVICE-RECORD (L001, L001r2, L003) and STAY-RATES (L015, L017) reference existing drafts; every referencedNotRepeated id for this dossier exists in an earlier batch, and OQ-ALA-R9 and FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN are in WORK-LEDGER.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Timing: startUtc and endUtc (04:22:17 to 04:28:09) are identical to the 43-3071.00 dossier. The note says so ('overlapping the 43-3071.00 span') and the sharedSurveyUtc note says the survey is not split per dossier, so nothing is misstated.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "5072 row: 'a boarded animal's stay of several nights cannot be booked once business hours are set' is exact for a staff booking through the hours check (bookings.service.ts:1636-1640: the booking must fit one covering window); with no hours configured the check returns early, which the dossier's 'once business hours are set' already states. Status stays partial.",
+   "fix": "none"
+  }
+ ]
+}

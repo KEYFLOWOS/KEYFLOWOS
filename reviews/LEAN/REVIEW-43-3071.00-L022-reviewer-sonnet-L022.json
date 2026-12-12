@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L022",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-43-3071.00-L022.json",
+  "sha256": "7ac321989e8b03b46c7178bdf080f8a790792a1579f13a6ecc6259f540185466"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload hashes match the brief (all three); lean_check prints LEAN_OK. origin/main is d54df7dfe, the author's commit. O*NET checked by script against the pinned CSVs: all 28 tasks accounted for (19 Core, 9 Supplemental; 27 in coreDuties plus 2557 Core in physicalDutiesOutOfProductScope; none missing or extra); id, exact text, Task Type, IM importance and both row numbers match for every one; the 8 tools rows match (software_skills.csv:27071-27086 is the 16-row Tellers block); relevance row 652 matches (tier A, 80.6).",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Status check, all 28 rows. 19 partial, 9 missing (2550, 2556, 2558, 2569, 2561, 2567, 2575, 2573, 2574). Every partial row cites something reachable in v1: invoice payments (commerce.controller.ts:2027-2028), payments list with method/from/to filters (2205-2225), manual journal at revenue write (finance.controller.ts:153-155; journal page exists and is routed), chart account create (600-601; settings page 429), receipts (1034, 1860), Gmail send, contacts, custom fields. Hidden items are cited as hidden (Helpdesk 189-199, Call tasks 180-187, Exchange rates 333-340, documents writes). For the 9 missing rows I looked for a workaround from manual journal, chart-of-accounts create, custom fields, payments, bills and expenses: none verifies a signature, funds or a cheque, issues an instrument, holds a customer balance, or quotes a counter rate, and the dossier states the journal/contact-task workarounds where one exists. This matches how earlier accepted batches graded the same kind of row (jackpot payout, fill slips, loan records). All 63 path:line cites re-read on d54df7dfe and resolve to what the text says.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Absolute claims searched. 'The v1 record-payment form has no cheque option' holds: METHODS at payment-record-modal.tsx:28-34 is Cash, Bank Transfer, WiPay, PayPal, Other; Payment.method comment at schema 3695 lists check; the modal has a free reference field (line 538) and evidence upload (257-263), as the dossier says. Searches for teller, cashier's cheque, money order, travellers' cheque, term deposit, overdraft, savings bond, bureau de change find nothing on main; drawer, denomination, cash-up, cash count, daily close, vault in schema and finance/commerce/marketplace modules find nothing. Seeded chart (chart-of-accounts-seeder 61-73) has Cash, Bank, AP, Tax Payable, Credit Card, Loans Payable and no customer-deposit account. Posting rejects a differing currency without a source document (posting.service.ts:164-167). Plan citations: PROGRAMME-PLAN-001.json:1465 is H1-E1-DAILY-CLOSE-SERVER and :1496 is H1-E1-DAILY-CLOSE-WEB, both status todo, with the scope the dossier quotes.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, ownedEvents and licensing are honest. Modules canonical; Bookkeeper preset is revenue read plus expenses read (team/page.tsx:164) and Staff gives revenue read, so the 'no preset fits' note is true; the observation that revenue write also opens refunds and the journal is true (2231, 153-155). Approvals null-limit, matrix off by default (authority-matrix.types.ts:98), approver by named person. ownedEvents is empty and the note is accurate: the bridge forwards deposit., transaction., bank. (lines 57-59), ROLE_HINTS sends transaction. and bank. to BOOKKEEPER (48-49), and a search of emit calls finds no emitter for any of them; invoice.payment_recorded is a contact-timeline log (commerce.service.ts:4193) owned by the invoice. prefix. Licensing is unknown/UNVERIFIED; the ttNote labels the general statement about deposit-taking as not a T&T finding.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: FU-ATLAS-DEPOSIT-TAKING is new (absent from WORK-LEDGER on origin/main and from every followups file in lean-L001r2 and L002-L021; closest are LOAN-ACCOUNT L014, CLIENT-PORTFOLIO L009, GAMING-SCOPE L017, each referenced and not repeated) and its premises hold. Amendments to CASH-UP (L001, L001r2, L004, L005, L009) and CHEQUE-REGISTER (L001, L001r2) reference existing drafts; the note on the planned daily close is accurate, and PROGRAMME-PLAN-001.json:1435 H1-E1-CASH-RECON-DECISION and :16810 MD-PAY-METHOD-REGISTRY-SERVER exist. Every referencedNotRepeated id exists in an earlier batch or in WORK-LEDGER.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement, row 2550 and the followup say a search for 'deposit account' finds nothing. A case-insensitive search of apps does find the phrase, in comments and tests: revenue-posting.service.ts:362, 514, 762, receivables.service.ts:113, booking-payment-status.listener.ts:146 and test files. Each means the business's own ledger or bank account that a payment posts to, not a customer deposit account, so the product claim (no customer deposit account) is true. Only the wording of the search claim is overstated.",
+   "fix": "optional: say 'no customer deposit account' or note that the phrase appears only for the business's own posting account"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 2552 and the CHEQUE-REGISTER amendment say a cheque received 'is recorded as Other'. The evidence-scan path in the same modal (handleScan, recordPaymentFromEvidence) maps 'check' and 'cheque' to method CHECK (payment-evidence.service.ts:115-116), so a scanned cheque slip can be stored as CHECK (pending confirmation). The manual form has no cheque option, which is what the dossier claims, and the gap (no drawee, date, endorsement, cleared status) stands.",
+   "fix": "optional: add the scan path"
+  },
+  {
+   "severity": "minor",
+   "text": "Row consistency: 2558 and 2561 are missing while 2551 is partial, though a journal to a liability row would book a term deposit just as it books a deposit, and 2561's own text cites the contact's tags and custom fields as the data a teller would use. Both are defensible because the named instruments and products do not exist, and they match how earlier batches graded comparable rows, so the status stays.",
+   "fix": "optional: one line in 2558 and 2561 saying the journal or Gmail would book or describe but not process or sell the instrument"
+  },
+  {
+   "severity": "minor",
+   "text": "Timing: startUtc and endUtc are identical to the 39-2021.00 dossier. The note says 'within the same span' and the shared survey note says it is not split, so nothing is misstated.",
+   "fix": "none"
+  }
+ ]
+}

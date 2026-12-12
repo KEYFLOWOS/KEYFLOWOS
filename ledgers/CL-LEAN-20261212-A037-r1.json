@@ -1,0 +1,132 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A037-r1",
+  "ledgerSequence": "A037",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L022",
+  "timestampUtc": "2026-12-12T04:39:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L022",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "39-2021.00",
+    "43-3071.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "39-2021.00",
+      "title": "Animal Caretakers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L022",
+      "authorBatch": "L022",
+      "payload": {
+        "file": "LEAN-39-2021.00-L022.json",
+        "sha256": "83db587f989e264ee334bf8d9e6bcb9951e8e4adceeadc3ceb615fca9326e87b",
+        "bytes": 32892,
+        "driveFileId": "1BEn3raHX9VbW16RdNPhXpq7qBfkH2p8t",
+        "receiptFile": "LEAN-39-2021.00-L022-receipt.json",
+        "receiptSha256": "1f85f385cfbf02c8503873266c455c704f7d12ebe60a35931990ba34ed901ad3",
+        "receiptDriveFileId": "1-jk8np4rhoVCXCutHMC1ZwR_CYfJAYl9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L022",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-39-2021.00-L022-reviewer-sonnet-L022.json",
+        "sha256": "39edd828548a83bb01cfbde6ef591a980f30872d9271a452ef416b2cb009e9ae",
+        "branchPath": "reviews/LEAN/REVIEW-39-2021.00-L022-reviewer-sonnet-L022.json",
+        "driveFileId": "17-a1egxtkVbr6Rq2194oWNxaBuA2QhX8",
+        "receiptSha256": "30756bd749b61ec03cfd2f3b237d1a224ec3ec8bcadfb3002a4d7b6ee888a9b6",
+        "receiptDriveFileId": "1iwxaAhhZAR78Kw25wTo5K479EAQzCGIB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "None beyond PASS: the reviewer recorded no minor findings for this dossier."
+        ]
+      }
+    },
+    {
+      "id": "43-3071.00",
+      "title": "Tellers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L022",
+      "authorBatch": "L022",
+      "payload": {
+        "file": "LEAN-43-3071.00-L022.json",
+        "sha256": "7ac321989e8b03b46c7178bdf080f8a790792a1579f13a6ecc6259f540185466",
+        "bytes": 38650,
+        "driveFileId": "1Nk3nbNCTjF8MrukuBC4dWXV2TIXT3w5D",
+        "receiptFile": "LEAN-43-3071.00-L022-receipt.json",
+        "receiptSha256": "b29aa093da0ebf36a2de08597481e37ee19faa8e22270c28df884d1fb9384093",
+        "receiptDriveFileId": "1WW2uAvvtTWUy3Pd_rchsyQ6M-wKZw7-C"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L022",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-3071.00-L022-reviewer-sonnet-L022.json",
+        "sha256": "9e9f23f492c2ae5cbfbb782d50f0fd2b64a7af6fa6212a46fd1ffce91d265bb3",
+        "branchPath": "reviews/LEAN/REVIEW-43-3071.00-L022-reviewer-sonnet-L022.json",
+        "driveFileId": "1fGUZpg9zbJvdSD69_ydGomLWNC436iyB",
+        "receiptSha256": "482ab325e0f4aecf034b3880a5643218ce7d019699917a77f828f15f9a93d6b9",
+        "receiptDriveFileId": "1e3YWNJxmUchIlNMm3HZyHyTLDDEgf9yS",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Passed first time; no hold.",
+        "minorFindings": [
+          "The 'deposit account' search also finds ledger-account comments that are not customer deposits, so the wording is overstated.",
+          "A scanned cheque slip can be stored as payment method CHECK (payment-evidence.service.ts:115-116).",
+          "Gap rows 2558 and 2561 are missing while 2551 is partial.",
+          "The two timing spans are identical, as the dossier notes say."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L022-followups.json",
+    "sourceFile": "followups.json (batch folder L022)",
+    "sha256": "94e72141412cc0feb368074b887ec874b02b2436cb74a45b323bd8c54019fe0b",
+    "driveFileId": "1s4JbTzqLZ0qfDRqlZgj5A3IV9CCHEvls",
+    "receiptSha256": "06a32748fe81750ac81b63c28ca33082ac1a380485d1b2eda90d4917b4d5b5b1",
+    "receiptDriveFileId": "1xPOwwmo2tlckMjevojo5fDLzGa4E_Drc",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)"
+  },
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 42,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A036-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 44
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
