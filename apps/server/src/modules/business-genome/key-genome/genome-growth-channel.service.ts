@@ -26,7 +26,7 @@ function toDomain(row: {
   label: string;
   channelType: string;
   status: string;
-  monthlyBudget: number | null;
+  monthlyBudget: number | { toNumber(): number } | null;
   currency: string;
   targetCac: number | null;
   targetConversionRate: number | null;
@@ -46,7 +46,7 @@ function toDomain(row: {
     label: row.label,
     channelType: row.channelType as GenomeGrowthChannelData['channelType'],
     status: row.status as GenomeGrowthChannelData['status'],
-    monthlyBudget: row.monthlyBudget,
+    monthlyBudget: row.monthlyBudget != null ? Number(row.monthlyBudget) : null,
     currency: row.currency,
     targetCac: row.targetCac,
     targetConversionRate: row.targetConversionRate,
