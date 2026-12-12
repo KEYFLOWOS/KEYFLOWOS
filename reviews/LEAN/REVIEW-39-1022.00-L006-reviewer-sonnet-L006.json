@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L006",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-39-1022.00-L006.json",
+  "sha256": "a65f3dd2c350c850eac9354af7cc40aecd1d87ad8faa4c7661c095a59a795d72"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches; lean_check prints LEAN_OK. Every coreDuties row (id, exact text, Task Type, importance, task_statements and task_ratings row numbers), every tools row (software_skills) and every out-of-scope row checked by script against the pinned O*NET 31.0 CSVs: all match; core plus out-of-scope tasks partition the occupation's 17 tasks exactly. Relevance row matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Cites opened on origin/main bdb9d351e. Booking reassign verified: rescheduleBooking takes startTime only (bookings.controller.ts:159-168), updateBooking changes location only (:181-192), and no booking.update in bookings, waitlist or calendar services writes staffId. Booking has no rating or comment field and ProductReview is for store products; no other booking-linked feedback model exists. All gap statuses are truthful; hidden modules (time tracking, performance, structure, projects, flows, evidence, procurement, marketing, social, helpdesk, fixed assets) are never called usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals, and licensing (unknown, UNVERIFIED, no invented legal claim) are honest and labelled author judgement.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEvents lists 'shift.' and 'employee.' although no code emits either (verified by grep). The note says so plainly, and booking. is real (created, confirmed, rescheduled, completed, cancelled, no_show verified), so no fact is invented; 'shift.' also routes to RESTAURANT_MANAGER, an odd fit for a salon.",
+   "fix": "drop shift. and employee. from ownedEvents, or keep them labelled proposed (as the note already does)"
+  }
+ ]
+}

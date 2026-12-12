@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L006",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-41-4012.00-L006.json",
+  "sha256": "ba7462e35468128587722e0e79d87008405991f1866dd248a309faae2a158547"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Payload sha256 matches; lean_check prints LEAN_OK. Every coreDuties row (id, exact text, Task Type, importance, task_statements and task_ratings row numbers), every tools row (software_skills) and every out-of-scope row checked by script against the pinned O*NET 31.0 CSVs: all match; core plus out-of-scope tasks partition the occupation's 18 tasks exactly. Relevance row matches.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Cites opened on origin/main bdb9d351e (v1-modules.ts, commerce, CRM, reports, expenses, schema, team preset, flow router, bridge). Gap statuses are truthful. Advanced CRM verified: advanced_crm is treatment hide-advanced with switch advancedCrm (v1-modules.ts:123-140); the toggle is toggleCrm in my-business-section.tsx:297-300 and its writer is owner-or-settings-admin (assertAdvancedSettingsWriter, d11-owner-writes.spec). Deals are therefore reachable only after an owner or admin turns it on, and the dossier says so. Hidden capabilities (Call tasks, Helpdesk, Continental ops delivery notes, procurement and POs, Market strategy, Contracts, Sales team, budgets, store orders) are all marked missing or partial, none called usable.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "B2B profile claim verified: PUT crm/businesses/:id/relationships/b2b-profiles exists (relationship-crm.controller.ts:148); the only references to creditLimitCents or paymentTermsDays outside governance/relationship-crm.* are types; no web file and no quote, invoice or commerce code reads them. Invoice dueDate is a plain field.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "roleAccess, approvals (null limits, authority matrix off by default), and licensing (unknown, UNVERIFIED) are honest and labelled author judgement. ownedEvents: quote.* and crm.deal.* emitters, lead_form.submitted and invoice.paid verified; the note states what lacks a ROLE_HINTS owner.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Gap 8120 is marked covered although the duty (finding prospects) is fieldwork; the text says the record side only. Defensible, since the product holds the prospect, status and import.",
+   "fix": "optionally mark partial or say 'record side' in the status note"
+  }
+ ]
+}
