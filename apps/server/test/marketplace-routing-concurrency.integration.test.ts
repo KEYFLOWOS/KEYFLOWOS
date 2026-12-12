@@ -934,7 +934,7 @@ const upsertAnswer = (work: Promise<unknown>) => routeAnswer(work.then((row: any
 const otherBusinessRow = async () => {
   const [row]: any[] = await db.$queryRaw`
     SELECT business_id, quantity, reserved, cost_per_unit FROM inventory_stocks WHERE id = ${ID.stockXB}`;
-  return [row.business_id, row.quantity, row.reserved, row.cost_per_unit];
+  return [row.business_id, row.quantity, row.reserved, row.cost_per_unit != null ? Number(row.cost_per_unit) : null];
 };
 const restoreOtherBusinessRow = () =>
   db.$executeRaw`UPDATE inventory_stocks SET business_id = ${ID.bizB}, quantity = ${IN_STOCK}, reserved = 0, cost_per_unit = 5 WHERE id = ${ID.stockXB}`;

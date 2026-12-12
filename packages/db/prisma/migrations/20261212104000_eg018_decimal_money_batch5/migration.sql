@@ -12,7 +12,7 @@ ALTER TABLE "ai_usage_logs"
   ALTER COLUMN "estimated_cost" TYPE DECIMAL(18,6) USING ROUND("estimated_cost"::numeric, 6);
 
 ALTER TABLE "inventory_stocks"
-  ALTER COLUMN "cost_per_unit" TYPE DECIMAL(24,10) USING ROUND("cost_per_unit"::numeric, 10);
+  ALTER COLUMN "cost_per_unit" TYPE DECIMAL(24,12) USING ROUND("cost_per_unit"::numeric, 12);
 
 ALTER TABLE "purchase_orders"
   ALTER COLUMN "subtotal" TYPE DECIMAL(18,4) USING ROUND("subtotal"::numeric, 4),
