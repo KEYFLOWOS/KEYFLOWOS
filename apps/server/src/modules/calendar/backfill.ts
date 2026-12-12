@@ -271,7 +271,7 @@ export class CalendarBackfillService {
         endAt: null,
         sourceId: i.id,
         contactId: i.contactId,
-        amount: i.total,
+        amount: Number(i.total),
         currency: i.currency,
         meta: { status: i.status, paidAt: i.paidAt },
       };

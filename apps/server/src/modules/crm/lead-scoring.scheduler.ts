@@ -123,7 +123,7 @@ export class LeadScoringScheduler implements OnModuleInit, OnModuleDestroy {
       ]);
 
       const dealMap = new Map(dealsAgg.map((d) => [d.contactId, { value: d._sum.value ?? 0, count: d._count._all }]));
-      const invoiceMap = new Map(invoicesAgg.map((i) => [i.contactId, i._sum.total ?? 0]));
+      const invoiceMap = new Map(invoicesAgg.map((i) => [i.contactId, Number(i._sum.total ?? 0)]));
       const eventMap = new Map(eventsAgg.map((e) => [e.contactId, e._count._all]));
 
       for (const contact of contacts) {

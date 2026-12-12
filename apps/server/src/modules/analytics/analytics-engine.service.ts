@@ -184,11 +184,11 @@ export class AnalyticsEngineService {
       this.prisma.client.invoice.aggregate({
         where: { businessId, deletedAt: null, status: 'OVERDUE' },
         _sum: { total: true },
-      }).then((r) => r._sum.total ?? 0),
+      }).then((r) => Number(r._sum.total ?? 0)),
       this.prisma.client.invoice.aggregate({
         where: { businessId, deletedAt: null },
         _avg: { total: true },
-      }).then((r) => r._avg.total ?? 0),
+      }).then((r) => Number(r._avg.total ?? 0)),
     ]);
 
     const collectionRate = total > 0 ? (paid / total) * 100 : 0;

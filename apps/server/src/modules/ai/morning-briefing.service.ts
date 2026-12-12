@@ -475,9 +475,9 @@ export class MorningBriefingService implements OnModuleInit {
       const daysOverdue = inv.dueDate ? Math.floor((Date.now() - inv.dueDate.getTime()) / (1000 * 60 * 60 * 24)) : 0;
       cards.push({
         stepOrder: cards.length + 1,
-        title: `Invoice ${inv.invoiceNumber} is ${daysOverdue} days overdue (${inv.total})`,
+        title: `Invoice ${inv.invoiceNumber} is ${daysOverdue} days overdue (${Number(inv.total)})`,
         impact: daysOverdue > 14 ? 'HIGH' : 'MEDIUM',
-        impactScore: 50 + daysOverdue + (inv.total ? inv.total / 100 : 0),
+        impactScore: 50 + daysOverdue + (inv.total ? Number(inv.total) / 100 : 0),
         role: 'finance',
         suggestedAction: 'Send payment reminder',
         toolName: 'send_message_with_approval',
@@ -485,7 +485,7 @@ export class MorningBriefingService implements OnModuleInit {
           contactId: inv.contactId,
           channel: 'email',
           subject: `Payment Reminder — Invoice ${inv.invoiceNumber}`,
-          body: `Your invoice for ${inv.total} is ${daysOverdue} days overdue. Please arrange payment.`,
+          body: `Your invoice for ${Number(inv.total)} is ${daysOverdue} days overdue. Please arrange payment.`,
         },
         oneClickApprove: true,
         module: 'commerce',

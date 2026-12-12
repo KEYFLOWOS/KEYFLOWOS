@@ -58,7 +58,7 @@ export class WhatsAppNotificationsListener {
         phone,
         invoice.contact?.displayName ?? invoice.contact?.firstName ?? 'there',
         invoice.invoiceNumber ?? invoice.id,
-        invoice.total,
+        Number(invoice.total),
         invoice.currency ?? 'TTD',
       );
 
@@ -77,7 +77,7 @@ export class WhatsAppNotificationsListener {
       const phone = invoice.contact?.phone;
       if (!phone) return;
 
-      const body = `Hi ${invoice.contact?.displayName ?? invoice.contact?.firstName ?? 'there'}, thank you for your payment of ${invoice.currency ?? 'TTD'} ${invoice.total} for invoice *${invoice.invoiceNumber ?? invoice.id}*. Your receipt is available in your portal.`;
+      const body = `Hi ${invoice.contact?.displayName ?? invoice.contact?.firstName ?? 'there'}, thank you for your payment of ${invoice.currency ?? 'TTD'} ${Number(invoice.total)} for invoice *${invoice.invoiceNumber ?? invoice.id}*. Your receipt is available in your portal.`;
       const result = await this.whatsapp.sendMessage(businessId, {
         to: phone,
         body,

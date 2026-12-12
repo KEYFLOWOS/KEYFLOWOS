@@ -6028,7 +6028,7 @@ ${triage.standingContext}`;
           const isStale = contact.updatedAt < fourteenDaysAgo;
           return {
             contact,
-            totalSpend: invoiceTotal._sum.total ?? 0,
+            totalSpend: Number(invoiceTotal._sum.total ?? 0),
             invoiceCount: invoiceTotal._count ?? 0,
             bookingCount,
             isStale,
@@ -6068,7 +6068,7 @@ ${triage.standingContext}`;
           atRiskClients,
           topSpenders: topSpenders.map(s => {
             const c = topSpenderContacts.find(tc => tc.id === s.contactId);
-            return { contactId: s.contactId, name: c ? `${c.firstName ?? ''} ${c.lastName ?? ''}`.trim() : 'Unknown', totalSpend: s._sum.total ?? 0 };
+            return { contactId: s.contactId, name: c ? `${c.firstName ?? ''} ${c.lastName ?? ''}`.trim() : 'Unknown', totalSpend: Number(s._sum.total ?? 0) };
           }),
           healthScore: totalContacts > 0 ? Math.max(0, 100 - Math.round((staleLeads + atRiskClients) / totalContacts * 100)) : 0,
         };
@@ -6144,15 +6144,15 @@ ${triage.standingContext}`;
           }),
         ]);
 
-        const recentRevenue = recentPaid._sum.total ?? 0;
-        const previousRevenue = previousPaid._sum.total ?? 0;
-        const totalOverdue = overdueInvoices.reduce((s, inv) => s + inv.total, 0);
+        const recentRevenue = Number(recentPaid._sum.total ?? 0);
+        const previousRevenue = Number(previousPaid._sum.total ?? 0);
+        const totalOverdue = overdueInvoices.reduce((s, inv) => s + Number(inv.total), 0);
         const totalPaidAll = await this.prisma.client.invoice.aggregate({
           where: { businessId, deletedAt: null, status: 'PAID' },
           _sum: { total: true },
         });
-        const allRevenue = totalPaidAll._sum.total ?? 1;
-        const topClientPct = topClientRevenue.length > 0 ? Math.round(((topClientRevenue[0]._sum.total ?? 0) / allRevenue) * 100) : 0;
+        const allRevenue = Number(totalPaidAll._sum.total ?? 1);
+        const topClientPct = topClientRevenue.length > 0 ? Math.round((Number(topClientRevenue[0]._sum.total ?? 0) / allRevenue) * 100) : 0;
         const trend = previousRevenue > 0 ? Math.round(((recentRevenue - previousRevenue) / previousRevenue) * 100) : 0;
 
         return {
@@ -6280,7 +6280,7 @@ ${triage.standingContext}`;
 
         const currentExpenses = Number(thisMonth._sum.amount ?? 0);
         const lastMonthExpenses = Number(lastMonth._sum.amount ?? 0);
-        const revenue = revenueThisMonth._sum.total ?? 0;
+        const revenue = Number(revenueThisMonth._sum.total ?? 0);
         const momChange = lastMonthExpenses > 0 ? Math.round(((currentExpenses - lastMonthExpenses) / lastMonthExpenses) * 100) : 0;
         const expenseRatio = revenue > 0 ? Math.round((currentExpenses / revenue) * 100) : 0;
 
@@ -6409,7 +6409,7 @@ ${triage.standingContext}`;
           businessId,
           feature: 'flow_draft_reminder',
           messages: [
-            { role: 'system', content: `Draft a ${urgency} payment reminder for invoice #${invoice.invoiceNumber} ($${invoice.total} ${invoice.currency}) to ${contactName}. Days overdue: ${daysOverdue}. Business: ${invoice.business?.name ?? 'our business'}.\n\nRespond ONLY with valid JSON: {"subject":"...","body":"...","tone":"${urgency}"}` },
+            { role: 'system', content: `Draft a ${urgency} payment reminder for invoice #${invoice.invoiceNumber} ($${Number(invoice.total)} ${invoice.currency}) to ${contactName}. Days overdue: ${daysOverdue}. Business: ${invoice.business?.name ?? 'our business'}.\n\nRespond ONLY with valid JSON: {"subject":"...","body":"...","tone":"${urgency}"}` },
             { role: 'user', content: `Draft a ${urgency} payment reminder for invoice #${invoice.invoiceNumber}.` },
           ],
           maxTokens: 500,
@@ -6601,7 +6601,7 @@ ${triage.standingContext}`;
           });
           const spenderIds = new Set(
             spenders
-              .filter((s: any) => (s._sum.total ?? 0) >= args.minSpend)
+              .filter((s: any) => Number(s._sum.total ?? 0) >= args.minSpend)
               .map((s: any) => s.contactId),
           );
           contacts = contacts.filter(c => spenderIds.has(c.id));

@@ -254,7 +254,7 @@ export class KeyBiEngineService {
       return {
         pending,
         overdue: overdueAgg._count?.id ?? 0,
-        overdueTotal: overdueAgg._sum?.total ?? 0,
+        overdueTotal: Number(overdueAgg._sum?.total ?? 0),
       };
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
@@ -345,8 +345,8 @@ export class KeyBiEngineService {
         }),
       ]);
 
-      const current = currentAgg._sum?.total ?? 0;
-      const previous = previousAgg._sum?.total ?? 0;
+      const current = Number(currentAgg._sum?.total ?? 0);
+      const previous = Number(previousAgg._sum?.total ?? 0);
 
       let trend: 'up' | 'down' | 'flat' = 'flat';
       if (previous > 0) {

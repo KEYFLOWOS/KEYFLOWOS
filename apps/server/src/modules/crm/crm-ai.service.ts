@@ -367,7 +367,7 @@ Status breakdown: ${statusSummary}
 Top tags: ${topTags || 'none'}
 Stale contacts (30+ days inactive): ${staleContacts.length}
 Open tasks: ${tasks.length} (${overdueTasks.length} overdue)
-Total invoices: ${invoiceSummary._count} | Total revenue: TTD ${invoiceSummary._sum?.total?.toFixed(2) ?? '0.00'}
+Total invoices: ${invoiceSummary._count} | Total revenue: TTD ${Number(invoiceSummary._sum?.total ?? 0).toFixed(2)}
 
 CONTACTS:
 ${contactSummaries}

@@ -69,7 +69,7 @@ export class ReferralRewardService {
     await runForTenant(businessId, async () => {
     try {
       if ((await this.invoiceStatus(businessId, inv.id)) !== 'PAID') return;
-      const awarded = await this.checkAndAwardReward(businessId, inv.contactId, inv.total ?? 0, inv.id);
+      const awarded = await this.checkAndAwardReward(businessId, inv.contactId, Number(inv.total ?? 0), inv.id);
       if (awarded && (await this.invoiceStatus(businessId, inv.id)) !== 'PAID') {
         await this.reverseRewardOfInvoice(businessId, inv.id);
       }

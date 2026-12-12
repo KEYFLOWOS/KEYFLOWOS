@@ -191,10 +191,10 @@ export class FlowService {
     const upcomingBookings = bookings.filter(b => new Date(b.startTime) > now && b.status !== 'CANCELLED').length;
 
     const paidInvoicesThisMonth = invoices.filter(i => i.status === 'PAID' && i.paidAt && new Date(i.paidAt) >= startOfMonth);
-    const monthlyRevenue = paidInvoicesThisMonth.reduce((sum, i) => sum + i.total, 0);
+    const monthlyRevenue = paidInvoicesThisMonth.reduce((sum, i) => sum + Number(i.total), 0);
 
     const paidInvoicesToday = invoices.filter(i => i.status === 'PAID' && i.paidAt && new Date(i.paidAt) >= startOfDay && new Date(i.paidAt) < endOfDay);
-    const todayRevenue = paidInvoicesToday.reduce((sum, i) => sum + i.total, 0);
+    const todayRevenue = paidInvoicesToday.reduce((sum, i) => sum + Number(i.total), 0);
 
     const weeklyBookings = bookings.filter(b => new Date(b.createdAt) >= startOfWeek).length;
     const todayBookings = bookings.filter(b => new Date(b.startTime) >= startOfDay && new Date(b.startTime) < endOfDay && b.status !== 'CANCELLED').length;
@@ -206,7 +206,7 @@ export class FlowService {
       { name: 'Leads', count: activeLeads, value: activeLeads * 100, trend: 'stable' },
       { name: 'Quotes Sent', count: quotes.filter(q => q.status === 'SENT').length, value: quotes.filter(q => q.status === 'SENT').reduce((s, q) => s + Number(q.total), 0), trend: 'stable' },
       { name: 'Accepted', count: quotes.filter(q => q.status === 'ACCEPTED').length, value: quotes.filter(q => q.status === 'ACCEPTED').reduce((s, q) => s + Number(q.total), 0), trend: 'up' },
-      { name: 'Invoiced', count: invoices.filter(i => OPEN_RECEIVABLE_STATUSES.has(i.status)).length, value: invoices.filter(i => OPEN_RECEIVABLE_STATUSES.has(i.status)).reduce((s, i) => s + i.total, 0), trend: 'stable' },
+      { name: 'Invoiced', count: invoices.filter(i => OPEN_RECEIVABLE_STATUSES.has(i.status)).length, value: invoices.filter(i => OPEN_RECEIVABLE_STATUSES.has(i.status)).reduce((s, i) => s + Number(i.total), 0), trend: 'stable' },
       { name: 'Paid', count: paidInvoicesThisMonth.length, value: monthlyRevenue, trend: 'up' },
     ];
 
@@ -230,7 +230,7 @@ export class FlowService {
       feed.push({
         id: `inv-${inv.id}`,
         icon,
-        text: `Invoice #${inv.invoiceNumber} ${inv.status.toLowerCase()} — ${contactName} ($${inv.total.toFixed(2)})`,
+        text: `Invoice #${inv.invoiceNumber} ${inv.status.toLowerCase()} — ${contactName} ($${Number(inv.total).toFixed(2)})`,
         timestamp: this.formatRelativeTime(inv.updatedAt),
         tone,
         actionType: 'invoice',
@@ -410,14 +410,14 @@ export class FlowService {
         id: `overdue-${inv.id}`,
         type: 'overdue_invoice',
         title: `Invoice #${inv.invoiceNumber} overdue`,
-        description: `${contactName} owes $${inv.total.toFixed(2)} ${inv.currency}`,
+        description: `${contactName} owes $${Number(inv.total).toFixed(2)} ${inv.currency}`,
         urgency: 'critical',
         actionLabel: 'Send Reminder',
         actionHref: `/app/commerce?tab=invoices&highlight=${inv.id}`,
-        amount: inv.total,
+        amount: Number(inv.total),
         currency: inv.currency,
         contactName,
-        whatsappLink: phone ? this.buildWhatsAppLink(phone, `Hi ${contactName}, this is a friendly reminder about invoice #${inv.invoiceNumber} for $${inv.total.toFixed(2)} ${inv.currency}. Please let us know if you have any questions.`) : undefined,
+        whatsappLink: phone ? this.buildWhatsAppLink(phone, `Hi ${contactName}, this is a friendly reminder about invoice #${inv.invoiceNumber} for $${Number(inv.total).toFixed(2)} ${inv.currency}. Please let us know if you have any questions.`) : undefined,
       });
     });
 
@@ -447,11 +447,11 @@ export class FlowService {
         id: `unpaid-${inv.id}`,
         type: 'unpaid_invoice',
         title: `Awaiting payment: #${inv.invoiceNumber}`,
-        description: `${contactName} — $${inv.total.toFixed(2)} ${inv.currency}`,
+        description: `${contactName} — $${Number(inv.total).toFixed(2)} ${inv.currency}`,
         urgency: 'medium',
         actionLabel: 'Follow Up',
         actionHref: `/app/commerce?tab=invoices&highlight=${inv.id}`,
-        amount: inv.total,
+        amount: Number(inv.total),
         currency: inv.currency,
         contactName,
         whatsappLink: phone ? this.buildWhatsAppLink(phone, `Hi ${contactName}, hope you're well! Just following up on invoice #${inv.invoiceNumber}. Let me know if you need anything.`) : undefined,
@@ -504,7 +504,7 @@ export class FlowService {
     invoices: any[], allPaidInvoices: any[], contacts: any[], bookings: any[],
     lastMonthInvoices: any[], monthlyRevenue: number, now: Date,
   ): RevenueInsights {
-    const totalPaidRevenue = allPaidInvoices.reduce((sum: number, i: any) => sum + i.total, 0);
+    const totalPaidRevenue = allPaidInvoices.reduce((sum: number, i: any) => sum + Number(i.total), 0);
     const uniquePaidClients = new Set(allPaidInvoices.map((i: any) => i.contactId).filter(Boolean));
     const avgClientSpend = uniquePaidClients.size > 0 ? totalPaidRevenue / uniquePaidClients.size : 0;
 
@@ -534,12 +534,12 @@ export class FlowService {
     const repeatClients = repeatClientIds.size;
     const clientRetentionRate = uniquePaidClients.size > 0 ? (repeatClients / uniquePaidClients.size) * 100 : 0;
 
-    const lastMonthRevenue = lastMonthInvoices.reduce((sum: number, i: any) => sum + i.total, 0);
+    const lastMonthRevenue = lastMonthInvoices.reduce((sum: number, i: any) => sum + Number(i.total), 0);
     const revenueGrowth = lastMonthRevenue > 0 ? ((monthlyRevenue - lastMonthRevenue) / lastMonthRevenue) * 100 : 0;
 
     const avgInvoiceValue = allPaidInvoices.length > 0 ? totalPaidRevenue / allPaidInvoices.length : 0;
 
-    const totalInvoiced = invoices.reduce((sum, i) => sum + i.total, 0);
+    const totalInvoiced = invoices.reduce((sum, i) => sum + Number(i.total), 0);
     const collectionRate = totalInvoiced > 0 ? (totalPaidRevenue / totalInvoiced) * 100 : 0;
 
     const monthlyTarget = lastMonthRevenue > 0 ? lastMonthRevenue * 1.1 : monthlyRevenue > 0 ? monthlyRevenue * 1.2 : 5000;

@@ -52,7 +52,7 @@ export class InvoiceOverdueWatcherService {
           invoiceId: invoice.id,
           invoiceNumber: invoice.invoiceNumber,
           dueDate: invoice.dueDate,
-          total: invoice.total,
+          total: Number(invoice.total),
           currency: invoice.currency,
           daysOverdue,
           contact: invoice.contact,

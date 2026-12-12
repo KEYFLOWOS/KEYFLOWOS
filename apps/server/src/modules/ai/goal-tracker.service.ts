@@ -157,7 +157,7 @@ export class GoalTrackerService {
           },
           _sum: { total: true },
         });
-        currentValue = revenue._sum.total ?? 0;
+        currentValue = Number(revenue._sum.total ?? 0);
         break;
       }
       case 'leads': {

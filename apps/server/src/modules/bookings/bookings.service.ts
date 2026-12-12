@@ -971,7 +971,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
               status: 'EXISTING' as const,
               invoiceId: existing.id,
               invoiceNumber: existing.invoiceNumber,
-              amount: toCents(existing.total) / 100,
+              amount: toCents(Number(existing.total)) / 100,
               ...depositPart,
             };
           }
@@ -2618,7 +2618,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
           endTime: booking.endTime,
           invoiceId: invoice?.id,
           depositInvoiceId: depositInvoice?.id,
-          depositAmount: depositInvoice?.total ?? null,
+          depositAmount: depositInvoice?.total != null ? Number(depositInvoice.total) : null,
           referralCode: input.referralCode ?? null,
         },
       });
@@ -2660,7 +2660,7 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
       bookingId: booking.id,
       invoiceId: invoice?.id,
       depositInvoiceId: depositInvoice?.id,
-      depositAmount: depositInvoice?.total ?? 0,
+      depositAmount: Number(depositInvoice?.total ?? 0),
       invoiceUrl,
       depositInvoiceUrl,
     };

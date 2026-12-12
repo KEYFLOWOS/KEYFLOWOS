@@ -165,7 +165,7 @@ export class RevenueEventListener {
       quoteId: quote?.id,
       invoiceId: invoice?.id,
       invoiceNumber: invoice?.invoiceNumber,
-      total: invoice?.total,
+      total: invoice?.total != null ? Number(invoice.total) : undefined,
     });
   }
 
@@ -177,7 +177,7 @@ export class RevenueEventListener {
     await this.log(p.businessId, inv?.contactId ?? null, type, {
       invoiceId: inv?.id,
       invoiceNumber: inv?.invoiceNumber,
-      total: inv?.total,
+      total: inv?.total != null ? Number(inv.total) : undefined,
       currency: inv?.currency,
       source: p.source,
       quoteId: p.quoteId ?? null,
@@ -198,7 +198,7 @@ export class RevenueEventListener {
       bookingId: bk?.id,
       invoiceId: inv?.id,
       invoiceNumber: inv?.invoiceNumber,
-      total: inv?.total,
+      total: inv?.total != null ? Number(inv.total) : undefined,
       currency: inv?.currency,
       source: 'booking',
     });
@@ -210,7 +210,7 @@ export class RevenueEventListener {
     await this.log(p.businessId, inv?.contactId ?? null, 'invoice.sent', {
       invoiceId: inv?.id,
       invoiceNumber: inv?.invoiceNumber,
-      total: inv?.total,
+      total: inv?.total != null ? Number(inv.total) : undefined,
       currency: inv?.currency,
       dueDate: inv?.dueDate,
     });
@@ -222,7 +222,7 @@ export class RevenueEventListener {
     await this.log(p.businessId, inv?.contactId ?? null, 'invoice.overdue', {
       invoiceId: inv?.id,
       invoiceNumber: inv?.invoiceNumber,
-      total: inv?.total,
+      total: inv?.total != null ? Number(inv.total) : undefined,
       currency: inv?.currency,
     });
   }
@@ -233,7 +233,7 @@ export class RevenueEventListener {
     await this.log(p.businessId, inv?.contactId ?? null, 'invoice.paid', {
       invoiceId: inv?.id,
       invoiceNumber: inv?.invoiceNumber,
-      total: inv?.total,
+      total: inv?.total != null ? Number(inv.total) : undefined,
       currency: inv?.currency,
       paidAt: inv?.paidAt,
     });
@@ -281,7 +281,7 @@ export class RevenueEventListener {
     await this.log(p.businessId, inv?.contactId ?? null, 'invoice.reopened', {
       invoiceId: inv?.id,
       invoiceNumber: inv?.invoiceNumber,
-      total: inv?.total,
+      total: inv?.total != null ? Number(inv.total) : undefined,
       currency: inv?.currency,
       previousStatus: p.previousStatus ?? null,
       status: p.status,
@@ -353,7 +353,7 @@ export class RevenueEventListener {
       recurringInvoiceId: p.recurringInvoice?.id,
       invoiceId: invoice?.id,
       invoiceNumber: invoice?.invoiceNumber,
-      total: invoice?.total,
+      total: invoice?.total != null ? Number(invoice.total) : undefined,
     });
   }
 

@@ -184,8 +184,8 @@ export class AiAdvisorService {
       }),
     ]);
 
-    const totalRevenue = paidInvoices._sum.total ?? 0;
-    const outstandingAmount = outstandingInvoices._sum.total ?? 0;
+    const totalRevenue = Number(paidInvoices._sum.total ?? 0);
+    const outstandingAmount = Number(outstandingInvoices._sum.total ?? 0);
     const outstandingCount = outstandingInvoices._count ?? 0;
     const totalExpensesThisMonth = Number(expensesThisMonth._sum.amount ?? 0);
 
@@ -409,7 +409,7 @@ export class AiAdvisorService {
         : context.recentActivities.filter((a) => new Date(a.createdAt) >= yday).map((a) => a.title),
     ]);
 
-    const revenue = revenueThisMonth?._sum.total ?? 0;
+    const revenue = Number(revenueThisMonth?._sum.total ?? 0);
     const expenses = readsExpenses ? context.expenses.totalThisMonth : 0;
     const net = readsRevenue && readsExpenses ? revenue - expenses : 0;
     const upcomingBookings = readsBookings ? context.bookings.upcoming.length : 0;
@@ -694,7 +694,7 @@ Respond ONLY with valid JSON in this exact format (no markdown, no code fences):
 
     const totalRevenue90d = paidInvoices
       .filter((inv) => isBizCurrency(inv.currency))
-      .reduce((sum, inv) => sum + inv.total, 0);
+      .reduce((sum, inv) => sum + Number(inv.total), 0);
     const totalExpenses90d = expenses
       .filter((exp) => isBizCurrency(exp.currency))
       .reduce((sum, exp) => sum + Number(exp.amount), 0);
@@ -728,7 +728,7 @@ Respond ONLY with valid JSON in this exact format (no markdown, no code fences):
 
     if ((outstandingInvoices._count ?? 0) > 5) {
       const unit = cashCurrency ? ` ${cashCurrency}` : '';
-      alerts.push(`${outstandingInvoices._count} outstanding invoices totaling $${(outstandingInvoices._sum.total ?? 0).toLocaleString()}${unit}.`);
+      alerts.push(`${outstandingInvoices._count} outstanding invoices totaling $${Number(outstandingInvoices._sum.total ?? 0).toLocaleString()}${unit}.`);
     }
 
     return {

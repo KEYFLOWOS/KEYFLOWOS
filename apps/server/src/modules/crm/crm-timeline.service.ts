@@ -1357,7 +1357,7 @@ export class CrmTimelineService {
         contactName: contact ? this.formatContactName(contact) : undefined,
         contactEmail: contact?.email ?? null,
         title: `Invoice ${invoice.status}`,
-        description: `Total ${invoice.total} ${invoice.currency}`,
+        description: `Total ${Number(invoice.total)} ${invoice.currency}`,
         timestamp: invoice.createdAt,
       })),
       ...bookings.map((booking) => ({
@@ -1540,7 +1540,7 @@ export class CrmTimelineService {
           : undefined,
         contactEmail: contactMap.get(invoice.contactId)?.email ?? null,
         title: `Invoice ${invoice.status}`,
-        description: `Total ${invoice.total} ${invoice.currency}`,
+        description: `Total ${Number(invoice.total)} ${invoice.currency}`,
         timestamp: invoice.createdAt,
       })),
       ...bookings.map((booking) => ({

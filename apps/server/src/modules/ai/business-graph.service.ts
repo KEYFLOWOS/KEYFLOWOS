@@ -480,10 +480,10 @@ export class BusinessGraphService {
       statusMap[s.status] = s._count;
     }
 
-    const totalRevenue = paidInvoicesTotal._sum.total ?? 0;
-    const outstandingAmt = outstandingInvoices._sum.total ?? 0;
-    const overdueAmt = overdueInvoices._sum.total ?? 0;
-    const monthlyRev = monthlyPaid._sum.total ?? 0;
+    const totalRevenue = Number(paidInvoicesTotal._sum.total ?? 0);
+    const outstandingAmt = Number(outstandingInvoices._sum.total ?? 0);
+    const overdueAmt = Number(overdueInvoices._sum.total ?? 0);
+    const monthlyRev = Number(monthlyPaid._sum.total ?? 0);
     const avgInvoice = invoiceCount > 0 ? totalRevenue / invoiceCount : 0;
     const totalExpMonth = Number(expensesMonth._sum.amount ?? 0);
     const totalBudgetAmt = Number(totalBudget._sum.amount ?? 0);

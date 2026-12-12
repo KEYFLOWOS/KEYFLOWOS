@@ -472,8 +472,8 @@ Respond in valid JSON:
 
     const statusCounts = (contactStats as Array<{ status: string; _count: number }>)
       .map(s => `${s.status}: ${s._count}`).join(', ');
-    const invoiceSummary = (recentInvoices as Array<{ status: string; total: number }>)
-      .map(i => `${i.status} ($${i.total})`).join(', ');
+    const invoiceSummary = (recentInvoices as Array<{ status: string; total: number | { toNumber(): number } }>)
+      .map(i => `${i.status} ($${Number(i.total)})`).join(', ');
     const bookingSummary = (upcomingBookings as Array<{ serviceName: string | null; startTime: Date }>)
       .map(b => b.serviceName || 'Booking').join(', ');
     const recentTopics = (recentContent as Array<{ subject: string | null; contentType: string }>)
