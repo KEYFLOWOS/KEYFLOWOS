@@ -266,7 +266,7 @@ describe('V1-64 (MIGRATION-SET-A): v1 hold migration set', () => {
         { table_name: 'contacts', column_name: 'pricing_tier', data_type: 'text', is_nullable: 'YES' },
         { table_name: 'invoice_items', column_name: 'quantity', data_type: 'double precision', is_nullable: 'NO' },
         { table_name: 'product_tier_prices', column_name: 'business_id', data_type: 'text', is_nullable: 'NO' },
-        { table_name: 'product_tier_prices', column_name: 'price', data_type: 'double precision', is_nullable: 'NO' },
+        { table_name: 'product_tier_prices', column_name: 'price', data_type: 'numeric', is_nullable: 'NO' },
         { table_name: 'product_tier_prices', column_name: 'product_id', data_type: 'text', is_nullable: 'NO' },
         { table_name: 'product_tier_prices', column_name: 'tier', data_type: 'text', is_nullable: 'NO' },
         { table_name: 'quote_items', column_name: 'quantity', data_type: 'double precision', is_nullable: 'NO' },
@@ -459,7 +459,7 @@ describe('V1-64 (MIGRATION-SET-A): v1 hold migration set', () => {
     const rowA1 = await ptp.create({
       data: { id: ID.tierA1, businessId: ID.bizA, productId: ID.prodA1, tier: 'WHOLESALE', price: 75.5 },
     });
-    expect(rowA1.price).toBe(75.5);
+    expect(Number(rowA1.price)).toBe(75.5);
 
     // Same (productId, tier) collides with P2002.
     await expect(
