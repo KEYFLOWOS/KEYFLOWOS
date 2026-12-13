@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A169-r1",
+  "ledgerSequence": "A169",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L153",
+  "timestampUtc": "2026-12-13T00:16:44Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L153",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "23-1021.00",
+    "25-4022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "23-1021.00",
+      "title": "Administrative Law Judges, Adjudicators, and Hearing Officers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L153r2",
+      "authorBatch": "L153",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-23-1021.00-L153r2.json",
+        "sha256": "d2d94ea63923a3ca05af26d1d5bb48af970e3f838ad993421f391d537b84fb3a",
+        "bytes": 54660,
+        "driveFileId": "1B64eL7UOPmZ93G7ZAKLJ6YQG8MqNJ0fn",
+        "receiptFile": "LEAN-23-1021.00-L153r2-receipt.json",
+        "receiptSha256": "93cf3a98b8e012a1a9bdab5d8eeb558e030ed0e938344179f0406cf9121f916c",
+        "receiptDriveFileId": "1V7yuvOZ9CY5ncx8viqQkptUug756knVE"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L153",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-23-1021.00-L153r2-reviewer-sonnet-L153.json",
+        "sha256": "5620b3d138ac6ffd94d12897fdc8dcabf702cbfbe0e4f66a7fd0699d2916842c",
+        "branchPath": "reviews/LEAN/REVIEW-23-1021.00-L153r2-reviewer-sonnet-L153.json",
+        "driveFileId": "1OlTHTI5AmF-EjsZA80tVnkWwPiQ4yiAz",
+        "receiptSha256": "21316440378c5fbfffaf8d1923f05ccd8cac9c0e4adf8d74428ba320f55b1841",
+        "receiptDriveFileId": "1pOLN7moIWnFK2tLbh92AVxJrN1eGCkYY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.9, relevance.csv:294). The r1 payload (LEAN-23-1021.00-L153.json, sha256 4f898f531f1c9dad27470654dbc8d98edc4ad79cf0cfaf3a3d3f65a9bc685701, by author-L153, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were records[1]'s 'a v1 calendar event holds one contact' (false for a hand-entered event: the create-event dialog sends no contact), the roleAccessNote omitting that the Staff preset gives settings, team and ai none, and a follow-up index count (724) and a cite count (166) that did not reproduce; we certify no false absolute. The r2 change (revision {of L153, r 2}, author-L153r2, same pin f5039c63dc): records[1] and row 21181 say the calendar create dialog sends no contact, staff member, assignee or attendee (create-event-dialog.tsx:165-174), and that the CalendarEvent model's contact, staff member and assignee fields (schema.prisma:3061-3063) are set on events projected from other records, such as a booking's event (backfill.ts:169-170); the Staff preset reads 'bookings write, settings, team, ai and connect none, and read elsewhere' (team/page.tsx:113-114, 126); Counts: the r1 follow-up index count (724) and final-check cite count (166) did not reproduce (the reviewer got 725 and 167) and are withdrawn; r2 restates them under an exact rule that the reviewer reproduced by its own script: the index is 725 objects with an FU- id over 240 files, and the cites are 170 entries over 74 distinct path strings on the r1 files and 174 over 75 on the r2 files (counted over the batch's three files together, both dossiers and the followups, as both r2 reviews and both timing notes state). Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (full flattened diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Rated set: all 14 tasks (O*NET reproduced by the reviewer). The reviewer tested the ratings against the RATING RULE and the certified precedents L033 row 23283 (scheduling, partial), L139r2 (judiciary, all missing; 5653 written decisions), L143r2 13033 and L108, and the reverse error on 7617, 7627, 7624 and 7628, and upheld them. Hearings, rulings and decisions are acts of the public body's authority (FU-ATLAS-PUBLIC-BODY-SCOPE). Gaps (from the r2 dossier): 0 covered; 1 partial (21181); 13 missing (7623, 7617, 7625, 7626, 7619, 7627, 7628, 7622, 7624, 7620, 7621, 7618, 7629). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 23-1021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the calendar event's 'one contact'; the Staff preset sentence without settings, team and ai none; the 724 index and 166 cite counts) were repaired in r2 and stay in the r1 PASS review as backlog. Its followups verdict on the FU-ATLAS-PUBLIC-BODY-SCOPE amendment was ACCEPT.",
+          "Reviewer note on r2: every changed field is listed in revision.changes; no status changed (0/1/13); the new cites (create-event-dialog.tsx:165-174, backfill.ts:160-170, schema.prisma:3061-3063, team/page.tsx:113-114, 126) were read; counts reproduce exactly (725; 170/74; 174/75); the PUBLIC-BODY-SCOPE amendment is unchanged apart from the file rename, still ACCEPT. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-23-1021.00-L153-reviewer-sonnet-L153.json",
+          "result": "PASS",
+          "sha256": "a19545b9ec730dbfff3ab9bccf649f3ba9f6586b3458e996f695b213f17cd411",
+          "payloadSha256": "4f898f531f1c9dad27470654dbc8d98edc4ad79cf0cfaf3a3d3f65a9bc685701",
+          "branchPath": "reviews/LEAN/REVIEW-23-1021.00-L153-reviewer-sonnet-L153.json",
+          "driveFileId": "1SKyaUxCvfI9qkMuoCjlJWTnXgOrhIxO-",
+          "receiptSha256": "082a834cdbecdfd0bd8fd9d1cd167ba049550c81672d12bd732ec49a4e8fecad",
+          "receiptDriveFileId": "1QTslfbjDJcCmuh0vmfusS_OMxvFwqRN3",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-23-1021.00-L153r2-reviewer-sonnet-L153.json",
+          "result": "PASS",
+          "sha256": "5620b3d138ac6ffd94d12897fdc8dcabf702cbfbe0e4f66a7fd0699d2916842c",
+          "payloadSha256": "d2d94ea63923a3ca05af26d1d5bb48af970e3f838ad993421f391d537b84fb3a"
+        }
+      }
+    },
+    {
+      "id": "25-4022.00",
+      "title": "Librarians and Media Collections Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L153r2",
+      "authorBatch": "L153",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-25-4022.00-L153r2.json",
+        "sha256": "8df79fadca9f295132f6a7f656970c6c6d25facf55bf857a30bf4f8b4835c3f2",
+        "bytes": 82765,
+        "driveFileId": "1IRQDzyIkpkdProLkvO1yFVbUswCVNRPM",
+        "receiptFile": "LEAN-25-4022.00-L153r2-receipt.json",
+        "receiptSha256": "4c4f286dcfea036966608ae6135b3aa6473f88274cddbf2780484a31f6977dbe",
+        "receiptDriveFileId": "1fY2wl3ZfSV7PpzfzCtnhecqS1-a-Cd1C"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L153",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-4022.00-L153r2-reviewer-sonnet-L153.json",
+        "sha256": "11d95951f7612d5d678122afef5bf6e722ec12b0ce8f8e6095cd6e01d7fdc789",
+        "branchPath": "reviews/LEAN/REVIEW-25-4022.00-L153r2-reviewer-sonnet-L153.json",
+        "driveFileId": "1yNdrQxY9GBqWbN-BdwF2g2Vo8-F532oX",
+        "receiptSha256": "b7d9a42fcd41869f61be4bace0844cf2c0d399d92f54c8953f19b5401bcba412",
+        "receiptDriveFileId": "1ift24sHGTt7PAqCJ1hBx446vFZSxAqZP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.9, relevance.csv:359). The r1 payload (LEAN-25-4022.00-L153.json, sha256 3e6250876259a268ef14cd65599f4d48221266c45752a7679befa96a082734cf, by author-L153, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were the Product and BusinessAsset field lists (rows 22416 and 22435) written as complete, row 22427 (compiling subject lists) as the weakest partial to be re-judged under the rating rule, and the same follow-up index (724) and cite (166) counts that did not reproduce; we certify no incomplete list written as complete. The r2 change (revision {of L153, r 2}, author-L153r2, same pin f5039c63dc): the Product, BusinessAsset and Booking lists say 'including'; the Skill list is complete (schema.prisma:3843-3852) and the false 'no date' claim is corrected (the Skill record has a created date and no date earned); row 22427 moves from partial to missing (statusChanges), because compiling a list is choosing titles and keeping the result, and the Products panel only filters on screen and keeps, prints and sends nothing; the reviewer accepted the move against L121r2 row 8220 and L056 row 13243, which are partial because their duty is the search itself. Counts: the r1 follow-up index count (724) and final-check cite count (166) did not reproduce (the reviewer got 725 and 167) and are withdrawn; r2 restates them under an exact rule that the reviewer reproduced by its own script: the index is 725 objects with an FU- id over 240 files, and the cites are 170 entries over 74 distinct path strings on the r1 files and 174 over 75 on the r2 files (counted over the batch's three files together, both dossiers and the followups, as both r2 reviews and both timing notes state). No other rating changed. The same reviewer rechecked r2 (full flattened diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Rated set: the 25 Core tasks of 30 (task_statements.csv:7317-7341); the 5 Supplemental tasks, all below the lowest Core importance, are not rated. The reviewer tested the partials against the certified L145r2 (25-4031.00) rows 1688, 18512, 1702 and 1703, L134r2 572, L073r2 5262, L098r2 18550 and L065r2 21195, and the missing rows for the reverse error. Gaps (from the r2 dossier): 0 covered; 7 partial (22416, 22429, 22430, 22407, 22410, 22422, 22417); 18 missing (22411, 22412, 22413, 22414, 22415, 22409, 22423, 22408, 22420, 22418, 22425, 22426, 22419, 22428, 22431, 22435, 22424, 22427). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 25-4022.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (22427 as the weakest partial; 22409 missing beside 22429 partial on the order half, judged consistent, no fix; the Product and BusinessAsset lists without 'including'; the 724 index and 166 cite counts) were repaired in r2 where they touched the payload and stay in the r1 PASS review as backlog. Its followups verdict on the FU-ATLAS-RENTAL-AGREEMENT amendment was ACCEPT.",
+          "Reviewer note on r2: the changes are exactly those in revision.changes plus statusChanges (22427 partial to missing; 0/7/18 equal the id lists); the Skill list (schema.prisma:3843-3852) is complete and 'no date earned' true; the Booking model (3858-3893) has no product, item or copy field; the new absolute that no v1 page builds, keeps, prints or sends a list from the titles found holds (the only export is the whole-inventory Excel file, not tied to a search). The RENTAL-AGREEMENT amendment now places the class number beside L011's call number, marked UNVERIFIED trade practice, still ACCEPT. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-25-4022.00-L153-reviewer-sonnet-L153.json",
+          "result": "PASS",
+          "sha256": "a884e019c2f6fc93efc54cec6d2ccec12795f524e21a4197fe5b518a1dfdfc3f",
+          "payloadSha256": "3e6250876259a268ef14cd65599f4d48221266c45752a7679befa96a082734cf",
+          "branchPath": "reviews/LEAN/REVIEW-25-4022.00-L153-reviewer-sonnet-L153.json",
+          "driveFileId": "1OUyg_dvnnh3-Xi-SYCx2FScHyFRGoUP7",
+          "receiptSha256": "1533344ee88d09c70413aff604538ba5b48c7d9574c18f6ddd0051110b98b577",
+          "receiptDriveFileId": "1TFsCuRva88Wpjt3bTteYwNcns1gkayGn",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-4022.00-L153r2-reviewer-sonnet-L153.json",
+          "result": "PASS",
+          "sha256": "11d95951f7612d5d678122afef5bf6e722ec12b0ce8f8e6095cd6e01d7fdc789",
+          "payloadSha256": "8df79fadca9f295132f6a7f656970c6c6d25facf55bf857a30bf4f8b4835c3f2"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L153-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L153; supersedes followups.json)",
+    "sha256": "b43223718665f656a525c410e9956228ae0b721866e9e392c1ab9bef65b9a330",
+    "driveFileId": "19JIOWrsArr8yLAUSWLhixwH6kfUnH3n7",
+    "receiptSha256": "3d0b89f8f283a0e7512e4e592d06141a4d87539d52a3cf3154e31ba4645b4676",
+    "receiptDriveFileId": "1am5p5T1eMIrSNoqxEPAbFUPbgf2Q46pL",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Two amendments, both accepted by the reviewer: (1) L033 FU-ATLAS-PUBLIC-BODY-SCOPE adds the hearing and appeal stage of government programmes and regulators, between the L108 (programme eligibility) and L139 (judiciary) amendments, and names no body or law (UNVERIFIED); it asks the owner whether an independent hearing officer contracted per case by a public body is in v1's audience, proposing no new record. (2) L007 FU-ATLAS-RENTAL-AGREEMENT (after the L011 and L145 amendments) adds subject headings and a class number beside the call number that L011 already names, and saved subject lists kept, printed and sent as reading lists; P3 stands.",
+      "followups-r2.json supersedes the r1 followups.json (sha256 247e117620d3286f37d29aa2972af0efe65d9179da57daa44fc5d24360c52f5c) and is recorded as LEAN-L153-followups.json: it places the class number beside L011's call number, adds 'fields including' to the Product list and restates the index count as 725 under an exact rule; followupsVerdict ACCEPT on both r2 reviews. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:294 and :359); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 to repair the r1 reviewer's minors (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 23-1021.00 4f898f531f1c9dad27470654dbc8d98edc4ad79cf0cfaf3a3d3f65a9bc685701, 25-4022.00 3e6250876259a268ef14cd65599f4d48221266c45752a7679befa96a082734cf.",
+    "Authors: author-L153 (r1 payloads and followups.json) and author-L153r2 (both r2 payloads and followups-r2.json); reviewer reviewer-sonnet-L153 (claude-sonnet-5-5); recorder recorder-L153. No session is two of these.",
+    "23-1021.00: 14 rows, 1 partial (21181), 13 missing; hearings, rulings and decisions are acts of the public body's authority (FU-ATLAS-PUBLIC-BODY-SCOPE). 25-4022.00: 25 rows, 7 partial, 18 missing; 22427 moved from partial to missing at r2.",
+    "No new follow-up row. Two amendments, both accepted by the reviewer: (1) L033 FU-ATLAS-PUBLIC-BODY-SCOPE adds the hearing and appeal stage of government programmes and regulators, between the L108 (programme eligibility) and L139 (judiciary) amendments, and names no body or law (UNVERIFIED); it asks the owner whether an independent hearing officer contracted per case by a public body is in v1's audience, proposing no new record. (2) L007 FU-ATLAS-RENTAL-AGREEMENT (after the L011 and L145 amendments) adds subject headings and a class number beside the call number that L011 already names, and saved subject lists kept, printed and sent as reading lists; P3 stands.",
+    "followups-r2.json supersedes the r1 followups.json (sha256 247e117620d3286f37d29aa2972af0efe65d9179da57daa44fc5d24360c52f5c) and is recorded as LEAN-L153-followups.json: it places the class number beside L011's call number, adds 'fields including' to the Product list and restates the index count as 725 under an exact rule; followupsVerdict ACCEPT on both r2 reviews. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 306,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A168-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 308
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

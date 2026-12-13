@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L153",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-4022.00-L153r2.json",
+  "sha256": "8df79fadca9f295132f6a7f656970c6c6d25facf55bf857a30bf4f8b4835c3f2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b43223718665f656a525c410e9956228ae0b721866e9e392c1ab9bef65b9a330"
+ },
+ "priorReview": {
+  "file": "REVIEW-25-4022.00-L153-reviewer-sonnet-L153.json",
+  "sha256": "a884e019c2f6fc93efc54cec6d2ccec12795f524e21a4197fe5b518a1dfdfc3f",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 25-4022.00 r2 against r1 by full flattened diff: changes are exactly those in revision.changes plus statusChanges (22427 partial to missing; counts 0/7/18 equal the id lists by script). Read at f5039c63dc with git show: Product fields, BusinessAsset fields (type, name, status, provider, url, identifier, owner, expiresAt), Skill model 3843-3852 (id, name, category, description, memberships, staffMembers, createdAt: new list is complete and 'no date earned' is true), Booking model 3858-3893 (no product, item or copy field; staffId optional, so the 'including a staff member' list is fine), products-panel.tsx (no print, export or share; only bulk update), the L121r2 8220 and L056 13243 precedents. lean_check LEAN_OK; r2 hashes verified. Counts: followups index restated rule (240 files before L152 followups-r2, FU- ids once per file) gives 725 by my script, reproduces. Cite counts under the stated rule (distinct line or range per distinct path string as written, short paths apart, all strings incl. revision and r1 timing): r1 files 170 over 74, r2 files 174 over 75, both reproduce exactly by my own script; 0 unresolved.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "22427 moved to missing: agreed. The duty's act is compiling and choosing titles (judgement) and keeping the result; the page only filters on screen, keeps and prints nothing, so it differs from L121 8220 and L056 13243 whose act is the search. The new absolute 'no v1 page builds, keeps, prints or sends a list from the titles found' holds (the only export is the whole-inventory Excel file, not tied to a search; bulk mode updates products). Closes my r1 minor.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Field lists now say 'including' (Product, BusinessAsset, Booking) or are complete (Skill). The earlier open question, a staff-less Service as a bookable item, is not contradicted: the row says only that Booking has no item or copy field, which is true. RENTAL-AGREEMENT amendment now places the class number beside L011's call number and marks the link UNVERIFIED trade practice: overlap repaired, still ACCEPT, names no scheme or law.",
+   "fix": "none"
+  }
+ ]
+}

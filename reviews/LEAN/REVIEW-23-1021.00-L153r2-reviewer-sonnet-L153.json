@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L153",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-1021.00-L153r2.json",
+  "sha256": "d2d94ea63923a3ca05af26d1d5bb48af970e3f838ad993421f391d537b84fb3a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b43223718665f656a525c410e9956228ae0b721866e9e392c1ab9bef65b9a330"
+ },
+ "priorReview": {
+  "file": "REVIEW-23-1021.00-L153-reviewer-sonnet-L153.json",
+  "sha256": "a19545b9ec730dbfff3ab9bccf649f3ba9f6586b3458e996f695b213f17cd411",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 23-1021.00 r2 against r1 by full flattened diff: every changed field is listed in revision.changes (records[1].basis, productGaps[10], roleAccessNote, timing counts, followups.json to followups-r2.json renames); no status changed (0/1/13). Read at f5039c63dc with git show: create-event-dialog.tsx:165-174 sends title, description, type, startAt, endAt, allDay, timezone, visibility and no contact, staff, assignee or attendee; backfill.ts:160-170 projects a booking with contactId and staffId (so 'set on projected events' is true); schema.prisma:3061-3063; team/page.tsx:113-114 (connect none; settings, team, ai denied) and :126 (STAFF default) match the new Staff wording. lean_check LEAN_OK; r2 hashes verified. Counts: followups index restated rule (240 files before L152 followups-r2, FU- ids once per file) gives 725 by my script, reproduces. Cite counts under the stated rule (distinct line or range per distinct path string as written, short paths apart, all strings incl. revision and r1 timing): r1 files 170 over 74, r2 files 174 over 75, both reproduce exactly by my own script; 0 unresolved. New sentences scanned for absolutes: none unsupported.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 minors repaired: the calendar contact claim now matches the dialog and the projection (backfill.ts:169-170); the Staff preset sentence is complete and correct. Row 21181 consistent. Counts reproduce exactly (725; 170/74; 174/75). No new false absolute or incomplete list. Follow-up amendment (PUBLIC-BODY-SCOPE) unchanged apart from the file rename: still ACCEPT.",
+   "fix": "none"
+  }
+ ]
+}

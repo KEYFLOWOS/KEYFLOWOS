@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L153",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-1021.00-L153.json",
+  "sha256": "4f898f531f1c9dad27470654dbc8d98edc4ad79cf0cfaf3a3d3f65a9bc685701"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "247e117620d3286f37d29aa2972af0efe65d9179da57daa44fc5d24360c52f5c"
+ },
+ "result": "PASS",
+ "checked": "Administrative law judges (23-1021.00), pin f5039c63dc (origin/main unchanged after git fetch). (a) O*NET by script against the pinned CSVs: all 14 tasks (ids, text, Core/Supplemental, importance, task_statements and task_ratings row numbers), the importance ranks and the no-ties claim, 16 software rows with the 7 listed (row, category, example), 9 Hot Technology rows and the single In Demand row, occupation_data.csv:294, emerging_tasks.csv:126, relevance.csv:294 (tier B 43.9); lean_check LEAN_OK; payload hashes verified first. (b) 14 gap rows: 0 covered, 1 partial (21181), 13 missing, recounted by script and equal to the note's id lists; rating tested against the RATING RULE and the certified precedents L033 row 23283 (scheduling partial), L139r2 (19 judge rows all missing, 5653 written decisions), L143r2 13033 and L120r2 (conferring and attending missing), L108 (programme decisions). (c) About 100 cites read at the pin (calendar, bookings, booking-form.tsx:245, document generator and documents.controller.ts:21 operations write, DocumentInstance, approvals, nav-config, team/page.tsx presets and 'Only their book' at :615, CalendarEvent fields, create-event-dialog fields, event-drawer Mark done, v1-modules.ts ranges Legal 571-583, Contracts, Evidence, Time tracking, continental_ops :342). (d) Script searches reproduced on the 858,001-line git grep set: adjudicat, hearing officer, administrative law, subpoena, oath, tribunal, docket, judicia, magistrat, claim hearing, government program 0 each; claimant 14, appeal 6, hearing 16 (13 + 3 as described), precedent 6; the WORK-LEDGER (361 follow_ups) and 3-document line counts; onboarding replay of all 7 phrases to the Consulting fallback. (e) 42 absolute-word sentences read against code; the final-check scan-hit counts 94/85/23 reproduce. (f) roleAccess (no row uses the document generator; contracted-officer rows crm, bookings, revenue write), approvals, ownedEvents (none listed; the calendar_event.* and booking.* statements match the emitters and the flow-bridge pattern), licensing and ttNote (UNVERIFIED, no law or tribunal named). (g) Follow-up: FU-ATLAS-PUBLIC-BODY-SCOPE amendment read against the L033 base row and every amendment (L105, L108, L115, L117, L128, L134, L139, L142, L145): see findings.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All 14 O*NET tasks, importances, ranks, row numbers, tools, counts and the emerging task reproduce exactly. Gap statuses are right: 21181 partial rests on the calendar event and booking exactly as certified L033 row 23283 and is not duplicated by anything in L139r2; the 13 missing rows are judgement, spoken or conferring acts, and the reverse checks on 7617 (document generator at operations write, no case link), 7627, 7624 and 7628 are true. No hidden module is called usable or counted as coverage (Legal, Contracts, Evidence, Time tracking correctly deferred, ranges exact). No role uses the document generator. Search counts all reproduce as labelled. 'Hearing' 16, 'appeal' 6, 'claimant' 14 and 'precedent' 6 descriptions are accurate.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'Staff gives bookings write and read elsewhere' (team/page.tsx:114, 126). The Staff preset is none for settings, team and ai (STAFF_DENIED). Nothing in the rows depends on it, and the same wording was corrected as a minor in L048; the 25-4022 dossier has it right.",
+   "fix": "Add 'with settings, team and ai none'."
+  },
+  {
+   "severity": "minor",
+   "text": "records[1] says a v1 calendar event holds 'one contact'. True of CalendarEvent.contactId (schema.prisma:3061), but the create-event dialog (create-event-dialog.tsx:165-174) sends no contact, so a hearing entered by hand carries none; only projected booking events do. The row 21181 rating and the 'no attendee' statement are unaffected.",
+   "fix": "Say the dialog sends no contact or attendee."
+  },
+  {
+   "severity": "minor",
+   "text": "Stated survey index: 240 followups files reproduce (lean-L001, L001r2, L002-L152, with the two r3 files and without L152's r2 written at 23:54); entries with an FU id count 725 by my script (dict entries with an id starting FU-, unique per file), against 724 stated. A one-entry difference, plausibly the concurrent L152 write at 23:38; provenance only, no product claim rests on it. Final-check counts: the scan hits (94, 85 and 23 occurrences of the listed words, timing block excluded) reproduce exactly; the cite check (74 distinct path strings) reproduces, the entry count is 167 by my tokenisation against 166 stated.",
+   "fix": "none required; restate as 'about 725' if re-run."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict, FU-ATLAS-PUBLIC-BODY-SCOPE amendment: ACCEPT. Base row L033 is right. It adds what no earlier amendment holds (the hearing and appeal stage between L108 programme decisions and L139 judiciary; a hearing officer contracted per case, distinct from L139's private arbitrator; the claimant's-papers question is referenced to L108 point (2), not repeated; the O*NET-sourced task phrases; the replay of seven phrases; the 0-line search results, all of which I reproduced). It names no statute, tribunal, rule of procedure or body, and marks T&T existence UNVERIFIED. No new row is added; all referenced draft ids exist in the batches named. Every gap held by a draft or the public-body question is held.",
+   "fix": "none"
+  }
+ ]
+}

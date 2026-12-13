@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L153",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-4022.00-L153.json",
+  "sha256": "3e6250876259a268ef14cd65599f4d48221266c45752a7679befa96a082734cf"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "247e117620d3286f37d29aa2972af0efe65d9179da57daa44fc5d24360c52f5c"
+ },
+ "result": "PASS",
+ "checked": "Librarians and media collections specialists (25-4022.00), pin f5039c63dc. (a) O*NET by script: all 30 tasks (25 Core ids, text, type, importance, task_statements and task_ratings rows 7317-7341 and the IM rows), the 5 left-out Supplemental tasks and their importances (all below the lowest Core 3.00), the three tie pairs and their file order, 81 software rows with the 11 listed (row, category, example), the 26 Hot and 3 In Demand rows, the 5 named left-out systems, occupation_data.csv:359, relevance.csv:359; lean_check LEAN_OK; hashes verified first. (b) 25 gap rows: 0 covered, 8 partial, 17 missing, recounted by script and equal to the note's id lists. Each of the 8 partials tested against the RATING RULE and the certified 25-4031.00 L145r2 (1688, 18512, 1702, 1703 partial; 1695 and 18518 missing), L134r2 572, L113 22944, L073r2 5262, L098r2 18550, L065r2 21195, 'Arrange for' rows (L105, L106, L109, L111) and search-of-own-records rows (L121 8220, L056 13243); the 17 missing rows tested for the reverse error. (c) About 150 cites read at the pin: Product and InventoryStock models, products-panel.tsx:259-277 search fields, plans.ts limits by plan block (contacts 50/500/-1, products 25/100/-1, warehouses 0/3/-1), marketplace.controller.ts storefront write on set and adjust and the Manual-note rule, six stock reasons incl. Theft / Loss, commerce.controller product create/patch/delete at revenue write, the booking page category reads at :673 and :686 and staffId at :966, document generator operations write (documents.controller.ts:21, class-level gate) with Settings door, approvals types, Asset Registry and its reminder-at-create, StaffMember and Skill models, tasks page title-only, all v1-modules.ts ranges, compose-modal loop. (d) Script searches reproduced on the 858,001-line set: patron, borrower, interlibrary, librarian, circulat, bibliograph, isbn, call number, dewey, marc21, cataloguing, cataloging, information literacy, pathfinder, weeding, oclc, worldcat, libguide 0 each; storytell 4, periodical 5, newsletter 21, librar 34 with the 34 lines read; web_search family 0; products-panel csv/download/Blob( 0; WORK-LEDGER librar 1 row and the other terms 0; onboarding replay of 9 phrases (7 to Consulting, 'media centre' and 'media library' to Photography & Video). (e) 51 absolute-word sentences read; scan-hit counts 94/85/23 reproduce. (f) roleAccess: the generator rows hold operations write plus settings read, registry rows content write, stock rows storefront write; approvals; ownedEvents empty (no prefix claimed; contact_task.*, crm.contact_event.logged, document.extracted statements true); licensing and ttNote UNVERIFIED with no law, standard or body named. (g) Follow-up: FU-ATLAS-RENTAL-AGREEMENT amendment against L007, L011, L145 and the L026, L035, L042 and L097 amendments: see findings.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All O*NET facts reproduce exactly; counts of 8 partial and 17 missing reproduce and equal the listed ids; no hidden module is called usable or counted (Helpdesk, Events, Expense budgets, Website pages builder, Team performance, Contracts, Procurement, Suppliers, Marketing, Portal, Community/Learn: all ranges exact and deferred). Role access is honest: every row using the document generator has operations write and settings read; adding stock needs storefront write; the product PATCH needs revenue write; the stock facts (six reasons, paid plan only, a warehouse required) are right. The public booking page lists PRODUCT, PACKAGE and SERVICE products (with stock fields); the dossier uses :673 and :686 only to say the category is the kind of item, not a subject, which is true. All search counts reproduce as labelled, including the 34 'librar' and 21 'newsletter' lines.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The eight partials, tested hard: 22416 catalogue (same as L145r2 18512, the product is the catalogue entry); 22407 check in and out and 22410 circulation and inventory records (same as 1688 and 1702, the loan is kept as a note or task on the member, stock and product edits are real); 22417 complaints (same as 1703 and L073r2 5262, note, task and refund are real); 22422 policies (same as L134r2 572, generator at operations write, status Draft/In Review/Approved/Archived, approval records time not person: all true); 22429 vendors and orders (partial on the order half like L098r2 18550 and L065r2 21195: purchase order template, supplier bill, Top Vendors are real; negotiation and evaluation correctly stated as not held); 22430 interlibrary loans (the same note or task workaround as 22407; 'Arrange for' rows are partial in L105, L106, L109 and L111); 22427 (below). None is wrong enough to hold.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "22427 (compile subject lists) is the weakest partial. The Products panel search does list matching titles on screen, and search-of-own-records duties are partial in L121 row 8220 and L056 row 13243, so partial is defensible; but nothing keeps, prints or sends a list (the row says so itself), and 'compile' and 'select materials' lean to the judgement the RATING RULE makes missing, as 22409 is rated. My judgement: acceptable, not a hold. If the owner reads the rule strictly (a list the product keeps), it becomes missing and the count 7 partial, 18 missing; the follow-up is unaffected.",
+   "fix": "Optional: keep, or move to missing and update productGapsNote."
+  },
+  {
+   "severity": "minor",
+   "text": "22409 (select and order) is missing while 22429 (evaluate, negotiate, place orders) is partial on the order half; the row explains that the order is rated on 22429, which is consistent enough with the rule that selection is judgement.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Two product field lists are written without 'including': 22416 'a name, a free-text description, a category, an SKU and a required price' (Product also has currency, duration, imageUrl, isActive and more) and 22435 'a provider, a link, an identifier..., a free-text owner and one expiry date' (BusinessAsset also has type, status, name). Both are the fields that matter to the row, not complete lists, so the wording over-reads as complete. There is no upload list and no custom-field type list in this dossier.",
+   "fix": "Add 'including' to both."
+  },
+  {
+   "severity": "minor",
+   "text": "Stated survey index: 240 followups files reproduce (lean-L001, L001r2, L002-L152, with the two r3 files and without L152's r2 written at 23:54); entries with an FU id count 725 by my script (dict entries with an id starting FU-, unique per file), against 724 stated. A one-entry difference, plausibly the concurrent L152 write at 23:38; provenance only, no product claim rests on it. Final-check counts: the scan hits (94, 85 and 23 occurrences of the listed words, timing block excluded) reproduce exactly; the cite check (74 distinct path strings) reproduces, the entry count is 167 by my tokenisation against 166 stated.",
+   "fix": "none required."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict, FU-ATLAS-RENTAL-AGREEMENT amendment: ACCEPT. Base row L007 is right. It adds subject headings as a catalogue field and saved subject lists (reading lists), which no amendment names (a search of every followups file finds 'subject heading', 'bibliograph', 'reading list' and 'subject list' in none). The 'class number' overlaps L011's 'call number' (a call number is normally built from the class number), so the claim that L011 does not name it is slightly strong, but the subject-heading and saved-list parts are new. No cataloguing standard, classification scheme or library law is named ('no scheme is named here'); the O*NET tool names (Classification Web, LibGuides) are sourced at software_skills.csv:20486, 20538. No new row is added. Every gap named as held by a draft or plan item is held (checked: SHIFT-ROTA, STAFF-FILE, MEETING-SCHEDULE, COMPLAINT-LOG, EQUIPMENT-REGISTER, SUPPLIER-BILL-DETAIL, ENGAGEMENT-RECORD, BILL-PAY-APPROVAL, BOOKING-PAGE-FAQ exist in the batches named; MD-KNOW-SOP-REGISTER-SERVER, MD-INV-EQUIPMENT-SERVER and -WEB are todo at the cited lines).",
+   "fix": "Optional: say 'a class number as a field of its own, beyond L011's call number'."
+  }
+ ]
+}
