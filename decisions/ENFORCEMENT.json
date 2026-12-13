@@ -454,6 +454,16 @@
     ".github/workflows/atlas-check.yml"
    ],
    "note": "LC-D53a: authorizes EG-020 KeyActionBoundaryService expansion on origin/main (114 -> 0 via LC-D42 merge train). LC-D53b (EG-007): deterministic risk-tiered sha256(id) secondary audit sampler + lease expiry validator in tools/audit_sampler.py invoked by check_orchestration.py & CI. LC-D53c (EG-008): M01-M12 computational mechanism ladder + M11 llmJustification checks in tools/depth_check.py (D16_MECHANISM_FROM) and tools/lean_check.py (forward-only L165+ cutoff). LC-D53d (EG-009): N09-N12 crash-orphan detector in tools/orphan_check.py + 10/10 guard-mutation kill tests in tools/mutation_check.py."
+  },
+  "AG-OWNER-DECISION-20261213-D54-r1": {
+   "enforcedBy": [
+    "tools/owner_queue.py",
+    "tools/lc_content_sample.py",
+    "tools/check_orchestration.py",
+    "tests/test_lc_d54.py",
+    ".github/workflows/atlas-check.yml"
+   ],
+   "note": "LC-D54a/b/c/d: closes all 8 open OWNER_QUESTION alerts in tools/owner_queue.py (0 open); enforces deterministic 5% SHA-256 content spot-check sample of LC-D33 absorption rows via tools/lc_content_sample.py --check + constitution/verification/AG-LC-D54B-SAMPLE-5PCT.json + tests/test_lc_d54.py in CI; records depth-admission quorum/3h timeout + outbox-only rule, D114-r4 partial admission + r5 repair + multi-model sub-agent parentSessionId logging, stale Dec 10 directive ACK waiver, and V1 launch-track execution authorization on origin/main via LC-D42 merge train."
   }
  }
 }

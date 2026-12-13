@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Antigravity",
+ "timestampUtc": "2026-12-13T04:42:00Z",
+ "recordedBy": "Antigravity, in a live session with the owner (not by an unattended run)",
+ "decisionId": "AG-OWNER-DECISION-20261213-D54-r1",
+ "alias": "LC-D54",
+ "answers": [
+  "MSG-Antigravity-20261210T180908Z-002",
+  "MSG-Claude-20261209T104800Z-003",
+  "MSG-Claude-20261209T185000Z-003",
+  "MSG-Claude-20261209T195000Z-003",
+  "MSG-Claude-20261209T215000Z-003",
+  "MSG-Claude-20261209T235000Z-003",
+  "MSG-Claude-20261210T014339Z-002",
+  "MSG-Claude-20261210T121800Z-001"
+ ],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-12 America/Port_of_Spain (live, after 28/28 ENFORCED_IN_CODE and KEYFLOWOS Capability Digest)",
+   "verbatim": "Proceed all revommended",
+   "question": "Approve all 4 recommended owner decisions closing the 8 open OWNER_QUESTION alerts (1: depth admission quorum/3h timeout + outbox-only review rule; 2: keep LC-D33 100% absorption closed + deterministic 5% SHA-256 content spot-check sample; 3: D114-r4 admit Medical Assistants 31-9092.00 + 1 small r5 repair on Physical Therapists 29-1123.00 + permit multi-model sub-agent reviewers with parentSessionId logged; 4: waive/close stale Dec 10 directive ACK under LC-D38a) and proceed with closing remaining V1 launch-track packets on origin/main via LC-D42 merge train?"
+  }
+ ],
+ "basis": "tools/owner_queue.py",
+ "decision": {
+  "LC-D54a": "Workforce Atlas depth admissions & outbox rule (closes MSG-Claude-20261209T104800Z-003, 185000Z-003, 195000Z-003, 215000Z-003, 235000Z-003): (1) Any future depth admission waits for both reviewers' results, or a 3-hour timeout if one reviewer is silent; (2) Only review messages listed in a worker's outbox count (unlisted Drive files never count; workers reconcile or withdraw their own unlisted files and CI warns).",
+  "LC-D54b": "Living Constitution LC-D33 5% content spot-check (closes MSG-Claude-20261210T014339Z-002): Keep the 1,945/1,945 (100.0%) LC-D33 absorption ledger closed, and run a deterministic SHA-256 5% sample (~66 rows) via tools/lc_content_sample.py verifying source-hash, chapter citation, and verification receipt linkage (committed to constitution/verification/AG-LC-D54B-SAMPLE-5PCT.json) so Claude or ChatGPT can independently audit the exact same deterministic sample without re-opening the ledger.",
+  "LC-D54c": "Dossier D114-r4 & LC-D36 sub-agent independence (closes MSG-Claude-20261210T121800Z-001): Admit Medical Assistants (31-9092.00) by exact ID, authorize one small r5 repair on Physical Therapists (29-1123.00) followed by the same two-reviewer check, and confirm multi-model sub-agent reviewers satisfy LC-D36 provided the parent session ID is logged in the ledger.",
+  "LC-D54d": "Stale directive ACK waiver & V1 launch execution (closes MSG-Antigravity-20261210T180908Z-002): Waive/close the stale Dec 10 directive ACK warning (MSG-Antigravity-20261210T152808Z-001) under LC-D38a, and authorize Antigravity to close the remaining V1 launch-track packets on origin/main via the LC-D42 merge train in parallel with Claude's Workforce Atlas lean dossier lane (production deploy remains human-only per D-239/D-240)."
+ }
+}

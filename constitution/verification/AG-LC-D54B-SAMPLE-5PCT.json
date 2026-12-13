@@ -1,0 +1,850 @@
+{
+ "schema": "keyflowos.lc.d54b-sample-5pct.v1",
+ "ownerDecision": "LC-D54b",
+ "selector": "int(sha256(libId), 16) % 20 == 0",
+ "totalLcD33Rows": 1325,
+ "sampleSize": 60,
+ "samplePct": 4.53,
+ "receiptVerifiedCount": 60,
+ "citationOrReceiptOkCount": 60,
+ "sampledRows": [
+  {
+   "libId": "LIB-00311",
+   "target": "C05",
+   "disposition": "ABSORBED",
+   "path": "architecture/os/journal/2026-08-27-audit-07.md",
+   "sha256": "9c6e6c1a47fb1103cf187895fc681ad837756e6c9f13ae00309c60bb59d255f0",
+   "sections": [
+    "C05.10"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C05-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00335",
+   "target": "C05",
+   "disposition": "ABSORBED",
+   "path": "architecture/os/journal/2026-09-01-audit-01.md",
+   "sha256": "275bbd4ed38517c67eaf2b48f849c0be5ec40fc3ee089d45122ed94fab5a7785",
+   "sections": [
+    "C05.10"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C05-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00462",
+   "target": "C09",
+   "disposition": "ABSORBED",
+   "path": "docs/SCHEMA_DEPLOYMENT.md",
+   "sha256": "dcde8024a0cb025574bf79cbdc01a62297a4ad870a3ba0276b9b188ba383867f",
+   "sections": [
+    "C09.8",
+    "C09.12"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C09-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00559",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/08AE-FINDING-REGISTER-CREDIT-NOTE-REVERSAL-AND-INVOICE-STATE-SUPPLEMENT.md",
+   "sha256": "8092d1438b733ab580dcaafe6c5453866f558ef03e681d8886e386ed92cf7161",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00570",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/08AP-FINDING-REGISTER-SHOPIFY-CUSTOMER-IDENTITY-SUPPLEMENT.md",
+   "sha256": "00c28951453dda966706a70253a9132b6cea15a18cb36dc25b54eac882d86164",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00579",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/08AY-FINDING-REGISTER-CONVERSATION-OWNERSHIP-SUPPLEMENT.md",
+   "sha256": "58850fb4c76c31784d9ab168c24777f830253e0856340de21e43641cbb89040f",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00591",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/08F-FINDING-REGISTER-TEMPORAL-WORK-SUPPLEMENT.md",
+   "sha256": "f51a1f25daf5aa7ff9201b3824f70589b954a563f53b17399b3065a8c7b7ef10",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00603",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/08L-FINDING-REGISTER-PROVIDER-RECOVERY-SUPPLEMENT.md",
+   "sha256": "de0058e4d2e7a7c6f352b0e59326cf10853ca51b7c6aa859e94ad7316b4be361",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00623",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/09AC-CONTRADICTION-REGISTER-LEDGER-WRITER-INTEGRITY-SUPPLEMENT.md",
+   "sha256": "71b6d58bb846a55910dd886a7fa837839101d75ac9684b45817c5873d6df2e76",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00637",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/09AQ-CONTRADICTION-REGISTER-SHOPIFY-ORDER-STRUCTURAL-COMPLETENESS-SUPPLEMENT.md",
+   "sha256": "4fc1b374539e053d9fe45af3945638d7709dad7b339e4c9ba717fc9b3b42724f",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00642",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/09AV-CONTRADICTION-REGISTER-DOCUMENT-EVIDENCE-PROMOTION-INTEGRITY-SUPPLEMENT.md",
+   "sha256": "198cd12320674d6c70e894123010803d846a451b42b8e69b7ade7c1103f56ab3",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00662",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/09I-CONTRADICTION-REGISTER-WORKFLOW-VERSIONING-SUPPLEMENT.md",
+   "sha256": "f87d60421ecb0b1c7b2fd138cb76070b4071b1330744759f6839008f57c0ca5e",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00670",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/09M-CONTRADICTION-REGISTER-SCHEDULED-RECOVERY-SUPPLEMENT.md",
+   "sha256": "a39fe27f6334c0b4e6ac8b449902000c561dd4bad3d54ef7fc8681df05b573ab",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00671",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/09N-CONTRADICTION-REGISTER-COMPENSATION-SUPPLEMENT.md",
+   "sha256": "a7361e0f1d6045d5934ee5deb8c84c7483e96c6df42b8a259161a6262007e004",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00694",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/10H-RECOMMENDATION-REGISTER-BUSINESS-KNOWLEDGE-CONTINUATION.md",
+   "sha256": "142275c0500c2bcac4108ae5d8d2cd7a94865a6db3a9c06a5204e3109684399c",
+   "sections": [
+    "C08.8",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00735",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/execution/KF-EXEC-COMMERCE-001-COMMERCE-ORDER-FULFILMENT-EFFECT-IDENTITY.md",
+   "sha256": "3e031c98d84723b04b614cf12ab242ec41850baafa40e5eb8bf56fcb7f8c58f7",
+   "sections": [
+    "C08.9",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00746",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/execution/KF-EXEC-INTEGRATED-001-INTEGRATED-END-TO-END-PROOF.md",
+   "sha256": "5e7d40524ef8ec1bc6f85c9a20cd3e42ea4f428638e9c0b2826df235389f36a3",
+   "sections": [
+    "C08.9",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00781",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/investigations/CONTROL-RECOVERY-PROCEDURAL-ACTION-PLAN-2026-10-05.md",
+   "sha256": "84c5cff70e2b4776a4d74cd2502aced790a184162397ee9a7ebdc741cd66ab69",
+   "sections": [
+    "C08.10",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00801",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/investigations/J13-CONNECTOR-LIFECYCLE-MICROTRACE-002.md",
+   "sha256": "b310a417d7ae45fea7df795a223708f549547ff922ca11a9a5833a39e73f45da",
+   "sections": [
+    "C08.10",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00871",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/investigations/WHOLE-OS-MIGRATION-ARCHITECTURE-2026-09-17.md",
+   "sha256": "e443ecc053cc2b6ff49f1a9c0bbbab648979773319af552aa2ed41e348e74750",
+   "sections": [
+    "C08.10",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00881",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/journeys/KF-JOURNEY-008-PROJECT-WORK-DELIVERY.md",
+   "sha256": "ff93bae64ac822016152f3aeb4c9fc80034c60046a0a9d195b43b0a9ff0a7d5f",
+   "sections": [
+    "C08.11",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00902",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/kernels/KF-KERNEL-003-KEY-AUTHORITY-GOVERNANCE.md",
+   "sha256": "381104178ff16ff5dd8490aa9bb6d2d7b578b74a66662b475dcaad16bdfd91a0",
+   "sections": [
+    "C08.11",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00904",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/kernels/KF-KERNEL-005-CAPABILITY-FABRIC.md",
+   "sha256": "9183aa3f7006b6fe38944caa6c7ebd91a393cccf4cbec46fb6ee658ae218bf46",
+   "sections": [
+    "C08.11",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00907",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/kernels/KF-KERNEL-008-EVIDENCE-OUTCOME.md",
+   "sha256": "a8648e74ef5b7485e1ca604e8f34a599711e0be9a724fa5b6c4031a6e422654c",
+   "sections": [
+    "C08.11",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00908",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/kernels/KF-KERNEL-009-INTEGRATION-EXTERNAL-REALITY.md",
+   "sha256": "b0ea7de75e05cf7cb3cfeb36b325736dddd06120a3ce08ebba845374d81a6493",
+   "sections": [
+    "C08.11",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00909",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/kernels/KF-KERNEL-010-FINANCIAL-TRUTH.md",
+   "sha256": "9009b51f6aa92016c66fc92dba36d1412a23f77e6072436ade585ebcd32dd81a",
+   "sections": [
+    "C08.11",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00931",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/packages/KF-EXEC-K12-001/CHANGE-PLAN.md",
+   "sha256": "a956c67ddd734d982a70dbe85564f4b2ffcc6b8ed9944d41b47a1e60b61e20a8",
+   "sections": [
+    "C08.12",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00962",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/research/RD-03-LAYER-3-BACKWARD-PRESSURE-TEST.md",
+   "sha256": "1406e9c34fba238d33178d2a18cfc0176d800aaf590dadcec04b844b5b27e07c",
+   "sections": [
+    "C08.13",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-00966",
+   "target": "C08",
+   "disposition": "ABSORBED",
+   "path": "docs/intelligence/research/RND-FRESHNESS-PR-COVERAGE-REVALIDATION-CONTRACT.md",
+   "sha256": "56d207fb98f6fbb8d2fd8bc4ce466b6711d5477a1191f1c28dfce8334e10f834",
+   "sections": [
+    "C08.13",
+    "C08.15"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C08-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01240",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "AGENTS.md",
+   "sha256": "db774ab35e866a289f6a3398471159e610a5bf7c90e3660dcc87e2cd9dad4e2c",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01247",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/DEPLOY_RUNBOOK.md",
+   "sha256": "5f6b402a445f1811ca073a40128055e19ce6cd76c73f184c7a3b327e06dc289f",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01256",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/auth-pathway.md",
+   "sha256": "1d25915e48d56c1af79d4c19aeb744fa953c5b777047bfe688a80f815e8a2860",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01285",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/development/agent-memory/README.md",
+   "sha256": "80a573fd1ca8d63adc9aceec36c8d7f1da1123a6e1d4dd717706312fbb3ab988",
+   "sections": [
+    "C11.9",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01305",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/V1-HANDOFF-2026-11-20.md",
+   "sha256": "289b985b26c41a9f12b39533d9420f7335c29e85d3eb2cc10481fb4372f54077",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01311",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "architecture/migration-plan.md",
+   "sha256": "07c812f422971a2c60120610c1a5e586ec62c0412df8ecb8b7cb52fbdc8d7bfa",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01316",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/development/AGENT_AUTOPILOT.md",
+   "sha256": "ca0d4dd9f214816531659f5d36e54264f206ef0c373e4c1773acf18e252794a8",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01317",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/development/AGENT_AUTOPILOT_OPERATIONS.md",
+   "sha256": "4215dbc7244c87208ee80d56b666815df7456328934e1dad6482f990d3cffdbd",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01331",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/development/operator-data-cleanup-scripts.md",
+   "sha256": "1c310aebaa0a02a419bd5279a98ee745500c943e57e4ad975de16fa306359752",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01410",
+   "target": "C11",
+   "disposition": "ABSORBED",
+   "path": "KEY_AI_CAPABILITY_ASSESSMENT.md",
+   "sha256": "3fada022cc2fcdcd3630576f86d6f964ec6949cc4eddbd0806740070d209cd7e",
+   "sections": [
+    "C11.8",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01414",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/auth-pathway.md",
+   "sha256": "d6ab39f6ed4749e753e11d0bc8656c0a4a20dc631f653d9a9573a3b5b342cbcb",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01442",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "CLAUDE.md",
+   "sha256": "0b6e1c718cde2169471b444570ebc26bb19478cf1be0d3a5e360d16e6ccff367",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01465",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "architecture/migration-plan.md",
+   "sha256": "e68b554888d4f73c77fe86c914566809fa40d38bbdecc038aaf5315c4e587f3c",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01507",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/ROADMAP.md",
+   "sha256": "e66f5f445cc844ce8e262a1514a102a8d2afcf59a519b5d9ec3e17efbcea8949",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01560",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/development/agent-memory/WAVE-RUNBOOK.md",
+   "sha256": "2b200630ec4b0d8143915e1ab5b085034fd85757b3a415a3635afa7666b86c84",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01588",
+   "target": "C11",
+   "disposition": "ABSORBED",
+   "path": "tools/p263-browser-matrix/README.md",
+   "sha256": "af045cbc440a7fdf0d09e3c92e702452a23910b3859e5774c65af12af3a4aa1c",
+   "sections": [
+    "C11.7",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01591",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "architecture/dependency-map.md",
+   "sha256": "3fb753559c6bbce2e784bc6d1ed1cf6df8ba358dafa18ea6bb67bd3ba71a59bc",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01603",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "architecture/dependency-map.md",
+   "sha256": "13ded9751ba6877216ca5cb0d091dc3951ffb0594dad27cec9836a4678e4492d",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01617",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/ORCHESTRATOR-STATE.md",
+   "sha256": "b41800b83154b08c321aa814b72b88c96af80e6d0da7b2f74a001f590533e8b0",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01618",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/PACKET-MAP.md",
+   "sha256": "fc4ba47071f7cad1dce31aed403019ff31a60e2200fcf31667fbfa896af2163c",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01636",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/NEXT.md",
+   "sha256": "9f2f825bad46381fb57a18d5c1517f1056140ac0e1e47b2cd30a3af0eed0cbdd",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01656",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/V1-STATUS.md",
+   "sha256": "186e4663c63d1055e04e7e41467b6e27555c95245b2b0e58254e5e61f1ddb596",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01679",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "CLAUDE.md",
+   "sha256": "1f8b77c5b707e2b74f552ad3f6c66cfdb2a805006698f80e00429da4414b6b55",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01682",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/development/agent-memory/README.md",
+   "sha256": "9c34a0d2f9d99e3b2eafd63609b28705220fcaabdb9067d0314a352eae2b9fce",
+   "sections": [
+    "C11.9",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01716",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+   "sha256": "9dbd87954d5e9abb47e8aeeeeb5ebe11349257bc674b4c4c040f54c8cdb968fb",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01724",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/BUILD-MAP-001.md",
+   "sha256": "88da2339d168972985f88aa2d9f64f18eb519cb9228d620bb5ca537d7d7f0524",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01727",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/PROGRAMME-STATUS.md",
+   "sha256": "39aa6eb8f52c5f292dad4ed027bab896acea4bb1cb9def9a7ab76e39e0a47123",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01774",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/ORCHESTRATOR-STATE.md",
+   "sha256": "eb7693d142eac01e19165930bda040fad41e4612267dcda8a8223a31a0426b38",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01813",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/MASTER-TIMELINE.md",
+   "sha256": "748e1db14056ebfb23501d3bb5cdba1dceb302c9f3fb027df02a2b55bd33c7dd",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01872",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/ORCHESTRATOR-STATE.md",
+   "sha256": "3cbfe593fda0bcd51b59b1fcb20a4085eca7b6d5ffd84703efe3ef65f61e4b02",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  },
+  {
+   "libId": "LIB-01904",
+   "target": "C11",
+   "disposition": "LINEAGE",
+   "path": "docs/reconstruction/handoff/ORCHESTRATOR-STATE.md",
+   "sha256": "8876c4de296d05cf21a00d7d45cafe55a93c57b9e38fc6b4c4256f845632115c",
+   "sections": [
+    "C11.10",
+    "C11.11"
+   ],
+   "verificationReceipt": "constitution/verification/AG-LC-VERIFY-C11-r1.json",
+   "receiptExists": true,
+   "citedInChapter": true
+  }
+ ]
+}
