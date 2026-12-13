@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A182-r1",
+  "ledgerSequence": "A182",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L167",
+  "timestampUtc": "2026-12-13T02:46:41Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L167",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "19-1023.00",
+    "29-1141.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "19-1023.00",
+      "title": "Zoologists and Wildlife Biologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L167",
+      "authorBatch": "L167",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-19-1023.00-L167r2.json",
+        "sha256": "8cdbe8c385216d5ff48360c195e1c8c9aa861c3823e2833b34f1b04aceb13e2e",
+        "bytes": 75601,
+        "driveFileId": "1ZrLu-xHiqGFv5NYChhcWZVVQJ591A7_n",
+        "receiptFile": "LEAN-19-1023.00-L167r2-receipt.json",
+        "receiptSha256": "296b7666d0718a3bb1cacb40cd5c3a5a376a42e2ee8d6ff41f9a291d57a1ad9e",
+        "receiptDriveFileId": "16YoYW5Dn1U7hnJj9DrvkWNP0wGMPvL-E"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L167",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-19-1023.00-L167r2-reviewer-sonnet-L167.json",
+        "sha256": "8f6830c429b498ac94598179639466bd4327ed92ec03147e2594d6d6ccbd5f4a",
+        "branchPath": "reviews/LEAN/REVIEW-19-1023.00-L167r2-reviewer-sonnet-L167.json",
+        "driveFileId": "12H785zwc7DX4mOJ3CkD8Vg5fd-jCANaD",
+        "receiptSha256": "eea72d34721664c57af78f27bda243398aeb051f939f9f77e82df20a17f7e61b",
+        "receiptDriveFileId": "1EYGbSauI56q9kVexfzvfx8F_CQsQxQYe",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.0, relevance.csv:213). The r1 payload (LEAN-19-1023.00-L167.json, sha256 42e62e17284b2ead29e2f502488dde8750be76082e9357bc2db00e61a09cbedc, by author-L167, not certified and not uploaded) was held by the same reviewer. Why HOLD: (1) the toolsNote said the mapping and positioning tools stay outside KEYFLOW, 'which holds no position or map field', while a booking holds a location, a place id and coordinates (Booking.location, locationPlaceId and locationLatLng) and the booking drawer links it to a map; (2) the batch followups.json stated search claims that did not reproduce (shared with 29-1141.01; see batchNotes). The r2 change (revision {of L167, r 2}): the toolsNote and row 1493 now say a booking holds a free-text location, a place id and a latitude and longitude pair (packages/db/prisma/schema.prisma:3884-3886, written at bookings.service.ts:1915-1919 and 1125-1132) with an 'Open map' link in the booking drawer (apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx:488-510), which places the field-day visit, and that no survey area, plot, transect, route or observation holds a position and no track or map layer is kept; row 1493 stays missing. Minor fixed: the DocumentInstance cite on rows 1496 and 23957 reads schema.prisma:7016-7054 (the whole model). Re-pinned from 144513cbcc to 0b865920e5 (PR #587), no cited product path changed; follow-up references name followups-r2.json. Ratings are unchanged. The same reviewer rechecked r2 (field-by-field diff against r1 by script, cites read at 0b865920e5, searches reproduced) and passed it. Rated set: all 14 tasks (task_statements.csv:4297-4310): 12 Core and 2 Supplemental. Gaps (from the r2 dossier): 0 covered; 2 partial (18616, notifying enforcement of a violation, as certified L084r2 row 15645; 1498, administrative duties, on fundraising and money records, as certified L068r3 row 5259 and L078r2 row 1128); 12 missing (1493, 1496, 23957, 1492, 1497, 18615, 1499, 23958, 1501, 1494, 1502, 1504). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L167 (the same session that wrote r1), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 19-1023.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the position claim in toolsNote; the followups.json search claims) were repaired in r2 and followups-r2.json. Its minors (T&T permits UNVERIFIED in PUBLIC-BODY-SCOPE point (a); the DocumentInstance cite 7016-7054) were applied in r2 and followups-r2.json and stay in that review as backlog.",
+          "Reviewer note on r2: the r1 position hold and the follow-up hold are repaired; delta recheck complete; no new defect found. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-19-1023.00-L167-reviewer-sonnet-L167.json",
+          "result": "HOLD",
+          "sha256": "0141b715d73f9cd3cd67179895c7176353af884e3eb72069a8ca18ae557bb55c",
+          "payloadSha256": "42e62e17284b2ead29e2f502488dde8750be76082e9357bc2db00e61a09cbedc",
+          "branchPath": "reviews/LEAN/REVIEW-19-1023.00-L167-reviewer-sonnet-L167.json",
+          "driveFileId": "1SI8RuCfCmsLQJ-n_Rnhhf7JaSJFscPdW",
+          "receiptSha256": "468d9131eca1014775abdbb5243d9374a32f3ac25e841518ac9e3539c22cd96b",
+          "receiptDriveFileId": "1DqR2ez0ZAZf0DqHNcnFqMjB4QJQ2WxJJ"
+        },
+        "fixReview": {
+          "file": "REVIEW-19-1023.00-L167r2-reviewer-sonnet-L167.json",
+          "result": "PASS",
+          "sha256": "8f6830c429b498ac94598179639466bd4327ed92ec03147e2594d6d6ccbd5f4a",
+          "payloadSha256": "8cdbe8c385216d5ff48360c195e1c8c9aa861c3823e2833b34f1b04aceb13e2e"
+        }
+      }
+    },
+    {
+      "id": "29-1141.01",
+      "title": "Acute Care Nurses",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L167",
+      "authorBatch": "L167",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1141.01-L167r2.json",
+        "sha256": "0dfb24d46c537bb7003abf70a1c9abda0f8de6c7e51b53114ba0541f70f9d763",
+        "bytes": 113814,
+        "driveFileId": "1wHEZcnpgW_meoWCXugK5Vm481nZszzOy",
+        "receiptFile": "LEAN-29-1141.01-L167r2-receipt.json",
+        "receiptSha256": "60456ce7e88491e3f7b53376f9f9cdda4154a1f2ddeb89c6317a4cdcb6494a9e",
+        "receiptDriveFileId": "1VAYzpl5qwSOjf5yxr2qzoDH0OK7wyErr"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L167",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1141.01-L167r2-reviewer-sonnet-L167.json",
+        "sha256": "53c7ad4ef768587c0ccf4cf25016036f94bd21bc1ccb774aa3595d168058f491",
+        "branchPath": "reviews/LEAN/REVIEW-29-1141.01-L167r2-reviewer-sonnet-L167.json",
+        "driveFileId": "1HdRprzD_NAR-meksOGpWoTeqC6lC_E0h",
+        "receiptSha256": "9a902aff6e71bf221a4f7c8c0683d1379a84ec542fa50ecdee33d13d50aff7e1",
+        "receiptDriveFileId": "1IswXH_Ha85R1Zoujv2dfvlhC0REbUfe7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.0, relevance.csv:438). The r1 payload (LEAN-29-1141.01-L167.json, sha256 a7cefc04e24255783e741113e0053abd5f1ef98790d74b517c2451af1e2ae840, by author-L167, not certified and not uploaded) was held by the same reviewer. Why HOLD: the batch followups.json this dossier relies on (search claims that did not reproduce, and an O*NET attribution for where acute nursing is given; see batchNotes); the dossier itself had minors only. The r2 change (revision {of L167, r 2}): the scopeStatement's hospital-ward sentence is marked author judgement, UNVERIFIED; the toolsNote's patient flow suite reading is marked author judgement, not checked; rows 18319 and 18315 say that for a healthcare business the FU-ATLAS-PROGRAMME-PARTICIPATION part (3) reason would be a non-clinical one, or left out, until OQ-A2-03 and HB-MED-LIVE-DECISION (PROGRAMME-PLAN-001.json:16343, todo) are ruled; row 18323 names planned MD-REV-INSTITUTION-BILLING-SERVER (PROGRAMME-PLAN-001.json:17085, todo), as certified L125r2 row 17104 references it, and stays partial. Re-pinned from 144513cbcc to 0b865920e5 (PR #587), no cited product path changed; follow-up references name followups-r2.json. Ratings are unchanged. By owner ruling a healthcare business keeps contact details and relevant notes only, with no diagnoses, test results, medications, clinical records or uploads of medical documents (D-395), and KEYFLOWOS never becomes a second medical record (D-396 (1)); the dossier keeps every clinical datum outside KEYFLOW and proposes no clinical feature. The same reviewer rechecked r2 (field-by-field diff against r1 by script, cites read at 0b865920e5) and passed it. Rated set: all 27 tasks (task_statements.csv:8745-8771): 23 Core and 4 Supplemental. Gaps (from the r2 dossier): 0 covered; 4 partial (18323, 18319, 18322, 18315); 23 missing (18307, 18298, 18302, 18303, 18310, 18308, 18316, 18301, 18311, 18300, 18306, 18318, 18313, 18309, 18321, 18324, 18297, 18299, 18305, 18317, 18304, 18314, 18312). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L167 (the same session that wrote r1), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 29-1141.01 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's hold (the followups.json search claims and point (d) attribution) was repaired in followups-r2.json. Its three minors (the hospital-ward sentence unmarked; the patient flow suite reading unmarked; the part (3) reason on rows 18319 and 18315) were applied in r2 and stay in that review as backlog.",
+          "Reviewer note on r2: the r1 follow-up hold and the three minors are repaired; delta recheck complete; no new defect found. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1141.01-L167-reviewer-sonnet-L167.json",
+          "result": "HOLD",
+          "sha256": "47c53542a7944b1b16d43c4c1aa7402f64f7def672ccef86be14968c678107e7",
+          "payloadSha256": "a7cefc04e24255783e741113e0053abd5f1ef98790d74b517c2451af1e2ae840",
+          "branchPath": "reviews/LEAN/REVIEW-29-1141.01-L167-reviewer-sonnet-L167.json",
+          "driveFileId": "1hq8Zw30Uoh1Qzoe70312fLv-cqLn3gfw",
+          "receiptSha256": "cd34d8f81dfeb3a8fac3e4cfef537888aa6f0442220cfd3ecf8a2a240fdec7c9",
+          "receiptDriveFileId": "14ywyITi04VkpVTBr5iVPTxTKXzJnSvwb"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1141.01-L167r2-reviewer-sonnet-L167.json",
+          "result": "PASS",
+          "sha256": "53c7ad4ef768587c0ccf4cf25016036f94bd21bc1ccb774aa3595d168058f491",
+          "payloadSha256": "0dfb24d46c537bb7003abf70a1c9abda0f8de6c7e51b53114ba0541f70f9d763"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L167-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L167; supersedes followups.json)",
+    "sha256": "ff8c72084c21433ee19f4de32658a13c79cc65cd70e316f25d38221d7552e0b9",
+    "driveFileId": "1mQbvdJWIAQe73kTZoSxG0DlU7pug2BjV",
+    "receiptSha256": "341c7898dad74da9de54b782a8183e2511a5fbd39a3ec855abf7abc7b8c04dcc",
+    "receiptDriveFileId": "1Y-s_AQfueyELKYSkWRZMQSL8G2rrylwb",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and TWO AMENDMENTS, accepted by the reviewer: (a) FU-ATLAS-NATURE-SURVEY (L128), its first amendment (no earlier amendment was found; lean-L129 holds the id in a search note only), for a wildlife or ecological consultancy surveying under contract: each survey linked to its client engagement; positions of survey areas, routes, plots and observations with an export to the consultancy's GIS (today a booking holds only the visit's place and coordinates, schema.prisma:3884-3886, with an 'Open map' link); animals captured or marked; specimens taken (with the permit where one applies; whether T&T requires such permits is UNVERIFIED); and population estimates per species and area; (b) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L165 amendments and the L166 amendment) adds public wildlife and forest management (permits where a country issues them; T&T UNVERIFIED and no body named), public research institutes and public universities' research, public zoos and museums, and a public hospital's own wards, where much acute nursing is given (author judgement, UNVERIFIED; O*NET's description, occupation_data.csv:438, does not say where the care is given); the clinical record is outside KEYFLOW by D-395 and D-396 (1) in any case. No wildlife authority, nursing board, law or standard is named.",
+      "Why the followups were held (r1 HOLD on both dossiers): checkedAgainst claimed that searches for '29-1141|29-1171' found nothing (they hit lean-L115 and lean-L123), that FU-ATLAS-NATURE-SURVEY appeared only in lean-L128 (also in lean-L129, as a search note), that 'hospital ward|public hospital|inpatient' found only L142 and L077 (also lean-L125), and a count of 168 folders (167 at the author's time); and point (d) credited O*NET with where acute nursing is given. r2 removed or reproduced each claim, names the overlap with the certified L115, L123 and L125 batches, and marks point (d) author judgement, UNVERIFIED.",
+      "followups-r2.json (authorSession author-L167, batch L167r2) supersedes the r1 followups.json (sha256 6702fac74bafc3124d1ede4281ab15480c7f9efce43e3d8588087164caede11a) and is recorded as LEAN-L167-followups.json; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were re-pinned to KEYFLOWOS commit 0b865920e5 (origin/main, PR #587); git diff 144513cbcc 0b865920e5 changes no cited product path. r1 payload sha256: 19-1023.00 42e62e17284b2ead29e2f502488dde8750be76082e9357bc2db00e61a09cbedc, 29-1141.01 a7cefc04e24255783e741113e0053abd5f1ef98790d74b517c2451af1e2ae840; r1 followups.json 6702fac74bafc3124d1ede4281ab15480c7f9efce43e3d8588087164caede11a."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:213 and :438); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads were held by the reviewer (19-1023.00 for the toolsNote position claim and the followups; 29-1141.01 for the followups, the dossier having minors only) and fixed as r2 (each r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L167 (r1 and r2 payloads and both follow-up files, as each declares authorSession); reviewer reviewer-sonnet-L167 (claude-sonnet-5-5); recorder recorder-L167. No session is two of these.",
+    "19-1023.00: 14 rows (12 Core, 2 Supplemental); 2 partial (18616, 1498), 12 missing. 29-1141.01: 27 rows (23 Core, 4 Supplemental); 4 partial (18323, 18319, 18322, 18315), 23 missing; no diagnosis, medication, test result or other clinical record enters KEYFLOW (D-395, D-396 (1)).",
+    "No new follow-up row and TWO AMENDMENTS, accepted by the reviewer: (a) FU-ATLAS-NATURE-SURVEY (L128), its first amendment (no earlier amendment was found; lean-L129 holds the id in a search note only), for a wildlife or ecological consultancy surveying under contract: each survey linked to its client engagement; positions of survey areas, routes, plots and observations with an export to the consultancy's GIS (today a booking holds only the visit's place and coordinates, schema.prisma:3884-3886, with an 'Open map' link); animals captured or marked; specimens taken (with the permit where one applies; whether T&T requires such permits is UNVERIFIED); and population estimates per species and area; (b) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L165 amendments and the L166 amendment) adds public wildlife and forest management (permits where a country issues them; T&T UNVERIFIED and no body named), public research institutes and public universities' research, public zoos and museums, and a public hospital's own wards, where much acute nursing is given (author judgement, UNVERIFIED; O*NET's description, occupation_data.csv:438, does not say where the care is given); the clinical record is outside KEYFLOW by D-395 and D-396 (1) in any case. No wildlife authority, nursing board, law or standard is named.",
+    "Why the followups were held (r1 HOLD on both dossiers): checkedAgainst claimed that searches for '29-1141|29-1171' found nothing (they hit lean-L115 and lean-L123), that FU-ATLAS-NATURE-SURVEY appeared only in lean-L128 (also in lean-L129, as a search note), that 'hospital ward|public hospital|inpatient' found only L142 and L077 (also lean-L125), and a count of 168 folders (167 at the author's time); and point (d) credited O*NET with where acute nursing is given. r2 removed or reproduced each claim, names the overlap with the certified L115, L123 and L125 batches, and marks point (d) author judgement, UNVERIFIED.",
+    "followups-r2.json (authorSession author-L167, batch L167r2) supersedes the r1 followups.json (sha256 6702fac74bafc3124d1ede4281ab15480c7f9efce43e3d8588087164caede11a) and is recorded as LEAN-L167-followups.json; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were re-pinned to KEYFLOWOS commit 0b865920e5 (origin/main, PR #587); git diff 144513cbcc 0b865920e5 changes no cited product path. r1 payload sha256: 19-1023.00 42e62e17284b2ead29e2f502488dde8750be76082e9357bc2db00e61a09cbedc, 29-1141.01 a7cefc04e24255783e741113e0053abd5f1ef98790d74b517c2451af1e2ae840; r1 followups.json 6702fac74bafc3124d1ede4281ab15480c7f9efce43e3d8588087164caede11a."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 332,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A181-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 334
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L167",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-19-1023.00-L167r2.json",
+  "sha256": "8cdbe8c385216d5ff48360c195e1c8c9aa861c3823e2833b34f1b04aceb13e2e"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ff8c72084c21433ee19f4de32658a13c79cc65cd70e316f25d38221d7552e0b9"
+ },
+ "priorReview": {
+  "file": "REVIEW-19-1023.00-L167-reviewer-sonnet-L167.json",
+  "sha256": "0141b715d73f9cd3cd67179895c7176353af884e3eb72069a8ca18ae557bb55c",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Dossier 19-1023.00: toolsNote and row 1493 now state Booking.location, locationPlaceId, locationLatLng (schema.prisma:3884-3886, verified on 0b865920e5), written at bookings.service.ts:1915-1919 and 1125-1132 (verified), and the 'Open map' link (booking-detail-drawer.tsx:488-510, verified); the remaining absolute claim (no survey area, plot, transect, route, observation or track holds a position) is true; row 1493 stays missing; DocumentInstance cite 7016-7054 matches the model's extent. Hashes of both r2 payloads and followups-r2.json matched; lean_check LEAN_OK on both r2 files. Diffed r1 against r2 by script, field by field: the only changes are the listed ones plus batch, derivedFrom, sources.product, timing.r2Utc, revision, notes.holdReview and the '-r2' follow-up file names; no O*NET field, task, importance, rank, tool, rating, status, count or roleAccess/approval/ownedEvents/licensing text changed. notes.holdReview holds the r1 HOLD review (its sha256 matches the file I wrote). git diff 144513cbcc 0b865920e5: 27 files, none a cited product path (scripts/ci/action-boundary-baseline.json is cited only as not product); I re-extracted 0b865920e5 and reproduced the 3,369-file count, the 0-line searches, survey 10 lines in 5 files, and the 0-line planning-document searches. followups-r2.json: checkedAgainst no longer has the counts that failed; its claims (no WORK-LEDGER row for the terms; NATURE-SURVEY appears in an amends list only in lean-L128 and in lean-L129 only as a search note; L115 amendments are PUBLIC-BODY-SCOPE and INCIDENT; L123 referencedNotRedrafted; L125 names MD-REV-INSTITUTION-BILLING-SERVER) reproduced; point (a) marks T&T permits UNVERIFIED; point (d) drops the O*NET attribution (verified: occupation_data.csv:438 says nothing of where care is given) and is marked author judgement, UNVERIFIED; both amendments still add what no earlier amendment holds.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 position hold and the follow-up hold are repaired. Delta recheck complete; no new defect found.",
+   "fix": "none"
+  }
+ ]
+}

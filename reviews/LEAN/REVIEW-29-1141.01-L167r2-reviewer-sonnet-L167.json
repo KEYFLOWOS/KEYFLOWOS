@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L167",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1141.01-L167r2.json",
+  "sha256": "0dfb24d46c537bb7003abf70a1c9abda0f8de6c7e51b53114ba0541f70f9d763"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "ff8c72084c21433ee19f4de32658a13c79cc65cd70e316f25d38221d7552e0b9"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1141.01-L167-reviewer-sonnet-L167.json",
+  "sha256": "47c53542a7944b1b16d43c4c1aa7402f64f7def672ccef86be14968c678107e7",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Dossier 29-1141.01: scopeStatement hospital-ward sentence now marked author judgement, UNVERIFIED; the patient flow suite marked 'author judgement, not checked'; rows 18319 and 18315 add that the part (3) reason is non-clinical or left out until OQ-A2-03 and HB-MED-LIVE-DECISION (PROGRAMME-PLAN-001.json:16343, todo) are ruled, both cites verified; row 18323 adds planned MD-REV-INSTITUTION-BILLING-SERVER (PROGRAMME-PLAN-001.json:17085, todo, verified) and the L125r2 row 17104 followUp does reference it; 18323 stays partial and still implies no reason, condition or specialty need. Hashes of both r2 payloads and followups-r2.json matched; lean_check LEAN_OK on both r2 files. Diffed r1 against r2 by script, field by field: the only changes are the listed ones plus batch, derivedFrom, sources.product, timing.r2Utc, revision, notes.holdReview and the '-r2' follow-up file names; no O*NET field, task, importance, rank, tool, rating, status, count or roleAccess/approval/ownedEvents/licensing text changed. notes.holdReview holds the r1 HOLD review (its sha256 matches the file I wrote). git diff 144513cbcc 0b865920e5: 27 files, none a cited product path (scripts/ci/action-boundary-baseline.json is cited only as not product); I re-extracted 0b865920e5 and reproduced the 3,369-file count, the 0-line searches, survey 10 lines in 5 files, and the 0-line planning-document searches. followups-r2.json: checkedAgainst no longer has the counts that failed; its claims (no WORK-LEDGER row for the terms; NATURE-SURVEY appears in an amends list only in lean-L128 and in lean-L129 only as a search note; L115 amendments are PUBLIC-BODY-SCOPE and INCIDENT; L123 referencedNotRedrafted; L125 names MD-REV-INSTITUTION-BILLING-SERVER) reproduced; point (a) marks T&T permits UNVERIFIED; point (d) drops the O*NET attribution (verified: occupation_data.csv:438 says nothing of where care is given) and is marked author judgement, UNVERIFIED; both amendments still add what no earlier amendment holds.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 follow-up hold and the three minors are repaired. Delta recheck complete; no new defect found.",
+   "fix": "none"
+  }
+ ]
+}
