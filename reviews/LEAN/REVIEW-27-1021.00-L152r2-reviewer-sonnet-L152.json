@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L152",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1021.00-L152r2.json",
+  "sha256": "73aa775b5e666b16d09c3085526abf645f2218b74288186a0546bbde68cdffec"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "65b24fd52c732b8a51525ee71d5b0353a42f8a25a1903e72a22be306131a5199"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-1021.00-L152-reviewer-sonnet-L152.json",
+  "sha256": "a77bb70a11862ded280144bc2444941e243699030d3b6452977d38f886e44b5b"
+ },
+ "scope": "delta recheck of the r2 revision against r1; every change listed in revision.changes",
+ "result": "PASS",
+ "followupsVerdict": "ACCEPT followups-r2.json (one amendment, no new row).",
+ "checked": "Hashes of both r2 payloads and followups-r2.json matched the brief; lean_check printed LEAN_OK. Script diff of r2 against r1: only the listed strings plus revision and timing changed, and the productGaps status list is identical (no status changed). Scan-hit counts are withdrawn. Index recount reproduced at 741 entries (a later concurrent batch has since added files, now 242 files in 155 folders, 741 entries; not an author error); frozen 4 hits in two drafts, hand-off 6 hits in five drafts or amendments; WORK-LEDGER counts unchanged; origin/main still f5039c63dc. 27-1021.00 r2 changes only: timing, approvals[1] now 'no structured record', and the revision block (4 lines, all matching the diff). The r1 hold (scan-count) is resolved.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "followups-r2.json: ACCEPT. Only change is the amendment point (1) clause relating it to L026 SOLUTION-QUOTE point (1), which is accurate, plus the recount wording and revision block; still no new row.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "All r1 holds and minors on this dossier answered.",
+   "fix": "none"
+  }
+ ]
+}

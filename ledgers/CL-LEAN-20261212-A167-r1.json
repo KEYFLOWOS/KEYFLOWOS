@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A167-r1",
+  "ledgerSequence": "A167",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L152",
+  "timestampUtc": "2026-12-12T23:58:55Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L152",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-1021.00",
+    "49-3041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-1021.00",
+      "title": "Commercial and Industrial Designers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L152r2",
+      "authorBatch": "L152",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-1021.00-L152r2.json",
+        "sha256": "73aa775b5e666b16d09c3085526abf645f2218b74288186a0546bbde68cdffec",
+        "bytes": 69514,
+        "driveFileId": "17hH2p4mGcOLO8T_bkpZmVGlldqA7i9bz",
+        "receiptFile": "LEAN-27-1021.00-L152r2-receipt.json",
+        "receiptSha256": "05525c0a165805d8e985b053db09464be54fc30c94caed2139be5a4e66f15982",
+        "receiptDriveFileId": "1FLUTi2VrDl3bH7DF2oxSYopX_mQUM9Wy"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L152",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1021.00-L152r2-reviewer-sonnet-L152.json",
+        "sha256": "bf190ad6bafb69936749abac3096c6e0a2aa841291905ff911f8b18790e5e8fa",
+        "branchPath": "reviews/LEAN/REVIEW-27-1021.00-L152r2-reviewer-sonnet-L152.json",
+        "driveFileId": "1ema-NSduHt_ULFF9FiFjeUYGWQI8oQU4",
+        "receiptSha256": "5af320b9ed0e2495b51d0dcbcb7dc2eece4dc53019a126c3a4c9985dbc741f4c",
+        "receiptDriveFileId": "12XCGhcf-dz_baAggPYaDFYP-Au3SV9Eh",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.3, relevance.csv:373). The r1 payload (LEAN-27-1021.00-L152.json, sha256 698e70279f4a3373aae731201d1b197db1ec0c2ad87a13f042bc446d59c6eed2, by author-L152, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): the r1 reviewer held the timing note's final-check scan counts ('72, 93 and 24 hits'), which did not reproduce under any reading (the reviewer's script gave 109 case-insensitive and 91 case-sensitive for this dossier). Minors: amendment point (1) did not relate itself to L026 FU-ATLAS-SOLUTION-QUOTE point (1); approvals[1] said 'no record of the client's decision' though row 6901 keeps the answer as a contact note. The r2 change (revision {of L152, r 2}, author-L152r2): the scan-hit counts are withdrawn (the scan is stated as run, with no counts); approvals[1] says 'no structured record of the client's decision' on a design version; amendment point (1) in followups-r2.json relates the brief to SOLUTION-QUOTE point (1). Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (script diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Rated set: all 17 tasks (task_statements.csv:7574-7590): 12 Core and 5 Supplemental, Core first by importance. All 17 tasks are missing; the reviewer tested the reverse error on 6901 (presenting designs for approval), 6905, 6907, 6897 and 6904 and found none. Gaps (from the r2 dossier): 0 covered; 0 partial; 17 missing (6896, 6898, 6902, 6900, 6901, 6904, 6897, 6909, 6906, 6911, 6903, 6908, 6910, 6899, 6907, 6905, 6912). The r1 HOLD review is kept as holdReview. Not a supersession: 27-1021.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the scan-hit counts; amendment point (1) and SOLUTION-QUOTE; 'no record' in approvals[1]) were repaired in r2 and followups-r2.json and stay in that review as backlog. Its verdict on the FU-ATLAS-DELIVERABLE-REVISION amendment was ACCEPT.",
+          "Reviewer note on r2: the listed changes are the only differences from r1; no status changed; the r1 hold is resolved. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-1021.00-L152-reviewer-sonnet-L152.json",
+          "result": "HOLD",
+          "sha256": "a77bb70a11862ded280144bc2444941e243699030d3b6452977d38f886e44b5b",
+          "payloadSha256": "698e70279f4a3373aae731201d1b197db1ec0c2ad87a13f042bc446d59c6eed2",
+          "branchPath": "reviews/LEAN/REVIEW-27-1021.00-L152-reviewer-sonnet-L152.json",
+          "driveFileId": "10tlqTwdsdCDcrLvxj5zGyxzLPBoBaGe5",
+          "receiptSha256": "d21829b46462145c4a9795a4ba75fa976b429fe4b2ae0bcc764f1f64c365b925",
+          "receiptDriveFileId": "1q5OHpf_D0qeL8z10Yvqy6qWqzCmU3q8O"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-1021.00-L152r2-reviewer-sonnet-L152.json",
+          "result": "PASS",
+          "sha256": "bf190ad6bafb69936749abac3096c6e0a2aa841291905ff911f8b18790e5e8fa",
+          "payloadSha256": "73aa775b5e666b16d09c3085526abf645f2218b74288186a0546bbde68cdffec"
+        }
+      }
+    },
+    {
+      "id": "49-3041.00",
+      "title": "Farm Equipment Mechanics and Service Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L152r2",
+      "authorBatch": "L152",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-3041.00-L152r2.json",
+        "sha256": "b928f6ce30332ffa3c376aba92346c0fd10444f59743914d3e8a75caf3c448db",
+        "bytes": 75652,
+        "driveFileId": "1kgsMoOQ0Y0ab5fxNaYejUCFWmQK5cIgr",
+        "receiptFile": "LEAN-49-3041.00-L152r2-receipt.json",
+        "receiptSha256": "a18c487d0e6e188fd5ff9eb46bc0b609dfdba6255f2882482f6cf734652c048b",
+        "receiptDriveFileId": "1AktOjZZUTIeerXtSyGpQ-B4DfydTgkeg"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L152",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3041.00-L152r2-reviewer-sonnet-L152.json",
+        "sha256": "e371b7f17e7be24ead8e7077b4d8b02f9cda9f9f5205b3dcbae3d3572291d0e5",
+        "branchPath": "reviews/LEAN/REVIEW-49-3041.00-L152r2-reviewer-sonnet-L152.json",
+        "driveFileId": "1aCR_GERQ5TS-iX_AnqFStZzk5yrNZ6Dc",
+        "receiptSha256": "a61ef3e8df81f66a026b86f1438f74fdb19909b7526fe1d365f2a7b0517de654",
+        "receiptDriveFileId": "1-acqudBvfTLitL7R1yyTTIS3j37NKU6F",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.2, relevance.csv:793). The r1 payload (LEAN-49-3041.00-L152.json, sha256 dc08fb270043d4eceadfd7f225cba974569838e221f82f614d252797f571d74a, by author-L152, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): the same scan-count hold (the reviewer's script gave 134 case-insensitive and 111 case-sensitive for this dossier), and a false toolsNote claim that 'spreadsheets map onto nothing beyond the Inventory and expense CSV exports'. Minors: row 13751's fault-code lineage; the overhaul count; the expiring-soon event; the slot claim on completing a booking; the Manual-reason note; row 13759's labour time. The r2 change (revision {of L152, r 2}, author-L152r2): the scan-hit counts are withdrawn; the toolsNote names the Inventory Excel import and export and Google Sheets sync (inventory-command-center.tsx:387-392, 1580, 1830-1831), the invoice, quote, payment and recurring-invoice CSV exports (bulk-action-bar.tsx:120-141), the expenses CSV export (expenses/page.tsx:376), the product CSV import (product-import-modal.tsx:705) and contact export and import (contacts-export.ts:193-209; contact-import.tsx:674); minors fixed: row 13751 fault-code lineage (L082 via L092), the overhaul count (4 lines, three navigation and one seven-system), row 13757's expiring-soon event 30 days before an expiry (business-assets.service.ts:69-80), the slot-claim check (bookings.service.ts:1431-1458), the Manual-reason note (:540), and row 13759's labour time not held (a booking holds scheduled, not worked, time). Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (script diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Rated set: all 14 tasks (task_statements.csv:15157-15170): 12 Core and 2 Supplemental, Core first by importance. Gaps (from the r2 dossier): 0 covered; 2 partial (13748 record repairs and parts, 13759 calculate bills); 12 missing (13749, 13750, 13751, 13752, 13755, 13754, 13753, 13756, 13757, 13758, 13761, 13760). Every gap is held by FU-ATLAS-WORK-ORDER and its L024, L057, L064 and L092 amendments, MAINTENANCE-PLAN and the other drafts named. The r1 HOLD review is kept as holdReview. Not a supersession: 49-3041.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the scan-hit counts; the toolsNote spreadsheet claim; row 13751 lineage, the overhaul count, the expiry event, the slot claim, the Manual-reason note, labour time) were repaired in r2 and stay in that review as backlog. Its followups verdict was ACCEPT (no row or amendment claimed for the farm dossier; every gap held by the draft it names).",
+          "Reviewer note on r2: the listed changes are the only differences from r1; no status changed (2 partial, 12 missing); every new toolsNote cite printed and read; the r1 holds are resolved. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-3041.00-L152-reviewer-sonnet-L152.json",
+          "result": "HOLD",
+          "sha256": "099c3a932ad24504015ce58442c23e876fcd0988cf397e2cd49537bb3fcfeafb",
+          "payloadSha256": "dc08fb270043d4eceadfd7f225cba974569838e221f82f614d252797f571d74a",
+          "branchPath": "reviews/LEAN/REVIEW-49-3041.00-L152-reviewer-sonnet-L152.json",
+          "driveFileId": "13ClWk7g31BHxFSXgmN6xcGpy0D_RnZrj",
+          "receiptSha256": "9740b80b9a1f61fa524a02b7971fc1aef799b603d35f85bae56bfd9f55d6f4d4",
+          "receiptDriveFileId": "1YXDrJ3VDWzy2rg3rkfFfjFvansYRncTq"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3041.00-L152r2-reviewer-sonnet-L152.json",
+          "result": "PASS",
+          "sha256": "e371b7f17e7be24ead8e7077b4d8b02f9cda9f9f5205b3dcbae3d3572291d0e5",
+          "payloadSha256": "b928f6ce30332ffa3c376aba92346c0fd10444f59743914d3e8a75caf3c448db"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L152-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L152; supersedes followups.json)",
+    "sha256": "65b24fd52c732b8a51525ee71d5b0353a42f8a25a1903e72a22be306131a5199",
+    "driveFileId": "1nmrqBxLuw9zp1Ql3Gv6gv0OKJxcsOqHQ",
+    "receiptSha256": "4330d8fbaad9fcedebed727a22be0dcc22c8678ddc66ebada2686065971cdde9",
+    "receiptDriveFileId": "1bwO8pmjENOGvU3MZksma9Eawn4IRxo12",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer: FU-ATLAS-DELIVERABLE-REVISION (L036, already amended by L048) adds, for designers, a design brief and criteria (building on point (1) of L026 FU-ATLAS-SOLUTION-QUOTE, adding each concept's result against each requirement), design gates passed on the client's decision, model and prototype rounds, and a hand-off pack for the manufacturer; it names no design-rights, patent or product-safety law. Every farm gap is held by FU-ATLAS-WORK-ORDER and its L024, L057, L064 and L092 amendments, MAINTENANCE-PLAN and the others named.",
+      "followups-r2.json supersedes the r1 followups.json (sha256 b91c20271bb0222ae4b86fcc5bf8e57002ec13477be8e400cb6049e9e42f6b3f) and is recorded as LEAN-L152-followups.json: it relates point (1) to SOLUTION-QUOTE and restates the index counts; followupsVerdict ACCEPT on both r2 reviews. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:373 and :793); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads were held by the reviewer and fixed as r2 (each r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 27-1021.00 698e70279f4a3373aae731201d1b197db1ec0c2ad87a13f042bc446d59c6eed2, 49-3041.00 dc08fb270043d4eceadfd7f225cba974569838e221f82f614d252797f571d74a.",
+    "Authors: author-L152 (r1) and author-L152r2 (both r2 payloads and followups-r2.json; the r2 files carry authorSession author-L152 inside); reviewer reviewer-sonnet-L152 (claude-sonnet-5-5); recorder recorder-L152. No session is two of these.",
+    "27-1021.00: 17 rows (12 Core, 5 Supplemental), all missing; reverse error tested on 6901, 6905, 6907, 6897 and 6904. 49-3041.00: 14 rows (12 Core, 2 Supplemental); 13748 and 13759 are the partials.",
+    "No new follow-up row. One amendment, accepted by the reviewer: FU-ATLAS-DELIVERABLE-REVISION (L036, already amended by L048) adds, for designers, a design brief and criteria (building on point (1) of L026 FU-ATLAS-SOLUTION-QUOTE, adding each concept's result against each requirement), design gates passed on the client's decision, model and prototype rounds, and a hand-off pack for the manufacturer; it names no design-rights, patent or product-safety law. Every farm gap is held by FU-ATLAS-WORK-ORDER and its L024, L057, L064 and L092 amendments, MAINTENANCE-PLAN and the others named.",
+    "followups-r2.json supersedes the r1 followups.json (sha256 b91c20271bb0222ae4b86fcc5bf8e57002ec13477be8e400cb6049e9e42f6b3f) and is recorded as LEAN-L152-followups.json: it relates point (1) to SOLUTION-QUOTE and restates the index counts; followupsVerdict ACCEPT on both r2 reviews. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 302,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A166-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 304
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

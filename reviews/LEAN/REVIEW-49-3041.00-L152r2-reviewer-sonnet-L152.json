@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L152",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3041.00-L152r2.json",
+  "sha256": "b928f6ce30332ffa3c376aba92346c0fd10444f59743914d3e8a75caf3c448db"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "65b24fd52c732b8a51525ee71d5b0353a42f8a25a1903e72a22be306131a5199"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-3041.00-L152-reviewer-sonnet-L152.json",
+  "sha256": "099c3a932ad24504015ce58442c23e876fcd0988cf397e2cd49537bb3fcfeafb"
+ },
+ "scope": "delta recheck of the r2 revision against r1; every change listed in revision.changes",
+ "result": "PASS",
+ "followupsVerdict": "ACCEPT followups-r2.json (one amendment, no new row; unrelated to this dossier).",
+ "checked": "Hashes of both r2 payloads and followups-r2.json matched the brief; lean_check printed LEAN_OK. Script diff of r2 against r1: only the listed strings plus revision and timing changed, and the productGaps status list is identical (no status changed). Scan-hit counts are withdrawn. Index recount reproduced at 741 entries (a later concurrent batch has since added files, now 242 files in 155 folders, 741 entries; not an author error); frozen 4 hits in two drafts, hand-off 6 hits in five drafts or amendments; WORK-LEDGER counts unchanged; origin/main still f5039c63dc. 49-3041.00 r2 changes: toolsNote spreadsheet sentence (every cite printed and read: Inventory Excel export 387-392, Google Sheets Sync 1580, Excel Import/Export 1830-1831; exportToCsv in bulk-action-bar.tsx:120 with call sites in invoices 335, quotes 384, payments 350, recurring 498; expenses CSV export; product import accept .csv; contacts export csv/xlsx/vcf/pdf and import csv/xlsx/vcf) now true and says 'including' paths; row 13751 L082 lineage; overhaul 4 lines (three navigation, one seven-system at feature-flags.service.ts:52, reproduced); row 13757 expiring-soon event only when an expiry is given (business-assets.service.ts:69-80; reviewer's r1 cite of 13748 was a slip); approvals[2] slot claim (bookings.service.ts:1431-1458); approvals[3] note required only for Manual (marketplace.controller.ts:540); row 13759 worked labour time. The r1 holds are resolved.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "followups-r2.json: ACCEPT. Only change is the amendment point (1) clause relating it to L026 SOLUTION-QUOTE point (1), which is accurate, plus the recount wording and revision block; still no new row.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "All r1 holds and minors on this dossier answered; 2 partial and 12 missing unchanged.",
+   "fix": "none"
+  }
+ ]
+}

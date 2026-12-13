@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L152",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3041.00-L152.json",
+  "sha256": "dc08fb270043d4eceadfd7f225cba974569838e221f82f614d252797f571d74a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b91c20271bb0222ae4b86fcc5bf8e57002ec13477be8e400cb6049e9e42f6b3f"
+ },
+ "result": "HOLD",
+ "followupsVerdict": "ACCEPT: no row and no amendment is claimed for the farm dossier; every gap it names as held is held by the draft it names (checked by script and by reading the amendment text).",
+ "checked": "Hashes matched the brief; lean_check printed LEAN_OK. O*NET by script against the pinned CSVs: 14 tasks at task_statements.csv:15157-15170 (12 Core, 2 Supplemental, 08/2025 Incumbent), every task text, type, importance and row number (task_ratings.csv:132995-133120, 126 rows), the 4.54 tie of 13750 and 13751, all 8 software rows (software_skills.csv:29663-29670, 7 categories) by example and category, occupation_data.csv:793, no emerging task, relevance.csv:793 (44.2, B, product 0). Product on f5039c63dc: about 130 distinct cited path:line printed and read, including booking status writes and the completion path (bookings.service.ts:605-617, 691-735, 927-1020; rebook 87 and 524-528), the Complete button on CONFIRMED (booking-detail-drawer.tsx:656-663), Booking model fields (staffId optional in schema, required by the in-app form), the Post-Booking Feedback Request default task and the review-solicitation contact-email gate (price does not matter), the completion invoice as one line of quantity 1 (commerce.service.ts:672), inventory adjust levels and reasons (marketplace.controller.ts:161-166, 531-542; six reason codes), Free plan warehouses 0 and Flow 3 (plans.ts), Inventory door in the Sales hub at revenue read (nav-config.ts:216-220), InventoryStock Int quantity, whole-unit check on invoice lines, no stock writer under modules/bookings, 'serial' 0 lines in schema.prisma, custom-field nine types and one value per contact and field, Asset Registry fields and its 30-day expiry event, Fixed assets and Time tracking hidden, document generator at operations write (owner only), approval filing levels. Search counts reproduced exactly (857,879 lines; 0 for tractor, harvester, irrigation, sprinkler, dairy, milking, hour meter, engine hours, lathe, lubricat, sheet metal; farm 18 and mechanic 42 as described; agricultur 1, weld 1, machinery 3) and the matcher replay of 9 phrases (7 fall back to Consulting, 2 score Retail on shop). Rating: 14 rows, 0 covered, 2 partial (13748, 13759), 12 missing by script, consistent with L126r2 13777 and L121r2 9986 (record repairs partial) and with the mechanic dossiers L092, L114, L117; the reverse check found no missing row that should be partial. Gaps named as held: FU-ATLAS-WORK-ORDER amendments L024 (4)(5), L057, L064, L092 (1)-(5), L114, MAINTENANCE-PLAN L092, REBOOK-INTERVAL, SERVICE-CONSUMPTION, INVOICE-STOCK, PARTS-CATALOG, CORE-EXCHANGE, RECORD-FILING, EQUIPMENT-REGISTER L003 and L041 all exist and say what is claimed. ownedEvents booking. and quote. have emitters. WORK-LEDGER and draft-index counts reproduced. About 45 absolute sentences read against code. T&T, disposal, road and licensing remarks are UNVERIFIED with no law, standard or body named.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Stated count not reproducible as labelled. The timing.finalCheckUtc note says the whole-word scan of both dossiers and followups.json for only, no, none, nothing, cannot, never, every, all, Act, Law and regulated found '72, 93 and 24 hits, 23 in followups.json after the fix'. Re-run by script on the delivered files (hash-verified), whole words, JSON string values: 27-1021.00 gives 109 case-insensitive (91 case-sensitive; 84 and 66 with the timing note left out), 49-3041.00 gives 134 (111; 109 and 86), and followups.json gives 24 case-insensitive (21 case-sensitive), not 23 after the said fix. No reading of the label gives 72 and 93; only an arbitrary choice of seven of the eleven words does. The other stated counts do reproduce exactly (see the note).",
+   "fix": "Re-run the scan on the final files and state the counts it gives with the exact rule (case, whether the timing note is counted), or drop the figures and keep the sentence that every hit was read against the code."
+  },
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in toolsNote: 'spreadsheets map onto nothing beyond the Inventory and expense CSV exports'. The Inventory page exports and imports Excel (.xlsx), not CSV (inventory-command-center.tsx:387-392, 1830, with a Drive sheet sync in the same Spreadsheets tab), and v1 Sales pages export CSV of invoices, quotes, payments and recurring invoices (apps/web/src/app/app/commerce/invoices/invoices-panel.tsx:331-335, quotes-panel.tsx, payments-tab.tsx, recurring-panel.tsx via bulk-action-bar.tsx exportToCsv), and contacts export CSV (apps/web/src/lib/contacts-export.ts).",
+   "fix": "Say spreadsheets map onto the Excel and CSV exports and imports of Inventory, expenses, invoices, quotes, payments and contacts, with no spreadsheet editor, or drop the sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 13751 credits 'L092 fault codes' to the L092 WORK-ORDER amendment; fault codes come from the L082 vehicle record the L092 amendment builds on, not from an L092 point.",
+   "fix": "Say 'L082 fault codes, carried by L092'."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says overhaul 'finds 4 comments on a navigation overhaul'; one of the four (apps/server/src/modules/feature-flags/feature-flags.service.ts:52) is 'the seven-system overhaul'. Also 13748 says a reminder is set on creating an Asset Registry entry citing the panel; the reminder comes from the server and only when an expiry date is given (business-assets.service.ts:66-82). approvals[2] 'checks only that the booking exists and the status is allowed' omits the slot claim when a cancelled or no-show booking is completed (bookings.service.ts:1431-1458). approvals[3] 'a reason ... and a note' does not say the note is required only for Manual (marketplace.controller.ts:540). 13759 'labour time comes from nothing in v1' leaves out a booking's own start and end times, which are scheduled not worked time.",
+   "fix": "Reword each; none changes a status."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: both partial rows (13748 record, 13759 bill) are partial for the reasons given and match the certified precedents; the stock claims (adding stock needs storefront write; note required for Manual; Free plan warehouse 0; a part fitted does not leave stock with a job; no booking path writes stock) hold; roleAccess is honest (mechanic has no operations write and does not use the generator; Inventory door needs revenue read; contact notes need crm write); the booking-completed follow-ups are listed as among others and not tied to price except the invoice draft. No new follow-up row and no amendment, as the brief requires.",
+   "fix": "none"
+  }
+ ]
+}
