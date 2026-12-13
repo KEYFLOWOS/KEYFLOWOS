@@ -17,10 +17,7 @@
  */
 export const APPROVED_TEXT: readonly string[] = [
   // the layout's offline banner (hidden off screen while online; the offline sync it promises is the service worker's)
-  // R7: the offline banner (rendered by the layout, slid out of view while online; it is in the DOM, so it is copy). It
-  // said "Changes will sync when you reconnect": the service worker queues only same-origin writes, and the business
-  // data is written to the API's own origin (api.keyflowos.com), which the worker skips, so nothing is queued or synced.
-  "You're offline. Reconnect to load and save your work.",
+  // SWP-SHELL-MINOR: the offline banner is unmounted while online, so no offline copy renders on `/` when online.
   // header
   "KeyFlowOS", "Directory", "Pricing", "Log in", "Start Free",
   // hero (the typed word is read from APPROVED_HERO_WORDS)
