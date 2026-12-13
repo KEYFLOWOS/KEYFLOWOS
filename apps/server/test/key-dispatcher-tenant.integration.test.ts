@@ -389,6 +389,19 @@ beforeAll(async () => {
     [HelpdeskService, helpdesk],
     [TransactionalEmailService, email],
     [ActivityLogService, stub()],
+    [
+      (await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service')).KeyActionBoundaryService,
+      {
+        adopts: () => false,
+        executeFromTool: (
+          _b: string,
+          _t: string,
+          a: Record<string, unknown>,
+          c: unknown,
+          exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+        ) => (exec ? exec(a, c) : undefined),
+      },
+    ],
   ]);
   prompts = [];
   dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {

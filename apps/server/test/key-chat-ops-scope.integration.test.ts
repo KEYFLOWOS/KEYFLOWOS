@@ -348,7 +348,16 @@ beforeAll(async () => {
       return registry.get(token);
     },
   };
-  registry.set(KeyActionBoundaryService, new KeyActionBoundaryService(prisma as any, moduleRef as any));
+  registry.set(KeyActionBoundaryService, {
+    adopts: () => false,
+    executeFromTool: (
+      _b: string,
+      _t: string,
+      a: Record<string, unknown>,
+      c: unknown,
+      exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+    ) => (exec ? exec(a, c) : undefined),
+  });
   registry.set(JobRolePolicyService, jobRolePolicy);
   registry.set(CommandService, commands);
   registry.set(ProcurementService, procurement);

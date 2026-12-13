@@ -1,4 +1,4 @@
-import { Injectable, Logger, Inject, forwardRef, NotFoundException, BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, ServiceUnavailableException } from '@nestjs/common';
+import { Injectable, Logger, Inject, forwardRef, NotFoundException, BadRequestException, ConflictException, ForbiddenException, HttpException, HttpStatus, ServiceUnavailableException, type OnModuleInit } from '@nestjs/common';
 import { ModuleRef } from '@nestjs/core';
 import { createHash, randomUUID } from 'crypto';
 import type { Prisma } from '@prisma/client';
@@ -1131,7 +1131,7 @@ const MONITOR_MEMBER_VIEW_WITHHELD: Readonly<Record<string, string>> = Object.fr
 });
 
 @Injectable()
-export class FlowOrchestratorService {
+export class FlowOrchestratorService implements OnModuleInit {
   private readonly logger = new Logger(FlowOrchestratorService.name);
 
   constructor(
@@ -1153,6 +1153,19 @@ export class FlowOrchestratorService {
     @Inject(RoleEngineService) private readonly roleEngine: RoleEngineService,
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
   ) {}
+
+  onModuleInit(): void {
+    try {
+      const boundary = this.getActionBoundary();
+      if (boundary && typeof boundary.registerCapabilityExecutor === 'function') {
+        boundary.registerCapabilityExecutor((businessId, toolName, args, action) =>
+          this.executeToolAction(businessId, toolName, args, action),
+        );
+      }
+    } catch {
+      // Minimal unit test modules that instantiate FlowOrchestratorService without KeyActionBoundaryService.
+    }
+  }
 
   // Lazy resolvers to avoid circular module dependencies
   private getContentRequest() {
@@ -4075,11 +4088,12 @@ ${triage.standingContext}`;
       }
       try {
         const outcome = await boundary.confirmAndExecute(businessId, pending.confirmationId, userId);
-        const toolName = 'helpdesk_create_ticket';
-        const envelope = wrapToolResult(toolName, outcome.ticket);
+        const toolName = outcome.capability ?? 'helpdesk_create_ticket';
+        const outcomePayload = outcome.result !== undefined ? outcome.result : outcome.ticket;
+        const envelope = wrapToolResult(toolName, outcomePayload);
         this.businessGraph.invalidateCache(businessId);
         return {
-          reply: `Done! ${this.formatToolSuccess(toolName, outcome.ticket)}`,
+          reply: `Done! ${this.formatToolSuccess(toolName, outcomePayload)}`,
           toolResults: [
             {
               toolCallId: pending.toolCallId,
@@ -5351,6 +5365,7 @@ ${triage.standingContext}`;
         return { stats };
       }
       case 'contracts_create': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const contract = await this.getContracts().createContract(
           businessId,
           {
@@ -5369,8 +5384,10 @@ ${triage.standingContext}`;
           KEY_SYSTEM_ACTOR_ID,
         );
         return { contract };
+              });
       }
       case 'contracts_update': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const contract = await this.getContracts().updateContract(businessId, args.contractId, {
           title: args.title,
           status: args.status,
@@ -5381,6 +5398,7 @@ ${triage.standingContext}`;
           notes: args.notes,
         });
         return { contract };
+              });
       }
       case 'contracts_acknowledge_alert': {
         const alert = await this.getContracts().acknowledgeAlert(
@@ -5391,8 +5409,10 @@ ${triage.standingContext}`;
         return { alert };
       }
       case 'contracts_delete': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const removed = await this.getContracts().deleteContract(businessId, args.contractId);
         return { success: true, deletedId: args.contractId, result: removed };
+              });
       }
 
       // === REPORTS ===
@@ -5417,6 +5437,7 @@ ${triage.standingContext}`;
         return { goal };
       }
       case 'goals_create': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const goal = await this.getPlanner().createGoal(businessId, {
           title: args.title,
           description: args.description,
@@ -5424,6 +5445,7 @@ ${triage.standingContext}`;
           targetDate: args.targetDate,
         });
         return { goal };
+              });
       }
       case 'goals_create_plan': {
         // businessId first, and it is the tenant's own — not a value the model
@@ -5436,8 +5458,10 @@ ${triage.standingContext}`;
         return { plan };
       }
       case 'goals_delete': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const removed = await this.getPlanner().deleteGoal(businessId, args.goalId);
         return removed;
+              });
       }
 
       // === PAYMENTS ===
@@ -5879,7 +5903,22 @@ ${triage.standingContext}`;
       case 'delegation_payment_recovery':
       case 'delegation_lead_reactivation':
       case 'delegation_post_purchase':
-      case 'delegation_booking_prep':
+      case 'delegation_booking_prep': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
+        const loopType = toolName.slice('delegation_'.length);
+        const delegation = this.getDelegationLoop();
+
+        await delegation.ensureLoopsForBusiness(businessId);
+        const loops = await delegation.getLoops(businessId);
+        const loop = loops.find((l: { loopType: string }) => l.loopType === loopType);
+        if (!loop) {
+          throw new Error(`Delegation loop "${loopType}" is not available for this business`);
+        }
+
+        const run = await delegation.runLoop(businessId, loop.id);
+        return { loopType, ...run };
+              });
+      }
       case 'delegation_weekly_hygiene': {
         const loopType = toolName.slice('delegation_'.length);
         const delegation = this.getDelegationLoop();
@@ -7132,6 +7171,7 @@ ${triage.standingContext}`;
         return { request };
       }
       case 'content_create_request': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getContentRequest().createRequest({
           businessId,
           requestedBy: 'key_ai',
@@ -7146,6 +7186,7 @@ ${triage.standingContext}`;
           approvalRequired: args.approvalRequired ?? true,
         });
         return { id: request.id, status: request.status };
+              });
       }
       // These five returned their own arguments back, and two of them returned
       // an UPPERCASE status the domain does not use. ContentRequest statuses are
@@ -7175,6 +7216,7 @@ ${triage.standingContext}`;
         return { requestId: submitted.id, status: submitted.status };
       }
       case 'content_upload_deliverables': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // `uploaded: args.fileIds.length` was the count KEY asked for, not the
         // count that persisted.
         await this.idWithinBusiness('contentRequest', businessId, args.requestId, 'Content request');
@@ -7184,8 +7226,10 @@ ${triage.standingContext}`;
           status: uploaded.status,
           uploaded: uploaded.deliveryFileIds?.length ?? 0,
         };
+              });
       }
       case 'content_deliver_request': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         await this.idWithinBusiness('contentRequest', businessId, args.requestId, 'Content request');
         const delivered = await this.getContentRequest().deliverRequest(args.requestId, 'key_ai');
         if (delivered.invoiceRequested && !delivered.deliveryInvoiceId) {
@@ -7198,6 +7242,7 @@ ${triage.standingContext}`;
           status: delivered.status,
           invoiceId: delivered.deliveryInvoiceId,
         };
+              });
       }
 
       // === CALL TASKS ===
@@ -7331,6 +7376,7 @@ ${triage.standingContext}`;
         return { items: result.items, total: result.total };
       }
       case 'evidence_submit': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const ev = await this.getEvidence().submit({
           businessId,
           evidenceType: args.evidenceType,
@@ -7342,8 +7388,10 @@ ${triage.standingContext}`;
           metadata: args.metadata ?? {},
         });
         return { id: ev.id, linkedType: args.linkedType, linkedId: args.linkedId };
+              });
       }
       case 'evidence_verify': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // `verified: true` was hardcoded — the tool asserted success rather than
         // reporting it. verify() returns the updated row with verifiedAt set, so
         // the flag can be derived from what was actually written.
@@ -7359,6 +7407,7 @@ ${triage.standingContext}`;
           verifiedAt: verified.verifiedAt,
           verifiedBy: verified.verifiedBy,
         };
+              });
       }
 
       // === APPROVALS ===
@@ -7564,12 +7613,14 @@ ${triage.standingContext}`;
         return this.getActionBoundary().executeFromTool(businessId, toolName, args, action);
       }
       case 'helpdesk_update_ticket': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const ticket = await this.getHelpdesk().updateTicket(businessId, args.ticketId, {
           status: args.status,
           priority: args.priority,
           assignedToId: args.assignedToId,
         });
         return { id: ticket.id, status: ticket.status };
+              });
       }
 
       // === FINANCE ===
@@ -8244,10 +8295,12 @@ ${triage.standingContext}`;
         return { body: result.content.trim(), ticketTitle: ticket.title, ticketId: args.ticketId };
       }
       case 'helpdesk_delete_ticket': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // deleteTicket returns { success }. Report what the service said rather
         // than asserting deleted:true back from our own arguments.
         const deletion = await this.getHelpdeskService().deleteTicket(businessId, args.ticketId);
         return { id: args.ticketId, deleted: deletion.success };
+              });
       }
       case 'comms_send_broadcast': {
         // SWEEP-P0-FOLLOWUP repair (review COR-1; D-88: KEY acts as the member the command runs for). The broadcast
@@ -8534,6 +8587,7 @@ ${triage.standingContext}`;
         return { id: sequence.id, name: sequence.name };
       }
       case 'sequence_enroll': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // W3-KEY-CRM-VISIBILITY review SEC-W3CV-4 (D-37): a member enrols only contacts their CRM view
         // opens (contactVisibilityFilter, the GET contacts/:id rule). One they may not open answers as
         // an unknown contact does and nothing is enrolled, not even the others named with it.
@@ -8548,8 +8602,10 @@ ${triage.standingContext}`;
         }
         const result = await this.getCrmSequences().enrollContacts(businessId, args.sequenceId, args.contactIds);
         return result;
+              });
       }
       case 'sequence_enroll_overdue': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // W3-KEY-CRM-VISIBILITY (D-37; KEY-R3b residual): a member enrols only the overdue contacts
         // their CRM view opens (the same visibilityClause, handed to the sequence service). Unchanged
         // with no principal (the OWNER's view, D-88's convention) or for the OWNER and a SUPER_ADMIN.
@@ -8560,6 +8616,7 @@ ${triage.standingContext}`;
           ...(visible ? { contactWhere: visible } : {}),
         });
         return result;
+              });
       }
       case 'sequence_unenroll': {
         const result = await this.getCrmSequences().unenrollContact(businessId, args.enrollmentId);
@@ -8874,6 +8931,7 @@ ${triage.standingContext}`;
       }
 
       case 'procurement_create_request': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getProcurement().create(
           businessId,
           {
@@ -8884,53 +8942,68 @@ ${triage.standingContext}`;
           'key_ai',
         );
         return { id: request.id, request };
+              });
       }
 
       case 'procurement_update_request': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getProcurement().update(businessId, args.requestId, {
           priority: args.priority,
           internalNotes: args.internalNotes,
         });
         return { id: request.id };
+              });
       }
 
       case 'procurement_submit_for_review': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getProcurement().submitForReview(businessId, args.requestId);
         return { id: request.id, status: request.status };
+              });
       }
 
       case 'procurement_select_vendor': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const request = await this.getProcurement().selectVendor(businessId, args.requestId, args.supplierConnectionId);
         return { id: request.id, supplierConnectionId: request.supplierConnectionId };
+              });
       }
 
       case 'procurement_issue_po': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const result = await this.getProcurement().issuePO(businessId, args.requestId, 'key_ai');
         return { id: result.id, purchaseOrder: result.purchaseOrder };
+              });
       }
 
       case 'procurement_acknowledge_vendor': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // V1-21d review SEC-V21D-1: ProcurementService.acknowledgeVendor updates the request where { id }
         // alone (TENANT_UNBOUND_TOOLS); this business's request first
         await this.idWithinBusiness('procurementRequest', businessId, args.requestId, 'Procurement request');
         const request = await this.getProcurement().acknowledgeVendor(businessId, args.requestId);
         return { id: request.id, status: request.status };
+              });
       }
 
       case 'procurement_mark_fulfilled': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // V1-21d review SEC-V21D-1: ProcurementService.markFulfilled updates the request where { id }
         // alone (TENANT_UNBOUND_TOOLS); this business's request first
         await this.idWithinBusiness('procurementRequest', businessId, args.requestId, 'Procurement request');
         const request = await this.getProcurement().markFulfilled(businessId, args.requestId);
         return { id: request.id, status: request.status };
+              });
       }
 
       case 'procurement_mark_invoiced': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // V1-21d review SEC-V21D-1: ProcurementService.markInvoiced updates the request where { id }
         // alone (TENANT_UNBOUND_TOOLS); this business's request first
         await this.idWithinBusiness('procurementRequest', businessId, args.requestId, 'Procurement request');
         const request = await this.getProcurement().markInvoiced(businessId, args.requestId);
         return { id: request.id, status: request.status };
+              });
       }
 
       // ----------------------------------------------------------------
@@ -8974,6 +9047,7 @@ ${triage.standingContext}`;
       }
 
       case 'structure_create_delegation_rule': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const rule = await this.getStructure().createDelegationRule(businessId, {
           delegatorId: args.delegatorId,
           delegateId: args.delegateId,
@@ -8983,9 +9057,11 @@ ${triage.standingContext}`;
           reason: args.reason,
         });
         return { id: rule.id, rule };
+              });
       }
 
       case 'structure_update_delegation_rule': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const rule = await this.getStructure().updateDelegationRule(businessId, args.ruleId, {
           scope: args.scope,
           maxTier: args.maxTier,
@@ -8994,6 +9070,7 @@ ${triage.standingContext}`;
           isActive: args.isActive,
         });
         return { id: rule.id, rule };
+              });
       }
 
       default:

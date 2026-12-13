@@ -7,6 +7,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
+import { randomUUID } from 'crypto';
 import { ModuleRef } from '@nestjs/core';
 import type { KeyActionProposal, Prisma } from '@prisma/client';
 import { PrismaService } from '../../../core/prisma/prisma.service';
@@ -27,11 +28,12 @@ import {
 import {
   ActionEnvelopeError,
   HELPDESK_CREATE_TICKET,
-  buildHelpdeskCreateTicketEnvelope,
+  buildCapabilityEnvelope,
   fingerprintEnvelope,
   isBoundaryCapability,
   parseStoredEnvelope,
   type ActionEnvelope,
+  type HelpdeskCreateTicketMaterial,
 } from './action-envelope';
 import {
   CONFIRMATION_TTL_MS,
@@ -129,8 +131,17 @@ export interface TicketOutcome {
   status: string;
 }
 
+export type BoundaryCapabilityExecutor = (
+  businessId: string,
+  capabilityName: string,
+  material: Record<string, unknown>,
+  context: ActionContext,
+) => Promise<unknown>;
+
 export interface AdmissionOutcome {
   actionId: string;
+  capability?: string;
+  result?: unknown;
   ticket: TicketOutcome;
   /** True when the action had already executed and this returned its record. */
   replayed: boolean;
@@ -242,11 +253,29 @@ interface FreshState {
 @Injectable()
 export class KeyActionBoundaryService {
   private readonly logger = new Logger(KeyActionBoundaryService.name);
+  private capabilityExecutor: BoundaryCapabilityExecutor | null = null;
+  /**
+   * One-time private nonces created ONLY inside `admit()` after clearance and
+   * claim succeed, allowing `capabilityExecutor` (which re-enters
+   * `FlowOrchestratorService.executeToolAction` for inline adopted handlers)
+   * to execute the already-cleared capability once without re-entering `admit()`.
+   */
+  private readonly admittedDirectRuns = new Map<string, { businessId: string; capabilityName: string }>();
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(ModuleRef) private readonly moduleRef: ModuleRef,
   ) {}
+
+  /**
+   * Register the domain capability dispatcher (called by FlowOrchestratorService
+   * on module init) so async confirmation and approval paths (`confirmAndExecute`
+   * and `KeyActionProposalService.executeThroughBoundary`) can execute any adopted
+   * capability inside `admit()` using its server-verified frozen ActionEnvelope.
+   */
+  registerCapabilityExecutor(executor: BoundaryCapabilityExecutor): void {
+    this.capabilityExecutor = executor;
+  }
 
   // Resolved at call time, like every other cross-module edge on the tool
   // path: AiModule, KeyAutonomyModule and KeyCortexModule forwardRef each other.
@@ -468,8 +497,19 @@ export class KeyActionBoundaryService {
         });
       }
     } else {
-      const proposalTitle = `Create support ticket: ${envelope.material.title}`;
-      const proposalSummary = envelope.material.description;
+      const materialRecord = envelope.material as Record<string, unknown>;
+      const isTicket = capability.name === HELPDESK_CREATE_TICKET;
+      const ticketMaterial = isTicket ? (envelope.material as HelpdeskCreateTicketMaterial) : null;
+      const proposalTitle = ticketMaterial
+        ? `Create support ticket: ${ticketMaterial.title}`
+        : `Execute ${capability.name}${typeof materialRecord.title === 'string' && materialRecord.title ? `: ${materialRecord.title}` : ''}`;
+      const proposalSummary = ticketMaterial
+        ? ticketMaterial.description
+        : typeof materialRecord.description === 'string'
+          ? materialRecord.description
+          : typeof materialRecord.summary === 'string'
+            ? materialRecord.summary
+            : null;
       const proposalSourceType = this.sourceTypeFor(surface);
       const proposalPayload = { toolName: capability.name, inputPayload: envelope.material };
       const carriesMoney = computeProposalCarriesMoney({
@@ -691,8 +731,9 @@ export class KeyActionBoundaryService {
   // ------------------------------------------------------------------- admit
 
   /**
-   * The claim transaction. The only writer of a SupportTicket for this
-   * capability.
+   * The claim transaction. The only writer of a SupportTicket for
+   * helpdesk_create_ticket, and the atomic claim + clearance gate for every
+   * capability adopted by BOUNDARY_CAPABILITIES (LC-D53a / EG-020).
    */
   async admit(
     businessId: string,
@@ -707,13 +748,24 @@ export class KeyActionBoundaryService {
        * through `executeTool` and the row would otherwise disappear.
        */
       log?: boolean;
+      /**
+       * Domain executor for generalized adopted capabilities (supplied directly
+       * by executeFromTool or resolved via registerCapabilityExecutor for async
+       * confirm / formal approval execution).
+       */
+      executor?: (material: Record<string, unknown>, context: ActionContext) => Promise<unknown>;
     } = {},
   ): Promise<AdmissionOutcome> {
     const startedAt = Date.now();
     // KEY-TOOL-DOMAIN-HIDE (RND-I-KEY-SURFACE I-7): read before the claim; applied to the record below, so an action
     // recorded before its module left this business's sight (a stored proposal) is refused, not executed.
     const sight = await this.toolSight(businessId);
-    let committed: { ticket: TicketOutcome; material: ActionEnvelope['material'] };
+    let committed: {
+      capabilityName: string;
+      ticket: TicketOutcome;
+      result: unknown;
+      material: ActionEnvelope['material'];
+    };
     try {
       committed = await this.prisma.client.$transaction(async (tx) => {
         // 1. The claim. Insert-or-fail on the unique (business, action) key; a
@@ -771,35 +823,6 @@ export class KeyActionBoundaryService {
         }
 
         // 5. The effect, on this transaction.
-        const material = fresh.envelope.material;
-        if (material.contactId) {
-          const contact = await tx.contact.findFirst({
-            where: { id: material.contactId, businessId },
-            select: { id: true },
-          });
-          if (!contact) throw new EffectFailed('The contact for this ticket does not exist in this business');
-        }
-        let ticket: TicketOutcome;
-        try {
-          ticket = await this.helpdesk.createTicketRow(tx, businessId, {
-            title: material.title,
-            description: material.description ?? undefined,
-            contactId: material.contactId ?? undefined,
-            priority: material.priority,
-            source: material.source,
-          });
-        } catch (err: unknown) {
-          // Only a write the database deterministically rejected is a FAILED
-          // outcome. Anything else (a dropped connection, a timeout, the
-          // process dying) says nothing about the action: it rolls back with
-          // the claim and the action stays executable.
-          if (isDeterministicWriteRejection(err)) {
-            throw new EffectFailed(err instanceof Error ? err.message : String(err));
-          }
-          throw err;
-        }
-
-        // 6. Outcome evidence, written with the effect it describes.
         const now = new Date();
         const executedBy = opts.executedBy ?? clearance.approvedBy ?? record.requestedBy ?? 'key_ai';
         const principalChain = {
@@ -811,6 +834,126 @@ export class KeyActionBoundaryService {
           executedFor: clearance.approvedBy ?? record.requestedBy,
           executedBy,
         };
+
+        if (fresh.capability.name === HELPDESK_CREATE_TICKET) {
+          const material = fresh.envelope.material as HelpdeskCreateTicketMaterial;
+          if (material.contactId) {
+            const contact = await tx.contact.findFirst({
+              where: { id: material.contactId, businessId },
+              select: { id: true },
+            });
+            if (!contact) throw new EffectFailed('The contact for this ticket does not exist in this business');
+          }
+          let ticket: TicketOutcome;
+          try {
+            ticket = await this.helpdesk.createTicketRow(tx, businessId, {
+              title: material.title,
+              description: material.description ?? undefined,
+              contactId: material.contactId ?? undefined,
+              priority: material.priority,
+              source: material.source,
+            });
+          } catch (err: unknown) {
+            // Only a write the database deterministically rejected is a FAILED
+            // outcome. Anything else (a dropped connection, a timeout, the
+            // process dying) says nothing about the action: it rolls back with
+            // the claim and the action stays executable.
+            if (isDeterministicWriteRejection(err)) {
+              throw new EffectFailed(err instanceof Error ? err.message : String(err));
+            }
+            throw err;
+          }
+
+          // 6. Outcome evidence, written with the effect it describes.
+          const outcomeEvidence = {
+            v: 1,
+            status: 'SUCCEEDED',
+            capability: fresh.capability.name,
+            fingerprint: fresh.recomputedFingerprint,
+            claimKey,
+            clearance: clearance.basis,
+            entity: { type: 'supportTicket', id: ticket.id },
+            principalChain,
+            committedAt: now.toISOString(),
+          };
+          await tx.keyActionProposal.update({
+            where: { id: actionId },
+            data: {
+              status: 'EXECUTED',
+              approvedBy: principalChain.approvedBy,
+              executedFor: principalChain.executedFor,
+              executedBy,
+              executedAt: now,
+              executionResult: { id: ticket.id, title: ticket.title, status: ticket.status },
+              failureReason: null,
+              outcomeEvidence: outcomeEvidence as unknown as Prisma.InputJsonValue,
+            },
+          });
+          await tx.idempotencyKey.update({
+            where: { businessId_idempotencyKey: { businessId, idempotencyKey: claimKey } },
+            data: {
+              status: 'completed',
+              requestHash: fresh.recomputedFingerprint,
+              response: { actionId, supportTicketId: ticket.id } as Prisma.InputJsonValue,
+            },
+          });
+
+          return {
+            capabilityName: HELPDESK_CREATE_TICKET,
+            ticket,
+            result: { id: ticket.id, title: ticket.title, status: ticket.status },
+            material,
+          };
+        }
+
+        // Generalized adopted capability (LC-D53a / EG-020): execute strictly
+        // with the server-verified frozen material under the atomic claim.
+        const clonedMaterial = structuredClone(fresh.envelope.material as Record<string, unknown>);
+        const execContext: ActionContext = {
+          surface: isExecutionSurface(record.executionSurface) ? record.executionSurface : 'PROPOSAL',
+          principalUserId: record.requestedBy ?? clearance.approvedBy ?? null,
+          actionId,
+          sourceId: record.sourceId,
+          planId: record.planId,
+          planStepId: record.planStepId,
+          sessionId: record.sessionId,
+          correlationId: record.correlationId,
+        };
+        let domainResult: unknown;
+        if (opts.executor) {
+          domainResult = await opts.executor(clonedMaterial, execContext);
+        } else if (this.capabilityExecutor) {
+          const admitNonce = randomUUID();
+          this.admittedDirectRuns.set(admitNonce, { businessId, capabilityName: fresh.capability.name });
+          try {
+            domainResult = await this.capabilityExecutor(businessId, fresh.capability.name, clonedMaterial, {
+              ...execContext,
+              __admitNonce: admitNonce,
+            } as ActionContext);
+          } finally {
+            this.admittedDirectRuns.delete(admitNonce);
+          }
+        } else {
+          throw new EffectFailed(`No capability executor is registered for ${fresh.capability.name}`);
+        }
+
+        const resultObj =
+          domainResult && typeof domainResult === 'object' && !Array.isArray(domainResult)
+            ? (domainResult as Record<string, unknown>)
+            : null;
+        const entityId = typeof resultObj?.id === 'string' ? resultObj.id : actionId;
+        const summaryTicket: TicketOutcome = {
+          id: entityId,
+          title: typeof resultObj?.title === 'string' ? resultObj.title : fresh.capability.name,
+          status: typeof resultObj?.status === 'string' ? resultObj.status : 'EXECUTED',
+        };
+        const safeResult = (() => {
+          try {
+            return JSON.parse(JSON.stringify(domainResult ?? null)) as Prisma.InputJsonValue;
+          } catch {
+            return { id: entityId, capability: fresh.capability.name } as Prisma.InputJsonValue;
+          }
+        })();
         const outcomeEvidence = {
           v: 1,
           status: 'SUCCEEDED',
@@ -818,7 +961,7 @@ export class KeyActionBoundaryService {
           fingerprint: fresh.recomputedFingerprint,
           claimKey,
           clearance: clearance.basis,
-          entity: { type: 'supportTicket', id: ticket.id },
+          entity: { type: fresh.capability.ownerModule, id: entityId },
           principalChain,
           committedAt: now.toISOString(),
         };
@@ -830,7 +973,7 @@ export class KeyActionBoundaryService {
             executedFor: principalChain.executedFor,
             executedBy,
             executedAt: now,
-            executionResult: { id: ticket.id, title: ticket.title, status: ticket.status },
+            executionResult: safeResult,
             failureReason: null,
             outcomeEvidence: outcomeEvidence as unknown as Prisma.InputJsonValue,
           },
@@ -840,52 +983,73 @@ export class KeyActionBoundaryService {
           data: {
             status: 'completed',
             requestHash: fresh.recomputedFingerprint,
-            response: { actionId, supportTicketId: ticket.id } as Prisma.InputJsonValue,
+            response: { actionId, capability: fresh.capability.name, entityId } as Prisma.InputJsonValue,
           },
         });
 
-        return { ticket, material };
+        return {
+          capabilityName: fresh.capability.name,
+          ticket: summaryTicket,
+          result: domainResult,
+          material: fresh.envelope.material,
+        };
       });
     } catch (err: unknown) {
       if (isUniqueViolation(err)) return this.replayOrRefuse(businessId, actionId);
       if (err instanceof AdmissionRefused) throw await this.recordRefusal(businessId, actionId, err);
       if (err instanceof EffectFailed) throw await this.recordFailure(businessId, actionId, err.message);
-      // Anything else (a lost connection, a crash) rolled the claim back with
-      // the rest. Nothing is recorded, so the action is still executable.
+      // Anything else (a lost connection, a crash, or a domain exception) rolled
+      // the claim back with the rest. Nothing is recorded, so the action is still executable.
       throw err;
     }
 
-    // After the commit, never before: an event for a ticket that rolled back
-    // would be an event for a ticket that never existed.
-    try {
-      this.helpdesk.emitTicketCreated(businessId, committed.ticket, {
-        contactId: committed.material.contactId ?? undefined,
-        priority: committed.material.priority,
-      });
-    } catch (err: unknown) {
-      this.logger.warn(`[boundary] supportTicket.created emit failed: ${err instanceof Error ? err.message : String(err)}`);
+    if (committed.capabilityName === HELPDESK_CREATE_TICKET) {
+      const ticketMaterial = committed.material as HelpdeskCreateTicketMaterial;
+      // After the commit, never before: an event for a ticket that rolled back
+      // would be an event for a ticket that never existed.
+      try {
+        this.helpdesk.emitTicketCreated(businessId, committed.ticket, {
+          contactId: ticketMaterial.contactId ?? undefined,
+          priority: ticketMaterial.priority,
+        });
+      } catch (err: unknown) {
+        this.logger.warn(`[boundary] supportTicket.created emit failed: ${err instanceof Error ? err.message : String(err)}`);
+      }
+      const { id, title, status } = committed.ticket;
+      if (opts.log) {
+        this.logExecution(businessId, committed.material, { id, title, status }, Date.now() - startedAt, HELPDESK_CREATE_TICKET);
+      }
+      return { actionId, ticket: { id, title, status }, replayed: false };
     }
 
-    const { id, title, status } = committed.ticket;
-    if (opts.log) this.logExecution(businessId, committed.material, { id, title, status }, Date.now() - startedAt);
-    return { actionId, ticket: { id, title, status }, replayed: false };
+    if (opts.log) {
+      this.logExecution(businessId, committed.material, committed.result, Date.now() - startedAt, committed.capabilityName);
+    }
+    return {
+      actionId,
+      capability: committed.capabilityName,
+      result: committed.result,
+      ticket: committed.ticket,
+      replayed: false,
+    };
   }
 
   /**
    * The supplementary AiExecutionLog row. Best effort, as it is on the tool
-   * path: the outcome evidence written with the ticket is the record.
+   * path: the outcome evidence written with the effect is the record.
    */
   private logExecution(
     businessId: string,
     material: ActionEnvelope['material'],
-    ticket: TicketOutcome,
+    result: unknown,
     durationMs: number,
+    capabilityName: string = HELPDESK_CREATE_TICKET,
   ): void {
     try {
       const log = this.moduleRef.get(AiExecutionLogService, { strict: false });
       void log
-        .logToolExecution(businessId, HELPDESK_CREATE_TICKET, { ...material }, ticket, true, durationMs, {
-          riskTier: this.capabilities.get(HELPDESK_CREATE_TICKET)?.riskTier,
+        .logToolExecution(businessId, capabilityName, { ...(material as Record<string, unknown>) }, result, true, durationMs, {
+          riskTier: this.capabilities.get(capabilityName)?.riskTier,
         })
         .catch((err: unknown) =>
           this.logger.warn(`[boundary] execution log failed: ${err instanceof Error ? err.message : String(err)}`),
@@ -898,13 +1062,31 @@ export class KeyActionBoundaryService {
   /** The claim already exists: return what it recorded, or say why not. */
   private async replayOrRefuse(businessId: string, actionId: string): Promise<AdmissionOutcome> {
     const record = await this.prisma.client.keyActionProposal.findFirst({ where: { id: actionId, businessId } });
-    const result = record?.executionResult as Partial<TicketOutcome> | null | undefined;
-    if (record?.status === 'EXECUTED' && result?.id) {
-      return {
-        actionId,
-        ticket: { id: result.id, title: String(result.title ?? ''), status: String(result.status ?? '') },
-        replayed: true,
-      };
+    const capabilityName = record?.capabilityName ?? record?.toolName ?? HELPDESK_CREATE_TICKET;
+    if (record?.status === 'EXECUTED') {
+      if (capabilityName === HELPDESK_CREATE_TICKET) {
+        const result = record.executionResult as Partial<TicketOutcome> | null | undefined;
+        if (result?.id) {
+          const ticket = { id: result.id, title: String(result.title ?? ''), status: String(result.status ?? '') };
+          return { actionId, ticket, replayed: true };
+        }
+      } else {
+        const resObj =
+          record.executionResult && typeof record.executionResult === 'object' && !Array.isArray(record.executionResult)
+            ? (record.executionResult as Record<string, unknown>)
+            : null;
+        return {
+          actionId,
+          capability: capabilityName,
+          result: record.executionResult,
+          ticket: {
+            id: typeof resObj?.id === 'string' ? resObj.id : actionId,
+            title: typeof resObj?.title === 'string' ? resObj.title : capabilityName,
+            status: typeof resObj?.status === 'string' ? resObj.status : 'EXECUTED',
+          },
+          replayed: true,
+        };
+      }
     }
     throw new ActionNotClearedError(
       'ACTION_ALREADY_RESOLVED',
@@ -963,10 +1145,36 @@ export class KeyActionBoundaryService {
    */
   async executeFromTool(
     businessId: string,
+    capabilityName: typeof HELPDESK_CREATE_TICKET,
+    rawArgs: unknown,
+    ctx?: ActionContext | null,
+  ): Promise<TicketOutcome>;
+  async executeFromTool<T = unknown>(
+    businessId: string,
     capabilityName: string,
     rawArgs: unknown,
     ctx?: ActionContext | null,
-  ): Promise<TicketOutcome> {
+    executor?: (material: Record<string, unknown>, context: ActionContext) => Promise<T>,
+  ): Promise<T>;
+  async executeFromTool(
+    businessId: string,
+    capabilityName: string,
+    rawArgs: unknown,
+    ctx?: ActionContext | null,
+    executor?: (material: Record<string, unknown>, context: ActionContext) => Promise<unknown>,
+  ): Promise<unknown> {
+    const rawNonceCandidate = ctx ? (ctx as unknown as { __admitNonce?: unknown }).__admitNonce : undefined;
+    const rawNonce = typeof rawNonceCandidate === 'string' ? rawNonceCandidate : null;
+    if (rawNonce && executor && capabilityName !== HELPDESK_CREATE_TICKET) {
+      const admitted = this.admittedDirectRuns.get(rawNonce);
+      if (admitted && admitted.businessId === businessId && admitted.capabilityName === capabilityName) {
+        this.admittedDirectRuns.delete(rawNonce);
+        const cleanCtx = { ...ctx } as Record<string, unknown>;
+        delete cleanCtx.__admitNonce;
+        return executor((rawArgs ?? {}) as Record<string, unknown>, cleanCtx as unknown as ActionContext);
+      }
+    }
+
     const context: ActionContext = ctx && isExecutionSurface(ctx.surface) ? ctx : { surface: 'UNDECLARED' };
 
     if (context.actionId) {
@@ -975,16 +1183,20 @@ export class KeyActionBoundaryService {
       const outcome = await this.admit(businessId, context.actionId, {
         executedBy: context.principalUserId ?? null,
         expectedArgs: rawArgs,
+        executor,
       });
-      return outcome.ticket;
+      return capabilityName === HELPDESK_CREATE_TICKET ? outcome.ticket : outcome.result;
     }
 
     const prepared = await this.prepare(businessId, capabilityName, rawArgs, context);
     if (!prepared.actionId || !(prepared.disposition === 'CLEARABLE' || prepared.resumable)) {
       throw this.notCleared(prepared);
     }
-    const outcome = await this.admit(businessId, prepared.actionId, { executedBy: context.principalUserId ?? null });
-    return outcome.ticket;
+    const outcome = await this.admit(businessId, prepared.actionId, {
+      executedBy: context.principalUserId ?? null,
+      executor,
+    });
+    return capabilityName === HELPDESK_CREATE_TICKET ? outcome.ticket : outcome.result;
   }
 
   /**
@@ -999,12 +1211,13 @@ export class KeyActionBoundaryService {
   notCleared(prepared: PreparedAction): ActionNotClearedError {
     const { requirement } = prepared;
     const code: ActionRefusalCode = requirement.kind === 'DENY' ? requirement.code : 'CONTROL_EVIDENCE_REQUIRED';
+    const subject = prepared.capability === HELPDESK_CREATE_TICKET ? 'this ticket' : `this action (${prepared.capability})`;
     const message =
       requirement.kind === 'DENY'
         ? `Not executed: ${requirement.reason}`
         : requirement.kind === 'HUMAN_APPROVAL'
-          ? `Not executed: this ticket has been sent for approval (proposal ${prepared.actionId}). ${requirement.reason}`
-          : `Not executed: this ticket needs confirmation before it is created (action ${prepared.actionId}). ${requirement.reason}`;
+          ? `Not executed: ${subject} has been sent for approval (proposal ${prepared.actionId}). ${requirement.reason}`
+          : `Not executed: ${subject} needs confirmation before it is created (action ${prepared.actionId}). ${requirement.reason}`;
     return new ActionNotClearedError(code, message, prepared.actionId, prepared.disposition, requirement);
   }
 
@@ -1060,7 +1273,12 @@ export class KeyActionBoundaryService {
 
   private buildEnvelope(businessId: string, capability: CapabilityDefinition, rawArgs: unknown): ActionEnvelope {
     try {
-      return buildHelpdeskCreateTicketEnvelope({ businessId, capabilityVersion: capability.version, rawArgs });
+      return buildCapabilityEnvelope({
+        capability: capability.name,
+        businessId,
+        capabilityVersion: capability.version,
+        rawArgs,
+      });
     } catch (err: unknown) {
       if (err instanceof ActionEnvelopeError) throw new BadRequestException(err.message);
       throw err;
