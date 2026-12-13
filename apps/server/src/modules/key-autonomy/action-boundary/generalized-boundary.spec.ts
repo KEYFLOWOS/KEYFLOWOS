@@ -141,9 +141,14 @@ describe('KeyActionBoundaryService generalized execution (LC-D53a / EG-020)', ()
           }
           return null;
         }),
-        create: vi.fn(async ({ data }: { data: Omit<MockProposalRow, 'id'> }) => {
+        create: vi.fn(async ({ data }: { data: Record<string, unknown> }) => {
           seq += 1;
-          const row: MockProposalRow = { id: `act_${seq}`, ...data };
+          const row: MockProposalRow = {
+            businessId: String(data.businessId ?? ''),
+            status: String(data.status ?? 'PENDING'),
+            ...data,
+            id: `act_${seq}`,
+          };
           proposals.set(row.id, row);
           return row;
         }),
@@ -164,7 +169,10 @@ describe('KeyActionBoundaryService generalized execution (LC-D53a / EG-020)', ()
         findUnique: vi.fn(async () => ({ id: 'm_1', role: 'OWNER', maxApprovalTier: 3, permissionScopes: null })),
       },
       $queryRaw: vi.fn(async () => []),
-      $transaction: vi.fn(async <T>(fn: (client: typeof tx) => Promise<T>) => fn(tx)),
+    };
+    const txWithTrx = {
+      ...tx,
+      $transaction: vi.fn(async <T>(fn: (client: typeof tx) => Promise<T>): Promise<T> => fn(tx)),
     };
 
     const caps = new CapabilityContractService();
@@ -187,7 +195,7 @@ describe('KeyActionBoundaryService generalized execution (LC-D53a / EG-020)', ()
       },
     };
     const boundary = new KeyActionBoundaryService(
-      { client: tx } as unknown as PrismaService,
+      { client: txWithTrx } as unknown as PrismaService,
       moduleRef as unknown as ModuleRef,
     );
     (boundary as unknown as { toolSight: () => Promise<{ refusal: () => null }> }).toolSight = async () => ({

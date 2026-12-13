@@ -1145,6 +1145,19 @@ export class KeyActionBoundaryService {
    */
   async executeFromTool(
     businessId: string,
+    capabilityName: typeof HELPDESK_CREATE_TICKET,
+    rawArgs: unknown,
+    ctx?: ActionContext | null,
+  ): Promise<TicketOutcome>;
+  async executeFromTool<T = unknown>(
+    businessId: string,
+    capabilityName: string,
+    rawArgs: unknown,
+    ctx?: ActionContext | null,
+    executor?: (material: Record<string, unknown>, context: ActionContext) => Promise<T>,
+  ): Promise<T>;
+  async executeFromTool(
+    businessId: string,
     capabilityName: string,
     rawArgs: unknown,
     ctx?: ActionContext | null,
