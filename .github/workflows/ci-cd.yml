@@ -981,6 +981,31 @@ jobs:
       - name: Run harvester unit tests
         run: python -m unittest scripts/intelligence/test_project_thread_harvester.py
 
+  # RR-ARCH-SCAN-CI (Step 7, P3 gate — D-261, D-262, D-22): run the stdlib
+  # Python architecture scanners into a temp dir and publish the map diff to
+  # the job summary. Report-only: writes nothing to the repo and blocks nothing.
+  architecture-scan-diff:
+    name: Architecture Scanner Diff (Report-Only)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Run architecture scanner diff unit tests
+        run: python -m unittest scripts/ci/test_arch_scan_diff.py
+
+      - name: Run deterministic architecture scanners (report-only)
+        run: bash scripts/ci/arch-scan-diff.sh
+
   # Production deployment (commented out until configured)
   # deploy:
   #   name: Deploy to Production
@@ -1039,7 +1064,7 @@ jobs:
   ci-verdict:
     name: CI verdict (gating jobs)
     runs-on: ubuntu-latest
-    needs: [lint-and-typecheck, lint, security-scan, build-server, build-web, e2e-mocked, test-server, test, test-proofs, test-web-api, gate-ledgers, test-python-harvester]
+    needs: [lint-and-typecheck, lint, security-scan, build-server, build-web, e2e-mocked, test-server, test, test-proofs, test-web-api, gate-ledgers, test-python-harvester, architecture-scan-diff]
     if: always()
     steps:
       - name: Red unless every gating job succeeded
@@ -1066,5 +1091,6 @@ jobs:
           test-web-api=${{ needs.test-web-api.result }}
           gate-ledgers=${{ needs.gate-ledgers.result }}
           test-python-harvester=${{ needs.test-python-harvester.result }}
+          architecture-scan-diff=${{ needs.architecture-scan-diff.result }}
           RESULTS
           exit "$verdict"
