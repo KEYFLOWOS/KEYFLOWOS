@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L169",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-25-4012.00-L169r2.json",
+  "sha256": "a1627b0e309b63f982c912cacc5bbf49da9c38f536c6bf7dbde3cf7a75752ba3"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "32811b1db0e6dd36d1b2a1f6320d553326f96b13657da8eb8e9bc75a29b54d2c"
+ },
+ "priorReview": {
+  "file": "review/REVIEW-25-4012.00-L169-reviewer-sonnet-L169.json",
+  "sha256": "2658d10492a666c370529fcee896f6e4f58a342a7d2fbd570f846123395082ad",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both r2 payloads and followups-r2.json matched the coordinator's before reading; lean_check prints LEAN_OK on both r2 files. r1 to r2 diffed by script over every leaf field: every difference is listed in revision.changes (nothing else changed) except one unlisted stale pointer noted below. origin/main unchanged at 0b865920e5, so all r1-verified cites stand. 25-4012.00 delta, checked fully. (1) Row 1645 partial to missing: now agrees with certified L153r2 22418 and 22420 (both missing, confirmed in the certified file); it names L027r2 4580 (partial on the composer and a contact note) and explains why it follows the nearer L153r2 rows; the 'Not held' list and the cites are unchanged; the r1 reverse-check sentence is gone; followUp adds 'answering: not drafted'. Counts recomputed by script: 15 rows, 0 covered, 5 partial (1644, 1648, 1654, 1656, 1653), 10 missing; scopeStatement and productGapsNote say the same, the shared-workaround sentence now counts the catalogue entry in 1644 only. (2) Row 1656 stays partial and names L109 17694 (partial) and L014r2 11306 (missing) with an accurate reason; its followUp now points to points (3) and (5) of the new row, which is right (point (2) was the location history). (3) L167 now cited as lean-L167/followups-r2.json (point (c) identical, confirmed) and the L145 amendment described as a firm's in-house library. (4) Every r1 reference to the amendment was repointed to FU-ATLAS-COLLECTION-REGISTER (followUp of 18641, 1644, 1645, 1648, 1656; toolsNote; records[0] and [4]; approvals[1] and [2]; ownedEventsNote; productGapsNote); the only CONSIGNMENT-OUT mentions left are legitimate (L093 as the artist's side; point (5) show-or-fair of L093 beside point (4); the r1 history). NEW ROW FU-ATLAS-COLLECTION-REGISTER: (a) no existing home: I reran the author's exact search over every rows and amends* entry of all follow-up files including L170, lean-L001r2 and the research drafts: accession, deaccession, provenance, 'object[ -]register' and 'collection[ -]register' find none; museum finds only the L167 and L170 PUBLIC-BODY-SCOPE amendments; catalogu (13 entries), collections? (26) and collector (10) give exactly the entry lists the author names, none an object register (the one extra collections? hit I found, a L026 notDrafted entry on tax collection, is also not a home); WORK-LEDGER (106/361/171) finds none of those terms. (b) Sourcing: it names no heritage, export or cultural-property law and says whether any T&T rule applies is UNVERIFIED (counsel); no statute, body or standard is named. (c) The owner ruling is framed as a question ('whether a private museum, a gallery that keeps a collection, an organisation's own collection and a private collector are in v1's audience'), asked in this row and said to be asked in no earlier draft, which is true (the L093 ruling asks only about artists selling through galleries, and L145 asks about a firm's in-house library). (d) It names L003 EQUIPMENT-REGISTER with the L084 location-history amendment (point (1), checked) and says how an object register differs, RENTAL-AGREEMENT (L007, L026, L011, L153), ITEM-CUSTODY, ITEM-VALUATION, PRODUCT-MEDIA, CONSIGNMENT-OUT point (5), AGENCY-SALE, and L034 COLLECTION-CASE as debt collection (checked). Today-on-the-pin cites and the 0-line search counts are unchanged from r1 and reproduce. The new-row shape matches the other drafts (lane, size, priority P3, rnd, status todo). The 'loan.' prefix wording is as in r1.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Rating change 1645 partial to missing is correct and consistent with L153r2 22418 and 22420. 1656 stays partial consistently with L109 17694. FU-ATLAS-COLLECTION-REGISTER is a sound new row (right home, nothing existing covers it, owner question open, no unsourced law), and the dossier points at it consistently. The CONSIGNMENT-OUT amendment is withdrawn cleanly; no amendment of L093 remains in followups-r2.json.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "checkedAgainst says the L170 follow-up file was 'written while this revision ran and not yet reviewed' and 'lean-L171 held no follow-up file'; both are true as read (L171 has a dossier but no followups file), but they will go stale once L170 is recorded. Also the timing.finalCheckUtc note inside the r2 dossier still describes the r1 amendment wording. Neither affects any claim.",
+   "fix": "none needed."
+  }
+ ]
+}

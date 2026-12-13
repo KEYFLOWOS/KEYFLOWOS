@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A184-r1",
+  "ledgerSequence": "A184",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L169",
+  "timestampUtc": "2026-12-13T03:10:25Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L169",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-5044.00",
+    "25-4012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-5044.00",
+      "title": "Loading and Moving Machine Operators, Underground Mining",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L169r2",
+      "authorBatch": "L169",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-5044.00-L169r2.json",
+        "sha256": "c2b0a913d4b6314dd28e4697df3d03883c25189edf699b1339d44ebd122c14b9",
+        "bytes": 87393,
+        "driveFileId": "1KQizQqdOezOGQCmMiNVXhlNK43QNnuWg",
+        "receiptFile": "LEAN-47-5044.00-L169r2-receipt.json",
+        "receiptSha256": "125534dc19f09cee1ff19e6eac7d1a1543154dc7a1247098ec1ee9f8c70b6cb7",
+        "receiptDriveFileId": "1ksSqAFI8Owtsrmi989mBDEHo7Jn-9JNo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L169",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-5044.00-L169r2-reviewer-sonnet-L169.json",
+        "sha256": "ff859dc0b378e718a7dbb43875fe020b38ee0e8c283c5aba67b2f33ebcf57d02",
+        "branchPath": "reviews/LEAN/REVIEW-47-5044.00-L169r2-reviewer-sonnet-L169.json",
+        "driveFileId": "1bA57wPw1oOx-iipMdft8cFPui6H6I49L",
+        "receiptSha256": "362ae139e297db8699dc07bfc816b88af47e99800f48e983e905805eb620f592",
+        "receiptDriveFileId": "1VjgH-fKlwzGXoNcGlzpGPWuPZORdZo0c",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 40.5, relevance.csv:770). The r1 payload (LEAN-47-5044.00-L169.json, sha256 5af344250fb8c372e6d9da4c5b467b882ce2e38a07ac3214845df71cf3d879b4, by author-L169, not certified and not uploaded) passed review first time with minor findings. Why r2: row 23509 (read written instructions or confer with supervisors about schedules and materials to be moved) was rated missing without reconciling the certified partial L140r2 row 9867 (talk to clients and study instructions to establish work requirements, partial on the agreed-scope record). The r2 change (revision {of L169, r 2}, pin unchanged at KEYFLOWOS 0b865920e5): row 23509 stays missing and now names L140r2 9867, with the reason that the operator receives the shift's instructions and keeps no record of agreed scope; the SITE-DIARY citations (records[2].basis, followUp of rows 23498, 15194 and 23502, approvals[1].product) now name followups-r2.json. Ratings are unchanged. The same reviewer rechecked r2 (leaf-field diff against r1 by script, origin/main still 0b865920e5) and passed it; its r2 minor stands open: productGapsNote still says \"This batch's followups.json amends one draft for this dossier\" rather than followups-r2.json, an unlisted stale pointer (the SITE-DIARY amendment it names is in both files, r2 adding only the PROGRESS-CLAIM clause). Rated set: all 25 tasks (task_statements.csv:14709-14733): 15 Core and 10 Supplemental. The two partials, 15194 (observe and record car numbers, carriers, customers, tonnages, grades) and 23502 (maintain records of materials moved), are the record duties themselves, kept in part as free text and decimal invoice lines, as certified L140r2 9872 and L137r2 11380. Gaps (from the r2 dossier): 0 covered; 2 partial (15194, 23502); 23 missing (23501, 23498, 15183, 15184, 23496, 23506, 23499, 15185, 15186, 23495, 15187, 15188, 23504, 23503, 15189, 15190, 23505, 15191, 15193, 23500, 23509, 23497, 23508). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L169r2 (the r1 payload declared author-L169), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-5044.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 23509 not naming L140r2 9867; the SITE-DIARY amendment's point (3) not naming L061 FU-ATLAS-PROGRESS-CLAIM) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog; its other minor (reverse test of the partials) asked for no change.",
+          "Reviewer minor on r2 (open, not held): productGapsNote still points at 'followups.json' rather than followups-r2.json, a stale pointer not listed in revision.changes; the substance (one amendment, L061 SITE-DIARY) is right. Payload not edited."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-5044.00-L169-reviewer-sonnet-L169.json",
+          "result": "PASS",
+          "sha256": "9686bd8f4aaa84e0999951582cca79e980c7fc6be6f70bfca24e34090605da2d",
+          "payloadSha256": "5af344250fb8c372e6d9da4c5b467b882ce2e38a07ac3214845df71cf3d879b4",
+          "branchPath": "reviews/LEAN/REVIEW-47-5044.00-L169-reviewer-sonnet-L169.json",
+          "driveFileId": "1A7OmsNeCO-lpZM_9mi0h1iQtbCgXiiDs",
+          "receiptSha256": "e88a7473ffbc96370a87e9c4f60d81dd05cbb6f2556ff19a8663b5e3016f2679",
+          "receiptDriveFileId": "1TCgCK91vahjLSVygPWS96vOqc6Bb8oI-",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-5044.00-L169r2-reviewer-sonnet-L169.json",
+          "result": "PASS",
+          "sha256": "ff859dc0b378e718a7dbb43875fe020b38ee0e8c283c5aba67b2f33ebcf57d02",
+          "payloadSha256": "c2b0a913d4b6314dd28e4697df3d03883c25189edf699b1339d44ebd122c14b9"
+        }
+      }
+    },
+    {
+      "id": "25-4012.00",
+      "title": "Curators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L169r2",
+      "authorBatch": "L169",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-25-4012.00-L169r2.json",
+        "sha256": "a1627b0e309b63f982c912cacc5bbf49da9c38f536c6bf7dbde3cf7a75752ba3",
+        "bytes": 79100,
+        "driveFileId": "154JQ0LFQuu113OIdemijm2NCeCmtjeOk",
+        "receiptFile": "LEAN-25-4012.00-L169r2-receipt.json",
+        "receiptSha256": "b97c5e0bb63c7cb54930d1c06530fb55aca9d0b756d7ce8cb2a507bdd34aab29",
+        "receiptDriveFileId": "1JOWAVU6v3mPXXGqk7M9HSmVZRjCW5opZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L169",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-4012.00-L169r2-reviewer-sonnet-L169.json",
+        "sha256": "45a6570946a116628df74419630d0c630b842d19c1b08845b961960213a29950",
+        "branchPath": "reviews/LEAN/REVIEW-25-4012.00-L169r2-reviewer-sonnet-L169.json",
+        "driveFileId": "1oLfF7hWmdUI06WUt0yXfmJ18uxRIuRVJ",
+        "receiptSha256": "6b022062f65457d95532653902fd345239828ad5fbfc68ec878cd9e32609aedb",
+        "receiptDriveFileId": "1h-WZFvCOuFt_anLCSIN9ilChaL05gic6",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 40.4, relevance.csv:357). The r1 payload (LEAN-25-4012.00-L169.json, sha256 5ec3b3de2070e5ea4192d4a1afc498499b14aa4c3eee7b6b79fc4f02b0630b20, by author-L169, not certified and not uploaded) passed review first time with minor findings. Why r2: row 1645 (provide information from holdings to curators and the public) was partial against the certified L153r2 rows 22418 and 22420, both missing; row 1656 (arrange insurance for loaned objects) cited no precedent; the L167 reference pointed at the superseded r1 lean-L167/followups.json. The r2 change (revision {of L169, r 2}, pin unchanged at KEYFLOWOS 0b865920e5): row 1645 is now MISSING, matching L153r2 22418 and 22420 (answering enquiries is help given to the enquirer), and names the certified partial L027r2 4580 with why it was not followed (this row follows the nearer L153r2 rows); row 1656 stays partial, agreeing with L109 17694 (the institution's own policy, kept in part) and saying why it differs from L014r2 11306 (a policy on a customer's property); L167 is cited as lean-L167/followups-r2.json (A182); the object register moves from an amendment of L093 FU-ATLAS-CONSIGNMENT-OUT to the new draft FU-ATLAS-COLLECTION-REGISTER, and every dossier reference is repointed to it. Counts went from 0/6/9 (r1) to 0/5/10. Rated for a small private museum and gallery (D-263 wedge); public museums go to point (c) of the L167 PUBLIC-BODY-SCOPE amendment; no statute, body or standard is named (ttNote and licensing UNVERIFIED). The same reviewer rechecked r2 (leaf-field diff against r1 by script, origin/main still 0b865920e5; counts recomputed by script) and passed it. Rated set: all 15 tasks (task_statements.csv:7278-7292): 12 Core and 3 Supplemental. Gaps (from the r2 dossier): 0 covered; 5 partial (1644, 1648, 1654, 1656, 1653); 10 missing (18641, 1649, 1645, 1655, 1646, 18642, 1652, 1647, 1651, 1657). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L169r2 (the r1 payload declared author-L169), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 25-4012.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 1645 partial against missing L153r2 22418/22420; row 1656 citing no precedent; the stale L167 cite; the L145 paraphrase; the CONSIGNMENT-OUT amendment as a home acceptable but not ideal, not naming L003 EQUIPMENT-REGISTER and L084, and saying the museum audience question was already asked) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog; the 'loan.' prefix wording minor asked for no change.",
+          "Reviewer minor on r2 (no fix needed): checkedAgainst says the L170 follow-up file was written while this revision ran and not yet reviewed and that lean-L171 held no follow-up file, true as read but will go stale once L170 is recorded; timing.finalCheckUtc inside the r2 dossier still describes the r1 amendment wording. Neither affects any claim."
+        ],
+        "priorReview": {
+          "file": "REVIEW-25-4012.00-L169-reviewer-sonnet-L169.json",
+          "result": "PASS",
+          "sha256": "2658d10492a666c370529fcee896f6e4f58a342a7d2fbd570f846123395082ad",
+          "payloadSha256": "5ec3b3de2070e5ea4192d4a1afc498499b14aa4c3eee7b6b79fc4f02b0630b20",
+          "branchPath": "reviews/LEAN/REVIEW-25-4012.00-L169-reviewer-sonnet-L169.json",
+          "driveFileId": "1PiKBVSh-L7Elkhjob4Iw_nlYUQGSfluL",
+          "receiptSha256": "0738bf0acfcf869b6eb93c62021c243c3ac3a25f936eb1b28619de7215487368",
+          "receiptDriveFileId": "13JUAbFhDVAGlbrlkZYwG6EWBsUyLgkbC",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-4012.00-L169r2-reviewer-sonnet-L169.json",
+          "result": "PASS",
+          "sha256": "45a6570946a116628df74419630d0c630b842d19c1b08845b961960213a29950",
+          "payloadSha256": "a1627b0e309b63f982c912cacc5bbf49da9c38f536c6bf7dbde3cf7a75752ba3"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L169-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L169; supersedes followups.json)",
+    "sha256": "32811b1db0e6dd36d1b2a1f6320d553326f96b13657da8eb8e9bc75a29b54d2c",
+    "driveFileId": "1IBuZVAIx0EZda2CQnY7iqAt27k55vz07",
+    "receiptSha256": "b213f8e670ff5f7b12b7d73666b2dd44cc7d1c7a69761113a418fe0c69fa9713",
+    "receiptDriveFileId": "17m2YGT41SsbTl7iW0lM9St3RJcR5jUjO",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE NEW follow-up row and ONE AMENDMENT, accepted by the reviewer. NEW ROW FU-ATLAS-COLLECTION-REGISTER (drafted in L169; lane both, size M, P3, status todo): an object register for a collection a private museum, a gallery, an organisation or a collector keeps and does not sell: (1) accession number, object, maker, date, acquisition and title, status; (2) location per object with its history, and dated condition reports; (3) loans in and out with the agreed insurance value and who insures; (4) an exhibition as a list of objects; (5) a dated valuation per object; (6) deaccession with reason, approval and destination. It names L003 FU-ATLAS-EQUIPMENT-REGISTER and the L084 location-history amendment (lean-L084/followups-r2.json, point (1)) and says how an object register differs, and asks the owner, here and in no earlier draft, whether private museums, galleries keeping a collection, organisations' own collections and private collectors are in v1's audience. The reviewer reproduced its exact search (accession, deaccession, provenance, 'object[ -]register', 'collection[ -]register' over every rows and amends* entry of every follow-up file, and WORK-LEDGER 106/361/171) and found no existing home. It replaces the r1 amendment of FU-ATLAS-CONSIGNMENT-OUT (L093), which r2 withdrew; no L093 amendment remains in followups-r2.json. AMENDMENT of FU-ATLAS-SITE-DIARY (L061 followups-r3.json, with the L087 and L111 amendments) for 47-5044.00: (1) a load tally per shift and loading point (car or unit number, carrier, customer, tonnage weighed or counted, grade and condition); (2) totals per shift, machine and customer agreed with the client and then fixed; (3) invoice lines by the tonne filled from the agreed totals, naming L061 FU-ATLAS-PROGRESS-CLAIM (lean-L061/followups-r3.json, point (2)) beside point (3). Public museums go to point (c) of the L167 FU-ATLAS-PUBLIC-BODY-SCOPE amendment (lean-L167/followups-r2.json), referenced only. No heritage, export or cultural-property law, mining regulator or standard is named (UNVERIFIED).",
+      "Recorder note: the r1 review of 25-4012.00 said a collection register would be a cleaner home 'though the owner has said no new row'; the review cites no ruling for that remark. The row was drafted at the coordinator's r2 request (fix (6)) and accepted by the r2 reviewer; it is a DRAFT only, not filed on KEYFLOWOS main, and leaves the audience question to the owner.",
+      "followups-r2.json (author-L169r2) supersedes the r1 followups.json (sha256 a93fcd9540508bacca1e15cca15993fbd443b0725a6a14f959124a1527566288) and is recorded as LEAN-L169-followups.json; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 0b865920e5 (origin/main at writing, PR #587). r1 payload sha256: 47-5044.00 5af344250fb8c372e6d9da4c5b467b882ce2e38a07ac3214845df71cf3d879b4, 25-4012.00 5ec3b3de2070e5ea4192d4a1afc498499b14aa4c3eee7b6b79fc4f02b0630b20; r1 followups.json a93fcd9540508bacca1e15cca15993fbd443b0725a6a14f959124a1527566288."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:770 and :357); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review with minors and were corrected as r2 (each r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L169 (r1 payloads and followups.json) and author-L169r2 (as each r2 payload and followups-r2.json declares authorSession, recorded as found); reviewer reviewer-sonnet-L169 (claude-sonnet-5-5); recorder recorder-L169. No session is two of these.",
+    "47-5044.00: 25 rows (15 Core, 10 Supplemental); 0 covered, 2 partial (15194, 23502), 23 missing; row 23509 stays missing and names L140r2 9867. 25-4012.00: 15 rows (12 Core, 3 Supplemental); 0 covered, 5 partial (1644, 1648, 1654, 1656, 1653), 10 missing; row 1645 partial to missing (L153r2 22418, 22420), counts 0/6/9 (r1) to 0/5/10.",
+    "ONE NEW follow-up row and ONE AMENDMENT, accepted by the reviewer. NEW ROW FU-ATLAS-COLLECTION-REGISTER (drafted in L169; lane both, size M, P3, status todo): an object register for a collection a private museum, a gallery, an organisation or a collector keeps and does not sell: (1) accession number, object, maker, date, acquisition and title, status; (2) location per object with its history, and dated condition reports; (3) loans in and out with the agreed insurance value and who insures; (4) an exhibition as a list of objects; (5) a dated valuation per object; (6) deaccession with reason, approval and destination. It names L003 FU-ATLAS-EQUIPMENT-REGISTER and the L084 location-history amendment (lean-L084/followups-r2.json, point (1)) and says how an object register differs, and asks the owner, here and in no earlier draft, whether private museums, galleries keeping a collection, organisations' own collections and private collectors are in v1's audience. The reviewer reproduced its exact search (accession, deaccession, provenance, 'object[ -]register', 'collection[ -]register' over every rows and amends* entry of every follow-up file, and WORK-LEDGER 106/361/171) and found no existing home. It replaces the r1 amendment of FU-ATLAS-CONSIGNMENT-OUT (L093), which r2 withdrew; no L093 amendment remains in followups-r2.json. AMENDMENT of FU-ATLAS-SITE-DIARY (L061 followups-r3.json, with the L087 and L111 amendments) for 47-5044.00: (1) a load tally per shift and loading point (car or unit number, carrier, customer, tonnage weighed or counted, grade and condition); (2) totals per shift, machine and customer agreed with the client and then fixed; (3) invoice lines by the tonne filled from the agreed totals, naming L061 FU-ATLAS-PROGRESS-CLAIM (lean-L061/followups-r3.json, point (2)) beside point (3). Public museums go to point (c) of the L167 FU-ATLAS-PUBLIC-BODY-SCOPE amendment (lean-L167/followups-r2.json), referenced only. No heritage, export or cultural-property law, mining regulator or standard is named (UNVERIFIED).",
+    "Recorder note: the r1 review of 25-4012.00 said a collection register would be a cleaner home 'though the owner has said no new row'; the review cites no ruling for that remark. The row was drafted at the coordinator's r2 request (fix (6)) and accepted by the r2 reviewer; it is a DRAFT only, not filed on KEYFLOWOS main, and leaves the audience question to the owner.",
+    "followups-r2.json (author-L169r2) supersedes the r1 followups.json (sha256 a93fcd9540508bacca1e15cca15993fbd443b0725a6a14f959124a1527566288) and is recorded as LEAN-L169-followups.json; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 0b865920e5 (origin/main at writing, PR #587). r1 payload sha256: 47-5044.00 5af344250fb8c372e6d9da4c5b467b882ce2e38a07ac3214845df71cf3d879b4, 25-4012.00 5ec3b3de2070e5ea4192d4a1afc498499b14aa4c3eee7b6b79fc4f02b0630b20; r1 followups.json a93fcd9540508bacca1e15cca15993fbd443b0725a6a14f959124a1527566288."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 336,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A183-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 338
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

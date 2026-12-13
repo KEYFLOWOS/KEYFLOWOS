@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L169",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5044.00-L169.json",
+  "sha256": "5af344250fb8c372e6d9da4c5b467b882ce2e38a07ac3214845df71cf3d879b4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a93fcd9540508bacca1e15cca15993fbd443b0725a6a14f959124a1527566288"
+ },
+ "result": "PASS",
+ "checked": "47-5044.00 (loading and moving machine operators, underground mining). (1) Hashes of both payloads and followups.json match the brief; lean_check LEAN_OK. (2) O*NET by script against the pinned CSVs: all 25 tasks (15 Core 14709-14723, 10 Supplemental 14724-14733, Incumbent 08/2022), every task text, every IM value and both row numbers (the IM rows are an exact nine-line progression 129078 to 129294), ties and file order, all 51 'above N' rank statements, the 5 tool rows 29322/29324/29325/29328/29329 with category and example, the 9-row count, 4 Hot and 0 In Demand, description at occupation_data.csv:770, no emerging_tasks row, relevance.csv:770 (score 40.5, tier B). (3) Product on origin/main 0b865920e5 (git fetch origin main shows it unchanged, PR #587): all 149 distinct path:line cites resolve and I read about 90 of them with git show or the git archive extract, including bookings controller/service (notes, complete, 42-day rebook, clash check with service as resource, completion invoice at quantity 1, booking.* emitters), commerce (convert quote, public accept, invoices, Gmail send at revenue write), calendar dialog and Mark done, CRM notes and nine custom-field types, Asset Registry panel/service/controller, document generator at operations write, approval types and levels, Staff preset, nav-config doors, v1-modules.ts ranges (Time tracking, Fixed assets, Projects, Procurement, Suppliers, Portal are deferred and not counted as coverage), revenue-reporting PAID-only by-product, document-amounts and invoices/new decimal quantity, schema.prisma models. (4) Absolute-word scan: 99 'no/only/none/nothing' sentences extracted by script and about 40 read against code, including the staff-less booking claim (public page only, in-app form needs staff, booking-form.tsx:245), 'nothing requires an approval', 'no field holds a weight or unit' (Product 3470-3524 and InventoryStock have none), 'paid invoices only', 'no booking path takes stock out'. (5) Every search count reproduced by script on the git grep corpus: 858,597 lines; 0 lines for underground, shuttle cars, conveyor, ore, coal, tonnage, tonnes, crusher, scraper, muck, haul, quarr, gravel, rock; mining 2, mines 49, hopper 1, hoist 1, loaders 12 each read; WORK-LEDGER 106/361/171 rows with no hit; BUILD-MAP and PROGRAMME-PLAN searches; the L033 amendment search; the onboarding matcher replay of the 8 mining phrases (all fall to Consulting). (6) Ratings: forward and reverse tests on the two partials (15194, 23502) against L140r2 9872 and L137r2 11380 (both certified partial, cited as stated) and on the 23 missing rows against L158r2 (9910, 9920, 23491 partial; physical acts missing), L166r2, L140r2 and L137r2 11383; precedents 13781, 2983, 9858, 24020, 17101, 21278, 15823, 13884, 17521 all exist with the status cited. Counts 0/2/23 reproduce. (7) roleAccess (no operator or other role uses the generator without operations write), approvals, ownedEvents ('booking.' only, all emitted on v1 paths), licensing and ttNote (no statute, body or standard named, all UNVERIFIED). (8) Follow-ups: the L061 FU-ATLAS-SITE-DIARY amendment (see finding). Follow-ups (followups.json, sha256 a93fcd95...): no new row, two amendments, as the brief says. Every search claim reproduced: WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue; museum, curat, galler, exhibit, accession, artwork, mines, mining, underground, tonnage, tonnes, tally, consign, heritage find no row; provenance finds only OQ-STATE-24), BUILD-MAP-001.md and PROGRAMME-PLAN-001.json (0 lines; 'mines' 1 line at BUILD-MAP-001.md:448), and the batch-folder searches across the latest followups of all 170 batch folders and all 270 files (museum only the L167 amendment; curator, accession, provenance, replica, tonnage, deaccession, condition report none; tonnes only L111 and L137; mine car only L121; underground only L111; gallery five rows as stated), also across the amendsL00xDrafts keys. Every draft and amendment named exists in the batch and file named (46 checked by script). ",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified clean: every O*NET fact, all 25 ratings (0 covered, 2 partial 15194 and 23502, 23 missing) and their precedent rows, all counts and search claims (858,597 lines, 49 'mine' lines, the L033 amendment search, the WORK-LEDGER and plan searches), the matcher replay, roleAccess (no generator use without operations write), approvals and filing levels, ownedEvents ('booking.' emitted by bookings.service.ts:691, 713, 735, 760, 1939), and the staff-less booking caveat (public page only; in-app form needs staff). No 'only/no/none/nothing' claim I tested is contradicted by v1. No statute, body, standard or licence is named; ttNote and licensing are UNVERIFIED. origin/main is still 0b865920e5, so no cited file moved.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rating consistency on 23509 (read written instructions or confer with supervisors about schedules and materials to be moved): rated missing on L135r2 13884 (confer with customers, read work orders). The certified L140r2 row 9867 (talk to clients and study instructions, plans or diagrams to establish work requirements) is partial on the agreed-scope record. The dossier's reason (the schedule is the supervisor's, which the operator reads) and the brief's attending-or-conferring rule make missing correct here, but the opposite precedent 9867 is not named or reconciled.",
+   "fix": "Optionally name L140r2 9867 in the 23509 row and say why it does not apply (the operator keeps no scope record)."
+  },
+  {
+   "severity": "minor",
+   "text": "Reverse test passed for the two partials: 15194 and 23502 are the record duties themselves (L140r2 9872 partial on free-text records of material used; L137r2 11380 partial on documenting quantity) and the pages cited do hold part (booking notes, contact note, calendar event, decimal invoice line, Revenue by Service/Product with units, PAID invoices only). 23503 is correctly not 11383 (weighing to protect the machine, not to keep a record). No missing row names a duty whose own record a v1 page keeps.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json SITE-DIARY amendment (L061 draft, L087 and L111 amendments; draftBatch cites followups-r3.json, the latest): verdict SOUND AND NEW. The search claim reproduces exactly: tally, tonnage, 'mine car' and grade occur in none of the L061 (r1, r2, r3), L087 or L111 entries. It adds what neither the draft nor L111 holds: a load-by-load tally (unit number, carrier, customer, tonnage with weighed or counted basis, grade and condition), client-agreed totals per shift, machine and customer, and an invoice line by the tonne filled from them. L111 (quantity per activity per day, planned quantity, running total) is correctly named as additive, and the L137 scale-ticket and L083 waste-load boundaries are right. SITE-DIARY is the right home (a shift tally is a kind of daily log entry); no new row is needed. The only gap: point (3), an invoice line filled from agreed quantities, overlaps in spirit with L061 FU-ATLAS-PROGRESS-CLAIM, which L111 point (2) already names, and the amendment does not mention it.",
+   "fix": "Add one clause naming L061 FU-ATLAS-PROGRESS-CLAIM beside point (3). Not blocking."
+  },
+  {
+   "severity": "note",
+   "text": "Gaps held: every gap the dossier names as held points to an existing draft or amendment (EQUIPMENT-REGISTER with L017, L072, L096; MAINTENANCE-PLAN L092; ROUTINE-CHECKLIST L003 and L042; PERMIT-TO-WORK L097; SERVICE-CONSUMPTION L001; BILL-PAY-APPROVAL L001; STAFF-FILE L020; PRODUCE-INTAKE L137; PUBLIC-BODY-SCOPE L033; INDUSTRY-MATCH-SUBSTRING L031 followups-r2.json), all found in the batch and file cited. No core duty was left with a missed gap needing a new row or amendment. The double-invoice warning (completion invoice is not linked to a quote or hand-made invoice, bookings.service.ts:1012, 2555, commerce.controller.ts:1360-1361) is read correctly from the code.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L169",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5044.00-L169r2.json",
+  "sha256": "c2b0a913d4b6314dd28e4697df3d03883c25189edf699b1339d44ebd122c14b9"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "32811b1db0e6dd36d1b2a1f6320d553326f96b13657da8eb8e9bc75a29b54d2c"
+ },
+ "priorReview": {
+  "file": "review/REVIEW-47-5044.00-L169-reviewer-sonnet-L169.json",
+  "sha256": "9686bd8f4aaa84e0999951582cca79e980c7fc6be6f70bfca24e34090605da2d",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both r2 payloads and followups-r2.json matched the coordinator's before reading; lean_check prints LEAN_OK on both r2 files. r1 to r2 diffed by script over every leaf field: every difference is listed in revision.changes (nothing else changed) except one unlisted stale pointer noted below. origin/main unchanged at 0b865920e5, so all r1-verified cites stand. 47-5044.00 delta: row 23509 stays missing and now names L140r2 9867 (partial on the agreed-scope record) with a sound reason (the operator keeps no scope record); counts still 0/2/23. The SITE-DIARY pointers (records[2].basis, rows 23498, 15194, 23502, approvals[1]) now cite followups-r2.json. followups-r2.json SITE-DIARY amendment: draftBatch now names L061 FU-ATLAS-PROGRESS-CLAIM (followups-r3.json); I read that row: its point (2) is work done to date per line, invoiced at the certified amount, with retention, and point (2) of the L111 amendment does name it, so the new clause (one path from an agreed quantity to an invoice line, retention left out where the contract holds none) is accurate. No other text of the amendment changed; the search claim (tally, tonnage, mine car, grade in none of L061 r1-r3, L087, L111) still reproduces.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 minors for this dossier are addressed accurately (9867 named, PROGRESS-CLAIM named, followups-r2 cited). Counts, ratings and every other field are identical to r1, which I verified in full.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Stale pointer not listed in revision.changes: productGapsNote still says 'This batch's followups.json amends one draft for this dossier'; the file is now followups-r2.json and revision.changes[1] says the SITE-DIARY citations were all moved. The substance (one amendment, L061 SITE-DIARY) is right.",
+   "fix": "Change to followups-r2.json when next edited. Not blocking."
+  }
+ ]
+}
