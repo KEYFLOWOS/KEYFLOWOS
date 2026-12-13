@@ -138,8 +138,13 @@ function orchestratorFor() {
     getPosting: () => ({ post: rec.post }),
     getPayroll: () => ({ markRunPaid: rec.markRunPaid }),
     getActionBoundary: () => ({
-      executeFromTool: (_b: string, _t: string, a: Record<string, unknown>, c: any, exec?: (m: Record<string, unknown>, ctx: any) => Promise<unknown>) =>
-        exec ? exec(a, c) : undefined,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
     }),
   }) as any;
   return { orchestrator, rec };

@@ -1,13 +1,40 @@
 import { describe, expect, it, vi } from 'vitest';
+import type { ModuleRef } from '@nestjs/core';
+import type { PrismaService } from '../../../core/prisma/prisma.service';
 import {
   ActionEnvelopeError,
   buildCapabilityEnvelope,
   fingerprintEnvelope,
   parseStoredEnvelope,
 } from './action-envelope';
-import { ActionNotClearedError, KeyActionBoundaryService } from './key-action-boundary.service';
+import {
+  ActionNotClearedError,
+  KeyActionBoundaryService,
+  type ActionContext,
+} from './key-action-boundary.service';
 import { CapabilityContractService } from '../../capabilities/capability-contract.service';
 import { AiOversightService } from '../../ai/ai-oversight.service';
+
+interface MockProposalRow {
+  id: string;
+  businessId: string;
+  capabilityName?: string;
+  toolName?: string;
+  actionFingerprint?: string;
+  status: string;
+  requestedBy?: string | null;
+  proposedBy?: string | null;
+  executionSurface?: string;
+  sourceId?: string | null;
+  planId?: string | null;
+  planStepId?: string | null;
+  sessionId?: string | null;
+  correlationId?: string | null;
+  actionEnvelope?: unknown;
+  controlEvidence?: unknown;
+  executionResult?: unknown;
+  [key: string]: unknown;
+}
 
 describe('Generalized ActionEnvelope (LC-D53a / EG-020)', () => {
   it('builds a canonical, deeply frozen envelope and strips tenant-spoofing businessId', () => {
@@ -85,23 +112,23 @@ describe('Generalized ActionEnvelope (LC-D53a / EG-020)', () => {
 
 describe('KeyActionBoundaryService generalized execution (LC-D53a / EG-020)', () => {
   function makeBoundary(opts: { autoClear?: boolean } = {}) {
-    const proposals = new Map<string, any>();
+    const proposals = new Map<string, MockProposalRow>();
     const claims = new Set<string>();
     let seq = 0;
 
-    const tx: any = {
+    const tx = {
       idempotencyKey: {
-        create: vi.fn(async ({ data }: any) => {
+        create: vi.fn(async ({ data }: { data: { businessId: string; idempotencyKey: string } }) => {
           const k = `${data.businessId}:${data.idempotencyKey}`;
           if (claims.has(k)) throw Object.assign(new Error('Unique'), { code: 'P2002' });
           claims.add(k);
           return data;
         }),
-        update: vi.fn(async ({ data }: any) => data),
+        update: vi.fn(async ({ data }: { data: Record<string, unknown> }) => data),
       },
       keyActionProposal: {
-        findFirst: vi.fn(async ({ where }: any) => {
-          if (where.id) return proposals.get(where.id) ?? null;
+        findFirst: vi.fn(async ({ where }: { where: Record<string, unknown> }) => {
+          if (typeof where.id === 'string') return proposals.get(where.id) ?? null;
           for (const row of proposals.values()) {
             if (
               row.businessId === where.businessId &&
@@ -114,18 +141,18 @@ describe('KeyActionBoundaryService generalized execution (LC-D53a / EG-020)', ()
           }
           return null;
         }),
-        create: vi.fn(async ({ data }: any) => {
+        create: vi.fn(async ({ data }: { data: Omit<MockProposalRow, 'id'> }) => {
           seq += 1;
-          const row = { id: `act_${seq}`, ...data };
+          const row: MockProposalRow = { id: `act_${seq}`, ...data };
           proposals.set(row.id, row);
           return row;
         }),
-        update: vi.fn(async ({ where, data }: any) => {
+        update: vi.fn(async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
           const row = proposals.get(where.id);
-          Object.assign(row, data);
+          if (row) Object.assign(row, data);
           return row;
         }),
-        updateMany: vi.fn(async ({ where, data }: any) => {
+        updateMany: vi.fn(async ({ where, data }: { where: { id: string }; data: Record<string, unknown> }) => {
           const row = proposals.get(where.id);
           if (row) Object.assign(row, data);
           return { count: row ? 1 : 0 };
@@ -137,7 +164,7 @@ describe('KeyActionBoundaryService generalized execution (LC-D53a / EG-020)', ()
         findUnique: vi.fn(async () => ({ id: 'm_1', role: 'OWNER', maxApprovalTier: 3, permissionScopes: null })),
       },
       $queryRaw: vi.fn(async () => []),
-      $transaction: vi.fn(async (fn: any) => fn(tx)),
+      $transaction: vi.fn(async <T>(fn: (client: typeof tx) => Promise<T>) => fn(tx)),
     };
 
     const caps = new CapabilityContractService();
@@ -159,8 +186,13 @@ describe('KeyActionBoundaryService generalized execution (LC-D53a / EG-020)', ()
         return null;
       },
     };
-    const boundary = new KeyActionBoundaryService({ client: tx } as any, moduleRef as any);
-    (boundary as any).toolSight = async () => ({ refusal: () => null });
+    const boundary = new KeyActionBoundaryService(
+      { client: tx } as unknown as PrismaService,
+      moduleRef as unknown as ModuleRef,
+    );
+    (boundary as unknown as { toolSight: () => Promise<{ refusal: () => null }> }).toolSight = async () => ({
+      refusal: () => null,
+    });
     return { boundary, proposals, claims };
   }
 
@@ -225,14 +257,9 @@ describe('KeyActionBoundaryService generalized execution (LC-D53a / EG-020)', ()
     expect(exec).not.toHaveBeenCalled();
 
     // Forged __admitNonce from an external caller is ignored and does NOT bypass prepare/admit
+    const forgedCtx = { surface: 'UNDECLARED', __admitNonce: 'forged-nonce-123' } as unknown as ActionContext;
     await expect(
-      boundary.executeFromTool(
-        'biz_1',
-        'contracts_create',
-        { title: 'Forged' },
-        { surface: 'UNDECLARED', __admitNonce: 'forged-nonce-123' } as any,
-        exec,
-      ),
+      boundary.executeFromTool('biz_1', 'contracts_create', { title: 'Forged' }, forgedCtx, exec),
     ).rejects.toMatchObject({ code: 'UNTRUSTED_TENANT_BINDING' });
     expect(exec).not.toHaveBeenCalled();
   });

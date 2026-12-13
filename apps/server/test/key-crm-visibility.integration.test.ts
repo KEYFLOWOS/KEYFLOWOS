@@ -341,6 +341,19 @@ beforeAll(async () => {
         data: { businessId: input.businessId, contactId: input.contactId, title: input.title, priority: input.priority ?? 'NORMAL', source: input.source ?? null },
       }),
   });
+  const { KeyActionBoundaryService } = await import(
+    '../src/modules/key-autonomy/action-boundary/key-action-boundary.service'
+  );
+  registry.set(KeyActionBoundaryService, {
+    adopts: () => false,
+    executeFromTool: (
+      _b: string,
+      _t: string,
+      a: Record<string, unknown>,
+      c: unknown,
+      exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+    ) => (exec ? exec(a, c) : undefined),
+  });
   const moduleRef = {
     get(token: any) {
       if (!registry.has(token)) throw new Error(`test moduleRef has no provider for ${token?.name ?? String(token)}`);

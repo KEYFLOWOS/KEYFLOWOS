@@ -1019,7 +1019,7 @@ export class KeyActionBoundaryService {
       if (opts.log) {
         this.logExecution(businessId, committed.material, { id, title, status }, Date.now() - startedAt, HELPDESK_CREATE_TICKET);
       }
-      return { actionId, capability: HELPDESK_CREATE_TICKET, result: { id, title, status }, ticket: { id, title, status }, replayed: false };
+      return { actionId, ticket: { id, title, status }, replayed: false };
     }
 
     if (opts.log) {
@@ -1068,7 +1068,7 @@ export class KeyActionBoundaryService {
         const result = record.executionResult as Partial<TicketOutcome> | null | undefined;
         if (result?.id) {
           const ticket = { id: result.id, title: String(result.title ?? ''), status: String(result.status ?? '') };
-          return { actionId, capability: HELPDESK_CREATE_TICKET, result: ticket, ticket, replayed: true };
+          return { actionId, ticket, replayed: true };
         }
       } else {
         const resObj =
@@ -1149,7 +1149,7 @@ export class KeyActionBoundaryService {
     rawArgs: unknown,
     ctx?: ActionContext | null,
     executor?: (material: Record<string, unknown>, context: ActionContext) => Promise<unknown>,
-  ): Promise<any> {
+  ): Promise<unknown> {
     const rawNonceCandidate = ctx ? (ctx as unknown as { __admitNonce?: unknown }).__admitNonce : undefined;
     const rawNonce = typeof rawNonceCandidate === 'string' ? rawNonceCandidate : null;
     if (rawNonce && executor && capabilityName !== HELPDESK_CREATE_TICKET) {

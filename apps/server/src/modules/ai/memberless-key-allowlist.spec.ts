@@ -100,8 +100,14 @@ function orchestratorFor(members: Record<string, Member | null> = { owner: { rol
     list: vi.fn(async () => [{ id: 'fa_1', name: 'Main bank', currentBalance: 123456 }]),
     getPnl: vi.fn(async () => ({ revenue: 1000, expenses: 400, net: 600 })),
     createContact: vi.fn(async (input: Record<string, unknown>) => ({ id: 'con_new', ...input })),
-    executeFromTool: vi.fn(async (_b: string, _t: string, a: Record<string, unknown>, c: any, exec?: (m: Record<string, unknown>, ctx: any) => Promise<unknown>) =>
-      exec ? exec(a, c) : { id: 'tkt_1', title: 'Customer needs help', status: 'OPEN' },
+    executeFromTool: vi.fn(
+      async (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : { id: 'tkt_1', title: 'Customer needs help', status: 'OPEN' }),
     ),
     createContract: vi.fn(async () => ({ id: 'ctr_1' })),
   };
@@ -452,8 +458,13 @@ describe('MKA-08: the Chatwoot support desk end to end', () => {
       moduleRef: {
         get: () => ({
           adopts: () => false,
-          executeFromTool: (_b: string, _t: string, a: Record<string, unknown>, c: any, exec?: (m: Record<string, unknown>, ctx: any) => Promise<unknown>) =>
-            exec ? exec(a, c) : undefined,
+          executeFromTool: (
+            _b: string,
+            _t: string,
+            a: Record<string, unknown>,
+            c: unknown,
+            exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+          ) => (exec ? exec(a, c) : undefined),
         }),
       },
       businessGraph: { invalidateCache() {}, getSnapshot: async () => ({ business: { name: 'Biz' } }), buildContextString: () => '' },
