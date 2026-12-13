@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getApiBase } from "@/lib/api-base";
+import { getAuthHeaders } from "@/lib/api";
 import {
   TrendingUp,
   Target,
@@ -36,14 +37,54 @@ export interface KeySuggestion {
   dismissed?: boolean;
   executed?: boolean;
   dismissedAt?: string;
+  /** Structured cortex execute target (FU-CORTEX-EXECUTE-STRUCTURED-DTO). */
+  module?: string;
+  action?: string;
+  parameters?: Record<string, unknown>;
+  /** Natural-language fallback when module+action are not provided. */
+  command?: string;
+  /** Legacy fields kept optional for backwards compatibility with older callers. */
   actionEndpoint?: string;
   actionPayload?: Record<string, unknown>;
   metadata?: {
     module?: string;
+    action?: string;
     estimatedValue?: number;
     currency?: string;
     timeframe?: string;
   };
+}
+
+export type CortexExecuteBody =
+  | {
+      businessId: string;
+      module: string;
+      action: string;
+      parameters?: Record<string, unknown>;
+    }
+  | {
+      businessId: string;
+      command: string;
+    };
+
+/**
+ * FU-CORTEX-EXECUTE-STRUCTURED-DTO (D-261):
+ * Build an ExecuteCommandDto-compliant body with strictly one mode:
+ * - structured (`module` + `action`, optional `parameters`) when both are present, OR
+ * - natural language (`command`) otherwise.
+ */
+export function buildCortexExecuteBody(
+  businessId: string,
+  suggestion: KeySuggestion,
+): CortexExecuteBody {
+  const mod = (suggestion.module ?? suggestion.metadata?.module ?? "").trim();
+  const act = (suggestion.action ?? suggestion.metadata?.action ?? "").trim();
+  if (mod && act) {
+    const params = suggestion.parameters ?? suggestion.actionPayload;
+    return params ? { businessId, module: mod, action: act, parameters: params } : { businessId, module: mod, action: act };
+  }
+  const command = (suggestion.command ?? suggestion.title ?? "").trim();
+  return { businessId, command };
 }
 
 export interface KeySuggestionCardsProps {
@@ -123,19 +164,21 @@ export function KeySuggestionCards({
 
     try {
       const res = await fetch(
-        `${API_BASE}/api/v1/cortex/recommendations?businessId=${businessId}&limit=${maxCards}`,
-        { credentials: "include" }
+        `${API_BASE}/api/v1/cortex/recommendations?businessId=${encodeURIComponent(businessId)}&limit=${maxCards}`,
+        { credentials: "include", headers: getAuthHeaders() }
       );
       if (reqSeqRef.current !== seq) return;
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as { suggestions?: KeySuggestion[] };
+      const data = (await res.json()) as {
+        suggestions?: KeySuggestion[];
+        recommendations?: KeySuggestion[];
+      };
       if (reqSeqRef.current !== seq) return;
-      setSuggestions(data.suggestions || []);
+      setSuggestions(data.suggestions ?? data.recommendations ?? []);
     } catch (err) {
       if (reqSeqRef.current !== seq) return;
       setError((err as Error).message);
-      // Load mock data for demo
-      setSuggestions(getMockSuggestions());
+      setSuggestions([]);
     } finally {
       if (reqSeqRef.current === seq) {
         setLoadedKey(fetchKey);
@@ -150,20 +193,22 @@ export function KeySuggestionCards({
     void (async () => {
       try {
         const res = await fetch(
-          `${API_BASE}/api/v1/cortex/recommendations?businessId=${businessId}&limit=${maxCards}`,
-          { credentials: "include" }
+          `${API_BASE}/api/v1/cortex/recommendations?businessId=${encodeURIComponent(businessId)}&limit=${maxCards}`,
+          { credentials: "include", headers: getAuthHeaders() }
         );
         if (reqSeqRef.current !== seq) return;
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = (await res.json()) as { suggestions?: KeySuggestion[] };
+        const data = (await res.json()) as {
+          suggestions?: KeySuggestion[];
+          recommendations?: KeySuggestion[];
+        };
         if (reqSeqRef.current !== seq) return;
         setError(null);
-        setSuggestions(data.suggestions || []);
+        setSuggestions(data.suggestions ?? data.recommendations ?? []);
       } catch (err) {
         if (reqSeqRef.current !== seq) return;
         setError((err as Error).message);
-        // Load mock data for demo
-        setSuggestions(getMockSuggestions());
+        setSuggestions([]);
       } finally {
         if (reqSeqRef.current === seq) {
           setLoadedKey(fetchKey);
@@ -185,32 +230,38 @@ export function KeySuggestionCards({
     async (suggestion: KeySuggestion) => {
       if (!businessId || executingId) return;
       setExecutingId(suggestion.id);
+      setError(null);
 
       try {
+        const body = buildCortexExecuteBody(businessId, suggestion);
         const res = await fetch(`${API_BASE}/api/v1/cortex/execute`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", ...getAuthHeaders() },
           credentials: "include",
-          body: JSON.stringify({
-            businessId,
-            suggestionId: suggestion.id,
-            endpoint: suggestion.actionEndpoint,
-            payload: suggestion.actionPayload,
-          }),
+          body: JSON.stringify(body),
         });
 
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          let detail = `HTTP ${res.status}`;
+          try {
+            const payload = (await res.json()) as { message?: string | string[] };
+            if (Array.isArray(payload?.message)) {
+              detail = payload.message.join("; ");
+            } else if (typeof payload?.message === "string" && payload.message.trim()) {
+              detail = payload.message;
+            }
+          } catch {
+            // Keep HTTP status fallback when response body is not JSON.
+          }
+          throw new Error(detail);
+        }
 
         setSuggestions((prev) =>
           prev.map((s) => (s.id === suggestion.id ? { ...s, executed: true } : s))
         );
         onExecute?.(suggestion);
-      } catch {
-        // Mark as executed anyway for UX
-        setSuggestions((prev) =>
-          prev.map((s) => (s.id === suggestion.id ? { ...s, executed: true } : s))
-        );
-        onExecute?.(suggestion);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to execute suggestion");
       } finally {
         setExecutingId(null);
       }
@@ -469,73 +520,4 @@ function SuggestionCard({
       </div>
     </motion.div>
   );
-}
-
-/* ------------------------------------------------------------------ */
-/*  Mock data                                                          */
-/* ------------------------------------------------------------------ */
-
-function getMockSuggestions(): KeySuggestion[] {
-  return [
-    {
-      id: "sug-1",
-      title: "Follow up on 5 cold leads from last week",
-      description:
-        "5 leads from your last campaign haven't been contacted in 7 days. Automated follow-up could recover 2-3 of them.",
-      category: "revenue",
-      estimatedImpact: 78,
-      confidence: 85,
-      metadata: { module: "crm", estimatedValue: 2400, currency: "$", timeframe: "1 week" },
-    },
-    {
-      id: "sug-2",
-      title: "Send invoice reminders for 3 overdue payments",
-      description:
-        "Invoices #1034, #1036, and #1039 are 5+ days overdue. Sending reminders typically recovers 90% within 48 hours.",
-      category: "revenue",
-      estimatedImpact: 92,
-      confidence: 95,
-      metadata: { module: "invoicing", estimatedValue: 4200, currency: "$", timeframe: "48 hours" },
-    },
-    {
-      id: "sug-3",
-      title: "Automate your onboarding email sequence",
-      description:
-        "You manually send welcome emails to new contacts. Automating this could save 2 hours/week and improve consistency.",
-      category: "efficiency",
-      estimatedImpact: 65,
-      confidence: 90,
-      metadata: { module: "flows", estimatedValue: 200, currency: "$", timeframe: "ongoing" },
-    },
-    {
-      id: "sug-4",
-      title: "Re-engage 12 inactive customers",
-      description:
-        "12 customers haven't purchased in 60+ days. A targeted win-back campaign could recover 3-4 of them.",
-      category: "retention",
-      estimatedImpact: 72,
-      confidence: 70,
-      metadata: { module: "marketing", estimatedValue: 1800, currency: "$", timeframe: "2 weeks" },
-    },
-    {
-      id: "sug-5",
-      title: "Increase ad spend by $300 based on 3.8x ROAS",
-      description:
-        "Your current Meta campaign is performing at 3.8x ROAS. Increasing spend by $300/week could yield ~$840 additional revenue.",
-      category: "growth",
-      estimatedImpact: 68,
-      confidence: 75,
-      metadata: { module: "marketing", estimatedValue: 840, currency: "$", timeframe: "1 week" },
-    },
-    {
-      id: "sug-6",
-      title: "Schedule team check-in for next Tuesday",
-      description:
-        "It's been 10 days since your last team sync. Scheduling a 30-min check-in can prevent blockers.",
-      category: "efficiency",
-      estimatedImpact: 45,
-      confidence: 88,
-      metadata: { module: "calendar", timeframe: "next week" },
-    },
-  ];
 }

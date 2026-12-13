@@ -16,6 +16,7 @@ import {
   ExternalLink,
   LogOut,
   Brain,
+  Terminal,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { adminSignOut, canOpenOwnerConsole } from "@/lib/workspace";
@@ -33,6 +34,7 @@ const navItems = [
   { label: "AI Usage", href: "/admin/ai-usage", icon: Brain },
   { label: "Events", href: "/admin/events", icon: Bell },
   { label: "System Health", href: "/admin/system", icon: Cpu },
+  { label: "Ops Console", href: "/admin/ops", icon: Terminal },
   { label: "Feature Flags", href: "/admin/feature-flags", icon: Flag },
 ];
 
