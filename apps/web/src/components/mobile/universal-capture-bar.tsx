@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Plus,
   Mic,
@@ -84,7 +84,13 @@ export function UniversalCaptureBar({
   keyDisabled = false,
   quickLabel = "Quick Capture",
 }: UniversalCaptureBarProps) {
+  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const navigate = (href: string, closeMenu = false) => {
+    if (closeMenu) setMenuOpen(false);
+    router.push(href);
+  };
 
   return (
     <div
@@ -99,11 +105,12 @@ export function UniversalCaptureBar({
           className="pointer-events-auto mb-2 w-full max-w-md rounded-2xl border border-border bg-card/95 backdrop-blur-md shadow-xl p-2 grid grid-cols-2 gap-1.5"
         >
           {UNIVERSAL_CAPTURE_ACTIONS.map((action) => (
-            <Link
+            <button
               key={action.id}
-              href={action.href}
-              onClick={() => setMenuOpen(false)}
-              className="flex items-start gap-2.5 rounded-xl border border-border/50 bg-background/60 hover:bg-muted/60 px-3 py-2.5 min-h-[48px] transition-colors"
+              type="button"
+              data-href={action.href}
+              onClick={() => navigate(action.href, true)}
+              className="text-left flex items-start gap-2.5 rounded-xl border border-border/50 bg-background/60 hover:bg-muted/60 px-3 py-2.5 min-h-[48px] transition-colors"
             >
               <span className="mt-0.5 shrink-0">
                 <ActionIcon icon={action.icon} />
@@ -116,7 +123,7 @@ export function UniversalCaptureBar({
                   {action.description}
                 </span>
               </span>
-            </Link>
+            </button>
           ))}
         </div>
       )}
@@ -133,24 +140,28 @@ export function UniversalCaptureBar({
           <span>{menuOpen ? "Close" : quickLabel}</span>
         </button>
 
-        <Link
-          href="/app/expenses"
+        <button
+          type="button"
+          data-href="/app/expenses"
+          onClick={() => navigate("/app/expenses")}
           data-testid="capture-bar-scan-receipt"
           className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 hover:bg-muted px-3 min-h-[40px] text-xs font-medium text-foreground transition-colors"
         >
           <Camera className="w-3.5 h-3.5 text-muted-foreground" />
           <span>Expense</span>
-        </Link>
+        </button>
 
         {!keyDisabled && (
-          <Link
-            href="/app/key/chat"
+          <button
+            type="button"
+            data-href="/app/key/chat"
+            onClick={() => navigate("/app/key/chat")}
             data-testid="capture-bar-voice-key"
             className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/70 hover:bg-muted px-3 min-h-[40px] text-xs font-medium text-foreground transition-colors"
           >
             <Mic className="w-3.5 h-3.5 text-primary" />
             <span>Voice</span>
-          </Link>
+          </button>
         )}
       </div>
     </div>
