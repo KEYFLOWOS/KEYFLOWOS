@@ -1,0 +1,148 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A183-r1",
+  "ledgerSequence": "A183",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L168",
+  "timestampUtc": "2026-12-13T02:52:04Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L168",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-1025.00",
+    "29-1126.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-1025.00",
+      "title": "Interior Designers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L168",
+      "authorBatch": "L168",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-1025.00-L168.json",
+        "sha256": "9b3d402d6c7a7b83e4d93d5677e9b75d34acc434421ae376a7016372aab6c933",
+        "bytes": 76162,
+        "driveFileId": "17b9BXqfHgzo0A060UHdMTFytH7HBElLb",
+        "receiptFile": "LEAN-27-1025.00-L168-receipt.json",
+        "receiptSha256": "75d47e17e1f8e3ae7c2c0566f28c8d2177273db8bc5bc5225408e39a7fd0ba17",
+        "receiptDriveFileId": "1xdCif6ig14gXtej6R_z90P2M0Q_W82iQ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L168",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1025.00-L168-reviewer-sonnet-L168.json",
+        "sha256": "b6ab3550aec02a7746beee9e5f96b9d0c24b610df9199d7bbe15447a76766ad1",
+        "branchPath": "reviews/LEAN/REVIEW-27-1025.00-L168-reviewer-sonnet-L168.json",
+        "driveFileId": "1reS3jisUK8S0gUrf7FwRVhTeYQ76sxQs",
+        "receiptSha256": "16768aa5cff94d5cbbc5f5b7dcace81b9ea9a052670a79d2827c20bdebcc6bbd",
+        "receiptDriveFileId": "10V9kugV9ZjE-NzB4JKbmZfjS0LFQFtDx",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 40.7, relevance.csv:377). Rated set: all 16 tasks (task_statements.csv:7645-7660): 15 Core and 1 Supplemental (1741). The 4 partials hold against the certified precedents: 18519 coordinating the trades on the job, on its coordinating half, as certified L111 row 11427 (and L112 rows 20485 and 138); 1739 subcontracting the trades, on its contracting half, as certified L112 rows 134 and 139, reverse-checked against certified L110r2 row 85 (missing: estimates for selecting subcontractors); 1737 purchasing furnishings, on its purchase half, as certified L128 row 13022 and L142r2 row 19159; 1734 the priced estimate the client is asked to approve, held as a quote, as certified L109 row 13743, L161r2 row 23477 and L162r2 row 11741 (estimating the quantities from the design and presenting the design are not credited). The reviewer tested the forward error on each partial and the reverse error on the 12 missing rows (against L152r2 6899/6897/6904, L138r2 14916, L110r2 85, L112 131/20484), and verified by script that all 105 'Lnnn row N' precedent references across both L168 dossiers exist in certified payloads with the status stated. Hidden v1 modules (projects, procurement, suppliers, community, fixed_assets, contracts, portal) are not counted. T&T registration and building or accessibility codes are UNVERIFIED; the US ADA appears only as O*NET's task text. Gaps (from the dossier): 0 covered; 4 partial (18519, 1739, 1737, 1734); 12 missing (20996, 18521, 23995, 1735, 1736, 18520, 20997, 1740, 20999, 20998, 1738, 1741). The dossier drafts one amendment, FU-ATLAS-ENGAGEMENT-RECORD (L002), for the interior design job (see batchNotes). Not a supersession: 27-1025.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor (open, not held): the ENGAGEMENT-RECORD amendment should cross-refer L026 FU-ATLAS-SOLUTION-QUOTE and L152 FU-ATLAS-DELIVERABLE-REVISION for point (1), the brief per job, and L005 FU-ATLAS-SPECIAL-ORDER with its L067 amendment for point (4), order and delivery per item, and say what the interior job adds. Payload and followups not edited.",
+          "Reviewer minor (open, not held): followups.json counts 266 followups*.json files in 168 folders; the count is now 267 only because lean-L167/followups-r2.json was written (02:41:40Z) after the author's final check; that file holds none of the searched terms. The count was true as written.",
+          "Reviewer minor (optional, open): the records and rows 1734/1737 say the trade cost and markup behind a quote line are not held; true per quote line (QuoteItem has no cost), while a Product holds a cost profile whose margin the product card shows (product-card.tsx:34-44), which row 1737 mentions; wording could say 'not held per job line'."
+        ]
+      }
+    },
+    {
+      "id": "29-1126.00",
+      "title": "Respiratory Therapists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L168",
+      "authorBatch": "L168",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1126.00-L168.json",
+        "sha256": "4718c73615c69f38a1fe7f4463b4a0816c24aaae6d6247f9593e27267f36fa58",
+        "bytes": 102657,
+        "driveFileId": "1yqCjfWGd-1IOh26kWJ2Rf7C2olXH4uPs",
+        "receiptFile": "LEAN-29-1126.00-L168-receipt.json",
+        "receiptSha256": "7c2b4feeef09379455e5bcb8a3d9d5b66b4bc4d48b123bbed390c8214253995d",
+        "receiptDriveFileId": "1x17wk2cqwNFD7N0QLRsao5vItmYVRo_S"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L168",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1126.00-L168-reviewer-sonnet-L168.json",
+        "sha256": "c61040da5805700bce495804675be0f24c7186e103261080635676d1a62148c0",
+        "branchPath": "reviews/LEAN/REVIEW-29-1126.00-L168-reviewer-sonnet-L168.json",
+        "driveFileId": "1t7yqLQC_8gzHTkAWxwV_UfjSjrApGC_t",
+        "receiptSha256": "589ae0467f73c1809a0a4fba388a5f489078512e850ad2b8af1d998baaf3dc8d",
+        "receiptDriveFileId": "1PSWK6n51TizoC7M9y7IK02zRqGrN_IBy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 40.5, relevance.csv:430). Rated set: all 23 tasks (task_statements.csv:8571-8593): 22 Core and 1 Supplemental. Rated for a small private home respiratory care practice using KEYFLOW as its non-clinical office system. The single partial, 404 maintaining charts with the patient's identification and therapy information, is credited on the identification half only (contact details, status, lifecycle stage, tags, custom fields, relevant notes, Referred by, visit list and booking dates), as certified L136r2 row 347, L139r2 row 18690, L154r2 row 17482 and L102r2 row 4134; the therapy information is missing by ruling. No therapy, reading, prescription, result, diagnosis or other clinical datum enters KEYFLOW: a healthcare business keeps contact details and relevant notes only (D-395) and KEYFLOWOS never becomes a second medical record (D-396 (1)); the dossier proposes no clinical feature and treats free-text clinical typing as a risk, not coverage. The reviewer tested the forward error on 404 and the reverse error on the missing rows (L157r2 17119, L160r2 17358, L157r2 17129, L157r3 17072, L159r2 18377, L162r2 4797, L108r2 13810 and others) and verified every precedent reference and status by script. Excluding private hospitals from scope (a private hospital is a referrer or client, not a KEYFLOW customer in this rating) is the author's judgement, flagged as such; a public hospital is point (d) of the L167 PUBLIC-BODY-SCOPE amendment, referenced and not redrafted. T&T and licensing UNVERIFIED; no board, statute or code named. Gaps (from the dossier): 0 covered; 1 partial (404); 22 missing (397, 400, 401, 408, 398, 403, 18522, 414, 399, 405, 407, 410, 411, 409, 406, 415, 20410, 412, 413, 20411, 20409, 24033). The dossier drafts no follow-up row or amendment. Not a supersession: 29-1126.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor (open, not held): excluding private hospitals as KEYFLOW customers is a scoping choice, honestly flagged as author judgement, not a fact; the dossier cites L167 PUBLIC-BODY-SCOPE point (d) without quoting it, which stays accurate after lean-L167/followups-r2.json marked it UNVERIFIED (optional: cite followups-r2.json beside followups.json).",
+          "Reviewer note (no fix): the roleAccess note on per-module grants holds alongside the Bookkeeper preset (team/page.tsx:160-166); row 405 rates 'ordering repairs' inside the physical duty, consistent with L162r2 4797."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L168-followups.json",
+    "sourceFile": "followups.json (batch folder L168)",
+    "sha256": "83f40af0cb1758915fad1e6f1a096686b5fc27e979cdc1f3b7683d1a1a1f2ee0",
+    "driveFileId": "1qfrwuChDYRKhemCtIqI5oLlmCVHeR1t8",
+    "receiptSha256": "9e011d9507da914414b6115ed05568f2f0c25cbe27f49004da1097591ad471ad",
+    "receiptDriveFileId": "1HeaNm_hbO3IJXtPfUeVh7MgeHVgkHqje",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and ONE AMENDMENT, accepted by the reviewer: FU-ATLAS-ENGAGEMENT-RECORD (L002, with its L004, L008, L016, L018, L023, L025, L029, L049, L050, L055, L061, L071, L079 and L106 amendments) for an interior design job: (1) the brief per job (rooms in scope, budget, purpose and preferences, dated, on the job); (2) the item schedule per room (maker, model, finish, size, quantity, supplier, trade cost and client price); (3) the client's approval of each selection, with date and approver; (4) the order and delivery per item (ordered, deposit, lead time, expected and actual delivery, condition, installed); (5) the trades on the job with scope, price, dates, status and sign-off, and the shop drawings each submits with review date and comments. Field list trade practice (author judgement, UNVERIFIED); T&T registration and codes UNVERIFIED. The respiratory therapists dossier (29-1126.00) drafts nothing; public-hospital respiratory care is point (d) of the L167 PUBLIC-BODY-SCOPE amendment, referenced only.",
+      "Reviewer minors on the follow-ups (none held), recorded as open: the amendment should cross-refer L026 (FU-ATLAS-SOLUTION-QUOTE) and L152 (FU-ATLAS-DELIVERABLE-REVISION) for point (1) and L005 (FU-ATLAS-SPECIAL-ORDER) and its L067 amendment for point (4); the file count of 266 followups*.json is now 267 only because lean-L167/followups-r2.json was written after the author's cut.",
+      "Cites were written at KEYFLOWOS commit 144513cbcc (PR #586); the reviewer confirmed no cited path changed at origin/main 0b865920e5 (PR #587) (469 cites over 82 paths, none in the 27-file diff)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:377 and :430); tier B counts as tier A does in v1_leanCertified.",
+    "Both dossiers were certified from r1: the reviewer passed each on first review (no HOLD, no r2).",
+    "Authors: author-L168 (both payloads and followups.json, as each declares authorSession); reviewer reviewer-sonnet-L168 (claude-sonnet-5-5); recorder recorder-L168. No session is two of these.",
+    "27-1025.00: 16 rows (15 Core, 1 Supplemental); 0 covered, 4 partial (18519, 1739, 1737, 1734), 12 missing. 29-1126.00: 23 rows (22 Core, 1 Supplemental); 0 covered, 1 partial (404, identification half only), 22 missing; no therapy, reading, diagnosis or other clinical datum enters KEYFLOW (D-395, D-396 (1)).",
+    "No new follow-up row and ONE AMENDMENT, accepted by the reviewer: FU-ATLAS-ENGAGEMENT-RECORD (L002, with its L004, L008, L016, L018, L023, L025, L029, L049, L050, L055, L061, L071, L079 and L106 amendments) for an interior design job: (1) the brief per job (rooms in scope, budget, purpose and preferences, dated, on the job); (2) the item schedule per room (maker, model, finish, size, quantity, supplier, trade cost and client price); (3) the client's approval of each selection, with date and approver; (4) the order and delivery per item (ordered, deposit, lead time, expected and actual delivery, condition, installed); (5) the trades on the job with scope, price, dates, status and sign-off, and the shop drawings each submits with review date and comments. Field list trade practice (author judgement, UNVERIFIED); T&T registration and codes UNVERIFIED. The respiratory therapists dossier (29-1126.00) drafts nothing; public-hospital respiratory care is point (d) of the L167 PUBLIC-BODY-SCOPE amendment, referenced only.",
+    "Reviewer minors on the follow-ups (none held), recorded as open: the amendment should cross-refer L026 (FU-ATLAS-SOLUTION-QUOTE) and L152 (FU-ATLAS-DELIVERABLE-REVISION) for point (1) and L005 (FU-ATLAS-SPECIAL-ORDER) and its L067 amendment for point (4); the file count of 266 followups*.json is now 267 only because lean-L167/followups-r2.json was written after the author's cut.",
+    "Cites were written at KEYFLOWOS commit 144513cbcc (PR #586); the reviewer confirmed no cited path changed at origin/main 0b865920e5 (PR #587) (469 cites over 82 paths, none in the 27-file diff)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 334,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A182-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 336
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

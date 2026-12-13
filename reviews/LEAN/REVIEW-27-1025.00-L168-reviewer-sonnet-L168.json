@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L168",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1025.00-L168.json",
+  "sha256": "9b3d402d6c7a7b83e4d93d5677e9b75d34acc434421ae376a7016372aab6c933"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "83f40af0cb1758915fad1e6f1a096686b5fc27e979cdc1f3b7683d1a1a1f2ee0"
+ },
+ "result": "PASS",
+ "checked": "Interior Designers 27-1025.00 (tier B). Hashes of both payloads and followups.json matched; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 16 tasks (task_statements.csv:7645-7660, 15 Core + 1 Supplemental), every importance value and its task_ratings row, the by-importance order and all 15 'above N' ranks, the 6 tool rows (software_skills.csv:21196-21218), the 30 software rows with counts 13 CAD / 4 graphics / 3 email / 2 video and 14 Hot, 10 In Demand, the emerging_tasks.csv:154 revision of 1739, occupation_data.csv:377, relevance.csv:377 (40.7, B). Read every cited path:line (469 cites, 82 paths, 2 docs-ledger paths included) on 144513cbcc and origin/main 0b865920e5 by git archive/git show; no cited path appears in the 27-file diff between the two commits. Product reads for this dossier: relationship type list, note and custom-field limits (nine types), quote accept and convert routes, QuoteItem, expense Client and Project pickers, bills routes, Gmail send (rich text, one email per recipient, DTO has to/subject/htmlBody only, no attachment), upload list (receipt, payment evidence, product image, logo, avatar, KEY chat; none filed to a contact or job), calendar dialog fields and Mark done, contact tasks (web callers send no assignee), booking form (staff required), document generator at operations write with the settings door, document status options and approvedAt-only approval, product-card margin, approval filing levels (nine types), Staff/Front desk/Bookkeeper presets, quote. and booking. emitters and the calendar_event./calendar. mismatch. Absolute-word sentences: extracted 140 unique sentences with no/only/cannot/nothing/none/never/any across both dossiers by script and checked the 20+ that make product claims against code (no attachment, no assignee from web callers, no per-client expense total on a web page (byContact only a type, client.ts:6071), uploads, none filed to a job, Staff preset values, approval levels). Search counts reproduced by script over 3,369 files with the stated extensions and exclusions: 0 for interior, furnish, draper, upholster, fit-?out, swatch, shop drawing, space plan, floor plan, FF&E, wall ?cover, carpet, sketchup|autocad|revit, wheelchair; mood ?board 1; furniture 2 in 2 files; subcontract 8 in 5 files; accessib 16 lines (all non-building); CAD (case-sensitive) 9 in 7. Onboarding matcher replayed (interior design/designer -> Consulting, kitchen design tie won by Consulting, space planning -> Salon via 'spa', decorator/staging/fit-out/furnishings -> fallback Consulting). Rating: 0 covered / 4 partial (18519, 1739, 1737, 1734) / 12 missing recounted; all 105 'Lnnn row N' precedent references across both dossiers exist in certified payloads and every stated (partial)/(missing) status matches; forward test of each partial (18519 tracking via contact tasks/events/Gmail/bills as L111 11427 and L112 20485/138; 1739 contracting half as L112 134/139; 1737 purchase half as L128 13022 and L142r2 19159; 1734 priced quote half as L109 13743, L161r2 23477, L162r2 11741, quantities and design presentation stated missing); reverse test of the 12 missing rows against L152r2 6899/6897/6904, L138r2 14916, L110r2 85, L112 131/20484. Hidden modules (projects, procurement, suppliers, community, fixed_assets, contracts, portal) checked in v1-modules.ts and none is counted. T&T and licensing: ttNote and licensing are UNVERIFIED, no board, law or code named as a rule; the US ADA appears only as O*NET's task text, flagged. Follow-up: checked the ENGAGEMENT-RECORD amendment (see findings) and every cited FU id and batch file (25 L-batch/FU pairs resolve, 34 distinct FU ids exist in drafts or WORK-LEDGER).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong O*NET fact, wrong status, false product claim or missed core gap found. All sampled absolute claims hold on the pin: the Gmail send has no attachment (SendGmailMessageDto is to, subject, htmlBody), v1 web callers of addContactTask send no assignee, no v1 web page shows the per-client expense total, no v1 upload is filed to a contact or job, a document's approval records approvedAt only. The document generator is used only by the owner role, who holds operations write and settings read; the junior designer (operations read) and the office administrator (no operations) are not given it. ownedEvents quote. and booking. both have real v1 emitters (commerce.service.ts:3443, 2477, 2480; bookings.service.ts:1939, 691, 713, 735, 760). Hidden modules are treated as hidden and never as coverage.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "ENGAGEMENT-RECORD amendment (draftBatch L002 is the right drafting batch; the 14-batch chain L004, L008, L016, L018, L023, L025, L029, L049, L050, L055, L061, L071, L079, L106 matches a script search of amendsDrafts and amendsL002Drafts exactly). The search claims reproduce: in WORK-LEDGER at 144513cbcc (106 in_flight, 361 follow_ups, 171 owner_queue) interior, furnish, ff&e, upholster, draper, shop drawing, fit-out, selection, respirat, oxygen, ventilat, nebuli and home care find no follow_up row, and 'design' finds the same 10 rows; in the lean-L0*/L1* drafts '27-1025|interior design|interior designer' and 'ff&e|furnishing' find nothing, and 'item schedule', 'shop drawing' and 'submittal' find no row. The amendment adds new content: a per-room item schedule with maker, finish, supplier, trade cost and client price, approval of each selection with date and approver, and shop drawings submitted by trades with review status; none is in the L002 row, its 14 amendments, DELIVERABLE-REVISION (L036, L048, L152, L155), SITE-DIARY (L061), PROOF-APPROVAL (L027/L086), or the purchase-order, supplier-bill and special-order drafts.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Two points of the amendment overlap earlier drafts without saying so in the amendment text itself (row 1737's followUp does name L005 SPECIAL-ORDER and L026 SOLUTION-QUOTE): point (1) the brief per job overlaps L026 FU-ATLAS-SOLUTION-QUOTE point (1) and L152 DELIVERABLE-REVISION point (1) (brief kept on the job as the client gave it); point (4) order and delivery per item (dates ordered, expected, received, condition on receipt) overlaps L005 FU-ATLAS-SPECIAL-ORDER and its L067 amendment (dates sent, due and received, arrival check).",
+   "fix": "Add one sentence to proposedNoteAddition naming L026, L152 and L005/L067 and saying what the interior job adds (rooms and items under one job, per-item client approval, trades and shop drawings). Not a hold."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json counts 266 followups*.json files in 168 folders; at review time the same script finds 267 because lean-L167/followups-r2.json was written at 02:41:40Z, after the author's final check. The count was true when written and the new file contains none of the searched terms (it keeps point (d) of PUBLIC-BODY-SCOPE, now marked UNVERIFIED).",
+   "fix": "None needed; recorder may restate the count as of 02:40Z."
+  },
+  {
+   "severity": "minor",
+   "text": "The records and 1734/1737 rows say the trade cost and markup behind a quote line are not held. True for a quote line (QuoteItem has no cost), but a Product has a cost profile whose gross margin the product card shows (product-card.tsx:34-44), which row 1737 already mentions. Wording could say 'not held per job line'.",
+   "fix": "Optional rewording."
+  }
+ ]
+}
