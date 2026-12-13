@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L170",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-3022.00-L170r2.json",
+  "sha256": "9fdbb1d21bfba3b15cbc313df79699dee27ee8d4bedebea725ce7aab3eef6086"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "75f96061edc7173e8d18fd23ad041ffef5571085d557dc1ff101dd9c5a9a1252"
+ },
+ "priorReview": {
+  "file": "REVIEW-17-3022.00-L170-reviewer-sonnet-L170.json",
+  "sha256": "ce6bce22d989812c330d7132dae00bcd6fc0b80e504dd54ce76972d8a00d2fee",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck, civil. Hashes matched; lean_check LEAN_OK on r2. Diff of r1 against r2 by script, every string path: only the reverse-check sentences of 1467 and 20966 and the productGapsNote reconciliation sentence were added, plus revision, notes.holdReview and timing.r2; nothing removed, no status, cite, count or O*NET field changed; revision.changes matches the diff; holdReview hashes match my r1 review and the r1 payload. Reconciliations read against the older rows: L069r2 11200 (Mark Complete plus a note; accurate); L072 17730 (contractor as contact with notes and tasks, bill and Contractor SOW; accurate, and its own text lists checks of the work as not held); L083r2 45 (contact notes, Gmail, Top Vendors, generated Vendor Agreement; its own text ends 'Negotiating is spoken work', as the r2 sentence says); L034r3 20711, L058r2 16158 and L066r2 21472 (supplier contact notes, Gmail, bill; accurate). Keeping 20966 and 1467 missing is sound under the rating rule and agrees with L109 17693, L169r2 1648 (authorising half only), L134r2 578 and L112 24016. The judgement that the older rows are wrong holds for L069r2 11200, L072 17730 and L083r2 45; for L034r3 20711 (agreed terms can sit in a business-defined custom field) and L058r2 16158 and L066r2 21472 it is arguable but consistent, and listing them for the sweep is the right place to settle it.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 hold repaired: every conflicting older row is now named in the reverse check with its workaround and the reason this batch does not count it; no rating changed. wrong older: L069r2 11200, L072 17730, L083r2 45 agree; L034r3 20711, L058r2 16158, L066r2 21472 arguable, sweep decides",
+   "fix": "None."
+  }
+ ]
+}

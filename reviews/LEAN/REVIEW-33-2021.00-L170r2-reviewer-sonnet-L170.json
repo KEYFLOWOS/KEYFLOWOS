@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L170",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-2021.00-L170r2.json",
+  "sha256": "ba11996042129da19f32420522af3c57156c30fd9e09acd4d17fd0eb71b04abc"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "75f96061edc7173e8d18fd23ad041ffef5571085d557dc1ff101dd9c5a9a1252"
+ },
+ "priorReview": {
+  "file": "REVIEW-33-2021.00-L170-reviewer-sonnet-L170.json",
+  "sha256": "43583bc2849eef765c3a8f7b6892544117e677a78ac263619a3b8071e6cee5cc",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck, fire. Hashes matched (r2 payload, followups-r2.json); lean_check LEAN_OK on r2. Diff of r1 against r2 by script, every string path: only scopeStatement (BUILD-MAP :93 now 'fail by code inspection' in the launch-gate audit text, :810 CF-34, re-read at the pin and correct), four productGaps reverse-check sentences (22992, 22998, 23005, 23013), the productGapsNote reconciliation sentence, and revision, notes.holdReview and timing.r2 were added or changed; nothing removed, no status, cite, count or O*NET field changed; the revision.changes list matches the diff; notes.holdReview sha256 values match my r1 review and the r1 payload. Followups-r2 diff: only the ROUTINE-CHECKLIST 'Today' sentences (now 'including', calendar event added, calendar event description added) plus revision and writtenUtc.r2; the calendar-event claims hold (row 23000 and calendar.controller 448-450, create-event-dialog 165-174 fields title, description, type, times, visibility). Each reconciliation was read against the older row itself: L059r2 15786 rated partial on a suspect as contact plus a typed interview note, as stated; L069r2 11200 on Mark Complete plus a free-text note (drawer 659-663, controller 170-179), as stated, and its own text admits nothing checks the work; L043r2 3779 on a hearing as booking or event, and its own text says the appearance is the lawyer's work, so the stated reason is accurate; L081 1638 is reaching witnesses by contact and Gmail (calling witnesses to testify, not testifying), a different duty, so 22992 (giving evidence in person) is consistent with it. Keeping the ratings is sound under the rating rule (investigating, inspecting, attending and testifying are missing; records around the act do not count; L134r2 578, L163r2 7942-7943, L085r2 21569 agree).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r1 hold repaired: every conflicting older row is now named in the reverse check with its workaround and the reason this batch does not count it; no rating changed. wrong older: L059r2 15786, L069r2 11200, L043r2 3779 agree; L081 1638 not wrong",
+   "fix": "None."
+  }
+ ]
+}

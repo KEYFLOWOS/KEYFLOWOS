@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A185-r1",
+  "ledgerSequence": "A185",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L170",
+  "timestampUtc": "2026-12-13T03:24:23Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L170",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "33-2021.00",
+    "17-3022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "33-2021.00",
+      "title": "Fire Inspectors and Investigators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L170",
+      "authorBatch": "L170",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-33-2021.00-L170r2.json",
+        "sha256": "ba11996042129da19f32420522af3c57156c30fd9e09acd4d17fd0eb71b04abc",
+        "bytes": 95655,
+        "driveFileId": "1S_2DUT2Nj-nR_NDHiJ8h5TQM61aIixqn",
+        "receiptFile": "LEAN-33-2021.00-L170r2-receipt.json",
+        "receiptSha256": "dec4b50bbd85c786164a6cba082e9d1e5494b88a9ae6516aca9dad3c0dcee0c9",
+        "receiptDriveFileId": "1mmiAIMmi8DS7B5OCyv7YVR6QZSNuNfJ-"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L170",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-2021.00-L170r2-reviewer-sonnet-L170.json",
+        "sha256": "d713276978f3db756c7eaa5e4124f4655266b5fe9d49e9f51cc88150eb138d93",
+        "branchPath": "reviews/LEAN/REVIEW-33-2021.00-L170r2-reviewer-sonnet-L170.json",
+        "driveFileId": "1ApPUa6-sKLO7mgJ4nSU2p5RBYnO63z6m",
+        "receiptSha256": "3cfe01d901b1d04f1ef97c69328dc5dbd21f2c8faf0a8186d18ebe390926ed7a",
+        "receiptDriveFileId": "16KAhuy-VQR9MOkufB56Gu_f3xqmPWzo5",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 40.4, relevance.csv:535). The r1 payload (LEAN-33-2021.00-L170.json, sha256 f86a27f2a7c70e92c3ba565eff302043417f38f3f2594af2cbe4fe2a2b73177b, by author-L170, not certified and not uploaded) was held by the same reviewer. Why HOLD: certified rows rated the other way were not reconciled: L059r2 row 15786 (interviewing suspects, partial on a contact and a typed contact note) against row 23013 (subpoena and interview witnesses, missing); L069r2 row 11200 (inspecting completed work, partial on Mark Complete and a free-text note) against rows 22998 and 23005 (inspecting, missing); L043r2 row 3779 (representing clients in court) and L081 row 1638 (calling witnesses to testify) against row 22992 (testifying, missing). No O*NET fact or product claim was found wrong. The r2 change (revision {of L170, r 2}, pin unchanged at KEYFLOWOS 0b865920e5): each of rows 23013, 22998, 23005 and 22992 carries a reverse-check sentence naming those rows and why this batch differs, the productGapsNote adds a reconciliation sentence, and the scopeStatement now describes BUILD-MAP-001.md:93 as code inspection in the launch-gate audit text and :810 as CF-34 (the Web Release 0 inspection). Ratings are unchanged. The same reviewer rechecked r2 (diff of every string path against r1 by script, each older row read itself, origin/main still 0b865920e5) and passed it; it agrees L059r2 15786, L069r2 11200 and L043r2 3779 conflict with the rating rule and judges L081 1638 (reaching witnesses, not testifying) not wrong. Rated for a small private fire-safety and fire-investigation consultancy in Trinidad and Tobago (author judgement); inspection, code enforcement and permits are public-body work, put to the owner in this batch's amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; no fire code, act or authority is named (UNVERIFIED). Rated set: all 30 tasks (task_statements.csv:10507-10536): 22 Core and 8 Supplemental. Gaps (from the r2 dossier): 0 covered; 3 partial (22991, 23002, 23017); 27 missing (22992, 22993, 22994, 22995, 22996, 22998, 22997, 22999, 23000, 23001, 23003, 23004, 23005, 23006, 23007, 23008, 23009, 23010, 23011, 23012, 23013, 23014, 23015, 23016, 23018, 23019, 23020). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L170 (the same session that wrote r1), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 33-2021.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the unreconciled rows; the ROUTINE-CHECKLIST 'Today' lists written as complete; the BUILD-MAP-001.md:93 description) were repaired in r2 and followups-r2.json; its optional note (begin the public-body sentence with 'On the O*NET description,') was not applied and stays in that review as backlog.",
+          "Reviewer note on r2: the r1 hold is repaired; every conflicting older row is named with its workaround and the reason this batch does not count it; no rating changed. No minor finding on r2.",
+          "Recorder note: the r2 dossier still names this batch's own follow-up file as followups.json where it cites its amendments (scopeStatement, productGapsNote and row followUps such as the ROUTINE-CHECKLIST pointer of row 22998), not followups-r2.json; the three amendments are in both files and followups-r2.json changed only the ROUTINE-CHECKLIST 'Today' wording. Not raised by the r2 reviewer; a stale pointer, not a wrong claim. Payload not edited."
+        ],
+        "holdReview": {
+          "file": "REVIEW-33-2021.00-L170-reviewer-sonnet-L170.json",
+          "result": "HOLD",
+          "sha256": "43583bc2849eef765c3a8f7b6892544117e677a78ac263619a3b8071e6cee5cc",
+          "payloadSha256": "f86a27f2a7c70e92c3ba565eff302043417f38f3f2594af2cbe4fe2a2b73177b",
+          "branchPath": "reviews/LEAN/REVIEW-33-2021.00-L170-reviewer-sonnet-L170.json",
+          "driveFileId": "1E14tc6Pwf6ZvZIdb461jq7I1Ly7ZKAtk",
+          "receiptSha256": "b0f20308055cc6a09274ccbcb33d3336a9a61c5d71530eda7bcd3ffba48c1067",
+          "receiptDriveFileId": "1YGUBhoK4-K_b0VPvniKpECVfqwl93Ghv"
+        },
+        "fixReview": {
+          "file": "REVIEW-33-2021.00-L170r2-reviewer-sonnet-L170.json",
+          "result": "PASS",
+          "sha256": "d713276978f3db756c7eaa5e4124f4655266b5fe9d49e9f51cc88150eb138d93",
+          "payloadSha256": "ba11996042129da19f32420522af3c57156c30fd9e09acd4d17fd0eb71b04abc"
+        }
+      }
+    },
+    {
+      "id": "17-3022.00",
+      "title": "Civil Engineering Technologists and Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L170",
+      "authorBatch": "L170",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-17-3022.00-L170r2.json",
+        "sha256": "9fdbb1d21bfba3b15cbc313df79699dee27ee8d4bedebea725ce7aab3eef6086",
+        "bytes": 61449,
+        "driveFileId": "1pPgoyw87glIquGOiXqWmYbmCPl7z2pk8",
+        "receiptFile": "LEAN-17-3022.00-L170r2-receipt.json",
+        "receiptSha256": "1ee4672dcc0031b46dc17f081de3ff4a39d663e33477c80d8d4d45dd9f86f7e6",
+        "receiptDriveFileId": "1yPaVxVbM9c32hcTAXC1Bag0blSKGzuqQ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L170",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-3022.00-L170r2-reviewer-sonnet-L170.json",
+        "sha256": "a7a7bd4c3a3b646e28cedbcfe650d70d595db67ce1a8537a13bc96638e2b5fe2",
+        "branchPath": "reviews/LEAN/REVIEW-17-3022.00-L170r2-reviewer-sonnet-L170.json",
+        "driveFileId": "1hgMJizezdGPYDVx1v2N6DDAlVD3tPQdB",
+        "receiptSha256": "abbcdac016017cf7b1a1ba6c52b2224a4c9a958430ca9055960d1e4e08038c9f",
+        "receiptDriveFileId": "16q1jckP42D8RjZKUPd6MYjiO2pGFUR_p",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 40.3, relevance.csv:194). The r1 payload (LEAN-17-3022.00-L170.json, sha256 72420f30bc7f1cb46b5d627ae82911a52fd9e5dcaae5645d49008e312fa3fbb2, by author-L170, not certified and not uploaded) was held by the same reviewer. Why HOLD: row 20966 (negotiate prices with contractors, missing) was not reconciled with the certified partials L083r2 row 45, L034r3 row 20711, L058r2 row 16158 and L066r2 row 21472 (negotiating with suppliers, partial on contact notes, Gmail and the bill), nor row 1467 (inspect the site and the contractor's work, missing) with L069r2 row 11200 (inspecting completed work) and L072 row 17730 (monitoring contractors' work), both partial. No O*NET fact or product claim was found wrong. The r2 change (revision {of L170, r 2}, pin unchanged at KEYFLOWOS 0b865920e5): rows 20966 and 1467 each carry a reverse-check sentence naming those rows and why this batch differs (a conferring or inspecting act around which a note, bill, email or booking exists, which the rating rule does not count), and the productGapsNote adds a reconciliation sentence listing the six rows for the open correction sweep. Ratings are unchanged. The same reviewer rechecked r2 (diff of every string path against r1 by script, each older row read itself) and passed it; it agrees L069r2 11200, L072 17730 and L083r2 45 conflict with the rating rule and judges L034r3 20711, L058r2 16158 and L066r2 21472 arguable but consistent, for the sweep to settle. Rated for a technician in a small private civil engineering consultancy in Trinidad and Tobago (author judgement, practice mix UNVERIFIED); a public works department's own design and supervision is put to the owner in this batch's amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; no engineering standard, code or licensing body is named. Rated set: all 14 tasks (task_statements.csv:3908-3921): 7 Core and 7 Supplemental. Gaps (from the r2 dossier): 0 covered; 4 partial (1465, 1469, 20965, 1472); 10 missing (1461, 1464, 1462, 1466, 1463, 1470, 1467, 1471, 1468, 20966). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L170 (the same session that wrote r1), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 17-3022.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's finding (rows 20966 and 1467 not reconciled) was repaired in r2; its toolsNote note (the parenthetical lists only the 8 In Demand rows) was optional, not applied, and stays in that review as backlog.",
+          "Recorder note: the r1 finding's text also named L061r3 row 11144 and L041 row 1147 among the certified negotiation partials; its fix asked only for L083r2 45, L034r3 20711, L058r2 16158, L066r2 21472, L069r2 11200 and L072 17730, and r2 reconciles those six. L061r3 11144 and L041 1147 are not named in r2 nor by the r2 review; recorded here for the correction sweep. Payload not edited.",
+          "Reviewer note on r2: the r1 hold is repaired; no rating changed. No minor finding on r2. Recorder note: the productGapsNote and scopeStatement still name this batch's follow-up file as followups.json (\"This batch's followups.json amends one draft for this dossier\"), not followups-r2.json; the PUBLIC-BODY-SCOPE amendment they name is the same in both files. A stale pointer, not raised by the reviewer; payload not edited."
+        ],
+        "holdReview": {
+          "file": "REVIEW-17-3022.00-L170-reviewer-sonnet-L170.json",
+          "result": "HOLD",
+          "sha256": "ce6bce22d989812c330d7132dae00bcd6fc0b80e504dd54ce76972d8a00d2fee",
+          "payloadSha256": "72420f30bc7f1cb46b5d627ae82911a52fd9e5dcaae5645d49008e312fa3fbb2",
+          "branchPath": "reviews/LEAN/REVIEW-17-3022.00-L170-reviewer-sonnet-L170.json",
+          "driveFileId": "1ad8ipdC2X8J7c7GFsI7hOxVADh41len3",
+          "receiptSha256": "74633c9035a6c4bd227ea980388f7a7ed3bec7e5b2eb2294d382557462b53392",
+          "receiptDriveFileId": "1HbIKshXSi4JHG0GCqQMc8hmvRy7UOUhR"
+        },
+        "fixReview": {
+          "file": "REVIEW-17-3022.00-L170r2-reviewer-sonnet-L170.json",
+          "result": "PASS",
+          "sha256": "a7a7bd4c3a3b646e28cedbcfe650d70d595db67ce1a8537a13bc96638e2b5fe2",
+          "payloadSha256": "9fdbb1d21bfba3b15cbc313df79699dee27ee8d4bedebea725ce7aab3eef6086"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L170-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L170; supersedes followups.json)",
+    "sha256": "75f96061edc7173e8d18fd23ad041ffef5571085d557dc1ff101dd9c5a9a1252",
+    "driveFileId": "1B_spzq3e_sChOeC5_AHZgjNAjom3w_8G",
+    "receiptSha256": "e5fb1703d8bbd1424388be9b7eaa96ccfb6bfe949f6697a0dbd600824d4553bd",
+    "receiptDriveFileId": "1VrZ9uVfQlca8jFcWqxa32kiN6OMufHi2",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and THREE AMENDMENTS, accepted by the reviewer: (a) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L167 amendments) adds public fire services (inspection and enforcement, permits for hazardous materials and public assemblies, fire investigation with power to subpoena, records of convicted arsonists and suspects, investigating the service's own employees, public fire education) and a public works department's own design, supervision and inspection of public infrastructure; it asks whether a private fire-safety consultancy and a private fire investigator are in v1's audience (one ruling with the L055 amendment of L016 FU-ATLAS-POLICY-BOOK), and its contractor question (a private civil engineering consultancy engaged by a public client) cross-refers to point (1) of the L163, L165 and L166 amendments so one ruling can answer all four; holding arson-suspect information is already asked at point (2) of the L105 and L115 amendments and is not repeated. (b) FU-ATLAS-ENGAGEMENT-RECORD (L002, extending point (5) of the L055 investigation-case amendment) adds physical evidence custody on a private fire investigation: items numbered per case with where found, who collected, container and seal; each change of custody kept unchanged once entered; where each item is held, sharing the L004 FU-ATLAS-ITEM-CUSTODY shape; laboratory submissions open until the result is recorded; release or disposal with instruction and approval; the report naming items by number. (c) FU-ATLAS-ROUTINE-CHECKLIST (L003, beside the L042, L059, L087 and L114 amendments) adds inspection of a client's premises sold as a service: the premises as subject with business-defined checklists; findings with location, severity, photograph, recommendation and due date; re-inspection carrying open findings forward until closed; the report drawn from the record as a fixed version; acceptance or periodic tests of installed systems; carried in planned S3-E6-HSSE-IPC-SERVER. In r2 its two 'Today' lists say 'including' and add the calendar event (and a calendar event's description). No fire code, act, authority, engineering standard or licensing body is named (UNVERIFIED).",
+      "Older certified rows the r2 reviewer agrees conflict with the rating rule, recorded here for a future correction pass (not changed by this ledger): L059r2 15786 (interviewing), L069r2 11200 (inspecting), L072 17730 (monitoring work), L043r2 3779 (appearing in court), L083r2 45 (negotiating). The reviewer judges L034r3 20711, L058r2 16158 and L066r2 21472 arguable, and L081 1638 not wrong.",
+      "followups-r2.json (author-L170) supersedes the r1 followups.json (sha256 b1b6d34d961af4a0d210d697dca48555d8d1641fa37330675afa12c3201c03e9) and is recorded as LEAN-L170-followups.json; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 0b865920e5 (origin/main at writing, PR #587). r1 payload sha256: 33-2021.00 f86a27f2a7c70e92c3ba565eff302043417f38f3f2594af2cbe4fe2a2b73177b, 17-3022.00 72420f30bc7f1cb46b5d627ae82911a52fd9e5dcaae5645d49008e312fa3fbb2; r1 followups.json b1b6d34d961af4a0d210d697dca48555d8d1641fa37330675afa12c3201c03e9."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:535 and :194); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads were held by the reviewer for unreconciled certified rows rated the other way (no O*NET fact or product claim was wrong) and fixed as r2 (each r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L170 (r1 and r2 payloads and both follow-up files, as each declares authorSession, recorded as found); reviewer reviewer-sonnet-L170 (claude-sonnet-5-5); recorder recorder-L170. No session is two of these.",
+    "33-2021.00: 30 rows (22 Core, 8 Supplemental); 0 covered, 3 partial (22991, 23002, 23017), 27 missing; rows 23013, 22998, 23005 and 22992 reconciled with L059r2 15786, L069r2 11200, L043r2 3779 and L081 1638. 17-3022.00: 14 rows (7 Core, 7 Supplemental); 0 covered, 4 partial (1465, 1469, 20965, 1472), 10 missing; rows 20966 and 1467 reconciled with L083r2 45, L034r3 20711, L058r2 16158, L066r2 21472, L069r2 11200 and L072 17730. Ratings unchanged from r1.",
+    "No new follow-up row and THREE AMENDMENTS, accepted by the reviewer: (a) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L167 amendments) adds public fire services (inspection and enforcement, permits for hazardous materials and public assemblies, fire investigation with power to subpoena, records of convicted arsonists and suspects, investigating the service's own employees, public fire education) and a public works department's own design, supervision and inspection of public infrastructure; it asks whether a private fire-safety consultancy and a private fire investigator are in v1's audience (one ruling with the L055 amendment of L016 FU-ATLAS-POLICY-BOOK), and its contractor question (a private civil engineering consultancy engaged by a public client) cross-refers to point (1) of the L163, L165 and L166 amendments so one ruling can answer all four; holding arson-suspect information is already asked at point (2) of the L105 and L115 amendments and is not repeated. (b) FU-ATLAS-ENGAGEMENT-RECORD (L002, extending point (5) of the L055 investigation-case amendment) adds physical evidence custody on a private fire investigation: items numbered per case with where found, who collected, container and seal; each change of custody kept unchanged once entered; where each item is held, sharing the L004 FU-ATLAS-ITEM-CUSTODY shape; laboratory submissions open until the result is recorded; release or disposal with instruction and approval; the report naming items by number. (c) FU-ATLAS-ROUTINE-CHECKLIST (L003, beside the L042, L059, L087 and L114 amendments) adds inspection of a client's premises sold as a service: the premises as subject with business-defined checklists; findings with location, severity, photograph, recommendation and due date; re-inspection carrying open findings forward until closed; the report drawn from the record as a fixed version; acceptance or periodic tests of installed systems; carried in planned S3-E6-HSSE-IPC-SERVER. In r2 its two 'Today' lists say 'including' and add the calendar event (and a calendar event's description). No fire code, act, authority, engineering standard or licensing body is named (UNVERIFIED).",
+    "Older certified rows the r2 reviewer agrees conflict with the rating rule, recorded here for a future correction pass (not changed by this ledger): L059r2 15786 (interviewing), L069r2 11200 (inspecting), L072 17730 (monitoring work), L043r2 3779 (appearing in court), L083r2 45 (negotiating). The reviewer judges L034r3 20711, L058r2 16158 and L066r2 21472 arguable, and L081 1638 not wrong.",
+    "followups-r2.json (author-L170) supersedes the r1 followups.json (sha256 b1b6d34d961af4a0d210d697dca48555d8d1641fa37330675afa12c3201c03e9) and is recorded as LEAN-L170-followups.json; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 0b865920e5 (origin/main at writing, PR #587). r1 payload sha256: 33-2021.00 f86a27f2a7c70e92c3ba565eff302043417f38f3f2594af2cbe4fe2a2b73177b, 17-3022.00 72420f30bc7f1cb46b5d627ae82911a52fd9e5dcaae5645d49008e312fa3fbb2; r1 followups.json b1b6d34d961af4a0d210d697dca48555d8d1641fa37330675afa12c3201c03e9."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 338,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A184-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 340
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
