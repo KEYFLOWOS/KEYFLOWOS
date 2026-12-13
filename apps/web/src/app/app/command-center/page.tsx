@@ -59,6 +59,7 @@ import {
   ModuleLauncherSheet,
   type ModuleLauncherSection,
 } from "@/components/ui/module-launcher-sheet";
+import { UniversalCaptureBar } from "@/components/mobile/universal-capture-bar";
 
 function CommandQuickLauncher({ keyDisabled }: { keyDisabled: boolean }) {
   const [open, setOpen] = useState(false);
@@ -400,68 +401,71 @@ export default function CommandCenterPage() {
           </p>
         ) : (
           businessId && (
-            <TodayBlocks
-              businessId={businessId}
-              data={current}
-              loading={todayLoading}
-              error={todayError}
-              keyDisabled={keyOff}
-              businessCurrency={businessCurrency}
-              onRefresh={refreshToday}
-              needsYouExtra={
-                <>
-                  {/* D-72 (KEY-R3c-APPROVED-QUEUE-MOUNT): the approved KEY action steps this member may run,
-                      each with its D-70 Run action. /app/control-tower redirects here. Not under KEY_DISABLED. */}
-                  {!keyOff && <ApprovedActionsPanel key={`approved-actions:${businessId}`} businessId={businessId} />}
-                  <CommandSection icon={LayoutDashboard} title={queueError ? "Command Queue" : `Command Queue (${queueTotal})`}>
-                    {queueError ? (
-                      <div role="alert" data-testid="command-queue-unavailable" className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-center">
-                        <p className="text-sm text-destructive">The command queue could not be loaded: {queueError}</p>
-                        <button
-                          type="button"
-                          onClick={() => void loadQueue()}
-                          disabled={queueLoading}
-                          aria-busy={queueLoading}
-                          className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground disabled:opacity-60"
-                        >
-                          <RefreshCw className="h-3 w-3" /> {queueLoading ? "Retrying…" : "Retry"}
-                        </button>
-                      </div>
-                    ) : (
-                    /* COR-1: under KEY_DISABLED no card shows "KEY can handle" or Execute, and no execute handler is given. */
-                    <CommandKeyDisabledContext.Provider value={keyOff}>
-                    <CommandQueueV2
-                      items={commandItems}
-                      total={queueTotal}
-                      loading={queueLoading}
-                      onRefresh={loadQueue}
-                      onComplete={handleComplete}
-                      onApprove={handleApprove}
-                      onExecute={keyOff ? undefined : handleExecute}
-                      onAssign={handleAssign}
-                      onDismiss={handleDismiss}
-                      onSnooze={handleSnooze}
-                      onReopen={handleReopen}
-                      operationsLevel={operationsLevel}
-                    />
-                    </CommandKeyDisabledContext.Provider>
-                    )}
-                  </CommandSection>
-                </>
-              }
-              todayExtra={
-                /* What is OWED, by date: the queue above sorts by priority; this answers "what do I owe". */
-                dueThisWeekShown ? (
-                  <CommandSection icon={CalendarClock} title="Due this week">
-                    <DueObligationsPanel
-                      businessId={businessId}
-                      onDischarge={handleDischarge}
-                      dischargeDisabledReason={commandActionsDisabledReason(operationsLevel)}
-                    />
-                  </CommandSection>
-                ) : null
-              }
-            />
+            <>
+              <TodayBlocks
+                businessId={businessId}
+                data={current}
+                loading={todayLoading}
+                error={todayError}
+                keyDisabled={keyOff}
+                businessCurrency={businessCurrency}
+                onRefresh={refreshToday}
+                needsYouExtra={
+                  <>
+                    {/* D-72 (KEY-R3c-APPROVED-QUEUE-MOUNT): the approved KEY action steps this member may run,
+                        each with its D-70 Run action. /app/control-tower redirects here. Not under KEY_DISABLED. */}
+                    {!keyOff && <ApprovedActionsPanel key={`approved-actions:${businessId}`} businessId={businessId} />}
+                    <CommandSection icon={LayoutDashboard} title={queueError ? "Command Queue" : `Command Queue (${queueTotal})`}>
+                      {queueError ? (
+                        <div role="alert" data-testid="command-queue-unavailable" className="rounded-xl border border-destructive/20 bg-destructive/5 p-4 text-center">
+                          <p className="text-sm text-destructive">The command queue could not be loaded: {queueError}</p>
+                          <button
+                            type="button"
+                            onClick={() => void loadQueue()}
+                            disabled={queueLoading}
+                            aria-busy={queueLoading}
+                            className="mt-2 inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground disabled:opacity-60"
+                          >
+                            <RefreshCw className="h-3 w-3" /> {queueLoading ? "Retrying…" : "Retry"}
+                          </button>
+                        </div>
+                      ) : (
+                      /* COR-1: under KEY_DISABLED no card shows "KEY can handle" or Execute, and no execute handler is given. */
+                      <CommandKeyDisabledContext.Provider value={keyOff}>
+                      <CommandQueueV2
+                        items={commandItems}
+                        total={queueTotal}
+                        loading={queueLoading}
+                        onRefresh={loadQueue}
+                        onComplete={handleComplete}
+                        onApprove={handleApprove}
+                        onExecute={keyOff ? undefined : handleExecute}
+                        onAssign={handleAssign}
+                        onDismiss={handleDismiss}
+                        onSnooze={handleSnooze}
+                        onReopen={handleReopen}
+                        operationsLevel={operationsLevel}
+                      />
+                      </CommandKeyDisabledContext.Provider>
+                      )}
+                    </CommandSection>
+                  </>
+                }
+                todayExtra={
+                  /* What is OWED, by date: the queue above sorts by priority; this answers "what do I owe". */
+                  dueThisWeekShown ? (
+                    <CommandSection icon={CalendarClock} title="Due this week">
+                      <DueObligationsPanel
+                        businessId={businessId}
+                        onDischarge={handleDischarge}
+                        dischargeDisabledReason={commandActionsDisabledReason(operationsLevel)}
+                      />
+                    </CommandSection>
+                  ) : null
+                }
+              />
+              <UniversalCaptureBar keyDisabled={keyOff} />
+            </>
           )
         )}
       </motion.div>

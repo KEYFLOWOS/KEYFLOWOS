@@ -196,6 +196,8 @@ interface ContactFormProps {
   businessId?: string | null;
   /** On an edit: the keys of the customer's custom data the form does not show (ContactEdit.preservedCustom). */
   reservedCustomKeys?: readonly string[];
+  /** Override whether a new-contact form starts in compact 3-field Phone Quick-Add mode (defaults to true on mobile, false on desktop). */
+  defaultQuickMode?: boolean;
 }
 
 /** One list for "no kept keys", so the form's schema is not rebuilt on every render. */
@@ -220,9 +222,13 @@ function FieldError({ error, id }: { error?: string; id?: string }) {
   return <p id={id} className="text-xs text-destructive mt-1">{error}</p>;
 }
 
-function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialCustomFieldValues, checkDuplicates, businessId, reservedCustomKeys = NO_RESERVED_KEYS }: ContactFormProps) {
+function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialCustomFieldValues, checkDuplicates, businessId, reservedCustomKeys = NO_RESERVED_KEYS, defaultQuickMode }: ContactFormProps) {
   const isEditing = !!initialValues;
   const isMobile = useIsMobile();
+  const [quickModeChoice, setQuickModeChoice] = useState<boolean | null>(
+    defaultQuickMode !== undefined ? defaultQuickMode : null,
+  );
+  const isQuickMode = !isEditing && (quickModeChoice ?? isMobile);
   const modalRef = useRef<HTMLDivElement>(null);
   const [customFieldValues, setCustomFieldValues] = useState<Record<string, unknown>>(initialCustomFieldValues ?? {});
 
@@ -523,22 +529,130 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
             <div className="w-10 h-1 rounded-full bg-muted-foreground/30" />
           </div>
         )}
-        <div className="p-5 border-b border-border flex items-center justify-between shrink-0">
+        <div className="p-5 border-b border-border flex items-center justify-between gap-2 shrink-0">
           <h3 id="contact-form-title" className="text-lg font-semibold flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-primary/30 to-secondary/30 flex items-center justify-center">
               <User className="w-4 h-4 text-primary" />
             </div>
             {isEditing ? "Edit Contact" : "Add New Contact"}
           </h3>
-          <button onClick={handleCancel} className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-muted rounded-lg transition-colors">
-            <X className="w-5 h-5 text-muted-foreground" />
-          </button>
+          <div className="flex items-center gap-2">
+            {!isEditing && (
+              <div
+                role="group"
+                aria-label="Contact form density"
+                className="inline-flex rounded-lg border border-border bg-muted/40 p-0.5 text-xs"
+              >
+                <button
+                  type="button"
+                  data-testid="contact-form-mode-quick"
+                  aria-pressed={isQuickMode}
+                  onClick={() => setQuickModeChoice(true)}
+                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                    isQuickMode ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Quick
+                </button>
+                <button
+                  type="button"
+                  data-testid="contact-form-mode-full"
+                  aria-pressed={!isQuickMode}
+                  onClick={() => setQuickModeChoice(false)}
+                  className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                    !isQuickMode ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  Full
+                </button>
+              </div>
+            )}
+            <button onClick={handleCancel} aria-label="Close contact form" className="min-w-[44px] min-h-[44px] flex items-center justify-center hover:bg-muted rounded-lg transition-colors">
+              <X className="w-5 h-5 text-muted-foreground" />
+            </button>
+          </div>
         </div>
 
         <form
           onSubmit={rhfHandleSubmit(onFormSubmit)}
           className="p-5 space-y-3 overflow-y-auto flex-1 min-h-0"
         >
+          {isQuickMode ? (
+            <div data-testid="contact-form-quick-mode" className="space-y-4">
+              <div className="space-y-1.5">
+                <label htmlFor="contact-form-firstName" className="text-xs text-muted-foreground flex items-center gap-1">
+                  <User className="w-3 h-3" /> Name *
+                </label>
+                <input
+                  id="contact-form-firstName"
+                  type="text"
+                  placeholder="First or full name"
+                  {...register("firstName")}
+                  className="kf-input w-full min-h-[44px]"
+                />
+                <FieldError error={errors.firstName?.message} />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="contact-form-phone" className="text-xs text-muted-foreground flex items-center gap-1">
+                  <Phone className="w-3 h-3" /> Phone / WhatsApp
+                </label>
+                <input
+                  id="contact-form-phone"
+                  type="tel"
+                  inputMode="tel"
+                  placeholder="+1 868 123 4567"
+                  {...register("phone", { onChange: () => unmarkField("phone") })}
+                  aria-invalid={errors.phone || refusedField("phone") ? true : undefined}
+                  aria-describedby={errors.phone || refusedField("phone") ? "contact-form-phone-error" : undefined}
+                  className={`kf-input w-full min-h-[44px] ${errors.phone || refusedField("phone") ? "border-destructive ring-1 ring-destructive" : ""}`}
+                />
+                <FieldError id="contact-form-phone-error" error={errors.phone?.message ?? refusedField("phone")} />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="contact-form-email" className="text-xs text-muted-foreground flex items-center gap-1">
+                  <Mail className="w-3 h-3" /> Email
+                </label>
+                <input
+                  id="contact-form-email"
+                  type={emailInputType}
+                  inputMode="email"
+                  placeholder="name@example.com"
+                  {...register("email", { onChange: () => unmarkField("email") })}
+                  aria-invalid={errors.email || refusedField("email") ? true : undefined}
+                  aria-describedby={errors.email || refusedField("email") ? "contact-form-email-error" : undefined}
+                  className={`kf-input w-full min-h-[44px] ${errors.email || refusedField("email") ? "border-destructive ring-1 ring-destructive" : ""}`}
+                />
+                <FieldError id="contact-form-email-error" error={errors.email?.message ?? refusedField("email")} />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="contact-form-initialNote" className="text-xs text-muted-foreground flex items-center gap-1">
+                  <FileText className="w-3 h-3" /> Quick Note
+                  <span className="text-[10px] text-muted-foreground/60 ml-1">(optional)</span>
+                </label>
+                <input
+                  id="contact-form-initialNote"
+                  type="text"
+                  placeholder="Walk-in, wants Saturday quote, VIP..."
+                  {...register("initialNote")}
+                  className="kf-input w-full min-h-[44px]"
+                />
+              </div>
+
+              <button
+                type="button"
+                data-testid="contact-form-more-details"
+                onClick={() => setQuickModeChoice(false)}
+                className="w-full min-h-[44px] flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-border text-xs font-medium text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+              >
+                <ChevronDown className="w-3.5 h-3.5" />
+                More details (company, tags, address &amp; custom fields)
+              </button>
+            </div>
+          ) : (
+            <>
           <SectionHeader label="Essentials" icon={User} open={sections.basic} onToggle={() => toggle("basic")} />
           {sections.basic && (
             <div className="space-y-4">
@@ -994,6 +1108,8 @@ function ContactFormInner({ onSubmit, onCancel, loading, initialValues, initialC
                 rows={3}
               />
             </div>
+          )}
+            </>
           )}
 
           {refusal && (
