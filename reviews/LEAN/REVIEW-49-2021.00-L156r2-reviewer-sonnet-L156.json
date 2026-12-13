@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L156",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2021.00-L156r2.json",
+  "sha256": "7d76143b97081a8aeb09d6d0bd642157e8912ea43a77329f57c7367b0d3b43ab"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c35c92df8ec4e15a696dcfc33ad2b3ea8915c034b2b5eadaa67464ebe3567df5"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-2021.00-L156-reviewer-sonnet-L156.json",
+  "sha256": "9d709a3d393c7a8cb6d60191d866637a226cb625458f6a11aba5c1b203b0dbe5",
+  "result": "HOLD"
+ },
+ "checked": "Delta recheck of r2 against r1 on the same pin f5039c63dc: hashes of the r2 dossier and followups-r2.json verified; lean_check LEAN_OK; full field-by-field diff of the r2 file against r1 compared with revision.changes (every change listed, nothing else differs except timing.r2Utc); the new 'regulat' sentence checked by script against this file's own text; cite counts: none stated any more in the file; no product text changed in this dossier; followups-r2.json diffed against followups.json (index snapshot counts withdrawn; amendment 2 only the neutral work-type wording; amendment 1 unchanged, still accepted); WORK-LEDGER and followups term-hit statements re-run and still reproduce.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 holds are repaired. The r1 'regulat' claim is replaced by one true of this file (hits are ttNote 'regulatory' and 'regulatedIndustry' only, and the file names no medical or dental board). The cite counts are withdrawn and no count remains in the timing notes to reproduce. The 245/744 index counts are withdrawn from followups-r2.json. No new false absolute and no incomplete list stated as complete found; ratings, roleAccess, approvals, ownedEvents and licensing unchanged. Both amendments still accepted (FU-ATLAS-WORK-ORDER novelty as in the r1 minor; OPTICAL-DISPENSARY-SCOPE still the right base row, with the earlier overlap note).",
+   "fix": "none"
+  }
+ ]
+}

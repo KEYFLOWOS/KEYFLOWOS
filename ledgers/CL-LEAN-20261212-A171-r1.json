@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A171-r1",
+  "ledgerSequence": "A171",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L156",
+  "timestampUtc": "2026-12-13T00:31:54Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L156",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "49-2021.00",
+    "29-1024.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-2021.00",
+      "title": "Radio, Cellular, and Tower Equipment Installers and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L156r2",
+      "authorBatch": "L156",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-2021.00-L156r2.json",
+        "sha256": "7d76143b97081a8aeb09d6d0bd642157e8912ea43a77329f57c7367b0d3b43ab",
+        "bytes": 75869,
+        "driveFileId": "1ddNmMCdZvI_N16bHtI8rnrbIMp3rf6DZ",
+        "receiptFile": "LEAN-49-2021.00-L156r2-receipt.json",
+        "receiptSha256": "4fd60b586e503367ec8c8411b6d4b8ccd7699d4dbbf54a3aa7d45d42a8628e36",
+        "receiptDriveFileId": "1516BckXlIdhtmriDaIGThT-d9aSxsNiB"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L156",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-2021.00-L156r2-reviewer-sonnet-L156.json",
+        "sha256": "cfaa3d93b5279b83876cf55aaf5472938341bdb32e55645bc3fc5454e7a8bd09",
+        "branchPath": "reviews/LEAN/REVIEW-49-2021.00-L156r2-reviewer-sonnet-L156.json",
+        "driveFileId": "10wRrGPeUDmVw5fiA0oy7S07dfOH0BGHK",
+        "receiptSha256": "c5fab22847c3e63cda5960290dbe11786b7f6ac03fa50b844b73b5938447a763",
+        "receiptDriveFileId": "11uaktFUVHjocZihOVaBrj_eKP7PurwA7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.7, relevance.csv:778). The r1 payload (LEAN-49-2021.00-L156.json, sha256 cb09b06191096e822e3ca167aa408a8ce8c5f53cfaab2642e061f29057cc76d4, by author-L156, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): the r1 reviewer held the timing note shared by both dossiers (timing.finalCheckUtc.note): it said \"'regulat' appears only in 'No data is called regulated'\", which is false in this file ('regulat' also appears in ttNote, 'regulatory requirements' and regulatedIndustry, quoting trinidad-compliance-rules.ts:60-67), and this file does not contain that phrase at all; it stated cite counts (113, 140 and 9 unique full-path cites) that did not reproduce under any single definition (the reviewer's script gave 117/116/112 for this file); and followups.json gave a stale follow-up index snapshot (245 files in 157 folders, 744 entries; 246 files at 00:04 UTC and 757 entries by the review). The cites themselves were all in range and correct: a labelling defect, not a product error. The r2 change (revision {of L156, r 2}, author-L156r2, same pin f5039c63dc): the 'regulat' sentence is replaced by one true of this file ('regulat' appears only in the product's quoted checklist text 'regulatory requirements' and its regulatedIndustry flag in ttNote, and in the timing notes; the file names no medical or dental board), and the cite counts are withdrawn (none out of range is kept). Only the timing note changed; no product text changed in this dossier. Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (field-by-field diff against r1, on KEYFLOWOS f5039c63dc) and passed it: every change is listed in revision.changes and nothing else differs except timing.r2Utc. Rated set: the 12 Core tasks of 18 (task_statements.csv:14817-14828), ordered by importance; the 6 Supplemental tasks (among them the climbs, 19411 and 19400, held in L097 FU-ATLAS-PERMIT-TO-WORK) are not rated. The reviewer applied the rating rule to every row and found no reverse error on any row; it tested 19412 (a reachable page keeps status, notes and the Gmail report, so partial holds) and 19415, 19407, 19414 and every stock, Asset Registry and booking-note row (all correctly missing). Gaps (from the r2 dossier): 0 covered; 1 partial (19412 completing reports on project status); 11 missing (19401, 19409, 19410, 19402, 19407, 19408, 19398, 19404, 19399, 19415, 19414). The r1 HOLD review is kept as holdReview. Not a supersession: 49-2021.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the false 'regulat' sentence, the cite counts, the follow-up index snapshot) were repaired in r2 and followups-r2.json. Its minors stay in that review as backlog: the FU-ATLAS-WORK-ORDER amendment's points (3) to (5) restate earlier points (L080 and L092 parts and serials; L057, L087 and L111 point (3) typed results, instrument and limit; L061 FU-ATLAS-SITE-DIARY point (4) and L064 snag list and handover), with the antenna-position and required-photo content new (optional fix: say points (3) to (5) only apply the earlier points to this trade); productGapsNote lists WORK-ORDER amendments 'among them' seven of many, which the words 'among them' make true (no fix).",
+          "Reviewer note on r2: all three r1 holds are repaired; no count remains in the timing notes to reproduce; no new false absolute and no incomplete list stated as complete found; ratings, roleAccess, approvals, ownedEvents and licensing unchanged. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-2021.00-L156-reviewer-sonnet-L156.json",
+          "result": "HOLD",
+          "sha256": "9d709a3d393c7a8cb6d60191d866637a226cb625458f6a11aba5c1b203b0dbe5",
+          "payloadSha256": "cb09b06191096e822e3ca167aa408a8ce8c5f53cfaab2642e061f29057cc76d4",
+          "branchPath": "reviews/LEAN/REVIEW-49-2021.00-L156-reviewer-sonnet-L156.json",
+          "driveFileId": "1-nMBQMi7FOR9hkBMmRJU9fs1SlSSUPs_",
+          "receiptSha256": "2ad92c36e0137ff42b9a7b92562cc6a371694ca3fd0da1e87715b8c3d870b61a",
+          "receiptDriveFileId": "1z_3DHg2AO_-iTPRL7CR6F2C7jbC0iDmb"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-2021.00-L156r2-reviewer-sonnet-L156.json",
+          "result": "PASS",
+          "sha256": "cfaa3d93b5279b83876cf55aaf5472938341bdb32e55645bc3fc5454e7a8bd09",
+          "payloadSha256": "7d76143b97081a8aeb09d6d0bd642157e8912ea43a77329f57c7367b0d3b43ab"
+        }
+      }
+    },
+    {
+      "id": "29-1024.00",
+      "title": "Prosthodontists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L156r2",
+      "authorBatch": "L156",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1024.00-L156r2.json",
+        "sha256": "84cb17d81ad43759e9694523f874394422994d437abfc36dfa91139ffdd0726d",
+        "bytes": 82893,
+        "driveFileId": "1WTl5AQl0pleXUDiqqjP_XUY5tKiRJELY",
+        "receiptFile": "LEAN-29-1024.00-L156r2-receipt.json",
+        "receiptSha256": "8066553736c8e35618c4e172fd6ad0aa8250e4c4d89ccdf9ab2e6bc278ddeb65",
+        "receiptDriveFileId": "1ABEl2iLfeWkMfYFUzTmEbPIdaoxQvdhM"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L156",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1024.00-L156r2-reviewer-sonnet-L156.json",
+        "sha256": "87f7eb9eaf6d269a58f54c212a5dad09072e22f510dd66429e6d3c2b6d952859",
+        "branchPath": "reviews/LEAN/REVIEW-29-1024.00-L156r2-reviewer-sonnet-L156.json",
+        "driveFileId": "1sWmWzlVOES8epxDPcW1xIXyMB9wJ714P",
+        "receiptSha256": "d06cb1ec94d6a0377ec3f0bc804715b3fce7eb9c0a84558beeed26047d761448",
+        "receiptDriveFileId": "1goVIXj4fxrvpGSbO_Yn4SVmUxtT04cng",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.6, relevance.csv:417). The r1 payload (LEAN-29-1024.00-L156.json, sha256 a3a02db03a0c2826912d8ec13bafbfdb5ef7aaa4059d7685d407412c48fdb003, by author-L156, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): the r1 reviewer held the timing note shared by both dossiers (timing.finalCheckUtc.note): it said \"'regulat' appears only in 'No data is called regulated'\", which is false in this file ('regulat' also appears in ttNote, 'regulatory requirements' and regulatedIndustry, quoting trinidad-compliance-rules.ts:60-67) (this file does contain the scopeStatement phrase, but not only it); the same unreproducible cite counts (the reviewer's script gave 142/141/120 for this file against the stated 140); and the same stale follow-up index snapshot. Minors: row 23996 stated the rebooking suggestion ('once the contact has completed the same service at least twice') without its 7-to-90-day average-interval condition, so a course of visits closer than 7 days apart creates none; and the laboratory-case record kept 'a prosthesis category', which does not fit the scope's neutral-names assumption (a category such as crown, bridge or denture discloses the treatment as much as a service name would). The r2 change (revision {of L156, r 2}, author-L156r2, same pin f5039c63dc): the timing note is corrected ('regulat' appears in this file in 'No data is called regulated' (scopeStatement), in the quoted checklist text and regulatedIndustry flag (ttNote) and in the timing notes; the Medical Board of Trinidad and Tobago appears only as owner fact D-396 (5)) and the cite counts are withdrawn; row 23996's rebooking suggestion states the condition that the average interval between the completed visits is from 7 to 90 days (booking-optimizer.service.ts:528-596, the condition at 551-561); records[3].fields[1] holds a neutral work-type name (for example 'lab case'), never a clinical item, in place of the prosthesis category; and records[1].fields[5], the visit series, names each visit neutrally and no longer lists clinical stage names (preparation, impression, try-in, fit, review). Ratings are unchanged (statusChanges empty). No clinical datum (diagnosis, impression, shade, tooth, prescription) enters KEYFLOW (D-395/D-396). The same reviewer rechecked r2 (field-by-field diff against r1, on KEYFLOWOS f5039c63dc) and passed it: every change is listed in revision.changes and nothing else differs except timing.r2Utc. Rated set: all 12 tasks (task_statements.csv:8366-8377), all Core, no Supplemental, ordered by importance; the two emerging tasks (emerging_tasks.csv:169-170) are clinical discussion and planning, missing by ruling. All 12 tasks are missing (clinical acts missing by ruling under D-395/D-396 and by the rating rule); the reviewer tested the reverse error on 7746 (collaborating), 7744 (supervising technicians), 7747 (repair) and every booking, quote, stock, laboratory-bill, calendar and Gmail workaround and found none. Gaps (from the r2 dossier): 0 covered; 0 partial; 12 missing (23996, 7743, 20246, 7745, 7746, 7744, 7748, 7747, 7749, 7750, 7751, 7752). The r1 HOLD review is kept as holdReview. Not a supersession: 29-1024.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the timing-note hold; row 23996's interval condition; the prosthesis category) were repaired in r2 and followups-r2.json and stay in that review as backlog. Its remaining minor on the FU-ATLAS-OPTICAL-DISPENSARY-SCOPE amendment stays as backlog: right base row; point (3) (linking the lab bill to the patient's contact through the expense form's Client picker, expense-form-sidesheet.tsx:1002-1008) is new, points (1) and (2) largely overlap OQ-A2-06 (which already names a dental practice) and L067 point (2) (an outside lab's job), and the outside-lab practice shape and repeat try-ins are trade practice (UNVERIFIED).",
+          "Reviewer note on r2: all three r1 holds and both minors are repaired; the rebooking claim is correct at booking-optimizer.service.ts:551-561; no 'prosthesis category' remains in the dossier body; no new false absolute and no incomplete list stated as complete found; ratings, roleAccess, approvals, ownedEvents and licensing unchanged. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1024.00-L156-reviewer-sonnet-L156.json",
+          "result": "HOLD",
+          "sha256": "35b4d5ff3d42f1c7b4188bb123ce7ce3235b99df6c9f12bcf92a4d456771f359",
+          "payloadSha256": "a3a02db03a0c2826912d8ec13bafbfdb5ef7aaa4059d7685d407412c48fdb003",
+          "branchPath": "reviews/LEAN/REVIEW-29-1024.00-L156-reviewer-sonnet-L156.json",
+          "driveFileId": "1nDBo3hHBdGhDe4dxW5diJwqYZkDadb8l",
+          "receiptSha256": "376bf9d350b8271dcbdb478d8e097a593486b91bdaf59d5b60dba0acadafaadd",
+          "receiptDriveFileId": "1nVrfYa5hFWuAbWlobnqpcpqmEpOsQ1Nq"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1024.00-L156r2-reviewer-sonnet-L156.json",
+          "result": "PASS",
+          "sha256": "87f7eb9eaf6d269a58f54c212a5dad09072e22f510dd66429e6d3c2b6d952859",
+          "payloadSha256": "84cb17d81ad43759e9694523f874394422994d437abfc36dfa91139ffdd0726d"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L156-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L156; supersedes followups.json)",
+    "sha256": "c35c92df8ec4e15a696dcfc33ad2b3ea8915c034b2b5eadaa67464ebe3567df5",
+    "driveFileId": "1bJxKijDKmViCXWkLoU86yNsxzMdN5mtM",
+    "receiptSha256": "9ddaa5de3f08323df61320d73c9679e92a949b55714aa8eadd3d336b5b71b2e7",
+    "receiptDriveFileId": "16v_G8XClb0DBo4AzAMZZDWF5UVqN5qfg",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. Two amendments, both accepted by the reviewer: (1) FU-ATLAS-WORK-ORDER (the research draft, after its amendments from L024 to L148, among them L057, L064, L080, L087, L092 and L111, and reusing the L061 FU-ATLAS-SITE-DIARY point (4) snag list) adds a cell or radio site as a record linked to the client and the structure's owner, and per sector or mounting position each antenna and radio unit with its model and serial and its azimuth, tilt and centreline height as designed and as built, plus the client's required close-out photo list matched to photos filed on the job; it names no telecom, RF-exposure or climbing standard (the climb stays in L097 FU-ATLAS-PERMIT-TO-WORK). The reviewer found the antenna-position and required-photo content new, and points (3) to (5) (swap serials, typed sweep and grounding results, close-out) restating earlier points. (2) FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067, with the L074, L123 and L124 amendments; after the L123 question) adds a dental practice's case sent to an outside laboratory, to be asked under OQ-A2-06 with OQ-A2-03, with the restrictive D-395 default: the laboratory as a contact, the practice's case reference and a neutral work-type name, dates, stages returned, remake and the lab bill, never a tooth, shade, material, prescription or condition. The reviewer found point (3) (linking the lab bill to the patient's contact) new, and points (1) and (2) largely overlapping OQ-A2-06 and the L067 point (2).",
+      "followups-r2.json supersedes the r1 followups.json (sha256 53e12cabca89a78dec661b6715112da910e56ad967a30ea83741e04d2a98e4a2) and is recorded as LEAN-L156-followups.json: it withdraws the index counts (245 files, 744 entries) and uses the neutral work-type name in amendment (2); amendment (1) is unchanged; followupsPayload on both r2 reviews is followups-r2.json. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:778 and :417); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads were held by the reviewer (the shared timing note) and fixed as r2 (each r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 49-2021.00 cb09b06191096e822e3ca167aa408a8ce8c5f53cfaab2642e061f29057cc76d4, 29-1024.00 a3a02db03a0c2826912d8ec13bafbfdb5ef7aaa4059d7685d407412c48fdb003.",
+    "Authors: author-L156 (r1 payloads and followups.json) and author-L156r2 (both r2 payloads and followups-r2.json; the r2 files carry authorSession author-L156 inside); reviewer reviewer-sonnet-L156 (claude-sonnet-5-5); recorder recorder-L156. No session is two of these.",
+    "49-2021.00: 12 Core rows rated (6 Supplemental not rated), 1 partial (19412), 11 missing. 29-1024.00: 12 Core rows, all missing; no clinical datum enters KEYFLOW (D-395/D-396).",
+    "No new follow-up row. Two amendments, both accepted by the reviewer: (1) FU-ATLAS-WORK-ORDER (the research draft, after its amendments from L024 to L148, among them L057, L064, L080, L087, L092 and L111, and reusing the L061 FU-ATLAS-SITE-DIARY point (4) snag list) adds a cell or radio site as a record linked to the client and the structure's owner, and per sector or mounting position each antenna and radio unit with its model and serial and its azimuth, tilt and centreline height as designed and as built, plus the client's required close-out photo list matched to photos filed on the job; it names no telecom, RF-exposure or climbing standard (the climb stays in L097 FU-ATLAS-PERMIT-TO-WORK). The reviewer found the antenna-position and required-photo content new, and points (3) to (5) (swap serials, typed sweep and grounding results, close-out) restating earlier points. (2) FU-ATLAS-OPTICAL-DISPENSARY-SCOPE (L067, with the L074, L123 and L124 amendments; after the L123 question) adds a dental practice's case sent to an outside laboratory, to be asked under OQ-A2-06 with OQ-A2-03, with the restrictive D-395 default: the laboratory as a contact, the practice's case reference and a neutral work-type name, dates, stages returned, remake and the lab bill, never a tooth, shade, material, prescription or condition. The reviewer found point (3) (linking the lab bill to the patient's contact) new, and points (1) and (2) largely overlapping OQ-A2-06 and the L067 point (2).",
+    "followups-r2.json supersedes the r1 followups.json (sha256 53e12cabca89a78dec661b6715112da910e56ad967a30ea83741e04d2a98e4a2) and is recorded as LEAN-L156-followups.json: it withdraws the index counts (245 files, 744 entries) and uses the neutral work-type name in amendment (2); amendment (1) is unchanged; followupsPayload on both r2 reviews is followups-r2.json. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 310,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A170-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 312
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

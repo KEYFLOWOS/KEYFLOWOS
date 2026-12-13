@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L156",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1024.00-L156r2.json",
+  "sha256": "84cb17d81ad43759e9694523f874394422994d437abfc36dfa91139ffdd0726d"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c35c92df8ec4e15a696dcfc33ad2b3ea8915c034b2b5eadaa67464ebe3567df5"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1024.00-L156-reviewer-sonnet-L156.json",
+  "sha256": "35b4d5ff3d42f1c7b4188bb123ce7ce3235b99df6c9f12bcf92a4d456771f359",
+  "result": "HOLD"
+ },
+ "checked": "Delta recheck of r2 against r1 on the same pin f5039c63dc: hashes of the r2 dossier and followups-r2.json verified; lean_check LEAN_OK; full field-by-field diff of the r2 file against r1 compared with revision.changes (every change listed, nothing else differs except timing.r2Utc); the new 'regulat' sentence checked by script against this file's own text; cite counts: none stated any more in the file; the changed rebooking-suggestion claim read at booking-optimizer.service.ts:551-561 (average interval below 7 or above 90 returns); the lab-case field and visit-series field wording; no remaining 'prosthesis category' in the dossier body; followups-r2.json diffed against followups.json (index snapshot counts withdrawn; amendment 2 only the neutral work-type wording; amendment 1 unchanged, still accepted); WORK-LEDGER and followups term-hit statements re-run and still reproduce.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 holds are repaired. The r1 'regulat' claim is replaced by one true of this file (hits are scopeStatement 'No data is called regulated' plus ttNote 'regulatory' and 'regulatedIndustry'; Medical Board appears only as D-396 (5) in ttNote and licensing). The cite counts are withdrawn and no count remains in the timing notes to reproduce. The 245/744 index counts are withdrawn from followups-r2.json. The rebooking-suggestion row now states the 7-to-90-day average-interval condition, correct at booking-optimizer.service.ts:551-561; 'a neutral work-type name (for example lab case), never a clinical item' replaces the prosthesis category in the dossier and in amendment 2; the visit series no longer lists clinical stage names. No new false absolute and no incomplete list stated as complete found; ratings, roleAccess, approvals, ownedEvents and licensing unchanged. Both amendments still accepted (FU-ATLAS-WORK-ORDER novelty as in the r1 minor; OPTICAL-DISPENSARY-SCOPE still the right base row, with the earlier overlap note).",
+   "fix": "none"
+  }
+ ]
+}
