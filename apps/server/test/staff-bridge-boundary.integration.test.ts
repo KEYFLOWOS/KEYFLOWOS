@@ -420,6 +420,16 @@ beforeAll(async () => {
   dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
     prisma,
     moduleRef: { get: (token: unknown) => services.get(token) },
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
   });
 
   await cleanup();

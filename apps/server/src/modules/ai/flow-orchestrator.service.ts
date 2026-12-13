@@ -5187,6 +5187,7 @@ ${triage.standingContext}`;
         return { report };
       }
       case 'deals_create': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const deal = await this.getDeals().createDeal({
           businessId,
           contactId: args.contactId,
@@ -5202,8 +5203,10 @@ ${triage.standingContext}`;
           actorId: KEY_SYSTEM_ACTOR_ID,
         });
         return { deal };
+              });
       }
       case 'deals_update': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const deal = await this.getDeals().updateDeal({
           businessId,
           dealId: args.dealId,
@@ -5216,6 +5219,7 @@ ${triage.standingContext}`;
           actorId: KEY_SYSTEM_ACTOR_ID,
         });
         return { deal };
+              });
       }
       case 'deals_move_stage': {
         const deal = await this.getDeals().moveStage({
@@ -5227,6 +5231,7 @@ ${triage.standingContext}`;
         return { deal };
       }
       case 'deals_mark_won': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const deal = await this.getDeals().winDeal({
           businessId,
           dealId: args.dealId,
@@ -5235,8 +5240,10 @@ ${triage.standingContext}`;
           actorId: KEY_SYSTEM_ACTOR_ID,
         });
         return { deal };
+              });
       }
       case 'deals_mark_lost': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const deal = await this.getDeals().loseDeal({
           businessId,
           dealId: args.dealId,
@@ -5245,8 +5252,10 @@ ${triage.standingContext}`;
           actorId: KEY_SYSTEM_ACTOR_ID,
         });
         return { deal };
+              });
       }
       case 'deals_delete': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // deleteDeal returns { ok }, and getDeal inside it throws NotFound for a
         // deal in another tenant — so `ok` is the service's word, not ours.
         const removed = await this.getDeals().deleteDeal({
@@ -5255,6 +5264,7 @@ ${triage.standingContext}`;
           actorId: KEY_SYSTEM_ACTOR_ID,
         });
         return { success: removed.ok, deletedId: args.dealId };
+              });
       }
 
       // === BANK RECONCILIATION ===
@@ -5870,6 +5880,7 @@ ${triage.standingContext}`;
       }
 
       case 'marketing_list_campaigns': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const campaigns = await this.prisma.client.emailCampaign.findMany({
           where: { businessId, deletedAt: null },
           orderBy: { createdAt: 'desc' },
@@ -5877,9 +5888,11 @@ ${triage.standingContext}`;
           select: { id: true, name: true, subject: true, status: true, createdAt: true },
         });
         return { campaigns, count: campaigns.length };
+              });
       }
 
       case 'marketing_create_campaign': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const campaign = await this.getEmailMarketing().createCampaign({
           businessId,
           name: args.name,
@@ -5888,6 +5901,7 @@ ${triage.standingContext}`;
           scheduledAt: args.scheduledAt ? new Date(args.scheduledAt).toISOString() : undefined,
         });
         return { campaign, id: campaign.id };
+              });
       }
 
       // The five delegation loops. These were declared in FLOW_TOOLS with no
@@ -5935,6 +5949,7 @@ ${triage.standingContext}`;
       }
 
       case 'marketing_send_campaign': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // sendCampaign, NOT markCampaignSent.
         //
         // markCampaignSent flips status to SENT and emits recipientCount: 0 —
@@ -5959,9 +5974,11 @@ ${triage.standingContext}`;
           suppressed: result.suppressed,
           ...(result.warning ? { warning: result.warning } : {}),
         };
+              });
       }
 
       case 'social_list_posts': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const posts = await this.prisma.client.socialPost.findMany({
           where: { businessId, deletedAt: null },
           orderBy: { createdAt: 'desc' },
@@ -5969,9 +5986,11 @@ ${triage.standingContext}`;
           select: { id: true, content: true, status: true, scheduledAt: true, createdAt: true },
         });
         return { posts, count: posts.length };
+              });
       }
 
       case 'social_create_post': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const post = await this.getSocial().createDraft(
           businessId,
           args.content,
@@ -5980,25 +5999,31 @@ ${triage.standingContext}`;
           [],
         );
         return { post, id: post.id };
+              });
       }
 
       case 'social_publish_post': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const result = await this.getSocial().publishPost(businessId, args.postId);
         const updated = 'post' in result ? result.post : result;
         if (!updated) throw new Error('Post publish failed');
         return { post: updated, id: updated.id };
+              });
       }
 
       case 'automations_list_playbooks': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const playbooks = await this.prisma.client.automation.findMany({
           where: { businessId, deletedAt: null },
           orderBy: { createdAt: 'desc' },
           select: { id: true, name: true, trigger: true, enabled: true, runCount: true, lastRunAt: true },
         });
         return { playbooks, count: playbooks.length };
+              });
       }
 
       case 'automations_create_playbook': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const playbook = await this.getFlow().createAutomation({
           businessId,
           name: args.name,
@@ -6017,11 +6042,14 @@ ${triage.standingContext}`;
             ? {}
             : { warning: 'Created DISABLED: no actions were supplied, so this automation would do nothing when triggered.' }),
         };
+              });
       }
 
       case 'automations_toggle_playbook': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const playbook = await this.getFlow().updateAutomation(businessId, args.playbookId, { enabled: args.enabled });
         return { playbook, id: playbook.id, enabled: playbook.enabled };
+              });
       }
 
       // ========== READ FAMILY ==========
@@ -6837,6 +6865,7 @@ ${triage.standingContext}`;
       }
 
       case 'projects_create_task': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const task = await this.getProjects().addTask(businessId, args.projectId, {
           title: args.title,
           dueDate: args.dueDate ? new Date(args.dueDate).toISOString() : undefined,
@@ -6844,11 +6873,14 @@ ${triage.standingContext}`;
           assigneeId: 'key_ai',
         });
         return { task };
+              });
       }
 
       case 'projects_complete_task': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const task = await this.getProjects().updateTask(businessId, args.taskId, { isCompleted: true });
         return { task };
+              });
       }
 
       // ----------------------------------------------------------------
@@ -6984,6 +7016,7 @@ ${triage.standingContext}`;
       //  KEYFLOW NOTES — universal note tool
       // ----------------------------------------------------------------
       case 'keyflow_create_note': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const note = await this.getKeyflowNotes().create(businessId, {
           targetType: args.targetType,
           targetId: args.targetId,
@@ -6992,6 +7025,7 @@ ${triage.standingContext}`;
           pinned: args.pinned ?? false,
         }, 'key_ai');
         return { note };
+              });
       }
 
       // ========== SEO FAMILY (Phase 9) ==========
@@ -7421,6 +7455,7 @@ ${triage.standingContext}`;
         return { items: result.items, total: result.total };
       }
       case 'approval_create_request': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const approval = await this.getApprovalRequest().createRequest({
           businessId,
           requestType: args.requestType,
@@ -7432,8 +7467,10 @@ ${triage.standingContext}`;
           steps: args.steps,
         });
         return { id: approval.id, status: approval.status };
+              });
       }
       case 'approval_decide_step': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // V1-21d: ApprovalRequestService.decideStep finds the request by id alone; this business's first.
         await this.idWithinBusiness('approvalRequest', businessId, args.approvalRequestId, 'Approval request');
         const decision = await this.getApprovalRequest().decideStep({
@@ -7443,6 +7480,7 @@ ${triage.standingContext}`;
           comment: args.comment ?? null,
         });
         return { approvalRequestId: args.approvalRequestId, decision: args.decision, newStatus: decision?.status ?? 'unknown' };
+              });
       }
 
       // === DRIVE ===
@@ -7641,6 +7679,7 @@ ${triage.standingContext}`;
       }
 
       case 'portal_grant_access': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const settings = this.portalSettingsFrom(args);
         const granted = await this.getPortal().createAccess(
           businessId,
@@ -7648,14 +7687,18 @@ ${triage.standingContext}`;
           Object.keys(settings).length ? settings : undefined,
         );
         return this.redactPortalAccess(granted);
+              });
       }
 
       case 'portal_revoke_access': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const revoked = await this.getPortal().revoke(args.accessId, businessId);
         return this.redactPortalAccess(revoked);
+              });
       }
 
       case 'portal_update_settings': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const settings = this.portalSettingsFrom(args);
         if (!Object.keys(settings).length) {
           throw new Error(
@@ -7664,6 +7707,7 @@ ${triage.standingContext}`;
         }
         const updated = await this.getPortal().updateSettings(args.accessId, businessId, settings);
         return this.redactPortalAccess(updated);
+              });
       }
 
       // ── Retainers ────────────────────────────────────────────────────────
@@ -7778,6 +7822,7 @@ ${triage.standingContext}`;
         return this.getGovernance().summary(businessId);
 
       case 'governance_log_risk': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         this.requireOneOf(args.severity, RISK_SEVERITIES, 'severity');
         if (args.likelihood !== undefined) this.requireOneOf(args.likelihood, RISK_LIKELIHOODS, 'likelihood');
         if (args.status !== undefined) this.requireOneOf(args.status, RISK_STATUSES, 'status');
@@ -7792,9 +7837,11 @@ ${triage.standingContext}`;
           mitigation: args.mitigation,
           ownerId: args.ownerId,
         });
+              });
       }
 
       case 'governance_update_risk': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         if (args.severity !== undefined) this.requireOneOf(args.severity, RISK_SEVERITIES, 'severity');
         if (args.likelihood !== undefined) this.requireOneOf(args.likelihood, RISK_LIKELIHOODS, 'likelihood');
         if (args.status !== undefined) this.requireOneOf(args.status, RISK_STATUSES, 'status');
@@ -7810,6 +7857,7 @@ ${triage.standingContext}`;
           throw new Error('governance_update_risk was given nothing to change');
         }
         return this.getGovernance().updateRisk(businessId, args.riskId, patch);
+              });
       }
 
       // ── Suppliers ────────────────────────────────────────────────────────
@@ -7925,6 +7973,7 @@ ${triage.standingContext}`;
       }
 
       case 'assets_update': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         await this.assetWithinBusiness(businessId, args.assetId);
         return this.getAssets().updateAsset(args.assetId, {
           name: args.name,
@@ -7933,15 +7982,18 @@ ${triage.standingContext}`;
           tags: args.tags === undefined ? undefined : this.requireStringArray(args.tags, 'tags'),
           permissions: args.permissions,
         });
+              });
       }
 
       case 'assets_delete': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // Read the name BEFORE deleting: afterwards there is nothing to read,
         // and "deleted asset_abc123" tells the owner nothing about what they
         // just lost. Asset is not in the soft-delete set, so this is final.
         const asset = await this.assetWithinBusiness(businessId, args.assetId);
         await this.getAssets().deleteAsset(args.assetId);
         return { id: asset.id, name: asset.name, deleted: true };
+              });
       }
 
       // ── The ledger's own reports ─────────────────────────────────────────
@@ -8670,6 +8722,7 @@ ${triage.standingContext}`;
 
       // === PROJECT UPDATES ===
       case 'projects_update_task': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // V1-21d review SEC-V21D-1: updateTask resolves the assignee by its id alone; this
         // business's staff member or member first ('' unassigns and names no one)
         if (args.assigneeId) await this.assigneeWithinBusiness(businessId, args.assigneeId);
@@ -8681,10 +8734,13 @@ ${triage.standingContext}`;
           assigneeId: args.assigneeId,
         });
         return { id: task.id, title: task.title, assigneeId: (task as any).assigneeId ?? args.assigneeId };
+              });
       }
       case 'projects_delete_task': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         await this.getProjects().deleteTask(businessId, args.taskId);
         return { success: true, deletedId: args.taskId };
+              });
       }
 
       // === COMMERCE UPDATES ===
@@ -8829,6 +8885,7 @@ ${triage.standingContext}`;
 
       // === MARKETING/SOCIAL UPDATES ===
       case 'marketing_update_campaign': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const campaign = await this.getEmailMarketing().updateCampaign({
           businessId,
           id: args.campaignId,
@@ -8838,13 +8895,16 @@ ${triage.standingContext}`;
           scheduledAt: args.scheduledAt ? new Date(args.scheduledAt).toISOString() : undefined,
         });
         return { id: campaign.id, name: campaign.name };
+              });
       }
       case 'social_update_post': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const post = await this.getSocial().updatePost(businessId, args.postId, {
           content: args.content,
           scheduledAt: args.scheduledFor ? new Date(args.scheduledFor).toISOString() : undefined,
         });
         return { id: post.id, status: post.status };
+              });
       }
 
       // ─── People ───

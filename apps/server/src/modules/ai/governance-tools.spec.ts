@@ -75,6 +75,15 @@ beforeEach(() => {
   svc = Object.assign(Object.create(FlowOrchestratorService.prototype), {
     resolveToolSight: seesEveryModule,
     moduleRef: { get: () => governance },
+    getActionBoundary: () => ({
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
   }) as FlowOrchestratorService;
 });
 

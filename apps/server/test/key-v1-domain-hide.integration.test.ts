@@ -158,6 +158,16 @@ function buildOrchestrator(FlowOrchestratorService: typeof FlowOrchestratorServi
         return moduleProviders.get(token);
       },
     },
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     governance: oversight,
     executionLog: {
       logToolExecution: vi.fn(async () => 'log_v67c'),
