@@ -35,7 +35,10 @@ export type DormantFeatureFlagKey =
   | "procurement"
   // SWP-CALENDAR-TRUTH (BUG-121): the bookings waitlist is not promised in v1 (an offer has no customer accept link,
   // D-86). Read through useModuleVisible("waitlist") (lib/module-visibility.ts), not directly.
-  | "waitlist";
+  | "waitlist"
+  // HIDE-DEV-WEBHOOKS (devhooks ruling): Settings > Developers (API keys) and Settings > Webhooks are deferred until V1.5.
+  | "api_keys"
+  | "webhooks";
 
 export type FeatureFlagMap = Readonly<Record<DormantFeatureFlagKey, boolean>>;
 
@@ -64,6 +67,8 @@ const RAW_OVERRIDES: Readonly<Record<DormantFeatureFlagKey, string | undefined>>
   blueprintPostOnboard: process.env.NEXT_PUBLIC_FF_BLUEPRINT_POST_ONBOARD,
   procurement: process.env.NEXT_PUBLIC_FF_PROCUREMENT,
   waitlist: process.env.NEXT_PUBLIC_FF_WAITLIST,
+  api_keys: process.env.NEXT_PUBLIC_FF_API_KEYS,
+  webhooks: process.env.NEXT_PUBLIC_FF_WEBHOOKS,
 };
 
 function defaultForEnvironment(): boolean {
@@ -100,4 +105,6 @@ export const DORMANT_FEATURE_FLAG_KEYS: ReadonlyArray<DormantFeatureFlagKey> = O
   "blueprintPostOnboard",
   "procurement",
   "waitlist",
+  "api_keys",
+  "webhooks",
 ]);
