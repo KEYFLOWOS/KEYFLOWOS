@@ -21,10 +21,43 @@ import { createHash } from 'crypto';
 export const HELPDESK_CREATE_TICKET = 'helpdesk_create_ticket';
 
 /**
- * The capabilities the boundary governs. One, by directive: adopting a second
- * family is separate, separately-released work.
+ * The capabilities the boundary governs (LC-D53a / EG-020 / KF-EXEC-ACTION-001).
+ * Expanded in domain-batched waves from helpdesk_create_ticket to all mutating
+ * FLOW_TOOLS so every mutating capability builds a canonical frozen envelope,
+ * binds control evidence to its SHA-256 fingerprint, enforces D-336 ethics gates,
+ * and claims execution atomically.
  */
-export const BOUNDARY_CAPABILITIES: readonly string[] = [HELPDESK_CREATE_TICKET];
+export const BOUNDARY_CAPABILITIES: readonly string[] = [
+  HELPDESK_CREATE_TICKET,
+  'helpdesk_update_ticket',
+  'helpdesk_delete_ticket',
+  'procurement_acknowledge_vendor',
+  'procurement_create_request',
+  'procurement_issue_po',
+  'procurement_mark_fulfilled',
+  'procurement_mark_invoiced',
+  'procurement_select_vendor',
+  'procurement_submit_for_review',
+  'procurement_update_request',
+  'delegation_booking_prep',
+  'delegation_lead_reactivation',
+  'delegation_payment_recovery',
+  'delegation_post_purchase',
+  'content_create_request',
+  'content_deliver_request',
+  'content_upload_deliverables',
+  'contracts_create',
+  'contracts_delete',
+  'contracts_update',
+  'evidence_submit',
+  'evidence_verify',
+  'goals_create',
+  'goals_delete',
+  'sequence_enroll',
+  'sequence_enroll_overdue',
+  'structure_create_delegation_rule',
+  'structure_update_delegation_rule',
+];
 
 export function isBoundaryCapability(name: string | null | undefined): boolean {
   return typeof name === 'string' && BOUNDARY_CAPABILITIES.includes(name);
@@ -67,13 +100,15 @@ export const HELPDESK_CREATE_TICKET_FINGERPRINT_FIELDS = [
   'source',
 ] as const satisfies ReadonlyArray<keyof HelpdeskCreateTicketMaterial>;
 
-export interface ActionEnvelope {
+export type BoundaryActionMaterial = HelpdeskCreateTicketMaterial | Record<string, unknown>;
+
+export interface ActionEnvelope<M = BoundaryActionMaterial> {
   /** Envelope format version. Bump when the canonical form changes. */
   v: 1;
   capability: string;
   capabilityVersion: number;
   businessId: string;
-  material: HelpdeskCreateTicketMaterial;
+  material: M;
 }
 
 export class ActionEnvelopeError extends Error {
@@ -82,6 +117,18 @@ export class ActionEnvelopeError extends Error {
     this.name = 'ActionEnvelopeError';
   }
 }
+
+/**
+ * Keys that never belong inside a capability's material arguments: tenant identity
+ * is always bound from the authenticated server context (never client args), and
+ * prototype-chain keys are stripped unconditionally.
+ */
+const NON_MATERIAL_KEYS: ReadonlySet<string> = new Set([
+  'businessId',
+  '__proto__',
+  'constructor',
+  'prototype',
+]);
 
 function optionalString(raw: unknown, field: string): string | null {
   if (raw === undefined || raw === null) return null;
@@ -112,6 +159,40 @@ function deepFreeze<T>(value: T): T {
   return value;
 }
 
+function canonicalizeGenericValue(value: unknown, capability: string, path: string): unknown {
+  if (value === null) return null;
+  if (typeof value === 'string' || typeof value === 'boolean') return value;
+  if (typeof value === 'number') {
+    if (!Number.isFinite(value)) {
+      throw new ActionEnvelopeError(`Field "${path}" for ${capability} must be a finite number`);
+    }
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item, idx) =>
+      item === undefined ? null : canonicalizeGenericValue(item, capability, `${path}[${idx}]`),
+    );
+  }
+  if (typeof value === 'object') {
+    if (value instanceof Date) {
+      if (Number.isNaN(value.getTime())) {
+        throw new ActionEnvelopeError(`Field "${path}" for ${capability} must be a valid Date`);
+      }
+      return value.toISOString();
+    }
+    const input = value as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    for (const key of Object.keys(input).sort()) {
+      if (key === '__proto__' || key === 'constructor' || key === 'prototype') continue;
+      const child = input[key];
+      if (child === undefined) continue;
+      out[key] = canonicalizeGenericValue(child, capability, path ? `${path}.${key}` : key);
+    }
+    return out;
+  }
+  throw new ActionEnvelopeError(`Field "${path}" for ${capability} has unsupported value type "${typeof value}"`);
+}
+
 /**
  * Build the envelope for helpdesk_create_ticket from untrusted arguments.
  *
@@ -122,7 +203,7 @@ export function buildHelpdeskCreateTicketEnvelope(input: {
   businessId: string;
   capabilityVersion: number;
   rawArgs: unknown;
-}): ActionEnvelope {
+}): ActionEnvelope<HelpdeskCreateTicketMaterial> {
   if (!input.businessId || typeof input.businessId !== 'string') {
     throw new ActionEnvelopeError('An action envelope needs a business');
   }
@@ -147,6 +228,54 @@ export function buildHelpdeskCreateTicketEnvelope(input: {
       priority: enumValue(args.priority, 'priority', TICKET_PRIORITIES, DEFAULT_TICKET_PRIORITY),
       source: enumValue(args.source, 'source', TICKET_SOURCES, DEFAULT_TICKET_SOURCE),
     },
+  } satisfies ActionEnvelope<HelpdeskCreateTicketMaterial>);
+}
+
+/**
+ * Build a server-side canonical, frozen ActionEnvelope for any capability
+ * adopted by BOUNDARY_CAPABILITIES (LC-D53a / EG-020).
+ */
+export function buildCapabilityEnvelope(input: {
+  capability: string;
+  businessId: string;
+  capabilityVersion: number;
+  rawArgs: unknown;
+}): ActionEnvelope {
+  if (!isBoundaryCapability(input.capability)) {
+    throw new ActionEnvelopeError(`Capability "${input.capability}" is not adopted by the action boundary`);
+  }
+  if (input.capability === HELPDESK_CREATE_TICKET) {
+    return buildHelpdeskCreateTicketEnvelope({
+      businessId: input.businessId,
+      capabilityVersion: input.capabilityVersion,
+      rawArgs: input.rawArgs,
+    });
+  }
+  if (!input.businessId || typeof input.businessId !== 'string') {
+    throw new ActionEnvelopeError('An action envelope needs a business');
+  }
+  const args =
+    input.rawArgs && typeof input.rawArgs === 'object' && !Array.isArray(input.rawArgs)
+      ? (input.rawArgs as Record<string, unknown>)
+      : null;
+  if (!args) {
+    throw new ActionEnvelopeError(`Arguments for ${input.capability} must be an object`);
+  }
+
+  const material: Record<string, unknown> = {};
+  for (const key of Object.keys(args).sort()) {
+    if (NON_MATERIAL_KEYS.has(key)) continue;
+    const raw = args[key];
+    if (raw === undefined) continue;
+    material[key] = canonicalizeGenericValue(raw, input.capability, key);
+  }
+
+  return deepFreeze({
+    v: 1,
+    capability: input.capability,
+    capabilityVersion: input.capabilityVersion,
+    businessId: input.businessId,
+    material,
   } satisfies ActionEnvelope);
 }
 
@@ -157,18 +286,18 @@ export function buildHelpdeskCreateTicketEnvelope(input: {
  */
 export function parseStoredEnvelope(stored: unknown): ActionEnvelope {
   const row = stored && typeof stored === 'object' && !Array.isArray(stored) ? (stored as Record<string, unknown>) : null;
-  if (!row || row.v !== 1 || row.capability !== HELPDESK_CREATE_TICKET) {
-    throw new ActionEnvelopeError('Stored action envelope is not a helpdesk_create_ticket envelope');
+  if (!row || row.v !== 1 || typeof row.capability !== 'string' || !isBoundaryCapability(row.capability)) {
+    throw new ActionEnvelopeError('Stored action envelope is not for an adopted boundary capability');
   }
   if (typeof row.capabilityVersion !== 'number' || typeof row.businessId !== 'string') {
     throw new ActionEnvelopeError('Stored action envelope has no capability version or business');
   }
-  const rebuilt = buildHelpdeskCreateTicketEnvelope({
+  return buildCapabilityEnvelope({
+    capability: row.capability,
     businessId: row.businessId,
     capabilityVersion: row.capabilityVersion,
     rawArgs: row.material,
   });
-  return rebuilt;
 }
 
 /** Deterministic JSON: object keys sorted, no whitespace. */
@@ -187,9 +316,23 @@ export function canonicalJson(value: unknown): string {
  * version, tenant, and every material field.
  */
 export function fingerprintEnvelope(envelope: ActionEnvelope): string {
-  const material: Record<string, unknown> = {};
-  for (const field of HELPDESK_CREATE_TICKET_FINGERPRINT_FIELDS) {
-    material[field] = envelope.material[field];
+  if (envelope.capability === HELPDESK_CREATE_TICKET) {
+    const ticketMaterial = envelope.material as HelpdeskCreateTicketMaterial;
+    const material: Record<string, unknown> = {};
+    for (const field of HELPDESK_CREATE_TICKET_FINGERPRINT_FIELDS) {
+      material[field] = ticketMaterial[field];
+    }
+    return createHash('sha256')
+      .update(
+        canonicalJson({
+          v: envelope.v,
+          capability: envelope.capability,
+          capabilityVersion: envelope.capabilityVersion,
+          businessId: envelope.businessId,
+          material,
+        }),
+      )
+      .digest('hex');
   }
   return createHash('sha256')
     .update(
@@ -198,7 +341,7 @@ export function fingerprintEnvelope(envelope: ActionEnvelope): string {
         capability: envelope.capability,
         capabilityVersion: envelope.capabilityVersion,
         businessId: envelope.businessId,
-        material,
+        material: envelope.material,
       }),
     )
     .digest('hex');

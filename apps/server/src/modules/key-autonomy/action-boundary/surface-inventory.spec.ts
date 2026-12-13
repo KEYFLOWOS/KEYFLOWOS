@@ -159,8 +159,10 @@ describe('surface inventory: what is deliberately not touched', () => {
     expect(text).not.toMatch(/KeyActionBoundary|executeFromTool/);
   });
 
-  it('the boundary adopts one capability', async () => {
+  it('the boundary adopts helpdesk_create_ticket and LC-D53a mutating capabilities with no duplicates', async () => {
     const { BOUNDARY_CAPABILITIES } = await import('./action-envelope');
-    expect(BOUNDARY_CAPABILITIES).toEqual(['helpdesk_create_ticket']);
+    expect(BOUNDARY_CAPABILITIES).toContain('helpdesk_create_ticket');
+    expect(BOUNDARY_CAPABILITIES.length).toBeGreaterThanOrEqual(29);
+    expect(new Set(BOUNDARY_CAPABILITIES).size).toBe(BOUNDARY_CAPABILITIES.length);
   });
 });

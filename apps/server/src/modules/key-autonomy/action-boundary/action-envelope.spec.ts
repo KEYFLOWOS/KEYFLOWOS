@@ -23,9 +23,10 @@ const FULL = {
 };
 
 describe('ActionEnvelope: helpdesk_create_ticket', () => {
-  it('adopts exactly one capability', () => {
+  it('adopts helpdesk_create_ticket and adopted mutating capabilities, not wrapper or read names', () => {
     expect(isBoundaryCapability(HELPDESK_CREATE_TICKET)).toBe(true);
-    expect(isBoundaryCapability('helpdesk_update_ticket')).toBe(false);
+    expect(isBoundaryCapability('helpdesk_update_ticket')).toBe(true);
+    expect(isBoundaryCapability('helpdesk_list_tickets')).toBe(false);
     expect(isBoundaryCapability('EXECUTE_TOOL')).toBe(false);
     expect(isBoundaryCapability('key_autonomy.EXECUTE_TOOL')).toBe(false);
     expect(isBoundaryCapability(null)).toBe(false);
@@ -136,7 +137,7 @@ describe('parseStoredEnvelope', () => {
 
   it.each([
     ['null', null],
-    ['another capability', { v: 1, capability: 'helpdesk_update_ticket', capabilityVersion: 1, businessId: 'b', material: FULL }],
+    ['an unadopted capability', { v: 1, capability: 'helpdesk_list_tickets', capabilityVersion: 1, businessId: 'b', material: FULL }],
     ['another format version', { v: 2, capability: HELPDESK_CREATE_TICKET, capabilityVersion: 1, businessId: 'b', material: FULL }],
     ['no business', { v: 1, capability: HELPDESK_CREATE_TICKET, capabilityVersion: 1, material: FULL }],
     ['material the builder would refuse', { v: 1, capability: HELPDESK_CREATE_TICKET, capabilityVersion: 1, businessId: 'b', material: { ...FULL, priority: 'NOW' } }],

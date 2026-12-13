@@ -275,6 +275,11 @@ function dispatcherCalls(): Map<string, string[]> {
     const calls = new Set<string>();
     serviceCalls(b, calls);
     helperCalls(b, calls, new Set());
+    // LC-D53a / EG-020: KeyActionBoundaryService.executeFromTool is the universal
+    // action-boundary wrapper around inline domain service calls, not a domain route.
+    if (tool !== 'helpdesk_create_ticket') {
+      calls.delete('KeyActionBoundaryService.executeFromTool');
+    }
     out.set(tool, [...calls]);
   }
   return out;
@@ -1094,12 +1099,23 @@ function keyOf(s: Seed, key: string): Seed {
 function caseBody(caseText: string): ts.Node {
   const sf = ts.createSourceFile('case.ts', `class D {\n  async c(businessId: string, args: any, toolName: string) {\n    switch (toolName) {\n${caseText}\n    }\n  }\n}`, ts.ScriptTarget.Latest, true);
   let body: ts.Node | undefined;
+  let inlineExecBody: ts.Node | undefined;
   const find = (n: ts.Node) => {
     if (!body && ts.isMethodDeclaration(n) && n.body) body = n.body;
-    else ts.forEachChild(n, find);
+    if (
+      !inlineExecBody &&
+      ts.isCallExpression(n) &&
+      ts.isPropertyAccessExpression(n.expression) &&
+      n.expression.name.text === 'executeFromTool' &&
+      n.arguments.length >= 5
+    ) {
+      const fn = n.arguments[4];
+      if (ts.isArrowFunction(fn) || ts.isFunctionExpression(fn)) inlineExecBody = fn.body;
+    }
+    ts.forEachChild(n, find);
   };
   find(sf);
-  return body!;
+  return inlineExecBody ?? body!;
 }
 
 /**
