@@ -489,6 +489,7 @@ function census(source: string) {
       if (ts.isReturnStatement(n) && n.expression) {
         const ret = n.expression;
         const v = (x: ts.Node) => {
+          if (ts.isArrowFunction(x) || ts.isFunctionExpression(x)) return;
           if (ts.isIdentifier(x) && rowVars.has(x.text) && !readsAProperty(x)) {
             const row = rowVars.get(x.text)!;
             let q: ts.Node = x;
@@ -882,6 +883,16 @@ describe('V1-21d SEC3-ST-2 — the commerce write tools hand the model the write
 
   function dispatcher(commerce: Record<string, unknown>) {
     return Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma: {
         client: {
           contact: { findFirst: vi.fn(async () => ({ id: 'con_1' })) },

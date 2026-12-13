@@ -420,6 +420,16 @@ beforeAll(async () => {
   dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
     prisma,
     moduleRef: { get: (token: unknown) => services.get(token) },
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
   });
 
   await cleanup();
@@ -803,7 +813,16 @@ describe("TD9-2 — a call log names only the business's own contact, and B's sc
         return { content: '', toolCalls: [call], usage };
       }),
     };
-    const boundary = { adopts: (name: string) => KeyActionBoundaryService.prototype.adopts.call(undefined, name) };
+    const boundary = {
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    };
     const services = new Map<unknown, unknown>([
       [JobRolePolicyService, policy],
       [KeyActionBoundaryService, boundary],

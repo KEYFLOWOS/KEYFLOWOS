@@ -1343,6 +1343,16 @@ describe('call logs take the caller from the session (V1-54)', () => {
     const callLogs = app.get(CallLogService);
     const plans = [{ id: 'plan_user_2', businessId: 'biz_1', userId: 'user_2' }];
     const dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma: {
         client: {
           aiPlan: {

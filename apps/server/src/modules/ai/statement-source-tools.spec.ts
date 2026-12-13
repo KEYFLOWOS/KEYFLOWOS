@@ -270,7 +270,17 @@ describe('W11-GOOGLE-STATEMENT-SOURCE-OWNER (D-132, D-99): a statement sweep of 
         business: { findFirst: vi.fn(async () => null) },
       },
     };
-    const flow = Object.assign(Object.create(FlowOrchestratorService.prototype), { prisma, moduleRef: { get: resolved } });
+    const flow = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }), prisma, moduleRef: { get: resolved } });
     const ARGS: Record<string, Record<string, unknown>> = {
       reconcile_connect_statement_source: { accountId: 'v97r_acc', gmailQuery: 'from:anyone' },
       reconcile_sweep_statements: { accountId: 'v97r_acc', source: 'gmail' },

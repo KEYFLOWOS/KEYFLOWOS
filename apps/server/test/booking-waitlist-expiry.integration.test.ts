@@ -617,6 +617,16 @@ describe('a KEY offer names the member it was made for (review SEC-WX-1)', () =>
     const { BookingWaitlistService } = await import('../src/modules/bookings/booking-waitlist.service');
     const prisma = moduleRef.get(PrismaService);
     dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma,
       moduleRef: {
         get: (token: unknown) => {

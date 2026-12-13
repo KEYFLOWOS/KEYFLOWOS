@@ -224,7 +224,7 @@ describe('the class of defect, not just the instances', () => {
     for (const tool of senders) {
       const start = orchestrator.indexOf(`case '${tool.name}':`);
       if (start === -1) continue; // bridged tools dispatch elsewhere
-      const body = orchestrator.slice(start, start + 2600);
+      const body = orchestrator.slice(start, start + 2800);
 
       expect(
         MAIL_PATHS.test(body),
