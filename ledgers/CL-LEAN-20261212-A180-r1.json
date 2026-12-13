@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A180-r1",
+  "ledgerSequence": "A180",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L165",
+  "timestampUtc": "2026-12-13T02:17:22Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L165",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-9093.00",
+    "47-4051.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-9093.00",
+      "title": "Surgical Assistants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L165",
+      "authorBatch": "L165",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-9093.00-L165r2.json",
+        "sha256": "52ae5c8408a44ec0a55c355e75cbc2482e635d74dc3dd2ba119ebc550a80b78c",
+        "bytes": 99725,
+        "driveFileId": "1S8r8gNx6-rtl_Xhn54qVyrhrolvQakuv",
+        "receiptFile": "LEAN-29-9093.00-L165r2-receipt.json",
+        "receiptSha256": "5f9085635b8202628b8a055e83a60bd5b3ecd5ef50697eab31c77ddf547d073f",
+        "receiptDriveFileId": "132jqX0CBWJzl1XE-fD8qnsRIWm7oR3lo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L165",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-9093.00-L165r2-reviewer-sonnet-L165.json",
+        "sha256": "82121cc1a9575bdc4dc186ee10d181fc2bbadf6368206a368380ea2cb7a6c754",
+        "branchPath": "reviews/LEAN/REVIEW-29-9093.00-L165r2-reviewer-sonnet-L165.json",
+        "driveFileId": "1iuAoyG2dp6VPgH7p26apWHbJAsT7SrCt",
+        "receiptSha256": "c47e7f4655c700b436f55354ed0107c98e6e89dcad277f8d2f390308244e8cb6",
+        "receiptDriveFileId": "15n-oP723wjn1ZqtWb940c2DBN50poEgq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.3, relevance.csv:506). The r1 payload (LEAN-29-9093.00-L165.json, sha256 585200bfd8b22fb29338011572c32734bd02e69211f0aa5e35b2bff52aed0d9d, by author-L165, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were that row 19296 attached the follow-up task on the surgeon's contact to revenue write (adding a contact task needs crm write), that the booking.completed invoice was called 'the invoice draft' without a cite for its status, and (raised in the 47-4051.00 r1 review) that the Client portal line range here (:697-704) differed from the highway dossier's (:696-704). The r2 change (revision {of L165, r 2}, same author session author-L165, same pin 144513cbcc): row 19296 says the Gmail send needs revenue write and the contact task needs crm write (apps/server/src/modules/crm/crm.controller.ts:1280), both held by the practice owner, while the Staff preset gives crm read and revenue read; row 19299 cites the completion invoice as created in DRAFT status (apps/server/src/modules/commerce/commerce.service.ts:639, 662); the Client portal cite is packages/shared/src/v1-modules.ts:696-704 (two occurrences). Ratings are unchanged. No diagnosis, procedure or other clinical datum enters KEYFLOW (D-395/D-396). The same reviewer rechecked r2 (flattened diff against r1 by script, on KEYFLOWOS 144513cbcc; only batch, revision, notes.priorReview, timing.r2Utc, rows 19296 and 19299 product text, productGapsNote and the roleAccessNote portal range differ, exactly the revision.changes list; crm.controller.ts:1280 is RequireModuleScope('crm','write') on the contact task route; commerce.service.ts:639 is createInvoiceForService and :662 writes status 'DRAFT', called from the completion path) and passed it. Rated set: all 28 tasks (task_statements.csv:9972-9999): 20 Core and 8 Supplemental. In the r1 review the reviewer tested the reverse error on the supply, instrument, equipment, coordinating and transport rows (19307, 19310, 19308, 19311, 19294, 19295, 19314) against L159r2 18377, L157r2 17129, L157r3 17072, L146 17285, L147r2 18446 and L101r2/L136r2/L105r3: none of these tasks is a request, a record or a schedule, so no row is a partial. Gaps (from the r2 dossier): 0 covered; 0 partial; 28 missing (19299, 19298, 19312, 19305, 19315, 19310, 19292, 19306, 19294, 19307, 19308, 19311, 19293, 19302, 19290, 19289, 19291, 19288, 19303, 19313, 19300, 19296, 19295, 19297, 19301, 19309, 19304, 19314). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-9093.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 19296 attached the contact task to revenue write where it needs crm write; rows 19299 and 19310 called the completion output 'the invoice draft' / invoice without verifying its status) were repaired in r2 (19299 now cites DRAFT status; 19310 needed no change, its wording not being 'draft') and stay in the r1 PASS review as backlog. The Client portal range minor was raised in the 47-4051.00 r1 review and repaired here.",
+          "Reviewer note on r2: all three r1 minors for this dossier are fixed and true to the code; no other content changed. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-9093.00-L165-reviewer-sonnet-L165.json",
+          "result": "PASS",
+          "sha256": "fcbe99406067924ba8ec1a2eb85fdb6d9bf245833a31fd28b9a8fd1fccd620c2",
+          "payloadSha256": "585200bfd8b22fb29338011572c32734bd02e69211f0aa5e35b2bff52aed0d9d",
+          "branchPath": "reviews/LEAN/REVIEW-29-9093.00-L165-reviewer-sonnet-L165.json",
+          "driveFileId": "1S3pmUIvjXaJUDy_oDFvlBCQAoq_CqM-s",
+          "receiptSha256": "cb6b071f38f5725cc59684ce23a8bf7d1bfacb2e9e0ac3574a56a0efa0402e33",
+          "receiptDriveFileId": "1VZ9sDkU-wKrkx5nj7bQyLom1xsol-h0p",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-9093.00-L165r2-reviewer-sonnet-L165.json",
+          "result": "PASS",
+          "sha256": "82121cc1a9575bdc4dc186ee10d181fc2bbadf6368206a368380ea2cb7a6c754",
+          "payloadSha256": "52ae5c8408a44ec0a55c355e75cbc2482e635d74dc3dd2ba119ebc550a80b78c"
+        }
+      }
+    },
+    {
+      "id": "47-4051.00",
+      "title": "Highway Maintenance Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L165",
+      "authorBatch": "L165",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-4051.00-L165r2.json",
+        "sha256": "25c305f9d47c9eba5e8e4c53ee4e04c61390fe05419c47d01e5a76301f94a8dc",
+        "bytes": 75347,
+        "driveFileId": "1YoFdNGmnXHbf3bBv834BSVlmR-OjT-wW",
+        "receiptFile": "LEAN-47-4051.00-L165r2-receipt.json",
+        "receiptSha256": "73685f3c1b25e4f82fd375da3fed44a08985ed8be1fcceafa6f8ac1a105b4622",
+        "receiptDriveFileId": "15T8osxtTtIlC3w02Sdas8TYbohEM382d"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L165",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-4051.00-L165r2-reviewer-sonnet-L165.json",
+        "sha256": "2e77314fc1cb18239a4ed2ad6a1435e7eb6d96f614a998de5fa448d73d904ca9",
+        "branchPath": "reviews/LEAN/REVIEW-47-4051.00-L165r2-reviewer-sonnet-L165.json",
+        "driveFileId": "1TNqSFRgsDDxZUYniSjTqN7adfDl0dR3_",
+        "receiptSha256": "ec2c739905bc2faa144ea63ae4aa84c36011bc3a8e8417b350484a0806b22e91",
+        "receiptDriveFileId": "1OWrzIE-Rp7vPffVSMTkKJiSw5haMFgfM",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.2, relevance.csv:756). The r1 payload (LEAN-47-4051.00-L165.json, sha256 b3ef9fce839edfdf5f0b50a54eb2856d67e696aa1cb9f6a06760e9489ebcc291, by author-L165, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were that row 4872 cited the invoice form (apps/web/src/app/app/commerce/invoices/new/page.tsx:305) for a quote line's quantity, and that point (1) of the FU-ATLAS-PUBLIC-BODY-SCOPE amendment lacked a cross-reference to point (1) of the L163 amendment; the reviewer also noted the Client portal range differed between the two dossiers, but that range was in the 29-9093.00 dossier (:697-704): this dossier already had :696-704. The r2 change (revision {of L165, r 2}, same author session author-L165, same pin 144513cbcc): row 4872 cites the quote form (apps/web/src/app/app/commerce/quotes/quotes-panel.tsx:573-576, firstQuantityError; QuoteItem.quantity is a Float at schema.prisma:3595) with document-amounts.ts:166-169, the invoice-form cite dropped; productGapsNote points to followups-r2.json; the Client portal cite is packages/shared/src/v1-modules.ts:696-704 (unchanged from r1). Ratings are unchanged. Scope excludes a road owner's own maintenance crews, which go to FU-ATLAS-PUBLIC-BODY-SCOPE (amended by this batch); a private contractor is rated, as trade practice UNVERIFIED, with no road authority or law named. The same reviewer rechecked r2 (flattened diff against r1 by script, on KEYFLOWOS 144513cbcc; only batch, revision, notes.priorReview, timing.r2Utc, row 4872 product and the productGapsNote pointer differ) and passed it. Rated set: all 19 tasks (task_statements.csv:14454-14472): 12 Core and 7 Supplemental. In the r1 review the reviewer tested the reverse error on 18783 (equipment maintenance) against L056 21278, L097r2 15823, L087r2 3065, L059r2 20671, L096r2 8602, on 4875, 4880, 4876, 4881, 4884, 4883 and 4887 against the partial rows named, and against L162r2 47-2071.00 and L158 47-5032.00: no task here is a record, log, inventory or schedule, so no row is a partial. Gaps (from the r2 dossier): 0 covered; 0 partial; 19 missing (4872, 4871, 18783, 4875, 4878, 4880, 18784, 4877, 4876, 4879, 4874, 4881, 4884, 4885, 4882, 4886, 4883, 4888, 4887). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-4051.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 4872 cited the invoice form for quote quantity; point (1) of the PUBLIC-BODY-SCOPE amendment lacked the L163 point (1) cross-reference) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog. Its third minor (Client portal range) concerned the 29-9093.00 dossier and needed no change here.",
+          "Reviewer note on r2: both r1 minors (quote cite, L163 cross-reference) are fixed and true; the Client portal range was already :696-704; no other content changed. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-4051.00-L165-reviewer-sonnet-L165.json",
+          "result": "PASS",
+          "sha256": "ba9cd2e85b57b95f2d5634e7ac0ebcc66b7b3188a45cf25d6b03d7e5f0435ab4",
+          "payloadSha256": "b3ef9fce839edfdf5f0b50a54eb2856d67e696aa1cb9f6a06760e9489ebcc291",
+          "branchPath": "reviews/LEAN/REVIEW-47-4051.00-L165-reviewer-sonnet-L165.json",
+          "driveFileId": "1p5Q3fR0LvEAAiQRlUghDr-RWUXh9yypf",
+          "receiptSha256": "2d58165f713d8548fe0b326bbac983514d06c5373146bd3ea6942e85b93e7aba",
+          "receiptDriveFileId": "1Cm1qa6IIb2IoBFrWUoM4sIwHUTPwhBQ-",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-4051.00-L165r2-reviewer-sonnet-L165.json",
+          "result": "PASS",
+          "sha256": "2e77314fc1cb18239a4ed2ad6a1435e7eb6d96f614a998de5fa448d73d904ca9",
+          "payloadSha256": "25c305f9d47c9eba5e8e4c53ee4e04c61390fe05419c47d01e5a76301f94a8dc"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L165-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L165; supersedes followups.json)",
+    "sha256": "cadeb49858903b685ea8139df5d48a26b420d35e5a3d371eef7baa8aea07b825",
+    "driveFileId": "1t-oGOHF91duwGsVhrUILbdWaoOrjCEtN",
+    "receiptSha256": "4d5f2573473c38abc06b57c0f85b44a9727983b4cecffdbab19e28df9a530c8c",
+    "receiptDriveFileId": "1BWY56CJZnqaY7qgISWc0-7tYbcDOvlhc",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and ONE AMENDMENT, accepted by the reviewer: FU-ATLAS-PUBLIC-BODY-SCOPE (drafted in L033, with its L105, L108, L115, L117, L128, L134, L139, L142, L145, L153 and L163 amendments) adds the maintenance of public roads, highways, airport runways and rights-of-way by a road owner's own crews; it is the only amendment in that chain to add roads, highways and runways. Its point (1), on a private contractor maintaining roads for a road owner, cross-refers to point (1) of the L163 amendment (lean-L163/followups-r3.json: a private contractor enforcing parking for a public authority) so one ruling can answer both. It names no road authority or law (UNVERIFIED) and proposes no new record. For 29-9093.00 no row and no amendment: each gap is restricted by ruling (D-395, D-396 (1)) or held by an earlier draft, filed follow-up or planned item named on its row, or is hands-on work with no record of the practice's own.",
+      "followups-r2.json (author-L165) supersedes the r1 followups.json (sha256 be48c142a0d1c1747e805aa916a28249c606930eff247ab6543b462c0e775a97) and is recorded as LEAN-L165-followups.json; it differs only by batch and dossier names (L165r2), the revision record (and writtenUtc.r2Utc) and the point (1) cross-reference; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 144513cbcc (origin/main at writing, PR #586). r1 payload sha256: 29-9093.00 585200bfd8b22fb29338011572c32734bd02e69211f0aa5e35b2bff52aed0d9d, 47-4051.00 b3ef9fce839edfdf5f0b50a54eb2856d67e696aa1cb9f6a06760e9489ebcc291; r1 followups.json be48c142a0d1c1747e805aa916a28249c606930eff247ab6543b462c0e775a97."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:506 and :756); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review with minors and were corrected as r2 (each r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L165 (r1 and r2 payloads, followups.json and followups-r2.json; each r2 payload declares authorSession author-L165); reviewer reviewer-sonnet-L165 (claude-sonnet-5-5); recorder recorder-L165. No session is two of these.",
+    "29-9093.00: 28 rows (20 Core, 8 Supplemental); 0 partial, 28 missing; no clinical datum enters KEYFLOW (D-395/D-396). 47-4051.00: 19 rows (12 Core, 7 Supplemental); 0 partial, 19 missing; a road owner's own crews go to FU-ATLAS-PUBLIC-BODY-SCOPE.",
+    "No new follow-up row and ONE AMENDMENT, accepted by the reviewer: FU-ATLAS-PUBLIC-BODY-SCOPE (drafted in L033, with its L105, L108, L115, L117, L128, L134, L139, L142, L145, L153 and L163 amendments) adds the maintenance of public roads, highways, airport runways and rights-of-way by a road owner's own crews; it is the only amendment in that chain to add roads, highways and runways. Its point (1), on a private contractor maintaining roads for a road owner, cross-refers to point (1) of the L163 amendment (lean-L163/followups-r3.json: a private contractor enforcing parking for a public authority) so one ruling can answer both. It names no road authority or law (UNVERIFIED) and proposes no new record. For 29-9093.00 no row and no amendment: each gap is restricted by ruling (D-395, D-396 (1)) or held by an earlier draft, filed follow-up or planned item named on its row, or is hands-on work with no record of the practice's own.",
+    "followups-r2.json (author-L165) supersedes the r1 followups.json (sha256 be48c142a0d1c1747e805aa916a28249c606930eff247ab6543b462c0e775a97) and is recorded as LEAN-L165-followups.json; it differs only by batch and dossier names (L165r2), the revision record (and writtenUtc.r2Utc) and the point (1) cross-reference; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 144513cbcc (origin/main at writing, PR #586). r1 payload sha256: 29-9093.00 585200bfd8b22fb29338011572c32734bd02e69211f0aa5e35b2bff52aed0d9d, 47-4051.00 b3ef9fce839edfdf5f0b50a54eb2856d67e696aa1cb9f6a06760e9489ebcc291; r1 followups.json be48c142a0d1c1747e805aa916a28249c606930eff247ab6543b462c0e775a97."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 328,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A179-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 330
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

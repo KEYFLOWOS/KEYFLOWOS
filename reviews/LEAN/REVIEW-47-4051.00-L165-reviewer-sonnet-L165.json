@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L165",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4051.00-L165.json",
+  "sha256": "b3ef9fce839edfdf5f0b50a54eb2856d67e696aa1cb9f6a06760e9489ebcc291"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "be48c142a0d1c1747e805aa916a28249c606930eff247ab6543b462c0e775a97"
+ },
+ "scope": "Highway Maintenance Workers 47-4051.00, tier B, 19 rows, plus the FU-ATLAS-PUBLIC-BODY-SCOPE amendment in followups.json",
+ "checked": "47-4051.00 and the amendment in followups.json. Pinned origin/main 144513cbcc (fetched; git archive read-only, nothing checked out). Hashes of both payloads and followups.json matched the brief before any check. lean_check printed LEAN_OK for both payloads. O*NET by script against the pinned CSVs: all 19 task statements, Task IDs, 12 Core and 7 Supplemental (rows 14454-14472, date 07/2017), IM values and rows (126830-127000, 171 rows), the rank notes including the 18784/4877 tie at 4.14, the seven software rows (1 each of Database, Spreadsheet, Office suite, Email, Presentation, Word processing, Browser; 5 Hot Technology, 0 In Demand), the four listed tools, occupation_data.csv:756 and the empty emerging-tasks lookup. Public-body framing: scope excludes a road owner's own crews (D-263 wedge, L033 FU-ATLAS-PUBLIC-BODY-SCOPE) and rates a private contractor, named as trade practice UNVERIFIED; no road authority, highway code, traffic standard, by-law or pesticide law is named. Product: all 134 path:line cites resolve; read the cited lines for the job booking and staff requirement, quote lines (QuoteItem.quantity Float, whole-unit rule only for stock-tracked products), public acceptance, expense client field, bill write scopes, Asset Registry (EQUIPMENT type at :38, fields, 30-day asset.expiring_soon), stock (InventoryStock integer quantity, Free plan warehouses 0, six reasons), Incident Report Template at operations write with Settings > Business profile door, Staff preset, Approvals filing levels, ownedEvents emitters for booking. and quote. including the flow-bridge patterns, deferred modules in v1-modules.ts (time_tracking, fixed_assets, projects, procurement, suppliers, portal). Search counts reproduced by script over the 3,369 files with the stated extensions and exclusions: 0 lines for highway, roads?, roadway, roadside, pavement, asphalt, pothole, culvert, flagger/flagman, cones?, de-icing, right-of-way, herbicide/pesticide/rodenticide, litter, mow, ditch, catch basin/drop inlet, road/line/lane marking; guard ?rail 12 lines in 5 files and snow 5 lines in 2 files, both software senses; twelve onboarding descriptions replayed to the Consulting fallback. Rating rule: 19 missing, 0 partial, 0 covered recounted by script; no task of this occupation is a record, log, inventory or schedule, so no row can be partial; reverse-error test on 18783 (equipment maintenance) against L056 21278, L097r2 15823, L087r2 3065, L059r2 20671, L096r2 8602, and on 4875, 4880, 4876, 4881, 4884, 4883, 4887 against the partial rows named, and against L162r2 47-2071.00 (all 20 missing) and L158 47-5032.00 (its three partials are record or inventory tasks with no counterpart here): rating is consistent. All cited certified row ids resolved by script and their statuses match. Absolute-word sentences sampled by script (80 distinct across both dossiers) and 24 checked, including the 'no v1 upload is filed against a contact, a booking or a quote' claim (searched the web upload components), the 'matcher called only from onboarding-concierge.service.ts:622' claim, and the 'regulatedIndustry only' checklist claim; none false. Amendment: compared against the full chain read from every followups*.json (L033 row, L105, L108, L115, L117, L128, L134, L139, L142, L145, L153, L163 amendments, no amendment missing from the author's list, none names roads, highways or runways); WORK-LEDGER counts (106 in_flight, 361 follow_ups, 171 owner_queue) and the 261 followups files in 165 folders reproduced; the line searches of BUILD-MAP, WORK-LEDGER and PROGRAMME-PLAN reproduced (0, 0, 0 and one 'by road' line at PROGRAMME-PLAN-001.json:17233); every referenced draft (WORK-ORDER L024/L057/L064/L069, SITE-DIARY L061/L111, PERMIT-TO-WORK L097/L111 point 4 and 2, ENGAGEMENT-RECORD L061, PESTICIDE-USE-RECORD L045/L069, MAINTENANCE-PLAN L092, REPEAT-BOOKING L050, EQUIPMENT-REGISTER L003/L017/L035/L041/L096, INCIDENT L096/L150, RECORD-FILING L011, ROUTINE-CHECKLIST) exists in the file named and says what the row claims.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Point (1) of the PUBLIC-BODY-SCOPE amendment asks whether a private contractor doing the work under contract for a road owner is in v1's audience. That is the same question shape as L163's point (1) (a private contractor enforcing parking for a public authority); one ruling would answer both. It does add a different occupation, private road owners (estates, parks), and the road-maintenance cross-references, and it is the only amendment that adds roads, highways, runways and rights-of-way to the covered bodies, so it is not a duplicate of any amendment in the chain.",
+   "fix": "Add 'as in the L163 amendment point (1)' so the ruling can answer them together; no change to the wording otherwise."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4872 cites apps/web/src/app/app/commerce/invoices/new/page.tsx:305 and document-amounts.ts:166-169 for the decimal quantity on a quote line. Those are the invoice form and the shared helper; the quote side is quotes-panel.tsx:573-576 (firstQuantityError) with QuoteItem.quantity a Float (schema.prisma:3595). The claim is true.",
+   "fix": "Optionally add the quotes-panel cite."
+  },
+  {
+   "severity": "minor",
+   "text": "The Client portal range is :696-704 here and :697-704 in the 29-9093.00 dossier; the entry opens at 696 and its key is at 697. Harmless.",
+   "fix": "none needed."
+  },
+  {
+   "severity": "note",
+   "text": "Verified without fault: all 19 O*NET rows, ranks, tools and counts; every cite resolves; 19 missing follows the rating rule and the certified L162r2, L158, L150r2, L140r2 rows; the contractor framing is honest (UNVERIFIED, no body named); the document generator is placed only with operations write plus settings read for the owner and denied to the crew; the Asset Registry write scope and its deferred Assets key are described correctly; ownedEvents lists booking. and quote., both with real emitters; no unsourced road authority, code or law. followups.json adds no new row; the amendment is the only follow-up change, credits L033 as the drafting batch, names no road authority or law, and its search counts reproduce exactly as labelled.",
+   "fix": "none"
+  }
+ ]
+}

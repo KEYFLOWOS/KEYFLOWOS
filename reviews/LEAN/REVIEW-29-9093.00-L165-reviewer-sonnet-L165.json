@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L165",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-9093.00-L165.json",
+  "sha256": "585200bfd8b22fb29338011572c32734bd02e69211f0aa5e35b2bff52aed0d9d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "be48c142a0d1c1747e805aa916a28249c606930eff247ab6543b462c0e775a97"
+ },
+ "scope": "Surgical Assistants 29-9093.00, tier B, 28 rows, in full",
+ "checked": "29-9093.00 only. Pinned origin/main 144513cbcc (fetched; git archive read-only, nothing checked out). Hashes of both payloads and followups.json matched the brief before any check. lean_check printed LEAN_OK for both payloads. O*NET by script against the pinned CSVs: all 28 task statements, Task IDs, Core/Supplemental type (20/8), IM values, row numbers (task_statements 9972-9999, task_ratings IM rows), the 'above N' ranks of the selection note, the 10 software rows (7 Medical, 1 each Spreadsheet, Office suite, Presentation; 4 Hot Technology, 0 In Demand, rows 24360-24369), the six listed tools, occupation_data.csv:506 description and the empty emerging_tasks lookup. Product: all 189 path:line cites resolve to existing files within range; read the cited lines for the case booking (Booking model, status values, location, notes, in-app staff requirement booking-form.tsx:245, service-as-resource bookings.service.ts:1371-1373), the booking.completed chain (42-day rebook reminder, invoice for a priced service, Post-Booking Feedback Request task, Suggest rebooking task at two completed bookings, optimizer notification with same-service gap test of 7 to 90 days, booking-completed email, review-request email on booking.completed and on invoice.paid with the dedupe key, Do Not Contact refusal in transactional-email.service.ts), the consent listing and the API-only consent writes (recordConsent has no caller in apps/web), the strict tier set only by an API route with no web caller, Gmail send (revenue write, to/subject/htmlBody only, one email per recipient), contact task (crm write), stock (Free plan warehouses 0, six adjustment reasons, Manual needs a note, createdBy only), document generator (documents.controller.ts:20-21 operations write, taxonomy slugs, Approved sets approvedAt only), Time Off filing (approval-request.service.ts operations write), the nine approval filing levels, Staff and Front desk preset scopes, 'Only their book', hidden-module keys and line ranges in v1-modules.ts (procurement, suppliers, portal), ownedEvents emitters (booking.created/confirmed/completed/cancelled/no_show, calendar_event.* not matched by /^calendar\\./), flow-router prefixes. Rulings D-381, D-395, D-396 (1) and (5), D-399/OQ-MD-02, OQ-A2-02, -03, -07, OQ-ALB-01 and the planned items read at the cited lines, statuses (open, answered, todo) as stated. Rating rule: 28 missing, 0 partial, 0 covered recounted by script; every row duty id matches the core duty list; every certified precedent row cited by batch and row id was resolved by script in the lean payloads and its status matches what the dossier says (all cited partials are partial, all cited others missing); reverse-error test on the supply, instrument, equipment, coordinating and transport rows (19307, 19310, 19308, 19311, 19294, 19295, 19314) against L159r2 18377, L157r2 17129, L157r3 17072, L146 17285, L147r2 18446 and L101r2/L136r2/L105r3: none of these 28 O*NET tasks is a request, a record or a schedule, so no row is a partial. Search counts reproduced by script over the 3,369 files with the stated extensions and exclusions: 0 lines for operating room, operating theat, aseptic, steril, sutur, retractor, cauter, drape, catheter, resuscitat, incision, dressing; surg 3 lines in 2 files; theatre 1 line; onboarding matcher replay of the eight descriptions falls back to Consulting. Absolute-word sentences ('only', 'no', 'none', 'cannot', 'never', 'nothing') were sampled by script (80 distinct) and 24 were checked against code or ruling text; none false. No named law, board, licence or 'regulated' claim: ttNote and licensing are UNVERIFIED and name no body; D-396 (5) is cited without naming the body. Follow-ups: no new row; every referenced draft id and amendment resolved by script to the named batch and file; planned items and filed follow-up exist with status todo.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 19296 says the follow-up task on the surgeon's contact is 'at revenue write, which the practice owner holds and the Staff preset does not'. The sentence attaches revenue write to the task too; adding a contact task needs crm write (crm.controller.ts:1279-1282). The practice owner holds both in roleAccess, and the Staff preset has crm read, so no conclusion changes.",
+   "fix": "Say 'the Gmail send at revenue write and the task at crm write'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 19299 and 19310 call the booking.completed output 'the invoice draft' / invoice; the code raises an invoice through createInvoiceForService for a priced service with a balance and no invoice (bookings.service.ts:983-1012). 'Draft' is not verified as its status. Substance (price-dependent invoice only; review email depends on a contact email, not on price) is right.",
+   "fix": "Say 'an invoice' unless its status is checked."
+  },
+  {
+   "severity": "note",
+   "text": "Verified without fault: all 28 O*NET rows, ranks, tools and counts; every cite resolves; the 28-missing rating follows the rating rule and the certified L159r2, L145r2, L141r2, L133r2 rows; no clinical datum enters KEYFLOW (D-395, D-396); the document generator is placed only with operations write plus settings read for the practice owner, and the member role is explicitly denied it; ownedEvents lists only booking., which has real emitters; Do Not Contact scope is stated correctly (stops the two emails, not the tasks, rebook reminder or notification); no unsourced law or board is named. followups.json adds no row for this dossier; each gap is restricted by ruling or held by a draft that exists in the batch and file named.",
+   "fix": "none"
+  }
+ ]
+}

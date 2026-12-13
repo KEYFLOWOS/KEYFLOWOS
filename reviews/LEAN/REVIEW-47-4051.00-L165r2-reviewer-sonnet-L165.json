@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L165",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4051.00-L165r2.json",
+  "sha256": "25c305f9d47c9eba5e8e4c53ee4e04c61390fe05419c47d01e5a76301f94a8dc"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cadeb49858903b685ea8139df5d48a26b420d35e5a3d371eef7baa8aea07b825"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-4051.00-L165-reviewer-sonnet-L165.json",
+  "sha256": "ba9cd2e85b57b95f2d5634e7ac0ebcc66b7b3188a45cf25d6b03d7e5f0435ab4"
+ },
+ "scope": "delta recheck of r2 against r1, including the amendment in followups-r2.json",
+ "result": "PASS",
+ "checked": "Hashes of both r2 payloads and followups-r2.json matched before any check; lean_check printed LEAN_OK on both; cite resolver run on both r2 files and followups-r2.json (all paths and line ranges resolve). Flattened r1-to-r2 diff by script. 47-4051.00 r2: the only changed fields are batch, revision, notes.priorReview, timing.r2Utc, row 4872 product (quotes-panel.tsx:573-576 added for quote quantity, invoice-form cite dropped; quotes-panel.tsx:573-576 holds firstQuantityError and QuoteItem.quantity is a Float at schema.prisma:3595) and the productGapsNote pointer to followups-r2.json; ratings (19 missing), O*NET facts, counts, roleAccess, approvals, ownedEvents unchanged. followups-r2.json vs followups.json: changed only batch, revision, writtenUtc.r2Utc, the dossier name L165r2, and point (1) of the PUBLIC-BODY-SCOPE amendment, which now cross-refers to point (1) of the L163 amendment in lean-L163/followups-r3.json (that point exists and reads as quoted); no row added, amendment content otherwise identical.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors (quote cite, L163 cross-reference) are fixed and true; the Client portal range was already :696-704. No other content changed.",
+   "fix": "none"
+  }
+ ]
+}
