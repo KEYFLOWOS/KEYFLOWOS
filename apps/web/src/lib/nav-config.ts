@@ -286,7 +286,7 @@ export const hubNav: HubNavItem[] = [
       // SWP-UI-COPY R2 (ruling within D-337): the page's one name.
       { label: "KEY AI", href: "/app/settings/ai", icon: Bot, module: "operations" },
       { label: "Compliance", href: "/app/settings/compliance", icon: ShieldCheck },
-      { label: "Developers", href: "/app/settings/developers", icon: Code },
+      { label: "Developers", href: "/app/settings/developers", icon: Code, dormantFlag: "api_keys" },
       { label: "Integrations", href: "/app/key-connect", icon: Activity },
       { label: "Templates", href: "/app/templates", icon: GraduationCap },
       // Soft-deleted records, restorable.

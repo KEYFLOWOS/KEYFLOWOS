@@ -8,13 +8,15 @@ import { TaskContinuityHeader } from "@/components/ui/task-continuity-header";
 import { useNavigationContext } from "@/lib/navigation-context";
 import { useMemberModuleLevels } from "@/hooks/use-app-layout";
 import { canOpenModule, type NavModule } from "@/lib/nav-config";
+import { useModuleVisible, type HiddenModuleKey } from "@/lib/module-visibility";
 
 /**
  * The business settings pages, each with the module its reads need, as the nav's Settings hub has them (nav-config.ts:
  * the hub needs settings, Team needs team, AI needs operations). FU-NAV-A3-CODEX-235 (b): My account is every
  * member's and lives under this layout, so the strip shows only what the member's modules open.
+ * HIDE-DEV-WEBHOOKS: Webhooks and Developers stay behind their v1 dormant flags until V1.5.
  */
-const navItems: Array<{ href: string; label: string; icon: React.ElementType; description: string; module?: NavModule | "personal" }> = [
+const navItems: Array<{ href: string; label: string; icon: React.ElementType; description: string; module?: NavModule | "personal"; hiddenKey?: HiddenModuleKey }> = [
   { href: "/app/settings/billing", label: "Billing", icon: Crown, description: "Subscription & usage" },
   // The member's own referral link (/identity/referral needs only sign-in): every member's.
   { href: "/app/settings/invite", label: "Invite & Earn", icon: Gift, description: "Refer friends, earn credits", module: "personal" },
@@ -25,10 +27,10 @@ const navItems: Array<{ href: string; label: string; icon: React.ElementType; de
 
   { href: "/app/settings/custom-fields", label: "Custom Fields", icon: FormInput, description: "Structured contact attributes" },
   { href: "/app/settings/notifications", label: "Notifications", icon: Bell, description: "Customer emails" },
-  { href: "/app/settings/webhooks", label: "Webhooks", icon: Webhook, description: "Event hooks" },
+  { href: "/app/settings/webhooks", label: "Webhooks", icon: Webhook, description: "Event hooks", hiddenKey: "webhooks" },
   { href: "/app/settings/templates", label: "Templates", icon: Palette, description: "Gallery" },
   { href: "/app/settings/output-templates", label: "AI Output", icon: Sparkles, description: "AI style" },
-  { href: "/app/settings/developers", label: "Developers", icon: Code2, description: "API & extensions" },
+  { href: "/app/settings/developers", label: "Developers", icon: Code2, description: "API & extensions", hiddenKey: "api_keys" },
   { href: "/app/settings/ai-control", label: "AI Control", icon: Brain, description: "AI governance" },
   { href: "/app/settings/autonomy", label: "Autonomy", icon: Bot, description: "KEY autonomy & kill switch" },
   { href: "/app/settings/ai", label: "KEY AI", icon: Zap, description: "Team hours, skills & authority", module: "operations" },
@@ -43,7 +45,13 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
   const { getOriginContext } = useNavigationContext();
   // Read the way the nav reads them: unknown (no answer yet, a failed read) hides nothing; the server decides.
   const levels = useMemberModuleLevels();
-  const shown = navItems.filter((item) => item.module === "personal" || canOpenModule(levels, item.module ?? "settings"));
+  const showApiKeys = useModuleVisible("api_keys");
+  const showWebhooks = useModuleVisible("webhooks");
+  const shown = navItems.filter((item) => {
+    if (item.hiddenKey === "api_keys" && !showApiKeys) return false;
+    if (item.hiddenKey === "webhooks" && !showWebhooks) return false;
+    return item.module === "personal" || canOpenModule(levels, item.module ?? "settings");
+  });
   const origin = getOriginContext();
 
   const showContinuityHeader = !!origin && origin.workspace !== "Studio";
