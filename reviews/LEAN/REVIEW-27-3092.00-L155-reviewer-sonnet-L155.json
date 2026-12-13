@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L155",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3092.00-L155.json",
+  "sha256": "2d554e52019e403a6603522538114fea07ff021952a3fbcdd9813158a15672b1"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40f9a7058f83a3dcb2fdf7551992ea9ea1d1fa304e830928c3fc8e3626483197"
+ },
+ "checked": "Court Reporters and Simultaneous Captioners (27-3092.00) only. Hashes verified before reading; lean_check LEAN_OK. O*NET against the pinned CSVs by script: all 15 task rows (12 Core 8134-8145, 3 Supplemental 8146-8148), statement text, types, Occupational Expert / 08/2026, the 12 importances and their task_ratings row numbers (71271-71397, IM rows), the rank claims (four tasks at 5.00, 8657 above 7, 24027 lowest Core), the 3 Supplemental importances (4.80, 4.38, 3.92), the 27 software rows 22028-22054 with the 10 chosen, the 17 left out, category counts, 4 Hot and 1 In Demand, emerging_tasks.csv:159-160, occupation_data.csv:403 and relevance.csv:403. Product: git fetch origin main gives f5039c63dc (equals the pin); every one of the 132 cited path:line resolves in a git archive of the pin and I read about 90 of them, among them documents.controller.ts:21, uploads.controller.ts:9-20, commerce-actions.dto.ts:117-128, compose-modal.tsx:399-412, the booking Complete button, booking.completed follow-ups (42-day rebook, feedback task, review email only needing a contact email, 3 days), the approval filing levels, v1-modules.ts blocks (key_voice, capture, key_inbox, projects, assets) and flow-router hints. Rating: 12 rows, 0 covered, 1 partial, 11 missing recounted by script. 8654 tested hard (see findings). Reverse errors tested on 8659, 8653, 8655, 8661, 8656, 8663 and 8660: no v1 upload allows audio, no member-attached file is filed against a contact, booking or quote (ContactMedia is only written by the contact import), KEY chat microphone is dictation into the chat box with no other web caller of transcribe, governance/meetings has 0 lines in apps/web and packages, and S3-E11-AUDIO-INTAKE-SERVER, S3-E11-TRANSCRIPTION-SERVER and S3-E11-MEETINGS-WEB are todo. Search counts reproduced exactly over the same 3,369 files: 0 for stenog/deposition/court report/shorthand/proofread/swear/exhibit, caption 189 lines in 51 files, transcri 258 in 47, verbatim 30 in 22, errata/readback 22 in 19; the onboarding matcher replay of 12 phrases; flow-event search (only an OAuth scope and two audio file names outside the router). Absolute-word sentences: 129 hits scanned by script across both dossiers and about 30 checked against code (only, no, none, cannot, nothing). roleAccess, approvals, licensing and ownedEvents (booking. only, real emitters at bookings.service.ts:1939, 691, 713, 735, 760); no role uses the document generator without operations write; the T&T note and licensing name no court rule, standard, body or law. Follow-ups: rows is empty; the one L036 FU-ATLAS-DELIVERABLE-REVISION amendment read against the L036 row, the L048 and L152 amendments (both L152 files) and every followups*.json in lean-L001..L154 (244 files now; the author's 243 reproduces for files written before 00:01:52 UTC, lean-L153/followups-r2.json arrived at 00:07 and has no overlap); every named held gap (RECORD-FILING, PUBLIC-BODY-SCOPE with L139, BROADCAST-PROGRAMME-LOG, MEETING-SCHEDULE L014 point (3), LEGAL-PRACTICE-SCOPE L081 item (13), EQUIPMENT-REGISTER, WORK-ORDER, ESTIMATE-BUILDUP L138, BILL-PAY-APPROVAL, INDUSTRY-MATCH-SUBSTRING) found by script in the batch named for it. WORK-LEDGER (361 follow_ups) and plan search counts reproduced.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 8654 (partial) is a judgement call and I accept it. Billing alone is not providing a transcript, so the partial rests on the page doing a part of the duty itself: the requester and request recorded as a contact and dated task, and a message from the business Gmail to the buyer (rich text, one email per recipient, text pasted in the body, no attachment, so the transcript file itself is not delivered). The dossier says so and lists what is not held. All other 11 rows stay missing under the rating rule, including 8659 (record kept is steno notes or audio, which no v1 upload or page holds) and 8658 (court filing).",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8659 says the reverse error was checked against 'every free-text place' and then lists booking notes, contact notes, Text custom fields, calendar event descriptions and quote line descriptions as if complete. Others exist (for example quote notes, invoice and expense notes, task text). The conclusion holds because none holds a steno or audio file.",
+   "fix": "Say 'including' or 'for example' before the list at the next revision."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json names the L152 amendment as 'followups.json'; its later file is followups-r2.json (it adds a reference to L026 FU-ATLAS-SOLUTION-QUOTE and does not touch this amendment's content). Point (4), notes and audio with a keep-until date, overlaps the keep-until wording already in L011 and L085, though the amendment correctly defers the store to L011.",
+   "fix": "Name followups-r2.json for L152 at the next revision; no change to the amendment's substance."
+  },
+  {
+   "severity": "note",
+   "text": "The amendment adds something new: a transcript order per proceeding with one line per buyer (original or copy, speed, pages, rate, invoice per buyer), delivery and court lodging dates, the reporter's certificate and corrections sent to every earlier buyer. It cites the right base row (L036), names no court rule, transcript standard or certification body, and marks T&T requirements UNVERIFIED. Its code cites (Invoice.contactId schema.prisma:3633, InvoiceItem 3672-3677, SendGmailMessageDto, ProjectDeliverable 10723-10749, Projects deferral v1-modules.ts:511-517, flow-router hints 18 and 21) all check out. No new row is added, as required.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "Hidden-module handling is right: key_voice, capture and key_inbox are counted as not coverage; the Asset Registry panel is on Settings > Business profile; Staff preset (operations read) is not given the document generator. Do Not Contact, Time Off approval and the custom-field type list are not asserted in this dossier.",
+   "fix": "None required."
+  }
+ ]
+}

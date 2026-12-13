@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A170-r1",
+  "ledgerSequence": "A170",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L155",
+  "timestampUtc": "2026-12-13T00:22:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L155",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-3092.00",
+    "47-4091.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-3092.00",
+      "title": "Court Reporters and Simultaneous Captioners",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L155r2",
+      "authorBatch": "L155",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-3092.00-L155r2.json",
+        "sha256": "a23fb624d21caec33bff33aa2ff93b0a06a44a19bd99f72899bfb7621147bd14",
+        "bytes": 55619,
+        "driveFileId": "1cMMJIS6-_USaFAO4r-4DrWCP6gXyRCOw",
+        "receiptFile": "LEAN-27-3092.00-L155r2-receipt.json",
+        "receiptSha256": "8d42c30226dd557ed6941ab267b4856ef63fae29b3c7432a1ed32fcad4747aa8",
+        "receiptDriveFileId": "1C2Qcbu_wpIGbquhEcFeJ7nI0xrkUbrqf"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L155",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-3092.00-L155r2-reviewer-sonnet-L155.json",
+        "sha256": "e18fb9b5c524c863f2a06f7775a6991165b2581ab0cda073b35ceec52485909f",
+        "branchPath": "reviews/LEAN/REVIEW-27-3092.00-L155r2-reviewer-sonnet-L155.json",
+        "driveFileId": "19LySf1tQ1zognjLN35JcdcW9PfVIKuUM",
+        "receiptSha256": "828ae23f47b6c09f7044a07e658da965887935486115e25a332d1d5a57c50de0",
+        "receiptDriveFileId": "1gguaLpnyiIxedIWSvgmXF8vIfeDXeg3f",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.8, relevance.csv:403). The r1 payload (LEAN-27-3092.00-L155.json, sha256 2d554e52019e403a6603522538114fea07ff021952a3fbcdd9813158a15672b1, by author-L155, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minor was row 8659 saying the reverse error was checked against 'every free-text place' and then listing five (booking notes, contact notes, Text custom fields, calendar event descriptions and quote line descriptions), an incomplete list written as complete (quote notes, invoice and expense notes and task text also exist); we certify no incomplete list written as complete. The reviewer's other minor (the L152 file name) touched followups.json only and does not occur in this dossier. The r2 change (revision {of L155, r 2}, author-L155r2, same pin f5039c63dc): row 8659 reads 'the reverse error was checked against the free-text places, including booking notes, contact notes, Text custom fields, calendar event descriptions and quote line descriptions, which hold typed text, not a steno file'. Ratings are unchanged (statusChanges empty). Row 8654 is partial: the page records the transcript request (the requester as a contact and a dated task) and messages the buyer from the business Gmail, but the transcript cannot go as a file (no attachment); the reviewer upheld it as a judgement call. The same reviewer rechecked r2 (diff against r1, on KEYFLOWOS f5039c63dc) and passed it: every change is listed in revision.changes and each is correct. Rated set: the 12 Core tasks of 15 (task_statements.csv:8134-8145); the 3 Supplemental tasks (21184, 24028, 8662) are not rated. The reviewer tested the reverse error on 8659, 8653, 8655, 8661, 8656, 8663 and 8660 and found none: no v1 upload allows audio, and the meeting transcription items are todo. Gaps (from the r2 dossier): 0 covered; 1 partial (8654); 11 missing (8663, 8655, 8661, 8657, 21183, 8658, 8656, 8653, 8659, 8660, 24027). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 27-3092.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 8659's incomplete free-text list written as complete; followups.json naming L152's superseded followups.json) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog. Its verdict on the FU-ATLAS-DELIVERABLE-REVISION amendment: new, no new row, names no court rule, transcript standard or certification body.",
+          "Reviewer note on r2: every change in the r2 diff is listed in revision.changes and each is correct; the timing blocks were restructured into timing.r1 without a changes line (metadata only). No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-27-3092.00-L155-reviewer-sonnet-L155.json",
+          "result": "PASS",
+          "sha256": "e9b187bebe75d7ea1a79807a65583cc48715d19d1dea04f8758b63b7f9e89dc6",
+          "payloadSha256": "2d554e52019e403a6603522538114fea07ff021952a3fbcdd9813158a15672b1",
+          "branchPath": "reviews/LEAN/REVIEW-27-3092.00-L155-reviewer-sonnet-L155.json",
+          "driveFileId": "1ogFMu5nAZ82Rns6YWOM_FP-lJzWouLmw",
+          "receiptSha256": "d364c634944e3ce88b7207c2de638f12cf9742358377657f9111151a214d9eb5",
+          "receiptDriveFileId": "1czc3OS0pBY5upS0Yv6d9p0C1_Kd129Z1",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-3092.00-L155r2-reviewer-sonnet-L155.json",
+          "result": "PASS",
+          "sha256": "e18fb9b5c524c863f2a06f7775a6991165b2581ab0cda073b35ceec52485909f",
+          "payloadSha256": "a23fb624d21caec33bff33aa2ff93b0a06a44a19bd99f72899bfb7621147bd14"
+        }
+      }
+    },
+    {
+      "id": "47-4091.00",
+      "title": "Segmental Pavers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L155r2",
+      "authorBatch": "L155",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-4091.00-L155r2.json",
+        "sha256": "40dc4579edc5e5ddf7b0238acd809d22b6443ce57a46ae223e0762b0f0fd4dac",
+        "bytes": 52215,
+        "driveFileId": "14Nasn2Y5RG6NVYsDB6F-QZUlxwMPgK27",
+        "receiptFile": "LEAN-47-4091.00-L155r2-receipt.json",
+        "receiptSha256": "8dfac75c9b411bb22cc4c6d9b4048e3f9ca299d6564dbbdcc234a3db5c0fe30b",
+        "receiptDriveFileId": "1Lx1NrNC4oWeWiC8O1FS9V30VodvlmlCE"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L155",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-4091.00-L155r2-reviewer-sonnet-L155.json",
+        "sha256": "b6c7b3e24245b33054096847cff9356e59cc9feec2b739be71431acb74541c8d",
+        "branchPath": "reviews/LEAN/REVIEW-47-4091.00-L155r2-reviewer-sonnet-L155.json",
+        "driveFileId": "1FMuVO_awx9OwMFPAaLLtZaMtMPoJRLJA",
+        "receiptSha256": "3819788014378ac514f73ae087e4b211346136e10ceb6fe53fe7a2f97da6fc7e",
+        "receiptDriveFileId": "1hK99TemN30N2d-jnNpP96dyMscz5Lgy7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.7, relevance.csv:759). The r1 payload (LEAN-47-4091.00-L155.json, sha256 b66fdd06771305e5668ac8d456778cf6281730353e7f225316a087e150c6e932, by author-L155, not certified and not uploaded) passed review first time with minor findings. Why r2: the batch's references to L152 named its superseded followups.json (r1 reviewer minor (2), on followups.json); while fixing it the author found that row 8292 still called the L152 precedent '(in review)', though L152r2 was certified after r1 (ledger A167). The r1 paving review's own minor (row 8284's quote-to-invoice double-billing negative resting on two writer lines) needed no fix. The r2 change (revision {of L155, r 2}, author-L155r2, same pin f5039c63dc): row 8292 cites 'the certified L152r2 row 6900' (still missing there, ledger A167) in place of 'the L152 row 6900 (in review)'. Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (diff against r1, on KEYFLOWOS f5039c63dc) and passed it: every change is listed in revision.changes and each is correct. Rated set: all 12 tasks (task_statements.csv:14521-14532), all Core, no Supplemental. All 12 are missing under the rating rule (excavating, placing, screeding, setting, cutting, compacting and the rest are physical acts; 8290 is a design judgement plus physical setting out; 8292 is a conversation); the reviewer tested the reverse error on 8284, 8290, 8292 and 8285 against L128 13016, L152 6900 and L151r2 2835 and 2837, and upheld missing. Gaps (from the r2 dossier): 0 covered; 0 partial; 12 missing (8285, 8284, 8292, 8287, 8288, 8294, 8293, 8289, 8290, 8286, 8291, 8295). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-4091.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor on r1 (row 8284 and the scopeStatement: a quote converted to an invoice is not linked to the booking, a negative resting on the two Booking.invoiceId writers, bookings.service.ts:1012, 2555; no fix required) stays in the r1 PASS review as backlog. Its followups verdict: this dossier has no draft and no amendment; every held gap it names was found in the batch named for it.",
+          "Reviewer note on r2: every change in the r2 diff is listed in revision.changes and each is correct; the timing blocks were restructured into timing.r1 without a changes line (metadata only). No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-4091.00-L155-reviewer-sonnet-L155.json",
+          "result": "PASS",
+          "sha256": "4c114f46c3eba0a293df36d8178fff31ab22b156312c60012c241b58ec44ef59",
+          "payloadSha256": "b66fdd06771305e5668ac8d456778cf6281730353e7f225316a087e150c6e932",
+          "branchPath": "reviews/LEAN/REVIEW-47-4091.00-L155-reviewer-sonnet-L155.json",
+          "driveFileId": "1uabN-mbDN3JBSGzDdRR8_vUqpbDR5UIm",
+          "receiptSha256": "1020b85944279706e65ac71027a11d7f0d84d92ab7e4feb19600a557f154f041",
+          "receiptDriveFileId": "1v5NXn3injvfm29lbG5hk2Jg0A7hiTBX3",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-4091.00-L155r2-reviewer-sonnet-L155.json",
+          "result": "PASS",
+          "sha256": "b6c7b3e24245b33054096847cff9356e59cc9feec2b739be71431acb74541c8d",
+          "payloadSha256": "40dc4579edc5e5ddf7b0238acd809d22b6443ce57a46ae223e0762b0f0fd4dac"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L155-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L155; supersedes followups.json)",
+    "sha256": "87bfb1f9cd472197c72dbbef2cb8b1f19888ca9163556a11864139db83e71ba0",
+    "driveFileId": "1DwodqBciVlhcOZm7WVWG9_0tYmSL7aff",
+    "receiptSha256": "6bc9193e4740f91ad8c1c5be9280b4c6980d72b0b67cb1c269b18d28a98e54f4",
+    "receiptDriveFileId": "1zvL4HFcwbNZYF-qVOVVGipWJE0v5Sm_y",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row. One amendment, accepted by the reviewer as new against the L036 row and its L048 and L152 amendments: FU-ATLAS-DELIVERABLE-REVISION adds, for reporting businesses, a transcript order per proceeding with one order line per buyer (original or copy, delivery speed and due date, page count, rate per page, the invoice raised for that buyer); it names no court rule, standard or certification body. (The amendment also carries the delivery and court lodging dates, the reporter's certificate, corrections issued as a new revision sent to every earlier buyer, and the steno notes and audio linked with a keep-until date, the store itself being L011 FU-ATLAS-RECORD-FILING.) Every paving gap is held by follow-ups the reviewer found in the batches cited (FU-ATLAS-WORK-ORDER and its amendments, ESTIMATE-BUILDUP L138, SERVICE-CONSUMPTION, SITE-DIARY L061 with L111, PROOF-APPROVAL L027 with L086, EQUIPMENT-REGISTER, RECORD-FILING, BILL-PAY-APPROVAL, INDUSTRY-MATCH-SUBSTRING and the planned MD-INV-BATCH-EXPIRY-SERVER).",
+      "followups-r2.json supersedes the r1 followups.json (sha256 40f9a7058f83a3dcb2fdf7551992ea9ea1d1fa304e830928c3fc8e3626483197) and is recorded as LEAN-L155-followups.json: it names lean-L152/followups-r2.json as the certified L152 file and withdraws the r1 file count (243), naming the hit files instead; followupsPayload on both r2 reviews is followups-r2.json. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:403 and :759); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review and were corrected as r2 (r1 PASS reviews kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 27-3092.00 2d554e52019e403a6603522538114fea07ff021952a3fbcdd9813158a15672b1, 47-4091.00 b66fdd06771305e5668ac8d456778cf6281730353e7f225316a087e150c6e932.",
+    "Authors: author-L155 (r1 payloads and followups.json) and author-L155r2 (both r2 payloads and followups-r2.json; the r2 files carry authorSession author-L155 inside); reviewer reviewer-sonnet-L155 (claude-sonnet-5-5); recorder recorder-L155. No session is two of these.",
+    "27-3092.00: 12 Core rows, 1 partial (8654), 11 missing. 47-4091.00: 12 rows, all missing.",
+    "No new follow-up row. One amendment, accepted by the reviewer as new against the L036 row and its L048 and L152 amendments: FU-ATLAS-DELIVERABLE-REVISION adds, for reporting businesses, a transcript order per proceeding with one order line per buyer (original or copy, delivery speed and due date, page count, rate per page, the invoice raised for that buyer); it names no court rule, standard or certification body. (The amendment also carries the delivery and court lodging dates, the reporter's certificate, corrections issued as a new revision sent to every earlier buyer, and the steno notes and audio linked with a keep-until date, the store itself being L011 FU-ATLAS-RECORD-FILING.) Every paving gap is held by follow-ups the reviewer found in the batches cited (FU-ATLAS-WORK-ORDER and its amendments, ESTIMATE-BUILDUP L138, SERVICE-CONSUMPTION, SITE-DIARY L061 with L111, PROOF-APPROVAL L027 with L086, EQUIPMENT-REGISTER, RECORD-FILING, BILL-PAY-APPROVAL, INDUSTRY-MATCH-SUBSTRING and the planned MD-INV-BATCH-EXPIRY-SERVER).",
+    "followups-r2.json supersedes the r1 followups.json (sha256 40f9a7058f83a3dcb2fdf7551992ea9ea1d1fa304e830928c3fc8e3626483197) and is recorded as LEAN-L155-followups.json: it names lean-L152/followups-r2.json as the certified L152 file and withdraws the r1 file count (243), naming the hit files instead; followupsPayload on both r2 reviews is followups-r2.json. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 308,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A169-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 310
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

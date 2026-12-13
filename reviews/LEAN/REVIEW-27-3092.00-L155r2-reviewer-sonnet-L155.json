@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L155",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3092.00-L155r2.json",
+  "sha256": "a23fb624d21caec33bff33aa2ff93b0a06a44a19bd99f72899bfb7621147bd14"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "87bfb1f9cd472197c72dbbef2cb8b1f19888ca9163556a11864139db83e71ba0"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-3092.00-L155-reviewer-sonnet-L155.json",
+  "sha256": "e9b187bebe75d7ea1a79807a65583cc48715d19d1dea04f8758b63b7f9e89dc6",
+  "result": "PASS"
+ },
+ "checked": "D",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Every change in the r2 diff is listed in revision.changes and each is correct. Remaining minor from r1 (timing blocks restructured into timing.r1 without a changes line) is metadata only.",
+   "fix": "None required."
+  }
+ ]
+}

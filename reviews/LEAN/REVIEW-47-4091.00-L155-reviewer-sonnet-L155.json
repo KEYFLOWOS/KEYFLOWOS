@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L155",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4091.00-L155.json",
+  "sha256": "b66fdd06771305e5668ac8d456778cf6281730353e7f225316a087e150c6e932"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "40f9a7058f83a3dcb2fdf7551992ea9ea1d1fa304e830928c3fc8e3626483197"
+ },
+ "checked": "Segmental Pavers (47-4091.00) only. Hashes verified before reading; lean_check LEAN_OK. O*NET against the pinned CSVs by script: all 12 task rows 14521-14532 (all Core, Incumbent, 06/2008, no Supplemental), statement text, Task IDs, the 12 importances and their task_ratings rows (127440-127539, IM rows), rank claims (8285 above 11, 8284 above 10, 8292 above 9, 8295 lowest 3.16), the 11 software rows 29234-29244 (5 chosen, 6 left out, category counts, 4 Hot, 0 In Demand), no emerging task, occupation_data.csv:759 and relevance.csv:759 (43.7, tier B, no module family). Product: origin/main equals the pin f5039c63dc; all cited path:line resolve in a git archive of the pin and I read about 70 of them: the quote and invoice controllers, QuoteItem and Booking schema lines, the Complete button on CONFIRMED only, the review email and rebook follow-ups of booking.completed, the stock adjust note rule at marketplace.controller.ts:540, plans.ts:357 (Free plan warehouses 0), the Inventory door in the Sales hub, the Asset Registry fields and 30-day reminder, approval filing levels, and the v1-modules.ts blocks named (time_tracking, projects, procurement, suppliers, portal, store, assets). Rating: 12 rows, 0 covered, 0 partial, 12 missing recounted by script. The task list has no measuring, estimating, quoting or invoicing row, so there is no estimate row to test; the reverse error was tested on 8284 (supply: bills, stock and expenses record buying, not placing), 8290 (design and setting out; no drawing tool in v1), 8292 (conferring, consistent with L128 13016 and L152 6900 missing) and 8285 (consistent with L151r2 2835 missing; L151r2 2837 missing for layout planning); I re-read each precedent status in its dossier. Search counts reproduced exactly over the same 3,369 files: 0 lines for paver/paving, hardscap, cobble, screed, compactor, masonry, splitter, edge restraint/bedding sand, driveway, patio, terracotta, stringline, take-off, cubic/tonne; interlock 1, aggregate/gravel 1, square-foot 1, drawing-tool 2, each as described. Onboarding matcher replayed for 10 phrases (nine fall back to Consulting, 'paver design and installation' matches 'design'). Absolute-word sentences: 129 hits scanned by script across both dossiers and about 30 checked against code. roleAccess (Staff preset: bookings write, read elsewhere; paver revenue read for the Inventory door), approvals (filing levels, nothing requires approval), licensing and ownedEvents (booking. and quote. both have real emitters, commerce.service.ts:3443, 3623, 2477, 2480, 2488); no row uses the document generator; no building code, paving or materials standard, licence body or law is named. Follow-ups: this dossier has no draft and no amendment; every held gap it names (WORK-ORDER with L024, L057, L064, L069, L095, L135, L148; ESTIMATE-BUILDUP L138 point (2); SERVICE-CONSUMPTION; SITE-DIARY L061 with L111; PROOF-APPROVAL L027 with L086; EQUIPMENT-REGISTER; RECORD-FILING; BILL-PAY-APPROVAL; INDUSTRY-MATCH-SUBSTRING; planned MD-INV-BATCH-EXPIRY-SERVER, todo) was found by script in the batch named for it, and the amendment points I opened say what the rows claim.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All 12 rows missing is right under the rating rule: excavating, placing, screeding, setting, cutting, compacting, sweeping, resurfacing and cementing are physical acts; 8290 is a design judgement plus physical setting out; 8292 is a conversation. Each lists what the product holds around the act (booking, quote, stock, expenses, Asset Registry, notes) without counting it. Hidden modules (Projects, Time tracking, Procurement, Suppliers, Portal, store checkout) are named as not coverage and none is called unreachable.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8284 and the scopeStatement say a quote converted to an invoice is not linked to the booking, so a quoted job also completed as a priced booking can be invoiced twice. I found the two writers of Booking.invoiceId (bookings.service.ts:1012, 2555) and no link from the quote conversion, so the claim reads true, but it is a negative that rests on those two lines and the L024 point (3) amendment rather than a script search.",
+   "fix": "None required."
+  },
+  {
+   "severity": "note",
+   "text": "Unsourced-claim check: no building code, paving or materials standard, trade licence body, utility-locate rule or law is named; the T&T note and licensing say UNVERIFIED and name no body. Lists of fields carry 'including' or 'among other fields' where not complete; the upload list says 'include ... not a complete list'.",
+   "fix": "None required."
+  }
+ ]
+}
