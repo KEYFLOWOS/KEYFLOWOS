@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L157",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.01-L157r2.json",
+  "sha256": "d5ab7703a711c64c21ba6bf01e2c2ac40e40eaeb309b7792aa4b78daadf87545"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cc0c5f66a7d1740db94832b153b9517f3caebf4ad8f7482f865722b0308cacdb"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1229.01-L157-reviewer-sonnet-L157.json",
+  "sha256": "d446ad0aab4aeea212f5eebdd1bef3c35950bbc32ce19119e33dd958439faa3e",
+  "result": "PASS"
+ },
+ "checked": "Allergist r2 delta. Full r2 versus r1 diff by script: only productGapsNote (WORK-ASSIGNMENT, MEETING-SCHEDULE added), the coordination row's product and followUp, the revision field, authorSession and the timing block (r1 span moved under timing.r1, r2 span added) differ, and every difference is listed in revision.changes. Pin f5039c63dc unchanged; no status changed; lean_check LEAN_OK. Contact-task claim checked on the pinned commit: addContactTask has exactly three web callers (use-contact-actions.ts:217-221, contacts/[contactId]/tasks/page.tsx:64, recommendations/page.tsx:71), none sends assigneeId; client.ts:1182,1191 and create-task.dto.ts:17-19 accept one; the assign picker at projects tasks-tab.tsx:323-327 is in Projects and tasks, hidden at v1-modules.ts:511-513; L012 FU-ATLAS-WORK-ASSIGNMENT and L013 FU-ATLAS-MEETING-SCHEDULE exist in their batches. 'Three web callers' reproduces. Row 17074 PACKAGE change checked: the three cited uses are real (book/[slug]/page.tsx:686 groups items; revenue-posting.service.ts:276-281 maps PACKAGE to REVENUE_PACKAGE; ledger-reporting.service.ts:1070-1072 groups PRODUCT and PACKAGE lines). I reran the case-sensitive search for PACKAGE in apps/server/src and apps/web/src (excluding tests): it lists about 60 lines in 30 more files, and none counts visits (the counts are of products per category), so the 'no visit count' conclusion reproduces.",
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 17074 now says 'the category is read to group items on the public booking page, to pick the revenue account ... and to group lines in a ledger sales report', presented as the full list of uses. It is not: the same search shows the category also drives the quick-sale counter set (commerce/quick-sale/page.tsx:64), the storefront offer counts (store/storefront-counts.ts:30, 111), the Products panel filter and per-category counts (products-panel.tsx:143, 307-313), the public product page item type (book/[slug]/product/[productId]/page.tsx:211), product number prefixes (product-detail-panel.tsx:210) and AI and import typing. A list of uses given as complete that is not complete is a list defect under the brief; it replaced the r1 'only a label' wording with a new overstated list.",
+   "fix": "Write 'the category is read in several places, including to group items on the public booking page (page.tsx:686), to pick the revenue account (revenue-posting.service.ts:276-281) and to group lines in a ledger sales report (ledger-reporting.service.ts:1070-1072); none of the uses a case-sensitive search for PACKAGE in apps/server/src and apps/web/src lists counts visits'."
+  }
+ ],
+ "minorFindings": [],
+ "followupVerdicts": "followups.json unchanged; no new row or amendment; the two newly cited drafts (L012 WORK-ASSIGNMENT, L013 MEETING-SCHEDULE) exist as rows in lean-L012 and lean-L013 followups.json."
+}

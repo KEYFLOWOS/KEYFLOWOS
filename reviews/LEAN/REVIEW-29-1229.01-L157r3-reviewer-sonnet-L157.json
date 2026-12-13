@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L157",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.01-L157r3.json",
+  "sha256": "d91a9f27150418b893799439c6a6bd30c698b11900c874a30f0bbe8bb5245191"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cc0c5f66a7d1740db94832b153b9517f3caebf4ad8f7482f865722b0308cacdb"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1229.01-L157r2-reviewer-sonnet-L157.json",
+  "sha256": "10b63a8617e5a17cb41e0993f339ebe47dec0159301d1e95137cd00e373b32ae",
+  "result": "HOLD"
+ },
+ "checked": "Hash verified; lean_check LEAN_OK. Script diff of r3 against r2: only productGaps 17074 product (three wording edits: 'the uses of the category include grouping ... picking ... grouping'), authorSession, the revision field and timing.r3 differ, and the first three revision.changes entries are exactly those edits; the fourth records a scan with no change. The three uses and the no-visit-count search were verified in the r2 review and are unchanged; with 'include' the list is no longer stated as complete. Scanned the file for other lists given as complete: field, type and use lists either say 'include'/'including' (status values, custom-field types, uploads 'not a complete list', calendar dialog fields) or are complete against the code (Skill model fields, consent types the service writes, nine approval types). No new count or absolute.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "r2 hold on row 17074 repaired; nothing else changed.",
+   "fix": "none"
+  }
+ ],
+ "minorFindings": [],
+ "followupVerdicts": "followups.json unchanged; no new row or amendment."
+}

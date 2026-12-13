@@ -1,0 +1,200 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A172-r1",
+  "ledgerSequence": "A172",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L157",
+  "timestampUtc": "2026-12-13T00:42:47Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L157",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1217.00",
+    "29-1229.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1217.00",
+      "title": "Neurologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L157r2",
+      "authorBatch": "L157",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1217.00-L157r2.json",
+        "sha256": "583a1e27dd066be2a5b9cfbc7b1bfb433a77c16495d99ac524faed2e6b77210d",
+        "bytes": 101144,
+        "driveFileId": "1vCu9e22qpX7Gu4vNKyw8Rz2fzgh4J6XM",
+        "receiptFile": "LEAN-29-1217.00-L157r2-receipt.json",
+        "receiptSha256": "b18354896dbcf1c0be69073ded7fd51e9b637b622ce96d248d3703e213e33342",
+        "receiptDriveFileId": "1EVfF5_gqptUce5ykKBpCUZF7D71aJvJo"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L157",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1217.00-L157r2-reviewer-sonnet-L157.json",
+        "sha256": "f65fa85548202a36831808e4d7d38813861fec636422a57aa9ed8f113d12e7ed",
+        "branchPath": "reviews/LEAN/REVIEW-29-1217.00-L157r2-reviewer-sonnet-L157.json",
+        "driveFileId": "1b_tu5-9NIAlbIVrvZIcTa-vih38oMQ9d",
+        "receiptSha256": "7cdffbe5f4e0bda447993b1df649a2f0e7815b46bb658303942058afed884bfc",
+        "receiptDriveFileId": "1046mMuvtsTo3_gX0U3W-0s_wNVxwREyA",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.1, relevance.csv:452). The r1 payload (LEAN-29-1217.00-L157.json, sha256 ff3d427e2aa17ddae4caafc410e54466d854a8dee8cb83e1d7d933ec384ff0c9, by author-L157, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minor was that the coordination partial 17129 did not cite L012 FU-ATLAS-WORK-ASSIGNMENT and L013 FU-ATLAS-MEETING-SCHEDULE, and did not say that the v1 contact task form cannot assign a member (the calendar dialog names no attendee, which the dossier already said). The r2 change (revision {of L157, r 2}, author-L157r2, same pin f5039c63dc): row 17129 and the productGapsNote cite WORK-ASSIGNMENT (L012) and MEETING-SCHEDULE (L013), and row 17129 says none of the three web callers of the contact task form (addContactTask: use-contact-actions.ts:217-221, contacts/[contactId]/tasks/page.tsx:64, recommendations/page.tsx:71) sends an assignee, though the web client (client.ts:1182, 1191) and the server DTO (create-task.dto.ts:17-19) accept one, so assigning a contact task is API-only; the Projects assign picker (tasks-tab.tsx:323-327) is in Projects and tasks, a module in V1_HIDDEN_MODULES (v1-modules.ts:511-513), and is not counted. Ratings are unchanged (no status changed). The same reviewer rechecked r2 (full r2 versus r1 diff by script, on KEYFLOWOS f5039c63dc) and passed it: only productGapsNote, row 17129's product and followUp, the revision field, authorSession and the timing block differ, all listed in revision.changes; 'three web callers' reproduces; no new absolute. The r2 revision.reason also names the PACKAGE 'only a label' wording, which belongs to 29-1229.01; the reviewer confirmed this dossier has no PACKAGE sentence and that no PACKAGE change was claimed. Rated set: the 22 Core tasks of 24 (task_statements.csv:9060-9081); the 2 Supplemental tasks (17120, 17118) are not rated. Rating audit by the r1 reviewer: 17129 matches the certified coordinate partials L116r2 7740 and L120r2 17250 (and is not a conferring row: L147r2 17165, L149r2 9373, L142r2 19144 are missing); 17115 matches the certified referral partials L146 17285, L147r2 18446 and L119r2 17077; 17122 follows L154r2 17487 and L130r2 18531; every missing row is a clinical, teaching, research, learning or consulting act. Gaps (from the r2 dossier): 0 covered; 3 partial (17129, 17115, 17122); 19 missing (17123, 17132, 17130, 17121, 17125, 17117, 17131, 17126, 17124, 17119, 17128, 17113, 17114, 17127, 17116, 17111, 17110, 17112, 17109). No clinical datum is placed in KEYFLOW (D-395/D-396). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1217.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the coordination row 17129 without the WORK-ASSIGNMENT and MEETING-SCHEDULE cites and without saying the v1 contact task form cannot assign a member) were repaired in r2 and stay in the r1 PASS review as backlog. The other r1 minor (product strings ending on a bare noun phrase, the house form of the certified L146 batch) needed no fix. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1217.00-L157-reviewer-sonnet-L157.json",
+          "result": "PASS",
+          "sha256": "0b152c0ebda283665e9a7e1d1931a7994875938bde5233ade713c5abe6c4b2c5",
+          "payloadSha256": "ff3d427e2aa17ddae4caafc410e54466d854a8dee8cb83e1d7d933ec384ff0c9",
+          "branchPath": "reviews/LEAN/REVIEW-29-1217.00-L157-reviewer-sonnet-L157.json",
+          "driveFileId": "14VrdsUVsFizB1F16jQrdSCX7_f8ziFpg",
+          "receiptSha256": "fb18919cdad51d05eb1071bd6c5f6c0146b6c862210f17e9659899f649f9aef0",
+          "receiptDriveFileId": "1qEdB9wF-G06dkXUfLVodsI0ZgJoMt0Mb",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1217.00-L157r2-reviewer-sonnet-L157.json",
+          "result": "PASS",
+          "sha256": "f65fa85548202a36831808e4d7d38813861fec636422a57aa9ed8f113d12e7ed",
+          "payloadSha256": "583a1e27dd066be2a5b9cfbc7b1bfb433a77c16495d99ac524faed2e6b77210d"
+        }
+      }
+    },
+    {
+      "id": "29-1229.01",
+      "title": "Allergists and Immunologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L157r3",
+      "authorBatch": "L157",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1229.01-L157r3.json",
+        "sha256": "d91a9f27150418b893799439c6a6bd30c698b11900c874a30f0bbe8bb5245191",
+        "bytes": 80147,
+        "driveFileId": "1imH4btlLttNjI0pCebJZ6l00V49JigYc",
+        "receiptFile": "LEAN-29-1229.01-L157r3-receipt.json",
+        "receiptSha256": "450621a70d58c17efb33e42499bcc419398bca0558292e3f8b92accaf2a33b73",
+        "receiptDriveFileId": "1Z4_0iI2vhik1VhLCgJLNVd2miBRojvim"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L157",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1229.01-L157r3-reviewer-sonnet-L157.json",
+        "sha256": "aa5fbed71bbe1231622b842d2d31a6d0552c5dd3e3ba9b77c2a524f432730278",
+        "branchPath": "reviews/LEAN/REVIEW-29-1229.01-L157r3-reviewer-sonnet-L157.json",
+        "driveFileId": "1gJPzTOrn0FMYXEsJS2b2Byegt_04DxTM",
+        "receiptSha256": "a9cd6e737efb9c5e499087002a3073a41a69db1596c15cc301b76b41beb07476",
+        "receiptDriveFileId": "1bDwJRs6AEwXRqeIU8uJDQ_W-kKC89QJp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. Tier B (relevance.tier B, score 43.1, relevance.csv:459). The r1 payload (LEAN-29-1229.01-L157.json, sha256 e263de7d893269cf898d48e14947185810e9903c67a48378ea7b0158cc01c2f3, by author-L157, not certified and not uploaded) passed review first time with minor findings. Why r2: row 17074 said a Product of category PACKAGE is 'only a label', which is false (the category also selects the revenue account REVENUE_PACKAGE, revenue-posting.service.ts:280), plus the same coordination-cite minor on 17072 as on 29-1217.00 row 17129. r2 (LEAN-29-1229.01-L157r2.json, sha256 d5ab7703a711c64c21ba6bf01e2c2ac40e40eaeb309b7792aa4b78daadf87545, revision {of L157, r 2}, author-L157r2; not certified, not uploaded) listed three PACKAGE uses and added the cites and the contact-task sentence to 17072. Why r3: the same reviewer's r2 delta recheck held row 17074 because it listed the three PACKAGE uses as if complete, while the code has more (the quick-sale counter, the storefront and Products panel counts, the public product page and the product number prefix); the no-visit-count conclusion reproduced. The r3 change (revision {of L157r2, r 3}, author-L157r3, same pin f5039c63dc): row 17074 reads 'the uses of the category include' grouping items on the public booking page (book/[slug]/page.tsx:686), picking the revenue account an invoice line posts to (revenue-posting.service.ts:276-281, PACKAGE at :280) and grouping lines in a ledger sales report (ledger-reporting.service.ts:1070-1072); the conclusion that no use counts visits stands and reproduced. Row 17072 carries the same L012 FU-ATLAS-WORK-ASSIGNMENT and L013 FU-ATLAS-MEETING-SCHEDULE cites and contact-task sentence as 29-1217.00 row 17129 (from r2): none of the three web callers of the contact task form (addContactTask: use-contact-actions.ts:217-221, contacts/[contactId]/tasks/page.tsx:64, recommendations/page.tsx:71) sends an assignee, though the web client (client.ts:1182, 1191) and the server DTO (create-task.dto.ts:17-19) accept one, so assigning a contact task is API-only; the Projects assign picker (tasks-tab.tsx:323-327) is in Projects and tasks, a module in V1_HIDDEN_MODULES (v1-modules.ts:511-513), and is not counted. Ratings are unchanged (statusChanges empty). The same reviewer passed r3 (script diff against r2: only row 17074's product, authorSession, the revision field and timing.r3 differ; the file scanned for other lists stated as complete, none found). Rated set: the 14 Core tasks of 16 (task_statements.csv:9177-9190); the 2 Supplemental tasks (17064, 17061) are not rated. Rating audit by the r1 reviewer: 17072 matches the certified coordination partials L075r2 7779, L123 18404 and L120r2 17250 (not a conferring row: L142r2 19144 and L129r2 17224 are missing); 17074 (course of immunotherapy visits) is missing as the duty is giving the therapy. Gaps (from the r3 dossier): 0 covered; 1 partial (17072); 13 missing (17076, 17069, 17068, 17066, 17070, 17063, 17071, 17074, 17067, 17073, 17075, 17062, 17065). No diagnosis, allergen, extract, dose or medicine datum is placed in KEYFLOW (D-395/D-396). The r1 PASS review is kept as priorReview and the r2 HOLD review as holdReview. Not a supersession: 29-1229.01 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 17074's PACKAGE 'only a label'; the coordination row 17072 without the WORK-ASSIGNMENT and MEETING-SCHEDULE cites and without saying the v1 contact task form cannot assign a member) were repaired in r2 and r3 and stay in the r1 PASS review as backlog; the bare-noun-phrase minor needed no fix.",
+          "The r2 HOLD (row 17074's three PACKAGE uses stated as a complete list) was repaired in r3 and stays in the r2 HOLD review. No minor finding on r3."
+        ],
+        "r2Changes": {
+          "source": "revision block of LEAN-29-1229.01-L157r2.json (sha256 d5ab7703a711c64c21ba6bf01e2c2ac40e40eaeb309b7792aa4b78daadf87545; not certified, not uploaded)",
+          "reason": "reviewer PASS with a minor false absolute (PACKAGE 'only a label'; coordinator r2 request), plus WORK-ASSIGNMENT and MEETING-SCHEDULE references and the contact-task assignee check on the coordination partial; pin unchanged at f5039c63dc9e431e81dccf83993bb3ca7cf08043; no status changed",
+          "changes": [
+            "productGaps 17074 product: 'while a Product of category PACKAGE is only a label (schema.prisma:3476) with no visit counting' -> 'while a Product of category PACKAGE (schema.prisma:3476) holds no visit count: the category is read to group items on the public booking page (apps/web/src/app/book/[slug]/page.tsx:686), to pick the revenue account an invoice line posts to (apps/server/src/modules/finance/revenue-posting.service.ts:276-281, PACKAGE at :280) and to group lines in a ledger sales report (apps/server/src/modules/reports/ledger-reporting.service.ts:1070-1072), and none of the uses a case-sensitive search for 'PACKAGE' in apps/server/src and apps/web/src lists counts visits'",
+            "productGaps 17072 product: 'apps/server/src/modules/crm/crm.controller.ts:1279-1282); a team meeting is' -> 'apps/server/src/modules/crm/crm.controller.ts:1279-1282); the v1 contact task form cannot assign a member: the three web callers of addContactTask (apps/web/src/app/app/crm/pipeline/hooks/use-contact-actions.ts:217-221; apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:64; apps/web/src/app/app/crm/contacts/[contactId]/recommendations/page.tsx:71) send no assigneeId, though the web client function (apps/web/src/lib/client.ts:1182, 1191) and the server DTO (apps/server/src/modules/crm/dto/create-task.dto.ts:17-19) accept one, so assigning a contact task is API-only; the project task picker that does assign (apps/web/src/app/app/projects/components/project-detail-tabs/tasks-tab.tsx:323-327) is in Projects and tasks, a module in V1_HIDDEN_MODULES (packages/shared/src/v1-modules.ts:511-513), and is not counted; a team meeting is'",
+            "productGaps 17072 followUp: 'L006 draft FU-ATLAS-BOOKING-REASSIGN; referenced, not amended.' -> 'L006 draft FU-ATLAS-BOOKING-REASSIGN; a task with an assignee and a deadline, and open work per member: L012 draft FU-ATLAS-WORK-ASSIGNMENT; a team meeting with attendees: L013 draft FU-ATLAS-MEETING-SCHEDULE; referenced, not amended.'",
+            "productGapsNote: 'SLOT-CAPACITY, BOOKING-REASSIGN,' -> 'SLOT-CAPACITY, BOOKING-REASSIGN, WORK-ASSIGNMENT, MEETING-SCHEDULE,'",
+            "'only' sentences about service or product types checked: row 17074 was the one false; the staff-less service sentence was re-read at bookings.service.ts:1366-1373 and stands"
+          ]
+        },
+        "priorReview": {
+          "file": "REVIEW-29-1229.01-L157-reviewer-sonnet-L157.json",
+          "result": "PASS",
+          "sha256": "d446ad0aab4aeea212f5eebdd1bef3c35950bbc32ce19119e33dd958439faa3e",
+          "payloadSha256": "e263de7d893269cf898d48e14947185810e9903c67a48378ea7b0158cc01c2f3",
+          "branchPath": "reviews/LEAN/REVIEW-29-1229.01-L157-reviewer-sonnet-L157.json",
+          "driveFileId": "1V-lhmEWNJS_w-AGUI2rJ5L7dL17uOgoi",
+          "receiptSha256": "88406a760de83d21cd91f40f1a33d76a0ffb598a31dbb7636b9c2e2cc348840b",
+          "receiptDriveFileId": "1AXoVKqkyT4VAscvzVk7KpgYlg9QwpI3d",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 HOLD and the r3 PASS before certification"
+        },
+        "holdReview": {
+          "file": "REVIEW-29-1229.01-L157r2-reviewer-sonnet-L157.json",
+          "result": "HOLD",
+          "sha256": "10b63a8617e5a17cb41e0993f339ebe47dec0159301d1e95137cd00e373b32ae",
+          "payloadSha256": "d5ab7703a711c64c21ba6bf01e2c2ac40e40eaeb309b7792aa4b78daadf87545",
+          "branchPath": "reviews/LEAN/REVIEW-29-1229.01-L157r2-reviewer-sonnet-L157.json",
+          "driveFileId": "1sNjhMN-E2OBQV7mihag5_g_VYrBAMyuT",
+          "receiptSha256": "9dc37753217321bbbf1ae3f8bb0428feaf74c408293054fb620b7d5ec0b6d684",
+          "receiptDriveFileId": "1Sr2egxUO0Ondws0l-tK9ozVuUrpeN0bj",
+          "round": "r2"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1229.01-L157r3-reviewer-sonnet-L157.json",
+          "result": "PASS",
+          "sha256": "aa5fbed71bbe1231622b842d2d31a6d0552c5dd3e3ba9b77c2a524f432730278",
+          "payloadSha256": "d91a9f27150418b893799439c6a6bd30c698b11900c874a30f0bbe8bb5245191"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L157-followups.json",
+    "sourceFile": "followups.json (batch folder L157; r1, stands)",
+    "sha256": "cc0c5f66a7d1740db94832b153b9517f3caebf4ad8f7482f865722b0308cacdb",
+    "driveFileId": "1twDaeSYWaig3YQ3mzUv2Ffd4sHoTFOgf",
+    "receiptSha256": "d4220d3df6dd27b9ea78214a4c8658c6da30cc2d99d9aab93feb6c596255ce5a",
+    "receiptDriveFileId": "1pq1Y-xwf0BYiti_LZJ-XivoX8JZp5utz",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment. The r1 followups.json stands unchanged (sha256 cc0c5f66a7d1740db94832b153b9517f3caebf4ad8f7482f865722b0308cacdb) and is recorded as LEAN-L157-followups.json; every r2 and r3 review names it as followupsPayload. The two drafts newly cited in rows 17129 and 17072 (L012 FU-ATLAS-WORK-ASSIGNMENT, L013 FU-ATLAS-MEETING-SCHEDULE) exist as rows in their batches, verified by the reviewer. Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585).",
+      "r1 payload sha256: 29-1217.00 ff3d427e2aa17ddae4caafc410e54466d854a8dee8cb83e1d7d933ec384ff0c9, 29-1229.01 e263de7d893269cf898d48e14947185810e9903c67a48378ea7b0158cc01c2f3; r2 payload sha256 of 29-1229.01 (superseded by r3): d5ab7703a711c64c21ba6bf01e2c2ac40e40eaeb309b7792aa4b78daadf87545. The r1 dossiers and the 29-1229.01 r2 dossier were neither uploaded nor certified (the latest revision supersedes them)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:452 and :459); tier B counts as tier A does in v1_leanCertified.",
+    "29-1217.00 is certified from r2 (r1 PASS kept as notes.priorReview). 29-1229.01 is certified from r3 (r1 PASS kept as notes.priorReview, r2 HOLD as notes.holdReview, the r2 change list as notes.r2Changes). All five reviews are kept in reviews/LEAN.",
+    "Authors: author-L157 (r1 payloads and followups.json), author-L157r2 (both r2 payloads) and author-L157r3 (the 29-1229.01 r3 payload); reviewer reviewer-sonnet-L157 (claude-sonnet-5-5); recorder recorder-L157. No session is two of these.",
+    "29-1217.00: 22 Core rows, 3 partial (17129, 17115, 17122), 19 missing. 29-1229.01: 14 Core rows, 1 partial (17072), 13 missing. No clinical datum enters KEYFLOW (D-395/D-396).",
+    "No new follow-up row and no amendment. The r1 followups.json stands unchanged (sha256 cc0c5f66a7d1740db94832b153b9517f3caebf4ad8f7482f865722b0308cacdb) and is recorded as LEAN-L157-followups.json; every r2 and r3 review names it as followupsPayload. The two drafts newly cited in rows 17129 and 17072 (L012 FU-ATLAS-WORK-ASSIGNMENT, L013 FU-ATLAS-MEETING-SCHEDULE) exist as rows in their batches, verified by the reviewer. Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585).",
+    "r1 payload sha256: 29-1217.00 ff3d427e2aa17ddae4caafc410e54466d854a8dee8cb83e1d7d933ec384ff0c9, 29-1229.01 e263de7d893269cf898d48e14947185810e9903c67a48378ea7b0158cc01c2f3; r2 payload sha256 of 29-1229.01 (superseded by r3): d5ab7703a711c64c21ba6bf01e2c2ac40e40eaeb309b7792aa4b78daadf87545. The r1 dossiers and the 29-1229.01 r2 dossier were neither uploaded nor certified (the latest revision supersedes them)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 312,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A171-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 314
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
