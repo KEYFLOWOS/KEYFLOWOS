@@ -66,5 +66,44 @@ export default function manifest(): MetadataRoute.Manifest {
         purpose: 'maskable',
       },
     ],
+    shortcuts: [
+      {
+        name: 'New Booking',
+        short_name: 'Book',
+        description: 'Open Bookings schedule and add an appointment',
+        url: '/app/bookings',
+        icons: [{ src: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
+      },
+      {
+        name: 'Add Contact',
+        short_name: 'Contact',
+        description: 'Save a customer in 3 fields',
+        url: '/app/crm/contacts?new=1',
+        icons: [{ src: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
+      },
+      {
+        name: 'Log Expense',
+        short_name: 'Expense',
+        description: 'Record a receipt or supplier cost',
+        url: '/app/expenses',
+        icons: [{ src: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
+      },
+      {
+        name: 'Share & Match Slip',
+        short_name: 'Slip',
+        description: 'Parse a bank-transfer slip or WhatsApp message',
+        url: '/app/share-intake',
+        icons: [{ src: '/icons/icon-192x192.png', sizes: '192x192', type: 'image/png' }],
+      },
+    ],
+    share_target: {
+      action: '/app/share-intake',
+      method: 'GET',
+      params: {
+        title: 'title',
+        text: 'text',
+        url: 'url',
+      },
+    },
   }
 }
