@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L160",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-1012.00-L160.json",
+  "sha256": "f8eb345336c779087d92582c1eb3b636b94f92c4e3ec92938deca2b3ec24d229"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "94ec36d83ca535631f279caca3a7b681fea2c607142c5b2d0b7455841d93f5de"
+ },
+ "result": "PASS",
+ "checked": "Judicial Law Clerks 23-1012.00. Hashes matched; lean_check LEAN_OK. O*NET by script on the pinned CSVs: 18 tasks at task_statements.csv:5763-5780 (10 Core, 8 Supplemental), IM values and IM row numbers, rating rows 50123-50284 (162), software rows 18668-18701 (34), the 14 element counts, 8 Hot Technology and 4 In Demand rows, no emerging task, description at occupation_data.csv:293, every 'above N' rank. Origin/main fetched (f5039c63dc, unchanged); all 42 path:line cites resolve and the load-bearing ones were read (calendar.controller 448-450, create-event-dialog 165-174, event-drawer 302-306, schema 3061-3063 and 7016-7030, backfill 169-170, bookings.controller 204-207, booking-form 245, documents.controller 21 operations write, create-note.dto 10,000, commerce Gmail send revenue write, compose-modal, email-editor rich text, identity invite, approval-request 15-25 and 105-121, approval.controller 134-135, module-vocabulary 46-61 (14 modules), team presets and 'Only their book', calendar_event.* vs /^calendar\\./, industry-templates replay, trinidad-compliance-rules 60-67). v1-modules.ts: Legal checklist, Contracts, Evidence, Time tracking, Projects are hidden and none is counted as coverage. Code search recomputed by script: 3,369 files; 0 lines for law clerk|judicial clerk, judicia, docket, memorand, case law|legal research, legal memo|brief|opinion, westlaw|lexis, pleading, petition, oath, law librar; court 3 lines in 2 files; jury|juror 2; litigat 3; counsel 1; WORK-LEDGER, BUILD-MAP and PROGRAMME-PLAN: 0 for law clerk|judicia|docket and 0 for court. Recount: 0 covered, 2 partial (19057, 19056), 16 missing, matching the note and the coreDuties order. Precedent statuses read in the payloads: L033 23283/23296/23285 partial; L139r2 5647/5650/5651/5653/5656 missing; L153r2 7617/7619/7620/7622/7628 missing and 21181 partial; L143r2 13033 missing; L118r2 11271 and L037r2 768 partial; L125r2 17101, L123r2 9393, L128r2 24020 missing. About 30 absolute-word sentences (no, only, none, nothing, cannot) were checked against code or ledgers.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Test of the two partials (19057, 19056) against scope: rating a court clerk's calendar rows partial is consistent with the dossier's own scope statement, because the rows are rated explicitly 'only on what the calendar does for any business', the court is stated to be outside v1's audience, and no court feature is credited. It matches L033 row 23283 (court clerks scheduling appointments, partial, a dossier built for public-body registry work) and L153r2 21181 (scheduling hearings, partial). L139r2 has no scheduling row to compare; its record-keeping-free judicial rows are all missing, as here. All attending, conferring and communicating rows (19044, 19046, 19049, 19045, 19061) are missing, following L143r2 13033, L153r2 7620 and 7622, L139r2 5650. 19045 (communicating with counsel) is missing, correctly. No hold."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote cites the invite presets at team/page.tsx:150-167; the preset comment and list actually span about 133-166 (INVITE_CHOICES from about 150). The facts stated (Staff bookings write, settings/team/ai/connect none, read elsewhere; no preset gives bookings write plus crm write) are correct.",
+   "fix": "optional: cite team/page.tsx:133-166."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json adds no row and no amendment: verified. Every FU-ATLAS id it and the dossier cite exists in the named batch file (L033 PUBLIC-BODY-SCOPE with amendments L139r2, L142, L145, L153r2 in followups-r2.json; L037 and L011, L050, L129, L031, L067 in followups-r2.json; L013/L014, L012, L004/L020/L099, L124 amendment, L001, L003, L036/L074/L075, L100/L102/L113, L078/L101, L002). Its WORK-LEDGER searches (361 follow_ups; law clerk, judicia, court, docket, legal research, acupunct, herbal, moxib, infection, oriental, naturopath give 0; needl gives the 3 server-test rows) and its draft-index searches (judicia only in PUBLIC-BODY-SCOPE amendments L139, L142, L145, L153; herbal and natural-medicine only in the L124 amendment) reproduce by script. No gap needing a new row or amendment was left without one."
+  },
+  {
+   "severity": "note",
+   "text": "Not holds, checked: no role uses the document generator; ownedEvents is empty and the note correctly says calendar_event.* is not matched by /^calendar\\./ and is not claimed; approvals note lists all nine filing levels correctly; ttNote and licensing name no court, statute, rule or body and mark everything UNVERIFIED; the upload list says 'include ... not a complete list'; the Gmail composer is correctly described as rich text; Mark done is correctly noted."
+  }
+ ]
+}

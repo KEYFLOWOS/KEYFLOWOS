@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L160",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1291.00-L160r2.json",
+  "sha256": "631803107e4f176bf7da18c2b4014dbefa766bfaa8fb9dbf183851ccd56c7e6b"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1291.00-L160-reviewer-sonnet-L160.json",
+  "sha256": "18c94cda0f9e3609367230836b2c84681512f24dc83696c6345e05731fa92766",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the acupuncturist dossier: hash matches, lean_check LEAN_OK. Full diff against r1 shows only batch, authorSession, timing.r2, revision, statusChanges, four followUp strings (rows 17362, 17372, 17368, 17367) gaining '(lean-L001r2/followups.json)', roleAccess[10].why and roleAccessNote cite 147-148 -> 139; all six listed in revision.changes and nothing else differs. FU-ATLAS-SERVICE-CONSUMPTION is a row in lean-L001r2/followups.json. At f5039c63dc team/page.tsx:139 is the Front desk preset comment (bookings write and crm read, others none) and 153-159 the FRONT_DESK choice, supporting the sentences. Ratings unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck of the acupuncturist dossier: hash matches, lean_check LEAN_OK. Full diff against r1 shows only batch, authorSession, timing.r2, revision, statusChanges, four followUp strings (rows 17362, 17372, 17368, 17367) gaining '(lean-L001r2/followups.json)', roleAccess[10].why and roleAccessNote cite 147-148 -> 139; all six listed in revision.changes and nothing else differs. FU-ATLAS-SERVICE-CONSUMPTION is a row in lean-L001r2/followups.json. At f5039c63dc team/page.tsx:139 is the Front desk preset comment (bookings write and crm read, others none) and 153-159 the FRONT_DESK choice, supporting the sentences. Ratings unchanged."
+  }
+ ]
+}

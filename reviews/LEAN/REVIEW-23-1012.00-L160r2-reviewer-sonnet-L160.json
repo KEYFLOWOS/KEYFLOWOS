@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L160",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-1012.00-L160r2.json",
+  "sha256": "bbfcb1d65c8280806462e9298a495e2eefaca8e47261a849ae86aa7a8f09b8da"
+ },
+ "priorReview": {
+  "file": "REVIEW-23-1012.00-L160-reviewer-sonnet-L160.json",
+  "sha256": "fc718aaf6e232eda9ef8f15b9add27520d64515be1de027cb52075ec09ee6780",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the clerk dossier: hash matches, lean_check LEAN_OK. Full structural diff against r1 shows only batch, authorSession, timing.r2, revision, statusChanges and the roleAccessNote cite 150-167 -> 131-144, 150-167, exactly the one change in revision.changes. Read at f5039c63dc: team/page.tsx:131-144 is the preset comment (Staff, Admin, Front desk, Bookkeeper) and 150-167 the INVITE_CHOICES list, so both support the sentence on presets. Ratings and all other text unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck of the clerk dossier: hash matches, lean_check LEAN_OK. Full structural diff against r1 shows only batch, authorSession, timing.r2, revision, statusChanges and the roleAccessNote cite 150-167 -> 131-144, 150-167, exactly the one change in revision.changes. Read at f5039c63dc: team/page.tsx:131-144 is the preset comment (Staff, Admin, Front desk, Bookkeeper) and 150-167 the INVITE_CHOICES list, so both support the sentence on presets. Ratings and all other text unchanged."
+  }
+ ]
+}

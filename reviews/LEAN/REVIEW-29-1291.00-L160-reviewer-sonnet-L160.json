@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L160",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1291.00-L160.json",
+  "sha256": "c48205a6a8ba9c68860d10aed212fa7f2e39f0c3201b4f0a81aa032058384f41"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "94ec36d83ca535631f279caca3a7b681fea2c607142c5b2d0b7455841d93f5de"
+ },
+ "result": "PASS",
+ "checked": "Acupuncturists 29-1291.00. Hashes matched; lean_check LEAN_OK. O*NET by script on the pinned CSVs: 18 tasks, all Core, at task_statements.csv:9329-9346 (Occupational Expert, 08/2025), IM values, IM row numbers and every 'above N' rank including the three ties, rating rows 81236-81397 (162), software rows 23543-23554 (12; 7 Medical software, 5 Hot Technology, 0 In Demand), AcuGraph 23550, Qchart 23551, Trigram AcuBase Pro 23554, no emerging task, description at occupation_data.csv:469. Origin/main f5039c63dc fetched; all 109 path:line cites resolve and the load-bearing ones were read: documents.controller 21 (operations write) and generate 71-72, document-taxonomy 224/282/310, document status select 909-912, approvedAt only (documents.service 499-505), Asset Registry types and expiry (asset-registry-panel 37-38, 110-118; business-assets controller content write; asset.expiring_soon 30 days), the booking.completed chain (bookings.service 691-760, 87, 524-528, 983-1012; cross-module-agent 69-76 and 932-968; booking-optimizer 528-596 with the 7 to 90 day gap; flow.listener 705-718 and 421; review-solicitation 38-44, 54-66, 132-145, 262-271; Do Not Contact refusals transactional-email 465-468 and 489-492), booking status values (schema 3862), InventoryStock and Free plan warehouses 0 (plans.ts 357, subscriptions.service 463), marketplace adjust reason and Manual note (539-540), strict tier default STANDARD with a PUT tier route and no web caller, consent type marketing|recording|all with recordConsent having no web caller, quote public accept and convert, refund and part-payment routes, approval filing levels (nine types), team presets and 'Only their book', Autonomy Max daily spend and Authority Grants Max Amount, authority matrix off by default, flow-router prefixes, quote.* emitters, booking.* emitters and the flow bridge pattern, custom-field types (nine; TEXT TEXTAREA NUMBER DATE SELECT MULTI_SELECT CHECKBOX URL EMAIL), CRM D-395/D-396/D-381 lines BUILD-MAP 1386, 1400, 1401, OQ-A2-02/03/06/07 and OQ-ALB-01 at the stated WORK-LEDGER lines (all open), FU-REVIEW-REQUEST-CONSENT (todo), and the ten planned PROGRAMME-PLAN items (all todo, lines match). Code search recomputed by script over the same 3,369 files: 0 lines for acupunct, moxib, moxa, cupping, gua sha, tuina, shiatsu, acupress, herb, oriental medicine, chinese medicine, infection control or prevention, sharps, prognos, contraindicat, treatment plan, cold compress or heat pad or hot pack or heat lamp; needl 10 lines in 5 files; meridian 4 lines in memory-eval-suite.ts; ledger and plan searches (0 for the acupuncture terms, needl 4 WORK-LEDGER lines) reproduce. Onboarding replay of the eleven phrases: none matches a keyword, each falls to Consulting. Recount: 0 covered, 1 partial (17357), 17 missing; matches note and coreDuties order. Precedent statuses read in payloads: L123 18403 partial; L113r2 23928 and 7879/7880 missing, 7881/7882/7884 partial; L124r2 18408/18409/18410/18412/18414 missing, 18418/18420 partial; L157r3 17063/17065/17069/17071/17076 missing; L076r2 6916/6918 missing, 6920/24030 partial; L146 17285 and L147r2 18446 partial; L128r2 20866, L129r2 20750, L132r2 1779 missing. About 35 absolute-word sentences checked against code, ledgers or rulings. The L124 amendment of OPTICAL-DISPENSARY-SCOPE read: points (2) remedy against a named patient and (3) batch and expiry are as the dossier describes.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "17357 partial (practice's own safety and infection-control documents) is consistent with L123 row 18403: the document generator is reachable (Settings > Business profile > Outputs, operations write, documents.controller.ts:21), the Health & Safety Policy and SOP types exist, and Draft/In Review/Approved/Archived is settable; following the procedures is correctly rated missing as a physical act (L113r2 23928). The owner role holds operations write and settings read for it and the front desk is stated not to use it, so the role rule is met. Not an FAQ or public policy page case; the row is internal documents, which is the L123 basis."
+  },
+  {
+   "severity": "note",
+   "text": "17363 (educating patients) missing follows L124r2 18412 and L157r3 17069 over L113r2 7882 and L076r2 6920/24030, as the brief requires; the dossier states the choice openly. 17360 (considering Western procedures) missing as judgement, not partial as a referral, with the reverse check against L124r2 18420, L146 17285 and L147r2 18446 (partial, act was the referral): sound. No diagnosis, treatment, herb, point or other clinical datum enters KEYFLOW; D-395 and D-396 are quoted correctly and no data is called regulated; the Medical Board fact is attributed to D-396 (5) as the owner's fact and not stated as an acupuncture rule."
+  },
+  {
+   "severity": "minor",
+   "text": "followUp for rows 17362 and 17372/17368/17367 cites 'L001 draft FU-ATLAS-SERVICE-CONSUMPTION' without naming a file; a followups.json exists in lean-L001 and in lean-L001r2. The row is correct in both.",
+   "fix": "optional: name lean-L001r2/followups.json."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote cites the Front desk preset at team/page.tsx:147-148, 153-159; the preset comment is at 139 and the choice at 153-159. The stated content (bookings write, crm read, others none) is correct.",
+   "fix": "optional: cite 139 and 153-159."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json adds no row and no amendment: verified. Every FU-ATLAS id it and the dossier cite exists in the named batch file (L033 PUBLIC-BODY-SCOPE with amendments L139r2, L142, L145, L153r2 in followups-r2.json; L037 and L011, L050, L129, L031, L067 in followups-r2.json; L013/L014, L012, L004/L020/L099, L124 amendment, L001, L003, L036/L074/L075, L100/L102/L113, L078/L101, L002). Its WORK-LEDGER searches (361 follow_ups; law clerk, judicia, court, docket, legal research, acupunct, herbal, moxib, infection, oriental, naturopath give 0; needl gives the 3 server-test rows) and its draft-index searches (judicia only in PUBLIC-BODY-SCOPE amendments L139, L142, L145, L153; herbal and natural-medicine only in the L124 amendment) reproduce by script. No gap needing a new row or amendment was left without one."
+  },
+  {
+   "severity": "note",
+   "text": "Not holds, checked: ownedEvents 'booking.' has real emitters (created, confirmed, completed, cancelled, no_show) and the note correctly excludes invoice., appointment., claim., coding., and calendar_event.; the completed-booking follow-up list is complete and ties the review email to a contact email, not to price (invoice draft depends on price), and states Do Not Contact stops the two emails but not the tasks, rebook reminder or notification; Asset Registry is the business-genome registry, not the hidden Assets library (V1_HIDDEN_MODULES key 'assets', /app/assets), so it is reachable; Contact network and Client portal are correctly treated as hidden and not counted; stock on the Free plan statement is correct (warehouses 0)."
+  }
+ ]
+}
