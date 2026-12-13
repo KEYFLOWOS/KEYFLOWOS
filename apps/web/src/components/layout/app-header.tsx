@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Sparkles } from "lucide-react";
 import { NewEntityMenu } from "./new-entity-menu";
+import { BusinessSwitcher } from "./business-switcher";
 import { openKey } from "@/components/key/key-agent";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
 import { getCachedUser } from "@/lib/workspace";
@@ -402,6 +403,8 @@ export function AppHeader({
                   <p className="text-xs font-medium text-foreground truncate">{displayName || "User"}</p>
                   <p className="text-[10px] text-muted-foreground truncate mt-0.5">{getCachedUser()?.email}</p>
                 </div>
+                {/* BIZ-SWITCHER (D-10): hidden for single-business users; switches via lib/workspace.ts */}
+                <BusinessSwitcher onSwitched={() => setUserMenuOpen(false)} />
                 {/* NAV-A3 (BUG-118): the member's own account, not the business's profile (/app/profile). */}
                 <Link
                   href="/app/settings/profile"
