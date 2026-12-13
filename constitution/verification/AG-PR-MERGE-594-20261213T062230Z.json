@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-13T06:22:30Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 594,
+  "prTitle": "ci: V1 Launch Wave 6 \u2014 RR-ARCH-SCAN-CI report-only architecture scanner diff",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/594",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/v1-wave6-arch-scan-ci",
+  "headRefOid": "c1cbfd69350c80cadafee325e920454211249630",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Proceed all revommended (LC-D54d)",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

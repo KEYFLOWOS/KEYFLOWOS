@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-13T06:06:34Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 590,
+  "prTitle": "feat(v1-launch): complete HARNESS-REMOVAL (web half + BUG-119 KF Store drawer) (LC-D54d Wave V1-2)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/590",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/v1-wave2-harness-removal",
+  "headRefOid": "458b2278e9d6cafceb2f0f5d6fe250a8a47f85fd",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

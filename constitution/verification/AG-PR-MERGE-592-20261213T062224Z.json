@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-13T06:22:24Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 592,
+  "prTitle": "feat(web): V1 Launch Wave 4 \u2014 BIZ-SWITCHER multi-business account menu switcher (D-10)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/592",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/v1-wave4-biz-switcher",
+  "headRefOid": "ef091faaf2bb2dd882803b8b07828bc053cdb9d7",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Proceed all revommended (LC-D54d)",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-13T05:35:36Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 589,
+  "prTitle": "feat(v1-launch): close SWP-SHELL-MINOR & RR-INTENT-PARSER-ONE-TOOL-LIST (LC-D54d Wave V1-1)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/589",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/v1-wave1-ready-launch-packets",
+  "headRefOid": "cae6d6047ea1926f6cfd1b0a939e9e393abea54c",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

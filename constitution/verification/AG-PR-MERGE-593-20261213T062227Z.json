@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-13T06:22:27Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 593,
+  "prTitle": "feat(web): V1 Launch Wave 5 \u2014 KeySuggestionCards structured ExecuteCommandDto + /admin/ops read-only console",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/593",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/v1-wave5-cortex-and-ops-console",
+  "headRefOid": "270b093d64571a47ca2a2d147f5a601dc494c0b9",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Proceed all revommended (LC-D54d)",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

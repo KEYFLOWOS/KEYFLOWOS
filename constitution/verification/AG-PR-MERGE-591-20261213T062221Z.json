@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-13T06:22:21Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 591,
+  "prTitle": "feat(v1-launch): hide Settings > Developers & Webhooks under V1 dormant flags (HIDE-DEV-WEBHOOKS, LC-D54d Wave V1-3)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/591",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/v1-wave3-hide-dev-webhooks",
+  "headRefOid": "92872311433fcf06a207a4a5b5b2a82f8777a555",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Proceed all revommended (LC-D54d)",
+  "checksSummary": {
+    "total": 38,
+    "passed": 30,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
