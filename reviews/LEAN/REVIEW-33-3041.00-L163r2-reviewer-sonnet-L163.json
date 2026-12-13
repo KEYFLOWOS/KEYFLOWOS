@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L163",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3041.00-L163r2.json",
+  "sha256": "982b911a15b3229b3b95222c0ec614ce5eebd58d7680aa78e665f7ef1b2cfa4a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "be42b33c66edacdff58591fabbec328b41d47c12a003de657d670a8fbcd38aa4"
+ },
+ "priorReview": {
+  "file": "REVIEW-33-3041.00-L163-reviewer-sonnet-L163.json",
+  "sha256": "dfa14cb148d66b00a47f7ef8da146324aa5ec7fa23fe71a0249e9412d45b8fd3",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 33-3041.00 r2 on f5039c63dc. Hashes match the coordinator's; lean_check LEAN_OK. Full structural diff of r2 against r1 by script: only batch, authorSession, timing, scopeStatement, productGaps (7937, 7939, 7938, 7948, 7943, 7942, 7954) and productGapsNote differ; the O*NET sections, tasks, ranks, tools, records, journey, roleAccess, approvals, ownedEvents and licensing are byte-identical. Recount by script: 0 covered, 5 partial (7951, 7938, 7953, 7944, 7956), 15 missing; statusChanges lists all five moves (7937, 7948, 7954, 7942, 7943), each partial to missing, and the status in productGaps matches. No residual text calls a moved row partial (the only 'partial' mentions are the certified L023 1119, L101r2 4298 and L150r2 11120 precedents in reverse checks). Remaining partials re-tested: 7951 (record duty; Contacts tags search verified at use-database-state.ts:480-490 and custom fields not searched), 7953 (certified L113 22960, same shape), 7944 (certified L013 2671, L012r2 9703), 7956 (certified L113 22942, a booking naming the officer; Bookings staff filter). 7938 tested hard against ledger A165 (CL-LEAN-20261212-A165-r1.json, payload LEAN-33-9091.00-L150r2.json, sha256 738af5e8...ac9, matches the ledger): row 11121 'Record license numbers of vehicles disregarding traffic signals, and report infractions' is partial on the same free text in the post booking's notes (bookings.controller.ts:170-179, booking-detail-drawer Notes), contact note and calendar description. FU-ATLAS-PARKING-NOTICE: L150 INCIDENT amendment point (1) exists in lean-L150/followups-r2.json with the vehicle as subject (registration, make, colour, no driver or contact) and authority reference; the L082 FU-ATLAS-WORK-ORDER amendment point (1) exists in lean-L082/followups-r2.json (vehicle as its own record with registration plate); the 'what it adds' claim (sightings without a customer, own numbered notice with charge and status, tow or clamp release, contest decision) is not in either. 'only as' is now 'as free text, in places including' with the contact task.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All five status moves are correct under the rule and reproduce; counts, revision.changes for the productGaps rows and statusChanges are complete and accurate. Prior holds (7937, 7948, 7954, 7942) are repaired and 7943 is moved as I suggested. The 7938 partial is accepted: the task itself names recording the time of marking and returning at intervals (a record and a schedule), the officer has bookings write and a Notes box on the shift booking, and certified L150r2 11121 is rated partial on the same free-text booking note. It is thin, since the booking is a generic shift record, but it is the same workaround the certified row relies on, and it differs from 7942 and 7943, where the report passes on what an act found rather than being the record the task asks for.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "revision.changes does not list the header changes: batch 'L163' to 'L163r2', authorSession to author-L163r2, and the new timing.r2 block. They are metadata, not product claims.",
+   "fix": "Add one line for each in a later revision if one is made; not required now."
+  },
+  {
+   "severity": "minor",
+   "text": "followups-r2.json cites the L082 amendment as 'of the research draft FU-ATLAS-WORK-ORDER (rp-dossier-purpose/followups.json)'; the base draft is there but the L082 amendment itself is in lean-L082/followups-r2.json. The row title also still says a vehicle can be typed 'only into a contact's free-text Tags or a custom field', although a vehicle can equally be typed into a note, task or event description (the notice clause was fixed, the vehicle clause was not).",
+   "fix": "Cite lean-L082/followups-r2.json for the amendment and change 'only into' to 'into, among places including'."
+  }
+ ]
+}

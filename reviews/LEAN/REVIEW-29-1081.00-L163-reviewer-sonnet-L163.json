@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L163",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1081.00-L163.json",
+  "sha256": "e8acd826c5017c3c5105ab0afe5c63507743383eb2534594b56152fb90cfc99a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "bf4584918bc695da392e0a8e6da64a683e903c0041fe48f24acbf07ff6299415"
+ },
+ "result": "PASS",
+ "checked": "29-1081.00 Podiatrists (tier B), read on f5039c63dc. lean_check LEAN_OK. All 11 tasks (text, IDs, importance, row numbers task_statements.csv:8465-8475 and task_ratings.csv rows, 10 Core and 1 Supplemental), the tie 20122/7849 at 4.81 and every rank, the 9 software rows (4 Medical, 2 Hot, 0 In Demand), occupation_data.csv:424 and relevance.csv:424 recomputed from the pinned CSVs: correct. Status recount by script: 3 partial (7853, 7856, 7857), 8 missing, as labelled. All 138 distinct path:line cites resolve and I read the ones new to this dossier (D-395 and D-396 text at BUILD-MAP-001.md:1400-1401 including the 'Medical Board of Trinidad and Tobago' owner fact in (5), D-381, consent.service.ts, omnichannel.controller.ts:236-250, recordConsent and privacy-tier routes having no apps/web caller, network-tab-panel.tsx imported by no page, booking-optimizer rebook test (7 to 90 days), 42-day rebook reminder, cross-module-agent tasks, flow-router appointment./claim./coding. prefixes, quote.created/sent/accepted emitters, marketplace stock adjust reason rules, Front desk preset, PLAN items todo, OQ-A2-02/03/06/07 and OQ-ALB-01 open at the cited WORK-LEDGER lines). Domain-term search reproduced over the 858,001 pinned lines (podiatr, chiropod, orthotic, prosthe, callus, plaster, strapping, whirlpool, arthrit, x-ray, radiograph, foot care = 0; bunion = 1 (\\bunion select, sanitize.ts:4); diabet = 1 (healthcare-privacy.service.ts:96); surg = 6 surge lines); docs searches reproduced (foot|feet = 4 lines, all footer). Onboarding matcher replayed for the 7 phrases (all Consulting). Every precedent row cited (L124r2, L157r3, L160r2, L146, L147r2, L136r2, L123r2, L156r2, L149r2, L074r2, L003, L058r2, L067r2, L139r2, L129r2) exists in the certified payload with the status claimed. Partials tested: 7853 against L146 17285, L147r2 18446, L136r2 22728 (referral, same non-clinical half); 7856 against L003 8061, L058r2 1822, L067r2 4206; 7857 against L139r2 18679 and L129r2 17225 (advertising half; talks missing as 18683). Reverse error tested on the 8 missing rows: advice to a patient (7852) is clinical and matches L160r2 17363, L124r2 18412, L157r3 17069; prescribing, surgery, casts, fitting, therapy all match certified missing rows; none is a record or schedule duty. No diagnosis, treatment or other clinical datum enters KEYFLOW (services named neutrally, consent and referral reasons kept out); no podiatry board, licence or health or data-protection law is named as a rule (the Medical Board appears only as the owner's recorded fact in D-396 (5) and is stated not to be the podiatry licensing rule); 'regulated' only as 'no data is called regulated' and the regulatedIndustry field. Document generator and Asset Registry are used only by the practice owner, who holds operations write and settings read; ownedEvents ['booking.'] has a real emitter (bookings.service.ts:1939, 691, 713, 735, 760). About 20 of 98 absolute-word sentences tested against code (privacy tier API-only, recordConsent no caller, Complete button only for CONFIRMED, Do Not Contact scope, upload list marked incomplete, custom-field types nine, Staff preset levels).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong or fabricated fact, false product claim or missing field found. Counts reproduce exactly as labelled (3 partial, 8 missing; search counts as above). The dossier proposes no row and no amendment; I agree: every gap is restricted by D-395/D-396 or held by a certified earlier draft or planned item that I confirmed exists (SERVICE-CONSUMPTION, SENSITIVE-SERVICE-FOLLOWUPS, SERVICE-PREP-INSTRUCTIONS, INSTRUMENT-SET, ROUTINE-CHECKLIST, PROGRAMME-PARTICIPATION, RECORD-FILING, OPTICAL-DISPENSARY-SCOPE L123 and L156 amendments, STAFF-FILE, SUPPLIER-BILL-DETAIL, BOOKING-PAGE-FAQ, MARKETING-MEASURES; H1-E8-REFERRAL-SERVER and others todo). The device-job gap (7855) is held by the L123 and L156 amendments and OQ-A2-06. followups.json adds nothing for this dossier, which is correct.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "7853 is the most exposed partial: a follow-up task on the patient's contact and a covering note to the physician are generic task and email workarounds, and the row's own list of what is not held (the referral as a record, the physician linked to the patient, consent to share) is long. It is rated like the three certified referral rows (L146 17285, L147r2 18446, L136r2 22728), so it is consistent and not a hold. The patient registration record lists date of birth, insurer and member number and next of kin as non-clinical fields; none is a clinical datum under D-395, but the practice owner should be told to keep notes to service details (the dossier does say so).",
+   "fix": "none required"
+  }
+ ]
+}

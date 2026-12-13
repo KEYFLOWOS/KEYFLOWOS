@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L163",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r3.json",
+  "sha256": "9e3fd113345bcd1f86059fa3f72d91c413d6ba3cbd05095565c02eff78adc2f0"
+ },
+ "priorReview": {
+  "file": "REVIEW-33-3041.00-L163r2-reviewer-sonnet-L163.json",
+  "sha256": "42b4ef204cb36ac1baefdbfd2ea215dd1e4eb903a1b9e136ab92b5e5685e24c5",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "followups-r3.json against followups-r2.json by script: hash 9e3fd113... matches; differing keys are only batch, authorSession, writtenUtc (new r3Utc), revision, rows (title and note), checkedAgainst and referencedNotRedrafted, and each difference matches an entry of revision.changes (8 entries, header edits now listed). The L082 FU-ATLAS-WORK-ORDER amendment exists in lean-L082/followups-r2.json; every file cite in the file (rp-dossier-purpose, lean-L082, lean-L150, lean-L153 followups-r2.json) points at a file that holds what is cited. The title's 'only into' is now 'as free text, in places including'. Remaining 'only' uses: 'a charge only as an invoice, which must name a contact' (Invoice.contactId non-optional, schema.prisma:3633; payments are recorded against an invoice) and 'parking only in KEY's memory evaluation fixtures' (reproduced, 7 lines), both true.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three requested fixes are made and listed; no other 'only' list or wrong file cite remains. The rows source line still names the dossier as LEAN-33-3041.00-L163r2, which is the current dossier, so correct.",
+   "fix": "none"
+  }
+ ]
+}

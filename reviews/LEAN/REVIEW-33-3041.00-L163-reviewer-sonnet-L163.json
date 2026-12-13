@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L163",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-33-3041.00-L163.json",
+  "sha256": "9a11d61b35eae71a1df8110f2f2b1039bd679342a8276fd382b925d5eeff6354"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "bf4584918bc695da392e0a8e6da64a683e903c0041fe48f24acbf07ff6299415"
+ },
+ "result": "HOLD",
+ "checked": "33-3041.00 Parking Enforcement Workers (tier B), read on f5039c63dc (the author's pin; origin/main had moved to 144513cbcc, WORK-LEDGER.json identical on both). lean_check LEAN_OK. All 20 tasks (text, Task ID, importance, task_statements and task_ratings row numbers, Core/Supplemental split 13/7), every rank, the 12 software rows (by element, 7 Hot, 1 In Demand), occupation_data.csv:543 and relevance.csv:543 recomputed from the pinned CSVs: all correct. Status recount by script: 10 partial, 10 missing, as labelled. All 105 distinct path:line cites resolve; I read the load-bearing ones on the pin (Contacts search fields, calendar dialog fields, Mark done, Booking.notes/location/staffId, InventoryStock, plans.ts Free plan, approval filing levels, Staff preset, review-solicitation 3-day delay and contact email test, Do Not Contact, flow bridge /^calendar\\./, asset create reminder, Gmail DTO, compose-modal, v1-modules hidden keys, PLAN items todo). Search counts reproduced over the 858,001 pinned lines with the author's lookbehind: patrol, car.?park, chalk, warden, impound, wheel.?lock, tow, radio = 0; parking = 7 (memory-eval-suite fixtures); plate/registration = 7; citation = 20 (18+1+1); municipal = 2; WORK-LEDGER, BUILD-MAP and PROGRAMME-PLAN = 0 for all seven terms; onboarding matcher replayed for all 8 phrases (all fall to Consulting). Every precedent row cited (24 certified rows, e.g. L150r2 11118-11125, L113 22953/22960/22942, L125r2 22822, L083r2 11602) exists in the certified payload with the status claimed. Frame: private car-park operator, consistent with certified L150r2 33-9091.00 and L113 (L150r2 11121 rates plate recording partial on free text). 70+ absolute-word sentences scanned, 20 tested against code (e.g. log-communication has no web caller; addContactTask callers send no assigneeId; StaffMember has no user field; updateBookingNotes emits no event). No document generator use without operations write; ownedEvents is empty (no false prefix); no law, by-law, court or authority is named; legal items are UNVERIFIED.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, row 7937 (Write warnings and citations for illegally parked vehicles) rated partial. Writing citations is an enforcement act the rating rule rates missing unless keeping the record is itself the duty. The row's own text says the notice put on the windscreen is written on paper or a separate device; what KEYFLOW holds is a free-text copy in a booking note, contact note or calendar description, which is the record duty of row 7953 and is already counted there (the same note counted twice), plus an invoice to an already-known driver, which is billing, not writing the citation. No page can write a warning or citation.",
+   "fix": "Rate 7937 missing; keep the free-text copy and the invoice as 'around it' context; keep the FU-ATLAS-PARKING-NOTICE pointer; update productGapsNote lists and counts."
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, row 7948 (Make arrangements for illegally parked or abandoned vehicles to be towed, and direct tow-truck drivers) rated partial. Arranging a tow is a physical and enforcement act done on the spot by radio or phone and directing the truck is physical; the author rates the dispatch calls (7936, 7939) missing as conversation and says no record holds the tow. A contact, a Gmail message, a task and a supplier bill are generic correspondence and bookkeeping around that call. The precedent used, L023 row 1119, is purchasing supplies and outside services, where the bill is the duty's record; a tow is not bought as a supply.",
+   "fix": "Rate 7948 missing, with the contact, email, task and bill listed as context; keep FU-ATLAS-PARKING-NOTICE point (3)."
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, row 7954 (Locate lost, stolen, and counterfeit parking permits, and take necessary enforcement action) rated partial. Locating permits and enforcement action are physical and enforcement acts and the task names no record or schedule. The row itself says locating and acting are physical acts and concedes the permit status sits in a custom field that the Contacts search does not read, so an officer cannot retrieve it; the permit register half is row 7951's record duty, already counted. Rated by 'one rule' with 7951, which double counts the same Tags and custom-field workaround.",
+   "fix": "Rate 7954 missing; keep the permit-holder context and the L008 RENTAL-AGREEMENT and PARKING-NOTICE point (1) pointers."
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, row 7942 (Perform simple vehicle maintenance procedures, such as checking oil and gas, and report mechanical problems to supervisors) rated partial. Maintaining vehicles is a physical act and the task is composite (act plus report). The author's own cited reverse check, L125r2 row 22822 (complete quality-control activities, monitor equipment operation and report malfunctioning equipment to supervisors), is the same shape and is certified missing. The distinction offered, 'here the report is named as half of the task', is also true of 22822. A calendar event or contact task with a defect in free text is a generic note.",
+   "fix": "Rate 7942 missing (context: calendar event, contact task, Asset Registry entry kept), or justify why it differs from L125r2 22822; update counts."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 7943 (observe and report hazardous conditions) and 7938 (mark tyres with chalk, record the time, return at intervals) are arguable partials. 7943 is the same composite shape as L125r2 22822 (observing is inspecting) though the certified L150r2 11120 and L101r2 4298 it cites are report-only tasks; 7938 rests on a free-text time in a note, close to L150r2 11121 (recording plates), which is why I do not hold it. The Incident Report Template in 7943 is a blank template that the generator drafts, with no link to a car park (the row says so).",
+   "fix": "Author to confirm each or downgrade 7943 to missing for consistency with 7942. Partial count after the four holds: 6 (7951, 7943, 7938, 7953, 7944, 7956) of 20."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-PARKING-NOTICE: not a duplicate of any row or amendment (new against WORK-LEDGER on f5039c63dc and origin/main 144513cbcc, which are identical for this purpose, and against all 258 followups*.json in 164 batch folders; the L033 PUBLIC-BODY-SCOPE note covers a public body's registers and fines, not a private operator's notices). It has every field of the L033 draft shape (id, title, lane, size, priority, source, note, rnd, status), names no law, by-law or authority, and its owner question (private operator in v1's audience; may it charge, clamp, tow, keep registrations) is not open in OQ-* or any draft. But the author's search never covered 'vehicle' or 'infraction' in the drafts: the L150 amendment of FU-ATLAS-INCIDENT (lean-L150/followups-r2.json) already drafts an observed traffic infraction record with the vehicle as subject (registration, make, colour, no driver or contact needed) and the authority told and reference, listed per post. Points (1) and (2) overlap that part and the row cites only the L003 and L035 INCIDENT amendments. Also its 'only as free text in a booking note, a contact note or a calendar description' omits a contact task title, so the 'only' list is not complete.",
+   "fix": "Add 'L150 amendment of FU-ATLAS-INCIDENT (vehicle as subject of an infraction report), referenced, not repeated' to the row and to referencedNotRedrafted; change 'only as' to 'as free text, in places including'."
+  },
+  {
+   "severity": "minor",
+   "text": "PUBLIC-BODY-SCOPE amendment: adds something the chain lacks (street and public car-park enforcement, parking tickets between the L134 police and L139 court amendments, a contractor-to-authority question specific to ticketing) and credits the right drafting batch (L033 with L105, L108, L115, L117, L128, L134, L139, L142, L145, L153: that list is complete, I found no other amendment in the batch folders). The contractor question is asked in other domains (L105, L108, L117, L128, L153 hearing officers) but not for parking. Its scan counts reproduce ('citation' 20 lines: 18 key-cortex-document.service.ts, 1 capability-map.seed.ts:3223, 1 flow-orchestrator.service.ts:56; municipal only at trinidad-compliance-rules.ts:72 and action-plan-builder.service.ts:74). Accepted. Other minor: scopeStatement names 'a municipal corporation or a police service' as the likely public bodies; it is marked UNVERIFIED and no body or law is named, so I accept it; ownedEvents is empty while the note says booking. belongs to the supervisor, which is honest but inconsistent with the certified L150r2 convention.",
+   "fix": "none required"
+  },
+  {
+   "severity": "note",
+   "text": "Verified and correct: all O*NET facts; frame and scope statement (private operator, public body routed to L033); role access (document generator only with the supervisor's operations write and settings read; officer operations none, so no Time Off filing); approval filing levels (nine types, Expense and PO at expenses write, Quote Discount and Refund at revenue write, Content Delivery at content write, rest operations write); money limits text; review-request wording (3 days, contact email, not tied to price, Do Not Contact); calendar_event. note; custom-field types (nine); upload list says 'including ... not a complete list'; Gmail composer is called rich text; hidden modules (Projects, Time tracking, Fixed assets, Helpdesk, Call tasks, Community, Procurement, Suppliers, Portal) are called deferred, never usable coverage; no rating counts a hidden module.",
+   "fix": "none"
+  }
+ ]
+}

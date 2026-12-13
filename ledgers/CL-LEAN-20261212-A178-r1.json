@@ -1,0 +1,213 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A178-r1",
+  "ledgerSequence": "A178",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L163",
+  "timestampUtc": "2026-12-13T01:55:43Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L163",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1081.00",
+    "33-3041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1081.00",
+      "title": "Podiatrists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L163",
+      "authorBatch": "L163",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1081.00-L163.json",
+        "sha256": "e8acd826c5017c3c5105ab0afe5c63507743383eb2534594b56152fb90cfc99a",
+        "bytes": 73703,
+        "driveFileId": "1HRnTfwwaEMc_ODzR9UvLU7fe7baf_-0b",
+        "receiptFile": "LEAN-29-1081.00-L163-receipt.json",
+        "receiptSha256": "032f9d84204ed133bde300a25458861881279c674e681a63c6a563ff9d845556",
+        "receiptDriveFileId": "1-0NE3i0YlVvJY10M_VcEbi7ueU49aag6"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L163",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1081.00-L163-reviewer-sonnet-L163.json",
+        "sha256": "252bd91f096200e1775b75e0dd2ae0ae6fc13d599f893e7f03af71346d8777d9",
+        "branchPath": "reviews/LEAN/REVIEW-29-1081.00-L163-reviewer-sonnet-L163.json",
+        "driveFileId": "1oFt_IRJNBBxT4-M3P0G5g980qcxz-zT3",
+        "receiptSha256": "a1125ef9aa04a3ce427fe54fdd08cae757f7c78915af7c8bf80029191053b86d",
+        "receiptDriveFileId": "1Pff1IuKIRFr1LZ4qTjONgEe1-KGQU4_L",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 41.6, relevance.csv:424). Rated set: all 11 tasks (task_statements.csv:8465-8475): 10 Core and 1 Supplemental. The 3 partials (7853 referring patients to physicians, 7856 administrative duties, 7857 educating the public about foot care) and the 8 missing rows hold against the certified referral, coordinate, record and policy precedents: the reviewer tested 7853 against L146 17285, L147r2 18446 and L136r2 22728 (referral, the same non-clinical half), 7856 against L003 8061, L058r2 1822 and L067r2 4206, and 7857 against L139r2 18679 and L129r2 17225 (the advertising half; talks missing as 18683), and tested the reverse error on the 8 missing rows (advice to a patient, prescribing, surgery, casts, fitting and therapy match certified missing rows such as L160r2 17363, L124r2 18412 and L157r3 17069). Every precedent row cited (L124r2, L157r3, L160r2, L146, L147r2, L136r2, L123r2, L156r2, L149r2, L074r2, L003, L058r2, L067r2, L139r2, L129r2) was checked by the reviewer to exist in the certified payload with the rating claimed. Nothing clinical enters KEYFLOW (D-395/D-396): services are named neutrally and consent and referral reasons are kept out; no podiatry board, licence or health or data-protection law is named as a rule. The dossier needed no r2: it proposes no follow-up row or amendment, and the r2 and r3 follow-up changes concern only the 33-3041.00 row and amendment. Gaps (from the dossier): 0 covered; 3 partial (7853, 7856, 7857); 8 missing (20122, 7849, 7852, 7850, 7851, 7855, 7854, 7858). Not a supersession: 29-1081.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor (backlog, no fix required): 7853 is the most exposed partial (a follow-up task and a covering note to the physician are generic task and email workarounds), rated like the three certified referral rows, so consistent and not a hold; the patient registration record's date of birth, insurer and member number and next of kin are non-clinical under D-395, and the practice owner should keep notes to service details, as the dossier says. Payload not edited.",
+          "The review names the r1 followups.json as followupsPayload; it found that followups.json adds nothing for this dossier, which is correct, and the later followups-r2.json and followups-r3.json change only the 33-3041.00 row and amendment."
+        ]
+      }
+    },
+    {
+      "id": "33-3041.00",
+      "title": "Parking Enforcement Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L163r2",
+      "authorBatch": "L163",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-33-3041.00-L163r2.json",
+        "sha256": "982b911a15b3229b3b95222c0ec614ce5eebd58d7680aa78e665f7ef1b2cfa4a",
+        "bytes": 87451,
+        "driveFileId": "1c3OP-Txl5yzgbOO98a-uUpUYIq9Temzz",
+        "receiptFile": "LEAN-33-3041.00-L163r2-receipt.json",
+        "receiptSha256": "459ef9bd146c47a2e7586de93fb490b99bf9d316b1007090ec10653afc67034d",
+        "receiptDriveFileId": "1L_SrAcu7_8wIpW9BX3Lyey0FzvxGEesI"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L163",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-33-3041.00-L163r2-reviewer-sonnet-L163.json",
+        "sha256": "42b4ef204cb36ac1baefdbfd2ea215dd1e4eb903a1b9e136ab92b5e5685e24c5",
+        "branchPath": "reviews/LEAN/REVIEW-33-3041.00-L163r2-reviewer-sonnet-L163.json",
+        "driveFileId": "1QSK0zEXOGS2mi17SFbBUzyRf76q8k2h9",
+        "receiptSha256": "f89b305ede0114f9b8a9cb7c28bd7bde0f59fdabd5a3b66950f359eed31e9712",
+        "receiptDriveFileId": "12vKwPweVKORN-MkN1dMbE1mDOyTGOD4D",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.8, relevance.csv:543). The r1 payload (LEAN-33-3041.00-L163.json, sha256 9a11d61b35eae71a1df8110f2f2b1039bd679342a8276fd382b925d5eeff6354, by author-L163, not certified and not uploaded) was held by the same reviewer. Why r2: the r1 reviewer held four partials the rating rule does not support: 7937 (writing warnings and citations, done on paper at the vehicle; the free-text copy is the record row 7953 already counts), 7948 (arranging tows and directing tow trucks, a physical and enforcement act by radio or phone), 7954 (locating lost, stolen and counterfeit permits and acting on them) and 7942 (simple vehicle maintenance plus a report to the supervisor, the shape of certified L125r2 22822, missing). It called 7943 and 7938 arguable. The r2 change (revision {of L163, r 2}, author-L163r2, same pin f5039c63dc): 7937, 7948, 7954, 7942 and 7943 (observing hazards plus a report, the same composite shape) move from partial to missing (statusChanges lists all five). 7938 stays partial, because the task names recording the chalk time and returning at intervals, typed as a free-text booking note, as certified L150r2 11121 (A165) rates recording licence numbers partial on the same free text. The same reviewer rechecked r2 (full structural diff against r1 by script; only the header, timing, scopeStatement, the changed productGaps rows and productGapsNote differ) and accepted all six judgements, and re-tested the remaining partials 7951, 7953, 7944 and 7956 against their certified precedents (L113 22960, L013 2671, L012r2 9703, L113 22942). Municipal enforcement is a public body under FU-ATLAS-PUBLIC-BODY-SCOPE; rows are rated in the frame of a private car-park operator, as certified L150r2 33-9091.00 and L113. No law, by-law, court or authority is named; legal items are UNVERIFIED. Rated set: all 20 tasks (task_statements.csv:10685-10704): 13 Core and 7 Supplemental. Gaps (from the r2 dossier): 0 covered; 5 partial (7951, 7938, 7953, 7944, 7956); 15 missing (7936, 7935, 7941, 7937, 7947, 7945, 7939, 7946, 7948, 7943, 7942, 24040, 7940, 7954, 7950). The r1 HOLD review is kept as holdReview. Not a supersession: 33-3041.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the four held partials; 7943 and 7938 arguable; FU-ATLAS-PARKING-NOTICE missing the L150 INCIDENT amendment and an incomplete 'only as' list) were repaired in r2 and followups-r2.json and stay in that review as backlog. Its other minors (the PUBLIC-BODY-SCOPE amendment accepted; the scopeStatement's UNVERIFIED likely public bodies; ownedEvents empty while the note gives booking. to the supervisor) needed no fix.",
+          "Reviewer minors on r2 (backlog): revision.changes does not list the header changes (batch, authorSession, timing.r2), metadata only, no payload fix required; the followups-r2.json L082 file cite and the 'only into' vehicle clause were fixed in followups-r3.json (no dossier r3: the dossier holds neither text)."
+        ],
+        "r2Changes": {
+          "source": "revision and statusChanges blocks of LEAN-33-3041.00-L163r2.json",
+          "reason": "reviewer-sonnet-L163 HOLD on 33-3041.00: four partials (7937, 7948, 7954, 7942) not supported by the rating rule; 7943 and 7938 called arguable and re-judged here; followups minors fixed in followups-r2.json",
+          "statusChanges": [
+            {
+              "duty": "7937",
+              "from": "partial",
+              "to": "missing",
+              "reason": "Writing the notice is an enforcement act done on paper or a separate device at the vehicle; the free-text copy is row 7953's record, already counted there, and the invoice to a known driver is billing (reviewer-sonnet-L163 hold)"
+            },
+            {
+              "duty": "7948",
+              "from": "partial",
+              "to": "missing",
+              "reason": "Arranging a tow is an enforcement act done by radio or phone and directing the truck is physical; the contact, email, task and supplier bill are correspondence and bookkeeping around it, unlike the certified L023 row 1119 where the bill is the duty's record (reviewer-sonnet-L163 hold)"
+            },
+            {
+              "duty": "7954",
+              "from": "partial",
+              "to": "missing",
+              "reason": "Locating permits and acting on them are physical and enforcement acts and the task names no record; the permit register is row 7951's record duty, already counted there (reviewer-sonnet-L163 hold)"
+            },
+            {
+              "duty": "7942",
+              "from": "partial",
+              "to": "missing",
+              "reason": "Vehicle upkeep plus a report of what it found is the shape of the certified L125r2 row 22822 (missing); the calendar event or contact task is a generic note (reviewer-sonnet-L163 hold)"
+            },
+            {
+              "duty": "7943",
+              "from": "partial",
+              "to": "missing",
+              "reason": "Re-judged at r2: observing plus a report of what it found is the composite shape of row 7942 and the certified L125r2 row 22822 (missing); no reachable page keeps the hazard report as a record (reviewer-sonnet-L163 minor)"
+            }
+          ]
+        },
+        "holdReview": {
+          "file": "REVIEW-33-3041.00-L163-reviewer-sonnet-L163.json",
+          "result": "HOLD",
+          "sha256": "dfa14cb148d66b00a47f7ef8da146324aa5ec7fa23fe71a0249e9412d45b8fd3",
+          "payloadSha256": "9a11d61b35eae71a1df8110f2f2b1039bd679342a8276fd382b925d5eeff6354",
+          "branchPath": "reviews/LEAN/REVIEW-33-3041.00-L163-reviewer-sonnet-L163.json",
+          "driveFileId": "1ws33GXxA1OknxcTgN7Ad3nU9WQWipBaB",
+          "receiptSha256": "4a25ae38e1d18c68395a004d62a3097251681e6807f0a46213b1aff03c4f3830",
+          "receiptDriveFileId": "1HAC3KFhwZzczXlwgr_oxy6rc8TlmGhDY",
+          "round": "r1"
+        },
+        "fixReview": {
+          "file": "REVIEW-33-3041.00-L163r2-reviewer-sonnet-L163.json",
+          "result": "PASS",
+          "sha256": "42b4ef204cb36ac1baefdbfd2ea215dd1e4eb903a1b9e136ab92b5e5685e24c5",
+          "payloadSha256": "982b911a15b3229b3b95222c0ec614ce5eebd58d7680aa78e665f7ef1b2cfa4a"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L163-followups.json",
+    "sourceFile": "followups-r3.json (batch folder L163; supersedes followups.json and followups-r2.json)",
+    "sha256": "9e3fd113345bcd1f86059fa3f72d91c413d6ba3cbd05095565c02eff78adc2f0",
+    "driveFileId": "1hIvoawNBKbu2joekdF84_Ni1YdRMOyPt",
+    "receiptSha256": "7fe854b776acefdffbdaedf33c346d5b127ea26bf0e4f1068dfa13599f2222a4",
+    "receiptDriveFileId": "1DwEC4BdbWIkxmHiVicf0ziJqB5tpmKzP",
+    "review": {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L163",
+      "model": "claude-sonnet-5-5",
+      "result": "PASS",
+      "file": "REVIEW-L163-followups-r3-reviewer-sonnet-L163.json",
+      "sha256": "41a9db7ac166c6e72ae0a5259834a784448f7cae13a81c87e3eab9e442540ef7",
+      "payloadSha256": "9e3fd113345bcd1f86059fa3f72d91c413d6ba3cbd05095565c02eff78adc2f0",
+      "branchPath": "reviews/LEAN/REVIEW-L163-followups-r3-reviewer-sonnet-L163.json",
+      "driveFileId": "1YADvcbiytvaNIuwBBOV-ByqSw4pEVwEa",
+      "receiptSha256": "2a9fda78e9e4d18146a1155741eae16488e0344e2c9d2bd5fb0982659f581417",
+      "receiptDriveFileId": "1H-e1iGJAOVdOqnqw13IRO209MQuU6Uxy"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE NEW follow-up row, verified by the reviewer as new and not a duplicate (against docs/reconstruction/WORK-LEDGER.json at KEYFLOWOS f5039c63dc and every followups*.json in the batch folders), with every required field (id, title, lane, size, priority, source, note, rnd, status) and no law named: FU-ATLAS-PARKING-NOTICE (lane both, M, P3): a vehicle, notice, tow and contest record for a private car-park operator; the owner rules first (whether a private operator is in v1's audience and may charge, clamp, tow and keep registrations); T&T legality UNVERIFIED. It cites the L150 amendment of FU-ATLAS-INCIDENT (lean-L150/followups-r2.json: a traffic infraction report with the vehicle as subject) and the L082 amendment of FU-ATLAS-WORK-ORDER (lean-L082/followups-r2.json: the vehicle as its own record with its registration plate), and says what it adds beyond both: sightings with no customer, the operator's own numbered notice with its charge and status, the tow or clamp release, and the contest decision.",
+      "ONE AMENDMENT, accepted by the reviewer: FU-ATLAS-PUBLIC-BODY-SCOPE (drafted in L033, with its L105, L108, L115, L117, L128, L134, L139, L142, L145 and L153 amendments) adds parking enforcement on streets and in public car parks, between the L134 police and L139 court amendments, and asks whether a private contractor that enforces parking for a public authority is in v1's audience. No T&T body or law is named (UNVERIFIED).",
+      "followups-r3.json supersedes followups-r2.json (sha256 be42b33c66edacdff58591fabbec328b41d47c12a003de657d670a8fbcd38aa4), which superseded the r1 followups.json (sha256 bf4584918bc695da392e0a8e6da64a683e903c0041fe48f24acbf07ff6299415); it is recorded as LEAN-L163-followups.json. r2 (author-L163r2) added the L150 INCIDENT and L082 WORK-ORDER citations to the row and loosened an 'only as' list; r3 (author-L163r3) corrects the L082 file cite to lean-L082/followups-r2.json and loosens an 'only into' clause in the row title to 'as free text, in places including'. The same reviewer passed r3 (REVIEW-L163-followups-r3-reviewer-sonnet-L163.json: diff against r2 by script, every difference listed in revision.changes). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585). The r1 33-3041.00 dossier, followups.json and followups-r2.json were neither uploaded nor certified."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:424 and :543); tier B counts as tier A does in v1_leanCertified.",
+    "29-1081.00 is certified from r1 (PASS). 33-3041.00 is certified from r2 (r1 HOLD kept as notes.holdReview, the r2 status changes as notes.r2Changes). All four reviews (the two r1 reviews, the 33-3041.00 r2 review and the followups-r3 review) are kept in reviews/LEAN.",
+    "Authors: author-L163 (r1 payloads and followups.json), author-L163r2 (the 33-3041.00 r2 payload and followups-r2.json) and author-L163r3 (followups-r3.json); reviewer reviewer-sonnet-L163 (claude-sonnet-5-5); recorder recorder-L163. No session is two of these.",
+    "29-1081.00: 11 rows (10 Core, 1 Supplemental); 3 partial (7853, 7856, 7857), 8 missing. 33-3041.00: 20 rows (13 Core, 7 Supplemental); 5 partial (7951, 7938, 7953, 7944, 7956), 15 missing.",
+    "ONE NEW follow-up row, verified by the reviewer as new and not a duplicate (against docs/reconstruction/WORK-LEDGER.json at KEYFLOWOS f5039c63dc and every followups*.json in the batch folders), with every required field (id, title, lane, size, priority, source, note, rnd, status) and no law named: FU-ATLAS-PARKING-NOTICE (lane both, M, P3): a vehicle, notice, tow and contest record for a private car-park operator; the owner rules first (whether a private operator is in v1's audience and may charge, clamp, tow and keep registrations); T&T legality UNVERIFIED. It cites the L150 amendment of FU-ATLAS-INCIDENT (lean-L150/followups-r2.json: a traffic infraction report with the vehicle as subject) and the L082 amendment of FU-ATLAS-WORK-ORDER (lean-L082/followups-r2.json: the vehicle as its own record with its registration plate), and says what it adds beyond both: sightings with no customer, the operator's own numbered notice with its charge and status, the tow or clamp release, and the contest decision.",
+    "ONE AMENDMENT, accepted by the reviewer: FU-ATLAS-PUBLIC-BODY-SCOPE (drafted in L033, with its L105, L108, L115, L117, L128, L134, L139, L142, L145 and L153 amendments) adds parking enforcement on streets and in public car parks, between the L134 police and L139 court amendments, and asks whether a private contractor that enforces parking for a public authority is in v1's audience. No T&T body or law is named (UNVERIFIED).",
+    "followups-r3.json supersedes followups-r2.json (sha256 be42b33c66edacdff58591fabbec328b41d47c12a003de657d670a8fbcd38aa4), which superseded the r1 followups.json (sha256 bf4584918bc695da392e0a8e6da64a683e903c0041fe48f24acbf07ff6299415); it is recorded as LEAN-L163-followups.json. r2 (author-L163r2) added the L150 INCIDENT and L082 WORK-ORDER citations to the row and loosened an 'only as' list; r3 (author-L163r3) corrects the L082 file cite to lean-L082/followups-r2.json and loosens an 'only into' clause in the row title to 'as free text, in places including'. The same reviewer passed r3 (REVIEW-L163-followups-r3-reviewer-sonnet-L163.json: diff against r2 by script, every difference listed in revision.changes). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585). The r1 33-3041.00 dossier, followups.json and followups-r2.json were neither uploaded nor certified.",
+    "r1 payload sha256 of 33-3041.00: 9a11d61b35eae71a1df8110f2f2b1039bd679342a8276fd382b925d5eeff6354."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 324,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A177-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 326
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
