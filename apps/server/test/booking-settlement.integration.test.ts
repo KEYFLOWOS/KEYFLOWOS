@@ -172,8 +172,8 @@ const ID = {
 const WEB = path.resolve(__dirname, '../../web/src/app');
 const WEB_PAGES = {
   orderConfirmation: path.join(WEB, 'book/[slug]/components/order-confirmation.tsx'),
-  publicBook: path.join(WEB, 'public/book/page.tsx'),
 };
+const REMOVED_PUBLIC_BOOK = path.join(WEB, 'public/book/page.tsx');
 
 let db: any;
 let app: any;
@@ -1887,8 +1887,8 @@ describe('V1-28 the confirmation pages link the token receipt (D-07)', () => {
       expect(/commerce\/invoices\/\$\{[^}]+\}\/receipt/.test(src), `${name} opens /commerce/invoices/:id/receipt (401 for a customer)`).toBe(false);
       expect(/invoiceUrl/.test(src), `${name} reads the token link (invoiceUrl)`).toBe(true);
     }
-    // public/book reads the link from the create answer itself.
-    expect(fs.readFileSync(WEB_PAGES.publicBook, 'utf8')).toMatch(/data\?\.invoiceUrl \?\? data\?\.depositInvoiceUrl/);
+    // HARNESS-REMOVAL removed the legacy /public/book harness page.
+    expect(fs.existsSync(REMOVED_PUBLIC_BOOK), 'HARNESS-REMOVAL removed /public/book/page.tsx').toBe(false);
   });
 
   // CR-V28-3 (was it.todo here; closed by W9-WEB-COMMERCE-NAV): the storefront
