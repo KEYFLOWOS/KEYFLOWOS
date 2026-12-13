@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L164",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2012.00-L164r2.json",
+  "sha256": "b090612737ab10c75b55c0501806304b2d8e8c3a6427f6e9f2eb943d292b503b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0163e067d8f16e097e2eebfdde462fefbf67f83b6f53574d75203d35dcf5ba85"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-2012.00-L164-reviewer-sonnet-L164.json",
+  "sha256": "79f735e27827a76537f2f0cc9dd6ab7ca33a3286a9cdea5908403d5fb0444bfd",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "29-2012.00 r2 delta: hash verified, lean_check LEAN_OK; full field diff against r1 shows only ownedEventsNote, approvals[1].product, revision and timing.r2Utc, and revision.changes lists both changes. At 144513cbcc: routeOrder at fulfillment-routing.service.ts:483, reservation (reserved raised) at :823 and check at :854, ship check at marketplace.service.ts:2510-2514; enum BusinessAssetStatus is exactly ACTIVE, PENDING, EXPIRED, ARCHIVED (schema.prisma:75-80, field :846) and the Asset Registry panel neither shows nor sets status (grep of asset-registry-panel.tsx finds none). No new false absolute; ratings unchanged (14 missing).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both minors repaired and correct; the status list is the complete enum; no new false absolute; nothing else differs from r1.",
+   "fix": "none"
+  }
+ ]
+}

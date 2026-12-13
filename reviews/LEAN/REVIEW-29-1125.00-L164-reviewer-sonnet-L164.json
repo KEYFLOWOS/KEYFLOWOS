@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L164",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1125.00-L164.json",
+  "sha256": "1a085a5f57228c432924eb1ec69b5f704caa08719fdca7dd66b74edbfeaf66e2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "0163e067d8f16e097e2eebfdde462fefbf67f83b6f53574d75203d35dcf5ba85"
+ },
+ "result": "PASS",
+ "checked": "29-1125.00 Recreational Therapists: payload sha256 verified; lean_check LEAN_OK; all 11 Core tasks (text, Task ID, task_statements.csv:8560-8570), their IM rows (74961...75051), importances, ranks (ties 394/391 at 4.49), the 5 tools listed and the 14-row software count by type (5 music, 2 email, 5 Hot Technology, 1 In Demand), description row 429 and emerging_tasks (none) re-derived from the pinned CSVs. Every path:line (69 paths, 248 line refs) resolved on 144513cbcc and none of the cited paths differs from f5039c63dc; the booking, completion follow-up chain (rebook 42 days, feedback and Suggest rebooking tasks, rebooking notification 7-90 days, booking-completed and review-request emails, invoice.paid path, Do Not Contact scope), calendar dialog fields, Gmail composer (rich text, to/subject/htmlBody, no attachment), contact page Referred by and Related contacts, Contact network hidden, Events and waitlist deferred, Client portal deferred, Inventory page and six adjustment reasons, Free plan warehouses 0 and recurringInvoices false, recurring invoice send, document generator (operations write via HiddenModuleWrites, Approved records time only, no contact link on DocumentInstance), approval filing levels and Time Off, consent write API-only, privacy tier API-only, team presets and Only their book, owner questions and D-395/D-396/D-381/D-399 rows. Search counts reproduced by script on 3,369 files (15 terms 0 lines; therap 14/1; discharge 75/16 all command-centre; craft 11/11) and the onboarding matcher replayed for 6 phrases. Absolute-word sentences: every sentence in the dossier carrying only, no, none, nothing, cannot or never was listed by script (81 across both dossiers) and read, more than 15 checked against code. All 11 rows missing, confirmed against the rating rule and each reverse-error precedent (29 certified Task IDs resolved to the stated status in the named batch dossiers). ownedEvents booking. and quote. both have v1 emitters. No named statute, board, licence or 'regulated' claim. followups.json (rows empty; no new row, no amendment) read against WORK-LEDGER.json on 144513cbcc (106 in_flight, 361 follow_ups, 171 owner_queue; the 18 domain terms re-searched by script: only 'activit' hits, 3 rows, unrelated) and against all 261 followups*.json files in lean-L0*, lean-L1* (except lean-L164) and rp-dossier-purpose (765 rows and amendments): the searched-term hit lists the author gives reproduce (recreation 6 rows, specimen 3, laborator 10, steril 2, quality control 4, analyser 1, calibrat 5, discharge 1, lot number 1, craft 4, outing 1; recreational, leisure, nursing home, care home, treatment team, reagent, microscop, transfusion, patholog 0). Every referenced draft id exists as a row in the batch file named and every named amendment (L003, L100, L076, L014 r2, L017, L041, L087, L099, L020 r2, L027 r2, L102 r2) exists; a followups-r2.json is cited wherever one exists.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: 11 of 11 O*NET tasks, importances, ranks and tool rows; lean_check LEAN_OK; every cited path:line read on 144513cbcc; all 11 rows are missing and the rating rule holds, including the reverse-error tests (393/392 sessions and instruction vs L003 4564 partial, 395 programme vs L116r2 1605, L038 2381, L045 18762, 391 conferring vs L157r2 17129, L157r3 17072, L147r2 18446, L146 17285, 387/396 vs L136r2 347); no inventory, ordering or record-keeping task exists in the occupation (stems schedul, book, bill, invoic, stock, inventor, refer, coordinat match no task). roleAccess is honest: the document generator is used only by the owner with operations write and settings read; the assistant is operations read with no generator. approvals carry the right filing levels. ownedEvents booking. and quote. are emitted on v1 paths. TT and licensing are UNVERIFIED with no law, board or standard named. Follow-ups: none drafted, and none is needed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 387 says the sessions a client attended are 'the completed bookings listed on the contact' (crm/contacts/[contactId]/bookings/page.tsx:40-45). That page lists all of the contact's bookings, newest first, with no status filter.",
+   "fix": "Say 'the bookings listed on the contact, completed ones among them'."
+  }
+ ]
+}
