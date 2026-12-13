@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L158",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5032.00-L158r2.json",
+  "sha256": "ebe2426ab3a06359d374a02eef7697c9779217db4bc8c160ae1ce25c54058433"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "85c7c7b7108ccbac9c8e6188b1c0f121974a39d590ea63265caab41aa41e455f"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the blasters revision r2 against r1. Hashes matched and lean_check printed LEAN_OK. A field-by-field diff of r1 and r2 by script found only the changes listed in revision.changes (9910, 9920 and 9916/9918/9908/other followUp strings, records basis, productGapsNote, approvals, ownedEventsNote, 17 crm cites, two asset-registry cites, followups.json to followups-r2.json references, batch and authorSession ids, timing); no rating, count or O*NET field changed (27 rows, 3 partial, 24 missing; importances and null Analyst rows identical). The word CONTROLLED-MATERIAL occurs outside revision.changes quoted old text nowhere in the r2 dossier, and 0 times in LEAN-29-2099.05-L158.json (the ophthalmic dossier never referenced the row, so no ophthalmic r2 is needed; its only 'new' is 'No new draft row and no amendment'). crm.controller.ts:1042-1045 (POST contacts/:contactId/notes at crm write) and asset-registry-panel.tsx:37 License and :38 Equipment read at f5039c63dc; 1304-1306 survives only inside the change log. Cite resolver: all path:line cites in range. Base: no earlier amendment of FU-ATLAS-STOCK-COUNT-SHRINK exists (L059 only); it is a v1 Inventory count feature with a second counter and variance reasons, a sound base, and the amendment adds only what L059, the L098 ANIMAL-RECORD item (1) and planned MD-INV-BATCH-EXPIRY-SERVER do not hold: issue to a named member per blast, return, reconciliation per day or blast, unexplained difference as an open item, showing createdBy (stored at schema.prisma:5878, not shown by the Movements tab, inventory-command-center.tsx:1115-1140). Audience owner question not open: no explosive, blast, quarry or demolition hit in owner_queue, any followups*.json entry or docs; amendment states it is UNVERIFIED and names no law, licence or authority. WORK-ORDER amendment point (5) now points to the amendment; PERMIT-TO-WORK amendment unchanged. followups-r2.json rows is empty and rowsNote counts three amendments; no new absolute claim found in changed strings; counts and search figures unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. The r1 hold is repaired: the row is withdrawn, its remaining content is an amendment of L059 FU-ATLAS-STOCK-COUNT-SHRINK, every change in the diff is listed in revision.changes, and the two minor cite fixes are correct.",
+   "fix": "none"
+  }
+ ]
+}

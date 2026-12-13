@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L158",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2099.05-L158.json",
+  "sha256": "e22c57968162aefc6550cadadcb2b0b37f6a3f54e91f39b8b862057c9f0aece4"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e4bc4389620d07e3ec8c947af9b0d7d6a9256e3ee4df6095f13065ca0d491ba6"
+ },
+ "result": "PASS",
+ "checked": "Ophthalmic Medical Technologists only. Hash verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 31 tasks (task_statements.csv:9870-9900, 29 Core, 2 Supplemental), text, type, row numbers, every importance and its task_ratings row (86004-86274, every ninth line), the rank sentences (highest 19268 4.95; lowest Core 19276 3.31; 19278 4.62 above 24 of 29 Core; 19270 4.2 above 15), 7 tools with rows and the 11 left out by name and row, occupation_data.csv:501, no emerging row, relevance.csv:501. All 229 path:line cites resolved on f5039c63dc (origin/main unchanged) and the supporting lines read, including bookings.controller.ts:170-179 and 204-207, booking-form.tsx:245, bookings.service.ts:1366-1373, 396-452 and 524-528, review-solicitation.service.ts:38-44 and 138, cross-module-agent.service.ts:69-76 and 932-949, compose-modal.tsx:399-406, commerce-actions.dto.ts:117-128, asset-registry-panel.tsx:38 and 110-118, business-assets.service.ts reminder-on-create, healthcare-privacy.types.ts:81 and controller.ts:54-55 (no web caller), logCommunication (no page calls it), create-note.dto.ts:6, custom-field-definition.dto.ts:3-13 (nine types), plans.ts:357, team/page.tsx:113-126 (Staff preset), approval-request.service.ts:15-25, approval.controller.ts:134-135, documents.service.ts:499-505, documents.controller.ts:21, nav-config.ts:216/220/276-279/288/335, week-calendar.tsx:18 (no importer found by grep), command-center/page.tsx:384, booking-detail-drawer.tsx:656-663. Search counts reproduced by script over the 858,001 non-empty lines (same pathspecs): 0 lines for all 25 zero-hit terms, biometr 3, triage 73, eye\\b 157, eyes\\b 1, lens 69, post-?op 4, medication 3, each cited line read. Onboarding replay of nine phrases against industry-templates.ts keywords: none matches (Consulting fallback). Rating: 31 rows, 0 covered, 0 partial, 31 missing, recounted; reverse test against L141r2 (29-2057.00, same tasks, all missing) and L148r2 Orthoptists (only the referral row partial): 19282 calls, 19286 instrument care, 19283 sterilising, 21190 triage, 21191/19285 instruction, 19280 supervising are acts or calls with no record of their own, so missing is right. Document generator used only by roles with operations write (owner); technologist has operations read and the note says so. ownedEvents booking. has real emitters (bookings.service.ts:691, 713, 735, 760, 1939; flow bridge pattern line 32). Review-request email not tied to price (says whatever the price). Hidden modules named (Continental ops, Connections, Projects, Client portal, KEY inbox) are not counted as coverage. 40 absolute-word sentences sampled by script (no, only, none, nothing, never, cannot) and checked against code; every list says including or says it is not complete. No law, licence, board or standard is stated; D-396 (5) Medical Board is quoted as the owner's fact with its cite and flagged not a verified rule. followups.json: this dossier adds no row or amendment; every referenced FU id exists in the batch named.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. No wrong O*NET fact, no wrong status, no false absolute product claim found. All 31 rows missing is consistent with certified L141r2 and L148r2 under the rating rule; no reverse-error row found.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote and the scopeStatement describe six hidden or API-only items correctly, but the 'Do Not Contact' effect on the completed-booking follow-ups is not mentioned (it stops the review-request email and reminders, not the CRM task or rebook reminder). Nothing in the dossier says otherwise, so no claim is wrong.",
+   "fix": "optional: add one clause if the dossier is revised for another reason"
+  }
+ ]
+}

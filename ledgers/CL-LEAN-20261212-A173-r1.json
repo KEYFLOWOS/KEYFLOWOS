@@ -1,0 +1,180 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A173-r1",
+  "ledgerSequence": "A173",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L158",
+  "timestampUtc": "2026-12-13T00:57:37Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L158",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-2099.05",
+    "47-5032.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-2099.05",
+      "title": "Ophthalmic Medical Technologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L158",
+      "authorBatch": "L158",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-2099.05-L158.json",
+        "sha256": "e22c57968162aefc6550cadadcb2b0b37f6a3f54e91f39b8b862057c9f0aece4",
+        "bytes": 99120,
+        "driveFileId": "1gFsYP8dsbil75wGKFB1EEbACZssDndV5",
+        "receiptFile": "LEAN-29-2099.05-L158-receipt.json",
+        "receiptSha256": "374892a552555c3a75196ca6e5e5f4f216971103148e9d8bc28129314d94b98d",
+        "receiptDriveFileId": "1G7OCCKFrofvGaHwv5S8owDT1tcqrDsI_"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L158",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-2099.05-L158-reviewer-sonnet-L158.json",
+        "sha256": "53d59f77d67cfc7a31c90b72dac3aa570f62a23b8046c0bb06ccc81bc6211bc4",
+        "branchPath": "reviews/LEAN/REVIEW-29-2099.05-L158-reviewer-sonnet-L158.json",
+        "driveFileId": "1e42K0Ir1Y3W8iq2puj--Nu8EskpMnho5",
+        "receiptSha256": "cec9335d186dd95a284c864dab1adc1ab37d07893b4051d8ff314a11c4e4f878",
+        "receiptDriveFileId": "1RlB_DjYkKQt_adO8ik-3fCJaV2MPAT3m",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 43.1, relevance.csv:501). Rated set: all 31 tasks of the occupation (task_statements.csv:9870-9900): 29 Core and 2 Supplemental. All 31 tasks are missing: clinical acts are missing under D-395/D-396, and every gap is held by a ruling or an existing draft. The reviewer tested the reverse error (against certified L141r2 29-2057.00 and L148r2 Orthoptists; 19282, 19286, 19283, 21190, 21191, 19285 and 19280 are acts or calls with no record of their own) and reproduced every O*NET fact, cite and search count by script. No r2: the dossier never referenced the withdrawn row FU-ATLAS-CONTROLLED-MATERIAL-REGISTER (0 occurrences, confirmed by the r2 delta recheck), so it needed no r2. Gaps (from the dossier): 0 covered; 0 partial; 31 missing (19268, 19287, 19281, 19275, 19259, 19271, 19263, 19264, 21190, 19283, 21191, 19266, 19261, 19269, 19273, 19272, 19280, 19274, 19262, 19277, 19279, 19286, 19267, 19265, 19260, 19282, 19285, 19284, 19276, 19278, 19270). No clinical datum is placed in KEYFLOW (D-395/D-396). Not a supersession: 29-2099.05 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor (backlog, optional fix): productGapsNote and the scopeStatement do not mention the Do Not Contact effect on the completed-booking follow-ups (it stops the review-request email and reminders, not the CRM task or rebook reminder); nothing in the dossier says otherwise, so no claim is wrong. Payload not edited."
+        ]
+      }
+    },
+    {
+      "id": "47-5032.00",
+      "title": "Explosives Workers, Ordnance Handling Experts, and Blasters",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L158r2",
+      "authorBatch": "L158",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-5032.00-L158r2.json",
+        "sha256": "ebe2426ab3a06359d374a02eef7697c9779217db4bc8c160ae1ce25c54058433",
+        "bytes": 99438,
+        "driveFileId": "1yrw_1HVDELbYaGYU0uQ6njMpdVs0awd6",
+        "receiptFile": "LEAN-47-5032.00-L158r2-receipt.json",
+        "receiptSha256": "2a960790a532f57761388f2d54324df515d229497fd27842bd573b4151c977aa",
+        "receiptDriveFileId": "1M80RfwcbuElCZl0rEDabRZXluv23QWsA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L158",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-5032.00-L158r2-reviewer-sonnet-L158.json",
+        "sha256": "fea063642d936fdeba33df826920189c19b94cb6cb1a9d16c514f67d77baa62e",
+        "branchPath": "reviews/LEAN/REVIEW-47-5032.00-L158r2-reviewer-sonnet-L158.json",
+        "driveFileId": "1Zg5SrKPZOVUh_MYinGrKxTLFn1FPscwY",
+        "receiptSha256": "1ae55a475a358076a1a7b3dd6626d246c743eb43d1b214995fce1fcbe9e41e73",
+        "receiptDriveFileId": "1nLZWufDw_lL2JCBKPkuJHIvRooMM6nBj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 42.7, relevance.csv:767). The r1 payload (LEAN-47-5032.00-L158.json, sha256 e2bd9a60120d8d0acae20870fcbe4c8a03eccb7fa8b475f0403dc633d18f067f, by author-L158, not certified and not uploaded) was held by the same reviewer. Why r2: the r1 reviewer held the new row FU-ATLAS-CONTROLLED-MATERIAL-REGISTER as a duplicate of the L098 amendment of FU-ATLAS-ANIMAL-RECORD (a controlled-drug register, stock side), L059 FU-ATLAS-STOCK-COUNT-SHRINK and the planned MD-INV-BATCH-EXPIRY-SERVER. The minors were crm.controller.ts:1304-1306 cited where 1042-1045 is meant, and two asset-registry cites one line off. The r2 change (revision {of L158, r 2}, author-L158r2, same pin f5039c63dc): the row is withdrawn and every 'new' wording removed; its content is an amendment of L059 FU-ATLAS-STOCK-COUNT-SHRINK. The cites are corrected (crm.controller.ts:1042-1045; asset-registry-panel.tsx:37 and :38). Ratings are unchanged. The same reviewer rechecked r2 (field-by-field diff of r1 and r2 by script: only the changes listed in revision.changes; new cites read on KEYFLOWOS f5039c63dc) and passed it. Rated set: all 27 tasks (task_statements.csv:14653-14679): 18 Core, 4 Supplemental and 5 Analyst tasks (23490-23494) kept with null importance. The 3 partials hold against certified L098r2 18548, L126r2 11756 and L132r2 7083. Gaps (from the r2 dossier): 0 covered; 3 partial (9910 explosives records, 9920 inventory levels, 23491 documenting geological formations); 24 missing (9904, 9905, 9906, 9907, 9908, 9909, 9911, 9912, 9913, 9914, 9915, 9916, 9917, 9918, 9919, 9922, 9923, 9924, 9925, 9927, 23490, 23492, 23493, 23494). No explosives law, licence, magazine rule or authority is named. The r1 HOLD review is kept as holdReview. Not a supersession: 47-5032.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the duplicate row FU-ATLAS-CONTROLLED-MATERIAL-REGISTER; crm.controller.ts:1304-1306 for 1042-1045 in 17 places; asset-registry-panel.tsx :36 and :37 for :37 and :38) were repaired in r2 and followups-r2.json and stay in that review as backlog. Its rating note (9910 partial defensible only as the keeping of part of the record; 23491 partial on free text, as L132r2 7083) needed no fix.",
+          "Reviewer note on r2: every change in the diff is listed in revision.changes; no rating, count or O*NET field changed. No minor finding on r2."
+        ],
+        "r2Changes": {
+          "source": "revision block of LEAN-47-5032.00-L158r2.json",
+          "reason": "L158 review (reviewer-sonnet-L158) held the blasters dossier on its follow-ups: FU-ATLAS-CONTROLLED-MATERIAL-REGISTER duplicated the L098 controlled-drug item of FU-ATLAS-ANIMAL-RECORD, L059 FU-ATLAS-STOCK-COUNT-SHRINK and planned MD-INV-BATCH-EXPIRY-SERVER; the row is withdrawn and its remaining content is an amendment of L059 FU-ATLAS-STOCK-COUNT-SHRINK; with two minor cite fixes; every rating, count and the two passed amendments stand; pin unchanged at f5039c63dc",
+          "changes": [
+            "productGaps 9910 followUp (review hold: the withdrawn row's content is an amendment of an existing draft; .productGaps[6].followUp): 'A register of controlled materials received, issued, returned and used per blast, reconciled per day: this batch's new draft FU-ATLAS-CONTROLLED-MATERIAL-REGISTER (followups.json); a physical count with variance and reason: L059 draft FU-ATLAS-STOCK-COUNT-SHRINK (followups-r2.json); referenced.' now reads 'Each issue to a named member for a blast, its return and the reconciliation per day or blast: this batch's amendment of L059 draft FU-ATLAS-STOCK-COUNT-SHRINK (followups-r2.json: each issue to a named member for a blast, its return and the reconciliation per day or blast), which extends that draft's count per warehouse with a second counter and variance by reason (followups-r2.json of lean-L059); the stock side of a controlled register (receipts, balance, counts, a witness on each withdrawal) is already put to the owner for veterinary drugs in the L098 amendment of FU-ATLAS-ANIMAL-RECORD (lean-L098/followups.json); the lot or date code on receipt: planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo); referenced.'",
+            "productGaps 9920 followUp (review hold; .productGaps[16].followUp): 'The receipt with its delivery document and lot: this batch's new draft FU-ATLAS-CONTROLLED-MATERIAL-REGISTER (followups.json); purchase orders return with Procurement by release decision (D-152), not drafted; referenced.' now reads 'The lot or date code on receipt: planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo); receipts reconciled with issues and returns: this batch's amendment of L059 draft FU-ATLAS-STOCK-COUNT-SHRINK (followups-r2.json: each issue to a named member for a blast, its return and the reconciliation per day or blast); purchase orders return with Procurement by release decision (D-152), not drafted; referenced.'",
+            "records 'Explosives stock (partly held)' basis (review hold; .records[2].basis): 'the rest is this batch's FU-ATLAS-CONTROLLED-MATERIAL-REGISTER' now reads 'issue, return and reconciliation are this batch's amendment of L059 draft FU-ATLAS-STOCK-COUNT-SHRINK, and the lot or date code is planned MD-INV-BATCH-EXPIRY-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17576, todo)'",
+            "productGapsNote (review hold; .productGapsNote): 'One new draft row (FU-ATLAS-CONTROLLED-MATERIAL-REGISTER) and two amendments (research draft FU-ATLAS-WORK-ORDER: the shot record; L097 draft FU-ATLAS-PERMIT-TO-WORK: the blasting permit) are in followups.json; the other gaps are held by existing drafts (STOCK-COUNT-SHRINK, SERVICE-CONSUMPTION,' now reads 'No row is drafted; three amendments are in followups-r2.json (L059 draft FU-ATLAS-STOCK-COUNT-SHRINK: issue to a named member per blast, return and reconciliation; research draft FU-ATLAS-WORK-ORDER: the shot record; L097 draft FU-ATLAS-PERMIT-TO-WORK: the blasting permit); the other gaps are held by existing drafts (SERVICE-CONSUMPTION,'",
+            "approvals 'Issue explosives from the store for a blast' product (review hold; .approvals[1].product): 'with no approval step; this batch's FU-ATLAS-CONTROLLED-MATERIAL-REGISTER' now reads 'with no approval step; this batch's amendment of L059 draft FU-ATLAS-STOCK-COUNT-SHRINK'",
+            "ownedEventsNote (review hold; .ownedEventsNote): 'and an issue or loss event if FU-ATLAS-CONTROLLED-MATERIAL-REGISTER is built.' now reads 'and an issue, return or loss event if this batch's amendment of L059 draft FU-ATLAS-STOCK-COUNT-SHRINK is built.'",
+            "productGaps followUp (review hold; .productGaps[4].followUp, .productGaps[12].followUp, .productGaps[14].followUp): 'this batch's new draft FU-ATLAS-CONTROLLED-MATERIAL-REGISTER (followups.json)' now reads 'this batch's amendment of L059 draft FU-ATLAS-STOCK-COUNT-SHRINK (followups-r2.json: each issue to a named member for a blast, its return and the reconciliation per day or blast)'",
+            "productGaps followUp (the amendment now lives in followups-r2.json, its content unchanged; .productGaps[0].followUp, .productGaps[1].followUp, .productGaps[3].followUp, .productGaps[4].followUp, .productGaps[5].followUp, .productGaps[7].followUp, .productGaps[8].followUp, .productGaps[9].followUp, .productGaps[10].followUp, .productGaps[11].followUp, .productGaps[13].followUp, .productGaps[22].followUp, .productGaps[23].followUp, .productGaps[25].followUp): '(followups.json: the shot record per blast' now reads '(followups-r2.json: the shot record per blast'",
+            "productGaps followUp (the amendment now lives in followups-r2.json, its content unchanged; .productGaps[0].followUp, .productGaps[2].followUp, .productGaps[11].followUp): '(followups.json: a blasting permit type' now reads '(followups-r2.json: a blasting permit type'",
+            "productGaps (review minor: the note route POST contacts/:contactId/notes at crm write is crm.controller.ts:1042-1045 on f5039c63dc, read with git show; .productGaps[0].product, .productGaps[1].product, .productGaps[2].product, .productGaps[3].product, .productGaps[4].product, .productGaps[5].product, .productGaps[7].product, .productGaps[8].product, .productGaps[9].product, .productGaps[10].product, .productGaps[13].product, .productGaps[15].product, .productGaps[19].product, .productGaps[21].product, .productGaps[23].product, .productGaps[24].product, .productGaps[25].product): 'apps/server/src/modules/crm/crm.controller.ts:1304-1306' now reads 'apps/server/src/modules/crm/crm.controller.ts:1042-1045'",
+            "productGaps 9918 (review minor: the Equipment type is asset-registry-panel.tsx:38 on f5039c63dc, read with git show; .productGaps[14].product): 'business-genome/asset-registry-panel.tsx:37, 110-118; BusinessAsset' now reads 'business-genome/asset-registry-panel.tsx:38, 110-118; BusinessAsset'",
+            "licensing.note (review minor: the License type is asset-registry-panel.tsx:37 on f5039c63dc, read with git show; .licensing.note): 'business-genome/asset-registry-panel.tsx:36, 110-118' now reads 'business-genome/asset-registry-panel.tsx:37, 110-118'"
+          ]
+        },
+        "holdReview": {
+          "file": "REVIEW-47-5032.00-L158-reviewer-sonnet-L158.json",
+          "result": "HOLD",
+          "sha256": "faed06dc0a1ed46aece6d9f8b501c3529f05af8518b30f48720a27826c62ac3e",
+          "payloadSha256": "e2bd9a60120d8d0acae20870fcbe4c8a03eccb7fa8b475f0403dc633d18f067f",
+          "branchPath": "reviews/LEAN/REVIEW-47-5032.00-L158-reviewer-sonnet-L158.json",
+          "driveFileId": "1zWi1KXypJGSEhV7NdpW8XQCruuYjl93p",
+          "receiptSha256": "774fe4b25528f413bdfe75135b009a5f1a5e43180999141e251c2616a3501233",
+          "receiptDriveFileId": "1vZ0LCSHdMXbh67y58mrXz-KuWHv4aB5A",
+          "round": "r1"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-5032.00-L158r2-reviewer-sonnet-L158.json",
+          "result": "PASS",
+          "sha256": "fea063642d936fdeba33df826920189c19b94cb6cb1a9d16c514f67d77baa62e",
+          "payloadSha256": "ebe2426ab3a06359d374a02eef7697c9779217db4bc8c160ae1ce25c54058433"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L158-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L158; supersedes followups.json)",
+    "sha256": "85c7c7b7108ccbac9c8e6188b1c0f121974a39d590ea63265caab41aa41e455f",
+    "driveFileId": "1UIBLtwD4ppfOhc0NRLUUVo8Ja2d9Tkkk",
+    "receiptSha256": "2d8f556ee4e7baeffe766b1cfcfda89515aa4802eefa7a58bdb2fa0e6f359fa2",
+    "receiptDriveFileId": "1pEjbb1jaHE7IXp8mf4xqN8v6OogPw1yT",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row (the r1 row FU-ATLAS-CONTROLLED-MATERIAL-REGISTER is withdrawn). Three amendments, all accepted by the reviewer: (1) FU-ATLAS-STOCK-COUNT-SHRINK (L059; its first amendment) adds issue of explosives to a named member per blast, return, daily or per-blast reconciliation, an unexplained difference raised as an open item, and showing createdBy; it asks the owner whether explosives businesses are in v1's audience, a question the reviewer found open nowhere else; (2) FU-ATLAS-WORK-ORDER adds a shot record per blast (pattern, holes, depths, ground met, charge and delays, firing, misfire); (3) FU-ATLAS-PERMIT-TO-WORK (L097) adds a blasting permit type (exclusion zone, guards, warning signals, misfire check, all-clear). None names an explosives law, licence, magazine rule or authority.",
+      "followups-r2.json supersedes the r1 followups.json (sha256 e4bc4389620d07e3ec8c947af9b0d7d6a9256e3ee4df6095f13065ca0d491ba6) and is recorded as LEAN-L158-followups.json; the 47-5032.00 r2 review names it as followupsPayload. The r1 47-5032.00 dossier and the r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:501 and :767); tier B counts as tier A does in v1_leanCertified.",
+    "29-2099.05 is certified from r1 (PASS). 47-5032.00 is certified from r2 (r1 HOLD kept as notes.holdReview, the r2 change list as notes.r2Changes). All three reviews are kept in reviews/LEAN.",
+    "Authors: author-L158 (r1 payloads and followups.json) and author-L158r2 (the 47-5032.00 r2 payload and followups-r2.json); reviewer reviewer-sonnet-L158 (claude-sonnet-5-5); recorder recorder-L158. No session is two of these.",
+    "29-2099.05: 31 rows (29 Core, 2 Supplemental), all missing. 47-5032.00: 27 rows (18 Core, 4 Supplemental, 5 Analyst with null importance), 3 partial (9910, 9920, 23491), 24 missing.",
+    "No new follow-up row (the r1 row FU-ATLAS-CONTROLLED-MATERIAL-REGISTER is withdrawn). Three amendments, all accepted by the reviewer: (1) FU-ATLAS-STOCK-COUNT-SHRINK (L059; its first amendment) adds issue of explosives to a named member per blast, return, daily or per-blast reconciliation, an unexplained difference raised as an open item, and showing createdBy; it asks the owner whether explosives businesses are in v1's audience, a question the reviewer found open nowhere else; (2) FU-ATLAS-WORK-ORDER adds a shot record per blast (pattern, holes, depths, ground met, charge and delays, firing, misfire); (3) FU-ATLAS-PERMIT-TO-WORK (L097) adds a blasting permit type (exclusion zone, guards, warning signals, misfire check, all-clear). None names an explosives law, licence, magazine rule or authority.",
+    "followups-r2.json supersedes the r1 followups.json (sha256 e4bc4389620d07e3ec8c947af9b0d7d6a9256e3ee4df6095f13065ca0d491ba6) and is recorded as LEAN-L158-followups.json; the 47-5032.00 r2 review names it as followupsPayload. The r1 47-5032.00 dossier and the r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585).",
+    "r1 payload sha256 of 47-5032.00: e2bd9a60120d8d0acae20870fcbe4c8a03eccb7fa8b475f0403dc633d18f067f."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 314,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A172-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 316
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
