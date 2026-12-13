@@ -254,6 +254,16 @@ beforeAll(async () => {
   // The real class: chat, streamChat, the confirmation claim, governToolCall, executeTool and
   // executeToolAction are its own. Only the prompt-building context reads are stubbed.
   orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     logger: quiet,
     prisma,
     moduleRef,

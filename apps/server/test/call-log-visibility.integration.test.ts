@@ -759,6 +759,16 @@ async function keyDispatch(tool: string, args: Record<string, unknown>, action: 
   const { CallLogService } = await import('../src/modules/call-tasks/call-log.service');
   const { CallScriptService } = await import('../src/modules/call-tasks/call-script.service');
   const dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma: prismaSvc,
     moduleRef: { get: (token: unknown) => (token === CallLogService ? callLogs : token === CallScriptService ? scripts : undefined) },
   });
@@ -969,6 +979,16 @@ describe('CL-06 KEY call_create_task answers the member it runs for as POST call
     const { FlowOrchestratorService } = await import('../src/modules/ai/flow-orchestrator.service');
     const { CallLogService } = await import('../src/modules/call-tasks/call-log.service');
     const dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma: prismaSvc,
       moduleRef: { get: (token: unknown) => (token === CallLogService ? callLogs : undefined) },
     });

@@ -367,6 +367,16 @@ describe('COR-1: KEY\'s broadcast is held to the member it runs for', () => {
     const { FlowOrchestratorService } = await import('../src/modules/ai/flow-orchestrator.service');
     const commsSvc = moduleRef.get(CommunicationsService);
     const dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma: moduleRef.get(PrismaService),
       moduleRef: { get: (token: unknown) => (token === CommunicationsService ? commsSvc : undefined) },
     });

@@ -85,6 +85,16 @@ const writeCount = () =>
 beforeEach(() => {
   retainers = makeRetainerStub();
   svc = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     resolveToolSight: seesEveryModule,
     moduleRef: { get: () => retainers },
   }) as FlowOrchestratorService;

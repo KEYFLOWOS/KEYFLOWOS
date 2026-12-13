@@ -281,6 +281,16 @@ beforeAll(async () => {
   // own executeToolAction (real query, real contactReadAccess); other tools are recorded.
   flow = Object.create(FlowOrchestratorService.prototype);
   Object.assign(flow, {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma,
     logger: new Logger('v87b-flow'),
     governance: {

@@ -5322,6 +5322,7 @@ ${triage.standingContext}`;
         return { accounts: rows, configuredCount: rows.filter((r) => r.automatic).length };
       }
       case 'reconcile_connect_statement_source': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // W11-GOOGLE-STATEMENT-SOURCE-OWNER (D-132, D-99): the owner's, refused before anything is read or stored.
         await this.assertStatementSourceOwner(businessId, action);
         if (args.driveFolderId === undefined && args.gmailQuery === undefined) {
@@ -5332,8 +5333,10 @@ ${triage.standingContext}`;
           ...(args.gmailQuery !== undefined ? { gmailQuery: String(args.gmailQuery).trim() } : {}),
         });
         return saved;
+              });
       }
       case 'reconcile_sweep_statements': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // W11-GOOGLE-STATEMENT-SOURCE-OWNER (D-132, D-99): the owner's, refused before the mailbox or Drive is read.
         await this.assertStatementSourceOwner(businessId, action);
         const source = String(args.source ?? '').toLowerCase();
@@ -5354,6 +5357,7 @@ ${triage.standingContext}`;
           skipped: result.skipped,
           errors: result.errors,
         };
+              });
       }
 
       // === CONTRACTS ===
@@ -5495,6 +5499,7 @@ ${triage.standingContext}`;
         return { links };
       }
       case 'payments_create_link': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const link = await this.getPaymentsOps().createPaymentLink(businessId, args.gateway, {
           amount: args.amount,
           currency: args.currency,
@@ -5502,6 +5507,7 @@ ${triage.standingContext}`;
           customerEmail: args.customerEmail,
         });
         return { link };
+              });
       }
       case 'payments_revoke_link': {
         // revokePaymentLink returns void — it throws on failure, so reaching the
@@ -5511,6 +5517,7 @@ ${triage.standingContext}`;
         return { revoked: true, linkId: args.linkId, gateway: args.gateway };
       }
       case 'payments_refund_charge': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // The one tool that moves money OUT of the business. refundCharge
         // returns the gateway's refund record; report that, never the request —
         // a partial refund can come back at a different amount than asked for,
@@ -5533,6 +5540,7 @@ ${triage.standingContext}`;
           { initiatedBy },
         );
         return { refund };
+              });
       }
 
       // === INVENTORY & STOCK ===
@@ -5596,6 +5604,7 @@ ${triage.standingContext}`;
         return { purchaseOrders: result.data ?? result, total: result.total };
       }
       case 'inventory_create_purchase_order': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const purchaseOrder = await this.getMarketplace().createPurchaseOrder(businessId, {
           supplierName: args.supplierName,
           supplierEmail: args.supplierEmail,
@@ -5605,14 +5614,17 @@ ${triage.standingContext}`;
           notes: args.notes,
         });
         return { purchaseOrder };
+              });
       }
       case 'inventory_advance_purchase_order': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const purchaseOrder = await this.getMarketplace().advancePurchaseOrderStatus(
           businessId,
           args.purchaseOrderId,
           { status: args.status },
         );
         return { purchaseOrder };
+              });
       }
 
       case 'commerce_list_invoices': {
@@ -5709,6 +5721,7 @@ ${triage.standingContext}`;
       }
 
       case 'bookings_list_bookings': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // V1-21d: a booking cross-linked to another business's service or contact (before TD9-3)
         // reads neither; binding the where on one relation would leave the other leaking.
         const rows = await this.prisma.client.booking.findMany({
@@ -5731,17 +5744,21 @@ ${triage.standingContext}`;
           : null;
         const bookings = canOpen ? owned.map((b) => (canOpen(b.contactId) ? b : { ...b, contactId: null, contact: null })) : owned;
         return { bookings, count: bookings.length };
+              });
       }
 
       case 'bookings_list_services': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const services = await this.prisma.client.service.findMany({
           where: { businessId, deletedAt: null },
           orderBy: { name: 'asc' },
         });
         return { services, count: services.length };
+              });
       }
 
       case 'bookings_create_booking': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // Validate contact exists
         const contact = await this.prisma.client.contact.findFirst({
           where: { id: args.contactId, businessId, deletedAt: null },
@@ -5806,24 +5823,30 @@ ${triage.standingContext}`;
           notes: args.notes ?? undefined,
         });
         return { booking, id: booking.id, contactName: contactDisplayName(contact) };
+              });
       }
 
       case 'bookings_reschedule_booking': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // V1-21d review SEC-V21D-2: a booking linked to another business's row is refused before
         // the write, and the answer carries only the related rows resolved inside the business
         const links = await this.bookingWithinBusiness(businessId, args.bookingId);
         const updated = await this.getBookings().rescheduleBooking(businessId, args.bookingId, new Date(args.startTime));
         return { booking: toKeyBookingResult(updated, links), id: updated.id };
+              });
       }
 
       case 'bookings_cancel_booking': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // V1-21d review SEC-V21D-2, as bookings_reschedule_booking
         const links = await this.bookingWithinBusiness(businessId, args.bookingId);
         const updated = await this.getBookings().updateBookingStatus(businessId, args.bookingId, 'CANCELLED');
         return { booking: toKeyBookingResult(updated, links), id: updated.id };
+              });
       }
 
       case 'bookings_add_to_waitlist': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const entry = await this.getWaitlist().addToWaitlist({
           businessId,
           contactId: args.contactId,
@@ -5835,9 +5858,11 @@ ${triage.standingContext}`;
           notes: args.notes,
         });
         return { entry, id: entry.id, contactName: contactDisplayName(entry?.contact) };
+              });
       }
 
       case 'bookings_list_waitlist': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // V1-84 (FOLLOW3-D7, D-37; review SEC-D7-4): as bookings_list_bookings, an entry stays but
         // its contact (relation and id) is named only when the member may open it; a contactId
         // filter naming a contact they may not open answers as an unknown contact does (none).
@@ -5857,9 +5882,11 @@ ${triage.standingContext}`;
           : null;
         const items = canOpen ? result.items.map((e) => (canOpen(e.contactId) ? e : { ...e, contactId: null, contact: null })) : result.items;
         return { items, total: result.total };
+              });
       }
 
       case 'bookings_offer_waitlist_slot': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // V1-21d: offerSlot reads the entry by id alone and books in the entry's business, with
         // the slot's staff member when the entry names none: each id is this business's first.
         await this.idWithinBusiness('bookingWaitlistEntry', businessId, args.entryId, 'Waitlist entry');
@@ -5872,11 +5899,14 @@ ${triage.standingContext}`;
           staffId: args.staffId ?? null,
         });
         return { entryId: result.entry.id, bookingId: result.booking.id, booking: result.booking };
+              });
       }
 
       case 'bookings_cancel_waitlist_entry': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const cancelled = await this.getWaitlist().cancelWaitlistEntry(businessId, args.entryId);
         return { success: true, entryId: cancelled.id, status: cancelled.status };
+              });
       }
 
       case 'marketing_list_campaigns': {
@@ -6741,6 +6771,7 @@ ${triage.standingContext}`;
       }
 
       case 'apply_storefront_recommendation': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const product = await this.prisma.client.product.findFirst({
           where: { id: args.productId, businessId, deletedAt: null },
         });
@@ -6760,11 +6791,14 @@ ${triage.standingContext}`;
           name: updated.name,
           fieldsUpdated: Object.keys(updateData),
         };
+              });
       }
 
       case 'enable_flow_with_approval': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const updated = await this.getFlow().updateAutomation(businessId, args.playbookId, { enabled: true });
         return { id: updated.id, name: updated.name, status: updated.enabled ? 'ACTIVE' : 'INACTIVE' };
+              });
       }
 
       case 'update_status_with_confirmation': {
@@ -6898,6 +6932,7 @@ ${triage.standingContext}`;
       }
 
       case 'expenses_create': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const expense = await this.getExpenses().createExpense({
           businessId,
           amount: args.amount,
@@ -6906,6 +6941,7 @@ ${triage.standingContext}`;
           vendor: args.vendor,
         });
         return { expense };
+              });
       }
 
       // ----------------------------------------------------------------
@@ -7291,6 +7327,7 @@ ${triage.standingContext}`;
         return { items: result.items, total: result.total };
       }
       case 'call_create_task': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // W7-CALL-TASK-CALLER (review ST-4; owner rulings D-73, D-88): the caller is the member the
         // command runs for, as POST calls takes it from the session (V1-54): the surface's principal,
         // the member a surface with no principal runs for, or the queued plan's member
@@ -7325,8 +7362,10 @@ ${triage.standingContext}`;
         );
         // The recorded caller is answered, so KEY does not report the member the model named.
         return { id: log.id, contactId: args.contactId, callerId: log.callerId };
+              });
       }
       case 'call_log_outcome': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // `completed` used to be assigned and dropped, and the return echoed the
         // arguments back. completeCall throws if the call was already completed
         // and computes completedAt itself, so the echo could report an outcome
@@ -7353,6 +7392,7 @@ ${triage.standingContext}`;
           duration: completed.duration,
           completedAt: completed.completedAt,
         };
+              });
       }
       case 'call_generate_script': {
         // W9-KEY-OBLIGATIONS-CALLS (D-64, D-88): for the member the command runs for, the contact and
@@ -7512,6 +7552,7 @@ ${triage.standingContext}`;
         return { events, count: events.length };
       }
       case 'calendar_create_event': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const event = await this.getCalendarQuery().createManualEvent(
           businessId,
           'key_ai',
@@ -7527,6 +7568,7 @@ ${triage.standingContext}`;
           },
         );
         return { id: event.id, title: event.title, startAt: event.startAt };
+              });
       }
       case 'calendar_check_conflicts': {
         const startAt = new Date(args.startAt);
@@ -7734,6 +7776,7 @@ ${triage.standingContext}`;
         return this.getRetainers().getSummary(businessId);
 
       case 'retainers_create': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const startDate = this.requireDate(args.startDate, 'startDate');
         const endDate = args.endDate === undefined ? undefined : this.requireDate(args.endDate, 'endDate');
         if (endDate && endDate < startDate) {
@@ -7750,9 +7793,11 @@ ${triage.standingContext}`;
           rolloverHours: args.rolloverHours,
           rolloverCap: args.rolloverCap,
         });
+              });
       }
 
       case 'retainers_update': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const patch: Record<string, unknown> = {};
         for (const field of ['name', 'monthlyAmount', 'includedHours', 'rolloverHours', 'rolloverCap', 'status']) {
           if (args[field] !== undefined) patch[field] = args[field];
@@ -7763,6 +7808,7 @@ ${triage.standingContext}`;
           throw new Error('retainers_update was given nothing to change');
         }
         return this.getRetainers().update(args.retainerId, businessId, patch);
+              });
       }
 
       case 'retainers_log_period': {
@@ -8222,6 +8268,7 @@ ${triage.standingContext}`;
         return { id: bill.id, status: bill.status };
       }
       case 'finance_pay_bill': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const bill = await this.getExpenses().markBillPaid({
           businessId,
           expenseId: args.billId,
@@ -8229,6 +8276,7 @@ ${triage.standingContext}`;
           paidAt: args.paidAt,
         });
         return { id: bill.id, status: bill.status };
+              });
       }
       case 'finance_view_payables': {
         const [aging, vendors] = await Promise.all([
@@ -8355,6 +8403,7 @@ ${triage.standingContext}`;
               });
       }
       case 'comms_send_broadcast': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // SWEEP-P0-FOLLOWUP repair (review COR-1; D-88: KEY acts as the member the command runs for). The broadcast
         // names that member as its sender (contactBindMember: a chat turn's principal, the member a proposal,
         // cortex or custom-logic run is for, a queued plan's member), so it reaches only the contacts both the member
@@ -8371,6 +8420,7 @@ ${triage.standingContext}`;
           sender: sender ? { id: sender } : null,
         });
         return result;
+              });
       }
       case 'inbox_reply_thread': {
         const result = await this.getKeyInbox().addReply(businessId, args.threadId, args.body, undefined, {
@@ -8553,6 +8603,7 @@ ${triage.standingContext}`;
         return { id: rate.id, amount: includeMoney ? Number(rate.amount) : null };
       }
       case 'payroll_generate_run': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const actor = (await this.contactBindMember(businessId, action)) ?? null;
         const includeMoney = await canReadPayrollMoney(this.prisma, businessId, actor);
         const run = await this.getPayroll().generateRun(
@@ -8562,6 +8613,7 @@ ${triage.standingContext}`;
           { notes: args.notes },
         );
         return { id: run.id, totalGross: includeMoney ? Number(run.totalGross) : null, itemCount: run.itemCount };
+              });
       }
       case 'payroll_list_runs': {
         const actor = (await this.contactBindMember(businessId, action)) ?? null;
@@ -8574,11 +8626,14 @@ ${triage.standingContext}`;
         return { run };
       }
       case 'payroll_approve_run': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const actor = (await this.contactBindMember(businessId, action)) ?? undefined;
         const run = await this.getPayroll().approveRun(businessId, args.runId, actor);
         return { id: run.id, status: run.status };
+              });
       }
       case 'payroll_mark_paid': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // PR195-PORT (owner PR #195 part 2): mark-paid posts the run to the ledger. The posting is KEY's
         // (the system actor, as commerce_mark_invoice_paid records its payment) and names the member the
         // turn runs for as initiatedBy (audit data, never authority). Who may run this at all: the authority map
@@ -8593,6 +8648,7 @@ ${triage.standingContext}`;
           initiatedBy,
         });
         return { id: run.id, status: run.status };
+              });
       }
       // === STAFF PERFORMANCE ===
       case 'performance_scorecard': {

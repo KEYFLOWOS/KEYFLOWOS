@@ -1524,6 +1524,16 @@ describe('W11-GOOGLE-STATEMENT-SOURCE-OWNER: setting up and running a bank-state
     const statementSources = app.get(StatementSourceService);
     const resolved: unknown[] = [];
     const flow: any = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma,
       moduleRef: {
         get: (token: unknown) => {
@@ -1611,6 +1621,16 @@ describe('W11-GOOGLE-STATEMENT-SOURCE-OWNER: setting up and running a bank-state
     const statementSources = app.get(StatementSourceService);
     const resolved: unknown[] = [];
     const flow: any = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma,
       moduleRef: {
         get: (token: unknown) => {
