@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L166",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f95948314d538d4c8956e4379ce8b054894a1311ff423fb01bb1f2b6a9367d98"
+ },
+ "result": "PASS",
+ "payload": {
+  "file": "LEAN-47-4061.00-L166r2.json",
+  "sha256": "6aafddd551b682015cd496583cd79e8db30d0f8bb34917e1a6143978f63e7fcd"
+ },
+ "scope": "47-4061.00 r2 delta",
+ "checked": "Delta recheck only. Hashes of both r2 payloads and followups-r2.json matched before any check; lean_check printed LEAN_OK on both; origin/main unchanged for cited files (read with git show 144513cbcc). Flattened-key diff of r1 against r2 by script. 47-4061.00 r2: the only changed keys are batch and authorSession (L166r2), notes.priorReview (matches my r1 review file and hash), revision, timing.r2Utc, scopeStatement/productGapsNote/records[3,4]/productGaps followUp strings renamed from followups.json to followups-r2.json, and the productGaps text of rows 13659 and 13661. Ratings (26 missing), O*NET facts, tasks, tools, roleAccess, approvals, ownedEvents, licensing and all counts are identical to r1. Rows 13659 and 13661: read bookings.service.ts:1371-1373 (without staffId the serviceId is the resource, overlaps refused), book/[slug]/page.tsx:966 (staffId: bd.staffId || undefined), bookings/page.tsx:415 (refuses a booking with no staff member) and booking-form.tsx:245; all true as stated. Wording is scoped to the public booking page and the Bookings page, no 'only' absolute, and the L069 point (2) text (second unlinked booking) matches; the row stays missing under the rating rule. followups-r2.json: L165 (followups-r2.json) and L163 (followups-r3.json) PUBLIC-BODY-SCOPE amendments exist and their point (1) is the same question; the WORK-ORDER point (2) cites L042 (timed rounds), L114 and PROGRAMME-PLAN-001.json:6725 S3-E6-HSSE-IPC-SERVER (todo), all verified, and names the new part; the PERMIT-TO-WORK amendment names L097 point (4) and L111 point (4) accurately as the base with new parts additive; the INCIDENT amendment withdraws the notified-parties point and cites L084 point (2) and L115 point (4) accurately. No new named authority, law or standard.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All five r1 minors addressed; nothing else changed.",
+   "fix": "None."
+  }
+ ]
+}

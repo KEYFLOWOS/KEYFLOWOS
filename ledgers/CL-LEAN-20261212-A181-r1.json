@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A181-r1",
+  "ledgerSequence": "A181",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L166",
+  "timestampUtc": "2026-12-13T02:27:57Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L166",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-4061.00",
+    "47-5071.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-4061.00",
+      "title": "Rail-Track Laying and Maintenance Equipment Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L166r2",
+      "authorBatch": "L166",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-4061.00-L166r2.json",
+        "sha256": "6aafddd551b682015cd496583cd79e8db30d0f8bb34917e1a6143978f63e7fcd",
+        "bytes": 79154,
+        "driveFileId": "1Q5omrRTr6KoMR3uXzKZtfGbK9HBSxn8r",
+        "receiptFile": "LEAN-47-4061.00-L166r2-receipt.json",
+        "receiptSha256": "f74a7e5aaf52bbfd70502b745628db3ef40a98421461db8cda9efd93aaa30b66",
+        "receiptDriveFileId": "1cHaX57G5ZzxHl2OK0Y2v_89iJdK_Fmna"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L166",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-4061.00-L166r2-reviewer-sonnet-L166.json",
+        "sha256": "7103130de9f3364ada129f1aa9f940b47a596a04780a79b4d828901ba2d25bb2",
+        "branchPath": "reviews/LEAN/REVIEW-47-4061.00-L166r2-reviewer-sonnet-L166.json",
+        "driveFileId": "1PX3DgVbxlBfs2HJbNeF-5vX2IlREvTLE",
+        "receiptSha256": "88a564223284e75aad64079ca9da27b1cbc5d8737749731ab2500bade533b834",
+        "receiptDriveFileId": "1J4hZew7980aTQAuLJ-FAqpzqVS9Ipyiy",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.2, relevance.csv:757). The r1 payload (LEAN-47-4061.00-L166.json, sha256 7e41ba6cb6a24e449c68721b20c9c1deb66c4ecdd42d4a2093fca2f9c160ff3b, by author-L166, not certified and not uploaded) passed review first time with five minor findings. Why r2: rows 13659 and 13661 said 'which machine worked on which job' is not held, without saying that a machine can be booked as its own unlinked booking; the other r1 minors concerned this batch's follow-up amendments (PUBLIC-BODY-SCOPE lacking the L165 cross-reference, WORK-ORDER point (2) not naming L042, L114 and S3-E6-HSSE-IPC-SERVER, PERMIT-TO-WORK not naming L097 point (4) and L111 point (4) as its base) and an optional scope note. The r2 change (revision {of L166, r 2}, pin unchanged at 144513cbcc): rows 13659 and 13661 now say a machine can be a Service with no staff member, which the server treats as the resource and refuses overlaps for (apps/server/src/modules/bookings/bookings.service.ts:1371-1373); it is bookable from the public booking page (apps/web/src/app/book/[slug]/page.tsx:966) but not from the Bookings page form, which needs a staff member (apps/web/src/app/app/bookings/components/booking-form.tsx:245; apps/web/src/app/app/bookings/page.tsx:415); it is then a second, unlinked booking (L069 amendment point (2) of research draft FU-ATLAS-WORK-ORDER), so both rows stay missing; follow-up file references now name followups-r2.json. Ratings are unchanged. The dossier rates a small private track contractor on plant, port, quarry and pit track (trade practice UNVERIFIED); a public railway's own track work goes to FU-ATLAS-PUBLIC-BODY-SCOPE, and no railway or authority is named. The same reviewer rechecked r2 (flattened-key diff against r1 by script, on KEYFLOWOS 144513cbcc; only batch and authorSession, notes.priorReview, revision, timing.r2Utc, the follow-up file renames and the 13659 and 13661 product text differ; the four booking cites read true) and passed it. Rated set: all 26 tasks (task_statements.csv:14473-14498): 21 Core and 5 Supplemental. Gaps (from the r2 dossier): 0 covered; 0 partial; 26 missing (13645, 13643, 13656, 13648, 13655, 13653, 13649, 13646, 13651, 13661, 13644, 13647, 13657, 13654, 13660, 13652, 13658, 20798, 13663, 13665, 13664, 13650, 13667, 13659, 13662, 13666). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L166r2 (the r1 payload declared author-L166), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-4061.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (rows 13659 and 13661 omitting the staff-less Service booking; the PUBLIC-BODY-SCOPE, WORK-ORDER and PERMIT-TO-WORK amendment overlaps and cross-references) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog. Its fifth, optional minor (a privately owned railway's own crews) produced no dossier change.",
+          "Reviewer note on r2: all five r1 minors addressed; nothing else changed. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-4061.00-L166-reviewer-sonnet-L166.json",
+          "result": "PASS",
+          "sha256": "f2a401532eca871ace25f8c0228d336dfb9b155e45612af4bf16769d53d3ba16",
+          "payloadSha256": "7e41ba6cb6a24e449c68721b20c9c1deb66c4ecdd42d4a2093fca2f9c160ff3b",
+          "branchPath": "reviews/LEAN/REVIEW-47-4061.00-L166-reviewer-sonnet-L166.json",
+          "driveFileId": "1tB7g9DnD6Jc5z7nivWmf-gFebZ_Qialv",
+          "receiptSha256": "01cad18be1663bde85f6b60bc2b8a7212fd26b0203c865cf3fb84f9722fcfe9d",
+          "receiptDriveFileId": "1Dv9mP_w7GKGcy-28gSulPP6LjfAnnLTi",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-4061.00-L166r2-reviewer-sonnet-L166.json",
+          "result": "PASS",
+          "sha256": "7103130de9f3364ada129f1aa9f940b47a596a04780a79b4d828901ba2d25bb2",
+          "payloadSha256": "6aafddd551b682015cd496583cd79e8db30d0f8bb34917e1a6143978f63e7fcd"
+        }
+      }
+    },
+    {
+      "id": "47-5071.00",
+      "title": "Roustabouts, Oil and Gas",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L166r2",
+      "authorBatch": "L166",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-5071.00-L166r2.json",
+        "sha256": "deeb7b9ca483648d43266699ec5f20281c422460ec732db43c03782879a8784d",
+        "bytes": 61431,
+        "driveFileId": "1Qpf9MM8bycmoPjgQNhbZYSO__oYgP69i",
+        "receiptFile": "LEAN-47-5071.00-L166r2-receipt.json",
+        "receiptSha256": "035f77ce103949b4eb469d13c6332b926fc7512438d60b7938ace48eeca39ad7",
+        "receiptDriveFileId": "1H1PPu9wHxTf7gkIky5zafxaj0FGIcWf9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L166",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-5071.00-L166r2-reviewer-sonnet-L166.json",
+        "sha256": "bc9a32974dfc2bea85eab2572e568a1e217ce3cb43db0f51ca5e869bdebbd5d4",
+        "branchPath": "reviews/LEAN/REVIEW-47-5071.00-L166r2-reviewer-sonnet-L166.json",
+        "driveFileId": "1hZnEmyIIO-3uK7BOu-q2q8xJXFOe-nka",
+        "receiptSha256": "994436c9d2159d1682cbe2171b141a682ebcc99acdddae9818e28a97a78c8d62",
+        "receiptDriveFileId": "1Tx6C6ULFcsloHU_bM0BVnL5OdOXatlFH",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.2, relevance.csv:773). The r1 payload (LEAN-47-5071.00-L166.json, sha256 05a844e818552771e187b101babac3198314a45c0108eb7313705372a7d2b322, by author-L166, not certified and not uploaded) passed review first time with three minor findings (two on this batch's INCIDENT and WORK-ORDER amendments, one on the Asset Registry needing no change). The r2 change (revision {of L166, r 2}, pin unchanged at 144513cbcc) is only the batch name and authorSession (L166r2), notes.priorReview, timing.r2Utc and the follow-up file references (followups.json now followups-r2.json); ratings and every other row are unchanged. Rated for a small oil field services contractor supplying crews at day rates to well operators (trade practice UNVERIFIED); no oil and gas regulator, law or standard is named. The same reviewer rechecked r2 (flattened-key diff against r1 by script, on KEYFLOWOS 144513cbcc) and passed it. Rated set: all 13 tasks (task_statements.csv:14743-14755): 8 Core and 5 Supplemental. Gaps (from the r2 dossier): 0 covered; 0 partial; 13 missing (7112, 7116, 7119, 20145, 23978, 7113, 7115, 23979, 7121, 7120, 7111, 7117, 7122). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L166r2 (the r1 payload declared author-L166), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-5071.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the INCIDENT amendment's notified-parties point overlapping L084 point (2) and L115 point (4); the WORK-ORDER amendment not naming L042, L114 and S3-E6-HSSE-IPC-SERVER) were repaired in followups-r2.json and stay in the r1 PASS review as backlog; its third minor (BusinessAsset status and metadata not exposed) needed no change.",
+          "Reviewer note on r2: both r1 minors that asked for change are addressed; no other content changed. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-5071.00-L166-reviewer-sonnet-L166.json",
+          "result": "PASS",
+          "sha256": "0887bd90a4e4c1081127d1fa30a0fad8d0079fb3a3e6768b0b3e7de87685cdd0",
+          "payloadSha256": "05a844e818552771e187b101babac3198314a45c0108eb7313705372a7d2b322",
+          "branchPath": "reviews/LEAN/REVIEW-47-5071.00-L166-reviewer-sonnet-L166.json",
+          "driveFileId": "16I0JDqN97nI9M9Fg2v6j1Zu8RvTIC7R5",
+          "receiptSha256": "a098f51501c367b24dc62da332a3367ba46ccc02da465e64fceed10073233ee4",
+          "receiptDriveFileId": "1y7OhzLQi97MnTFbpUeJx114w_TCyaoXE",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-5071.00-L166r2-reviewer-sonnet-L166.json",
+          "result": "PASS",
+          "sha256": "bc9a32974dfc2bea85eab2572e568a1e217ce3cb43db0f51ca5e869bdebbd5d4",
+          "payloadSha256": "deeb7b9ca483648d43266699ec5f20281c422460ec732db43c03782879a8784d"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L166-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L166; supersedes followups.json)",
+    "sha256": "f95948314d538d4c8956e4379ce8b054894a1311ff423fb01bb1f2b6a9367d98",
+    "driveFileId": "1apL09jNKkJeUeP2cyYM-_xT4p_zVnQIz",
+    "receiptSha256": "3e3c9db149cd9059a4ae5c3e516ade6c1a697c0fcfc0a299c5fdeef236303140",
+    "receiptDriveFileId": "1d6uI4TrPteqzx2d1f1nEGKuPWlwuGeSu",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and FOUR AMENDMENTS, accepted by the reviewer: (a) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L165 amendments) adds a public railway's or transit body's own track work; its point (1), a private contractor working track for a public railway, is the same contractor question as point (1) of the L163 (lean-L163/followups-r3.json) and L165 (lean-L165/followups-r2.json) amendments, so one ruling can answer all three; (b) research draft FU-ATLAS-WORK-ORDER, shared by both dossiers: a line as the unit worked on, located along its length with its switches; a patrol or line walk whose new part is the defect or leak located along a line, the report to the track or line owner and the repair linked back, building on the L042 FU-ATLAS-ROUTINE-CHECKLIST amendment (timed rounds), the L114 WORK-ORDER amendment and planned S3-E6-HSSE-IPC-SERVER (PROGRAMME-PLAN-001.json:6725, todo); and track readings against the owner's limits; (c) FU-ATLAS-PERMIT-TO-WORK (L097), with L097 point (4) and L111 point (4) as its base, adding a section closed to movements, lookouts posted, a fit-for-traffic declaration with any limit left, and an overrun; (d) FU-ATLAS-INCIDENT (L003), a spill or release at a client's site (release kind, quantity, response, recovery, waste, cause and repair), with the r1 notified-parties point withdrawn as overlapping L084 point (2) and L115 point (4). No railway authority, oil and gas regulator, law or standard is named.",
+      "followups-r2.json (author-L166r2) supersedes the r1 followups.json (sha256 feaa0d0be2668c4bf86e7be4d474d5b2553b4f78f94140369455d457c6e95c68) and is recorded as LEAN-L166-followups.json; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 144513cbcc (origin/main at writing, PR #586). r1 payload sha256: 47-4061.00 7e41ba6cb6a24e449c68721b20c9c1deb66c4ecdd42d4a2093fca2f9c160ff3b, 47-5071.00 05a844e818552771e187b101babac3198314a45c0108eb7313705372a7d2b322; r1 followups.json feaa0d0be2668c4bf86e7be4d474d5b2553b4f78f94140369455d457c6e95c68."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:757 and :773); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review with minors and were corrected as r2 (each r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified.",
+    "Authors: author-L166 (r1 payloads and followups.json) and author-L166r2 (as each r2 payload and followups-r2.json declares authorSession); reviewer reviewer-sonnet-L166 (claude-sonnet-5-5); recorder recorder-L166. No session is two of these.",
+    "47-4061.00: 26 rows (21 Core, 5 Supplemental); 0 partial, 26 missing; a public railway's own track work goes to FU-ATLAS-PUBLIC-BODY-SCOPE. 47-5071.00: 13 rows (8 Core, 5 Supplemental); 0 partial, 13 missing.",
+    "No new follow-up row and FOUR AMENDMENTS, accepted by the reviewer: (a) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L165 amendments) adds a public railway's or transit body's own track work; its point (1), a private contractor working track for a public railway, is the same contractor question as point (1) of the L163 (lean-L163/followups-r3.json) and L165 (lean-L165/followups-r2.json) amendments, so one ruling can answer all three; (b) research draft FU-ATLAS-WORK-ORDER, shared by both dossiers: a line as the unit worked on, located along its length with its switches; a patrol or line walk whose new part is the defect or leak located along a line, the report to the track or line owner and the repair linked back, building on the L042 FU-ATLAS-ROUTINE-CHECKLIST amendment (timed rounds), the L114 WORK-ORDER amendment and planned S3-E6-HSSE-IPC-SERVER (PROGRAMME-PLAN-001.json:6725, todo); and track readings against the owner's limits; (c) FU-ATLAS-PERMIT-TO-WORK (L097), with L097 point (4) and L111 point (4) as its base, adding a section closed to movements, lookouts posted, a fit-for-traffic declaration with any limit left, and an overrun; (d) FU-ATLAS-INCIDENT (L003), a spill or release at a client's site (release kind, quantity, response, recovery, waste, cause and repair), with the r1 notified-parties point withdrawn as overlapping L084 point (2) and L115 point (4). No railway authority, oil and gas regulator, law or standard is named.",
+    "followups-r2.json (author-L166r2) supersedes the r1 followups.json (sha256 feaa0d0be2668c4bf86e7be4d474d5b2553b4f78f94140369455d457c6e95c68) and is recorded as LEAN-L166-followups.json; followupsPayload of both r2 reviews names it. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit 144513cbcc (origin/main at writing, PR #586). r1 payload sha256: 47-4061.00 7e41ba6cb6a24e449c68721b20c9c1deb66c4ecdd42d4a2093fca2f9c160ff3b, 47-5071.00 05a844e818552771e187b101babac3198314a45c0108eb7313705372a7d2b322; r1 followups.json feaa0d0be2668c4bf86e7be4d474d5b2553b4f78f94140369455d457c6e95c68."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 330,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A180-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 332
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

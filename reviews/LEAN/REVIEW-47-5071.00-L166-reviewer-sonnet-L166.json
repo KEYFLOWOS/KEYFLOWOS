@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L166",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5071.00-L166.json",
+  "sha256": "05a844e818552771e187b101babac3198314a45c0108eb7313705372a7d2b322"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "feaa0d0be2668c4bf86e7be4d474d5b2553b4f78f94140369455d457c6e95c68"
+ },
+ "scope": "Roustabouts, Oil and Gas 47-5071.00, tier B, 13 rows, plus the L003 FU-ATLAS-INCIDENT amendment and the shared WORK-ORDER amendment in followups.json",
+ "checked": "Hashes of both payloads and followups.json matched the brief before any check. lean_check printed LEAN_OK. origin/main fetched, still 144513cbcc22 (the author's pin); a git archive of it read, nothing checked out in /home/user/KEYFLOWOS or /home/user/atlas; git diff --name-only f5039c63dc..144513cbcc lists 14 files, none cited. 47-5071.00: O*NET by script against the pinned CSVs: 13 tasks at task_statements.csv:14743-14755 (8 Core, 5 Supplemental, Incumbent, 08/2023), every Task ID, text, IM value and both row numbers, the 'above N' ranks and the 7113/7115 tie, IM rows spaced 9 from 129384 to 129492, occupation_data.csv:773, no emerging_tasks row, relevance.csv:773 (41.2, B, inventory_procurement). Tools: all 17 software rows 29342-29358 listed, element counts (2 ERP, 2 Inventory, 2 Operating system and the rest), the 8 Hot Technology rows with their row numbers, 0 In Demand, the 6 chosen and 11 left-out rows partition the 17 exactly. Recount by script: 13 missing, 0 partial, 0 covered, 13 M12. Rating rule and reverse check: the leak walk 20145 follows the later certified L108r2 13814 and L161r2 23472 (missing) rather than L075r3 23581 and L101r2 4297 (partial), which the row states; 7116 repair vs L056 21278 and L097r2 15823 oversight; 7119 vs L158r2 23494 and L131r2 24054; 7111 vs L107r2 11166; 7112 vs L132r2 7080; 7116 vs L117r2 2996; 7113 vs L117r2 2995 and L161r2 23487; 7115 vs L130r2 11839 and L140r2 9856; 23978 and 7117 vs L111 11855: all precedent statuses exist and match. Search counts rerun on the 858,423-line corpus: 0 for roustabout, oil and gas/oilfield, petroleum, derrick, rig, wellhead/well site/well pad, crane, winch, roughneck, drill floor/rig floor, bail, ditch and tongs; oil 3, flow lines 9, casing/tubing 6, boiler 4, barrel 2, spill 12, each hit read and described truly (essential oil fixtures, animated graphics, letter case, boilerplate, barrel exports, overnight business-hours spillover); pipeline 511 and leak 137 are not claimed from. Doc line counts 0 for oil and gas, oilfield, petroleum, roustabout, derrick and spill in BUILD-MAP, WORK-LEDGER and PROGRAMME-PLAN; the onboarding matcher replayed for the 8 oil field phrases, all to Consulting. All path:line cites resolved by script and the key ones read, including the Incident Report Template (document-taxonomy.ts:282) generated from Settings > Business profile > Outputs (outputs-tab.tsx:213) at operations write (the owner has it, the Staff preset does not, and the roustabout role does not use it), Asset Registry, quotes, Complete button, review email, refunds and approval levels (nine types, as stated); no role uses the document generator without operations write; ownedEvents booking. and quote. have real emitters; no regulator, environmental, spill or safety law, permit regime or standard is named anywhere (grep). Absolute-word sentences extracted by script and checked, including no ticket or sign-off record, no stop-work step, spill hits in code are overnight spillover only, no job/booking/contact field on DocumentInstance, no stock written from bookings, 'none of which names a line or a point along it'. Follow-ups: INCIDENT amendment is new (no earlier INCIDENT amendment or row names a spill or release: scripted search of 265 followups files, rows and every amends* list); WORK-ORDER amendment shared with 47-4061.00 (line as unit, patrol or line walk, readings); referenced L132 (points 1 and 2), L024 (points 1 and 3), L064, L131 and L111 PERMIT-TO-WORK (locate, point 2), L061 and L111 SITE-DIARY, L003 EQUIPMENT-REGISTER with L017 and L041, L001 BILL-PAY-APPROVAL and L031 exist in the batch and file named and say what is claimed.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "INCIDENT amendment point (4), who was told and when with the client's acknowledgement: the L084 amendment (reportable flag, authority, date and reference) and the L115 amendment point (4) (an add-only timeline of messages relayed, to whom, how and by whom) already hold the notified-parties shape. The new content is the spill or release as an incident kind with what, where, quantity, recovery and waste, which is not in any earlier INCIDENT amendment (confirmed by script).",
+   "fix": "Cite L084 point (2) and L115 point (4) as the shape for point (4) and keep the release kind, quantity, recovery and waste as the new part."
+  },
+  {
+   "severity": "minor",
+   "text": "WORK-ORDER amendment point (2) as applied to a flow-line walk: the L042 ROUTINE-CHECKLIST timed rounds with findings, the L114 findings-to-recommended-work binding and planned S3-E6-HSSE-IPC-SERVER (PROGRAMME-PLAN-001.json:6725, todo) are not named; the new part is the leak located along a line, made safe, reported and repaired.",
+   "fix": "Cite L042, L114 and the planned item in the shared amendment."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 7116 and 23979 say the business's own units hold no hours, faults or service history; BusinessAsset also has a status (ACTIVE, PENDING, EXPIRED, ARCHIVED) and a metadata Json the panel does not expose. The claim stands for what a user can reach.",
+   "fix": "None required."
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L166",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f95948314d538d4c8956e4379ce8b054894a1311ff423fb01bb1f2b6a9367d98"
+ },
+ "result": "PASS",
+ "payload": {
+  "file": "LEAN-47-5071.00-L166r2.json",
+  "sha256": "deeb7b9ca483648d43266699ec5f20281c422460ec732db43c03782879a8784d"
+ },
+ "scope": "47-5071.00 r2 delta",
+ "checked": "Delta recheck only. Hashes of both r2 payloads and followups-r2.json matched before any check; lean_check printed LEAN_OK on both; origin/main unchanged for cited files (read with git show 144513cbcc). Flattened-key diff of r1 against r2 by script. 47-5071.00 r2: changed keys are batch and authorSession, notes.priorReview (matches my r1 review file and hash), revision, timing.r2Utc, and the strings approvals[2], productGapsNote, productGaps[3,4,10] followUp and records[4] basis renamed to followups-r2.json. Ratings (13 missing), O*NET facts, tools, roles, approvals, events, licensing and counts are identical to r1. The shared WORK-ORDER amendment now cites L042, L114 and S3-E6-HSSE-IPC-SERVER (verified in their files and PROGRAMME-PLAN-001.json:6725) and states the new part (the leak located along a line, reported to the line owner, repair linked); the INCIDENT amendment keeps the release kind, quantity, response, recovery, waste, cause and repair and cites L084 point (2) and L115 point (4) for who was told, both verified. Every followups-r2.json reference in the dossier resolves to followups-r2.json, which contains the named amendments. No new absolute claim beyond 'this amendment adds only ...' about its own content, which matches the text.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Both r1 minors that asked for change are addressed; the third (asset metadata) needed none.",
+   "fix": "None."
+  }
+ ]
+}

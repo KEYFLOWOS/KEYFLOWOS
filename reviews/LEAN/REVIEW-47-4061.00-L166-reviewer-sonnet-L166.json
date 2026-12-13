@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L166",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4061.00-L166.json",
+  "sha256": "7e41ba6cb6a24e449c68721b20c9c1deb66c4ecdd42d4a2093fca2f9c160ff3b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "feaa0d0be2668c4bf86e7be4d474d5b2553b4f78f94140369455d457c6e95c68"
+ },
+ "scope": "Rail-Track Laying and Maintenance Equipment Operators 47-4061.00, tier B, 26 rows, plus the L033 PUBLIC-BODY-SCOPE, research WORK-ORDER and L097 PERMIT-TO-WORK amendments in followups.json",
+ "checked": "Hashes of both payloads and followups.json matched the brief before any check. lean_check printed LEAN_OK. origin/main fetched, still 144513cbcc22 (the author's pin); a git archive of it read, nothing checked out in /home/user/KEYFLOWOS or /home/user/atlas; git diff --name-only f5039c63dc..144513cbcc lists 14 files, none cited. 47-4061.00: O*NET by script against the pinned CSVs: 26 tasks at task_statements.csv:14473-14498 (21 Core, 5 Supplemental, Incumbent, 08/2026), every Task ID, text, IM value and both row numbers, the 'above N' ranks of all 26 and the tie order, the IM-row spacing of 9, the 3 software rows 29225-29227 (2 Hot Technology, 0 In Demand), occupation_data.csv:757, no emerging_tasks row, relevance.csv:757 (41.2, B, team_scheduling). Recount by script: 26 missing, 0 partial, 0 covered, 26 M12. Rating rule: each of the 26 rows is a physical track or machine act, a patrol on foot, an operator's own reading, or specification reading, and none is a record or schedule duty; the precedent rows named (L162r2 4804 and 4797, L140r2 9860 and 9856, L130r2 11830 and 11839, L125r2 22822, L101r2 4298 and 4297, L056 21278, L097r2 15823, L131r2 11544, L155r2 8290) each exist in the certified payloads with the status stated; L165 47-4051.00 rates its patrol and report rows missing, consistent. Search counts rerun on the 858,423 lines of git grep -I -n -e . (pathspec and exclusions as stated, content-only matching): 0 for railcar, sleeper/crosstie, ballast, fishplate/tie plate, turnout, frog, chainage/milepost, locomotive/rolling stock/siding, quarr, grinder and adz; rail 33; weld 1; spikes 16; tamp 10; gauge 22; mine 51; each of the 33, 1, 16, 10 and 22 hits read and described truly. BUILD-MAP, WORK-LEDGER and PROGRAMME-PLAN line counts 0 for railway, railroad and ballast; WORK-LEDGER 106, 361 and 171 rows, rail 3 rows all the navigation rail; the onboarding matcher replayed in Python for the 7 rail phrases, all fall to Consulting with keyword lists at the cited lines. Every path:line cite (118 in the two dossiers and followups, 64 files) resolved by script and the key ones read: roles and Staff preset (team/page.tsx:113-126), operations write for the generator and for deciding approvals, approval filing levels (approval-request.service.ts:15-25), Gmail, quotes, refunds with no approval step, Complete button, 42-day rebook, review-request email gated only on a contact email, invoice link at bookings.service.ts:1012 and 2555, BusinessAsset fields and the 30-day asset.expiring_soon reminder, stock and Free plan warehouses 0 (plans.ts:357), six adjustment reasons, v1-modules keys time_tracking, fixed_assets, projects, procurement, suppliers, portal and connectors all defer-v1plus and described as deferred, not as coverage; ownedEvents booking. and quote. have real emitters and bridge patterns (event-emitter-flow-bridge.service.ts:32 and 76) and calendar_event. does not match /^calendar\\./. Absolute-word sentences: 93 sentences with no, only, none, nothing, cannot, never or nor extracted by script and the claim-bearing ones checked, including: no upload filed against a contact, booking or quote (v1 uploads list is hedged 'include ... not a complete list' and agrees with L011), no stock movement written in the bookings module (0 lines by script), DocumentInstance has no job/booking/contact field, Expense has no asset field, crew is one booking per member, Free plan no warehouse, refund has no approval step, no named railway authority, law or standard anywhere (grep). Follow-ups: the three amendments checked against WORK-LEDGER and every followups*.json in lean-L* (265 files, rows and every amends* list, including the non-standard amends keys); each referenced follow-up (L064, L069, L057, L024 WORK-ORDER; L061 and L111 SITE-DIARY; L001 SERVICE-CONSUMPTION and BILL-PAY-APPROVAL; L003, L017, L041 EQUIPMENT-REGISTER; L092 MAINTENANCE-PLAN; L011 RECORD-FILING; L097 PERMIT-TO-WORK; L110 ESTIMATE-BUILDUP; L031 INDUSTRY-MATCH-SUBSTRING) exists in the batch and file named and says what is claimed; PUBLIC-BODY-SCOPE credits L033, WORK-ORDER the research draft, PERMIT-TO-WORK L097.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "followups.json PUBLIC-BODY-SCOPE amendment: draftBatch lists the L033 row with amendments up to L163 but omits the L165 highway-maintenance amendment (lean-L165/followups-r2.json), whose point (1) asks the same question (a private contractor working under contract for a public body, rated on its front office only), so one ruling can answer parking, roads and rail. The railway addition itself is new (no earlier amendment names a railway, confirmed by script).",
+   "fix": "Add L165 to the draftBatch list and say in point (1) that it is the same question as L163 point (1) and L165 point (1)."
+  },
+  {
+   "severity": "minor",
+   "text": "WORK-ORDER amendment point (2), a patrol or line walk with defects by location: the claim that no earlier amendment names a patrol is true by keyword, but the L042 amendment of FU-ATLAS-ROUTINE-CHECKLIST already gives timed rounds with checkpoints, time walked, who, findings and action taken, the L114 WORK-ORDER amendment turns findings into recommended work, and planned S3-E6-HSSE-IPC-SERVER (PROGRAMME-PLAN-001.json:6725) holds inspections and findings. What is new is the defect located along a line, the report to the track owner and the repair linked back.",
+   "fix": "Cite L042, L114 and the planned item in point (2) and state the new part as the line location, the third-party report and the repair link."
+  },
+  {
+   "severity": "minor",
+   "text": "PERMIT-TO-WORK amendment: L097 point (4) already has hand-back and cancellation with times and names, and the L111 amendment point (4) has permission from the owner of what is worked on with its conditions and traffic management. The new parts (section closed to movements, lookouts, hand-back declared fit with a limit left, overrun) stand, but the overlap is not named.",
+   "fix": "Name L097 point (4) and L111 point (4) as the base and list the new parts as additive."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 13659 and 13661 say 'which machine worked on which job' is not held. A machine can be a Service with no staff member, bookable from the public booking pages only, and the in-app form needs a staff member (booking-form.tsx:245); the L069 point (2) text the row cites says the machine is then a second, unlinked booking. The dossier does not say so.",
+   "fix": "Add that a machine can be booked as its own unlinked booking, as L069 point (2) states."
+  },
+  {
+   "severity": "minor",
+   "text": "Scope framing is sound (private contractor on plant, port and quarry track rated; a public railway's own track work sent to PUBLIC-BODY-SCOPE, no authority named, T&T existence UNVERIFIED). O*NET's 'regular railroad service' could also be a privately owned railway; the dossier speaks only of public ones.",
+   "fix": "Optional: say a privately owned railway's own crews are the owner's own work, not a contractor's."
+  }
+ ]
+}
