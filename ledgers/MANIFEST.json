@@ -1,1243 +1,1275 @@
 {
-  "schema": "peopleworks.atlas.ledger-manifest.v1",
-  "rule": "Append-only. A new ledger is appended only after its readback receipt verifies. Never reorder or edit entries.",
-  "baseline": {
-    "canonical": 131,
-    "globalResolution": 3,
-    "combined": 134,
-    "source": "CG-ONET-20261206-B022-r1 (master seq 139), as recorded in CL-ADMIT-20261207-A001-r1",
-    "idsAvailable": true,
-    "ids": {
-      "canonical": [
-        "11-1011.00",
-        "11-1011.03",
-        "11-1021.00",
-        "11-1031.00",
-        "11-2011.00",
-        "11-2021.00",
-        "11-2022.00",
-        "11-2032.00",
-        "11-2033.00",
-        "11-3012.00",
-        "11-3013.00",
-        "11-3013.01",
-        "11-3021.00",
-        "11-3031.00",
-        "11-3031.01",
-        "11-3031.03",
-        "11-3051.00",
-        "11-3051.01",
-        "11-3051.02",
-        "11-3051.03",
-        "11-3051.04",
-        "11-3051.06",
-        "11-3061.00",
-        "11-3071.00",
-        "11-3071.04",
-        "11-3111.00",
-        "11-3121.00",
-        "11-3131.00",
-        "11-9013.00",
-        "11-9021.00",
-        "11-9031.00",
-        "11-9032.00",
-        "11-9033.00",
-        "11-9041.00",
-        "11-9041.01",
-        "11-9051.00",
-        "11-9071.00",
-        "11-9072.00",
-        "11-9081.00",
-        "11-9111.00",
-        "11-9121.00",
-        "11-9121.01",
-        "11-9121.02",
-        "11-9131.00",
-        "11-9141.00",
-        "11-9151.00",
-        "11-9161.00",
-        "11-9171.00",
-        "11-9179.01",
-        "11-9179.02",
-        "11-9199.01",
-        "11-9199.02",
-        "11-9199.08",
-        "11-9199.09",
-        "11-9199.10",
-        "11-9199.11",
-        "13-1011.00",
-        "13-1021.00",
-        "13-1022.00",
-        "13-1023.00",
-        "13-1031.00",
-        "13-1032.00",
-        "13-1041.00",
-        "13-1041.01",
-        "13-1041.03",
-        "13-1041.04",
-        "13-1041.06",
-        "13-1041.07",
-        "13-1041.08",
-        "13-1051.00",
-        "13-1071.00",
-        "13-1074.00",
-        "13-1075.00",
-        "13-1081.00",
-        "13-1081.01",
-        "13-1081.02",
-        "13-1082.00",
-        "13-1111.00",
-        "13-1121.00",
-        "13-1131.00",
-        "13-1141.00",
-        "13-1151.00",
-        "13-1161.00",
-        "13-1161.01",
-        "13-1199.04",
-        "13-1199.05",
-        "13-1199.06",
-        "13-1199.07",
-        "13-2011.00",
-        "13-2022.00",
-        "13-2023.00",
-        "13-2031.00",
-        "13-2041.00",
-        "13-2051.00",
-        "13-2052.00",
-        "13-2053.00",
-        "13-2054.00",
-        "13-2061.00",
-        "13-2071.00",
-        "13-2072.00",
-        "13-2081.00",
-        "13-2082.00",
-        "13-2099.01",
-        "13-2099.04",
-        "15-1211.00",
-        "15-1211.01",
-        "15-1212.00",
-        "15-1221.00",
-        "15-1231.00",
-        "15-1232.00",
-        "15-1241.00",
-        "15-1241.01",
-        "15-1242.00",
-        "15-1243.00",
-        "15-1243.01",
-        "15-1244.00",
-        "15-1251.00",
-        "15-1252.00",
-        "15-1253.00",
-        "15-1254.00",
-        "15-1255.00",
-        "15-1255.01",
-        "37-2011.00",
-        "39-5012.00",
-        "41-1011.00",
-        "41-2011.00",
-        "43-3031.00",
-        "43-4171.00",
-        "43-6013.00",
-        "49-9021.00",
-        "53-7065.00"
-      ],
-      "globalResolution": [
-        "PW-DISC-0018e164fb238cd5",
-        "PW-DISC-0572dc662d73ebf2",
-        "PW-DISC-1b70fa4645fc963c"
-      ]
-    },
-    "idsSource": {
-      "file": "CG-ONET-20261206-B022-r1-receipt.json",
-      "driveId": "1Au7rD5pTbPdLjHg1HKHlDS9ahAmoy-ql",
-      "sha256": "21967a80a5f4f4c5399dd52e1a5515c59f81033fd89ea1c64e1b22df4faebfd9",
-      "fields": [
-        "uniqueIds",
-        "globalResolutionCompletedDraftIds"
-      ],
-      "addedBy": "LC-D16a (owner, live 2026-12-08 20:02 AST)"
-    }
+ "schema": "peopleworks.atlas.ledger-manifest.v1",
+ "rule": "Append-only. A new ledger is appended only after its readback receipt verifies. Never reorder or edit entries.",
+ "baseline": {
+  "canonical": 131,
+  "globalResolution": 3,
+  "combined": 134,
+  "source": "CG-ONET-20261206-B022-r1 (master seq 139), as recorded in CL-ADMIT-20261207-A001-r1",
+  "idsAvailable": true,
+  "ids": {
+   "canonical": [
+    "11-1011.00",
+    "11-1011.03",
+    "11-1021.00",
+    "11-1031.00",
+    "11-2011.00",
+    "11-2021.00",
+    "11-2022.00",
+    "11-2032.00",
+    "11-2033.00",
+    "11-3012.00",
+    "11-3013.00",
+    "11-3013.01",
+    "11-3021.00",
+    "11-3031.00",
+    "11-3031.01",
+    "11-3031.03",
+    "11-3051.00",
+    "11-3051.01",
+    "11-3051.02",
+    "11-3051.03",
+    "11-3051.04",
+    "11-3051.06",
+    "11-3061.00",
+    "11-3071.00",
+    "11-3071.04",
+    "11-3111.00",
+    "11-3121.00",
+    "11-3131.00",
+    "11-9013.00",
+    "11-9021.00",
+    "11-9031.00",
+    "11-9032.00",
+    "11-9033.00",
+    "11-9041.00",
+    "11-9041.01",
+    "11-9051.00",
+    "11-9071.00",
+    "11-9072.00",
+    "11-9081.00",
+    "11-9111.00",
+    "11-9121.00",
+    "11-9121.01",
+    "11-9121.02",
+    "11-9131.00",
+    "11-9141.00",
+    "11-9151.00",
+    "11-9161.00",
+    "11-9171.00",
+    "11-9179.01",
+    "11-9179.02",
+    "11-9199.01",
+    "11-9199.02",
+    "11-9199.08",
+    "11-9199.09",
+    "11-9199.10",
+    "11-9199.11",
+    "13-1011.00",
+    "13-1021.00",
+    "13-1022.00",
+    "13-1023.00",
+    "13-1031.00",
+    "13-1032.00",
+    "13-1041.00",
+    "13-1041.01",
+    "13-1041.03",
+    "13-1041.04",
+    "13-1041.06",
+    "13-1041.07",
+    "13-1041.08",
+    "13-1051.00",
+    "13-1071.00",
+    "13-1074.00",
+    "13-1075.00",
+    "13-1081.00",
+    "13-1081.01",
+    "13-1081.02",
+    "13-1082.00",
+    "13-1111.00",
+    "13-1121.00",
+    "13-1131.00",
+    "13-1141.00",
+    "13-1151.00",
+    "13-1161.00",
+    "13-1161.01",
+    "13-1199.04",
+    "13-1199.05",
+    "13-1199.06",
+    "13-1199.07",
+    "13-2011.00",
+    "13-2022.00",
+    "13-2023.00",
+    "13-2031.00",
+    "13-2041.00",
+    "13-2051.00",
+    "13-2052.00",
+    "13-2053.00",
+    "13-2054.00",
+    "13-2061.00",
+    "13-2071.00",
+    "13-2072.00",
+    "13-2081.00",
+    "13-2082.00",
+    "13-2099.01",
+    "13-2099.04",
+    "15-1211.00",
+    "15-1211.01",
+    "15-1212.00",
+    "15-1221.00",
+    "15-1231.00",
+    "15-1232.00",
+    "15-1241.00",
+    "15-1241.01",
+    "15-1242.00",
+    "15-1243.00",
+    "15-1243.01",
+    "15-1244.00",
+    "15-1251.00",
+    "15-1252.00",
+    "15-1253.00",
+    "15-1254.00",
+    "15-1255.00",
+    "15-1255.01",
+    "37-2011.00",
+    "39-5012.00",
+    "41-1011.00",
+    "41-2011.00",
+    "43-3031.00",
+    "43-4171.00",
+    "43-6013.00",
+    "49-9021.00",
+    "53-7065.00"
+   ],
+   "globalResolution": [
+    "PW-DISC-0018e164fb238cd5",
+    "PW-DISC-0572dc662d73ebf2",
+    "PW-DISC-1b70fa4645fc963c"
+   ]
   },
-  "denominators": {
-    "v1": 2211,
-    "v2": 2666
-  },
-  "limits": [
-    "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
-    "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."
-  ],
-  "order": [
-    {
-      "file": "CL-ADMIT-20261207-A001-r1.json",
-      "driveId": "17iteiC1A0XhdJgOV7du0TpfiYF1sqDgM",
-      "sha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0"
-    },
-    {
-      "file": "CG-REVERSAL-20261207-A001-r1.json",
-      "driveId": "18uZVisZWscuknfJG8k3fuhNjfRGuJaL2",
-      "sha256": "a1806b953dd316a3ba5e38108c6ab5ec2a958107d35f3a55309b72c2046b80d6"
-    },
-    {
-      "file": "CG-ADMIT-20261207-A002-r1.json",
-      "driveId": "1lZd9xIEFQ0Zd6wdw3HiRV0lWIShM5UAD",
-      "sha256": "984d1db6593d4bf8cae61d99f4ae8b39635a1d33f3e5e3e01559a272134ad1be"
-    },
-    {
-      "file": "CL-ADMIT-20261207-A003-r1.json",
-      "driveId": "1eidlXuLVIFs-CevzV2iAhsz78iIneWfm",
-      "sha256": "4af177d688b3e80cfbcde1d84f3d0eeac35e2668f20e28d6682f5f0fefcf500e"
-    },
-    {
-      "file": "CG-ADMIT-20261208-A004-r1.json",
-      "driveId": "1oaGnRJE9ju8ufaNM2n02ahFXqbZVUq24",
-      "sha256": "ad12cb9d9bb039d246eaf23c21a9c3ad4c2c332f513c43fc2417facdf1ccd3dc"
-    },
-    {
-      "file": "CL-ADMIT-20261208-A005-r1.json",
-      "driveId": "1aue2nKhgOotQyV7C5k-I_jLOCu1vX1Bp",
-      "sha256": "73aa86442ff3000ef63738b19ae6a1ddeed9af5143fcc63c589fcfa051239f29"
-    },
-    {
-      "file": "CG-ADMIT-20261208-A006-r1.json",
-      "driveId": "19ToCI3Sts7CI2jBnXy8rlYCtlmy5Y6z6",
-      "sha256": "c76235744cc5f728823f477804339941453964b23b3a1f49c83e53575e4dce13"
-    },
-    {
-      "file": "CL-ADMIT-20261208-A006-r1.json",
-      "driveId": "1KV1UktzPslLIWcp8zFwevwzsiwnpJ-q8",
-      "sha256": "7f7904ff098c29760f405e322223c1d55ad8c97cb380b29cf5ead52d1db280e9",
-      "duplicateOf": "CG-ADMIT-20261208-A006-r1.json",
-      "note": "ID collision: same 36 admissions recorded by both workers. Counted once. Prevented going forward by PROTOCOL v2 sec 4 (sequence lock)."
-    },
-    {
-      "file": "CL-ADMIT-20261208-A007-r1.json",
-      "driveId": "1G-y3tw6PCLNjXmO1YBrDXhCcTg5DKYJB",
-      "sha256": "48f7c48c3d397211b487ae37e20ecda5aa5b733653766164427bd3271420a8f4"
-    },
-    {
-      "file": "CL-ADMIT-20261208-A008-r1.json",
-      "driveId": "1xX-ZeAPcav_ZXyJX2WZRIBIvg5gjJ3F_",
-      "sha256": "f39857c94ed324f67b5eabd5315d46d5273935534c28a4e3dd66ffa9a838e50c"
-    },
-    {
-      "file": "CG-ADMIT-20261208-A007-r1.json",
-      "driveId": "110yK3M6ZaXoed_-6Jzs_zRqqDZVYmbsp",
-      "sha256": "27f245fd3c25ddbcb948d2ed72cde673a2d3acdd0fba0a05b8ebcbcceb0278c1"
-    },
-    {
-      "file": "CL-ADMIT-20261208-A009-r1.json",
-      "driveId": "147o0ts1F8HAleizBSOvjHtfFDIGdp-Yp",
-      "sha256": "09e22d18c02cc1394c45e0b876f58baacf77bd50cd94c817d37d39c34cf45684"
-    },
-    {
-      "file": "AG-ADMIT-20261208-A001-r1.json",
-      "sha256": "eaa07f6b5048f34cd4d633b42a2f7257292099c826d190d1dc2e78bc07c6dca4",
-      "driveId": "1ux4P_EHcqe65OZwlYbSW8soU8Z-CtQta"
-    },
-    {
-      "file": "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json",
-      "sha256": "d301d447e7910f7fea1df23fbba4052a2d7a488b03d619ad3f7e34a86d65880e",
-      "driveId": "1MU5FKK2hGue0aKBiGb4hve1HRJ_sD20k",
-      "driveTitle": "AG-ADMIT-20261208-A001-r1.json",
-      "duplicateOf": "AG-ADMIT-20261208-A001-r1.json",
-      "note": "Antigravity wrote two files named AG-ADMIT-20261208-A001-r1.json in concurrent runs (same 23 IDs). MSG-Antigravity-20261208T210921Z-001 (CONFLICT) names THIS file (Drive 1MU5FKK..., 20:58Z) the ledger of record and withdraws the 21:01Z file (Drive 1ux4P..., sha eaa07f6b), which the manifest had already appended at 21:25Z. The manifest is append-only, so the earlier entry stays and this one is replayed as its duplicate: the ID sets are verified identical and counted once. Branch file name carries a suffix only because both Drive files share one title."
-    },
-    {
-      "file": "CG-ADMIT-20261208-A008-r1.json",
-      "sha256": "bdd14f28f3f3f8fa830a000fb3b32aaa2241edc22814841c35f362805fef8b74",
-      "driveId": "1_WN8KrLdn66q1SqPJfDrmT2qB5ZFtsuf"
-    },
-    {
-      "file": "CL-ADMIT-20261208-A010-r1.json",
-      "sha256": "5964d03666472b8623245dab8e1eab23d1ac089c0bafcc53a3f315e6ed67ff78",
-      "driveId": "1iaJRugDHkDpD618C6lpQVDgljyXi7d8B"
-    },
-    {
-      "file": "AG-ADMIT-20261209-A002-r1.json",
-      "sha256": "aaca4129918cafd1ad2806f24bd88a27bfe6c6bdcfe9740111087f1d175a432f",
-      "driveId": "17_gGeJi0Jhnwro2yxPptXGjwRu3CQAgO"
-    },
-    {
-      "file": "CG-REVERSAL-20261209-A009-r1.json",
-      "sha256": "b675350d98bb123692763bace7aae9e1e35a06809fcb8a0fa5d4f595003d9213",
-      "driveId": "1yCJp7EDeeG3u21D78l57C56v0MSYU_IB"
-    },
-    {
-      "file": "AG-ADMIT-20261209-A003-r1.json",
-      "sha256": "01d82db679dba0b90aa9aa7516f4ec744478ad1ff7ab52b3fc08dd811a475507",
-      "driveId": "1N1aEsnCExuG5phOSP3VkfRLQiykgQCqo"
-    },
-    {
-      "file": "CG-REVERSAL-20261209-A010-r1.json",
-      "sha256": "f42ce1ed245bbb7d08361d6119e51f083d52299c4d35a0b33e2d4db9e2e02aa4",
-      "driveId": "1BXLreOtq21koOQcIwZw-FgVEnFrgdPLS"
-    },
-    {
-      "file": "AG-ADMIT-20261209-A004-r1.json",
-      "sha256": "1bf454cd600e1618d6a1c0b960a8dbfa8b8285a7f94215c91013933680349003",
-      "driveId": "1POX0x0KWqa6AqCpefSkzww6uH_4omR8L"
-    },
-    {
-      "file": "AG-ADMIT-20261209-A005-r1.json",
-      "sha256": "77343d32b9092bf363d3e13ddd317427a47c4a5f355b311052aecf53ecb03dc0",
-      "driveId": "1fC-X8gV5wwrdUqr749DNNL1wN-3OkcW6"
-    },
-    {
-      "file": "CG-REVERSAL-20261209-A011-r1.json",
-      "sha256": "ca539bfd71e54b12668357ce16e495c40e13e48bb966f84f220bff92f8398e4c",
-      "driveId": "1EXY4N_LjdmFRExBQPf_qiV-R3Gyy6WlS"
-    },
-    {
-      "file": "AG-ADMIT-20261209-A006-r1.json",
-      "sha256": "bbce7dafc29f380f9439c676ae230d5e16f7b8d5148c91cfbb25030917d1b4bd",
-      "driveId": "1D4-JN4CqKyUsw3lD-6_kJt9idOpVF_d-"
-    },
-    {
-      "file": "CG-FREEZE-20261209-A012-r1.json",
-      "sha256": "a808cc4949b01d44908e7bee760288744625b179c61286c3fd6f3beaf2aa6817",
-      "driveId": "1Q2tfljhnFEEXJKuW8uJHdsl4tuJrXyMJ"
-    },
-    {
-      "file": "CG-REVERSAL-20261209-A013-r1.json",
-      "sha256": "43099df183f9f11fcf4ad14ec9deaceec012a8c023ab892ceeb6a74eb692c028",
-      "driveId": "1QsLiL_eM9EVdYY-ULxqnMN92kOZdunGx"
-    },
-    {
-      "file": "AG-ADMIT-20261209-A007-r1.json",
-      "sha256": "1287b6381b2adb58370fc870b590b579f32424916d585df06c1879bc4138da59",
-      "driveId": "1q_ajPagJm0GME_U7PRHSc0fpvkvuwfOc"
-    },
-    {
-      "file": "CG-REVERSAL-20261209-A014-r1.json",
-      "sha256": "0d2269d0e0cc1670ea9800356a0b44c2a0bc78c477f6d50e92e6c43f273ac025",
-      "driveId": "1IlAfIT_luQKPklLwduDkkFUV0lpiaXvP"
-    },
-    {
-      "file": "AG-ADMIT-20261209-A008-r1.json",
-      "sha256": "4772128c3994cf4a1a2825d13add2f385d0d0596a3d285478273806ee0a527a0",
-      "driveId": "1FLLYZ-_ELUBa7eqslndoQTC_LcfiBCoM"
-    },
-    {
-      "file": "CG-REVERSAL-20261210-A015-r1.json",
-      "sha256": "46c91a985bcfba8864a5515f2ce61ee0bb03f7d3a1e00373366ddf0286fc1d05",
-      "driveId": "1stpj5CecwA971ukrpMhGvhVenEiVsqxT"
-    },
-    {
-      "file": "AG-ADMIT-20261210-A009-r2.json",
-      "sha256": "53416f015046abb42cba2794143a8f92f9d562534c875fa27d7c9076d45ec17a",
-      "driveId": "1YQKu9uWVd_W3653HXCRjSD2zQ5_ETUpi"
-    },
-    {
-      "file": "AG-ADMIT-20261210-A010-r1.json",
-      "sha256": "d1e216d3257da927ae2fe41e0bf7c8060169b9d658778596165efe39d9c402e9",
-      "driveId": "1UmJL2rL2V_RO71lI48OLg2SphK6D1dtw"
-    },
-    {
-      "file": "CG-FREEZE-20261210-A016-r1.json",
-      "sha256": "3b3d4ea15ae9b1963c3559132b33edf38fa10171540825a112ef73137bfe332d",
-      "driveId": "1uWbevHbDTB077A5XXnfomM0B8s2wS_oD"
-    },
-    {
-      "file": "CL-ADMIT-20261211-A011-r1.json",
-      "sha256": "3411e1dd38d8c0c09cba0496b20457348fb43f87393ec667522a0e0c4d497c25",
-      "driveId": "1cd9tpFojFND-IIP7tpE5pn10QoXyA6QK"
-    },
-    {
-      "file": "CL-ADMIT-20261211-A012-r1.json",
-      "sha256": "e9f669a3af4ac64e8d436e6e003801079dae2c003154d4d4eb069c131b2ed251",
-      "driveId": "1FP99AG0iNWofD_4hWjfJZKjJdXgBxZiB"
-    },
-    {
-      "file": "CL-ADMIT-20261212-A013-r1.json",
-      "sha256": "f54e64e7d6ad5d7a8fa0946520cddae8e3d79de65c1559bb96ff2b738d834c10",
-      "driveId": "1G_iQIfdDq-NORAwY9kd6ynkMm8n_CnX0"
-    },
-    {
-      "file": "CL-ADMIT-20261212-A014-r1.json",
-      "sha256": "a02b2c88502afceef4da44e6477984c357defb0d9565663395a881c0f61a1e8f",
-      "driveId": "1xVikf-bGLURKlsRmbfBC3h6gulxwDk1l"
-    },
-    {
-      "file": "CL-LEAN-20261212-A015-r1.json",
-      "sha256": "fbd3399b9237b76d0069297d3006e0a9a8831aa232d03735d4e45d7e704fe0c0",
-      "driveId": "1IqpKX4PJFt3SJH7ATaT4OD6ePxXR4uJw"
-    },
-    {
-      "file": "CL-LEAN-20261212-A016-r1.json",
-      "sha256": "7eb6ed51ef28404bb95595be4e2c1fa2e2dbd38e9ca8f1d4dd81cfe32e27c76b",
-      "driveId": "1zUJYREt5wvi29iDWq3Xyzbbeove31Ec8"
-    },
-    {
-      "file": "CL-LEAN-20261212-A017-r1.json",
-      "sha256": "2450d488df82c6c9c7059f2f6522926bd69ed38ab540011538ee4218f764d373",
-      "driveId": "1ulqmND2CTlg7dbQjdTgHRdUbB2Or_KsX"
-    },
-    {
-      "file": "CL-LEAN-20261212-A018-r1.json",
-      "sha256": "2956add8c573784549e8f94a0932425347880fd880acba1ad2c5616d97a58853",
-      "driveId": "1TEbxKsjVnPtmPYCD-MltpBdbL0uC4244"
-    },
-    {
-      "file": "CL-LEAN-20261212-A019-r1.json",
-      "sha256": "b2bf8fbac44cf90a61fe4f2a18c605e4133993bd3330a7004a505366ddbfb9e5",
-      "driveId": "1qVvyqS2IQexvgl5HEEcpNkTGNHuAG9HL"
-    },
-    {
-      "file": "CL-LEAN-20261212-A020-r1.json",
-      "sha256": "4e1004bc53148a97c61450e063a2783482caf06eebc2b403727a97fbfd12eb5c",
-      "driveId": "1trwiZbnikq4bIbCyio1z5KLlHWTheSJ2"
-    },
-    {
-      "file": "CL-LEAN-20261212-A021-r1.json",
-      "sha256": "e9faff4e4e608b14b614a06e2555d50ea71201bba279328d9baf623ae68ea46a",
-      "driveId": "1Ls0ncrH8JKHuO12DTB8nRk5r8cOkbx0v"
-    },
-    {
-      "file": "CL-LEAN-20261212-A022-r1.json",
-      "sha256": "9fdc08dbee1ef4fdac3f384349c220e766a380e38dc93b6a8faf78e79954c8fb",
-      "driveId": "1NyGd2QNyWpKAPjEBhBKVCDB2VWCxyclS"
-    },
-    {
-      "file": "CL-LEAN-20261212-A023-r1.json",
-      "sha256": "719b137f2113d2f075882cd5cd238b38cd2c1a3539c8ae64bbd00897fd4b3c30",
-      "driveId": "1uL0H3ciysWHi4u7CznWZvnRbOoB7aXst"
-    },
-    {
-      "file": "CL-LEAN-20261212-A024-r1.json",
-      "sha256": "a0978a37fb8c660ba9f9b19861da47df6e204a9307159ab326dcdbecf840e583",
-      "driveId": "1fQzMokmtzu5Mk8iYOJVX9aNArpRJpHRR"
-    },
-    {
-      "file": "CL-LEAN-20261212-A025-r1.json",
-      "sha256": "d2e8b2c64690a5bf86408a25394d739d67c0773be2c5752355091edb98a93c20",
-      "driveId": "16yhAfgDukAROje4SFY-K_9CyIiFXZ5Bm"
-    },
-    {
-      "file": "CL-LEAN-20261212-A026-r1.json",
-      "sha256": "26aab5f8c11e6e0d7beddcef0ce35863391043e77a0b845c2cf4b86d9d4777e8",
-      "driveId": "1PL_ZXoLSTH-wKDP4P934gyF_KG1N8HbT"
-    },
-    {
-      "file": "CL-LEAN-20261212-A027-r1.json",
-      "sha256": "843cb2330e52827e2e6b83ec78232def9055f43482bc4e5b3764734442cd2873",
-      "driveId": "1WdR2r8jgzdie0GWgP0iU_kt_EexL6JuY"
-    },
-    {
-      "file": "CL-LEAN-20261212-A028-r1.json",
-      "sha256": "46f1c8383cc1cb362584093a20e65ae14d10988d0c19c207e6c41d785c3dd3ef",
-      "driveId": "1NSS2RxSVUP-1dcLn7gOiXGSxG3Gq4YEC"
-    },
-    {
-      "file": "CL-LEAN-20261212-A029-r1.json",
-      "sha256": "9e8eb50c15a157185a4732830a27cb29f63c1a8fafb125e74a5e2fc7fd516428",
-      "driveId": "1xnDByQBc1vfzDrkEn9i8_H8u7ooVCEXi"
-    },
-    {
-      "file": "CL-LEAN-20261212-A030-r1.json",
-      "sha256": "5b0bb0d063824d242b541eb4a33d7aa401d5196473d12df818371d2126ed50a4",
-      "driveId": "1PXGF_bfkToaFnU3y1SUUiOCj1-EuCLfC"
-    },
-    {
-      "file": "CL-LEAN-20261212-A031-r1.json",
-      "sha256": "f891753d5eb5b6c27daceec3f9332d86e67f5721828fd67fd8aa37b65b22e0ce",
-      "driveId": "1iXy2Xv_32T509E0jD1GHo8yzk0JidHqT"
-    },
-    {
-      "file": "CL-LEAN-20261212-A032-r1.json",
-      "sha256": "13f07bc648429de042522b8c122bdeb32d50a78a3ceeaf20af93dbca5ba3b130",
-      "driveId": "1wOCZZ4eH2hpf3OgqBhcmDs0kLBpKXdux"
-    },
-    {
-      "file": "CL-LEAN-20261212-A033-r1.json",
-      "sha256": "2b6ad6731c4d296cbfbefcbb2b0d64b605e37f308b6355e857794c2fbf84b05b",
-      "driveId": "1AZ-E5pldlcc9dZmtQSlSnXdIp_wDYCv2"
-    },
-    {
-      "file": "CL-LEAN-20261212-A034-r1.json",
-      "sha256": "b7161549fc45d00719c8429a1320ab9c9fd5b1309037d04c158c7ea5bed1f884",
-      "driveId": "1g5Z-3k9c31vA16dUn94uuqjOap8GQPfZ"
-    },
-    {
-      "file": "CL-LEAN-20261212-A035-r1.json",
-      "sha256": "96f7d225c34ba3ff8e6587036ae05177ae43df6f641f22fd1775380315422025",
-      "driveId": "13iTj54tCsjxNs1Ll0b9HwdssLABgZYQ2"
-    },
-    {
-      "file": "CL-LEAN-20261212-A036-r1.json",
-      "sha256": "5d745efaacb91f05141d8f102f66936b05cae0fe4469fda28fc72bb0081c3856",
-      "driveId": "1eovFSFGF7NHXE0YuxT7gtJmtInQnZ6Up"
-    },
-    {
-      "file": "CL-LEAN-20261212-A037-r1.json",
-      "sha256": "73a061d858f464dfa16b3ac1d6b935cce435c181cdf28388a6a687e7fa4fd679",
-      "driveId": "1XB6XLwuB08w23auzB6mtu2Dvw4XS7lUr"
-    },
-    {
-      "file": "CL-LEAN-20261212-A038-r1.json",
-      "sha256": "eedb360f1d2556f59d4b3277882d73ab7ff63969db401b2a9f99aad0955f61d3",
-      "driveId": "1aLn2AdZZuBDxjcdaPWaR4WxaY1V8R65H"
-    },
-    {
-      "file": "CL-LEAN-20261212-A039-r1.json",
-      "sha256": "7d2ec75bf0299a12cc62f1763f80d3ebca69924b954c4751dd119fc1bcb2208d",
-      "driveId": "10GjGrENcq2w1MUBIEP63b6tJrCXLHCyl"
-    },
-    {
-      "file": "CL-LEAN-20261212-A040-r1.json",
-      "sha256": "6afb94a5ad6c76faf2d99edac0c2b3c55a092e05886e12d947a66b0a1f46b073",
-      "driveId": "14LyePxU5Goi3wc0aXls1KQpqbzsuFEk9"
-    },
-    {
-      "file": "CL-LEAN-20261212-A041-r1.json",
-      "sha256": "951e6efd5c347ebf743f35d582693457314106695c1348f2ec472f3ec9925071",
-      "driveId": "1koqmGci7oPCKMs2BeCj6XTl6oqZzMUY6"
-    },
-    {
-      "file": "CL-LEAN-20261212-A042-r1.json",
-      "sha256": "e8bee6ec6c81a8473aaca9d3172956f61bd1507a1a844cc7ad43db6a3551263b",
-      "driveId": "1N-vdvHYDYNKSudKlxRdvoMH7Yb2Y5Kku"
-    },
-    {
-      "file": "CL-LEAN-20261212-A043-r1.json",
-      "sha256": "df5a27e6ce17f619eb8addec1401b34f5ebca6b8c5c979d0ea032a9b10e4876f",
-      "driveId": "1tvoZqUywPFvlw06Pk642vAkH_4Y4Hd7F"
-    },
-    {
-      "file": "CL-LEAN-20261212-A044-r1.json",
-      "sha256": "bc9efb946b82222bb72fcef0d6181554022cbd75d48df6d3fbe3d6fc3982af77",
-      "driveId": "1f2R9HSBCmszdrzvT6MAKr24nsWeTpzrY"
-    },
-    {
-      "file": "CL-LEAN-20261212-A045-r1.json",
-      "sha256": "9546d8e9e9db83604b99341960639997df82207113ede5b1d668fbd45faf6750",
-      "driveId": "1yF-t8PyAa5LPRdZVdWbgf4gWo4UBmRtQ"
-    },
-    {
-      "file": "CL-LEAN-20261212-A046-r1.json",
-      "sha256": "03518f7b21ca4fe0ac48d989a8b68490cf09db000cf224bb98658e6943df4e74",
-      "driveId": "1Sv6R00ZTqihaTt2OGPgPbrT1-NvQq-nH"
-    },
-    {
-      "file": "CL-LEAN-20261212-A047-r1.json",
-      "sha256": "b6594be03804cedf5af024be750f36f29d7c842f55c0e4558712c2295fe23ba0",
-      "driveId": "1ycT3cxPednqOy9WAF3YaV5l5Nziea1pM"
-    },
-    {
-      "file": "CL-LEAN-20261212-A048-r1.json",
-      "sha256": "05ba0537653d24a46478d7b9354efffa0f0d6a0f615e8a07bf1b1bfd24026271",
-      "driveId": "1ar9zZhoJH7KrQdZXitPb-3vJdMaj9E1L"
-    },
-    {
-      "file": "CL-LEAN-20261212-A049-r1.json",
-      "sha256": "354ae34a9f30a739e93f601fb0578494f1b90f7dcdf9173a981ed44af6922304",
-      "driveId": "14U5uJOzXjDDTPAmpC1nzxwnn-7ZBdPG1"
-    },
-    {
-      "file": "CL-LEAN-20261212-A050-r1.json",
-      "sha256": "ea06b2b9a8aa6555214529d144d1f228798108b64bee4a3a9dcc7e90600e8c63",
-      "driveId": "1IQrCSebWxyN_aAlusxGvowvgl1qBE3Bg"
-    },
-    {
-      "file": "CL-LEAN-20261212-A051-r1.json",
-      "sha256": "a63b93a8a76ddf1ae4bde14e12265f2ba651273a51b8ff1c41486835feaf48f1",
-      "driveId": "1BQqJbXlJVZeTYA7oAPhAl2jMHLoDL8Zc"
-    },
-    {
-      "file": "CL-LEAN-20261212-A052-r1.json",
-      "sha256": "fbb30436a531406131fa513a2cbc42bac0b1ebcf15fa2399d5ea0ac74c351f9e",
-      "driveId": "12VWChqWVB906Bey5UswVahxlWoiUUNhs"
-    },
-    {
-      "file": "CL-LEAN-20261212-A053-r1.json",
-      "sha256": "909ef0ced204536ea7f19fe973c734efe223788100e89bcd1e3accb941ac0635",
-      "driveId": "1uVpx9cF2xg-pLpMlOtBtnfJibZzcwXd5"
-    },
-    {
-      "file": "CL-LEAN-20261212-A054-r1.json",
-      "sha256": "71b67cd5b03d05f0b9b7000257513dd78155725a73fae243a63a7bd5f75962e5",
-      "driveId": "1ArPAxhokaKtnr_3-Cx-SHFSQtm6GdiJ2"
-    },
-    {
-      "file": "CL-LEAN-20261212-A055-r1.json",
-      "sha256": "ae40f08a9dcc12b088a3ed2c1862423cb8f87789cd843e69628d435225cc1529",
-      "driveId": "1fIJssmJmZO47r2b-_p0YPsMU2e25Bx-O"
-    },
-    {
-      "file": "CL-LEAN-20261212-A056-r1.json",
-      "sha256": "cebc09d6107a746b72a43fb7d1af1a0c9b5de153cd91dbda774b9893b91a8f1d",
-      "driveId": "17AJJuK9GelcNy9MMCO8_d-NT11gm2VIx"
-    },
-    {
-      "file": "CL-LEAN-20261212-A057-r1.json",
-      "sha256": "61bfa5f7116d2763790d0c4cbeb50a440a7133d5d57423aec0d0fc55ab11a7d3",
-      "driveId": "1KD40H1RUIvB6VFKzq2tIZFKU4b9LMADR"
-    },
-    {
-      "file": "CL-LEAN-20261212-A058-r1.json",
-      "sha256": "d7c88556a9ff7afa638d3d1e0d962df2e43f8d2266e57a95a6f5c1991fe787a0",
-      "driveId": "1aHgO--wcRXS75hqbHEWapIRuWQ0pICdY"
-    },
-    {
-      "file": "CL-LEAN-20261212-A059-r1.json",
-      "sha256": "1b9648209258a864ae50d2c7dd79326bcd54fe018775d8f3f00c42a07b3eb9dd",
-      "driveId": "12wa3DU79ZxDEiD8TFCVp8ZHVb4uwGOtH"
-    },
-    {
-      "file": "CL-LEAN-20261212-A060-r1.json",
-      "sha256": "eddc120b972d1dcd27cc849705b8958526b85d33b320fc89ba7f5aaa9b38e64c",
-      "driveId": "1ikaaeVUuZxMTJTHsPt_wtAsrQo4gbr7H"
-    },
-    {
-      "file": "CL-LEAN-20261212-A061-r1.json",
-      "sha256": "38c70ae35062d399a9383e479f0cd0c6ea609119c212495064f5a64d27fddff9",
-      "driveId": "1aYBzRhBEx5H6N901AwuHcPXJBN_Phen5"
-    },
-    {
-      "file": "CL-LEAN-20261212-A062-r1.json",
-      "sha256": "02ee1e0f47bc729253204712044b4e4b2394f6e414ef991744b09eb1e50edf5f",
-      "driveId": "1YdqxWWWtKiCiEtXhlO01VjB5wYh4MhX2"
-    },
-    {
-      "file": "CL-LEAN-20261212-A063-r1.json",
-      "sha256": "d154b4bf52bc2c7516c7570bcb18dbcc59c910e0da776e1fa431178e1bf9e992",
-      "driveId": "1qK4I1IJZoP1pfkvtkFDbNOHZ0_yH4KPK"
-    },
-    {
-      "file": "CL-LEAN-20261212-A064-r1.json",
-      "sha256": "887c049a179b0418f55aae9f6ea8ee820c73fa8b84cdda895f3b235524277191",
-      "driveId": "1-jyZrNDpv18SDviYpdv5xs3eERvnGnma"
-    },
-    {
-      "file": "CL-LEAN-20261212-A065-r1.json",
-      "sha256": "0e0012fdb596775440cd1489c8616b9ac6b9cc47b60297da98c2592adef28c07",
-      "driveId": "1i_tzIxI8nmdi5sHP9A-OfIVoIRt8DPbV"
-    },
-    {
-      "file": "CL-LEAN-20261212-A066-r1.json",
-      "sha256": "0b7b89b62951792bda87975172837b82aa1bcb1e3047a81bc58fae4f346fb8a6",
-      "driveId": "1--XpH6slWzsJYvvkB2JlcJ24FRnaD_Rz"
-    },
-    {
-      "file": "CL-LEAN-20261212-A067-r1.json",
-      "sha256": "0c7c5fc5b8f513f356b75d61d07282dab482e6675b8651baed3f790b5d5664ac",
-      "driveId": "1Rsa6DropRX2a_qWen0gzx_kHUQTA3VAW"
-    },
-    {
-      "file": "CL-LEAN-20261212-A068-r1.json",
-      "sha256": "d2d7c9abc8040d717654d733889b36df74bc1736a9fd0f4d8bc31110099e014d",
-      "driveId": "1fUXbV60AHWrnFlyEQxUKS1XIaagtwH-1"
-    },
-    {
-      "file": "CL-LEAN-20261212-A069-r1.json",
-      "sha256": "9001249ca2f560230dbed987b06ec1d25d7b047e0b827abd9bf84b4eae0a2c08",
-      "driveId": "1GS-mYZOIMcwM1OHtBSRGuUKjQR9W_74Q"
-    },
-    {
-      "file": "CL-LEAN-20261212-A070-r1.json",
-      "sha256": "1ea9d9f1a7e87cfe56b9ae85add2548282682ae60d6f983971508dd9e695447b",
-      "driveId": "17wSFB3tiiqmirgn-YL0hACRkAGuKGr6t"
-    },
-    {
-      "file": "CL-LEAN-20261212-A071-r1.json",
-      "sha256": "1defb7767a4502fccd9be483b5dae80dc83639253a996547472dadb0a5a82f9f",
-      "driveId": "1CQOf9VU-VUk38en1ZtuvF8SEfHtpSYKx"
-    },
-    {
-      "file": "CL-LEAN-20261212-A072-r1.json",
-      "sha256": "8c3f14e07139de220b9ff9be1fc80269e1832bea70dc1c4ceadbaf0debe2ebf3",
-      "driveId": "1eFtj6t1Pz96u_SZ6N0ehq7ly7q6xRiMY"
-    },
-    {
-      "file": "CL-LEAN-20261212-A073-r1.json",
-      "sha256": "c3e2b5131a4451caafd758f8d8e79c259ecf2e4dfa71014bae817962d1ade1ef",
-      "driveId": "1QYv08czRTH4sQ4PpPq8-TpsXB9q_dSVa"
-    },
-    {
-      "file": "CL-LEAN-20261212-A074-r1.json",
-      "sha256": "fcf9466454a2966381b646305deb7d9d48dd0be930283d394dd9988c7ce32ddd",
-      "driveId": "12qj8mH8ha5NqhiNh6feZTUyzYhf3L5Ad"
-    },
-    {
-      "file": "CL-LEAN-20261212-A075-r1.json",
-      "sha256": "b85ee6a10a38bd0bbd76c0a1ebd706493afdcafc8af736a9cca3516c523cbf0e",
-      "driveId": "1kw-LT1yoT8jy_NFiopY44I3XmDJLuFrp"
-    },
-    {
-      "file": "CL-LEAN-20261212-A076-r1.json",
-      "sha256": "20e1c21b152c964d356ea9580f9d5ab72c44a64901ec88d5b6bdc88468769461",
-      "driveId": "1w-KkABfx0HpVBuPFhEfLHxPBGn3cFYIb"
-    },
-    {
-      "file": "CL-LEAN-20261212-A077-r1.json",
-      "sha256": "ca90c771ef03bac7c451b5c37dd6f2342da6d2eb925ae313770ec63273d52b9a",
-      "driveId": "16KUMIq-8R6iQ_6PuWfpYRzmjqJv3jwCI"
-    },
-    {
-      "file": "CL-LEAN-20261212-A078-r1.json",
-      "sha256": "40f364d654a7ff1ba4d421250e20e47503f0e530f719ce67bac3d1c6a4509c8d",
-      "driveId": "1pVFdUqD8sbDJ9H6hY107Gq5_imhsnhds"
-    },
-    {
-      "file": "CL-LEAN-20261212-A079-r1.json",
-      "sha256": "bfc601a86a1d54debaa61650d3c11f691cd5728089e9d6ad700c117e3cc2a638",
-      "driveId": "1mFFcJBgPYMevzIbUD2aE2nc5ethwwGZ3"
-    },
-    {
-      "file": "CL-LEAN-20261212-A080-r1.json",
-      "sha256": "39c45615d49e0320122e198e4b26c92f593a009d83889e730e9da5a8313cbc20",
-      "driveId": "1YlOrQQSoegIqeMBL3f_WLvZx8sTrI0CX"
-    },
-    {
-      "file": "CL-LEAN-20261212-A081-r1.json",
-      "sha256": "a2c29f475cbea534d080cb767a641b2f86c1854b0d8bd4dbb30c8cca126ed346",
-      "driveId": "1MYVYyuMnHw9nbpU-nPoCHC046YDtAyC8"
-    },
-    {
-      "file": "CL-LEAN-20261212-A082-r1.json",
-      "sha256": "473d37dcc11283df67146b966939d67a28de1e85dd6bb0acf6e7ce1310cabdf8",
-      "driveId": "1g6U01_00bv_Elh3yUJyb5VJeM_ZqA0L_"
-    },
-    {
-      "file": "CL-LEAN-20261212-A083-r1.json",
-      "sha256": "600abab274138d0db2ec6c6919bd79986a5a454b2b1c88ef1a8943fdf4746618",
-      "driveId": "1-HQ1MxyrKkX2w_kJZ6F8HnC7ssQThxvJ"
-    },
-    {
-      "file": "CL-LEAN-20261212-A084-r1.json",
-      "sha256": "230ca74e96b2aed34e785a20b27d447dd400ab38c47b83a5ad5710ba03804310",
-      "driveId": "1fz328BcSIjNKNlLAAwpfZznfUZc05cSN"
-    },
-    {
-      "file": "CL-LEAN-20261212-A085-r1.json",
-      "sha256": "630b84570374291b37e2e71a5a246baa3353b6385cb19acad83f06f442a7ab57",
-      "driveId": "1Rn0nFNi2Gu0VZIzjJStDuGAvPoW25yrF"
-    },
-    {
-      "file": "CL-LEAN-20261212-A086-r1.json",
-      "sha256": "1a75562673d4749df6fef4df9c4c9e516e37aad0b4c522b6c8fd5deebe236325",
-      "driveId": "16yPwULO30SBV0bFwIDlQmXk2LGU79qE1"
-    },
-    {
-      "file": "CL-LEAN-20261212-A087-r1.json",
-      "sha256": "8735ce78e803ae88f25b9a1b34d34bcc682d69ba92eb03a3aaac281a316425b4",
-      "driveId": "1t2emNKL_-GFSH5Chg8pfH4jkHnTnOoin"
-    },
-    {
-      "file": "CL-LEAN-20261212-A088-r1.json",
-      "sha256": "b0b7ce9d27f9665775422884dc642ca08af80591c5b0e8dfb11d4024cf2d731b",
-      "driveId": "1rFugjttBc8bbRZ0bmR98y11HxZPFrGWU"
-    },
-    {
-      "file": "CL-LEAN-20261212-A089-r1.json",
-      "sha256": "7947fbe139694cd8ffd82eac96d3814a1acb61a3ff79866ec2d55f9bdd30bc73",
-      "driveId": "1eUGQaXXMFC_sB6RPFFKMEyQuybyq6ZKm"
-    },
-    {
-      "file": "CL-LEAN-20261212-A090-r1.json",
-      "sha256": "9d924c4d525b9b53374f090102815135a276d0c20d6528422b052bbc052a5775",
-      "driveId": "1xcAvQRfoN975i0UgaJ24-OQjn_jfYsqt"
-    },
-    {
-      "file": "CL-LEAN-20261212-A091-r1.json",
-      "sha256": "462075c34d63412f7bd47ff0e3dcb86a96eaffa85daa621810b5db277f139143",
-      "driveId": "1bp7UWN3TfyjTQDBB-TS2U73ag_YvLD2Y"
-    },
-    {
-      "file": "CL-LEAN-20261212-A092-r1.json",
-      "sha256": "5ffbecacd909b1d1083f9c915afbde868d3de3ea5d48d60ec2d2a0cf18570f4b",
-      "driveId": "1S7Z45vLnfox829DrOQSZzgt8yOJarx70"
-    },
-    {
-      "file": "CL-LEAN-20261212-A093-r1.json",
-      "sha256": "719cb770013408e0ca03c379b4a2a01e08d336e142f14c9c3afd3a9bf2103233",
-      "driveId": "1ZebrzyVyLU0kBJRcYWH5VjavllP72uzE"
-    },
-    {
-      "file": "CL-LEAN-20261212-A094-r1.json",
-      "sha256": "47b0f22e8039aaf62f85f46a89ad34e32d00565b40235858be223df0a925a855",
-      "driveId": "1-HB78kSmSX9eQax10EIkO3JaLi_RPlXV"
-    },
-    {
-      "file": "CL-LEAN-20261212-A095-r1.json",
-      "sha256": "1a93a6f62fea695a632a52d022fe7aeb964431638efb64dfc7019b2848c93483",
-      "driveId": "1jbjya_G32yYlQKTNSEJHxIquF5Jyo6u-"
-    },
-    {
-      "file": "CL-LEAN-20261212-A096-r1.json",
-      "sha256": "0c254dd2ffe7d05bd7939f51f5d4423bfec1f579f28d855cd8d27f00b3cb3921",
-      "driveId": "1-A7LyKFJTc7pMKoGGg_4NQXG73gVCUH_"
-    },
-    {
-      "file": "CL-LEAN-20261212-A097-r1.json",
-      "sha256": "ae0740a9a8ef1e2276e547322cb4e929c05bbecf790b7092c8b17f9356843908",
-      "driveId": "1rPFlFHFaVWsu46_qjoBS-2t2WhP5ouPr"
-    },
-    {
-      "file": "CL-LEAN-20261212-A098-r1.json",
-      "sha256": "1608e12473456d45f5da63f2a6446c1dfe7bc13ed1d28e38f7ebac6938d77400",
-      "driveId": "16OB6YrC1_Z18ijzoBpMvzR8dOSSuP29c"
-    },
-    {
-      "file": "CL-LEAN-20261212-A099-r1.json",
-      "sha256": "e7e2b18f4b6e9fd68bea9e9b7085dc15c70c72dbf1278dd9f6df333f670cfa16",
-      "driveId": "1K2VSsawlNHsfnJ-o4kDoPqP1P4spzP4_"
-    },
-    {
-      "file": "CL-LEAN-20261212-A100-r1.json",
-      "sha256": "5b170ce18ccb8ef10c28d2c019c313243cb42afc4f2f35866d71063b0e96f6a4",
-      "driveId": "1BfK8dQrcDEmciOFNX2oPqFnK1viVihEB"
-    },
-    {
-      "file": "CL-LEAN-20261212-A101-r1.json",
-      "sha256": "7df9049c79d95d974f0ad99020e14cfdb5ffde1556c939906546958055a686da",
-      "driveId": "1r5NF9UBXEYJi4ZVsht62LGIpzxMlWMcX"
-    },
-    {
-      "file": "CL-LEAN-20261212-A102-r1.json",
-      "sha256": "9104eab04edc26c04c672ef63e5394d673f42b7e0db144ae91fa321292aa3b38",
-      "driveId": "1A06cIjhwXpx_Xf2gpdIm0RBXjQdTg2ts"
-    },
-    {
-      "file": "CL-LEAN-20261212-A103-r1.json",
-      "sha256": "d7dc6d20785ada10fa931ad0f74d87aa1abf60a9179c0505c3223be97a97d512",
-      "driveId": "19gG5_Li6T9bN51ydlN7dQv5TBa2XMnPL"
-    },
-    {
-      "file": "CL-LEAN-20261212-A104-r1.json",
-      "sha256": "24f82f19369e2f05a1ed4a44c2a1195ff8f9917b7a4bb33f679d7ab87ebf8f78",
-      "driveId": "1fgFT2u1TMGSg2-Eypha5BFRwu6ZXX8O_"
-    },
-    {
-      "file": "CL-LEAN-20261212-A105-r1.json",
-      "sha256": "7d34e4b6dd42e383bf457e5f169fb2220be6d423f6ca6050d1d9c14c06b71c0d",
-      "driveId": "1zgg38u8N51Apy28tswWh06SztlFYI3SJ"
-    },
-    {
-      "file": "CL-LEAN-20261212-A106-r1.json",
-      "sha256": "b7462641e862b3711cbbfeeeba59e7479fc5cf33403af3a21565e37d6b8a875e",
-      "driveId": "1TdekkYVE_kJWywOUFAiqTZRN8-xcTjzs"
-    },
-    {
-      "file": "CL-LEAN-20261212-A107-r1.json",
-      "sha256": "cad87a2d697cb8bfad8bb50e268fd29997a2c427b8ad427dce7b5f3c6dd4a232",
-      "driveId": "18UrcEEynhgB2KGpG7E5x-5VSZVgL79M2"
-    },
-    {
-      "file": "CL-LEAN-20261212-A108-r1.json",
-      "sha256": "a7b337d17e753e481b6e482101a0b97cd7bcdf3236f25ed9f760802d8688ef49",
-      "driveId": "1OX193qu4G_-1IKciw5cAUd6dLIzN4iLz"
-    },
-    {
-      "file": "CL-LEAN-20261212-A109-r1.json",
-      "sha256": "96f154e468f6adac8e477f31ad3ae04e4474d75b2b86a630b54c347907ce7aca",
-      "driveId": "1t4xdTWW6xSGSBW74wD2bo8uh_bQbHKjB"
-    },
-    {
-      "file": "CL-LEAN-20261212-A110-r1.json",
-      "sha256": "7654f701e55b565133c13528f723f28b02abe3e19816b01de9022cc452e82d72",
-      "driveId": "1Hm97vVdtuNQ94ISlyQfMECM8C7wkRQdJ"
-    },
-    {
-      "file": "CL-LEAN-20261212-A111-r1.json",
-      "sha256": "2ab3a300ca095d8ad5187bbaed2aca57561466095f4a9e9f2bb34fe5e4948942",
-      "driveId": "1Oa7_M3Ao86KPMp6l1vKxuUcDKJSjGti8"
-    },
-    {
-      "file": "CL-LEAN-20261212-A112-r1.json",
-      "sha256": "8babaf4dd9a6e35be16de967643fa2a2b65c80ea360076554c2c4c7f2749e361",
-      "driveId": "1Dh2mE8LtwO6zIbf1ccT37NrfJZ3_h9HZ"
-    },
-    {
-      "file": "CL-LEAN-20261212-A113-r1.json",
-      "sha256": "4382bca3f75d0d990331a8d9184e748ac6979ea6a15748a32c1ac98ca8eab178",
-      "driveId": "1zgLV8ki6cFGLIxKa1FWmjthqNrWHF60E"
-    },
-    {
-      "file": "CL-LEAN-20261212-A114-r1.json",
-      "sha256": "317afb767cc5a34dc2262f6e54cd7471749ea22f2520f70d9d408d62ba04c8ae",
-      "driveId": "1q4gPOZ5pgifxfUssIOZVTdiMgyvRPoUX"
-    },
-    {
-      "file": "CL-LEAN-20261212-A115-r1.json",
-      "sha256": "3b4de4a682acf5e20a692d396a6ca1a5cc2d6166e44c5faa637333ce08e269a8",
-      "driveId": "1zAVmW9pUbUU2HzSQvIBmS0c55_3Ptwhr"
-    },
-    {
-      "file": "CL-LEAN-20261212-A116-r1.json",
-      "sha256": "64e0cda74668093101c4848df46f2c4939d7e58f7621e9ec56e6465a62c20bc6",
-      "driveId": "1CKsMqZo0nuIxpI32LjExnRcuqgjq2gZ3"
-    },
-    {
-      "file": "CL-LEAN-20261212-A117-r1.json",
-      "sha256": "bc57276eed85b684806d838d320d8004a9dd30ceeb07ad905cf8a073431629d7",
-      "driveId": "1gvYWGSwKgSufq_54ylO-50uhHgaZQCbq"
-    },
-    {
-      "file": "CL-LEAN-20261212-A118-r1.json",
-      "sha256": "31605904b0cb614a80d92beb9d7cb7aba6b3cb235b67aaa7e732ed59cbb91785",
-      "driveId": "1Zp-DnvLo1RVDIIPVq09C6auOQ4sDa4dR"
-    },
-    {
-      "file": "CL-LEAN-20261212-A119-r1.json",
-      "sha256": "393e6a0a1793b7d03e6f0af7d07b582f264de07f90ce856e211ebfa4b7d68c90",
-      "driveId": "1QfTdLfNTYq8UX5_VCYalWq9DiMEwcaYW"
-    },
-    {
-      "file": "CL-LEAN-20261212-A120-r1.json",
-      "sha256": "d85aecbd068d10ab018f1294d6b12131cf86365033a8f06f6f27cd3c24159349",
-      "driveId": "132Y45l1G1QBv4Y2Kpftgx3eQXpUGGGzN"
-    },
-    {
-      "file": "CL-LEAN-20261212-A121-r1.json",
-      "sha256": "3bcaa8631784415917fbfe79d6a210d9f229b5418c739a20db98d1de87f992cc",
-      "driveId": "1ByjMEldPXdNEFpzGaNacHRQr3AzkiNr-"
-    },
-    {
-      "file": "CL-LEAN-20261212-A122-r1.json",
-      "sha256": "220c1243fe6bc81668978a66e53393a2954981f764fccb2fc81b36e649e54204",
-      "driveId": "12xWAd-xkBlQ38h90QLV1RxEMQ3Jy1n_H"
-    },
-    {
-      "file": "CL-LEAN-20261212-A123-r1.json",
-      "sha256": "1bab96f4144a590ada705f6a5432b514d7ca5fb715656c72d5dd18d2675499ca",
-      "driveId": "1LaQ1q1wugOGBqc91Sx-PhYJteDsFKYDy"
-    },
-    {
-      "file": "CL-LEAN-20261212-A124-r1.json",
-      "sha256": "d3002e25bb351bfbaaae2a11583a177d3ce26803fc7791d323f201f273acb4e8",
-      "driveId": "14G88jCIS7MwpffWzAHKmRiNO5o0TtKGt"
-    },
-    {
-      "file": "CL-LEAN-20261212-A125-r1.json",
-      "sha256": "cb589c181ad8b9116c9c3cd5a2b0ca0a59fc05b7ee2146e36265aee70982fe49",
-      "driveId": "1-LNUdIPbGpZO4p5ULJKBGrYFNok-wRHr"
-    },
-    {
-      "file": "CL-LEAN-20261212-A126-r1.json",
-      "sha256": "e1e736ae761b796eabe5317d90fb1f480859741f7d92c0895c9f0e3ad97989c9",
-      "driveId": "1cUs0h31CbdJInzYF3580f3_-EczpuOgx"
-    },
-    {
-      "file": "CL-LEAN-20261212-A127-r1.json",
-      "sha256": "bae86dbaa2d8cd25badc64c83d03299537bdbb46d0b610fb88fe6cac93ee16d8",
-      "driveId": "1PBkelSJPHd9n5J1qljzD-gUU0YvfBT8J"
-    },
-    {
-      "file": "CL-LEAN-20261212-A128-r1.json",
-      "sha256": "652e049d74395ef2ffd2f64bf3f1aff9bd74cb5196436b4d08d15cc4f122cc66",
-      "driveId": "1V7Qj0Q97xdu175zKdl2LBvs2jgzcNtSy"
-    },
-    {
-      "file": "CL-LEAN-20261212-A129-r1.json",
-      "sha256": "0280cf7f97e695914de5748842dabbc318c57350090798223c28613e18acb85c",
-      "driveId": "1asoZKHXFLFWs01NrOzRpXtyJU2fSn2Tk"
-    },
-    {
-      "file": "CL-LEAN-20261212-A130-r1.json",
-      "sha256": "afd1477047a3d1e4ca6f360f819f98bf41d6070ba2e2dd431a8e34d31164e087",
-      "driveId": "1y6OzIBVGe8Ih9d2hdkP6MSswETEhbj2d"
-    },
-    {
-      "file": "CL-LEAN-20261212-A131-r1.json",
-      "sha256": "db25c4bff891ce529b0580676961f568b8dd6fd3d484ce00a8d99b4d035c2d5a",
-      "driveId": "12O56rjvoemnOij5RQf5vrXvshnxwQpdx"
-    },
-    {
-      "file": "CL-LEAN-20261212-A132-r1.json",
-      "sha256": "c942d402948049ddadcb20a9d552aa04004885859331632992a38e5ae275974b",
-      "driveId": "1VYH5LsXFug5OiJEu4Sg1K3fnUpd96t_L"
-    },
-    {
-      "file": "CL-LEAN-20261212-A133-r1.json",
-      "sha256": "e9db22cf370441807b311dbc5995e4050c3d130058b1022d5bd7b7a90e506b51",
-      "driveId": "1x06-q7tyHOf-XeCe1r_vpgvNE5uJ7-qB"
-    },
-    {
-      "file": "CL-LEAN-20261212-A134-r1.json",
-      "sha256": "e7d4a78c759bbb1cfbc08a4a8d9fbad5efb92ea559b64f22e877380d510d7095",
-      "driveId": "165duyXe7JpsXs9MQsE32Vf7snTFe6vtM"
-    },
-    {
-      "file": "CL-LEAN-20261212-A135-r1.json",
-      "sha256": "4a1e11951ffaadc8f06a628516d638425ab4968600df4399939407d8bb5da0e3",
-      "driveId": "1ZmLGlgrtXN49EpvqgVXsVI-JkiyRnGlF"
-    },
-    {
-      "file": "CL-LEAN-20261212-A136-r1.json",
-      "sha256": "b75cd1ed7ec573d428680950ba59d58d36eed3c5dc35aef371c9d88531e7f98a",
-      "driveId": "15M8TdcZUdChG04Gcgkw-BSgz7cqk2IcU"
-    },
-    {
-      "file": "CL-LEAN-20261212-A137-r1.json",
-      "sha256": "ad297cf917c1bd01ce4cf2e7d95fbbe091c41157b0a0575ca4443bda910a0660",
-      "driveId": "1XfOJKSW5IoR34cmlnC6YpIJyql2JeIcd"
-    },
-    {
-      "file": "CL-LEAN-20261212-A138-r1.json",
-      "sha256": "aeaa6aeb9ddc0e10e9b809ad23589d17e2acbb77f1898a4dffd1c0f63338a7d0",
-      "driveId": "1M9wUzgzh7f4JrP1tWeOpS7OkEPO9rHH1"
-    },
-    {
-      "file": "CL-LEAN-20261212-A139-r1.json",
-      "sha256": "9cc46da366b95730e1751e85f9f71895595b2cb755cb8574af3c4b6a5f6934d8",
-      "driveId": "1Iv4qFpDWmHqJC_P6WgBhB8Jgth_roK-n"
-    },
-    {
-      "file": "CL-LEAN-20261212-A140-r1.json",
-      "sha256": "f564dee1c20c82b6d5035dd7d3970eb823648444a203bc54ff32db188a9e3b29",
-      "driveId": "1WIvzApu7eT36Epx7wAyOhev--iSIouwu"
-    },
-    {
-      "file": "CL-LEAN-20261212-A141-r1.json",
-      "sha256": "cb903cf347646f51de9cc3cfbfa1204717c98ad61f04aeaadd212cab23858db8",
-      "driveId": "1zCQvFy0AcvR7fxWCO_65LBhbmVnR8Ea1"
-    },
-    {
-      "file": "CL-LEAN-20261212-A142-r1.json",
-      "sha256": "f9c7a33104f6c7a6d93737a711d92d2c3a455d358a32f713e18486ca725e3a2e",
-      "driveId": "1d6njn8HBrTvyT5eULZrNMTT_bOQ5tGlR"
-    },
-    {
-      "file": "CL-LEAN-20261212-A143-r1.json",
-      "sha256": "1f65e3a9bcda6b8809f6ad2ed196710c903dc375166ba2418154a81faf9c5acb",
-      "driveId": "1LbriqeHxUTSUD9VnMp_6Ed5IeXU84Ka4"
-    },
-    {
-      "file": "CL-LEAN-20261212-A144-r1.json",
-      "sha256": "75d144489c1ddecdfc2cb397ba37d45542a9d855c15d6b3048386b4879835065",
-      "driveId": "1m7xgPjaZaH0BCj8JGRMq3b0eSOlXEGLt"
-    },
-    {
-      "file": "CL-LEAN-20261212-A145-r1.json",
-      "sha256": "dcae406ea9c713c0f037bd9f561edb76fca85df8ed6479e09c8dac13b6af829f",
-      "driveId": "1xYDuRjOfNNve9E9-0Kf2zFUG2SISsP7-"
-    },
-    {
-      "file": "CL-LEAN-20261212-A146-r1.json",
-      "sha256": "d77eb61334fdd5c03bc96232cdc360991976399b0273a567add04d2f232f8a85",
-      "driveId": "1Cjw-yAJSAlUQffEebdfxBONXiLPWeYiS"
-    },
-    {
-      "file": "CL-LEAN-20261212-A147-r1.json",
-      "sha256": "da30b3244209671be1b8ecbd008f72f87d5db566256a9573aabafbe5fbccd94b",
-      "driveId": "1EVfetiVVSFrQgDgJvjbCPzXXey5W0HUR"
-    },
-    {
-      "file": "CL-LEAN-20261212-A148-r1.json",
-      "sha256": "56e3cc9887973e1b5f29c6fec916fe88d64874a9b67333ee72224acc4d60f841",
-      "driveId": "1xhz0o0nIRBoUGHEqWtVa-N7dUqtzLWIA"
-    },
-    {
-      "file": "CL-LEAN-20261212-A149-r1.json",
-      "sha256": "2e72c763abbe9d19009b1943abac577c9b35754586cb20628599af94c0fb92b2",
-      "driveId": "1LEwzz-8kA5yDQv2qNBxoLWJJcaE--3Ac"
-    },
-    {
-      "file": "CL-LEAN-20261212-A150-r1.json",
-      "sha256": "122e6d0a9a0adb3764b0fb5aa3c4ee65bcf38790616517f7b5205b978e4dc204",
-      "driveId": "1VQSbHriju6ZoFwLX2LyloNFcuPwnzfL9"
-    },
-    {
-      "file": "CL-LEAN-20261212-A151-r1.json",
-      "sha256": "ade05789371111a95527d2f4571ff1817a96728de5a98abb054b1a76f9f20679",
-      "driveId": "1N1SUgU2kR1lSG5Yd4Im1z9jayaoIGALb"
-    },
-    {
-      "file": "CL-LEAN-20261212-A152-r1.json",
-      "sha256": "1c9fae8992d9cd1d80000b4affb3f6a185a789345958c8e194e85379c050b3f0",
-      "driveId": "1tk4bM-ahK0kF-wC5sLWByHmVRr3_FAAm"
-    },
-    {
-      "file": "CL-LEAN-20261212-A153-r1.json",
-      "sha256": "2f0724ed2488d66447782f8636ce686096422a94e121900359c84073938b0ec7",
-      "driveId": "1kHh8kfh7DkwBkh_cjHB-yAVRC4Qu38QS"
-    },
-    {
-      "file": "CL-LEAN-20261212-A154-r1.json",
-      "sha256": "281e7e48adf8369835aedfe896c9e58f87166237330ee5c953c8d1a647a11565",
-      "driveId": "1TTRQsOYxI5u2rgIM7Vuj_AEYzlwLbUh0"
-    },
-    {
-      "file": "CL-LEAN-20261212-A155-r1.json",
-      "sha256": "21b6458cc368b5f660e383893def78525f27388bcdae38e5710d7be91299135c",
-      "driveId": "13Nelxv7Mx9gvlmWdB1D75-cAZO2y-iId"
-    },
-    {
-      "file": "CL-LEAN-20261212-A156-r1.json",
-      "sha256": "bd8894323c96aeec1aee8dfacf873f9f46cb8e35176b4871d3a3d9655c2e6238",
-      "driveId": "1jdC8kRABXAs9gmCAQpISq74sdYqUAL2g"
-    },
-    {
-      "file": "CL-LEAN-20261212-A157-r1.json",
-      "sha256": "0742f06277e3d235ba04aeda3716d83e4f47777d5cd2fa83f20f8a6d2060fa55",
-      "driveId": "1-kmbT_KlxIH9QBMkV139vJpQlbFXSQol"
-    },
-    {
-      "file": "CL-LEAN-20261212-A158-r1.json",
-      "sha256": "5fcf0c2bba9097727fdb62247cbba0665543d7db887f7c92f18ff621c3e5198c",
-      "driveId": "1YI1wbDVqISq3Io1055brdOLJpfaPu14T"
-    },
-    {
-      "file": "CL-LEAN-20261212-A159-r1.json",
-      "sha256": "048f2f33ba80881b1629e61235f6840e513ecc317f990e81795bb83d931c0d95",
-      "driveId": "1NTn425_ftTDA7wATVw1LgUL111ac2SQ2"
-    },
-    {
-      "file": "CL-LEAN-20261212-A160-r1.json",
-      "sha256": "95600084f94a12b95d967ba5e3b9d32a028f3d4c8ceb676c2509361f275e9841",
-      "driveId": "1Q2CMZ_wBO8UJKC9iIDw9MIRsf88C84xq"
-    },
-    {
-      "file": "CL-LEAN-20261212-A161-r1.json",
-      "sha256": "3373c5bc4e55fb5897369010a359e498129bb25ecb5b38935bd2c0f6af71464e",
-      "driveId": "16QoPrZtb40ZqQ4xAYGGnlWtybUxTZyDa"
-    },
-    {
-      "file": "CL-LEAN-20261212-A162-r1.json",
-      "sha256": "606c4989a8df03536266d032b5bd2dc6f80e4e55afe3b349841de53d37cfd6df",
-      "driveId": "1j7U227XpU6kxH0znAcziAHHY2xhsGMux"
-    },
-    {
-      "file": "CL-LEAN-20261212-A163-r1.json",
-      "sha256": "d7a88b05b44d4f1b62bad4c8e80bcbbfcf825eab46e2beb2c816f07e1102ed7c",
-      "driveId": "1DI5a7Uans42ChTyItX4cfTG_KQJQfjNQ"
-    },
-    {
-      "file": "CL-LEAN-20261212-A164-r1.json",
-      "sha256": "92135e369de5885fe0a3a7021e27b87562cd2ef18864ad5fe73d12a1bd7c6797",
-      "driveId": "1ELJrsMcYbwKXd88ZNJEePjSNnk0zlLKE"
-    },
-    {
-      "file": "CL-LEAN-20261212-A165-r1.json",
-      "sha256": "ba29605df58f81a28a1961e43f8c11c2a7fff507351a2c0b2db362960e2f4f96",
-      "driveId": "1U0tNEoO3HTTHQLWFN8Ba6R7WtyvGZT7J"
-    },
-    {
-      "file": "CL-LEAN-20261212-A166-r1.json",
-      "sha256": "d052bdff708018061afc3b310bf22ff8d39eea8fad2f0075b7621ca4c34fa13a",
-      "driveId": "1Hhq9ozvEedJnKdOPceWST7z2Q3RRI9pD"
-    },
-    {
-      "file": "CL-LEAN-20261212-A167-r1.json",
-      "sha256": "39de374eca4302af481c4fe6ef116a126556e8c40970ff5ae555aed86d06ddc3",
-      "driveId": "1X2c1aXgrhMxj_UhKV10bpMMYO988mBag"
-    },
-    {
-      "file": "CL-LEAN-20261212-A168-r1.json",
-      "sha256": "d9a64cddc16be7962da120bb8c2a0a26df4bf6b90b47f9eb9c10006c664c3019",
-      "driveId": "1yUF517kFsowWrGlfTmUUAMv9ri2K99Ai"
-    },
-    {
-      "file": "CL-LEAN-20261212-A169-r1.json",
-      "sha256": "36d2649d9d2a05d5b972dd59ed100c5fdeb48a743d22a641739be2cace859585",
-      "driveId": "1hQ7O6Ozmt2VnHS5IRGTMntgmNgpoGpeq"
-    },
-    {
-      "file": "CL-LEAN-20261212-A170-r1.json",
-      "sha256": "06887a51195426abf142dca469b2f2b31fed3a046c1d9b89f00c0f17c4387385",
-      "driveId": "1upZafqXHGmu5zI27Fn0b42sjBaPDQzdI"
-    },
-    {
-      "file": "CL-LEAN-20261212-A171-r1.json",
-      "sha256": "8b2618eba7575b25b7c401c62b1eceebedfc7bdec04f752273517ce96cf367f1",
-      "driveId": "1naEGvdiPrdrcqOC4dPhGvQtzEwOGVsBL"
-    },
-    {
-      "file": "CL-LEAN-20261212-A172-r1.json",
-      "sha256": "4feaa0ca793d3dcc570f66f018645cb714e1db6e3b4a2566c2d0933d323e4fca",
-      "driveId": "1Y5sj3jRLuqvQK6w6_XXd_ij9ZtIYu1QR"
-    },
-    {
-      "file": "CL-LEAN-20261212-A173-r1.json",
-      "sha256": "f9a986ac20bf5ecff75f8405377bc76527e6cf6789001072e11cdb7ea98715a9",
-      "driveId": "1J4t5D112rQ5IFUmrFFWdWSa2jnAOgb0w"
-    },
-    {
-      "file": "CL-LEAN-20261212-A174-r1.json",
-      "sha256": "03eecc297ffd83ae431cf81d91d1d8822866e37cae2db5d0d5c9f947305497f9",
-      "driveId": "1PJyJYrD9nULdWQAD7buuj4_RSktCOeDE"
-    },
-    {
-      "file": "CL-LEAN-20261212-A175-r1.json",
-      "sha256": "680352e1a63ee4740a37a23a80bf6c73b7f921198abf36a5bb4b4ed4273ca000",
-      "driveId": "1ypsbBhJvldVL_y0PEvFrYGZK9B8q_e-P"
-    },
-    {
-      "file": "CL-LEAN-20261212-A176-r1.json",
-      "sha256": "ea9650622a6cdb11e33c06a8491506d7b04e362b8ba6abad0e4d57b33b3b17a3",
-      "driveId": "1o__AetOJoHiHh_R22vdWplYACVFNmqf7"
-    },
-    {
-      "file": "CL-LEAN-20261212-A177-r1.json",
-      "sha256": "f8f6532978212faca907e676fd0333882447cd0626592503d8fbb5571c89ee85",
-      "driveId": "1fqrUOg3wUmsmUsL0iZ61wz3QfC_QY_m5"
-    },
-    {
-      "file": "CL-LEAN-20261212-A178-r1.json",
-      "sha256": "0f96ce60737d0c3872edb7708669b2d6caf66783eeb458fe526e8a5957ff9672",
-      "driveId": "1EIl_VKROwZU42_eATcExWjn6TVyS-4-E"
-    },
-    {
-      "file": "CL-LEAN-20261212-A179-r1.json",
-      "sha256": "768d6ce54614e536337a408228b7bdc0295017c761b63e20b9a0f14a5d86fb32",
-      "driveId": "1w3vc1PC6YnPrku2gCnyD1r9-U6ap0M1V"
-    },
-    {
-      "file": "CL-LEAN-20261212-A180-r1.json",
-      "sha256": "9e994fb8dfc384dfd3164ec2a2e4ffcf310ae2768c87d9d349a90f38672056e2",
-      "driveId": "1iix-QCCiRViWaf7I2wJogLMdd7iwbSFA"
-    },
-    {
-      "file": "CL-LEAN-20261212-A181-r1.json",
-      "sha256": "cd234b874eae9d38ac490ee3fbfe2999884dc5b687909e449c2069a6aaf9dc1f",
-      "driveId": "1VajNkMz1hwOSJXX7LC0mgFXrI0YamuGu"
-    },
-    {
-      "file": "CL-LEAN-20261212-A182-r1.json",
-      "sha256": "aa0b1a830e6418dcc56a17091c61d3c9f41f97064c390086e91631a18176ea20",
-      "driveId": "1JyPKwGGEVtFaQ8Nu9DQ6uSKrkAecYNLH"
-    },
-    {
-      "file": "CL-LEAN-20261212-A183-r1.json",
-      "sha256": "457b795cb4a17ddd10359974fdb4c2706ed92116c28a210b018154d7674c55a3",
-      "driveId": "1tCrT6XkzNYQW_2iNN6xd5Khhzd68yLSt"
-    },
-    {
-      "file": "CL-LEAN-20261212-A184-r1.json",
-      "sha256": "e8a0f1b3164668bcf184fb24ef39018773f3ab29a50fb37f075cc4b308821de1",
-      "driveId": "1gHJeDd1OlKOscVebbS7xh7tn1K9PV5Qe"
-    },
-    {
-      "file": "CL-LEAN-20261212-A185-r1.json",
-      "sha256": "3f1bd981fd0aaa2d40c607b7c75d73ea6b02500c75ecf2898b47dcfa7bd5d57b",
-      "driveId": "1q8vq6C-LSHyjF2BFLgt9PXYWXgBbCu6-"
-    },
-    {
-      "file": "CL-LEAN-20261212-A186-r1.json",
-      "sha256": "e42e98126b576faaf9528ad4488a0cc2fef45d97c911d5bd2bb5367df12b4c0c",
-      "driveId": "12FSI9PLik8-_IUrO5zy3d9GV9hIhMQdj"
-    }
-  ],
-  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
-  "ratifiedReadmissions": {
-    "decision": "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
-    "ids": [
-      "PW-DISC-409859b77266151f",
-      "PW-DISC-4da98ca6d12a5f9d",
-      "PW-DISC-7a3bda0176155bc2",
-      "PW-DISC-94f7fc497faeba6c",
-      "PW-DISC-60ecc50303e7391a",
-      "PW-DISC-6966dc51d01bff35",
-      "PW-DISC-748eb7782fdd31cf",
-      "PW-DISC-7564c2a3100a57de",
-      "PW-DISC-9cde7dd490c4fc16",
-      "PW-DISC-53ffb4fd7b884ca6",
-      "PW-DISC-4fd1c176fd2f8763",
-      "PW-DISC-4fb38c8189ef20be",
-      "PW-DISC-77bc6198b44be028",
-      "PW-DISC-9bcdf90cf8a7b51c",
-      "PW-DISC-895d9e40df0143e2",
-      "PW-DISC-9337be5c6ff79ab5"
-    ]
+  "idsSource": {
+   "file": "CG-ONET-20261206-B022-r1-receipt.json",
+   "driveId": "1Au7rD5pTbPdLjHg1HKHlDS9ahAmoy-ql",
+   "sha256": "21967a80a5f4f4c5399dd52e1a5515c59f81033fd89ea1c64e1b22df4faebfd9",
+   "fields": [
+    "uniqueIds",
+    "globalResolutionCompletedDraftIds"
+   ],
+   "addedBy": "LC-D16a (owner, live 2026-12-08 20:02 AST)"
   }
+ },
+ "denominators": {
+  "v1": 2211,
+  "v2": 2666
+ },
+ "limits": [
+  "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",
+  "Paired-name coverage uses the register status recorded in CL-SCOPE-20261208-V2-r1 for pairs covered by baseline canonicals."
+ ],
+ "order": [
+  {
+   "file": "CL-ADMIT-20261207-A001-r1.json",
+   "driveId": "17iteiC1A0XhdJgOV7du0TpfiYF1sqDgM",
+   "sha256": "f0f33cfcd7981f35bdb7e157c3da394a09281487bb7c3deb45700d721c06c1a0"
+  },
+  {
+   "file": "CG-REVERSAL-20261207-A001-r1.json",
+   "driveId": "18uZVisZWscuknfJG8k3fuhNjfRGuJaL2",
+   "sha256": "a1806b953dd316a3ba5e38108c6ab5ec2a958107d35f3a55309b72c2046b80d6"
+  },
+  {
+   "file": "CG-ADMIT-20261207-A002-r1.json",
+   "driveId": "1lZd9xIEFQ0Zd6wdw3HiRV0lWIShM5UAD",
+   "sha256": "984d1db6593d4bf8cae61d99f4ae8b39635a1d33f3e5e3e01559a272134ad1be"
+  },
+  {
+   "file": "CL-ADMIT-20261207-A003-r1.json",
+   "driveId": "1eidlXuLVIFs-CevzV2iAhsz78iIneWfm",
+   "sha256": "4af177d688b3e80cfbcde1d84f3d0eeac35e2668f20e28d6682f5f0fefcf500e"
+  },
+  {
+   "file": "CG-ADMIT-20261208-A004-r1.json",
+   "driveId": "1oaGnRJE9ju8ufaNM2n02ahFXqbZVUq24",
+   "sha256": "ad12cb9d9bb039d246eaf23c21a9c3ad4c2c332f513c43fc2417facdf1ccd3dc"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A005-r1.json",
+   "driveId": "1aue2nKhgOotQyV7C5k-I_jLOCu1vX1Bp",
+   "sha256": "73aa86442ff3000ef63738b19ae6a1ddeed9af5143fcc63c589fcfa051239f29"
+  },
+  {
+   "file": "CG-ADMIT-20261208-A006-r1.json",
+   "driveId": "19ToCI3Sts7CI2jBnXy8rlYCtlmy5Y6z6",
+   "sha256": "c76235744cc5f728823f477804339941453964b23b3a1f49c83e53575e4dce13"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A006-r1.json",
+   "driveId": "1KV1UktzPslLIWcp8zFwevwzsiwnpJ-q8",
+   "sha256": "7f7904ff098c29760f405e322223c1d55ad8c97cb380b29cf5ead52d1db280e9",
+   "duplicateOf": "CG-ADMIT-20261208-A006-r1.json",
+   "note": "ID collision: same 36 admissions recorded by both workers. Counted once. Prevented going forward by PROTOCOL v2 sec 4 (sequence lock)."
+  },
+  {
+   "file": "CL-ADMIT-20261208-A007-r1.json",
+   "driveId": "1G-y3tw6PCLNjXmO1YBrDXhCcTg5DKYJB",
+   "sha256": "48f7c48c3d397211b487ae37e20ecda5aa5b733653766164427bd3271420a8f4"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A008-r1.json",
+   "driveId": "1xX-ZeAPcav_ZXyJX2WZRIBIvg5gjJ3F_",
+   "sha256": "f39857c94ed324f67b5eabd5315d46d5273935534c28a4e3dd66ffa9a838e50c"
+  },
+  {
+   "file": "CG-ADMIT-20261208-A007-r1.json",
+   "driveId": "110yK3M6ZaXoed_-6Jzs_zRqqDZVYmbsp",
+   "sha256": "27f245fd3c25ddbcb948d2ed72cde673a2d3acdd0fba0a05b8ebcbcceb0278c1"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A009-r1.json",
+   "driveId": "147o0ts1F8HAleizBSOvjHtfFDIGdp-Yp",
+   "sha256": "09e22d18c02cc1394c45e0b876f58baacf77bd50cd94c817d37d39c34cf45684"
+  },
+  {
+   "file": "AG-ADMIT-20261208-A001-r1.json",
+   "sha256": "eaa07f6b5048f34cd4d633b42a2f7257292099c826d190d1dc2e78bc07c6dca4",
+   "driveId": "1ux4P_EHcqe65OZwlYbSW8soU8Z-CtQta"
+  },
+  {
+   "file": "AG-ADMIT-20261208-A001-r1.of-record-d301d447.json",
+   "sha256": "d301d447e7910f7fea1df23fbba4052a2d7a488b03d619ad3f7e34a86d65880e",
+   "driveId": "1MU5FKK2hGue0aKBiGb4hve1HRJ_sD20k",
+   "driveTitle": "AG-ADMIT-20261208-A001-r1.json",
+   "duplicateOf": "AG-ADMIT-20261208-A001-r1.json",
+   "note": "Antigravity wrote two files named AG-ADMIT-20261208-A001-r1.json in concurrent runs (same 23 IDs). MSG-Antigravity-20261208T210921Z-001 (CONFLICT) names THIS file (Drive 1MU5FKK..., 20:58Z) the ledger of record and withdraws the 21:01Z file (Drive 1ux4P..., sha eaa07f6b), which the manifest had already appended at 21:25Z. The manifest is append-only, so the earlier entry stays and this one is replayed as its duplicate: the ID sets are verified identical and counted once. Branch file name carries a suffix only because both Drive files share one title."
+  },
+  {
+   "file": "CG-ADMIT-20261208-A008-r1.json",
+   "sha256": "bdd14f28f3f3f8fa830a000fb3b32aaa2241edc22814841c35f362805fef8b74",
+   "driveId": "1_WN8KrLdn66q1SqPJfDrmT2qB5ZFtsuf"
+  },
+  {
+   "file": "CL-ADMIT-20261208-A010-r1.json",
+   "sha256": "5964d03666472b8623245dab8e1eab23d1ac089c0bafcc53a3f315e6ed67ff78",
+   "driveId": "1iaJRugDHkDpD618C6lpQVDgljyXi7d8B"
+  },
+  {
+   "file": "AG-ADMIT-20261209-A002-r1.json",
+   "sha256": "aaca4129918cafd1ad2806f24bd88a27bfe6c6bdcfe9740111087f1d175a432f",
+   "driveId": "17_gGeJi0Jhnwro2yxPptXGjwRu3CQAgO"
+  },
+  {
+   "file": "CG-REVERSAL-20261209-A009-r1.json",
+   "sha256": "b675350d98bb123692763bace7aae9e1e35a06809fcb8a0fa5d4f595003d9213",
+   "driveId": "1yCJp7EDeeG3u21D78l57C56v0MSYU_IB"
+  },
+  {
+   "file": "AG-ADMIT-20261209-A003-r1.json",
+   "sha256": "01d82db679dba0b90aa9aa7516f4ec744478ad1ff7ab52b3fc08dd811a475507",
+   "driveId": "1N1aEsnCExuG5phOSP3VkfRLQiykgQCqo"
+  },
+  {
+   "file": "CG-REVERSAL-20261209-A010-r1.json",
+   "sha256": "f42ce1ed245bbb7d08361d6119e51f083d52299c4d35a0b33e2d4db9e2e02aa4",
+   "driveId": "1BXLreOtq21koOQcIwZw-FgVEnFrgdPLS"
+  },
+  {
+   "file": "AG-ADMIT-20261209-A004-r1.json",
+   "sha256": "1bf454cd600e1618d6a1c0b960a8dbfa8b8285a7f94215c91013933680349003",
+   "driveId": "1POX0x0KWqa6AqCpefSkzww6uH_4omR8L"
+  },
+  {
+   "file": "AG-ADMIT-20261209-A005-r1.json",
+   "sha256": "77343d32b9092bf363d3e13ddd317427a47c4a5f355b311052aecf53ecb03dc0",
+   "driveId": "1fC-X8gV5wwrdUqr749DNNL1wN-3OkcW6"
+  },
+  {
+   "file": "CG-REVERSAL-20261209-A011-r1.json",
+   "sha256": "ca539bfd71e54b12668357ce16e495c40e13e48bb966f84f220bff92f8398e4c",
+   "driveId": "1EXY4N_LjdmFRExBQPf_qiV-R3Gyy6WlS"
+  },
+  {
+   "file": "AG-ADMIT-20261209-A006-r1.json",
+   "sha256": "bbce7dafc29f380f9439c676ae230d5e16f7b8d5148c91cfbb25030917d1b4bd",
+   "driveId": "1D4-JN4CqKyUsw3lD-6_kJt9idOpVF_d-"
+  },
+  {
+   "file": "CG-FREEZE-20261209-A012-r1.json",
+   "sha256": "a808cc4949b01d44908e7bee760288744625b179c61286c3fd6f3beaf2aa6817",
+   "driveId": "1Q2tfljhnFEEXJKuW8uJHdsl4tuJrXyMJ"
+  },
+  {
+   "file": "CG-REVERSAL-20261209-A013-r1.json",
+   "sha256": "43099df183f9f11fcf4ad14ec9deaceec012a8c023ab892ceeb6a74eb692c028",
+   "driveId": "1QsLiL_eM9EVdYY-ULxqnMN92kOZdunGx"
+  },
+  {
+   "file": "AG-ADMIT-20261209-A007-r1.json",
+   "sha256": "1287b6381b2adb58370fc870b590b579f32424916d585df06c1879bc4138da59",
+   "driveId": "1q_ajPagJm0GME_U7PRHSc0fpvkvuwfOc"
+  },
+  {
+   "file": "CG-REVERSAL-20261209-A014-r1.json",
+   "sha256": "0d2269d0e0cc1670ea9800356a0b44c2a0bc78c477f6d50e92e6c43f273ac025",
+   "driveId": "1IlAfIT_luQKPklLwduDkkFUV0lpiaXvP"
+  },
+  {
+   "file": "AG-ADMIT-20261209-A008-r1.json",
+   "sha256": "4772128c3994cf4a1a2825d13add2f385d0d0596a3d285478273806ee0a527a0",
+   "driveId": "1FLLYZ-_ELUBa7eqslndoQTC_LcfiBCoM"
+  },
+  {
+   "file": "CG-REVERSAL-20261210-A015-r1.json",
+   "sha256": "46c91a985bcfba8864a5515f2ce61ee0bb03f7d3a1e00373366ddf0286fc1d05",
+   "driveId": "1stpj5CecwA971ukrpMhGvhVenEiVsqxT"
+  },
+  {
+   "file": "AG-ADMIT-20261210-A009-r2.json",
+   "sha256": "53416f015046abb42cba2794143a8f92f9d562534c875fa27d7c9076d45ec17a",
+   "driveId": "1YQKu9uWVd_W3653HXCRjSD2zQ5_ETUpi"
+  },
+  {
+   "file": "AG-ADMIT-20261210-A010-r1.json",
+   "sha256": "d1e216d3257da927ae2fe41e0bf7c8060169b9d658778596165efe39d9c402e9",
+   "driveId": "1UmJL2rL2V_RO71lI48OLg2SphK6D1dtw"
+  },
+  {
+   "file": "CG-FREEZE-20261210-A016-r1.json",
+   "sha256": "3b3d4ea15ae9b1963c3559132b33edf38fa10171540825a112ef73137bfe332d",
+   "driveId": "1uWbevHbDTB077A5XXnfomM0B8s2wS_oD"
+  },
+  {
+   "file": "CL-ADMIT-20261211-A011-r1.json",
+   "sha256": "3411e1dd38d8c0c09cba0496b20457348fb43f87393ec667522a0e0c4d497c25",
+   "driveId": "1cd9tpFojFND-IIP7tpE5pn10QoXyA6QK"
+  },
+  {
+   "file": "CL-ADMIT-20261211-A012-r1.json",
+   "sha256": "e9f669a3af4ac64e8d436e6e003801079dae2c003154d4d4eb069c131b2ed251",
+   "driveId": "1FP99AG0iNWofD_4hWjfJZKjJdXgBxZiB"
+  },
+  {
+   "file": "CL-ADMIT-20261212-A013-r1.json",
+   "sha256": "f54e64e7d6ad5d7a8fa0946520cddae8e3d79de65c1559bb96ff2b738d834c10",
+   "driveId": "1G_iQIfdDq-NORAwY9kd6ynkMm8n_CnX0"
+  },
+  {
+   "file": "CL-ADMIT-20261212-A014-r1.json",
+   "sha256": "a02b2c88502afceef4da44e6477984c357defb0d9565663395a881c0f61a1e8f",
+   "driveId": "1xVikf-bGLURKlsRmbfBC3h6gulxwDk1l"
+  },
+  {
+   "file": "CL-LEAN-20261212-A015-r1.json",
+   "sha256": "fbd3399b9237b76d0069297d3006e0a9a8831aa232d03735d4e45d7e704fe0c0",
+   "driveId": "1IqpKX4PJFt3SJH7ATaT4OD6ePxXR4uJw"
+  },
+  {
+   "file": "CL-LEAN-20261212-A016-r1.json",
+   "sha256": "7eb6ed51ef28404bb95595be4e2c1fa2e2dbd38e9ca8f1d4dd81cfe32e27c76b",
+   "driveId": "1zUJYREt5wvi29iDWq3Xyzbbeove31Ec8"
+  },
+  {
+   "file": "CL-LEAN-20261212-A017-r1.json",
+   "sha256": "2450d488df82c6c9c7059f2f6522926bd69ed38ab540011538ee4218f764d373",
+   "driveId": "1ulqmND2CTlg7dbQjdTgHRdUbB2Or_KsX"
+  },
+  {
+   "file": "CL-LEAN-20261212-A018-r1.json",
+   "sha256": "2956add8c573784549e8f94a0932425347880fd880acba1ad2c5616d97a58853",
+   "driveId": "1TEbxKsjVnPtmPYCD-MltpBdbL0uC4244"
+  },
+  {
+   "file": "CL-LEAN-20261212-A019-r1.json",
+   "sha256": "b2bf8fbac44cf90a61fe4f2a18c605e4133993bd3330a7004a505366ddbfb9e5",
+   "driveId": "1qVvyqS2IQexvgl5HEEcpNkTGNHuAG9HL"
+  },
+  {
+   "file": "CL-LEAN-20261212-A020-r1.json",
+   "sha256": "4e1004bc53148a97c61450e063a2783482caf06eebc2b403727a97fbfd12eb5c",
+   "driveId": "1trwiZbnikq4bIbCyio1z5KLlHWTheSJ2"
+  },
+  {
+   "file": "CL-LEAN-20261212-A021-r1.json",
+   "sha256": "e9faff4e4e608b14b614a06e2555d50ea71201bba279328d9baf623ae68ea46a",
+   "driveId": "1Ls0ncrH8JKHuO12DTB8nRk5r8cOkbx0v"
+  },
+  {
+   "file": "CL-LEAN-20261212-A022-r1.json",
+   "sha256": "9fdc08dbee1ef4fdac3f384349c220e766a380e38dc93b6a8faf78e79954c8fb",
+   "driveId": "1NyGd2QNyWpKAPjEBhBKVCDB2VWCxyclS"
+  },
+  {
+   "file": "CL-LEAN-20261212-A023-r1.json",
+   "sha256": "719b137f2113d2f075882cd5cd238b38cd2c1a3539c8ae64bbd00897fd4b3c30",
+   "driveId": "1uL0H3ciysWHi4u7CznWZvnRbOoB7aXst"
+  },
+  {
+   "file": "CL-LEAN-20261212-A024-r1.json",
+   "sha256": "a0978a37fb8c660ba9f9b19861da47df6e204a9307159ab326dcdbecf840e583",
+   "driveId": "1fQzMokmtzu5Mk8iYOJVX9aNArpRJpHRR"
+  },
+  {
+   "file": "CL-LEAN-20261212-A025-r1.json",
+   "sha256": "d2e8b2c64690a5bf86408a25394d739d67c0773be2c5752355091edb98a93c20",
+   "driveId": "16yhAfgDukAROje4SFY-K_9CyIiFXZ5Bm"
+  },
+  {
+   "file": "CL-LEAN-20261212-A026-r1.json",
+   "sha256": "26aab5f8c11e6e0d7beddcef0ce35863391043e77a0b845c2cf4b86d9d4777e8",
+   "driveId": "1PL_ZXoLSTH-wKDP4P934gyF_KG1N8HbT"
+  },
+  {
+   "file": "CL-LEAN-20261212-A027-r1.json",
+   "sha256": "843cb2330e52827e2e6b83ec78232def9055f43482bc4e5b3764734442cd2873",
+   "driveId": "1WdR2r8jgzdie0GWgP0iU_kt_EexL6JuY"
+  },
+  {
+   "file": "CL-LEAN-20261212-A028-r1.json",
+   "sha256": "46f1c8383cc1cb362584093a20e65ae14d10988d0c19c207e6c41d785c3dd3ef",
+   "driveId": "1NSS2RxSVUP-1dcLn7gOiXGSxG3Gq4YEC"
+  },
+  {
+   "file": "CL-LEAN-20261212-A029-r1.json",
+   "sha256": "9e8eb50c15a157185a4732830a27cb29f63c1a8fafb125e74a5e2fc7fd516428",
+   "driveId": "1xnDByQBc1vfzDrkEn9i8_H8u7ooVCEXi"
+  },
+  {
+   "file": "CL-LEAN-20261212-A030-r1.json",
+   "sha256": "5b0bb0d063824d242b541eb4a33d7aa401d5196473d12df818371d2126ed50a4",
+   "driveId": "1PXGF_bfkToaFnU3y1SUUiOCj1-EuCLfC"
+  },
+  {
+   "file": "CL-LEAN-20261212-A031-r1.json",
+   "sha256": "f891753d5eb5b6c27daceec3f9332d86e67f5721828fd67fd8aa37b65b22e0ce",
+   "driveId": "1iXy2Xv_32T509E0jD1GHo8yzk0JidHqT"
+  },
+  {
+   "file": "CL-LEAN-20261212-A032-r1.json",
+   "sha256": "13f07bc648429de042522b8c122bdeb32d50a78a3ceeaf20af93dbca5ba3b130",
+   "driveId": "1wOCZZ4eH2hpf3OgqBhcmDs0kLBpKXdux"
+  },
+  {
+   "file": "CL-LEAN-20261212-A033-r1.json",
+   "sha256": "2b6ad6731c4d296cbfbefcbb2b0d64b605e37f308b6355e857794c2fbf84b05b",
+   "driveId": "1AZ-E5pldlcc9dZmtQSlSnXdIp_wDYCv2"
+  },
+  {
+   "file": "CL-LEAN-20261212-A034-r1.json",
+   "sha256": "b7161549fc45d00719c8429a1320ab9c9fd5b1309037d04c158c7ea5bed1f884",
+   "driveId": "1g5Z-3k9c31vA16dUn94uuqjOap8GQPfZ"
+  },
+  {
+   "file": "CL-LEAN-20261212-A035-r1.json",
+   "sha256": "96f7d225c34ba3ff8e6587036ae05177ae43df6f641f22fd1775380315422025",
+   "driveId": "13iTj54tCsjxNs1Ll0b9HwdssLABgZYQ2"
+  },
+  {
+   "file": "CL-LEAN-20261212-A036-r1.json",
+   "sha256": "5d745efaacb91f05141d8f102f66936b05cae0fe4469fda28fc72bb0081c3856",
+   "driveId": "1eovFSFGF7NHXE0YuxT7gtJmtInQnZ6Up"
+  },
+  {
+   "file": "CL-LEAN-20261212-A037-r1.json",
+   "sha256": "73a061d858f464dfa16b3ac1d6b935cce435c181cdf28388a6a687e7fa4fd679",
+   "driveId": "1XB6XLwuB08w23auzB6mtu2Dvw4XS7lUr"
+  },
+  {
+   "file": "CL-LEAN-20261212-A038-r1.json",
+   "sha256": "eedb360f1d2556f59d4b3277882d73ab7ff63969db401b2a9f99aad0955f61d3",
+   "driveId": "1aLn2AdZZuBDxjcdaPWaR4WxaY1V8R65H"
+  },
+  {
+   "file": "CL-LEAN-20261212-A039-r1.json",
+   "sha256": "7d2ec75bf0299a12cc62f1763f80d3ebca69924b954c4751dd119fc1bcb2208d",
+   "driveId": "10GjGrENcq2w1MUBIEP63b6tJrCXLHCyl"
+  },
+  {
+   "file": "CL-LEAN-20261212-A040-r1.json",
+   "sha256": "6afb94a5ad6c76faf2d99edac0c2b3c55a092e05886e12d947a66b0a1f46b073",
+   "driveId": "14LyePxU5Goi3wc0aXls1KQpqbzsuFEk9"
+  },
+  {
+   "file": "CL-LEAN-20261212-A041-r1.json",
+   "sha256": "951e6efd5c347ebf743f35d582693457314106695c1348f2ec472f3ec9925071",
+   "driveId": "1koqmGci7oPCKMs2BeCj6XTl6oqZzMUY6"
+  },
+  {
+   "file": "CL-LEAN-20261212-A042-r1.json",
+   "sha256": "e8bee6ec6c81a8473aaca9d3172956f61bd1507a1a844cc7ad43db6a3551263b",
+   "driveId": "1N-vdvHYDYNKSudKlxRdvoMH7Yb2Y5Kku"
+  },
+  {
+   "file": "CL-LEAN-20261212-A043-r1.json",
+   "sha256": "df5a27e6ce17f619eb8addec1401b34f5ebca6b8c5c979d0ea032a9b10e4876f",
+   "driveId": "1tvoZqUywPFvlw06Pk642vAkH_4Y4Hd7F"
+  },
+  {
+   "file": "CL-LEAN-20261212-A044-r1.json",
+   "sha256": "bc9efb946b82222bb72fcef0d6181554022cbd75d48df6d3fbe3d6fc3982af77",
+   "driveId": "1f2R9HSBCmszdrzvT6MAKr24nsWeTpzrY"
+  },
+  {
+   "file": "CL-LEAN-20261212-A045-r1.json",
+   "sha256": "9546d8e9e9db83604b99341960639997df82207113ede5b1d668fbd45faf6750",
+   "driveId": "1yF-t8PyAa5LPRdZVdWbgf4gWo4UBmRtQ"
+  },
+  {
+   "file": "CL-LEAN-20261212-A046-r1.json",
+   "sha256": "03518f7b21ca4fe0ac48d989a8b68490cf09db000cf224bb98658e6943df4e74",
+   "driveId": "1Sv6R00ZTqihaTt2OGPgPbrT1-NvQq-nH"
+  },
+  {
+   "file": "CL-LEAN-20261212-A047-r1.json",
+   "sha256": "b6594be03804cedf5af024be750f36f29d7c842f55c0e4558712c2295fe23ba0",
+   "driveId": "1ycT3cxPednqOy9WAF3YaV5l5Nziea1pM"
+  },
+  {
+   "file": "CL-LEAN-20261212-A048-r1.json",
+   "sha256": "05ba0537653d24a46478d7b9354efffa0f0d6a0f615e8a07bf1b1bfd24026271",
+   "driveId": "1ar9zZhoJH7KrQdZXitPb-3vJdMaj9E1L"
+  },
+  {
+   "file": "CL-LEAN-20261212-A049-r1.json",
+   "sha256": "354ae34a9f30a739e93f601fb0578494f1b90f7dcdf9173a981ed44af6922304",
+   "driveId": "14U5uJOzXjDDTPAmpC1nzxwnn-7ZBdPG1"
+  },
+  {
+   "file": "CL-LEAN-20261212-A050-r1.json",
+   "sha256": "ea06b2b9a8aa6555214529d144d1f228798108b64bee4a3a9dcc7e90600e8c63",
+   "driveId": "1IQrCSebWxyN_aAlusxGvowvgl1qBE3Bg"
+  },
+  {
+   "file": "CL-LEAN-20261212-A051-r1.json",
+   "sha256": "a63b93a8a76ddf1ae4bde14e12265f2ba651273a51b8ff1c41486835feaf48f1",
+   "driveId": "1BQqJbXlJVZeTYA7oAPhAl2jMHLoDL8Zc"
+  },
+  {
+   "file": "CL-LEAN-20261212-A052-r1.json",
+   "sha256": "fbb30436a531406131fa513a2cbc42bac0b1ebcf15fa2399d5ea0ac74c351f9e",
+   "driveId": "12VWChqWVB906Bey5UswVahxlWoiUUNhs"
+  },
+  {
+   "file": "CL-LEAN-20261212-A053-r1.json",
+   "sha256": "909ef0ced204536ea7f19fe973c734efe223788100e89bcd1e3accb941ac0635",
+   "driveId": "1uVpx9cF2xg-pLpMlOtBtnfJibZzcwXd5"
+  },
+  {
+   "file": "CL-LEAN-20261212-A054-r1.json",
+   "sha256": "71b67cd5b03d05f0b9b7000257513dd78155725a73fae243a63a7bd5f75962e5",
+   "driveId": "1ArPAxhokaKtnr_3-Cx-SHFSQtm6GdiJ2"
+  },
+  {
+   "file": "CL-LEAN-20261212-A055-r1.json",
+   "sha256": "ae40f08a9dcc12b088a3ed2c1862423cb8f87789cd843e69628d435225cc1529",
+   "driveId": "1fIJssmJmZO47r2b-_p0YPsMU2e25Bx-O"
+  },
+  {
+   "file": "CL-LEAN-20261212-A056-r1.json",
+   "sha256": "cebc09d6107a746b72a43fb7d1af1a0c9b5de153cd91dbda774b9893b91a8f1d",
+   "driveId": "17AJJuK9GelcNy9MMCO8_d-NT11gm2VIx"
+  },
+  {
+   "file": "CL-LEAN-20261212-A057-r1.json",
+   "sha256": "61bfa5f7116d2763790d0c4cbeb50a440a7133d5d57423aec0d0fc55ab11a7d3",
+   "driveId": "1KD40H1RUIvB6VFKzq2tIZFKU4b9LMADR"
+  },
+  {
+   "file": "CL-LEAN-20261212-A058-r1.json",
+   "sha256": "d7c88556a9ff7afa638d3d1e0d962df2e43f8d2266e57a95a6f5c1991fe787a0",
+   "driveId": "1aHgO--wcRXS75hqbHEWapIRuWQ0pICdY"
+  },
+  {
+   "file": "CL-LEAN-20261212-A059-r1.json",
+   "sha256": "1b9648209258a864ae50d2c7dd79326bcd54fe018775d8f3f00c42a07b3eb9dd",
+   "driveId": "12wa3DU79ZxDEiD8TFCVp8ZHVb4uwGOtH"
+  },
+  {
+   "file": "CL-LEAN-20261212-A060-r1.json",
+   "sha256": "eddc120b972d1dcd27cc849705b8958526b85d33b320fc89ba7f5aaa9b38e64c",
+   "driveId": "1ikaaeVUuZxMTJTHsPt_wtAsrQo4gbr7H"
+  },
+  {
+   "file": "CL-LEAN-20261212-A061-r1.json",
+   "sha256": "38c70ae35062d399a9383e479f0cd0c6ea609119c212495064f5a64d27fddff9",
+   "driveId": "1aYBzRhBEx5H6N901AwuHcPXJBN_Phen5"
+  },
+  {
+   "file": "CL-LEAN-20261212-A062-r1.json",
+   "sha256": "02ee1e0f47bc729253204712044b4e4b2394f6e414ef991744b09eb1e50edf5f",
+   "driveId": "1YdqxWWWtKiCiEtXhlO01VjB5wYh4MhX2"
+  },
+  {
+   "file": "CL-LEAN-20261212-A063-r1.json",
+   "sha256": "d154b4bf52bc2c7516c7570bcb18dbcc59c910e0da776e1fa431178e1bf9e992",
+   "driveId": "1qK4I1IJZoP1pfkvtkFDbNOHZ0_yH4KPK"
+  },
+  {
+   "file": "CL-LEAN-20261212-A064-r1.json",
+   "sha256": "887c049a179b0418f55aae9f6ea8ee820c73fa8b84cdda895f3b235524277191",
+   "driveId": "1-jyZrNDpv18SDviYpdv5xs3eERvnGnma"
+  },
+  {
+   "file": "CL-LEAN-20261212-A065-r1.json",
+   "sha256": "0e0012fdb596775440cd1489c8616b9ac6b9cc47b60297da98c2592adef28c07",
+   "driveId": "1i_tzIxI8nmdi5sHP9A-OfIVoIRt8DPbV"
+  },
+  {
+   "file": "CL-LEAN-20261212-A066-r1.json",
+   "sha256": "0b7b89b62951792bda87975172837b82aa1bcb1e3047a81bc58fae4f346fb8a6",
+   "driveId": "1--XpH6slWzsJYvvkB2JlcJ24FRnaD_Rz"
+  },
+  {
+   "file": "CL-LEAN-20261212-A067-r1.json",
+   "sha256": "0c7c5fc5b8f513f356b75d61d07282dab482e6675b8651baed3f790b5d5664ac",
+   "driveId": "1Rsa6DropRX2a_qWen0gzx_kHUQTA3VAW"
+  },
+  {
+   "file": "CL-LEAN-20261212-A068-r1.json",
+   "sha256": "d2d7c9abc8040d717654d733889b36df74bc1736a9fd0f4d8bc31110099e014d",
+   "driveId": "1fUXbV60AHWrnFlyEQxUKS1XIaagtwH-1"
+  },
+  {
+   "file": "CL-LEAN-20261212-A069-r1.json",
+   "sha256": "9001249ca2f560230dbed987b06ec1d25d7b047e0b827abd9bf84b4eae0a2c08",
+   "driveId": "1GS-mYZOIMcwM1OHtBSRGuUKjQR9W_74Q"
+  },
+  {
+   "file": "CL-LEAN-20261212-A070-r1.json",
+   "sha256": "1ea9d9f1a7e87cfe56b9ae85add2548282682ae60d6f983971508dd9e695447b",
+   "driveId": "17wSFB3tiiqmirgn-YL0hACRkAGuKGr6t"
+  },
+  {
+   "file": "CL-LEAN-20261212-A071-r1.json",
+   "sha256": "1defb7767a4502fccd9be483b5dae80dc83639253a996547472dadb0a5a82f9f",
+   "driveId": "1CQOf9VU-VUk38en1ZtuvF8SEfHtpSYKx"
+  },
+  {
+   "file": "CL-LEAN-20261212-A072-r1.json",
+   "sha256": "8c3f14e07139de220b9ff9be1fc80269e1832bea70dc1c4ceadbaf0debe2ebf3",
+   "driveId": "1eFtj6t1Pz96u_SZ6N0ehq7ly7q6xRiMY"
+  },
+  {
+   "file": "CL-LEAN-20261212-A073-r1.json",
+   "sha256": "c3e2b5131a4451caafd758f8d8e79c259ecf2e4dfa71014bae817962d1ade1ef",
+   "driveId": "1QYv08czRTH4sQ4PpPq8-TpsXB9q_dSVa"
+  },
+  {
+   "file": "CL-LEAN-20261212-A074-r1.json",
+   "sha256": "fcf9466454a2966381b646305deb7d9d48dd0be930283d394dd9988c7ce32ddd",
+   "driveId": "12qj8mH8ha5NqhiNh6feZTUyzYhf3L5Ad"
+  },
+  {
+   "file": "CL-LEAN-20261212-A075-r1.json",
+   "sha256": "b85ee6a10a38bd0bbd76c0a1ebd706493afdcafc8af736a9cca3516c523cbf0e",
+   "driveId": "1kw-LT1yoT8jy_NFiopY44I3XmDJLuFrp"
+  },
+  {
+   "file": "CL-LEAN-20261212-A076-r1.json",
+   "sha256": "20e1c21b152c964d356ea9580f9d5ab72c44a64901ec88d5b6bdc88468769461",
+   "driveId": "1w-KkABfx0HpVBuPFhEfLHxPBGn3cFYIb"
+  },
+  {
+   "file": "CL-LEAN-20261212-A077-r1.json",
+   "sha256": "ca90c771ef03bac7c451b5c37dd6f2342da6d2eb925ae313770ec63273d52b9a",
+   "driveId": "16KUMIq-8R6iQ_6PuWfpYRzmjqJv3jwCI"
+  },
+  {
+   "file": "CL-LEAN-20261212-A078-r1.json",
+   "sha256": "40f364d654a7ff1ba4d421250e20e47503f0e530f719ce67bac3d1c6a4509c8d",
+   "driveId": "1pVFdUqD8sbDJ9H6hY107Gq5_imhsnhds"
+  },
+  {
+   "file": "CL-LEAN-20261212-A079-r1.json",
+   "sha256": "bfc601a86a1d54debaa61650d3c11f691cd5728089e9d6ad700c117e3cc2a638",
+   "driveId": "1mFFcJBgPYMevzIbUD2aE2nc5ethwwGZ3"
+  },
+  {
+   "file": "CL-LEAN-20261212-A080-r1.json",
+   "sha256": "39c45615d49e0320122e198e4b26c92f593a009d83889e730e9da5a8313cbc20",
+   "driveId": "1YlOrQQSoegIqeMBL3f_WLvZx8sTrI0CX"
+  },
+  {
+   "file": "CL-LEAN-20261212-A081-r1.json",
+   "sha256": "a2c29f475cbea534d080cb767a641b2f86c1854b0d8bd4dbb30c8cca126ed346",
+   "driveId": "1MYVYyuMnHw9nbpU-nPoCHC046YDtAyC8"
+  },
+  {
+   "file": "CL-LEAN-20261212-A082-r1.json",
+   "sha256": "473d37dcc11283df67146b966939d67a28de1e85dd6bb0acf6e7ce1310cabdf8",
+   "driveId": "1g6U01_00bv_Elh3yUJyb5VJeM_ZqA0L_"
+  },
+  {
+   "file": "CL-LEAN-20261212-A083-r1.json",
+   "sha256": "600abab274138d0db2ec6c6919bd79986a5a454b2b1c88ef1a8943fdf4746618",
+   "driveId": "1-HQ1MxyrKkX2w_kJZ6F8HnC7ssQThxvJ"
+  },
+  {
+   "file": "CL-LEAN-20261212-A084-r1.json",
+   "sha256": "230ca74e96b2aed34e785a20b27d447dd400ab38c47b83a5ad5710ba03804310",
+   "driveId": "1fz328BcSIjNKNlLAAwpfZznfUZc05cSN"
+  },
+  {
+   "file": "CL-LEAN-20261212-A085-r1.json",
+   "sha256": "630b84570374291b37e2e71a5a246baa3353b6385cb19acad83f06f442a7ab57",
+   "driveId": "1Rn0nFNi2Gu0VZIzjJStDuGAvPoW25yrF"
+  },
+  {
+   "file": "CL-LEAN-20261212-A086-r1.json",
+   "sha256": "1a75562673d4749df6fef4df9c4c9e516e37aad0b4c522b6c8fd5deebe236325",
+   "driveId": "16yPwULO30SBV0bFwIDlQmXk2LGU79qE1"
+  },
+  {
+   "file": "CL-LEAN-20261212-A087-r1.json",
+   "sha256": "8735ce78e803ae88f25b9a1b34d34bcc682d69ba92eb03a3aaac281a316425b4",
+   "driveId": "1t2emNKL_-GFSH5Chg8pfH4jkHnTnOoin"
+  },
+  {
+   "file": "CL-LEAN-20261212-A088-r1.json",
+   "sha256": "b0b7ce9d27f9665775422884dc642ca08af80591c5b0e8dfb11d4024cf2d731b",
+   "driveId": "1rFugjttBc8bbRZ0bmR98y11HxZPFrGWU"
+  },
+  {
+   "file": "CL-LEAN-20261212-A089-r1.json",
+   "sha256": "7947fbe139694cd8ffd82eac96d3814a1acb61a3ff79866ec2d55f9bdd30bc73",
+   "driveId": "1eUGQaXXMFC_sB6RPFFKMEyQuybyq6ZKm"
+  },
+  {
+   "file": "CL-LEAN-20261212-A090-r1.json",
+   "sha256": "9d924c4d525b9b53374f090102815135a276d0c20d6528422b052bbc052a5775",
+   "driveId": "1xcAvQRfoN975i0UgaJ24-OQjn_jfYsqt"
+  },
+  {
+   "file": "CL-LEAN-20261212-A091-r1.json",
+   "sha256": "462075c34d63412f7bd47ff0e3dcb86a96eaffa85daa621810b5db277f139143",
+   "driveId": "1bp7UWN3TfyjTQDBB-TS2U73ag_YvLD2Y"
+  },
+  {
+   "file": "CL-LEAN-20261212-A092-r1.json",
+   "sha256": "5ffbecacd909b1d1083f9c915afbde868d3de3ea5d48d60ec2d2a0cf18570f4b",
+   "driveId": "1S7Z45vLnfox829DrOQSZzgt8yOJarx70"
+  },
+  {
+   "file": "CL-LEAN-20261212-A093-r1.json",
+   "sha256": "719cb770013408e0ca03c379b4a2a01e08d336e142f14c9c3afd3a9bf2103233",
+   "driveId": "1ZebrzyVyLU0kBJRcYWH5VjavllP72uzE"
+  },
+  {
+   "file": "CL-LEAN-20261212-A094-r1.json",
+   "sha256": "47b0f22e8039aaf62f85f46a89ad34e32d00565b40235858be223df0a925a855",
+   "driveId": "1-HB78kSmSX9eQax10EIkO3JaLi_RPlXV"
+  },
+  {
+   "file": "CL-LEAN-20261212-A095-r1.json",
+   "sha256": "1a93a6f62fea695a632a52d022fe7aeb964431638efb64dfc7019b2848c93483",
+   "driveId": "1jbjya_G32yYlQKTNSEJHxIquF5Jyo6u-"
+  },
+  {
+   "file": "CL-LEAN-20261212-A096-r1.json",
+   "sha256": "0c254dd2ffe7d05bd7939f51f5d4423bfec1f579f28d855cd8d27f00b3cb3921",
+   "driveId": "1-A7LyKFJTc7pMKoGGg_4NQXG73gVCUH_"
+  },
+  {
+   "file": "CL-LEAN-20261212-A097-r1.json",
+   "sha256": "ae0740a9a8ef1e2276e547322cb4e929c05bbecf790b7092c8b17f9356843908",
+   "driveId": "1rPFlFHFaVWsu46_qjoBS-2t2WhP5ouPr"
+  },
+  {
+   "file": "CL-LEAN-20261212-A098-r1.json",
+   "sha256": "1608e12473456d45f5da63f2a6446c1dfe7bc13ed1d28e38f7ebac6938d77400",
+   "driveId": "16OB6YrC1_Z18ijzoBpMvzR8dOSSuP29c"
+  },
+  {
+   "file": "CL-LEAN-20261212-A099-r1.json",
+   "sha256": "e7e2b18f4b6e9fd68bea9e9b7085dc15c70c72dbf1278dd9f6df333f670cfa16",
+   "driveId": "1K2VSsawlNHsfnJ-o4kDoPqP1P4spzP4_"
+  },
+  {
+   "file": "CL-LEAN-20261212-A100-r1.json",
+   "sha256": "5b170ce18ccb8ef10c28d2c019c313243cb42afc4f2f35866d71063b0e96f6a4",
+   "driveId": "1BfK8dQrcDEmciOFNX2oPqFnK1viVihEB"
+  },
+  {
+   "file": "CL-LEAN-20261212-A101-r1.json",
+   "sha256": "7df9049c79d95d974f0ad99020e14cfdb5ffde1556c939906546958055a686da",
+   "driveId": "1r5NF9UBXEYJi4ZVsht62LGIpzxMlWMcX"
+  },
+  {
+   "file": "CL-LEAN-20261212-A102-r1.json",
+   "sha256": "9104eab04edc26c04c672ef63e5394d673f42b7e0db144ae91fa321292aa3b38",
+   "driveId": "1A06cIjhwXpx_Xf2gpdIm0RBXjQdTg2ts"
+  },
+  {
+   "file": "CL-LEAN-20261212-A103-r1.json",
+   "sha256": "d7dc6d20785ada10fa931ad0f74d87aa1abf60a9179c0505c3223be97a97d512",
+   "driveId": "19gG5_Li6T9bN51ydlN7dQv5TBa2XMnPL"
+  },
+  {
+   "file": "CL-LEAN-20261212-A104-r1.json",
+   "sha256": "24f82f19369e2f05a1ed4a44c2a1195ff8f9917b7a4bb33f679d7ab87ebf8f78",
+   "driveId": "1fgFT2u1TMGSg2-Eypha5BFRwu6ZXX8O_"
+  },
+  {
+   "file": "CL-LEAN-20261212-A105-r1.json",
+   "sha256": "7d34e4b6dd42e383bf457e5f169fb2220be6d423f6ca6050d1d9c14c06b71c0d",
+   "driveId": "1zgg38u8N51Apy28tswWh06SztlFYI3SJ"
+  },
+  {
+   "file": "CL-LEAN-20261212-A106-r1.json",
+   "sha256": "b7462641e862b3711cbbfeeeba59e7479fc5cf33403af3a21565e37d6b8a875e",
+   "driveId": "1TdekkYVE_kJWywOUFAiqTZRN8-xcTjzs"
+  },
+  {
+   "file": "CL-LEAN-20261212-A107-r1.json",
+   "sha256": "cad87a2d697cb8bfad8bb50e268fd29997a2c427b8ad427dce7b5f3c6dd4a232",
+   "driveId": "18UrcEEynhgB2KGpG7E5x-5VSZVgL79M2"
+  },
+  {
+   "file": "CL-LEAN-20261212-A108-r1.json",
+   "sha256": "a7b337d17e753e481b6e482101a0b97cd7bcdf3236f25ed9f760802d8688ef49",
+   "driveId": "1OX193qu4G_-1IKciw5cAUd6dLIzN4iLz"
+  },
+  {
+   "file": "CL-LEAN-20261212-A109-r1.json",
+   "sha256": "96f154e468f6adac8e477f31ad3ae04e4474d75b2b86a630b54c347907ce7aca",
+   "driveId": "1t4xdTWW6xSGSBW74wD2bo8uh_bQbHKjB"
+  },
+  {
+   "file": "CL-LEAN-20261212-A110-r1.json",
+   "sha256": "7654f701e55b565133c13528f723f28b02abe3e19816b01de9022cc452e82d72",
+   "driveId": "1Hm97vVdtuNQ94ISlyQfMECM8C7wkRQdJ"
+  },
+  {
+   "file": "CL-LEAN-20261212-A111-r1.json",
+   "sha256": "2ab3a300ca095d8ad5187bbaed2aca57561466095f4a9e9f2bb34fe5e4948942",
+   "driveId": "1Oa7_M3Ao86KPMp6l1vKxuUcDKJSjGti8"
+  },
+  {
+   "file": "CL-LEAN-20261212-A112-r1.json",
+   "sha256": "8babaf4dd9a6e35be16de967643fa2a2b65c80ea360076554c2c4c7f2749e361",
+   "driveId": "1Dh2mE8LtwO6zIbf1ccT37NrfJZ3_h9HZ"
+  },
+  {
+   "file": "CL-LEAN-20261212-A113-r1.json",
+   "sha256": "4382bca3f75d0d990331a8d9184e748ac6979ea6a15748a32c1ac98ca8eab178",
+   "driveId": "1zgLV8ki6cFGLIxKa1FWmjthqNrWHF60E"
+  },
+  {
+   "file": "CL-LEAN-20261212-A114-r1.json",
+   "sha256": "317afb767cc5a34dc2262f6e54cd7471749ea22f2520f70d9d408d62ba04c8ae",
+   "driveId": "1q4gPOZ5pgifxfUssIOZVTdiMgyvRPoUX"
+  },
+  {
+   "file": "CL-LEAN-20261212-A115-r1.json",
+   "sha256": "3b4de4a682acf5e20a692d396a6ca1a5cc2d6166e44c5faa637333ce08e269a8",
+   "driveId": "1zAVmW9pUbUU2HzSQvIBmS0c55_3Ptwhr"
+  },
+  {
+   "file": "CL-LEAN-20261212-A116-r1.json",
+   "sha256": "64e0cda74668093101c4848df46f2c4939d7e58f7621e9ec56e6465a62c20bc6",
+   "driveId": "1CKsMqZo0nuIxpI32LjExnRcuqgjq2gZ3"
+  },
+  {
+   "file": "CL-LEAN-20261212-A117-r1.json",
+   "sha256": "bc57276eed85b684806d838d320d8004a9dd30ceeb07ad905cf8a073431629d7",
+   "driveId": "1gvYWGSwKgSufq_54ylO-50uhHgaZQCbq"
+  },
+  {
+   "file": "CL-LEAN-20261212-A118-r1.json",
+   "sha256": "31605904b0cb614a80d92beb9d7cb7aba6b3cb235b67aaa7e732ed59cbb91785",
+   "driveId": "1Zp-DnvLo1RVDIIPVq09C6auOQ4sDa4dR"
+  },
+  {
+   "file": "CL-LEAN-20261212-A119-r1.json",
+   "sha256": "393e6a0a1793b7d03e6f0af7d07b582f264de07f90ce856e211ebfa4b7d68c90",
+   "driveId": "1QfTdLfNTYq8UX5_VCYalWq9DiMEwcaYW"
+  },
+  {
+   "file": "CL-LEAN-20261212-A120-r1.json",
+   "sha256": "d85aecbd068d10ab018f1294d6b12131cf86365033a8f06f6f27cd3c24159349",
+   "driveId": "132Y45l1G1QBv4Y2Kpftgx3eQXpUGGGzN"
+  },
+  {
+   "file": "CL-LEAN-20261212-A121-r1.json",
+   "sha256": "3bcaa8631784415917fbfe79d6a210d9f229b5418c739a20db98d1de87f992cc",
+   "driveId": "1ByjMEldPXdNEFpzGaNacHRQr3AzkiNr-"
+  },
+  {
+   "file": "CL-LEAN-20261212-A122-r1.json",
+   "sha256": "220c1243fe6bc81668978a66e53393a2954981f764fccb2fc81b36e649e54204",
+   "driveId": "12xWAd-xkBlQ38h90QLV1RxEMQ3Jy1n_H"
+  },
+  {
+   "file": "CL-LEAN-20261212-A123-r1.json",
+   "sha256": "1bab96f4144a590ada705f6a5432b514d7ca5fb715656c72d5dd18d2675499ca",
+   "driveId": "1LaQ1q1wugOGBqc91Sx-PhYJteDsFKYDy"
+  },
+  {
+   "file": "CL-LEAN-20261212-A124-r1.json",
+   "sha256": "d3002e25bb351bfbaaae2a11583a177d3ce26803fc7791d323f201f273acb4e8",
+   "driveId": "14G88jCIS7MwpffWzAHKmRiNO5o0TtKGt"
+  },
+  {
+   "file": "CL-LEAN-20261212-A125-r1.json",
+   "sha256": "cb589c181ad8b9116c9c3cd5a2b0ca0a59fc05b7ee2146e36265aee70982fe49",
+   "driveId": "1-LNUdIPbGpZO4p5ULJKBGrYFNok-wRHr"
+  },
+  {
+   "file": "CL-LEAN-20261212-A126-r1.json",
+   "sha256": "e1e736ae761b796eabe5317d90fb1f480859741f7d92c0895c9f0e3ad97989c9",
+   "driveId": "1cUs0h31CbdJInzYF3580f3_-EczpuOgx"
+  },
+  {
+   "file": "CL-LEAN-20261212-A127-r1.json",
+   "sha256": "bae86dbaa2d8cd25badc64c83d03299537bdbb46d0b610fb88fe6cac93ee16d8",
+   "driveId": "1PBkelSJPHd9n5J1qljzD-gUU0YvfBT8J"
+  },
+  {
+   "file": "CL-LEAN-20261212-A128-r1.json",
+   "sha256": "652e049d74395ef2ffd2f64bf3f1aff9bd74cb5196436b4d08d15cc4f122cc66",
+   "driveId": "1V7Qj0Q97xdu175zKdl2LBvs2jgzcNtSy"
+  },
+  {
+   "file": "CL-LEAN-20261212-A129-r1.json",
+   "sha256": "0280cf7f97e695914de5748842dabbc318c57350090798223c28613e18acb85c",
+   "driveId": "1asoZKHXFLFWs01NrOzRpXtyJU2fSn2Tk"
+  },
+  {
+   "file": "CL-LEAN-20261212-A130-r1.json",
+   "sha256": "afd1477047a3d1e4ca6f360f819f98bf41d6070ba2e2dd431a8e34d31164e087",
+   "driveId": "1y6OzIBVGe8Ih9d2hdkP6MSswETEhbj2d"
+  },
+  {
+   "file": "CL-LEAN-20261212-A131-r1.json",
+   "sha256": "db25c4bff891ce529b0580676961f568b8dd6fd3d484ce00a8d99b4d035c2d5a",
+   "driveId": "12O56rjvoemnOij5RQf5vrXvshnxwQpdx"
+  },
+  {
+   "file": "CL-LEAN-20261212-A132-r1.json",
+   "sha256": "c942d402948049ddadcb20a9d552aa04004885859331632992a38e5ae275974b",
+   "driveId": "1VYH5LsXFug5OiJEu4Sg1K3fnUpd96t_L"
+  },
+  {
+   "file": "CL-LEAN-20261212-A133-r1.json",
+   "sha256": "e9db22cf370441807b311dbc5995e4050c3d130058b1022d5bd7b7a90e506b51",
+   "driveId": "1x06-q7tyHOf-XeCe1r_vpgvNE5uJ7-qB"
+  },
+  {
+   "file": "CL-LEAN-20261212-A134-r1.json",
+   "sha256": "e7d4a78c759bbb1cfbc08a4a8d9fbad5efb92ea559b64f22e877380d510d7095",
+   "driveId": "165duyXe7JpsXs9MQsE32Vf7snTFe6vtM"
+  },
+  {
+   "file": "CL-LEAN-20261212-A135-r1.json",
+   "sha256": "4a1e11951ffaadc8f06a628516d638425ab4968600df4399939407d8bb5da0e3",
+   "driveId": "1ZmLGlgrtXN49EpvqgVXsVI-JkiyRnGlF"
+  },
+  {
+   "file": "CL-LEAN-20261212-A136-r1.json",
+   "sha256": "b75cd1ed7ec573d428680950ba59d58d36eed3c5dc35aef371c9d88531e7f98a",
+   "driveId": "15M8TdcZUdChG04Gcgkw-BSgz7cqk2IcU"
+  },
+  {
+   "file": "CL-LEAN-20261212-A137-r1.json",
+   "sha256": "ad297cf917c1bd01ce4cf2e7d95fbbe091c41157b0a0575ca4443bda910a0660",
+   "driveId": "1XfOJKSW5IoR34cmlnC6YpIJyql2JeIcd"
+  },
+  {
+   "file": "CL-LEAN-20261212-A138-r1.json",
+   "sha256": "aeaa6aeb9ddc0e10e9b809ad23589d17e2acbb77f1898a4dffd1c0f63338a7d0",
+   "driveId": "1M9wUzgzh7f4JrP1tWeOpS7OkEPO9rHH1"
+  },
+  {
+   "file": "CL-LEAN-20261212-A139-r1.json",
+   "sha256": "9cc46da366b95730e1751e85f9f71895595b2cb755cb8574af3c4b6a5f6934d8",
+   "driveId": "1Iv4qFpDWmHqJC_P6WgBhB8Jgth_roK-n"
+  },
+  {
+   "file": "CL-LEAN-20261212-A140-r1.json",
+   "sha256": "f564dee1c20c82b6d5035dd7d3970eb823648444a203bc54ff32db188a9e3b29",
+   "driveId": "1WIvzApu7eT36Epx7wAyOhev--iSIouwu"
+  },
+  {
+   "file": "CL-LEAN-20261212-A141-r1.json",
+   "sha256": "cb903cf347646f51de9cc3cfbfa1204717c98ad61f04aeaadd212cab23858db8",
+   "driveId": "1zCQvFy0AcvR7fxWCO_65LBhbmVnR8Ea1"
+  },
+  {
+   "file": "CL-LEAN-20261212-A142-r1.json",
+   "sha256": "f9c7a33104f6c7a6d93737a711d92d2c3a455d358a32f713e18486ca725e3a2e",
+   "driveId": "1d6njn8HBrTvyT5eULZrNMTT_bOQ5tGlR"
+  },
+  {
+   "file": "CL-LEAN-20261212-A143-r1.json",
+   "sha256": "1f65e3a9bcda6b8809f6ad2ed196710c903dc375166ba2418154a81faf9c5acb",
+   "driveId": "1LbriqeHxUTSUD9VnMp_6Ed5IeXU84Ka4"
+  },
+  {
+   "file": "CL-LEAN-20261212-A144-r1.json",
+   "sha256": "75d144489c1ddecdfc2cb397ba37d45542a9d855c15d6b3048386b4879835065",
+   "driveId": "1m7xgPjaZaH0BCj8JGRMq3b0eSOlXEGLt"
+  },
+  {
+   "file": "CL-LEAN-20261212-A145-r1.json",
+   "sha256": "dcae406ea9c713c0f037bd9f561edb76fca85df8ed6479e09c8dac13b6af829f",
+   "driveId": "1xYDuRjOfNNve9E9-0Kf2zFUG2SISsP7-"
+  },
+  {
+   "file": "CL-LEAN-20261212-A146-r1.json",
+   "sha256": "d77eb61334fdd5c03bc96232cdc360991976399b0273a567add04d2f232f8a85",
+   "driveId": "1Cjw-yAJSAlUQffEebdfxBONXiLPWeYiS"
+  },
+  {
+   "file": "CL-LEAN-20261212-A147-r1.json",
+   "sha256": "da30b3244209671be1b8ecbd008f72f87d5db566256a9573aabafbe5fbccd94b",
+   "driveId": "1EVfetiVVSFrQgDgJvjbCPzXXey5W0HUR"
+  },
+  {
+   "file": "CL-LEAN-20261212-A148-r1.json",
+   "sha256": "56e3cc9887973e1b5f29c6fec916fe88d64874a9b67333ee72224acc4d60f841",
+   "driveId": "1xhz0o0nIRBoUGHEqWtVa-N7dUqtzLWIA"
+  },
+  {
+   "file": "CL-LEAN-20261212-A149-r1.json",
+   "sha256": "2e72c763abbe9d19009b1943abac577c9b35754586cb20628599af94c0fb92b2",
+   "driveId": "1LEwzz-8kA5yDQv2qNBxoLWJJcaE--3Ac"
+  },
+  {
+   "file": "CL-LEAN-20261212-A150-r1.json",
+   "sha256": "122e6d0a9a0adb3764b0fb5aa3c4ee65bcf38790616517f7b5205b978e4dc204",
+   "driveId": "1VQSbHriju6ZoFwLX2LyloNFcuPwnzfL9"
+  },
+  {
+   "file": "CL-LEAN-20261212-A151-r1.json",
+   "sha256": "ade05789371111a95527d2f4571ff1817a96728de5a98abb054b1a76f9f20679",
+   "driveId": "1N1SUgU2kR1lSG5Yd4Im1z9jayaoIGALb"
+  },
+  {
+   "file": "CL-LEAN-20261212-A152-r1.json",
+   "sha256": "1c9fae8992d9cd1d80000b4affb3f6a185a789345958c8e194e85379c050b3f0",
+   "driveId": "1tk4bM-ahK0kF-wC5sLWByHmVRr3_FAAm"
+  },
+  {
+   "file": "CL-LEAN-20261212-A153-r1.json",
+   "sha256": "2f0724ed2488d66447782f8636ce686096422a94e121900359c84073938b0ec7",
+   "driveId": "1kHh8kfh7DkwBkh_cjHB-yAVRC4Qu38QS"
+  },
+  {
+   "file": "CL-LEAN-20261212-A154-r1.json",
+   "sha256": "281e7e48adf8369835aedfe896c9e58f87166237330ee5c953c8d1a647a11565",
+   "driveId": "1TTRQsOYxI5u2rgIM7Vuj_AEYzlwLbUh0"
+  },
+  {
+   "file": "CL-LEAN-20261212-A155-r1.json",
+   "sha256": "21b6458cc368b5f660e383893def78525f27388bcdae38e5710d7be91299135c",
+   "driveId": "13Nelxv7Mx9gvlmWdB1D75-cAZO2y-iId"
+  },
+  {
+   "file": "CL-LEAN-20261212-A156-r1.json",
+   "sha256": "bd8894323c96aeec1aee8dfacf873f9f46cb8e35176b4871d3a3d9655c2e6238",
+   "driveId": "1jdC8kRABXAs9gmCAQpISq74sdYqUAL2g"
+  },
+  {
+   "file": "CL-LEAN-20261212-A157-r1.json",
+   "sha256": "0742f06277e3d235ba04aeda3716d83e4f47777d5cd2fa83f20f8a6d2060fa55",
+   "driveId": "1-kmbT_KlxIH9QBMkV139vJpQlbFXSQol"
+  },
+  {
+   "file": "CL-LEAN-20261212-A158-r1.json",
+   "sha256": "5fcf0c2bba9097727fdb62247cbba0665543d7db887f7c92f18ff621c3e5198c",
+   "driveId": "1YI1wbDVqISq3Io1055brdOLJpfaPu14T"
+  },
+  {
+   "file": "CL-LEAN-20261212-A159-r1.json",
+   "sha256": "048f2f33ba80881b1629e61235f6840e513ecc317f990e81795bb83d931c0d95",
+   "driveId": "1NTn425_ftTDA7wATVw1LgUL111ac2SQ2"
+  },
+  {
+   "file": "CL-LEAN-20261212-A160-r1.json",
+   "sha256": "95600084f94a12b95d967ba5e3b9d32a028f3d4c8ceb676c2509361f275e9841",
+   "driveId": "1Q2CMZ_wBO8UJKC9iIDw9MIRsf88C84xq"
+  },
+  {
+   "file": "CL-LEAN-20261212-A161-r1.json",
+   "sha256": "3373c5bc4e55fb5897369010a359e498129bb25ecb5b38935bd2c0f6af71464e",
+   "driveId": "16QoPrZtb40ZqQ4xAYGGnlWtybUxTZyDa"
+  },
+  {
+   "file": "CL-LEAN-20261212-A162-r1.json",
+   "sha256": "606c4989a8df03536266d032b5bd2dc6f80e4e55afe3b349841de53d37cfd6df",
+   "driveId": "1j7U227XpU6kxH0znAcziAHHY2xhsGMux"
+  },
+  {
+   "file": "CL-LEAN-20261212-A163-r1.json",
+   "sha256": "d7a88b05b44d4f1b62bad4c8e80bcbbfcf825eab46e2beb2c816f07e1102ed7c",
+   "driveId": "1DI5a7Uans42ChTyItX4cfTG_KQJQfjNQ"
+  },
+  {
+   "file": "CL-LEAN-20261212-A164-r1.json",
+   "sha256": "92135e369de5885fe0a3a7021e27b87562cd2ef18864ad5fe73d12a1bd7c6797",
+   "driveId": "1ELJrsMcYbwKXd88ZNJEePjSNnk0zlLKE"
+  },
+  {
+   "file": "CL-LEAN-20261212-A165-r1.json",
+   "sha256": "ba29605df58f81a28a1961e43f8c11c2a7fff507351a2c0b2db362960e2f4f96",
+   "driveId": "1U0tNEoO3HTTHQLWFN8Ba6R7WtyvGZT7J"
+  },
+  {
+   "file": "CL-LEAN-20261212-A166-r1.json",
+   "sha256": "d052bdff708018061afc3b310bf22ff8d39eea8fad2f0075b7621ca4c34fa13a",
+   "driveId": "1Hhq9ozvEedJnKdOPceWST7z2Q3RRI9pD"
+  },
+  {
+   "file": "CL-LEAN-20261212-A167-r1.json",
+   "sha256": "39de374eca4302af481c4fe6ef116a126556e8c40970ff5ae555aed86d06ddc3",
+   "driveId": "1X2c1aXgrhMxj_UhKV10bpMMYO988mBag"
+  },
+  {
+   "file": "CL-LEAN-20261212-A168-r1.json",
+   "sha256": "d9a64cddc16be7962da120bb8c2a0a26df4bf6b90b47f9eb9c10006c664c3019",
+   "driveId": "1yUF517kFsowWrGlfTmUUAMv9ri2K99Ai"
+  },
+  {
+   "file": "CL-LEAN-20261212-A169-r1.json",
+   "sha256": "36d2649d9d2a05d5b972dd59ed100c5fdeb48a743d22a641739be2cace859585",
+   "driveId": "1hQ7O6Ozmt2VnHS5IRGTMntgmNgpoGpeq"
+  },
+  {
+   "file": "CL-LEAN-20261212-A170-r1.json",
+   "sha256": "06887a51195426abf142dca469b2f2b31fed3a046c1d9b89f00c0f17c4387385",
+   "driveId": "1upZafqXHGmu5zI27Fn0b42sjBaPDQzdI"
+  },
+  {
+   "file": "CL-LEAN-20261212-A171-r1.json",
+   "sha256": "8b2618eba7575b25b7c401c62b1eceebedfc7bdec04f752273517ce96cf367f1",
+   "driveId": "1naEGvdiPrdrcqOC4dPhGvQtzEwOGVsBL"
+  },
+  {
+   "file": "CL-LEAN-20261212-A172-r1.json",
+   "sha256": "4feaa0ca793d3dcc570f66f018645cb714e1db6e3b4a2566c2d0933d323e4fca",
+   "driveId": "1Y5sj3jRLuqvQK6w6_XXd_ij9ZtIYu1QR"
+  },
+  {
+   "file": "CL-LEAN-20261212-A173-r1.json",
+   "sha256": "f9a986ac20bf5ecff75f8405377bc76527e6cf6789001072e11cdb7ea98715a9",
+   "driveId": "1J4t5D112rQ5IFUmrFFWdWSa2jnAOgb0w"
+  },
+  {
+   "file": "CL-LEAN-20261212-A174-r1.json",
+   "sha256": "03eecc297ffd83ae431cf81d91d1d8822866e37cae2db5d0d5c9f947305497f9",
+   "driveId": "1PJyJYrD9nULdWQAD7buuj4_RSktCOeDE"
+  },
+  {
+   "file": "CL-LEAN-20261212-A175-r1.json",
+   "sha256": "680352e1a63ee4740a37a23a80bf6c73b7f921198abf36a5bb4b4ed4273ca000",
+   "driveId": "1ypsbBhJvldVL_y0PEvFrYGZK9B8q_e-P"
+  },
+  {
+   "file": "CL-LEAN-20261212-A176-r1.json",
+   "sha256": "ea9650622a6cdb11e33c06a8491506d7b04e362b8ba6abad0e4d57b33b3b17a3",
+   "driveId": "1o__AetOJoHiHh_R22vdWplYACVFNmqf7"
+  },
+  {
+   "file": "CL-LEAN-20261212-A177-r1.json",
+   "sha256": "f8f6532978212faca907e676fd0333882447cd0626592503d8fbb5571c89ee85",
+   "driveId": "1fqrUOg3wUmsmUsL0iZ61wz3QfC_QY_m5"
+  },
+  {
+   "file": "CL-LEAN-20261212-A178-r1.json",
+   "sha256": "0f96ce60737d0c3872edb7708669b2d6caf66783eeb458fe526e8a5957ff9672",
+   "driveId": "1EIl_VKROwZU42_eATcExWjn6TVyS-4-E"
+  },
+  {
+   "file": "CL-LEAN-20261212-A179-r1.json",
+   "sha256": "768d6ce54614e536337a408228b7bdc0295017c761b63e20b9a0f14a5d86fb32",
+   "driveId": "1w3vc1PC6YnPrku2gCnyD1r9-U6ap0M1V"
+  },
+  {
+   "file": "CL-LEAN-20261212-A180-r1.json",
+   "sha256": "9e994fb8dfc384dfd3164ec2a2e4ffcf310ae2768c87d9d349a90f38672056e2",
+   "driveId": "1iix-QCCiRViWaf7I2wJogLMdd7iwbSFA"
+  },
+  {
+   "file": "CL-LEAN-20261212-A181-r1.json",
+   "sha256": "cd234b874eae9d38ac490ee3fbfe2999884dc5b687909e449c2069a6aaf9dc1f",
+   "driveId": "1VajNkMz1hwOSJXX7LC0mgFXrI0YamuGu"
+  },
+  {
+   "file": "CL-LEAN-20261212-A182-r1.json",
+   "sha256": "aa0b1a830e6418dcc56a17091c61d3c9f41f97064c390086e91631a18176ea20",
+   "driveId": "1JyPKwGGEVtFaQ8Nu9DQ6uSKrkAecYNLH"
+  },
+  {
+   "file": "CL-LEAN-20261212-A183-r1.json",
+   "sha256": "457b795cb4a17ddd10359974fdb4c2706ed92116c28a210b018154d7674c55a3",
+   "driveId": "1tCrT6XkzNYQW_2iNN6xd5Khhzd68yLSt"
+  },
+  {
+   "file": "CL-LEAN-20261212-A184-r1.json",
+   "sha256": "e8a0f1b3164668bcf184fb24ef39018773f3ab29a50fb37f075cc4b308821de1",
+   "driveId": "1gHJeDd1OlKOscVebbS7xh7tn1K9PV5Qe"
+  },
+  {
+   "file": "CL-LEAN-20261212-A185-r1.json",
+   "sha256": "3f1bd981fd0aaa2d40c607b7c75d73ea6b02500c75ecf2898b47dcfa7bd5d57b",
+   "driveId": "1q8vq6C-LSHyjF2BFLgt9PXYWXgBbCu6-"
+  },
+  {
+   "file": "CL-LEAN-20261212-A186-r1.json",
+   "sha256": "e42e98126b576faaf9528ad4488a0cc2fef45d97c911d5bd2bb5367df12b4c0c",
+   "driveId": "12FSI9PLik8-_IUrO5zy3d9GV9hIhMQdj"
+  },
+  {
+   "file": "AG-LEAN-20261213-A011-r1.json",
+   "sha256": "ca66c2fb0eaf79bb90370047aa39d060a21c371f78ccdf24809d229768043a6d",
+   "driveId": "1OAJiqCI69tDff68FO35jYfJ0iHvDhjuw",
+   "receiptFile": "AG-LEAN-20261213-A011-r1-receipt.json",
+   "receiptSha256": "51163bdba9047c24467d1d7e1d75dde1528ed3e8cf9cca0101efbf92b5de019b",
+   "receiptDriveId": "1-3jbPZRgqFDTObYskduicvCQHQTNWYA6"
+  },
+  {
+   "file": "AG-LEAN-20261213-A012-r1.json",
+   "sha256": "673ec581b626939fe9ff844efb554d8242a9c68967529f8cbea0667f1d1919ff",
+   "driveId": "1VnBhdv5KpB9w_FS6B69IS2_ryYE8ONkz",
+   "receiptFile": "AG-LEAN-20261213-A012-r1-receipt.json",
+   "receiptSha256": "5a4596e47427c8bae7bcc7ed5633ef359931ba890684fb42721b13a65662caf9",
+   "receiptDriveId": "1HR1orQjilLHSJJvW6dPFAu6wAYWtL2oe"
+  },
+  {
+   "file": "AG-LEAN-20261213-A013-r1.json",
+   "sha256": "323e3f89575bfbca514e49b522a82e88b385ac5a2aaa9f0bb86ab8cd8f01a3e8",
+   "driveId": "1VJJVRql7z29OGRWkAMhJHruH2rTD0f-5",
+   "receiptFile": "AG-LEAN-20261213-A013-r1-receipt.json",
+   "receiptSha256": "5e9e22d5263d6e47f06454bf6886c15a93e0b2f4e5f37ba7df573f127ce73cb0",
+   "receiptDriveId": "1oZ906ZrEymEWIviuomLAaF_29_cl4Am6"
+  },
+  {
+   "file": "AG-LEAN-20261213-A014-r1.json",
+   "sha256": "f07ebc32419844014e31871fbc6e0426389ca3eab0d6762057e422fcb84b1491",
+   "driveId": "19zgDNJ9Bi4PNYJV8XOFGUbCsYowBn0OJ",
+   "receiptFile": "AG-LEAN-20261213-A014-r1-receipt.json",
+   "receiptSha256": "2eec6a0c0371221620b9e2b487eae3886defae9828a8de4bfa772fc3929ce1d0",
+   "receiptDriveId": "1gg3OLQmG-oPPEo3NTX9F_oiMmwzj3pBi"
+  }
+ ],
+ "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",
+ "ratifiedReadmissions": {
+  "decision": "decisions/CL-OWNER-RATIFY-20261208-R001-r1.json",
+  "ids": [
+   "PW-DISC-409859b77266151f",
+   "PW-DISC-4da98ca6d12a5f9d",
+   "PW-DISC-7a3bda0176155bc2",
+   "PW-DISC-94f7fc497faeba6c",
+   "PW-DISC-60ecc50303e7391a",
+   "PW-DISC-6966dc51d01bff35",
+   "PW-DISC-748eb7782fdd31cf",
+   "PW-DISC-7564c2a3100a57de",
+   "PW-DISC-9cde7dd490c4fc16",
+   "PW-DISC-53ffb4fd7b884ca6",
+   "PW-DISC-4fd1c176fd2f8763",
+   "PW-DISC-4fb38c8189ef20be",
+   "PW-DISC-77bc6198b44be028",
+   "PW-DISC-9bcdf90cf8a7b51c",
+   "PW-DISC-895d9e40df0143e2",
+   "PW-DISC-9337be5c6ff79ab5"
+  ]
+ }
 }

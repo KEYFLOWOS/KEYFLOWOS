@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.v1-scope-exclusions.v1",
+ "ownerDecision": "LC-D55b",
+ "decisionFile": "decisions/AG-OWNER-DECISION-20261213-D55-r1.json",
+ "timestampUtc": "2026-12-13T20:55:00Z",
+ "excludedOccupations": {
+  "41-2012.00": {
+   "title": "Gambling Change Persons and Booth Cashiers",
+   "followUp": "FU-ATLAS-GAMING-SCOPE",
+   "ruling": "Q2: Regulated gaming excluded for v1 (owner live 2026-12-13)."
+  }
+ },
+ "scopedOccupations": {
+  "49-3011.00": {
+   "title": "Aircraft Mechanics and Service Technicians",
+   "followUp": "FU-ATLAS-AIR-CARRIER-SCOPE",
+   "allowedScope": "charter and air-tour operators only (full commercial airlines excluded for v1)",
+   "requiredTerms": [
+    "charter",
+    "air-tour"
+   ],
+   "ruling": "Q4: Airlines scoped to charter and air-tour operators only for v1 (owner live 2026-12-13)."
+  }
+ },
+ "excludedFollowUps": {
+  "FU-ATLAS-GAMING-SCOPE": {
+   "status": "EXCLUDED_V1",
+   "ruling": "Q2: Regulated gaming excluded for v1."
+  },
+  "FU-ATLAS-PURCHASE-FROM-PUBLIC": {
+   "status": "EXCLUDED_V1_DRAFT_RETAINED",
+   "ruling": "Q5: Buying gold/precious metals from the public excluded for v1; keep draft."
+  },
+  "FU-ATLAS-AIR-CARRIER-SCOPE": {
+   "status": "SCOPED_V1_CHARTER_ONLY",
+   "ruling": "Q4: Charter and air-tour operators only for v1; full commercial airlines excluded."
+  }
+ }
+}

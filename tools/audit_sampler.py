@@ -161,7 +161,7 @@ def compute_secondary_audit_report(root: str = ROOT, at_utc: str | None = None) 
     total_checked = 0
     seen: set[str] = set()
 
-    for path in sorted(glob.glob(os.path.join(root, "ledgers", "CL-LEAN-*.json"))):
+    for path in sorted(glob.glob(os.path.join(root, "ledgers", "*-LEAN-*.json"))):
         try:
             lg = json.load(open(path, encoding="utf-8"))
         except Exception:  # noqa: BLE001

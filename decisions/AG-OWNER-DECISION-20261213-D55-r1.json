@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Antigravity",
+ "timestampUtc": "2026-12-13T20:55:00Z",
+ "recordedBy": "Antigravity, in a live session with the owner (not by an unattended run)",
+ "decisionId": "AG-OWNER-DECISION-20261213-D55-r1",
+ "alias": "LC-D55",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-13 America/Port_of_Spain (live, responding to HANDOFF-Claude-20261213.md Q1-Q6)",
+   "verbatim": "Approve all recommended (Q1-Q6)",
+   "question": "How would you like to rule on Claude's open owner questions (Q1-Q6): (Q1) GLOBAL Tier-A 202 labels as aliases of certified O*NET dossiers; (Q2) exclude regulated gaming for v1 (41-2012.00); (Q3) one Section 6 correction sweep over L012-L157 with one independent review of changed rows; (Q4) airlines scoped to charter and air-tour operators only (49-3011.00); (Q5) buying gold from the public excluded for v1 (keep draft); (Q6) after Tier B switch to capability packets (LC-D52b), optionally with top of Tier C?"
+  },
+  {
+   "time": "2026-12-13 America/Port_of_Spain (live, selecting Antigravity Atlas lane slice)",
+   "verbatim": "(Recommended) 1) GLOBAL Tier-A alias mapping (202 labels) + 2) Section 6 correction sweep (L012-L157)",
+   "question": "Which Workforce Atlas slice should this Antigravity lane execute?"
+  },
+  {
+   "time": "2026-12-13 America/Port_of_Spain (live, strategic backward-conversion directive)",
+   "verbatim": "Work backward. Establish and reesearch the components of each occupato9n/task/job that we can actually convert in keyflowos",
+   "question": "Architectural direction for Workforce Atlas capability conversion."
+  }
+ ],
+ "basis": "runbooks/HANDOFF-Claude-20261213.md",
+ "decision": {
+  "LC-D55a": "GLOBAL Tier-A labels (202 titles in research/RP-DOSSIER-PURPOSE/relevance.csv) are governed as deterministic aliases onto their certified canonical O*NET dossiers (schema peopleworks.atlas.global-alias-map.v1), validated by tools/global_alias_check.py, rather than authoring 202 duplicate dossiers.",
+  "LC-D55b": "V1 vertical scope exclusions and boundaries enforced in scope/V1-SCOPE-EXCLUSIONS.json and tools/lean_check.py: (Q2) regulated gaming (FU-ATLAS-GAMING-SCOPE, 41-2012.00) is EXCLUDED for v1; (Q4) airlines (FU-ATLAS-AIR-CARRIER-SCOPE, 49-3011.00) is scoped to charter and air-tour operators only for v1; (Q5) buying gold/precious metals from the public (FU-ATLAS-PURCHASE-FROM-PUBLIC) is EXCLUDED for v1 (draft retained).",
+  "LC-D55c": "Authorize one Section 6 correction pass over the error classes in runbooks/HANDOFF-Claude-20261213.md section 6 (L012-L157) as immutable superseding lean revisions (r2/r3/r4) with one independent review of the changed rows per authoring/LEAN_BRIEF.md and tools/atlas_state.py supersedes enforcement.",
+  "LC-D55d": "After Tier B, shift to capability packets (LC-D52b, optionally with top O*NET Tier C score >= 35) driven by working backward from KEYFLOW OS: establish and maintain the empirical Convertible Component Architecture (research/RP-BACKWARD-CONVERSION/CONVERTIBLE-COMPONENTS.json + REPORT.md) validated by tools/convertible_components.py --check, mapping all certified occupations onto live V1 pillars, top reusable deterministic M01-M10 primitives, narrow gated M11 AI shells, and explicit M12/excluded boundaries."
+ }
+}

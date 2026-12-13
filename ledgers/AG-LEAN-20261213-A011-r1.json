@@ -1,0 +1,93 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "AG-LEAN-20261213-A011-r1",
+  "ledgerSequence": "A011",
+  "program": "LC-D52a",
+  "workerName": "Antigravity",
+  "recorderSession": "antigravity-session-20261213/recorder-AG-A011",
+  "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+  "timestampUtc": "2026-12-13T21:10:00Z",
+  "authority": "LC-D52a (CL-OWNER-DECISION-20261212-D52-r1.json), LC-D54c (AG-OWNER-DECISION-20261213-D54-r1.json), LC-D55b Q4 charter/air-tour scope (AG-OWNER-DECISION-20261213-D55-r1.json)",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "AG-L001",
+  "exactIdCount": 1,
+  "exactIdList": [
+    "49-3011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "49-3011.00",
+      "title": "Aircraft Mechanics and Service Technicians",
+      "program": "LC-D52a",
+      "authorSession": "antigravity-session-20261213/author-AG-L001r2",
+      "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+      "authorBatch": "AG-L001",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-49-3011.00-AGL001r2.json",
+        "sha256": "9c822ce649343540a69f0a2a64ec74b9c56a6a51681540745b6aeb51e3ce9460",
+        "bytes": 31389,
+        "driveFileId": "1R1QdZkMlG-6NbjG4F_tYojF-_emQomoN",
+        "receiptFile": "LEAN-49-3011.00-AGL001r2-receipt.json",
+        "receiptSha256": "e40ddda722c740e6fdd87cefb6b1a6f25faa93a9eebf034dddb98ef9260ab045",
+        "receiptDriveFileId": "1KYVut7gY9ludModAZudpwK9QCJmkg9zu"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "antigravity-subagent-20261213/reviewer-ag-001",
+        "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+        "model": "antigravity-independent-reviewer",
+        "result": "PASS",
+        "file": "REVIEW-49-3011.00-AGL001r2-reviewer-ag-001.json",
+        "sha256": "4024b56dd2ccd90436cd5fe754675bdde205fe1da6b00909bff926e7e55c9967",
+        "branchPath": "reviews/LEAN/REVIEW-49-3011.00-AGL001r2-reviewer-ag-001.json",
+        "driveFileId": "1Rg8OrqADkGG812SXMQSCMOJJf1IYXmbE",
+        "receiptSha256": "b1bba2cb18d6e9473f32bd52cfe0e59f3f1fec84c7f56f37d6afd277bb29fbf7",
+        "receiptDriveFileId": "13sx1FNN_S4CU5weBuB9I0RRWny0EFowj",
+        "findingsBacklog": "all 3 HOLD and 3 minor findings from r1 resolved in r2; 0 open findings on r2"
+      },
+      "notes": {
+        "summary": "Certified from r2 payload under LC-D55b Q4 (charter and air-tour operators only; full commercial airlines excluded for V1). 32 Core tasks from O*NET 31.0 (0 covered, 2 partial: 9948 & 9968, 30 missing physical/inspection M12 acts). Independent reviewer issued HOLD on r1 (3 HOLD + 3 minor), author repaired all 6 in r2, same independent reviewer verified delta and issued PASS. Unblocks PW-DISC-9337be5c6ff79ab5 ('Aircraft maintenance planner') for 202/202 GLOBAL Tier-A alias resolution.",
+        "holdReview": {
+          "file": "REVIEW-49-3011.00-AGL001-reviewer-ag-001.json",
+          "result": "HOLD",
+          "sha256": "e76924615284a250b17f2979432b7c9f047e0fd6bc2431b9a83d790bccc6d98c",
+          "branchPath": "reviews/LEAN/REVIEW-49-3011.00-AGL001-reviewer-ag-001.json",
+          "driveFileId": "19gMEbIz4g2AM2tEg0cTsMwqfyhi5Zv5H",
+          "receiptSha256": "984de8d4bba9d06b27b047b395b9252a9a044fe5b1aa29984b083c7b9790985d",
+          "receiptDriveFileId": "1jhilsBEUcJDPPnB3g9vMm0A5MfDLa4w7"
+        }
+      }
+    }
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 1,
+    "leanCertifiedNetNew": 1,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 342
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 343
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

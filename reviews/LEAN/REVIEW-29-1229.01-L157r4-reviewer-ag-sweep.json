@@ -1,0 +1,24 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "antigravity-subagent-20261213/reviewer-ag-sweep",
+  "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+  "reviewerModel": "antigravity-independent-reviewer",
+  "payload": {
+    "file": "LEAN-29-1229.01-L157r4.json",
+    "sha256": "108ab34d67ea52dce5ebd5867448c62db6bf229c1698c513e20d152ec8a581d4"
+  },
+  "supersedes": {
+    "priorFile": "LEAN-29-1229.01-L157r3.json",
+    "priorSha256": "d91a9f27150418b893799439c6a6bd30c698b11900c874a30f0bbe8bb5245191",
+    "priorLedger": "CL-LEAN-20261212-A172-r1.json"
+  },
+  "result": "PASS",
+  "checked": "SHA-256 verified for revised payload and prior L157r3 payload (confirmed in CL-LEAN-20261212-A172-r1.json); lean_check.py --onet db_31_0_csv returned LEAN_OK; full JSON diff vs L157r3 confirms only declared productGaps[17072] (product + followUp) and top-level batch/authorSession/parentSessionId/revision metadata changed (no O*NET text, ratings, or other rows altered; 0 remaining schedule-filters refs); code citation verified at origin/main@faff7f1a1 in apps/web/src/app/app/bookings/page.tsx:195-197, 839-844, 893-901 and components/schedule-filters.tsx confirming staffFilter/serviceFilter/statusFilter are inert and never passed to MasterCalendar.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Delta L157r4 vs L157r3 verified clean: exact hashes match, lean_check LEAN_OK, productGaps[10] (duty 17072, status remains partial) accurately replaces the prior staff-filter capability claim with the inert-filter finding and appends FU-ATLAS-SCHEDULE-FILTERS-INERT to followUp. All other rows and O*NET text are byte-identical.",
+      "fix": "none"
+    }
+  ]
+}

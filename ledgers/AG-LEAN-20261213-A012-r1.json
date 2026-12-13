@@ -1,0 +1,131 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "AG-LEAN-20261213-A012-r1",
+  "ledgerSequence": "A012",
+  "program": "LC-D52a",
+  "workerName": "Antigravity",
+  "recorderSession": "antigravity-session-20261213/recorder-AG-A012",
+  "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+  "timestampUtc": "2026-12-13T21:10:33Z",
+  "authority": "LC-D52a (CL-OWNER-DECISION-20261212-D52-r1.json), LC-D54c (AG-OWNER-DECISION-20261213-D54-r1.json), LC-D55c Section 6 correction sweep (AG-OWNER-DECISION-20261213-D55-r1.json)",
+  "stage": "LEAN_CERTIFIED_REVISION_LEDGER_OF_RECORD",
+  "batch": "AG-SWEEP-01",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "31-1122.00",
+    "45-1011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "31-1122.00",
+      "title": "Personal Care Aides",
+      "program": "LC-D52a",
+      "authorSession": "antigravity-session-20261213/author-AG-SWEEP-01",
+      "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+      "authorBatch": "AG-SWEEP-01",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-31-1122.00-L103r3.json",
+        "sha256": "d6a1747704d6049b8e5010994819efbdd91a2849333f5126adc4adb809a5fb63",
+        "bytes": 58934,
+        "driveFileId": "1Yw8RXeGwAZi-fjyIrgw_l6MljZDzTQYs",
+        "receiptFile": "LEAN-31-1122.00-L103r3-receipt.json",
+        "receiptSha256": "3d606f152219b71dc52e1be2556d84b45d68347e24310230dcd850d507e45cd5",
+        "receiptDriveFileId": "1VDXSuklzgV1Gpj69WHWfmGbBONlTdJrL"
+      },
+      "leanCheck": "LEAN_OK",
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A118-r1.json",
+        "payloadSha256": "6932ec8d4105fcb481ac34fd6ce6be0baa1bd345c16071a3559a7625fd8a0b85",
+        "reason": "LC-D55c Section 6 sweep: correct inert Bookings Schedule staff filter claim (FU-ATLAS-SCHEDULE-FILTERS-INERT; apps/web/src/app/app/bookings/page.tsx:195-197, 839-844)."
+      },
+      "review": {
+        "session": "antigravity-subagent-20261213/reviewer-ag-sweep",
+        "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+        "model": "antigravity-independent-reviewer",
+        "result": "PASS",
+        "file": "REVIEW-31-1122.00-L103r3-reviewer-ag-sweep.json",
+        "sha256": "3b981346876fd91810386d18dd6904ee20a7d64b41c5a9541beb8197e4359c5a",
+        "branchPath": "reviews/LEAN/REVIEW-31-1122.00-L103r3-reviewer-ag-sweep.json",
+        "driveFileId": "1JjD_O2oBfCpc4qmU2twLTDOdkeMlJGVo",
+        "receiptSha256": "465bb79bc7543a86ed43a74622d1fb29016cc404292b77eef91f94356d4cf37c",
+        "receiptDriveFileId": "189PoTh8HSKN4JKo-jJqVj1mWsbtAjmxT",
+        "findingsBacklog": "Section 6 independent review PASS; 0 blocking findings"
+      },
+      "notes": {
+        "summary": "LC-D55c Section 6 correction sweep superseding LEAN-31-1122.00-L103r2.json (CL-LEAN-20261212-A118-r1.json). LC-D55c Section 6 sweep: correct inert Bookings Schedule staff filter claim (FU-ATLAS-SCHEDULE-FILTERS-INERT; apps/web/src/app/app/bookings/page.tsx:195-197, 839-844)."
+      }
+    },
+    {
+      "id": "45-1011.00",
+      "title": "First-Line Supervisors of Farming, Fishing, and Forestry Workers",
+      "program": "LC-D52a",
+      "authorSession": "antigravity-session-20261213/author-AG-SWEEP-01",
+      "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+      "authorBatch": "AG-SWEEP-01",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-45-1011.00-L122r3.json",
+        "sha256": "51af0113586d6de9be980c5b83a50ae30813edf44bd4ba135ada66f2a8514281",
+        "bytes": 89426,
+        "driveFileId": "17kRIy-ZxdVefM7laca36sJWiUZDYCbBD",
+        "receiptFile": "LEAN-45-1011.00-L122r3-receipt.json",
+        "receiptSha256": "2292358c62cda6089d773b65934fc1fafc408c94c874e80095087d8d152ddbd8",
+        "receiptDriveFileId": "1AtOsKj8D-AegKF7fPLjBSbnNJ7Vhj3Fq"
+      },
+      "leanCheck": "LEAN_OK",
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A138-r1.json",
+        "payloadSha256": "e53e0520bbc91ec41a072f65d3ac6b9dd350ed9b807886ee838ec5fbbdd5d303",
+        "reason": "LC-D55c Section 6 sweep: correct inert Bookings Schedule staff filter claims on duties 23340 and 23354 (FU-ATLAS-SCHEDULE-FILTERS-INERT; apps/web/src/app/app/bookings/page.tsx:195-197, 839-844)."
+      },
+      "review": {
+        "session": "antigravity-subagent-20261213/reviewer-ag-sweep",
+        "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+        "model": "antigravity-independent-reviewer",
+        "result": "PASS",
+        "file": "REVIEW-45-1011.00-L122r3-reviewer-ag-sweep.json",
+        "sha256": "8f9add9594baa616ee6dbff3bd97a2e8eed4a57ac73452c29929d61544e604a8",
+        "branchPath": "reviews/LEAN/REVIEW-45-1011.00-L122r3-reviewer-ag-sweep.json",
+        "driveFileId": "1CH2cg2EilUZYaEME9h0me0vpzJWA7PWd",
+        "receiptSha256": "4f0142a4e12fea2633b78747760e75329dc34fddfc935fc5dc647dae0c24c56f",
+        "receiptDriveFileId": "1EVFztoVwhrsLziwdfKkgt7FNAWDBpBjW",
+        "findingsBacklog": "Section 6 independent review PASS; 0 blocking findings"
+      },
+      "notes": {
+        "summary": "LC-D55c Section 6 correction sweep superseding LEAN-45-1011.00-L122r2.json (CL-LEAN-20261212-A138-r1.json). LC-D55c Section 6 sweep: correct inert Bookings Schedule staff filter claims on duties 23340 and 23354 (FU-ATLAS-SCHEDULE-FILTERS-INERT; apps/web/src/app/app/bookings/page.tsx:195-197, 839-844)."
+      }
+    }
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 0,
+    "leanSuperseded": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 343
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 343
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

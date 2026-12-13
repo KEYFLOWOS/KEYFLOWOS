@@ -72,12 +72,42 @@ def tasks_for(onet_dir, occ):
     return out
 
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCOPE_EXCLUSIONS_PATH = os.path.join(ROOT, "scope", "V1-SCOPE-EXCLUSIONS.json")
+
+
+def check_v1_scope_exclusions(d, scope_path=SCOPE_EXCLUSIONS_PATH):
+    """LC-D55b (owner 2026-12-13 live): refuse v1-excluded occupations and enforce scoped occupation bounds."""
+    if not os.path.exists(scope_path):
+        return []
+    cfg = json.load(open(scope_path, encoding="utf-8"))
+    occ = str(d.get("occupationId") or "")
+    out = []
+    excl = cfg.get("excludedOccupations") or {}
+    if occ in excl:
+        out.append(
+            f"LC_D55B_V1_EXCLUDED_OCCUPATION {occ}: excluded for v1 ({excl[occ].get('followUp')}: {excl[occ].get('ruling')})"
+        )
+    scoped = cfg.get("scopedOccupations") or {}
+    if occ in scoped:
+        req_terms = [t.lower() for t in (scoped[occ].get("requiredTerms") or [])]
+        scope_blob = json.dumps(
+            {"scopeNote": d.get("v1Scope"), "ttNote": d.get("ttNote"), "notes": d.get("notes")}
+        ).lower()
+        if req_terms and not all(t in scope_blob for t in req_terms):
+            out.append(
+                f"LC_D55B_V1_SCOPE_BOUNDARY_MISSING {occ}: must declare v1 scope boundary containing {req_terms} ({scoped[occ].get('allowedScope')})"
+            )
+    return out
+
+
 def problems(d, onet_dir=None, require_mechanisms=False):
     out = []
     req = lambda c, m: out.append(m) if not c else None
     req(d.get("schema") == SCHEMA, f"schema must be {SCHEMA}")
     occ = str(d.get("occupationId") or "")
     req(re.fullmatch(r"\d{2}-\d{4}\.\d{2}|PW-DISC-[0-9a-f]{16}", occ), "occupationId must be an O*NET code or PW-DISC id")
+    out.extend(check_v1_scope_exclusions(d))
     req(isinstance(d.get("title"), str) and d["title"].strip(), "title missing")
     rel = d.get("relevance") or {}
     req(rel.get("tier") in ("A", "B", "C"), "relevance.tier must be A, B or C")

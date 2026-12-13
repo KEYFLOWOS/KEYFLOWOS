@@ -1,0 +1,131 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "AG-LEAN-20261213-A014-r1",
+  "ledgerSequence": "A014",
+  "program": "LC-D52a",
+  "workerName": "Antigravity",
+  "recorderSession": "antigravity-session-20261213/recorder-AG-A014",
+  "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+  "timestampUtc": "2026-12-13T21:10:33Z",
+  "authority": "LC-D52a (CL-OWNER-DECISION-20261212-D52-r1.json), LC-D54c (AG-OWNER-DECISION-20261213-D54-r1.json), LC-D55c Section 6 correction sweep (AG-OWNER-DECISION-20261213-D55-r1.json)",
+  "stage": "LEAN_CERTIFIED_REVISION_LEDGER_OF_RECORD",
+  "batch": "AG-SWEEP-03",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1229.01",
+    "43-6012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1229.01",
+      "title": "Allergists and Immunologists",
+      "program": "LC-D52a",
+      "authorSession": "antigravity-session-20261213/author-AG-SWEEP-03",
+      "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+      "authorBatch": "AG-SWEEP-03",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1229.01-L157r4.json",
+        "sha256": "108ab34d67ea52dce5ebd5867448c62db6bf229c1698c513e20d152ec8a581d4",
+        "bytes": 81227,
+        "driveFileId": "1v3UJkpwwkiE2m_YWnnwvBCfq6N_F2fqK",
+        "receiptFile": "LEAN-29-1229.01-L157r4-receipt.json",
+        "receiptSha256": "483fa75c3b2c1ea7ae74c4a9fb2edff99aa6a268ccafe6d8c717bd0ceb8fa40f",
+        "receiptDriveFileId": "12Fdo-VVY4jMviv_Cuh8nxDPSfvSzzcpe"
+      },
+      "leanCheck": "LEAN_OK",
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A172-r1.json",
+        "payloadSha256": "d91a9f27150418b893799439c6a6bd30c698b11900c874a30f0bbe8bb5245191",
+        "reason": "LC-D55c Section 6 sweep: correct inert Bookings Schedule staff filter claim on duty 17072 (FU-ATLAS-SCHEDULE-FILTERS-INERT; apps/web/src/app/app/bookings/page.tsx:195-197, 839-844)."
+      },
+      "review": {
+        "session": "antigravity-subagent-20261213/reviewer-ag-sweep",
+        "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+        "model": "antigravity-independent-reviewer",
+        "result": "PASS",
+        "file": "REVIEW-29-1229.01-L157r4-reviewer-ag-sweep.json",
+        "sha256": "5e2eceeefb99bcee67b75247c484570171612f7bda9aeba35adf87e5e466bbd3",
+        "branchPath": "reviews/LEAN/REVIEW-29-1229.01-L157r4-reviewer-ag-sweep.json",
+        "driveFileId": "1STBuxaNnU1bGDdWYq4VL5yuYpVLb77Uk",
+        "receiptSha256": "d5c916db0efee994c08c386ab27cdcc0be7769c16be73889e89a3bc25c47fdd4",
+        "receiptDriveFileId": "1qCzqPLlleD49WozSBZVfTgTU3naKfsvd",
+        "findingsBacklog": "Section 6 independent review PASS; 0 blocking findings"
+      },
+      "notes": {
+        "summary": "LC-D55c Section 6 correction sweep superseding LEAN-29-1229.01-L157r3.json (CL-LEAN-20261212-A172-r1.json). LC-D55c Section 6 sweep: correct inert Bookings Schedule staff filter claim on duty 17072 (FU-ATLAS-SCHEDULE-FILTERS-INERT; apps/web/src/app/app/bookings/page.tsx:195-197, 839-844)."
+      }
+    },
+    {
+      "id": "43-6012.00",
+      "title": "Legal Secretaries and Administrative Assistants",
+      "program": "LC-D52a",
+      "authorSession": "antigravity-session-20261213/author-AG-SWEEP-03",
+      "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+      "authorBatch": "AG-SWEEP-03",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-43-6012.00-L037r3.json",
+        "sha256": "ff84fcb54617818da1f7a0baddae3ceac4b6c309a727057e1811fd84bc294f68",
+        "bytes": 37034,
+        "driveFileId": "1werFgRGjH5V_Din20gz9YJ_A-luDNpgI",
+        "receiptFile": "LEAN-43-6012.00-L037r3-receipt.json",
+        "receiptSha256": "33e34bcb34fe54dbb34b23d2614e3654ca7a56b6a26bf9aa77e2c4e245a176fa",
+        "receiptDriveFileId": "1YnJF9ekdFjh18pSJOJF5rFTlL10ubxub"
+      },
+      "leanCheck": "LEAN_OK",
+      "supersedes": {
+        "file": "CL-LEAN-20261212-A052-r1.json",
+        "payloadSha256": "f65a0e7630a23caad8c9034c15023738087f402018f193e0702d48eb0c12a312",
+        "reason": "LC-D55c Section 6 sweep: correct false claim on duty 21078 that a document approval step has no record (PATCH /documents/businesses/:businessId/instances/:instanceId/status sets approvalStatus='APPROVED' and approvedAt at apps/server/src/modules/documents/documents.controller.ts:163 and documents.service.ts:484-504; status remains missing for court pleadings)."
+      },
+      "review": {
+        "session": "antigravity-subagent-20261213/reviewer-ag-sweep",
+        "parentSessionId": "v1/default/jetski_remote_agents_3p_devbox/60b8712d-5159-422f-aafa-eba6fddd58df",
+        "model": "antigravity-independent-reviewer",
+        "result": "PASS",
+        "file": "REVIEW-43-6012.00-L037r3-reviewer-ag-sweep.json",
+        "sha256": "ae1e51f0e7bb7b8315bf281a32b9957d7d7dc3c46493a7e2f7248453aa7e50ac",
+        "branchPath": "reviews/LEAN/REVIEW-43-6012.00-L037r3-reviewer-ag-sweep.json",
+        "driveFileId": "1gik6585rUU8jnNYd5bQMQrpzya4DSRn-",
+        "receiptSha256": "b0e1b9dfbb8f5abe32803e03803624c932c52bcc1a4cf06fcb21fe6baf148ea7",
+        "receiptDriveFileId": "1ofk7YVKvlFeXSVve9B41_gS1-0N1Uw0h",
+        "findingsBacklog": "Section 6 independent review PASS; 0 blocking findings"
+      },
+      "notes": {
+        "summary": "LC-D55c Section 6 correction sweep superseding LEAN-43-6012.00-L037r2.json (CL-LEAN-20261212-A052-r1.json). LC-D55c Section 6 sweep: correct false claim on duty 21078 that a document approval step has no record (PATCH /documents/businesses/:businessId/instances/:instanceId/status sets approvalStatus='APPROVED' and approvedAt at apps/server/src/modules/documents/documents.controller.ts:163 and documents.service.ts:484-504; status remains missing for court pleadings)."
+      }
+    }
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 0,
+    "leanSuperseded": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 343
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 343
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
