@@ -1,0 +1,62 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L154",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-9099.01-L154.json",
+  "sha256": "bfdee86db9d31f35afc98f060e27a8549e283d496f85d9e152d2a4db90b3dfa7"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "74550fa7d9631c19054da50faa80de97edc4a9f1ab0e8c24076d2a382ce54321"
+ },
+ "result": "HOLD",
+ "checked": "Midwives 29-9099.01 only: all 34 Core tasks, importances, row numbers, the 2 Supplemental rows, 12 software rows (7 Hot Technology, 1 In Demand), emerging task and ranks recomputed from the pinned CSVs; lean_check LEAN_OK; about 190 unique non-CSV path:line cites read on f5039c63dc (git archive) with the code behind the 5 partial rows (17479, 17474, 17482, 17488, 17487) and the booking-completed follow-up chain read in full; roles, approvals, ownedEvents and licensing against team/page.tsx, approval-request.service.ts, documents.controller.ts:21, v1-modules.ts; the pregnancy-datum scan (due, gestation, estimated, expected, birth time, pregnan, ectopic, ultrasound; 108 hits read); the 3,369-file search counts and the onboarding matcher replay; 15+ absolute-word sentences against code; the author's scan, cite and truncation counts re-run by script.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Final-check scan count does not reproduce. The note labels 'no 144' for this dossier. Counting the whole word 'no' case-insensitively over every string of the dossier except the final-check note itself gives 143 (149 if the note is included; 142 if hyphenated no-show is excluded). The other counts reproduce exactly (only 61, none 19, nothing 7, cannot 0, never 32, every 14, all 10, Act 0, Law 0, regulated 1), so the author's own method is the same and one 'no' is off. A label that does not reproduce is a hold under L149r2 and L152r2.",
+   "fix": "Recount by script and relabel every count in the final-check note (and re-state the cite counts with the counting rule used, including whether bare ':N' parts and short names such as schema.prisma count)."
+  },
+  {
+   "severity": "hold",
+   "text": "Cite counts do not reproduce under the rule the note states (each line number or range after a path is one part, a range one). The O*NET and relevance CSV counts reproduce (96 parts, 85 unique). The non-CSV count is labelled 425 parts, 176 unique; by script the same rule gives 423 parts and 186 unique by full path (177 by file name); counting bare ':241', ':248' and ':23' continuations gives 427 to 429 parts. No convention I tried gives 425 and 176. The 3 short team/page.tsx cites are correct (settings/team/page.tsx:114, 126; :113, 123; :147-148, 153-159 all read as stated).",
+   "fix": "Recount with one stated convention and relabel."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17472: the rebooking-suggestion notification is described as firing 'once the contact has completed the same service at least twice' (booking-optimizer.service.ts:528-596). It also needs the average gap between those visits to be 7 to 90 days (:556-559), so for a midwife's visits it often will not fire. The rest of the booking.completed chain (rebook obligation at 42 days, invoice draft when priced with a balance, feedback task, 'Suggest rebooking' task at two or more completed bookings, booking-completed email and review-request email only when the contact has an email, a second review job after invoice.paid, Do Not Contact stopping the two emails but not the tasks, reminder or notification) is correct and the review email is not tied to price.",
+   "fix": "Add the 7 to 90 day condition."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 17472 says a Product of category PACKAGE 'is only a label ... with no visit counting' but names no draft for it. The gap (credits or visits left on a package) is held by L003 FU-ATLAS-MEMBERSHIPS (customer memberships and session credits), which the dossier does not reference.",
+   "fix": "Reference FU-ATLAS-MEMBERSHIPS in the 17472 follow-up text."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote lists the server filing levels as Expense or Purchase Order at expenses write, Quote Discount or Refund at revenue write, and 'a General or Time Off request at operations write'. approval-request.service.ts:15-25 also has Content Delivery at content write and Task Completion and Evidence Verification at operations write, so the list reads as complete when it is not.",
+   "fix": "Say 'including' or add the three missing types."
+  },
+  {
+   "severity": "minor",
+   "text": "Wording: 'Nothing in KEYFLOW holds the birth itself' (row 17465) and 'births are not booked' are rules the practice follows under D-395, not product facts: a booking or calendar event can carry any date and place. The surrounding text makes the ruling clear, so this is not a false capability claim.",
+   "fix": "Say 'KEYFLOW would not hold, by D-395'."
+  },
+  {
+   "severity": "note",
+   "text": "Ratings tested against the rule. 17479 and 17487: the referral half alone carries a partial, as L147r2 18446 (referral partial) with the education half missing as L147r2 18441 and 18460; this agrees with 17488 and with L130r2 18531; the identifying half (ectopic pregnancy) and the teaching half are clinical and stay missing. 17482: partial on the log of contacts is consistent with L130r2 18524 and does not conflict with L147r2 18443 and 18448 (histories and findings, missing here too). A record of patient contacts puts no clinical datum in KEYFLOW by design (date, place, midwife and status of a booking, non-clinical notes, tasks); the dossier correctly states that v1 does not stop clinical text being typed (privacy tier defaults to STANDARD, healthcare-privacy.types.ts:81; the tier route has no web caller). 17474: practice-wide procedures via the document generator at operations write (documents.controller.ts:21), as L147r2 18458 and L134r2 572, with the client plan half missing. The reverse error check found nothing wrongly missing: 17476, 17483, 17491, 17493, 17485, 17496 and 17480 are correctly missing (Gmail, calendar events and bookings sit around them only).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 34 tasks, importances, row numbers, ranks (17466 above 33, 17479 above 32, 17486 above 31, 17472 above 30, 17482 and 17470 tied at 4.42 above 23, 17491 and 17499 tied at 3.50 lowest), 12 software rows, 7 Hot Technology and 1 In Demand, 17492 and 17494 Supplemental with IM 4.02 and 3.31, emerging task row 200; relevance.csv:508 (43.9, tier B). Counts 0 covered, 5 partial, 29 missing reproduce. All 0-line search counts over 3,369 files reproduce, and the matcher replay (all nine phrases to Consulting) is right. 83 strings over 300 characters reproduce. v1 gate: Events and Contact network are hidden and not counted; the Staff, Front desk and owner defaults, Only their book scope (team/page.tsx:615), Time Off filing and Approved-records-the-time claims are right; ownedEvents booking. and quote. have real emitters (bookings.service.ts, commerce.service.ts:2477-3443) and calendar_event. is correctly not matched by the bridge; no pregnancy, due-date, gestation or birth-time datum is entered anywhere (all hits are O*NET text, negations or customer due dates); no service or record is named after a test, result or diagnosis; no health law, council or regulated claim is made (Medical Board is cited as the owner's fact D-396 (5) and not used as a rule); clinical branches are labelled 'clinical; author judgement'.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: the batch adds no row and no amendment, and that is right. followups.json counts reproduce exactly (only 2, no 8, none 3, nothing 1, every 3, all 1, others 0). The WORK-LEDGER.json searches reproduce on f5039c63dc (106 in_flight, 361 follow_ups, 171 owner_queue; midwi, doula, pregnan, antenatal, prenatal, postnatal, postpartum, obstet, newborn, matern, broadcast, television, technical director, switcher, as-run, on air, control room, edit suite 0 rows; birth 3, studio 1 (OQ-STATE-37), crew 1 (OQ-E3-03)). The followups*.json cross-search reproduces (244 files in 156 folders and 745 entries today, against the author's 242, 155 and 742 at 23:53 UTC; the difference is the later lean-L155 file and one other folder; all term hits match the author's list). Every referenced FU-ATLAS id exists in a named lean batch, every referenced plan item id exists in PROGRAMME-PLAN-001.json at the cited line, and OQ-A2-02, -03, -07 and OQ-ALB-01 are open in WORK-LEDGER.json.",
+   "fix": "none"
+  }
+ ]
+}

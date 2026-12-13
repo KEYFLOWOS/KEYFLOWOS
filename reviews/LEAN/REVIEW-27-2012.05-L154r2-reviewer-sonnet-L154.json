@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L154",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2012.05-L154r2.json",
+  "sha256": "cca743faf80ba320f3a6b9bd30fada1fa5f71faedbf0d917583c04186f3ec9ea"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "74550fa7d9631c19054da50faa80de97edc4a9f1ab0e8c24076d2a382ce54321"
+ },
+ "priorReview": {
+  "file": "REVIEW-27-2012.05-L154-reviewer-sonnet-L154.json",
+  "sha256": "ef943eb65fd50c37d78a2b6ca8943c9a2f90bf5e124d19bc2004cf2224ddbd16",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Media r2 delta only: hash, lean_check, structural diff against r1, every new or changed string and cite, residual counts.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on f5039c63dc, lean_check LEAN_OK, hash verified. Script diff of r2 against r1: only timing.finalCheckNote, the new timing.r2 note and the listed strings changed (approvalsNote, records[3].fields[0]); no status, rating, duty, role, approval row, ownedEvents or licensing changed, and every change is listed in timing.r2.note. Both r1 holds are repaired: the final-check note now states no scan-hit, long-string or cite count, and no other label in the file reproduces wrongly (O*NET, rank, 0-line search and matcher claims re-run and still hold). approvalsNote now lists all nine filing types correctly (approval-request.service.ts:15-25: expenses write for Expense and PO, revenue write for Quote Discount and Refund, content write for Content Delivery, operations write for the rest). Media records[3] now says 'including'.",
+   "fix": "none"
+  }
+ ]
+}

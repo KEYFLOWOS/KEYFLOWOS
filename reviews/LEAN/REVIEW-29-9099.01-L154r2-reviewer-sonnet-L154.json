@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L154",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-9099.01-L154r2.json",
+  "sha256": "bc8f8784779ab6fcd44f2774a948a76812383e23963cac4af5f912e28078043d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "74550fa7d9631c19054da50faa80de97edc4a9f1ab0e8c24076d2a382ce54321"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-9099.01-L154-reviewer-sonnet-L154.json",
+  "sha256": "058fcf3016eb1ef3679448afddb53d94ac3fe9457dc47e62e69f6057ff29a90d",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Midwives r2 delta only: hash, lean_check, structural diff against r1, every new or changed string and cite, residual counts.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck on f5039c63dc, lean_check LEAN_OK, hash verified. Script diff of r2 against r1: only timing.finalCheckNote, the new timing.r2 note and the listed strings changed (approvalsNote, scopeStatement, row 17472 product and followUp, row 17465 product); no status, rating, duty, role, approval row, ownedEvents or licensing changed, and every change is listed in timing.r2.note. Both r1 holds are repaired: the final-check note now states no scan-hit, long-string or cite count, and no other label in the file reproduces wrongly (O*NET, rank, 0-line search and matcher claims re-run and still hold). approvalsNote now lists all nine filing types correctly (approval-request.service.ts:15-25: expenses write for Expense and PO, revenue write for Quote Discount and Refund, content write for Content Delivery, operations write for the rest). Row 17472: the 7 to 90 day gap condition is right and the new cite :551-561 matches (booking-optimizer.service.ts length test at :551, avgInterval test at :561); my r1 cite :556-559 was off, the author is correct. FU-ATLAS-MEMBERSHIPS exists in L003 and covers session credits on a PACKAGE product. Row 17465 and the scopeStatement now say a birth would not be held or booked, by D-395; the added clause 'though a booking or calendar event could carry any date and place' states a capability and does not invite entering a birth date, time or gestation, so it is not a hold.",
+   "fix": "none"
+  }
+ ]
+}

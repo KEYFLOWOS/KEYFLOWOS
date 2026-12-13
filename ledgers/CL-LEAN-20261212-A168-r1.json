@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A168-r1",
+  "ledgerSequence": "A168",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L154",
+  "timestampUtc": "2026-12-13T00:11:08Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L154",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-9099.01",
+    "27-2012.05"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-9099.01",
+      "title": "Midwives",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L154r2",
+      "authorBatch": "L154",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-9099.01-L154r2.json",
+        "sha256": "bc8f8784779ab6fcd44f2774a948a76812383e23963cac4af5f912e28078043d",
+        "bytes": 120563,
+        "driveFileId": "1Ol85akWmP9-EjX0KIcxPSak5_GyPFTpb",
+        "receiptFile": "LEAN-29-9099.01-L154r2-receipt.json",
+        "receiptSha256": "a99d924b9b71e7d7f89f1d388539e9ead8a1df07f787237107f4a8300d069280",
+        "receiptDriveFileId": "1jcxMluHNhlmgMOh96upOAt7UexTSpsrh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L154",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-9099.01-L154r2-reviewer-sonnet-L154.json",
+        "sha256": "1b6c43e3b2a738eccd4217cc4f7afc3c72ae4803cf0e2cf5f7abeef190c18f57",
+        "branchPath": "reviews/LEAN/REVIEW-29-9099.01-L154r2-reviewer-sonnet-L154.json",
+        "driveFileId": "1oxXetUJRohpXKNmr3MOpwaGNbreY5fKO",
+        "receiptSha256": "3189d74dcc8bb72a92ab71d779dbb0a5d460241476685811b892b22f2844abe1",
+        "receiptDriveFileId": "1jDjlNSTDh3CJnITyaosAgOZuPi_SgKqK",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.9, relevance.csv:508). The r1 payload (LEAN-29-9099.01-L154.json, sha256 bfdee86db9d31f35afc98f060e27a8549e283d496f85d9e152d2a4db90b3dfa7, by author-L154, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): the r1 reviewer held the final-check 'no' count (144 stated, 143 reproduced over every string except the note itself) and a non-CSV cite count (425 parts, 176 unique) that did not reproduce under the stated rule (423 parts, 186 unique by full path) or any other convention tried. Minors: row 17472's rebooking notification missed its gap condition and named no draft for package visits; the approvalsNote read as complete without three types; 'Nothing in KEYFLOW holds the birth itself' and 'births are not booked' stated a D-395 rule as a product fact. The r2 change (timing.r2 note, author-L154r2, same pin f5039c63dc): all scan-hit, long-string and cite counts in the final-check note are withdrawn; approvalsNote lists every approval request type with its filing level (approval-request.service.ts:15-25: Expense and Purchase Order at expenses write, Quote Discount and Refund at revenue write, Content Delivery at content write, and Task Completion, Evidence Verification, Time Off and General at operations write; nine types in APPROVAL_CREATE_MODULE_BY_TYPE, as the r2 review counts them); row 17472 gains the 7-to-90-day average-gap condition of the rebooking-suggestion notification (booking-optimizer.service.ts:528-596, the gap test at :551-561, correcting the reviewer's :556-559, as the r2 review confirms) and a reference to L003 FU-ATLAS-MEMBERSHIPS for visits counted against a PACKAGE product; row 17465 and the scopeStatement say a birth would not be held or booked, by D-395. Ratings are unchanged (no status changed). The same reviewer rechecked r2 (script diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Rated set: the 34 Core tasks of 36 (task_statements.csv:10000-10033); the 2 Supplemental tasks (17492 birth certificates, a pregnancy datum outside KEYFLOW by D-395; 17494 research) are not rated. The reviewer upheld every rating: 17479 and 17487 are partial on the referral half only, as L147r2 18446; 17482 (log of contacts), 17474 (practice-wide procedures) and 17488 are partial; the reverse error check found nothing wrongly missing. No pregnancy, due-date, gestation or birth-time datum is placed in KEYFLOW (D-395). Gaps (from the r2 dossier): 0 covered; 5 partial (17479, 17474, 17482, 17488, 17487); 29 missing (17466, 17486, 17472, 17481, 17478, 17483, 17476, 17470, 17468, 17489, 17484, 17490, 17493, 17485, 17465, 17469, 17495, 17475, 17467, 23926, 17471, 17480, 17477, 23927, 17473, 17498, 17496, 17491, 17499). The r1 HOLD review is kept as holdReview. Not a supersession: 29-9099.01 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the 'no' scan count; the cite counts; row 17472's gap condition and FU-ATLAS-MEMBERSHIPS; the approvalsNote list; the D-395 wording at row 17465 and the scopeStatement) were repaired in r2 and stay in that review as backlog. Its followups verdict: the batch adds no row and no amendment, and that is right.",
+          "Reviewer note on r2: the listed changes are the only differences from r1; no status, rating, duty, role, approval row, ownedEvents or licensing changed; the added clause 'though a booking or calendar event could carry any date and place' states a capability and does not invite entering a birth datum, so it is not a hold. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-9099.01-L154-reviewer-sonnet-L154.json",
+          "result": "HOLD",
+          "sha256": "058fcf3016eb1ef3679448afddb53d94ac3fe9457dc47e62e69f6057ff29a90d",
+          "payloadSha256": "bfdee86db9d31f35afc98f060e27a8549e283d496f85d9e152d2a4db90b3dfa7",
+          "branchPath": "reviews/LEAN/REVIEW-29-9099.01-L154-reviewer-sonnet-L154.json",
+          "driveFileId": "1SBAXYdwyWNngOkTaTEwLIfC-RMRLn2YH",
+          "receiptSha256": "afed28f5c599f2632715e4db271d7e85ae5fad3ebcace4907c2fd99b8c66fc0c",
+          "receiptDriveFileId": "1S60PEQuDxRBQ-bMh0JsRkbigvuwCJrVU"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-9099.01-L154r2-reviewer-sonnet-L154.json",
+          "result": "PASS",
+          "sha256": "1b6c43e3b2a738eccd4217cc4f7afc3c72ae4803cf0e2cf5f7abeef190c18f57",
+          "payloadSha256": "bc8f8784779ab6fcd44f2774a948a76812383e23963cac4af5f912e28078043d"
+        }
+      }
+    },
+    {
+      "id": "27-2012.05",
+      "title": "Media Technical Directors/Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L154r2",
+      "authorBatch": "L154",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-2012.05-L154r2.json",
+        "sha256": "cca743faf80ba320f3a6b9bd30fada1fa5f71faedbf0d917583c04186f3ec9ea",
+        "bytes": 52888,
+        "driveFileId": "1X9dctCtEYbOxZqHV3JkpPlNbn6fA71Po",
+        "receiptFile": "LEAN-27-2012.05-L154r2-receipt.json",
+        "receiptSha256": "8f0a832f03c4d80093cb6bc8d71b8f796c4c246ec60ab9552575caf92678aabd",
+        "receiptDriveFileId": "1cPhcEm5i6I3n-VJ4f3bNOfQF8SsSej88"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L154",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2012.05-L154r2-reviewer-sonnet-L154.json",
+        "sha256": "8848a8c138a858763f45124dbeea1ac6577cda450b246067ad514275175b67b1",
+        "branchPath": "reviews/LEAN/REVIEW-27-2012.05-L154r2-reviewer-sonnet-L154.json",
+        "driveFileId": "1hENACazKaqf-l7_JIu-qBBowwW4LYtsx",
+        "receiptSha256": "362e4f6a67cbd598fa47724d17de915530e161287b4915ed241ce189ffd9f909",
+        "receiptDriveFileId": "1i08hqLZH_eGzZz_23frRM8kXNFUJM7yL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.8, relevance.csv:385). The r1 payload (LEAN-27-2012.05-L154.json, sha256 19f2a74b411448d4f893f7589f7d10625677ad90063d997aef86a96e7fbfde01, by author-L154, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): the same hold on a final-check 'no' count (31 stated, 30 reproduced) and a non-CSV cite count (163 parts, 101 unique) that did not reproduce (161 parts, 111 unique by full path). Minors: the approvalsNote read as complete without three types; records[3] listed document types without 'including'. The r2 change (timing.r2 note, author-L154r2, same pin f5039c63dc): the scan-hit, long-string and cite counts are withdrawn; approvalsNote lists every approval request type with its filing level (approval-request.service.ts:15-25: Expense and Purchase Order at expenses write, Quote Discount and Refund at revenue write, Content Delivery at content write, and Task Completion, Evidence Verification, Time Off and General at operations write; nine types in APPROVAL_CREATE_MODULE_BY_TYPE, as the r2 review counts them); records[3].fields[0] says 'including' before the document types. Ratings are unchanged: the reviewer upheld 3901 (confer to formulate and maintain technical policies) as the weakest partial, defensible on the written-policy half (it would move to missing if the owner reads it as a conferring row), and 3899 (assign half) as matching L146 row 17286. Ratings are unchanged (no status changed). The same reviewer rechecked r2 (script diff against r1, on KEYFLOWOS f5039c63dc) and passed it. Rated set: the 11 Core tasks of 15 (task_statements.csv:7798-7808); the 4 Supplemental tasks (3894, 3908, 3905, 3907) are not rated. 3900 (facility schedule) is consistent with L025r2 1103; the reverse check found 3898, 3903 and 3896 correctly missing. The station gaps (3896, 3906) are held by L060 FU-ATLAS-BROADCAST-PROGRAMME-LOG, which waits on the owner ruling on stations. Gaps (from the r2 dossier): 0 covered; 3 partial (3899, 3901, 3900); 8 missing (3904, 3897, 3896, 3902, 3895, 3903, 3898, 3906). The r1 HOLD review is kept as holdReview. Not a supersession: 27-2012.05 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the 'no' scan count; the cite counts; the approvalsNote list; 'including' in records[3]; the 3901 reading, accepted with no change) were repaired in r2 where they touched the payload and stay in that review as backlog. Its followups verdict: the batch adds no row and no amendment, and that is right.",
+          "Reviewer note on r2: the listed changes are the only differences from r1; no status, rating, duty, role, approval row, ownedEvents or licensing changed; both r1 holds are repaired. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-2012.05-L154-reviewer-sonnet-L154.json",
+          "result": "HOLD",
+          "sha256": "ef943eb65fd50c37d78a2b6ca8943c9a2f90bf5e124d19bc2004cf2224ddbd16",
+          "payloadSha256": "19f2a74b411448d4f893f7589f7d10625677ad90063d997aef86a96e7fbfde01",
+          "branchPath": "reviews/LEAN/REVIEW-27-2012.05-L154-reviewer-sonnet-L154.json",
+          "driveFileId": "17uABEgPhOzeym9SdcHpaYcRnas8y3kl-",
+          "receiptSha256": "19a77b76b9fe1a36e4c77d7bc360e02447a273bfbb044f6b2bfbfa3402c787a1",
+          "receiptDriveFileId": "1F-oPntCRAo1YWhjl-8uB3h11oBYeNYNK"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-2012.05-L154r2-reviewer-sonnet-L154.json",
+          "result": "PASS",
+          "sha256": "8848a8c138a858763f45124dbeea1ac6577cda450b246067ad514275175b67b1",
+          "payloadSha256": "cca743faf80ba320f3a6b9bd30fada1fa5f71faedbf0d917583c04186f3ec9ea"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L154-followups.json",
+    "sourceFile": "followups.json (batch folder L154; r1, stands unchanged)",
+    "sha256": "74550fa7d9631c19054da50faa80de97edc4a9f1ab0e8c24076d2a382ce54321",
+    "driveFileId": "1JG3s9DqeEjZ6Jl0x11CKJZQripMuutdT",
+    "receiptSha256": "a2bfce470dfbd1e5080252d2eff58486333b1a9c63d38f75360950bcb04fe74a",
+    "receiptDriveFileId": "1KQoMmVR6PekpSdm3fT5oPyWAYQ_9QRgG",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment, upheld by the reviewer. The midwives gaps are clinical, attending, training and planning acts, held by the drafts and plan items the rows name or restricted by ruling (an on-call period for one named client would hold the expected date, which D-395 keeps out of KEYFLOW; on-call periods per member are the L100 SHIFT-ROTA amendment; service names wait on OQ-ALB-01); the media gaps are held by WORK-ORDER (L064, L069), SHIFT-ROTA (L029), EQUIPMENT-REGISTER, SLOT-CAPACITY (L020), SPACE-REGISTER and BROADCAST-PROGRAMME-LOG (L060).",
+      "The r1 followups.json stands unchanged (sha256 74550fa7d9631c19054da50faa80de97edc4a9f1ab0e8c24076d2a382ce54321) and is recorded as LEAN-L154-followups.json; both r2 reviews name it as their followupsPayload. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:508 and :385); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads were held by the reviewer and fixed as r2 (each r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 29-9099.01 bfdee86db9d31f35afc98f060e27a8549e283d496f85d9e152d2a4db90b3dfa7, 27-2012.05 19f2a74b411448d4f893f7589f7d10625677ad90063d997aef86a96e7fbfde01.",
+    "Authors: author-L154 (r1 payloads and followups.json) and author-L154r2 (both r2 payloads; the r2 files carry authorSession author-L154 inside); reviewer reviewer-sonnet-L154 (claude-sonnet-5-5); recorder recorder-L154. No session is two of these.",
+    "29-9099.01: 34 Core rows rated; 5 partial (17479, 17474, 17482, 17488, 17487), 29 missing. 27-2012.05: 11 Core rows rated; 3 partial (3899, 3901, 3900), 8 missing.",
+    "No new follow-up row and no amendment, upheld by the reviewer. The midwives gaps are clinical, attending, training and planning acts, held by the drafts and plan items the rows name or restricted by ruling (an on-call period for one named client would hold the expected date, which D-395 keeps out of KEYFLOW; on-call periods per member are the L100 SHIFT-ROTA amendment; service names wait on OQ-ALB-01); the media gaps are held by WORK-ORDER (L064, L069), SHIFT-ROTA (L029), EQUIPMENT-REGISTER, SLOT-CAPACITY (L020), SPACE-REGISTER and BROADCAST-PROGRAMME-LOG (L060).",
+    "The r1 followups.json stands unchanged (sha256 74550fa7d9631c19054da50faa80de97edc4a9f1ab0e8c24076d2a382ce54321) and is recorded as LEAN-L154-followups.json; both r2 reviews name it as their followupsPayload. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 304,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A167-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 306
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

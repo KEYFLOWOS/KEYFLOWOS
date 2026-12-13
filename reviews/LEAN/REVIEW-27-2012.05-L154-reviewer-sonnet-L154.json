@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L154",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2012.05-L154.json",
+  "sha256": "19f2a74b411448d4f893f7589f7d10625677ad90063d997aef86a96e7fbfde01"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "74550fa7d9631c19054da50faa80de97edc4a9f1ab0e8c24076d2a382ce54321"
+ },
+ "result": "HOLD",
+ "checked": "Media Technical Directors/Managers 27-2012.05 only: all 11 Core tasks, importances, row numbers, the 4 Supplemental rows (3894 4.79, 3908, 3905, 3907), 37 software rows (category counts, 21 Hot Technology, 1 In Demand), emerging drone task row 156 and ranks recomputed from the pinned CSVs; lean_check LEAN_OK; about 100 unique non-CSV cites read on f5039c63dc with the code behind the 3 partial rows (3899, 3901, 3900), the staff-less Service overlap check (bookings.service.ts:1366-1384), the booking form staff requirement, the document generator, Asset Registry and calendar dialog; roles, approvals, ownedEvents and licensing; the media-term search counts over 3,369 files and the matcher replay of 11 phrases; the L060 station-draft holding of 3896 and 3906; the author's scan, cite and truncation counts re-run by script.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Final-check scan count does not reproduce. The note labels 'no 31' for this dossier. Counting the whole word 'no' case-insensitively over every string except the final-check note gives 30 (34 if the note is included). The other counts reproduce exactly (only 8, none 13, nothing 4, cannot 0, never 0, every 10, all 8, Act 1, Law 0, regulated 0), so one 'no' is off. A label that does not reproduce is a hold under L149r2 and L152r2.",
+   "fix": "Recount by script and relabel every count in the final-check note (and re-state the cite counts with the counting rule used, including whether bare ':N' parts and short names such as schema.prisma count)."
+  },
+  {
+   "severity": "hold",
+   "text": "Cite counts do not reproduce under the stated rule. CSV counts reproduce (42 parts, 38 unique). The non-CSV count is labelled 163 parts, 101 unique; by script the stated rule gives 161 parts and 111 unique by full path (102 by file name); adding the bare ':23' (time_off at :23) parts gives 163 parts but still not 101 unique. The 3 short team/page.tsx cites are correct (:114, 126; :113, 123; :147-148, 153-159).",
+   "fix": "Recount with one stated convention and relabel."
+  },
+  {
+   "severity": "minor",
+   "text": "3901 (Confer with operations directors to formulate and maintain fair and attainable technical policies) is the hardest partial. The verb is conferring, which the rule rates missing even when a calendar event holds the time, and L122r2 23349 (confer with managers to develop plans or procedures) is missing. The author rates it partial on the written-policy half (document generator at operations write, status Draft/In Review/Approved/Archived), as L134r2 572 rated developing and maintaining policies, and the object of the duty is the policy itself, which a reachable page does draft, so I accept it as a defensible reading of 'formulate and maintain', not a wrong status. It rests on the policy half only; if the owner reads the row as a conferring row it moves to missing and the count becomes 2 partial, 9 missing. 3899 (assign half) is consistent with L146 17286 (direct staff, partial on the coordinating half) and L125r2 22828; 3900 (facility schedule, the duty itself) is consistent with L025r2 1103. The reverse check found nothing wrongly missing: 3898, 3903 and 3896 are correctly missing (calendar events, Gmail and documents sit around them only), and the 8 missing rows are switching, directing, monitoring, operating, testing, training, liaising and creative acts.",
+   "fix": "none required; keep the half-rated wording."
+  },
+  {
+   "severity": "minor",
+   "text": "approvalsNote lists server filing levels as Expense or Purchase Order at expenses write, Quote Discount or Refund at revenue write and 'a General or Time Off request at operations write'. approval-request.service.ts:15-25 also has Content Delivery at content write and Task Completion and Evidence Verification at operations write, so the list reads as complete when it is not.",
+   "fix": "Say 'including' or add the three missing types."
+  },
+  {
+   "severity": "minor",
+   "text": "Record types are listed as '(Standard Operating Procedure, Health & Safety Policy, Equipment Loan Agreement)' in the technical-policies record without 'including'; the generator offers many more document types.",
+   "fix": "Add 'including'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: 11 tasks, importances, row numbers, ranks (3904 above 10, 3897 above 9, 3899 above 8, 3900 lowest at 3.19), 3894 IM 4.79 above all 11 Core rows, 37 software rows (8 video creation and editing, 4 object oriented development, 3 each web page creation, development environment and operating system, 2 each music or sound editing, email and database query, and 10 singles), 21 Hot Technology, 1 In Demand, emerging task row 156 (05/2025, AI/SME); relevance.csv:385 (43.8, tier B, crm). Counts 0 covered, 3 partial, 8 missing reproduce. Search counts reproduce exactly over 3,369 files (television, technical director, outside broadcast, control room, camera operator, edit suite, on air, as run 0; broadcast 92 lines in 35 files; radio 37 in 19; tv 8 in 3; switcher 6 in 6; studio 96 in 43; video production 1) and the matcher replay (video and media production to Photography & Media, television, tv, production house and post-production to Retail through 'product', the rest to Consulting) is right. 28 strings over 300 characters reproduce. Staff-less Service as the overlap resource for the public booking page, in-app form requiring a staff member (booking-form.tsx:245), calendar events not read by the overlap check, Free plan one staff member (plans.ts:342), document hand edits making no version while generation and AI tweak do, Asset Registry fields, three contact-task callers sending no assignee: all correct. The document generator is used only by roles with operations write (the crew role has operations read and is not given it). ownedEvents booking. and quote. have real emitters, calendar_event. is correctly noted as not matched by the bridge, and log., rights. and equipment. are correctly not claimed. No licence, statute, regulator or performing-rights body is named; ttNote and licensing are UNVERIFIED. The station gaps (3896, 3906) are held by L060 FU-ATLAS-BROADCAST-PROGRAMME-LOG, which waits on the owner ruling on stations, and the crew, equipment, facility, training and meeting gaps by drafts that exist with the named amendments.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: the batch adds no row and no amendment, and that is right. followups.json counts reproduce exactly (only 2, no 8, none 3, nothing 1, every 3, all 1, others 0). The WORK-LEDGER.json searches reproduce on f5039c63dc (106 in_flight, 361 follow_ups, 171 owner_queue; midwi, doula, pregnan, antenatal, prenatal, postnatal, postpartum, obstet, newborn, matern, broadcast, television, technical director, switcher, as-run, on air, control room, edit suite 0 rows; birth 3, studio 1 (OQ-STATE-37), crew 1 (OQ-E3-03)). The followups*.json cross-search reproduces (244 files in 156 folders and 745 entries today, against the author's 242, 155 and 742 at 23:53 UTC; the difference is the later lean-L155 file and one other folder; all term hits match the author's list). Every referenced FU-ATLAS id exists in a named lean batch, every referenced plan item id exists in PROGRAMME-PLAN-001.json at the cited line, and OQ-A2-02, -03, -07 and OQ-ALB-01 are open in WORK-LEDGER.json.",
+   "fix": "none"
+  }
+ ]
+}
