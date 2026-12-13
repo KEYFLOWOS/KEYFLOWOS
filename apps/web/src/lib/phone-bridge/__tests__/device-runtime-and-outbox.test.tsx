@@ -75,7 +75,7 @@ describe("Multi-Device PhoneBridge Runtime & Offline Outbox", () => {
   });
 
   it("queues offline mutations with immutable clientMutationId, deduplicates, replays FIFO, and preserves failed retries", async () => {
-    const outbox = new OfflineOutbox("kf_test_outbox");
+    const outbox = new OfflineOutbox(true);
     const m1 = outbox.enqueue({
       businessId: "biz_1",
       kind: "quick_sale",

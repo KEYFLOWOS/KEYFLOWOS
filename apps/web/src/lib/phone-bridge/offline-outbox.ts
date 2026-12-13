@@ -27,7 +27,7 @@ export interface FlushResult {
   readonly remaining: number;
 }
 
-const STORAGE_KEY = "kf_phone_bridge_outbox_v1";
+const OUTBOX_STORAGE_KEY = "kf_phone_bridge_outbox_v1";
 
 function createMutationId(kind: OutboxMutationKind): string {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
@@ -39,17 +39,17 @@ function createMutationId(kind: OutboxMutationKind): string {
 export class OfflineOutbox {
   private memoryQueue: OutboxMutation[] = [];
   private flushing = false;
-  private readonly storageKey: string;
+  private readonly persist: boolean;
 
-  constructor(storageKey = STORAGE_KEY) {
-    this.storageKey = storageKey;
+  constructor(persist = true) {
+    this.persist = persist;
     this.memoryQueue = this.readFromStorage();
   }
 
   private readFromStorage(): OutboxMutation[] {
-    if (typeof window === "undefined") return [];
+    if (!this.persist || typeof window === "undefined") return [];
     try {
-      const raw = window.localStorage.getItem(this.storageKey);
+      const raw = window.localStorage.getItem(OUTBOX_STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
       return Array.isArray(parsed) ? (parsed as OutboxMutation[]) : [];
@@ -60,9 +60,9 @@ export class OfflineOutbox {
 
   private writeToStorage(items: OutboxMutation[]): void {
     this.memoryQueue = items;
-    if (typeof window === "undefined") return;
+    if (!this.persist || typeof window === "undefined") return;
     try {
-      window.localStorage.setItem(this.storageKey, JSON.stringify(items));
+      window.localStorage.setItem(OUTBOX_STORAGE_KEY, JSON.stringify(items));
     } catch {
       // Storage full or disabled; keep in-memory copy
     }
