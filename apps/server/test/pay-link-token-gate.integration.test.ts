@@ -1548,6 +1548,16 @@ describe('the widget pay page and the producers (V1-46b, ST-2, CR-01)', () => {
   it("TG-18c (CR-01): KEY's invoice_sent (flow-orchestrator) emails /public/invoice/<token> and reuses the invoice's live link", async () => {
     const mail = emailRecorder();
     const orchestrator = Object.assign(Object.create(FlowOrchestratorServiceRef.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma: prismaService,
       getTransactionalEmail: () => mail,
       getCommerce: () => ({
@@ -1750,6 +1760,16 @@ describe('the widget pay page and the producers (V1-46b, ST-2, CR-01)', () => {
         }).runPaymentRecovery(ID.bizA, {}, { itemsScanned: 0, itemsMatched: 0, actionsCreated: 0, results: [] }, false),
       keySend: (invoiceId: string) =>
         Object.assign(Object.create(FlowOrchestratorServiceRef.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
           prisma: prismaService,
           getTransactionalEmail: () => mail,
           getCommerce: () => ({

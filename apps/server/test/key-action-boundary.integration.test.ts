@@ -161,7 +161,7 @@ describe('D-399, dormant in v1, its machinery with the helpdesk module seen: P1 
       sourceType: 'AI_PLAN',
       title: 'Other tool',
       actionType: 'EXECUTE_TOOL',
-      payload: { toolName: 'crm_add_note', inputPayload: { note: 'x' } },
+      payload: { toolName: 'crm_get_contact', inputPayload: { contactId: 'c_1' } },
     });
     const row = await fx.action(proposal.id);
     expect(row.capability_name).toBeNull();

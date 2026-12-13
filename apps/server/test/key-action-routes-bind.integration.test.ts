@@ -1338,13 +1338,26 @@ describe('Trial-N integration review: who may run a stored step, what it may rea
 async function realContactDispatcher() {
   const { FlowOrchestratorService } = await import('../src/modules/ai/flow-orchestrator.service');
   const { CrmDuplicateDetectionService } = await import('../src/modules/crm/crm-duplicate-detection.service');
+  const { KeyActionBoundaryService } = await import('../src/modules/key-autonomy/action-boundary/key-action-boundary.service');
   const { PrismaService } = await import('../src/core/prisma/prisma.service');
   const prisma = app.get(PrismaService);
   const duplicates = new CrmDuplicateDetectionService(prisma);
   const moduleRef = {
-    get: (token: any) => {
+    get: (token: unknown) => {
       if (token === CrmDuplicateDetectionService) return duplicates;
-      throw new Error(`v31b: ${token?.name ?? String(token)} is off the contact-read path`);
+      if (token === KeyActionBoundaryService) {
+        return {
+          adopts: () => false,
+          executeFromTool: (
+            _b: string,
+            _t: string,
+            a: Record<string, unknown>,
+            c: unknown,
+            exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+          ) => (exec ? exec(a, c) : undefined),
+        };
+      }
+      throw new Error(`v31b: ${(token as { name?: string })?.name ?? String(token)} is off the contact-read path`);
     },
   };
   // FlowOrchestratorService's 16 constructor parameters: Prisma first, ModuleRef last.

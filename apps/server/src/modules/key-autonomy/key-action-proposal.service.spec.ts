@@ -389,7 +389,7 @@ describe('KeyActionProposalService', () => {
       const autonomy = moduleRef.get(AutonomyOrchestratorService);
       const admit = vi.spyOn(boundary, 'admit');
 
-      const created = await service.create('biz_1', wrapper('crm_add_note', { note: 'x' }));
+      const created = await service.create('biz_1', wrapper('crm_get_contact', { contactId: 'c1' }));
       expect(created.capabilityName).toBeNull();
       await service.approve('biz_1', created.id, 'user_1');
       const executed = await service.execute('biz_1', created.id, 'user_1', true, true);

@@ -766,6 +766,16 @@ describe('W9-TEXT-ONLY-CONTACT-WRITERS (D-63): rows that name a contact only in 
     // KEY's send_invoice, its activity row written by the real ActivityLogService.
     const activityLog = new ActivityLogService(prisma);
     const keySend = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       prisma,
       getTransactionalEmail: () => ({ send: async () => ({ status: 'SENT' }) }),
       getCommerce: () => ({

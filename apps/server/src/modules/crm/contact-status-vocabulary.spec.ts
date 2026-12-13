@@ -383,6 +383,16 @@ describe('Contact.status vocabulary (CF-49)', () => {
     // KEY-TOOL-DOMAIN-HIDE (D-399): built on the orchestrator's prototype so the dispatcher's own sight check runs;
     // update_status_with_confirmation is a v1 core tool and needs no read.
     const self = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       getCrm: () => ({
         bulkUpdateContacts: async (input: { contactIds: string[]; status?: string }) => {
           written.push({ contactIds: input.contactIds, status: input.status });

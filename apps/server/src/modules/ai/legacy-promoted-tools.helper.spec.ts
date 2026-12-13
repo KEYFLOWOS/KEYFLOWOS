@@ -167,6 +167,16 @@ describe('P160 promoted canonical tool specs (all 6 tools)', () => {
         },
       } as any;
       const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
         prisma,
         governance: { getToolTier: () => 1 },
         executionLog: { logToolExecution: async () => 'log' },
@@ -234,6 +244,16 @@ describe('P160 promoted canonical tool specs (all 6 tools)', () => {
         },
       } as any;
       const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
         prisma,
         governance: { getToolTier: () => 1 },
         executionLog: { logToolExecution: async () => 'log' },
@@ -270,6 +290,16 @@ describe('P160 promoted canonical tool specs (all 6 tools)', () => {
       const contactFindFirst = vi.fn();
       const makeOrchestrator = (membership: { role: string; permissionScopes: Record<string, string> | null }) =>
         Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
           prisma: {
             client: {
               user: { findUnique: vi.fn().mockResolvedValue({ id: 'u_actor', role: 'USER' }) },

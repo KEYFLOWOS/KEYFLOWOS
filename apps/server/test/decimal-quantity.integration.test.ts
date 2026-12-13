@@ -264,6 +264,16 @@ beforeAll(async () => {
   keyDispatcher.prisma = prismaSvc;
   keyDispatcher.commerce = commerceSvc;
   keyDispatcher.getCommerce = () => commerceSvc;
+  keyDispatcher.getActionBoundary = () => ({
+    adopts: () => false,
+    executeFromTool: (
+      _b: string,
+      _t: string,
+      a: Record<string, unknown>,
+      c: unknown,
+      exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+    ) => (exec ? exec(a, c) : undefined),
+  });
 
   app = moduleRef.createNestApplication();
   app.use(async (req: any, _res: any, next: any) => {

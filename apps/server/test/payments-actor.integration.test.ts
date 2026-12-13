@@ -582,6 +582,16 @@ beforeAll(async () => {
   // execution log and the graph cache executeTool touches are stubs off the boundary.
   const { FlowOrchestratorService } = await import('../src/modules/ai/flow-orchestrator.service');
   dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma: moduleRef.get(PrismaService),
     moduleRef: { get: (token: unknown) => (token === CommerceService ? commerce : {}) },
     governance: { getToolTier: () => 'MEDIUM' },

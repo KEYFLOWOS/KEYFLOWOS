@@ -225,6 +225,16 @@ function makeKeyDispatchHarness(opts: {
 
   const flow = Object.create(FlowOrchestratorRef.prototype);
   Object.assign(flow, {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma,
     logger: new Logger('v91c-flow'),
     governance: { getToolTier: () => 1 },

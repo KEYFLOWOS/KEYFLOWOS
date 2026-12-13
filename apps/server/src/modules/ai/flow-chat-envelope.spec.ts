@@ -147,6 +147,16 @@ function makeTurn(opts: { toolCall?: string } = {}) {
   const boundary = { adopts: () => false };
   const usage = { promptTokens: 1, completionTokens: 1, totalTokens: 2, estimatedCost: 0 };
   const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     resolveToolSight: seesEveryModule,
     logger: { log() {}, warn() {}, error() {}, debug() {} },
     governance,
@@ -387,6 +397,16 @@ describe('V1-21b review 7 DRV5-2 — KEY does not email a VOID invoice', () => {
     const send = vi.fn(async () => ({ status: 'SENT' }));
     const updateInvoiceStatus = vi.fn(async () => ({ id: 'inv_1', status: 'SENT' }));
     const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     resolveToolSight: seesEveryModule,
       prisma: {
         client: {
