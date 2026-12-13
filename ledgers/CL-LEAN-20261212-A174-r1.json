@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A174-r1",
+  "ledgerSequence": "A174",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L159",
+  "timestampUtc": "2026-12-13T01:08:16Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L159",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1128.00",
+    "29-1151.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1128.00",
+      "title": "Exercise Physiologists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L159r2",
+      "authorBatch": "L159",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1128.00-L159r2.json",
+        "sha256": "5c10ffd6faa2327821ef2fff86f4dd9f0fa9f8ea253a79a52a4e17b2e4d509aa",
+        "bytes": 114549,
+        "driveFileId": "1_7ZWDk8Y69KhP6mtbRTDJVo5S3WXfxoy",
+        "receiptFile": "LEAN-29-1128.00-L159r2-receipt.json",
+        "receiptSha256": "c50976c5236d36ac5e221f261e2523493dca3e2a9d9f99dfc9a67e1f31557b0a",
+        "receiptDriveFileId": "14psL-VcBta5l9Qqaxi8826Ja1rB_Rht5"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L159",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1128.00-L159r2-reviewer-sonnet-L159.json",
+        "sha256": "3104821a607060f934ba713eeb1e96f3f10de206932880263346f41b5fd35fcb",
+        "branchPath": "reviews/LEAN/REVIEW-29-1128.00-L159r2-reviewer-sonnet-L159.json",
+        "driveFileId": "155Gxevx993Cjo5Y27DJ9XNGvz9z618aL",
+        "receiptSha256": "46edebe93863dcde594a185b154e4a7f349123c0b85ba220adf111a952d42b0a",
+        "receiptDriveFileId": "1b5wRiJmZTZWkphEMasAmyub1BGmPA9mc",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 42.4, relevance.csv:432). The r1 payload (LEAN-29-1128.00-L159.json, sha256 175694ac3d8f5c4c31724bd16d508e7ce2db8dcb065565a68e7ed27c40ebec8c, by author-L159, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were the confirmation-email field list on row 19194 written as complete; row 19213's reverse check omitting certified L056 21278 and L097r2 15823; amendments of batches that have a followups-r2.json cited by their r1 file; and FU-ATLAS-WORK-ORDER credited to L024, which holds only an amendment; we certify no incomplete list written as complete. The r2 change (revision {of L159, r 2}, author-L159r2): row 19194 says 'including' and adds the service location and the business address (email-templates.ts:170-187). Row 19213 stays missing because its task is supervising the maintenance (as L123r2 9393 and L125r2 17101), while L056 21278 and L097r2 15823 were managers' overseeing rows (11-3013.00, 11-9199.09); the row now names both and says why, and the reviewer accepted this. the followups-r2.json files of L020, L027, L145, L050, L101, L102, L129 and L031 are cited (with the r2 text of L001 in lean-L001r2/followups.json), and FU-ATLAS-WORK-ORDER is credited to rp-dossier-purpose with the L024 amendment. Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (script diff against r1, on KEYFLOWOS f5039c63dc) and passed it: every differing field is listed in revision.changes. Rated set: all 25 tasks (task_statements.csv:8617-8641), all Core (the occupation has no Supplemental task), ordered by importance. All 25 tasks are missing under the rating rule and D-395/D-396: 19194, 19193, 19200, 19212, 19207, 19192, 19199, 19195, 19191, 19201, 19203, 19197, 19215, 19214, 19202, 19204, 19213, 19198, 19206, 19208, 19211, 19196, 19209, 19210, 19205. Gaps (from the r2 dossier): 0 covered; 0 partial; 25 missing. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1128.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 19194's confirmation-email field list written as complete; row 19213's reverse check omitting L056 21278 and L097r2 15823; the L020 and L027 amendments cited without their followups-r2.json; FU-ATLAS-WORK-ORDER credited to L024) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog.",
+          "Reviewer note on r2: all r1 minors repaired; no new false absolute or incomplete list introduced. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1128.00-L159-reviewer-sonnet-L159.json",
+          "result": "PASS",
+          "sha256": "3a76836dcc539bca5f048773f73efc8c388abb2b4273221c962c0eccf7c006aa",
+          "payloadSha256": "175694ac3d8f5c4c31724bd16d508e7ce2db8dcb065565a68e7ed27c40ebec8c",
+          "branchPath": "reviews/LEAN/REVIEW-29-1128.00-L159-reviewer-sonnet-L159.json",
+          "driveFileId": "1LwNgm4wR13rO3eN4r2Iavv-QgCseyh9Z",
+          "receiptSha256": "ce33c67daa56246ed11792e4ddd061b93234424f1b5de9b2f1b7c1d7debbd2e5",
+          "receiptDriveFileId": "1i0jFEuMedERBICJtvBAtdHx1eOx4fjcL",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1128.00-L159r2-reviewer-sonnet-L159.json",
+          "result": "PASS",
+          "sha256": "3104821a607060f934ba713eeb1e96f3f10de206932880263346f41b5fd35fcb",
+          "payloadSha256": "5c10ffd6faa2327821ef2fff86f4dd9f0fa9f8ea253a79a52a4e17b2e4d509aa"
+        }
+      }
+    },
+    {
+      "id": "29-1151.00",
+      "title": "Nurse Anesthetists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L159r2",
+      "authorBatch": "L159",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1151.00-L159r2.json",
+        "sha256": "f9fae4956f556be42519447c9dd4373f9e7db385120fc6d846a0e80049029d32",
+        "bytes": 100128,
+        "driveFileId": "1s66MHymvuU44EdxnjUFwtyu2mtcdvenc",
+        "receiptFile": "LEAN-29-1151.00-L159r2-receipt.json",
+        "receiptSha256": "b6981a43f51952aedb84c3bdb8dd1d5ca16290c730458b5cdb9ad156e8e53f44",
+        "receiptDriveFileId": "1U-XrLClX9svs2L3W3hGpHK_Yz37A0RVw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L159",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1151.00-L159r2-reviewer-sonnet-L159.json",
+        "sha256": "38631fa8302e36edda43f7ffd69a0507979dda735387878c12e72b4a3ade4f97",
+        "branchPath": "reviews/LEAN/REVIEW-29-1151.00-L159r2-reviewer-sonnet-L159.json",
+        "driveFileId": "1gSTN_etvQ_NqWykPLCVq146f1oZoSkLd",
+        "receiptSha256": "f7f3dfddec5235194c15ba120c13eaab9756af8f73e5361408aa40b5c8233bbd",
+        "receiptDriveFileId": "1TVSSJYneF0F2sYF6V6I4_dw5XsXHRdjG",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 42.4, relevance.csv:442). The r1 payload (LEAN-29-1151.00-L159.json, sha256 1b97b86ef41f6c8fa3811d94872526981c38f99ecfa2d6ca6fbc92b859162c5f, by author-L159, not certified and not uploaded) passed review first time with minor findings. Why r2: the r1 reviewer's minors were 'records only that the case ended' on rows 18355 and 18359 (too wide: completing a booking also starts the follow-ups row 18367 lists); 'practising certificate' on row 18376, which presumes what the dossier's ttNote marks UNVERIFIED; and the L145 amendment cited without its followups-r2.json on rows 18370 and 18372. The r2 change (revision {of L159, r 2}, author-L159r2): rows 18355 and 18359 say completion sets the booking's status (bookings.service.ts:632), logs booking.completed (:713-725) and starts row 18367's follow-ups; row 18376 reads 'a licence or certificate a member holds'; the r2 follow-up files are cited (the followups-r2.json files of L020, L027, L145, L050, L101, L102, L129 and L031 are cited (with the r2 text of L001 in lean-L001r2/followups.json), and FU-ATLAS-WORK-ORDER is credited to rp-dossier-purpose with the L024 amendment). Ratings are unchanged (statusChanges empty). The same reviewer rechecked r2 (script diff against r1, on KEYFLOWOS f5039c63dc, reading bookings.service.ts:632 and 713-725) and passed it. Rated set: all 24 tasks (task_statements.csv:8855-8878), all Core, ordered by importance. Row 18377 (requesting equipment repairs, adjustments or safety tests) is partial, matching certified L101r2 4298, L115r2 2721 and L096 8597: a v1 page carries the request itself, the repair and test are not counted. Gaps (from the r2 dossier): 0 covered; 1 partial (18377); 23 missing (18361, 18365, 18362, 18366, 18370, 18367, 18363, 18368, 18369, 18364, 18356, 18371, 18355, 18354, 18357, 18360, 18358, 18374, 18373, 18359, 18376, 18375, 18372). The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1151.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 ('records only that the case ended' on rows 18355 and 18359; 'practising certificate' on row 18376; the L145 amendment cited without lean-L145/followups-r2.json on rows 18370 and 18372) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog.",
+          "Reviewer note on r2: all r1 minors repaired; no new false absolute or incomplete list introduced. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1151.00-L159-reviewer-sonnet-L159.json",
+          "result": "PASS",
+          "sha256": "322cc50ca76cce83c9e0778ed1846e07caecc528549c14648349273a38905634",
+          "payloadSha256": "1b97b86ef41f6c8fa3811d94872526981c38f99ecfa2d6ca6fbc92b859162c5f",
+          "branchPath": "reviews/LEAN/REVIEW-29-1151.00-L159-reviewer-sonnet-L159.json",
+          "driveFileId": "15iV-yHPwUv4X7yS4Joe39AoFolHoEd_g",
+          "receiptSha256": "8222d8c4f63e352878d6aaf8617a93989fe7b24dde9d4389c03182f495d8042f",
+          "receiptDriveFileId": "1F1JXJTpUMCbavjJSAZrRY9HPA0ohQbR4",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1151.00-L159r2-reviewer-sonnet-L159.json",
+          "result": "PASS",
+          "sha256": "38631fa8302e36edda43f7ffd69a0507979dda735387878c12e72b4a3ade4f97",
+          "payloadSha256": "f9fae4956f556be42519447c9dd4373f9e7db385120fc6d846a0e80049029d32"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L159-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L159; supersedes followups.json)",
+    "sha256": "7067785a84e2c9abaeee88a80f4168621332c3b97b7c40df38e4edc14e945668",
+    "driveFileId": "1hnXsVK4S5R2mylWf-xV5TRREPdgUv67d",
+    "receiptSha256": "8d7563212282995958762e1344c3115ed817dc80b9ebfe61762e5f427f5e848e",
+    "receiptDriveFileId": "1U-9WkRX035ZThH1iUHYjPn1mCVC_LBI5",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment; every gap is held by a ruling (D-395/D-396 (1)), an existing draft, a filed follow-up, a planned item or an open owner question.",
+      "followups-r2.json supersedes the r1 followups.json (sha256 f409b2b2382fd00e1388d083a43de98c0a9b80017b4ad2644c4b4ab19069300d) and is recorded as LEAN-L159-followups.json: it cites the r2 follow-up files (L020, L027, L145, L050, L101, L102, L129, L031, with lean-L001r2/followups.json) and credits FU-ATLAS-WORK-ORDER to its drafting batch (rp-dossier-purpose, with the L024 amendment); followupsVerdict ACCEPT on both r2 reviews (only checkedAgainst, revision and writtenUtc.r2 differ from r1). The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:432 and :442); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads passed review with minors and were fixed as r2 (each r1 PASS kept as notes.priorReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 29-1128.00 175694ac3d8f5c4c31724bd16d508e7ce2db8dcb065565a68e7ed27c40ebec8c, 29-1151.00 1b97b86ef41f6c8fa3811d94872526981c38f99ecfa2d6ca6fbc92b859162c5f.",
+    "Authors: author-L159 (r1) and author-L159r2 (both r2 payloads and followups-r2.json; the r2 files carry authorSession author-L159 inside); reviewer reviewer-sonnet-L159 (claude-sonnet-5-5); recorder recorder-L159. No session is two of these.",
+    "29-1128.00: 25 rows (all Core), all missing. 29-1151.00: 24 rows (all Core); 18377 is the one partial.",
+    "No new follow-up row and no amendment; every gap is held by a ruling (D-395/D-396 (1)), an existing draft, a filed follow-up, a planned item or an open owner question.",
+    "followups-r2.json supersedes the r1 followups.json (sha256 f409b2b2382fd00e1388d083a43de98c0a9b80017b4ad2644c4b4ab19069300d) and is recorded as LEAN-L159-followups.json: it cites the r2 follow-up files (L020, L027, L145, L050, L101, L102, L129, L031, with lean-L001r2/followups.json) and credits FU-ATLAS-WORK-ORDER to its drafting batch (rp-dossier-purpose, with the L024 amendment); followupsVerdict ACCEPT on both r2 reviews (only checkedAgainst, revision and writtenUtc.r2 differ from r1). The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 316,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A173-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 318
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

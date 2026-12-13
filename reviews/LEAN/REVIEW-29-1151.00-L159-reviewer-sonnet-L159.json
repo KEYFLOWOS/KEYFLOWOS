@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L159",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1151.00-L159.json",
+  "sha256": "1b97b86ef41f6c8fa3811d94872526981c38f99ecfa2d6ca6fbc92b859162c5f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f409b2b2382fd00e1388d083a43de98c0a9b80017b4ad2644c4b4ab19069300d"
+ },
+ "followupsVerdict": "Every cited draft exists in the named batch and file (SHIFT-ROTA, SLOT-CAPACITY with L003/L020/L100, BOOKING-REASSIGN, STAFF-FILE with L020/L099, SERVICE-CONSUMPTION, SERVICE-PREP-INSTRUCTIONS with L102 r2, EQUIPMENT-REGISTER with L017/L087, MEMBERSHIPS, GROUP-CLASSES, TRAINING-PROGRAMME, REPEAT-BOOKING L050 r2 with L076, CLIENT-MEASUREMENTS, INCIDENT, INSTRUMENT-SET L101 r2 with L145, ROUTINE-CHECKLIST with L027, WORK-ORDER, SENSITIVE-SERVICE-FOLLOWUPS L129 r2, BILL-PAY-APPROVAL, INDUSTRY-MATCH-SUBSTRING L031 r2); the ten planned items and the owner questions exist on f5039c63dc with the stated status (plan items todo; OQ-A2-02/-03/-07 and OQ-ALB-01 open; OQ-MD-02 answered by D-399). rows is empty and there are no amendments, as the brief requires. The WORK-LEDGER counts (106, 361, 171) and every term search over the ledger and over the 252 other followups files reproduce exactly. No gap needing a new row or amendment was left without one.",
+ "checked": "Nurse Anesthetists (29-1151.00) only. Hashes of both payloads and followups.json verified; origin/main still f5039c63dc; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 24 Core task statements, Task IDs and types, 24 importances, every task_statements and task_ratings row number (8855-8878; 77609-77824, IM every ninth line from 77616), source date 08/2021, the importance order and every rank-above count including the 4.67, 4.65 and 4.59 ties, the 6 chosen of 23 software rows with the toolsNote counts (22 Medical, 1 Word processing, 4 Hot, 2 In Demand, 17 left out, and the named left-out rows), occupation_data.csv:442, and no emerging_tasks row. Of the 168 unique cites, all resolve on the pinned tree; I read those of this dossier, among them the Staff preset (team/page.tsx:113-114, 123-126, 147-159), approval-request filing levels (:15-25, 105-121), the calendar controller and dialog, Mark done, calendar-permission private scope, Gmail send and DTO, Asset Registry form and status enum, InventoryStock, stock adjust (reason and Manual note), Free plan warehouses 0, booking, review-request and Do Not Contact chain, flow bridge and flow router prefixes, consent and Compliance, healthcare-privacy tier and prescribing pattern, v1-modules.ts (Procurement, Suppliers, Client portal). Reproduced by script over 3,369 files: all 11 zero-hit terms and CRNA, surg 3 lines in 2 files, opioid 1 line; and the onboarding matcher replay (all seven phrases fall back to Consulting). Rating: 24 rows, 0 covered, 1 partial, 23 missing, recounted; the missing-id list matches. Row 18377 (request repairs, adjustments or safety tests) tested hard: it is partial on the same logic as certified L101r2 4298, L115r2 2721, L096 8597 and L136r2 357 (a v1 page carries the request itself: calendar event at bookings write for the Staff nurse, Gmail message and contact task at revenue and crm write for the owner), the repair and test are not counted, and the Asset Registry and bills are listed around it; against EQUIPMENT-REGISTER, WORK-ORDER, ROUTINE-CHECKLIST and the L017 fault-log amendment the held gaps (request recorded against the machine, out-of-service status, repair job) are correctly named. Reverse check of 18371 (calibrate), 18370 (select and prepare equipment), 18372 (clean), 18376 (own learning) and 18375 (teaching) against L133r2 17304, L143r2 4157, L145r2 17519, L123r2 9394, L125r2 17101: missing is consistent. No diagnosis, test result, measurement, drug or dose datum is proposed (D-395, D-396). Roles: operations read for the Staff nurse is stated, so no document generator or Time Off filing for that role; the generator is given to the group owner with operations write and settings read; Gmail send needs revenue write and the nurse has revenue read. ownedEvents booking. has real emitters. Licensing and T&T UNVERIFIED, nothing named as a law, board, licence or drug rule; no data called regulated. Follow-up citations checked as in followupsVerdict.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Rows 18355 and 18359 say completing the case booking 'records only that the case ended, for billing'. Completing a booking also fires the rebook obligation, the feedback and rebooking tasks and the review-request and booking-completed emails (row 18367 lists them correctly), so 'only' is too wide inside the same dossier.",
+   "fix": "Say 'records that the case ended and starts the follow-ups listed in row 18367'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18376 says a practising certificate 'can be' an Asset Registry entry of type License. That is accurate for the registry, but it presumes the role holds a practising certificate in T&T, which ttNote leaves UNVERIFIED.",
+   "fix": "Say 'a licence or certificate the member holds can be a License entry', without naming it a practising certificate."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18370 and 18372 cite the L145 amendment of INSTRUMENT-SET and row 18377 the L017 and L087 amendments without a file; lean-L145 has a followups-r2.json (INSTRUMENT-SET itself is named from L101 followups-r2.json, correctly).",
+   "fix": "Name lean-L145/followups-r2.json."
+  },
+  {
+   "severity": "note",
+   "text": "PASS. The one partial (18377) is right and the other 23 rows follow the later certified rating of the same acts; no gap needs a new row or amendment; the sampled absolute claims (Free plan no stock record, no web setter for the privacy tier or consent write, no v1 page marks a machine out of service, Staff preset cannot file Time Off or send Gmail, KEY prescribing refusal only under HEALTHCARE_STRICT, search counts, matcher fallback) all held on f5039c63dc.",
+   "fix": "none"
+  }
+ ]
+}

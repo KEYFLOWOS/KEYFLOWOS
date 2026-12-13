@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L159",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1128.00-L159.json",
+  "sha256": "175694ac3d8f5c4c31724bd16d508e7ce2db8dcb065565a68e7ed27c40ebec8c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "f409b2b2382fd00e1388d083a43de98c0a9b80017b4ad2644c4b4ab19069300d"
+ },
+ "followupsVerdict": "Every cited draft exists in the named batch and file (SHIFT-ROTA, SLOT-CAPACITY with L003/L020/L100, BOOKING-REASSIGN, STAFF-FILE with L020/L099, SERVICE-CONSUMPTION, SERVICE-PREP-INSTRUCTIONS with L102 r2, EQUIPMENT-REGISTER with L017/L087, MEMBERSHIPS, GROUP-CLASSES, TRAINING-PROGRAMME, REPEAT-BOOKING L050 r2 with L076, CLIENT-MEASUREMENTS, INCIDENT, INSTRUMENT-SET L101 r2 with L145, ROUTINE-CHECKLIST with L027, WORK-ORDER, SENSITIVE-SERVICE-FOLLOWUPS L129 r2, BILL-PAY-APPROVAL, INDUSTRY-MATCH-SUBSTRING L031 r2); the ten planned items and the owner questions exist on f5039c63dc with the stated status (plan items todo; OQ-A2-02/-03/-07 and OQ-ALB-01 open; OQ-MD-02 answered by D-399). rows is empty and there are no amendments, as the brief requires. The WORK-LEDGER counts (106, 361, 171) and every term search over the ledger and over the 252 other followups files reproduce exactly. No gap needing a new row or amendment was left without one.",
+ "checked": "Exercise Physiologists (29-1128.00) only. Hashes of both payloads and followups.json verified; origin/main fetched and still f5039c63dc (2026-12-12T21:03:56Z, PR #585); lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 25 Core task statements, Task IDs and types, 25 importances, every task_statements and task_ratings row number (8617-8641; 75467-75691, IM every ninth line from 75474), the importance order and every rank-above count including the 19194/19193 tie, the 5 chosen of 8 software rows and the toolsNote counts (2 Electronic mail, 6 Hot, 2 In Demand), occupation_data.csv:432, and the three emerging_tasks rows 173-175. All 168 unique path:line cites of both dossiers resolve on the pinned tree; I read about 150 of them, among them every v1-modules.ts, team presets, approval filing levels, booking, calendar, Gmail, Asset Registry, document generator, stock, consent, review-request and Do Not Contact cite. Reproduced by script over the 3,369 files with the stated extensions and exclusions: all 12 zero-hit terms plus EKG and ECG, physiolog 1, oxygen 1, exercis 23 lines in 16 files, fitness 21 lines in 9 files; and the onboarding matcher replay (all six exercise-physiology phrases fall back to Consulting, fitness assessment and medical fitness match Fitness & Wellness). Rating: 25 rows, 0 covered, 0 partial, 25 missing, recounted; the missing-id list matches; reverse check of teaching, programme, class, referral/ordering, record and equipment rows against the certified partials (L146 17285, L147r2 18446/18453, L157r2 17129, L157r3 17072, L112, L105r3, L101r2, L100 17426) and the certified missing rows (L133r2, L136r2, L143r2, L125r2, L153r2). v1 gate: Events and tickets, waitlist and Client portal are hidden and not counted as coverage; no row calls a hidden module unreachable. Sampled 25 absolute-word sentences by script against code (group session cannot hold two bookings, no attachment on Gmail send, calendar dialog has no contact or attendee, Free plan has no warehouse, Complete button only on CONFIRMED, no web caller for recordConsent or the privacy tier route, Time Off needs operations write, no training or credential field on StaffMember, Skill fields complete, Booking has one notes field, nine custom-field types, six booking statuses, nine approval types, the review-request, rebook, Suggest-rebooking and rebooking-notification chain with Do Not Contact scope). Roles: the document generator and Time Off filing are given only to roles with operations write (owner), the employed Staff role has operations read and is said so; settings read is the nav door; Gmail send only at revenue write. ownedEvents booking. and quote. both have real emitters; invoice., appointment., claim., coding. and calendar_event. are correctly not claimed. Licensing and T&T are UNVERIFIED with no law, board or standard named; no data called regulated. Follow-up citations checked as in followupsVerdict.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 19194 says the booking confirmation email 'shows service, date, time, staff and reference (email-templates.ts:170-176)'. The template also shows a service-location line and the business address (email-templates.ts:176-190) and a referral link, so the list is not complete. The substance holds: the service description is not in the email.",
+   "fix": "Say 'shows, including, service, date, time, staff, reference and location'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 19213 (Supervise maintenance of exercise or testing equipment) is rated missing and its reverse check cites only L101r2 4298. Certified L056 row 21278 and L097r2 row 15823 rated the verb 'oversee the maintenance (and repair) of equipment' partial on the same Asset Registry, booking, contact and bill pieces, while L004 row 2166 and the training rows rate arranging or supervising missing. The brief's rule (supervising is missing) and the later rows support the dossier, so this is a judgement, not a wrong status.",
+   "fix": "Name L056 21278 and L097r2 15823 in the 19213 reverse check and say why this row follows the supervising rows."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 19191 cites the L020 amendment of FU-ATLAS-SLOT-CAPACITY and rows 19204 the L027 readings amendment without naming a file, although lean-L020 and lean-L027 each have a followups-r2.json (the L020 r2 text of SLOT-CAPACITY differs from the base file; both hold the two-named-resources point).",
+   "fix": "Name lean-L020/followups-r2.json and lean-L027/followups-r2.json."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst lists FU-ATLAS-WORK-ORDER as '(L024)'; L024 holds an amendment, the row itself is in rp-dossier-purpose (the dossier text correctly says research draft).",
+   "fix": "Write 'rp-dossier-purpose, with the L024 amendment'."
+  },
+  {
+   "severity": "note",
+   "text": "PASS. All 25 rows missing is consistent with the rating rule and with the certified clinical, teaching and calibration rows; no row is wrongly missing on the record-keeping or scheduling test (no task names keeping a record, a schedule, a referral or a money act; 19209 is ordering tests, rated missing as in L147r2 18453). Every absolute claim sampled held against the code on f5039c63dc. No new row or amendment is needed.",
+   "fix": "none"
+  }
+ ]
+}

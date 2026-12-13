@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L159",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1128.00-L159r2.json",
+  "sha256": "5c10ffd6faa2327821ef2fff86f4dd9f0fa9f8ea253a79a52a4e17b2e4d509aa"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "7067785a84e2c9abaeee88a80f4168621332c3b97b7c40df38e4edc14e945668"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1128.00-L159-reviewer-sonnet-L159.json",
+  "sha256": "3a76836dcc539bca5f048773f73efc8c388abb2b4273221c962c0eccf7c006aa",
+  "result": "PASS"
+ },
+ "followupsVerdict": "followups-r2.json diffed against followups.json by script: only checkedAgainst, revision and writtenUtc.r2 differ; rows still empty, no amendment. WORK-ORDER row is in rp-dossier-purpose/followups.json (with the L024 amendment): verified. Every named r2 file exists (lean-L001r2/followups.json, lean-L020, L027, L031, L050, L101, L102, L129, L145 followups-r2.json); no other cited batch with a followups-r2.json is left unnamed.",
+ "checked": "Exercise Physiologists r2 delta only. Hashes verified, lean_check LEAN_OK. Diffed r2 against r1 field by field by script: every differing field is listed in revision.changes and nothing else changed (the timing.r2Utc span is new). Read at f5039c63dc with git show: email-templates.ts:170-187 (detail table, Service location line, business address line, referral link) so the new 'including' list is true; calendar.controller.ts:448-450 for the 19213 scheduling clause. 19213 judgement: L056 21278 and L097r2 15823 are managers' (11-3013.00, 11-9199.09) overseeing rows; this row's task is supervising the maintenance work, which the rule and L123r2 9393 and L125r2 17101 rate missing, and the row now names both partials and says why; accepted. 'no task names scheduling maintenance' checked against all 25 task texts. Search counts and ratings unchanged (25 missing).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. All r1 minors repaired: 19194 list now 'including' and complete (:170-187); 19213 reverse check names L056 21278 and L097r2 15823 and gives a sound reason for staying missing; r2 file names added (L020, L027, L050, L001r2, L102, L129, L031). No new false absolute or incomplete list was introduced by the changed sentences.",
+   "fix": "none"
+  }
+ ]
+}

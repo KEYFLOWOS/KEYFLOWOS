@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L159",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1151.00-L159r2.json",
+  "sha256": "f9fae4956f556be42519447c9dd4373f9e7db385120fc6d846a0e80049029d32"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "7067785a84e2c9abaeee88a80f4168621332c3b97b7c40df38e4edc14e945668"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1151.00-L159-reviewer-sonnet-L159.json",
+  "sha256": "322cc50ca76cce83c9e0778ed1846e07caecc528549c14648349273a38905634",
+  "result": "PASS"
+ },
+ "followupsVerdict": "followups-r2.json diffed against followups.json by script: only checkedAgainst, revision and writtenUtc.r2 differ; rows still empty, no amendment. WORK-ORDER row is in rp-dossier-purpose/followups.json (with the L024 amendment): verified. Every named r2 file exists (lean-L001r2/followups.json, lean-L020, L027, L031, L050, L101, L102, L129, L145 followups-r2.json); no other cited batch with a followups-r2.json is left unnamed.",
+ "checked": "Nurse Anesthetists r2 delta only. Hashes verified, lean_check LEAN_OK. Diffed r2 against r1 field by field by script: every differing field is listed in revision.changes and nothing else changed. Read at f5039c63dc with git show: bookings.service.ts:632 (data: { status }), 713-725 (booking.completed emit, contact event log, rebook obligation, invoice), so the new 18355 and 18359 wording is true and no longer 'only'; 18376 now neutral. 18377 partial unchanged, other 23 missing, counts and searches unchanged.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. All r1 minors repaired: 18355 and 18359 no longer say 'only' and match bookings.service.ts:632, 713-725; 18376 neutral; r2 file names added (L020, L027, L145, L101, L001r2, L102, L129, L031). No new false absolute or incomplete list was introduced by the changed sentences.",
+   "fix": "none"
+  }
+ ]
+}
