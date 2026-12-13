@@ -8,7 +8,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, waitFor } from "@testing-library/react";
 import AdminOpsConsolePage, { type OpsConsoleSnapshot } from "../page";
 
-const SAMPLE_SNAPSHOT: OpsConsoleSnapshot = {
+const CONSOLE_FIXTURE: OpsConsoleSnapshot = {
   readOnly: true,
   generatedAt: "2026-12-13T05:00:00Z",
   canonicalControlPlane: {
@@ -102,7 +102,7 @@ afterEach(() => {
 describe("OPS-CONSOLE-READONLY (/admin/ops)", () => {
   it("loads GET /api/admin/ops/console read-only and displays ok, stale, and unavailable sections honestly", async () => {
     fetchMock.mockResolvedValueOnce(
-      new Response(JSON.stringify(SAMPLE_SNAPSHOT), { status: 200 }),
+      new Response(JSON.stringify(CONSOLE_FIXTURE), { status: 200 }),
     );
 
     render(<AdminOpsConsolePage />);
