@@ -94,7 +94,7 @@ const BANK_MATCHERS: ReadonlyArray<{ name: string; pattern: RegExp }> = [
 ];
 
 export function parseBankTransferSlip(rawText: string): ParsedBankTransferSlip {
-  const cleaned = rawText.trim();
+  const cleaned = rawText.trim().slice(0, 4000);
   let bank: string | null = null;
   for (const entry of BANK_MATCHERS) {
     if (entry.pattern.test(cleaned)) {
@@ -115,8 +115,8 @@ export function parseBankTransferSlip(rawText: string): ParsedBankTransferSlip {
 
   let amount: number | null = null;
   const amountPatterns: readonly RegExp[] = [
-    /(?:amount|total|paid|transfer(?:red)?)\s*[:\-]?\s*(?:TTD|USD|TT\$|US\$|\$)?\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{1,2})|[0-9]+(?:\.[0-9]{1,2})?)/i,
-    /(?:TTD|USD|JMD|BBD|TT\$|US\$|\$)\s*([0-9]{1,3}(?:,[0-9]{3})*(?:\.[0-9]{1,2})|[0-9]+(?:\.[0-9]{1,2})?)/i,
+    /\b(?:amount|total|paid|transferred|transfer)\b[:\-\s]{0,6}(?:TTD|USD|TT\$|US\$|\$)?\s{0,3}([0-9]{1,3}(?:,[0-9]{3}){0,4}(?:\.[0-9]{1,2})|[0-9]{1,12}(?:\.[0-9]{1,2})?)/i,
+    /(?:TTD|USD|JMD|BBD|TT\$|US\$|\$)\s{0,3}([0-9]{1,3}(?:,[0-9]{3}){0,4}(?:\.[0-9]{1,2})|[0-9]{1,12}(?:\.[0-9]{1,2})?)/i,
   ];
   for (const pattern of amountPatterns) {
     const match = cleaned.match(pattern);
@@ -131,8 +131,8 @@ export function parseBankTransferSlip(rawText: string): ParsedBankTransferSlip {
 
   let reference: string | null = null;
   const refPatterns: readonly RegExp[] = [
-    /\b(?:ref(?:erence)?|confirmation|trans(?:action)?|trace|receipt)\b\s*(?:no\.?|number|id|#)?\s*[:#\-]?\s*(?=[A-Z0-9\-]*\d)([A-Z0-9][A-Z0-9\-]{3,28})\b/i,
-    /\b((?:RBL|FCB|BNS|RBC|JMMB|WP|TXN|REF)[A-Z0-9\-]*\d[A-Z0-9\-]{2,20})\b/i,
+    /\b(?:ref(?:erence)?|confirmation|trans(?:action)?|trace|receipt)\b(?:[\s]{1,2}(?:no\.?|number|id))?[:#\-\s]{1,6}(?=[A-Z0-9\-]{0,28}\d)([A-Z0-9][A-Z0-9\-]{3,28})\b/i,
+    /\b((?:RBL|FCB|BNS|RBC|JMMB|WP|TXN|REF)[A-Z0-9\-]{0,20}\d[A-Z0-9\-]{2,20})\b/i,
   ];
   for (const pattern of refPatterns) {
     const match = cleaned.match(pattern);
@@ -356,7 +356,10 @@ export function buildNfcCounterTagUrl(
   businessSlug: string,
   placement = "counter",
 ): string {
-  const base = originUrl.replace(/\/+$/, "");
+  let base = originUrl.trim();
+  while (base.endsWith("/")) {
+    base = base.slice(0, -1);
+  }
   const slug = encodeURIComponent(businessSlug.trim());
   const src = encodeURIComponent(`nfc_${placement.trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "_") || "counter"}`);
   return `${base}/book/${slug}?source=${src}`;

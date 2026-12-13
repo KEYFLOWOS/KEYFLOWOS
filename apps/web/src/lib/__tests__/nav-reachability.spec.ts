@@ -116,6 +116,7 @@ const ORPHANED_BY_DESIGN: Record<string, Reason> = {
   "/app/plans/[planId]":                 'todo-connect',
   "/app/projects":                       'deliberately-unlinked',
   "/app/projects/plans/[planId]":        'detail-route-of:/app/work/projects',
+  "/app/share-intake":                   'deliberately-unlinked',
   "/app/workflows":                      'deliberately-unlinked',
 };
 
