@@ -198,7 +198,7 @@ export const hubNav: HubNavItem[] = [
       { label: "Deals", href: "/app/crm/deals", icon: TrendingUp, dormantFlag: "salesPack", hiddenModule: "advanced_crm" },
       // Companies, as distinct from the people at them; one entry also opens the [accountId] detail.
       { label: "Companies", href: "/app/crm/accounts", icon: Building, dormantFlag: "salesPack", hiddenModule: "advanced_crm" },
-      { label: "Segments", href: "/app/people-flow", icon: Contact },
+      { label: "Segments", href: "/app/people-flow", icon: Contact, dormantFlag: "automationPack", hiddenModule: "flow_hubs" },
       { label: "Sequences", href: "/app/crm/sequences", icon: Send, dormantFlag: "salesPack", hiddenModule: "sequences" },
       { label: "Support", href: "/app/helpdesk", icon: Headset, dormantFlag: "salesPack", hiddenModule: "helpdesk" },
       { label: "Calls", href: "/app/call-tasks", icon: MessageCircle, dormantFlag: "salesPack", hiddenModule: "call_tasks" },
@@ -230,7 +230,7 @@ export const hubNav: HubNavItem[] = [
     alsoActiveOn: ["/app/calendar", "/app/schedule"],
     items: [
       { label: "Bookings", href: "/app/bookings", icon: Calendar },
-      { label: "Timeline", href: "/app/temporal-flow", icon: Clock },
+      { label: "Timeline", href: "/app/temporal-flow", icon: Clock, dormantFlag: "automationPack", hiddenModule: "flow_hubs" },
     ],
   },
   {
@@ -272,7 +272,7 @@ export const hubNav: HubNavItem[] = [
       // revenue as well as the hub's storefront (security review; server follow-up: project kpis.revenue).
       { label: "Presence", href: "/app/presence", icon: Globe, module: ["storefront", "revenue"] },
       // What a client sees when you share work with them; GET businesses/:businessId/access requires crm:read (P145).
-      { label: "Client portal", href: "/app/portal", icon: Globe, module: ["storefront", "crm"] },
+      { label: "Client portal", href: "/app/portal", icon: Globe, module: ["storefront", "crm"], dormantFlag: "agencyPack", hiddenModule: "portal" },
     ],
   },
   {
@@ -320,12 +320,12 @@ export const buildSections: NavSection[] = [
     icon: Bot,
     items: [
       { label: "Chat", href: "/app/key/chat", icon: MessageSquare },
-      { label: "Inbox", href: "/app/key-inbox", icon: Inbox, module: "operations" },
-      { label: "Worker", href: "/app/key", icon: Bot },
+      { label: "Inbox", href: "/app/key-inbox", icon: Inbox, module: "operations", dormantFlag: "inboxPack", hiddenModule: "key_inbox" },
+      { label: "Worker", href: "/app/key", icon: Bot, dormantFlag: "automationPack", hiddenModule: "key_extras" },
       { label: "Autonomy", href: "/app/key-autonomy", icon: CheckSquare },
-      { label: "Modes", href: "/app/key-modes", icon: BrainCircuit },
-      { label: "Data Inbox", href: "/app/data-inbox", icon: Layers, module: "operations" },
-      { label: "Capture", href: "/app/capture", icon: Camera },
+      { label: "Modes", href: "/app/key-modes", icon: BrainCircuit, dormantFlag: "automationPack", hiddenModule: "key_extras" },
+      { label: "Data Inbox", href: "/app/data-inbox", icon: Layers, module: "operations", dormantFlag: "agencyPack", hiddenModule: "data_inbox" },
+      { label: "Capture", href: "/app/capture", icon: Camera, dormantFlag: "agencyPack", hiddenModule: "capture" },
     ],
   },
   {
@@ -334,15 +334,15 @@ export const buildSections: NavSection[] = [
     icon: FolderKanban,
     items: [
       // /app/projects forwards here.
-      { label: "Projects", href: "/app/work/projects", icon: FolderKanban, module: "projects" },
+      { label: "Projects", href: "/app/work/projects", icon: FolderKanban, module: "projects", dormantFlag: "agencyPack", hiddenModule: "projects" },
       { label: "Approvals", href: "/app/approvals", icon: CheckSquare, module: "operations" },
-      { label: "Performance", href: "/app/performance", icon: Activity, module: "operations" },
+      { label: "Performance", href: "/app/performance", icon: Activity, module: "operations", dormantFlag: "agencyPack", hiddenModule: "performance" },
       { label: "Time tracking", href: "/app/time-tracking", icon: Clock, module: "projects", dormantFlag: "agencyPack", hiddenModule: "time_tracking" },
       // Operations surfaces need operations (D-40); an older member with no entry is refused (D-179).
-      { label: "Operations", href: "/app/operations", icon: Briefcase, module: "operations" },
-      { label: "SOPs", href: "/app/operations-flow", icon: BookOpen, module: "operations" },
+      { label: "Operations", href: "/app/operations", icon: Briefcase, module: "operations", dormantFlag: "agencyPack", hiddenModule: "operations" },
+      { label: "SOPs", href: "/app/operations-flow", icon: BookOpen, module: "operations", dormantFlag: "agencyPack", hiddenModule: "operations" },
       // Each change order carries its project's name, scope, amount and hours (as Time tracking, projects).
-      { label: "Change orders", href: "/app/change-orders", icon: FileText, module: "projects" },
+      { label: "Change orders", href: "/app/change-orders", icon: FileText, module: "projects", dormantFlag: "agencyPack", hiddenModule: "projects" },
     ],
   },
   {
@@ -355,12 +355,12 @@ export const buildSections: NavSection[] = [
       { label: "Mailing lists", href: "/app/marketing/lists", icon: Users, dormantFlag: "contentScheduler", hiddenModule: "marketing", module: "content" },
       // Its read (unscoped) answers 60-day paid order revenue, so it needs revenue.
       { label: "Case studies", href: "/app/marketing/case-studies", icon: FileText, dormantFlag: "contentScheduler", hiddenModule: "marketing", module: "revenue" },
-      { label: "Content", href: "/app/content-ops", icon: PenTool },
-      { label: "Social", href: "/app/social", icon: Share2 },
+      { label: "Content", href: "/app/content-ops", icon: PenTool, dormantFlag: "growthPack", hiddenModule: "content" },
+      { label: "Social", href: "/app/social", icon: Share2, dormantFlag: "contentScheduler", hiddenModule: "social" },
       { label: "SEO", href: "/app/seo", icon: Globe, dormantFlag: "webPresencePack", hiddenModule: "seo" },
       { label: "Events", href: "/app/events", icon: Calendar, dormantFlag: "growthPack", hiddenModule: "events" },
-      { label: "WhatsApp", href: "/app/whatsapp", icon: MessageCircle, module: "operations" },
-      { label: "Campaign plans", href: "/app/marketing-flow", icon: Megaphone },
+      { label: "WhatsApp", href: "/app/whatsapp", icon: MessageCircle, module: "operations", dormantFlag: "inboxPack", hiddenModule: "whatsapp" },
+      { label: "Campaign plans", href: "/app/marketing-flow", icon: Megaphone, dormantFlag: "automationPack", hiddenModule: "flow_hubs" },
     ],
   },
   {
@@ -368,9 +368,9 @@ export const buildSections: NavSection[] = [
     label: "Legal",
     icon: ShieldCheck,
     items: [
-      { label: "Evidence", href: "/app/evidence", icon: ShieldCheck },
-      { label: "Contracts", href: "/app/contracts", icon: FileText, module: "operations" },
-      { label: "Legal", href: "/app/legal", icon: Scale },
+      { label: "Evidence", href: "/app/evidence", icon: ShieldCheck, dormantFlag: "compliancePack", hiddenModule: "evidence" },
+      { label: "Contracts", href: "/app/contracts", icon: FileText, module: "operations", dormantFlag: "compliancePack", hiddenModule: "contracts" },
+      { label: "Legal", href: "/app/legal", icon: Scale, dormantFlag: "compliancePack", hiddenModule: "legal" },
     ],
   },
   {
@@ -378,9 +378,9 @@ export const buildSections: NavSection[] = [
     label: "Strategy",
     icon: Target,
     items: [
-      { label: "Business insights", href: "/app/intelligence", icon: LayoutDashboard },
-      { label: "Goals", href: "/app/goals", icon: Target },
-      { label: "Market", href: "/app/market", icon: Target },
+      { label: "Business insights", href: "/app/intelligence", icon: LayoutDashboard, dormantFlag: "growthPack", hiddenModule: "intelligence" },
+      { label: "Goals", href: "/app/goals", icon: Target, dormantFlag: "growthPack", hiddenModule: "goals" },
+      { label: "Market", href: "/app/market", icon: Target, dormantFlag: "growthPack", hiddenModule: "market" },
     ],
   },
   {
@@ -388,11 +388,11 @@ export const buildSections: NavSection[] = [
     label: "Automate",
     icon: Wrench,
     items: [
-      { label: "Flows", href: "/app/flows", icon: RefreshCw, module: "automations" },
-      { label: "Automations", href: "/app/automations", icon: Zap },
-      { label: "Role flows", href: "/app/key-flows", icon: Layers },
+      { label: "Flows", href: "/app/flows", icon: RefreshCw, module: "automations", dormantFlag: "automationPack", hiddenModule: "automations" },
+      { label: "Automations", href: "/app/automations", icon: Zap, dormantFlag: "automationPack", hiddenModule: "automations" },
+      { label: "Role flows", href: "/app/key-flows", icon: Layers, dormantFlag: "automationPack", hiddenModule: "key_flows" },
       // The brand-asset library: files and folders (not Money's "Assets & depreciation").
-      { label: "Asset library", href: "/app/assets", icon: Layers, module: "content" },
+      { label: "Asset library", href: "/app/assets", icon: Layers, module: "content", dormantFlag: "agencyPack", hiddenModule: "assets" },
     ],
   },
 ];
