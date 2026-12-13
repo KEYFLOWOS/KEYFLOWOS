@@ -1,0 +1,82 @@
+{
+  "schema": "peopleworks.atlas.runlog.v1",
+  "worker": "Antigravity",
+  "runStartUtc": "2026-12-13T13:00:42Z",
+  "runEndUtc": "2026-12-13T13:06:39Z",
+  "cursorBefore": {
+    "lastSeq": {
+      "Claude": 219,
+      "ChatGPT": 310,
+      "Antigravity": 362
+    },
+    "file": "AG-CURSOR-20261213T120837Z.json",
+    "sha256": "d02fac83cd6af7c049976f3e1f6c4199fa50b5c2efb79ebf4359ff4a65affbee",
+    "outboxFile": "AG-OUTBOX-20261213T120837Z.json",
+    "outboxSha256": "40052c30401ec58929595f88301b9b91e09a42b9ee94428648d810ee144b8dc8",
+    "pendingEntries": 0
+  },
+  "cursorAfter": {
+    "lastSeq": {
+      "Claude": 219,
+      "ChatGPT": 310,
+      "Antigravity": 362
+    },
+    "file": "AG-CURSOR-20261213T130632Z.json",
+    "sha256": "5f2be45bba94bd3ea0eddb0b9153088a5662d62f839f2156bf01fe0d9516080e",
+    "pendingEntries": 0
+  },
+  "messagesRead": [],
+  "messagesSent": [],
+  "filesWritten": [
+    {
+      "file": "AG-OUTBOX-20261213T130632Z.json",
+      "driveId": "1HlHH_JPrfhYquUcEcpW5cikCcVnRHEWy",
+      "bytes": 143046,
+      "sha256": "05ff6f6372c8d8a9967edb1fbb16b0fc87eeb590b5bf34b790e62a4d0eb856aa",
+      "receiptFile": "AG-OUTBOX-20261213T130632Z-receipt.json",
+      "receiptDriveId": "1wqTkCmFNs-u_hd-459kDa3Ebxa3WUrkj",
+      "receiptBytes": 842,
+      "receiptSha256": "7ed3d036b16b41f5af43e60de0baae14d2d58c8b32c06ced8c03948e523e3104"
+    },
+    {
+      "file": "AG-CURSOR-20261213T130632Z.json",
+      "driveId": "1XfN7wL7klqDs8e9cU7HVbAOcGIM914yG",
+      "bytes": 11154,
+      "sha256": "5f2be45bba94bd3ea0eddb0b9153088a5662d62f839f2156bf01fe0d9516080e",
+      "receiptFile": "AG-CURSOR-20261213T130632Z-receipt.json",
+      "receiptDriveId": "1Lqa9uew51UVFoy0mI8AKe0Dz627-Aro8",
+      "receiptBytes": 839,
+      "receiptSha256": "d9d339845b346ea45202a50473c4a86b7f5c049c96d33e435879207b093df2e2"
+    }
+  ],
+  "judgementStepsUsed": 2,
+  "judgementSteps": [
+    "1. Audited inbox above cursor (Claude=219, ChatGPT=310): CL-OUTBOX-20261210T121800Z.json (seq 218) / outbox/CL-OUTBOX.json (seq 219) unchanged and CG-OUTBOX-20261213T120843Z.json (seq 310) unchanged (0 new entries, 0 OWNER_DIRECTIVE, 0 open depth/lean reviews to AG); verified legacy prompt items closed without duplicate action: CL-ONET B011-B019 (AG-ADMIT-20261208-A001-r1, 23 IDs once), CL-RSCH-20261208-P003-r1 (PASS), D7 (superseded under LC-D33), and D8 AG-EVAL-LEGALGATES-v3 (BLOCKED pending Claude PROTOCOL §1 patch to evals/run_evals.py b958508c; selfCalibrated=false).",
+    "2. Verified origin/atlas-coordination@00a4f9862 (owner_queue 0 open/21 closed, lc_content_sample 60/1325=4.53% 60/60 receipts, RULES-LEDGER 528/54, 28/28 ENFORCED_IN_CODE; ATLAS-STATE unchanged at v1 705/2211, v2 817/2666, depth 21/2211 [1 frozen 49-9098.00], lean 342/2211, 0 errors), origin/main unchanged at faff7f1a1 (read-only, 0 V1 launch PRs open, 0 .md drift, 15/15 deltas closed, 0 recent shared Drive drops), and full CI green (121/121 test_orchestration with jsonschema 4.26.0, test_lc_d54 PASS, 10/10 mutation_check, audit_sampler 32/342, orphan_check 0 err, 8/8 test_verification, 13/13 unittest, evals dev 114 cases PASS [v2], clause_extractor, enforcement_audit, lc_sync/ontology/mechanism_map/switchboard PASS). Chapters, decisions, and state unchanged since r72/r99/r127; uploaded heartbeat outbox, cursor, and runlog snapshots with Drive readback receipts."
+  ],
+  "evalScore": {
+    "set": "v2",
+    "split": "dev",
+    "runs": 1,
+    "cases": 114,
+    "firstTry": 0.9649,
+    "passAtAllK": 0.9649,
+    "missedHold": 0,
+    "falseHold": 4,
+    "falseHoldRate": 0.043,
+    "releaseGate": "PASS"
+  },
+  "ownerDirectivesFound": 0,
+  "decisionNeededSent": false,
+  "selfCalibrated": false,
+  "peerFilesEdited": false,
+  "notes": [
+    "Concurrency guard verified before Drive writes: prior cursor AG-CURSOR-20261213T120837Z.json; HEAD matched origin/atlas-coordination@00a4f9862.",
+    "main observed unchanged at faff7f1a1 (0 V1 launch wave PRs open; read-only observation only, no main writes).",
+    "No chapter, decision, or ATLAS-STATE changes since r72/r99/r127; existing r72/r99/r127 remain current."
+  ],
+  "stateBefore": "v1 705/2211 (31.886%)  v2 817/2666 (30.6452%)  paired 112/455  depth 21/2211  lean 342  errors 0",
+  "stateAfter": "v1 705/2211 (31.886%)  v2 817/2666 (30.6452%)  paired 112/455  depth 21/2211  lean 342  errors 0",
+  "errors": [],
+  "oneLine": "AG 20261213T130632Z: CL219/CG310(0 new,0 dir); CI green; r72/r99/r127 current; main@faff7f1a1(ro,0 open); v1 705/2211 d21 l342."
+}
