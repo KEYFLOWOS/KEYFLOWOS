@@ -36,7 +36,6 @@ interface DesktopSidebarProps {
   isFeatureLocked: (item: NavItem) => boolean;
   connectorAlertCount: number;
   isAdminUser: boolean;
-  setKfStoreOpen: (v: boolean) => void;
 }
 
 /* ─── Flow Connector SVG ─── */
@@ -267,7 +266,6 @@ export function DesktopSidebar({
   isFeatureLocked,
   connectorAlertCount,
   isAdminUser,
-  setKfStoreOpen,
 }: DesktopSidebarProps) {
   const [moreExpanded, setMoreExpanded] = useState(false);
   const pathname = usePathname() ?? "";
@@ -376,18 +374,6 @@ export function DesktopSidebar({
               <Shield className="w-[18px] h-[18px] transition-transform group-hover:scale-110" />
             </Link>
           )}
-          <button
-            onClick={() => setKfStoreOpen(true)}
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all relative group"
-            title="KF Store"
-          >
-            <div
-              className="w-[20px] h-[20px] rounded-md flex items-center justify-center transition-transform group-hover:scale-110"
-              style={{ background: "linear-gradient(135deg, #F97316, #14B8A6)" }}
-            >
-              <Sparkles className="w-2.5 h-2.5 text-white" />
-            </div>
-          </button>
           <ThemeToggle />
         </div>
       </div>

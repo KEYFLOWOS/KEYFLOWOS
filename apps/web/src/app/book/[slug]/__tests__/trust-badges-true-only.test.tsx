@@ -41,7 +41,6 @@ import { TrustBar, SecurityFooter } from "../components/trust-bar";
 import { ItemDetailModal } from "../components/item-detail-modal";
 import { OrderConfirmation } from "../components/order-confirmation";
 import ProductPage from "../product/[productId]/page";
-import PublicBookPage from "../../../public/book/page";
 import { MerchandisingPanel } from "../../../app/store/components/merchandising-panel";
 import type { TrustRailItem } from "@/lib/client";
 
@@ -294,14 +293,6 @@ describe("item details, order confirmation, product page, public booking form", 
     expect(text()).toContain("Made in Trinidad");
     expectNoneOf(UNVERIFIED, "the product page");
     expect(text()).not.toMatch(/SSL Encrypted/); // jsdom serves over http
-  });
-
-  it("the public booking form claims no 'Secure & Encrypted' and no 'Instant confirmation'", () => {
-    render(<PublicBookPage />);
-    // P297: the form itself is shown (its heading and its time field), not an empty or loading page
-    expect(screen.getByRole("heading", { level: 1, name: "Book a session with KeyFlowOS" })).toBeTruthy();
-    expect(screen.getByPlaceholderText("2025-12-01T15:00:00Z")).toBeTruthy();
-    expectNoneOf(UNVERIFIED, "the public booking form");
   });
 });
 

@@ -264,7 +264,6 @@ describe("NAV-A3: every 'my account' link opens the account page", () => {
         isFeatureLocked={() => false}
         connectorAlertCount={0}
         isAdminUser={false}
-        setKfStoreOpen={vi.fn()}
         handleLogout={vi.fn()}
       />,
     );

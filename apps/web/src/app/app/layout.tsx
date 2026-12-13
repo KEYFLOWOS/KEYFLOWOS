@@ -12,7 +12,6 @@ import { NotesQueryParamTrigger } from "@/components/keyflow/notes-query-param-t
 import { GuideProvider } from "@/contexts/guide-context";
 import { GenomeProvider } from "@/contexts/genome-context";
 import { PlanLimitDialog } from "@/components/ui/upgrade-prompt";
-import { KeyflowOSStoreDrawer } from "@/components/keyflowos-store-drawer";
 
 import { CelebrationListener } from "@/components/ui/celebration-listener";
 import { RequireAuth } from "@/components/require-auth";
@@ -86,7 +85,6 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
           isFeatureLocked={layout.isFeatureLocked}
           connectorAlertCount={layout.connectorAlertCount}
           isAdminUser={layout.isAdminUser}
-          setKfStoreOpen={layout.setKfStoreOpen}
         />
 
         <main role="main" className="flex-1 flex flex-col h-full min-w-0">
@@ -144,7 +142,6 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         isFeatureLocked={layout.isFeatureLocked}
         connectorAlertCount={layout.connectorAlertCount}
         isAdminUser={layout.isAdminUser}
-        setKfStoreOpen={layout.setKfStoreOpen}
         handleLogout={layout.handleLogout}
         signingOut={layout.signingOut}
       />
@@ -165,7 +162,6 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
       />
 
       <PlanLimitDialog planLimit={layout.planLimitHit} onClose={layout.clearPlanLimit} />
-      <KeyflowOSStoreDrawer open={layout.kfStoreOpen} onClose={() => layout.setKfStoreOpen(false)} />
       {!isOnboardingRoute && <KeyAgent currentModule={layout.copilotModule} />}
       <KeyboardShortcutsHelp />
       <CelebrationListener />

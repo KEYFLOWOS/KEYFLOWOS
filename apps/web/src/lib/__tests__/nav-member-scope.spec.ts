@@ -1221,7 +1221,6 @@ describe("NAV-A1: the surfaces as a member sees them", () => {
         isFeatureLocked: () => false,
         connectorAlertCount: 0,
         isAdminUser: false,
-        setKfStoreOpen: noop,
       } as never),
     );
 

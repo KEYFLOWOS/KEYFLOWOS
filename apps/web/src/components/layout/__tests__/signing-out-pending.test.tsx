@@ -79,7 +79,6 @@ function drawer(signingOut: boolean) {
       isFeatureLocked={() => false}
       connectorAlertCount={0}
       isAdminUser={false}
-      setKfStoreOpen={vi.fn()}
       handleLogout={vi.fn()}
       signingOut={signingOut}
     />,

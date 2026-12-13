@@ -95,7 +95,6 @@ function NavSurfaces() {
         isFeatureLocked={() => false}
         connectorAlertCount={0}
         isAdminUser={false}
-        setKfStoreOpen={noop}
       />
       <MobileDrawer
         mobileDrawerOpen
@@ -112,7 +111,6 @@ function NavSurfaces() {
         isFeatureLocked={() => false}
         connectorAlertCount={0}
         isAdminUser={false}
-        setKfStoreOpen={noop}
         handleLogout={noop}
       />
       <MobileBottomNavV2
