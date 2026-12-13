@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-13T01:12:55Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 586,
+  "prTitle": "feat(key-autonomy): generalize KeyActionBoundaryService + adopt Batch 1 (114 -> 86) (Wave 38a, EG-020)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/586",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave38a-action-boundary-core-eg020",
+  "headRefOid": "f93e6deeaf6793b48ce062424d784d8cdd3a826c",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

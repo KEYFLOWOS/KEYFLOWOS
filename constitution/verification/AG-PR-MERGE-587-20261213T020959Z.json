@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-13T02:09:59Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 587,
+  "prTitle": "feat(key-autonomy): adopt Batches 2 & 3 (58 tools, 86 -> 28) into KeyActionBoundaryService (LC-D41 Wave 38b+c / EG-020)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/587",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/wave38c-action-boundary-batch3-eg020",
+  "headRefOid": "e232d64dab883bb1896d6e1a282c08a23e824537",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2. / Keep working through all waves",
+  "checksSummary": {
+    "total": 41,
+    "passed": 35,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

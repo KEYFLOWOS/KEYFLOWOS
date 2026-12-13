@@ -5,16 +5,14 @@
  "summary": {
   "totalAuditedLaws": 28,
   "byStatus": {
-   "ENFORCED_IN_CODE": 27,
-   "PARTIALLY_ENFORCED": 1
+   "ENFORCED_IN_CODE": 28
   },
   "byPlane": {
    "orchestration": {
     "ENFORCED_IN_CODE": 10
    },
    "production-main": {
-    "ENFORCED_IN_CODE": 17,
-    "PARTIALLY_ENFORCED": 1
+    "ENFORCED_IN_CODE": 18
    }
   },
   "grandfatheredPrincipleOnlyDecisions": [
@@ -236,12 +234,12 @@
    "id": "EG-020",
    "plane": "production-main",
    "severity": "P1",
-   "status": "PARTIALLY_ENFORCED",
+   "status": "ENFORCED_IN_CODE",
    "chapter": "C05.3 / C04",
-   "ruleRef": "KF-EXEC-ACTION-001 / LIB-00287 §13",
+   "ruleRef": "KF-EXEC-ACTION-001 / LIB-00287 §13 / LC-D41 / LC-D53",
    "title": "Universal KeyActionBoundaryService Adoption Across All Mutating KEY Tools",
-   "evidence": "MERGED onto origin/main in PR #551 (d617d151c, receipt AG-PR-MERGE-551-20261211T144652Z.json): blocking shrink-only CI ratchet scripts/ci/action-boundary-adoption.spec.mjs + ledger-sizes.mjs telemetry lock all 114 remaining mutating execute/crud FLOW_TOOLS and forbid any new unmigrated mutating KEY tool without KeyActionBoundaryService (atomic IdempotencyKey + fingerprint + FOR SHARE clearance).",
-   "fixToEnforceInCode": "Migrate the 114 locked legacy mutating FLOW_TOOLS through KeyActionBoundaryService and shrink action-boundary-baseline.json 114 -> 0."
+   "evidence": "MERGED onto origin/main across PR #551 (d617d151c, receipt AG-PR-MERGE-551-20261211T144652Z.json: blocking shrink-only CI ratchet scripts/ci/action-boundary-adoption.spec.mjs locking 114 remaining mutating execute/crud FLOW_TOOLS), PR #586 (144513cbc, receipt AG-PR-MERGE-586-20261213T011255Z.json: generalized KeyActionBoundaryService + ActionEnvelope<M> + Batch 1 28 tools, 114 -> 86), PR #587 (0b865920e, receipt AG-PR-MERGE-587-20261213T020959Z.json: Batches 2 & 3 58 tools, 86 -> 28), and PR #588 (302734211, receipt AG-PR-MERGE-588-20261213T030751Z.json: FINAL Batch 4 28 tools, 28 -> 0, permanently locking scripts/ci/action-boundary-baseline.json at unmigratedMutatingFlowTools: []): 115/115 (100%) of all mutating execute/crud FLOW_TOOLS route inline through KeyActionBoundaryService.executeFromTool() (atomic IdempotencyKey + fingerprint + FOR SHARE clearance + D-336 ethics gate) with all 38 action-001-negative-controls.json anchors preserved.",
+   "fixToEnforceInCode": "Enforced in runtime & CI on origin/main (PR #551/#586/#587/#588 merged; 115/115 mutating FLOW_TOOLS adopted, 0/114 unmigrated remaining, shrink-only CI ratchet locked at [] forbidding any future bypass)."
   },
   {
    "id": "EG-021",
