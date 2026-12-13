@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L162",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2071.00-L162.json",
+  "sha256": "bae9d3b76d4d4e87e227e268c3e601b9c859491acb5d8510a94a3b8d6958abb9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8bd2d564a6ffef4cfda568d27950a520740319091e0668b0e7a0f556731c9f46"
+ },
+ "result": "HOLD",
+ "checked": "47-2071.00 Paving, Surfacing, and Tamping Equipment Operators. (a) O*NET by script against the pinned CSVs: 20 tasks, text, IDs, importance, row numbers, Core/Supplemental, ranks, 9 software rows and 4/0 Hot/In Demand counts, description row, emerging tasks. (b) Duties, journey and records against the work and the 20 task statements; reverse script search for record/log/schedul/estimat/invoic/bill/report/measur/quote/price/cost (one hit, 4797). (c) All 20 rows rated missing against the RATING RULE and certified L140r2, L155r2, L149r2, L151r2, L125r2, L130r2, L101r2, L150r2, L152r2; every cite resolved by script and about 50 read at f5039c63dc; 858,001-line corpus search counts and the 12-phrase onboarding replay reproduced; the 81 absolute-word sentences (no, only, cannot, nothing, none, never, neither) of both dossiers extracted by script and the product ones (nothing links a crew, never both staff and service, no upload filed against a contact/booking/quote, nothing requires an approval, no check on COMPLETED, Asset Registry holds no hours, one caller of the matcher) tested against code. (d) roleAccess vs Staff preset and module vocabulary, nine approval types and filing levels, ownedEvents emitters and flow bridge patterns, T&T/licensing UNVERIFIED, hidden modules per v1-modules.ts. Follow-ups: every draft named exists in the batch and file named, point numbers read in the amendment text, WORK-LEDGER (106/361/171) and all followups*.json searched for the domain terms, relevance.csv:724 resolved. Timing note counts reproduced one by one.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Timing-note count that does not reproduce as labelled. The finalCheckUtc note (also in the other dossier and in followups.json) says 'a corpus search for work order, whose one hit is a linkedType comment at schema.prisma:10486'. Run over the same 858,001 lines of apps and packages at f5039c63dc (tests excluded), the case-insensitive term 'work order' finds 3 lines (apps/server/src/modules/key-cortex/key-cortex-evidence.service.ts:14, packages/db/prisma/schema.prisma:10469 and :10516), 'work[ _-]?order' finds 4, and none of the 'work order' hits is the linkedType comment. Only the case-sensitive token WorkOrder finds exactly 1 line (schema.prisma:10486). The term and case are not named, so the count is not reproducible as labelled; under the review rule that is a hold. The substance (nothing emits a work order) is right: the other hits are comments and a hidden-module (Content requests) doc line.",
+   "fix": "Name the term and the case in the note ('the case-sensitive token WorkOrder finds 1 line, schema.prisma:10486; the case-insensitive phrase work order finds 3') or give the count the phrase actually returns; make the same edit in both dossiers and in followups.json."
+  },
+  {
+   "severity": "hold",
+   "text": "Follow-up credited with a gap it does not hold. Row 4812 ('Not held: which attachment is fitted to which machine') names 'L003 draft FU-ATLAS-EQUIPMENT-REGISTER with its L096 amendment (followups-r2.json)', and productGapsNote says 'the machines, vehicles, faults and attachments are L003 FU-ATLAS-EQUIPMENT-REGISTER with its L017, L041 and L096 amendments'. I read the L003 base row and the L017, L041 and L096 amendments, and searched all 19 followups*.json files that carry FU-ATLAS-EQUIPMENT-REGISTER for attachment, implement, screed and accessor: no hit (the L096 amendment is allocation of a unit to a named operator by shift, the pre-use check and fuel and repair cost per unit). The gap is held, but by a different existing draft: the L092 amendment of research draft FU-ATLAS-WORK-ORDER, point (1), which gives a machine its 'attachments' (lean-L092/followups.json and followups-r2.json). So no new row or amendment is needed, but the cite and the productGapsNote sentence send a reader to a draft that does not hold it.",
+   "fix": "On row 4812 and in productGapsNote credit the attachments to the L092 amendment (point (1)) of research draft FU-ATLAS-WORK-ORDER (followups-r2.json), keep the L096 amendment only for the operator allocation it holds, and add the same file note to followups.json."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20143 and the approvals row say a road accident or near miss at the work is 'not held ... as a record'. True as a structured record (FU-ATLAS-INCIDENT L096), but v1 does have a generated Incident Report Template (apps/server/src/modules/documents/document-taxonomy.ts:282) in Settings > Business profile > Outputs, which needs operations write (apps/server/src/modules/documents/documents.controller.ts:21 via the HiddenModuleWrites('legal','operations') decorator at :20). The dossier does not claim there is no template, so this is not a hold, but a reader could take 'not held' to mean nothing exists.",
+   "fix": "Add one clause: today an accident can be written up as the generated Incident Report Template at operations write, which no role here holds."
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up file names: the batch names followups-r2.json for the L096, L092 and L011 drafts and followups-r3.json for SITE-DIARY (all the latest files, correct), but the L097 base draft FU-ATLAS-PERMIT-TO-WORK (followups-r2.json) and the L057, L064, L069 and L120 WORK-ORDER amendments (each also in a followups-r2.json, same point numbers cited here) are named by batch only. The L069 and L120 r2 texts differ from r1 but still carry the cited points (L069 point (2) machines on the job; L120 berth as a kind of site).",
+   "fix": "Name followups-r2.json for those drafts on the rows."
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement and row 4796 attribute 'a quoted job also completed as a priced booking can be invoiced twice' to point (3) of the L024 amendment. Point (3) is the estimate as the quote the customer accepts, with extra work as a further quote on the same job; it does not state the double-invoice hazard. The hazard itself is real (convert at commerce.controller.ts:1360-1361 writes no booking link; bookings.service.ts:1012 and :2555 are the only writers of Booking.invoiceId). The same wording is in certified L155r2.",
+   "fix": "Say the hazard is the author's reading and that the L024 point (3) quote-on-the-job would close it."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote: \"Not 'delivery.', 'document.' or 'loan.', which are taken\" has no source. 'document.' is routed to FILE_RECORDS_CLERK (flow-router.service.ts:16); no emitter or router entry for 'delivery.' or 'loan.' was found and no certified dossier lists them in ownedEvents. Same boilerplate as L155r2.",
+   "fix": "Drop the sentence or cite where each is taken."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct. O*NET: lean_check LEAN_OK; all 20 tasks (task_statements.csv:13879-13898, 14 Core and 6 Supplemental, 08/2020 Incumbent), every task text, Task ID, importance and both row numbers (task_ratings.csv IM rows 121662 to 121833, 180 rating rows 121655-121834), the Core-then-Supplemental importance order and the tie of 4797 and 4801, every rank sentence (4796 above 13, 4809 above 12, 4807 above 11, 4814 above 3 Core, 4799 lowest Core, 4808 lowest), 6 tools of 9 (software_skills.csv:28785-28793; 2 email rows, 4 Hot Technology, 0 In Demand), description occupation_data.csv:724 and no emerging_tasks row, all by script. Product: all 88 distinct path:line cites resolve at f5039c63dc (111 line ranges, by script) and I read about 50 of them (booking, quote, invoice, completion follow-ups, review-request email at review-solicitation.service.ts:38-44, 138, rebook 42 days, Asset Registry fields and 30-day reminder, stock reasons (six), plans.ts:357 Free warehouses 0, approval types (nine) and filing levels, Staff preset and owner defaults at team/page.tsx:113-126, nav-config doors, v1-modules.ts gate entries). Every search count reproduces exactly as labelled: the 858,001-line corpus; 0 hits each for paving|paver, asphalt, bitumen|blacktop|tarmac, screed, tamping, compactor, roller, road, dump truck|tipper, curb|kerb, chip spread, snow plow, expansion joint, gravel and traffic control terms; hopper 1, trailer 1, concrete 31 (each the adjective), and the 0 hits for bookings-module stock terms. The onboarding replay of all 12 phrases gives no template score and the Consulting fallback. The 4797 and reverse-record script finds one task (4797). Ratings 0 covered, 0 partial, 20 missing agree with the RATING RULE and with L140r2, L155r2, L149r2, L151r2 (no record, log, inventory, scheduling or estimating task here; the one report branch of 4797 is rated as L125r2 22822 and L130r2 11830, not as L101r2 4298). No role uses the document generator; roleAccess levels match the Staff preset; ownedEvents booking. and quote. both have emitters (bookings.service.ts:1939, 691, 713, 735, 760; commerce.service.ts:3443, 2477, 2480, 2488) and the flow bridge patterns at :32 and :76; /^calendar\\./ does not match calendar_event. (bridge :91). Hidden modules (Time tracking, Fixed assets, Projects, Procurement, Suppliers, Client portal, Connections, Continental operations) are rated hidden, none counted as coverage. T&T and licensing are UNVERIFIED and name no authority, code or law. No new follow-up row or amendment is needed: every other gap is held by the draft named (WORK-ORDER L057/L064/L069, SITE-DIARY L061 r3 with L111, PERMIT-TO-WORK L097 with L111 points (2) and (4), EQUIPMENT-REGISTER L017/L041/L096, MAINTENANCE-PLAN L092, INCIDENT L096, RECORD-FILING L011 r2, SERVICE-CONSUMPTION L001, BILL-PAY-APPROVAL L001), each exists in the batch named. relevance.csv:724 and :782 resolve in /home/user/atlas/research/RP-DOSSIER-PURPOSE/relevance.csv (47-2071.00 line 724, 49-2093.00 line 782, scores and families as stated); they sit in the relevance field of the dossier, not as KEYFLOWOS repo cites, and the batch's script failure was a path issue only.",
+   "fix": "None."
+  }
+ ]
+}

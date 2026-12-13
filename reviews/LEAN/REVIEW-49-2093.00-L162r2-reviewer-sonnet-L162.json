@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L162",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2093.00-L162r2.json",
+  "sha256": "11af6a909910ae631c66cce56efc3fc32442d6fb258c5e73de020aab31a788e9"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e974e413ee2a0280c7583cfdb2a71c8f16fc03e3b95dc39b67cf23117b4d1eae"
+ },
+ "result": "PASS",
+ "checked": "Full field-level diff of r2 against r1 by script: every changed field is listed in revision.changes and nothing else changed (timing r2Utc and batch aside). lean_check LEAN_OK; hashes match. Both r1 holds cleared: the timing note now names the case-sensitive token WorkOrder with no count (token finds only schema.prisma:10486; no stated count remains; the old wording survives only as quoted text inside revision.changes); no 'one hit' or 'which are taken' text remains in the dossiers. Every followups-r2.json / r3 file named exists (L011, L031, L057, L061 r3, L064, L069, L082, L092, L096, L097, L110, L120). L024 point (3) wording is now the author's reading, correct. 49-2093.00 specifics: scope now says WhatsApp click-to-chat links (matches booking-detail-drawer.tsx:227, 336-346). approvals[1] left unchanged: right, because it cites L024 point (3) for extra work as a further quote on the same job, which is what point (3) says (read). Ratings (2 partial, 13 missing) unchanged. No new absolute claim found.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 hold reasons fixed and verified; no new hold. Diff matches revision.changes (16 entries).",
+   "fix": "None."
+  }
+ ]
+}

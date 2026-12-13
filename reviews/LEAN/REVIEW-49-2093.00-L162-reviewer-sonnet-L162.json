@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L162",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2093.00-L162.json",
+  "sha256": "eb9616091793b66550441a4f85ead96ca45f6b1edf29c728273d01d05fadbf9b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8bd2d564a6ffef4cfda568d27950a520740319091e0668b0e7a0f556731c9f46"
+ },
+ "result": "HOLD",
+ "checked": "49-2093.00 Electrical and Electronics Installers and Repairers, Transportation Equipment. (a) O*NET by script against the pinned CSVs: 15 tasks, text, IDs, importance, row numbers, ranks, 18 software rows with counts (3/3/2/2/1x8, 14 Hot, 4 In Demand), description row, emerging tasks. (b) Duties, journey and records against the work; the reverse script search over the 15 task statements. (c) Both partials (11734, 11741) tested against certified L152r2 13748 and 13759, L084r2 13845, L080r2 11631, L114r2 23526 and 23529, L126r2 13779, L148r2 49-3022.00 and L138; the 13 missing rows tested for reverse error; every cite resolved by script and about 50 read at f5039c63dc (Gmail DTO and composer, WhatsApp link, contact custom fields, schema 'serial' search); corpus search counts and the onboarding replay reproduced; the 81 absolute-word sentences of both dossiers extracted by script and the product ones tested. (d) roleAccess vs Staff preset, approval types and levels, document generator not used, ownedEvents emitters and bridge patterns, T&T/licensing UNVERIFIED, hidden modules per v1-modules.ts (including the WhatsApp Cloud inbox). Follow-ups: every draft and amendment named exists in the batch and file named and holds the point cited; WORK-LEDGER and all followups*.json searched for the domain terms; no new row or amendment needed; timing note counts reproduced one by one.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Timing-note count that does not reproduce as labelled. The finalCheckUtc note (also in the other dossier and in followups.json) says 'a corpus search for work order, whose one hit is a linkedType comment at schema.prisma:10486'. Run over the same 858,001 lines of apps and packages at f5039c63dc (tests excluded), the case-insensitive term 'work order' finds 3 lines (apps/server/src/modules/key-cortex/key-cortex-evidence.service.ts:14, packages/db/prisma/schema.prisma:10469 and :10516), 'work[ _-]?order' finds 4, and none of the 'work order' hits is the linkedType comment. Only the case-sensitive token WorkOrder finds exactly 1 line (schema.prisma:10486). The term and case are not named, so the count is not reproducible as labelled; under the review rule that is a hold. The substance (nothing emits a work order) is right: the other hits are comments and a hidden-module (Content requests) doc line.",
+   "fix": "Name the term and the case in the note ('the case-sensitive token WorkOrder finds 1 line, schema.prisma:10486; the case-insensitive phrase work order finds 3') or give the count the phrase actually returns; make the same edit in both dossiers and in followups.json."
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement lists 'Gmail and WhatsApp to the customer' among what maps onto v1. WhatsApp reaches v1 only as a click-to-chat link built from the contact's phone (booking-detail-drawer.tsx:227, 336-346; buildWhatsAppLink) and a share dialog; the WhatsApp Cloud inbox and setup is a deferred module (packages/shared/src/v1-modules.ts:781). Row 11740 says 'opens a WhatsApp chat', which is accurate; the scope line is looser.",
+   "fix": "Say 'WhatsApp click-to-chat links'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 11727 and 11734 name FU-ATLAS-WORK-ORDER amendments by batch only; the L057, L064, L082, L092 and L120 amendments each also sit in a followups-r2.json (same point numbers; L120 r2 keeps the berth as a kind of site, point (3)). The L097 and L003 drafts are not cited here. Row 11727 and approvals[1] attribute the double-invoice hazard to the L024 amendment point (3), which is the quote-on-the-job point and does not state the hazard (same wording as certified L155r2).",
+   "fix": "Name the r2 files; word the double-invoice hazard as the author's reading."
+  },
+  {
+   "severity": "minor",
+   "text": "ownedEventsNote: \"Not 'delivery.', 'document.' or 'loan.', which are taken\" has no source (only 'document.' is routed, to FILE_RECORDS_CLERK, flow-router.service.ts:16).",
+   "fix": "Drop it or cite it."
+  },
+  {
+   "severity": "note",
+   "text": "Both partials tested hard and stand. 11734 (maintain equipment service records) is a record duty held in part: work done in booking notes (bookings.controller.ts:170-179) or a dated contact note (crm.controller.ts:1042-1045, 10,000 characters), invoice lines, the contact's Bookings list (crm/contacts/[contactId]/bookings/page.tsx:40-45), stock with a paid plan; the history is the customer's, not the vehicle's, which the row says; rated as certified L152r2 13748, L084r2 13845 and L080r2 11631 (all partial, read). 11741 (estimate costs of repairs) is a money act a reachable page does in part (quote lines with hours as quantity, server totals at commerce.service.ts:1139-1144, in-place revision :3585, tier price prefill, acceptance link, convert); rated as certified L114r2 23526 and L126r2 13779 (both partial, read); L138's missing estimate rows are measure-for-quantities rows, a different duty. No other row is a record, log, inventory, scheduling or estimating duty: the script finds only 11734, 11741 and 11736 (measure for fitting), so there is no reverse error among the 13 missing rows; 11740 is a conferring row rated missing as L152r2 13751, L135r2 13884 and L109 13740 (L114r2 23529 partial because it also names discussing the work, as the row says). Checked and correct otherwise: lean_check LEAN_OK; all 15 tasks, texts, IDs, importance, rows 14931-14945 and IM rows 130968-131094 (135 rating rows 130961-131095), rank sentences, 6 of 18 tools (software_skills.csv:29502-29519; counts 3/3/2/2/1x8, 14 Hot Technology, 4 In Demand, twelve left out), description :782, no emerging row; all 100 distinct cites resolve (129 line ranges, by script) and about 50 were read; every search count reproduces (sonar, locomotive|railcar, ignition, alternator|starter, solder, fuses, multimeter, schematic, surveillance, conduit all 0; radar 20 in four web files; marine|vessel|boat 8, all memory-eval-suite.ts; vehicle 7 as listed; wiring 14; relays 4; electrician 1; 'serial' in schema.prisma 0; bookings-module stock terms 0); the 12-phrase onboarding replay (only 'mobile electronics shop' scores, Retail 1.1 through 'shop'); Gmail DTO to/subject/htmlBody only and the recipient loop (commerce-actions.dto.ts:117-128; compose-modal.tsx:399-412); roleAccess matches the Staff preset (technician has no operations write and does not use the document generator); approvals and filing levels, six stock reasons, nine custom-field types; ownedEvents booking. and quote. have emitters; hidden modules (Continental operations incl. serial warranty, Fixed assets, Time tracking, Projects, Procurement, Suppliers, Connections) are rated hidden and not counted; T&T and licensing UNVERIFIED with no authority, code or law named. No new follow-up row or amendment is needed; each draft named (WORK-ORDER L024/L057/L064/L082/L092/L109/L120, EQUIPMENT-REGISTER L087, SERVICE-CONSUMPTION L001, INVOICE-STOCK L002, RECORD-FILING L011 r2, CORE-EXCHANGE L092 r2, PARTS-CATALOG L031 r2, SOLUTION-QUOTE L026, ESTIMATE-BUILDUP L110 r2, BILL-PAY-APPROVAL L001) exists in the batch named and holds the point cited (read: L024 points (1)-(5), L082 (3)-(4), L092 (3), L109 (2), L064 (1)). relevance.csv:782 resolves in /home/user/atlas/research/RP-DOSSIER-PURPOSE/relevance.csv.",
+   "fix": "None."
+  }
+ ]
+}

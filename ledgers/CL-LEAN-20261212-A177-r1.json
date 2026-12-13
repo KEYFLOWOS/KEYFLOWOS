@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A177-r1",
+  "ledgerSequence": "A177",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L162",
+  "timestampUtc": "2026-12-13T01:43:37Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L162",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2071.00",
+    "49-2093.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2071.00",
+      "title": "Paving, Surfacing, and Tamping Equipment Operators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L162",
+      "authorBatch": "L162",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-2071.00-L162r2.json",
+        "sha256": "bf1ace81a451082d84255abf1c9ad083982ecbef81cd0a2671256386753e0b19",
+        "bytes": 70973,
+        "driveFileId": "1LWARWE7aM0s5ArAKyG9gnxLD8_LyGqVA",
+        "receiptFile": "LEAN-47-2071.00-L162r2-receipt.json",
+        "receiptSha256": "f378d7b4d3e717a2b35cba703dd08e85c5d42aaa4135132fdf11a7538d99f6b1",
+        "receiptDriveFileId": "1fkh2-3Z2DYoM_94mbfaRNFKUcaqexrCe"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L162",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2071.00-L162r2-reviewer-sonnet-L162.json",
+        "sha256": "eba5681887f79844fdded007ea0c32850685b7ca3804f2fc745843c79e39ae4b",
+        "branchPath": "reviews/LEAN/REVIEW-47-2071.00-L162r2-reviewer-sonnet-L162.json",
+        "driveFileId": "1CehRa98aNyymU0QLbWO_Bnuq7bnHTuRR",
+        "receiptSha256": "e35a725376796efe15dadbb9932ce0aa38d6bd6024901960aec6225cd175cf13",
+        "receiptDriveFileId": "1s_mf2dMRKfBEdGqOy4v-Lj8p7Yz13HVL",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.9, relevance.csv:724). The r1 payload (LEAN-47-2071.00-L162.json, sha256 bae9d3b76d4d4e87e227e268c3e601b9c859491acb5d8510a94a3b8d6958abb9, by author-L162, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): (1) the r1 reviewer held the timing note shared by both dossiers and followups.json (timing.finalCheckUtc.note): it said 'a corpus search for work order, whose one hit is a linkedType comment at schema.prisma:10486', but over the same corpus at f5039c63dc the case-insensitive phrase 'work order' finds 3 lines (key-cortex-evidence.service.ts:14, schema.prisma:10469 and :10516), none of them the linkedType comment; only the case-sensitive token WorkOrder finds that one line; (2) row 4812 ('which attachment is fitted to which machine') and productGapsNote credited the attachments to L003 FU-ATLAS-EQUIPMENT-REGISTER with its L096 amendment, which holds none (the reviewer searched the L003 base row and the L017, L041 and L096 amendments for attachment, implement, screed and accessor: no hit). The r2 change (revision {of L162, r 2}, 19 listed changes, author-L162r2, same pin f5039c63dc): the timing note now names a case-sensitive search of the corpus for the token WorkOrder, which finds the linkedType comment at schema.prisma:10486 and no emitter, with no count; the r1 wording is withdrawn; the attachments fitted to a machine are credited to point (1) of the L092 amendment (followups-r2.json) of research draft FU-ATLAS-WORK-ORDER, which gives a machine its attachments (row 4812 and productGapsNote; L096 is kept only for what it holds). Minors fixed: row 20143 adds that today an accident can be written up as the generated Incident Report Template (document-taxonomy.ts:282) from Settings > Business profile > Outputs (outputs-tab.tsx:213; door needs settings read, nav-config.ts:276-279), at operations write (documents.controller.ts:20-21, 71-72), which the owner holds and the Staff preset (operations read) does not (team/page.tsx:113, 123, 126), as the business's own document with no job, booking or contact field (DocumentInstance, schema.prisma:7016-7054); r2 and r3 file names are cited for every draft named (followups-r2.json, and followups-r3.json for L061 FU-ATLAS-SITE-DIARY); the double-invoice point (a quoted job also completed as a priced booking can be invoiced twice) is worded as the author's reading of the cites, which point (3) of the L024 amendment of FU-ATLAS-WORK-ORDER (the quote held on the job) would close; the unsourced sentence that the 'delivery.', 'document.' and 'loan.' event prefixes are 'taken' is removed; WhatsApp is 'click-to-chat links'. Ratings are unchanged (all rows missing before and after). The same reviewer rechecked r2 (field-by-field diff against r1 by script, at KEYFLOWOS f5039c63dc) and passed it: every changed field is listed in revision.changes (19 entries) and nothing else differs except batch and timing.r2Utc; it read the new row 20143 clause at the pin. Rated set: all 20 tasks, 14 Core and 6 Supplemental (task_statements.csv:13879-13898), Core first then Supplemental, each by importance. Gaps (from the r2 dossier): 0 covered; 0 partial; all 20 missing (4796, 4809, 4807, 4805, 4800, 4804, 4797, 4801, 4798, 4806, 20143, 4803, 4802, 4799, 4814, 4810, 4813, 4811, 4812, 4808). The r1 HOLD review is kept as holdReview. Not a supersession: 47-2071.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's findings (the timing-note search claim; the attachments credit) were repaired in r2 and followups-r2.json. Its minors (the Incident Report Template; r2 file names; the L024 point (3) double-invoice attribution, same wording as certified L155r2; the unsourced 'taken' prefixes sentence, same boilerplate as L155r2) were applied in r2 and stay in that review as backlog. Certified L155r2 keeps its wording (not edited).",
+          "Reviewer note on r2: all r1 hold reasons fixed and verified; no 'one hit' or 'which are taken' text remains; every followups-r2.json / r3 file named exists; the doc generator is still used by no role in roleAccess; no new absolute claim found. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-47-2071.00-L162-reviewer-sonnet-L162.json",
+          "result": "HOLD",
+          "sha256": "dd6713d9c21b63060549bed281e8a8c0a8002b26dd0249434e3bb42ea2984d72",
+          "payloadSha256": "bae9d3b76d4d4e87e227e268c3e601b9c859491acb5d8510a94a3b8d6958abb9",
+          "branchPath": "reviews/LEAN/REVIEW-47-2071.00-L162-reviewer-sonnet-L162.json",
+          "driveFileId": "1W9SkfbZMkiuC460OR3PsFo3fVkHVenWM",
+          "receiptSha256": "51b1c74def421057b316e4152d7a62ce1375d2f85d6ba9e3925d100d6455845e",
+          "receiptDriveFileId": "15MqWBXA0VfUmIcCw22sdqfZ4B2DOjWXo"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2071.00-L162r2-reviewer-sonnet-L162.json",
+          "result": "PASS",
+          "sha256": "eba5681887f79844fdded007ea0c32850685b7ca3804f2fc745843c79e39ae4b",
+          "payloadSha256": "bf1ace81a451082d84255abf1c9ad083982ecbef81cd0a2671256386753e0b19"
+        }
+      }
+    },
+    {
+      "id": "49-2093.00",
+      "title": "Electrical and Electronics Installers and Repairers, Transportation Equipment",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L162",
+      "authorBatch": "L162",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-2093.00-L162r2.json",
+        "sha256": "11af6a909910ae631c66cce56efc3fc32442d6fb258c5e73de020aab31a788e9",
+        "bytes": 69690,
+        "driveFileId": "1BbEHwEDZ5WOCNKGN6zsiaGK5vQ0RC7AL",
+        "receiptFile": "LEAN-49-2093.00-L162r2-receipt.json",
+        "receiptSha256": "c1cba8afbe966430cbb3dde14ef14dd7f9f7a6e49bc5ca8a69473b7c2b095949",
+        "receiptDriveFileId": "1L7SOi8ZlcU6J2L7UDwYexe3dDV-6LvZS"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L162",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-2093.00-L162r2-reviewer-sonnet-L162.json",
+        "sha256": "5aa8a708663be2393e3a094285b6ab1cc28df083555225d1c9413e5ed6dac92b",
+        "branchPath": "reviews/LEAN/REVIEW-49-2093.00-L162r2-reviewer-sonnet-L162.json",
+        "driveFileId": "1ff4ABp3PwCfhwegjJiasykPGXPl-L_-p",
+        "receiptSha256": "7d18efb8bd38bc86dbc35beecdc5b0c22c8a800b93956cc41c9dabc683be1424",
+        "receiptDriveFileId": "11ZrOIYH2bwZ7CBXDjmF-MhQraSxsWH8I",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.9, relevance.csv:782). The r1 payload (LEAN-49-2093.00-L162.json, sha256 eb9616091793b66550441a4f85ead96ca45f6b1edf29c728273d01d05fadbf9b, by author-L162, not certified and not uploaded) was held by the same reviewer. Why r2 (the hold): the same timing-note search claim: the r1 reviewer held the timing note shared by both dossiers and followups.json (timing.finalCheckUtc.note): it said 'a corpus search for work order, whose one hit is a linkedType comment at schema.prisma:10486', but over the same corpus at f5039c63dc the case-insensitive phrase 'work order' finds 3 lines (key-cortex-evidence.service.ts:14, schema.prisma:10469 and :10516), none of them the linkedType comment; only the case-sensitive token WorkOrder finds that one line. The r2 change (revision {of L162, r 2}, 16 listed changes, author-L162r2, same pin f5039c63dc): the timing note now names a case-sensitive search of the corpus for the token WorkOrder, which finds the linkedType comment at schema.prisma:10486 and no emitter, with no count; the r1 wording is withdrawn; r2 file names are cited (followups-r2.json for the L057, L064, L082, L092 and L120 WORK-ORDER amendments, L011 RECORD-FILING, L092 CORE-EXCHANGE, L031 PARTS-CATALOG and INDUSTRY-MATCH-SUBSTRING, L110 ESTIMATE-BUILDUP). The same r2 also applies the batch's shared minors here: the scopeStatement says 'Gmail and WhatsApp click-to-chat links to the customer' (booking-detail-drawer.tsx:227, 336-346); row 11727's double-invoice point is worded as the author's reading, which point (3) of the L024 amendment would close; and the unsourced 'taken' prefixes sentence is removed. approvals[1] correctly names L024 point (3) (extra work as a further quote on the same job) and is unchanged. Ratings are unchanged (2 partial, 13 missing). The same reviewer rechecked r2 (field-by-field diff against r1 by script, at KEYFLOWOS f5039c63dc) and passed it: every changed field is listed in revision.changes (16 entries) and nothing else differs except batch and timing.r2Utc. Rated set: all 15 tasks, 10 Core and 5 Supplemental (task_statements.csv:14931-14945), Core first then Supplemental, each by importance. The r1 reviewer tested both partials hard and they stand: 11734 (maintain equipment service records: booking notes, dated contact notes, invoice lines and the contact's Bookings list hold the customer's history, not the vehicle's; as certified L152r2 13748, L084r2 13845 and L080r2 11631) and 11741 (estimate repair costs: quote lines with hours as quantity and server totals). Gaps (from the r2 dossier): 0 covered; 2 partial (11734 equipment service records, 11741 estimating repair costs); 13 missing (11727, 11728, 11732, 11729, 11731, 11733, 11738, 11730, 11735, 11740, 11737, 11739, 11736). The r1 HOLD review is kept as holdReview. Not a supersession: 49-2093.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's finding (the timing-note search claim) was repaired in r2 and followups-r2.json. Its minors (the WhatsApp scope wording; WORK-ORDER amendments named by batch only; row 11727's L024 point (3) double-invoice attribution, same wording as certified L155r2; the unsourced 'taken' prefixes sentence) were applied in r2 and stay in that review as backlog. Its approvals[1] remark was rechecked on r2: approvals[1] cites L024 point (3) for extra work as a further quote on the same job, which is what point (3) says, so it is unchanged.",
+          "Reviewer note on r2: all r1 hold reasons fixed and verified; the scope now says WhatsApp click-to-chat links; ratings (2 partial, 13 missing) unchanged; no new absolute claim found. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-2093.00-L162-reviewer-sonnet-L162.json",
+          "result": "HOLD",
+          "sha256": "6c06295ddcc636e73400aaa9145e7a5b6e08a39ac7b3f715fb94de2cbc820632",
+          "payloadSha256": "eb9616091793b66550441a4f85ead96ca45f6b1edf29c728273d01d05fadbf9b",
+          "branchPath": "reviews/LEAN/REVIEW-49-2093.00-L162-reviewer-sonnet-L162.json",
+          "driveFileId": "1H3N07_la9VX_NP8h77HGF0WyO-ZjmvtG",
+          "receiptSha256": "d830cc12b03bd9366d7c358ad8d3cf1465d00d522076021a5686856927d1b170",
+          "receiptDriveFileId": "1EJwzCmg_RjNc4B5NI9_3JBZT4H6Ih7y9"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-2093.00-L162r2-reviewer-sonnet-L162.json",
+          "result": "PASS",
+          "sha256": "5aa8a708663be2393e3a094285b6ab1cc28df083555225d1c9413e5ed6dac92b",
+          "payloadSha256": "11af6a909910ae631c66cce56efc3fc32442d6fb258c5e73de020aab31a788e9"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L162-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L162; supersedes followups.json)",
+    "sha256": "e974e413ee2a0280c7583cfdb2a71c8f16fc03e3b95dc39b67cf23117b4d1eae",
+    "driveFileId": "1exd3G4gAKjYx8qtSI1bWKmba1-66U_Gz",
+    "receiptSha256": "96439a9dbf9dc7e5e046764832ffd0bec82ffa8d2b4a843ce68211dd196a1db6",
+    "receiptDriveFileId": "1ALi3TRYgt-iHFcn-Wskc1Pbr69jnflzw",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment. Every gap is held by an existing draft: research draft FU-ATLAS-WORK-ORDER and its amendments (among them L024, L057, L064, L069, L082, L092, L109 and L120), L061 FU-ATLAS-SITE-DIARY with its L111 amendment, L097 FU-ATLAS-PERMIT-TO-WORK with its L111 amendment, L003 FU-ATLAS-EQUIPMENT-REGISTER with its L017, L041 and L096 amendments, the L092 amendment of FU-ATLAS-MAINTENANCE-PLAN, L003 FU-ATLAS-INCIDENT with its L096 amendment, L011 FU-ATLAS-RECORD-FILING, L110 FU-ATLAS-ESTIMATE-BUILDUP, L031 FU-ATLAS-PARTS-CATALOG and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING and L092 FU-ATLAS-CORE-EXCHANGE, each referenced, not amended. relevance.csv:724 and :782 refer to research/RP-DOSSIER-PURPOSE/relevance.csv on atlas-coordination.",
+      "followups-r2.json supersedes the r1 followups.json (sha256 8bd2d564a6ffef4cfda568d27950a520740319091e0668b0e7a0f556731c9f46) and is recorded as LEAN-L162-followups.json: it corrects the search claim (the case-sensitive token WorkOrder, no count) and the attachments credit (point (1) of the L092 amendment of FU-ATLAS-WORK-ORDER, not the EQUIPMENT-REGISTER L096 amendment); followupsPayload on both r2 reviews is followups-r2.json. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:724 and :782); tier B counts as tier A does in v1_leanCertified.",
+    "Both r1 payloads were held by the reviewer (the shared timing-note search claim; for 47-2071.00 also the attachments credit) and fixed as r2 (each r1 HOLD kept as notes.holdReview). The r2 PASS reviews and both r1 reviews are kept in reviews/LEAN. The r1 payloads are superseded by r2 and were neither uploaded nor certified. r1 payload sha256: 47-2071.00 bae9d3b76d4d4e87e227e268c3e601b9c859491acb5d8510a94a3b8d6958abb9, 49-2093.00 eb9616091793b66550441a4f85ead96ca45f6b1edf29c728273d01d05fadbf9b.",
+    "Authors: author-L162 (r1 payloads and followups.json) and author-L162r2 (both r2 payloads and followups-r2.json; the r2 files carry authorSession author-L162 inside, which the entries record); reviewer reviewer-sonnet-L162 (claude-sonnet-5-5); recorder recorder-L162. No session is two of these.",
+    "47-2071.00: 20 rows rated (14 Core, 6 Supplemental), all missing. 49-2093.00: 15 rows rated (10 Core, 5 Supplemental), 2 partial (11734, 11741), 13 missing.",
+    "The 49-2093.00 r2 also carries the batch's shared minors (WhatsApp click-to-chat wording, the L024 point (3) double-invoice point worded as the author's reading, the 'taken' prefixes sentence removed), as listed in its revision.changes, beyond the timing note and r2 file names.",
+    "No new follow-up row and no amendment. Every gap is held by an existing draft: research draft FU-ATLAS-WORK-ORDER and its amendments (among them L024, L057, L064, L069, L082, L092, L109 and L120), L061 FU-ATLAS-SITE-DIARY with its L111 amendment, L097 FU-ATLAS-PERMIT-TO-WORK with its L111 amendment, L003 FU-ATLAS-EQUIPMENT-REGISTER with its L017, L041 and L096 amendments, the L092 amendment of FU-ATLAS-MAINTENANCE-PLAN, L003 FU-ATLAS-INCIDENT with its L096 amendment, L011 FU-ATLAS-RECORD-FILING, L110 FU-ATLAS-ESTIMATE-BUILDUP, L031 FU-ATLAS-PARTS-CATALOG and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING and L092 FU-ATLAS-CORE-EXCHANGE, each referenced, not amended. relevance.csv:724 and :782 refer to research/RP-DOSSIER-PURPOSE/relevance.csv on atlas-coordination.",
+    "followups-r2.json supersedes the r1 followups.json (sha256 8bd2d564a6ffef4cfda568d27950a520740319091e0668b0e7a0f556731c9f46) and is recorded as LEAN-L162-followups.json: it corrects the search claim (the case-sensitive token WorkOrder, no count) and the attachments credit (point (1) of the L092 amendment of FU-ATLAS-WORK-ORDER, not the EQUIPMENT-REGISTER L096 amendment); followupsPayload on both r2 reviews is followups-r2.json. The r1 dossiers and followups.json were neither uploaded nor certified (r2 supersedes them). Cites were checked at KEYFLOWOS commit f5039c63dc (origin/main at writing, PR #585)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 322,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A176-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 324
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
