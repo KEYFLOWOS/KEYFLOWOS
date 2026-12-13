@@ -53,6 +53,16 @@ describe('the tools exist as more than a registry entry', () => {
     // a missing case reaches `default:` and throws 'Unknown tool'.
     const calls: string[] = [];
     const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     resolveToolSight: seesEveryModule,
       getStructure: () => ({
         listPeople: async () => (calls.push('listPeople'), { people: [], total: 0 }),
@@ -91,6 +101,16 @@ describe('the tools exist as more than a registry entry', () => {
     // would then be obeyed, so the tool must always pass it.
     const assign = vi.fn(async (_input: Record<string, unknown>) => ({ id: 'as_1' }));
     const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     resolveToolSight: seesEveryModule,
       getTaskAssignment: () => ({ assign }),
     });

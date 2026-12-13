@@ -450,6 +450,16 @@ beforeAll(async () => {
   // with the real PrismaService and a module ref; the governance tier, the execution log and
   // the graph cache executeTool touches are stubs off the boundary.
   dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma: moduleRef.get(PrismaService),
     // Review SEC-W3D64-3b: the E2B sandbox is the one stand-in on the execute_custom_logic path;
     // it makes the snippet's api.callTool through the dispatcher's own innerToolExecutor.

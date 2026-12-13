@@ -442,6 +442,16 @@ beforeAll(async () => {
   const { KeyCortexEfferentBridgeService } = await import('../src/modules/key-cortex/key-cortex-efferent-bridge.service');
   const quiet = { log: () => undefined, warn: () => undefined, error: () => undefined, debug: () => undefined };
   chain = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     moduleRef: { get: () => auditedRegistry },
     logger: quiet,
     prisma,
@@ -1007,6 +1017,16 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
     const { FlowOrchestratorService } = await import('../src/modules/ai/flow-orchestrator.service');
     // The dispatcher with the real registry behind its module ref, as cortex-tool-bridge.spec.ts builds it.
     const orchestrator: any = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
       moduleRef: { get: () => registry },
     });
     const readThread = (action: Record<string, unknown>) =>
@@ -2813,6 +2833,16 @@ describe('a call whose caller names no actor (SEC-V19c-2)', () => {
       providers.set(JobRolePolicyService, jobRolePolicy);
       providers.set(UnifiedMemoryRetrievalService, new UnifiedMemoryRetrievalService(prisma, { search: async () => [] } as any));
       const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
         logger: { log() {}, debug() {}, verbose() {}, error() {}, warn: (m: unknown) => warnings.push(String(m)) },
         prisma,
         moduleRef,

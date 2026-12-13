@@ -1868,6 +1868,16 @@ describe('Review repairs (R0-SEC3): the record-payment route projects the invoic
       const { CommerceService } = await import('../src/modules/commerce/commerce.service');
       const { PrismaService } = await import('../src/core/prisma/prisma.service');
       keyDispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
         prisma: app.get(PrismaService),
         moduleRef: { get: (token: unknown) => (token === CommerceService ? commerce : undefined) },
         governance: { getToolTier: () => 3 },

@@ -338,6 +338,16 @@ beforeAll(async () => {
 
   // KEY's dispatcher: the real executeToolAction over the real CommerceService.
   dispatcher = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma: prismaService,
     moduleRef: { get: (token: unknown) => (token === CommerceService ? commerce : stub()) },
   });

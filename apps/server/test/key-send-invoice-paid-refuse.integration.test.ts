@@ -176,6 +176,16 @@ function runSendInvoice(businessId: string, invoiceId: string) {
   const spiedPrisma = Object.create(prismaService, { client: { get: () => spiedClient } });
 
   const orchestrator = Object.assign(Object.create(FlowOrchestratorRef.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma: spiedPrisma,
     getCommerce: () => commerce,
     getTransactionalEmail: () => ({ send: emailSendSpy }),

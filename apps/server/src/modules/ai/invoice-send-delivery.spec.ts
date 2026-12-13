@@ -32,6 +32,16 @@ function makeOrchestrator(deliveryStatus: 'SENT' | 'QUEUED' | 'FAILED') {
   const createActivity = vi.fn(async () => ({}));
 
   const orchestrator = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma: {
       client: {
         invoice: {

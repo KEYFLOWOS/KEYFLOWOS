@@ -66,6 +66,16 @@ function run(tool: string, args: Record<string, unknown>) {
 beforeEach(() => {
   suppliers = makeSupplierStub();
   svc = Object.assign(Object.create(FlowOrchestratorService.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     resolveToolSight: seesEveryModule,
     moduleRef: { get: () => suppliers },
   }) as FlowOrchestratorService;

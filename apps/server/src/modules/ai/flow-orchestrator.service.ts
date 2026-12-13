@@ -5008,6 +5008,7 @@ ${triage.standingContext}`;
     }
     switch (toolName) {
       case 'update_business_blueprint': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const patch = args.patch as Record<string, Record<string, unknown>>;
         const blueprint = await this.blueprint.updateBlueprint(businessId, patch);
         return {
@@ -5015,6 +5016,7 @@ ${triage.standingContext}`;
           confidenceScores: blueprint.confidenceScores,
           updatedSections: Object.keys(patch),
         };
+              });
       }
 
       case 'present_onboarding_card': {
@@ -5033,6 +5035,7 @@ ${triage.standingContext}`;
       }
 
       case 'crm_search_contacts': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const q = args.query?.trim();
         if (!q) return { contacts: [] };
         const containsFilter = { contains: q, mode: 'insensitive' as const };
@@ -5054,9 +5057,11 @@ ${triage.standingContext}`;
           take: 10,
         });
         return { contacts, count: contacts.length, disambiguationNeeded: contacts.length > 1 };
+              });
       }
 
       case 'crm_list_contacts': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const visible = (await this.contactReadAccess(businessId, action))?.clause;
         const contacts = await this.prisma.client.contact.findMany({
           where: { businessId, deletedAt: null, ...(args.status ? { status: args.status } : {}), ...(visible ? { AND: [visible] } : {}) },
@@ -5065,9 +5070,11 @@ ${triage.standingContext}`;
           orderBy: { createdAt: 'desc' },
         });
         return { contacts, count: contacts.length };
+              });
       }
 
       case 'crm_create_contact': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const created = this.getCrm().createContact({
           businessId,
           firstName: args.firstName ?? null,
@@ -5091,9 +5098,11 @@ ${triage.standingContext}`;
         }
         const contact = await created;
         return { contact, id: contact.id };
+              });
       }
 
       case 'crm_update_contact': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const contact = await this.getCrm().updateContact({
           businessId,
           contactId: args.contactId,
@@ -5105,9 +5114,11 @@ ${triage.standingContext}`;
           companyName: args.companyName,
         });
         return { contact, id: contact.id };
+              });
       }
 
       case 'crm_add_note': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const note = await this.getCrm().addNote({
           businessId,
           contactId: args.contactId,
@@ -5115,9 +5126,11 @@ ${triage.standingContext}`;
           source: 'flow_ai',
         });
         return { note, id: (note as { id: string }).id };
+              });
       }
 
       case 'crm_add_task': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const task = await this.getCrm().addTask({
           businessId,
           contactId: args.contactId,
@@ -5136,14 +5149,17 @@ ${triage.standingContext}`;
           reason: 'Auto-assigned by KEY Operator',
         }).catch(() => { /* ignore assignment errors */ });
         return { task, id: (task as { id: string }).id };
+              });
       }
 
       case 'crm_delete_contact': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         await this.getCrm().softDeleteContact({
           businessId,
           contactId: args.contactId,
         });
         return { success: true, deletedId: args.contactId };
+              });
       }
 
       // === DEALS / PIPELINE ===
@@ -5628,6 +5644,7 @@ ${triage.standingContext}`;
       }
 
       case 'commerce_list_invoices': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // V1-21d: an invoice cross-linked to another business's contact (before TD9-4) reads no contact
         const rows = await this.prisma.client.invoice.findMany({
           where: { businessId, deletedAt: null },
@@ -5637,9 +5654,11 @@ ${triage.standingContext}`;
         });
         const invoices = rows.map((invoice) => ownRelations(businessId, invoice, ['contact']));
         return { invoices, count: invoices.length };
+              });
       }
 
       case 'commerce_create_invoice': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // the contact is this business's (V1-21b review 9 TD9-4), before anything is written
         await this.contactWithinBusiness(businessId, args.contactId);
         const items = args.items ?? [];
@@ -5665,9 +5684,11 @@ ${triage.standingContext}`;
         });
         // V1-21d (SEC3-ST-2): the write projection, not createInvoice's row with the whole Contact
         return { invoice: toKeyInvoiceResult(businessId, invoice), id: invoice.id, invoiceNumber: invoice.invoiceNumber };
+              });
       }
 
       case 'commerce_mark_invoice_paid': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // W8-KEY-REVENUE-GATE (review SEC-W7KMP-1; D-88, D-90): KEY records the payment, and the member
         // the turn runs for is kept beside KEY as initiatedBy (audit data, never authority), as
         // commerce_update_invoice keeps it (SEC-W7IAR-2). Who may run this at all: D-98 (memberScopeRefusal).
@@ -5676,9 +5697,11 @@ ${triage.standingContext}`;
         // V1-21d (R0-SEC3 review SEC3-ST-2): markInvoicePaid reloads with booking: true and
         // contact: true; the model gets what PATCH .../paid answers (toInvoiceWriteResponse).
         return { invoice: toKeyInvoiceResult(businessId, invoice), id: invoice.id };
+              });
       }
 
       case 'commerce_create_product': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const product = await this.catalog.createProduct({
           businessId,
           name: args.name,
@@ -5689,9 +5712,11 @@ ${triage.standingContext}`;
           isActive: true,
         });
         return { product, id: product.id };
+              });
       }
 
       case 'commerce_create_quote': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // as commerce_create_invoice: no quote is written for another business's contact (TD9-4)
         await this.contactWithinBusiness(businessId, args.contactId);
         const items = args.items ?? [];
@@ -5713,11 +5738,14 @@ ${triage.standingContext}`;
         });
         // V1-21d (SEC3-ST-2): the write projection, as POST .../quotes answers (toQuoteWriteResponse)
         return { quote: toKeyQuoteResult(businessId, quote), id: quote.id, quoteNumber: quote.quoteNumber };
+              });
       }
 
       case 'commerce_delete_invoice': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         await this.getCommerce().deleteInvoice(args.invoiceId, businessId);
         return { success: true, deletedId: args.invoiceId };
+              });
       }
 
       case 'bookings_list_bookings': {
@@ -6716,15 +6744,18 @@ ${triage.standingContext}`;
       // ========== EXECUTE FAMILY ==========
 
       case 'queue_campaign': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const updated = await this.getEmailMarketing().queueCampaign(
           businessId,
           args.campaignId,
           args.scheduledAt,
         );
         return { id: updated.id, name: updated.name, status: updated.status, scheduledAt: updated.scheduledAt };
+              });
       }
 
       case 'send_message_with_approval': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const contact = await this.prisma.client.contact.findFirst({
           where: { id: args.contactId, businessId, deletedAt: null },
           select: { id: true, firstName: true, lastName: true, email: true },
@@ -6768,6 +6799,7 @@ ${triage.standingContext}`;
           messageId: result.messageId,
           error: result.error,
         };
+              });
       }
 
       case 'apply_storefront_recommendation': {
@@ -6802,6 +6834,7 @@ ${triage.standingContext}`;
       }
 
       case 'update_status_with_confirmation': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const entityType = args.entityType;
         const ids: string[] = Array.isArray(args.ids) ? args.ids : [args.ids];
         const newStatus = args.newStatus;
@@ -6854,6 +6887,7 @@ ${triage.standingContext}`;
         }
 
         throw new Error(`Unsupported entity type: ${entityType}`);
+              });
       }
 
       // ----------------------------------------------------------------
@@ -7954,6 +7988,7 @@ ${triage.standingContext}`;
       }
 
       case 'suppliers_create_product_from_supplier': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // Overrides are built explicitly rather than spread from args: spreading
         // would forward supplierProductId and any stray key into the override
         // object, and createProductFromSupplierProduct writes what it is given.
@@ -7968,6 +8003,7 @@ ${triage.standingContext}`;
           args.supplierProductId,
           Object.keys(overrides).length ? overrides : undefined,
         );
+              });
       }
 
       // ── Assets ───────────────────────────────────────────────────────────
@@ -8143,8 +8179,10 @@ ${triage.standingContext}`;
       }
 
       case 'crm_create_reminder': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const visClause = await this.resolvePromotedContactScope(businessId, action);
         return createReminderTask(this.prisma, businessId, args.title, args.contactId, args.dueDate, visClause);
+              });
       }
 
       case 'finance_balance_sheet': {
@@ -8423,10 +8461,12 @@ ${triage.standingContext}`;
               });
       }
       case 'inbox_reply_thread': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const result = await this.getKeyInbox().addReply(businessId, args.threadId, args.body, undefined, {
           mode: 'send',
         });
         return { sent: result.sendResult?.success ?? true, messageId: result.message?.id };
+              });
       }
       case 'inbox_update_thread_status': {
         const thread = await this.getKeyInbox().updateThread(businessId, args.threadId, {
@@ -8445,6 +8485,7 @@ ${triage.standingContext}`;
         return { deals };
       }
       case 'crm_update_deal': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const deal = await this.getCrmDeals().updateDeal({
           businessId,
           dealId: args.dealId,
@@ -8455,6 +8496,7 @@ ${triage.standingContext}`;
           description: args.description,
         });
         return { id: deal.id, title: deal.title };
+              });
       }
       case 'crm_move_deal_stage': {
         const deal = await this.getCrmDeals().moveStage({
@@ -8502,6 +8544,7 @@ ${triage.standingContext}`;
         return { preview };
       }
       case 'crm_merge_execute': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const result = await this.getCrm().mergeContacts({
           businessId,
           primaryId: args.primaryId,
@@ -8510,6 +8553,7 @@ ${triage.standingContext}`;
           actorType: 'key',
         });
         return { result };
+              });
       }
       case 'social_get_analytics': {
         const overview = await this.getSocialAnalytics().getAnalyticsOverview(businessId);
@@ -8538,12 +8582,14 @@ ${triage.standingContext}`;
         return { timeline };
       }
       case 'time_update_entry': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const entry = await this.getTimeEntry().update(args.entryId, businessId, {
           durationMinutes: args.durationMinutes,
           description: args.notes,
           billable: args.billable,
         });
         return { id: entry.id };
+              });
       }
       case 'time_mark_billed': {
         const result = await this.getTimeEntry().markAsBilled(args.entryIds, businessId, args.invoiceId);
@@ -8562,6 +8608,7 @@ ${triage.standingContext}`;
         return { invoiceId: (invoice as { id: string }).id };
       }
       case 'execute_custom_logic': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // V1-84 (FOLLOW3-D16 review SEC-D16-1, D-40): every api.callTool the snippet makes is a call
         // of the member whose chat turn ran it, so the operations scope that turn's own calls are
         // held to (memberScopeRefusal on this outer context) refuses it before it runs. The
@@ -8584,6 +8631,7 @@ ${triage.standingContext}`;
           innerToolExecutor: (bizId, name, toolArgs) => withinMemberScope(bizId, name, toolArgs).then(() => this.executeToolByName(bizId, name, toolArgs, { surface: 'CUSTOM_LOGIC', onBehalfOfUserId })),
         });
         return result;
+              });
       }
       // === PAYROLL ===
       case 'payroll_list_rates': {
@@ -8801,6 +8849,7 @@ ${triage.standingContext}`;
 
       // === COMMERCE UPDATES ===
       case 'commerce_update_invoice': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         // W3-D64-COMMERCE-CREATE (D-88): the member the command runs for judges any new contact
         // (D-64); a status change stays KEY's (R0-CMF1). This tool forwards no contact, so KEY's
         // invoice edit binds none and the stored one is not re-judged (CR-D6-2).
@@ -8822,8 +8871,10 @@ ${triage.standingContext}`;
           { initiatedBy: bindMember ?? null },
         );
         return { id: invoice.id, status: invoice.status };
+              });
       }
       case 'commerce_update_product': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         const updateData: Record<string, any> = {};
         if (args.name !== undefined) updateData.name = args.name;
         if (args.price !== undefined) updateData.price = args.price;
@@ -8832,8 +8883,10 @@ ${triage.standingContext}`;
         if (args.isActive !== undefined) updateData.isActive = args.isActive;
         const product = await this.catalog.updateProduct({ businessId, productId: args.productId, ...updateData });
         return { id: product.id, name: product.name, fieldsUpdated: Object.keys(updateData) };
+              });
       }
       case 'commerce_send_invoice': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>, action) => {
         const found = await this.prisma.client.invoice.findFirst({
           where: { id: args.invoiceId, businessId, deletedAt: null },
           include: { contact: { select: { businessId: true, firstName: true, lastName: true, email: true, deletedAt: true } } },
@@ -8937,6 +8990,7 @@ ${triage.standingContext}`;
           emailedTo: invoice.contact.email,
           delivery: delivery.status,
         };
+              });
       }
 
       // === MARKETING/SOCIAL UPDATES ===
@@ -9001,6 +9055,7 @@ ${triage.standingContext}`;
       }
 
       case 'people_assign_task': {
+        return this.getActionBoundary().executeFromTool(businessId, toolName, args, action, async (args: Record<string, any>) => {
         // businessId is passed explicitly. Without it TaskAssignmentService
         // skips assertAssignableInBusiness entirely — the parameter is optional
         // precisely so trusted internal callers can opt out — and a model that
@@ -9022,6 +9077,7 @@ ${triage.standingContext}`;
           assignableType: args.assignableType,
           assignableId: args.assignableId,
         };
+              });
       }
 
       // ----------------------------------------------------------------

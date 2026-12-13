@@ -479,6 +479,16 @@ function keySend(invoiceId: string) {
   const mail: Array<{ type: string; templateData: Record<string, any> }> = [];
   const statusMoves: string[] = [];
   const run = Object.assign(Object.create(FlowOrchestratorRef.prototype), {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }),
     prisma: prismaService,
     getTransactionalEmail: () => ({
       send: async (args: { type: string; templateData: Record<string, any> }) => {
