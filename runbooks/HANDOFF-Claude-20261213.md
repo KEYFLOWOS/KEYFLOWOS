@@ -18,7 +18,7 @@ rounds). Depth admission is closed (LC-D52d), so you won't need them for lean wo
 | Every certified lean payload, review and batch follow-up file | Drive `Claude/`, ids in each ledger, with receipts |
 | Relevance list (queue source) | `research/RP-DOSSIER-PURPOSE/relevance.csv` |
 | Product repo (read only, for cites) | `KEYFLOWOS/keyflowos` `main`. Last pin used: `0b865920e5` (PR #587) |
-| Old session's local work | `CL-HANDOFF-20261213-bundle.tar.gz`, see section 7 |
+| Old session's local work | Drive `Claude/` `CL-HANDOFF-20261213-bundle.part-0.bin` + `.part-1.bin`, see section 7 |
 
 ## 2. Hard rules (all still in force)
 
@@ -164,9 +164,28 @@ New draft follow-ups that also need an owner word before filing on main (drafts 
 - `templates/`: the author base, reviewer and recorder brief examples, and `queue.py`;
 - `MANIFEST.sha256` listing every file.
 
-The bundle is over the Drive connector's single-upload limit, so it is **not yet on Drive**. Ask the owner how to
-transfer it before relying on it. Without it, the certified payloads, reviews and follow-up files are still on Drive
-`Claude/` (ids in each ledger), and a new session can rebuild `/home/user/work/lean-Lnnn/` from them.
+The bundle is too big for one connector upload, so it is on Drive `Claude/` in two parts. Both parts and both
+receipts were read back byte-exact.
+
+| File | Drive id | Bytes | sha256 |
+|---|---|---|---|
+| `CL-HANDOFF-20261213-bundle.part-0.bin` | `14IWXitlgMufLwVZ52ahjBGuonSXy4FFJ` | 4,788,064 | `1cb8421f6a6c3890e01508175d2dfdf7501a4cce07a4230c339195b60168fef3` |
+| `CL-HANDOFF-20261213-bundle.part-1.bin` | `1jWufV7H2hun5yJt910FYwbvhEBYwSMJK` | 4,788,064 | `0b52d36dc99d11239efe3049f7c4e0ebd7ce588e0cb2c58d2aee3eba4a3697de` |
+| `CL-HANDOFF-20261213-bundle.part-0-receipt.json` | `1uYu2goNIqj9_fg6OG0pF6WUu7CfqbEGC` | 795 | `49bdc33f8bd88fa349e57180ba290b956dcb407aac89f8917fd99d53a3d13d09` |
+| `CL-HANDOFF-20261213-bundle.part-1-receipt.json` | `1HMcxx3cWzX8KuH6krc23LcMDh3KFjzhV` | 795 | `a7b33a4c84fd074d344a41b49f131db318198bbf59a9c84514a72a7aa2329f14` |
+
+To restore it, download both parts, then run:
+
+```
+cat CL-HANDOFF-20261213-bundle.part-0.bin CL-HANDOFF-20261213-bundle.part-1.bin > CL-HANDOFF-20261213-bundle.tar.gz
+sha256sum CL-HANDOFF-20261213-bundle.tar.gz   # must be 5fb411f2…f3b8
+tar -xzf CL-HANDOFF-20261213-bundle.tar.gz    # gives handoff-20261213/{work,templates,MANIFEST.sha256}
+(cd handoff-20261213 && sha256sum -c --quiet MANIFEST.sha256)
+cp -r handoff-20261213/work/lean-L* /home/user/work/
+```
+
+Even without the bundle, the certified payloads, reviews and follow-up files are on Drive `Claude/` (ids in each
+ledger).
 
 ## 8. Scheduled tasks
 
