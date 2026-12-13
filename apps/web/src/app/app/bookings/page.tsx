@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState, useCallback, useMemo, useRef } from "react";
 import { logError } from "@/lib/logger";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -32,6 +32,7 @@ import {
   syncBookingToCalendar,
   updateBookingStatus,
   type BookingCancelInitiator,
+  type CalendarEventStatus,
   fetchBookingStats,
   fetchScheduleHealth,
   getBusinessById,
@@ -197,6 +198,51 @@ export default function BookingsPage() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
   const [orgUnitFilter, setOrgUnitFilter] = useState("");
   const [orgUnits, setOrgUnits] = useState<OrgUnit[]>([]);
+
+  const hasActiveScheduleFilters = Boolean(
+    staffFilter || serviceFilter || statusFilter !== "ALL",
+  );
+
+  const filteredBookings = useMemo(() => {
+    return bookings.filter((b) => {
+      if (staffFilter) {
+        const bookingStaffId = b.staffId ?? b.staff?.id ?? "";
+        if (bookingStaffId !== staffFilter) return false;
+      }
+      if (serviceFilter) {
+        const bookingServiceId = b.serviceId ?? b.service?.id ?? "";
+        if (bookingServiceId !== serviceFilter) return false;
+      }
+      if (statusFilter !== "ALL" && b.status !== statusFilter) {
+        return false;
+      }
+      return true;
+    });
+  }, [bookings, staffFilter, serviceFilter, statusFilter]);
+
+  const calendarStatuses = useMemo<CalendarEventStatus[] | undefined>(() => {
+    if (statusFilter === "ALL") return undefined;
+    // Server projection maps Booking.status PENDING -> CalendarEvent.status TENTATIVE
+    // (see apps/server/src/modules/calendar/calendar-projection.service.ts).
+    if (statusFilter === "PENDING") return ["TENTATIVE"];
+    return [statusFilter];
+  }, [statusFilter]);
+
+  const calendarAllowedSourceIds = useMemo<readonly string[] | undefined>(() => {
+    if (!serviceFilter && !orgUnitFilter) return undefined;
+    return bookings
+      .filter((b) => {
+        if (!serviceFilter) return true;
+        return (b.serviceId ?? b.service?.id ?? "") === serviceFilter;
+      })
+      .map((b) => b.id);
+  }, [bookings, serviceFilter, orgUnitFilter]);
+
+  const clearScheduleFilters = useCallback(() => {
+    setStaffFilter("");
+    setServiceFilter("");
+    setStatusFilter("ALL");
+  }, []);
 
   const [staffForm, setStaffForm] = useState({ name: "", email: "" });
   const [businessHoursSet, setBusinessHoursSet] = useState(false);
@@ -814,7 +860,7 @@ export default function BookingsPage() {
           {tab === "schedule" && (
             <div className="space-y-1.5">
               <TodayStrip
-                bookings={bookings}
+                bookings={filteredBookings}
                 stats={stats}
                 scheduleHealth={scheduleHealth}
                 staff={staff}
@@ -855,6 +901,14 @@ export default function BookingsPage() {
                     ))}
                   </select>
                 )}
+                {hasActiveScheduleFilters && !loading && (
+                  <span
+                    data-testid="schedule-filter-count"
+                    className="text-[11px] text-muted-foreground ml-auto"
+                  >
+                    Showing {filteredBookings.length} of {bookings.length} booking{bookings.length === 1 ? "" : "s"}
+                  </span>
+                )}
               </div>
               {services.length === 0 && !loading && (
                 <EmptyState
@@ -879,6 +933,23 @@ export default function BookingsPage() {
                   iconColor="hsl(var(--kf-accent1))"
                 />
               )}
+              {bookings.length > 0 && hasActiveScheduleFilters && filteredBookings.length === 0 && !loading && (
+                <div
+                  data-testid="schedule-filter-empty"
+                  className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-border/50 bg-muted/20 text-xs"
+                >
+                  <span className="text-muted-foreground">
+                    No bookings match the active schedule filters.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={clearScheduleFilters}
+                    className="shrink-0 font-medium underline underline-offset-2 text-foreground hover:opacity-80"
+                  >
+                    Clear filters
+                  </button>
+                </div>
+              )}
               {(services.length === 0 || bookings.length > 0 || loading) && (
                 <>
                   <div className="flex items-center justify-end">
@@ -895,6 +966,9 @@ export default function BookingsPage() {
                       businessId={businessId}
                       scopeModule={["BOOKINGS"]}
                       scopeTypes={["BOOKING", "EXTERNAL_GOOGLE_EVENT"]}
+                      staffId={staffFilter || undefined}
+                      statuses={calendarStatuses}
+                      allowedSourceIds={calendarAllowedSourceIds}
                       compact
                       hideRail
                     />
