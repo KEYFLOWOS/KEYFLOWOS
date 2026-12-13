@@ -37,7 +37,7 @@ const navItems: Array<{ href: string; label: string; icon: React.ElementType; de
   { href: "/app/settings/privacy", label: "Privacy", icon: Shield, description: "GDPR & forget" },
   { href: "/app/settings/compliance", label: "Compliance", icon: FileCheck, description: "Consent & records" },
   { href: "/app/settings/security", label: "Security", icon: ShieldCheck, description: "Audit & checks" },
-  { href: "/app/settings/insights", label: "Insights", icon: BarChart3, description: "Product events & feedback" },
+  { href: "/app/settings/insights", label: "Insights", icon: BarChart3, description: "Product events & feedback", hiddenKey: "settings_insights" },
 ];
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
@@ -47,9 +47,11 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
   const levels = useMemberModuleLevels();
   const showApiKeys = useModuleVisible("api_keys");
   const showWebhooks = useModuleVisible("webhooks");
+  const showInsights = useModuleVisible("settings_insights");
   const shown = navItems.filter((item) => {
     if (item.hiddenKey === "api_keys" && !showApiKeys) return false;
     if (item.hiddenKey === "webhooks" && !showWebhooks) return false;
+    if (item.hiddenKey === "settings_insights" && !showInsights) return false;
     return item.module === "personal" || canOpenModule(levels, item.module ?? "settings");
   });
   const origin = getOriginContext();

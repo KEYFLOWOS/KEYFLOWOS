@@ -28,6 +28,7 @@ import { releaseDevicePushOnSignOut } from "@/hooks/use-push-notifications";
 // (app/app/settings/business/use-business-settings.ts).
 import { BUSINESS_SETTINGS_FRESH_MS, actingMemberNow, useBusinessSettings } from "@/lib/business-settings";
 import { featureFlags as dormantFeatureFlags } from "@/lib/feature-flags";
+import { useLegacyModules } from "@/lib/api/legacy-modules";
 import type { AppNotification } from "@/lib/notifications";
 import type { ResolvedFeatureFlag } from "@/lib/nav-config";
 import {
@@ -198,18 +199,31 @@ export function useAppLayout(): AppLayoutState {
     [featureFlags],
   );
 
-  const isItemHiddenByDormantFlag = useCallback((item: NavItem) => {
-    if (!item.dormantFlag) return false;
-    return !dormantFeatureFlags[item.dormantFlag];
-  }, []);
-
   // NAV-A1 (D-150, D-179): the hubs follow what the business sells and what this member may open.
   const businessSettings = useBusinessSettings();
   // Known only once the business's settings are ready (review COR-2; FU-NAV-A1-CODEX-224): idle (the hydration
   // render, before the stored business is read, or no business stored), loading and failed all hold the defaults,
   // not what the business sells, so no sells-dependent hub shows from them and no wrong bar flashes or stays.
   const sells = businessSettings.status === "ready" ? businessSettings.sells : null;
+  const advancedCrmOn = businessSettings.status === "ready" && businessSettings.advancedCrm;
   const moduleLevels = useMemberModuleLevels();
+
+  // Only query per-business legacy modules when at least one dormant flag is off (production defaults).
+  const anyDormantFlagOff = useMemo(
+    () => Object.values(dormantFeatureFlags).some((enabled) => !enabled),
+    [],
+  );
+  const legacyModules = useLegacyModules(anyDormantFlagOff);
+
+  const isItemHiddenByDormantFlag = useCallback((item: NavItem) => {
+    if (!item.dormantFlag) return false;
+    if (dormantFeatureFlags[item.dormantFlag]) return false;
+    if (item.hiddenModule === "advanced_crm" && advancedCrmOn) return false;
+    if (item.hiddenModule && legacyModules.known && legacyModules.modules.includes(item.hiddenModule)) {
+      return false;
+    }
+    return true;
+  }, [advancedCrmOn, legacyModules.known, legacyModules.modules]);
 
   const visibleHubs = useMemo(() => hubsFor(sells, moduleLevels), [sells, moduleLevels]);
   const bottomBarHubs = useMemo(() => bottomBarFor(sells, moduleLevels), [sells, moduleLevels]);

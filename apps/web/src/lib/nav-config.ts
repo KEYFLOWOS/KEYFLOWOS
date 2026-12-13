@@ -56,6 +56,7 @@ import {
   Landmark,
   Settings,
 } from "lucide-react";
+import type { V1HiddenModuleKey } from "@keyflow/shared";
 import type { DormantFeatureFlagKey } from "./feature-flags";
 import type { BusinessHub, BusinessSells } from "./business-settings";
 import { NAV_ROUTE_LABELS } from "./semantic-routes";
@@ -126,6 +127,8 @@ export interface NavItem {
   exactMatch?: boolean;
   featureKey?: string;
   dormantFlag?: DormantFeatureFlagKey;
+  /** Optional v1 hidden module key (packages/shared/src/v1-modules.ts) for per-business switch & legacy read-only checks. */
+  hiddenModule?: V1HiddenModuleKey;
   /**
    * The module scope(s) its page's server reads require (every one named must be open to the member); a hub entry
    * without one takes its hub's. nav-member-scope.spec.ts holds the cited table (controller path:line or D-179).
@@ -192,22 +195,22 @@ export const hubNav: HubNavItem[] = [
     id: "customers", label: "Customers", href: "/app/crm/contacts", icon: Users, module: "crm",
     alsoActiveOn: ["/app/crm"],
     items: [
-      { label: "Deals", href: "/app/crm/deals", icon: TrendingUp },
+      { label: "Deals", href: "/app/crm/deals", icon: TrendingUp, dormantFlag: "salesPack", hiddenModule: "advanced_crm" },
       // Companies, as distinct from the people at them; one entry also opens the [accountId] detail.
-      { label: "Companies", href: "/app/crm/accounts", icon: Building },
+      { label: "Companies", href: "/app/crm/accounts", icon: Building, dormantFlag: "salesPack", hiddenModule: "advanced_crm" },
       { label: "Segments", href: "/app/people-flow", icon: Contact },
-      { label: "Sequences", href: "/app/crm/sequences", icon: Send },
-      { label: "Support", href: "/app/helpdesk", icon: Headset },
-      { label: "Calls", href: "/app/call-tasks", icon: MessageCircle, dormantFlag: "salesPack" },
-      { label: "Customer insights", href: "/app/crm/intelligence", icon: Brain },
+      { label: "Sequences", href: "/app/crm/sequences", icon: Send, dormantFlag: "salesPack", hiddenModule: "sequences" },
+      { label: "Support", href: "/app/helpdesk", icon: Headset, dormantFlag: "salesPack", hiddenModule: "helpdesk" },
+      { label: "Calls", href: "/app/call-tasks", icon: MessageCircle, dormantFlag: "salesPack", hiddenModule: "call_tasks" },
+      { label: "Customer insights", href: "/app/crm/intelligence", icon: Brain, dormantFlag: "salesPack", hiddenModule: "crm_intelligence" },
       { label: "Data quality", href: "/app/crm/data-quality", icon: ShieldCheck },
       { label: "Duplicates", href: "/app/crm/duplicates", icon: Layers },
-      { label: "Relationship map", href: "/app/crm/network", icon: Share2 },
+      { label: "Relationship map", href: "/app/crm/network", icon: Share2, dormantFlag: "salesPack", hiddenModule: "crm_network" },
       // At-risk contacts, due tasks, next actions, the presence funnel.
       { label: "Customer dashboard", href: "/app/crm/dashboard", icon: LayoutDashboard },
       // The sales reps' revenue and commissions: its read (GET conversion/.../sales-reps) carries no scope on the server
       // but answers PAID invoice totals per rep, so it needs revenue as well as customers (review: server follow-up).
-      { label: "Rep performance", href: "/app/sales-team", icon: Users, module: ["crm", "revenue"] },
+      { label: "Rep performance", href: "/app/sales-team", icon: Users, module: ["crm", "revenue"], dormantFlag: "salesPack", hiddenModule: "sales_team" },
     ],
   },
   {
@@ -239,27 +242,27 @@ export const hubNav: HubNavItem[] = [
       { label: "Payments", href: "/app/payments", icon: CreditCard },
       { label: "Expenses", href: "/app/money/expenses", icon: Receipt, module: "expenses" },
       // Purchasing is money leaving on a promise. Every procurement route needs operations (D-40).
-      { label: "Purchasing", href: "/app/procurement", icon: Truck, module: "operations" },
-      { label: "Retainers", href: "/app/retainers", icon: RefreshCw },
-      { label: "Budgets", href: "/app/budgeting", icon: Target, module: "expenses" },
-      { label: "Payroll", href: "/app/payroll", icon: Wallet, module: "operations" },
+      { label: "Purchasing", href: "/app/procurement", icon: Truck, module: "operations", dormantFlag: "procurement", hiddenModule: "procurement" },
+      { label: "Retainers", href: "/app/retainers", icon: RefreshCw, dormantFlag: "salesPack", hiddenModule: "retainers" },
+      { label: "Budgets", href: "/app/budgeting", icon: Target, module: "expenses", dormantFlag: "financePack", hiddenModule: "budgets" },
+      { label: "Payroll", href: "/app/payroll", icon: Wallet, module: "operations", dormantFlag: "financePack", hiddenModule: "payroll" },
       // The report reads need revenue; D-179 also keeps Reports from a member with no analytics entry.
       { label: "Reports", href: "/app/reports", icon: BarChart3, module: ["revenue", "analytics"] },
       // The books. "Accounts & tax setup" first: the rows below it are unusable until it exists.
       { label: "Accounts & tax setup", href: "/app/finance/settings", icon: Cog },
       { label: "Reconcile bank", href: "/app/finance/reconciliation", icon: RefreshCw },
       { label: "Tax", href: "/app/finance/tax", icon: Scale },
-      { label: "Close the month", href: "/app/finance/accounting-periods", icon: CalendarDays },
+      { label: "Close the month", href: "/app/finance/accounting-periods", icon: CalendarDays, dormantFlag: "financePack", hiddenModule: "accounting_periods" },
       { label: "General ledger", href: "/app/finance/ledger", icon: BookOpen },
       { label: "Journal entries", href: "/app/finance/journal", icon: BookOpen },
       { label: "Trial balance", href: "/app/finance/trial-balance", icon: BarChart3 },
-      { label: "Recurring journals", href: "/app/finance/recurring-journals", icon: RefreshCw },
-      { label: "Assets & depreciation", href: "/app/finance/fixed-assets", icon: Building },
+      { label: "Recurring journals", href: "/app/finance/recurring-journals", icon: RefreshCw, dormantFlag: "financePack", hiddenModule: "recurring_journals" },
+      { label: "Assets & depreciation", href: "/app/finance/fixed-assets", icon: Building, dormantFlag: "financePack", hiddenModule: "fixed_assets" },
       { label: "Bank rules", href: "/app/finance/bank-rules", icon: RefreshCw },
       { label: "Credit notes", href: "/app/finance/credit-notes", icon: Receipt },
-      { label: "Exchange rates", href: "/app/finance/exchange-rates", icon: Globe },
+      { label: "Exchange rates", href: "/app/finance/exchange-rates", icon: Globe, dormantFlag: "financePack", hiddenModule: "exchange_rates" },
       // QuickBooks / Xero sync (/app/accounting forwards here).
-      { label: "Accounting sync", href: "/app/money/books", icon: Calculator },
+      { label: "Accounting sync", href: "/app/money/books", icon: Calculator, dormantFlag: "financePack", hiddenModule: "accounting_sync" },
     ],
   },
   {
@@ -282,11 +285,11 @@ export const hubNav: HubNavItem[] = [
       { label: "Business Genome", href: "/app/genome", icon: Dna },
       { label: "Plan & billing", href: "/app/settings/billing", icon: CreditCard },
       { label: "Team", href: "/app/settings/team", icon: Users, module: "team" },
-      { label: "Org chart", href: "/app/structure", icon: Layers, module: "team" },
+      { label: "Org chart", href: "/app/structure", icon: Layers, module: "team", dormantFlag: "compliancePack", hiddenModule: "structure" },
       // SWP-UI-COPY R2 (ruling within D-337): the page's one name.
       { label: "KEY AI", href: "/app/settings/ai", icon: Bot, module: "operations" },
       { label: "Compliance", href: "/app/settings/compliance", icon: ShieldCheck },
-      { label: "Developers", href: "/app/settings/developers", icon: Code, dormantFlag: "api_keys" },
+      { label: "Developers", href: "/app/settings/developers", icon: Code, dormantFlag: "api_keys", hiddenModule: "api_keys" },
       { label: "Integrations", href: "/app/key-connect", icon: Activity },
       { label: "Templates", href: "/app/templates", icon: GraduationCap },
       // Soft-deleted records, restorable.
@@ -334,7 +337,7 @@ export const buildSections: NavSection[] = [
       { label: "Projects", href: "/app/work/projects", icon: FolderKanban, module: "projects" },
       { label: "Approvals", href: "/app/approvals", icon: CheckSquare, module: "operations" },
       { label: "Performance", href: "/app/performance", icon: Activity, module: "operations" },
-      { label: "Time tracking", href: "/app/time-tracking", icon: Clock, module: "projects" },
+      { label: "Time tracking", href: "/app/time-tracking", icon: Clock, module: "projects", dormantFlag: "agencyPack", hiddenModule: "time_tracking" },
       // Operations surfaces need operations (D-40); an older member with no entry is refused (D-179).
       { label: "Operations", href: "/app/operations", icon: Briefcase, module: "operations" },
       { label: "SOPs", href: "/app/operations-flow", icon: BookOpen, module: "operations" },
@@ -348,14 +351,14 @@ export const buildSections: NavSection[] = [
     icon: Megaphone,
     items: [
       // /app/marketing forwards to the campaigns; all three wear the contentScheduler dormant gate.
-      { label: "Campaigns", href: "/app/communicate/campaigns", icon: Mail, dormantFlag: "contentScheduler" },
-      { label: "Mailing lists", href: "/app/marketing/lists", icon: Users, dormantFlag: "contentScheduler", module: "content" },
+      { label: "Campaigns", href: "/app/communicate/campaigns", icon: Mail, dormantFlag: "contentScheduler", hiddenModule: "marketing" },
+      { label: "Mailing lists", href: "/app/marketing/lists", icon: Users, dormantFlag: "contentScheduler", hiddenModule: "marketing", module: "content" },
       // Its read (unscoped) answers 60-day paid order revenue, so it needs revenue.
-      { label: "Case studies", href: "/app/marketing/case-studies", icon: FileText, dormantFlag: "contentScheduler", module: "revenue" },
+      { label: "Case studies", href: "/app/marketing/case-studies", icon: FileText, dormantFlag: "contentScheduler", hiddenModule: "marketing", module: "revenue" },
       { label: "Content", href: "/app/content-ops", icon: PenTool },
       { label: "Social", href: "/app/social", icon: Share2 },
-      { label: "SEO", href: "/app/seo", icon: Globe, dormantFlag: "webPresencePack" },
-      { label: "Events", href: "/app/events", icon: Calendar },
+      { label: "SEO", href: "/app/seo", icon: Globe, dormantFlag: "webPresencePack", hiddenModule: "seo" },
+      { label: "Events", href: "/app/events", icon: Calendar, dormantFlag: "growthPack", hiddenModule: "events" },
       { label: "WhatsApp", href: "/app/whatsapp", icon: MessageCircle, module: "operations" },
       { label: "Campaign plans", href: "/app/marketing-flow", icon: Megaphone },
     ],

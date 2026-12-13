@@ -60,6 +60,7 @@ import {
   updateConnectorInboxConfig,
   type ConnectorInboxConfig,
 } from "@/lib/api/key-connect";
+import { useModuleVisible } from "@/lib/module-visibility";
 
 type ConnectorGroup =
   | "priority"
@@ -311,6 +312,8 @@ export default function KeyConnectPage() {
   const businessId = getStoredBusinessId();
   const searchParams = useSearchParams();
   const router = useRouter();
+  const connectorsVisible = useModuleVisible("connectors");
+  const keyInboxVisible = useModuleVisible("key_inbox");
   const [entries, setEntries] = useState<DashboardEntry[]>([]);
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState<Record<string, Record<string, boolean>>>({});
@@ -756,16 +759,20 @@ export default function KeyConnectPage() {
       <div>
         <h1 className="text-xl font-semibold">Key Connect</h1>
         <p className="text-sm text-muted-foreground">
-          Connect the services that feed into Key Inbox.
+          {connectorsVisible
+            ? "Connect the services that feed into Key Inbox."
+            : "Connect your business Gmail to send customer emails from KEYFLOW."}
         </p>
       </div>
       <div className="flex-1" />
-      <Link
-        href="/app/key-inbox"
-        className="inline-flex items-center gap-1.5 text-xs font-medium text-[hsl(var(--kf-accent1))] hover:underline"
-      >
-        <Inbox className="w-3.5 h-3.5" /> Open Key Inbox
-      </Link>
+      {keyInboxVisible && (
+        <Link
+          href="/app/key-inbox"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-[hsl(var(--kf-accent1))] hover:underline"
+        >
+          <Inbox className="w-3.5 h-3.5" /> Open Key Inbox
+        </Link>
+      )}
     </motion.div>
   );
 
@@ -1027,34 +1034,39 @@ export default function KeyConnectPage() {
         entries={entries}
         onManageWhatsApp={() => setManageType("whatsapp")}
         onManageEntry={(type) => setManageType(type)}
+        connectorsVisible={connectorsVisible}
       />
 
-      <div className="flex items-center gap-3 pt-2">
-        <div className="h-px flex-1 bg-border/40" />
-        <button
-          type="button"
-          onClick={() => setShowAll((s) => !s)}
-          className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-        >
-          {showAll ? "Hide full integration directory ▲" : `Show all integrations (${entries.length}) ▼`}
-        </button>
-        <div className="h-px flex-1 bg-border/40" />
-      </div>
+      {connectorsVisible && (
+        <>
+          <div className="flex items-center gap-3 pt-2">
+            <div className="h-px flex-1 bg-border/40" />
+            <button
+              type="button"
+              onClick={() => setShowAll((s) => !s)}
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              {showAll ? "Hide full integration directory ▲" : `Show all integrations (${entries.length}) ▼`}
+            </button>
+            <div className="h-px flex-1 bg-border/40" />
+          </div>
 
-      {showAll && (
-        <div className="space-y-6">
-          {priorityEntries.length > 0 && renderGroupSection("priority", priorityEntries)}
+          {showAll && (
+            <div className="space-y-6">
+              {priorityEntries.length > 0 && renderGroupSection("priority", priorityEntries)}
 
-          {GROUP_ORDER.map((group) => {
-            if (group === "priority") return null;
-            const items = grouped[group] ?? [];
-            if (!items.length) return null;
-            return renderGroupSection(group, items);
-          })}
+              {GROUP_ORDER.map((group) => {
+                if (group === "priority") return null;
+                const items = grouped[group] ?? [];
+                if (!items.length) return null;
+                return renderGroupSection(group, items);
+              })}
 
-          <BankingSection businessId={businessId} />
-          <ConnectorHealthSection businessId={businessId} />
-        </div>
+              <BankingSection businessId={businessId} />
+              <ConnectorHealthSection businessId={businessId} />
+            </div>
+          )}
+        </>
       )}
 
       {manageType && (

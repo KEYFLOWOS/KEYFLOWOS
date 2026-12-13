@@ -38,7 +38,12 @@ export type DormantFeatureFlagKey =
   | "waitlist"
   // HIDE-DEV-WEBHOOKS (devhooks ruling): Settings > Developers (API keys) and Settings > Webhooks are deferred until V1.5.
   | "api_keys"
-  | "webhooks";
+  | "webhooks"
+  // NAV-B-HIDE / NAV-B-HIDE-2 (D-152): deferred v1+ route families (off in production, on in development).
+  | "financePack"
+  | "inboxPack"
+  | "automationPack"
+  | "growthPack";
 
 export type FeatureFlagMap = Readonly<Record<DormantFeatureFlagKey, boolean>>;
 
@@ -69,6 +74,10 @@ const RAW_OVERRIDES: Readonly<Record<DormantFeatureFlagKey, string | undefined>>
   waitlist: process.env.NEXT_PUBLIC_FF_WAITLIST,
   api_keys: process.env.NEXT_PUBLIC_FF_API_KEYS,
   webhooks: process.env.NEXT_PUBLIC_FF_WEBHOOKS,
+  financePack: process.env.NEXT_PUBLIC_FF_FINANCE_PACK,
+  inboxPack: process.env.NEXT_PUBLIC_FF_INBOX_PACK,
+  automationPack: process.env.NEXT_PUBLIC_FF_AUTOMATION_PACK,
+  growthPack: process.env.NEXT_PUBLIC_FF_GROWTH_PACK,
 };
 
 function defaultForEnvironment(): boolean {
@@ -107,4 +116,8 @@ export const DORMANT_FEATURE_FLAG_KEYS: ReadonlyArray<DormantFeatureFlagKey> = O
   "waitlist",
   "api_keys",
   "webhooks",
+  "financePack",
+  "inboxPack",
+  "automationPack",
+  "growthPack",
 ]);
