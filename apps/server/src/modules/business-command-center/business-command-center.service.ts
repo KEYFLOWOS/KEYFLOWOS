@@ -493,8 +493,8 @@ export class BusinessCommandCenterService {
       evidence: item.reason ? [item.reason] : [],
       source: 'Temporal Flow',
       sourceId: item.eventId ?? undefined,
-      href: item.eventId ? `/app/temporal-flow?eventId=${item.eventId}` : '/app/temporal-flow',
-      actions: [{ label: 'Open Temporal Flow', actionType: 'OPEN' as const, href: '/app/temporal-flow' }],
+      href: item.eventId ? `/app/bookings` : '/app/bookings',
+      actions: [{ label: 'Open Temporal Flow', actionType: 'OPEN' as const, href: '/app/bookings' }],
     }));
   }
 
@@ -529,8 +529,8 @@ export class BusinessCommandCenterService {
         summary: risk.evidence.join(' '),
         evidence: risk.evidence,
         source: 'Temporal Flow',
-        href: '/app/temporal-flow',
-        actions: [{ label: 'Open Temporal Flow', actionType: 'OPEN' as const, href: '/app/temporal-flow' }],
+        href: '/app/bookings',
+        actions: [{ label: 'Open Temporal Flow', actionType: 'OPEN' as const, href: '/app/bookings' }],
       });
     }
 
@@ -570,8 +570,8 @@ export class BusinessCommandCenterService {
         summary: opp.title,
         evidence: opp.evidence,
         source: 'Temporal Flow',
-        href: '/app/temporal-flow',
-        actions: [{ label: 'Open Temporal Flow', actionType: 'OPEN' as const, href: '/app/temporal-flow' }],
+        href: '/app/bookings',
+        actions: [{ label: 'Open Temporal Flow', actionType: 'OPEN' as const, href: '/app/bookings' }],
       });
     }
 
@@ -672,7 +672,7 @@ export class BusinessCommandCenterService {
           {
             label: 'Request new version',
             actionType: 'REQUEST_APPROVAL' as const,
-            href: '/app/key-modes?mode=STRATEGIST',
+            href: '/app/key/chat?mode=STRATEGIST',
           },
         ],
       },
@@ -738,7 +738,7 @@ export class BusinessCommandCenterService {
       summary: brief.summary,
       riskCount: brief.risks.length,
       opportunityCount: brief.opportunities.length,
-      href: `/app/key-modes?mode=${brief.mode}`,
+      href: `/app/key/chat?mode=${brief.mode}`,
     }));
   }
 

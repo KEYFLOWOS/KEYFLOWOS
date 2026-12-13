@@ -408,7 +408,7 @@ export class PaymentsOpsService {
         status: 'PENDING' as const,
         dueAt: a.event.startsAt?.toISOString() ?? null,
         createdAt: a.createdAt.toISOString(),
-        href: `/app/events/${a.eventId}`,
+        href: `/app/bookings`,
       }));
 
     return {

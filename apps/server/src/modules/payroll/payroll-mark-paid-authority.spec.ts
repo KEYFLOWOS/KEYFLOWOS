@@ -90,7 +90,7 @@ describe('payroll mark-paid authority is unchanged by the port (PR195-PORT)', ()
     expect(t.riskTier).toBe(3);
     expect(t.riskLevel).toBe('high');
     expect(t.family).toBe('execute');
-    expect(t.manualEquivalentRoute).toBe('/app/payroll');
+    expect(t.manualEquivalentRoute).toBe('/app/money');
   });
 
   it('PA-03 the registry names the posting and the payment account or method', () => {

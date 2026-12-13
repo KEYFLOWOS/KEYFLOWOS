@@ -82,7 +82,7 @@ export class ChaserService {
           message: `Project task "${task.title}" is overdue (due ${task.dueDate?.toLocaleDateString() ?? 'unknown'})`,
           entityId: task.id,
           entityType: 'ProjectTask',
-          actionLink: `/app/projects`,
+          actionLink: `/app/command-center`,
         });
       }
     }
@@ -129,7 +129,7 @@ export class ChaserService {
           message: `Content "${cr.businessGoal}" has been stuck in ${cr.status} for 3+ days`,
           entityId: cr.id,
           entityType: 'ContentRequest',
-          actionLink: `/app/content-ops`,
+          actionLink: `/app/store`,
         });
       }
     }
@@ -157,7 +157,7 @@ export class ChaserService {
             message: `Project task "${task.title}" requires evidence — please submit`,
             entityId: task.id,
             entityType: 'ProjectTask',
-            actionLink: `/app/evidence`,
+            actionLink: `/app/settings/compliance`,
           });
         }
       }
@@ -189,7 +189,7 @@ export class ChaserService {
         message: `Call scheduled >24h ago still needs outcome logged`,
         entityId: call.id,
         entityType: 'CallLog',
-        actionLink: `/app/call-tasks`,
+        actionLink: `/app/crm/contacts`,
       });
     }
 

@@ -133,7 +133,7 @@ export class ChatwootService {
           `If you cannot resolve it, say a human teammate will follow up and use the appropriate tool to flag it.`,
         [],
         undefined,
-        { route: '/app/helpdesk', surface: 'helpdesk' } as never,
+        { route: '/app/crm/contacts', surface: 'helpdesk' } as never,
         undefined,
         undefined,
         sessionId,

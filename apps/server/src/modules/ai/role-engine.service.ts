@@ -95,6 +95,7 @@ const ROUTE_ROLE_MAP: Record<string, BusinessRole> = {
   // Sales / CRM
   '/app/contacts': 'sales',
   '/app/crm': 'sales',
+  '/app/crm/contacts': 'sales',
   '/app/pipeline': 'sales',
   '/app/deals': 'sales',
   '/app/leads': 'sales',
@@ -103,31 +104,23 @@ const ROUTE_ROLE_MAP: Record<string, BusinessRole> = {
   '/app/calendar': 'operations',
   '/app/schedule': 'operations',
   '/app/services': 'operations',
-  '/app/projects': 'operations',
   '/app/tasks': 'operations',
-  // Marketing
+  '/app/settings/compliance': 'operations',
+  '/app/approvals': 'operations',
+  '/app/inventory': 'operations',
+  '/app/settings/team': 'operations',
+  // Marketing / Storefront
   '/app/campaigns': 'marketing',
   '/app/content': 'marketing',
-  '/app/content-ops': 'marketing',
-  '/app/social': 'marketing',
   '/app/store': 'marketing',
-  '/app/seo': 'marketing',
-  '/app/call-tasks': 'operations',
-  '/app/evidence': 'operations',
-  '/app/approvals': 'operations',
-  '/app/assets': 'operations',
-  '/app/procurement': 'operations',
-  '/app/structure': 'operations',
   // Support
   '/app/tickets': 'support',
-  '/app/inbox': 'support',
-  '/app/inbox/unified': 'support',
+  '/app/key/chat': 'support',
   // Onboarding
   '/app/onboarding': 'general',
-  // Goals & Briefing (cross-functional, use general with hints)
-  '/app/goals': 'general',
+  // Command Center & Briefing (cross-functional, use general with hints)
+  '/app/command-center': 'general',
   '/app/briefing': 'general',
-  '/app/operations': 'general',
   '/app/dashboard': 'general',
   '/app/cockpit': 'general',
 };

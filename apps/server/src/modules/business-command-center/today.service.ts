@@ -682,8 +682,8 @@ export class TodayService {
         contactId: null,
         customerName: null,
         createdAt: r.createdAt.toISOString(),
-        href: '/app/governance-flow',
-        actions: [{ label: 'Review', actionType: 'OPEN' as const, href: '/app/governance-flow' }],
+        href: '/app/settings/compliance',
+        actions: [{ label: 'Review', actionType: 'OPEN' as const, href: '/app/settings/compliance' }],
       }));
   }
 
