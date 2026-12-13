@@ -20,7 +20,17 @@ function makeFlow(overrides: {
   createBooking?: ReturnType<typeof vi.fn>;
   addToWaitlist?: ReturnType<typeof vi.fn>;
 }) {
-  const flow = Object.create(FlowOrchestratorService.prototype) as Record<string, unknown>; Object.assign(flow, { resolveToolSight: seesEveryModule });
+  const flow = Object.create(FlowOrchestratorService.prototype) as Record<string, unknown>; Object.assign(flow, {
+    getActionBoundary: () => ({
+      adopts: () => false,
+      executeFromTool: (
+        _b: string,
+        _t: string,
+        a: Record<string, unknown>,
+        c: unknown,
+        exec?: (m: Record<string, unknown>, ctx: unknown) => Promise<unknown>,
+      ) => (exec ? exec(a, c) : undefined),
+    }), resolveToolSight: seesEveryModule });
   flow.prisma = {
     client: {
       contact: {

@@ -279,7 +279,7 @@ describe('MKA-04: the allowlist still works for a customer', () => {
     expect(rec.createContact).toHaveBeenCalledTimes(1);
     expect(rec.createContact.mock.calls[0][0]).toMatchObject({ businessId: BIZ, status: 'LEAD' });
     await orchestrator.executeToolDirectly(BIZ, 'helpdesk_create_ticket', { title: 'Customer needs help' }, undefined, ctx());
-    expect(rec.executeFromTool).toHaveBeenCalledTimes(1);
+    expect(rec.executeFromTool.mock.calls.filter((call) => call[1] === 'helpdesk_create_ticket')).toHaveLength(1);
   });
 
   it('MKA-04 RED-BEFORE: calendar_check_conflicts answers a memberless turn free or busy only, and a member as before', async () => {
