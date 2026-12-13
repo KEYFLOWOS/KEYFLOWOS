@@ -1,5 +1,6 @@
 import { Injectable, Logger, Inject, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { FLOW_TOOLS } from './flow-tool-registry';
 import { resolveKeyToolSight } from './key-tool-sight';
 import { BusinessGraphService } from './business-graph.service';
 import { AiMemoryService } from './ai-memory.service';
@@ -69,67 +70,6 @@ const PARSE_INTENT_FUNCTION = {
   },
 };
 
-const AVAILABLE_TOOLS = [
-  // Read family — business intelligence
-  'fetch_business_summary', 'fetch_client_health', 'fetch_schedule_health', 'fetch_revenue_risk',
-  'fetch_storefront_quality', 'fetch_project_status', 'fetch_expense_pressure',
-  'fetch_seo_dashboard', 'fetch_seo_keywords', 'fetch_seo_issues', 'fetch_content_gaps',
-  'fetch_seo_revenue_attribution',
-  // Draft family — AI-generated content
-  'draft_followup_message', 'draft_campaign_bundle', 'draft_payment_reminder',
-  'draft_storefront_copy', 'draft_project_update', 'generate_content_brief',
-  // Organize family — internal actions
-  'create_task', 'create_followup_queue', 'tag_contact', 'segment_contacts',
-  'schedule_action', 'sync_seo_pages', 'keyflow_create_note',
-  // Execute family — significant actions
-  'queue_campaign', 'send_message_with_approval', 'apply_storefront_recommendation',
-  'enable_flow_with_approval', 'update_status_with_confirmation',
-  // Delegation loops — autonomous workflows
-  'delegation_payment_recovery', 'delegation_lead_reactivation', 'delegation_post_purchase',
-  'delegation_booking_prep', 'delegation_weekly_hygiene',
-  // CRUD family — CRM
-  'crm_search_contacts', 'crm_list_contacts', 'crm_create_contact', 'crm_update_contact',
-  'crm_add_note', 'crm_add_task', 'crm_delete_contact',
-  // CRUD family — Commerce
-  'commerce_list_invoices', 'commerce_create_invoice', 'commerce_mark_invoice_paid',
-  'commerce_create_product', 'commerce_create_quote', 'commerce_delete_invoice',
-  // CRUD family — Bookings
-  'bookings_list_bookings', 'bookings_list_services', 'bookings_create_booking',
-  'bookings_reschedule_booking', 'bookings_cancel_booking',
-  // CRUD family — Marketing
-  'marketing_list_campaigns', 'marketing_create_campaign', 'marketing_send_campaign',
-  // CRUD family — Social
-  'social_list_posts', 'social_create_post', 'social_publish_post',
-  // CRUD family — Automations
-  'automations_list_playbooks', 'automations_create_playbook', 'automations_toggle_playbook',
-  // CRUD family — Projects
-  'projects_list', 'projects_list_tasks', 'projects_create_task', 'projects_complete_task',
-  // CRUD family — Expenses
-  'expenses_list', 'expenses_create',
-  // CRUD family — Documents
-  'documents_list', 'documents_search',
-  // CRUD family — Community
-  'community_list_posts',
-  // CRUD family — Marketplace
-  'marketplace_list_listings', 'marketplace_list_orders',
-  // CRUD family — Store
-  'store_list_products', 'store_list_recent_orders',
-  // Calendar
-  'calendar_list_events', 'calendar_create_event', 'calendar_check_conflicts',
-  // Time tracking
-  'time_start_timer', 'time_stop_timer', 'time_log_entry',
-  // Helpdesk
-  'helpdesk_list_tickets', 'helpdesk_create_ticket', 'helpdesk_update_ticket',
-  // Finance
-  'finance_view_receivables', 'finance_customer_balance', 'finance_list_action_items',
-  // Project updates
-  'projects_update_task', 'projects_delete_task',
-  // Commerce updates
-  'commerce_update_invoice', 'commerce_update_product', 'commerce_send_invoice',
-  // Marketing/Social updates
-  'marketing_update_campaign', 'social_update_post',
-];
-
 @Injectable()
 export class IntentParserService {
   private readonly logger = new Logger(IntentParserService.name);
@@ -143,10 +83,12 @@ export class IntentParserService {
   ) {}
 
   async parse(businessId: string, userInput: string): Promise<ParsedIntent> {
-    // KEY-TOOL-DOMAIN-HIDE: the planner prompt lists only the tools this business's sight offers, and a candidate the
-    // model names outside it is dropped (the same answer the Flow and cortex menus read).
+    // RR-INTENT-PARSER-ONE-TOOL-LIST + KEY-TOOL-DOMAIN-HIDE: derive the planner prompt from the single
+    // canonical FLOW_TOOLS registry filtered by this business's per-business sight (the same set chat offers),
+    // and drop any candidate the model names outside that offered registry set.
     const toolSight = await resolveKeyToolSight(this.prisma, businessId);
-    const availableTools = AVAILABLE_TOOLS.filter((name) => toolSight.offered(name));
+    const availableTools = FLOW_TOOLS.map((tool) => tool.name).filter((name) => toolSight.offered(name));
+    const availableToolSet = new Set(availableTools);
     const snapshot = await this.businessGraph.getSnapshot(businessId);
     const contextString = this.businessGraph.buildContextString(snapshot);
 
@@ -202,7 +144,7 @@ Parse the user's input and call parse_intent with the structured result. Be spec
         scope: parsed.scope || [],
         modules: parsed.modules || [],
         missingInfo: parsed.missingInfo || [],
-        actionCandidates: (parsed.actionCandidates || []).filter((ac: { toolName?: unknown } | null) => toolSight.offered(typeof ac?.toolName === 'string' ? ac.toolName : '')).map((ac: any) => ({
+        actionCandidates: (parsed.actionCandidates || []).filter((ac: { toolName?: unknown } | null) => typeof ac?.toolName === 'string' && availableToolSet.has(ac.toolName)).map((ac: { toolName: string; description: string; confidence?: unknown; riskTier?: unknown }) => ({
           toolName: ac.toolName,
           description: ac.description,
           confidence: typeof ac.confidence === 'number' ? ac.confidence : 0.5,

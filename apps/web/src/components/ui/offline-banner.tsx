@@ -7,11 +7,14 @@ import { cn } from '@/lib/utils';
 export function OfflineBanner() {
   const { isOffline } = useServiceWorker();
 
+  if (!isOffline) {
+    return null;
+  }
+
   return (
     <div
       className={cn(
-        'fixed top-0 left-0 right-0 z-[var(--kf-z-toast)] flex items-center justify-center gap-2 bg-amber-500 text-white text-sm font-medium px-4 py-2 transition-transform duration-300 ease-in-out',
-        isOffline ? 'translate-y-0' : '-translate-y-full pointer-events-none'
+        'fixed top-0 left-0 right-0 z-[var(--kf-z-toast)] flex items-center justify-center gap-2 bg-amber-500 text-white text-sm font-medium px-4 py-2 transition-transform duration-300 ease-in-out translate-y-0',
       )}
       role="status"
       aria-live="polite"
