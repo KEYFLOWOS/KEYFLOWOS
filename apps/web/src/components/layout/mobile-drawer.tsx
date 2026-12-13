@@ -36,7 +36,6 @@ interface MobileDrawerProps {
   isFeatureLocked: (item: NavItem) => boolean;
   connectorAlertCount: number;
   isAdminUser: boolean;
-  setKfStoreOpen: React.Dispatch<React.SetStateAction<boolean>>;
   handleLogout: () => void;
   /** P241 R3: a sign-out is under way: the button says so and is disabled. */
   signingOut?: boolean;
@@ -159,7 +158,6 @@ export function MobileDrawer({
   isFeatureLocked,
   connectorAlertCount,
   isAdminUser,
-  setKfStoreOpen,
   handleLogout,
   signingOut = false,
 }: MobileDrawerProps) {
@@ -380,19 +378,6 @@ export function MobileDrawer({
           )}
 
           <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent my-2" />
-
-          <button
-            onClick={() => { closeDrawer(); setKfStoreOpen(true); }}
-            className="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[13px] text-muted-foreground hover:text-foreground hover:bg-muted/40 transition-all active:scale-[0.98] w-full"
-          >
-            <div
-              className="w-[18px] h-[18px] rounded flex items-center justify-center flex-shrink-0"
-              style={{ background: "linear-gradient(135deg, #F97316, #14B8A6)" }}
-            >
-              <Sparkles className="w-3 h-3 text-white" />
-            </div>
-            <span>KF Store</span>
-          </button>
 
           {isAdminUser && (
             <Link

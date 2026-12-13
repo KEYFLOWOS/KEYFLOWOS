@@ -100,9 +100,6 @@ export interface AppLayoutState {
   setUserMenuOpen: React.Dispatch<React.SetStateAction<boolean>>;
   userMenuRef: React.RefObject<HTMLDivElement | null>;
 
-  kfStoreOpen: boolean;
-  setKfStoreOpen: React.Dispatch<React.SetStateAction<boolean>>;
-
   planLimitHit: ReturnType<typeof usePlanLimitHandler>["planLimitHit"];
   clearPlanLimit: () => void;
 
@@ -234,7 +231,6 @@ export function useAppLayout(): AppLayoutState {
   );
 
   const { planLimitHit, clearPlanLimit } = usePlanLimitHandler();
-  const [kfStoreOpen, setKfStoreOpen] = useState(false);
 
   useEffect(() => {
     if (pathname) {
@@ -579,8 +575,6 @@ export function useAppLayout(): AppLayoutState {
     userMenuOpen,
     setUserMenuOpen,
     userMenuRef,
-    kfStoreOpen,
-    setKfStoreOpen,
     planLimitHit,
     clearPlanLimit,
     handleLogout,

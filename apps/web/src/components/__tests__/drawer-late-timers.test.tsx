@@ -9,8 +9,7 @@
  * the last event (each used to start another).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { render, screen, cleanup, act, fireEvent } from "@testing-library/react";
-import { KeyflowOSStoreDrawer } from "../keyflowos-store-drawer";
+import { render, screen, cleanup, act } from "@testing-library/react";
 import { PWAInstallPrompt } from "../pwa-install-prompt";
 
 beforeEach(() => {
@@ -20,46 +19,6 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   vi.useRealTimers();
-});
-
-describe("P419: the store drawer leaves no timer behind", () => {
-  it("unmounted during its close animation, it leaves no timer pending", () => {
-    const { rerender, unmount } = render(<KeyflowOSStoreDrawer open onClose={() => {}} />);
-    act(() => { rerender(<KeyflowOSStoreDrawer open={false} onClose={() => {}} />); });
-    unmount();
-    expect(vi.getTimerCount(), "a timer outlives the drawer").toBe(0);
-  });
-  it("mounted closed and unmounted at once, it leaves no timer pending", () => {
-    const { unmount } = render(<KeyflowOSStoreDrawer open={false} onClose={() => {}} />);
-    unmount();
-    expect(vi.getTimerCount(), "a timer outlives the drawer").toBe(0);
-  });
-  it("control: while it stays mounted, a close still resets it from the form to browsing after 300 ms", () => {
-    const { rerender } = render(<KeyflowOSStoreDrawer open onClose={() => {}} />);
-    const browsing = document.body.textContent;
-    act(() => { fireEvent.click(screen.getByText("Idea Validation & Research").closest("button")!); });
-    expect(document.body.textContent, "the category did not open the form").not.toBe(browsing);
-    act(() => { rerender(<KeyflowOSStoreDrawer open={false} onClose={() => {}} />); });
-    const onForm = document.body.textContent;
-    act(() => { vi.advanceTimersByTime(299); });
-    expect(document.body.textContent, "it reset before its 300 ms close animation ended").toBe(onForm);
-    act(() => { vi.advanceTimersByTime(1); });
-    act(() => { rerender(<KeyflowOSStoreDrawer open onClose={() => {}} />); });
-    expect(document.body.textContent, "reopened, it is not back on browsing").toBe(browsing);
-  });
-  it("reopened within 300 ms of a close, it stays on the form: no reset fires while it is open", () => {
-    const { rerender } = render(<KeyflowOSStoreDrawer open onClose={() => {}} />);
-    const browsing = document.body.textContent;
-    act(() => { fireEvent.click(screen.getByText("Idea Validation & Research").closest("button")!); });
-    const onForm = document.body.textContent;
-    expect(onForm, "the category did not open the form").not.toBe(browsing);
-    act(() => { rerender(<KeyflowOSStoreDrawer open={false} onClose={() => {}} />); });
-    act(() => { vi.advanceTimersByTime(150); });
-    act(() => { rerender(<KeyflowOSStoreDrawer open onClose={() => {}} />); });
-    expect(vi.getTimerCount(), "the close's reset is still pending while the drawer is open").toBe(0);
-    act(() => { vi.advanceTimersByTime(1000); });
-    expect(document.body.textContent, "the reopened drawer jumped back to browsing").toBe(onForm);
-  });
 });
 
 describe("P419: the install prompt leaves no timer behind", () => {

@@ -69,7 +69,6 @@ function DesktopMoreOpen() {
       isFeatureLocked={() => false}
       connectorAlertCount={0}
       isAdminUser={false}
-      setKfStoreOpen={noop}
     />
   );
 }
@@ -91,7 +90,6 @@ function PhoneDrawerOpen() {
       isFeatureLocked={() => false}
       connectorAlertCount={0}
       isAdminUser={false}
-      setKfStoreOpen={noop}
       handleLogout={noop}
     />
   );

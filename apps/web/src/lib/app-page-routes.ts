@@ -140,7 +140,6 @@ export const APP_PAGE_ROUTES: readonly string[] = [
   "/app/key-inbox/brief",
   "/app/key-modes",
   "/app/key/chat",
-  "/app/key/chat/simulator",
   "/app/key/voice-sessions",
   "/app/key/voice-settings",
   "/app/keyflow-command",
