@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L161",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2152.00-L161.json",
+  "sha256": "33caa7520f9d7105bda3c15ffc47780bbbf5f46bccda9c8483b26583c7c19c15"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1ebebf10378d9be00f921aa5b2ff2847cb1e9185e8e2cc5e6575209141a4da4b"
+ },
+ "result": "PASS",
+ "checked": "Plumbers, Pipefitters, and Steamfitters (47-2152.00). Hashes verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 30 task texts, types (24 Core, 6 Supplemental), importance values and both row cites exact; task rows 14087-14116, ratings 123527-123796 (270 rows, IM every ninth line from 123534), Incumbent 08/2022, no emerging_tasks row; 41 software rows 28899-28939, the 10 listed tools and the 31 left-out rows partition all 41, 5 Hot and 0 In Demand; relevance.csv:736 and occupation_data.csv:736. All 429 path:line cites resolve at f5039c63dc and I read the load-bearing ones (booking, notes, Today strip, Staff Load, contact Bookings tab, quote and QuoteItem, document generator door and operations write, Asset Registry fields and 30-day reminder created only on create, stock adjust and transfer, plan warehouse limits 0/3/-1, completion invoice, 42-day rebook, feedback CRM task, review email 3 days and needs a contact email, booking.* emitters and flow bridge, approval creation modules, authority matrix off by default). Domain search reproduced on the 858,001-line corpus: every 0, plumb 3, weld 1, braz 2, gas 2, water 2, leak 137, drain 28, pipe 51. Onboarding replay of all 10 phrases and 'plumbing supply shop' reproduced. Rating: 30 rows, 0 covered, 2 partial (23477, 23470), 28 missing, recounted by script. 23477 matches certified L135r2 13883 and L114r2 23526 (quote form totals the lines; cost build-up and take-off held as not held); 23470 is the record of assignments and the booking, Today strip, Staff Load and client Bookings tab do part of it; the estimating, selection, inspecting, directing and ordering rows are missing consistently with L131r2, L138, L149r2, L151r2 (only its record row 2845 partial). No v1 hidden module is called usable (Time tracking, Projects, Procurement, Suppliers, Fixed assets, Portal, Connections stay not counted). roleAccess: document generator and Asset Registry only for the owner with operations write, settings read, content write; Plumber has Staff preset (bookings write, others read). Approvals, filing modules and money-limit wording correct. ownedEvents 'booking.' has v1 emitters. Licensing and T&T are UNVERIFIED and name no body, statute or code. Absolute-word sentences: about 40 sampled by script and checked, including 'no booking path takes stock out', 'no v1 upload is filed against a contact, booking or quote' (upload list says 'including ... not a complete list'; searched every file input and FormData path), 'Booking.invoiceId written at 1012 and 2555 only', 'the Complete button offers only on CONFIRMED', 'a service with no price raises no invoice (983)', 'no template is a building trade', the plan-limit and search counts. Every named draft and amendment exists in the cited batch with the stated content; H1-E2-SERIAL-SCHEMA, H1-E3-DISPATCH-SCHEMA and S3-E6-CREDENTIAL-SERVER are todo in the plan. FU-ATLAS-SCHEDULE-FILTERS-INERT verified at f5039c63dc: staffFilter, serviceFilter and statusFilter are read in bookings/page.tsx only to be declared (195-197), set by the KEY filter_status action (259-262), set by the Today strip View button (824, with the 'Showing bookings for' banner) and passed with their setters to ScheduleFilters (839-844), which only draws them and counts them (schedule-filters.tsx:38-45). No other file in apps/web/src/app/app/bookings reads them (booking-list.tsx has its own props and is not imported by the page). The Schedule tab list is MasterCalendar (page.tsx:894-900) with props businessId, scopeModule, scopeTypes, compact, hideRail only (master-calendar.tsx:50-62); its staff and status filters come from the URL parameters staff and statuses (use-calendar-url-state.ts:96-98), which the Bookings page never sets; no sidebar when compact (502-506). No context, effect or URL push links them. Server already takes staffId and statuses (calendar.controller.ts:278, 306; client.ts:12919, 12921) and has no service parameter. Commit d38f28cddf exists (2026-05-05, C6 replace calendars with scoped MasterCalendar). New: no match in WORK-LEDGER (106/361/171 rows, every pattern reproduced) nor in 256 followups*.json files (including lean-L162/L163 present now); nearest is L146 DATA-EXPORT-GAPS (2), correctly distinguished. All required row fields present (id, title, lane, size, priority, source, note, rnd, status). The four certified dossiers named (L103r2, L122r2, L150r2, L157r2) each say the Bookings page or schedule filters by staff member and cite schedule-filters.tsx; the row says 'among them', and many more (for example L030r2, L090r2, L115r2) do too.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 23477 says the cost behind each price (material cost, markup, margin) is not held. Quote lines hold none, which is what the row means, but a product carries a cost profile and gross margin on the product detail panel (product-detail-panel.tsx:124-170, 489-495), so the sentence is a little wide if read as the catalogue.",
+   "fix": "Optional: say 'no quote line holds a cost, markup or margin; a product's cost profile and gross margin sit on the product page'."
+  },
+  {
+   "severity": "note",
+   "text": "Several rows cite marketplace.service.ts:599-604 for 'an adjustment needs an owned location'; those lines are setInventoryStock (product and warehouse must be owned), not adjustInventory. The substance is the same shared fragment certified in L141r2.",
+   "fix": "Optional: cite the adjustInventory ownership check."
+  },
+  {
+   "severity": "note",
+   "text": "The L011 RECORD-FILING paraphrase 'a file such as a drawing or photo filed against a contact, booking or quote' adds 'drawing'; the draft says scan, photo or file against a contact, invoice, booking or the business.",
+   "fix": "Optional wording only."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-SCHEDULE-FILTERS-INERT: a user could still narrow the embedded calendar by typing staff or statuses parameters in the Bookings page URL, since MasterCalendar reads the current URL. No filter control sets them, so the defect claim holds.",
+   "fix": "none"
+  }
+ ]
+}

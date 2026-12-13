@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L161",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2152.00-L161r2.json",
+  "sha256": "e86be0d0d613a632465de422b98bb0bab9efa38a7107a58dcf9ffbee95bc5759"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1ebebf10378d9be00f921aa5b2ff2847cb1e9185e8e2cc5e6575209141a4da4b"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-2152.00-L161-reviewer-sonnet-L161.json",
+  "sha256": "c5216f6a29df5516574c2b2b7afc415e23d1238120acaa7975e7afaf82077121",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Plumbers r2 delta. Adjust cite: marketplace.service.ts:3037-3044 is adjustInventory (stock row looked up by id and business, refuses a result below zero); 599-604 is setInventoryStock (own product and warehouse), now described correctly in every place it appears. Row 23477: QuoteItem holds description, quantity, unit price, total and optional product only (schema.prisma:3592-3602), so 'no quote line holds a cost, hours, markup or margin' is true. ProductCostProfile (schema.prisma:7431-7443), landed cost and gross margin route (commerce.controller.ts:502-511), Products button (commerce/page.tsx:517-524) and panel margin cards (product-detail-panel.tsx:489-495, 505-509) are as stated. COST-PROFILE-SAVE exists under that id in lean-L025/followups-r2.json (and followups.json); at the pin the panel Save (:549) calls updateProductCostProfile, which uses apiPost (POST) to /commerce/.../cost-profile, while commerce.controller.ts serves GET (492) and PATCH (524): still broken. Partial rating stands. Change 3 (23460 and 23475 follow-ups): 'a scan, photo or file filed against a contact, an invoice, a booking or the business' matches the L011 draft wording and is accurate. Rows 23478, 23466, 23467 adjust cites fixed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck at f5039c63dc: hash matches, lean_check LEAN_OK, a field-by-field diff against r1 shows exactly the rows listed in revision.changes (6) and nothing else apart from batch 'r2' and timing.r2Utc. No new false absolute.",
+   "fix": "none"
+  }
+ ]
+}

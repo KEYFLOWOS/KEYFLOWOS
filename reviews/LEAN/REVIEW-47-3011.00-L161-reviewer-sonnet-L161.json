@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L161",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3011.00-L161.json",
+  "sha256": "35dd681ead77704837e9f77e84675d50965e137e1db8dca45c0bf2ddf50d3f86"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1ebebf10378d9be00f921aa5b2ff2847cb1e9185e8e2cc5e6575209141a4da4b"
+ },
+ "result": "PASS",
+ "checked": "Helpers--Brickmasons, Blockmasons, Stonemasons, and Tile and Marble Setters (47-3011.00). Hashes verified; lean_check LEAN_OK. O*NET by script: all 15 tasks, texts, Core type, importance values (4.38 down to 3.22, listed in descending order) and row cites task_statements.csv:14252-14266 and the matching task_ratings rows exact; Incumbent 08/2026; 19 software rows 29033-29051, the 7 listed tools exact, the 12 left-out rows complete (7+12=19), 9 Hot and 0 In Demand; relevance.csv:744 and occupation_data.csv:744. All 146 path:line cites resolve at f5039c63dc and the load-bearing ones were read (booking and staff requirement booking-form.tsx:245, notes, quote and QuoteItem, document generator operations write, Asset Registry, stock adjust and transfer and plan limits, expenses and bills, completion invoice and the unpriced-service no-invoice line at bookings.service.ts:983, booking.* emitters, approval modules, hidden-module entries). Domain search reproduced on the 858,001-line corpus: mason, brick, mortar, grout, tiling, marble, scaffold, caulk, sealant, trowel, cement, plaster, slab, chisel, dolly, dollies all 0; tile\\b 26, tiles\\b 22, stone 3, hoist 1, helper 386, construction 21 (labels and comments, no trade feature). Onboarding replay of all 14 phrases plus 'tile shop' and 'marble and granite shop' (Retail by 'shop') reproduced. Rating: 15 rows, 0 covered, 0 partial, 15 missing, recounted by script; no task names a record, schedule or message, so no reverse-error partial: 13599/13606/13610 (supplying, carrying, storing) stay missing with stock listed around them, consistent with certified L141r2 rows 8267-8271. No hidden module is called usable. roleAccess: helper has the Staff preset (bookings write, crm/revenue/storefront read, ai none); document generator, Asset Registry and approvals only for the owner (operations write, settings read, content write). Approval filing levels and the Autonomy and Authority Grants money-limit wording correct. ownedEvents 'booking.' has v1 emitters (bookings.service.ts 1939, 691, 713, 735, 760 via the flow bridge). Licensing, scaffold, lifting and site-safety rules are UNVERIFIED and no statute, body or code is named. About 25 absolute-word sentences sampled by script and checked (no template is a building trade, 0-hit searches, two unlinked bookings per crew, no booking path takes stock out, unpriced service raises no invoice, uploads not claimed). Every named draft and amendment (WORK-ORDER crew point 4 of L064, SITE-DIARY with L111, EQUIPMENT-REGISTER with L072 and L096, PERMIT-TO-WORK with L131 lifting, SERVICE-CONSUMPTION, STAFF-FILE with L020) exists with the stated content. Claim that the dossier adds no follow-up row or amendment is true; the batch's one new row is carried by the plumbers dossier and was verified separately. FU-ATLAS-SCHEDULE-FILTERS-INERT verified at f5039c63dc: staffFilter, serviceFilter and statusFilter are read in bookings/page.tsx only to be declared (195-197), set by the KEY filter_status action (259-262), set by the Today strip View button (824, with the 'Showing bookings for' banner) and passed with their setters to ScheduleFilters (839-844), which only draws them and counts them (schedule-filters.tsx:38-45). No other file in apps/web/src/app/app/bookings reads them (booking-list.tsx has its own props and is not imported by the page). The Schedule tab list is MasterCalendar (page.tsx:894-900) with props businessId, scopeModule, scopeTypes, compact, hideRail only (master-calendar.tsx:50-62); its staff and status filters come from the URL parameters staff and statuses (use-calendar-url-state.ts:96-98), which the Bookings page never sets; no sidebar when compact (502-506). No context, effect or URL push links them. Server already takes staffId and statuses (calendar.controller.ts:278, 306; client.ts:12919, 12921) and has no service parameter. Commit d38f28cddf exists (2026-05-05, C6 replace calendars with scoped MasterCalendar). New: no match in WORK-LEDGER (106/361/171 rows, every pattern reproduced) nor in 256 followups*.json files (including lean-L162/L163 present now); nearest is L146 DATA-EXPORT-GAPS (2), correctly distinguished. All required row fields present (id, title, lane, size, priority, source, note, rnd, status). The four certified dossiers named (L103r2, L122r2, L150r2, L157r2) each say the Bookings page or schedule filters by staff member and cite schedule-filters.tsx; the row says 'among them', and many more (for example L030r2, L090r2, L115r2) do too.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 13600 and others cite marketplace.service.ts:599-604 for 'an adjustment needs an owned location'; those lines are setInventoryStock, not adjustInventory. Same shared fragment as certified L141r2.",
+   "fix": "Optional: cite the adjustInventory ownership check."
+  },
+  {
+   "severity": "note",
+   "text": "Nothing else to repair: the 15 rows are all physical or supporting acts, rated missing under the rating rule, with what the product holds around each listed.",
+   "fix": "none"
+  }
+ ]
+}

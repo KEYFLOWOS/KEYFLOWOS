@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L161",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3011.00-L161r2.json",
+  "sha256": "259f8c2c7cc9281e571ea033e8d2524da5879bba3889558211beb3e20be7f05f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1ebebf10378d9be00f921aa5b2ff2847cb1e9185e8e2cc5e6575209141a4da4b"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-3011.00-L161-reviewer-sonnet-L161.json",
+  "sha256": "835313a431fef13e8b90167834e0f23a1296d28635600a68b82c3fdf1824966c",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "checked": "Helpers r2 delta. Adjust cite: marketplace.service.ts:3037-3044 is adjustInventory (stock row looked up by id and business, refuses a result below zero); 599-604 is setInventoryStock (own product and warehouse), now described correctly in every place it appears. Changed rows 13600 and 13599 only; all 15 ratings unchanged (0 covered, 0 partial, 15 missing).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck at f5039c63dc: hash matches, lean_check LEAN_OK, a field-by-field diff against r1 shows exactly the rows listed in revision.changes (2) and nothing else apart from batch 'r2' and timing.r2Utc. No new false absolute.",
+   "fix": "none"
+  }
+ ]
+}
