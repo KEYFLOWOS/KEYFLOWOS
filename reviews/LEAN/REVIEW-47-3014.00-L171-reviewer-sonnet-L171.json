@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L171",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3014.00-L171.json",
+  "sha256": "41cbd608c621533a79fa2a8ccd5e90bd4fec838e13693e22ee13f45b4e4ba555"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a66b6324c1950faa99e4680917f432572859559fcaf9ec0bf93b7d69d2b16218"
+ },
+ "result": "PASS",
+ "checked": "Helpers--Painters, Paperhangers, Plasterers, and Stucco Masons (47-3014.00), tier B, 11 rows, all missing. Hashes verified; lean_check LEAN_OK. O*NET by script against the pinned CSVs: all 11 tasks (task_statements.csv:14311-14321, 7 Core and 4 Supplemental), each task text, type, IM importance and row (task_ratings.csv every ninth line 125550-125640), the Core rank/range statements (4.28, 4.15, 3.86, 3.18; Supplemental 2.63 to 2.25), the 10 software rows and the 6 chosen, 2 Hot and 0 In Demand, no emerging task, occupation_data.csv:747, relevance.csv:747. Product: origin/main fetched at review start still 0b865920e5 (PR #587), so no cited path moved; git diff --name-only f5039c63dc 0b865920e5 (36 files) includes no cited path; resolved all 78 cited paths and 110 line ranges and read about 90 of them (v1-modules.ts ranges 9-11, 234-242, 306-312, 487-491, 511-517, 657-662, 675-680, 696-704; nav-config.ts:82, 216, 220, 276-279, 335, 452-454; documents.controller.ts:21 class-level HiddenModuleWrites operations; approval-request.service.ts:15-25; team/page.tsx:113-126, 582-589; booking-form.tsx:245; booking-detail-drawer.tsx:656-663; bookings.service.ts:87, 524-528, 727, 927-1020, 983; review-solicitation.service.ts:38-44, 138, 144; cross-module-agent.service.ts:69-76; business-assets.service.ts:71-80; plans.ts warehouses 0/3/-1; marketplace transfer/adjust). Searches reproduced by script on git grep 0b865920e5 (858,597 non-empty lines; painter, plaster, stucco, paperhang, wallpaper, putty, sanding, sander, masking, scaffold 0; paint 14, epoxy 3, primer 4, stripping 5, helper 386) and the onboarding matcher cites. Absolute-word scan: 44 sentences in this dossier read, about 20 checked against code (no booking path takes stock out: grep of bookings module finds no inventory write; Complete button only on CONFIRMED: only one Complete in the bookings web files; asset reminder only on create: update path emits asset.updated only; document generator needs operations write: only the Owner holds it, helper has none). Rating: all 11 missing under the RATING RULE; the cited precedent rows L161r2 13598-13600, 13604, 13605 and L141r2 8267-8269, 8271 found and all missing as cited; reverse check of every timesheet, materials, equipment or scheduling row against L161r2/L162r2/L169r2 finds no certified partial for supplying, mixing, erecting, cleaning or assisting rows. roleAccess, approvals (filing levels), ownedEvents (booking. has real emitters) and licensing (UNVERIFIED, no law named) honest. followups.json: rows [] and amendsDrafts []; WORK-LEDGER recount 106/361/171 and every pattern reproduced; each cited draft and amendment exists in the file named (L001, L003, L004 with its L007 amendment, L011, L061 r3 with L111, L064 and L096 amendments, L097 r2, L110 r2 with L138, L072, L020, L123).",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Hashes match; lean_check LEAN_OK; every O*NET fact, count, search count and cite checked reproduces exactly as labelled. All 11 rows are missing, matching the brief's expected 0/0/11 and the certified L161r2 and L141r2 precedents (rows cited and all rated missing). No false absolute product claim found.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Unreconciled older certified partial: L095r2 row 17800 (47-4099.03, 'Clean and maintain tools and equipment') is partial, while this dossier rates 13612 (cleaning work areas and equipment) missing, citing only L141r2 8271 and L161r2 13605. The later rows follow the current rating rule, so the rating stands.",
+   "fix": "Optional: name L095r2 17800 as an earlier looser rating when next revised."
+  },
+  {
+   "severity": "minor",
+   "text": "The followups.json scaffold search is not stated, and a script search of every other batch's followups finds 'scaffold' also in the L131 amendment of FU-ATLAS-PERMIT-TO-WORK (the dossier cites the L097 draft and the L072 equipment amendment, which also hit). No gap is left unheld.",
+   "fix": "Optional: reference the L131 amendment beside L097."
+  },
+  {
+   "severity": "note",
+   "text": "Journey, records and rows are phrased as trade practice (UNVERIFIED) and no safety, scaffold, chemical or licensing rule is named; ttNote and licensing correctly say nothing was checked.",
+   "fix": "none"
+  }
+ ]
+}

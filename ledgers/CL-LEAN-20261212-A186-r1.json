@@ -1,0 +1,231 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261212-A186-r1",
+  "ledgerSequence": "A186",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L171",
+  "timestampUtc": "2026-12-13T03:31:56Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L171",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-3014.00",
+    "29-1229.04"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-3014.00",
+      "title": "Helpers--Painters, Paperhangers, Plasterers, and Stucco Masons",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L171r2",
+      "authorBatch": "L171",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-3014.00-L171r2.json",
+        "sha256": "b5eb1f751b31db4d387b52f22504691aa2e5e57d649da10cbef627699c2a0f9f",
+        "bytes": 56579,
+        "driveFileId": "15X_xPsc4j-2EXp0bztP6kMNsesmNvrug",
+        "receiptFile": "LEAN-47-3014.00-L171r2-receipt.json",
+        "receiptSha256": "f5474ed530b8faeed3bdfd8af21a732f3c98378712c95249b2ed7417ac38f7e8",
+        "receiptDriveFileId": "1xdp1MsEds38XE33GInCQ9NA_qp7TN1g5"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L171",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-3014.00-L171r2-reviewer-sonnet-L171.json",
+        "sha256": "c17e9d2aed4d9ad90c98c99481a6a8a62fc8cc9b66b934fd480540247f378473",
+        "branchPath": "reviews/LEAN/REVIEW-47-3014.00-L171r2-reviewer-sonnet-L171.json",
+        "driveFileId": "1XWcgiMVJwm2riRgoK8_BWaQL1utbxJY2",
+        "receiptSha256": "7eba53c7136baaaa9529a7e425c0c5420b7de935dd17b45cc8ee049fe316762a",
+        "receiptDriveFileId": "18Nm7wWzjZSURIPgPtUFwtkEC5mYazRmz",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 40.1, relevance.csv:747). The r1 payload (LEAN-47-3014.00-L171.json, sha256 41cbd608c621533a79fa2a8ccd5e90bd4fec838e13693e22ee13f45b4e4ba555, by author-L171, not certified and not uploaded) passed review first time with two minor findings. Why r2: row 13612 (clean work areas and equipment, missing) did not reconcile the certified partial L095r2 row 17800 (47-4099.03, clean and maintain tools and equipment), and the L131 amendment of FU-ATLAS-PERMIT-TO-WORK (which a script search of the other batches' follow-ups finds for scaffold) was not referenced beside the L097 draft. The r2 change (revision {of L171, r 2}, author-L171r2, pin unchanged at KEYFLOWOS 0b865920e5): row 13612 names L095r2 17800 and says why it differs (17800 also names maintaining and its partial rests on the Asset Registry expiry date used as a calibration due date with the Upcoming expirations list; this task names cleaning only and keeps no due date); row 13615's followUp names the L131 amendment (lean-L131/followups-r2.json: a lifting-operation type with a lift plan and rigging gear checked by examination date), which bears on the row only where a hoist or gin wheel lifts materials onto the scaffold, marked author judgement. Ratings are unchanged. The same reviewer rechecked r2 (recursive script diff against r1: only batch and authorSession, revision, notes, timing.r2Utc and the two passages differ; L095r2 17800 and the L131 amendment read in their own files) and passed it. Rated for a helper employed by a small Trinidad and Tobago painting and plastering contractor (author judgement; trade practice UNVERIFIED); no building, scaffold, chemical, dust or site-safety rule, licence or authority was checked, so none is named. Rated set: all 11 tasks (task_statements.csv:14311-14321): 7 Core and 4 Supplemental. Gaps (from the r2 dossier): 0 covered; 0 partial; 11 missing (13612, 13617, 13614, 13618, 13615, 13613, 13616, 13619, 13622, 13620, 13621). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L171r2, recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-3014.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 13612 not naming L095r2 17800; the L131 amendment of FU-ATLAS-PERMIT-TO-WORK not referenced beside L097) were repaired in r2 and stay in the r1 PASS review as backlog. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-3014.00-L171-reviewer-sonnet-L171.json",
+          "result": "PASS",
+          "sha256": "efb20c9324261ff2b312b8dde8ffe4e64647c364bff618865a57bd122ba52d1c",
+          "payloadSha256": "41cbd608c621533a79fa2a8ccd5e90bd4fec838e13693e22ee13f45b4e4ba555",
+          "branchPath": "reviews/LEAN/REVIEW-47-3014.00-L171-reviewer-sonnet-L171.json",
+          "driveFileId": "1f7JU7NCLXkC7MJos5r00zJYdUiEUtwep",
+          "receiptSha256": "699f58d6e1e0982214b1413e6e13fde7677b8d9c0fc4ef2ec80f7b9db4e13b9e",
+          "receiptDriveFileId": "1SdVJwM3cU8zxuyJSGPM6baXyAi0VCyLj",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-3014.00-L171r2-reviewer-sonnet-L171.json",
+          "result": "PASS",
+          "sha256": "c17e9d2aed4d9ad90c98c99481a6a8a62fc8cc9b66b934fd480540247f378473",
+          "payloadSha256": "b5eb1f751b31db4d387b52f22504691aa2e5e57d649da10cbef627699c2a0f9f"
+        }
+      }
+    },
+    {
+      "id": "29-1229.04",
+      "title": "Physical Medicine and Rehabilitation Physicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L171r3",
+      "authorBatch": "L171",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1229.04-L171r3.json",
+        "sha256": "637f18631a1b29ae799a9a1b1fe634cba835df41dcca80124e14cf9854e36b5f",
+        "bytes": 101271,
+        "driveFileId": "13nozPMnmRIPs3bROTKAERMrd1lpPK2hf",
+        "receiptFile": "LEAN-29-1229.04-L171r3-receipt.json",
+        "receiptSha256": "0841a8edd2f47e123c714ef32c6628de342fab2beaf895527b3730de64955c17",
+        "receiptDriveFileId": "1Tk0TIiJ0yQq4a1kKkJtLDF68nIL1Dm0F"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L171",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1229.04-L171r3-reviewer-sonnet-L171.json",
+        "sha256": "7ee36aed9037e93fc64e68b9e398c2563cafd91dfff0a653bba9567dd36601ac",
+        "branchPath": "reviews/LEAN/REVIEW-29-1229.04-L171r3-reviewer-sonnet-L171.json",
+        "driveFileId": "1xIllRMK36UNRFtypnVLBMtg0HfuNNaAB",
+        "receiptSha256": "9626e3197bb6e1f4cd72555eabf726ce9f0179db63bf87f992119524cb057bf0",
+        "receiptDriveFileId": "1xwqtiRJ1I1ED7Y6_UCXjpokss5zj1z9-",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r3 payload. Tier B (relevance.tier B, score 40.0, relevance.csv:462). The r1 payload (LEAN-29-1229.04-L171.json, sha256 9c452a8a89a9f22ed56c3935c0511e195eb653e387cac8302e10e72e69b41d41, by author-L171, not certified and not uploaded) passed review first time with minor findings. Why r2: rows 17204, 17208, 17209 (prescribing and administering acts) and 17196 (teaching), all missing, did not reconcile the older certified partials L075r2 7771, L102 7787, L074r2 339 and L075r2 20120, and row 17206 needed its credited half made explicit. r2 (LEAN-29-1229.04-L171r2.json, sha256 6ac15217d7454f8c365822c3b2b42a16fa687bc4a42f28ac18fd0e149ae03e78, revision {of L171, r 2}, author-L171r2; not certified, not uploaded) added those reconciliations and narrowed 17206. Why the r2 HOLD: the same reviewer's delta recheck found a false statement of record: r2 said the older rows were listed for the open correction sweep under 'item (d)', a sweep item that exists on no atlas file (the coordinator's own working wording), and said 339 and 20120 were 'listed' when no atlas entry lists them; only 7771 and 7787 are flagged, by the L118 review. Ratings and the older-row descriptions were found right. The r3 change (revision {of L171, r 3}, author-L171r3, pin unchanged at KEYFLOWOS 0b865920e5): that wording is removed; rows 17204, 17208, 17209 and 17196 say the older rows conflict with the rating rule (each credits a clinical act or teaching) and are flagged in notes.correctionFlags (four entries); the L118 review (reviews/LEAN/REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json:24) is cited for 7771 and 7787 only, with no listing claim for 339 or 20120. Row 17206 credits only the coordinating record half (the professional as a contact, the covering note, the dated follow-up task; consulting and attending a case conference missing), closest same-rated row L075r2 7779. Ratings are unchanged. The same reviewer passed r3 (recursive script diff against r2: only batch and authorSession, revision, timing.r3Utc, notes.correctionFlags and notes.holdReview, and the four rows differ; no 'item (d)', 'correction sweep' or 'listed for' outside history). Rated for a physical medicine and rehabilitation physician owning a small private outpatient practice in Trinidad and Tobago using KEYFLOW as its non-clinical office system (author judgement, UNVERIFIED); a public hospital's own wards are held under point (d) of the L167r2 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE. No clinical datum enters KEYFLOW (D-395/D-396). Rated set: all 15 tasks (task_statements.csv:9221-9235), all Core. Gaps (from the r3 dossier): 0 covered; 2 partial (17206, 17205); 13 missing (17201, 17200, 17203, 17198, 17199, 17210, 17209, 17202, 17207, 17204, 17208, 17196, 17197). The r3 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L171r3, recorded as found. Following the r3 payload's own notes, the r2 HOLD review is kept as holdReview and the r1 PASS review as priorReview. Not a supersession: 29-1229.04 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the four unreconciled older partials; 17205 and 17206 not naming L116r2 1597 and L129r2 17224, optional as both differ in substance) were addressed in r2 and r3 or needed no fix, and stay in the r1 PASS review as backlog.",
+          "The r2 HOLD (a sweep 'item (d)' that exists on no atlas file, and 339 and 20120 called listed) was repaired in r3 and stays in the r2 HOLD review. No minor finding on r3."
+        ],
+        "correctionFlags": [
+          {
+            "row": "L075r2 7771 (29-1215.00, LEAN-29-1215.00-L075r2.json)",
+            "rated": "partial",
+            "conflict": "prescribe or administer treatment, therapy, medication or vaccination: credits a clinical act on the practice side (service booked and invoiced, supplies in stock)",
+            "alsoFlaggedBy": "reviews/LEAN/REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json:24 on atlas-coordination",
+            "bearsOn": [
+              "17204",
+              "17208",
+              "17209"
+            ]
+          },
+          {
+            "row": "L102 7787 (29-1216.00, LEAN-29-1216.00-L102.json)",
+            "rated": "partial",
+            "conflict": "prescribe or administer medication or therapy: credits a clinical act on the practice side (service booked and invoiced, medicines as products)",
+            "alsoFlaggedBy": "reviews/LEAN/REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json:24 on atlas-coordination",
+            "bearsOn": [
+              "17204",
+              "17208",
+              "17209"
+            ]
+          },
+          {
+            "row": "L074r2 339 (29-1041.00, LEAN-29-1041.00-L074r2.json)",
+            "rated": "partial",
+            "conflict": "prescribe, supply, fit and adjust eyeglasses, contact lenses and other vision aids: credits a clinical act on the retail supply of frames and lenses",
+            "bearsOn": [
+              "17209"
+            ]
+          },
+          {
+            "row": "L075r2 20120 (29-1215.00, LEAN-29-1215.00-L075r2.json)",
+            "rated": "partial",
+            "conflict": "train residents, medical students and other health care professionals: credits teaching on a member invite with narrow per-module access",
+            "bearsOn": [
+              "17196"
+            ]
+          }
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1229.04-L171-reviewer-sonnet-L171.json",
+          "result": "PASS",
+          "sha256": "5c6e3f2541a0df4288f9c4f49fef06f81fe984b011dbdccbe8bdbb19ae497005",
+          "payloadSha256": "9c452a8a89a9f22ed56c3935c0511e195eb653e387cac8302e10e72e69b41d41",
+          "branchPath": "reviews/LEAN/REVIEW-29-1229.04-L171-reviewer-sonnet-L171.json",
+          "driveFileId": "1zojqNL5MlzNd8q_JqfQoJm-F3oAD0kOS",
+          "receiptSha256": "8d47828c423de7e9b28ad3200307d9332afcd1d44bffa04e588c1337e12e4f52",
+          "receiptDriveFileId": "1UnGVF45XIfznl4bkD9mSFPvnJwXB5wbY",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 HOLD and the r3 PASS before certification"
+        },
+        "holdReview": {
+          "file": "REVIEW-29-1229.04-L171r2-reviewer-sonnet-L171.json",
+          "result": "HOLD",
+          "sha256": "cf74426d22b71c6fccf86db19beceae15a1c367bf81e808e91c6f771803ef618",
+          "payloadSha256": "6ac15217d7454f8c365822c3b2b42a16fa687bc4a42f28ac18fd0e149ae03e78",
+          "branchPath": "reviews/LEAN/REVIEW-29-1229.04-L171r2-reviewer-sonnet-L171.json",
+          "driveFileId": "1XeAAw44fNsgkubW7N0yijAwg8bRiocyo",
+          "receiptSha256": "cbfd8f36487608a979b403b63bc1fe0f90668f6905395a3f02bf195e11f2d396",
+          "receiptDriveFileId": "11at-g9TorbwDLZqVED1hNB5L8MG9Vmx9",
+          "round": "r2"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1229.04-L171r3-reviewer-sonnet-L171.json",
+          "result": "PASS",
+          "sha256": "7ee36aed9037e93fc64e68b9e398c2563cafd91dfff0a653bba9567dd36601ac",
+          "payloadSha256": "637f18631a1b29ae799a9a1b1fe634cba835df41dcca80124e14cf9854e36b5f"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L171-followups.json",
+    "sourceFile": "followups.json (batch folder L171; r1, stands)",
+    "sha256": "a66b6324c1950faa99e4680917f432572859559fcaf9ec0bf93b7d69d2b16218",
+    "driveFileId": "15JvQ5xcIYHzidzSoyW3lWebDQyFiPnpm",
+    "receiptSha256": "2460ca9e1987711c027fcfa89574b9b1ed6e8b050d11dddb78676c7c097ac7b2",
+    "receiptDriveFileId": "1HcohHIsoWbsoAXlJFL-cCixS7-TGAfIY",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "No new follow-up row and no amendment (rows [], amendsDrafts []). The r1 followups.json stands unchanged (sha256 a66b6324c1950faa99e4680917f432572859559fcaf9ec0bf93b7d69d2b16218, author-L171) and is recorded as LEAN-L171-followups.json; every review of this batch names it as followupsPayload. Cites are pinned to KEYFLOWOS commit 0b865920e5 (origin/main at writing, PR #587).",
+      "Older certified rows flagged as conflicting with the rating rule, recorded here for a future correction pass (not changed by this ledger): L075r2 7771 and L102 7787 (prescribing or administering, clinical acts; also flagged by reviews/LEAN/REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json:24), L074r2 339 (prescribing and supplying eyeglasses, a clinical act) and L075r2 20120 (training residents, teaching). L095r2 17800 is NOT flagged: it differs from 47-3014.00 row 13612 for a stated reason (its task also names maintaining and its partial rests on a calibration due date).",
+      "Superseded payload sha256: 47-3014.00 r1 41cbd608c621533a79fa2a8ccd5e90bd4fec838e13693e22ee13f45b4e4ba555; 29-1229.04 r1 9c452a8a89a9f22ed56c3935c0511e195eb653e387cac8302e10e72e69b41d41, r2 6ac15217d7454f8c365822c3b2b42a16fa687bc4a42f28ac18fd0e149ae03e78. The superseded dossiers were neither uploaded nor certified (the latest revision supersedes them)."
+    ]
+  },
+  "batchNotes": [
+    "Both occupations are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:747 and :462); tier B counts as tier A does in v1_leanCertified.",
+    "47-3014.00 is certified from r2 (r1 PASS kept as notes.priorReview). 29-1229.04 is certified from r3 (r1 PASS kept as notes.priorReview, r2 HOLD as notes.holdReview, the payload's notes.correctionFlags copied). All five reviews are kept in reviews/LEAN.",
+    "Authors: author-L171 (r1 payloads and followups.json), author-L171r2 (both r2 payloads) and author-L171r3 (the 29-1229.04 r3 payload), as each declares authorSession, recorded as found; reviewer reviewer-sonnet-L171 (claude-sonnet-5-5); recorder recorder-L171. No session is two of these.",
+    "47-3014.00: 11 rows (7 Core, 4 Supplemental); 0 covered, 0 partial, 11 missing; row 13612 reconciled with L095r2 17800, row 13615 names the L131 PERMIT-TO-WORK amendment. 29-1229.04: 15 Core rows; 0 covered, 2 partial (17206, 17205), 13 missing; rows 17204, 17208, 17209 and 17196 reconciled with L075r2 7771, L102 7787, L074r2 339 and L075r2 20120; 17206 credits only the coordinating record half. Ratings unchanged from r1. No clinical datum enters KEYFLOW (D-395/D-396).",
+    "No new follow-up row and no amendment (rows [], amendsDrafts []). The r1 followups.json stands unchanged (sha256 a66b6324c1950faa99e4680917f432572859559fcaf9ec0bf93b7d69d2b16218, author-L171) and is recorded as LEAN-L171-followups.json; every review of this batch names it as followupsPayload. Cites are pinned to KEYFLOWOS commit 0b865920e5 (origin/main at writing, PR #587).",
+    "Older certified rows flagged as conflicting with the rating rule, recorded here for a future correction pass (not changed by this ledger): L075r2 7771 and L102 7787 (prescribing or administering, clinical acts; also flagged by reviews/LEAN/REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json:24), L074r2 339 (prescribing and supplying eyeglasses, a clinical act) and L075r2 20120 (training residents, teaching). L095r2 17800 is NOT flagged: it differs from 47-3014.00 row 13612 for a stated reason (its task also names maintaining and its partial rests on a calibration due date).",
+    "Superseded payload sha256: 47-3014.00 r1 41cbd608c621533a79fa2a8ccd5e90bd4fec838e13693e22ee13f45b4e4ba555; 29-1229.04 r1 9c452a8a89a9f22ed56c3935c0511e195eb653e387cac8302e10e72e69b41d41, r2 6ac15217d7454f8c365822c3b2b42a16fa687bc4a42f28ac18fd0e149ae03e78. The superseded dossiers were neither uploaded nor certified (the latest revision supersedes them)."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 340,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261212-A185-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 342
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

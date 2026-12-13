@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L171",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.04-L171r3.json",
+  "sha256": "637f18631a1b29ae799a9a1b1fe634cba835df41dcca80124e14cf9854e36b5f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a66b6324c1950faa99e4680917f432572859559fcaf9ec0bf93b7d69d2b16218"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1229.04-L171r2-reviewer-sonnet-L171.json",
+  "sha256": "cf74426d22b71c6fccf86db19beceae15a1c367bf81e808e91c6f771803ef618",
+  "result": "HOLD"
+ },
+ "scope": "delta recheck of r3 against r2 by recursive script diff, focused on the r2 hold",
+ "result": "PASS",
+ "checked": "29-1229.04 r3: hash verified; lean_check LEAN_OK. Script diff r2 to r3 finds only: batch and authorSession suffix, revision (r, reason, changes, r2Payload), timing.r3Utc, notes.correctionFlags and notes.holdReview added, and changed product text in rows 17204, 17208, 17209 and 17196; all other rows, counts (0/2/13) and ratings identical. Searched the dossier text outside notes, revision and timing for 'item (d)', 'correction sweep' and 'listed for': no hit. Current claims in the four rows: 7771 and 7787 conflict with the rating rule and are flagged in notes.correctionFlags (present, four entries naming 7771, 7787, 339, 20120 with the rows they bear on); the L118 review at :24 flags 7771 and 7787 (true, read earlier on atlas-coordination); 339 and 20120 carry no sweep or L118 claim, matching the atlas record (not listed there). The remaining 'item (d)' text is only in notes.holdReview (labelled as my r2 HOLD with its payload and sha256), revision.reason and timing, all history.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "The r2 hold is fixed: no current claim states a sweep listing or a lettered item, and each flag claim matches the atlas record. History mentions are clearly labelled as the prior review.",
+   "fix": "none"
+  }
+ ]
+}

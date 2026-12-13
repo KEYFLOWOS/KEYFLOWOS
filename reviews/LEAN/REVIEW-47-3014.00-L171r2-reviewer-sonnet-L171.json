@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L171",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-3014.00-L171r2.json",
+  "sha256": "b5eb1f751b31db4d387b52f22504691aa2e5e57d649da10cbef627699c2a0f9f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a66b6324c1950faa99e4680917f432572859559fcaf9ec0bf93b7d69d2b16218"
+ },
+ "priorReview": {
+  "file": "REVIEW-47-3014.00-L171-reviewer-sonnet-L171.json",
+  "sha256": "efb20c9324261ff2b312b8dde8ffe4e64647c364bff618865a57bd122ba52d1c",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of r2 against r1 by recursive script diff, plus the cited older rows read in their own files",
+ "result": "PASS",
+ "checked": "47-3014.00 r2: hash verified; lean_check LEAN_OK. Script diff of r1 against r2 finds only: batch and authorSession suffix, added revision, notes and timing.r2Utc, one added passage in row 13612 product and one in row 13615 followUp; nothing else changed, 11 rows still all missing. Read L095r2 row 17800 in LEAN-47-4099.03-L095r2.json: partial, rests on an Equipment entry's expiry date as a calibration due date with the Upcoming expirations list, and its task names maintaining; the new sentence states exactly that and why 13612 (cleaning only) differs. Read the L131 amendment of FU-ATLAS-PERMIT-TO-WORK in lean-L131/followups-r2.json: lifting-operation type with lift plan (1) and rigging gear with examination date (2); 'scaffold' appears there only in its 0-line code search, as the r2 text says, and the link to a hoist lifting materials onto scaffold is marked author judgement. No 'item (d)' or correction-sweep wording in this dossier.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Both changes are true and rating-neutral; the earlier minors are resolved. No new claim needs a source.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L171",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1229.04-L171r2.json",
+  "sha256": "6ac15217d7454f8c365822c3b2b42a16fa687bc4a42f28ac18fd0e149ae03e78"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a66b6324c1950faa99e4680917f432572859559fcaf9ec0bf93b7d69d2b16218"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1229.04-L171-reviewer-sonnet-L171.json",
+  "sha256": "5c6e3f2541a0df4288f9c4f49fef06f81fe984b011dbdccbe8bdbb19ae497005",
+  "result": "PASS"
+ },
+ "scope": "delta recheck of r2 against r1 by recursive script diff, plus the cited older rows and the atlas record of the correction sweep",
+ "result": "HOLD",
+ "checked": "29-1229.04 r2: hash verified; lean_check LEAN_OK. Script diff finds only: batch and authorSession suffix, added revision, notes and timing.r2Utc, and added or reworded text in rows 17206, 17209, 17204, 17208 and 17196; nothing else changed, counts still 0/2/13, 17206 and 17205 still partial. 17206: now credits the coordinating record half only (contact, Gmail covering note, dated task), consulting and attending missing, and names L075r2 7779 as closest same-rated row; verified true. Older rows read: L075r2 7771 and L102 7787 are certified partial on the practice side, L074r2 339 partial on retail supply, L075r2 20120 partial on a member invite, as described. Atlas record searched with git grep for 'correction sweep' and 'item (d)': the sweep exists, and reviews/LEAN/REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json:24 lists L075r2 7771 and L102 7787 for it (true for those two); no atlas file contains 'item (d)', and no sweep entry lists L075r2 20120 or L074r2 339.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False statement of record: rows 17204, 17208 and 17209 say the older rows 'are listed for the open correction sweep (item (d): physical or clinical acts rated partial)', and row 17196 says L075r2 20120 'is listed for the open correction sweep (item (d)...)'. 'Item (d)' is not written anywhere on the atlas branch (it is a working list of the coordinator's session), and nothing on the branch lists 20120 or L074r2 339 for the sweep; only 7771 and 7787 are in the L118 review at :24. Row 17209 also says 7771, 7787 and 339 are listed, which holds for the first two only.",
+   "fix": "Drop 'item (d)' everywhere. Say only that the older row conflicts with the rating rule and is for correction; cite REVIEW-29-1218.00-L118-reviewer-sonnet-L118.json:24 for 7771 and 7787 only; for 339 and 20120 say they are not yet listed, or omit the listing claim."
+  },
+  {
+   "severity": "info",
+   "text": "The ratings themselves (all four rows missing, 17206 partial on the coordinating half) are right and the older-row descriptions are accurate; only the listing claim is wrong.",
+   "fix": "none"
+  }
+ ]
+}
