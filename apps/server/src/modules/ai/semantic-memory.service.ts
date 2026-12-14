@@ -208,6 +208,18 @@ export class SemanticMemoryService {
   }
 
   /**
+   * MEM-TEMPORAL-EMBED-DEDUP: deletes semantic embedding copies belonging to a specific
+   * `(businessId, sourceType, sourceId)` source before re-embedding or upon source deletion.
+   */
+  async deleteBySource(businessId: string, sourceType: string, sourceId: string): Promise<number> {
+    if (!businessId || !sourceType || !sourceId) return 0;
+    const deleted = await this.prisma.client.aiMemoryEmbedding.deleteMany({
+      where: { businessId, sourceType, sourceId },
+    });
+    return deleted.count;
+  }
+
+  /**
    * Whether a copy with this content of the AiMemory row `input` names is worth making: 'present' (the row already has
    * it), 'not_memory' (the row is a settings row: it has no copy) or 'missing'. A row that is gone or holds another
    * value answers 'missing' here; insert refuses its copy.

@@ -181,6 +181,27 @@ export interface MemoryRetrievalOptions {
    * so withheld items change nothing the reader sees (design 6.1).
    */
   readerContext?: MemoryReaderContext;
+  /**
+   * KeyAgentConfig.memoryScope wiring (`business | user | session`):
+   *   - 'business' (default): business-wide + personal memory allowed for reader
+   *   - 'user': restricts to memories attributed to `userId` / `readerContext.reader`
+   *   - 'session': restricts to memories matching `sessionId`
+   */
+  memoryScope?: 'business' | 'user' | 'session';
+  /** Active conversation/session ID used when memoryScope === 'session'. */
+  sessionId?: string;
+}
+
+export interface MemoryChannelDegradation {
+  readonly channel: string;
+  readonly error: string;
+}
+
+export interface MemoryRetrievalDiagnostics {
+  readonly fragments: MemoryFragment[];
+  readonly degradedChannels: readonly MemoryChannelDegradation[];
+  readonly complete: boolean;
+  readonly rankingEngine: 'E07_HYBRID_RRF' | 'RECENCY_CONFIDENCE';
 }
 
 /**
