@@ -75,6 +75,8 @@ export const EXEMPT = Object.freeze({
     'Test error-message string constant named CEILING ("You cannot grant more authority than your own"), not a numeric ceiling.',
   'apps/web/src/app/app/settings/team/page.tsx':
     'UI error-matching regex CEILING_REFUSAL for authority-ceiling refusal copy, not a gate debt ledger.',
+  'packages/shared/constitution/ONTOLOGY.json':
+    'Living Constitution compiled ontology graph (describes shrink-only architectural fitness functions in metadata, not a debt ledger).',
   'scripts/agent-memory/journey-census.mjs':
     'JOURNEY-STEP-CENSUS tool enforcing known_violations and rulings.rule3 in docs/reconstruction/journeys/JOURNEY-STEP-CENSUS.json (already measured by journeys.census_* in ledger-sizes.mjs).',
   'scripts/agent-memory/lib.mjs':

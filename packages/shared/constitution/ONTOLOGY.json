@@ -1,17 +1,17 @@
 {
  "schema": "peopleworks.lc.ontology.v1",
- "ownerDecision": "LC-D11 / LC-D33 / LC-D40",
+ "ownerDecision": "LC-D11 / LC-D33 / LC-D40 / LC-D56",
  "sources": {
   "C01": "bef648451304",
-  "C02": "f016acfe7998",
-  "C05": "5f13a1939ce9",
+  "C02": "4503ede9f147",
+  "C05": "51dd0ebb8e3f",
   "C08": "7ba2841c42cd",
   "kwmVerbs": "954c3c465c1b2ae99dd4fd92512bafb74ad148f3a577ef536a9a190288c5166d"
  },
  "summary": {
-  "layers": 6,
-  "nodeCount": 268,
-  "edgeCount": 235,
+  "layers": 8,
+  "nodeCount": 314,
+  "edgeCount": 239,
   "truthClasses": 9,
   "canonicalConcepts": 42,
   "prohibitedSynonyms": 6,
@@ -26,7 +26,12 @@
   "cognitionAxes": 4,
   "maturityStages": 7,
   "computationalMechanisms": 12,
-  "fiveWayAccounting": 5
+  "fiveWayAccounting": 5,
+  "sweDomains": 20,
+  "fitnessFunctions": 12,
+  "bioCoherenceLaws": 4,
+  "icmLayers": 5,
+  "icmForms": 5
  },
  "layers": {
   "epistemic": {
@@ -2095,6 +2100,299 @@
     }
    ],
    "sourceChapter": "C01.10"
+  },
+  "architecturalGenome": {
+   "governingPrinciple": "Use structure to guide intelligence (ICM), intelligence to resolve uncertainty (M11), and deterministic code to enforce everything that can be formally specified (M01-M10 + 20 SWE Domains).",
+   "sweDomains": [
+    {
+     "id": "SWE:D01",
+     "num": 1,
+     "name": "Organisation",
+     "concepts": "files, folders, naming conventions, directory trees"
+    },
+    {
+     "id": "SWE:D02",
+     "num": 2,
+     "name": "Modularity",
+     "concepts": "modules, packages, components, encapsulation"
+    },
+    {
+     "id": "SWE:D03",
+     "num": 3,
+     "name": "Architecture",
+     "concepts": "layers, boundaries, kernels, domains"
+    },
+    {
+     "id": "SWE:D04",
+     "num": 4,
+     "name": "Relationships",
+     "concepts": "dependencies, coupling, cohesion, dependency graphs"
+    },
+    {
+     "id": "SWE:D05",
+     "num": 5,
+     "name": "Abstraction",
+     "concepts": "interfaces, inheritance, composition, polymorphism"
+    },
+    {
+     "id": "SWE:D06",
+     "num": 6,
+     "name": "Data",
+     "concepts": "schemas, entities, relationships, normalisation"
+    },
+    {
+     "id": "SWE:D07",
+     "num": 7,
+     "name": "Logic",
+     "concepts": "functions, conditions, algorithms, decision trees"
+    },
+    {
+     "id": "SWE:D08",
+     "num": 8,
+     "name": "State",
+     "concepts": "state machines, transitions, lifecycle management"
+    },
+    {
+     "id": "SWE:D09",
+     "num": 9,
+     "name": "Communication",
+     "concepts": "APIs, events, messages, protocols"
+    },
+    {
+     "id": "SWE:D10",
+     "num": 10,
+     "name": "Execution",
+     "concepts": "processes, threads, queues, concurrency"
+    },
+    {
+     "id": "SWE:D11",
+     "num": 11,
+     "name": "Scalability",
+     "concepts": "horizontal/vertical scaling, partitioning, 12 scale axes"
+    },
+    {
+     "id": "SWE:D12",
+     "num": 12,
+     "name": "Performance",
+     "concepts": "caching, indexing, latency, resource optimisation"
+    },
+    {
+     "id": "SWE:D13",
+     "num": 13,
+     "name": "Reliability",
+     "concepts": "fault tolerance, recovery, redundancy"
+    },
+    {
+     "id": "SWE:D14",
+     "num": 14,
+     "name": "Security",
+     "concepts": "authentication, authorisation, isolation, permissions"
+    },
+    {
+     "id": "SWE:D15",
+     "num": 15,
+     "name": "Validation",
+     "concepts": "types, schemas, constraints, invariants"
+    },
+    {
+     "id": "SWE:D16",
+     "num": 16,
+     "name": "Testing",
+     "concepts": "unit, integration, regression, end-to-end testing"
+    },
+    {
+     "id": "SWE:D17",
+     "num": 17,
+     "name": "Observability",
+     "concepts": "logs, metrics, traces, auditing"
+    },
+    {
+     "id": "SWE:D18",
+     "num": 18,
+     "name": "Evolution",
+     "concepts": "versioning, migrations, refactoring, compatibility"
+    },
+    {
+     "id": "SWE:D19",
+     "num": 19,
+     "name": "Governance",
+     "concepts": "policies, enforcement, ownership, compliance"
+    },
+    {
+     "id": "SWE:D20",
+     "num": 20,
+     "name": "Intelligence",
+     "concepts": "reasoning, planning, memory, orchestration, evaluation"
+    }
+   ],
+   "fitnessFunctions": [
+    {
+     "id": "FIT:01",
+     "principle": "No circular dependencies",
+     "mechanism": "Automated Tarjan SCC dependency graph ratchet (ARCH-DAG-02)"
+    },
+    {
+     "id": "FIT:02",
+     "principle": "Domain isolation",
+     "mechanism": "Import boundary restrictions & ADR-0001 cortex import guard"
+    },
+    {
+     "id": "FIT:03",
+     "principle": "No unauthorised access",
+     "mechanism": "Global default-deny AuthGuard, ModuleScopeGuard & 347-table PostgreSQL RLS"
+    },
+    {
+     "id": "FIT:04",
+     "principle": "No invalid states",
+     "mechanism": "State machines, DB constraints & Decimal(18,4) money columns"
+    },
+    {
+     "id": "FIT:05",
+     "principle": "No duplicate execution",
+     "mechanism": "KeyActionBoundaryService idempotency keys & uniqueness constraints"
+    },
+    {
+     "id": "FIT:06",
+     "principle": "No undocumented public interfaces",
+     "mechanism": "DTO contract validation & env-documented.spec.ts"
+    },
+    {
+     "id": "FIT:07",
+     "principle": "No incompatible updates",
+     "mechanism": "API compatibility & typed contract tests"
+    },
+    {
+     "id": "FIT:08",
+     "principle": "No untraceable changes",
+     "mechanism": "Git history, LC-D42 merge receipts & immutable audit logs"
+    },
+    {
+     "id": "FIT:09",
+     "principle": "No conflicting agent writes",
+     "mechanism": "Lane isolation, sync_push.sh, leases & GitHub Merge Queue"
+    },
+    {
+     "id": "FIT:10",
+     "principle": "No false greens",
+     "mechanism": "Negative controls, ci-verdict.spec.mjs & non-vacuous eval harness"
+    },
+    {
+     "id": "FIT:11",
+     "principle": "No silent architectural degradation",
+     "mechanism": "100+ shrink-only monotonic ratchets & RR-ARCH-SCAN-CI"
+    },
+    {
+     "id": "FIT:12",
+     "principle": "No unverified deployment",
+     "mechanism": "Mandatory CI/CD admission gates & human-only production deploy (D-239/D-240)"
+    }
+   ],
+   "bioCoherenceLaws": [
+    {
+     "id": "COHERE:DNA",
+     "analogy": "DNA & Epigenetics",
+     "softwareMechanism": "Immutable canonical genome (ONTOLOGY + RULES-LEDGER) + O(1) lazy expression + write-time CI proofreading"
+    },
+    {
+     "id": "COHERE:CIRCUIT",
+     "analogy": "Electrical Circuits & Reflexes",
+     "softwareMechanism": "Insulated unidirectional DAG + typed Event Bus + millisecond zero-AI reflexes (M01-M10) + Action Boundary fuses"
+    },
+    {
+     "id": "COHERE:OPTICS",
+     "analogy": "Light & Optical Coherence",
+     "softwareMechanism": "Phase-locked Single Source of Truth + O(1) compiled SYSTEM-GRAPH.json + tenant-isolated RLS channels"
+    },
+    {
+     "id": "COHERE:HOMEOSTASIS",
+     "analogy": "Cybernetic Homeostasis",
+     "softwareMechanism": "Live proprioception (/admin/ops + RR-ARCH-SCAN-CI) + immune negative controls + closed-loop drift repair"
+    }
+   ],
+   "scalabilityAxes": [
+    "Computational",
+    "Data",
+    "Functional",
+    "Structural",
+    "Organisational",
+    "Agentic",
+    "Industrial",
+    "Geographic",
+    "Cognitive",
+    "Operational",
+    "Economic",
+    "Temporal"
+   ],
+   "sourceChapter": "C05.14"
+  },
+  "contextEngineering": {
+   "methodology": "Interpretable Context Methodology (ICM, arXiv:2603.16021) extended with KEYFLOWOS executable constitutional enforcement (LC-D56b)",
+   "icmLayers": [
+    {
+     "id": "ICM:L0",
+     "level": 0,
+     "name": "Identity",
+     "function": "Project purpose, authority precedence, and stateless agent orientation"
+    },
+    {
+     "id": "ICM:L1",
+     "level": 1,
+     "name": "Routing",
+     "function": "O(1) deterministic routing to only relevant domains, modules, tools, and rules"
+    },
+    {
+     "id": "ICM:L2",
+     "level": 2,
+     "name": "Stage Contracts",
+     "function": "Validated machine-readable inputs, outputs, authority class, and RED->GREEN acceptance criteria"
+    },
+    {
+     "id": "ICM:L3",
+     "level": 3,
+     "name": "References",
+     "function": "Progressive-disclosure knowledge bundles, standards, and ontology references"
+    },
+    {
+     "id": "ICM:L4",
+     "level": 4,
+     "name": "Working Artifacts",
+     "function": "Typed, versioned, SHA-256 hash-verified persistent artifacts and edit surfaces"
+    }
+   ],
+   "structuralForms": [
+    {
+     "id": "ICM-FORM:PIPELINE",
+     "name": "Pipeline",
+     "meaning": "Sequential stage-contracted operations (e.g. R&D -> RED test -> implementation -> LC-D42 merge)"
+    },
+    {
+     "id": "ICM-FORM:UMBRELLA",
+     "name": "Umbrella",
+     "meaning": "Parent structure coordinating independent non-overlapping lanes (Product, Atlas, Constitution)"
+    },
+    {
+     "id": "ICM-FORM:RECORD_LIBRARY",
+     "name": "Record Library",
+     "meaning": "Structured indexed collections (businesses, 2,211 Workforce Atlas occupations, receipts)"
+    },
+    {
+     "id": "ICM-FORM:KNOWLEDGE_BUNDLE",
+     "name": "Knowledge Bundle",
+     "meaning": "Reusable compiled rules, research dossiers, and operating principles (Living Constitution)"
+    },
+    {
+     "id": "ICM-FORM:CONTEXT_MAP",
+     "name": "Context Map",
+     "meaning": "Machine-readable network of dependencies, blast radius, and responsibilities (SYSTEM-GRAPH + ONTOLOGY)"
+    }
+   ],
+   "antiShelfDispositions": [
+    "ALREADY_IN_CODE",
+    "PROMOTE_TO_CODE_NOW",
+    "DEFERRED_POST_V1",
+    "METAPHOR_ONLY"
+   ],
+   "sourceChapter": "C05.14"
   }
  },
  "graph": {
@@ -4242,6 +4540,374 @@
     "label": "new_work_created",
     "truthClass": "LC",
     "sourceChapter": "C01.10"
+   },
+   {
+    "id": "SWE:D01",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Organisation",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D02",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Modularity",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D03",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Architecture",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D04",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Relationships",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D05",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Abstraction",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D06",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Data",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D07",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Logic",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D08",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "State",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D09",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Communication",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D10",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Execution",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D11",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Scalability",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D12",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Performance",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D13",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Reliability",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D14",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Security",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D15",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Validation",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D16",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Testing",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D17",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Observability",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D18",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Evolution",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D19",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Governance",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "SWE:D20",
+    "kind": "swe_domain",
+    "layer": "architecturalGenome",
+    "label": "Intelligence",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:01",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No circular dependencies",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:02",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "Domain isolation",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:03",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No unauthorised access",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:04",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No invalid states",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:05",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No duplicate execution",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:06",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No undocumented public interfaces",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:07",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No incompatible updates",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:08",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No untraceable changes",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:09",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No conflicting agent writes",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:10",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No false greens",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:11",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No silent architectural degradation",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "FIT:12",
+    "kind": "fitness_function",
+    "layer": "architecturalGenome",
+    "label": "No unverified deployment",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "COHERE:DNA",
+    "kind": "bio_coherence_law",
+    "layer": "architecturalGenome",
+    "label": "DNA & Epigenetics",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "COHERE:CIRCUIT",
+    "kind": "bio_coherence_law",
+    "layer": "architecturalGenome",
+    "label": "Electrical Circuits & Reflexes",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "COHERE:OPTICS",
+    "kind": "bio_coherence_law",
+    "layer": "architecturalGenome",
+    "label": "Light & Optical Coherence",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "COHERE:HOMEOSTASIS",
+    "kind": "bio_coherence_law",
+    "layer": "architecturalGenome",
+    "label": "Cybernetic Homeostasis",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM:L0",
+    "kind": "icm_layer",
+    "layer": "contextEngineering",
+    "label": "Identity",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM:L1",
+    "kind": "icm_layer",
+    "layer": "contextEngineering",
+    "label": "Routing",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM:L2",
+    "kind": "icm_layer",
+    "layer": "contextEngineering",
+    "label": "Stage Contracts",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM:L3",
+    "kind": "icm_layer",
+    "layer": "contextEngineering",
+    "label": "References",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM:L4",
+    "kind": "icm_layer",
+    "layer": "contextEngineering",
+    "label": "Working Artifacts",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM-FORM:PIPELINE",
+    "kind": "icm_form",
+    "layer": "contextEngineering",
+    "label": "Pipeline",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM-FORM:UMBRELLA",
+    "kind": "icm_form",
+    "layer": "contextEngineering",
+    "label": "Umbrella",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM-FORM:RECORD_LIBRARY",
+    "kind": "icm_form",
+    "layer": "contextEngineering",
+    "label": "Record Library",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM-FORM:KNOWLEDGE_BUNDLE",
+    "kind": "icm_form",
+    "layer": "contextEngineering",
+    "label": "Knowledge Bundle",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "id": "ICM-FORM:CONTEXT_MAP",
+    "kind": "icm_form",
+    "layer": "contextEngineering",
+    "label": "Context Map",
+    "truthClass": "LC",
+    "sourceChapter": "C05.14"
    }
   ],
   "edges": [
@@ -5654,6 +6320,30 @@
     "rel": "ESCALATES_TO",
     "to": "MECH:M12",
     "sourceChapter": "C01.10"
+   },
+   {
+    "from": "ICM:L0",
+    "rel": "ROUTES_TO_LAYER",
+    "to": "ICM:L1",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "from": "ICM:L1",
+    "rel": "ROUTES_TO_LAYER",
+    "to": "ICM:L2",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "from": "ICM:L2",
+    "rel": "ROUTES_TO_LAYER",
+    "to": "ICM:L3",
+    "sourceChapter": "C05.14"
+   },
+   {
+    "from": "ICM:L3",
+    "rel": "ROUTES_TO_LAYER",
+    "to": "ICM:L4",
+    "sourceChapter": "C05.14"
    }
   ]
  }

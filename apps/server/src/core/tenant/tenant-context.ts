@@ -34,6 +34,19 @@ export function runForTenant<T>(businessId: string, fn: () => T): T {
   return tenantStorage.run({ businessId, userId: undefined }, fn);
 }
 
+/**
+ * Run explicitly platform-global background work (tables with NO `businessId`
+ * column, such as GDPR `RiscEvent` retention purge) with any ambient tenant
+ * AsyncLocalStorage cleared so it can never accidentally inherit another
+ * tenant's scope. Fails closed if `reason` is empty or whitespace-only.
+ */
+export function runPlatformSystemJob<T>(reason: string, fn: () => T): T {
+  if (typeof reason !== 'string' || reason.trim().length === 0) {
+    throw new Error('runPlatformSystemJob requires a non-empty platform-global reason');
+  }
+  return tenantStorage.exit(fn);
+}
+
 export function getCurrentBusinessId(): string | undefined {
   return tenantStorage.getStore()?.businessId;
 }

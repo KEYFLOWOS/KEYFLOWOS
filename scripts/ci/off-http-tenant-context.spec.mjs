@@ -39,7 +39,7 @@ export function isUnscopedOffHttpPrismaSource(source) {
   const code = stripJsComments(source);
   const hasOffHttpEntry = /@OnEvent\(|@Cron\(|@Interval\(/.test(code);
   const accessesPrisma = /\.prisma\b|prisma\.client\b/.test(code);
-  const wrapsTenantContext = /runForTenant\(|runWithTenant\(|withTenantRlsContext\(/.test(code);
+  const wrapsTenantContext = /runForTenant\(|runWithTenant\(|withTenantRlsContext\(|runPlatformSystemJob\(/.test(code);
   return hasOffHttpEntry && accessesPrisma && !wrapsTenantContext;
 }
 
@@ -64,7 +64,7 @@ test("EG-024 (R4): no new off-HTTP @OnEvent/@Cron/@Interval Prisma files without
   assert.deepEqual(
     newOffenders,
     [],
-    `EG-024 violation: new off-HTTP Prisma handler(s) missing runForTenant()/runWithTenant()/withTenantRlsContext(): ${newOffenders.join(", ")}`,
+    `EG-024 violation: new off-HTTP Prisma handler(s) missing runForTenant()/runWithTenant()/withTenantRlsContext()/runPlatformSystemJob(): ${newOffenders.join(", ")}`,
   );
 
   // Ensure baseline stays honest and shrinks as files are migrated (no stale entries).
@@ -76,7 +76,7 @@ test("EG-024 (R4): no new off-HTTP @OnEvent/@Cron/@Interval Prisma files without
   );
 });
 
-test("EG-024 (R4) negative controls: flags unscoped off-HTTP Prisma handler and permits runForTenant/withTenantRlsContext", () => {
+test("EG-024 (R4) negative controls: flags unscoped off-HTTP Prisma handler and permits runForTenant/withTenantRlsContext/runPlatformSystemJob", () => {
   const bad = `
     @Injectable()
     export class ExampleListener {
@@ -106,7 +106,17 @@ test("EG-024 (R4) negative controls: flags unscoped off-HTTP Prisma handler and 
       }
     }
   `;
+  const goodGlobal = `
+    @Injectable()
+    export class GlobalGdprCron {
+      @Cron('0 3 * * *')
+      async purge() {
+        return runPlatformSystemJob('platform-global purge', () => this.prisma.client.riscEvent.deleteMany());
+      }
+    }
+  `;
   assert.equal(isUnscopedOffHttpPrismaSource(bad), true);
   assert.equal(isUnscopedOffHttpPrismaSource(goodAls), false);
   assert.equal(isUnscopedOffHttpPrismaSource(goodRls), false);
+  assert.equal(isUnscopedOffHttpPrismaSource(goodGlobal), false);
 });

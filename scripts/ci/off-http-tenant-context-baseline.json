@@ -2,7 +2,5 @@
   "schema": "peopleworks.lc.off-http-tenant-context-baseline.v1",
   "ownerDecision": "LC-D41",
   "rule": "EG-024 (R4): shrink-only baseline of @OnEvent/@Cron/@Interval files accessing Prisma outside runForTenant/runWithTenant/withTenantRlsContext",
-  "unscopedOffHttpPrismaFiles": [
-    "apps/server/src/modules/risc/risc-retention.service.ts"
-  ]
+  "unscopedOffHttpPrismaFiles": []
 }

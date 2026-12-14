@@ -14,6 +14,7 @@ import { ForbiddenException } from '@nestjs/common';
 import {
   runForTenant,
   runWithTenant,
+  runPlatformSystemJob,
   getTenantContext,
   getCurrentBusinessId,
   getCurrentUserId,
@@ -118,6 +119,17 @@ describe('runForTenant: AsyncLocalStorage tenant scope without user attribution'
       expect(fn).not.toHaveBeenCalled();
       expect(getTenantContext()).toBeUndefined();
     }
+  });
+
+  it('runPlatformSystemJob exits any ambient tenant context and fails closed on empty reason', () => {
+    expect(() => runPlatformSystemJob('', () => 'nope')).toThrow(/non-empty platform-global reason/);
+    expect(() => runPlatformSystemJob('   ', () => 'nope')).toThrow(/non-empty platform-global reason/);
+    runWithTenant(BIZ_A, USER_1, () => {
+      expect(getCurrentBusinessId()).toBe(BIZ_A);
+      const inner = runPlatformSystemJob('global GDPR purge', () => getTenantContext());
+      expect(inner).toBeUndefined();
+      expect(getCurrentBusinessId()).toBe(BIZ_A);
+    });
   });
 });
 
