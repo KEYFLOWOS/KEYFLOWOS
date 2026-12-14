@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L174",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1031.00-L174r2.json",
+  "sha256": "f5129add9f3abcf9c3772e2b7fc9175f85d15133718aa2394357e1f882064d83"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "52f1bc74900afe5a431159cf3620576b3af7cbdffe21f89f8046551e97f1513c"
+ },
+ "delta": {
+  "priorReview": "REVIEW-29-1031.00-L174-reviewer-sonnet-L174.json",
+  "sha256": "ceb517afc7c341076fe0888de78ca435ba13916caf6a2dc6bcb3e458587fdfeb"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 29-1031.00 r2 against r1. Payload sha256 f5129add... matched the coordinator's; r1 0bb124bc... confirmed in revision.r1Payload. Scripted deep diff of r1 and r2: exactly three differences, the derivedFrom text and the added notes.priorReview, revision and timing.r2; no row, rating, duty, roleAccess, approval, ownedEvents or licensing field changed. revision.changes lists all of them. derivedFrom no longer says L173 is under review; it says L173 was certified as L173r2 in ledger A188 (CL-LEAN-20261214-A188-r1.json) and gives LEAN-29-1122.01-L173r2.json sha256 179105ff... and LEAN-29-1141.04-L173r2.json sha256 28270e3a...; both hashes match the ledger entries and the files in lean-L173 by sha256sum. It still says L173 was read for framing, with no row relying on it, which is true. No new path:line cite was added. The pin d7530ee8bb resolves to d7530ee8bb9d56685f8109a0bc223e89dc2595f1 as revision.reason states. lean_check --onet (pinned O*NET 31.0 folder) LEAN_OK; lane_check LANE_OK. notes.priorReview hash matches my r1 review.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Stale status resolved in the dossier. followups.json (unchanged, 52f1bc74...) still says L173 'is under review and is not relied on'. I treat that as a note, not a hold: it was true when written, the file only says L173 is not relied on (still true), no row depends on it, and the brief holds only for wrong facts, false product claims or missing fields.",
+   "fix": "Optional: refresh the wording if followups.json is ever revised."
+  }
+ ]
+}

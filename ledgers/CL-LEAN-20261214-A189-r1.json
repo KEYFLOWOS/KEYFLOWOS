@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A189-r1",
+  "ledgerSequence": "A189",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T04:58:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D57c (decisions/AG-OWNER-DECISION-20261214-D57-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L174",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "17-2199.03",
+    "29-1031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "17-2199.03",
+      "title": "Energy Engineers, Except Wind and Solar",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L174",
+      "authorBatch": "L174",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-17-2199.03-L174r2.json",
+        "sha256": "6c5313366244ca0c8f18ce5aea0763bec8e225763fc863f16ae30385e808e222",
+        "bytes": 79764,
+        "driveFileId": "1mhXnG72mRQBvn8dlTZiHOaKKyQS1nCJH",
+        "receiptFile": "LEAN-17-2199.03-L174r2-receipt.json",
+        "receiptSha256": "07ac08c8d4c67f55f1fbacb59edcb444a2011c8a9a40636b181ebbb0f35d215f",
+        "receiptDriveFileId": "1C5ldPx4l_X85EiKBDS1llnFE7Ac7Szsh"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L174",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-17-2199.03-L174r2-reviewer-sonnet-L174.json",
+        "sha256": "debe82ca49b80d3ce5813e0ec8747eb74f6ea8d9e9c0724906ad9200ab6095cc",
+        "branchPath": "reviews/LEAN/REVIEW-17-2199.03-L174r2-reviewer-sonnet-L174.json",
+        "driveFileId": "14j6gwYANtgGv_kMTb5sC3y6HYYJROqn4",
+        "receiptSha256": "f4167f31e57e1ed165fad18c11121246af692dfed14e1b961af16d2f8cf937ae",
+        "receiptDriveFileId": "1haXgyi3CAN-xQFpvFwTLWiVcsd9ci4jD",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.6, relevance.csv:181), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-17-2199.03-L174.json, sha256 93e8494604da07a2b05a128b3997f2d621658beb4d2b94c10bc7a23ea63ac3be, by author-L174, not certified and not uploaded) passed review first time with three minor findings. Why r2: the r1 review's minors that the Reports tab list in row 18159 lacked 'including' (it said the v1 Reports page charts 'the business's own revenue and expenses', an incomplete list written as complete; REPORT_TABS also has Executive Summary, Profit & Loss, Cash Flow Forecast and others) and that row 18150 omitted two existing drafts holding part of a client's systems record. The r2 change (revision {of L174, r 2}, author-L174): row 18159 says 'the business's own figures, including revenue and expenses' (report-types.ts:14, cite unchanged); row 18150's followUp names the L075 amendment of research draft FU-ATLAS-WORK-ORDER (lean-L075/followups-r2.json) and the L056 amendment of L003 FU-ATLAS-EQUIPMENT-REGISTER (lean-L056/followups.json) as referenced. The pin is kept at KEYFLOWOS d7530ee8bb and every claim is true there; origin/main has moved to 3b661bb, where industry-templates.ts adds templates and moves the matcher lines, which revision.reason states (the reviewer's third, drift minor). Ratings and counts unchanged. The same reviewer rechecked r2 as a delta (scripted deep diff against r1: exactly the two row edits plus notes.priorReview, revision and timing.r2; both named amendments confirmed in their files; no new cite; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. Rated for an energy engineer who owns or works in a small private energy consultancy in Trinidad and Tobago that audits buildings and small industrial sites for private clients, models and verifies savings, and manages small retrofit projects carried out by contractors (author judgement; practice mix UNVERIFIED); a public body's own energy programme goes to L033 FU-ATLAS-PUBLIC-BODY-SCOPE and the utility is not presumed a v1 customer; no energy code, standard, utility rule, licensing body or regulator is named. Rated set: all 21 tasks (task_statements.csv:3646-3666): 18 Core and 3 Supplemental (20863, 18165, 18149). Gaps (from the r2 dossier): 0 covered; 2 partial (20861, 18151); 19 missing (20854, 20859, 18156, 20856, 20855, 18159, 18166, 20857, 18148, 20858, 20860, 18150, 20862, 18157, 20864, 19648, 20863, 18165, 18149). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L174 (the same session that wrote r1), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 17-2199.03 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the Reports list in row 18159 stated as complete; row 18150 not naming the L075 WORK-ORDER and L056 EQUIPMENT-REGISTER amendments) were repaired in r2; its drift minor (origin/main 3b661bb moves the industry-templates.ts matcher lines and changes the 'energy audit' replay) is stated in revision.reason with the pin d7530ee8bb kept on purpose. All stay in the r1 PASS review as backlog.",
+          "Reviewer note on r2: all three r1 minors resolved or kept as stated; followups.json is byte-identical and its two amendments, reviewed in r1, are unaffected. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-17-2199.03-L174-reviewer-sonnet-L174.json",
+          "result": "PASS",
+          "sha256": "6dbfb4b880e6a84475b913855726c205091fdd26b0ac70cdecd139529d323ba3",
+          "payloadSha256": "93e8494604da07a2b05a128b3997f2d621658beb4d2b94c10bc7a23ea63ac3be",
+          "branchPath": "reviews/LEAN/REVIEW-17-2199.03-L174-reviewer-sonnet-L174.json",
+          "driveFileId": "1EphVqt-Hlsjpewo6XG_r88BrZWXuEadg",
+          "receiptSha256": "7c2828a93706d11dc1e33f9f7f95b70744d0dab7b37bc3bb104b03b1a1a0a06f",
+          "receiptDriveFileId": "1KaEOf39hF2e8jj06XhozO8l0bu-X_S9f",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-17-2199.03-L174r2-reviewer-sonnet-L174.json",
+          "result": "PASS",
+          "sha256": "debe82ca49b80d3ce5813e0ec8747eb74f6ea8d9e9c0724906ad9200ab6095cc",
+          "payloadSha256": "6c5313366244ca0c8f18ce5aea0763bec8e225763fc863f16ae30385e808e222"
+        }
+      }
+    },
+    {
+      "id": "29-1031.00",
+      "title": "Dietitians and Nutritionists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L174",
+      "authorBatch": "L174",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-1031.00-L174r2.json",
+        "sha256": "f5129add9f3abcf9c3772e2b7fc9175f85d15133718aa2394357e1f882064d83",
+        "bytes": 107151,
+        "driveFileId": "1GMKHwEa6r7xUcxYTDyP8xPixn9LWV54s",
+        "receiptFile": "LEAN-29-1031.00-L174r2-receipt.json",
+        "receiptSha256": "9014e17fa979ec76d0a1740e932afcc0df57eb0598cb0aa1898029052026e5ad",
+        "receiptDriveFileId": "1XSFCKZJ27O0tY50B3AwxB85pBLKlrNBl"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L174",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1031.00-L174r2-reviewer-sonnet-L174.json",
+        "sha256": "6812e4f5d452d9b76872da2ad87ed37d62ef0c4395e47a9492f925e6cedad7b5",
+        "branchPath": "reviews/LEAN/REVIEW-29-1031.00-L174r2-reviewer-sonnet-L174.json",
+        "driveFileId": "1VemX_JIMwvb98JnPFLeNYkaWeEb4cqyE",
+        "receiptSha256": "ad17bd656e9c6c694682e9b64637f6c873f31724c24d7a161a9b42daa85d91c6",
+        "receiptDriveFileId": "1-671lcXWQYjkj4NWNqEhKSyGUsWZSuNG",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.6, relevance.csv:419), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-29-1031.00-L174.json, sha256 0bb124bcffec49ab21f51eb0a74313b4e4364e83835bb7b8f4bc617f298d63b8, by author-L174, not certified and not uploaded) passed review first time with three minor findings. Why r2: the r1 review's minor that derivedFrom called batch L173 'still under review' though ledger A188 (CL-LEAN-20261214-A188-r1.json) had certified L173r2 before this dossier's span ended. The r2 change (revision {of L174, r 2}, author-L174, pin unchanged at KEYFLOWOS d7530ee8bb): derivedFrom cites L173r2 as certified in A188 with both payload hashes (LEAN-29-1122.01-L173r2.json 179105ffc4e92b9f5d68760a2163f53101d8a3b5c03cdb2b1de4a2996a2aa037, LEAN-29-1141.04-L173r2.json 28270e3affd1f8a332b22bc2971f488d6b4e9114616a80f0c99436351e623113), still read for framing with no row relying on it. Ratings and counts unchanged; the reviewer's optional minors (the matcher drift on origin/main 3b661bb, with every replay result unchanged; the seeded Fitness 'Nutrition Consultation' service name not being neutral) produced no row change. The same reviewer rechecked r2 as a delta (scripted deep diff against r1: exactly the derivedFrom text plus notes.priorReview, revision and timing.r2; both L173r2 hashes matched the A188 entries; no new cite; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. Rated for a dietitian or nutritionist who owns or works in a small private nutrition and dietetics practice in Trinidad and Tobago using KEYFLOW as its non-clinical office system (author judgement; practice shape and payer mix UNVERIFIED): scope is private practices and clinics without patient health data (LC-D57c), and no clinical datum enters KEYFLOW (D-395, D-396 (1), docs/reconstruction/BUILD-MAP-001.md:1400-1401); public hospitals go to the L167 point (d) of L033 FU-ATLAS-PUBLIC-BODY-SCOPE and state schools to the L073 amendment of L068 FU-ATLAS-STUDENT-RECORD; no law, board or standard is named. Rated set: all 28 tasks (task_statements.csv:8378-8405): 13 Core and 15 Supplemental. Gaps (from the r2 dossier): 0 covered; 6 partial (327, 322, 324, 320, 323, 334); 22 missing (314, 23913, 317, 316, 23914, 315, 23915, 23916, 330, 331, 333, 325, 332, 326, 318, 321, 329, 328, 23917, 319, 335, 336). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L174 (the same session that wrote r1), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor on r1 (derivedFrom calling L173 under review) was repaired in r2 and stays in the r1 PASS review as backlog; its two optional minors (the industry-templates.ts drift on origin/main 3b661bb, all replay results unchanged; one clause that the seeded Fitness 'Nutrition Consultation' name is not neutral) produced no row change.",
+          "Reviewer note on r2, left open and not a finding: followups.json (unchanged, sha256 52f1bc74...) still says L173 'is under review and is not relied on'; it was true when written, no row depends on it, and the reviewer treated it as a note (optional refresh if followups.json is ever revised). No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1031.00-L174-reviewer-sonnet-L174.json",
+          "result": "PASS",
+          "sha256": "ceb517afc7c341076fe0888de78ca435ba13916caf6a2dc6bcb3e458587fdfeb",
+          "payloadSha256": "0bb124bcffec49ab21f51eb0a74313b4e4364e83835bb7b8f4bc617f298d63b8",
+          "branchPath": "reviews/LEAN/REVIEW-29-1031.00-L174-reviewer-sonnet-L174.json",
+          "driveFileId": "1vsfJnOFZa0unVHaVx4DsEkZD0zYg5v6_",
+          "receiptSha256": "ced0ca7f3929c00105f22bb51c0b3b54d0359f2250a13fee6252f7a4337e970f",
+          "receiptDriveFileId": "1LaTWImHxb6guxp4sBh__pij-rwZvOYHz",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1031.00-L174r2-reviewer-sonnet-L174.json",
+          "result": "PASS",
+          "sha256": "6812e4f5d452d9b76872da2ad87ed37d62ef0c4395e47a9492f925e6cedad7b5",
+          "payloadSha256": "f5129add9f3abcf9c3772e2b7fc9175f85d15133718aa2394357e1f882064d83"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L174-followups.json",
+    "sourceFile": "followups.json (batch folder L174; no followups-r2.json)",
+    "sha256": "52f1bc74900afe5a431159cf3620576b3af7cbdffe21f89f8046551e97f1513c",
+    "driveFileId": "1h6TVA-QPUYKN9PlcVax9MobuJoI2cDOe",
+    "receiptSha256": "335f483c55c1fabb31876addff747dd26a79bb2f42ffbd44b3194f0a7bfcf1bc",
+    "receiptDriveFileId": "13KyH1MyaodYwA2uOfiKhYwdO9KnOrCS_",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new follow-up row and TWO AMENDMENTS, accepted by the reviewer (followups.json has rows [] and two amendsDrafts entries): (a) FU-ATLAS-METER-READINGS (L055, beside its L056, L072, L080, L084, L085, L097 and L139 amendments) adds an energy consultant's record of a client's building, kept to audit it and verify savings rather than to bill: the client's utility accounts per site, the utility's bills per account and period as data, interval or sub-meter logger data imported per logger and period, and the baseline, so bills can be checked against their readings and savings verified; (b) FU-ATLAS-ADVICE-OUTCOME (L117, its first amendment) adds energy measures recommended to a client with estimated saving, cost and payback, the client's decision, and the saving verified later, adding to its points (2) and (3) without repeating FU-ATLAS-QUOTE-OPTIONS (L064). The dietitians dossier drafts no row and no amendment: its gaps are restricted by the clinical-record holdout D-395/D-396 (1) or held by existing drafts named on its rows. No energy code, utility rule, dietetics board, law or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "The followups file is the r1 followups.json (author-L174); there is no followups-r2.json in this batch, and it is recorded as LEAN-L174-followups.json. All four reviews name it as followupsPayload (sha256 52f1bc74900afe5a431159cf3620576b3af7cbdffe21f89f8046551e97f1513c). Its checkedAgainst still calls L173 'under review', which was true when written; the reviewer treated that as a note, not a finding. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit d7530ee8bb (origin/main at writing; origin/main later moved to 3b661bb, where only industry-templates.ts of the cited files changed). r1 payload sha256: 17-2199.03 93e8494604da07a2b05a128b3997f2d621658beb4d2b94c10bc7a23ea63ac3be, 29-1031.00 0bb124bcffec49ab21f51eb0a74313b4e4364e83835bb7b8f4bc617f298d63b8."
+    ]
+  },
+  "batchNotes": [
+    "The third batch under LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json). Both dossiers are relevance tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:181, score 39.6, and :419, score 39.6; LC-D58b top of tier C); relevanceTier \"C\" on each entry. tools/lean_check.py accepts relevance.tier A, B or C and lean_errors in tools/atlas_state.py does not read the tier (A121 batch note), so each counts once in v1_leanCertified. tools/lane_check.py prints LANE_OK on both certified payloads (run after LC-D60 on the current allocation file); tools/lean_check.py --onet prints LEAN_OK on both.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer); each keeps its r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L174 (both r1 and r2 payloads and followups.json), as each declares authorSession, recorded as found; reviewer reviewer-sonnet-L174 (claude-sonnet-5-5); recorder recorder-L174-L175. No session is two of these.",
+    "17-2199.03: 21 rows (18 Core, 3 Supplemental); 0 covered, 2 partial (20861, 18151), 19 missing; r2 rewords the Reports list in row 18159 ('including') and names the L075 WORK-ORDER and L056 EQUIPMENT-REGISTER amendments on row 18150, ratings unchanged. 29-1031.00: 28 rows (13 Core, 15 Supplemental); 0 covered, 6 partial (327, 322, 324, 320, 323, 334), 22 missing; r2 cites L173r2 as certified in A188 with both payload hashes, ratings unchanged.",
+    "NO new follow-up row and TWO AMENDMENTS, accepted by the reviewer (followups.json has rows [] and two amendsDrafts entries): (a) FU-ATLAS-METER-READINGS (L055, beside its L056, L072, L080, L084, L085, L097 and L139 amendments) adds an energy consultant's record of a client's building, kept to audit it and verify savings rather than to bill: the client's utility accounts per site, the utility's bills per account and period as data, interval or sub-meter logger data imported per logger and period, and the baseline, so bills can be checked against their readings and savings verified; (b) FU-ATLAS-ADVICE-OUTCOME (L117, its first amendment) adds energy measures recommended to a client with estimated saving, cost and payback, the client's decision, and the saving verified later, adding to its points (2) and (3) without repeating FU-ATLAS-QUOTE-OPTIONS (L064). The dietitians dossier drafts no row and no amendment: its gaps are restricted by the clinical-record holdout D-395/D-396 (1) or held by existing drafts named on its rows. No energy code, utility rule, dietetics board, law or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "The followups file is the r1 followups.json (author-L174); there is no followups-r2.json in this batch, and it is recorded as LEAN-L174-followups.json. All four reviews name it as followupsPayload (sha256 52f1bc74900afe5a431159cf3620576b3af7cbdffe21f89f8046551e97f1513c). Its checkedAgainst still calls L173 'under review', which was true when written; the reviewer treated that as a note, not a finding. The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit d7530ee8bb (origin/main at writing; origin/main later moved to 3b661bb, where only industry-templates.ts of the cited files changed). r1 payload sha256: 17-2199.03 93e8494604da07a2b05a128b3997f2d621658beb4d2b94c10bc7a23ea63ac3be, 29-1031.00 0bb124bcffec49ab21f51eb0a74313b4e4364e83835bb7b8f4bc617f298d63b8."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 347,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A188-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 349
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

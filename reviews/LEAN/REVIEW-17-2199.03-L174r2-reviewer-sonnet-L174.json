@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L174",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-17-2199.03-L174r2.json",
+  "sha256": "6c5313366244ca0c8f18ce5aea0763bec8e225763fc863f16ae30385e808e222"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "52f1bc74900afe5a431159cf3620576b3af7cbdffe21f89f8046551e97f1513c"
+ },
+ "delta": {
+  "priorReview": "REVIEW-17-2199.03-L174-reviewer-sonnet-L174.json",
+  "sha256": "6dbfb4b880e6a84475b913855726c205091fdd26b0ac70cdecd139529d323ba3"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 17-2199.03 r2 against r1. Payload sha256 6c531336... matched the coordinator's; r1 93e84946... confirmed in revision.r1Payload. Scripted deep diff of r1 and r2: exactly four differences, productGaps row 18159 product text, row 18150 followUp text, and the added notes.priorReview, revision and timing.r2; nothing else changed (rows, ratings, duties, roleAccess, approvals, ownedEvents, licensing unchanged). revision.changes lists all of them. Row 18159 now reads 'shows the business's own figures, including revenue and expenses (report-types.ts:14)', which fixes my incomplete-list finding, and the cite is unchanged. Row 18150 now names the L075 amendment of FU-ATLAS-WORK-ORDER (lean-L075/followups-r2.json, the latest file of that batch) and the L056 amendment of FU-ATLAS-EQUIPMENT-REGISTER (lean-L056/followups.json, its only followups file); I confirmed both amendments exist there and hold the described fields (units with make, model, serial, refrigerant, capacity, typed readings; building systems with make, model, serial, service contractor), and they are the two I meant. No new path:line cite was added. revision.reason says the pin d7530ee8bb is kept; git rev-parse resolves it to d7530ee8bb9d56685f8109a0bc223e89dc2595f1 as stated. lean_check --onet (pinned O*NET 31.0 folder) LEAN_OK; lane_check LANE_OK. notes.priorReview hash matches my r1 review.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r1 minors for this dossier are resolved or kept as stated: the Reports list and the row 18150 drafts are fixed; the industry-templates.ts drift on origin/main is stated in revision.reason with the pin kept on purpose.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "followups.json is byte-identical (sha256 52f1bc74...). Its two amendments were reviewed in r1 and are unaffected by the r2 text edits.",
+   "fix": "none"
+  }
+ ]
+}
