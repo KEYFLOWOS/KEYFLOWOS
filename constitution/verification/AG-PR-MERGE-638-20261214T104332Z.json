@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T10:43:32Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 638,
+  "prTitle": "feat(capabilities): LC-D57 Stage 2D \u2014 persisted workspace capability store, atomic FEFO, multi-site assets, Non-PHI intake filter & Priority 5 verticals",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/638",
+  "baseRefName": "main",
+  "headRefName": "lc-d57/stage2d-live-persistence-and-pilot-workflows",
+  "headRefOid": "19fc26a347d5f6b3e57f8cdab9f1ee56652405de",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
