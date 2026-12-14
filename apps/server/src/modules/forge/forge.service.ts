@@ -1,5 +1,11 @@
 import { createHash } from 'node:crypto';
-import { Inject, Injectable, UnprocessableEntityException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Inject,
+  Injectable,
+  UnauthorizedException,
+  UnprocessableEntityException,
+} from '@nestjs/common';
 import {
   buildForgePromotionReceipt,
   compileForgeBlueprint,
@@ -16,6 +22,7 @@ import {
   type ForgeRepairSpendState,
   type ForgeValidationResult,
 } from '@keyflow/shared';
+import { isBusinessOwnerMember, type OwnerActor } from '../../core/auth/business-owner';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 
@@ -48,6 +55,16 @@ export class ForgeService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(NonPhiBoundaryService) private readonly nonPhiBoundary: NonPhiBoundaryService,
   ) {}
+
+  async assertForgeOwner(businessId: string, actor: OwnerActor): Promise<void> {
+    if (!actor?.id) throw new UnauthorizedException('Authentication required');
+    if (actor.role === 'SUPER_ADMIN') return;
+    if (await isBusinessOwnerMember(this.prisma.client, businessId, actor.id)) return;
+    throw new ForbiddenException({
+      code: 'BUSINESS_PROFILE_OWNER_ONLY',
+      message: 'Only the business owner can persist KEYFLOWOS Forge blueprints.',
+    });
+  }
 
   listTemplates(): ForgeBlueprint[] {
     return listStarterForgeTemplates();

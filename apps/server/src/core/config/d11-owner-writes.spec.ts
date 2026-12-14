@@ -222,6 +222,12 @@ const OWNER_WRITES: Record<string, Entry> = {
     guards: ['assertCapabilitiesOwner'],
     why: 'LC-D57 Stage 2D: persists Business.complianceData.capabilityState (FEFO lots, recall/PM cadence, credentials, split-payer, association standing, site assets); every mutating route in ReusableCapabilitiesController runs assertCapabilitiesOwner first.',
   },
+  'modules/forge/forge.service.ts#ForgeService.saveBlueprint': {
+    kind: 'owner',
+    writes: ['complianceData'],
+    guards: ['assertForgeOwner'],
+    why: 'LC-D59 KEYFLOWOS Forge: persists SHA-256 fingerprinted blueprints in Business.complianceData.forgeBlueprints; ForgeController.saveBlueprint runs ForgeService.assertForgeOwner (SUPER_ADMIN bypass + isBusinessOwnerMember) first.',
+  },
   'core/connectors/google-suite.service.ts#GoogleSuiteService.handleCallback': {
     kind: 'not-profile',
     writes: [OPAQUE],

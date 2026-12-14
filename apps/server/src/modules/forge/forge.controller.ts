@@ -1,6 +1,7 @@
-import { Body, Controller, Get, Inject, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Param, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import type { OwnerActor } from '../../core/auth/business-owner';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
@@ -67,10 +68,12 @@ export class ForgeController {
   @Post('blueprints')
   @RequireModuleScope('settings', 'write')
   @RateLimit(20, 60_000)
-  saveBlueprint(
+  async saveBlueprint(
     @Param('businessId') businessId: string,
     @Body() dto: ForgeBlueprintPayloadDto,
+    @Req() req: { user?: OwnerActor },
   ) {
+    await this.forge.assertForgeOwner(businessId, req?.user);
     return this.forge.saveBlueprint(businessId, dto.blueprint);
   }
 }

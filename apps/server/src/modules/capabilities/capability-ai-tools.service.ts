@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { ForbiddenException, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import {
   allocateLotsFefo,
   computeCommissionSplit,
@@ -23,6 +23,7 @@ import {
   type StaffCredentialRecord,
   type UomConversionRule,
 } from '@keyflow/shared';
+import { isBusinessOwnerMember, type OwnerActor } from '../../core/auth/business-owner';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
@@ -155,6 +156,16 @@ export class CapabilityAiToolsService {
     private readonly store: WorkspaceCapabilityStoreService,
   ) {}
 
+  private async assertCapabilitiesOwner(businessId: string, actor?: OwnerActor): Promise<void> {
+    if (!actor?.id) throw new UnauthorizedException('Authentication required');
+    if (actor.role === 'SUPER_ADMIN') return;
+    if (await isBusinessOwnerMember(this.prisma.client, businessId, actor.id)) return;
+    throw new ForbiddenException({
+      code: 'BUSINESS_PROFILE_OWNER_ONLY',
+      message: 'Only the business owner can mutate persisted capability state via KEY AI tools.',
+    });
+  }
+
   listDefinitions(): readonly CapabilityAiToolDefinition[] {
     return CAPABILITY_AI_TOOL_DEFINITIONS;
   }
@@ -163,6 +174,7 @@ export class CapabilityAiToolsService {
     businessId: string,
     toolName: CapabilityAiToolName,
     args: Record<string, unknown> = {},
+    actor?: OwnerActor,
   ): Promise<unknown> {
     const asOf = typeof args.asOfIso === 'string' ? new Date(args.asOfIso) : new Date();
 
@@ -194,6 +206,7 @@ export class CapabilityAiToolsService {
       }
 
       case 'cap_fefo_consume_persisted': {
+        await this.assertCapabilitiesOwner(businessId, actor);
         const sku = String(args.sku ?? '');
         const requestedQty = Number(args.requestedQty ?? 0);
         return this.store.consumeLotsFefo(businessId, sku, requestedQty, asOf);

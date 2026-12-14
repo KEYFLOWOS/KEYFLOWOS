@@ -38,6 +38,10 @@ function makeMockPrisma() {
           return { archetype: 'audiology_practice_non_phi', complianceData };
         },
       },
+      membership: {
+        findUnique: async (args: { where: { userId_businessId: { userId: string; businessId: string } } }) =>
+          args.where.userId_businessId.userId === 'owner-1' ? { role: 'OWNER' } : { role: 'STAFF' },
+      },
     },
   };
 }
@@ -50,7 +54,7 @@ describe('CapabilityAiToolsService (LC-D57 KEY AI Tool Bridge)', () => {
     }
   });
 
-  it('executes deterministic split-payer, commission split, UOM conversion, Non-PHI check, and persisted FEFO consumption via KEY tool calls', async () => {
+  it('executes deterministic split-payer, commission split, UOM conversion, Non-PHI check, and persisted FEFO consumption via KEY tool calls (enforcing D-11 OWNER check)', async () => {
     const prisma = makeMockPrisma();
     const nonPhi = new NonPhiBoundaryService();
     const store = new WorkspaceCapabilityStoreService(prisma as never, nonPhi);
@@ -83,11 +87,26 @@ describe('CapabilityAiToolsService (LC-D57 KEY AI Tool Bridge)', () => {
     expect(phi.allowed).toBe(false);
     expect(phi.code).toBe('NON_PHI_BOUNDARY_VIOLATION');
 
-    const consumed = (await tools.execute('biz-1', 'cap_fefo_consume_persisted', {
-      sku: 'BAT-312',
-      requestedQty: 4,
-      asOfIso: '2027-01-10T00:00:00.000Z',
-    })) as { allocation: { allocatedQty: number }; updatedLots: Array<{ quantityAvailable: number }> };
+    // Negative control: non-owner STAFF actor must be refused before mutating persisted FEFO state.
+    await expect(
+      tools.execute(
+        'biz-1',
+        'cap_fefo_consume_persisted',
+        { sku: 'BAT-312', requestedQty: 4, asOfIso: '2027-01-10T00:00:00.000Z' },
+        { id: 'staff-1', role: 'USER' },
+      ),
+    ).rejects.toThrow();
+
+    const consumed = (await tools.execute(
+      'biz-1',
+      'cap_fefo_consume_persisted',
+      {
+        sku: 'BAT-312',
+        requestedQty: 4,
+        asOfIso: '2027-01-10T00:00:00.000Z',
+      },
+      { id: 'owner-1', role: 'USER' },
+    )) as { allocation: { allocatedQty: number }; updatedLots: Array<{ quantityAvailable: number }> };
     expect(consumed.allocation.allocatedQty).toBe(4);
     expect(consumed.updatedLots[0].quantityAvailable).toBe(6);
   });
