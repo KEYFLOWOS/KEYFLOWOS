@@ -10,7 +10,7 @@
  *      Every listed `productionFiles` path MUST also exist on disk.
  *   3. Non-code headings/process notes (`DEFINITION_OR_PROCESS_DIRECTIVE`, `HUMAN_OR_POLICY_ONLY`,
  *      `SUPERSEDED_OR_WITHDRAWN`) are never falsely promoted into `ENFORCED_IN_CODE`.
- *   4. Monotonic floors: `ENFORCED_IN_CODE` can only grow; `UNENFORCED_CODE_LAW` can only shrink.
+ *   4. Coverage floors (tracked via scripts/os/ledger-sizes.mjs on CONSTITUTION-EVIDENCE-REGISTRY.json).
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
