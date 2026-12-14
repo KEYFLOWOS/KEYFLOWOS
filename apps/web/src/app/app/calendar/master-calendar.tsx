@@ -17,6 +17,7 @@ import {
   patchCalendarEvent,
   type CalendarEvent,
   type CalendarEventFilters,
+  type CalendarEventStatus,
   type CalendarTypedConflict,
   type CalendarEventType,
 } from "@/lib/client";
@@ -56,6 +57,12 @@ interface Props {
   scopeTypes?: CalendarEventType[];
   /** When set, locks the view to a specific source (used by C6 scoped views). */
   scopeSourceType?: string;
+  /** Optional controlled staff filter passed from an embedded page (e.g. Bookings Schedule). */
+  staffId?: string;
+  /** Optional controlled status filter passed from an embedded page (e.g. Bookings Schedule). */
+  statuses?: CalendarEventStatus[];
+  /** Optional allowlist of sourceIds (e.g. booking IDs matching a selected service filter). */
+  allowedSourceIds?: readonly string[];
   /** Hide the filter sidebar (e.g. embedded scoped view). */
   compact?: boolean;
   /** Hide the Time Intelligence rail. */
@@ -96,6 +103,9 @@ export function MasterCalendar({
   scopeModule,
   scopeTypes,
   scopeSourceType,
+  staffId,
+  statuses,
+  allowedSourceIds,
   compact,
   hideRail,
 }: Props) {
@@ -121,14 +131,19 @@ export function MasterCalendar({
   }, [state.view, state.cursor, state.preset]);
 
   const filters = useMemo<CalendarEventFilters>(() => {
+    const effectiveStatuses = statuses?.length
+      ? statuses
+      : state.statuses.length
+        ? state.statuses
+        : undefined;
     return {
       start: range.from.toISOString(),
       end: range.to.toISOString(),
       modules: scopeModule ?? (state.modules.length ? state.modules : undefined),
       types: scopeTypes ?? (state.types.length ? state.types : undefined),
-      statuses: state.statuses.length ? state.statuses : undefined,
+      statuses: effectiveStatuses,
       contactId: state.contactId ?? undefined,
-      staffId: state.staffId ?? undefined,
+      staffId: staffId || state.staffId || undefined,
       assigneeId: state.assigneeId ?? undefined,
       sourceType: scopeSourceType,
       hasRevenue: state.hasRevenue ?? undefined,
@@ -140,7 +155,7 @@ export function MasterCalendar({
       includeExternal: true,
       limit: 500,
     };
-  }, [range, scopeModule, scopeTypes, scopeSourceType, state]);
+  }, [range, scopeModule, scopeTypes, scopeSourceType, staffId, statuses, state]);
 
   useEffect(() => {
     let cancelled = false;
@@ -188,6 +203,17 @@ export function MasterCalendar({
 
   const filtered = useMemo(() => {
     let list = events;
+    if (staffId) {
+      list = list.filter((e) => e.staffId === staffId);
+    }
+    if (statuses && statuses.length > 0) {
+      const allowedStatuses = new Set(statuses);
+      list = list.filter((e) => allowedStatuses.has(e.status));
+    }
+    if (allowedSourceIds) {
+      const allow = new Set(allowedSourceIds);
+      list = list.filter((e) => allow.has(e.sourceId));
+    }
     const q = state.search.trim().toLowerCase();
     if (q) {
       list = list.filter(
@@ -207,7 +233,17 @@ export function MasterCalendar({
       list = list.filter((e) => conflictedIds.has(e.id));
     }
     return list;
-  }, [events, state.search, state.visibility, state.assignedToMe, state.conflictsOnly, conflictedIds]);
+  }, [
+    events,
+    staffId,
+    statuses,
+    allowedSourceIds,
+    state.search,
+    state.visibility,
+    state.assignedToMe,
+    state.conflictsOnly,
+    conflictedIds,
+  ]);
 
   const headerLabel = useMemo(() => {
     if (state.preset) {
