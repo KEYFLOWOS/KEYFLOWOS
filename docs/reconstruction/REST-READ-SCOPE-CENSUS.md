@@ -131,11 +131,12 @@ All four stop-the-line secret-read classes previously flagged here are now resol
 | --- | --- | --- | --- | --- |
 | `AdminEventController.listEvents` | GET | `/api/admin/events` | exempt-admin | guard:AdminGuard (platform super-admin read, not a business member route) |
 
-### `modules/admin-platform/admin-ops-console.controller.ts` (1)
+### `modules/admin-platform/admin-ops-console.controller.ts` (2)
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
 | `AdminOpsConsoleController.getConsole` | GET | `/api/admin/ops/console` | exempt-admin | guard:AdminGuard (platform super-admin read-only ops console, D-237 / D-291, not a business member route) |
+| `AdminOpsConsoleController.getHomeostasis` | GET | `/api/admin/ops/homeostasis` | exempt-admin | guard:AdminGuard (platform super-admin read-only E09 homeostasis telemetry, PR #623, not a business member route) |
 
 ### `modules/admin-platform/admin-user.controller.ts` (1)
 
