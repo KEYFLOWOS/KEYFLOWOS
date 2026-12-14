@@ -1,0 +1,335 @@
+import { Injectable } from '@nestjs/common';
+import {
+  APPROVAL_STATE_MACHINE,
+  BOOKING_STATE_MACHINE,
+  CircuitBreakerRegistry,
+  CircuitBreakerSnapshot,
+  DISCOUNT_AND_REFUND_POLICY,
+  DurableSagaRunner,
+  INVOICE_STATE_MACHINE,
+  IdempotencyRecord,
+  IdempotencyStorePort,
+  LLM_ESCALATION_POLICY,
+  PolicyEvaluationResult,
+  SagaRecord,
+  SagaStatus,
+  SagaStorePort,
+  SloBurnRateInput,
+  SloBurnRateResult,
+  TokenBucketFairnessLimiter,
+  StateTransitionResult,
+  computeSloBurnRate,
+  evaluatePolicy,
+} from '@keyflow/shared';
+
+export interface HomeostasisSnapshot {
+  readonly breakers: CircuitBreakerSnapshot[];
+  readonly activeTenantBuckets: number;
+  readonly openBreakers: string[];
+  readonly healthy: boolean;
+}
+
+export interface PrismaSagaAndIdempotencyClient {
+  readonly idempotencyKey: {
+    findUnique(args: {
+      where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+    }): Promise<{
+      businessId: string;
+      idempotencyKey: string;
+      status: string;
+      requestHash: string | null;
+      response: unknown;
+      error: string | null;
+    } | null>;
+    create(args: {
+      data: {
+        businessId: string;
+        idempotencyKey: string;
+        status: string;
+        requestHash: string;
+      };
+    }): Promise<unknown>;
+    update(args: {
+      where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+      data: { status: string; response?: unknown; error?: string };
+    }): Promise<unknown>;
+  };
+  readonly sagaExecution: {
+    findUnique(args: {
+      where: { id: string };
+      include: { steps: { orderBy: { stepIndex: 'asc' } } };
+    }): Promise<{
+      id: string;
+      businessId: string;
+      sagaType: string;
+      status: string;
+      steps: Array<{
+        stepIndex: number;
+        stepName: string;
+        status: string;
+        output: unknown;
+        error: string | null;
+      }>;
+    } | null>;
+    create(args: {
+      data: { id: string; businessId: string; sagaType: string; status: string };
+    }): Promise<{ id: string; businessId: string; sagaType: string; status: string }>;
+    update(args: {
+      where: { id: string };
+      data: { status: string; completedAt?: Date };
+    }): Promise<unknown>;
+  };
+  readonly sagaStep: {
+    create(args: {
+      data: {
+        sagaId: string;
+        stepIndex: number;
+        stepName: string;
+        status: string;
+        output?: unknown;
+        error?: string;
+        completedAt?: Date;
+      };
+    }): Promise<unknown>;
+  };
+}
+
+/**
+ * Bridges pure zero-dependency E01/E02/E03/E09 kernels into NestJS runtime services
+ * and `/admin/ops` homeostasis telemetry.
+ */
+@Injectable()
+export class DeterministicRuntimeService {
+  readonly breakers: CircuitBreakerRegistry;
+  readonly fairnessLimiter: TokenBucketFairnessLimiter;
+
+  constructor(options?: {
+    readonly clock?: () => number;
+    readonly failureThreshold?: number;
+    readonly cooldownMs?: number;
+    readonly tenantCapacity?: number;
+    readonly tenantRefillPerSecond?: number;
+  }) {
+    this.breakers = new CircuitBreakerRegistry({
+      clock: options?.clock,
+      failureThreshold: options?.failureThreshold ?? 5,
+      cooldownMs: options?.cooldownMs ?? 30_000,
+      halfOpenSuccessThreshold: 2,
+    });
+    this.fairnessLimiter = new TokenBucketFairnessLimiter({
+      clock: options?.clock,
+      capacity: options?.tenantCapacity ?? 60,
+      refillPerSecond: options?.tenantRefillPerSecond ?? 10,
+    });
+  }
+
+  evaluateInvoiceTransition(
+    from: Parameters<typeof INVOICE_STATE_MACHINE.transition>[0],
+    event: Parameters<typeof INVOICE_STATE_MACHINE.transition>[1],
+    ctx: Parameters<typeof INVOICE_STATE_MACHINE.transition>[2],
+  ): StateTransitionResult<string, string> {
+    return INVOICE_STATE_MACHINE.transition(from, event, ctx);
+  }
+
+  evaluateBookingTransition(
+    from: Parameters<typeof BOOKING_STATE_MACHINE.transition>[0],
+    event: Parameters<typeof BOOKING_STATE_MACHINE.transition>[1],
+    ctx: Parameters<typeof BOOKING_STATE_MACHINE.transition>[2],
+  ): StateTransitionResult<string, string> {
+    return BOOKING_STATE_MACHINE.transition(from, event, ctx);
+  }
+
+  evaluateApprovalTransition(
+    from: Parameters<typeof APPROVAL_STATE_MACHINE.transition>[0],
+    event: Parameters<typeof APPROVAL_STATE_MACHINE.transition>[1],
+    ctx: Parameters<typeof APPROVAL_STATE_MACHINE.transition>[2],
+  ): StateTransitionResult<string, string> {
+    return APPROVAL_STATE_MACHINE.transition(from, event, ctx);
+  }
+
+  evaluateCommercePolicy(facts: Record<string, unknown>): PolicyEvaluationResult {
+    return evaluatePolicy(DISCOUNT_AND_REFUND_POLICY, facts);
+  }
+
+  evaluateLlmEscalation(facts: Record<string, unknown>): PolicyEvaluationResult {
+    return evaluatePolicy(LLM_ESCALATION_POLICY, facts);
+  }
+
+  evaluateSloBurnRate(input: SloBurnRateInput): SloBurnRateResult {
+    return computeSloBurnRate(input);
+  }
+
+  async executeProtectedProviderCall<T>(params: {
+    readonly provider: string;
+    readonly businessId: string;
+    readonly cost?: number;
+    readonly fn: () => Promise<T>;
+  }): Promise<T> {
+    const decision = this.fairnessLimiter.consume(params.businessId, params.cost ?? 1);
+    if (!decision.allowed) {
+      throw new Error(
+        `TENANT_RATE_LIMITED: businessId=${params.businessId} retryAfterMs=${decision.retryAfterMs}`,
+      );
+    }
+    const breaker = this.breakers.getOrCreate(params.provider);
+    return breaker.execute(params.fn);
+  }
+
+  getHomeostasisSnapshot(): HomeostasisSnapshot {
+    const snapshots = this.breakers.snapshots();
+    const openBreakers = snapshots.filter((s) => s.state === 'OPEN').map((s) => s.name);
+    return {
+      breakers: snapshots,
+      activeTenantBuckets: this.fairnessLimiter.tenantCount(),
+      openBreakers,
+      healthy: openBreakers.length === 0,
+    };
+  }
+
+  createPrismaIdempotencyStore(client: PrismaSagaAndIdempotencyClient): IdempotencyStorePort {
+    return {
+      find: async (businessId: string, idempotencyKey: string): Promise<IdempotencyRecord | null> => {
+        const row = await client.idempotencyKey.findUnique({
+          where: { businessId_idempotencyKey: { businessId, idempotencyKey } },
+        });
+        if (!row) return null;
+        return {
+          businessId: row.businessId,
+          idempotencyKey: row.idempotencyKey,
+          status: row.status as IdempotencyRecord['status'],
+          requestHash: row.requestHash ?? '',
+          response: row.response,
+          error: row.error ?? undefined,
+        };
+      },
+      claim: async (record: IdempotencyRecord) => {
+        try {
+          await client.idempotencyKey.create({
+            data: {
+              businessId: record.businessId,
+              idempotencyKey: record.idempotencyKey,
+              status: record.status,
+              requestHash: record.requestHash,
+            },
+          });
+          return { acquired: true };
+        } catch {
+          const existing = await client.idempotencyKey.findUnique({
+            where: {
+              businessId_idempotencyKey: {
+                businessId: record.businessId,
+                idempotencyKey: record.idempotencyKey,
+              },
+            },
+          });
+          return {
+            acquired: false,
+            existing: existing
+              ? {
+                  businessId: existing.businessId,
+                  idempotencyKey: existing.idempotencyKey,
+                  status: existing.status as IdempotencyRecord['status'],
+                  requestHash: existing.requestHash ?? '',
+                  response: existing.response,
+                  error: existing.error ?? undefined,
+                }
+              : undefined,
+          };
+        }
+      },
+      complete: async (businessId: string, idempotencyKey: string, response: unknown) => {
+        await client.idempotencyKey.update({
+          where: { businessId_idempotencyKey: { businessId, idempotencyKey } },
+          data: { status: 'completed', response },
+        });
+      },
+      fail: async (businessId: string, idempotencyKey: string, error: string) => {
+        await client.idempotencyKey.update({
+          where: { businessId_idempotencyKey: { businessId, idempotencyKey } },
+          data: { status: 'failed', error },
+        });
+      },
+    };
+  }
+
+  createPrismaSagaRunner(client: PrismaSagaAndIdempotencyClient): DurableSagaRunner {
+    const store: SagaStorePort = {
+      getOrCreateSaga: async ({ sagaId, businessId, sagaType }): Promise<SagaRecord> => {
+        const existing = await client.sagaExecution.findUnique({
+          where: { id: sagaId },
+          include: { steps: { orderBy: { stepIndex: 'asc' } } },
+        });
+        if (existing) {
+          return {
+            id: existing.id,
+            businessId: existing.businessId,
+            sagaType: existing.sagaType,
+            status: existing.status as SagaStatus,
+            steps: existing.steps.map((s) => ({
+              stepIndex: s.stepIndex,
+              stepName: s.stepName,
+              status: s.status as SagaRecord['steps'][number]['status'],
+              output: s.output,
+              error: s.error ?? undefined,
+            })),
+          };
+        }
+        await client.sagaExecution.create({
+          data: { id: sagaId, businessId, sagaType, status: 'running' },
+        });
+        return {
+          id: sagaId,
+          businessId,
+          sagaType,
+          status: 'running',
+          steps: [],
+        };
+      },
+      recordStepCompleted: async (sagaId, stepIndex, stepName, output) => {
+        await client.sagaStep.create({
+          data: {
+            sagaId,
+            stepIndex,
+            stepName,
+            status: 'completed',
+            output,
+            completedAt: new Date(),
+          },
+        });
+      },
+      recordStepFailed: async (sagaId, stepIndex, stepName, error) => {
+        await client.sagaStep.create({
+          data: {
+            sagaId,
+            stepIndex,
+            stepName,
+            status: 'failed',
+            error,
+            completedAt: new Date(),
+          },
+        });
+      },
+      recordStepCompensated: async (sagaId, stepIndex, stepName) => {
+        await client.sagaStep.create({
+          data: {
+            sagaId,
+            stepIndex,
+            stepName,
+            status: 'compensated',
+            completedAt: new Date(),
+          },
+        });
+      },
+      updateSagaStatus: async (sagaId, status) => {
+        await client.sagaExecution.update({
+          where: { id: sagaId },
+          data: {
+            status,
+            completedAt: status === 'running' ? undefined : new Date(),
+          },
+        });
+      },
+    };
+    return new DurableSagaRunner(store);
+  }
+}

@@ -33,10 +33,17 @@
       "engineId": "E02",
       "mechanism": "MECH:M04",
       "zeroAi": true,
-      "status": "TARGET",
+      "status": "PROVEN",
       "phase": "B",
-      "codePaths": ["apps/server/src/core/event-bus/events.types.ts"],
-      "proofPaths": ["apps/server/src/core/event-bus/event-wiring.spec.ts"],
+      "codePaths": [
+        "packages/shared/src/deterministic/saga-outbox.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts",
+        "apps/server/src/core/event-bus/events.types.ts"
+      ],
+      "proofPaths": [
+        "apps/server/src/core/deterministic/phase-b-engines.spec.ts",
+        "apps/server/src/core/event-bus/event-wiring.spec.ts"
+      ],
       "invariants": [
         "INV-OUTBOX-01: Domain mutation and outbox record commit in one ACID transaction",
         "INV-SAGA-01: Interrupted saga resumes from last committed checkpoint without duplicate side effects"
@@ -257,10 +264,17 @@
       "engineId": "E09",
       "mechanism": "MECH:M04",
       "zeroAi": true,
-      "status": "TARGET",
+      "status": "PROVEN",
       "phase": "B",
-      "codePaths": ["apps/server/src/core/observability/error-registry.ts"],
-      "proofPaths": ["apps/server/src/core/observability/error-registry.spec.ts"],
+      "codePaths": [
+        "packages/shared/src/deterministic/circuit-breaker.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts",
+        "apps/server/src/core/observability/error-registry.ts"
+      ],
+      "proofPaths": [
+        "apps/server/src/core/deterministic/phase-b-engines.spec.ts",
+        "apps/server/src/core/observability/error-registry.spec.ts"
+      ],
       "invariants": [
         "INV-SRE-01: Tripped external connector breaker fails fast without cascading timeout exhaustion"
       ],
