@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L178",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9031.00-L178r2.json",
+  "sha256": "09653b98611e225d136e43fabdd848abd1d97115a0034bde35d3a848e40fd7e3"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "05d76c8b64cf54703edb65a10743561ffecf91a23b9881e1e2a399828ab51189"
+ },
+ "priorReview": {
+  "file": "REVIEW-11-9031.00-L178-reviewer-sonnet-L178.json",
+  "sha256": "6dfc2d72254bc32acebb4c12bdfad5da9b1d4b382345b0aade019ce545008d90",
+  "result": "PASS"
+ },
+ "delta": {
+  "priorReview": "REVIEW-11-9031.00-L178-reviewer-sonnet-L178.json",
+  "sha256": "6dfc2d72254bc32acebb4c12bdfad5da9b1d4b382345b0aade019ce545008d90"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 11-9031.00 r2 (sha 09653b98...) against r1 by flattened-JSON diff, lean_check --onet LEAN_OK, lane_check LANE_OK. Applied minors confirmed: row 5206 'one email'; reverse check adds L073r2 5224 and L128r2 3690 (both certified partial, as I verified in r1); row 5202 says the staff-less room is bookable from the public booking page only (book/[slug]/page.tsx:966 staffId optional; booking-form.tsx:245 isComplete requires bookingStaffId); V1.2 cite v1-modules.ts:282 correct. Age-group minor not applied and the author is right: contact-form.tsx:718-730 renders an Age Group select over CONTACT_AGE_GROUPS, which includes UNDER_18, so my r1 minor (import or API only) was wrong and is withdrawn. Statuses unchanged (0 covered, 6 partial, 11 missing); notes.priorReview matches my r1 file and sha. revision.changes lists the changes; two small additions inside the reverse-check text (L125r2 row 17101 and row 5198 in the list of rows) are covered only by the general 'reverse check' entry, a minor wording gap, and both are correct (17101 certified missing). followups-r2.json diffed against r1 by script: FU-ATLAS-OPERATING-BUDGET adds the Service link with 'including' and states that cost by service is not reported (byService API-only), the V1.2 cite is v1-modules.ts:282, the L177 amendment is named in the PUBLIC-BODY-SCOPE draftBatch, and the INDUSTRY-MATCH-SUBSTRING amendment names genome-mobile-morph.ts:391-397; nothing else changed, revision.changes lists all four.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck of 11-9031.00 r2 (sha 09653b98...) against r1 by flattened-JSON diff, lean_check --onet LEAN_OK, lane_check LANE_OK. Applied minors confirmed: row 5206 'one email'; reverse check adds L073r2 5224 and L128r2 3690 (both certified partial, as I verified in r1); row 5202 says the staff-less room is bookable from the public booking page only (book/[slug]/page.tsx:966 staffId optional; booking-form.tsx:245 isComplete requires bookingStaffId); V1.2 cite v1-modules.ts:282 correct. Age-group minor not applied and the author is right: contact-form.tsx:718-730 renders an Age Group select over CONTACT_AGE_GROUPS, which includes UNDER_18, so my r1 minor (import or API only) was wrong and is withdrawn. Statuses unchanged (0 covered, 6 partial, 11 missing); notes.priorReview matches my r1 file and sha. revision.changes lists the changes; two small additions inside the reverse-check text (L125r2 row 17101 and row 5198 in the list of rows) are covered only by the general 'reverse check' entry, a minor wording gap, and both are correct (17101 certified missing). followups-r2.json diffed against r1 by script: FU-ATLAS-OPERATING-BUDGET adds the Service link with 'including' and states that cost by service is not reported (byService API-only), the V1.2 cite is v1-modules.ts:282, the L177 amendment is named in the PUBLIC-BODY-SCOPE draftBatch, and the INDUSTRY-MATCH-SUBSTRING amendment names genome-mobile-morph.ts:391-397; nothing else changed, revision.changes lists all four.",
+   "fix": "None."
+  }
+ ]
+}

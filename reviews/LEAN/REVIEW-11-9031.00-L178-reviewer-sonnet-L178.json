@@ -1,0 +1,56 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L178",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9031.00-L178.json",
+  "sha256": "7c4cabfc585f3657e0f5194ce9ff58829ddb623a3cb67594ea3c60a4d5bbf104"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "509b5d4c374d428df3a017f96f4240852f50f4e5eac6589b9259ce76c0804f96"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked for 11-9031.00 (Preschool and Daycare administrators): payload and followups sha256 match the brief; lean_check LEAN_OK against pinned O*NET 31.0; all 17 task statements, IDs, importance values, Core type, source and date, rank texts, row ranges (643-659, 5213-5365, software 1923-1956), 8 tools, hot-technology counts, relevance line (tier B 53.9) and not-in-certified-lists all verified by script; 17 rows = 0 covered, 6 partial (5197, 5194, 5201, 5195, 5205, 5206), 11 missing, each partial tested against precedents (L073r2, L110r2, L129r2, L118r2, L146r2, L115r2, L145r2, L174r2 and others) and all defensible; every unique path:line cite resolved and key lines read; search counts (daycare 3/2, pre-?school 2/2, child ?care 8/2, attendance 6/4 no register, kindergarten/creche/pupil/guardian/ratio terms 0) and matcher replay (daycare, preschool, childcare centre match childcare; pre-school, day care centre, nursery school, early childhood centre, kindergarten, creche fall to Consulting) reproduced; V1_HIDDEN_MODULES treated as hidden for rating only; document-generator roles hold operations write; no ownedEvents defect (booking. has emitters; calendar_event. noted); no unsourced legal or licensing claim; no truncation. Follow-ups: FU-ATLAS-OPERATING-BUDGET is new (no duplicate in any followups*.json or the WORK-LEDGER) and justified, building on the certified 'Expense budgets return in V1.2 (D-152), not drafted' rows and on L061 FU-ATLAS-OUTLET-SPLIT for the department dimension. Amendments to FU-ATLAS-CHILDCARE-DAY (L045), FU-ATLAS-PUBLIC-BODY-SCOPE (L033) and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031) are additive, justified and not duplicates; base drafts exist in the named files; L177 and L179 PUBLIC-BODY-SCOPE amendments (written after the author's survey) do not overlap. No missed gap needing a new row.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5206 says the Gmail window sends 'one plain email'; the composer is rich text (EmailEditor, htmlBody).",
+   "fix": "Say 'one email'."
+  },
+  {
+   "severity": "minor",
+   "text": "The 5198 reverse-check lists L073r2 5212 and 5221 but omits L073r2 5224 ('Recruit, hire, train, and evaluate', partial under the older rule), nearly identical to 5198.",
+   "fix": "Add 5224 and note the older rule."
+  },
+  {
+   "severity": "minor",
+   "text": "5202 missing is arguable against L128r2 3690 (partial); it is conservative and defensible.",
+   "fix": "Optional: note the L128r2 3690 comparison."
+  },
+  {
+   "severity": "minor",
+   "text": "'A child can be a contact with the age group' slightly overstates: Contact.ageGroup 'Under 18' is settable only by CSV import and the API, not the contact form.",
+   "fix": "Say the age group is import or API only."
+  },
+  {
+   "severity": "minor",
+   "text": "The INDUSTRY-MATCH-SUBSTRING amendment names only industry-templates.ts; the same childcare keyword list is in genome-mobile-morph.ts:391-397.",
+   "fix": "Name both resolvers."
+  },
+  {
+   "severity": "minor",
+   "text": "The PUBLIC-BODY-SCOPE draftBatch list omits the existing L177 amendment although the 35-entry count includes it.",
+   "fix": "Add L177 to the list."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5202 says a room can be a Service with no staff member but not that it is bookable only from the public booking pages (in-app form requirement stated in 5193 and 5204).",
+   "fix": "Add the public-pages-only qualifier."
+  }
+ ]
+}

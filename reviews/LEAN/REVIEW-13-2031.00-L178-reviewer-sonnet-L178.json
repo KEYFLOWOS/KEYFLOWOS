@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L178",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2031.00-L178.json",
+  "sha256": "d9744d364dbfbc5dcd17c2a4409b3726b655b2a08aca873d1a2ce0d225b80de0"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "509b5d4c374d428df3a017f96f4240852f50f4e5eac6589b9259ce76c0804f96"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong stated fact: the Spending-record rows (3394/3405) and the OPERATING-BUDGET follow-up say an expense carries 'a category, tags, a project and a contact', and the row says 'a programme as a costed unit is not held'. Expense has an optional serviceId (schema.prisma, Expense model) and the v1 expense form has a Service picker (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx:431, 471, 507), so an expense can be costed to a Service; byService is returned by expenses/summary and margin-analysis (API-only, no web consumer). Only the reporting is missing, not the held field.",
+   "fix": "Add the Service link to the Expense field lists, and reword to: an expense can be tied to a Service but no page reports cost by service or programme. Statuses are unaffected; apply the same correction to the OPERATING-BUDGET follow-up text."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3395 lists the Monday briefing email contents with 'cash position'; the email HTML holds last week's revenue, expenses, net and receivables, this week's money, open actions, highlights, concerns, recommendation and outlook; cashPosition is only in the in-app notification data.",
+   "fix": "Drop 'cash position' or say 'including' with the true list."
+  },
+  {
+   "severity": "minor",
+   "text": "The V1.2 return date comes from v1-modules.ts returnsIn 'V1.2' (line 282) and D-152, which does not itself state V1.2; PROGRAMME-PLAN has no budget item (all 'budget' hits are AI budgets). Consistent with certified precedents.",
+   "fix": "Cite v1-modules.ts:282 as the source of V1.2."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 2 'KEYFLOW holding no budget a v1 business can set' is true for pages; the KEY Cortex create_budget command exists and is deliberately not counted (KeySuggestionCards is imported by no file). Supported but terse.",
+   "fix": "Optionally name create_budget as not counted."
+  }
+ ]
+}

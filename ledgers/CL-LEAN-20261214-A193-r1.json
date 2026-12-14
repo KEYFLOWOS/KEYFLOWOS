@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A193-r1",
+  "ledgerSequence": "A193",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T05:58:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L178",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9031.00",
+    "13-2031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9031.00",
+      "title": "Education and Childcare Administrators, Preschool and Daycare",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L178",
+      "authorBatch": "L178",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-11-9031.00-L178r2.json",
+        "sha256": "09653b98611e225d136e43fabdd848abd1d97115a0034bde35d3a848e40fd7e3",
+        "bytes": 76181,
+        "driveFileId": "1GpVi85N29rLS3IKuB76snvmTpkPRGAZA",
+        "receiptFile": "LEAN-11-9031.00-L178r2-receipt.json",
+        "receiptSha256": "e19911010cf8c22144c405071c949f98018aa6e19f9a82f471339fa97e6cb2ea",
+        "receiptDriveFileId": "1vhnxdWfIFBPwz6h7MPAl0DScOInhN4ng"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L178",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9031.00-L178r2-reviewer-sonnet-L178.json",
+        "sha256": "516ca062336e70caa02ba2ed4cd61512dede2b9603695c46503658f434be6070",
+        "branchPath": "reviews/LEAN/REVIEW-11-9031.00-L178r2-reviewer-sonnet-L178.json",
+        "driveFileId": "1yOWTMY9IgZk5sj0apelja7_y4OKWnqEP",
+        "receiptSha256": "7c8b4ae421fc846f02a90fd110f6bc1426bd10265034d9769cf566dd05720acb",
+        "receiptDriveFileId": "1Eiifk3Db3tFEQQ_19Hhq9lcOJn7NNbBh",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.9, relevance.csv:32), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-11-9031.00-L178.json, sha256 7c4cabfc585f3657e0f5194ce9ff58829ddb623a3cb67594ea3c60a4d5bbf104, by author-L178, not certified and not uploaded) passed review first time with seven minor findings. Why r2: the r1 minors. The r2 change (revision {of L178, r 2}, author-L178, pin unchanged at KEYFLOWOS 4fabeb7d29): row 5206 says 'one email' (the composer is rich text) instead of 'one plain email'; the productGapsNote reverse check adds certified L073r2 5224 (partial under the older rule) against 5198 and L128r2 3690 against 5202, and also L125r2 17101 and row 5198 in its list of rows (the reviewer noted these two have no revision.changes entry of their own, covered only by the general 'reverse check' entry; both are correct, 17101 being certified missing; recorded as a note, not a defect); row 5202 says the staff-less room Service is bookable from the public booking page only, the in-app form requiring a staff member; the V1.2 return cites v1-modules.ts:282; follow-up references point to followups-r2.json. The reviewer withdrew its r1 age-group minor: contact-form.tsx:718-730 renders an Age Group select over CONTACT_AGE_GROUPS including UNDER_18, which row 5196 now cites. Ratings unchanged. The same reviewer rechecked r2 as a delta (flattened-JSON diff against r1; applied minors confirmed with their cites; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. At the pin the Budgets page is hidden by default in production (Expense budgets return in V1.2, packages/shared/src/v1-modules.ts:282), and the LC-D57 engines (PRs #615 and #616) are unmerged; nothing of them counts. Rated for the owner-director or administrator of a small private, fee-charging preschool or daycare centre in Trinidad and Tobago that enrols young children for day or half-day care and early learning, with after-school care, and bills parents by the month or term (author judgement; practice UNVERIFIED); public early childhood centres go to the L178 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; no childcare licensing body, law or standard is named. Rated set: all 17 tasks (task_statements.csv:643-659), all Core. Gaps (from the r2 dossier): 0 covered; 6 partial (5197, 5194, 5201, 5195, 5205, 5206); 11 missing (5198, 5193, 5204, 5199, 5196, 5202, 5203, 5200, 5207, 5209, 5208). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L178 (the same session that wrote r1) and batch 'L178r2', recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 11-9031.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 ('one plain email'; L073r2 5224 and L128r2 3690 missing from the reverse check; the public-pages-only qualifier on row 5202; the INDUSTRY-MATCH-SUBSTRING amendment naming only industry-templates.ts; the PUBLIC-BODY-SCOPE draftBatch omitting L177) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog. Its age-group minor (Under 18 settable only by import or API) was withdrawn by the reviewer on r2: the contact form renders the select (contact-form.tsx:718-730).",
+          "Reviewer note on r2, not a defect: two additions inside the reverse-check text (L125r2 row 17101 and row 5198) have no revision.changes entry of their own, covered only by the general 'reverse check' entry; both are correct (17101 certified missing). No other finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-9031.00-L178-reviewer-sonnet-L178.json",
+          "result": "PASS",
+          "sha256": "6dfc2d72254bc32acebb4c12bdfad5da9b1d4b382345b0aade019ce545008d90",
+          "payloadSha256": "7c4cabfc585f3657e0f5194ce9ff58829ddb623a3cb67594ea3c60a4d5bbf104",
+          "branchPath": "reviews/LEAN/REVIEW-11-9031.00-L178-reviewer-sonnet-L178.json",
+          "driveFileId": "1laMhPeUmt13woTyTe_8KKtuLF1wFqUdR",
+          "receiptSha256": "b0f4b3338d795ff36950e67285a9b8257d0144371d5cdf412199526a800d8c26",
+          "receiptDriveFileId": "1ugqGsZySz_dGeLk4-W--rD_1Y63u9mYw",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9031.00-L178r2-reviewer-sonnet-L178.json",
+          "result": "PASS",
+          "sha256": "516ca062336e70caa02ba2ed4cd61512dede2b9603695c46503658f434be6070",
+          "payloadSha256": "09653b98611e225d136e43fabdd848abd1d97115a0034bde35d3a848e40fd7e3"
+        }
+      }
+    },
+    {
+      "id": "13-2031.00",
+      "title": "Budget Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L178",
+      "authorBatch": "L178",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-13-2031.00-L178r2.json",
+        "sha256": "c039107b1caaf8bcf14501de085530a5583e1932b4313fdbb1b98bf71ce8454d",
+        "bytes": 61085,
+        "driveFileId": "1dC26DjNKTZEXEAuHq2g3NgUfN2-Ze8eM",
+        "receiptFile": "LEAN-13-2031.00-L178r2-receipt.json",
+        "receiptSha256": "cde592dd6ab16cc3a8e8398a5d0a86e3f95201f4dfeb80d1a9afd8c71ee71f10",
+        "receiptDriveFileId": "1zHEHSw9_nsau_k4x5-LRKCY8571UPayE"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L178",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2031.00-L178r2-reviewer-sonnet-L178.json",
+        "sha256": "bb10941966186b319d8ad961dc1fe0cbc822210e95d6261cc4441c2b46d36dfb",
+        "branchPath": "reviews/LEAN/REVIEW-13-2031.00-L178r2-reviewer-sonnet-L178.json",
+        "driveFileId": "1lVjnfzJGqUNRbqJWoeXIsMp7xgMOKGQW",
+        "receiptSha256": "bd436a0e895601a8f05fcc3e7caeba25395202eb41dc8df62bcdcb9fd303c031",
+        "receiptDriveFileId": "1syxUG5dNIQsJr7sL-prDcHfut6D6snbu",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.9, relevance.csv:97), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-13-2031.00-L178.json, sha256 d9744d364dbfbc5dcd17c2a4409b3726b655b2a08aca873d1a2ce0d225b80de0, by author-L178, not certified and not uploaded) was held by the same reviewer. Why HOLD: a wrong stated fact: the spending-record rows (3394, 3405, records[3]) and the OPERATING-BUDGET follow-up said an expense carries only a category, tags, a project and a contact, and that a programme as a costed unit is not held, though Expense has an optional serviceId (schema.prisma:4969) and the v1 expense form has a Service picker (expense-form-sidesheet.tsx:431, 1020-1022). The r2 change (revision {of L178, r 2}, author-L178, pin unchanged at KEYFLOWOS 4fabeb7d29): the expense field lists add the Service link and say 'including'; the missing piece is stated as reporting cost by service or programme (byService is computed server-side at expenses.service.ts:1500-1507, 1556-1559, 1661-1668 but read by no web file, the client declaring it in types only, client.ts:6072, 6083; verified from both sides by the reviewer); row 3395's Weekly Financial Briefing email contents corrected to what the email HTML holds ('cash position' dropped); journey step 2 names the KEY Cortex create_budget command as not counted; the V1.2 return cites v1-modules.ts:282; follow-up references point to followups-r2.json. Statuses unchanged. The same reviewer rechecked r2 as a delta (flattened-JSON diff against r1; every change in revision.changes; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. At the pin the Budgets page is hidden by default in production (Expense budgets return in V1.2, packages/shared/src/v1-modules.ts:282), and the LC-D57 engines (PRs #615 and #616) are unmerged; nothing of them counts. Rated for a budget or finance analyst employed in-house by a mid-sized private service business in Trinidad and Tobago that keeps its books, invoices and expenses in KEYFLOW (author judgement; practice UNVERIFIED); a public budget office goes to the L178 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; which accounting or budgeting standard applies is UNVERIFIED. Rated set: all 13 tasks (task_statements.csv:1948-1960): 12 Core and 1 Supplemental (3406). Gaps (from the r2 dossier): 0 covered; 2 partial (3405, 3404); 11 missing (3394, 3398, 3401, 3402, 3399, 3396, 3395, 3403, 3397, 3400, 3406). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L178 (the same session that wrote r1) and batch 'L178r2', recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 13-2031.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's hold (the expense field list without the Service link and the programme-costing claim, also in the OPERATING-BUDGET row) and its minors (row 3395 'cash position'; the V1.2 source v1-modules.ts:282; create_budget not named as not counted) were repaired in r2 and followups-r2.json and stay in that review as backlog.",
+          "Reviewer note on r2: hold repaired, verified from both sides; nothing else changed. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-2031.00-L178-reviewer-sonnet-L178.json",
+          "result": "HOLD",
+          "sha256": "7c43cbde3c5b36c771887aa7dd0a7b146dda514def56a0c2df0a2f50608732c2",
+          "payloadSha256": "d9744d364dbfbc5dcd17c2a4409b3726b655b2a08aca873d1a2ce0d225b80de0",
+          "branchPath": "reviews/LEAN/REVIEW-13-2031.00-L178-reviewer-sonnet-L178.json",
+          "driveFileId": "10H_ZClY5bI1qjIcw2LUbzLT4B79qFkgH",
+          "receiptSha256": "19a8e896a6615886e55ee6e923bcf756e6263f000e9e6596b4f6e89dbaeac284",
+          "receiptDriveFileId": "1WA1NTbBY59hdN_TxUryuDifAX_zCpHyX"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-2031.00-L178r2-reviewer-sonnet-L178.json",
+          "result": "PASS",
+          "sha256": "bb10941966186b319d8ad961dc1fe0cbc822210e95d6261cc4441c2b46d36dfb",
+          "payloadSha256": "c039107b1caaf8bcf14501de085530a5583e1932b4313fdbb1b98bf71ce8454d"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L178-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L178; supersedes followups.json)",
+    "sha256": "05d76c8b64cf54703edb65a10743561ffecf91a23b9881e1e2a399828ab51189",
+    "driveFileId": "1UYtFJ3EENs4K-oK1MvOk3XjjQilbG92t",
+    "receiptSha256": "25abf220fcb4e61f663539745170d8b3f57d7498e800a05ff2bf2b705f47c847",
+    "receiptDriveFileId": "1Hzey7Vi-wVan0kNHsthBfxVGhCH4x-Vp",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE NEW follow-up row and THREE AMENDMENTS, accepted by the reviewer. New row (DRAFT only, not in WORK-LEDGER, not filed): FU-ATLAS-OPERATING-BUDGET (lane both, size L, P3, status todo): a full operating budget a v1 business can keep and compare its books with, built on the V1.2 return of Expense budgets (extending ExpenseBudget, not a second model): a budget per fiscal year with income and spending lines by ledger account or expense category, optionally by department or branch, project and service; versions (draft, approved through the existing approval pipeline, revisions with a reason); transfers and a contingency line with reason and approver; actual against budget per line, month and year to date from the ledger with variance and the alert percentage, exported like the ledger reports; and a funds request shown against the line it draws on. In r2 the expense field list adds the Service link and says 'including', and the row states that what is missing is reporting cost by service (byService API-only). Amendments: (a) FU-ATLAS-CHILDCARE-DAY (L045, with the L081 amendment) adds enrolment (a child's place with its room, waiting list), monthly attendance and an occupancy report; (b) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L177 amendments) adds public early childhood centres run by a ministry, state agency or municipal corporation, and public budget offices; (c) FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031) adds the childcare spellings the 'Tutoring, Lessons & Childcare' template misses ('pre-school', 'day care centre', 'nursery school', 'early childhood centre' and others), in both keyword lists (industry-templates.ts:262-264 and genome-mobile-morph.ts:391-397). No childcare licensing body, law, accounting or budgeting standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (author-L178) supersedes the r1 followups.json (sha256 509b5d4c374d428df3a017f96f4240852f50f4e5eac6589b9259ce76c0804f96) and is recorded as LEAN-L178-followups.json; its changes: the FU-ATLAS-OPERATING-BUDGET title carries the HOLD's Service fix and the v1-modules.ts:282 cite; the PUBLIC-BODY-SCOPE draftBatch names the L177 amendment; the INDUSTRY-MATCH-SUBSTRING amendment names genome-mobile-morph.ts:391-397 and asks for both lists; checkedAgainst, rowsNote and the CHILDCARE-DAY amendment unchanged. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 4fabeb7d29. r1 payload sha256: 11-9031.00 7c4cabfc585f3657e0f5194ce9ff58829ddb623a3cb67594ea3c60a4d5bbf104, 13-2031.00 d9744d364dbfbc5dcd17c2a4409b3726b655b2a08aca873d1a2ce0d225b80de0; r1 followups.json 509b5d4c374d428df3a017f96f4240852f50f4e5eac6589b9259ce76c0804f96."
+    ]
+  },
+  "batchNotes": [
+    "The second batch under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json). Both dossiers are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:32 and :97, both score 53.9); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer). 11-9031.00 keeps its r1 PASS as notes.priorReview; 13-2031.00 keeps its r1 HOLD as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L178 (both r1 and r2 payloads, followups.json and followups-r2.json), as each declares authorSession, recorded as found; reviewer reviewer-sonnet-L178 (claude-sonnet-5-5); recorder recorder-L174-L175 (this session, recording L178 at the coordinator's request). No session is two of these.",
+    "11-9031.00: 17 rows (all Core); 0 covered, 6 partial (5197, 5194, 5201, 5195, 5205, 5206), 11 missing; r2 applies the reviewer's minors, ratings unchanged. 13-2031.00: 13 rows (12 Core, 1 Supplemental); 0 covered, 2 partial (3405, 3404), 11 missing; r2 adds the expense Service link and states the gap as reporting cost by service, statuses unchanged. At the pin the Budgets page is hidden by default in production (Expense budgets return in V1.2, packages/shared/src/v1-modules.ts:282), and the LC-D57 engines (PRs #615 and #616) are unmerged; nothing of them counts.",
+    "ONE NEW follow-up row and THREE AMENDMENTS, accepted by the reviewer. New row (DRAFT only, not in WORK-LEDGER, not filed): FU-ATLAS-OPERATING-BUDGET (lane both, size L, P3, status todo): a full operating budget a v1 business can keep and compare its books with, built on the V1.2 return of Expense budgets (extending ExpenseBudget, not a second model): a budget per fiscal year with income and spending lines by ledger account or expense category, optionally by department or branch, project and service; versions (draft, approved through the existing approval pipeline, revisions with a reason); transfers and a contingency line with reason and approver; actual against budget per line, month and year to date from the ledger with variance and the alert percentage, exported like the ledger reports; and a funds request shown against the line it draws on. In r2 the expense field list adds the Service link and says 'including', and the row states that what is missing is reporting cost by service (byService API-only). Amendments: (a) FU-ATLAS-CHILDCARE-DAY (L045, with the L081 amendment) adds enrolment (a child's place with its room, waiting list), monthly attendance and an occupancy report; (b) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L177 amendments) adds public early childhood centres run by a ministry, state agency or municipal corporation, and public budget offices; (c) FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031) adds the childcare spellings the 'Tutoring, Lessons & Childcare' template misses ('pre-school', 'day care centre', 'nursery school', 'early childhood centre' and others), in both keyword lists (industry-templates.ts:262-264 and genome-mobile-morph.ts:391-397). No childcare licensing body, law, accounting or budgeting standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "followups-r2.json (author-L178) supersedes the r1 followups.json (sha256 509b5d4c374d428df3a017f96f4240852f50f4e5eac6589b9259ce76c0804f96) and is recorded as LEAN-L178-followups.json; its changes: the FU-ATLAS-OPERATING-BUDGET title carries the HOLD's Service fix and the v1-modules.ts:282 cite; the PUBLIC-BODY-SCOPE draftBatch names the L177 amendment; the INDUSTRY-MATCH-SUBSTRING amendment names genome-mobile-morph.ts:391-397 and asks for both lists; checkedAgainst, rowsNote and the CHILDCARE-DAY amendment unchanged. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 4fabeb7d29. r1 payload sha256: 11-9031.00 7c4cabfc585f3657e0f5194ce9ff58829ddb623a3cb67594ea3c60a4d5bbf104, 13-2031.00 d9744d364dbfbc5dcd17c2a4409b3726b655b2a08aca873d1a2ce0d225b80de0; r1 followups.json 509b5d4c374d428df3a017f96f4240852f50f4e5eac6589b9259ce76c0804f96."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 355,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A192-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 357
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
