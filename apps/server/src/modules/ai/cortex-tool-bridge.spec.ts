@@ -146,7 +146,7 @@ describe('the manual equivalent shows the same data the tool touches', () => {
     // /app/key-inbox reads @/lib/api/key-inbox, which is the matching source.
     for (const name of BRIDGED) {
       expect(getToolByName(name)!.manualEquivalentRoute, `${name} points at the wrong inbox`).toBe(
-        '/app/key/chat',
+        '/app/key-inbox',
       );
     }
   });
