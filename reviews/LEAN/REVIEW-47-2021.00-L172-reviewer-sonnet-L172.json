@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L172",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2021.00-L172.json",
+  "sha256": "67f2330676f4ca21441f14d626bd28f29b506575674dc9bf8d5ae65acd669c0e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7b50340890dd11912584f38bb2a40830071b302228f6c6bd82841ea1ce731e49"
+ },
+ "result": "PASS",
+ "checked": "47-2021.00 Brickmasons and Blockmasons (tier C, LC-D58). (1) sha256 of the dossier and followups.json matched the brief; lean_check LEAN_OK. (2) O*NET 31.0 by script against the pinned CSVs: all 14 tasks (task_statements.csv:13678-13691; 12 Core, 2 Supplemental, 08/2018 Incumbent), each Task ID, text, type, IM value and both row numbers (IM rows 119853 to 119970 every ninth line), including the 3.52 tie of 4777 and 4776 and the 'above N' ranks; 10 software rows (28676-28685), the 6 chosen rows by line, category and example, 4 Hot Technology (QuickBooks, Excel, Office, Windows) and 0 In Demand, 4 left out (28678, 28682, 28683, 28684 checked by name); description occupation_data.csv:714; emerging_tasks.csv:271 (05/2025 AI/SME). (3) Product: read every cite at pin faff7f1a18 from a git archive (all spans inside their files; none of the files changed since faff7f1a18 on origin/main d7530ee is cited; nav-config.ts cited lines 82, 216, 220, 276-279, 335, 452-454 unchanged, its one change is line 289). v1-modules.ts read for Projects 511-517, Time tracking 234-242, Procurement 657-662, Suppliers 675-680, Fixed assets 306-312, Client portal 696-704, Connections other than Gmail 487-491 and the header note that warehouses and stock transfers stay in the v1 Inventory hub (lines 9-11): none counted as coverage. (4) Ratings: 14 missing is right. Every task is a physical act or on-site judgement; 4774 (read drawings, calculate materials) and 4777 (examine brickwork) are estimating and inspecting. Reverse error tested by script against L161r2 47-3011.00 (A176, all 15 rows missing, incl. mix mortar 13600, clean 13605, remove damaged brick 13609), L162r2 47-2071.00 (A177, all 20 rows missing), L161r2 47-2152.00 row 23475 (review blueprints, missing), L138r2 14916 (estimate quantities, missing), L170r2 22998 and L134r2 578 (inspect, missing); the partials the author names as contrary (L111 11425, L072 17735, L045 20760, L069r2 11200, L095r2 17800) exist as stated and are in runbooks/HANDOFF-Claude-20261213.md section 6. No task names a timesheet, materials, equipment or scheduling record, so no row is wrongly missing. (5) Roles and approvals: owner holds operations write and settings read for the generator and content write for the Asset Registry (business-assets.controller.ts:19, 37); mason and helper use neither; Staff preset (team/page.tsx:113-126): bookings write, settings, team and ai none, read elsewhere, so crm, revenue and storefront read for the mason are right; transfer and adjust need storefront write (marketplace.controller.ts:531-546); approval filing levels, approvals and ownedEvents ['booking.'] right (bookings.service.ts:1939, 691, 713, 735, 760; bridge /^booking\\./; expense. and bill. emitters at expenses.service.ts:687, 692). (6) Claims tested against code: Complete button only on a CONFIRMED booking (booking-detail-drawer.tsx:656-663); auto invoice for a priced service, one line of quantity 1, none for an unpriced service (bookings.service.ts:983; commerce.service.ts:672); 42-day rebook obligation, Post-Booking Feedback Request task, and the review email three days later only when the contact has an email (review-solicitation.service.ts:38-44, 138, 3-day schedule); Free plan warehouses 0, Flow 3, KEY Assistant -1 (plans.ts:357, 405, 453; only three plans exist); stock adjust refusing below zero (marketplace.service.ts:3037-3044); Transfer writes TRANSFER_OUT and TRANSFER_IN (3192, 3195); Asset Registry fields and the expiring_soon reminder set only on create (business-assets.service.ts:71-80); no upload filed against a contact, booking or document; calendar dialog payload; the onboarding matcher replayed (all 11 trade phrases fall back to Consulting, 'brick and block shop' matches Retail by 'shop'); 20 absolute-word sentences sampled by script across both dossiers and checked. (7) Counts reproduced exactly: 857,771 grep lines at faff7f1a18; 0 lines for brick, mason, mortar, block.?lay, blockwork, refractor, kiln, furnace, cupola, scaffold, trowel, cement, grout, plumb.?bob, chisel, sledgehammer, crowbar; tile\\b 26, tiles\\b 22, stone 3 (the hot-stone line is one), drone 1, concrete 31, blueprint 1,600; WORK-LEDGER 0 rows for brick, mason, mortar, scaffold, refractor, contractor; BUILD-MAP and PROGRAMME-PLAN 0 lines for the same terms. (8) Licensing and T&T: UNVERIFIED throughout; no building code, masonry standard, scaffold, hot-work, dust or site-safety rule, licence, regulator or 'regulated' claim is made or named; the work mix is labelled trade practice (UNVERIFIED). (9) Follow-ups: the dossier drafts none and amends none; every referenced draft or amendment (L064 point (4), L061 SITE-DIARY with point (4) and the L111 amendment, L110 with the L138 amendment, L011, L036, L170 ROUTINE-CHECKLIST amendment, L003 EQUIPMENT-REGISTER, L097 PERMIT-TO-WORK point (1), L001 SERVICE-CONSUMPTION and BILL-PAY-APPROVAL, research MAINTENANCE-PLAN, L004 STAFF-FILE with L020) was found by script in the batch and file named and read against the point cited. The shared new row and amendment are reviewed in the 13-1041.04 review; neither concerns this dossier. No gap needing a row was left without one; the hands-on rows left undrafted carry the stated author judgement.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 4774 follow-up says the L138 amendment of L110 FU-ATLAS-ESTIMATE-BUILDUP is 'whose point (2) already names a coverage per unit for paint or tiles'. The coverage rule per material is point (2) of the L138 amendment; point (2) of L110 itself is costed alternatives (lean-L110/followups-r2.json). As written, 'whose' can be read as L110.",
+   "fix": "Write 'the L138 amendment, whose point (2) names a coverage per unit...'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4774 cites apps/web/src/app/app/commerce/invoices/new/page.tsx:305 for the two-decimal quantity of a quote line. The invoice form is not the quote form; the quote form (quotes-panel.tsx:971) uses BillingFormModal, which applies the same lineTakesWholeUnits rule (billing-form-modal.tsx:322). The fact is right; the cite is the sibling page.",
+   "fix": "Cite billing-form-modal.tsx:322 beside document-amounts.ts:166-169."
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement lists the follow-ups of a completed booking (invoice, rebook reminder, feedback task, review email) as 'among them', which is correct, but does not say that a contact marked Do Not Contact is not sent the booking emails; the CRM task and rebook reminder still run. Not a false claim.",
+   "fix": "Optional: add one clause on Do Not Contact."
+  },
+  {
+   "severity": "note",
+   "text": "The 'timing' span of this dossier (49 seconds, 03:05:28 to 03:06:17 UTC) is short for the content, and the author's fetch time of 02:51 UTC post-dates two origin/main merges stamped 01:49 UTC. No fact depends on either; no cited path changed on origin/main.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified and right, no change needed: scope framing (a working mason in a small T&T contractor) is marked trade practice and UNVERIFIED; no covered or partial row, 14 missing; hidden modules (Projects change orders, Time tracking, Procurement, Suppliers, Fixed assets, Client portal, other connectors) are named as deferred and not counted; roleAccess, approvals and ownedEvents are honest, and no role uses the document generator or Asset Registry without the required scopes.",
+   "fix": "none"
+  }
+ ]
+}

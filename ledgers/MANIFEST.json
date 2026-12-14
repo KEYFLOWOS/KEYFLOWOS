@@ -1248,6 +1248,11 @@
    "receiptFile": "AG-LEAN-20261213-A014-r1-receipt.json",
    "receiptSha256": "2eec6a0c0371221620b9e2b487eae3886defae9828a8de4bfa772fc3929ce1d0",
    "receiptDriveId": "1gg3OLQmG-oPPEo3NTX9F_oiMmwzj3pBi"
+  },
+  {
+   "file": "CL-LEAN-20261214-A187-r1.json",
+   "sha256": "553582fc1912be5db3eb313289abaedbe574f74b8715c514af4d77d7f3990339",
+   "driveId": "1KBuKWSQV2JcEe6PvLySN77Itcnh0H2dP"
   }
  ],
  "appendOnlyWriter": "Claude (branch maintainer), after hash-verifying each peer ledger",

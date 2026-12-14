@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L172",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2021.00-L172r2.json",
+  "sha256": "830fe0e5e5f72369e3f3dd5d3add2212e4d6082826009ea34513a8af815ff7fe"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1ed31fdcc1a76507e8d031f9140a432832b1a7417895fe1097ceb2525f8f8e3c"
+ },
+ "delta": {
+  "priorReview": "REVIEW-47-2021.00-L172-reviewer-sonnet-L172.json",
+  "sha256": "50decff8553a42517ee9b2d61919b40a9e6fa72d238a2dad4f584c2b2bd40e0a"
+ },
+ "result": "PASS",
+ "checked": "Delta check of r2 against r1. Hashes of LEAN-47-2021.00-L172r2.json and followups-r2.json matched the coordinator's. Field-by-field script diff of r1 against r2 for both files: the only changes are batch, authorSession, revision, notes.priorReview, timing.r2Utc, the 4774 followUp string and, in followups, the PUBLIC-BODY-SCOPE proposedNoteAddition and the CLIENT-ASSET-VERIFICATION note; every other field is identical and every revision.changes line matches an actual change. Fixes: 4774 now attributes point (2) to the L138 amendment (my minor fixed); the amendment now says point (1) of L163, L165, L166 and point (2) of L170 (fixed, matches L170 text); the 'asset.' note now names the Asset Registry events with business-assets.service.ts:69, 75, 111, 124, which at origin/main d7530ee read asset.created, asset.expiring_soon, asset.updated, asset.deleted, and asset.service.ts:157 reads asset.tagged. git diff --name-only faff7f1a18 d7530ee lists 9 files, none business-assets or any cited path; all 112 cite spans of the two r2 files resolve. lean_check LEAN_OK; lane_check LANE_OK. Not changed and still minor, accepted as the author's choice: the quote-quantity cite to the invoice page and the Do Not Contact clause (my r1 findings 2 and 3 for this dossier).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All three r2 triggers are fixed, nothing else changed, new cites are right on origin/main. followups-r2.json verdict: still a non-duplicate new row and a justified amendment; the r1 follow-up verdicts stand. r1 PASS of 13-1041.04 stands.",
+   "fix": "none"
+  }
+ ]
+}

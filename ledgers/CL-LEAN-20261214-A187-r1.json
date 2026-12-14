@@ -1,0 +1,164 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A187-r1",
+  "ledgerSequence": "A187",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L172",
+  "timestampUtc": "2026-12-14T03:31:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L172",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1041.04",
+    "47-2021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1041.04",
+      "title": "Government Property Inspectors and Investigators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L172",
+      "authorBatch": "L172",
+      "relevanceTier": "A",
+      "payload": {
+        "file": "LEAN-13-1041.04-L172.json",
+        "sha256": "c2a14bc5bad8ffc944863d7427a17b7f963b60c9f445e60a21aab08f9038f599",
+        "bytes": 63096,
+        "driveFileId": "1D_pqUqUojh0jdT8-LjMPxd41M2A7GmFm",
+        "receiptFile": "LEAN-13-1041.04-L172-receipt.json",
+        "receiptSha256": "8cdb291ec95a5eb5f602146c32b3904fd5965c85c044ccf80bc77e0516d5e5de",
+        "receiptDriveFileId": "18SXkKdXTJK6QHsZqjnY6hxyvi0ULBXoF"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L172",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1041.04-L172-reviewer-sonnet-L172.json",
+        "sha256": "45bf2106ee56046f3c626b9891f302fbb0c4aff3c799febf17ba7b101292b068",
+        "branchPath": "reviews/LEAN/REVIEW-13-1041.04-L172-reviewer-sonnet-L172.json",
+        "driveFileId": "18L__7N8f89GJf7yga5Zy3zqxyqvQVzJ1",
+        "receiptSha256": "3c788c4f655907d1731bc57d1a1a32ec1389bfa05febac553974a81f5a167226",
+        "receiptDriveFileId": "1h2Q2gJebyPonnwXxtL0skIkel2j5uXtB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier A (relevance.tier A, score 60.1, relevance.csv:70). Held since A121 (CL-LEAN-20261212-A121-r1 batchNotes: tier A of O*NET done apart from 13-1041.04 and 49-3011.00, which waited on owner questions); the hold is released by LC-D58c (decisions/CL-OWNER-DECISION-20261214-D58-r1.json: no longer held, authored in L172), and lane_check prints LANE_OK (scope/CL-LANE-ALLOCATION-20261214-r1.json, newDossiers.Claude.heldTierA). The dossier's scopeStatement says, as author judgement, that the work is mostly a public body's own (O*NET description occupation_data.csv:70, reported titles, public-authority tasks and public-body tools), which v1, a T&T service business getting paid (D-263), does not serve; how many such inspectors work for public bodies and which T&T bodies inspect public property are UNVERIFIED and none is named. It rates the rows for a small private inspection and asset-verification firm in Trinidad and Tobago (author judgement; trade practice UNVERIFIED); the public body's own work goes to the L172 amendment of FU-ATLAS-PUBLIC-BODY-SCOPE. The reviewer passed it on first review with four minor findings (two on the batch follow-ups, repaired in followups-r2.json; one on row 12890's template list and email-editor span; one on the fetch time against the pin). Rated set: all 13 tasks (task_statements.csv:1369-1381): 3 Core and 10 Supplemental. Gaps (from the dossier): 0 covered; 1 partial (12890); 12 missing (12891, 20843, 20844, 12894, 12893, 12900, 12898, 20845, 12899, 12896, 12895, 12892). No procurement law, audit standard, building code, housing standard, licence or regulator is named; T&T law UNVERIFIED. Not a supersession: 13-1041.04 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on the batch follow-ups (the PUBLIC-BODY-SCOPE amendment citing point (1) of L170 where the matching question is point (2); the CLIENT-ASSET-VERIFICATION note on the 'asset.' prefix not naming the v1 Asset Registry's events) were repaired in followups-r2.json, as the r2 delta review of 47-2021.00 confirms; they stay in the r1 review as backlog.",
+          "Reviewer minors on the dossier (open, not held; payload not edited): row 12890 lists three generator templates without 'including' and cites email-editor.tsx:146-170 where the list buttons are at 173 and 176; the timing says origin/main was faff7f1a18 when fetched at 02:51 UTC though two later merges are stamped 01:49 UTC (no cited path changed)."
+        ]
+      }
+    },
+    {
+      "id": "47-2021.00",
+      "title": "Brickmasons and Blockmasons",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L172r2",
+      "authorBatch": "L172",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-2021.00-L172r2.json",
+        "sha256": "830fe0e5e5f72369e3f3dd5d3add2212e4d6082826009ea34513a8af815ff7fe",
+        "bytes": 55125,
+        "driveFileId": "1HJWSnn1LtAUvLFzK48Br_2gQXV4B0I5o",
+        "receiptFile": "LEAN-47-2021.00-L172r2-receipt.json",
+        "receiptSha256": "b93b1d0e0bffa50596a142c3b36c647f852be47b228899c5142eebf38e2b5ba6",
+        "receiptDriveFileId": "1CFU_5JbnO48-QeLx19V-c9Ni4-dbdAeH"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L172",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2021.00-L172r2-reviewer-sonnet-L172.json",
+        "sha256": "a8636bb2e0657508ddd6d966d65abc10a9fdee3505fdb3506289f49fe6ff1ba1",
+        "branchPath": "reviews/LEAN/REVIEW-47-2021.00-L172r2-reviewer-sonnet-L172.json",
+        "driveFileId": "1eQVjjP9hGP74bpVPTBiBQalPxlFzLGiq",
+        "receiptSha256": "2d9677401dab0a81e3dfee8b3ee07bfd96f58759f398fd565dea2819ad156e3d",
+        "receiptDriveFileId": "1kb4AGYiMkWzFcM3IAt0jueXry1srqoAU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.9, relevance.csv:714), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json, tierCScoreMin 35); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-47-2021.00-L172.json, sha256 67f2330676f4ca21441f14d626bd28f29b506575674dc9bf8d5ae65acd669c0e, by author-L172, not certified and not uploaded) passed review first time with three minor findings. Why r2: the r1 review's minor that row 4774's followUp credited 'point (2)' (a coverage per unit for paint or tiles) to L110 FU-ATLAS-ESTIMATE-BUILDUP when it belongs to the L138 amendment (a wrong cite, an r2 trigger). The r2 change (revision {of L172, r 2}, author-L172r2, pin unchanged at KEYFLOWOS faff7f1a18): row 4774's followUp now credits point (2) to the L138 amendment (lean-L138/followups-r2.json) of L110 (lean-L110/followups-r2.json); ratings and counts unchanged. The same reviewer rechecked r2 as a delta (field-by-field script diff against r1: only batch, authorSession, revision, notes.priorReview, timing.r2Utc and the 4774 followUp differ; every revision.changes line matches) and passed it. Not changed and still minor, accepted as the author's choice: the quote-quantity cite to the invoice page and an optional Do Not Contact clause. Rated for a working mason in a small Trinidad and Tobago masonry contractor (trade practice UNVERIFIED); no building code, masonry standard, scaffold, hot-work, dust or site-safety rule, licence or authority is named. Rated set: all 14 tasks (task_statements.csv:13678-13691): 12 Core and 2 Supplemental (4779, 4781). Gaps (from the r2 dossier): 0 covered; 0 partial; 14 missing (4769, 4768, 4775, 4770, 4772, 4774, 4773, 4771, 4778, 4777, 4776, 4780, 4779, 4781). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L172r2 (the r1 payload declared author-L172), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-2021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor on r1 (row 4774 crediting point (2) to L110 instead of the L138 amendment) was repaired in r2 and stays in the r1 PASS review as backlog. Two r1 minors stay open, accepted by the reviewer on r2: row 4774 cites the invoice page (invoices/new/page.tsx:305) where billing-form-modal.tsx:322 is the quote form's rule; the scopeStatement could add a Do Not Contact clause.",
+          "Reviewer note on r2: all r2 triggers fixed, nothing else changed, new cites right on origin/main. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2021.00-L172-reviewer-sonnet-L172.json",
+          "result": "PASS",
+          "sha256": "50decff8553a42517ee9b2d61919b40a9e6fa72d238a2dad4f584c2b2bd40e0a",
+          "payloadSha256": "67f2330676f4ca21441f14d626bd28f29b506575674dc9bf8d5ae65acd669c0e",
+          "branchPath": "reviews/LEAN/REVIEW-47-2021.00-L172-reviewer-sonnet-L172.json",
+          "driveFileId": "1rzTCoWjt4vSJoSqN2oBR6b4l1R0fESOK",
+          "receiptSha256": "a487ee0cfd0dbbebb54de388096982f8123597d22510c1a9e2ddc719057a879b",
+          "receiptDriveFileId": "10nTzvnEndzbC-kfVBZqn13Vls6gKA46Q",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2021.00-L172r2-reviewer-sonnet-L172.json",
+          "result": "PASS",
+          "sha256": "a8636bb2e0657508ddd6d966d65abc10a9fdee3505fdb3506289f49fe6ff1ba1",
+          "payloadSha256": "830fe0e5e5f72369e3f3dd5d3add2212e4d6082826009ea34513a8af815ff7fe"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L172-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L172; supersedes followups.json)",
+    "sha256": "1ed31fdcc1a76507e8d031f9140a432832b1a7417895fe1097ceb2525f8f8e3c",
+    "driveFileId": "1di5BECcflanpGTFqSb94kWeoFEcj3ajG",
+    "receiptSha256": "3245381f30693f4215bfbe2241c92874ef28adf45cffed780c76ca9ea492cbf2",
+    "receiptDriveFileId": "1pynFAjK3vHJl2btAH3ihqyfnJ7obwg8z",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE NEW follow-up row, drafted in L172 and accepted by the reviewer: FU-ATLAS-CLIENT-ASSET-VERIFICATION (both, M, P3; 13-1041.04 tasks 12898, 12891, 12894 and 12890). An outside firm verifies a client's asset register (including assets held by contractors, tenants or borrowers, named as contacts), marks each asset found, not found or moved with condition and who checked it, lists the discrepancies against the register for the report and carries open ones into the next cycle, and inspects a client's consignment of goods against the contract's specification (supplier, order, lot, items passed or rejected with the reason). The reviewer searched every rows and amendsDrafts entry (814 entries in 275 followups*.json files and the research drafts) and docs/reconstruction/WORK-LEDGER.json at faff7f1a18 and d7530ee8bb and found it is not a duplicate of any draft or WORK-LEDGER item (nearest, distinct: L003 FU-ATLAS-EQUIPMENT-REGISTER, L004 FU-ATLAS-ITEM-CUSTODY, L059 FU-ATLAS-STOCK-COUNT-SHRINK with its L158 amendment, L169 FU-ATLAS-COLLECTION-REGISTER, WORK-LEDGER FU-STORE-STOCK-COUNT-LOW-ONLY and OQ-STORE-STOCK-COUNT), and that its search claims reproduce by script. In r2 its note on the 'asset.' event prefix says 'including' and names the v1 Asset Registry's asset.* events (asset.created, asset.expiring_soon, asset.updated, asset.deleted; apps/server/src/modules/business-assets/business-assets.service.ts:69, 75, 111, 124) beside the deferred Assets library (asset.service.ts:157). Draft only; nothing is filed on KEYFLOWOS main.",
+      "ONE AMENDMENT, accepted by the reviewer: FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105, L108, L115, L117, L128, L134, L139, L142, L145, L153, L163, L165, L166, L167 and L170 amendments) adds a government's own inspection of its property and contracts: public construction sites and public housing inspected against contract specifications, government-owned equipment held by private contractors, licence and permit violations and applications, samples to government laboratories, recommended action to protect government property and monitored investigations of suspected offenders (13-1041.04 tasks 20843, 20844, 12898, 20845, 12899, 12892, 12900). Its point (1) asks whether private firms engaged by public bodies are in v1's audience; one ruling can answer it together with the same question in point (1) of the L163, L165 and L166 amendments and point (2) of the L170 amendment (r2 corrected 'point (1)' of L170 to point (2), the reviewer's r1 minor). No procurement law, audit standard, housing standard, licence or regulator is named.",
+      "followups-r2.json (author-L172r2) supersedes the r1 followups.json (sha256 7b50340890dd11912584f38bb2a40830071b302228f6c6bd82841ea1ce731e49) and is recorded as LEAN-L172-followups.json (the name A181 used for L166's r2 follow-ups); the 47-2021.00 r2 review names it as followupsPayload, and the r1 reviews name the r1 followups.json. The r1 47-2021.00 dossier and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit faff7f1a18 (origin/main at writing); the reviewer confirmed no cited path changed up to d7530ee8bb (git diff --name-only lists 9 files, none cited). r1 payload sha256: 47-2021.00 67f2330676f4ca21441f14d626bd28f29b506575674dc9bf8d5ae65acd669c0e; r1 followups.json 7b50340890dd11912584f38bb2a40830071b302228f6c6bd82841ea1ce731e49."
+    ]
+  },
+  "batchNotes": [
+    "The first batch under LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json). 13-1041.04 is relevance tier A (research/RP-DOSSIER-PURPOSE/relevance.csv:70), held since A121 and released by LC-D58c; 47-2021.00 is relevance tier C (relevance.csv:714, score 39.9, LC-D58b top of tier C). tools/lean_check.py accepts relevance.tier A, B or C and lean_errors in tools/atlas_state.py does not read the tier (A121 batch note), so each counts once in v1_leanCertified. tools/lane_check.py prints LANE_OK on both certified payloads.",
+    "13-1041.04 is certified from r1 (PASS on first review). 47-2021.00 is certified from r2 (PASS on a delta recheck by the same reviewer; r1 PASS kept as notes.priorReview). All three reviews are kept in reviews/LEAN.",
+    "Authors: author-L172 (both r1 payloads and followups.json) and author-L172r2 (the 47-2021.00 r2 payload and followups-r2.json), as each declares authorSession, recorded as found; reviewer reviewer-sonnet-L172 (claude-sonnet-5-5); recorder recorder-L172. No session is two of these.",
+    "13-1041.04: 13 rows (3 Core, 10 Supplemental); 0 covered, 1 partial (12890), 12 missing; the hold since A121 is released by LC-D58c, and the scopeStatement says, as author judgement, that the work is mostly a public body's and rates the rows for a private inspection and asset-verification firm. 47-2021.00: 14 rows (12 Core, 2 Supplemental); 0 covered, 0 partial, 14 missing; r2 credits row 4774's point (2) to the L138 amendment, ratings unchanged.",
+    "ONE NEW follow-up row, drafted in L172 and accepted by the reviewer: FU-ATLAS-CLIENT-ASSET-VERIFICATION (both, M, P3; 13-1041.04 tasks 12898, 12891, 12894 and 12890). An outside firm verifies a client's asset register (including assets held by contractors, tenants or borrowers, named as contacts), marks each asset found, not found or moved with condition and who checked it, lists the discrepancies against the register for the report and carries open ones into the next cycle, and inspects a client's consignment of goods against the contract's specification (supplier, order, lot, items passed or rejected with the reason). The reviewer searched every rows and amendsDrafts entry (814 entries in 275 followups*.json files and the research drafts) and docs/reconstruction/WORK-LEDGER.json at faff7f1a18 and d7530ee8bb and found it is not a duplicate of any draft or WORK-LEDGER item (nearest, distinct: L003 FU-ATLAS-EQUIPMENT-REGISTER, L004 FU-ATLAS-ITEM-CUSTODY, L059 FU-ATLAS-STOCK-COUNT-SHRINK with its L158 amendment, L169 FU-ATLAS-COLLECTION-REGISTER, WORK-LEDGER FU-STORE-STOCK-COUNT-LOW-ONLY and OQ-STORE-STOCK-COUNT), and that its search claims reproduce by script. In r2 its note on the 'asset.' event prefix says 'including' and names the v1 Asset Registry's asset.* events (asset.created, asset.expiring_soon, asset.updated, asset.deleted; apps/server/src/modules/business-assets/business-assets.service.ts:69, 75, 111, 124) beside the deferred Assets library (asset.service.ts:157). Draft only; nothing is filed on KEYFLOWOS main.",
+    "ONE AMENDMENT, accepted by the reviewer: FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105, L108, L115, L117, L128, L134, L139, L142, L145, L153, L163, L165, L166, L167 and L170 amendments) adds a government's own inspection of its property and contracts: public construction sites and public housing inspected against contract specifications, government-owned equipment held by private contractors, licence and permit violations and applications, samples to government laboratories, recommended action to protect government property and monitored investigations of suspected offenders (13-1041.04 tasks 20843, 20844, 12898, 20845, 12899, 12892, 12900). Its point (1) asks whether private firms engaged by public bodies are in v1's audience; one ruling can answer it together with the same question in point (1) of the L163, L165 and L166 amendments and point (2) of the L170 amendment (r2 corrected 'point (1)' of L170 to point (2), the reviewer's r1 minor). No procurement law, audit standard, housing standard, licence or regulator is named.",
+    "followups-r2.json (author-L172r2) supersedes the r1 followups.json (sha256 7b50340890dd11912584f38bb2a40830071b302228f6c6bd82841ea1ce731e49) and is recorded as LEAN-L172-followups.json (the name A181 used for L166's r2 follow-ups); the 47-2021.00 r2 review names it as followupsPayload, and the r1 reviews name the r1 followups.json. The r1 47-2021.00 dossier and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit faff7f1a18 (origin/main at writing); the reviewer confirmed no cited path changed up to d7530ee8bb (git diff --name-only lists 9 files, none cited). r1 payload sha256: 47-2021.00 67f2330676f4ca21441f14d626bd28f29b506575674dc9bf8d5ae65acd669c0e; r1 followups.json 7b50340890dd11912584f38bb2a40830071b302228f6c6bd82841ea1ce731e49."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 343,
+      "source": "state/ATLAS-STATE.json after AG-LEAN-20261213-A014-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 345
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
