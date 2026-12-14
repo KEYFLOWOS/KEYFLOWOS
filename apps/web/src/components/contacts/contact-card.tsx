@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Phone, Tag, Trash2, MessageCircle, MoreHorizontal, Receipt, Calendar, FileSignature, TrendingUp, Clock, AlertCircle, DollarSign, UserPlus } from "lucide-react";
 import { buildWhatsAppLink, getContactPhone, ownBusinessCountry } from "@/lib/whatsapp";
 import { relativeTime, getScoreStyle } from "@/lib/crm-utils";
+import { useModuleVisible } from "@/lib/module-visibility";
 import { ContactAvatar } from "./contact-avatar";
 
 export type ContactCardData = {
@@ -90,6 +91,7 @@ interface ContactCardProps {
 function ContactCardInner({ contact, isSelected, selectable, selected, onToggleSelect, onClick, openOnKey = false, onDelete, onQuickAction, offerQuote = true, index = 0 }: ContactCardProps) {
   const [showActions, setShowActions] = useState(false);
   const actionsRef = useRef<HTMLDivElement>(null);
+  const referralsVisible = useModuleVisible("referrals");
   const fullName = `${contact.firstName ?? ""} ${contact.lastName ?? ""}`.trim() || "Unnamed";
   const _statusDot = STATUS_DOT_COLORS[contact.status ?? ""] ?? "bg-blue-400";
 
@@ -286,10 +288,12 @@ function ContactCardInner({ contact, isSelected, selectable, selected, onToggleS
                       Send Quote
                     </button>
                   )}
-                  <button role="menuitem" onClick={(e) => handleQuickAction(e, "refer")} className="w-full flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-white/[0.05] transition-colors">
-                    <UserPlus className="w-3.5 h-3.5 text-amber-400" />
-                    Refer / Link
-                  </button>
+                  {referralsVisible && (
+                    <button role="menuitem" onClick={(e) => handleQuickAction(e, "refer")} className="w-full flex items-center gap-2.5 px-3 py-2 text-xs hover:bg-white/[0.05] transition-colors">
+                      <UserPlus className="w-3.5 h-3.5 text-amber-400" />
+                      Refer / Link
+                    </button>
+                  )}
                   <hr className="my-1 border-border/30" />
                   <button role="menuitem" onClick={handleDelete} className="w-full flex items-center gap-2.5 px-3 py-2 text-xs text-red-400 hover:bg-red-500/10 transition-colors">
                     <Trash2 className="w-3.5 h-3.5" />

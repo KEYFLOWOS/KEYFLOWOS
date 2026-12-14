@@ -35,7 +35,9 @@
  */
 import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import { apiGet, apiPatch } from "./api";
-import { BUSINESS_CHANGED_EVENT, getStoredBusinessId } from "./workspace";
+import { getStoredBusinessId } from "./workspace";
+
+const BUSINESS_CHANGED_EVENT_NAME = "kf:business-changed";
 
 export const BUSINESS_SELLS = ["services", "products", "both"] as const;
 export type BusinessSells = (typeof BUSINESS_SELLS)[number];
@@ -222,7 +224,7 @@ function revalidateWatched(): void {
 
 if (typeof window !== "undefined") {
   // A business was selected in this tab (workspace.ts selectBusiness): start again from nothing.
-  window.addEventListener(BUSINESS_CHANGED_EVENT, dropCache);
+  window.addEventListener(BUSINESS_CHANGED_EVENT_NAME, dropCache);
   window.addEventListener("focus", revalidateWatched);
   document.addEventListener("visibilitychange", revalidateWatched);
 }
@@ -556,10 +558,10 @@ export interface BusinessSettingsState extends BusinessSettings {
 }
 
 function subscribeToStoredBusiness(onChange: () => void): () => void {
-  window.addEventListener(BUSINESS_CHANGED_EVENT, onChange);
+  window.addEventListener(BUSINESS_CHANGED_EVENT_NAME, onChange);
   window.addEventListener("storage", onChange);
   return () => {
-    window.removeEventListener(BUSINESS_CHANGED_EVENT, onChange);
+    window.removeEventListener(BUSINESS_CHANGED_EVENT_NAME, onChange);
     window.removeEventListener("storage", onChange);
   };
 }

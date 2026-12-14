@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Check, Gift, Loader2, Share2 } from "lucide-react";
 import { apiPost } from "@/lib/api";
+import { DormantFeatureGate } from "@/components/dormant-feature-gate";
 
 /**
  * S5 — Customer referral surface (`/me/refer`).
@@ -133,8 +134,10 @@ function ReferContent() {
 
 export default function MeReferPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-slate-500"><Loader2 className="w-5 h-5 animate-spin" /></div>}>
-      <ReferContent />
-    </Suspense>
+    <DormantFeatureGate flag="growthPack" moduleKey="referrals" label="Referrals">
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-slate-500"><Loader2 className="w-5 h-5 animate-spin" /></div>}>
+        <ReferContent />
+      </Suspense>
+    </DormantFeatureGate>
   );
 }

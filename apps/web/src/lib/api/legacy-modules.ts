@@ -1,7 +1,9 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { apiGet } from "@/lib/api";
 import { actingMemberNow } from "@/lib/business-settings";
-import { BUSINESS_CHANGED_EVENT, getStoredBusinessId } from "@/lib/workspace";
+import { getStoredBusinessId } from "@/lib/workspace";
+
+const BUSINESS_CHANGED_EVENT_NAME = "kf:business-changed";
 
 /**
  * WEDGE-HIDE-STORE (P225; D-263 'wedge', D-152 'hide'): the web's one reader of the per-business legacy answer,
@@ -42,10 +44,10 @@ export function resetLegacyModulesForTests(): void {
 }
 
 function subscribeToSelection(onChange: () => void): () => void {
-  window.addEventListener(BUSINESS_CHANGED_EVENT, onChange);
+  window.addEventListener(BUSINESS_CHANGED_EVENT_NAME, onChange);
   window.addEventListener("storage", onChange);
   return () => {
-    window.removeEventListener(BUSINESS_CHANGED_EVENT, onChange);
+    window.removeEventListener(BUSINESS_CHANGED_EVENT_NAME, onChange);
     window.removeEventListener("storage", onChange);
   };
 }
@@ -71,20 +73,27 @@ export interface LegacyModuleState {
   has: boolean;
 }
 
-/** Whether the business on screen is on the legacy list for the hidden module `key` (fail closed). */
-export function useLegacyModule(key: string): LegacyModuleState {
+export interface LegacyModulesListState {
+  known: boolean;
+  modules: readonly string[];
+}
+
+const EMPTY_MODULES: readonly string[] = Object.freeze([]);
+
+/** All legacy hidden-module keys for the business on screen (fail closed). */
+export function useLegacyModules(enabled = true): LegacyModulesListState {
   const selection = useSyncExternalStore(subscribeToSelection, selectionKey, selectionWhileHydrating);
   const [read, setRead] = useState<{ selection: string; modules: readonly string[] } | null>(null);
 
   useEffect(() => {
-    if (!selection || selection === HYDRATING || answers.has(selection)) return;
+    if (!enabled || !selection || selection === HYDRATING || answers.has(selection)) return;
     const businessId = selection.slice(selection.indexOf("\n") + 1);
     // A later selection (another business or member) disposes this read: its reply is then dropped.
     let disposed = false;
     const settle = (modules: readonly string[] | null) => {
       if (disposed) return;
       if (modules) answers.set(selection, modules);
-      setRead({ selection, modules: modules ?? [] });
+      setRead({ selection, modules: modules ?? EMPTY_MODULES });
     };
     fetchLegacyModules(businessId)
       .then(({ data, error }) => settle(error ? null : moduleList(data)))
@@ -92,11 +101,19 @@ export function useLegacyModule(key: string): LegacyModuleState {
     return () => {
       disposed = true;
     };
-  }, [selection]);
+  }, [enabled, selection]);
 
-  if (selection === HYDRATING) return { known: false, has: false };
-  if (!selection) return { known: true, has: false };
+  if (!enabled) return { known: false, modules: EMPTY_MODULES };
+  if (selection === HYDRATING) return { known: false, modules: EMPTY_MODULES };
+  if (!selection) return { known: true, modules: EMPTY_MODULES };
   const modules = answers.get(selection) ?? (read && read.selection === selection ? read.modules : null);
-  if (!modules) return { known: false, has: false };
+  if (!modules) return { known: false, modules: EMPTY_MODULES };
+  return { known: true, modules };
+}
+
+/** Whether the business on screen is on the legacy list for the hidden module `key` (fail closed). */
+export function useLegacyModule(key: string): LegacyModuleState {
+  const { known, modules } = useLegacyModules(true);
+  if (!known) return { known: false, has: false };
   return { known: true, has: modules.includes(key) };
 }

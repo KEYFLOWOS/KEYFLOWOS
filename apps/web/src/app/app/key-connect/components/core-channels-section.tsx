@@ -149,19 +149,25 @@ export function CoreChannelsSection({
   entries,
   onManageWhatsApp,
   onManageEntry,
+  connectorsVisible = true,
 }: {
   businessId: string;
   entries: DashboardEntryLike[];
   onManageWhatsApp: () => void;
   /** Open the page's manage/credential UI for any connected entry type. */
   onManageEntry: (type: string) => void;
+  /** NAV-B-HIDE (D-152): false in v1 production for non-legacy businesses -> Gmail only. */
+  connectorsVisible?: boolean;
 }) {
   const [googleBusy, setGoogleBusy] = useState(false);
   const [metaBusy, setMetaBusy] = useState<string | null>(null);
 
   const statusOf = (type: string) => entries.find((e) => e.meta.type === type)?.health;
   const isConnected = (type: string) => statusOf(type)?.status === "connected";
-  const connectedGoogle = GOOGLE_SERVICES.filter((s) => isConnected(s.type));
+  const visibleGoogleServices = connectorsVisible
+    ? GOOGLE_SERVICES
+    : GOOGLE_SERVICES.filter((s) => s.type === "gmail");
+  const connectedGoogle = visibleGoogleServices.filter((s) => isConnected(s.type));
 
   const requestGoogleAuthUrl = (services?: readonly string[]) =>
     apiPost<{ authUrl?: string }>({
@@ -174,9 +180,9 @@ export function CoreChannelsSection({
     // No services: the default set, Gmail included. A member who is not the
     // business owner is refused that (403 GMAIL_OWNER_ONLY; R0-CMF5, D-11), so
     // they are signed in to every other Google service instead (review 2 CMF5R-2).
-    let res = await requestGoogleAuthUrl();
+    let res = await requestGoogleAuthUrl(connectorsVisible ? undefined : ["gmail"]);
     let withoutGmail = false;
-    if (!res.data?.authUrl && res.rawError?.code === "GMAIL_OWNER_ONLY") {
+    if (connectorsVisible && !res.data?.authUrl && res.rawError?.code === "GMAIL_OWNER_ONLY") {
       withoutGmail = true;
       res = await requestGoogleAuthUrl(GOOGLE_SUITE_SERVICES_WITHOUT_GMAIL);
     }
@@ -236,24 +242,36 @@ export function CoreChannelsSection({
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-2">
-        <h2 className="text-sm font-semibold">Core Channels</h2>
+        <h2 className="text-sm font-semibold">{connectorsVisible ? "Core Channels" : "Email Connection"}</h2>
         <span className="text-[10px] text-muted-foreground">
-          Connect these first — everything else is optional
+          {connectorsVisible
+            ? "Connect these first — everything else is optional"
+            : "Connect your business Gmail to send invoices, quotes, and booking confirmations"}
         </span>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         <ChannelCard
           icon={Globe}
-          title="Google Suite"
-          subtitle="Gmail · Drive · Calendar · Forms · Contacts — one sign-in"
+          title={connectorsVisible ? "Google Suite" : "Gmail"}
+          subtitle={
+            connectorsVisible
+              ? "Gmail · Drive · Calendar · Forms · Contacts — one sign-in"
+              : "Send invoices, quotes, and booking reminders from your business Gmail"
+          }
           connected={connectedGoogle.length > 0}
-          account={connectedGoogle.length > 0 ? `${connectedGoogle.length}/6 services connected` : undefined}
-          actionLabel="Sign in with Google"
+          account={
+            connectedGoogle.length > 0
+              ? connectorsVisible
+                ? `${connectedGoogle.length}/6 services connected`
+                : statusOf("gmail")?.connectedAccount ?? "Connected"
+              : undefined
+          }
+          actionLabel={connectorsVisible ? "Sign in with Google" : "Connect Gmail"}
           onAction={connectGoogle}
           busy={googleBusy}
         >
           <div className="flex flex-wrap gap-1">
-            {GOOGLE_SERVICES.map((s) => (
+            {visibleGoogleServices.map((s) => (
               <span
                 key={s.type}
                 className={cn(
@@ -269,29 +287,33 @@ export function CoreChannelsSection({
           </div>
         </ChannelCard>
 
-        {metaCard("facebook_page", "Facebook Page", "Messages, reviews & leads", Facebook, "FACEBOOK")}
-        {metaCard("instagram", "Instagram", "DMs, comments & mentions", Instagram, "INSTAGRAM")}
-        {metaCard("meta_messenger", "Messenger", "Facebook Messenger inbox", MessageCircle, "FACEBOOK")}
+        {connectorsVisible && metaCard("facebook_page", "Facebook Page", "Messages, reviews & leads", Facebook, "FACEBOOK")}
+        {connectorsVisible && metaCard("instagram", "Instagram", "DMs, comments & mentions", Instagram, "INSTAGRAM")}
+        {connectorsVisible && metaCard("meta_messenger", "Messenger", "Facebook Messenger inbox", MessageCircle, "FACEBOOK")}
 
-        <ChannelCard
-          icon={Phone}
-          title="WhatsApp Business"
-          subtitle="Customer chats into Key Inbox"
-          connected={isConnected("whatsapp")}
-          account={statusOf("whatsapp")?.connectedAccount}
-          actionLabel="Set up WhatsApp"
-          onAction={onManageWhatsApp}
-        />
+        {connectorsVisible && (
+          <ChannelCard
+            icon={Phone}
+            title="WhatsApp Business"
+            subtitle="Customer chats into Key Inbox"
+            connected={isConnected("whatsapp")}
+            account={statusOf("whatsapp")?.connectedAccount}
+            actionLabel="Set up WhatsApp"
+            onAction={onManageWhatsApp}
+          />
+        )}
 
-        <ChannelCard
-          icon={ExternalLink}
-          title="Website & Storefront"
-          subtitle="Always on — KEY reads your booking page"
-          connected
-          account="Live"
-          actionLabel="Open storefront"
-          href="/app/store"
-        />
+        {connectorsVisible && (
+          <ChannelCard
+            icon={ExternalLink}
+            title="Website & Storefront"
+            subtitle="Always on — KEY reads your booking page"
+            connected
+            account="Live"
+            actionLabel="Open storefront"
+            href="/app/store"
+          />
+        )}
       </div>
     </section>
   );
