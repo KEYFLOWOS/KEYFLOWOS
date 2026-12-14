@@ -510,6 +510,17 @@
     "tests/test_lc_d59.py"
    ],
    "note": "LC-D59a/b/c/d: authorizes KEYFLOWOS Forge (Option A: shared 6-layer self-governing software-building engine, Mode A Self-Building OS first -> Mode B Workspace Software Studio second) with non-bypassable constitutional invariants (D-388, D-403, LC-D57c Non-PHI, L4-P3 budget cap, LC-D42 merge gate, D-239/D-240 human-only prod deploy), sequenced to start Phase 1 coding cleanly after the active 23-PR deploy wave clears Merge Queue contention. Verified by tests/test_lc_d59.py."
+  },
+  "CL-OWNER-DECISION-20261214-D60-r1": {
+   "enforcedBy": [
+    "scope/CL-LANE-ALLOCATION-20261214-r1.json",
+    "tools/lean_queue.py",
+    "tools/lane_check.py",
+    "tests/test_lc_d60.py",
+    ".github/workflows/atlas-check.yml",
+    "tools/prepush.sh"
+   ],
+   "note": "LC-D60: tier B before tier C in Claude's lane. tools/lean_queue.py --check (CI, prepush) fails on any uncertified O*NET tier A/B code in no lane; lean_queue.py lists the next codes from certified state only (replacing the grep queue that missed 110 tier B codes); lane_check.py accepts tierB and refuses a tierB code of another tier or one also listed in tierC. Tests: tests/test_lc_d60.py."
   }
  }
 }

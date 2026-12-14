@@ -35,11 +35,17 @@ def check_alloc(a):
             if r["universe"] == "ONET"}
     excl = json.load(open(os.path.join(ROOT, "scope/V1-SCOPE-EXCLUSIONS.json")))["excludedOccupations"]
     nd = a["newDossiers"]["Claude"]
-    for c in nd["heldTierA"] + nd["tierC"]:
+    for c in nd["heldTierA"] + nd.get("tierB", []) + nd["tierC"]:
         if c not in rows:
             p.append(f"NOT_ONET_RELEVANCE {c}")
         if c in excl:
             p.append(f"EXCLUDED_V1 {c}")
+    for c in nd.get("tierB", []):  # LC-D60
+        r = rows.get(c)
+        if r and r["tier"] != "B":
+            p.append(f"TIER_B_WRONG_TIER {c} tier={r['tier']}")
+    if set(nd.get("tierB", [])) & set(nd["tierC"]):
+        p.append("TIER_B_C_OVERLAP")
     for c in nd["tierC"]:
         r = rows.get(c)
         if r and (r["tier"] != "C" or float(r["score"]) < nd["tierCScoreMin"]):
@@ -69,7 +75,7 @@ def check_payload(a, path, certified=None):
             return [f"ITEM_NOT_CLAUDE_LANE ({m.group(1)})"]
         return []
     nd = a["newDossiers"]["Claude"]
-    if d.get("occupationId") not in set(nd["heldTierA"]) | set(nd["tierC"]):
+    if d.get("occupationId") not in set(nd["heldTierA"]) | set(nd.get("tierB", [])) | set(nd["tierC"]):
         return [f"CODE_NOT_CLAUDE_LANE {d.get('occupationId')}"]
     return []
 

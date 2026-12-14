@@ -34,6 +34,8 @@ jobs:
         run: |
           python3 tools/lane_check.py --check
           python3 tests/test_lc_d58.py
+          python3 tools/lean_queue.py --check
+          python3 tests/test_lc_d60.py
       - name: Living Constitution absorption ledger (blocking)
         run: python3 tools/absorption.py
       - name: Living Constitution delta-queue & live-interception tests (blocking)

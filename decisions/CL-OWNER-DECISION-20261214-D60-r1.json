@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-14T04:40:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261214-D60-r1",
+ "alias": "LC-D60",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-14 00:3x America/Port_of_Spain (live)",
+   "question": "110 O*NET tier B jobs have no dossier yet, because the job-picking tool wrongly treated them as done. Your lane split (LC-D58) only gave Claude tier C, so Claude can't take them without your say. What should happen to those 110?",
+   "verbatim": "Claude does B before C (Recommended)"
+  }
+ ],
+ "basis": "state/ATLAS-STATE.json at 2026-12-14T04:40Z (lean 347, depth 21: tier A 230/231, tier B 134/244); runbooks/HANDOFF-Claude-20261213.md section 3 said every tier B code was certified; the old queue (handoff bundle templates/queue.py) skipped any code named anywhere in a ledger",
+ "decision": {
+  "LC-D60a": "The 110 O*NET tier B codes with no lean or depth dossier are added to Claude's lane (scope/CL-LANE-ALLOCATION-20261214-r1.json newDossiers.Claude.tierB), in score order, before the remaining tier C codes (order heldTierA, tierB, tierC).",
+  "LC-D60b": "Claude's batch queue is tools/lean_queue.py, which counts a code as done only when it is lean- or depth-certified in state; the grep-based queue is retired. lean_queue.py --check fails if any uncertified O*NET tier A or B code is in no lane and not excluded for v1."
+ },
+ "enforcement": [
+  "scope/CL-LANE-ALLOCATION-20261214-r1.json",
+  "tools/lean_queue.py",
+  "tools/lane_check.py",
+  "tests/test_lc_d60.py"
+ ]
+}
