@@ -743,4 +743,33 @@ ANALYTICS_SCHEDULER_DISABLED=1
 INTELLIGENCE_SCANS_DISABLED=1
 ```
 
+---
+
+## Migration Set B Rehearsal (`MIGRATION-SET-B`, Owner Ruling: Option A — Synthetic Snapshot)
+
+Rehearsed on **2026-12-13** against an ephemeral `pgvector/pgvector:pg16` database (authorized by the owner under Option A: synthetic production-like snapshot; zero production hosts touched) at `origin/main@faff7f1a1`:
+
+1. **Pre-hold baseline applied:** All 25 pre-hold migrations (`0_baseline` through `20261101000000_contact_partial_identity_uniques`) applied cleanly with `prisma migrate deploy` and `CREATE EXTENSION IF NOT EXISTS vector;`.
+2. **Synthetic production-like snapshot seeded (Trinidad & Tobago / TTD):**
+   - `users`: 2 · `businesses`: 2 (`Port of Spain Dental Studio`, `Caribbean Spice Goods Ltd`) · `contacts`: 5 · `products`: 4 · `invoices`: 3 · `invoice_items`: 3 · `expenses`: 3 · `warehouses`: 1 · `inventory_stocks`: 2.
+   - Pre-migration checksums: `SUM(invoices.total) = 2153.53`, `SUM(expenses.amount) = 1635.62`, `SUM(inventory_stocks.quantity) = 200`, `contacts.email = keisha@example.tt,devon@example.tt,nadia@example.tt,tariq@example.tt,simone@example.tt`.
+3. **Single deploy migration pass (`prisma migrate deploy` — same command run by `scripts/deploy.sh`):**
+   - All **22 V1 hold-set migrations** (`20261120000000_v1_hold_set` through `20261212190000_eg018_decimal_money_final`, covering `VAT-BASICS`, `DECIMALS-SERVER` / EG-018 batches 1–final, `MEM-CLASS-COLUMNS`, `proposal_carries_money`, `push_subscription_multi_business`, `add_subscription_pending_status`, `business_public_listing`, `tenant_rls_defense_in_depth`, `contacts_search_vector_trigger`, and `universal_tenant_rls_all_business_tables`) applied cleanly in one pass.
+   - `prisma migrate status` reported **47/47 migrations applied** (`Database schema is up to date!`).
+4. **Post-migration integrity & idempotency verified:**
+   - **Row counts:** `users=2, businesses=2, contacts=5, products=4, invoices=3, invoice_items=3, expenses=3, inventory_stocks=2` (100% unchanged).
+   - **Decimal & sample values:** `SUM(invoices.total) = 2153.53`, `SUM(expenses.amount) = 1635.62`, `SUM(inventory_stocks.quantity) = 200`, all 5 contact emails unchanged (zero rounding drift across all 13 `eg018_decimal_money_*` migrations).
+   - **Column types & features:** `invoices.total`, `expenses.amount`, and `products.price` migrated to `NUMERIC(18,4)`; `businesses.vat_number` (`text`) present and verified via round-trip write (`123456-TT`); `contacts.search_vector` backfilled on `5/5` seeded rows; PostgreSQL Row-Level Security enabled on **347** public tables.
+   - **Idempotency:** Second `prisma migrate deploy` exited 0 with `No pending migrations to apply.`
+   - **Coverage spec:** `apps/server/src/schema-migration-coverage.spec.ts` passed (`4/4`).
+
+### Single Production Migration Deploy Procedure (Step 8 — Owner Approval Only)
+
+When the owner authorizes production deploy via **GitHub Actions → Deploy production → Approve and deploy** (D-239/D-240):
+
+1. `scripts/deploy.sh` takes and verifies a pre-migration `pg_dump` backup automatically.
+2. `scripts/deploy.sh` runs `prisma migrate deploy` inside the new API container before routing traffic, applying the exact rehearsed 22-migration V1 hold set in one pass.
+3. No manual SQL or separate migration step is required on the production VPS.
+
+
 
