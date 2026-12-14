@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L182",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1211.00-L182r2.json",
+  "sha256": "295d9a01dac5d8cca4975626e72d3f3b234d53d38d0ee1d7877bfd6c6f355f60"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1e8f1cf0688ec315721a7838d6661dc2a2bdc9c661d0f11892891f2019a648f5"
+ },
+ "result": "PASS",
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-15-1211.00-L182-reviewer-sonnet-L182.json",
+   "sha256": "f8d4c695e993f869f98c11deec7e0ae781c4747be1bf477ef1555521b85d5932",
+   "result": "HOLD",
+   "resolved": true
+  }
+ },
+ "checked": "15-1211.00 r2 delta. Hashes of followups-r2.json, both r2 dossiers and both r1 files matched; revision.r1Payload sha256 equals the r1 file. Script diff r2 against r1 (every key, recursive): only the changes listed in revision.changes were made (authorSession, batch, followUp references to followups-r2.json, productGapsNote, scopeStatement, sources.product, the named product rows, revision, notes, timing.r2Utc); no status, O*NET field, count or other cite changed. lean_check LEAN_OK and lane_check LANE_OK on the r2 file. New claims read at the pin 99a907aa0b: plans.ts:342 staffMembers: 1 (:343 is products); bookings.controller.ts:539-542 RequirePlanLimit('staff') at :541; nav-config note is stated as at-the-pin with the later-main fact. HOLD resolved: the FU-ATLAS-IT-SUPPORT-REQUEST amendment now says a contact task has status (default OPEN; Tasks tab DONE; calendar done or cancel writes COMPLETED or CANCELLED, event-drawer.tsx:250, :264, calendar-projection.service.ts:35-47, :204-224), High/Normal/Low priority, due date, reminder and assignee (schema.prisma:3296-3308); Tasks tab sets priority, due and reminder and marks done and filters open/done/overdue (tasks-tab-panel.tsx:165-175, :261-264, :295-300, :397; tab-constants.ts:165-169) and has no assignee control (grep of the panel finds none); the task route takes assigneeId (crm.controller.ts:1297) and the lifecycle follow-up task sets the contact owner when a member (crm.service.ts:1587-1596). 'IN_PROGRESS is API-only' holds: the projection maps IN_PROGRESS to the task (:37-38), but web callers of patchCalendarEvent send only COMPLETED (event-drawer.tsx:250, master-calendar.tsx:278) or start/end times (:317-320), and ALL_STATUSES (calendar-utils.ts:51) is used only by the filter sidebar. The remaining absences (time spent, waiting or resolved states) are true. Row 3465 now names L126r2 11752 (partial) and L176r2 9310 (missing), both statuses read from the certified r2 files; the row stays partial on its scheduling half, consistent with the rating rule. L002 FU-ATLAS-ENGAGEMENT-RECORD referenced on the engagement record and rows 3467 and 3470 (exists).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold on the followups file is resolved and all five r1 minors are folded in. No remaining hold or minor.",
+   "fix": "none"
+  }
+ ]
+}

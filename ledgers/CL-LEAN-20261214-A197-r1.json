@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A197-r1",
+  "ledgerSequence": "A197",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T10:43:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L182",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1211.00",
+    "49-3093.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1211.00",
+      "title": "Computer Systems Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L182r2",
+      "authorBatch": "L182",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-15-1211.00-L182r2.json",
+        "sha256": "295d9a01dac5d8cca4975626e72d3f3b234d53d38d0ee1d7877bfd6c6f355f60",
+        "bytes": 78362,
+        "driveFileId": "1nWn5ftQ5oI9gMILtwD1aa5OmSJhhQfk-",
+        "receiptFile": "LEAN-15-1211.00-L182r2-receipt.json",
+        "receiptSha256": "690378a900a7128c0b8e5b0cedc87f1e0509e1af5b0900ae577fbdd8ce6ed310",
+        "receiptDriveFileId": "16mEpxpaBUBAgSy-xchfUVXTp56zgx8ua"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L182",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1211.00-L182r2-reviewer-sonnet-L182.json",
+        "sha256": "78b85a80067099a9e98f79ec17fe8cd7366582e3309e4f0a59f3b248ac8ef40d",
+        "branchPath": "reviews/LEAN/REVIEW-15-1211.00-L182r2-reviewer-sonnet-L182.json",
+        "driveFileId": "1oWrgITg3lpW5dBTaordmtnYTlesGynOE",
+        "receiptSha256": "7f10f8e3b64d74d0d4147c1e4b22472ed7b3ce3a10c8a753c73461facc01692d",
+        "receiptDriveFileId": "1cQASCnXLgPqm4unH1hR8vSDJE0zhOIr0",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.5, relevance.csv:111), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-15-1211.00-L182.json, sha256 aaf23302a0381644278e9ad2b71c4d886b1bb4bb727fdc33dc41016f926f6de3, by author-L182, not certified and not uploaded) was held by the same reviewer. Why HOLD: on followups.json only: the FU-ATLAS-IT-SUPPORT-REQUEST amendment said a contact task has no status, priority or time spent, which is false: ContactTask carries an open or done status, High, Normal or Low priority, a due date, a reminder and an assignee (schema.prisma:3296-3308; the contact page Tasks tab). No dossier fact or rating was held. The r2 change (revision {of L182, r 2}, author-L182r2, pin unchanged at KEYFLOWOS 99a907aa0b): followups-r2.json corrects the amendment (only time spent and ticket-style states such as waiting on the client or resolved are absent; IN_PROGRESS is API-only), and the dossier's follow-up references on rows 20950, 3464 and 3470 and the productGapsNote point to followups-r2.json; row 3465 names certified L126r2 11752 (partial, scheduling half) and L176r2 9310 (missing) beside L154r2 3899 and stays partial on the scheduling half (author judgement); the engagement record and rows 3467 and 3470 reference L002 FU-ATLAS-ENGAGEMENT-RECORD. The shared minors are folded in: the menu entries with no dormant flag are said to be so at the pin (NAV-B-HIDE-2 Part 2, a6fa9bd merged in 39482d0, gives them a dormant flag on later main c126546f81; no rating depends on it); sources.product words the fetch as the pin the author read (the reviewer found later merges already on GitHub, a stale mirror ref); one staff member on the Free plan (plans.ts:342; RequirePlanLimit('staff') at bookings.controller.ts:541; the review's plans.ts:339 is the contacts limit). No rating changed. The same reviewer rechecked r2 as a delta (recursive script diff, only the listed changes; new claims read at the pin; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated for a computer systems analyst who owns or works in a small IT consultancy in Trinidad and Tobago that studies client businesses' processes, recommends and sets up business software, adapts and supports it and trains users, using KEYFLOW as its own office system (author judgement; firm shape and client mix UNVERIFIED); no licence, certification body or law is named. Rated set: all 22 tasks (task_statements.csv:2203-2224): 18 Core and 4 Supplemental (3478, 3471, 3481, 3483). Gaps (from the r2 dossier): 0 covered; 2 partial (3465, 3477); 20 missing (20950, 3464, 3482, 3468, 3466, 3474, 3469, 3484, 3470, 3473, 3475, 3472, 3480, 3479, 3476, 3467, 3478, 3471, 3481, 3483). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L182r2 and batch 'L182r2' (the r1 payload declares author-L182), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 15-1211.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's hold (the IT-SUPPORT-REQUEST amendment in followups.json saying a contact task has no status or priority) was repaired in followups-r2.json, and its five minors (the 3465 counter-precedents L126r2 11752 and L176r2 9310; the dormant-flag menu list at the pin; the stale fetch wording; the Free-plan staff limit; the L002 ENGAGEMENT-RECORD reference) were folded into r2; all stay in that review as backlog.",
+          "Reviewer note on r2: hold on the followups file resolved and all five r1 minors folded in. No remaining hold or minor."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1211.00-L182-reviewer-sonnet-L182.json",
+          "result": "HOLD",
+          "sha256": "f8d4c695e993f869f98c11deec7e0ae781c4747be1bf477ef1555521b85d5932",
+          "payloadSha256": "aaf23302a0381644278e9ad2b71c4d886b1bb4bb727fdc33dc41016f926f6de3",
+          "branchPath": "reviews/LEAN/REVIEW-15-1211.00-L182-reviewer-sonnet-L182.json",
+          "driveFileId": "1x2zu0vNK1yKy4xDV6nYb3mvrk8DCqnT0",
+          "receiptSha256": "699ab9f8de66e48d35e669259b97af8306a9da68f32e300fc0efc8c8be08506a",
+          "receiptDriveFileId": "1NQop85HsS2a_sA9EJBEjYtOnsULwjhHB"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1211.00-L182r2-reviewer-sonnet-L182.json",
+          "result": "PASS",
+          "sha256": "78b85a80067099a9e98f79ec17fe8cd7366582e3309e4f0a59f3b248ac8ef40d",
+          "payloadSha256": "295d9a01dac5d8cca4975626e72d3f3b234d53d38d0ee1d7877bfd6c6f355f60"
+        }
+      }
+    },
+    {
+      "id": "49-3093.00",
+      "title": "Tire Repairers and Changers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L182r2",
+      "authorBatch": "L182",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-3093.00-L182r2.json",
+        "sha256": "1173b06cbaee0c0a7082c7ebf6dd30fd1908d20b2207a9ac28e48933062d2eaf",
+        "bytes": 98988,
+        "driveFileId": "1SO1OR2ZPQxZzXa2As85pPmX6R386gs5c",
+        "receiptFile": "LEAN-49-3093.00-L182r2-receipt.json",
+        "receiptSha256": "81eb749ce555094677ef101d4f1d126d0d7bb4c49954c23845688ea83c8c5c89",
+        "receiptDriveFileId": "1zadp6aTSJvK9VRdj9SQEqGT06mntx-XA"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L182",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-3093.00-L182r2-reviewer-sonnet-L182.json",
+        "sha256": "161b594068207a2dbfd7037897e67d7bfd493c705bd4d54c6750dd9fdd1a55a0",
+        "branchPath": "reviews/LEAN/REVIEW-49-3093.00-L182r2-reviewer-sonnet-L182.json",
+        "driveFileId": "1HLEVPTfk4Ny_j0cHcOV3yKTAGmhdDZuC",
+        "receiptSha256": "9b8d96f8223ca3301da40feb6dc0e6df6b5e9ea0b2402b1f2be69a404454b520",
+        "receiptDriveFileId": "1WuR8BKWwsNVwLAfalMmHv--sXWmaxwhs",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.5, relevance.csv:801), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-49-3093.00-L182.json, sha256 7c3982991cdd747d002fabd1f25d391c672fe6bcb51fc7d4ee14730012315ec0, by author-L182, not certified and not uploaded) passed review first time with four minor findings. Why r2: followups.json was repaired as followups-r2.json for the 15-1211.00 hold, so the follow-up references must point there, and the r1 minors are folded in. The r2 change (revision {of L182, r 2}, author-L182r2, pin unchanged at KEYFLOWOS 99a907aa0b): the 23 rows whose followUp names this batch's FU-ATLAS-WORK-ORDER amendment and the productGapsNote point to followups-r2.json; the two WORK-ORDER amendment minors (point (2) restating L082 and L114; the L082 distance-rule attribution, which L092 carries into FU-ATLAS-MAINTENANCE-PLAN) are fixed in followups-r2.json. The shared minors are folded in: the menu entries with no dormant flag are said to be so at the pin (NAV-B-HIDE-2 Part 2, a6fa9bd merged in 39482d0, gives them a dormant flag on later main c126546f81; no rating depends on it); sources.product words the fetch as the pin the author read (the reviewer found later merges already on GitHub, a stale mirror ref); one staff member on the Free plan (plans.ts:342; RequirePlanLimit('staff') at bookings.controller.ts:541; the review's plans.ts:339 is the contacts limit). Ratings unchanged. The same reviewer rechecked r2 as a delta (recursive script diff, only the listed changes; new claims read at the pin; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated for a tyre repairer and changer who owns or works in a small tyre shop in Trinidad and Tobago (the owner, two or three tyre technicians and a cashier) that repairs punctures, sells, mounts, balances and rotates tyres for drive-in and booked customers, does small mechanical jobs and sends a service truck to roadside or industrial call-outs (author judgement; work mix UNVERIFIED); no licence, standard or law is named. Rated set: all 25 tasks (task_statements.csv:15286-15310): 22 Core and 3 Supplemental (8381, 8383, 20659). Gaps (from the r2 dossier): 0 covered; 1 partial (8383); 24 missing (20654, 8363, 20655, 8364, 8368, 8374, 8365, 8373, 8369, 8380, 8370, 8385, 8371, 8366, 8372, 8382, 8376, 8377, 8378, 20656, 20657, 8379, 8381, 20659). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L182r2 and batch 'L182r2' (the r1 payload declares author-L182), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 49-3093.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the WORK-ORDER amendment's point (2) restating L082 point (3) and the L114 checklist; the distance-rule attribution; the dormant-flag menu list and stale fetch wording; the Free-plan staff limit) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog.",
+          "Reviewer note on r2: both WORK-ORDER minors and the nav, pin and staff-limit minors resolved. No remaining hold or minor."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-3093.00-L182-reviewer-sonnet-L182.json",
+          "result": "PASS",
+          "sha256": "1dd693dd260cacdd84e6a6d9177ae0788672abbd89cb6768e3858763c79c3ce7",
+          "payloadSha256": "7c3982991cdd747d002fabd1f25d391c672fe6bcb51fc7d4ee14730012315ec0",
+          "branchPath": "reviews/LEAN/REVIEW-49-3093.00-L182-reviewer-sonnet-L182.json",
+          "driveFileId": "1f9HOXfrn-fQp2uHu1vB7pNGnCmpegm1q",
+          "receiptSha256": "18691159e0c4070cf46f6e5281ca9ebaffbb4ad871ab3bf7e82bd0b1b136ffae",
+          "receiptDriveFileId": "1IARDnKWdQx44Nnn3TMtxFN9TBBA0GCQj",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-3093.00-L182r2-reviewer-sonnet-L182.json",
+          "result": "PASS",
+          "sha256": "161b594068207a2dbfd7037897e67d7bfd493c705bd4d54c6750dd9fdd1a55a0",
+          "payloadSha256": "1173b06cbaee0c0a7082c7ebf6dd30fd1908d20b2207a9ac28e48933062d2eaf"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L182-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L182; supersedes followups.json)",
+    "sha256": "1e8f1cf0688ec315721a7838d6661dc2a2bdc9c661d0f11892891f2019a648f5",
+    "driveFileId": "1OJvLOcRTL61zjnnfqcX2TUF1FglvhSSW",
+    "receiptSha256": "208646a8acc98f60250fd5656d86de956b861f1f09a92b5186739a5091b8ea7a",
+    "receiptDriveFileId": "1YQGW5YmFSLTl-ranxAm5jDcJB9kwBOs2",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new follow-up row and TWO AMENDMENTS, accepted by the reviewer (followups.json and followups-r2.json both have rows [] and two amendsDrafts entries): (a) FU-ATLAS-IT-SUPPORT-REQUEST (L057, its first amendment): an IT consultancy works requests raised by its clients' users, so the record should take a requester who is a client's person held as a contact under the client business, time spent per request, response and resolve times, and a change request extended to a client's system; in r2 its 'Today' text describes a contact task truthfully (open or done status, High, Normal or Low priority, due date, reminder and assignee; schema.prisma:3296-3308; tasks-tab-panel.tsx; crm.controller.ts:1297), with only time spent and ticket-style states absent and IN_PROGRESS API-only; (b) research draft FU-ATLAS-WORK-ORDER (with its L024 to L117 amendments; L082 and L092 credited): for a tyre shop, per-tyre position on a vehicle with tread depth and pressure as readings and the replace-at depth the business sets, the puncture repair record, rotation due by the distance rule of the L082 amendment (which L092 carries into FU-ATLAS-MAINTENANCE-PLAN), torque and balance weights, and stock leaving on a job; in r2 point (2) is folded into point (1) and cites the L114 r2 wording. The reviewer found no new row needed. No licence, standard or law is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (author-L182r2) supersedes the r1 followups.json (author-L182, sha256 67c7e2535f5a0d3caf683d96ba3329e77841fa8a59ea0472f397779e2207abd3) and is recorded as LEAN-L182-followups.json; its changes: the IT-SUPPORT-REQUEST amendment's false 'no status, priority or time spent' replaced (the HOLD); the WORK-ORDER amendment's two minors folded in; no draft row added or removed. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 99a907aa0b (the pin the author read; later main c126546f81 gives the listed menu entries a dormant flag, which no rating depends on). r1 payload sha256: 15-1211.00 aaf23302a0381644278e9ad2b71c4d886b1bb4bb727fdc33dc41016f926f6de3, 49-3093.00 7c3982991cdd747d002fabd1f25d391c672fe6bcb51fc7d4ee14730012315ec0; r1 followups.json 67c7e2535f5a0d3caf683d96ba3329e77841fa8a59ea0472f397779e2207abd3."
+    ]
+  },
+  "batchNotes": [
+    "The sixth batch under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json). Both dossiers are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:111 and :801, both score 52.5); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer). 15-1211.00 keeps its r1 HOLD as notes.holdReview; 49-3093.00 keeps its r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L182 (r1 payloads and followups.json) and author-L182r2 (as each r2 payload and followups-r2.json declares authorSession), recorded as found; reviewer reviewer-sonnet-L182 (claude-sonnet-5-5); recorder recorder-L174-L175 (this session, recording L182 at the coordinator's request). No session is two of these.",
+    "15-1211.00: 22 rows (18 Core, 4 Supplemental); 0 covered, 2 partial (3465, 3477), 20 missing; the hold was on followups.json only, repaired in followups-r2.json; r2 points there and folds in the minors, no rating changed. 49-3093.00: 25 rows (22 Core, 3 Supplemental); 0 covered, 1 partial (8383), 24 missing; r2 points to followups-r2.json and folds in the minors, ratings unchanged.",
+    "NO new follow-up row and TWO AMENDMENTS, accepted by the reviewer (followups.json and followups-r2.json both have rows [] and two amendsDrafts entries): (a) FU-ATLAS-IT-SUPPORT-REQUEST (L057, its first amendment): an IT consultancy works requests raised by its clients' users, so the record should take a requester who is a client's person held as a contact under the client business, time spent per request, response and resolve times, and a change request extended to a client's system; in r2 its 'Today' text describes a contact task truthfully (open or done status, High, Normal or Low priority, due date, reminder and assignee; schema.prisma:3296-3308; tasks-tab-panel.tsx; crm.controller.ts:1297), with only time spent and ticket-style states absent and IN_PROGRESS API-only; (b) research draft FU-ATLAS-WORK-ORDER (with its L024 to L117 amendments; L082 and L092 credited): for a tyre shop, per-tyre position on a vehicle with tread depth and pressure as readings and the replace-at depth the business sets, the puncture repair record, rotation due by the distance rule of the L082 amendment (which L092 carries into FU-ATLAS-MAINTENANCE-PLAN), torque and balance weights, and stock leaving on a job; in r2 point (2) is folded into point (1) and cites the L114 r2 wording. The reviewer found no new row needed. No licence, standard or law is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "followups-r2.json (author-L182r2) supersedes the r1 followups.json (author-L182, sha256 67c7e2535f5a0d3caf683d96ba3329e77841fa8a59ea0472f397779e2207abd3) and is recorded as LEAN-L182-followups.json; its changes: the IT-SUPPORT-REQUEST amendment's false 'no status, priority or time spent' replaced (the HOLD); the WORK-ORDER amendment's two minors folded in; no draft row added or removed. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 99a907aa0b (the pin the author read; later main c126546f81 gives the listed menu entries a dormant flag, which no rating depends on). r1 payload sha256: 15-1211.00 aaf23302a0381644278e9ad2b71c4d886b1bb4bb727fdc33dc41016f926f6de3, 49-3093.00 7c3982991cdd747d002fabd1f25d391c672fe6bcb51fc7d4ee14730012315ec0; r1 followups.json 67c7e2535f5a0d3caf683d96ba3329e77841fa8a59ea0472f397779e2207abd3."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 363,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A196-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 365
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

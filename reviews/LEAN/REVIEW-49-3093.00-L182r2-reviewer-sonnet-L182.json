@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L182",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-3093.00-L182r2.json",
+  "sha256": "1173b06cbaee0c0a7082c7ebf6dd30fd1908d20b2207a9ac28e48933062d2eaf"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1e8f1cf0688ec315721a7838d6661dc2a2bdc9c661d0f11892891f2019a648f5"
+ },
+ "result": "PASS",
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-49-3093.00-L182-reviewer-sonnet-L182.json",
+   "sha256": "1dd693dd260cacdd84e6a6d9177ae0788672abbd89cb6768e3858763c79c3ce7",
+   "result": "PASS"
+  }
+ },
+ "checked": "49-3093.00 r2 delta. Hashes of followups-r2.json, both r2 dossiers and both r1 files matched; revision.r1Payload sha256 equals the r1 file. Script diff r2 against r1 (every key, recursive): only the changes listed in revision.changes were made (authorSession, batch, followUp references to followups-r2.json, productGapsNote, scopeStatement, sources.product, the named product rows, revision, notes, timing.r2Utc); no status, O*NET field, count or other cite changed. lean_check LEAN_OK and lane_check LANE_OK on the r2 file. New claims read at the pin 99a907aa0b: plans.ts:342 staffMembers: 1 (:343 is products); bookings.controller.ts:539-542 RequirePlanLimit('staff') at :541; nav-config note is stated as at-the-pin with the later-main fact. The 23 followUp strings differ only by followups.json to followups-r2.json; scopeStatement adds the one-staff Free limit and the later-main nav note; the dossier makes no other change (0 covered, 1 partial, 24 missing unchanged). WORK-ORDER amendment in followups-r2.json: point (2) is folded into point (1) and the points are renumbered (puncture (2), rotation (3), weights and torque (4), old tyres (5)); L114 is now cited by its r2 wording (a result per item and a reading with its range, lean-L114/followups-r2.json); the distance rule is credited to the L082 amendment of this draft (its point (2), distance or date whichever comes first, text found in lean-L082/followups-r2.json) and carried into FU-ATLAS-MAINTENANCE-PLAN by L092 (lean-L092/followups-r2.json, point (2), whichever comes first by hours or months). The IT-SUPPORT-REQUEST correction does not touch this dossier.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors on the WORK-ORDER amendment and the nav, pin and staff-limit minors are resolved. No remaining hold or minor.",
+   "fix": "none"
+  }
+ ]
+}
