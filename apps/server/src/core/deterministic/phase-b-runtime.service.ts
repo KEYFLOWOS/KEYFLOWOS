@@ -28,11 +28,14 @@ import {
   SloBurnRateResult,
   StateTransitionResult,
   TokenBucketFairnessLimiter,
+  assertAutonomyExpansionEvidenced,
   assertMcpPermitted,
+  assertValidPrincipalLineage,
   calculateEoqReorder,
   composeControlOutcomes,
   computeLoopSettingsHash,
   computeSloBurnRate,
+  evaluateActionLawPipeline,
   evaluatePolicy,
   forecastHoltWinters,
   parseOcrBankTransferSlip,
@@ -205,6 +208,84 @@ export class DeterministicRuntimeService {
 
   sanitizeWebhookLog(entry: Parameters<typeof sanitizeWebhookDeliveryLog>[0]) {
     return sanitizeWebhookDeliveryLog(entry);
+  }
+
+  evaluateActionLaw(checks: Parameters<typeof evaluateActionLawPipeline>[0]) {
+    return evaluateActionLawPipeline(checks);
+  }
+
+  assertPrincipalLineage(
+    lineage: Parameters<typeof assertValidPrincipalLineage>[0],
+    opts?: Parameters<typeof assertValidPrincipalLineage>[1],
+  ) {
+    return assertValidPrincipalLineage(lineage, opts);
+  }
+
+  assertAutonomyExpansion(input: Parameters<typeof assertAutonomyExpansionEvidenced>[0]) {
+    return assertAutonomyExpansionEvidenced(input);
+  }
+
+  /**
+   * RULE-C01-LC-025 (Durable Postgres ConflictLedger): Persists authoritative facts and OPEN
+   * conflicts durably via `IdempotencyKey` (`conflict-ledger:<subjectKey>`) so unresolved
+   * conflicts survive process restarts and cannot be silently reconciled.
+   */
+  async recordDurableFactOrConflict(
+    client: Pick<PrismaSagaAndIdempotencyClient, 'idempotencyKey'>,
+    input: {
+      readonly businessId: string;
+      readonly subjectKey: string;
+      readonly value: unknown;
+      readonly sourceId: string;
+      readonly recordedAt?: string;
+    },
+  ) {
+    const idempotencyKey = `conflict-ledger:${input.subjectKey}`;
+    const existingRow = await client.idempotencyKey.findUnique({
+      where: { businessId_idempotencyKey: { businessId: input.businessId, idempotencyKey } },
+    });
+    const localLedger = new ConflictLedger();
+    if (existingRow?.response && typeof existingRow.response === 'object') {
+      const stored = existingRow.response as {
+        value?: unknown;
+        sourceId?: string;
+        recordedAt?: string;
+      };
+      if (stored.sourceId) {
+        localLedger.recordFact({
+          businessId: input.businessId,
+          subjectKey: input.subjectKey,
+          value: stored.value,
+          sourceId: stored.sourceId,
+          recordedAt: stored.recordedAt,
+        });
+      }
+    }
+    const outcome = localLedger.recordFact(input);
+    if (outcome.status === 'ACCEPTED') {
+      await client.idempotencyKey.create({
+        data: {
+          businessId: input.businessId,
+          idempotencyKey,
+          status: 'completed',
+          requestHash: outcome.fact.valueHash,
+        },
+      });
+      await client.idempotencyKey.update({
+        where: { businessId_idempotencyKey: { businessId: input.businessId, idempotencyKey } },
+        data: { status: 'completed', response: outcome.fact },
+      });
+    } else if (outcome.status === 'CONFLICT_RECORDED') {
+      await client.idempotencyKey.update({
+        where: { businessId_idempotencyKey: { businessId: input.businessId, idempotencyKey } },
+        data: {
+          status: 'pending',
+          response: outcome.conflict,
+          error: `OPEN_CONFLICT:${outcome.conflict.conflictId}`,
+        },
+      });
+    }
+    return outcome;
   }
 
   evaluateInvoiceTransition(

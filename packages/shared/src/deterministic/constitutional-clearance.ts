@@ -513,3 +513,167 @@ export const KEY_NESTED_LOOP_MACHINE = createStateMachine<
     { from: 'MEMORY_LEARNING', event: 'NEXT_TURN', to: 'PERCEPTION' },
   ],
 });
+
+// ============================================================================
+// RULE-C01-LC-019: 6-Field Principal Lineage (Never Collapsed to One Actor)
+// ============================================================================
+
+export interface PrincipalLineage {
+  readonly requestedBy: string;
+  readonly proposedBy: string;
+  readonly approvedBy: string | null;
+  readonly executedBy: string;
+  readonly executedFor: string;
+  readonly delegatedBy: string | null;
+}
+
+export class PrincipalLineageError extends Error {
+  readonly code = 'INVALID_PRINCIPAL_LINEAGE' as const;
+
+  constructor(message: string) {
+    super(`RULE-C01-LC-019: ${message}`);
+    this.name = 'PrincipalLineageError';
+  }
+}
+
+export function assertValidPrincipalLineage(
+  lineage: Partial<PrincipalLineage> | null | undefined,
+  opts?: { readonly requiresApproval?: boolean; readonly requiresDelegation?: boolean },
+): PrincipalLineage {
+  if (!lineage || typeof lineage !== 'object') {
+    throw new PrincipalLineageError('PrincipalLineage record is required (6 distinct actor fields)');
+  }
+  const requiredNonEmpty: Array<keyof Pick<PrincipalLineage, 'requestedBy' | 'proposedBy' | 'executedBy' | 'executedFor'>> = [
+    'requestedBy',
+    'proposedBy',
+    'executedBy',
+    'executedFor',
+  ];
+  for (const field of requiredNonEmpty) {
+    const val = lineage[field];
+    if (typeof val !== 'string' || !val.trim()) {
+      throw new PrincipalLineageError(`Missing non-empty "${field}" actor in PrincipalLineage`);
+    }
+  }
+  if (!Object.prototype.hasOwnProperty.call(lineage, 'approvedBy')) {
+    throw new PrincipalLineageError('Explicit "approvedBy" field (string | null) is required');
+  }
+  if (!Object.prototype.hasOwnProperty.call(lineage, 'delegatedBy')) {
+    throw new PrincipalLineageError('Explicit "delegatedBy" field (string | null) is required');
+  }
+  if (opts?.requiresApproval && (!lineage.approvedBy || !lineage.approvedBy.trim())) {
+    throw new PrincipalLineageError('Approval-gated action requires non-empty "approvedBy" principal');
+  }
+  if (opts?.requiresDelegation && (!lineage.delegatedBy || !lineage.delegatedBy.trim())) {
+    throw new PrincipalLineageError('Delegated action requires non-empty "delegatedBy" principal');
+  }
+  return {
+    requestedBy: lineage.requestedBy!.trim(),
+    proposedBy: lineage.proposedBy!.trim(),
+    approvedBy: lineage.approvedBy ? lineage.approvedBy.trim() : null,
+    executedBy: lineage.executedBy!.trim(),
+    executedFor: lineage.executedFor!.trim(),
+    delegatedBy: lineage.delegatedBy ? lineage.delegatedBy.trim() : null,
+  };
+}
+
+// ============================================================================
+// RULE-C01-LC-016: The Action Law — Strict Ordered 7-Gate Execution Pipeline
+// ============================================================================
+
+export const ACTION_LAW_GATES = [
+  'tenant_binding',
+  'capability_contract',
+  'principal_authority',
+  'key_autonomy',
+  'ethics_gate',
+  'control_clearance',
+  'atomic_claim',
+] as const;
+
+export type ActionLawGate = (typeof ACTION_LAW_GATES)[number];
+
+export interface ActionLawGateChecks {
+  readonly tenant_binding: boolean;
+  readonly capability_contract: boolean;
+  readonly principal_authority: boolean;
+  readonly key_autonomy: boolean;
+  readonly ethics_gate: boolean;
+  readonly control_clearance: boolean;
+  readonly atomic_claim: boolean;
+}
+
+export type ActionLawVerdict =
+  | { readonly admitted: true; readonly passedGates: readonly ActionLawGate[] }
+  | { readonly admitted: false; readonly failedGate: ActionLawGate; readonly passedGates: readonly ActionLawGate[]; readonly reason: string };
+
+/**
+ * RULE-C01-LC-016: Evaluates all 7 Action Law gates in strict canonical order,
+ * failing closed on the very first unmet gate.
+ */
+export function evaluateActionLawPipeline(checks: ActionLawGateChecks): ActionLawVerdict {
+  const passed: ActionLawGate[] = [];
+  for (const gate of ACTION_LAW_GATES) {
+    if (checks[gate] !== true) {
+      return {
+        admitted: false,
+        failedGate: gate,
+        passedGates: passed,
+        reason: `RULE-C01-LC-016: Action Law refused at gate "${gate}" after ${passed.length}/${ACTION_LAW_GATES.length} gates`,
+      };
+    }
+    passed.push(gate);
+  }
+  return { admitted: true, passedGates: passed };
+}
+
+// ============================================================================
+// RULE-C01-LC-011: Intelligence Before Autonomy — Evidenced Tier Expansion
+// ============================================================================
+
+export class AutonomyExpansionDeniedError extends Error {
+  readonly code = 'AUTONOMY_EXPANSION_UNVERIFIED' as const;
+
+  constructor(reason: string) {
+    super(`RULE-C01-LC-011: ${reason}`);
+    this.name = 'AutonomyExpansionDeniedError';
+  }
+}
+
+export interface AutonomyExpansionEvidence {
+  readonly currentTier: number;
+  readonly requestedTier: number;
+  readonly independentVerifiedRuns: number;
+  readonly evalPassRate: number;
+  readonly criticalFailureCount: number;
+  readonly approvedByHumanUserId: string | null;
+  readonly minVerifiedRuns?: number;
+  readonly minEvalPassRate?: number;
+}
+
+export function assertAutonomyExpansionEvidenced(input: AutonomyExpansionEvidence): void {
+  // Maintaining or reducing autonomy is always safe and allowed.
+  if (input.requestedTier <= input.currentTier) return;
+
+  const minRuns = input.minVerifiedRuns ?? 20;
+  const minPass = input.minEvalPassRate ?? 0.95;
+
+  if (!input.approvedByHumanUserId || !input.approvedByHumanUserId.trim()) {
+    throw new AutonomyExpansionDeniedError('Autonomy tier expansion requires explicit human approval');
+  }
+  if (input.criticalFailureCount > 0) {
+    throw new AutonomyExpansionDeniedError(
+      `Cannot expand autonomy with ${input.criticalFailureCount} critical failure(s) in verification history`,
+    );
+  }
+  if (input.independentVerifiedRuns < minRuns) {
+    throw new AutonomyExpansionDeniedError(
+      `Insufficient independent verified runs (${input.independentVerifiedRuns} < ${minRuns})`,
+    );
+  }
+  if (!Number.isFinite(input.evalPassRate) || input.evalPassRate < minPass) {
+    throw new AutonomyExpansionDeniedError(
+      `Verification pass rate ${input.evalPassRate} is below required floor ${minPass}`,
+    );
+  }
+}

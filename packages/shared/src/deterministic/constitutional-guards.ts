@@ -24,10 +24,12 @@ export interface ScheduledLoopApprovalEnvelope {
   readonly settingsHash: string;
   readonly approvedAt: string;
   readonly revokedAt?: string | null;
+  /** RULE-D-385: Even if the approver later leaves the business, a valid approval persists until settings change or explicit revocation. */
+  readonly approverStillMember?: boolean;
 }
 
 export type ScheduledLoopApprovalVerdict =
-  | { readonly valid: true; readonly settingsHash: string }
+  | { readonly valid: true; readonly settingsHash: string; readonly preservedAcrossApproverDeparture: boolean }
   | {
       readonly valid: false;
       readonly code:
@@ -83,7 +85,12 @@ export function verifyScheduledLoopApproval(
       reason: `RULE-D-380: Loop "${current.loopId}" settings mutated after approval (expected=${approval.settingsHash}, actual=${currentHash}); re-approval required`,
     };
   }
-  return { valid: true, settingsHash: currentHash };
+  // RULE-D-385: approval stays valid even when approverStillMember === false, until settings drift or revoked.
+  return {
+    valid: true,
+    settingsHash: currentHash,
+    preservedAcrossApproverDeparture: approval.approverStillMember === false,
+  };
 }
 
 // ============================================================================
