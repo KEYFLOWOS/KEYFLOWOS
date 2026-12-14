@@ -187,9 +187,7 @@ export class UnifiedMemoryRetrievalService {
 
     const [structuredRows, semanticRows] = await Promise.all([
       this.loadStructuredMemory(businessId, options, channelDiagnostics, degradedChannels),
-      options.query
-        ? this.loadSemanticMemory(businessId, options.query, options, channelDiagnostics, degradedChannels)
-        : [],
+      options.query ? this.loadSemanticMemory(businessId, options.query, options, channelDiagnostics, degradedChannels) : [],
     ]);
 
     const combinedRows = [...structuredRows, ...semanticRows];
