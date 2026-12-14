@@ -216,6 +216,12 @@ const OWNER_WRITES: Record<string, Entry> = {
     guards: ['assertCapabilitiesOwner'],
     why: 'LC-D57 Stage 2B: POST /businesses/:businessId/reusable-capabilities/archetypes/activate writes Business.archetype and Business.complianceData; the controller runs assertCapabilitiesOwner (SUPER_ADMIN bypass + isBusinessOwnerMember) first and refuses non-owners 403 BUSINESS_PROFILE_OWNER_ONLY.',
   },
+  'modules/capabilities/workspace-capability-store.service.ts#WorkspaceCapabilityStoreService.patchState': {
+    kind: 'owner',
+    writes: ['complianceData'],
+    guards: ['assertCapabilitiesOwner'],
+    why: 'LC-D57 Stage 2D: persists Business.complianceData.capabilityState (FEFO lots, recall/PM cadence, credentials, split-payer, association standing, site assets); every mutating route in ReusableCapabilitiesController runs assertCapabilitiesOwner first.',
+  },
   'core/connectors/google-suite.service.ts#GoogleSuiteService.handleCallback': {
     kind: 'not-profile',
     writes: [OPAQUE],
