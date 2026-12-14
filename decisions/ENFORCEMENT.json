@@ -503,6 +503,13 @@
     "tools/prepush.sh"
    ],
    "note": "LC-D58: lane split after LC-D55. tools/lane_check.py --check (CI, prepush) refuses overlapping or incomplete correction-item splits, non-O*NET or v1-excluded codes and tier C codes under 35; lane_check.py <payload> refuses a Claude lean payload outside Claude's codes or correction items. Tests: tests/test_lc_d58.py."
+  },
+  "AG-OWNER-DECISION-20261214-D59-r1": {
+   "enforcedBy": [
+    "scope/KEYFLOWOS-FORGE-ARCHITECTURE.json",
+    "tests/test_lc_d59.py"
+   ],
+   "note": "LC-D59a/b/c/d: authorizes KEYFLOWOS Forge (Option A: shared 6-layer self-governing software-building engine, Mode A Self-Building OS first -> Mode B Workspace Software Studio second) with non-bypassable constitutional invariants (D-388, D-403, LC-D57c Non-PHI, L4-P3 budget cap, LC-D42 merge gate, D-239/D-240 human-only prod deploy), sequenced to start Phase 1 coding cleanly after the active 23-PR deploy wave clears Merge Queue contention. Verified by tests/test_lc_d59.py."
   }
  }
 }

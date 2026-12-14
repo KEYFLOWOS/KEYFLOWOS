@@ -1,0 +1,104 @@
+{
+  "schema": "peopleworks.lc.forge-architecture.v1",
+  "ownerDecision": "LC-D59",
+  "systemName": "KEYFLOWOS Forge",
+  "strategy": "OPTION_A_SHARED_ENGINE_MODE_A_THEN_MODE_B",
+  "modes": [
+    {
+      "order": 1,
+      "modeId": "MODE_A_SELF_BUILDING_OS",
+      "label": "Self-Building OS (Internal Super-Tool)",
+      "description": "Compiles plain-English capability requests into validated Blueprint contracts, composes verified KEYFLOWOS engines into Architectural Genome slots, runs deterministic verification + negative controls, and opens auditable PRs governed by LC-D42 and D-239/D-240."
+    },
+    {
+      "order": 2,
+      "modeId": "MODE_B_WORKSPACE_SOFTWARE_STUDIO",
+      "label": "Workspace Software Studio (Customer & Agency App Builder)",
+      "description": "Exposes the same verified Forge engine inside KEYFLOWOS workspaces to generate custom client portals, booking apps, calculators, and micro-apps wired directly into that workspace's CRM, Billing, Capabilities, and KEY AI."
+    }
+  ],
+  "layers": [
+    {
+      "layer": 1,
+      "id": "FORGE-L1-SPEC-COMPILER",
+      "name": "Spec & Contract Compiler (ICM L0-L2)",
+      "deterministicCore": true,
+      "enforces": ["typed-blueprint-schema", "constitutional-invariants", "compliance-mode", "acceptance-criteria", "budget-ceiling"]
+    },
+    {
+      "layer": 2,
+      "id": "FORGE-L2-CAPABILITY-COMPOSER",
+      "name": "Deterministic Capability Composer",
+      "deterministicCore": true,
+      "enforces": ["D-388-reusable-primitives", "architectural-genome-slots", "zero-vertical-silos", "D-403-zero-unapproved-deps"]
+    },
+    {
+      "layer": 3,
+      "id": "FORGE-L3-SANDBOX-RUNTIME",
+      "name": "Isolated Sandbox Builder & Ephemeral Preview",
+      "deterministicCore": true,
+      "enforces": ["no-prod-db-access", "no-prod-secrets", "ephemeral-preview-isolation"]
+    },
+    {
+      "layer": 4,
+      "id": "FORGE-L4-ZERO-FALSE-GREEN-GATE",
+      "name": "Deterministic Verification & Negative-Control Gate",
+      "deterministicCore": true,
+      "enforces": ["tsc-strict", "unit-and-negative-control-tests", "ARCH-DAG-02-cycle-check", "D-388-tenant-hardcode-census", "LC-D57c-non-phi-guard", "secret-scan"]
+    },
+    {
+      "layer": 5,
+      "id": "FORGE-L5-BUDGETED-REPAIR-LOOP",
+      "name": "Budget-Capped Repair Loop",
+      "deterministicCore": true,
+      "enforces": ["L4-P3-hard-budget-cap", "max-retry-ceiling", "ARCH-GRAPH-03-blast-radius-context"]
+    },
+    {
+      "layer": 6,
+      "id": "FORGE-L6-PROMOTION-GATE",
+      "name": "Dual-Mode Governance & Promotion Gate",
+      "deterministicCore": true,
+      "enforces": ["LC-D42-pr-merge-gate", "D-239-D-240-human-prod-deploy-approval", "verifiable-receipt"]
+    }
+  ],
+  "phases": [
+    {
+      "phase": 1,
+      "id": "FORGE-P1-SPEC-AND-COMPOSER",
+      "title": "Zero-Dependency Blueprint Spec Compiler, Constitutional Contract Validator & Deterministic Module Scaffolder",
+      "startCondition": "Active 23-PR deploy wave (#595-#616, #621) clear of Merge Queue contention",
+      "deliverables": [
+        "packages/shared/src/forge/blueprint-contract.ts (strict zero-dep ForgeBlueprint schema, constitutional validator, D-388/D-403/Non-PHI verifier, deterministic dependency & blast-radius planner)",
+        "packages/shared/src/forge/module-composer.ts (deterministic Architectural Genome file tree & contract/service/controller/test scaffolder composing E1-E6 + core guards)",
+        "apps/server/src/modules/forge/ (guarded REST API for compile-blueprint, validate-blueprint, preview-scaffold, verify-gate-plan)",
+        "Unit + negative-control test suite proving prohibited blueprints (PHI leakage, tenant hardcoding, circular deps, missing negative controls, missing budget cap) are deterministically rejected"
+      ]
+    },
+    {
+      "phase": 2,
+      "id": "FORGE-P2-SANDBOX-AND-REPAIR",
+      "title": "Isolated Sandbox Runner, Zero-False-Green Gate Executor & L4-P3 Budget-Capped Repair Loop",
+      "deliverables": [
+        "Ephemeral sandbox workspace runner executing tsc, vitest, ARCH-DAG-02, D-388 census, and negative controls",
+        "Bounded repair loop enforcing L4-P3 spend & retry ceilings with ARCH-GRAPH-03 blast-radius scoping",
+        "Mode A PR emitter outputting verifiable Forge receipts compatible with tools/pr_merge_gate.py"
+      ]
+    },
+    {
+      "phase": 3,
+      "id": "FORGE-P3-FORGE-STUDIO-UI",
+      "title": "Mode B Workspace Software Studio UI & Live Preview",
+      "deliverables": [
+        "Interactive KEYFLOWOS Forge Studio inside /app for composing custom portals, forms, calculators, and micro-apps wired to workspace CRM, Billing & Capabilities",
+        "Human-in-the-loop review, edit-surface diff inspection, and explicit promotion approval gate"
+      ]
+    }
+  ],
+  "invariants": {
+    "humanOnlyProductionDeploy": true,
+    "allowTenantHardcoding": false,
+    "requireNegativeControlTests": true,
+    "requireBudgetCap": true,
+    "allowUnverifiedPromotion": false
+  }
+}

@@ -60,7 +60,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 **Closed owner-queue items (`decisions/OWNER-QUEUE-CLOSED.json` @ `b30ef4072`) `[PROVEN]`:** Five historical `DECISION_NEEDED` messages are closed with recorded evidence: `MSG-Claude-20261208T044900Z-003` (by `D6`/`R001`), `MSG-Claude-20261208T084700Z-004` (scheduled push restored, commits `d239cef75`/`cead32b84`), `MSG-Claude-20261208T154100Z-002` and `MSG-Claude-20261208T184100Z-002` (by `D8`), and `MSG-Claude-20261208T224100Z-008` (by `LC-D13d`).
 
 <!-- LC-LIVE:BEGIN:OWNER-DECISIONS -->
-### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D58`, `47` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
+### Live Post-`LC-D16` Owner Decisions (`LC-D17`–`LC-D59`, `48` live JSON files auto-synced by `tools/lc_sync.py`) `[LC]` / `[PROVEN]`
 
 | ID | Date (UTC) | Truth Class | Ruling Summary | Enforced By (`ENFORCEMENT.json`) | Source |
 |---|---|---|---|---|---|
@@ -111,6 +111,7 @@ This table records every owner decision governing the Workforce Atlas, the Livin
 | `LC-D56` | 2026-12-13 23:58Z | `[LC]` | **LC-D56a:** Software Engineering & Architectural Genome: Establish the 20 Software Engineering Domains, 12 Constitutional Structural Fitness Functions, 12 Scalability Dimensions, and 4 Bio-Physical Self-Coherence Laws (DNA/Epigenetics, Electrical DAG/Reflexes, Optical Phase-Locked SSOT/O(1) Indexing, Cybernetic Homeostasis) as Layer 7 (architecturalGenom... | `tools/ontology.py`, `constitution/ONTOLOGY.json`, `constitution/chapters/C05-architecture-and-code.md`, `tests/test_lc_d56.py` (+1) | `decisions/AG-OWNER-DECISION-20261213-D56-r1.json` |
 | `LC-D57` | 2026-12-14 02:16Z | `[LC]` | **LC-D57a:** Locked Pilot Rollout Priority Order: (1) Med Domain + Caribbean Hearing Solutions + Doctors' Offices/Clinics WITHOUT patient health data (strict non-PHI operational scope), (2) Continental HVAC, (3) Hair by Jill, (4) Caribbean Association for Oncology and Hematology (CAOH), (5) All remaining verticals (Hardware Stores, Groceries, Schools, Acc... | `scope/PILOT-ROLLOUT-AND-CAPABILITIES.json`, `tests/test_lc_d57.py` | `decisions/AG-OWNER-DECISION-20261214-D57-r1.json` |
 | `LC-D58` | 2026-12-14 02:50Z | `[LC]` | **LC-D58a:** LC-D55 is confirmed as recorded; it is not re-recorded. **LC-D58b:** Claude lane new lean dossiers: the 73 O*NET tier C codes scoring 35 or more in research/RP-DOSSIER-PURPOSE/relevance.csv (v1 exclusions removed), 2 per batch from L172, listed in scope/CL-LANE-ALLOCATION-20261214-r1.json. **LC-D58c:** 13-1041.04 Government Property Inspector... | `scope/CL-LANE-ALLOCATION-20261214-r1.json`, `tools/lane_check.py`, `tests/test_lc_d58.py`, `.github/workflows/atlas-check.yml` (+1) | `decisions/CL-OWNER-DECISION-20261214-D58-r1.json` |
+| `LC-D59` | 2026-12-14 04:00Z | `[LC]` | **LC-D59a:** Authorizes KEYFLOWOS Forge — a self-governing software-building engine built directly inside KEYFLOWOS on ONE shared reusable architecture (Option A): Mode A first (Self-Building OS: spec, scaffold, verify, and open PRs for new KEYFLOWOS modules & horizontal capabilities), then Mode B second (Workspace Software Studio: generate custom portals... | `scope/KEYFLOWOS-FORGE-ARCHITECTURE.json`, `tests/test_lc_d59.py` | `decisions/AG-OWNER-DECISION-20261214-D59-r1.json` |
 <!-- LC-LIVE:END:OWNER-DECISIONS -->
 
 ---
