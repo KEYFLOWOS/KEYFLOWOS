@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-14T02:50:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261214-D58-r1",
+ "alias": "LC-D58",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-13 22:4x America/Port_of_Spain (live, Claude lane takeover)",
+   "question": "At 16:55 on 13 Dec you told Antigravity \"Approve all recommended (Q1-Q6)\" (LC-D55). Does that ruling still stand?",
+   "verbatim": "Yes, it stands (Recommended)"
+  },
+  {
+   "time": "2026-12-13 22:4x America/Port_of_Spain (live, Claude lane takeover)",
+   "question": "Antigravity has already done the 202 GLOBAL aliases, certified Aircraft Mechanics, and started the correction pass. What should the Claude lane take, so the two lanes don't overlap?",
+   "verbatim": "Top tier C (Recommended),Capability packets,Share the correction pass"
+  },
+  {
+   "time": "2026-12-13 22:4x America/Port_of_Spain (live, Claude lane takeover)",
+   "question": "Government Property Inspectors (13-1041.04) has been held since A121 as waiting on an owner question that is not written down anywhere. What should I do with it?",
+   "verbatim": "Write it in L172 (Recommended)"
+  }
+ ],
+ "basis": "decisions/AG-OWNER-DECISION-20261213-D55-r1.json; runbooks/HANDOFF-Claude-20261213.md",
+ "decision": {
+  "LC-D58a": "LC-D55 is confirmed as recorded; it is not re-recorded.",
+  "LC-D58b": "Claude lane new lean dossiers: the 73 O*NET tier C codes scoring 35 or more in research/RP-DOSSIER-PURPOSE/relevance.csv (v1 exclusions removed), 2 per batch from L172, listed in scope/CL-LANE-ALLOCATION-20261214-r1.json.",
+  "LC-D58c": "13-1041.04 Government Property Inspectors is no longer held; it is authored in L172.",
+  "LC-D58d": "The LC-D55c correction pass is shared by item: Antigravity a-g and n (it started b and n); Claude h-m, o and the A185 row. Each Claude revision names its item as 'LC-D55c item (x)'.",
+  "LC-D58e": "Claude also writes capability packets (PROTOCOL section 10, specs only, no product code) for the LC-D57 engines E1-E6, one CLAIM lease per packet."
+ },
+ "enforcement": [
+  "scope/CL-LANE-ALLOCATION-20261214-r1.json",
+  "tools/lane_check.py",
+  "tests/test_lc_d58.py"
+ ]
+}

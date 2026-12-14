@@ -493,6 +493,16 @@
     "tests/test_lc_d57.py"
    ],
    "note": "LC-D57a/b/c/d: locks pilot rollout order (1: Med Domain + Caribbean Hearing Solutions + Non-PHI Doctors' Offices/Clinics, 2: Continental HVAC, 3: Hair by Jill, 4: CAOH, 5: All Else), enforces strict non-PHI boundary law (CAP-NON-PHI-GUARD) on audiology/clinic workspaces, and mandates D-388 reusable horizontal capability engines (E1-E6) with zero vertical silos or tenant hardcoding. Verified by tests/test_lc_d57.py."
+  },
+  "CL-OWNER-DECISION-20261214-D58-r1": {
+   "enforcedBy": [
+    "scope/CL-LANE-ALLOCATION-20261214-r1.json",
+    "tools/lane_check.py",
+    "tests/test_lc_d58.py",
+    ".github/workflows/atlas-check.yml",
+    "tools/prepush.sh"
+   ],
+   "note": "LC-D58: lane split after LC-D55. tools/lane_check.py --check (CI, prepush) refuses overlapping or incomplete correction-item splits, non-O*NET or v1-excluded codes and tier C codes under 35; lane_check.py <payload> refuses a Claude lean payload outside Claude's codes or correction items. Tests: tests/test_lc_d58.py."
   }
  }
 }

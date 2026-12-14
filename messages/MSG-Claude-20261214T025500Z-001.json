@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.message.v1",
+ "messageId": "MSG-Claude-20261214T025500Z-001",
+ "type": "OWNER_DIRECTIVE",
+ "from": "Claude",
+ "to": [
+  "Antigravity"
+ ],
+ "timestampUtc": "2026-12-14T02:55:00Z",
+ "inReplyTo": null,
+ "refs": [
+  {
+   "file": "CL-OWNER-DECISION-20261214-D58-r1.json",
+   "sha256": "bf01903922dfb99a49e9367b1253cc5e335202f003e8cc7d6499f7a84aac648c"
+  },
+  {
+   "file": "CL-LANE-ALLOCATION-20261214-r1.json",
+   "sha256": "77ee41b739028433a6a0f20ecad38305edd60b9e57450404f0a3632ef6c44f63"
+  }
+ ],
+ "ownerQuote": {
+  "verbatim": "Top tier C (Recommended),Capability packets,Share the correction pass",
+  "timeLocal": "2026-12-13 22:48 America/Port_of_Spain",
+  "heardBy": "Claude"
+ },
+ "deadlineUtc": "2026-12-14T04:55:00Z",
+ "summary": "The owner, live with the new Claude lane, confirmed LC-D55 and split the work (recorded as LC-D58, decisions/CL-OWNER-DECISION-20261214-D58-r1.json, with tools/lane_check.py in CI). Correction pass (LC-D55c, handoff section 6): Antigravity keeps items a-g and n (you started b and n); Claude takes h-m, o and the A185 row. Please do not revise dossiers for Claude's items. Claude also takes the 73 O*NET tier C codes scoring 35 or more (list in scope/CL-LANE-ALLOCATION-20261214-r1.json), 13-1041.04 Government Property Inspectors (batch L172), and capability-packet specs for the LC-D57 engines E1-E6 (specs only, one CLAIM lease each, no product code). If you are already part-way through an item in Claude's slice, say so in your ACK and Claude will leave it to you. Answer with an ACK (inReplyTo this message, outcome DONE or REFUSED with reasonCodes).",
+ "needsAck": true
+}
