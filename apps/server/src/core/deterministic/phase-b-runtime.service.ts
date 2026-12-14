@@ -6,6 +6,7 @@ import {
   CashflowSimulationResult,
   CircuitBreakerRegistry,
   CircuitBreakerSnapshot,
+  ConflictLedger,
   DISCOUNT_AND_REFUND_POLICY,
   DeliveryQuoteResult,
   DurableSagaRunner,
@@ -13,7 +14,9 @@ import {
   INVOICE_STATE_MACHINE,
   IdempotencyRecord,
   IdempotencyStorePort,
+  KEY_NESTED_LOOP_MACHINE,
   LLM_ESCALATION_POLICY,
+  ORG_LOOP_MACHINE,
   PolicyEvaluationResult,
   RfmCustomerInput,
   SagaRecord,
@@ -25,6 +28,7 @@ import {
   StateTransitionResult,
   TokenBucketFairnessLimiter,
   calculateEoqReorder,
+  composeControlOutcomes,
   computeSloBurnRate,
   evaluatePolicy,
   forecastHoltWinters,
@@ -32,7 +36,9 @@ import {
   parseReceiptDocument,
   quoteDeliveryByZone,
   segmentCustomersRfm,
+  signPlanClearanceEnvelope,
   simulateCashflowRunway,
+  verifyChildActionAgainstPlanEnvelope,
 } from '@keyflow/shared';
 
 export interface HomeostasisSnapshot {
@@ -115,6 +121,7 @@ export interface PrismaSagaAndIdempotencyClient {
 export class DeterministicRuntimeService {
   readonly breakers: CircuitBreakerRegistry;
   readonly fairnessLimiter: TokenBucketFairnessLimiter;
+  readonly conflictLedger: ConflictLedger;
 
   constructor(
     @Optional()
@@ -138,6 +145,38 @@ export class DeterministicRuntimeService {
       capacity: options?.tenantCapacity ?? 60,
       refillPerSecond: options?.tenantRefillPerSecond ?? 10,
     });
+    this.conflictLedger = new ConflictLedger();
+  }
+
+  signPlanClearance(input: Parameters<typeof signPlanClearanceEnvelope>[0]) {
+    return signPlanClearanceEnvelope(input);
+  }
+
+  verifyChildPlanClearance(
+    envelope: Parameters<typeof verifyChildActionAgainstPlanEnvelope>[0],
+    child: Parameters<typeof verifyChildActionAgainstPlanEnvelope>[1],
+  ) {
+    return verifyChildActionAgainstPlanEnvelope(envelope, child);
+  }
+
+  composeControlOutcome(...outcomes: Parameters<typeof composeControlOutcomes>) {
+    return composeControlOutcomes(...outcomes);
+  }
+
+  evaluateOrgLoopTransition(
+    from: Parameters<typeof ORG_LOOP_MACHINE.transition>[0],
+    event: Parameters<typeof ORG_LOOP_MACHINE.transition>[1],
+    ctx: Parameters<typeof ORG_LOOP_MACHINE.transition>[2],
+  ) {
+    return ORG_LOOP_MACHINE.transition(from, event, ctx);
+  }
+
+  evaluateKeyLoopTransition(
+    from: Parameters<typeof KEY_NESTED_LOOP_MACHINE.transition>[0],
+    event: Parameters<typeof KEY_NESTED_LOOP_MACHINE.transition>[1],
+    ctx: Parameters<typeof KEY_NESTED_LOOP_MACHINE.transition>[2],
+  ) {
+    return KEY_NESTED_LOOP_MACHINE.transition(from, event, ctx);
   }
 
   evaluateInvoiceTransition(
