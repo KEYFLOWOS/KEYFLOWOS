@@ -1,5 +1,6 @@
 import { Injectable, OnModuleDestroy, OnModuleInit, Logger } from '@nestjs/common';
-import { db, dbHealth } from '@keyflow/db';
+import { db, dbHealth, withTenantRlsContext, type RlsTransactionExecutor } from '@keyflow/db';
+import { getCurrentBusinessId } from '../tenant/tenant-context';
 
 @Injectable()
 export class PrismaService implements OnModuleInit, OnModuleDestroy {
@@ -41,6 +42,35 @@ export class PrismaService implements OnModuleInit, OnModuleDestroy {
     await this.client.$disconnect().catch((err: unknown) => {
       this.logger.warn(`Prisma disconnect error: ${err instanceof Error ? err.message : String(err)}`);
     });
+  }
+
+  /**
+   * Executes `fn` inside a PostgreSQL transaction with transaction-local RLS context
+   * (`SET LOCAL app.current_business_id = $1`) bound via `withTenantRlsContext` (EG-011).
+   */
+  async withTenantRls<T, Tx extends RlsTransactionExecutor = typeof db>(
+    businessId: string,
+    fn: (tx: Tx) => Promise<T>,
+  ): Promise<T> {
+    return withTenantRlsContext<T, Tx>(
+      this.client as unknown as { $transaction: <R>(cb: (tx: Tx) => Promise<R>) => Promise<R> },
+      businessId,
+      fn,
+    );
+  }
+
+  /**
+   * Executes `fn` under PostgreSQL RLS using the active AsyncLocalStorage TenantContext.
+   * Fails closed if no ambient tenant context is bound.
+   */
+  async withCurrentTenantRls<T, Tx extends RlsTransactionExecutor = typeof db>(
+    fn: (tx: Tx) => Promise<T>,
+  ): Promise<T> {
+    const businessId = getCurrentBusinessId();
+    if (!businessId) {
+      throw new Error('EG-011: withCurrentTenantRls requires an active TenantContext businessId');
+    }
+    return this.withTenantRls<T, Tx>(businessId, fn);
   }
 
   /**

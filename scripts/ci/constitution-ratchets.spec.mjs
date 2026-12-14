@@ -90,18 +90,27 @@ test("EG-014 (BAN-003): RND-P shrink-only allowlist on direct ModelGatewayServic
   );
 });
 
-test("EG-025 (BAN-006): shrink-only ceiling on inline @Body() object-literal handlers", () => {
+test("EG-025 (BAN-006): shrink-only ceiling on inline @Body() object-literal handlers (zero stale caps)", () => {
   const caps = BASELINE.inlineBodyControllerMaxCounts;
   const regressions = [];
+  const actualCounts = new Map();
   for (const f of SERVER_SRC_FILES) {
     if (!f.endsWith(".controller.ts")) continue;
     const rel = path.relative(ROOT, f).replace(/\\/g, "/");
     const txt = fs.readFileSync(f, "utf8");
     const m = txt.match(/@Body\([^)]*\)\s+\w+\s*:\s*\{/g);
     const count = m ? m.length : 0;
+    actualCounts.set(rel, count);
     const cap = caps[rel] ?? 0;
     if (count > cap) {
       regressions.push(`${rel} (${count} > cap ${cap})`);
+    }
+  }
+  const staleCaps = [];
+  for (const [rel, cap] of Object.entries(caps)) {
+    const actual = actualCounts.get(rel) ?? 0;
+    if (actual < cap || cap <= 0) {
+      staleCaps.push(`${rel} (actual ${actual} < cap ${cap})`);
     }
   }
   assert.deepEqual(
@@ -109,16 +118,22 @@ test("EG-025 (BAN-006): shrink-only ceiling on inline @Body() object-literal han
     [],
     `ValidationPipe bypass regression: new inline @Body() object literal(s): ${regressions.join(", ")}`,
   );
+  assert.deepEqual(
+    staleCaps,
+    [],
+    `Stale BAN-006 cap(s) create a silent regression window — shrink baseline immediately: ${staleCaps.join(", ")}`,
+  );
 });
 
 function stripJsComments(source) {
   return source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
 }
 
-test("EG-023 (BAN-007): shrink-only allowlist on @Cron/@Interval/setInterval/safeInterval files lacking kill-switch", () => {
+test("EG-023 (BAN-007): shrink-only allowlist on @Cron/@Interval/setInterval/safeInterval files lacking kill-switch (zero stale entries)", () => {
   const allowed = new Set(BASELINE.unguardedSchedulerFiles);
   const WRAPPER_UTILITY = "apps/server/src/core/scheduling/safe-interval.ts";
   const newOffenders = [];
+  const actualUnguarded = new Set();
   for (const f of SERVER_SRC_FILES) {
     const rel = path.relative(ROOT, f).replace(/\\/g, "/");
     if (rel === WRAPPER_UTILITY) continue;
@@ -126,13 +141,20 @@ test("EG-023 (BAN-007): shrink-only allowlist on @Cron/@Interval/setInterval/saf
     const schedulesWork = /@Cron\(|@Interval\(|\bsetInterval\(|\bsafeInterval\(/.test(code);
     const hasKillSwitch = /DISABLE_SCHEDULERS|schedulersDisabled\(|keyCronsDisabled\(/.test(code);
     if (schedulesWork && !hasKillSwitch) {
+      actualUnguarded.add(rel);
       if (!allowed.has(rel)) newOffenders.push(rel);
     }
   }
+  const staleEntries = [...allowed].filter((rel) => !actualUnguarded.has(rel));
   assert.deepEqual(
     newOffenders,
     [],
     `Scheduler kill-switch violation: new scheduler/interval file(s) ignoring DISABLE_SCHEDULERS / schedulersDisabled(): ${newOffenders.join(", ")}`,
+  );
+  assert.deepEqual(
+    staleEntries,
+    [],
+    `Stale BAN-007 allowlist entry(ies) already have a kill-switch — shrink baseline: ${staleEntries.join(", ")}`,
   );
 });
 
@@ -175,4 +197,28 @@ test("EG-010 (LC-D41): runtime constitution JSON bundle & @keyflow/shared export
   assert.match(idxSrc, /export \* from "\.\/constitution";/);
   assert.match(tsSrc, /UNJUSTIFIED_LLM_ESCALATION/);
   assert.match(tsSrc, /BAN-004.*D-336/);
+});
+
+test("EG-027 (Anti-Dead-Code Enforcement): RLS, LC-D40a constitution guard, and MeteredAiGatewayFacade have live production callers", () => {
+  const rlsCallers = [];
+  const mechCallers = [];
+  const meteredFacadeCallers = [];
+
+  for (const f of SERVER_SRC_FILES) {
+    const rel = path.relative(ROOT, f).replace(/\\/g, "/");
+    const code = stripJsComments(fs.readFileSync(f, "utf8"));
+    if (/\bwithTenantRlsContext\s*(?:<[^>]+>)?\s*\(/.test(code)) {
+      rlsCallers.push(rel);
+    }
+    if (/\bassertMechanismSelection\s*\(/.test(code)) {
+      mechCallers.push(rel);
+    }
+    if (!rel.endsWith("metered-ai-gateway.facade.ts") && /\bnew\s+MeteredAiGatewayFacade\b/.test(code)) {
+      meteredFacadeCallers.push(rel);
+    }
+  }
+
+  assert.ok(rlsCallers.length >= 1, "EG-011: withTenantRlsContext must have >= 1 live production caller in apps/server/src");
+  assert.ok(mechCallers.length >= 1, "LC-D40a: assertMechanismSelection must have >= 1 live production caller in apps/server/src");
+  assert.ok(meteredFacadeCallers.length >= 1, "EG-014: MeteredAiGatewayFacade must have >= 1 live production caller in apps/server/src");
 });
