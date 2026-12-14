@@ -39,7 +39,7 @@ function isUniqueViolation(err: unknown): boolean {
 }
 
 export interface QuickSaleResponse {
-  order: QuickSaleCommittedResult['order'];
+  order: QuickSaleCommittedResult['order'] & { invoiceId: string };
   invoice: QuickSaleInvoiceSummary;
   payment: QuickSalePaymentSummary;
   receiptToken: string;
@@ -307,7 +307,10 @@ export class QuickSaleService {
     }
 
     return {
-      order: committed.order,
+      order: {
+        ...committed.order,
+        invoiceId: committed.order?.invoiceId ?? committed.invoice.id,
+      },
       invoice: committed.invoice,
       payment: committed.payment,
       receiptToken: committed.receiptToken,
@@ -336,6 +339,10 @@ export class QuickSaleService {
     }
     return {
       ...saved,
+      order: {
+        ...saved.order,
+        invoiceId: saved.order.invoiceId ?? saved.invoice.id,
+      },
       replayed: true,
     };
   }
