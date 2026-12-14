@@ -154,6 +154,9 @@ export const LEDGERS = [
   { name: 'arch.forward_ref_count', file: 'scripts/ci/module-dag-baseline.json', property: 'forwardRefCount', kind: 'json-number', direction: 'shrink' },
   // Computational Capability Atlas (CCA): proven capability registry may only grow (never drop below 15).
   { name: 'cca.capabilities', file: 'architecture/cca/CCA-REGISTRY.json', property: 'capabilities', kind: 'json-array', direction: 'grow' },
+  // Living Constitution Evidence Registry (Wave 1): enforced code laws only grow, unenforced code laws only shrink.
+  { name: 'constitution.enforced_in_code', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'ENFORCED_IN_CODE' }, kind: 'json-array', direction: 'grow' },
+  { name: 'constitution.unenforced_code_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'UNENFORCED_CODE_LAW' }, kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
