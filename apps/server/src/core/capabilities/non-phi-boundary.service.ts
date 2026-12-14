@@ -6,6 +6,23 @@ import {
   type NonPhiCheckResult,
 } from '@keyflow/shared';
 
+interface BusinessComplianceLookup {
+  business?: {
+    findUnique?: (args: {
+      where: { id: string };
+      select: { archetype: true; complianceData: true };
+    }) => Promise<{ archetype?: string | null; complianceData?: unknown } | null>;
+  };
+}
+
+const NON_PHI_ARCHETYPE_KEYWORDS = new Set<string>([
+  'clinic',
+  'medical_distribution',
+  'audiology_practice_non_phi',
+  'clinic_operations_non_phi',
+  'professional_association',
+]);
+
 /**
  * Reusable runtime Non-PHI compliance boundary guard (LC-D57c / D-388).
  *
@@ -18,15 +35,61 @@ import {
 export class NonPhiBoundaryService {
   private readonly logger = new Logger(NonPhiBoundaryService.name);
 
-  resolveComplianceMode(archetypePackId?: string | null, explicitMode?: WorkspaceComplianceMode | null): WorkspaceComplianceMode {
+  resolveComplianceMode(
+    archetypePackId?: string | null,
+    explicitMode?: WorkspaceComplianceMode | null,
+  ): WorkspaceComplianceMode {
     if (explicitMode === 'NON_PHI_PRACTICE' || explicitMode === 'STANDARD') {
       return explicitMode;
     }
     if (archetypePackId) {
-      const pack = getIndustryArchetypePack(archetypePackId);
+      const normalized = archetypePackId.trim().toLowerCase();
+      const pack = getIndustryArchetypePack(normalized);
       if (pack) return pack.complianceMode;
+      if (NON_PHI_ARCHETYPE_KEYWORDS.has(normalized)) {
+        return 'NON_PHI_PRACTICE';
+      }
     }
     return 'STANDARD';
+  }
+
+  /**
+   * Resolve a business's active compliance mode directly from `Business.complianceData`
+   * and `Business.archetype` without requiring any schema migration.
+   */
+  async resolveBusinessComplianceMode(
+    prismaClient: unknown,
+    businessId: string,
+  ): Promise<WorkspaceComplianceMode> {
+    const client = prismaClient as BusinessComplianceLookup | null | undefined;
+    if (!businessId || typeof client?.business?.findUnique !== 'function') {
+      return 'STANDARD';
+    }
+    try {
+      const row = await client.business.findUnique({
+        where: { id: businessId },
+        select: { archetype: true, complianceData: true },
+      });
+      if (!row) return 'STANDARD';
+      const meta =
+        row.complianceData && typeof row.complianceData === 'object' && !Array.isArray(row.complianceData)
+          ? (row.complianceData as Record<string, unknown>)
+          : null;
+      const explicit =
+        meta?.complianceMode === 'NON_PHI_PRACTICE' || meta?.complianceMode === 'STANDARD'
+          ? (meta.complianceMode as WorkspaceComplianceMode)
+          : null;
+      const packId =
+        typeof meta?.archetypePackId === 'string'
+          ? meta.archetypePackId
+          : (row.archetype ?? null);
+      return this.resolveComplianceMode(packId, explicit);
+    } catch (err: unknown) {
+      this.logger.warn(
+        `[non-phi-guard] Business compliance lookup failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
+      );
+      return 'STANDARD';
+    }
   }
 
   inspect(payload: unknown, mode: WorkspaceComplianceMode): NonPhiCheckResult {

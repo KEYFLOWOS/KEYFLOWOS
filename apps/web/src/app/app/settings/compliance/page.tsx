@@ -5,6 +5,7 @@ import { ShieldCheck, Loader2, Search, Filter, CheckCircle2, XCircle, Clock, Mai
 import { toast } from "sonner";
 import { apiGet } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
+import { IndustryCapabilitiesPanel } from "./industry-capabilities-panel";
 
 interface ConsentRecord {
   id: string;
@@ -118,12 +119,14 @@ export default function ComplianceSettingsPage() {
           <ShieldCheck className="w-4 h-4" />
         </div>
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">Compliance & Consent</h2>
+          <h2 className="text-xl font-semibold tracking-tight">Compliance &amp; Consent</h2>
           <p className="text-xs text-muted-foreground">
-            Review consent records across channels. Ensure GDPR and marketing compliance.
+            Manage Non-PHI industry capability packs, consent records across channels, and compliance boundaries.
           </p>
         </div>
       </div>
+
+      <IndustryCapabilitiesPanel businessId={businessId} />
 
       <div className="grid grid-cols-3 gap-4">
         <div className="rounded-2xl border border-border/50 bg-card/40 p-4 text-center">
