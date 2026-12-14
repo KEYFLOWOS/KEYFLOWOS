@@ -2,6 +2,7 @@ import { Inject, Injectable, Optional } from '@nestjs/common';
 import {
   APPROVAL_STATE_MACHINE,
   BOOKING_STATE_MACHINE,
+  CanonicalControlOutcome,
   CashflowSimulationInput,
   CashflowSimulationResult,
   CircuitBreakerRegistry,
@@ -159,7 +160,7 @@ export class DeterministicRuntimeService {
     return verifyChildActionAgainstPlanEnvelope(envelope, child);
   }
 
-  composeControlOutcome(...outcomes: Parameters<typeof composeControlOutcomes>) {
+  composeControlOutcome(...outcomes: readonly CanonicalControlOutcome[]) {
     return composeControlOutcomes(...outcomes);
   }
 
