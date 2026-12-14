@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L183",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-11-9199.11-L183.json",
+    "sha256": "e44089f900b0dc342c055cdbce823d7cad513e3cc654fed845b0bdf078bde46a"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "21ce5c8d753a44da0bad61b1f7c062c5c837a060634ae99799ea6519e36914cd"
+  },
+  "checked": "Payload and followups sha256 match; lean_check LEAN_OK. All 23 O*NET tasks (task_statements.csv:1192-1214, 20 Core and 3 Supplemental), importance ranks, 30 software rows (18 hot, 3 in demand), element counts, 9 tools, and relevance.csv line 60 verified by script. 23 rows: 0 covered, 5 partial (23901, 15850, 15843, 15846, 15845), 18 missing; productGaps order equals coreDuties order. Each partial tested both ways against precedents (L178r2 5205, L174r2 334, L097r2 15817, L162r2 11741, L061r3 20337, L083r2 11603, L170r2 1465, L180r2 1251, L048r2 7276) and stands under the rating rule. Cite count reproduced (326 occurrences in this file, none out of range); product cites read against c126546f81 (documents.controller.ts:21, business-assets.controller.ts:19 and service 55-100, documents.service.ts, approval-request.service.ts levels, v1-modules.ts hidden entries, quote emitters commerce.service.ts:3443 and 2477-2480). Roles: every role using the document generator has operations write plus settings read; Asset Registry needs content write; the only ownedEvents prefix (quote.) has v1 emitters; upload lists say 'include ... not a complete list'. No hidden module is counted as coverage. Legal items all UNVERIFIED with null body, no statute or regulator named. Follow-ups: SITE-REMEDIATION-FILE is new (0 hits in WORK-LEDGER and in 293 other followups files); WASTE-LOAD-DISPOSAL and DONATIONS base drafts exist at lean-L083/followups-r2.json and lean-L049/followups.json and the amendments match them.",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The followups describe L181 as 'in review, not certified' in about a dozen places, but the ledger CL-LEAN-20261214-A196-r1.json (written 10:39Z) shows A196 certified, before the author's final check.",
+      "fix": "Reword to 'certified A196, CL-LEAN-20261214-A196-r1'; the path lean-L181/followups-r2.json is correct."
+    },
+    {
+      "severity": "minor",
+      "text": "The Permit record 'fields' list names name, provider, identifier, Owner and expiry but omits the url field, and lacks 'including', so it reads as complete. The productGaps row does say 'including'.",
+      "fix": "Add 'including' or list the url field."
+    },
+    {
+      "severity": "minor",
+      "text": "'an expiry raising an asset.expiring_soon event 30 days before it when the entry is created' is imprecise: the code emits the event at creation with reminderAt = expiry minus 30 days (business-assets.service.ts:71-80). The L061r3 precedent uses the same wording.",
+      "fix": "Say the entry is created with a reminder dated 30 days before expiry."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 15843 counts generator documents beside Gmail and the contact note. The text says they are business-level with no client link, but L180r2 excluded the generator for customer reports. The partial still stands on Gmail, contact note and Reports.",
+      "fix": "Optionally drop the generator from the 15843 basis for consistency with L180r2."
+    },
+    {
+      "severity": "minor",
+      "text": "The claim that all 663 cites resolve on c126546f81 is loose: 120 of the 663 occurrences are O*NET CSV or atlas files (relevance.csv, C01 chapter). The 663 count itself reproduces.",
+      "fix": "Say 663 cites resolve across the pinned commit, the pinned O*NET CSVs and the atlas files."
+    },
+    {
+      "severity": "note",
+      "text": "The WASTE-LOAD amendment item (2) partly repeats L083r2 item (3) (receiving site as a contact, ticket number and date). The carrier as a contact and the hazardous marker are new.",
+      "fix": "None required; trim the repeated part if convenient."
+    }
+  ]
+}

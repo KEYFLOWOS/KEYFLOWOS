@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L183",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-13-2054.00-L183.json",
+    "sha256": "928f6ee85d66e00bcaf0b001aaecda865157f271151e736ba81064e821b18b7b"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "21ce5c8d753a44da0bad61b1f7c062c5c837a060634ae99799ea6519e36914cd"
+  },
+  "checked": "Payload and followups sha256 match; lean_check LEAN_OK. All 30 O*NET tasks (task_statements.csv:2026-2055, empty Task Type, Analyst 11/2020) verified; task_ratings has zero rows for this code so importance null is correct; 190 software rows (43 hot, 8 in demand), element counts, 10 tools, relevance.csv line 102 verified by script. 30 rows: 0 covered, 4 partial (21616, 21617, 21621, 21629), 26 missing; productGaps order equals coreDuties order. Partials tested both ways against L180r2, L094r2 (5434 partial, 5441 missing), L146r2 9791, L082r2 21589, L048r2 and L175r2; 21621 stands on the internal half (Reports and Money > Overview assemble the business's own data), external half missing. Securities rows rated missing consistently with L181r2 (A196, 11-3031.03). Cite count reproduced (295 occurrences here, none out of range); product cites read: BusinessRisk fields (schema.prisma 10874-10895) and its hidden governance module, hidden legal module and dead Genesis button, safe-to-spend and cashflow-forecast services, reports page tabs and module-array door (revenue AND analytics read), ApprovalRequest nine types and levels, documents status select with 4 options, absence searches (brownfield, hazardous, value.at.risk, stress.test) reproduced, PROGRAMME-PLAN S3-E6 rows exist. Roles use the generator only with operations write plus settings read; no ownedEvents prefix claimed; uploads list says not complete; legal items UNVERIFIED with null body. Follow-ups: BUSINESS-RISK-REGISTER checked against WORK-LEDGER and all other followups files; OWN-INVESTMENTS exists in lean-L181/followups-r2.json (todo).",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "D-263 (BUILD-MAP-001.md:1270) only sets the wedge 'a T&T service business gets paid faster from WhatsApp, in TTD'; it does not mention securities, trading or banks. The scopeStatement correctly labels the exclusion as author judgement, but followups notDrafted and the 21633 follow-up say 'outside v1's audience (D-263)', which over-attributes it. Ratings do not depend on it (they stand on the rating rule).",
+      "fix": "Say D-263 sets the wedge and the exclusion of securities work is the author's reading, pending an owner ruling."
+    },
+    {
+      "severity": "minor",
+      "text": "'no field holds an exposure limit such as largest-customer share or cash floor' is slightly broad: an API-only per-customer creditLimitCents exists (no web page uses it; L006 FU-ATLAS-CUSTOMER-CREDIT-TERMS) and safe-to-spend has a fixed operating buffer. L006 is not cross-referenced.",
+      "fix": "Narrow to 'no page lets the owner set' and cross-reference L006."
+    },
+    {
+      "severity": "minor",
+      "text": "'not reachable in v1' / 'no register reachable in v1' (records, journey step 5, row 21625) means not in the v1 offering; Governance and Legal pages still exist today until NAV-B-HIDE. The 11-9199.11 dossier adds the 'reachable today under More' caveat for Projects; this one does not for Governance.",
+      "fix": "Use 'hidden in v1 (not counted)' or add the caveat; rating is unaffected."
+    },
+    {
+      "severity": "minor",
+      "text": "Records 'fields' lists lack 'including' and are not complete (see the Permit-style lists); the asset.expiring_soon wording, if used, has the same imprecision as in L061r3 (event is emitted at creation with reminderAt 30 days before expiry).",
+      "fix": "Add 'including' where the list is not complete."
+    },
+    {
+      "severity": "minor",
+      "text": "FU-ATLAS-BUSINESS-RISK-REGISTER overlaps L058 FU-ATLAS-PROJECT-RISK-LOG (likelihood, impact, score, owner, review date, status; 'one register, not two'). It is business-level and adds indicators from the books, exposure amount, accepted-risk approval and history, and it cites L058, so it is acceptable as new.",
+      "fix": "Say explicitly it shares L058's register rather than sitting beside it."
+    },
+    {
+      "severity": "minor",
+      "text": "L181 is described as 'in review, not certified' but A196 is certified (CL-LEAN-20261214-A196-r1, written 10:39Z, before the author's final check). The reference lean-L181/followups-r2.json is correct.",
+      "fix": "Update the status wording."
+    },
+    {
+      "severity": "minor",
+      "text": "The documents email goes to the requesting member, falling back to the first member (documents.service.ts:742-774); text says 'the member who asks'. Row 21633's 'nearest, a Disclaimer Page' is debatable since Investor Update Template, Pitch Deck Script and Shareholder Agreement exist.",
+      "fix": "Mention the fallback; name a nearer template."
+    }
+  ]
+}

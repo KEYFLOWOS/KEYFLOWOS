@@ -1,0 +1,34 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L183",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-11-9199.11-L183r2.json",
+    "sha256": "d57d917e04402d0d2d8245ac20d05e47f9424b6fcfc4ef86d0db869182e51a1e"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "4bc7e4ba181369a17868625576259f634223f238a0cf75a70a562684b6c1e067"
+  },
+  "checked": "Hashes of the r2 payloads and followups-r2.json match the coordinator's list; revision.r1Payload sha256 equals the r1 file hash. Token-level script diff of r2 against r1: every revision.changes entry is present and no other field changed (statuses, duties, ratings, coreDuties unchanged; only authorSession, batch, derivedFrom, revision, notes.priorReview, timing differ besides the listed edits). lean_check LEAN_OK and lane_check LANE_OK. followups-r2.json diffed against followups.json: only the five listed revision changes plus dossier pointers and priorReview. New product claims verified on c126546f81: documents.service.ts:742-774 (asking member, else first member of the business, as take:1); business-assets.service.ts:71-80 (event emitted at creation with reminderAt = expiry minus 30 days); the 15843 row no longer counts the generator, the 15843 status stays partial on Gmail, contact note and Reports exports, and productGapsNote's shared-workaround sentence agrees (generator counted in 23901, 15850, 15846, 15845; listed around 15843, 15858, 15860); every records fields list begins 'including' and the Permit record adds URL. My r1 minors (L181 status, Permit fields, expiry wording, 15843 generator, 663 wording) all resolved; the 663-cite wording was left as is, harmless.",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "The r1 note about the '663 resolve on c126546f81' wording was not changed in r2 (not in revision.changes). It does not affect any rating or product claim.",
+      "fix": "None required."
+    },
+    {
+      "severity": "note",
+      "text": "The historical notes text still carries sentences copied from earlier revisions (for example 'followups.json' and 'no register reachable in v1'); they describe past changes, not present claims.",
+      "fix": "None required."
+    }
+  ],
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-11-9199.11-L183-reviewer-sonnet-L183.json",
+      "sha256": "7a2a4c78928e7087576e58467a69e0d38856b15c617e4b557c106bc1b2a3a3e8",
+      "result": "PASS"
+    }
+  }
+}

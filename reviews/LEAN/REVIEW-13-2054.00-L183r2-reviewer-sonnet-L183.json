@@ -1,0 +1,29 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L183",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-13-2054.00-L183r2.json",
+    "sha256": "d48b295a67c0d457198fe456b21579207fb3ec6e5e674e3a2acf1c9ac361dee4"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "4bc7e4ba181369a17868625576259f634223f238a0cf75a70a562684b6c1e067"
+  },
+  "checked": "Hashes of the r2 payloads and followups-r2.json match the coordinator's list; revision.r1Payload sha256 equals the r1 file hash. Token-level script diff of r2 against r1: every revision.changes entry is present and no other field changed (statuses, duties, ratings, coreDuties unchanged; only authorSession, batch, derivedFrom, revision, notes.priorReview, timing differ besides the listed edits). lean_check LEAN_OK and lane_check LANE_OK. followups-r2.json diffed against followups.json: only the five listed revision changes plus dossier pointers and priorReview. New product claims verified on c126546f81: apps/web/src/app/app/command-center/page.tsx:76 links /app/governance-flow in the quick launcher, rendered by CommandQuickLauncher at :395, with no module filter, so 'hidden in v1, still linked until NAV-B-HIDE (nav-config.ts:83)' is accurate; creditLimitCents is validated in relationship-crm.service.ts:347-366 and written through the PUT b2b-profiles route (relationship-crm.controller.ts:148-149), and a case-insensitive search of apps/web/src finds 0 files; L006 FU-ATLAS-CUSTOMER-CREDIT-TERMS exists in lean-L006/followups.json; safe-to-spend.service.ts:131 holds the 10% or 500 operating buffer; document-taxonomy.ts:268, 270, 271 are the Investor Update Template, Shareholder Agreement and Pitch Deck Script; the first-member email fallback matches documents.service.ts:742-774. D-263 is now cited only as the wedge (BUILD-MAP-001.md:1270) and the exclusion is labelled the author's reading in the scopeStatement, nine rows and followups notDrafted; the governance rows read 'hidden in v1, not counted'. The 'not reachable in v1' record label is replaced by 'hidden in v1, not counted'. All r1 minors resolved (D-263 attribution, credit-limit breadth with L006, reachable wording, 'including' lists, BUSINESS-RISK-REGISTER shares the L058 register, L181 certified, email fallback and template names).",
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "The historical notes text still carries sentences copied from earlier revisions (for example 'no register reachable in v1' and 'no field holds an exposure limit'); they describe past changes, not present claims.",
+      "fix": "None required."
+    }
+  ],
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-13-2054.00-L183-reviewer-sonnet-L183.json",
+      "sha256": "e12db51b2eae7958a89ae52c66a106934bc0889f3f705487ccbc3c13b6adaeb5",
+      "result": "PASS"
+    }
+  }
+}

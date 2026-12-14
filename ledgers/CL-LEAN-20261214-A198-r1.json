@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A198-r1",
+  "ledgerSequence": "A198",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T11:10:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L183",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9199.11",
+    "13-2054.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9199.11",
+      "title": "Brownfield Redevelopment Specialists and Site Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L183r2",
+      "authorBatch": "L183",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-11-9199.11-L183r2.json",
+        "sha256": "d57d917e04402d0d2d8245ac20d05e47f9424b6fcfc4ef86d0db869182e51a1e",
+        "bytes": 75056,
+        "driveFileId": "1PvhxuDambIJEtk-a_ts35MGFyQr_9i-Q",
+        "receiptFile": "LEAN-11-9199.11-L183r2-receipt.json",
+        "receiptSha256": "26736a4d41e289152cacb71ba3d8807aaea0cb5c205e61d891896c6f988f594a",
+        "receiptDriveFileId": "1uzSg9cO_Et8S2pkyVCEH7eNBu75atcdT"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L183",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9199.11-L183r2-reviewer-sonnet-L183.json",
+        "sha256": "eadccfe789a9d7c17ac61ceecca894672ba389fe6175a204309ff99a835153cc",
+        "branchPath": "reviews/LEAN/REVIEW-11-9199.11-L183r2-reviewer-sonnet-L183.json",
+        "driveFileId": "1h2pQ83cPD_xEOj8R7NnkG24dJmCJY7O0",
+        "receiptSha256": "a2cf9462ad0c2eb358279f8469c87075f595a6268aa65ef26b61ebb3647f3d14",
+        "receiptDriveFileId": "1XOxQjb7NRo3uMjPxGcSeovdUMatkbAjn",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.3, relevance.csv:60), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-11-9199.11-L183.json, sha256 e44089f900b0dc342c055cdbce823d7cad513e3cc654fed845b0bdf078bde46a, by author-L183, not certified and not uploaded) passed review first time with five minor findings. Why r2: r1 minors that trigger r2: incomplete lists written as complete (the Permit record fields without 'including' or the URL field), loose wording (the asset.expiring_soon event, which is emitted at creation with a reminder dated 30 days before the expiry, business-assets.service.ts:71-80), the generator counted for a client report on 15843 against certified L180r2 row 1251, and a stale 'in review' status for L181. The r2 change (revision {of L183, r 2}, author-L183r2, pin unchanged at KEYFLOWOS c126546f81): every records fields list begins with 'including' (the Permit list adds the URL field); the asset.expiring_soon wording corrected on row 15845 and in records; row 15843 no longer counts the document generator and stays partial on Gmail, the contact note and the Reports exports; the document email's fallback to the business's first member noted (documents.service.ts:742-774) on rows 23901, 15850, 15846 and 15845; L181r2 called certified (A196); follow-up references point to followups-r2.json. Ratings unchanged. The same reviewer rechecked r2 as a delta (token-level script diff, every revision.changes entry present and nothing else changed; new product claims verified at the pin; lean_check LEAN_OK, lane_check LANE_OK) and passed it, noting that its r1 '663 cites resolve on c126546f81' wording point was not changed (no rating or product claim affected) and that the notes keep historical sentences copied from earlier text. Rated for a brownfield specialist or site manager in a T&T environmental consultancy or remediation contractor that investigates, cleans up and readies contaminated land for reuse under contract to landowners, developers and industrial clients (author judgement; where these specialists mostly work UNVERIFIED); no environmental authority, law or standard is named. Rated set: all 23 tasks (task_statements.csv:1192-1214): 20 Core and 3 Supplemental (15841, 15851, 15842). Gaps (from the r2 dossier): 0 covered; 5 partial (23901, 15850, 15843, 15846, 15845); 18 missing (15849, 15857, 15848, 15858, 15852, 15854, 15839, 15847, 15856, 15860, 15859, 15844, 15853, 15855, 15840, 15841, 15851, 15842). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L183r2 and batch 'L183r2' (the r1 payload declares author-L183), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 11-9199.11 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (L181 called in review; the Permit fields list read as complete; the asset.expiring_soon wording; the generator counted on 15843 against L180r2 1251) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog; its WASTE-LOAD note (item (2) repeating L083r2 item (3)) was trimmed in followups-r2.json.",
+          "Reviewer notes on r2, left open and not findings: the r1 minor that the claim '663 cites resolve on c126546f81' is loose (120 of the 663 are O*NET CSV or atlas files) was not changed in r2 and affects no rating or product claim; the notes text keeps historical sentences copied from earlier revisions, describing past changes, not present claims."
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-9199.11-L183-reviewer-sonnet-L183.json",
+          "result": "PASS",
+          "sha256": "7a2a4c78928e7087576e58467a69e0d38856b15c617e4b557c106bc1b2a3a3e8",
+          "payloadSha256": "e44089f900b0dc342c055cdbce823d7cad513e3cc654fed845b0bdf078bde46a",
+          "branchPath": "reviews/LEAN/REVIEW-11-9199.11-L183-reviewer-sonnet-L183.json",
+          "driveFileId": "1QBDIsWOklihFuvtU6OwpPjSMIA8PjGgg",
+          "receiptSha256": "4fee248ab957da97cee5008deb88fe31516812117d729febf56aca958733ffad",
+          "receiptDriveFileId": "1xMfuYn0lWryB0av8KCg94-rzq8r8WVQ0",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9199.11-L183r2-reviewer-sonnet-L183.json",
+          "result": "PASS",
+          "sha256": "eadccfe789a9d7c17ac61ceecca894672ba389fe6175a204309ff99a835153cc",
+          "payloadSha256": "d57d917e04402d0d2d8245ac20d05e47f9424b6fcfc4ef86d0db869182e51a1e"
+        }
+      }
+    },
+    {
+      "id": "13-2054.00",
+      "title": "Financial Risk Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L183r2",
+      "authorBatch": "L183",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-13-2054.00-L183r2.json",
+        "sha256": "d48b295a67c0d457198fe456b21579207fb3ec6e5e674e3a2acf1c9ac361dee4",
+        "bytes": 80213,
+        "driveFileId": "1hIwTtz_NcUaHY2hlhD9LEUEO35-8w9VM",
+        "receiptFile": "LEAN-13-2054.00-L183r2-receipt.json",
+        "receiptSha256": "5e77ab9b4748af9f8967a25ae50af90a954588af600c220eeb4ba7e219a58732",
+        "receiptDriveFileId": "1jk3mt3PcT7PGmanikEJ4VEoI6OJyGkNw"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L183",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2054.00-L183r2-reviewer-sonnet-L183.json",
+        "sha256": "6136678d596f49854dc5f556f32a1aeb2204d168a1ae10e8578dcd847d99a23d",
+        "branchPath": "reviews/LEAN/REVIEW-13-2054.00-L183r2-reviewer-sonnet-L183.json",
+        "driveFileId": "1Vda0XrrHa26L4QU_nXWoDt4y2MNWrZtm",
+        "receiptSha256": "7d39cc411586cb59ee28b597ca113b288f32faabe0f7091e3321c2b7eef871d4",
+        "receiptDriveFileId": "1QFVR3hjbmMewLwvCnwblFXvjmCKIjIbF",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.0, relevance.csv:102, flag NO_RATINGS), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-13-2054.00-L183.json, sha256 928f6ee85d66e00bcaf0b001aaecda865157f271151e736ba81064e821b18b7b, by author-L183, not certified and not uploaded) passed review first time with seven minor findings. Why r2: r1 minors that trigger r2: the securities and trading exclusion wrongly attributed to D-263 (BUILD-MAP-001.md:1270), which only sets the wedge; an over-broad claim that no field holds an exposure limit; plus loose 'not reachable in v1' wording for Governance and risks, list completeness, the generator email fallback, a nearer document template and the stale L181 status. The r2 change (revision {of L183, r 2}, author-L183r2, pin unchanged at KEYFLOWOS c126546f81): D-263 cited only for the wedge, and the nine trading and securities rows (21608, 21618, 21620, 21622, 21624, 21628, 21631, 21633, 21634) said to stand on the rating rule, the frame being author judgement pending an owner ruling; the exposure-limit claim narrowed to 'no page lets the owner set' one, naming the API-only creditLimitCents (relationship-crm.controller.ts:148-149), L006 FU-ATLAS-CUSTOMER-CREDIT-TERMS and the fixed operating buffer (safe-to-spend.service.ts:131); Governance and risks are 'hidden in v1, not counted', still linked from the Command Center quick launcher until NAV-B-HIDE (command-center/page.tsx:76, 395); row 21633 names the nearer generator templates (Investor Update Template, Shareholder Agreement, Pitch Deck Script, document-taxonomy.ts:268, 270, 271); every records fields list begins with 'including'; the generator email's first-member fallback noted; L181r2 called certified (A196); follow-up references point to followups-r2.json. Ratings unchanged. The same reviewer rechecked r2 as a delta (token-level script diff, every revision.changes entry present and nothing else changed; lean_check LEAN_OK, lane_check LANE_OK) and passed it. O*NET gives no task type and no task_ratings.csv row for this occupation (Analyst source, 11/2020), so importance is null for all 30 tasks, as the reviewer verified. Rated for a financial risk specialist employed in-house by a T&T business, watching the business's own exposure to credit and market risk (customers who owe it money, large clients, cash running short, costs and prices moving, foreign currency) and reporting to the owner (author judgement; where they mostly work UNVERIFIED); no regulator, law or standard is named. Rated set: all 30 tasks (task_statements.csv:2026-2055), none with a Task Type. Gaps (from the r2 dossier): 0 covered; 4 partial (21616, 21617, 21621, 21629); 26 missing (21605, 21606, 21607, 21608, 21609, 21610, 21611, 21612, 21613, 21614, 21615, 21618, 21619, 21620, 21622, 21623, 21624, 21625, 21626, 21627, 21628, 21630, 21631, 21632, 21633, 21634). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L183r2 and batch 'L183r2' (the r1 payload declares author-L183), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 13-2054.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the D-263 over-attribution; the exposure-limit claim and the missing L006 cross-reference; 'not reachable in v1' for Governance; fields lists without 'including' and the asset.expiring_soon wording; BUSINESS-RISK-REGISTER to say it shares L058's register; L181 in review; the generator email fallback and the nearer template on 21633) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog.",
+          "Reviewer note on r2, not a finding: the notes text keeps historical sentences copied from earlier revisions ('no register reachable in v1', 'no field holds an exposure limit'); they describe past changes, not present claims."
+        ],
+        "priorReview": {
+          "file": "REVIEW-13-2054.00-L183-reviewer-sonnet-L183.json",
+          "result": "PASS",
+          "sha256": "e12db51b2eae7958a89ae52c66a106934bc0889f3f705487ccbc3c13b6adaeb5",
+          "payloadSha256": "928f6ee85d66e00bcaf0b001aaecda865157f271151e736ba81064e821b18b7b",
+          "branchPath": "reviews/LEAN/REVIEW-13-2054.00-L183-reviewer-sonnet-L183.json",
+          "driveFileId": "1O2V_hqLTnB_Ixf1CVduz7SW8jmp7xt_E",
+          "receiptSha256": "35cc2ae33dc2771b262ada400fd0cdf6a4b1b44ef11ecbddfa00745117bf18bb",
+          "receiptDriveFileId": "1htO9Aw0i9RVTvdKj1RcxDvZmQPxfHVpd",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-2054.00-L183r2-reviewer-sonnet-L183.json",
+          "result": "PASS",
+          "sha256": "6136678d596f49854dc5f556f32a1aeb2204d168a1ae10e8578dcd847d99a23d",
+          "payloadSha256": "d48b295a67c0d457198fe456b21579207fb3ec6e5e674e3a2acf1c9ac361dee4"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L183-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L183; supersedes followups.json)",
+    "sha256": "4bc7e4ba181369a17868625576259f634223f238a0cf75a70a562684b6c1e067",
+    "driveFileId": "145COrz8FkebcVfl_f3c1ElFq0to2V_GQ",
+    "receiptSha256": "38a43084ce1e89f780f7dad787319b987c6aa9a2ffe7cd864815669833973d08",
+    "receiptDriveFileId": "1tPkqMIB-QfqI5JBlMeayFlopxzG8-MDd",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "TWO NEW follow-up rows and TWO AMENDMENTS, accepted by the reviewer. New rows (DRAFTS only, not in WORK-LEDGER, not filed): (1) FU-ATLAS-SITE-REMEDIATION-FILE (lane both, size L, P3, status todo), owner ruling first on whether environmental consultancies and remediation contractors are in v1's audience (D-263 names a service business getting paid; if not, a later vertical): a file per contaminated site kept for the client: the site linked to the client contact with location, parcel reference, former uses, intended reuse and status (investigating, remediating, monitoring, closed); contamination sources with the media affected; sampling points and visits with results; and the remediation work, permits and close-out; (2) FU-ATLAS-BUSINESS-RISK-REGISTER (lane both, size M, P3, status todo): the business's own risk register reachable in v1 for an owner or in-house risk or finance lead: risk entries with category, likelihood, impact, score, exposure amount, owner, mitigation, review date and status; key risk indicators read from the books; accepted-risk approval and history; built on the deferred BusinessRisk model and plan item S3-E6, and in r2 stated as one register with L058 FU-ATLAS-PROJECT-RISK-LOG (a project risk is an entry of this register scoped to a project). Amendments: (a) FU-ATLAS-WASTE-LOAD-DISPOSAL (L083, its first amendment): remediation-site consignments of hazardous waste, the carrier as a contact and a hazardous marker; in r2 point (2) drops the receiving site and ticket already in L083 point (3); (b) FU-ATLAS-DONATIONS point (4) (L049, its first amendment): the grant application record (funder contact, amount requested, deadline, status, award, conditions, reports due) needed by a for-profit service business applying for project funding. Securities and trading work is outside the in-house frame by author judgement, pending an owner ruling (D-263 sets only the wedge). No environmental authority, financial regulator, law or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (which declares authorSession author-L183, recorded as found) supersedes the r1 followups.json (author-L183, sha256 21ce5c8d753a44da0bad61b1f7c062c5c837a060634ae99799ea6519e36914cd) and is recorded as LEAN-L183-followups.json; its changes: the BUSINESS-RISK-REGISTER note says it is one register with L058 FU-ATLAS-PROJECT-RISK-LOG; the WASTE-LOAD-DISPOSAL amendment point (2) trimmed; the amendments name the r2 dossiers; L181r2 called certified (A196); notDrafted says D-263 sets only the wedge. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit c126546f81. r1 payload sha256: 11-9199.11 e44089f900b0dc342c055cdbce823d7cad513e3cc654fed845b0bdf078bde46a, 13-2054.00 928f6ee85d66e00bcaf0b001aaecda865157f271151e736ba81064e821b18b7b; r1 followups.json 21ce5c8d753a44da0bad61b1f7c062c5c837a060634ae99799ea6519e36914cd."
+    ]
+  },
+  "batchNotes": [
+    "The seventh batch under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json). Both dossiers are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:60, score 52.3, and :102, score 52.0); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer); each keeps its r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L183 (r1 payloads, followups.json and followups-r2.json) and author-L183r2 (as each r2 payload declares authorSession), recorded as found; reviewer reviewer-sonnet-L183 (claude-sonnet-5-5); recorder recorder-L174-L175 (this session, recording L183 at the coordinator's request). No session is two of these.",
+    "11-9199.11: 23 rows (20 Core, 3 Supplemental); 0 covered, 5 partial (23901, 15850, 15843, 15846, 15845), 18 missing; r2 makes every records list 'including', no longer counts the generator on 15843 and notes the document email fallback, ratings unchanged. 13-2054.00: 30 rows (no Task Type, importance null for all, O*NET gives no rating); 0 covered, 4 partial (21616, 21617, 21621, 21629), 26 missing; r2 cites D-263 only for the wedge, narrows the exposure-limit claim to the API-only creditLimitCents with L006, and says Governance and risks are hidden in v1, not counted, ratings unchanged.",
+    "TWO NEW follow-up rows and TWO AMENDMENTS, accepted by the reviewer. New rows (DRAFTS only, not in WORK-LEDGER, not filed): (1) FU-ATLAS-SITE-REMEDIATION-FILE (lane both, size L, P3, status todo), owner ruling first on whether environmental consultancies and remediation contractors are in v1's audience (D-263 names a service business getting paid; if not, a later vertical): a file per contaminated site kept for the client: the site linked to the client contact with location, parcel reference, former uses, intended reuse and status (investigating, remediating, monitoring, closed); contamination sources with the media affected; sampling points and visits with results; and the remediation work, permits and close-out; (2) FU-ATLAS-BUSINESS-RISK-REGISTER (lane both, size M, P3, status todo): the business's own risk register reachable in v1 for an owner or in-house risk or finance lead: risk entries with category, likelihood, impact, score, exposure amount, owner, mitigation, review date and status; key risk indicators read from the books; accepted-risk approval and history; built on the deferred BusinessRisk model and plan item S3-E6, and in r2 stated as one register with L058 FU-ATLAS-PROJECT-RISK-LOG (a project risk is an entry of this register scoped to a project). Amendments: (a) FU-ATLAS-WASTE-LOAD-DISPOSAL (L083, its first amendment): remediation-site consignments of hazardous waste, the carrier as a contact and a hazardous marker; in r2 point (2) drops the receiving site and ticket already in L083 point (3); (b) FU-ATLAS-DONATIONS point (4) (L049, its first amendment): the grant application record (funder contact, amount requested, deadline, status, award, conditions, reports due) needed by a for-profit service business applying for project funding. Securities and trading work is outside the in-house frame by author judgement, pending an owner ruling (D-263 sets only the wedge). No environmental authority, financial regulator, law or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "followups-r2.json (which declares authorSession author-L183, recorded as found) supersedes the r1 followups.json (author-L183, sha256 21ce5c8d753a44da0bad61b1f7c062c5c837a060634ae99799ea6519e36914cd) and is recorded as LEAN-L183-followups.json; its changes: the BUSINESS-RISK-REGISTER note says it is one register with L058 FU-ATLAS-PROJECT-RISK-LOG; the WASTE-LOAD-DISPOSAL amendment point (2) trimmed; the amendments name the r2 dossiers; L181r2 called certified (A196); notDrafted says D-263 sets only the wedge. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit c126546f81. r1 payload sha256: 11-9199.11 e44089f900b0dc342c055cdbce823d7cad513e3cc654fed845b0bdf078bde46a, 13-2054.00 928f6ee85d66e00bcaf0b001aaecda865157f271151e736ba81064e821b18b7b; r1 followups.json 21ce5c8d753a44da0bad61b1f7c062c5c837a060634ae99799ea6519e36914cd."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 365,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A197-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 367
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
