@@ -172,6 +172,14 @@ export class TemporalFlowMemoryService {
       });
     }
 
+    if (existing) {
+      try {
+        await this.semanticMemory.deleteBySource?.(record.businessId, 'temporal_memory', record.id);
+      } catch (err: any) {
+        this.logger.warn(`Embedding cleanup failed for memory ${record.id}: ${(err as Error).message}`);
+      }
+    }
+
     if (record.confidence >= EMBEDDING_CONFIDENCE_THRESHOLD) {
       try {
         await this.semanticMemory.store({
@@ -395,6 +403,13 @@ export class TemporalFlowMemoryService {
     const { count } = await this.prisma.client.temporalFlowMemory.deleteMany({
       where: { id: memoryId, businessId },
     });
+    if (count > 0) {
+      try {
+        await this.semanticMemory.deleteBySource?.(businessId, 'temporal_memory', memoryId);
+      } catch (err: any) {
+        this.logger.warn(`Embedding cleanup failed on delete for memory ${memoryId}: ${(err as Error).message}`);
+      }
+    }
     return count > 0;
   }
 
@@ -479,10 +494,12 @@ export class TemporalFlowMemoryService {
       });
     };
 
+    let updated: TemporalFlowMemoryData;
     try {
-      return typeof this.prisma.client.$transaction === 'function'
-        ? await this.prisma.client.$transaction((tx) => runUpdate(tx as unknown as typeof this.prisma.client))
-        : await runUpdate(this.prisma.client);
+      updated =
+        typeof this.prisma.client.$transaction === 'function'
+          ? await this.prisma.client.$transaction((tx) => runUpdate(tx as unknown as typeof this.prisma.client))
+          : await runUpdate(this.prisma.client);
     } catch (err) {
       // P2025: no row matched the where (missing, or another business's).
       if ((err as { code?: unknown } | null)?.code === 'P2025') {
@@ -490,6 +507,41 @@ export class TemporalFlowMemoryService {
       }
       throw err;
     }
+
+    // MEM-TEMPORAL-EMBED-DEDUP: drop stale embedding copies after a content/confidence rewrite,
+    // then re-embed if the updated row still meets the embedding confidence threshold.
+    try {
+      await this.semanticMemory.deleteBySource?.(businessId, 'temporal_memory', memoryId);
+    } catch (err: any) {
+      this.logger.warn(`Embedding cleanup failed on update for memory ${memoryId}: ${(err as Error).message}`);
+    }
+    if (updated.confidence >= EMBEDDING_CONFIDENCE_THRESHOLD) {
+      try {
+        await this.semanticMemory.store({
+          businessId: updated.businessId,
+          content: `${updated.entityType}:${updated.type} — ${updated.content}`,
+          sourceType: 'temporal_memory',
+          sourceId: updated.id,
+          metadata: {
+            entityType: updated.entityType,
+            entityId: updated.entityId,
+            type: updated.type,
+            sourceModule: updated.sourceModule,
+            confidence: updated.confidence,
+          },
+          dataClass: isMemoryRowDataClass((updated as { dataClass?: unknown }).dataClass)
+            ? ((updated as { dataClass?: MemoryRowDataClass }).dataClass ?? null)
+            : null,
+          moduleScope: Array.isArray((updated as { moduleScope?: unknown }).moduleScope)
+            ? ((updated as { moduleScope?: string[] }).moduleScope ?? null)
+            : null,
+        });
+      } catch (err: any) {
+        this.logger.warn(`Embedding refresh failed for updated memory ${memoryId}: ${(err as Error).message}`);
+      }
+    }
+
+    return updated;
   }
 
   async getStats(businessId: string, readerContext?: MemoryReaderContext) {

@@ -11,14 +11,22 @@ import {
 import type {
   GenomeRowColumns,
   MemoryChannelDiagnostic,
+  MemoryChannelDegradation,
   MemoryClassFragmentMeta,
   MemoryFragment,
   MemoryReaderContext,
+  MemoryRetrievalDiagnostics,
   MemoryRetrievalOptions,
   MemoryRetrievalWithStatusResult,
   MemorySourceType,
   SemanticSource,
 } from './unified-memory.types';
+import {
+  assertTenantScopedRows,
+  fuseReciprocalRank,
+  rankByBm25,
+  type RankedSearchHit,
+} from '@keyflow/shared';
 import {
   buildDbMemoryClassPreFilter,
   buildDbNonSecretPreFilter,
@@ -90,11 +98,33 @@ export class UnifiedMemoryRetrievalService {
     private readonly semanticMemory: SemanticMemoryService,
   ) {}
 
+  /**
+   * Resolves the active agent's configured `KeyAgentConfig.memoryScope` (`business | user | session`),
+   * defaulting to `'business'` when no active config is present.
+   */
+  async resolveAgentMemoryScope(businessId: string): Promise<'business' | 'user' | 'session'> {
+    const repo = (this.prisma.client as any)?.keyAgentConfig;
+    if (typeof repo?.findFirst !== 'function') return 'business';
+    try {
+      const cfg = await repo.findFirst({
+        where: { businessId, deletedAt: null, status: 'ACTIVE' },
+        select: { memoryScope: true },
+        orderBy: { updatedAt: 'desc' },
+      });
+      if (cfg?.memoryScope === 'user' || cfg?.memoryScope === 'session' || cfg?.memoryScope === 'business') {
+        return cfg.memoryScope;
+      }
+      return 'business';
+    } catch {
+      return 'business';
+    }
+  }
+
   async retrieveContext(
     businessId: string,
     options: MemoryRetrievalOptions = {},
   ): Promise<MemoryFragment[]> {
-    const result = await this.retrieveContextWithStatus(businessId, options);
+    const result = await this.retrieveContextCore(businessId, options);
     return result.fragments;
   }
 
@@ -108,24 +138,124 @@ export class UnifiedMemoryRetrievalService {
     businessId: string,
     options: MemoryRetrievalOptions = {},
   ): Promise<MemoryRetrievalWithStatusResult> {
+    const result = await this.retrieveContextCore(businessId, options);
+    return {
+      fragments: result.fragments,
+      channels: result.channels,
+      degradedChannels: result.channels
+        .filter((c) => c.status === 'UNAVAILABLE' || c.status === 'TIMEOUT')
+        .map((c) => c.channel),
+    };
+  }
+
+  /**
+   * MEM-HONEST-RETRIEVAL + Engine E07 (CCA-011) Hybrid BM25 + Vector RRF Retrieval:
+   *  - Surfacing `degradedChannels` and `complete: degradedChannels.length === 0` so callers
+   *    can distinguish an empty memory store from a failing store channel.
+   *  - Enforcing `MEM-CLASS-READ` AND `memoryScope` (`business | user | session`) BEFORE ranking
+   *    and BEFORE slicing so withheld items never affect rank, score, count, or top-K slots.
+   *  - Ranking query-bearing retrievals with Engine E07 (`assertTenantScopedRows`, `rankByBm25`,
+   *    `fuseReciprocalRank`) so topical matches deterministically outrank off-topic fresh rows.
+   */
+  async retrieveContextWithDiagnostics(
+    businessId: string,
+    options: MemoryRetrievalOptions = {},
+  ): Promise<MemoryRetrievalDiagnostics> {
+    const result = await this.retrieveContextCore(businessId, options);
+    return {
+      fragments: result.fragments,
+      degradedChannels: result.degradedDetails,
+      complete: result.degradedDetails.length === 0,
+      rankingEngine: result.rankingEngine,
+    };
+  }
+
+  private async retrieveContextCore(
+    businessId: string,
+    options: MemoryRetrievalOptions = {},
+  ): Promise<{
+    fragments: MemoryFragment[];
+    channels: MemoryChannelDiagnostic[];
+    degradedDetails: MemoryChannelDegradation[];
+    rankingEngine: 'E07_HYBRID_RRF' | 'RECENCY_CONFIDENCE';
+  }> {
     const limit = options.limit ?? 20;
     const now = Date.now();
     const halfLifeMs = this.RECENCY_HALF_LIFE_DAYS * 24 * 60 * 60 * 1000;
     const channelDiagnostics: MemoryChannelDiagnostic[] = [];
+    const degradedChannels: MemoryChannelDegradation[] = [];
 
     const [structuredRows, semanticRows] = await Promise.all([
-      this.loadStructuredMemory(businessId, options, channelDiagnostics),
-      options.query ? this.loadSemanticMemory(businessId, options.query, options, channelDiagnostics) : [],
+      this.loadStructuredMemory(businessId, options, channelDiagnostics, degradedChannels),
+      options.query ? this.loadSemanticMemory(businessId, options.query, options, channelDiagnostics, degradedChannels) : [],
     ]);
 
     const combinedRows = [...structuredRows, ...semanticRows];
     // MEM-CLASS-READ (P137, design 6.1): filter BEFORE ranking and BEFORE any count/slice so a
     // withheld item changes nothing a reader sees (not rank, not score, not count, not top-K slot).
-    const allRows = await this.filterRowsBeforeRank(businessId, combinedRows, options.readerContext);
+    const sightFilteredRows = await this.filterRowsBeforeRank(businessId, combinedRows, options.readerContext);
+
+    // KeyAgentConfig.memoryScope enforcement (`business | user | session`) BEFORE ranking/slicing.
+    const memoryScope = options.memoryScope ?? 'business';
+    const allRows = this.filterRowsByMemoryScope(sightFilteredRows, memoryScope, options);
+
+    // Engine E07 (CCA-011): Hybrid BM25 + Vector RRF ranking when a query is present.
+    const trimmedQuery = typeof options.query === 'string' ? options.query.trim() : '';
+    const useE07Hybrid = trimmedQuery.length > 0 && allRows.length > 0;
+    const rrfNormalized = new Map<string, number>();
+    const rowDocKey = (row: RawMemoryRow, idx: number): string => `${row.sourceType ?? 'unknown'}:${row.id}:${idx}`;
+
+    if (useE07Hybrid) {
+      const docs = allRows.map((row, idx) => ({
+        id: rowDocKey(row, idx),
+        businessId,
+        text: `${this.extractTitle(row)} ${this.extractContent(row)}`,
+      }));
+      assertTenantScopedRows(businessId, docs);
+
+      const lexicalHits = rankByBm25({
+        businessId,
+        query: trimmedQuery,
+        documents: docs,
+        limit: docs.length,
+      });
+
+      const vectorCandidates = allRows
+        .map((row, idx) => ({
+          id: rowDocKey(row, idx),
+          similarity: typeof row.similarity === 'number' && Number.isFinite(row.similarity) ? row.similarity : null,
+        }))
+        .filter((c): c is { id: string; similarity: number } => c.similarity !== null)
+        .sort((a, b) => b.similarity - a.similarity || a.id.localeCompare(b.id));
+
+      const vectorHits: RankedSearchHit[] = vectorCandidates.map((c, idx) => ({
+        id: c.id,
+        businessId,
+        score: c.similarity,
+        rank: idx + 1,
+      }));
+
+      const fused = fuseReciprocalRank({
+        businessId,
+        lexicalHits,
+        vectorHits,
+        k: 60,
+        lexicalWeight: 1.0,
+        vectorWeight: 1.0,
+        limit: docs.length,
+      });
+
+      const maxRrf = fused.reduce((max, h) => (h.rrfScore > max ? h.rrfScore : max), 0);
+      if (maxRrf > 0) {
+        for (const hit of fused) {
+          rrfNormalized.set(hit.id, hit.rrfScore / maxRrf);
+        }
+      }
+    }
 
     const decayCutoffMs = this.DECAY_CUTOFF_DAYS * 24 * 60 * 60 * 1000;
 
-    const fragments = allRows.map((row) => {
+    const fragments = allRows.map((row, idx) => {
       const sourceType = row.sourceType as MemorySourceType;
       const ageMs = now - new Date(row.createdAt).getTime();
       let recencyScore = Math.exp(-ageMs / halfLifeMs);
@@ -134,16 +264,36 @@ export class UnifiedMemoryRetrievalService {
       }
       // P92 (MEM-EXPIRED-NOT-SERVED): distinguish explicit confidence <= 0 (scores 0, lowest) from missing/unscored (0.5),
       // preserving `confidence * 0.5 + 0.5` (> 0.5) for all positive-confidence rows.
-      const relevanceScore =
+      const isZeroConfidence =
+        typeof row.confidence === 'number' && Number.isFinite(row.confidence) && row.confidence <= 0;
+      const baseRelevance =
         row.similarity ??
         (typeof row.confidence === 'number' && Number.isFinite(row.confidence)
-          ? row.confidence <= 0
+          ? isZeroConfidence
             ? 0
             : row.confidence * 0.5 + 0.5
           : 0.5);
+
+      let relevanceScore = baseRelevance;
+      if (useE07Hybrid) {
+        if (isZeroConfidence) {
+          relevanceScore = 0;
+        } else {
+          const rrf = rrfNormalized.get(rowDocKey(row, idx));
+          if (rrf !== undefined) {
+            // Topical E07 RRF hit: maps cleanly into (0.55, 1.0] ordered strictly by RRF fusion.
+            relevanceScore = Number((0.55 + 0.45 * rrf).toFixed(6));
+          } else {
+            // Query-bearing turn but row matched neither BM25 nor vector channel: demote below topical hits.
+            relevanceScore = Number((baseRelevance * 0.25).toFixed(6));
+          }
+        }
+      }
+
       const sourceWeight = this.sourceWeight(sourceType);
-      let rankScore =
-        (relevanceScore * 0.45 + recencyScore * 0.35 + sourceWeight * 0.2);
+      let rankScore = useE07Hybrid
+        ? relevanceScore * 0.65 + recencyScore * 0.2 + sourceWeight * 0.15
+        : relevanceScore * 0.45 + recencyScore * 0.35 + sourceWeight * 0.2;
 
       if (options.entityId && (row.entityId ?? row.sourceEntityId) === options.entityId) {
         rankScore *= 1.2;
@@ -175,21 +325,43 @@ export class UnifiedMemoryRetrievalService {
 
     filtered.sort((a, b) => b.rankScore - a.rankScore);
 
-    const degradedChannels = channelDiagnostics
-      .filter((c) => c.status === 'UNAVAILABLE' || c.status === 'TIMEOUT')
-      .map((c) => c.channel);
-
     return {
       fragments: filtered.slice(0, limit),
       channels: channelDiagnostics,
-      degradedChannels,
+      degradedDetails: degradedChannels,
+      rankingEngine: useE07Hybrid ? 'E07_HYBRID_RRF' : 'RECENCY_CONFIDENCE',
     };
+  }
+
+  private filterRowsByMemoryScope(
+    rows: RawMemoryRow[],
+    scope: 'business' | 'user' | 'session',
+    options: MemoryRetrievalOptions,
+  ): RawMemoryRow[] {
+    if (scope === 'business') return rows;
+    if (scope === 'user') {
+      const actorId = options.userId ?? options.readerContext?.reader ?? null;
+      if (!actorId) return [];
+      return rows.filter((row) => {
+        if (row.ownerUserId && row.ownerUserId === actorId) return true;
+        const meta = row.metadata && typeof row.metadata === 'object' ? (row.metadata as Record<string, unknown>) : null;
+        return typeof meta?.userId === 'string' && meta.userId === actorId;
+      });
+    }
+    // scope === 'session'
+    const sessionId = options.sessionId;
+    if (!sessionId) return [];
+    return rows.filter((row) => {
+      const meta = row.metadata && typeof row.metadata === 'object' ? (row.metadata as Record<string, unknown>) : null;
+      return typeof meta?.sessionId === 'string' && meta.sessionId === sessionId;
+    });
   }
 
   private async loadStructuredMemory(
     businessId: string,
     options: MemoryRetrievalOptions,
     channelDiagnostics?: MemoryChannelDiagnostic[],
+    degradedChannels?: MemoryChannelDegradation[],
   ): Promise<RawMemoryRow[]> {
     const since = options.boostRecency !== false ? new Date(Date.now() - 90 * 24 * 60 * 60 * 1000) : undefined;
     const whereBase: any = { businessId };
@@ -559,10 +731,10 @@ export class UnifiedMemoryRetrievalService {
           return res;
         })
         .catch((err: unknown) => {
+          const errorMessage = err instanceof Error ? err.message : String(err);
           channelDiagnostics?.push({ channel: names[i], status: 'UNAVAILABLE' });
-          this.logger.warn(
-            `Structured memory load failed for ${names[i]}: ${err instanceof Error ? err.message : String(err)}`,
-          );
+          degradedChannels?.push({ channel: names[i], error: errorMessage });
+          this.logger.warn(`Structured memory load failed for ${names[i]}: ${errorMessage}`);
           return [] as any[];
         });
     }));
@@ -1122,6 +1294,7 @@ export class UnifiedMemoryRetrievalService {
     query: string,
     options: MemoryRetrievalOptions,
     channelDiagnostics?: MemoryChannelDiagnostic[],
+    degradedChannels?: MemoryChannelDegradation[],
   ): Promise<RawMemoryRow[]> {
     // MEM-UNIFIED-SEMANTIC-SIGHT (D-257, D-234, D-100): a hit's text is whatever its source holds (a temporal summary of
     // an overdue invoice, a statement chunk, a money pattern's copy), so a read that carries no reader's sight reads no
@@ -1163,8 +1336,10 @@ export class UnifiedMemoryRetrievalService {
         metadata: this.semanticMetadata(r),
       }));
     } catch (err: unknown) {
+      const errorMessage = err instanceof Error ? err.message : String(err);
       channelDiagnostics?.push({ channel: 'semanticMemory', status: 'UNAVAILABLE' });
-      this.logger.warn(`Semantic memory search failed: ${err instanceof Error ? err.message : String(err)}`);
+      degradedChannels?.push({ channel: 'aiMemoryEmbedding', error: errorMessage });
+      this.logger.warn(`Semantic memory search failed: ${errorMessage}`);
       return [];
     }
   }

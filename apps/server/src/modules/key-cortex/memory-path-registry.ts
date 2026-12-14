@@ -769,6 +769,19 @@ export const MEMORY_STORE_PATHS: readonly MemoryStorePathEntry[] = [
   },
   {
     file: 'modules/ai/semantic-memory.service.ts',
+    symbol: 'SemanticMemoryService.deleteBySource',
+    model: 'AiMemoryEmbedding',
+    op: 'deleteMany',
+    kind: 'write',
+    via: 'prisma',
+    tenantPredicate: 'yes',
+    surface: 'writer',
+    projection: 'writer-only',
+    dataClass: 'MIXED',
+    notes: 'MEM-TEMPORAL-EMBED-DEDUP: deletes stale ai_memory_embeddings copies for a rewritten or deleted source row scoped by businessId.',
+  },
+  {
+    file: 'modules/ai/semantic-memory.service.ts',
     symbol: 'SemanticMemoryService.insert',
     model: 'AiMemory',
     op: '$executeRaw',
@@ -2644,11 +2657,11 @@ export const MEMORY_SERVICE_WRITERS: readonly MemoryServiceWriterEntry[] = [
   {
     file: 'modules/ai/semantic-memory.service.ts',
     className: 'SemanticMemoryService',
-    methods: ['store', 'recopyRewrittenRow', 'backfillFromAiMemory'],
+    methods: ['store', 'deleteBySource', 'recopyRewrittenRow', 'backfillFromAiMemory'],
     stores: ['AiMemoryEmbedding'],
     dataClasses: ['MIXED'],
     followUp: 'MEM-CLASS-COLUMNS',
-    notes: 'Vector embedding store writing pgvector rows into ai_memory_embeddings with FOR SHARE liveness checks against ai_memories.',
+    notes: 'Vector embedding store writing pgvector rows into ai_memory_embeddings with FOR SHARE liveness checks against ai_memories and deleteBySource dedup.',
   },
   {
     file: 'modules/temporal-flow/temporal-flow-memory.service.ts',

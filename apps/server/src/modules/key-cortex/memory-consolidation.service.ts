@@ -73,11 +73,13 @@ export class MemoryConsolidationService {
   private readonly logger = new Logger(MemoryConsolidationService.name);
 
   /**
-   * Local fallback guard when Redis is unavailable (single-process mode).
-   * Multi-replica and restart deduplication is enforced via `claimOccurrence`
-   * keyed by `(businessId, localDay)` (MEM-CONSOLIDATION-CHECKPOINT / LC-D56).
+   * Local L1 fallback guard when Redis is unavailable (single-process mode).
+   * Multi-replica and restart deduplication is enforced via Redis `claimOccurrence`
+   * keyed by `(businessId, localDay)` AND durable Postgres `IdempotencyKey` rows
+   * (`memory-consolidation:<YYYY-MM-DD>`) (MEM-CONSOLIDATION-CHECKPOINT / LC-D56).
    */
   private readonly consolidatedOn = new Map<string, string>();
+  private static readonly CHECKPOINT_PREFIX = 'memory-consolidation:';
 
   constructor(
     private readonly prisma: PrismaService,
@@ -129,6 +131,10 @@ export class MemoryConsolidationService {
 
       const localDay = this.localDayKey(timezone, now);
       if (this.consolidatedOn.get(business.id) === localDay) continue;
+      if (await this.hasDurableCheckpoint(business.id, localDay)) {
+        this.consolidatedOn.set(business.id, localDay);
+        continue;
+      }
 
       const safeBiz = business.id.replace(/[^A-Za-z0-9._-]/g, '_');
       const occKey = `${safeBiz}.${localDay}`;
@@ -146,6 +152,7 @@ export class MemoryConsolidationService {
       try {
         const result = await runForTenant(business.id, () => this.run(business.id));
         this.consolidatedOn.set(business.id, localDay);
+        await this.recordDurableCheckpoint(business.id, localDay, result);
         this.logger.log(
           `[consolidation] ${business.id}: promoted ${result.promoted}, ` +
             `withdrawn ${result.withdrawn} (copies ${result.withdrawnCopies}), resolved ${result.conflictsResolved}`,
@@ -163,6 +170,54 @@ export class MemoryConsolidationService {
           `[consolidation] ${business.id} failed: ${err instanceof Error ? err.message : String(err)}`,
         );
       }
+    }
+  }
+
+  private async hasDurableCheckpoint(businessId: string, localDay: string): Promise<boolean> {
+    const repo = (this.prisma.client as any)?.idempotencyKey;
+    if (typeof repo?.findUnique !== 'function') return false;
+    try {
+      const row = await repo.findUnique({
+        where: {
+          businessId_idempotencyKey: {
+            businessId,
+            idempotencyKey: `${MemoryConsolidationService.CHECKPOINT_PREFIX}${localDay}`,
+          },
+        },
+        select: { status: true },
+      });
+      return row?.status === 'completed';
+    } catch {
+      return false;
+    }
+  }
+
+  private async recordDurableCheckpoint(
+    businessId: string,
+    localDay: string,
+    summary: { promoted: number; withdrawn: number; withdrawnCopies: number; conflictsResolved: number },
+  ): Promise<void> {
+    const repo = (this.prisma.client as any)?.idempotencyKey;
+    if (typeof repo?.upsert !== 'function') return;
+    const idempotencyKey = `${MemoryConsolidationService.CHECKPOINT_PREFIX}${localDay}`;
+    try {
+      await repo.upsert({
+        where: { businessId_idempotencyKey: { businessId, idempotencyKey } },
+        create: {
+          businessId,
+          idempotencyKey,
+          status: 'completed',
+          response: summary as unknown as Record<string, unknown>,
+        },
+        update: {
+          status: 'completed',
+          response: summary as unknown as Record<string, unknown>,
+        },
+      });
+    } catch (err: unknown) {
+      this.logger.warn(
+        `[consolidation] checkpoint write failed for ${businessId} (${localDay}): ${err instanceof Error ? err.message : String(err)}`,
+      );
     }
   }
 
