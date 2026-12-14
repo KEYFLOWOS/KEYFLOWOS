@@ -58,7 +58,7 @@ describe('P0 Real Enforcement Hardening — Live RLS, LC-D40a & Metered AI Gatew
         toolCalls: [],
         provider: 'openai',
         model: 'gpt-4o-mini',
-        usage: { promptTokens: 10, completionTokens: 20, totalTokens: 30 },
+        usage: { promptTokens: 10, completionTokens: 20, totalTokens: 30, estimatedCost: 0.0001 },
         latencyMs: 50,
         fallbackUsed: false,
       };
