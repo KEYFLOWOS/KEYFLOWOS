@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L173",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1141.04-L173r2.json",
+  "sha256": "28270e3affd1f8a332b22bc2971f488d6b4e9114616a80f0c99436351e623113"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "966c00abe2d1b1f9e86f3cc81e92697613dc627591c058b1bd2f93b3a0f2bfd6"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1141.04-L173-reviewer-sonnet-L173.json",
+  "sha256": "b34a8d4779f80218642bf3f579354ad76652c128f02f04634cff6367839eed26",
+  "result": "HOLD"
+ },
+ "delta": {
+  "priorReview": "REVIEW-29-1141.04-L173-reviewer-sonnet-L173.json",
+  "sha256": "b34a8d4779f80218642bf3f579354ad76652c128f02f04634cff6367839eed26"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 29-1141.04 r2 against r1 by a recursive diff script. Hashes matched the coordinator; lean_check LEAN_OK, lane_check LANE_OK; cite resolver on d7530ee8bb all in range (same 138 cites). Every difference is a fix of my findings: row 18000 partial to missing, citing L147r2 18460, L145r2 17528 and L142r2 19155 and naming L115r2 18352 and 18349 as not followed (I re-read those rows' statuses, all as stated); 18015's reverse check, productGapsNote, scopeStatement and rowsNote counts now 0/5/25 (status counter 5 partial, 25 missing, no stale '6 partial' or '24 missing' outside the revision text), records[2] name and journey step 4 reworded, email-editor cite 146-177 (2 places), top plan named by id KEYFLOW and 'KEY Assistant' (plans.ts:418-420 read), followups.json references moved to followups-r2.json, batch, timing.r2Utc, revision and notes.holdReview (hash of my r1 review matches). revision.changes lists all of these and nothing else changed; no O*NET field or other row differs.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "HOLD repaired. Row 18000 is missing with the later certified precedents and its context kept as context only; the remaining five partials (18008, 18005, 20415, 18014, 18007) are unchanged and verified in r1. Counts reproduce as 0 covered, 5 partial, 25 missing.",
+   "fix": "none"
+  }
+ ]
+}

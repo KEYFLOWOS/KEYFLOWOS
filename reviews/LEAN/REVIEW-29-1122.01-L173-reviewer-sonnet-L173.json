@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L173",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1122.01-L173.json",
+  "sha256": "79489f6a9121277a0268a74b74b6b1a0439ece20a75bd94f0b2f44112210c76c"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "1a5241344fecac9bdfe563e03c7d2eb2acff4ca06f80a555fe3a11a7940f9035"
+ },
+ "result": "PASS",
+ "checked": "29-1122.01 Low Vision Therapists, Orientation and Mobility Specialists, and Vision Rehabilitation Therapists, tier C. (1) Hashes of both payloads and followups.json matched the brief; lean_check LEAN_OK and lane_check LANE_OK. (2) O*NET 31.0 pinned CSVs, by my own script: 21 tasks at task_statements.csv:8493-8513 (19 Core, 2 Supplemental), every task text, Task ID, IM value, row number and rank-above count exact, Core-first descending order right; ratings rows 74351-74539 (189); 25 software rows 22533-22557 with the six listed tools exact, 15 Hot Technology rows (22534, 22541-22548, 22550, 22552-22556), 0 In Demand, element counts exact, no Medical software element; description occupation_data.csv:426; emerging_tasks.csv holds no row. (3) KEYFLOWOS: git fetch origin main left origin/main at d7530ee8bb, so nothing moved; a git archive of that commit was resolved by script (158 distinct path:line cites, all in range) and I read the load-bearing lines: documents.controller.ts:21, approval-request.service.ts:15-25 and 105-121, approval.controller.ts:134-135, booking-form.tsx:245, bookings.service.ts:87, 524-528, 711-727, 983-1012, review-solicitation.service.ts:38-66, 132-145, 262-271, transactional-email.service.ts:465-468 and 489-492, cross-module-agent.service.ts:69-76 and 932-969, booking-optimizer.service.ts:528-596, flow.listener.ts:705-718, schema.prisma booking, staff, skill, availability, inventory and invoice lines, team/page.tsx presets and the 'Only their book' option, nav-config.ts doors, plans.ts seat and warehouse limits, compose-modal.tsx:398-413, commerce-actions.dto.ts:117-128, email-editor.tsx, create-event-dialog.tsx:165-174, event-drawer.tsx:302-306, asset-registry-panel.tsx, healthcare-privacy controller and types, consent.service.ts, omnichannel.controller.ts and web api, v1-modules.ts crm_network, procurement, portal and key_inbox, and the ownedEvents emitters (bookings.service.ts:713 and 1939, flow bridge pattern, flow-router prefixes). (4) Rating: 21 rows, 0 covered, 2 partial (17340, 17337), 19 missing reproduces; each partial tested both ways against the certified payloads read by script (L136r2 357 partial and 348, 349, 351-355 and 358 missing, L130r2 18531 partial and 1867, 1869, 1873-1876 missing, L146 17285 partial, L147r2 18446 partial, L167r2 18315 partial, L139r2 18681 fit-dispense-repair hearing aids missing, L164r2 393 missing, L171r3 17209 missing, L157r2 17129 and L157r3 17072 partial coordinate rows); teaching, training, planning, assessing, consulting and attending rows are missing and none counts a calendar event or generated document as the duty. (5) Searches reproduced exactly: 3,370 files; 0 lines for low vision, visual(ly) impair, orientation and mobility, white or long cane, cane, magnif, rehabilitat and guide or dog guide; braille 3 lines in 2 files; blind 25 lines in 19 files (all figurative, read); patient 13 in 8; medication 3; diabetes 1; caregiver 0 files in apps/web; recordConsent has no caller; healthcare-privacy, privacy/tier and privacyTier 0 lines in apps/web/src; onboarding matcher replay of all six phrases; WORK-LEDGER.json follow_ups 361 rows with 0 for nurs, low vision, vision rehab, braille, orientation and mobility, accreditation and 4 for blind (all engineering senses); 275 atlas followups files in 173 folders with 0 hits for the seven terms. (6) Absolute-word sentences: scanned both dossiers by script, 156 distinct sentences carrying only, no, none, nothing, cannot, never, nobody or neither, and checked about 40 against code (Nothing in v1 stops clinical text; no web caller for caregiver and consent write; no attachment on the Gmail send; no approval step on refund, discount or expense; no credential field on a staff member; no upload filed against a contact; one-sentence Do Not Contact scope; 'Only their book'; Time Off blocks no booking). (7) Follow-ups and rulings: followups.json has rows [] and amendsDrafts []; every cited draft exists in the named batch file and the L167 point (d), L073 amendment, L078 part (3), L014, L026, L020 and L099 amendments are there; every cited plan item and ledger id sits on the cited line; D-395, D-396 (1) and (5), D-381, OQ-A2-02, -03, -07, OQ-ALB-01, HB-MED-LIVE-DECISION quoted accurately; no named board, council, law, licence or 'regulated' health-data claim; no L172 row cited as certified.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. Every O*NET fact, row status, search count and cite I checked is right, counts reproduce as labelled, no clinical datum enters KEYFLOW, the roles hold the grants the document generator and approvals need (owner holds operations write and settings read; the staff therapist has operations read and uses neither), ownedEvents 'booking.' has real emitters, and followups.json drafts nothing and nothing needed drafting.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Two product rows restate their O*NET task with a changed example. Row 17351 lists 'vision, orientation and mobility, social and emotional issues, cognition, physical abilities and vocational needs' but task 17351 ends 'and personal goals'. Row 17341 lists 'digital books and computers' but task 17341 ends 'and optical character readers (OCRs)'. The coreDuties text for both is exact, so no O*NET field is wrong.",
+   "fix": "Say 'personal goals' in row 17351 and 'optical character readers' in row 17341, or quote the task text."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 2 and row 17340 put a low vision device lent or sold to a named client in an Asset Registry Owner field and on an invoice line; a device name next to a client's name can show the client's condition. The dossier asks for neutral service names (OQ-ALB-01) but does not say the same caution applies to product and asset names. No clinical datum is proposed, so this is a note, not a hold.",
+   "fix": "Add a clause that device product and Asset Registry names follow the same neutral-naming question (OQ-ALB-01) until ruled."
+  },
+  {
+   "severity": "minor",
+   "text": "'Bookable staff seats are 1 on Free, 5 on Flow and unlimited on KeyFlow' follows the certified L167r2 wording, but plans.ts:418-420 gives the top plan id KEYFLOW the display name 'KEY Assistant'. The seat numbers (plans.ts:342, 394, 442) are right. Also the 'rich text with headings, lists and links' cite email-editor.tsx:146-170 covers the headings and links; the list buttons are at :172-177.",
+   "fix": "Optional: name the plan by its id, and cite 146-177."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json says lean-L172 is 'under review'; atlas ledger A187 has since certified L172. The dossier cites no L172 row as certified, so nothing depends on it.",
+   "fix": "none"
+  }
+ ]
+}

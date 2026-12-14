@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A188-r1",
+  "ledgerSequence": "A188",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L173",
+  "timestampUtc": "2026-12-14T03:50:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); LC-D57c (decisions/AG-OWNER-DECISION-20261214-D57-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L173",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1122.01",
+    "29-1141.04"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1122.01",
+      "title": "Low Vision Therapists, Orientation and Mobility Specialists, and Vision Rehabilitation Therapists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L173",
+      "authorBatch": "L173",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-1122.01-L173r2.json",
+        "sha256": "179105ffc4e92b9f5d68760a2163f53101d8a3b5c03cdb2b1de4a2996a2aa037",
+        "bytes": 100660,
+        "driveFileId": "1p5bwCk7apypKLW8kWnb_OI8847KK2j8p",
+        "receiptFile": "LEAN-29-1122.01-L173r2-receipt.json",
+        "receiptSha256": "924719b4e1eb1131a05ce62267520ae4d45be7c842fa54a32927ecdecdc8412b",
+        "receiptDriveFileId": "1Ha9mWoIT4XEcDZTVlPua9P29BXQ_1sz2"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L173",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1122.01-L173r2-reviewer-sonnet-L173.json",
+        "sha256": "7863e89e3f0fd982a3f03b3b5cac775da3c6b9d0eb2345384612e1cc30050299",
+        "branchPath": "reviews/LEAN/REVIEW-29-1122.01-L173r2-reviewer-sonnet-L173.json",
+        "driveFileId": "1Ws0O1yJOfv8NIElZKsVGf5k1Op5csVPK",
+        "receiptSha256": "88ffa708a94b10d1e2285041251d723511c2660f278ec3df066bb92fee3d35a8",
+        "receiptDriveFileId": "1MM5OpnQ11iN5LLyBzKgumI-6RZzwSL0e",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.8, relevance.csv:426), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-29-1122.01-L173.json, sha256 79489f6a9121277a0268a74b74b6b1a0439ece20a75bd94f0b2f44112210c76c, by author-L173, not certified and not uploaded) passed review first time with three minor findings. Why r2: the r1 review's minors that rows 17351 and 17341 restated two O*NET example lists wrongly (row 17351 ended 'physical abilities and vocational needs' where task 17351 ends 'and personal goals'; row 17341 said 'digital books and computers' where task 17341 ends 'and optical character readers (OCRs)'), a wrong O*NET fact in row text (the coreDuties text was exact). The r2 change (revision {of L173, r 2}, author-L173, pin unchanged at KEYFLOWOS d7530ee8bb): rows 17351 and 17341 quote the O*NET text exactly (task_statements.csv:8499 and 8506); row 17340 and journey step 2 keep device and Asset Registry names neutral under OQ-ALB-01 (WORK-LEDGER.json:9268), the reviewer's device-naming caution; plus the reviewer's optional fixes (email-editor cite 146-177, top plan named by its id KEYFLOW and 'KEY Assistant', plans.ts:418-420); this batch's follow-up references now point at followups-r2.json. Ratings and counts unchanged. The same reviewer rechecked r2 as a delta (recursive diff script against r1; both quoted task strings confirmed in task_statements.csv; the same 158 cites in range; every revision.changes line matches and nothing else changed) and passed it. Rated for a vision rehabilitation therapist or orientation and mobility specialist in a small private practice in Trinidad and Tobago using KEYFLOW as its non-clinical office system (author judgement; practice shape and payer mix UNVERIFIED); a state school goes to the L073 amendment of L068 FU-ATLAS-STUDENT-RECORD and a public hospital or service to the L167 point (d) of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; no clinical datum is proposed (D-395, D-396 (1), LC-D57c); no board, licence or law is named (licensing UNVERIFIED). Rated set: all 21 tasks (task_statements.csv:8493-8513): 19 Core and 2 Supplemental (17343, 17344). Gaps (from the r2 dossier): 0 covered; 2 partial (17340, 17337); 19 missing (17336, 17355, 17352, 17350, 17349, 17346, 17351, 17345, 23918, 17338, 17354, 17348, 17353, 17341, 17347, 17339, 17342, 17343, 17344). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L173 (the same session that wrote r1), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1122.01 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (rows 17351 and 17341 restating the O*NET example lists; the device-naming caution for row 17340 and journey step 2; the email-editor.tsx:146-170 span and the top plan name 'KeyFlow') were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer note on r1, left open and not a finding: followups.json (and followups-r2.json, which changed only the 29-1141.04 counts) says lean-L172 is 'under review'; A187 has since certified L172. The dossier cites no L172 row as certified, so nothing depends on it.",
+          "Reviewer note on r2: all r1 minor findings and optional fixes applied correctly and nothing else changed. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1122.01-L173-reviewer-sonnet-L173.json",
+          "result": "PASS",
+          "sha256": "3e732ed7c10b1196c7f94ec14b41fc44e125752957594e853c50db93e6e1bab9",
+          "payloadSha256": "79489f6a9121277a0268a74b74b6b1a0439ece20a75bd94f0b2f44112210c76c",
+          "branchPath": "reviews/LEAN/REVIEW-29-1122.01-L173-reviewer-sonnet-L173.json",
+          "driveFileId": "1NCyp2U1dBk7PCO3hfaV7VCZqdH3VGg9E",
+          "receiptSha256": "9022e42dcc0cd49d1e112cfa129e949ec1042fbe5ed09d14cb3d83605ef221a6",
+          "receiptDriveFileId": "1nfwkV02MDadpnCOVWTvA2v3WwHpug1mT",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1122.01-L173r2-reviewer-sonnet-L173.json",
+          "result": "PASS",
+          "sha256": "7863e89e3f0fd982a3f03b3b5cac775da3c6b9d0eb2345384612e1cc30050299",
+          "payloadSha256": "179105ffc4e92b9f5d68760a2163f53101d8a3b5c03cdb2b1de4a2996a2aa037"
+        }
+      }
+    },
+    {
+      "id": "29-1141.04",
+      "title": "Clinical Nurse Specialists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L173",
+      "authorBatch": "L173",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-29-1141.04-L173r2.json",
+        "sha256": "28270e3affd1f8a332b22bc2971f488d6b4e9114616a80f0c99436351e623113",
+        "bytes": 112933,
+        "driveFileId": "1ovkJ9ZLUAwY4-n6XYGC2ZnFx1pmjBt9r",
+        "receiptFile": "LEAN-29-1141.04-L173r2-receipt.json",
+        "receiptSha256": "a7c71ca7da9c976957923f56343d384420f74fe3b860b5057b6c6bf802d3cab6",
+        "receiptDriveFileId": "1ha6b2J58ZfbprJ8gSskEqpiadKXn9duR"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L173",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1141.04-L173r2-reviewer-sonnet-L173.json",
+        "sha256": "0f8b04d57659f2aa47b02a7bb7fdd28e5bd186e5d4347ac712657fac6af278ca",
+        "branchPath": "reviews/LEAN/REVIEW-29-1141.04-L173r2-reviewer-sonnet-L173.json",
+        "driveFileId": "1-fk3y0lA6pdJuTsBDm5YL7z-hE3ykhL_",
+        "receiptSha256": "f344ae9177ea648993e19c7e3821e0bc5787eda1aa97e718bc73508bdf0e493b",
+        "receiptDriveFileId": "1ZWEWQOyphUq4Gpx4Xm2rUAb9OAt0juIj",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.7, relevance.csv:441), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-29-1141.04-L173.json, sha256 f709443e6c00673843018982009f12cc650ecc93f75ce4ca51d778f951e8b3bb, by author-L173, not certified and not uploaded) was held by the same reviewer. Why HOLD: row 18000 ('Coordinate or conduct educational programs or in-service training sessions on topics such as clinical procedures', IM 4.05) was rated partial on a calendar event, a generated Standard Operating Procedure and the Gmail window, against the rating rule (a teaching or planning row is missing unless keeping the record or schedule is itself the duty) and against the certified L147r2 row 18460 (missing; the same wording as L115r2 row 18352, whose partial L147r2 notes as not followed), L145r2 row 17528 (in-service training sessions, missing) and L142r2 row 19155 (in-service workshops, missing). No O*NET fact was found wrong. The r2 change (revision {of L173, r 2}, author-L173, pin unchanged at KEYFLOWOS d7530ee8bb): row 18000 is missing, citing L147r2 18460 (with L145r2 17528 and L142r2 19155; L115r2 rows 18352 and 18349 named as not followed), the calendar event, generated SOP and Gmail email kept as context only; row 18015's reverse check, the scopeStatement, productGapsNote (now naming L147r2 18460, the reviewer's minor), records[2] and journey step 4 follow; counts went from 0/6/24 (r1) to 0/5/25; plus the reviewer's optional fixes (email-editor cite 146-177, top plan named by its id KEYFLOW and 'KEY Assistant', plans.ts:418-420); this batch's follow-up references now point at followups-r2.json. The same reviewer rechecked r2 as a delta (recursive diff script against r1; the precedent rows' statuses re-read; the same 138 cites in range; no stale '6 partial' or '24 missing' outside the revision text; every revision.changes line matches and nothing else changed) and passed it. Rated for a clinical nurse specialist leading clinical practice in a small private nursing agency in Trinidad and Tobago that places nurses with private hospitals, hospices, clinics and patients at home (author judgement; agency shape UNVERIFIED), the agency picture of the certified L167r2 and L115r2 dossiers; a public hospital goes to the L167 point (d) of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; no clinical datum is proposed (D-395, D-396 (1), LC-D57c); no board, licence or law is named (licensing UNVERIFIED). Rated set: all 30 tasks (task_statements.csv:8825-8854), all Core. Gaps (from the r2 dossier): 0 covered; 5 partial (18008, 18005, 20415, 18014, 18007); 25 missing (18004, 18006, 18016, 18013, 18002, 18001, 21188, 18017, 18003, 20416, 20414, 18015, 18000, 18010, 20417, 18018, 18009, 20418, 18012, 20419, 18011, 20420, 18021, 18019, 18020). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L173 (the same session that wrote r1), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 29-1141.04 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's hold (row 18000) and its two minors (name L147r2 18460 in the productGapsNote; the email-editor.tsx:146-170 span and the top plan name 'KeyFlow') were repaired in r2 and stay in that review as backlog.",
+          "Reviewer note on r2: HOLD repaired; row 18000 is missing with the later certified precedents and its context kept as context only; the other five partials are unchanged and were verified in r1. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-29-1141.04-L173-reviewer-sonnet-L173.json",
+          "result": "HOLD",
+          "sha256": "b34a8d4779f80218642bf3f579354ad76652c128f02f04634cff6367839eed26",
+          "payloadSha256": "f709443e6c00673843018982009f12cc650ecc93f75ce4ca51d778f951e8b3bb",
+          "branchPath": "reviews/LEAN/REVIEW-29-1141.04-L173-reviewer-sonnet-L173.json",
+          "driveFileId": "11skNHo0a63QgFcVd2IPwFwhO4TEL9jmP",
+          "receiptSha256": "0768b2e4c1b858daab6dc8c9b8a85fce6136e18efc25abb47f8e223885a22a95",
+          "receiptDriveFileId": "13Nmmoxx4YfKw6JgKPdbNws90nVu_Um4D"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1141.04-L173r2-reviewer-sonnet-L173.json",
+          "result": "PASS",
+          "sha256": "0f8b04d57659f2aa47b02a7bb7fdd28e5bd186e5d4347ac712657fac6af278ca",
+          "payloadSha256": "28270e3affd1f8a332b22bc2971f488d6b4e9114616a80f0c99436351e623113"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L173-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L173; supersedes followups.json)",
+    "sha256": "966c00abe2d1b1f9e86f3cc81e92697613dc627591c058b1bd2f93b3a0f2bfd6",
+    "driveFileId": "1OJHPQgCYYa7VdsiIZBZdoqSz53dypQpK",
+    "receiptSha256": "35f751198900cdb3e013506031585892c2bed3e5ca99604866e35654ebdfc455",
+    "receiptDriveFileId": "1ZTc5CBqlnGomxa2CCUFryY6QiRvUUK8M",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new follow-up row and NO amendment, as the reviewer confirmed (followups.json and followups-r2.json both have rows [] and amendsDrafts []). Every gap is restricted by the clinical-record holdout D-395/D-396 or held by an existing draft or plan item named on its row (for example L003 FU-ATLAS-EQUIPMENT-REGISTER and L007 FU-ATLAS-RENTAL-AGREEMENT with its L026 amendment for a device lent and returned; L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3), L011 FU-ATLAS-RECORD-FILING and H1-E8-REFERRAL-SERVER for referrals; L013 FU-ATLAS-MEETING-SCHEDULE for meetings and in-service attendees; L004 FU-ATLAS-SHIFT-ROTA, FU-ATLAS-STAFF-FILE, MD-HR-ROSTER-SERVER and S3-E6-CREDENTIAL-SERVER for the rota, training and credentials; MD-KNOW-SOP-REGISTER-SERVER for versioned standards; L003 FU-ATLAS-ROUTINE-CHECKLIST and FU-ATLAS-INCIDENT for audits and incidents; L084 FU-ATLAS-COMPLIANCE-OBLIGATIONS for the agency's obligations); public hospitals go to the L167 point (d) of FU-ATLAS-PUBLIC-BODY-SCOPE and state schools to the L073 amendment of FU-ATLAS-STUDENT-RECORD. Scope is private practices and clinics without patient health data (LC-D57c). No clinical record, clinical event or health datum is proposed. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (author-L173) supersedes the r1 followups.json (sha256 1a5241344fecac9bdfe563e03c7d2eb2acff4ca06f80a555fe3a11a7940f9035) and is recorded as LEAN-L173-followups.json (the name A181 and A187 used for r2 follow-ups); its only change is the 29-1141.04 count in rowsNote (0/6/24 to 0/5/25, 18000 no longer partial), plus the revision and batch fields. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit d7530ee8bb (origin/main at writing; the reviewer found origin/main unchanged after git fetch). r1 payload sha256: 29-1122.01 79489f6a9121277a0268a74b74b6b1a0439ece20a75bd94f0b2f44112210c76c, 29-1141.04 f709443e6c00673843018982009f12cc650ecc93f75ce4ca51d778f951e8b3bb; r1 followups.json 1a5241344fecac9bdfe563e03c7d2eb2acff4ca06f80a555fe3a11a7940f9035."
+    ]
+  },
+  "batchNotes": [
+    "The second batch under LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json). Both dossiers are relevance tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:426, score 39.8, and :441, score 39.7; LC-D58b top of tier C); relevanceTier \"C\" on each entry. tools/lean_check.py accepts relevance.tier A, B or C and lean_errors in tools/atlas_state.py does not read the tier (A121 batch note), so each counts once in v1_leanCertified. tools/lane_check.py prints LANE_OK on both certified payloads; tools/lean_check.py --onet prints LEAN_OK on both.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer). 29-1122.01 keeps its r1 PASS as notes.priorReview; 29-1141.04 keeps its r1 HOLD as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L173 (both r1 and r2 payloads, followups.json and followups-r2.json), as each declares authorSession, recorded as found; reviewer reviewer-sonnet-L173 (claude-sonnet-5-5); recorder recorder-L173. No session is two of these.",
+    "29-1122.01: 21 rows (19 Core, 2 Supplemental); 0 covered, 2 partial (17340, 17337), 19 missing; r2 quotes the O*NET text of rows 17351 and 17341 exactly and keeps device and asset names neutral under OQ-ALB-01, ratings unchanged. 29-1141.04: 30 rows (all Core); 0 covered, 5 partial (18008, 18005, 20415, 18014, 18007), 25 missing; r2 rates row 18000 missing, citing L147r2 18460 (counts 0/6/24 to 0/5/25).",
+    "NO new follow-up row and NO amendment, as the reviewer confirmed (followups.json and followups-r2.json both have rows [] and amendsDrafts []). Every gap is restricted by the clinical-record holdout D-395/D-396 or held by an existing draft or plan item named on its row (for example L003 FU-ATLAS-EQUIPMENT-REGISTER and L007 FU-ATLAS-RENTAL-AGREEMENT with its L026 amendment for a device lent and returned; L078 FU-ATLAS-PROGRAMME-PARTICIPATION part (3), L011 FU-ATLAS-RECORD-FILING and H1-E8-REFERRAL-SERVER for referrals; L013 FU-ATLAS-MEETING-SCHEDULE for meetings and in-service attendees; L004 FU-ATLAS-SHIFT-ROTA, FU-ATLAS-STAFF-FILE, MD-HR-ROSTER-SERVER and S3-E6-CREDENTIAL-SERVER for the rota, training and credentials; MD-KNOW-SOP-REGISTER-SERVER for versioned standards; L003 FU-ATLAS-ROUTINE-CHECKLIST and FU-ATLAS-INCIDENT for audits and incidents; L084 FU-ATLAS-COMPLIANCE-OBLIGATIONS for the agency's obligations); public hospitals go to the L167 point (d) of FU-ATLAS-PUBLIC-BODY-SCOPE and state schools to the L073 amendment of FU-ATLAS-STUDENT-RECORD. Scope is private practices and clinics without patient health data (LC-D57c). No clinical record, clinical event or health datum is proposed. Draft only; nothing is filed on KEYFLOWOS main.",
+    "followups-r2.json (author-L173) supersedes the r1 followups.json (sha256 1a5241344fecac9bdfe563e03c7d2eb2acff4ca06f80a555fe3a11a7940f9035) and is recorded as LEAN-L173-followups.json (the name A181 and A187 used for r2 follow-ups); its only change is the 29-1141.04 count in rowsNote (0/6/24 to 0/5/25, 18000 no longer partial), plus the revision and batch fields. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit d7530ee8bb (origin/main at writing; the reviewer found origin/main unchanged after git fetch). r1 payload sha256: 29-1122.01 79489f6a9121277a0268a74b74b6b1a0439ece20a75bd94f0b2f44112210c76c, 29-1141.04 f709443e6c00673843018982009f12cc650ecc93f75ce4ca51d778f951e8b3bb; r1 followups.json 1a5241344fecac9bdfe563e03c7d2eb2acff4ca06f80a555fe3a11a7940f9035."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 345,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A187-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 347
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

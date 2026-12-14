@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L173",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1122.01-L173r2.json",
+  "sha256": "179105ffc4e92b9f5d68760a2163f53101d8a3b5c03cdb2b1de4a2996a2aa037"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "966c00abe2d1b1f9e86f3cc81e92697613dc627591c058b1bd2f93b3a0f2bfd6"
+ },
+ "priorReview": {
+  "file": "REVIEW-29-1122.01-L173-reviewer-sonnet-L173.json",
+  "sha256": "3e732ed7c10b1196c7f94ec14b41fc44e125752957594e853c50db93e6e1bab9",
+  "result": "PASS"
+ },
+ "delta": {
+  "priorReview": "REVIEW-29-1122.01-L173-reviewer-sonnet-L173.json",
+  "sha256": "3e732ed7c10b1196c7f94ec14b41fc44e125752957594e853c50db93e6e1bab9"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 29-1122.01 r2 against r1 by a recursive diff script. Hashes matched the coordinator; lean_check LEAN_OK, lane_check LANE_OK; cites in range (same 158). Differences: rows 17351 and 17341 now quote the task text, and I confirmed by script that both quoted strings occur exactly in task_statements.csv (ending 'and personal goals' and 'and optical character readers (OCRs)'); row 17340 and journey step 2 add the OQ-ALB-01 neutral device and asset naming caution (WORK-LEDGER.json:9268 is OQ-ALB-01); email-editor cite 146-177 (3 places); scopeStatement names the top plan by id KEYFLOW and 'KEY Assistant' with plans.ts:418-420 (read); followups references moved to followups-r2.json; batch, timing.r2Utc, revision, notes.priorReview (my r1 hash matches). revision.changes lists every one; statuses 0/2/19 and all other fields unchanged.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minor findings and optional fixes are applied correctly and nothing else changed. PASS stands.",
+   "fix": "none"
+  }
+ ]
+}
