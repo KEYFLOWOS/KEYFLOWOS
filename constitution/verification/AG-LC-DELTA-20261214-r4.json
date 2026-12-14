@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-14T17:06:00Z",
+ "repoMainCommit": "9f2dc94b7d32e1afb01a0091d0a312f466a7cf79",
+ "notes": "Absorbed 1 post-cutoff origin/main .md delta update landed on 2026-12-14 via PR #623 (9f2dc94b7, superseding DELTA-00006 from PR #558: docs/reconstruction/REST-READ-SCOPE-CENSUS.md AdminOpsConsoleController.getHomeostasis into C06.24 / C06-r11) with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00020",
+   "path": "docs/reconstruction/REST-READ-SCOPE-CENSUS.md",
+   "format": "md",
+   "sha256": "e180777b5d73fd26d82b2ae977832240880cf568e9d4f5c794342fdf72909e0e",
+   "bytes": 139051,
+   "supersedes": "DELTA-00006",
+   "sections": [
+    "C06.24"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r11",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}
