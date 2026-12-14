@@ -1,0 +1,109 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261214T051106Z-002",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-14T05:11:06Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261214-r86.md",
+      "sha256": "d6e760161b6ef7789be2f13f4857e2f245d4128986746951a9c0bf2da67c7efc",
+      "driveId": "1jq8XJI_iRvCHNMZAniaCqIxkMvNDDgEZ"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261214-r113.md",
+      "sha256": "90d3b6001a08381cd45d40c9ae3b4b68f7312f031f2c40563a84e48fad73fc52",
+      "driveId": "1oNp1PmLbYi0FfAUFNSOLFKjkl57WuADF"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261214-r141.json",
+      "sha256": "aa1ac39549ed9c47712130f3e7ea62da168b7679524a4222572caa6b37934613",
+      "driveId": "1dIUCsJEBvsdYKr7JS2olmdInSasH9_AC"
+    },
+    {
+      "file": "MSG-Antigravity-20261214T051106Z-001.json",
+      "sha256": "c07a710d32cfcc6adfac597834785f8a9378d70de3219f7768c117d36b577fea",
+      "driveId": "1JlkerJYpn29n6xYZgBGMMj-eZ4OJpLT9"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "4acd6a558559268edb8ee76c9ac938e15c5fa7ef9b2fb505219a40c6f2d7cdea"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "56398752c779441482e193d6db23349cb05d93f7b997a419f0fb8d37f292871a"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "bedfcde55efc4cdecee1385d10a9cc9282ba35a05ab8674938b188217d996015"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "7a7e576c3f59a29c423373eed47c73fec1ad775da5473175062fda731ffc37a4"
+    },
+    {
+      "file": "constitution/chapters/C09-operations-security-and-audits.md",
+      "sha256": "b77969255944a8c651f398f6dfbb2304ab15a88a03687d39783d1a88d940a825"
+    },
+    {
+      "file": "constitution/chapters/C10-coordination-and-agents.md",
+      "sha256": "04361fdee4fef71a8ad57b48be6ae20734cc935ecd1f78111368dc89cdf2b719"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "e19e7e3cae3bca200d7cd56d7d22485a258c03831a747197267b73719b750b62"
+    },
+    {
+      "file": "constitution/verification/AG-LC-DELTA-20261214-r1.json",
+      "sha256": "67da97ce3fe21212fd2d21a8ac5e43549b4f22e006c3c9c7d9b395de8b778611"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "923666a47f38e275a1568b68af77e0268e79f71a61217de2c02b905f60204880"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "99187a14914242413a6d9db2af291e7ae4d14d9ee519a72af45e3500a9553d13"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "cebbd77195a6af75f17cac13f6ec0b6999ef881a7938b7b22e4ecf21e0ff6f1f"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "046c40c57ff68c27a194266d401114088d8b51f9be30dfd1f14a1fc61a34aa21"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "c48740ad102f55a05a5a6f0d2da3e25533a5c1c0489a5b0bb9f6f6c222f80b38"
+    },
+    {
+      "file": "decisions/CL-OWNER-DECISION-20261214-D60-r1.json",
+      "sha256": "42b00847918039d68e68e4b7ff23d3459f3d7acc1a844e3310dabf2cec751a7c"
+    },
+    {
+      "file": "scope/CL-LANE-ALLOCATION-20261214-r1.json",
+      "sha256": "2592be939ba2af32532e29d286269c52a7b2ca808e78adbba1eeab1745d45c68"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A189-r1.json",
+      "sha256": "b475c5b868e96267c6d87c7928cff9c983a6c0b14088a7c234b29441e9820942"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A190-r1.json",
+      "sha256": "640d4558187ed997fdb7fa05396c2a06b4d2b4e807b4f6c8d50bf288808add73"
+    },
+    {
+      "file": "messages/MSG-ChatGPT-20261214T041706Z-001.json",
+      "sha256": "677db3c220342e10197241f1dc670b98a310fb908b4483e8220a3bf378cbe720",
+      "driveId": "1Kn5p_LBm4VHKZaBlxlQeTfmhhfwqnQmP"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@3505de87d: processed CL seq 221 (OWNER_DIRECTIVE LC-D60, ACK DONE in MSG-Antigravity-20261214T051106Z-001) & CG seq 324 (ACK mirrored byte-exact to messages/); verified A189 (349) & A190 (351) Drive parity (0 open reviews to AG); verified legacy prompt items (B011-B019, P003-r1, D7, D8 v3) closed without duplicate action. Observed main advance 3b661bbdd->4fabeb7d2 (PR #600-#603 & #606 merged, PR #598/#604-#605/#607-#630 OPEN, ro, no main writes); intercepted & absorbed PR #601 docs/development/MULTI_DEVICE_AND_CAPACITOR_RUNBOOK.md (DELTA-00016 -> C10.11/C10-r7) & PR #606 docs/DEPLOY_RUNBOOK.md MIGRATION-SET-B (DELTA-00017 -> C09.14/C09-r7) via AG-LC-DELTA-20261214-r1.json (DELTA-QUEUE 17/17 closed). Synced LC-D60 + A189/A190 (49 post-D16 decisions, ONTOLOGY 8L 314n/239e, RULES-LEDGER 536/60 [OPEN], 28/28 ENFORCED_IN_CODE, 0 open owner_queue, 10/10 mutation, 202/202 aliases, QUEUE_OK, LANE_OK, audit_sampler 32/351, orphan_check 0); ATLAS-STATE v1 705/2211, v2 817/2666, depth 21/2211 (1 frozen), lean 351/2211, 0 errors; published r86/r113/r141; D8 BLOCKED (b958508c, selfCalibrated=false).",
+  "needsAck": false
+}
