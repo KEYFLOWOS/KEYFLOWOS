@@ -1,0 +1,248 @@
+import {
+  BadRequestException,
+  Body,
+  Controller,
+  Get,
+  Inject,
+  Param,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
+import {
+  allocateLotsFefo,
+  computeCommissionSplit,
+  computeSplitPayerAllocation,
+  convertUom,
+  evaluateCadenceSchedule,
+  evaluateMembershipStanding,
+  filterCredentialedWorkers,
+  getIndustryArchetypePack,
+  listIndustryArchetypePacks,
+  scanLotExpiryAlerts,
+  solveDispatchSchedule,
+  summarizeContinuingEducation,
+} from '@keyflow/shared';
+import { AuthGuard } from '../../core/auth/auth.guard';
+import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
+import { RateLimit } from '../../core/decorators/rate-limit.decorator';
+import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
+import { PrismaService } from '../../core/prisma/prisma.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
+import {
+  ActivateArchetypePackDto,
+  AllocateLotsFefoDto,
+  AssociationStandingDto,
+  CalculateCommissionDto,
+  ConvertUomDto,
+  CredentialGateDispatchDto,
+  EvaluateCadenceDto,
+  NonPhiCheckDto,
+  SplitPayerDto,
+} from './dto/reusable-capabilities.dto';
+
+function parseDateOrNow(iso?: string): Date {
+  if (!iso) return new Date();
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) {
+    throw new BadRequestException(`Invalid ISO date: ${iso}`);
+  }
+  return d;
+}
+
+/**
+ * Reusable Horizontal Capability API (LC-D57 / D-388).
+ *
+ * Exposes all 6 zero-dependency deterministic horizontal engines across all
+ * business workspaces without vertical code silos or tenant hardcoding:
+ *   - E1: Non-PHI Compliance Boundary
+ *   - E2: FEFO Lot Allocation, Expiry Alerts & Multi-Hop UOM Conversion
+ *   - E3: Recall, Preventive Maintenance, Calibration, Rebooking & Dues Cadences
+ *   - E4: Credential-Gated Constraint Dispatch & Exact Minor-Unit Commission Splits
+ *   - E5: Exact Minor-Unit Split-Payer Allocation & Association Dues / CE Standing
+ *   - E6: Declarative D-388 Industry Archetype Pack Discovery & Activation
+ */
+@UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, RateLimitGuard)
+@Controller('businesses/:businessId/reusable-capabilities')
+export class ReusableCapabilitiesController {
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(NonPhiBoundaryService) private readonly nonPhiBoundary: NonPhiBoundaryService,
+  ) {}
+
+  @Get('archetypes')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit({ limit: 60, windowMs: 60_000 })
+  async listArchetypes(@Param('businessId') businessId: string) {
+    const activeComplianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
+      this.prisma.client,
+      businessId,
+    );
+    const biz = await this.prisma.client.business.findUnique({
+      where: { id: businessId },
+      select: { archetype: true, complianceData: true },
+    });
+    const meta =
+      biz?.complianceData && typeof biz.complianceData === 'object' && !Array.isArray(biz.complianceData)
+        ? (biz.complianceData as Record<string, unknown>)
+        : {};
+    return {
+      businessId,
+      activeArchetypePackId:
+        typeof meta.archetypePackId === 'string' ? meta.archetypePackId : (biz?.archetype ?? null),
+      activeComplianceMode,
+      packs: listIndustryArchetypePacks(),
+    };
+  }
+
+  @Post('archetypes/activate')
+  @RequireModuleScope('settings', 'write')
+  @RateLimit({ limit: 20, windowMs: 60_000 })
+  async activateArchetype(
+    @Param('businessId') businessId: string,
+    @Body() dto: ActivateArchetypePackDto,
+  ) {
+    const pack = getIndustryArchetypePack(dto.packId);
+    if (!pack) {
+      throw new BadRequestException(`Unknown industry archetype pack: ${dto.packId}`);
+    }
+    // Fail-safe: a pack requiring NON_PHI_PRACTICE cannot be downgraded to STANDARD via activate.
+    const effectiveMode =
+      pack.complianceMode === 'NON_PHI_PRACTICE'
+        ? 'NON_PHI_PRACTICE'
+        : (dto.complianceMode ?? pack.complianceMode);
+
+    const existing = await this.prisma.client.business.findUnique({
+      where: { id: businessId },
+      select: { complianceData: true },
+    });
+    const prev =
+      existing?.complianceData &&
+      typeof existing.complianceData === 'object' &&
+      !Array.isArray(existing.complianceData)
+        ? (existing.complianceData as Record<string, unknown>)
+        : {};
+
+    const nextComplianceData = {
+      ...prev,
+      archetypePackId: pack.packId,
+      complianceMode: effectiveMode,
+      enabledCapabilities: [...pack.enabledCapabilities],
+      activatedAt: new Date().toISOString(),
+    };
+
+    await this.prisma.client.business.update({
+      where: { id: businessId },
+      data: {
+        archetype: pack.packId,
+        complianceData: nextComplianceData,
+      },
+    });
+
+    return {
+      businessId,
+      activated: true,
+      pack,
+      complianceMode: effectiveMode,
+    };
+  }
+
+  @Post('non-phi/check')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit({ limit: 120, windowMs: 60_000 })
+  async checkNonPhi(
+    @Param('businessId') businessId: string,
+    @Body() dto: NonPhiCheckDto,
+  ) {
+    const mode =
+      dto.mode ??
+      (await this.nonPhiBoundary.resolveBusinessComplianceMode(this.prisma.client, businessId));
+    return this.nonPhiBoundary.inspect(dto.payload, mode);
+  }
+
+  @Post('lots/allocate-fefo')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit({ limit: 60, windowMs: 60_000 })
+  allocateFefo(@Body() dto: AllocateLotsFefoDto) {
+    const asOf = parseDateOrNow(dto.asOfIso);
+    const allocation = allocateLotsFefo(dto.lots, dto.sku, dto.requestedQty, asOf);
+    const expiryAlerts = scanLotExpiryAlerts(dto.lots, asOf, {
+      warningDays: dto.warningDays,
+      criticalDays: dto.criticalDays,
+    });
+    return { allocation, expiryAlerts };
+  }
+
+  @Post('uom/convert')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit({ limit: 120, windowMs: 60_000 })
+  convertUnits(@Body() dto: ConvertUomDto) {
+    try {
+      return convertUom(dto.quantity, dto.fromUnit, dto.toUnit, dto.rules);
+    } catch (err: unknown) {
+      throw new BadRequestException(err instanceof Error ? err.message : String(err));
+    }
+  }
+
+  @Post('cadence/evaluate')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit({ limit: 60, windowMs: 60_000 })
+  evaluateCadence(@Body() dto: EvaluateCadenceDto) {
+    const asOf = parseDateOrNow(dto.asOfIso);
+    const actions = evaluateCadenceSchedule(dto.records, dto.rules, asOf);
+    return { asOf: asOf.toISOString(), count: actions.length, actions };
+  }
+
+  @Post('credentials/gate-dispatch')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit({ limit: 60, windowMs: 60_000 })
+  gateDispatch(@Body() dto: CredentialGateDispatchDto) {
+    const asOf = parseDateOrNow(dto.asOfIso);
+    const gated = filterCredentialedWorkers(dto.workers, dto.credentials, dto.requiredCodes, asOf);
+    const schedule = solveDispatchSchedule(gated.eligibleWorkers, dto.jobs);
+    return {
+      asOf: asOf.toISOString(),
+      excludedWorkers: gated.excluded,
+      schedule,
+    };
+  }
+
+  @Post('commissions/calculate')
+  @RequireModuleScope('revenue', 'read')
+  @RateLimit({ limit: 60, windowMs: 60_000 })
+  calculateCommission(@Body() dto: CalculateCommissionDto) {
+    return computeCommissionSplit({
+      grossAmountMinor: dto.grossAmountMinor,
+      deductionMinor: dto.deductionMinor,
+      flatRateBps: dto.flatRateBps,
+      tiers: dto.tiers,
+      priorPeriodNetMinor: dto.priorPeriodNetMinor,
+    });
+  }
+
+  @Post('billing/split-payer')
+  @RequireModuleScope('revenue', 'read')
+  @RateLimit({ limit: 60, windowMs: 60_000 })
+  splitPayer(@Body() dto: SplitPayerDto) {
+    return computeSplitPayerAllocation(dto.totalMinor, dto.rule);
+  }
+
+  @Post('association/standing')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit({ limit: 60, windowMs: 60_000 })
+  associationStanding(@Body() dto: AssociationStandingDto) {
+    const asOf = parseDateOrNow(dto.asOfIso);
+    const standing = evaluateMembershipStanding(dto.member, asOf, dto.graceDays ?? 30);
+    let continuingEducation = null;
+    if (dto.includeContinuingEd && dto.continuingEdRecords && dto.cycleStartIso && dto.cycleEndIso) {
+      continuingEducation = summarizeContinuingEducation(
+        dto.member.memberId,
+        dto.continuingEdRecords,
+        parseDateOrNow(dto.cycleStartIso),
+        parseDateOrNow(dto.cycleEndIso),
+        dto.requiredCredits ?? 0,
+      );
+    }
+    return { asOf: asOf.toISOString(), standing, continuingEducation };
+  }
+}

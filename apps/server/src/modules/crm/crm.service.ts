@@ -18,6 +18,7 @@ import { CrmListsService } from './crm-lists.service';
 import { CrmFlowService } from './crm-flow.service';
 import { ContactAuditService, ContactAuditActor, type ContactAuditClient, type ContactAuditWriteOptions } from './privacy/contact-audit.service';
 import { contactWhereBase, contactWhereWithId } from './crm.helpers';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { buildContactWhere, findSearchTags } from './contact-filters.helper';
 import { assertContactVisible, contactVisibilityFilter, resolveCrmAccess, visibilityClause, type CrmAccess } from './crm-permissions.helper';
 import { resolveTimelineViewer } from '../timeline/timeline-visibility';
@@ -304,6 +305,7 @@ interface AuditContactInput {
 @Injectable()
 export class CrmService {
   private readonly logger = new Logger(CrmService.name);
+  private readonly nonPhiBoundary = new NonPhiBoundaryService();
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -858,6 +860,20 @@ export class CrmService {
     actorUserId?: string;
   } & ContactExtraAttributes, _audit?: AuditContext) {
     const start = Date.now();
+    const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
+      this.prisma.client,
+      input.businessId,
+    );
+    this.nonPhiBoundary.assertPayloadAllowed(
+      {
+        custom: input.custom,
+        customFieldValues: input.customFieldValues,
+        sourceDetail: input.sourceDetail,
+        tags: input.tags,
+      },
+      complianceMode,
+      { businessId: input.businessId, surface: 'crm.createContact' },
+    );
     if (input.actorUserId) {
       const access = await this.assertCanCreateContacts(input.businessId, input.actorUserId);
       const privileged = access.isOwner || access.isSuperAdmin;
@@ -1289,6 +1305,20 @@ export class CrmService {
     actorUserId?: string;
   } & ContactExtraAttributes, _audit?: AuditContext) {
     const start = Date.now();
+    const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
+      this.prisma.client,
+      input.businessId,
+    );
+    this.nonPhiBoundary.assertPayloadAllowed(
+      {
+        custom: input.custom,
+        customFieldValues: input.customFieldValues,
+        sourceDetail: input.sourceDetail,
+        tags: input.tags,
+      },
+      complianceMode,
+      { businessId: input.businessId, surface: 'crm.updateContact' },
+    );
     const audit = this.memberAuditContext(_audit, input.actorUserId);
     // The row the caller may reach, also read under the lock below.
     const { access, reachableWhere } = await this.assertCanEditContact(input.businessId, input.contactId, input.actorUserId);

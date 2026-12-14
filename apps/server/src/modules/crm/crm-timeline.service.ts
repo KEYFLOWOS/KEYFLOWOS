@@ -19,6 +19,7 @@ import {
 import { EvidenceService } from '../evidence/evidence.service';
 import { TaskAssignmentService } from '../task-assignments/task-assignment.service';
 import { ContactAuditService, type ContactAuditActor, type ContactAuditContext } from './privacy/contact-audit.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 
 export const CONTACT_EVENTS_DEFAULT_LIMIT = 20;
 export const CONTACT_EVENTS_MAX_LIMIT = 200;
@@ -260,6 +261,7 @@ export async function hydrateNoteCreatedEvents<T extends Pick<ContactEvent, 'typ
 export class CrmTimelineService {
   private readonly logger = new Logger(CrmTimelineService.name);
   private readonly contactAudit: ContactAuditService;
+  private readonly nonPhiBoundary = new NonPhiBoundaryService();
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -568,6 +570,14 @@ export class CrmTimelineService {
     audit?: ContactAuditContext,
   ) {
     await this.assertContact(input.businessId, input.contactId);
+    const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
+      this.prisma.client,
+      input.businessId,
+    );
+    this.nonPhiBoundary.assertPayloadAllowed({ body: input.body }, complianceMode, {
+      businessId: input.businessId,
+      surface: 'crm.addNote',
+    });
     const actor = this.resolveAuditActor(audit, input.authorId);
     return this.prisma.client.$transaction(async (tx) => {
       const note = await tx.contactNote.create({
