@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T12:49:07Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 618,
+  "prTitle": "feat(cca): Phase B \u2014 E02 Transactional Outbox, Durable Sagas, Universal Idempotency & E09 Circuit Breakers/SRE Homeostasis",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/618",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/cca-phase-b-outbox-sagas-breakers",
+  "headRefOid": "737b310ae32cc095d5bf3dd2c013d9a9972fdd2a",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
