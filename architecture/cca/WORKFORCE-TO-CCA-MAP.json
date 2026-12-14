@@ -1,55 +1,111 @@
 {
-  "schemaVersion": "1.0.0",
-  "adoptedDate": "2026-12-13",
-  "description": "Bidirectional binding between Workforce Atlas occupations/duties and Computational Capability Atlas (CCA) primitives.",
+  "schemaVersion": "1.1.0",
+  "description": "Machine-checked closure mapping Workforce Atlas O*NET occupations & duties onto all 15 Computational Capability Atlas primitives (CCA-001..CCA-015) across all 10 reusable engines (E01-E10).",
   "mappings": [
     {
-      "occupationCode": "O*NET:43-3031",
-      "occupationTitle": "Bookkeeping, Accounting, and Auditing Clerks",
-      "duty": "Reconcile invoices, partial payments, refunds, and credit notes without arithmetic drift",
-      "ccaIds": ["CCA-001", "CCA-005", "CCA-003", "CCA-002"],
-      "primaryMechanism": "MECH:M01",
-      "llmBoundary": "MECH:M11 only explains variance summaries; never computes balances or overrides invoice state guards."
+      "occupationCode": "13-2011.00",
+      "occupationTitle": "Accountants and Auditors",
+      "duty": "Reconcile invoices, enforce exact cent conservation, and verify payment settlement",
+      "ccaIds": ["CCA-001", "CCA-003", "CCA-005"],
+      "llmBoundary": "MECH:M11 only explains variance narrative; zero LLM arithmetic"
     },
     {
-      "occupationCode": "O*NET:29-1021",
-      "occupationTitle": "Dentists, General (and Clinic Schedulers)",
-      "duty": "Assign practitioners, rooms, and time windows without double-booking or certification violations",
-      "ccaIds": ["CCA-004", "CCA-001", "CCA-009", "CCA-010"],
-      "primaryMechanism": "MECH:M03",
-      "llmBoundary": "MECH:M11 translates patient requests into structured time constraints; E04 solves feasible slots."
-    },
-    {
-      "occupationCode": "O*NET:49-9021",
-      "occupationTitle": "Heating, Air Conditioning, and Refrigeration Mechanics (Field Dispatch)",
-      "duty": "Route certified field technicians across territories within customer time windows",
-      "ccaIds": ["CCA-004", "CCA-009", "CCA-012", "CCA-001"],
-      "primaryMechanism": "MECH:M03",
-      "llmBoundary": "MECH:M11 drafts customer ETA messages; E04/E08 enforce skill, zone, and route constraints."
-    },
-    {
-      "occupationCode": "O*NET:11-1021",
-      "occupationTitle": "General and Operations Managers (SMB Owners)",
-      "duty": "Forecast 90-day cashflow runway, inventory reorder points, and customer churn risk",
-      "ccaIds": ["CCA-006", "CCA-007", "CCA-008"],
-      "primaryMechanism": "MECH:M06",
-      "llmBoundary": "MECH:M11 narrates P10/P50/P90 risk bands and recommends actions; E05/E06 compute all numbers deterministically."
-    },
-    {
-      "occupationCode": "O*NET:13-1041",
-      "occupationTitle": "Compliance Officers & Financial Controllers",
-      "duty": "Enforce discount/refund approval ceilings, constitutional hard bans, and blast-radius impact audits",
-      "ccaIds": ["CCA-003", "CCA-008", "CCA-014", "CCA-015"],
-      "primaryMechanism": "MECH:M02",
-      "llmBoundary": "MECH:M11 has zero authority to bypass E03 policy packs or E01 approval guards."
-    },
-    {
-      "occupationCode": "O*NET:39-5012",
+      "occupationCode": "39-5012.00",
       "occupationTitle": "Hairdressers, Hairstylists, and Cosmetologists",
-      "duty": "Manage recurring bookings, service durations, no-show prevention, and walk-in scheduling",
-      "ccaIds": ["CCA-001", "CCA-004", "CCA-006"],
-      "primaryMechanism": "MECH:M03",
-      "llmBoundary": "MECH:M11 drafts rebooking messages; E01/E04 enforce slot exclusion and capacity."
+      "duty": "Assign multi-constraint client appointments without double-booking",
+      "ccaIds": ["CCA-001", "CCA-004"],
+      "llmBoundary": "MECH:M11 parses conversational booking intent into structured slot parameters"
+    },
+    {
+      "occupationCode": "11-3031.00",
+      "occupationTitle": "Financial Managers",
+      "duty": "Forecast seasonal demand, stress-test cashflow runway, and size safety buffers",
+      "ccaIds": ["CCA-006", "CCA-007"],
+      "llmBoundary": "MECH:M11 summarizes p10/p50/p90 quantiles into plain-language recommendations"
+    },
+    {
+      "occupationCode": "43-5061.00",
+      "occupationTitle": "Production, Planning, and Expediting Clerks",
+      "duty": "Compute EOQ reorder points and downstream supplier failure blast radius",
+      "ccaIds": ["CCA-006", "CCA-008", "CCA-011"],
+      "llmBoundary": "MECH:M11 drafts supplier escalation emails after deterministic impact calculation"
+    },
+    {
+      "occupationCode": "29-1141.00",
+      "occupationTitle": "Registered Nurses / Clinic Operations Coordinators",
+      "duty": "Construct optimal multi-shift staff rosters and simulate patient queue bottlenecks",
+      "ccaIds": ["CCA-009", "CCA-010"],
+      "llmBoundary": "MECH:M11 communicates staffing adjustments; zero LLM roster generation"
+    },
+    {
+      "occupationCode": "53-3031.00",
+      "occupationTitle": "Driver/Sales Workers & Dispatchers",
+      "duty": "Optimize VRPTW delivery routes, geofence service zones, and verify delivery proof",
+      "ccaIds": ["CCA-009", "CCA-012"],
+      "llmBoundary": "MECH:M11 assists customer ETA messaging after deterministic route solve"
+    },
+    {
+      "occupationCode": "43-3031.00",
+      "occupationTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+      "duty": "Parse supplier receipts and bank transfer slips deterministically into integer cents",
+      "ccaIds": ["CCA-005", "CCA-012"],
+      "llmBoundary": "MECH:M11 only reviews receipts flagged needsEscalation=true"
+    },
+    {
+      "occupationCode": "11-1021.00",
+      "occupationTitle": "General and Operations Managers",
+      "duty": "Execute durable multi-step order fulfillment sagas with crash recovery and outbox guarantees",
+      "ccaIds": ["CCA-002", "CCA-013"],
+      "llmBoundary": "MECH:M11 monitors exception summaries; zero LLM orchestration state"
+    },
+    {
+      "occupationCode": "41-2031.00",
+      "occupationTitle": "Retail Salespersons",
+      "duty": "Enforce discount ceilings, refund approvals, and RFM loyalty customer tiers",
+      "ccaIds": ["CCA-003", "CCA-006"],
+      "llmBoundary": "MECH:M11 drafts personalized promotions for deterministic RFM segments"
+    },
+    {
+      "occupationCode": "43-4051.00",
+      "occupationTitle": "Customer Service Representatives",
+      "duty": "Retrieve tenant-scoped knowledge base policies and customer history via hybrid RRF search",
+      "ccaIds": ["CCA-011", "CCA-008"],
+      "llmBoundary": "MECH:M11 composes grounded replies strictly from tenant-isolated RRF hits"
+    },
+    {
+      "occupationCode": "15-1244.00",
+      "occupationTitle": "Network and Computer Systems Administrators",
+      "duty": "Enforce provider circuit breakers, per-tenant fairness, and multi-window SLO burn alerts",
+      "ccaIds": ["CCA-013", "CCA-002"],
+      "llmBoundary": "MECH:M11 generates post-incident summaries from deterministic SRE telemetry"
+    },
+    {
+      "occupationCode": "15-1253.00",
+      "occupationTitle": "Software Quality Assurance Analysts and Testers",
+      "duty": "Verify deterministic engines via seeded randomized property proofs and negative controls",
+      "ccaIds": ["CCA-014", "CCA-015"],
+      "llmBoundary": "MECH:M11 assists test-case authoring; CI deterministic verifiers are authoritative"
+    },
+    {
+      "occupationCode": "15-1252.00",
+      "occupationTitle": "Software Developers / Platform Architects",
+      "duty": "Generate constitutionally compliant vertical modules from declarative specs with formal Z3 checks",
+      "ccaIds": ["CCA-015", "CCA-001", "CCA-003"],
+      "llmBoundary": "MECH:M11 drafts module specs; deterministic factory + Z3 proofs enforce invariants"
+    },
+    {
+      "occupationCode": "35-1012.00",
+      "occupationTitle": "First-Line Supervisors of Food Preparation and Serving Workers",
+      "duty": "Simulate peak-hour service queue capacity and optimize prep-station shifts",
+      "ccaIds": ["CCA-010", "CCA-004", "CCA-006"],
+      "llmBoundary": "MECH:M11 explains peak bottleneck recommendations to managers"
+    },
+    {
+      "occupationCode": "49-9071.00",
+      "occupationTitle": "Maintenance and Repair Workers, General",
+      "duty": "Dispatch territory-matched field technicians with geofenced arrival verification",
+      "ccaIds": ["CCA-004", "CCA-012", "CCA-001"],
+      "llmBoundary": "MECH:M11 summarizes field job notes after deterministic dispatch"
     }
   ]
 }

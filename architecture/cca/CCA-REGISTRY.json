@@ -321,10 +321,17 @@
       "engineId": "E10",
       "mechanism": "MECH:M10",
       "zeroAi": true,
-      "status": "TARGET",
+      "status": "PROVEN",
       "phase": "E",
-      "codePaths": [],
-      "proofPaths": [],
+      "codePaths": [
+        "architecture/formal/crown-jewel-invariants.smt2",
+        "architecture/formal/verify_invariants.py",
+        "scripts/module-factory/generate-module.mjs"
+      ],
+      "proofPaths": [
+        "architecture/formal/verify_invariants.py",
+        "scripts/module-factory/factory.spec.mjs"
+      ],
       "invariants": [
         "INV-FORMAL-01: Z3 proofs of 6 crown-jewel invariants pass UNSAT on negated safety predicates in CI"
       ],

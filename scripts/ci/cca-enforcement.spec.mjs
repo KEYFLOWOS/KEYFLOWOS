@@ -158,4 +158,35 @@ describe('Computational Capability Atlas (CCA) — Plan & Enforcement Gate', () 
     );
     assert.ok(typeof out === 'string');
   });
+
+  it('Phase E formal invariants (INV-01..INV-06) + mutation negative controls pass and all 15/15 CCA primitives are PROVEN with full Workforce closure', () => {
+    const registry = JSON.parse(fs.readFileSync(REGISTRY_PATH, 'utf8'));
+    const map = JSON.parse(fs.readFileSync(MAP_PATH, 'utf8'));
+
+    const nonProven = registry.capabilities.filter((c) => c.status !== 'PROVEN');
+    assert.deepEqual(
+      nonProven.map((c) => `${c.ccaId}:${c.status}`),
+      [],
+      'All 15 CCA capabilities must remain PROVEN (hard zero non-PROVEN invariant)',
+    );
+
+    const coveredCcaIds = new Set(map.mappings.flatMap((m) => m.ccaIds));
+    const allCcaIds = registry.capabilities.map((c) => c.ccaId);
+    const uncovered = allCcaIds.filter((id) => !coveredCcaIds.has(id));
+    assert.deepEqual(
+      uncovered,
+      [],
+      `WORKFORCE-TO-CCA-MAP.json must cover 100% of CCA primitives (missing: ${uncovered.join(', ')})`,
+    );
+
+    const raw = execFileSync(
+      'python3',
+      [path.join(ROOT, 'architecture', 'formal', 'verify_invariants.py')],
+      { encoding: 'utf8', cwd: ROOT },
+    );
+    const summary = JSON.parse(raw);
+    assert.equal(summary.status, 'FORMAL_PROOFS_VERIFIED');
+    assert.equal(summary.invariantsProven, 6);
+    assert.equal(summary.mutationNegativeControlsPassed, 6);
+  });
 });
