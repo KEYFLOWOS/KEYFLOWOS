@@ -1774,6 +1774,9 @@ export class FlowOrchestratorService implements OnModuleInit {
       // conversation owner, and chatToolAction still reads the holder for call_create_task alone.
       // The reader and the modules are resolved by turnMemorySight (MEM-DOC-EXTRACTION-SIGHT: shared with the semantic
       // memory section).
+      // MEM-HONEST-RETRIEVAL (LC-D56 Lens 1 — Korsakoff outage guard):
+      // Prefer retrieveContextWithStatus() when available so infrastructure failures
+      // render an explicit [MEMORY DEGRADED] notice without leaking policy counts.
       const hasStatusRetrieval =
         typeof (memory as { retrieveContextWithStatus?: unknown }).retrieveContextWithStatus === 'function';
 
