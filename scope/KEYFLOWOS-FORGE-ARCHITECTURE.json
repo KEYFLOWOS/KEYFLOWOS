@@ -61,17 +61,34 @@
       "enforces": ["LC-D42-pr-merge-gate", "D-239-D-240-human-prod-deploy-approval", "verifiable-receipt"]
     }
   ],
+  "integratesWith": {
+    "ccaModuleFactory": {
+      "pr": 622,
+      "engine": "E10 / CCA-015",
+      "paths": [
+        "scripts/module-factory/generate-module.mjs",
+        "scripts/module-factory/factory.spec.mjs",
+        "architecture/formal/verify_invariants.py",
+        "architecture/formal/crown-jewel-invariants.smt2"
+      ],
+      "rule": "KEYFLOWOS Forge extends and wraps E10 Spec-to-Module Factory + Z3/SMT2 formal proofs rather than duplicating codegen; zero parallel module generators."
+    },
+    "reusableCapabilities": {
+      "prs": [615, 616, 621],
+      "engines": ["E1-NON-PHI", "E2-FEFO-UOM", "E3-CADENCE", "E4-CREDENTIALS-COMMISSIONS", "E5-SPLIT-PAYER-DUES", "E6-ARCHETYPE-PACKS"]
+    }
+  },
   "phases": [
     {
       "phase": 1,
       "id": "FORGE-P1-SPEC-AND-COMPOSER",
-      "title": "Zero-Dependency Blueprint Spec Compiler, Constitutional Contract Validator & Deterministic Module Scaffolder",
+      "title": "Unified Blueprint Compiler, Constitutional Validator & E10 Module-Factory Extension",
       "startCondition": "Active 23-PR deploy wave (#595-#616, #621) clear of Merge Queue contention",
       "deliverables": [
-        "packages/shared/src/forge/blueprint-contract.ts (strict zero-dep ForgeBlueprint schema, constitutional validator, D-388/D-403/Non-PHI verifier, deterministic dependency & blast-radius planner)",
-        "packages/shared/src/forge/module-composer.ts (deterministic Architectural Genome file tree & contract/service/controller/test scaffolder composing E1-E6 + core guards)",
+        "packages/shared/src/forge/blueprint-contract.ts (strict zero-dep ForgeBlueprint schema extending E10 spec with D-388 tenant-hardcode rejection, LC-D57c Non-PHI field banning, E1-E6 capability bindings, and L4-P3 budget ceilings)",
+        "Extend scripts/module-factory/generate-module.mjs (PR #622) with guarded NestJS controller, DTO, UI workbench scaffold, and Non-PHI/D-388 negative-control specs",
         "apps/server/src/modules/forge/ (guarded REST API for compile-blueprint, validate-blueprint, preview-scaffold, verify-gate-plan)",
-        "Unit + negative-control test suite proving prohibited blueprints (PHI leakage, tenant hardcoding, circular deps, missing negative controls, missing budget cap) are deterministically rejected"
+        "Unit + negative-control test suite proving prohibited blueprints (PHI leakage, tenant hardcoding, float money, circular deps, missing negative controls, missing budget cap) are deterministically rejected"
       ]
     },
     {
