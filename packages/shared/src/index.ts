@@ -13,3 +13,4 @@ export * from "./deterministic";
 export * from "./genome-mobile-morph";
 export * from "./phone-bridge";
 export * from "./capabilities";
+export * from "./forge";

@@ -228,3 +228,45 @@ export function assertNonPhiSafe(payload: unknown, mode: WorkspaceComplianceMode
     throw new NonPhiBoundaryError(result.violations);
   }
 }
+
+export interface IntakeFieldDescriptor {
+  key: string;
+  label?: string;
+}
+
+export interface FilteredIntakeFieldsResult<T extends IntakeFieldDescriptor> {
+  mode: WorkspaceComplianceMode;
+  allowedFields: T[];
+  hiddenFields: T[];
+}
+
+/**
+ * Filter public booking/intake form fields for the workspace's active compliance mode.
+ * On `NON_PHI_PRACTICE` workspaces, any field whose normalized key matches a prohibited
+ * clinical/PHI key (or whose label embeds clinical chart/audiogram/ICD markers) is
+ * automatically stripped before rendering or submission.
+ */
+export function filterIntakeFieldsForComplianceMode<T extends IntakeFieldDescriptor>(
+  fields: readonly T[],
+  mode: WorkspaceComplianceMode,
+): FilteredIntakeFieldsResult<T> {
+  if (mode !== 'NON_PHI_PRACTICE') {
+    return { mode, allowedFields: [...fields], hiddenFields: [] };
+  }
+  const allowedFields: T[] = [];
+  const hiddenFields: T[] = [];
+  for (const field of fields) {
+    const normKey = normalizeKey(field.key);
+    const normLabel = field.label ? normalizeKey(field.label) : '';
+    const keyBlocked =
+      PROHIBITED_KEY_NORMALIZED.has(normKey) ||
+      (normLabel.length > 0 && PROHIBITED_KEY_NORMALIZED.has(normLabel));
+    const labelScan = field.label ? scanForPhiViolation(field.label, mode) : { allowed: true };
+    if (keyBlocked || !labelScan.allowed) {
+      hiddenFields.push(field);
+    } else {
+      allowedFields.push(field);
+    }
+  }
+  return { mode, allowedFields, hiddenFields };
+}
