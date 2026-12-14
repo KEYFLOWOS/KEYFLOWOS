@@ -7,13 +7,21 @@
  *   - `apps/web/src/lib/v1-link-map.ts` (web resolver for stored notifications, KEY messages, nudges)
  *   - server emitters remapped onto V1 hub paths.
  */
-import { v1HiddenModuleForPath } from "./v1-modules";
+import { V1_HIDDEN_MODULES, v1HiddenModuleForPath } from "./v1-modules";
+
+const DELIVERY_OPS_ROUTES: Record<string, string> = Object.fromEntries(
+  (V1_HIDDEN_MODULES.find((m) => m.tables.some((t) => t.table === "delivery_notes"))?.routes ?? []).map((r) => [
+    r,
+    "/app/inventory",
+  ]),
+);
 
 /**
  * Prefix map: hidden route prefix -> canonical V1 hub path.
  * Longest-prefix match wins (exact page matches handled for `/app/key` so `/app/key/chat` stays intact).
  */
 export const V1_LINK_REMAP: Readonly<Record<string, string>> = Object.freeze({
+  ...DELIVERY_OPS_ROUTES,
   // Customers
   "/app/crm/deals": "/app/crm/contacts",
   "/app/crm/accounts": "/app/crm/contacts",
@@ -47,7 +55,6 @@ export const V1_LINK_REMAP: Readonly<Record<string, string>> = Object.freeze({
 
   // Inventory
   "/app/procurement": "/app/inventory",
-  "/app/continental-ops": "/app/inventory",
 
   // Your page / Storefront
   "/app/presence/pages": "/app/store",
