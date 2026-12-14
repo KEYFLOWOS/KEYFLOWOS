@@ -10,10 +10,12 @@ import {
 } from './unified-memory.types';
 import type {
   GenomeRowColumns,
+  MemoryChannelDiagnostic,
   MemoryClassFragmentMeta,
   MemoryFragment,
   MemoryReaderContext,
   MemoryRetrievalOptions,
+  MemoryRetrievalWithStatusResult,
   MemorySourceType,
   SemanticSource,
 } from './unified-memory.types';
@@ -92,13 +94,28 @@ export class UnifiedMemoryRetrievalService {
     businessId: string,
     options: MemoryRetrievalOptions = {},
   ): Promise<MemoryFragment[]> {
+    const result = await this.retrieveContextWithStatus(businessId, options);
+    return result.fragments;
+  }
+
+  /**
+   * MEM-HONEST-RETRIEVAL (LC-D56 Lens 1 — Korsakoff outage guard):
+   * Returns ranked fragments alongside per-channel infrastructure health
+   * (`OK` | `NO_MATCH` | `UNAVAILABLE`) so callers distinguish empty stores
+   * from failing dependencies without ever exposing policy-withheld counts.
+   */
+  async retrieveContextWithStatus(
+    businessId: string,
+    options: MemoryRetrievalOptions = {},
+  ): Promise<MemoryRetrievalWithStatusResult> {
     const limit = options.limit ?? 20;
     const now = Date.now();
     const halfLifeMs = this.RECENCY_HALF_LIFE_DAYS * 24 * 60 * 60 * 1000;
+    const channelDiagnostics: MemoryChannelDiagnostic[] = [];
 
     const [structuredRows, semanticRows] = await Promise.all([
-      this.loadStructuredMemory(businessId, options),
-      options.query ? this.loadSemanticMemory(businessId, options.query, options) : [],
+      this.loadStructuredMemory(businessId, options, channelDiagnostics),
+      options.query ? this.loadSemanticMemory(businessId, options.query, options, channelDiagnostics) : [],
     ]);
 
     const combinedRows = [...structuredRows, ...semanticRows];
@@ -158,12 +175,21 @@ export class UnifiedMemoryRetrievalService {
 
     filtered.sort((a, b) => b.rankScore - a.rankScore);
 
-    return filtered.slice(0, limit);
+    const degradedChannels = channelDiagnostics
+      .filter((c) => c.status === 'UNAVAILABLE' || c.status === 'TIMEOUT')
+      .map((c) => c.channel);
+
+    return {
+      fragments: filtered.slice(0, limit),
+      channels: channelDiagnostics,
+      degradedChannels,
+    };
   }
 
   private async loadStructuredMemory(
     businessId: string,
     options: MemoryRetrievalOptions,
+    channelDiagnostics?: MemoryChannelDiagnostic[],
   ): Promise<RawMemoryRow[]> {
     const since = options.boostRecency !== false ? new Date(Date.now() - 90 * 24 * 60 * 60 * 1000) : undefined;
     const whereBase: any = { businessId };
@@ -519,18 +545,27 @@ export class UnifiedMemoryRetrievalService {
       // the BusinessEvent/userId bug above stayed invisible: perception looked
       // merely empty rather than broken. Now a bad store costs only itself, and
       // says which one it was.
-    ].map((p, i) =>
-      Promise.resolve(p).catch((err: any) => {
-        const names = [
-          'aiMemory', 'genomeMemoryEvent', 'temporalFlowMemory', 'cognitionMemory',
-          'cognitiveEvent', 'businessEvent', 'aiExecutionLog', 'cortexActionLog',
-        ];
-        this.logger.warn(
-          `Structured memory load failed for ${names[i]}: ${err instanceof Error ? err.message : String(err)}`,
-        );
-        return [] as any[];
-      }),
-    ));
+    ].map((p, i) => {
+      const names = [
+        'aiMemory', 'genomeMemoryEvent', 'temporalFlowMemory', 'cognitionMemory',
+        'cognitiveEvent', 'businessEvent', 'aiExecutionLog', 'cortexActionLog',
+      ];
+      return Promise.resolve(p)
+        .then((res) => {
+          channelDiagnostics?.push({
+            channel: names[i],
+            status: Array.isArray(res) && res.length > 0 ? 'OK' : 'NO_MATCH',
+          });
+          return res;
+        })
+        .catch((err: unknown) => {
+          channelDiagnostics?.push({ channel: names[i], status: 'UNAVAILABLE' });
+          this.logger.warn(
+            `Structured memory load failed for ${names[i]}: ${err instanceof Error ? err.message : String(err)}`,
+          );
+          return [] as any[];
+        });
+    }));
 
     const rows: RawMemoryRow[] = [];
 
@@ -1086,6 +1121,7 @@ export class UnifiedMemoryRetrievalService {
     businessId: string,
     query: string,
     options: MemoryRetrievalOptions,
+    channelDiagnostics?: MemoryChannelDiagnostic[],
   ): Promise<RawMemoryRow[]> {
     // MEM-UNIFIED-SEMANTIC-SIGHT (D-257, D-234, D-100): a hit's text is whatever its source holds (a temporal summary of
     // an overdue invoice, a statement chunk, a money pattern's copy), so a read that carries no reader's sight reads no
@@ -1109,6 +1145,11 @@ export class UnifiedMemoryRetrievalService {
         visibleTo: sight.visibleTo,
       });
 
+      channelDiagnostics?.push({
+        channel: 'semanticMemory',
+        status: results.length > 0 ? 'OK' : 'NO_MATCH',
+      });
+
       return results.map((r) => ({
         id: r.id,
         sourceType: 'ai_memory_embedding' as MemorySourceType,
@@ -1121,7 +1162,8 @@ export class UnifiedMemoryRetrievalService {
         // MEM-UNIFIED-SEMANTIC-SIGHT: the copy keeps its source, written after the copy's own metadata.
         metadata: this.semanticMetadata(r),
       }));
-    } catch (err: any) {
+    } catch (err: unknown) {
+      channelDiagnostics?.push({ channel: 'semanticMemory', status: 'UNAVAILABLE' });
       this.logger.warn(`Semantic memory search failed: ${err instanceof Error ? err.message : String(err)}`);
       return [];
     }

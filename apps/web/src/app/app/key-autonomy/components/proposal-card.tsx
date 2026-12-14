@@ -188,28 +188,36 @@ export function ProposalCard({ businessId, proposal, onUpdated }: ProposalCardPr
           {proposal.failureReason && (
             <div className="text-xs text-destructive">{proposal.failureReason}</div>
           )}
-          {proposal.status === "BLOCKED" && (
-            <div className="rounded-lg bg-destructive/5 p-2.5 space-y-2">
-              <div className="flex items-start gap-2 text-xs text-destructive">
-                <ShieldAlert className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
-                <span>Execution was blocked by KEY Genome readiness.</span>
+          {proposal.status === "BLOCKED" && (() => {
+            const blockedMessage = resolveBlockedProposalMessage(proposal);
+            return (
+              <div className="rounded-lg bg-destructive/5 p-2.5 space-y-2">
+                <div className="flex items-start gap-2 text-xs text-destructive">
+                  <ShieldAlert className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
+                  <span>{blockedMessage}</span>
+                </div>
+                {proposal.denialCode && (
+                  <div className="text-[10px] font-mono text-muted-foreground">
+                    Boundary code: {proposal.denialCode}
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-2">
+                  <Link
+                    href="/app/command-center"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-muted/50 text-[10px] font-medium text-foreground hover:bg-muted/80 transition-colors"
+                  >
+                    <Target className="w-3 h-3" /> Open Command Center
+                  </Link>
+                  <Link
+                    href="/app/genome"
+                    className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-muted/50 text-[10px] font-medium text-foreground hover:bg-muted/80 transition-colors"
+                  >
+                    Update Business Genome
+                  </Link>
+                </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <Link
-                  href="/app/command-center"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-muted/50 text-[10px] font-medium text-foreground hover:bg-muted/80 transition-colors"
-                >
-                  <Target className="w-3 h-3" /> Open Command Center
-                </Link>
-                <Link
-                  href="/app/genome"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-muted/50 text-[10px] font-medium text-foreground hover:bg-muted/80 transition-colors"
-                >
-                  Update Business Genome
-                </Link>
-              </div>
-            </div>
-          )}
+            );
+          })()}
           <div className="text-[10px] text-muted-foreground">
             Created {new Date(proposal.createdAt).toLocaleString()}
           </div>
@@ -241,3 +249,27 @@ function ActionButton({ label, icon: Icon, onClick, loading, variant }: ActionBu
     </button>
   );
 }
+
+/**
+ * BG-4 (KF-KEY-ACTION-UNDERSTANDING-001 / LC-D56 Lens 3): Surface the exact
+ * boundary/policy denial explanation recorded on a BLOCKED proposal instead of
+ * misattributing every block to KEY Genome readiness.
+ */
+export function resolveBlockedProposalMessage(proposal: Pick<
+  KeyActionProposal,
+  "boundaryExplanation" | "denialReason" | "failureReason" | "blockedBy" | "denialCode"
+>): string {
+  const explicit =
+    proposal.boundaryExplanation?.trim() ||
+    proposal.denialReason?.trim() ||
+    proposal.failureReason?.trim();
+  if (explicit) return explicit;
+  if (proposal.blockedBy?.trim()) {
+    return `Execution was blocked by ${proposal.blockedBy.trim()}.`;
+  }
+  if (proposal.denialCode?.trim()) {
+    return `Execution was blocked by action boundary (${proposal.denialCode.trim()}).`;
+  }
+  return "Execution was blocked by KEY action boundary or readiness policy.";
+}
+

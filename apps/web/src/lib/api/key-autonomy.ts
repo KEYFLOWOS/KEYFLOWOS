@@ -61,6 +61,10 @@ export interface KeyActionProposal {
   executedAt?: string | null;
   executionResult?: Record<string, unknown> | null;
   failureReason?: string | null;
+  denialCode?: string | null;
+  denialReason?: string | null;
+  boundaryExplanation?: string | null;
+  blockedBy?: string | null;
   createdAt: string;
   updatedAt: string;
 }

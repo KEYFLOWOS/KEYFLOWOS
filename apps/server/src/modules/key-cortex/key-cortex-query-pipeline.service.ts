@@ -597,7 +597,6 @@ export class KeyCortexQueryPipelineService {
       systemPrompt += `\nRespond with ${detailLevel} level of detail.`;
 
       systemPrompt += `\nUse a ${routeDecision.promptVariant} reasoning style.`;
-      systemPrompt += `\nActive reasoning layers: ${routeDecision.layers.join(', ')}.`;
       if (toneInfo.tone) {
         systemPrompt += `\nAdopt a ${toneInfo.tone} tone.`;
       }
@@ -1336,7 +1335,6 @@ export class KeyCortexQueryPipelineService {
         : `${systemPrompt}\n\n${structuredInstructions}`;
 
       enrichedSystemPrompt += `\nUse a ${routeDecision.promptVariant} reasoning style.`;
-      enrichedSystemPrompt += `\nActive reasoning layers: ${routeDecision.layers.join(', ')}.`;
       if (toneInfo.tone) {
         enrichedSystemPrompt += `\nAdopt a ${toneInfo.tone} tone.`;
       }
