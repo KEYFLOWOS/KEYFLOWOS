@@ -1,0 +1,43 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L181",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-27-3011.00-L181r2.json",
+    "sha256": "2b2696b48155dd502ff822e161390330949bbd382123452a8f01af353cc016e6"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c66f499cfbeff07d3ec5a5bd7f878060af5dfc179072747a641c672e24e6a21c"
+  },
+  "priorReview": {
+    "file": "review/REVIEW-27-3011.00-L181-reviewer-sonnet-L181.json",
+    "sha256": "bc7a06968d3fd6c6640831bf214af38ff3684697491173bc37f15c363c7856a1",
+    "result": "HOLD"
+  },
+  "notes": {
+    "holdReview": {
+      "file": "review/REVIEW-27-3011.00-L181-reviewer-sonnet-L181.json",
+      "sha256": "bc7a06968d3fd6c6640831bf214af38ff3684697491173bc37f15c363c7856a1",
+      "result": "HOLD",
+      "payload": {
+        "file": "LEAN-27-3011.00-L181.json",
+        "sha256": "e4467416ffa8d6ec60d91718e811dd98bf2772a697b6202bc10b8b8075605ab2"
+      }
+    }
+  },
+  "result": "PASS",
+  "checked": "r2 hashes matched; revision.r1Payload sha256 matches the r1 file. Scripted flat diff of r2 against r1: changed keys are productGaps 3937/20889/20890 upload text, 3938 and 3940 Gmail and booking text, 3940 followUp, scopeStatement and productGapsNote pointers to followups-r2.json, plus metadata; each maps to a revision.changes entry and nothing else changed; counts unchanged (0/3/21). Pin 13ade4bdab reads: gmail.service.ts:981-1034 has no Do Not Contact or consent check, commerce.controller.ts:1595-1600 passes to/subject/htmlBody straight to sendEmail; transactional-email.service.ts:42-71 types, 465-468 and 489-492 refuse do-not-contact; email-marketing.service.ts:367-377 drops doNotContact and marketing opt-out, Campaigns deferred at v1-modules.ts:725-739; bookings.controller.ts:87-88 accepts price 0, booking-form.tsx:245 requires staff; uploads allow-list scoped to uploads.controller.ts:9-20, with video in post-composer.tsx:561, unified-composer.tsx:1162 and capture-sheet.tsx:71 on deferred Social, Campaigns and Capture (v1-modules.ts:706-710, 725-739, 753-763). Row 3931 call-logging claim re-confirmed (no web caller of logCommunication). lean_check LEAN_OK and lane_check LANE_OK. 'regulated' appears only as 'no data is called regulated' and the code flag regulatedIndustry; the followups mention of 'regulated gaming' is the title of certified L017 draft FU-ATLAS-GAMING-SCOPE.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "HOLD resolved: rows 3938 and 3940 and FU-ATLAS-PROMOTION-CONTEST now say the Gmail composer checks neither Do Not Contact nor consent, and name the sends that do (notification-service emails; deferred campaign sends). All verified on the pin.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "Minors resolved: a booking names a service which may be free; no-video claim scoped to the uploads allow-list with the deferred composers named; random-draw caution marked author judgement. PROMOTION-CONTEST accept; INDUSTRY-MATCH amendment accept with 'host' dropped.",
+      "fix": "None."
+    }
+  ]
+}

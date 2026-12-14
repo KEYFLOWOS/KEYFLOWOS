@@ -1,0 +1,48 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L181",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-11-3031.03-L181r2.json",
+    "sha256": "481c73d8a3bee3d5699669d6cac4c971ec21d0acd55826a28f89b8472f0c157a"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c66f499cfbeff07d3ec5a5bd7f878060af5dfc179072747a641c672e24e6a21c"
+  },
+  "priorReview": {
+    "file": "review/REVIEW-11-3031.03-L181-reviewer-sonnet-L181.json",
+    "sha256": "82abc8901567ce3b7acfb3bca873c070d108f3c99bbec1efcec289cb77f3993e",
+    "result": "HOLD"
+  },
+  "notes": {
+    "holdReview": {
+      "file": "review/REVIEW-11-3031.03-L181-reviewer-sonnet-L181.json",
+      "sha256": "82abc8901567ce3b7acfb3bca873c070d108f3c99bbec1efcec289cb77f3993e",
+      "result": "HOLD",
+      "payload": {
+        "file": "LEAN-11-3031.03-L181.json",
+        "sha256": "bdd3e9baf8a655a74cc6abf32caf99ee1d61148c7c3c0288f2931a70b9b5fab8"
+      }
+    }
+  },
+  "result": "PASS",
+  "checked": "r2 hashes matched; revision.r1Payload sha256 matches the r1 file. Scripted flat diff of r2 against r1: every changed key maps to a revision.changes entry (15678, 15679, 15669, 15676, 15675, 15668, 15664, 15671, 15660, 15673 rows; scopeStatement; records[0], records[1]; journey 3 and 4; roleAccess[2], [4]; approvals[3]; productGapsNote; derivedFrom) and nothing else changed; counts unchanged (0/3/17). Pin 13ade4bdab reads: ASSET type in COA_TYPES and ALLOWED_TYPES, Add account form sends name, type, code, POST chart-of-accounts at revenue write, journal select lists chart rows and route posts accountId to the chart row, balance sheet ASSET case lists rows with a balance, OTHER account linked to CASH row with opening not posted, currentBalance = opening at create and not set by update, cash position and safe-to-spend read the CASH/BANK/PAYMENT_PROCESSOR chart rows. 90-Day Cash Forecast: financial-flow/page.tsx:380 (days=90) and 796 (card title), route finance.controller.ts:1447-1458. lean_check LEAN_OK and lane_check LANE_OK. Every remaining 'regulated' is hedged ('may be regulated (not checked, ttNote)'), a code flag name (regulatedIndustry) or a statement that nothing is called regulated.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "HOLD resolved: the investment is described as a user-added ASSET chart row posted by journal and shown on the balance sheet; the money account is stated as unreachable by journal lines, with an opening snapshot only. All new cites resolve and say what is claimed.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "Minors resolved: 'regulated' hedged without a source claim; 90-day forecast cited and verified.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up OWN-INVESTMENTS (followups-r2.json): Today text corrected, safe-to-spend sentence now says the posted chart row decides it. Accept. INDUSTRY-MATCH amendment: 'host' dropped, L035 collision stated; L180 certified as A195 confirmed in the ledgers. Accept.",
+      "fix": "None."
+    }
+  ]
+}

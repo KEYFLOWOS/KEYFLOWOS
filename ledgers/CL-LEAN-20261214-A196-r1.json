@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A196-r1",
+  "ledgerSequence": "A196",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T10:39:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L181",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-3031.03",
+    "27-3011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-3031.03",
+      "title": "Investment Fund Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L181r2",
+      "authorBatch": "L181",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-11-3031.03-L181r2.json",
+        "sha256": "481c73d8a3bee3d5699669d6cac4c971ec21d0acd55826a28f89b8472f0c157a",
+        "bytes": 72927,
+        "driveFileId": "1JgFr-zW25IhDD5hiF-1Tu7G6pMhrWgz0",
+        "receiptFile": "LEAN-11-3031.03-L181r2-receipt.json",
+        "receiptSha256": "0bc292acb3797baacb6847404745ffe957c98de7b9ce6abad8cd7540b02e8a99",
+        "receiptDriveFileId": "1pDrEZSo8rQbs19cEmCnv0Fywp4aRF2fp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L181",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3031.03-L181r2-reviewer-sonnet-L181.json",
+        "sha256": "2f4bee5eee6855e8fcb1ceb0dcfe043abad5d304f4a899fcd6e5ea966a2e873e",
+        "branchPath": "reviews/LEAN/REVIEW-11-3031.03-L181r2-reviewer-sonnet-L181.json",
+        "driveFileId": "1DlWcrrIoQAkqPMGfsCFD-UGN9q8ey3am",
+        "receiptSha256": "1175a02464ec23256d30e0321ca64435b531563a879b8c0d6a1bca512b0cad2e",
+        "receiptDriveFileId": "1ss-LBss1wuGcvtGwnvVJ3u2ahvaMHjE7",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.8, relevance.csv:17), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-11-3031.03-L181.json, sha256 bdd3e9baf8a655a74cc6abf32caf99ee1d61148c7c3c0288f2931a70b9b5fab8, by author-L181, not certified and not uploaded) was held by the same reviewer. Why HOLD: a false product claim that an investment kept as a money account of type OTHER moves with manual journal entries and reads on the balance sheet (scopeStatement, rows 15678 and 15669, journey steps 3 and 4, records[0]); journal lines name chart-of-accounts rows, not money accounts (books-journal-tab.tsx:238-246; finance.controller.ts:192-197), an OTHER account sits on the CASH row with its opening not posted (finance-accounts.service.ts:125-135, 150, 384-391), and its currentBalance is an opening snapshot nothing updates (finance-accounts.service.ts:175, 420-444); the FU-ATLAS-OWN-INVESTMENTS draft repeated the chain and a wrong safe-to-spend sentence. The r2 change (revision {of L181, r 2}, author-L181r2, pin unchanged at KEYFLOWOS 13ade4bdab): an investment is the business's own user-added ASSET row of the chart of accounts (finance/settings/page.tsx:24, 60, 410, 429; finance-coa.service.ts:17, 120-124; finance.controller.ts:600-602) posted by journal and listed on the balance sheet (ledger-reporting.service.ts:787-789, 836-841), through rows 15678, 15679 and 15669, records, journey, roleAccess and productGapsNote; 'regulated' softened to 'may be regulated (not checked, ttNote)'; the 90-Day Cash Forecast cited and verified. Statuses unchanged. The same reviewer rechecked r2 as a delta (scripted flat diff, every changed key in revision.changes and nothing else; the ASSET route, journal select, balance sheet, OTHER-account and safe-to-spend reads verified at the pin; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated for the person who manages a business's own investments in Trinidad and Tobago: the owner or finance manager of a mid-sized private service business holding surplus cash in deposits, bonds or fund units, and a small firm whose office, clients as contacts, fees, policies and marketing run in KEYFLOW while its fund work, which may be regulated (not checked), runs elsewhere (author judgement; practice UNVERIFIED); clients' money and a fund offered to investors stay with L009 FU-ATLAS-CLIENT-PORTFOLIO. Rated set: all 20 tasks (task_statements.csv:314-333): 15 Core and 5 Supplemental (15677, 15661, 15666, 15672, 15663). Gaps (from the r2 dossier): 0 covered; 3 partial (15675, 15664, 15673); 17 missing (15678, 15679, 15669, 15676, 15667, 15668, 15671, 15665, 15660, 15674, 15662, 15670, 15677, 15661, 15666, 15672, 15663). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L181r2 and batch 'L181r2' (the r1 payload declares author-L181), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 11-3031.03 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's two holds (the money-account investment chain in the dossier; the same chain and the OTHER/BANK safe-to-spend sentence in FU-ATLAS-OWN-INVESTMENTS) and its minors ('regulated' unsourced; the 90-day forecast uncited) were repaired in r2 and followups-r2.json and stay in that review as backlog. Its drift minor (main moved 42 commits; no cited claim breaks) needed no change.",
+          "Reviewer notes on r2: HOLD and minors resolved; all new cites resolve; OWN-INVESTMENTS Today text and safe-to-spend sentence corrected, accepted. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-3031.03-L181-reviewer-sonnet-L181.json",
+          "result": "HOLD",
+          "sha256": "82abc8901567ce3b7acfb3bca873c070d108f3c99bbec1efcec289cb77f3993e",
+          "payloadSha256": "bdd3e9baf8a655a74cc6abf32caf99ee1d61148c7c3c0288f2931a70b9b5fab8",
+          "branchPath": "reviews/LEAN/REVIEW-11-3031.03-L181-reviewer-sonnet-L181.json",
+          "driveFileId": "1nFPlmTg-EfYYwxRijpMqOQmqX7n8KQJ3",
+          "receiptSha256": "205eaef4847fb6a8313476d2ccf40ba1cf859e4e168046db9773b5ff6cecd8e8",
+          "receiptDriveFileId": "1IdcbRe2rDsTJXzKE4pieD_S7xHJjbwvs"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3031.03-L181r2-reviewer-sonnet-L181.json",
+          "result": "PASS",
+          "sha256": "2f4bee5eee6855e8fcb1ceb0dcfe043abad5d304f4a899fcd6e5ea966a2e873e",
+          "payloadSha256": "481c73d8a3bee3d5699669d6cac4c971ec21d0acd55826a28f89b8472f0c157a"
+        }
+      }
+    },
+    {
+      "id": "27-3011.00",
+      "title": "Broadcast Announcers and Radio Disc Jockeys",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L181r2",
+      "authorBatch": "L181",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-3011.00-L181r2.json",
+        "sha256": "2b2696b48155dd502ff822e161390330949bbd382123452a8f01af353cc016e6",
+        "bytes": 70445,
+        "driveFileId": "1qa5UrTxIEc2dAZfhX_Q9K960Tjr2zAVJ",
+        "receiptFile": "LEAN-27-3011.00-L181r2-receipt.json",
+        "receiptSha256": "52b7b9b035b3808e9c2bad7776090eb7d528fc31081ead5ff6af02418b5f3dfe",
+        "receiptDriveFileId": "1-oyupkiGwisrN1J0Zz4cdapboZE8BCNT"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L181",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-3011.00-L181r2-reviewer-sonnet-L181.json",
+        "sha256": "5dc85b2ddc927534d09b0f006f8d3d8ba0ae50eca27708443b7e4bb276b197df",
+        "branchPath": "reviews/LEAN/REVIEW-27-3011.00-L181r2-reviewer-sonnet-L181.json",
+        "driveFileId": "1jX_kXfxp7YkHeSAcOY3Wxz0axqOwohnk",
+        "receiptSha256": "e2a70c41de5edc7d0354f16dd6a09f6fd259b6749715bf3072b23b711d7df387",
+        "receiptDriveFileId": "1IT4onTvM4bh1y8ZGx0_H0F6a1tZHHz9x",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.6, relevance.csv:395), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-27-3011.00-L181.json, sha256 e4467416ffa8d6ec60d91718e811dd98bf2772a697b6202bc10b8b8075605ab2, by author-L181, not certified and not uploaded) was held by the same reviewer. Why HOLD: a false claim in the FU-ATLAS-PROMOTION-CONTEST draft the dossier relies on for rows 3938 and 3940 ('winner told by Gmail') that the Do Not Contact flag and consent records apply to any message to entrants; the Gmail composer checks neither (gmail.service.ts:981-1034; commerce.controller.ts:1595-1600). The r2 change (revision {of L181, r 2}, author-L181r2, pin unchanged at KEYFLOWOS 13ade4bdab): rows 3938 and 3940 say the Gmail send checks neither, and name the sends that do check Do Not Contact (the notification-service emails, transactional-email.service.ts:42-71, 465-468, 489-492; deferred campaign sends); row 3938 says a booking names a service, which may be free (bookings.controller.ts:87-88), the in-app form also requiring a staff member (booking-form.tsx:245); the no-audio-or-video claim in rows 3937, 20889 and 20890 is scoped to the uploads allow-list (uploads.controller.ts:9-20), with the Social and unified composers and the Capture sheet named as deferred by the v1 gate; follow-up references point to followups-r2.json. All 24 rows re-read under the rating rule; none changed. The same reviewer rechecked r2 as a delta (scripted flat diff, every changed key in revision.changes and nothing else; the Gmail, transactional-email, campaign, booking and upload claims verified at the pin; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated for a broadcast announcer or disc jockey in Trinidad and Tobago running a small business of their own: a freelance presenter, DJ and MC hired for weddings, parties and promotions, who voices commercials and may hold an on-air shift at a station (author judgement; mix UNVERIFIED); no broadcasting authority, gaming or lottery law, licence or union rule is named. Rated set: all 24 tasks (task_statements.csv:7972-7995): 19 Core and 5 Supplemental (20890, 3931, 3944, 3943, 3939). Gaps (from the r2 dossier): 0 covered; 3 partial (3935, 3936, 20890); 21 missing (3925, 3934, 20887, 3928, 3924, 3937, 20888, 3927, 20889, 3930, 3929, 3933, 3942, 3932, 3938, 3940, 3941, 3931, 3944, 3943, 3939). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L181r2 and batch 'L181r2' (the r1 payload declares author-L181), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 27-3011.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's hold (the Do Not Contact and consent claim in FU-ATLAS-PROMOTION-CONTEST and the rows 3938 and 3940 chain) and its minors (a booking needs a sold service; the no-video claim beyond the uploads allow-list; the random-draw caution unsourced, now marked author judgement; the INDUSTRY-MATCH 'host' keyword colliding with L035 restaurant hosts) were repaired in r2 and followups-r2.json and stay in that review as backlog.",
+          "Reviewer notes on r2: HOLD and minors resolved, verified on the pin; PROMOTION-CONTEST accepted; INDUSTRY-MATCH amendment accepted with 'host' dropped. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-3011.00-L181-reviewer-sonnet-L181.json",
+          "result": "HOLD",
+          "sha256": "bc7a06968d3fd6c6640831bf214af38ff3684697491173bc37f15c363c7856a1",
+          "payloadSha256": "e4467416ffa8d6ec60d91718e811dd98bf2772a697b6202bc10b8b8075605ab2",
+          "branchPath": "reviews/LEAN/REVIEW-27-3011.00-L181-reviewer-sonnet-L181.json",
+          "driveFileId": "1hqYvMvXnPzmhiCXuHCg1pzYfRZ04QvDy",
+          "receiptSha256": "4be25c10be922a7e3e3ab3a80533eeba6decf0c9d6fc3dd422b31c1a911d15e7",
+          "receiptDriveFileId": "1XHEtW16V5WDv3UcjTvEdaYuuvtyKFDVJ"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-3011.00-L181r2-reviewer-sonnet-L181.json",
+          "result": "PASS",
+          "sha256": "5dc85b2ddc927534d09b0f006f8d3d8ba0ae50eca27708443b7e4bb276b197df",
+          "payloadSha256": "2b2696b48155dd502ff822e161390330949bbd382123452a8f01af353cc016e6"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L181-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L181; supersedes followups.json)",
+    "sha256": "c66f499cfbeff07d3ec5a5bd7f878060af5dfc179072747a641c672e24e6a21c",
+    "driveFileId": "1_nxnFPCn2EiRIUVhG1bfEwtJE6OtMyuF",
+    "receiptSha256": "0e0128a5430682c38a7bc04a841c05c6a556f53bd29c5f9092cdd1fc766d6143",
+    "receiptDriveFileId": "1NmI13SnM5lMYr26LgRbkabcfFZIypgdE",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "TWO NEW follow-up rows and ONE AMENDMENT, accepted by the reviewer. New rows (DRAFTS only, not in WORK-LEDGER, not filed): (1) FU-ATLAS-OWN-INVESTMENTS (lane both, size L, P3, status todo), owner decision first on scope (the business's own surplus cash only, not clients' money or a fund offered to investors, which stay with L009 FU-ATLAS-CLIENT-PORTFOLIO): the business's own investments as records: holdings per account (instrument, institution or broker, units, cost, currency, maturity with a reminder, income due), each trade as a record, and the holding posted to its own chart row; in r2 its Today text names the user-added ASSET chart row posted by journal and listed on the balance sheet, says a money account is unreachable by journal lines, and says safe-to-spend reads the CASH, BANK and PAYMENT_PROCESSOR chart rows (cash-position.service.ts:44, 339; safe-to-spend.service.ts:58-59), not a money account's type; (2) FU-ATLAS-PROMOTION-CONTEST (lane both, size M, P3, status todo), owner ruling first, with L017 FU-ATLAS-GAMING-SCOPE, on whether prize promotions are in v1's audience given that gaming or lottery rules may apply (UNVERIFIED): a promotional contest or giveaway as a record (contest, rules text, how to enter, dates, prizes; entrants as contacts with entries; the draw or judging; winners told and prizes handed over); in r2 its note says the Gmail composer checks neither Do Not Contact nor consent and names the sends that do, and marks the random-draw caution author judgement. The reviewer found both new (only L022 DEPOSIT-TAKING touches investments; only L163 parking-notice rows mention contests). Amendment: FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031, with its L035, L098, L177, L178 and L180 amendments): the Events, DJs & Rentals list names 'dj' and 'mc', but disc jockey, radio presenter, announcer, broadcaster, voice over, podcast and master of ceremonies fall back to Consulting (replayed); in r2 the proposed 'host' keyword is dropped for the L035 restaurant-host collision. No regulator, broadcasting authority, gaming or lottery law is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (author-L181r2) supersedes the r1 followups.json (author-L181, sha256 4a8aafaeca853417c2049bdbe32629c0dcb268ecd3da4d777edf99a50a2ed044) and is recorded as LEAN-L181-followups.json; its changes: the OWN-INVESTMENTS Today text and safe-to-spend sentence corrected and its note reworded (a holding posts to its own chart row; 'regulated financial services' softened); the PROMOTION-CONTEST note's Do Not Contact and consent claim removed and the checking sends named, the random-draw caution marked author judgement; the INDUSTRY-MATCH amendment drops 'host' and names L180 certified as A195. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 13ade4bdab (the reviewer found main at c126546f81, 42 commits on, with only nav-config, flow-tool-registry and capability-map.seed changed, none relied on). r1 payload sha256: 11-3031.03 bdd3e9baf8a655a74cc6abf32caf99ee1d61148c7c3c0288f2931a70b9b5fab8, 27-3011.00 e4467416ffa8d6ec60d91718e811dd98bf2772a697b6202bc10b8b8075605ab2; r1 followups.json 4a8aafaeca853417c2049bdbe32629c0dcb268ecd3da4d777edf99a50a2ed044."
+    ]
+  },
+  "batchNotes": [
+    "The fifth batch under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json). Both dossiers are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:17, score 52.8, and :395, score 52.6); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer); each keeps its r1 HOLD as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L181 (r1 payloads and followups.json) and author-L181r2 (as each r2 payload and followups-r2.json declares authorSession), recorded as found; reviewer reviewer-sonnet-L181 (claude-sonnet-5-5); recorder recorder-L174-L175 (this session, recording L181 at the coordinator's request). No session is two of these.",
+    "11-3031.03: 20 rows (15 Core, 5 Supplemental); 0 covered, 3 partial (15675, 15664, 15673), 17 missing; r2 replaces the money-account investment route with the user-added ASSET chart row posted by journal, softens 'regulated' and cites the 90-Day Cash Forecast, statuses unchanged. 27-3011.00: 24 rows (19 Core, 5 Supplemental); 0 covered, 3 partial (3935, 3936, 20890), 21 missing; r2 names the sends that check Do Not Contact (the Gmail composer checks neither), says a booking's service may be free and scopes the no-video claim to the uploads allow-list, statuses unchanged.",
+    "TWO NEW follow-up rows and ONE AMENDMENT, accepted by the reviewer. New rows (DRAFTS only, not in WORK-LEDGER, not filed): (1) FU-ATLAS-OWN-INVESTMENTS (lane both, size L, P3, status todo), owner decision first on scope (the business's own surplus cash only, not clients' money or a fund offered to investors, which stay with L009 FU-ATLAS-CLIENT-PORTFOLIO): the business's own investments as records: holdings per account (instrument, institution or broker, units, cost, currency, maturity with a reminder, income due), each trade as a record, and the holding posted to its own chart row; in r2 its Today text names the user-added ASSET chart row posted by journal and listed on the balance sheet, says a money account is unreachable by journal lines, and says safe-to-spend reads the CASH, BANK and PAYMENT_PROCESSOR chart rows (cash-position.service.ts:44, 339; safe-to-spend.service.ts:58-59), not a money account's type; (2) FU-ATLAS-PROMOTION-CONTEST (lane both, size M, P3, status todo), owner ruling first, with L017 FU-ATLAS-GAMING-SCOPE, on whether prize promotions are in v1's audience given that gaming or lottery rules may apply (UNVERIFIED): a promotional contest or giveaway as a record (contest, rules text, how to enter, dates, prizes; entrants as contacts with entries; the draw or judging; winners told and prizes handed over); in r2 its note says the Gmail composer checks neither Do Not Contact nor consent and names the sends that do, and marks the random-draw caution author judgement. The reviewer found both new (only L022 DEPOSIT-TAKING touches investments; only L163 parking-notice rows mention contests). Amendment: FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031, with its L035, L098, L177, L178 and L180 amendments): the Events, DJs & Rentals list names 'dj' and 'mc', but disc jockey, radio presenter, announcer, broadcaster, voice over, podcast and master of ceremonies fall back to Consulting (replayed); in r2 the proposed 'host' keyword is dropped for the L035 restaurant-host collision. No regulator, broadcasting authority, gaming or lottery law is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "followups-r2.json (author-L181r2) supersedes the r1 followups.json (author-L181, sha256 4a8aafaeca853417c2049bdbe32629c0dcb268ecd3da4d777edf99a50a2ed044) and is recorded as LEAN-L181-followups.json; its changes: the OWN-INVESTMENTS Today text and safe-to-spend sentence corrected and its note reworded (a holding posts to its own chart row; 'regulated financial services' softened); the PROMOTION-CONTEST note's Do Not Contact and consent claim removed and the checking sends named, the random-draw caution marked author judgement; the INDUSTRY-MATCH amendment drops 'host' and names L180 certified as A195. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 13ade4bdab (the reviewer found main at c126546f81, 42 commits on, with only nav-config, flow-tool-registry and capability-map.seed changed, none relied on). r1 payload sha256: 11-3031.03 bdd3e9baf8a655a74cc6abf32caf99ee1d61148c7c3c0288f2931a70b9b5fab8, 27-3011.00 e4467416ffa8d6ec60d91718e811dd98bf2772a697b6202bc10b8b8075605ab2; r1 followups.json 4a8aafaeca853417c2049bdbe32629c0dcb268ecd3da4d777edf99a50a2ed044."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 361,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A195-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 363
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

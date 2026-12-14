@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L181",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-11-3031.03-L181.json",
+    "sha256": "bdd3e9baf8a655a74cc6abf32caf99ee1d61148c7c3c0288f2931a70b9b5fab8"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "4a8aafaeca853417c2049bdbe32629c0dcb268ecd3da4d777edf99a50a2ed044"
+  },
+  "result": "HOLD",
+  "checked": "Hashes of payload and followups matched the brief. lean_check LEAN_OK. O*NET 31.0 tasks, IDs, importance, Core/Supplemental split (15/5), software rows, Hot/In Demand, description and relevance rows reproduced. 20 rows (0 covered, 3 partial, 17 missing) tested against LC-D60 and against certified precedents (L178r2 budget analysts, L153r2, L128r2, L093r2 and others). All 156 distinct path:line cites resolved on pin 13ade4bdab and read for the main claims; only nav-config, flow-tool-registry and capability-map.seed changed on main (c126546f81), none relied on. Search-count claims reproduced on the pin (0 hits for securities, ticker, brokerage and similar). Approval filing levels, document generator at operations write, ownedEvents [] (no emitter claimed), plan limits, role presets checked. OWN-INVESTMENTS followup tested for newness against WORK-LEDGER and all lean-L0/L1 followups, and INDUSTRY-MATCH amendment replayed with a Python re-implementation of the matcher. Journal, chart-of-accounts, money-account and cash-position code read to test the investment-in-the-books claims.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "False product claim: the dossier says an investment held as a money account (type OTHER) can be moved by manual journal entries and its balance read on the balance sheet. Affected text: scopeStatement ('investments the business holds as money accounts with journal entries and the balance sheet'); productGaps 15678 and 15669; journey steps 3 and 4; records[0] 'current balance (held)'. Journal lines name chart-of-account rows, not money accounts (books-journal-tab.tsx header and lines 87/111; finance.controller.ts ~176-178 'per-line financialAccountId is not taken'). A type-OTHER money account sits on the CASH chart row by default and its opening is not posted (finance-accounts.service.ts:99-101, 125-135, 385-391). FinancialAccount.currentBalance is an opening snapshot nothing updates (cash-position.service.ts:247-262).",
+      "fix": "Reword to say an investment can be held as a user-added ASSET chart-of-accounts row (Accounts & tax setup > Chart of Accounts, finance/settings/page.tsx:24, 408-470; POST chart-of-accounts at revenue write, finance.controller.ts:599-602), posted by manual journal entry, with the balance sheet reading chart rows. Describe the money account as an opening-snapshot record on the CASH row that no posting reaches. Row statuses (missing) are unaffected."
+    },
+    {
+      "severity": "hold",
+      "text": "OWN-INVESTMENTS followup 'Today' text repeats the same false chain, and says an investment kept as OTHER stays out of safe-to-spend while one kept as BANK is counted as spendable cash. cash-position.service.ts:51 is only the account-type list for openings; the cash position reads the ledger per chart row (CASH_POSITION_SYSTEM_KEYS), so the type does not decide safe-to-spend.",
+      "fix": "Rewrite the Today text to the ASSET chart-row route above and drop or correct the OTHER/BANK safe-to-spend sentence."
+    },
+    {
+      "severity": "minor",
+      "text": "'Regulated' is used for asset managers, firms and fund work (scopeStatement, 15678, 15660, 15673, approvals[3]) with ttNote UNVERIFIED and no named law or body. Consistent with certified L082r2, L067r2, L009 framing, but unsourced.",
+      "fix": "Soften to 'may be regulated, not checked' or name the source."
+    },
+    {
+      "severity": "minor",
+      "text": "The '90-day cash forecast' in scopeStatement is uncited. cashflow-forecast.service.ts:70 has horizonDays = 90, but whether a v1 page shows it was not confirmed.",
+      "fix": "Cite the page or drop the figure."
+    },
+    {
+      "severity": "minor",
+      "text": "Main has moved 42 commits (NAV-B-HIDE-2 flags more nav entries as dormant). No cited claim breaks and line numbers are unchanged.",
+      "fix": "None needed; re-pin on next revision if desired."
+    },
+    {
+      "severity": "note",
+      "text": "Verdicts: OWN-INVESTMENTS is new (only L022 DEPOSIT-TAKING touches investments; CASH-WHAT-IF and CASH-FORECAST-PAYABLES say no investment) but needs the wording fix before acceptance. INDUSTRY-MATCH amendment is new and reproduces: disc jockey, radio presenter, announcer, broadcaster, voice over and similar fall back to consulting, while 'dj' and 'mc' keywords reach events; accept. Proposed 'host' keyword could collide with L035 restaurant hosts (minor). Row counts, precedent statuses, O*NET facts, search counts and the three always-HOLD tests (document generator, ownedEvents prefix, upload list) passed.",
+      "fix": "None."
+    }
+  ]
+}

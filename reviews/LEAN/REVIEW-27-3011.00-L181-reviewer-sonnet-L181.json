@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L181",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-27-3011.00-L181.json",
+    "sha256": "e4467416ffa8d6ec60d91718e811dd98bf2772a697b6202bc10b8b8075605ab2"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "4a8aafaeca853417c2049bdbe32629c0dcb268ecd3da4d777edf99a50a2ed044"
+  },
+  "result": "HOLD",
+  "checked": "Hashes of payload and followups matched the brief. lean_check LEAN_OK. O*NET 31.0 tasks (24 rows, Core/Supplemental 19/5), importance values, software rows (17 rows, 7 tools), Hot count 7, In Demand list, description, relevance rows and tier B reproduced. 24 rows (0 covered, 3 partial 3935/3936/20890, 21 missing) tested against LC-D60 and precedents (L029 disc jockeys 22604/22621, L175r2 18652/4004, L163r2 7953, L180 13-2041 and 27-1012). All cited path:line ranges resolved on the pin and main claims read. Bookings code read (assertSlotFree, publicCreateBooking, deposit and final invoice logic, booking events at 691/713/735/760/1939). Upload allow-list read (uploads.controller.ts:9-20), asset registry and expiring_soon emit, Gmail composer and DTO, Do Not Contact coverage in gmail.service.ts and commerce.controller.ts, row 3931 call-logging claim (no web caller of logCommunication; call tasks deferred at v1-modules.ts:180-185, so the claim holds). ownedEvents 'booking.' has real emitters and a flow bridge. Searches for playlist, as-run, jingle, royalty, contest, giveaway, raffle, prize reproduced as 0 hits on the pin. INDUSTRY-MATCH replay and followup newness checked against all lean-L0/L1 followups and WORK-LEDGER.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "False product claim in followup FU-ATLAS-PROMOTION-CONTEST (followups.json) and the row 3938/3940 'winner told by Gmail' chain: 'Entrants are contacts, so the Do Not Contact flag and the consent records under Settings > Compliance apply to any message to them'. GmailService.sendEmail (commerce/gmail.service.ts:981) and commerce.controller.ts:1588-1600 do no Do Not Contact or consent check. The flag stops only specific automated emails (booking-completed, review-request, confirmations and reminders), not the Gmail composer.",
+      "fix": "Limit the claim to the automated and marketing emails that check the flag, and say plainly that the Gmail composer does not check Do Not Contact or consent. Settings > Compliance does exist (nav-config.ts:291)."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 3938: 'a booking needs a sold service' is imprecise; a Service can have price 0, so a free guest-session service is bookable (the in-app form still needs a staff member).",
+      "fix": "Say a booking needs a service, which may be free."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 3937/20889: 'no audio or video type' refers only to the uploads.controller allow-list. The deferred Social composer accepts video/* (post-composer.tsx:561).",
+      "fix": "Name the allow-list explicitly, as the sentence already partly does, and note Social is deferred."
+    },
+    {
+      "severity": "minor",
+      "text": "PROMOTION-CONTEST note: 'do not offer a random draw that charges for entry' is an implied legal restriction with no named law. Acceptable as it asks for an owner ruling first, but unsourced.",
+      "fix": "Mark as author judgement or name the rule."
+    },
+    {
+      "severity": "minor",
+      "text": "INDUSTRY-MATCH amendment: proposed 'host' keyword could collide with L035 restaurant hosts.",
+      "fix": "Use a narrower keyword such as 'mc and host' only."
+    },
+    {
+      "severity": "note",
+      "text": "Verdicts: PROMOTION-CONTEST is new (only L163 parking-notice rows mention contests), says it needs an owner ruling and names no gaming law; hold is only for the Do Not Contact sentence. INDUSTRY-MATCH amendment is new and reproduces ('radio dj', 'mobile dj', 'dj' reach events via 'dj'; 'mc' via 'mc'; disc jockey, radio presenter, announcer, broadcaster, voice over, podcast, master of ceremonies fall back to consulting); accept. Row counts, precedent statuses, O*NET facts, ownedEvents 'booking.' with real emitters, document generator at operations write and the upload list not written as complete all passed.",
+      "fix": "None."
+    }
+  ]
+}
