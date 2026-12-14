@@ -278,14 +278,18 @@ export class GrowthBanditService {
         attributedRevenueTtd: r.attributedRevenueTtd ?? 0,
       }));
 
-    state.remixQueue = classifyRemixDecisions(observations);
-    state.lastSyncedAt = now;
-    await this.saveState(state);
+    const remixQueue = classifyRemixDecisions(observations);
+    const nextState: BanditLedgerState = {
+      ...state,
+      remixQueue,
+      lastSyncedAt: now,
+    };
+    await this.saveState(nextState);
 
     return {
       arm: updatedArm,
       velocity,
-      remixQueue: state.remixQueue,
+      remixQueue,
     };
   }
 
@@ -379,17 +383,21 @@ export class GrowthBanditService {
         attributedRevenueTtd: r.attributedRevenueTtd ?? 0,
       }));
 
-    state.remixQueue = classifyRemixDecisions(observations);
-    state.lastSyncedAt = now;
-    await this.saveState(state);
+    const remixQueue = classifyRemixDecisions(observations);
+    const nextState: BanditLedgerState = {
+      ...state,
+      remixQueue,
+      lastSyncedAt: now,
+    };
+    await this.saveState(nextState);
 
     return {
       syncedPosts,
       updatedArms: touchedArms.size,
-      topWinnersForRemix: state.remixQueue.filter(
+      topWinnersForRemix: remixQueue.filter(
         (r) => r.classification === 'TOP_15_WINNER_REMIX',
       ),
-      hookRecutCandidates: state.remixQueue.filter(
+      hookRecutCandidates: remixQueue.filter(
         (r) => r.classification === 'BOTTOM_25_HOOK_RECUT',
       ),
     };
