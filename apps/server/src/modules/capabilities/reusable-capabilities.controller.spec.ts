@@ -173,6 +173,7 @@ describe('LC-D57 Stage 2B: ReusableCapabilitiesController & live CRM Non-PHI enf
       { emit: vi.fn() } as never,
       {} as never,
       {} as never,
+      {} as never,
     );
 
     await expect(
