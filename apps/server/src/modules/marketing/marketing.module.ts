@@ -7,6 +7,7 @@ import { MarketingController } from './marketing.controller';
 import { MarketingCampaignService } from './marketing-campaign.service';
 import { GrowthBanditService } from './growth-bandit.service';
 import { TrendRadarService } from './trend-radar.service';
+import { ViralMediaPipelineService } from './viral-media-pipeline.service';
 
 @Module({
   imports: [
@@ -16,7 +17,17 @@ import { TrendRadarService } from './trend-radar.service';
     GrowthIntelligenceModule,
   ],
   controllers: [MarketingController],
-  providers: [MarketingCampaignService, GrowthBanditService, TrendRadarService],
-  exports: [MarketingCampaignService, GrowthBanditService, TrendRadarService],
+  providers: [
+    MarketingCampaignService,
+    GrowthBanditService,
+    TrendRadarService,
+    ViralMediaPipelineService,
+  ],
+  exports: [
+    MarketingCampaignService,
+    GrowthBanditService,
+    TrendRadarService,
+    ViralMediaPipelineService,
+  ],
 })
 export class MarketingModule {}
