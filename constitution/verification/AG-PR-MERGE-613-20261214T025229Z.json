@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T02:52:29Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 613,
+  "prTitle": "feat(events): burn KNOWN_DEAD 10->0 & add CORTEX-BUS-BACKPRESSURE (Wave 2C)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/613",
+  "baseRefName": "main",
+  "headRefName": "lc-d56/wave2-event-bus-backpressure-and-dead-zero",
+  "headRefOid": "da4ccfed49e0c0a6a7b11fea40b8031d8869c6a2",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
