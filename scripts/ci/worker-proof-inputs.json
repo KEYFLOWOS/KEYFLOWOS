@@ -13,6 +13,7 @@
     { "pattern": "docs/development/feature-inventory.md", "why": "workflow-integrity.spec.mjs reads it" },
     { "pattern": "docs/SECURITY_DAST_SETUP.md", "why": "workflow-integrity.spec.mjs reads it; a negative control mutates it" },
     { "pattern": "docs/PLUGIN_INTEGRATION_ROADMAP.md", "why": "workflow-integrity.spec.mjs reads it" },
+    { "pattern": "docs/intelligence/research/contracts/PROOF-PROFILES.yaml", "why": "ICM-CONTEXT-01 (LC-D56): context-bundle.mjs and build-worker-context.mjs load canonical proof profiles" },
     { "pattern": "**/package.json", "why": "D-279: the package manifests (a manifest can set the module type or imports node resolves)" },
     { "pattern": "{pnpm-lock.yaml,pnpm-workspace.yaml,package-lock.json,npm-shrinkwrap.json,yarn.lock,.npmrc,.yarnrc,.yarnrc.yml}", "why": "D-279: the lockfile and package manager settings" },
     { "pattern": "{.nvmrc,.node-version,.tool-versions}", "why": "D-279: the Node pin (the workflow's own pin is covered by .github/**)" },
