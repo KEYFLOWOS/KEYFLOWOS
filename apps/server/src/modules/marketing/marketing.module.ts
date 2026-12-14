@@ -6,6 +6,7 @@ import { GrowthIntelligenceModule } from '../growth-intelligence/growth-intellig
 import { MarketingController } from './marketing.controller';
 import { MarketingCampaignService } from './marketing-campaign.service';
 import { GrowthBanditService } from './growth-bandit.service';
+import { TrendRadarService } from './trend-radar.service';
 
 @Module({
   imports: [
@@ -15,7 +16,7 @@ import { GrowthBanditService } from './growth-bandit.service';
     GrowthIntelligenceModule,
   ],
   controllers: [MarketingController],
-  providers: [MarketingCampaignService, GrowthBanditService],
-  exports: [MarketingCampaignService, GrowthBanditService],
+  providers: [MarketingCampaignService, GrowthBanditService, TrendRadarService],
+  exports: [MarketingCampaignService, GrowthBanditService, TrendRadarService],
 })
 export class MarketingModule {}

@@ -3,9 +3,10 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { MarketingCampaignService } from './marketing-campaign.service';
 import { GrowthBanditService } from './growth-bandit.service';
+import { TrendRadarService } from './trend-radar.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { CreateMarketingCampaignDto, UpdateMarketingCampaignDto } from './dto/marketing-campaign.dto';
-import { AttachCreativeDnaDto, SelectBanditArmDto } from './dto/viral-growth.dto';
+import { AttachCreativeDnaDto, EvaluateExternalTrendsDto, SelectBanditArmDto } from './dto/viral-growth.dto';
 
 @HiddenModuleWrites('marketing', 'content')
 @Controller('marketing/businesses/:businessId')
@@ -14,6 +15,7 @@ export class MarketingController {
   constructor(
     @Inject(MarketingCampaignService) private readonly campaigns: MarketingCampaignService,
     @Inject(GrowthBanditService) private readonly bandit: GrowthBanditService,
+    @Inject(TrendRadarService) private readonly trendRadar: TrendRadarService,
   ) {}
 
   @Get('campaigns')
@@ -72,5 +74,27 @@ export class MarketingController {
   @Get('viral/remix-queue')
   async getRemixQueue(@Param('businessId') businessId: string) {
     return this.bandit.getRemixQueue(businessId);
+  }
+
+  // --- M-Wave 3: Trend & Demand Radar + Daily 3-Prompt Phone Generator ---
+
+  @Get('viral/trends/radar')
+  async scanTrendRadar(@Param('businessId') businessId: string) {
+    return this.trendRadar.scanTrendRadar(businessId);
+  }
+
+  @Post('viral/trends/evaluate')
+  async evaluateExternalTrends(
+    @Param('businessId') businessId: string,
+    @Body() body: EvaluateExternalTrendsDto,
+  ) {
+    return this.trendRadar.scanTrendRadar(businessId, {
+      externalSignals: Array.isArray(body?.externalSignals) ? body.externalSignals : [],
+    });
+  }
+
+  @Get('viral/prompts/daily')
+  async getDailyPhonePrompts(@Param('businessId') businessId: string) {
+    return this.trendRadar.generateDailyPhonePrompts(businessId);
   }
 }
