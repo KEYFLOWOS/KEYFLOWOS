@@ -275,6 +275,93 @@ def parse_computational_mechanisms():
     }
 
 
+def parse_architectural_genome():
+    swe_domains = [
+        {"id": "SWE:D01", "num": 1, "name": "Organisation", "concepts": "files, folders, naming conventions, directory trees"},
+        {"id": "SWE:D02", "num": 2, "name": "Modularity", "concepts": "modules, packages, components, encapsulation"},
+        {"id": "SWE:D03", "num": 3, "name": "Architecture", "concepts": "layers, boundaries, kernels, domains"},
+        {"id": "SWE:D04", "num": 4, "name": "Relationships", "concepts": "dependencies, coupling, cohesion, dependency graphs"},
+        {"id": "SWE:D05", "num": 5, "name": "Abstraction", "concepts": "interfaces, inheritance, composition, polymorphism"},
+        {"id": "SWE:D06", "num": 6, "name": "Data", "concepts": "schemas, entities, relationships, normalisation"},
+        {"id": "SWE:D07", "num": 7, "name": "Logic", "concepts": "functions, conditions, algorithms, decision trees"},
+        {"id": "SWE:D08", "num": 8, "name": "State", "concepts": "state machines, transitions, lifecycle management"},
+        {"id": "SWE:D09", "num": 9, "name": "Communication", "concepts": "APIs, events, messages, protocols"},
+        {"id": "SWE:D10", "num": 10, "name": "Execution", "concepts": "processes, threads, queues, concurrency"},
+        {"id": "SWE:D11", "num": 11, "name": "Scalability", "concepts": "horizontal/vertical scaling, partitioning, 12 scale axes"},
+        {"id": "SWE:D12", "num": 12, "name": "Performance", "concepts": "caching, indexing, latency, resource optimisation"},
+        {"id": "SWE:D13", "num": 13, "name": "Reliability", "concepts": "fault tolerance, recovery, redundancy"},
+        {"id": "SWE:D14", "num": 14, "name": "Security", "concepts": "authentication, authorisation, isolation, permissions"},
+        {"id": "SWE:D15", "num": 15, "name": "Validation", "concepts": "types, schemas, constraints, invariants"},
+        {"id": "SWE:D16", "num": 16, "name": "Testing", "concepts": "unit, integration, regression, end-to-end testing"},
+        {"id": "SWE:D17", "num": 17, "name": "Observability", "concepts": "logs, metrics, traces, auditing"},
+        {"id": "SWE:D18", "num": 18, "name": "Evolution", "concepts": "versioning, migrations, refactoring, compatibility"},
+        {"id": "SWE:D19", "num": 19, "name": "Governance", "concepts": "policies, enforcement, ownership, compliance"},
+        {"id": "SWE:D20", "num": 20, "name": "Intelligence", "concepts": "reasoning, planning, memory, orchestration, evaluation"},
+    ]
+    fitness_functions = [
+        {"id": "FIT:01", "principle": "No circular dependencies", "mechanism": "Automated Tarjan SCC dependency graph ratchet (ARCH-DAG-02)"},
+        {"id": "FIT:02", "principle": "Domain isolation", "mechanism": "Import boundary restrictions & ADR-0001 cortex import guard"},
+        {"id": "FIT:03", "principle": "No unauthorised access", "mechanism": "Global default-deny AuthGuard, ModuleScopeGuard & 347-table PostgreSQL RLS"},
+        {"id": "FIT:04", "principle": "No invalid states", "mechanism": "State machines, DB constraints & Decimal(18,4) money columns"},
+        {"id": "FIT:05", "principle": "No duplicate execution", "mechanism": "KeyActionBoundaryService idempotency keys & uniqueness constraints"},
+        {"id": "FIT:06", "principle": "No undocumented public interfaces", "mechanism": "DTO contract validation & env-documented.spec.ts"},
+        {"id": "FIT:07", "principle": "No incompatible updates", "mechanism": "API compatibility & typed contract tests"},
+        {"id": "FIT:08", "principle": "No untraceable changes", "mechanism": "Git history, LC-D42 merge receipts & immutable audit logs"},
+        {"id": "FIT:09", "principle": "No conflicting agent writes", "mechanism": "Lane isolation, sync_push.sh, leases & GitHub Merge Queue"},
+        {"id": "FIT:10", "principle": "No false greens", "mechanism": "Negative controls, ci-verdict.spec.mjs & non-vacuous eval harness"},
+        {"id": "FIT:11", "principle": "No silent architectural degradation", "mechanism": "100+ shrink-only monotonic ratchets & RR-ARCH-SCAN-CI"},
+        {"id": "FIT:12", "principle": "No unverified deployment", "mechanism": "Mandatory CI/CD admission gates & human-only production deploy (D-239/D-240)"},
+    ]
+    bio_coherence_laws = [
+        {"id": "COHERE:DNA", "analogy": "DNA & Epigenetics", "softwareMechanism": "Immutable canonical genome (ONTOLOGY + RULES-LEDGER) + O(1) lazy expression + write-time CI proofreading"},
+        {"id": "COHERE:CIRCUIT", "analogy": "Electrical Circuits & Reflexes", "softwareMechanism": "Insulated unidirectional DAG + typed Event Bus + millisecond zero-AI reflexes (M01-M10) + Action Boundary fuses"},
+        {"id": "COHERE:OPTICS", "analogy": "Light & Optical Coherence", "softwareMechanism": "Phase-locked Single Source of Truth + O(1) compiled SYSTEM-GRAPH.json + tenant-isolated RLS channels"},
+        {"id": "COHERE:HOMEOSTASIS", "analogy": "Cybernetic Homeostasis", "softwareMechanism": "Live proprioception (/admin/ops + RR-ARCH-SCAN-CI) + immune negative controls + closed-loop drift repair"},
+    ]
+    scalability_axes = [
+        "Computational", "Data", "Functional", "Structural", "Organisational", "Agentic",
+        "Industrial", "Geographic", "Cognitive", "Operational", "Economic", "Temporal",
+    ]
+    return {
+        "governingPrinciple": "Use structure to guide intelligence (ICM), intelligence to resolve uncertainty (M11), and deterministic code to enforce everything that can be formally specified (M01-M10 + 20 SWE Domains).",
+        "sweDomains": swe_domains,
+        "fitnessFunctions": fitness_functions,
+        "bioCoherenceLaws": bio_coherence_laws,
+        "scalabilityAxes": scalability_axes,
+        "sourceChapter": "C05.14",
+    }
+
+
+def parse_context_engineering():
+    icm_layers = [
+        {"id": "ICM:L0", "level": 0, "name": "Identity", "function": "Project purpose, authority precedence, and stateless agent orientation"},
+        {"id": "ICM:L1", "level": 1, "name": "Routing", "function": "O(1) deterministic routing to only relevant domains, modules, tools, and rules"},
+        {"id": "ICM:L2", "level": 2, "name": "Stage Contracts", "function": "Validated machine-readable inputs, outputs, authority class, and RED->GREEN acceptance criteria"},
+        {"id": "ICM:L3", "level": 3, "name": "References", "function": "Progressive-disclosure knowledge bundles, standards, and ontology references"},
+        {"id": "ICM:L4", "level": 4, "name": "Working Artifacts", "function": "Typed, versioned, SHA-256 hash-verified persistent artifacts and edit surfaces"},
+    ]
+    icm_forms = [
+        {"id": "ICM-FORM:PIPELINE", "name": "Pipeline", "meaning": "Sequential stage-contracted operations (e.g. R&D -> RED test -> implementation -> LC-D42 merge)"},
+        {"id": "ICM-FORM:UMBRELLA", "name": "Umbrella", "meaning": "Parent structure coordinating independent non-overlapping lanes (Product, Atlas, Constitution)"},
+        {"id": "ICM-FORM:RECORD_LIBRARY", "name": "Record Library", "meaning": "Structured indexed collections (businesses, 2,211 Workforce Atlas occupations, receipts)"},
+        {"id": "ICM-FORM:KNOWLEDGE_BUNDLE", "name": "Knowledge Bundle", "meaning": "Reusable compiled rules, research dossiers, and operating principles (Living Constitution)"},
+        {"id": "ICM-FORM:CONTEXT_MAP", "name": "Context Map", "meaning": "Machine-readable network of dependencies, blast radius, and responsibilities (SYSTEM-GRAPH + ONTOLOGY)"},
+    ]
+    rnd_dispositions = [
+        "ALREADY_IN_CODE",
+        "PROMOTE_TO_CODE_NOW",
+        "DEFERRED_POST_V1",
+        "METAPHOR_ONLY",
+    ]
+    return {
+        "methodology": "Interpretable Context Methodology (ICM, arXiv:2603.16021) extended with KEYFLOWOS executable constitutional enforcement (LC-D56b)",
+        "icmLayers": icm_layers,
+        "structuralForms": icm_forms,
+        "antiShelfDispositions": rnd_dispositions,
+        "sourceChapter": "C05.14",
+    }
+
+
 def build_ontology_doc() -> dict:
     ep = parse_truth_classes()
     ct = parse_concepts()
@@ -282,6 +369,8 @@ def build_ontology_doc() -> dict:
     bs = parse_business_and_system()
     kc = parse_key_cognition()
     cm = parse_computational_mechanisms()
+    ag = parse_architectural_genome()
+    ce = parse_context_engineering()
 
     nodes = []
     edges = []
@@ -350,9 +439,25 @@ def build_ontology_doc() -> dict:
     for ac in cm["fiveWayAccounting"]:
         add_node(ac["id"], "automation_accounting", "computationalMechanisms", ac["code"], "LC", "C01.10")
 
+    # Layer 7 nodes (LC-D56a Architectural Genome)
+    for sd in ag["sweDomains"]:
+        add_node(sd["id"], "swe_domain", "architecturalGenome", sd["name"], "LC", "C05.14")
+    for ff in ag["fitnessFunctions"]:
+        add_node(ff["id"], "fitness_function", "architecturalGenome", ff["principle"], "LC", "C05.14")
+    for bc in ag["bioCoherenceLaws"]:
+        add_node(bc["id"], "bio_coherence_law", "architecturalGenome", bc["analogy"], "LC", "C05.14")
+
+    # Layer 8 nodes & routing edges (LC-D56b ICM Context Engineering)
+    for il in ce["icmLayers"]:
+        add_node(il["id"], "icm_layer", "contextEngineering", il["name"], "LC", "C05.14")
+        if il["level"] > 0:
+            edges.append({"from": f"ICM:L{il['level']-1}", "rel": "ROUTES_TO_LAYER", "to": il["id"], "sourceChapter": "C05.14"})
+    for fm in ce["structuralForms"]:
+        add_node(fm["id"], "icm_form", "contextEngineering", fm["name"], "LC", "C05.14")
+
     return {
         "schema": "peopleworks.lc.ontology.v1",
-        "ownerDecision": "LC-D11 / LC-D33 / LC-D40",
+        "ownerDecision": "LC-D11 / LC-D33 / LC-D40 / LC-D56",
         "sources": {
             "C01": sha256_file(C01_PATH)[:12],
             "C02": sha256_file(C02_PATH)[:12],
@@ -361,7 +466,7 @@ def build_ontology_doc() -> dict:
             "kwmVerbs": sha256_file(KWM_VERBS_PATH),
         },
         "summary": {
-            "layers": 6,
+            "layers": 8,
             "nodeCount": len(nodes),
             "edgeCount": len(edges),
             "truthClasses": len(ep["truthClasses"]),
@@ -379,6 +484,11 @@ def build_ontology_doc() -> dict:
             "maturityStages": len(kc["maturityStages"]),
             "computationalMechanisms": len(cm["mechanisms"]),
             "fiveWayAccounting": len(cm["fiveWayAccounting"]),
+            "sweDomains": len(ag["sweDomains"]),
+            "fitnessFunctions": len(ag["fitnessFunctions"]),
+            "bioCoherenceLaws": len(ag["bioCoherenceLaws"]),
+            "icmLayers": len(ce["icmLayers"]),
+            "icmForms": len(ce["structuralForms"]),
         },
         "layers": {
             "epistemic": ep,
@@ -387,6 +497,8 @@ def build_ontology_doc() -> dict:
             "businessAndSystem": bs,
             "keyCognition": kc,
             "computationalMechanisms": cm,
+            "architecturalGenome": ag,
+            "contextEngineering": ce,
         },
         "graph": {
             "nodes": nodes,
@@ -430,13 +542,15 @@ def validate_ontology(doc: dict) -> list[str]:
     if wa.get("kwmVerbsSha256") != live_kwm_sha:
         errs.append(f"KWM_VERBS_STALE ontology={wa.get('kwmVerbsSha256')} live={live_kwm_sha}")
 
-    # Verify minimum layer completeness across all 6 layers
+    # Verify minimum layer completeness across all 8 layers
     s = doc.get("summary") or {}
     expected_mins = [
         ("truthClasses", 9), ("canonicalConcepts", 42), ("kernels", 12),
         ("journeys", 25), ("kwmVerbDomains", 13), ("entityClusters", 16),
         ("capabilityDomains", 12), ("cognitionAxes", 4),
         ("computationalMechanisms", 12), ("fiveWayAccounting", 5),
+        ("sweDomains", 20), ("fitnessFunctions", 12), ("bioCoherenceLaws", 4),
+        ("icmLayers", 5), ("icmForms", 5),
     ]
     for k, mn in expected_mins:
         if s.get(k, 0) < mn:

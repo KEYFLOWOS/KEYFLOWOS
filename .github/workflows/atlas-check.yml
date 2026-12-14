@@ -50,6 +50,7 @@ jobs:
           python3 tools/mutation_check.py --check
           python3 tools/lc_content_sample.py --check
           python3 tests/test_lc_d54.py
+          python3 tests/test_lc_d56.py
           python3 -m unittest tests/test_mutation_check.py tests/test_atlas_controls.py tests/test_lc_living_loop_e2e.py tests/test_pr_merge_gate.py -v
       - name: Living Constitution live-block currency status (auto-healed by lc-auto-sync)
         run: python3 tools/lc_sync.py --check || echo "::warning::LC live blocks awaiting lc-auto-sync.yml commit"

@@ -285,14 +285,22 @@ def render_c07_live_block() -> str:
     dep = st["v1_depthCertified"]
     frozen = st.get("depthFrozen") or []
     dep_ids = st.get("depthCertifiedIds") or []
-    replayed = st.get("ledgersReplayed", 0)
+    replayed_raw = st.get("ledgersReplayed", 0)
+    if isinstance(replayed_raw, list):
+        replayed_disp = (
+            f"`{len(replayed_raw)}` (latest: `{replayed_raw[-1]}`)"
+            if replayed_raw
+            else "`0`"
+        )
+    else:
+        replayed_disp = f"`{replayed_raw}`"
     ok = st.get("checks", {}).get("ok", False)
     frozen_desc = ", ".join(f"`{x['id']}` ({x['freezeLedger']})" for x in frozen) if frozen else "none"
     dep_ids_disp = ", ".join(f"`{x}`" for x in dep_ids) if dep_ids else "none"
     lines = [
         "<!-- LC-LIVE:BEGIN:ATLAS-STATE -->",
         f"### Live Workforce Atlas Telemetry (`state/ATLAS-STATE.json`, sha `{st_sha}`, auto-synced by `tools/lc_sync.py`) `[PROVEN]`",
-        f"- **Replay integrity:** `{replayed}` ledgers replayed in `ledgers/MANIFEST.json`; `checks.ok = {str(ok).lower()}` (`0` errors).",
+        f"- **Replay integrity:** {replayed_disp} ledgers replayed in `ledgers/MANIFEST.json`; `checks.ok = {str(ok).lower()}` (`0` errors).",
         f"- **Depth-certified IDs (`{len(dep_ids)}`):** {dep_ids_disp}.",
         f"- **Depth-frozen IDs (`LC-D28`, `{len(frozen)}`):** {frozen_desc}.",
         "",

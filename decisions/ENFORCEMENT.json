@@ -476,6 +476,16 @@
     "tests/test_lc_d55.py"
    ],
    "note": "LC-D55a: tools/global_alias_check.py deterministically validates the 202 GLOBAL Tier-A alias map against relevance.csv, globals.json, and state/ATLAS-STATE.json. LC-D55b: scope/V1-SCOPE-EXCLUSIONS.json + tools/lean_check.py refuse v1-excluded occupation 41-2012.00 (LC_D55B_V1_EXCLUDED_OCCUPATION) and enforce charter/air-tour scope boundary on 49-3011.00 (LC_D55B_V1_SCOPE_BOUNDARY_MISSING). LC-D55c: Section 6 correction sweep enforced by atlas_state.py supersedes checks + independent review. LC-D55d: tools/convertible_components.py --check enforces backward-mapped KEYFLOW OS convertible component catalog (research/RP-BACKWARD-CONVERSION/CONVERTIBLE-COMPONENTS.json + REPORT.md: 342+ dossiers, 40 reusable deterministic M01-M10 primitives, mandatory M11 llmJustification, zero excluded FUs in build queue). Verified by tests/test_lc_d55.py."
+  },
+  "AG-OWNER-DECISION-20261213-D56-r1": {
+   "enforcedBy": [
+    "tools/ontology.py",
+    "constitution/ONTOLOGY.json",
+    "constitution/chapters/C05-architecture-and-code.md",
+    "tests/test_lc_d56.py",
+    ".github/workflows/atlas-check.yml"
+   ],
+   "note": "LC-D56a/b/c/d: encodes the 20 SWE Domains, 12 Structural Fitness Functions, 4 Bio-Physical Self-Coherence Laws, and 12 Scalability Axes as Layer 7 (architecturalGenome) and ICM L0-L4 Context Engineering + 5 Structural Forms + Anti-Shelf R&D Disposition Law as Layer 8 (contextEngineering) in tools/ontology.py & constitution/ONTOLOGY.json (verified by tests/test_lc_d56.py and tools/ontology.py --check in CI); authorizes Parallel Multi-Lens R&D with explicit disposition tracking and immediate zero-bloat structural enforcement on origin/main via LC-D42."
   }
  }
 }

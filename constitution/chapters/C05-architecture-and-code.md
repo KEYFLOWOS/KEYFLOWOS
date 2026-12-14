@@ -373,3 +373,21 @@ All 100 operational journals written during the 21-day autonomous run of the `ar
   2. **Diagram presence ≠ operational understanding:** External services must connect end-to-end across **calling code → deployed resource → access policy → data ownership → failure/retry behavior → recovery evidence**, which is not uniformly verified.
   3. **Entry-point freshness & precedence discipline:** Stale `00-START-HERE.md` (Sept 17 checkpoint) coexisted alongside `/architecture/` and `/architecture/os/`, motivating explicit precedence and automated freshness checks (directly motivating `tools/lc_sync.py`).
 - **Five proposed dependability checks (`[TARGET]`):** Attach verified revision, evidence source, and confidence level to major map claims; distinguish generated ownership guesses from reviewed semantic ownership; extend external-service maps through deployment/permissions/recovery; feed relevant map sections and unresolved findings into every task; require architecture-affecting changes to account for map updates.
+
+---
+
+## C05.14 Software Engineering & Architectural Genome + ICM Context Engineering (`LC-D56`) `[LC]`
+
+Adopted via live owner decision **`LC-D56`** (`decisions/AG-OWNER-DECISION-20261213-D56-r1.json`, `2026-12-13`), compiled into **`constitution/ONTOLOGY.json`** Layers 7 (`architecturalGenome`) and 8 (`contextEngineering`), and validated in CI (`tests/test_lc_d56.py` + `tools/ontology.py --check`).
+
+- **Governing Law (`[LC]`):** *Use structure to guide intelligence (ICM), intelligence to resolve uncertainty (`M11`), and deterministic code to enforce everything that can be formally specified (`M01–M10` + 20 SWE Domains).*
+- **Layer 7 — Software Engineering & Architectural Genome (`LC-D56a`):**
+  - **20 Software Engineering Domains (`SWE:D01..D20`):** Organisation, Modularity, Architecture, Relationships, Abstraction, Data, Logic, State, Communication, Execution, Scalability, Performance, Reliability, Security, Validation, Testing, Observability, Evolution, Governance, Intelligence.
+  - **12 Constitutional Structural Fitness Functions (`FIT:01..12`):** Automated CI/runtime enforcement covering zero circular dependencies (`ARCH-DAG-02` shrink-only ratchet over live `apps/server/src/modules/`), domain isolation, default-deny access & RLS, valid state/Decimal constraints, idempotent execution, documented interfaces, contract compatibility, immutable traceability, conflict-free agent writes, non-vacuous evaluation & negative controls, monotonic architectural health ratchets (`RR-ARCH-SCAN-CI`), and mandatory merge/human-only production deploy gates (`D-239`/`D-240`).
+  - **4 Bio-Physical Self-Coherence Laws (`COHERE:DNA`, `COHERE:CIRCUIT`, `COHERE:OPTICS`, `COHERE:HOMEOSTASIS`):** Immutable canonical genome + O(1) lazy epigenetic loading; insulated unidirectional DAG + millisecond zero-AI reflexes (`M01–M10`) + Action Boundary fuses; phase-locked Single Source of Truth + O(1) compiled `SYSTEM-GRAPH.json`; and live cybernetic proprioception (`/admin/ops`) + immune negative controls.
+  - **12 Scalability Axes:** Computational, Data, Functional, Structural, Organisational, Agentic, Industrial, Geographic, Cognitive, Operational, Economic, Temporal.
+- **Layer 8 — Context Engineering & Information Architecture (`LC-D56b`, ICM `arXiv:2603.16021` extended):**
+  - **5 ICM Layers (`ICM:L0..L4`):** `L0` Identity, `L1` O(1) Routing, `L2` Validated Stage Contracts, `L3` Progressive-Disclosure References, `L4` Typed Hash-Verified Working Artifacts — extended beyond folder conventions with executable constitutional enforcement, parallel lane coordination, and automated recovery.
+  - **5 Recursive Structural Forms (`ICM-FORM:*`):** Pipeline, Umbrella, Record Library, Knowledge Bundle, Context Map.
+- **Anti-Shelf R&D Disposition Law (`LC-D56c`):** Every Multi-Lens R&D proposal (across Medicine/Biology/Neuroscience, Physics/Electrical/Optics, Economics, Civilization/Governance, Psychology/Cognitive Load, and ICM/Compilers — including all 60 existing `C08.13` files) must carry an explicit disposition (`ALREADY_IN_CODE | PROMOTE_TO_CODE_NOW | DEFERRED_POST_V1 | METAPHOR_ONLY`) so valid engineering mechanisms never silently remain uncoded.
+
