@@ -1,11 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
-import { BadRequestException, UnprocessableEntityException } from '@nestjs/common';
+import { BadRequestException, ForbiddenException, UnprocessableEntityException } from '@nestjs/common';
 import { ReusableCapabilitiesController } from './reusable-capabilities.controller';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 import { CrmTimelineService } from '../crm/crm-timeline.service';
 
 describe('LC-D57 Stage 2B: ReusableCapabilitiesController & live CRM Non-PHI enforcement', () => {
-  it('lists and activates D-388 industry archetype packs and locks NON_PHI_PRACTICE mode fail-safe', async () => {
+  it('lists and activates D-388 industry archetype packs and locks NON_PHI_PRACTICE mode fail-safe (enforcing D-11 OWNER check)', async () => {
     const updateMock = vi.fn(async () => ({ id: 'biz_1' }));
     const prisma = {
       client: {
@@ -16,25 +16,42 @@ describe('LC-D57 Stage 2B: ReusableCapabilitiesController & live CRM Non-PHI enf
           })),
           update: updateMock,
         },
+        membership: {
+          findUnique: vi.fn(async (args: { where: { userId_businessId: { userId: string } } }) =>
+            args.where.userId_businessId.userId === 'owner_1' ? { role: 'OWNER' } : { role: 'STAFF' },
+          ),
+        },
       },
     };
     const nonPhi = new NonPhiBoundaryService();
     const ctrl = new ReusableCapabilitiesController(prisma as never, nonPhi);
+    const ownerReq = { user: { id: 'owner_1', role: 'USER' } };
+    const staffReq = { user: { id: 'staff_1', role: 'USER' } };
 
     const listed = await ctrl.listArchetypes('biz_1');
     expect(listed.activeComplianceMode).toBe('NON_PHI_PRACTICE');
     expect(listed.packs.length).toBeGreaterThanOrEqual(11);
 
+    // Negative control (D-11): non-owner staff member must be refused 403 before mutating Business
+    await expect(
+      ctrl.activateArchetype('biz_1', { packId: 'clinic_operations_non_phi' }, staffReq),
+    ).rejects.toThrow(ForbiddenException);
+    expect(updateMock).not.toHaveBeenCalled();
+
     // Attempting to downgrade a NON_PHI_PRACTICE pack to STANDARD must still stay NON_PHI_PRACTICE
-    const activated = await ctrl.activateArchetype('biz_1', {
-      packId: 'clinic_operations_non_phi',
-      complianceMode: 'STANDARD',
-    });
+    const activated = await ctrl.activateArchetype(
+      'biz_1',
+      {
+        packId: 'clinic_operations_non_phi',
+        complianceMode: 'STANDARD',
+      },
+      ownerReq,
+    );
     expect(activated.complianceMode).toBe('NON_PHI_PRACTICE');
     expect(updateMock).toHaveBeenCalledTimes(1);
 
     await expect(
-      ctrl.activateArchetype('biz_1', { packId: 'nonexistent_pack' }),
+      ctrl.activateArchetype('biz_1', { packId: 'nonexistent_pack' }, ownerReq),
     ).rejects.toThrow(BadRequestException);
   });
 
