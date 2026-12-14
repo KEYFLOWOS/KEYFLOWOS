@@ -5,3 +5,5 @@ export * from './state-machine';
 export * from './policy-engine';
 export * from './monte-carlo';
 export * from './property-runner';
+export * from './circuit-breaker';
+export * from './saga-outbox';

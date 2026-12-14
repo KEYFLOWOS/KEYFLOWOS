@@ -124,11 +124,13 @@ describe('Computational Capability Atlas (CCA) — Plan & Enforcement Gate', () 
 
   it('every deterministic engine in packages/shared/src/deterministic/ stays zero-dependency and zero-AI', () => {
     const expectedFiles = [
+      'circuit-breaker.ts',
       'constraint-scheduler.ts',
       'impact-graph.ts',
       'monte-carlo.ts',
       'policy-engine.ts',
       'property-runner.ts',
+      'saga-outbox.ts',
       'state-machine.ts',
       'stats-engine.ts',
       'index.ts',
