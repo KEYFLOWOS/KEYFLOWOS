@@ -1,0 +1,87 @@
+{
+  "schema": "peopleworks.lc.pilot-rollout-and-capabilities.v1",
+  "ownerDecision": "LC-D57",
+  "architecturalLaw": "D-388 (Configurable Capability Engines — zero vertical silos, zero tenant hardcoding)",
+  "nonPhiBoundaryLaw": "LC-D57c (Strict non-PHI enforcement for audiology & non-PHI clinic workspaces)",
+  "pilotWaves": [
+    {
+      "priority": 1,
+      "waveId": "PILOT-W1-HEALTH-OPS-NON-PHI",
+      "pilots": [
+        {
+          "slug": "med_domain",
+          "displayName": "Med Domain",
+          "phiAllowed": false,
+          "requiredEngines": ["CAP-NON-PHI-GUARD", "CAP-LOT-EXPIRY-UOM", "CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-CREDENTIALS-RESOURCES-COMMISSIONS", "CAP-SPLIT-PAYER-AND-DUES", "CAP-ARCHETYPE-PACKS"]
+        },
+        {
+          "slug": "caribbean_hearing_solutions",
+          "displayName": "Caribbean Hearing Solutions",
+          "phiAllowed": false,
+          "requiredEngines": ["CAP-NON-PHI-GUARD", "CAP-LOT-EXPIRY-UOM", "CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-CREDENTIALS-RESOURCES-COMMISSIONS", "CAP-SPLIT-PAYER-AND-DUES", "CAP-ARCHETYPE-PACKS"]
+        },
+        {
+          "slug": "clinic_ops_non_phi",
+          "displayName": "Doctors' Offices / Clinics (Non-PHI)",
+          "phiAllowed": false,
+          "requiredEngines": ["CAP-NON-PHI-GUARD", "CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-CREDENTIALS-RESOURCES-COMMISSIONS", "CAP-SPLIT-PAYER-AND-DUES", "CAP-ARCHETYPE-PACKS"]
+        }
+      ]
+    },
+    {
+      "priority": 2,
+      "waveId": "PILOT-W2-FIELD-HVAC",
+      "pilots": [
+        {
+          "slug": "continental_hvac",
+          "displayName": "Continental HVAC",
+          "phiAllowed": false,
+          "requiredEngines": ["CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-CREDENTIALS-RESOURCES-COMMISSIONS", "CAP-LOT-EXPIRY-UOM", "CAP-SPLIT-PAYER-AND-DUES", "CAP-ARCHETYPE-PACKS"]
+        }
+      ]
+    },
+    {
+      "priority": 3,
+      "waveId": "PILOT-W3-SALON",
+      "pilots": [
+        {
+          "slug": "hair_by_jill",
+          "displayName": "Hair by Jill",
+          "phiAllowed": false,
+          "requiredEngines": ["CAP-CREDENTIALS-RESOURCES-COMMISSIONS", "CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-LOT-EXPIRY-UOM", "CAP-ARCHETYPE-PACKS"]
+        }
+      ]
+    },
+    {
+      "priority": 4,
+      "waveId": "PILOT-W4-MEDICAL-ASSOCIATION",
+      "pilots": [
+        {
+          "slug": "caoh",
+          "displayName": "Caribbean Association for Oncology and Hematology (CAOH)",
+          "phiAllowed": false,
+          "requiredEngines": ["CAP-NON-PHI-GUARD", "CAP-SPLIT-PAYER-AND-DUES", "CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-CREDENTIALS-RESOURCES-COMMISSIONS", "CAP-ARCHETYPE-PACKS"]
+        }
+      ]
+    },
+    {
+      "priority": 5,
+      "waveId": "PILOT-W5-ALL-ELSE",
+      "pilots": [
+        { "slug": "hardware_store", "displayName": "Hardware Stores", "phiAllowed": false, "requiredEngines": ["CAP-LOT-EXPIRY-UOM", "CAP-SPLIT-PAYER-AND-DUES", "CAP-ARCHETYPE-PACKS"] },
+        { "slug": "grocery_retail", "displayName": "Groceries", "phiAllowed": false, "requiredEngines": ["CAP-LOT-EXPIRY-UOM", "CAP-ARCHETYPE-PACKS"] },
+        { "slug": "school_academy", "displayName": "Schools", "phiAllowed": false, "requiredEngines": ["CAP-CREDENTIALS-RESOURCES-COMMISSIONS", "CAP-SPLIT-PAYER-AND-DUES", "CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-ARCHETYPE-PACKS"] },
+        { "slug": "accounting_finance", "displayName": "Accounting & Finance", "phiAllowed": false, "requiredEngines": ["CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-SPLIT-PAYER-AND-DUES", "CAP-ARCHETYPE-PACKS"] },
+        { "slug": "insurance_agency", "displayName": "Insurance", "phiAllowed": false, "requiredEngines": ["CAP-CREDENTIALS-RESOURCES-COMMISSIONS", "CAP-SPLIT-PAYER-AND-DUES", "CAP-RECALL-AND-MAINTENANCE-CADENCE", "CAP-ARCHETYPE-PACKS"] }
+      ]
+    }
+  ],
+  "reusableEngines": [
+    "CAP-NON-PHI-GUARD",
+    "CAP-RECALL-AND-MAINTENANCE-CADENCE",
+    "CAP-CREDENTIALS-RESOURCES-COMMISSIONS",
+    "CAP-SPLIT-PAYER-AND-DUES",
+    "CAP-LOT-EXPIRY-UOM",
+    "CAP-ARCHETYPE-PACKS"
+  ]
+}

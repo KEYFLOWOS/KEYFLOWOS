@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Antigravity",
+ "timestampUtc": "2026-12-14T02:16:00Z",
+ "recordedBy": "Antigravity, in a live session with the owner (not by an unattended run)",
+ "decisionId": "AG-OWNER-DECISION-20261214-D57-r1",
+ "alias": "LC-D57",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-14 America/Port_of_Spain (live, after Stage 1 completion & pilot prioritization)",
+   "verbatim": "The pilots that we need to ensure are: med domain, caribbean hearing solutions and doctors offices/clinics without patieny health data. Then CONTINENTAL HVAC then hair by jill then Caribvean assoxiation for oncology and hematology (CAOH) then all else. Rememever we should be creating reuasable caapbikty",
+   "question": "Which pilot verticals should be prioritized first with our shared universal capability engines once Stage 1 drains?"
+  }
+ ],
+ "basis": "D-388 Configurable Capability Engines + LC-D56 + origin/main (Stage 1 PRs #595-#614)",
+ "decision": {
+  "LC-D57a": "Locked Pilot Rollout Priority Order: (1) Med Domain + Caribbean Hearing Solutions + Doctors' Offices/Clinics WITHOUT patient health data (strict non-PHI operational scope), (2) Continental HVAC, (3) Hair by Jill, (4) Caribbean Association for Oncology and Hematology (CAOH), (5) All remaining verticals (Hardware Stores, Groceries, Schools, Accounting & Finance, Insurance).",
+  "LC-D57b": "Strict Reusable Capability Mandate (D-388): Zero vertical-specific code silos or tenant hardcoding. All pilot capabilities must be built as reusable horizontal engines in @keyflow/shared and apps/server/src/modules/ and activated via declarative industry archetype packs.",
+  "LC-D57c": "Strict Non-PHI Boundary Law (CAP-NON-PHI-GUARD): Workspaces operating as Caribbean Hearing Solutions or non-PHI Doctors' Offices/Clinics MUST enforce a code-level non-PHI compliance boundary blocking clinical/PHI payload storage (diagnoses/ICD codes, lab/audiogram clinical readings, prescriptions/dosages, MRNs, SOAP clinical notes) with auditable refusal.",
+  "LC-D57d": "Six Reusable Horizontal Capability Engines (Stage 2 Build Queue): (E1) CAP-NON-PHI-GUARD compliance boundary, (E2) CAP-RECALL-AND-MAINTENANCE-CADENCE deterministic recall/PM/calibration/rebooking/renewal engine, (E3) CAP-CREDENTIALS-RESOURCES-COMMISSIONS staff license expiry gate + room/booth/chair/van scheduling + exact minor-unit commission splits, (E4) CAP-SPLIT-PAYER-AND-DUES exact minor-unit split-payer billing (insurer/corporate + co-pay) + association dues/committees/CME certificates, (E5) CAP-LOT-EXPIRY-UOM FEFO batch/lot/expiry + unit-of-measure conversion engine, and (E6) CAP-ARCHETYPE-PACKS declarative zero-code activation packs."
+ }
+}

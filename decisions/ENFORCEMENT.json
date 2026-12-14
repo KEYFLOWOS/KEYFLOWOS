@@ -486,6 +486,13 @@
     ".github/workflows/atlas-check.yml"
    ],
    "note": "LC-D56a/b/c/d: encodes the 20 SWE Domains, 12 Structural Fitness Functions, 4 Bio-Physical Self-Coherence Laws, and 12 Scalability Axes as Layer 7 (architecturalGenome) and ICM L0-L4 Context Engineering + 5 Structural Forms + Anti-Shelf R&D Disposition Law as Layer 8 (contextEngineering) in tools/ontology.py & constitution/ONTOLOGY.json (verified by tests/test_lc_d56.py and tools/ontology.py --check in CI); authorizes Parallel Multi-Lens R&D with explicit disposition tracking and immediate zero-bloat structural enforcement on origin/main via LC-D42."
+  },
+  "AG-OWNER-DECISION-20261214-D57-r1": {
+   "enforcedBy": [
+    "scope/PILOT-ROLLOUT-AND-CAPABILITIES.json",
+    "tests/test_lc_d57.py"
+   ],
+   "note": "LC-D57a/b/c/d: locks pilot rollout order (1: Med Domain + Caribbean Hearing Solutions + Non-PHI Doctors' Offices/Clinics, 2: Continental HVAC, 3: Hair by Jill, 4: CAOH, 5: All Else), enforces strict non-PHI boundary law (CAP-NON-PHI-GUARD) on audiology/clinic workspaces, and mandates D-388 reusable horizontal capability engines (E1-E6) with zero vertical silos or tenant hardcoding. Verified by tests/test_lc_d57.py."
   }
  }
 }
