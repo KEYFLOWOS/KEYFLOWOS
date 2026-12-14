@@ -93,6 +93,20 @@ export interface BlockersData {
   items: string[];
 }
 
+export interface RuntimePostureData {
+  keySafeMode: boolean;
+  keyDisabled: boolean;
+  keyCronsDisabled: boolean;
+  schedulersDisabled: boolean;
+  errorTotals: {
+    http: number;
+    background: number;
+    boot: number;
+    other: number;
+    total: number;
+  };
+}
+
 export interface OpsConsoleSnapshot {
   readOnly: true;
   generatedAt: string;
@@ -105,6 +119,7 @@ export interface OpsConsoleSnapshot {
   openPrs: OpsSection<OpenPrsData>;
   controlRoom: OpsSection<ControlRoomData>;
   blockers: OpsSection<BlockersData>;
+  runtimePosture?: OpsSection<RuntimePostureData>;
 }
 
 function StatusBadge({ status }: { status: OpsSectionStatus }) {
@@ -491,6 +506,57 @@ export default function AdminOpsConsolePage() {
               <SectionMeta section={snapshot.controlRoom} />
             </section>
           </div>
+
+          {snapshot.runtimePosture && (
+            <section className="rounded-2xl border border-border/70 bg-slate-950/60 p-5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="flex items-center gap-2 text-sm font-semibold">
+                  <Lock className="w-4 h-4 text-primary" />
+                  Runtime Posture (Proprioception)
+                </h2>
+                <StatusBadge status={snapshot.runtimePosture.status} />
+              </div>
+              {snapshot.runtimePosture.data ? (
+                <div className="mt-4 grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                    <div className="text-[11px] text-muted-foreground">KEY Safe Mode</div>
+                    <div className="mt-1 font-semibold">
+                      {snapshot.runtimePosture.data.keySafeMode ? "ACTIVE (Tier ≥ 2 held)" : "Normal"}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                    <div className="text-[11px] text-muted-foreground">KEY Kill Switch</div>
+                    <div className="mt-1 font-semibold">
+                      {snapshot.runtimePosture.data.keyDisabled ? "DISABLED" : "Enabled"}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                    <div className="text-[11px] text-muted-foreground">KEY Crons</div>
+                    <div className="mt-1 font-semibold">
+                      {snapshot.runtimePosture.data.keyCronsDisabled ? "Paused" : "Active"}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                    <div className="text-[11px] text-muted-foreground">Schedulers</div>
+                    <div className="mt-1 font-semibold">
+                      {snapshot.runtimePosture.data.schedulersDisabled ? "Paused" : "Active"}
+                    </div>
+                  </div>
+                  <div className="rounded-xl border border-border/60 bg-slate-900/50 p-3">
+                    <div className="text-[11px] text-muted-foreground">Runtime Errors</div>
+                    <div className="mt-1 font-semibold">
+                      {snapshot.runtimePosture.data.errorTotals.total} total (
+                      {snapshot.runtimePosture.data.errorTotals.http} http ·{" "}
+                      {snapshot.runtimePosture.data.errorTotals.background} bg)
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <p className="mt-3 text-xs text-muted-foreground">Runtime posture unavailable.</p>
+              )}
+              <SectionMeta section={snapshot.runtimePosture} />
+            </section>
+          )}
         </>
       )}
     </div>

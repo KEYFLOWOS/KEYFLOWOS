@@ -2,6 +2,13 @@ import { Inject, Injectable, Optional } from '@nestjs/common';
 import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
+import {
+  keyCronsDisabled,
+  keyDisabled,
+  keySafeModeActive,
+  schedulersDisabled,
+} from '../../core/config/env';
+import { errorRegistry } from '../../core/observability/error-registry';
 
 export const OPS_CONSOLE_OPTIONS = Symbol('OPS_CONSOLE_OPTIONS');
 
@@ -72,6 +79,20 @@ export interface BlockersData {
   items: string[];
 }
 
+export interface RuntimePostureData {
+  keySafeMode: boolean;
+  keyDisabled: boolean;
+  keyCronsDisabled: boolean;
+  schedulersDisabled: boolean;
+  errorTotals: {
+    http: number;
+    background: number;
+    boot: number;
+    other: number;
+    total: number;
+  };
+}
+
 export interface OpsConsoleSnapshot {
   readOnly: true;
   generatedAt: string;
@@ -84,6 +105,7 @@ export interface OpsConsoleSnapshot {
   openPrs: OpsSection<OpenPrsData>;
   controlRoom: OpsSection<ControlRoomData>;
   blockers: OpsSection<BlockersData>;
+  runtimePosture?: OpsSection<RuntimePostureData>;
 }
 
 export interface AdminOpsConsoleOptions {
@@ -374,6 +396,8 @@ export class AdminOpsConsoleService {
       this.fetchControlRoom(gh, fetchedAt),
     ]);
 
+    const runtimePosture = this.readRuntimePosture(fetchedAt);
+
     return {
       readOnly: true,
       generatedAt: fetchedAt,
@@ -386,6 +410,35 @@ export class AdminOpsConsoleService {
       openPrs,
       controlRoom,
       blockers,
+      runtimePosture,
+    };
+  }
+
+  private readRuntimePosture(fetchedAt: string): OpsSection<RuntimePostureData> {
+    const errSnap = errorRegistry.snapshot(0);
+    const total =
+      errSnap.bySource.http +
+      errSnap.bySource.background +
+      errSnap.bySource.boot +
+      errSnap.bySource.other;
+    return {
+      status: 'ok',
+      source: 'runtime:env+errorRegistry',
+      fetchedAt,
+      sourceTimestamp: fetchedAt,
+      data: {
+        keySafeMode: keySafeModeActive(),
+        keyDisabled: keyDisabled(),
+        keyCronsDisabled: keyCronsDisabled(),
+        schedulersDisabled: schedulersDisabled(),
+        errorTotals: {
+          http: errSnap.bySource.http,
+          background: errSnap.bySource.background,
+          boot: errSnap.bySource.boot,
+          other: errSnap.bySource.other,
+          total,
+        },
+      },
     };
   }
 
