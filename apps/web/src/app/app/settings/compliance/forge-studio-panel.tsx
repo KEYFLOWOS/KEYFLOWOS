@@ -61,31 +61,60 @@ export function ForgeStudioPanel({ businessId }: { businessId: string | null }) 
   const [compiled, setCompiled] = useState<ForgeCompiledResponse | null>(null);
   const [busy, setBusy] = useState(false);
 
+  const fetchForgeData = useCallback(async () => {
+    if (!businessId) return null;
+    const [tplRes, savedRes] = await Promise.all([
+      apiGet<{ templates: ForgeBlueprintTemplate[] }>(`/businesses/${businessId}/forge/templates`),
+      apiGet<{ blueprints: SavedBlueprintItem[] }>(`/businesses/${businessId}/forge/blueprints`),
+    ]);
+    return {
+      templates: tplRes.data?.templates ?? [],
+      blueprints: savedRes.data?.blueprints ?? [],
+    };
+  }, [businessId]);
+
   const loadForge = useCallback(async () => {
     if (!businessId) return;
     try {
-      const [tplRes, savedRes] = await Promise.all([
-        apiGet<{ templates: ForgeBlueprintTemplate[] }>(`/businesses/${businessId}/forge/templates`),
-        apiGet<{ blueprints: SavedBlueprintItem[] }>(`/businesses/${businessId}/forge/blueprints`),
-      ]);
-      if (tplRes.data?.templates?.length) {
-        setTemplates(tplRes.data.templates);
-        const first = tplRes.data.templates[0];
+      const next = await fetchForgeData();
+      if (!next) return;
+      if (next.templates.length) {
+        setTemplates(next.templates);
+        const first = next.templates[0];
         setModuleName(first.moduleName);
         setTableName(first.tableName);
         setMode(first.mode);
       }
-      if (savedRes.data?.blueprints) {
-        setSaved(savedRes.data.blueprints);
-      }
+      setSaved(next.blueprints);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to load Forge templates");
     }
-  }, [businessId]);
+  }, [businessId, fetchForgeData]);
 
   useEffect(() => {
-    void loadForge();
-  }, [loadForge]);
+    if (!businessId) return;
+    let cancelled = false;
+    fetchForgeData()
+      .then((next) => {
+        if (cancelled || !next) return;
+        if (next.templates.length) {
+          setTemplates(next.templates);
+          const first = next.templates[0];
+          setModuleName(first.moduleName);
+          setTableName(first.tableName);
+          setMode(first.mode);
+        }
+        setSaved(next.blueprints);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          toast.error(err instanceof Error ? err.message : "Failed to load Forge templates");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, fetchForgeData]);
 
   if (!businessId) return null;
 
