@@ -1,0 +1,91 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261214T230851Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-14T23:08:51Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261214-r104.md",
+      "sha256": "3154ba968e5946f5ca7d3755990bc6e597e2857daac6f6b32818022ec59146c5",
+      "driveId": "1hIy8p5MOSnbUS8907Qx-h0guBv1e-INY"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261214-r131.md",
+      "sha256": "cd8c0f03047c2366d48689f5ce3d2cca81b101fe3b59a4d35b654fc0ae5c1410",
+      "driveId": "1DnBm2yrh-7od-h8vP9DzHF0ZUor6Cy6p"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261214-r159.json",
+      "sha256": "251e60a7e108be0d30b247f285097feb322fe82c981dfff677687baf69ea8e39",
+      "driveId": "14vjA2Va5JBxpX527F48tM0NphXzRrKYe"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "651dcf529a79f6a7bf8f5a4bc1ff425239a9c220364bd23fff7ef3882d010cbd"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "e05612f3e50e2537f1ee4413b52b725e47e4c3f2eb023cca46e0bf5073cdd307"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "04358c5a43863cbba8e82ffb9465f1f40279179ee751b959bd02557eefe7a7ff"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "c972425ab8f602ba307e4e21f44b60d807bc223f1d445bc7c12e642633f222e1"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "587054310f1b880dc6186f93fbef640b0ad48fa591400e3110138d10798fd5a3"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "bb111e242040e628657a0d62b7d67f9ce70fadaee88f90bd4fba2e0b2f251e77"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "23c3a2e96ec7ba5dbc6c2aeb24ad9cb531f70234cd2735affe50d76b47af5b4a"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "799e054c1ea3e1fd68a6274b3eeac001f0a0db2aaf2f6a5a133d4c31f07a966d"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "6dc6a70fd7b045d1115267fff66caf7cf0b81205291e33206af8adde41bf7ce5"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "bf57a9b4b4d123f52d72079c58030f0f6b8042992603cf8482c93e7e86006617"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "391e0a958848b88caedfc25eb63ee57f0747bbe566a8ee0a7f91ed79fa4dbf7c"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "3eac1fa2e108b2fbcc67c4d26cb60b25a17d5a2d253439ec5cc635d5d4eb3854"
+    },
+    {
+      "file": "constitution/verification/AG-PR-MERGE-625-20261214T224511Z.json",
+      "sha256": "1e923ca61ebc4576fa893aa397b760a0c122e0c0ebaa027b5f3684317a18986a"
+    },
+    {
+      "file": "runs/Antigravity/20261214T221338Z.json",
+      "sha256": "f002eee40ffac079c1e8f5e95731c64df45a94acf1cde688a13d6be945b2731a"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261214T221338Z-001.json",
+      "sha256": "f274f2785454f913f6dddb1355329b56486cb959a1f63411a8ca35d534f645e7"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@8dad265a2: inbox CL=221 (0 new, matches outbox/CL-OUTBOX.json, 0 new Claude Drive files), CG=341 (0 new above cursor in CG-OUTBOX-20261214T221426Z.json; verified CG-RUN-20261214T221426Z.json; 0 OWNER_DIRECTIVE, 0 open AG reviews). Legacy items (B011-B019, P003-r1, D7, D8 v3) verified closed without duplicate action. Observed origin/main advanced dd0a9cc1f->b570f151c (PR #625 MERGED 23:02:06Z w/ AG-PR-MERGE-625-20261214T224511Z.json at 0c354026b, resolving prior [OPEN] discrepancy; #626-#637 & #379..#310 OPEN; ro, 0 .md drift, 21/21 deltas closed, LC_SYNC_OK). Full CI green (atlas_state 0 err, check_orchestration 0 fail, 121/121 test_orchestration, test_lc_d54..d61, 10/10 mutation_check, 202/202 global_alias_check, convertible_components 343/5018/40, evals dev 114 PASS [v2]); v1 705/2211, v2 817/2666, d21 (1 frz), l367; published r104/r131/r159; D8 BLOCKED (b958508c, selfCalibrated=false).",
+  "needsAck": false
+}
