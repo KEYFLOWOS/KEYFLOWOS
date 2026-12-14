@@ -613,7 +613,9 @@ describe('MEM-SEMANTIC-SIGHT (D-234, D-257): semantic memory reaches a reader on
       const base = { businessId: ID.biz, entityType: 'contact', entityId: `${P}ct_stale`, type: 'summary', sourceModule: 'key_inbox', confidence: 0.9 };
       await temporalMemory.createMemory({ ...base, content: `${REV} 3 settled this week`, sourceEventIds: pay });
       await temporalMemory.createMemory({ ...base, content: `${okMarker(7)} quiet this week`, sourceEventIds: inbox });
-      expect(await db.aiMemoryEmbedding.count({ where: { businessId: ID.biz, sourceType: 'temporal_memory' } }), 'premise: both copies stay').toBe(2);
+      // MEM-TEMPORAL-EMBED-DEDUP (LC-D56 Lens 1): rewriting a temporal_memory summary in place
+      // now atomically replaces its prior semantic_memory copy instead of leaking a stale duplicate.
+      expect(await db.aiMemoryEmbedding.count({ where: { businessId: ID.biz, sourceType: 'temporal_memory' } }), 'premise: deduped to 1 current copy').toBe(1);
       for (const reader of ['owner', 'revenue', 'blind'] as Reader[]) {
         const hits = (await searchFor(reader, 50)).join('\n').toLowerCase();
         expect(hits, `${reader}: the stale copy`).not.toContain(REV);

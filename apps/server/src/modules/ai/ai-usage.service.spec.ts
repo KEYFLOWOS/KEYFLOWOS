@@ -918,6 +918,44 @@ describe('AiUsageService', () => {
       expect(summary.overageCost).toBe(0);
       expect(summary.creditsRemaining).toBe(-1);
     });
+
+    it('filters billable: true for credit allowance and aligns period with subscription currentPeriodStart/End (L4-P1 / F229-F230)', async () => {
+      const subStart = new Date('2026-11-15T00:00:00.000Z');
+      const subEnd = new Date('2026-12-15T00:00:00.000Z');
+      mockSubscriptionsService.getActiveSubscription.mockResolvedValue({
+        plan: 'FLOW',
+        status: 'ACTIVE',
+        limits: { aiCreditsPerMonth: 100 },
+        subscription: {
+          currency: 'USD',
+          priceMonthly: 30,
+          currentPeriodStart: subStart,
+          currentPeriodEnd: subEnd,
+        },
+      });
+      mockPrismaClient.aiUsageLog.aggregate
+        .mockResolvedValueOnce({ _sum: { creditsUsed: 25, estimatedCost: 0.02 } })
+        .mockResolvedValueOnce({ _sum: { estimatedCost: 0.14 } });
+      mockPrismaClient.aiUsageLog.groupBy.mockResolvedValue([]);
+      mockGateway.getBudgetStatus.mockRejectedValue(new Error('not configured'));
+
+      const summary = await service.getUsageSummary('biz-1');
+
+      expect(summary.periodStart.toISOString()).toBe(subStart.toISOString());
+      expect(summary.periodEnd.toISOString()).toBe(subEnd.toISOString());
+      expect(summary.creditsUsed).toBe(25);
+      expect(summary.totalEstimatedCost).toBe(0.14);
+      expect(mockPrismaClient.aiUsageLog.aggregate).toHaveBeenNthCalledWith(
+        1,
+        expect.objectContaining({
+          where: expect.objectContaining({
+            businessId: 'biz-1',
+            billable: true,
+            createdAt: { gte: subStart },
+          }),
+        }),
+      );
+    });
   });
 });
 

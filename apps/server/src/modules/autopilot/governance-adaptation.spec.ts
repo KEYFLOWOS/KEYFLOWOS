@@ -79,12 +79,18 @@ describe('acting is not the same as being approved', () => {
     expect(updates).toEqual([]);
   });
 
-  it('DOES promote when enough real people actually approved', async () => {
+  it('NEVER auto-promotes maxAutoTier even when 20 real people approved (D-336 / OQ-33)', async () => {
     const { updates, instance } = makeInstance(tasks({ COMPLETED: 20 }));
     await adapt(instance);
 
-    expect(updates).toHaveLength(1);
-    expect(updates[0].maxAutoTier).toBe(2);
+    expect(updates).toEqual([]);
+    expect(instance.events.emit).toHaveBeenCalledWith(
+      'delegation_loop.trust_elevated',
+      expect.objectContaining({
+        recommendation: 'review_for_manual_promotion',
+        tierAdjusted: false,
+      }),
+    );
   });
 
   it('auto-executions cannot dilute a poor human record', async () => {

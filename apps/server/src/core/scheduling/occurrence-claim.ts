@@ -240,8 +240,8 @@ export const CRON_OCCURRENCE_CENSUS: Record<string, CronOccurrenceCensusEntry> =
     job: 'key-proactive-weekly-digests',
   },
   'src/modules/key-cortex/memory-consolidation.service.ts#scheduledConsolidation': {
-    mode: 'IDEMPOTENT',
-    reason: 'Covered by MEM-CONSOLIDATION-CHECKPOINT (D-257) per-business checkpointing; intentionally untouched here.',
+    mode: 'CLAIMED',
+    job: 'key-cortex-memory-consolidation',
   },
   'src/modules/risc/risc-retention.service.ts#scheduledPurgeExpiredEvents': {
     mode: 'IDEMPOTENT',

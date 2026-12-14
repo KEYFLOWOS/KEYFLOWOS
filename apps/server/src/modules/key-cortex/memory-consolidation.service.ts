@@ -2,11 +2,16 @@ import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { KeyCortexCircadianService } from './key-cortex-circadian.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { RedisService } from '../../core/redis/redis.service';
+import { claimOccurrence, occurrenceRedisKey } from '../../core/scheduling/occurrence-claim';
 import { runForTenant } from '../../core/tenant/tenant-context';
 import { keyCronsDisabled } from '../../core/config/env';
 import { deleteAiMemoriesWithCopies, upsertAiMemoryDroppingStaleCopies } from '../ai/ai-memory.service';
 import { classifyAiMemoryWrite, modulesFromIdentifiers } from '../ai/memory-classification';
 import { AI_MEMORY_COPY_SOURCE_TYPE, SemanticMemoryService } from '../ai/semantic-memory.service';
+
+const CONSOLIDATION_OCCURRENCE_JOB = 'key-cortex-memory-consolidation';
+const CONSOLIDATION_CLAIM_TTL_MS = 24 * 60 * 60 * 1000;
 
 /** The AiMemory rows promotion writes: category, key prefix and source. */
 const PROMOTED_CATEGORY = 'learning';
@@ -56,8 +61,6 @@ function promotedRowOfCopy(content: string): { key: string; value: string } | nu
  * Nightly-style memory consolidation job.
  *
  * Foundation implementation:
- *  - Decays old low-confidence memories.
- *  - Resolves conflicts by confidence/recency.
  *  - Promotes high-confidence facts into structured AiMemory: only facts that
  *    belong to no member (W11-MEMORY-PROMOTE-SCOPE), withdrawing any an earlier
  *    run promoted from a member's own row, with their semantic copies.
@@ -70,13 +73,9 @@ export class MemoryConsolidationService {
   private readonly logger = new Logger(MemoryConsolidationService.name);
 
   /**
-   * Businesses consolidated today, keyed by businessId -> local date.
-   *
-   * The sweep runs hourly and fires for any business currently in its own
-   * resting hours, so without this a tenant would be consolidated once an hour
-   * all night. In-memory is sufficient: a restart at worst repeats one night's
-   * consolidation, and every operation here is idempotent by construction —
-   * withdrawal, conflict resolution and promotion all converge.
+   * Local fallback guard when Redis is unavailable (single-process mode).
+   * Multi-replica and restart deduplication is enforced via `claimOccurrence`
+   * keyed by `(businessId, localDay)` (MEM-CONSOLIDATION-CHECKPOINT / LC-D56).
    */
   private readonly consolidatedOn = new Map<string, string>();
 
@@ -86,6 +85,7 @@ export class MemoryConsolidationService {
     // FU-MEMORY-COPIES-REWRITE review COR-V71I-3: copies a promoted row the door rewrote again (AiModule's, which
     // KeyCortexModule imports).
     @Optional() @Inject(SemanticMemoryService) private readonly semantic?: SemanticMemoryService,
+    @Optional() private readonly redis?: RedisService,
   ) {}
 
   /**
@@ -108,8 +108,8 @@ export class MemoryConsolidationService {
    * business in Trinidad — which is the opposite of resting.
    *
    * This makes no model calls. It is database work: withdrawing leaked member
-   * promotions, resolving contradictions, promoting what has held up (no age
-   * decay since P439, D-346). Consolidation during rest is the whole point of the arm.
+   * promotions and promoting what has held up (no age decay since P439, D-346).
+   * Consolidation during rest is the whole point of the arm.
    */
   @Cron(CronExpression.EVERY_HOUR)
   async scheduledConsolidation(now: Date = new Date()): Promise<void> {
@@ -130,6 +130,19 @@ export class MemoryConsolidationService {
       const localDay = this.localDayKey(timezone, now);
       if (this.consolidatedOn.get(business.id) === localDay) continue;
 
+      const safeBiz = business.id.replace(/[^A-Za-z0-9._-]/g, '_');
+      const occKey = `${safeBiz}.${localDay}`;
+      const claimed = await claimOccurrence(
+        this.redis,
+        'key-cortex-memory-consolidation',
+        occKey,
+        CONSOLIDATION_CLAIM_TTL_MS,
+      );
+      if (!claimed) {
+        this.consolidatedOn.set(business.id, localDay);
+        continue;
+      }
+
       try {
         const result = await runForTenant(business.id, () => this.run(business.id));
         this.consolidatedOn.set(business.id, localDay);
@@ -138,6 +151,13 @@ export class MemoryConsolidationService {
             `withdrawn ${result.withdrawn} (copies ${result.withdrawnCopies}), resolved ${result.conflictsResolved}`,
         );
       } catch (err: unknown) {
+        // Release the Redis occurrence claim on failure so the next hourly sweep
+        // can retry this tenant during the same local night.
+        if (this.redis && typeof this.redis.del === 'function') {
+          await this.redis
+            .del(occurrenceRedisKey(CONSOLIDATION_OCCURRENCE_JOB, occKey))
+            .catch(() => undefined);
+        }
         // One tenant failing must not stop the rest of the estate's night.
         this.logger.warn(
           `[consolidation] ${business.id} failed: ${err instanceof Error ? err.message : String(err)}`,
@@ -166,7 +186,9 @@ export class MemoryConsolidationService {
     const { rows: withdrawn, copies: withdrawnCopies } = await this.withdrawMemberPromotions(businessId);
     // P439 (D-346, memory Q9 (a)): no age decay. A cognition memory's confidence changes only on evidence (a user's
     // response, KeyCortexLearningService); age already ranks it lower in retrieval (read newest first; recency-weighted).
-    const conflictsResolved = await this.resolveConflicts(businessId);
+    // MEM-CONSOLIDATION-CHECKPOINT (LC-D56 Lens 1): AiMemory has @@unique([businessId, category, key]),
+    // so duplicate (category, key) conflict groups are structurally impossible; avoid an O(N) full-table scan.
+    const conflictsResolved = 0;
     const promoted = await this.promoteFacts(businessId);
 
     this.logger.log(
@@ -174,35 +196,6 @@ export class MemoryConsolidationService {
         `withdrawnCopies=${withdrawnCopies} conflicts=${conflictsResolved}`,
     );
     return { promoted, withdrawn, withdrawnCopies, conflictsResolved };
-  }
-
-  private async resolveConflicts(businessId: string): Promise<number> {
-    const memories = await this.prisma.client.aiMemory.findMany({
-      where: { businessId },
-    });
-
-    const groups = new Map<string, typeof memories>();
-    for (const m of memories) {
-      const key = `${m.category}:${m.key}`;
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key)!.push(m);
-    }
-
-    let resolved = 0;
-    for (const [, items] of groups) {
-      if (items.length <= 1) continue;
-      items.sort((a, b) => (b.confidence ?? 1) - (a.confidence ?? 1));
-      const winner = items[0];
-      for (const item of items.slice(1)) {
-        if ((item.confidence ?? 1) < (winner.confidence ?? 1) * 0.5) {
-          // W1F-MEMORY-COPIES: with its semantic copies. (ai_memories is unique on business, category and key, so a
-          // group holds one row today and this is not reached.)
-          const { rows } = await deleteAiMemoriesWithCopies(this.prisma, businessId, { id: item.id });
-          resolved += rows;
-        }
-      }
-    }
-    return resolved;
   }
 
   /**
