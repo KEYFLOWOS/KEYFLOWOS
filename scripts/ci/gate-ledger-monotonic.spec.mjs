@@ -65,14 +65,20 @@ function makeFixtureFiles(overrides = {}) {
         '\n';
     } else if (entries.every((e) => e.kind === 'md-rows')) {
       files[rel] = entries.map((e) => `${e.header}\n| --- |\n| stub |\n`).join('\n');
-    } else if (entries.every((e) => e.kind === 'json-array')) {
+    } else if (
+      entries.every(
+        (e) =>
+          e.kind === 'json-array' || e.kind === 'json-number' || e.kind === 'json-object-sum',
+      )
+    ) {
       const obj = {};
       for (const e of entries) {
-        // A dotted property is a nested path (ledger-sizes.mjs countJsonArray).
+        // A dotted property is a nested path (ledger-sizes.mjs lookupJsonProperty).
         const keys = e.property.split('.');
         let node = obj;
         for (const k of keys.slice(0, -1)) node = node[k] ??= {};
-        node[keys.at(-1)] = [];
+        node[keys.at(-1)] =
+          e.kind === 'json-number' ? 0 : e.kind === 'json-object-sum' ? {} : [];
       }
       files[rel] = `${JSON.stringify(obj, null, 2)}\n`;
     } else {

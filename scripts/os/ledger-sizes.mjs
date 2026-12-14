@@ -147,6 +147,11 @@ export const LEDGERS = [
   { name: 'constitution.off_http_unscoped_prisma', file: 'scripts/ci/off-http-tenant-context-baseline.json', property: 'unscopedOffHttpPrismaFiles', kind: 'json-array', direction: 'shrink' },
   { name: 'constitution.float_money_columns', file: 'scripts/ci/float-money-columns-baseline.json', property: 'floatMoneyColumns', kind: 'json-array', direction: 'shrink' },
   { name: 'constitution.unmigrated_mutating_flow_tools', file: 'scripts/ci/action-boundary-baseline.json', property: 'unmigratedMutatingFlowTools', kind: 'json-array', direction: 'shrink' },
+  // LC-D56 (Lens 2): Close silent-zero gap on inlineBodyControllerMaxCounts (240 inline @Body() sites) and enforce ARCH-DAG-02 circular SCC / bidirectional / forwardRef shrink-only ceilings.
+  { name: 'constitution.inline_body_controller_sites', file: 'scripts/ci/constitution-ratchet-baselines.json', property: 'inlineBodyControllerMaxCounts', kind: 'json-object-sum', direction: 'shrink' },
+  { name: 'arch.scc_max_size', file: 'scripts/ci/module-dag-baseline.json', property: 'maxSccSize', kind: 'json-number', direction: 'shrink' },
+  { name: 'arch.bidirectional_pairs', file: 'scripts/ci/module-dag-baseline.json', property: 'bidirectionalPairs', kind: 'json-number', direction: 'shrink' },
+  { name: 'arch.forward_ref_count', file: 'scripts/ci/module-dag-baseline.json', property: 'forwardRefCount', kind: 'json-number', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
@@ -167,12 +172,12 @@ function countMarkdownRows(src, header) {
   return count;
 }
 
-function countJsonArray(src, property, where) {
+function lookupJsonProperty(src, property) {
   const parsed = JSON.parse(src);
   if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
     throw new Error('JSON root is not an object');
   }
-  // A dotted property names a nested array ("known_violations.rule2"); each step must be an own key of an object.
+  // A dotted property names a nested path ("known_violations.rule2"); each step must be an own key of an object.
   let node = parsed;
   for (const key of property.split('.')) {
     if (!node || typeof node !== 'object' || Array.isArray(node) || !Object.prototype.hasOwnProperty.call(node, key)) {
@@ -180,7 +185,11 @@ function countJsonArray(src, property, where) {
     }
     node = node[key];
   }
-  const arr = node;
+  return node;
+}
+
+function countJsonArray(src, property, where) {
+  const arr = lookupJsonProperty(src, property);
   if (!Array.isArray(arr)) {
     throw new Error(`JSON property ${property} is not an array`);
   }
@@ -194,10 +203,35 @@ function countJsonArray(src, property, where) {
   ).length;
 }
 
+function readJsonNumber(src, property) {
+  const val = lookupJsonProperty(src, property);
+  if (typeof val !== 'number' || !Number.isFinite(val)) {
+    throw new Error(`JSON property ${property} is not a finite number`);
+  }
+  return val;
+}
+
+function sumJsonObjectValues(src, property) {
+  const obj = lookupJsonProperty(src, property);
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
+    throw new Error(`JSON property ${property} is not an object`);
+  }
+  let total = 0;
+  for (const [k, v] of Object.entries(obj)) {
+    if (typeof v !== 'number' || !Number.isFinite(v)) {
+      throw new Error(`JSON property ${property}.${k} is not a finite number`);
+    }
+    total += v;
+  }
+  return total;
+}
+
 function isAbsenceError(ledger, err) {
   const msg = err instanceof Error ? err.message : String(err);
   if (ledger.kind === 'md-rows') return msg.startsWith('table header not found:');
-  if (ledger.kind === 'json-array') return msg.startsWith('JSON property not found:');
+  if (ledger.kind === 'json-array' || ledger.kind === 'json-number' || ledger.kind === 'json-object-sum') {
+    return msg.startsWith('JSON property not found:');
+  }
   if (ledger.kind === 'workflow-max-warnings') {
     const script = ledger.script ?? 'lint';
     return msg === `expected exactly 1 active pnpm ${script} --max-warnings command for workspace "${ledger.workspace}", found 0`;
@@ -232,6 +266,10 @@ export function measure(readFile = (rel) => readFileSync(resolve(ROOT, rel), 'ut
         value = countMarkdownRows(src, l.header);
       } else if (l.kind === 'json-array') {
         value = countJsonArray(src, l.property, l.where);
+      } else if (l.kind === 'json-number') {
+        value = readJsonNumber(src, l.property);
+      } else if (l.kind === 'json-object-sum') {
+        value = sumJsonObjectValues(src, l.property);
       } else if (l.kind === 'workflow-max-warnings') {
         value = parseWorkflowMaxWarnings(src, l.workspace, l.script ?? 'lint');
       } else {
