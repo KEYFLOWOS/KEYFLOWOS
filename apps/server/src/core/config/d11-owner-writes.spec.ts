@@ -210,6 +210,12 @@ const OWNER_WRITES: Record<string, Entry> = {
     guards: ['assertConfigOwner'],
     why: 'R0-SEC2 (D-11 sending identity), listed by R0-SEC2b: PATCH /whatsapp/businesses/:businessId/config runs WhatsAppService.assertConfigOwner (isConfigOwner: the SUPER_ADMIN bypass, then isBusinessOwnerMember, an OWNER membership of the route business) before saveConfig, which re-encrypts the credentials and refuses foreign ciphertext and a phoneNumberId another business holds. PATCH /identity/businesses/:id refuses the key (PROFILE_PATCH_RESERVED_META_KEYS, D11W-09).',
   },
+  'modules/capabilities/reusable-capabilities.controller.ts#ReusableCapabilitiesController.activateArchetype': {
+    kind: 'owner',
+    writes: ['archetype', 'complianceData'],
+    guards: ['assertCapabilitiesOwner'],
+    why: 'LC-D57 Stage 2B: POST /businesses/:businessId/reusable-capabilities/archetypes/activate writes Business.archetype and Business.complianceData; the controller runs assertCapabilitiesOwner (SUPER_ADMIN bypass + isBusinessOwnerMember) first and refuses non-owners 403 BUSINESS_PROFILE_OWNER_ONLY.',
+  },
   'core/connectors/google-suite.service.ts#GoogleSuiteService.handleCallback': {
     kind: 'not-profile',
     writes: [OPAQUE],

@@ -2,10 +2,13 @@ import {
   BadRequestException,
   Body,
   Controller,
+  ForbiddenException,
   Get,
   Inject,
   Param,
   Post,
+  Req,
+  UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
 import {
@@ -24,6 +27,7 @@ import {
 } from '@keyflow/shared';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { isBusinessOwnerMember, type OwnerActor } from '../../core/auth/business-owner';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
@@ -70,6 +74,16 @@ export class ReusableCapabilitiesController {
     @Inject(NonPhiBoundaryService) private readonly nonPhiBoundary: NonPhiBoundaryService,
   ) {}
 
+  private async assertCapabilitiesOwner(businessId: string, actor: OwnerActor): Promise<void> {
+    if (!actor?.id) throw new UnauthorizedException('Authentication required');
+    if (actor.role === 'SUPER_ADMIN') return;
+    if (await isBusinessOwnerMember(this.prisma.client, businessId, actor.id)) return;
+    throw new ForbiddenException({
+      code: 'BUSINESS_PROFILE_OWNER_ONLY',
+      message: 'Only the business owner can activate industry capability packs or change compliance mode.',
+    });
+  }
+
   @Get('archetypes')
   @RequireModuleScope('operations', 'read')
   @RateLimit(60, 60_000)
@@ -101,7 +115,9 @@ export class ReusableCapabilitiesController {
   async activateArchetype(
     @Param('businessId') businessId: string,
     @Body() dto: ActivateArchetypePackDto,
+    @Req() req: { user?: OwnerActor },
   ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
     const pack = getIndustryArchetypePack(dto.packId);
     if (!pack) {
       throw new BadRequestException(`Unknown industry archetype pack: ${dto.packId}`);
