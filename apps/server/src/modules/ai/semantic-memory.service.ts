@@ -11,6 +11,7 @@ import {
   type MemoryRowDataClass,
 } from './memory-classification';
 import { getMemoryClassReadMode } from '../key-cortex/memory-class-read-projection';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 
 function sqlDataClassRank(col: Prisma.Sql): Prisma.Sql {
   return Prisma.sql`CASE ${col}
@@ -156,6 +157,7 @@ export interface StoreMemoryInput {
 @Injectable()
 export class SemanticMemoryService {
   private readonly logger = new Logger(SemanticMemoryService.name);
+  private readonly nonPhiBoundary = new NonPhiBoundaryService();
   private readonly EMBEDDING_MODEL = 'text-embedding-3-small';
   private readonly EMBEDDING_DIM = 1536;
 
@@ -182,6 +184,17 @@ export class SemanticMemoryService {
    */
   async store(input: StoreMemoryInput): Promise<string> {
     try {
+      const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
+        this.prisma?.client,
+        input.businessId,
+      );
+      if (complianceMode === 'NON_PHI_PRACTICE') {
+        this.nonPhiBoundary.assertPayloadAllowed(
+          { sourceType: input.sourceType, content: input.content, metadata: input.metadata },
+          complianceMode,
+          { businessId: input.businessId, surface: 'semantic_memory.store' },
+        );
+      }
       if (input.sourceType === AI_MEMORY_COPY_SOURCE_TYPE) {
         await this.recopies.get(input.sourceId);
         if ((await this.copyTarget(input)) !== 'missing') return input.sourceId;

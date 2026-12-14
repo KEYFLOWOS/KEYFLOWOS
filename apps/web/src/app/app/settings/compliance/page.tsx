@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { apiGet } from "@/lib/api";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { IndustryCapabilitiesPanel } from "./industry-capabilities-panel";
+import { CapabilityEnginesWorkbench } from "./capability-engines-workbench";
 
 interface ConsentRecord {
   id: string;
@@ -127,6 +128,7 @@ export default function ComplianceSettingsPage() {
       </div>
 
       <IndustryCapabilitiesPanel businessId={businessId} />
+      <CapabilityEnginesWorkbench businessId={businessId} />
 
       <div className="grid grid-cols-3 gap-4">
         <div className="rounded-2xl border border-border/50 bg-card/40 p-4 text-center">

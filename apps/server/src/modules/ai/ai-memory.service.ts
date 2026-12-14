@@ -30,6 +30,7 @@ import {
   projectAiMemoryRowsForReader,
   type MemoryReaderContext,
 } from '../key-cortex/memory-class-read-projection';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
 
 export type MemoryCategory =
   | 'goals'
@@ -322,6 +323,7 @@ export async function upsertAiMemoryDroppingStaleCopies(
 @Injectable()
 export class AiMemoryService {
   private readonly logger = new Logger(AiMemoryService.name);
+  private readonly nonPhiBoundary = new NonPhiBoundaryService();
 
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
@@ -463,6 +465,21 @@ export class AiMemoryService {
       dataClass,
       moduleScope,
     } = input;
+
+    if (!isAiMemorySettingsCategory(category)) {
+      const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
+        this.prisma?.client,
+        businessId,
+      );
+      if (complianceMode === 'NON_PHI_PRACTICE') {
+        this.nonPhiBoundary.assertPayloadAllowed(
+          { category, key, value },
+          complianceMode,
+          { businessId, surface: 'ai_memory.upsert' },
+        );
+      }
+    }
+
     const classified = classifyAiMemoryWrite({
       category,
       key,
