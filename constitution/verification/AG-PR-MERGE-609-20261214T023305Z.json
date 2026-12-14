@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T02:33:05Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 609,
+  "prTitle": "feat(cognition): reflex fast-path, BG-2 risk floor, Korsakoff outage guard & Norman UX block signifiers (LC-D56)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/609",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/key-reflex-korsakoff-and-norman-ux",
+  "headRefOid": "972ab608f294a63d2db4f123c3cf753fdb140993",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
