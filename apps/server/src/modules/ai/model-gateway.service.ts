@@ -1,4 +1,4 @@
-import { Injectable, Logger, Inject, Optional, ServiceUnavailableException } from '@nestjs/common';
+import { Injectable, Logger, Inject, Optional, ServiceUnavailableException, HttpException } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { createCipheriv, createDecipheriv, createHash, randomBytes, scryptSync } from 'crypto';
 import OpenAI from 'openai';
@@ -176,8 +176,8 @@ export interface StreamChunk {
   fallbackUsed?: boolean;
   fallbackProvider?: AiProvider;
   error?: string;
-  /** On an error chunk emitted because no provider could be dispatched to (R0-07): the 503 body's code. */
-  code?: AiUnavailableCode;
+  /** On an error chunk emitted because no provider could be dispatched to (R0-07) or hard AI budget cap was reached (L4-P3). */
+  code?: AiUnavailableCode | 'ai_budget_cap_exceeded';
   /** V1-24: on the error chunk of a dispatch refused because KEY_DISABLED is set. */
   reason?: AiDisabledReason;
 }
@@ -295,6 +295,13 @@ export interface BudgetCaps {
   monthlyAnthropic?: number;
   monthlyXai?: number;
   monthlyKimi?: number;
+  /**
+   * L4-P3 (LC-D56): Fail closed with HTTP 402 (AI_BUDGET_CAP_EXCEEDED) when all
+   * candidate providers exceed their configured monthly caps. Defaults to `true`.
+   * Set explicitly to `false` only if a business intentionally opts into
+   * advisory-only degraded routing past its configured cap.
+   */
+  enforceHardCap?: boolean;
 }
 
 export interface ProviderBudgetStatus {
@@ -899,8 +906,28 @@ export class ModelGatewayService {
       : candidates;
 
     if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
+      if (budgetCaps && this.hasBudgetCaps(budgetCaps) && budgetCaps.enforceHardCap !== false) {
+        const capRefusal = this.budgetCapExceeded(request.businessId, budgetCaps, totalSpend);
+        this.langfuse?.traceLlmCall({
+          businessId: request.businessId,
+          provider: candidates[0].provider,
+          model: candidates[0].model,
+          taskCategory: request.taskCategory,
+          promptTokens: 0,
+          completionTokens: 0,
+          totalTokens: 0,
+          totalCost: 0,
+          latencyMs: 0,
+          fallbackUsed: false,
+          contractType: request.expectedContract ?? null,
+          source: 'complete',
+          errorCode: 'AI_BUDGET_CAP_EXCEEDED',
+          errorMessage: 'Monthly AI budget cap exceeded',
+        });
+        throw capRefusal;
+      }
       this.logger.warn(
-        `All providers over budget for business ${request.businessId}, allowing request with degraded routing`,
+        `All providers over budget for business ${request.businessId}, allowing request with degraded routing (enforceHardCap=false)`,
       );
       budgetDegraded = true;
     }
@@ -993,7 +1020,58 @@ export class ModelGatewayService {
         lastError ? `another candidate failed with a provider error (${classifyProviderFailure(lastError)})` : undefined,
       );
     }
-    throw lastError || this.noProviderAvailable(rawCandidates, preferences);
+    const finalError = lastError || this.noProviderAvailable(rawCandidates, preferences);
+    const primary = candidates[0] ?? rawCandidates[0];
+    if (primary) {
+      this.langfuse?.traceLlmCall({
+        businessId: request.businessId,
+        provider: primary.provider,
+        model: primary.model,
+        taskCategory: request.taskCategory,
+        promptTokens: 0,
+        completionTokens: 0,
+        totalTokens: 0,
+        totalCost: 0,
+        latencyMs: 0,
+        fallbackUsed,
+        contractType: request.expectedContract ?? null,
+        source: 'complete',
+        errorCode: finalError.name || 'LLM_DISPATCH_FAILED',
+        errorMessage: (finalError.message || 'LLM dispatch failed').slice(0, 200),
+      });
+    }
+    throw finalError;
+  }
+
+  /**
+   * L4-P3 (LC-D56): Fail-closed HTTP 402 admission refusal when a business's
+   * configured monthly AI budget cap is reached and no under-budget provider
+   * remains. Thrown before any provider SDK call is made.
+   */
+  private budgetCapExceeded(
+    businessId: string,
+    budgetCaps: BudgetCaps,
+    totalSpend?: number,
+  ): HttpException {
+    const spent = Number.isFinite(totalSpend) ? Number(totalSpend!.toFixed(4)) : null;
+    const cap = budgetCaps.monthlyOverall ?? null;
+    const message =
+      cap !== null && spent !== null
+        ? `AI monthly budget cap ($${cap}) exceeded (spent: $${spent.toFixed(4)}). Increase your budget cap in Settings -> AI to continue.`
+        : 'AI monthly provider budget cap exceeded for all available providers. Increase your budget cap in Settings -> AI to continue.';
+    this.logger.warn(`L4-P3 hard budget cap refusal for business ${businessId}: ${message}`);
+    return new HttpException(
+      {
+        statusCode: 402,
+        code: 'AI_BUDGET_CAP_EXCEEDED',
+        service: 'ai',
+        message,
+        totalSpend: spent,
+        monthlyOverall: cap,
+        error: 'Payment Required',
+      },
+      402,
+    );
   }
 
   /**
@@ -1170,8 +1248,35 @@ export class ModelGatewayService {
       : candidates;
 
     if (budgetFilteredCandidates.length === 0 && candidates.length > 0) {
+      if (budgetCaps && this.hasBudgetCaps(budgetCaps) && budgetCaps.enforceHardCap !== false) {
+        const capRefusal = this.budgetCapExceeded(request.businessId, budgetCaps, totalSpend);
+        this.langfuse?.traceLlmCall({
+          businessId: request.businessId,
+          provider: candidates[0].provider,
+          model: candidates[0].model,
+          taskCategory: request.taskCategory,
+          promptTokens: 0,
+          completionTokens: 0,
+          totalTokens: 0,
+          totalCost: 0,
+          latencyMs: 0,
+          fallbackUsed: false,
+          contractType: request.expectedContract ?? null,
+          source: 'stream',
+          errorCode: 'AI_BUDGET_CAP_EXCEEDED',
+          errorMessage: 'Monthly AI budget cap exceeded',
+        });
+        yield {
+          type: 'error',
+          error: capRefusal.message,
+          code: 'ai_budget_cap_exceeded',
+          fallbackUsed: false,
+          fallbackProvider: undefined,
+        };
+        return;
+      }
       this.logger.warn(
-        `All providers over budget for streaming business ${request.businessId}, allowing request with degraded routing`,
+        `All providers over budget for streaming business ${request.businessId}, allowing request with degraded routing (enforceHardCap=false)`,
       );
     }
 
