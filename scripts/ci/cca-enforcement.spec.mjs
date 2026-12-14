@@ -167,7 +167,7 @@ describe('Computational Capability Atlas (CCA) — Plan & Enforcement Gate', () 
     assert.deepEqual(
       nonProven.map((c) => `${c.ccaId}:${c.status}`),
       [],
-      'All 15 CCA capabilities must remain PROVEN (shrink-only ratchet)',
+      'All 15 CCA capabilities must remain PROVEN (hard zero non-PROVEN invariant)',
     );
 
     const coveredCcaIds = new Set(map.mappings.flatMap((m) => m.ccaIds));

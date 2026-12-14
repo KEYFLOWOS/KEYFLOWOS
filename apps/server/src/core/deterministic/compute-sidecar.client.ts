@@ -1,4 +1,3 @@
-import { Injectable } from '@nestjs/common';
 import { CircuitBreaker } from '@keyflow/shared';
 
 export interface ComputeRosterWorker {
@@ -55,7 +54,6 @@ export type ComputeFetchFn = (
  * Typed NestJS client for the stateless internal Python Compute Sidecar (`apps/compute-engine`),
  * wrapped in Engine E09 CircuitBreaker so sidecar outages fail fast without blocking API threads.
  */
-@Injectable()
 export class ComputeSidecarClient {
   private readonly baseUrl: string;
   private readonly fetcher: ComputeFetchFn;
