@@ -137,6 +137,7 @@ import {
   type TriageVerdict,
 } from '../key-cortex/cognitive-triage.service';
 import { UnifiedMemoryRetrievalService } from '../key-cortex/unified-memory-retrieval.service';
+import type { MemoryFragment } from '../key-cortex/unified-memory.types';
 import {
   BUSINESS_WIDE_MEMORY_SOURCES,
   NO_MODULE_SIGHT,
@@ -1773,75 +1774,58 @@ export class FlowOrchestratorService implements OnModuleInit {
       // conversation owner, and chatToolAction still reads the holder for call_create_task alone.
       // The reader and the modules are resolved by turnMemorySight (MEM-DOC-EXTRACTION-SIGHT: shared with the semantic
       // memory section).
+      // MEM-HONEST-RETRIEVAL (LC-D56 Lens 1 — Korsakoff outage guard):
+      // Prefer retrieveContextWithStatus() when available so infrastructure failures
+      // render an explicit [MEMORY DEGRADED] notice without leaking policy counts.
+      const hasStatusRetrieval =
+        typeof (memory as { retrieveContextWithStatus?: unknown }).retrieveContextWithStatus === 'function';
+
       const perceive = async () => {
         // MEM-DOC-EXTRACTION-SIGHT (D-234): read before the memory, which takes document extractions only for a sight
         // with revenue read.
         const { reader, sight } = await turnMemorySight({ prisma: this.prisma, logger: this.logger, getJobRolePolicy: () => this.getJobRolePolicy() }, businessId, userId, server);
-        const read = await memory.retrieveContext(businessId, {
-          // `query` is deliberately NOT passed.
-          //
-          // retrieveContext runs its own semanticMemory.search when given one
-          // (unified-memory-retrieval.service.ts), and search() calls
-          // generateEmbedding — a real embedding API request. The orchestrator
-          // already performed exactly that search on this same message forty
-          // lines above, so passing the query here bought a SECOND embedding
-          // call per chat message for a result the prompt already contained.
-          //
-          // Caught auditing this after it shipped. It survived its own tests
-          // because they stub retrieveContext wholesale, so the stub never
-          // exercised what the real implementation does — testing a mock of the
-          // thing rather than the thing.
-          //
-          // What this call is actually for is the eight STRUCTURED stores
-          // (cognitive events, business events, genome, temporal flow, cognition
-          // memory, execution and action logs) that the semantic path does not
-          // read. Those run as one parallel batch, each bounded to 50 rows and
-          // a 90-day window, and they are the half of perception the chat was
-          // missing.
-          // Personally-attributed memory is narrowed to the reader. Without this
-          // one member's execution history — including the rationale for why they
-          // asked — renders into another member's prompt. No reader, no personal
-          // store at all (fail closed): the read names the business-wide stores
-          // instead. Review CR-W11FPS-1: not includeEpisodic false, which also
-          // dropped every business event (an overdue invoice) from a SUPER_ADMIN
-          // who is no member and a contact-only staff position.
-          // W1F-PERCEPTION-MODULE-SCOPE (SEC-W11FPS-3): of those business events,
-          // readersOwnPromptMemory keeps only what the reader's module scopes
-          // allow (a staff position's turn: its position's modules); no reader
-          // has no module, so it keeps only GOVERNANCE_DECISION proposals (a
-          // record naming no module needs every module: review SEC-W1FPMS-1).
+        const retrievalOpts = {
           ...(reader ? { userId: reader } : { sourceTypes: [...BUSINESS_WIDE_MEMORY_SOURCES] }),
           limit: window + PROMPT_MEMORY_HEADROOM,
-          // 0.3 was decorative — it could not reject a single row.
-          //
-          // rankScore = relevance*0.45 + recency*0.35 + sourceWeight*0.2, and
-          // with no similarity score relevance floors at 0.5 while sourceWeight
-          // floors at 0.75. So even a maximally stale, minimally trusted fragment
-          // scores 0.5*0.45 + 0*0.35 + 0.75*0.2 = 0.375. Nothing was ever below
-          // the "quality floor".
-          //
-          // 0.5 sits inside the real 0.375–1.0 range, so it drops the stale
-          // low-confidence band while keeping anything recent or well-evidenced.
           minRankScore: 0.5,
           documentExtractions: readsDocumentExtractions(sight, reader),
           readerContext: { reader, sight },
-          // MEM-PATTERNS-SIGHT (security review F1; D-100, D-146): the perception block renders AiMemory rows too, and a
-          // pattern states money ("N overdue invoices totaling X") or an expense in its text. A reader who may not read
-          // every pattern (aiMemoryRowVisibleTo: a member reader with revenue and expenses read reads them all) gets none
-          // here, unread so that none takes another row's place; the memory section carries the patterns they may read.
           aiMemoryPatterns: readsEveryPattern(reader, sight),
-        });
-        return readersOwnPromptMemory(this.prisma, businessId, reader, read, window, this.logger, 'perception', sight);
+        };
+        let read: MemoryFragment[];
+        let degradedChannels: string[] = [];
+        if (hasStatusRetrieval) {
+          const withStatus = await memory.retrieveContextWithStatus(businessId, retrievalOpts);
+          read = withStatus.fragments;
+          degradedChannels = withStatus.degradedChannels;
+        } else {
+          read = await memory.retrieveContext(businessId, retrievalOpts);
+        }
+        const fragments = await readersOwnPromptMemory(this.prisma, businessId, reader, read, window, this.logger, 'perception', sight);
+        return { fragments, degradedChannels };
       };
 
       // The membership check, the read and the owner check of its cognition rows
       // share the one deadline.
-      const fragments = await withDeadline(perceive(), PERCEPTION_DEADLINE_MS);
-      if (!fragments || fragments.length === 0) return '';
+      const perceived = await withDeadline(perceive(), PERCEPTION_DEADLINE_MS);
+      if (!perceived) {
+        return hasStatusRetrieval
+          ? '\n\n[MEMORY DEGRADED: perception retrieval timed out — do not assume absence of records]'
+          : '';
+      }
+      const { fragments, degradedChannels } = perceived;
+      const degradedLine =
+        degradedChannels.length > 0
+          ? `\n\n[MEMORY DEGRADED: ${degradedChannels.join(', ')} unavailable — do not assume absence of records]`
+          : '';
+      if (!fragments || fragments.length === 0) return degradedLine;
 
       const lines = fragments.map(
         (f) => `- [${f.sourceType}] ${f.title}: ${f.content.slice(0, 240)}`,
       );
+      if (degradedLine) {
+        lines.push(`[MEMORY DEGRADED: ${degradedChannels.join(', ')} unavailable — do not assume absence of records]`);
+      }
 
       return (
         `\n\nWHAT YOU HAVE OBSERVED — recorded by your own watchers, connectors and\n` +
@@ -2888,37 +2872,45 @@ export class FlowOrchestratorService implements OnModuleInit {
       };
     }
 
+    // ─── THALAMUS ───────────────────────────────────────────────
+    // Grade the message BEFORE spending DB/vector work on it (LC-D56 Lens 3).
+    // Zero model calls: regex classifiers plus in-memory reads, after one
+    // membership read for the viewer's module sight (MEM-SALIENCE-SIGHT).
+    // Never throws; on any failure it returns today's exact parameters.
+    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId);
+    const isReflexTurn = triage?.tier === 'reflex';
+
     // PR195-PORT (owner PR #195 part 4): the standing context carries the treasury, pipeline and support
     // figures this member may read on REST (BusinessGraphService viewer projection); a turn with no member
     // carries none. PR195-KEY-GATES review repair (SEC-P195KG-2): nor the revenue, receivable and expense
     // figures, which it carries only at revenue read and expenses read (the Chatwoot support desk: none).
     const snapshot = await this.businessGraph.getSnapshot(businessId, false, { viewerId: userId ?? null });
     const businessName = snapshot.business.name || 'your business';
-    const contextSnapshot = this.businessGraph.buildContextString(snapshot);
+    const contextSnapshot = isReflexTurn ? '' : this.businessGraph.buildContextString(snapshot);
 
     // MEM-PATTERNS-SIGHT / MEM-CLASS-READ (D-100, D-203, D-257): project every AiMemory category through the reader's sight.
-    const memoryOpts = await turnMemoryContextOptions({ prisma: this.prisma, logger: this.logger, getJobRolePolicy: () => this.getJobRolePolicy() }, businessId, userId, server);
-    const memoryCtx = await this.memory.buildContextBlock(businessId, memoryOpts);
-    const memorySection = this.memory.buildPromptSection(memoryCtx);
+    // On a verified reflex turn (short greeting with no tools and no risk floor), skip heavy memory/vector/blueprint fetches.
+    let memorySection = '';
+    let semanticMemorySection = '';
+    let blueprintSection = '';
+    if (!isReflexTurn) {
+      const memoryOpts = await turnMemoryContextOptions({ prisma: this.prisma, logger: this.logger, getJobRolePolicy: () => this.getJobRolePolicy() }, businessId, userId, server);
+      const memoryCtx = await this.memory.buildContextBlock(businessId, memoryOpts);
+      memorySection = this.memory.buildPromptSection(memoryCtx);
 
-    // Semantic memory search based on last user message (optional enrichment:
-    // see buildSemanticMemorySection, W7-AI-SERVICES-503 review SEC503-1 / CR-503-1)
-    const lastUserMessage = conversationHistory.slice().reverse().find((m) => m.role === 'user');
-    const lastUserMemberText = FlowOrchestratorService.memberTextOnly(lastUserMessage?.content);
-    const semanticMemorySection = lastUserMemberText
-      ? await this.buildSemanticMemorySection(businessId, lastUserMemberText, userId, server)
-      : '';
+      // Semantic memory search based on last user message (optional enrichment:
+      // see buildSemanticMemorySection, W7-AI-SERVICES-503 review SEC503-1 / CR-503-1)
+      const lastUserMessage = conversationHistory.slice().reverse().find((m) => m.role === 'user');
+      const lastUserMemberText = FlowOrchestratorService.memberTextOnly(lastUserMessage?.content);
+      semanticMemorySection = lastUserMemberText
+        ? await this.buildSemanticMemorySection(businessId, lastUserMemberText, userId, server)
+        : '';
+
+      blueprintSection = await this.buildBlueprintSection(businessId, userId);
+    }
 
     const pageContextSection = formatPageContextSection(pageContext);
-    const blueprintSection = await this.buildBlueprintSection(businessId, userId);
-    const onboardingDirective = await this.buildOnboardingDirective(businessId, pageContext, userId);
-
-    // ─── THALAMUS ───────────────────────────────────────────────
-    // Grade the message before spending anything on it. Zero model calls: six
-    // regex classifiers plus in-memory reads, after one membership read for the
-    // viewer's module sight (MEM-SALIENCE-SIGHT). Never throws; on any failure
-    // it returns today's exact parameters.
-    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId);
+    const onboardingDirective = isReflexTurn ? '' : await this.buildOnboardingDirective(businessId, pageContext, userId);
 
     // The menu the model is shown, resolved once for this turn, with the business's tool sight (KEY-TOOL-DOMAIN-HIDE).
     const toolSight = await this.resolveToolSight(businessId); const selectedTools = await this.selectToolsForRequest(
@@ -3420,31 +3412,39 @@ ${triage.standingContext}`;
       attachmentNotice ? (content ? `${attachmentNotice}\n\n${content}` : attachmentNotice) : content;
     if (attachmentNotice) yield { type: 'content_delta', content: attachmentNotice };
 
-    // PR195-PORT, PR195-KEY-GATES review repair (SEC-P195KG-2): as chat(), the figures this member may read (the
-    // viewer projection); a turn with no member, none.
-    const snapshot = await this.businessGraph.getSnapshot(businessId, false, { viewerId: userId ?? null });
-    const contextSnapshot = this.businessGraph.buildContextString(snapshot);
-    // MEM-PATTERNS-SIGHT / MEM-CLASS-READ (D-100, D-203, D-257): project every AiMemory category through the reader's sight.
-    const memoryOpts = await turnMemoryContextOptions({ prisma: this.prisma, logger: this.logger, getJobRolePolicy: () => this.getJobRolePolicy() }, businessId, userId, server);
-    const memoryCtx = await this.memory.buildContextBlock(businessId, memoryOpts);
-    const memorySection = this.memory.buildPromptSection(memoryCtx);
+    // ─── THALAMUS ───────────────────────────────────────────────
+    // Grade the message BEFORE spending DB/vector work on it (LC-D56 Lens 3).
+    // Zero model calls: regex classifiers plus in-memory reads, after one
+    // membership read for the viewer's module sight (MEM-SALIENCE-SIGHT).
+    // Never throws; on any failure it returns today's exact parameters.
+    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId);
+    const isReflexTurn = triage?.tier === 'reflex';
 
-    // Semantic memory search based on current message (optional enrichment:
-    // see buildSemanticMemorySection, W7-AI-SERVICES-503 review SEC503-1 / CR-503-1)
-    const semanticMemorySection = message
-      ? await this.buildSemanticMemorySection(businessId, message, userId, server)
-      : '';
+    // PR195-PORT, PR195-KEY-GATES review repair (SEC-P195KG-2): as chat(), the figures this member may read (the
+    // viewer projection); a turn with no member, none. On reflex turns, skip heavy DB/vector fetches completely.
+    let contextSnapshot = '';
+    let memorySection = '';
+    let semanticMemorySection = '';
+    let blueprintSection = '';
+    if (!isReflexTurn) {
+      const snapshot = await this.businessGraph.getSnapshot(businessId, false, { viewerId: userId ?? null });
+      contextSnapshot = this.businessGraph.buildContextString(snapshot);
+      // MEM-PATTERNS-SIGHT / MEM-CLASS-READ (D-100, D-203, D-257): project every AiMemory category through the reader's sight.
+      const memoryOpts = await turnMemoryContextOptions({ prisma: this.prisma, logger: this.logger, getJobRolePolicy: () => this.getJobRolePolicy() }, businessId, userId, server);
+      const memoryCtx = await this.memory.buildContextBlock(businessId, memoryOpts);
+      memorySection = this.memory.buildPromptSection(memoryCtx);
+
+      // Semantic memory search based on current message (optional enrichment:
+      // see buildSemanticMemorySection, W7-AI-SERVICES-503 review SEC503-1 / CR-503-1)
+      semanticMemorySection = message
+        ? await this.buildSemanticMemorySection(businessId, message, userId, server)
+        : '';
+
+      blueprintSection = await this.buildBlueprintSection(businessId, userId);
+    }
 
     const pageContextSection = formatPageContextSection(pageContext);
-    const blueprintSection = await this.buildBlueprintSection(businessId, userId);
-    const onboardingDirective = await this.buildOnboardingDirective(businessId, pageContext, userId);
-
-    // ─── THALAMUS ───────────────────────────────────────────────
-    // Grade the message before spending anything on it. Zero model calls: six
-    // regex classifiers plus in-memory reads, after one membership read for the
-    // viewer's module sight (MEM-SALIENCE-SIGHT). Never throws; on any failure
-    // it returns today's exact parameters.
-    const triage: TriageVerdict | null = await this.triageForViewer(businessId, message, Boolean(attachments?.length), userId);
+    const onboardingDirective = isReflexTurn ? '' : await this.buildOnboardingDirective(businessId, pageContext, userId);
 
     // The menu the model is shown, resolved once for this turn, with the business's tool sight (KEY-TOOL-DOMAIN-HIDE).
     const toolSight = await this.resolveToolSight(businessId); const selectedTools = await this.selectToolsForRequest(

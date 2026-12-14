@@ -83,6 +83,18 @@ const TIER_PARAMS: Record<EffortTier, { temperature: number; maxTokens: number }
   deliberate: { temperature: 0.5, maxTokens: 2400 },
 };
 
+/**
+ * BG-2 (KF-COG-ROUTING-HONESTY-001 / LC-D56 Lens 3): Explicit risk context that
+ * floors a turn out of System 1 `reflex` even if the text itself looks like a
+ * terse acknowledgement (e.g. pending confirmation, destructive intent, or
+ * contradictory evidence).
+ */
+export interface CognitiveRiskContext {
+  hasPendingConfirmation?: boolean;
+  destructiveEffect?: boolean;
+  contradictoryEvidence?: boolean;
+}
+
 @Injectable()
 export class CognitiveTriageService {
   private readonly logger = new Logger(CognitiveTriageService.name);
@@ -111,9 +123,15 @@ export class CognitiveTriageService {
    * (FlowOrchestratorService: the turn's member, read as ModuleScopeGuard reads the membership). The salience counts,
    * the endocrine Basis lines and the arousal are those that reader may read. None given: no module (fail closed).
    */
-  triage(businessId: string, text: string, hasAttachments = false, sight: ModuleSight = NO_MODULE_SIGHT): TriageVerdict {
+  triage(
+    businessId: string,
+    text: string,
+    hasAttachments = false,
+    sight: ModuleSight = NO_MODULE_SIGHT,
+    riskContext?: CognitiveRiskContext,
+  ): TriageVerdict {
     try {
-      return this.grade(businessId, text, hasAttachments, sight);
+      return this.grade(businessId, text, hasAttachments, sight, riskContext);
     } catch (err: unknown) {
       this.logger.warn(
         `[triage] fell back to standard: ${err instanceof Error ? err.message : String(err)}`,
@@ -122,7 +140,13 @@ export class CognitiveTriageService {
     }
   }
 
-  private grade(businessId: string, text: string, hasAttachments: boolean, sight: ModuleSight): TriageVerdict {
+  private grade(
+    businessId: string,
+    text: string,
+    hasAttachments: boolean,
+    sight: ModuleSight,
+    riskContext?: CognitiveRiskContext,
+  ): TriageVerdict {
     if (!this.router) return this.fallback();
 
     const dimensions = this.router.classifyDimensions(text.toLowerCase());
@@ -153,12 +177,21 @@ export class CognitiveTriageService {
     // trivial reason, so it floors the message out of reflex.
     if (hasAttachments) score += 1;
 
+    // BG-2 risk floor: pending confirmations, destructive effects, or
+    // contradictory evidence always recruit at least System 2 (`standard`).
+    const hasRiskFloor = Boolean(
+      riskContext?.hasPendingConfirmation ||
+        riskContext?.destructiveEffect ||
+        riskContext?.contradictoryEvidence,
+    );
+    if (hasRiskFloor) score += 1;
+
     // One clock for the arousal and the standing context, so both read the same levels.
     const now = new Date();
     const arousal = this.arousalFor(businessId, sight, now);
     score = score * arousal;
 
-    const tier = this.tierFor(score, dimensions, hasAttachments, text);
+    const tier = this.tierFor(score, dimensions, hasAttachments, text, hasRiskFloor);
 
     return {
       tier,
@@ -241,6 +274,7 @@ export class CognitiveTriageService {
     dimensions: QueryDimensions,
     hasAttachments: boolean,
     text: string,
+    hasRiskFloor = false,
   ): EffortTier {
     // Reflex is a WHITELIST, not a low score. A misclassified real question
     // answered in 400 tokens reads as broken in a way a slow answer never
@@ -261,6 +295,7 @@ export class CognitiveTriageService {
     // claim always meant.
     const isReflex =
       !hasAttachments &&
+      !hasRiskFloor &&
       this.isBareAcknowledgement(text) &&
       dimensions.complexity === 'simple' &&
       dimensions.dataRequirement === 'none' &&
