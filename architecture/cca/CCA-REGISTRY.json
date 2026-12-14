@@ -326,11 +326,11 @@
       "codePaths": [
         "architecture/formal/crown-jewel-invariants.smt2",
         "architecture/formal/verify_invariants.py",
-        "tools/module-factory/generate-module.mjs"
+        "scripts/module-factory/generate-module.mjs"
       ],
       "proofPaths": [
         "architecture/formal/verify_invariants.py",
-        "tools/module-factory/factory.spec.mjs"
+        "scripts/module-factory/factory.spec.mjs"
       ],
       "invariants": [
         "INV-FORMAL-01: Z3 proofs of 6 crown-jewel invariants pass UNSAT on negated safety predicates in CI"
