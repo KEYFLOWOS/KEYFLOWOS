@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-14T22:09:00Z",
+ "repoMainCommit": "dd0a9cc1fcaf9f32d1e52c14ee2b89086a4e4cb9",
+ "notes": "Absorbed 1 newly added post-cutoff origin/main .md delta landed on 2026-12-14 via PR #632 (dd0a9cc1f, architecture/os/inbox/friction/README.md into C05.16 / C05-r9) with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00021",
+   "path": "architecture/os/inbox/friction/README.md",
+   "format": "md",
+   "sha256": "bc14f09204d0ff1b098f8fd33bb8507ad913a5f3c56a44a450b29d91e302ae55",
+   "bytes": 975,
+   "sections": [
+    "C05.16"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r9",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}
