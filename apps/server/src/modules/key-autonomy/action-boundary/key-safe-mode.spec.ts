@@ -48,7 +48,7 @@ describe('LC-D56 Lens 4 (L4-P5): Spacecraft Safe Mode (KEY_SAFE_MODE) & /admin/o
       'biz_1',
       'helpdesk_create_ticket',
       { subject: 'Test ticket' },
-      { surface: 'rest_api', principalUserId: 'user_1' },
+      { surface: 'CHAT', principalUserId: 'user_1' },
     );
 
     expect(prepared.disposition).toBe('DENIED');
