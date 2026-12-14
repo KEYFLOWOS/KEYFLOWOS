@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T03:44:03Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 614,
+  "prTitle": "feat(deterministic): wire Phase 4 zero-AI engines into live BookingOptimizer & BusinessGraph services (Wave 2D)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/614",
+  "baseRefName": "main",
+  "headRefName": "lc-d56/wave2-wire-phase4-deterministic-engines",
+  "headRefOid": "6ba7af57670ceff2f9470b0e9045ec86100e1aa0",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
