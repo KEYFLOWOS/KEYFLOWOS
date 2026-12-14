@@ -5,6 +5,17 @@ import { LEVEL_RANK, memberModuleLevel, rankOf } from '../../core/authority/modu
 import { CashPositionService, otherCurrencyCash } from '../finance/cash-position.service';
 import { getBusinessFinancialSnapshotRevision } from '../finance/finance-accounting.util';
 import { normalizeCurrency } from '../finance/posting.service';
+import {
+  computeDeterministicHealthScore,
+  forecastHoltLinear,
+  detectZScoreAnomalies,
+  DeterministicImpactGraph,
+  type DirectedEdge,
+  type BlastRadiusResult,
+  type ForecastResult,
+  type AnomalyDetectionResult,
+  type HealthScoreResult,
+} from '@keyflow/shared';
 
 export interface GraphEntityLink {
   fromType: string;
@@ -995,5 +1006,48 @@ export class BusinessGraphService {
     }
 
     return parts.join('\n');
+  }
+
+  /**
+   * LC-D56 Wave 2D (M03 — Zero-AI Deterministic Business Health):
+   * Compute a reproducible 0..100 operational health score directly from a
+   * BusinessGraphSnapshot with zero LLM calls.
+   */
+  computeDeterministicBusinessHealth(snapshot: BusinessGraphSnapshot): HealthScoreResult {
+    const billed = snapshot.revenue.totalCollected + snapshot.revenue.outstandingAmount;
+    const collectionRatio = billed > 0 ? (snapshot.revenue.totalCollected / billed) * 100 : 100;
+    const budgetDiscipline = Math.max(0, Math.min(100, 100 - Math.max(0, snapshot.expenses.budgetUtilization - 100)));
+    return computeDeterministicHealthScore([
+      { key: 'collection_ratio', score: collectionRatio, weight: 0.35 },
+      { key: 'booking_utilization', score: Math.max(0, Math.min(100, snapshot.bookings.utilizationRate)), weight: 0.25 },
+      { key: 'budget_discipline', score: budgetDiscipline, weight: 0.2 },
+      { key: 'task_completion', score: Math.max(0, Math.min(100, snapshot.projects.completionRate)), weight: 0.2 },
+    ]);
+  }
+
+  /**
+   * LC-D56 Wave 2D (M03 — Zero-AI Forecasting & Anomaly Detection):
+   * Deterministic Holt-linear projection and Z-score anomaly scan for revenue,
+   * expense, or booking time series with zero LLM calls.
+   */
+  forecastAndDetectAnomalies(
+    series: number[],
+    horizon = 3,
+    zThreshold = 2.0,
+  ): { forecast: ForecastResult; anomalies: AnomalyDetectionResult } {
+    return {
+      forecast: forecastHoltLinear(series, horizon),
+      anomalies: detectZScoreAnomalies(series, zThreshold),
+    };
+  }
+
+  /**
+   * LC-D56 Wave 2D (M05 — Zero-AI Operational Blast Radius):
+   * Compute exact downstream impacted entities when an operational node
+   * (service, supplier, staff member, contract, or asset) changes.
+   */
+  computeOperationalBlastRadius(edges: DirectedEdge[], changedNodeId: string): BlastRadiusResult {
+    const graph = new DeterministicImpactGraph(edges);
+    return graph.computeBlastRadius(changedNodeId);
   }
 }
