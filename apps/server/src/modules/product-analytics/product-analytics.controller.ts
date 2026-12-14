@@ -2,6 +2,7 @@ import {
   Controller,
   Get,
   Post,
+  Patch,
   Body,
   Query,
   Param,
@@ -12,12 +13,29 @@ import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { ProductAnalyticsService } from './product-analytics.service';
-import { IngestAnalyticsEventDto, IngestAnalyticsEventsBatchDto, RecordQualitySignalDto, SubmitProductFeedbackDto } from './dto/product-analytics.dto';
+import { FrictionLedgerService } from './friction-ledger.service';
+import { CompoundingIntelligenceService } from './compounding-intelligence.service';
+import { CrossTenantPriorsService } from './cross-tenant-priors.service';
+import {
+  CaptureFrictionPacketDto,
+  DecideCompoundingProposalDto,
+  IngestAnalyticsEventDto,
+  IngestAnalyticsEventsBatchDto,
+  RecordQualitySignalDto,
+  SubmitProductFeedbackDto,
+  UpdateFrictionStatusDto,
+} from './dto/product-analytics.dto';
 
 @Controller('analytics/businesses/:businessId')
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
 export class ProductAnalyticsController {
-  constructor(@Inject(ProductAnalyticsService) private readonly analytics: ProductAnalyticsService) {}
+  constructor(
+    @Inject(ProductAnalyticsService) private readonly analytics: ProductAnalyticsService,
+    @Inject(FrictionLedgerService) private readonly frictionLedger: FrictionLedgerService,
+    @Inject(CompoundingIntelligenceService)
+    private readonly compounding: CompoundingIntelligenceService,
+    @Inject(CrossTenantPriorsService) private readonly crossTenantPriors: CrossTenantPriorsService,
+  ) {}
 
   @Post('events')
   @RequireModuleScope('settings', 'read')
@@ -118,5 +136,89 @@ export class ProductAnalyticsController {
     @Query('days') days?: string,
   ) {
     return this.analytics.getActivationFunnel(businessId, days ? parseInt(days, 10) : 30);
+  }
+
+  @Post('friction-packets')
+  @RequireModuleScope('settings', 'read')
+  async captureFrictionPacket(
+    @Param('businessId') businessId: string,
+    @Body() body: CaptureFrictionPacketDto,
+  ) {
+    return this.frictionLedger.captureFrictionPacket({ ...body, businessId });
+  }
+
+  @Get('friction-ledger')
+  @RequireModuleScope('settings', 'read')
+  async getFrictionLedger(
+    @Param('businessId') businessId: string,
+    @Query('windowDays') windowDays?: string,
+    @Query('limit') limit?: string,
+    @Query('includeResolved') includeResolved?: string,
+  ) {
+    return this.frictionLedger.getFrictionLedger(businessId, {
+      windowDays: windowDays ? parseInt(windowDays, 10) : undefined,
+      limit: limit ? parseInt(limit, 10) : undefined,
+      includeResolved: includeResolved === 'true',
+    });
+  }
+
+  @Patch('friction-ledger/:id/status')
+  @RequireModuleScope('settings', 'write')
+  async updateFrictionStatus(
+    @Param('businessId') businessId: string,
+    @Param('id') id: string,
+    @Body() body: UpdateFrictionStatusDto,
+  ) {
+    return this.frictionLedger.updateFrictionStatus(businessId, id, body.status, {
+      resolvedCommitSha: body.resolvedCommitSha,
+      notes: body.notes,
+    });
+  }
+
+  @Get('compounding/proposals')
+  @RequireModuleScope('settings', 'read')
+  async listCompoundingProposals(
+    @Param('businessId') businessId: string,
+    @Query('windowDays') windowDays?: string,
+  ) {
+    return this.compounding.listProposals(
+      businessId,
+      windowDays ? parseInt(windowDays, 10) : undefined,
+    );
+  }
+
+  @Post('compounding/proposals/:proposalId/approve')
+  @RequireModuleScope('settings', 'write')
+  async approveCompoundingProposal(
+    @Param('businessId') businessId: string,
+    @Param('proposalId') proposalId: string,
+    @Body() body: DecideCompoundingProposalDto,
+  ) {
+    return this.compounding.approveProposal(businessId, decodeURIComponent(proposalId), {
+      userId: body.userId,
+      editedRule: body.editedRule,
+    });
+  }
+
+  @Post('compounding/proposals/:proposalId/dismiss')
+  @RequireModuleScope('settings', 'write')
+  async dismissCompoundingProposal(
+    @Param('businessId') businessId: string,
+    @Param('proposalId') proposalId: string,
+    @Body() body: DecideCompoundingProposalDto,
+  ) {
+    return this.compounding.dismissProposal(
+      businessId,
+      decodeURIComponent(proposalId),
+      body.userId,
+    );
+  }
+
+  @Get('compounding/priors')
+  @RequireModuleScope('settings', 'read')
+  async getCrossTenantPriors(@Query('windowDays') windowDays?: string) {
+    return this.crossTenantPriors.computeStructuralPriors({
+      windowDays: windowDays ? parseInt(windowDays, 10) : undefined,
+    });
   }
 }

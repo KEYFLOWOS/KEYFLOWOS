@@ -6,6 +6,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useOverlayLayer } from "@/components/ui/overlay-stack";
+import {
+  rankByAdaptiveUsage,
+  readUsageMap,
+  recordModuleLaunch,
+} from "@/lib/telemetry/adaptive-ranking";
 
 export type LauncherTone =
   | "default"
@@ -169,6 +174,7 @@ function LauncherTile({
         <Link
           href={item.href}
           onClick={() => {
+            recordModuleLaunch(item.id, item.label);
             item.onClick?.();
             onClose();
           }}
@@ -181,6 +187,7 @@ function LauncherTile({
           type="button"
           disabled={item.disabled}
           onClick={() => {
+            recordModuleLaunch(item.id, item.label);
             item.onClick?.();
             onClose();
           }}
@@ -252,28 +259,32 @@ function LauncherContent({
   sections: ModuleLauncherSection[];
   onClose: () => void;
 }) {
+  const usageMap = readUsageMap();
   return (
     <div className="overflow-y-auto px-4 pb-safe">
-      {sections.map((section, sectionIndex) => (
-        <div key={section.id} className={cn("pb-4", sectionIndex > 0 && "pt-2")}>
-          <div className="flex items-center gap-2 px-1 mb-2.5">
-            <div className="w-2 h-2 rounded-full bg-gradient-to-br from-primary to-secondary" />
-            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">
-              {section.label}
-            </span>
+      {sections.map((section, sectionIndex) => {
+        const rankedItems = rankByAdaptiveUsage(section.items, usageMap);
+        return (
+          <div key={section.id} className={cn("pb-4", sectionIndex > 0 && "pt-2")}>
+            <div className="flex items-center gap-2 px-1 mb-2.5">
+              <div className="w-2 h-2 rounded-full bg-gradient-to-br from-primary to-secondary" />
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80">
+                {section.label}
+              </span>
+            </div>
+            <div className="grid grid-cols-3 md:grid-cols-4 gap-2.5">
+              {rankedItems.map((item, itemIndex) => (
+                <LauncherTile
+                  key={item.id}
+                  item={item}
+                  index={sectionIndex * 6 + itemIndex}
+                  onClose={onClose}
+                />
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-3 md:grid-cols-4 gap-2.5">
-            {section.items.map((item, itemIndex) => (
-              <LauncherTile
-                key={item.id}
-                item={item}
-                index={sectionIndex * 6 + itemIndex}
-                onClose={onClose}
-              />
-            ))}
-          </div>
-        </div>
-      ))}
+        );
+      })}
 
       {sections.length === 0 && (
         <div className="py-12 text-center text-sm text-muted-foreground">

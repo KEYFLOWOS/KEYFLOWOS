@@ -2,6 +2,7 @@ import { Injectable, NestInterceptor, ExecutionContext, CallHandler, Logger } fr
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { Request, Response } from 'express';
+import { recordRequestTrace } from './request-trace-buffer';
 
 const SLOW_THRESHOLD_MS = 1000;
 
@@ -39,6 +40,13 @@ export class LoggingInterceptor implements NestInterceptor {
         next: () => {
           const res = context.switchToHttp().getResponse<Response>();
           const duration = Date.now() - start;
+          recordRequestTrace({
+            correlationId,
+            method,
+            route,
+            statusCode: res.statusCode,
+            durationMs: duration,
+          });
           const msg = `${method} ${route} ${res.statusCode} ${duration}ms [${correlationId ?? '-'}]`;
           if (duration > SLOW_THRESHOLD_MS) {
             this.logger.warn(`SLOW ${msg}`);
@@ -46,8 +54,22 @@ export class LoggingInterceptor implements NestInterceptor {
             this.logger.debug(msg);
           }
         },
-        error: (err: Error) => {
+        error: (err: Error & { status?: number; getStatus?: () => number }) => {
           const duration = Date.now() - start;
+          const statusCode =
+            typeof err?.getStatus === 'function'
+              ? err.getStatus()
+              : typeof err?.status === 'number'
+                ? err.status
+                : 500;
+          recordRequestTrace({
+            correlationId,
+            method,
+            route,
+            statusCode,
+            durationMs: duration,
+            errorMessage: err?.message,
+          });
           this.logger.error(
             `${method} ${route} ERR ${duration}ms [${correlationId ?? '-'}] ${err.message}`,
           );

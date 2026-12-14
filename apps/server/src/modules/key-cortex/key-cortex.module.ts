@@ -167,6 +167,7 @@ import { KeyBiEngineService } from './key-bi-engine.service';
 import { KeyCortexDigestService } from './key-cortex-digest.service';
 import { KeyProactiveEngineService } from './key-proactive-engine.service';
 import { KeyCortexLearningService } from './key-cortex-learning.service';
+import { ShadowReplayOptimizerService } from './shadow-replay-optimizer.service';
 import { UnifiedMemoryRetrievalService } from './unified-memory-retrieval.service';
 import { KeyCortexMemoryRetrievalService } from './key-cortex-memory-retrieval.service';
 import { UnifiedMemoryWriterService } from './unified-memory-writer.service';
@@ -481,6 +482,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     SentimentWatcherService,
     // Persistent learning loop + metacognition / confidence calibration
     KeyCortexLearningService,
+    ShadowReplayOptimizerService,
 
     // Persistent multi-type KEY Cortex memory
     KeyCortexMemoryService,
@@ -658,6 +660,7 @@ import { CapabilitiesModule } from '../capabilities/capabilities.module';
     KeyCortexTriggerService,
     KeyCortexDigestService,
     KeyCortexLearningService,
+    ShadowReplayOptimizerService,
     // Proactive rule-based watchers
     InvoiceOverdueWatcherService,
     BookingNoShowWatcherService,

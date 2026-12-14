@@ -11,6 +11,7 @@ import {
 import {
   sendGenomeMessage,
 } from "@/lib/api/business-genome";
+import { createAiQualitySignal } from "@/lib/api/product-analytics";
 import { useKeyChat } from "./key-chat-store";
 import { useKeyStream, type FlowStreamChunk, getAttachmentType } from "./use-key-stream";
 import { useKeyCognition } from "./use-key-cognition";
@@ -261,6 +262,30 @@ export function useKeyChatActions() {
       // Atomic check-and-set for processing state to prevent race conditions
       if (processingRef.current) return;
       processingRef.current = true;
+
+      // Loop 1 implicit learning: detect conversational corrections immediately
+      if (!opts?.silent && messageText) {
+        const lastMsg = chat.messages[chat.messages.length - 1];
+        if (
+          lastMsg?.role === "assistant" &&
+          /^(no|nope|nah|wrong|incorrect|actually|wait)\b[\s,.:!-]|\b(that'?s\s+(wrong|incorrect)|i\s+meant|change\s+(it|that)\s+to|switch\s+(it|that)\s+to|always\s+use|never\s+use)\b/i.test(
+            messageText,
+          )
+        ) {
+          void createAiQualitySignal(businessId, {
+            commandId: lastMsg.id,
+            module: "key",
+            signalType: "conversational_correction",
+            rating: 1,
+            comment: messageText.slice(0, 500),
+            context: {
+              sessionId: chat.activeSessionId ?? undefined,
+              actualResponse: lastMsg.content?.slice(0, 600),
+              expectedCorrection: messageText.slice(0, 500),
+            },
+          });
+        }
+      }
 
       chat.setError(undefined);
 

@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
-import { User, Copy, Check, RotateCcw, Sparkles } from "lucide-react";
+import { User, Copy, Check, RotateCcw, Sparkles, Flag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { KeyMessageVoice } from "./use-key-voice-queue";
 import type { KeyChatMessage } from "./types";
@@ -13,6 +13,7 @@ interface KeyMessageBubbleProps {
   isGrouped?: boolean;
   onCopy?: (text: string) => void;
   onRegenerate?: () => void;
+  onFlagWrong?: () => void;
   children?: React.ReactNode;
 }
 
@@ -30,6 +31,7 @@ export function KeyMessageBubble({
   isGrouped,
   onCopy,
   onRegenerate,
+  onFlagWrong,
   children,
 }: KeyMessageBubbleProps) {
   const [copied, setCopied] = useState(false);
@@ -105,6 +107,16 @@ export function KeyMessageBubble({
                   >
                     <RotateCcw className="w-3 h-3" />
                     Regenerate
+                  </button>
+                )}
+                {onFlagWrong && (
+                  <button
+                    onClick={onFlagWrong}
+                    className="text-[10px] text-muted-foreground hover:text-destructive flex items-center gap-0.5 transition-colors"
+                    aria-label="Flag wrong response"
+                  >
+                    <Flag className="w-3 h-3" />
+                    Flag
                   </button>
                 )}
               </>

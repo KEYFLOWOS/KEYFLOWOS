@@ -1,9 +1,13 @@
-import { Injectable, Inject } from '@nestjs/common';
+import { Injectable, Inject, Optional } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 @Injectable()
 export class ProductAnalyticsService {
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Optional() private readonly events?: EventEmitter2,
+  ) {}
 
   async ingestEvent(input: {
     userId?: string;
@@ -114,7 +118,7 @@ export class ProductAnalyticsService {
     comment?: string;
     context?: Record<string, unknown>;
   }) {
-    return this.prisma.client.aiQualitySignal.create({
+    const created = await this.prisma.client.aiQualitySignal.create({
       data: {
         userId: input.userId ?? null,
         businessId: input.businessId ?? null,
@@ -123,9 +127,23 @@ export class ProductAnalyticsService {
         signalType: input.signalType,
         rating: input.rating ?? null,
         comment: input.comment ?? null,
-        context: input.context ?? {},
+        context: (input.context ?? {}) as any,
       },
     });
+
+    this.events?.emit('ai.quality_signal.recorded', {
+      id: created.id,
+      userId: input.userId,
+      businessId: input.businessId,
+      commandId: input.commandId,
+      module: input.module,
+      signalType: input.signalType,
+      rating: input.rating,
+      comment: input.comment,
+      context: input.context ?? {},
+    });
+
+    return created;
   }
 
   async listAiQualitySignals(filters: {

@@ -118,3 +118,112 @@ export class RecordQualitySignalDto {
   @IsObject()
   context?: Record<string, unknown>;
 }
+
+export class CaptureFrictionPacketDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(128)
+  userId?: string;
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(50)
+  category!: 'bug' | 'ux_friction' | 'ai_wrong' | 'perf' | 'missing_workflow';
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(20)
+  severity?: 'low' | 'medium' | 'high' | 'critical';
+
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(2000)
+  note!: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(300)
+  route?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(100)
+  module?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  gitSha?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(128)
+  correlationId?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(240)
+  errorSignature?: string;
+
+  @IsOptional()
+  @IsArray()
+  breadcrumbs?: Array<{
+    kind: 'route' | 'api' | 'click' | 'error' | 'ai' | 'friction';
+    timestamp: string;
+    label: string;
+    route?: string;
+    status?: number;
+    durationMs?: number;
+    correlationId?: string;
+    meta?: Record<string, unknown>;
+  }>;
+
+  @IsOptional()
+  @IsObject()
+  aiContext?: {
+    sessionId?: string;
+    messageId?: string;
+    query?: string;
+    actualResponse?: string;
+    variantKey?: string;
+  };
+
+  @IsOptional()
+  @IsObject()
+  viewport?: { width: number; height: number };
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(40)
+  source?: 'founder_hud' | 'auto_detector' | 'user_feedback';
+}
+
+export class UpdateFrictionStatusDto {
+  @IsString()
+  @IsNotEmpty()
+  @MaxLength(40)
+  status!: 'NEW' | 'TRIAGED' | 'PLANNED' | 'SHIPPED' | 'VERIFIED_RESOLVED' | 'REOPENED';
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(64)
+  resolvedCommitSha?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  notes?: string;
+}
+
+export class DecideCompoundingProposalDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(128)
+  userId?: string;
+
+  @IsOptional()
+  @IsString()
+  @MaxLength(500)
+  editedRule?: string;
+}
+
