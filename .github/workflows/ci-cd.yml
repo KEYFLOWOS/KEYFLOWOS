@@ -94,6 +94,9 @@ jobs:
       - name: Build workspace packages
         run: pnpm --filter @keyflow/shared --filter @keyflow/db --filter @keyflow/api build
 
+      - name: Run KEYFLOWOS Forge isolated sandbox tests (LC-D59)
+        run: node --test scripts/forge/forge-sandbox.spec.mjs
+
       - name: Type check server
         # The server type-check needs ~4.1 GB of heap on main itself (measured
         # with --incremental false); the runner's Node default is ~4 GB, so tsc

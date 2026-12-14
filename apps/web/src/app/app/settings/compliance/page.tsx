@@ -8,6 +8,7 @@ import { getStoredBusinessId } from "@/lib/workspace";
 import { IndustryCapabilitiesPanel } from "./industry-capabilities-panel";
 import { CapabilityEnginesWorkbench } from "./capability-engines-workbench";
 import { WorkspaceAssetsAndStatePanel } from "./workspace-assets-and-state-panel";
+import { ForgeStudioPanel } from "./forge-studio-panel";
 
 interface ConsentRecord {
   id: string;
@@ -131,6 +132,7 @@ export default function ComplianceSettingsPage() {
       <IndustryCapabilitiesPanel businessId={businessId} />
       <CapabilityEnginesWorkbench businessId={businessId} />
       <WorkspaceAssetsAndStatePanel businessId={businessId} />
+      <ForgeStudioPanel businessId={businessId} />
 
       <div className="grid grid-cols-3 gap-4">
         <div className="rounded-2xl border border-border/50 bg-card/40 p-4 text-center">
