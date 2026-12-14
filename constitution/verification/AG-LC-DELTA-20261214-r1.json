@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-14T05:07:00Z",
+ "repoMainCommit": "4fabeb7d292e6088ba30e7297a1e2b44973b096e",
+ "notes": "Absorbed 2 post-cutoff origin/main .md deltas landed on 2026-12-14 via PR #601 (dc86f4b73, docs/development/MULTI_DEVICE_AND_CAPACITOR_RUNBOOK.md into C10.11 / C10-r7) and PR #606 (4fabeb7d2, docs/DEPLOY_RUNBOOK.md MIGRATION-SET-B rehearsal into C09.14 / C09-r7) with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00016",
+   "path": "docs/development/MULTI_DEVICE_AND_CAPACITOR_RUNBOOK.md",
+   "format": "md",
+   "sha256": "7627b8942bcb3c2804e723e3ee7a73208b0043f8797014c786ca8f487da91876",
+   "bytes": 4068,
+   "sections": [
+    "C10.11"
+   ],
+   "chapterFile": "constitution/chapters/C10-coordination-and-agents.md",
+   "chapterRevision": "C10-r7",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00017",
+   "path": "docs/DEPLOY_RUNBOOK.md",
+   "format": "md",
+   "sha256": "aaf8be2666f0848fd85b4f0ab603f199cacc9a7c6b3a0c7d41c9783847d05826",
+   "bytes": 35737,
+   "sections": [
+    "C09.14"
+   ],
+   "chapterFile": "constitution/chapters/C09-operations-security-and-audits.md",
+   "chapterRevision": "C09-r7",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}

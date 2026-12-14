@@ -327,3 +327,18 @@ Every document in this section states production implementation is not authorize
 | `LIB-01127` | `ABSORB-C09-1` | `docs/ops/SLO.md` | 2,732 | `dff477c4da8b` | `C09.4`, `C09.12` |
 | `LIB-01233` | `ABSORB-C09-4` | `scripts/dev/README.md` | 527 | `13b739139e0f` | `C09.8` |
 | `LIB-01234` | `ABSORB-C09-4` | `scripts/intelligence/README-project-thread-harvester.md` | 9,432 | `b68f16e992fb` | `C09.8` |
+
+---
+
+## C09.14 Post-Cutoff Intercepted Delta: PR #606 `MIGRATION-SET-B` Synthetic Snapshot Rehearsal (`DELTA-00017`) `[IMPLEMENTED]` / `[PROVEN]`
+
+1. **Source provenance (`origin/main@4fabeb7d2`, PR `#606` `lc-d41/step7-migration-set-b`, merged `2026-12-14T05:05:42Z`, sha256 `aaf8be2666f0848fd85b4f0ab603f199cacc9a7c6b3a0c7d41c9783847d05826`, `35,737` B):**
+   - Intercepted and verified under `LC-D33` via `tools/lc_sync.py` (`DELTA-00017`, extending baseline `LIB-00428` `docs/DEPLOY_RUNBOOK.md` absorbed in `C09.1`/`C09.12`). Appends the `MIGRATION-SET-B` rehearsal and Single Production Migration Deploy Procedure (`Step 7`/`Step 8`). `[IMPLEMENTED]` (`DELTA-00017`)
+2. **Synthetic production-like snapshot rehearsal (`MIGRATION-SET-B`, Owner Ruling Option A — ephemeral `pgvector/pgvector:pg16`, 2026-12-13 at `origin/main@faff7f1a1`, zero production hosts touched) `[PROVEN]`:**
+   - **Pre-hold baseline:** All `25` pre-hold migrations (`0_baseline` through `20261101000000_contact_partial_identity_uniques`) applied cleanly with `prisma migrate deploy` + `CREATE EXTENSION IF NOT EXISTS vector;`.
+   - **Seeded Trinidad & Tobago / TTD snapshot:** `2` users, `2` businesses (`Port of Spain Dental Studio`, `Caribbean Spice Goods Ltd`), `5` synthetic `@example.tt` contacts, `4` products, `3` invoices (`SUM(invoices.total) = 2153.53`), `3` invoice items, `3` expenses (`SUM(expenses.amount) = 1635.62`), `1` warehouse, `2` inventory stocks (`SUM(inventory_stocks.quantity) = 200`).
+   - **Single deploy migration pass (`prisma migrate deploy`, matching `scripts/deploy.sh`):** All `22` V1 hold-set migrations (`20261120000000_v1_hold_set` through `20261212190000_eg018_decimal_money_final`, covering `VAT-BASICS`, `DECIMALS-SERVER` / EG-018 batches 1–final, `MEM-CLASS-COLUMNS`, `proposal_carries_money`, `push_subscription_multi_business`, `add_subscription_pending_status`, `business_public_listing`, `tenant_rls_defense_in_depth`, `contacts_search_vector_trigger`, and `universal_tenant_rls_all_business_tables`) applied cleanly in one pass (`prisma migrate status`: `47/47` applied).
+   - **Post-migration integrity & idempotency:** All row counts, `SUM(invoices.total) = 2153.53`, `SUM(expenses.amount) = 1635.62`, `SUM(inventory_stocks.quantity) = 200`, and all `5` contact email addresses remained 100% unchanged (zero rounding drift across all `13` `eg018_decimal_money_*` migrations); `invoices.total`, `expenses.amount`, and `products.price` verified at `NUMERIC(18,4)`; `businesses.vat_number` write-verified (`123456-TT`); `contacts.search_vector` backfilled on `5/5` seeded rows; PostgreSQL Row-Level Security enabled on `347` public tables; second `prisma migrate deploy` exited `0` (`No pending migrations to apply.`); `apps/server/src/schema-migration-coverage.spec.ts` passed (`4/4`).
+3. **Single Production Migration Deploy Procedure (`Step 8` — owner approval only per `D-239`/`D-240`) `[TARGET]` / `[OPEN]`:**
+   - When the owner authorizes production deploy via GitHub Actions → `Deploy production` → `Approve and deploy`, `scripts/deploy.sh` takes/verifies a pre-migration `pg_dump` backup automatically and runs `prisma migrate deploy` inside the new API container before routing traffic, applying the exact `22`-migration V1 hold set in one pass with zero manual SQL.
+
