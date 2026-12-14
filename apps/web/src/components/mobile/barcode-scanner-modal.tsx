@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Camera, Flashlight, Keyboard, QrCode, X } from "lucide-react";
+import { useOverlayLayer } from "@/components/ui/overlay-stack";
 import { playPosTone, triggerHaptic } from "@/lib/phone-bridge/device-runtime";
 
 export interface BarcodeScannerModalProps {
@@ -26,12 +27,15 @@ export function BarcodeScannerModal({
   onDetected,
   title = "Scan Barcode or QR",
 }: BarcodeScannerModalProps) {
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const trackRef = useRef<MediaStreamTrack | null>(null);
   const [torchOn, setTorchOn] = useState(false);
   const [torchSupported, setTorchSupported] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [manualCode, setManualCode] = useState("");
+
+  useOverlayLayer(open, dialogRef, onClose);
 
   useEffect(() => {
     if (!open || typeof window === "undefined") return;
@@ -146,6 +150,7 @@ export function BarcodeScannerModal({
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label={title}
