@@ -33,8 +33,6 @@
     "apps/server/src/modules/seo/seo.controller.ts": 8,
     "apps/server/src/modules/site/site.controller.ts": 14
   },
-  "unguardedSchedulerFiles": [
-    "apps/server/src/modules/key-cortex/key-cortex.gateway.ts"
-  ],
+  "unguardedSchedulerFiles": [],
   "inlineBodyControllers": []
 }

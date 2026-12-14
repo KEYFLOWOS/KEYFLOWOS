@@ -2,6 +2,7 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { schedulersDisabled } from '../../core/config/env';
+import { runPlatformSystemJob } from '../../core/tenant/tenant-context';
 
 /**
  * GDPR retention worker for Cross-Account Protection (RISC) events.
@@ -46,9 +47,13 @@ export class RiscRetentionService {
     const cutoff = new Date(Date.now() - retentionDays * 24 * 60 * 60 * 1000);
 
     try {
-      const result = await this.prisma.client.riscEvent.deleteMany({
-        where: { receivedAt: { lt: cutoff } },
-      });
+      const result = await runPlatformSystemJob(
+        'GDPR retention purge of platform-global RiscEvent table (no businessId column)',
+        () =>
+          this.prisma.client.riscEvent.deleteMany({
+            where: { receivedAt: { lt: cutoff } },
+          }),
+      );
       const deleted = (result as unknown as { count?: number }).count ?? 0;
       this.logger.log(`Purged ${deleted} RISC event(s) older than ${retentionDays} days`);
       return { deleted };

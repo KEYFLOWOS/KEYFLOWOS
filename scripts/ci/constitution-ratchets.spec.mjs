@@ -162,7 +162,9 @@ test("EG-010 (LC-D41): runtime constitution JSON bundle & @keyflow/shared export
   const pack = JSON.parse(fs.readFileSync(path.join(constDir, "POLICY-PACK.json"), "utf8"));
 
   assert.equal(onto.schema, "peopleworks.lc.ontology.v1");
-  assert.equal(onto.summary.layers, 6);
+  assert.ok(onto.summary.layers >= 8, `expected >= 8 ontology layers (LC-D56), got ${onto.summary.layers}`);
+  assert.ok(onto.layers?.architecturalGenome, "expected Layer 7 architecturalGenome in ONTOLOGY.json");
+  assert.ok(onto.layers?.contextEngineering, "expected Layer 8 contextEngineering in ONTOLOGY.json");
   assert.equal(onto.summary.computationalMechanisms, 12);
   assert.equal(mech.schema, "peopleworks.lc.mechanism-map.v1");
   assert.equal(pack.schema, "peopleworks.lc.policy-pack.v1");
