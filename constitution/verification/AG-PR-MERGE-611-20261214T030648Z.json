@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T03:06:48Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 611,
+  "prTitle": "feat(constitution): burn final 2 ratchets to 0 & sync 8-layer LC-D56 ontology (Wave 2A)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/611",
+  "baseRefName": "main",
+  "headRefName": "lc-d56/wave2-ratchets-and-constitution-sync",
+  "headRefOid": "4f5d5d7e45c92d79021adab136f20104ad605356",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
