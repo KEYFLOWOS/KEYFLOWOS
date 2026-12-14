@@ -13,6 +13,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -147,5 +148,14 @@ describe('Computational Capability Atlas (CCA) — Plan & Enforcement Gate', () 
       assert.deepEqual(externalImports, [], `${file} must have zero third-party imports`);
       assert.doesNotMatch(src, /openai|anthropic|gemini|ModelGatewayService/i, `${file} must remain zero-AI`);
     }
+  });
+
+  it('Phase D Python compute sidecar solvers (CCA-009 CP-SAT/VRPTW & CCA-010 DES) pass unittest proofs', () => {
+    const out = execFileSync(
+      'python3',
+      ['-m', 'unittest', 'discover', '-s', path.join(ROOT, 'apps', 'compute-engine', 'tests')],
+      { encoding: 'utf8', cwd: ROOT },
+    );
+    assert.ok(typeof out === 'string');
   });
 });

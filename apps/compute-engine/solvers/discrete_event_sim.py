@@ -1,0 +1,232 @@
+"""
+Computational Capability Atlas — Engine E06 (CCA-010, MECH:M08, Zero-AI).
+
+Discrete-Event Clinic, Salon & Operations Queue Digital Twin Simulator:
+  - Uses SimPy natively when installed, and an identical exact event-heap (heapq)
+    discrete-event simulator in pure Python standard library otherwise.
+  - Enforces INV-DES-01 (Conservation): arrivals === served + abandoned + in_queue.
+  - Enforces Zero-Capacity Negative Control: servers <= 0 -> 0 served, 100% overflow.
+  - Strictly deterministic for a given integer `seed`.
+"""
+from __future__ import annotations
+
+import heapq
+import random
+from dataclasses import dataclass
+from typing import List, Tuple
+
+try:
+    import simpy  # type: ignore
+
+    HAS_SIMPY = True
+except ImportError:
+    simpy = None
+    HAS_SIMPY = False
+
+
+@dataclass(frozen=True)
+class QueueSimInput:
+    horizon_minutes: float
+    servers: int
+    arrival_rate_per_hour: float
+    mean_service_minutes: float
+    max_wait_patience_minutes: float = 45.0
+    seed: int = 202612
+
+
+@dataclass(frozen=True)
+class QueueSimResult:
+    backend: str
+    arrivals: int
+    served: int
+    abandoned: int
+    in_queue: int
+    avg_wait_minutes: float
+    max_wait_minutes: float
+    server_utilization: float
+    abandonment_rate: float
+    bottleneck_detected: bool
+
+
+def _generate_arrivals(
+    horizon_minutes: float,
+    arrival_rate_per_hour: float,
+    mean_service_minutes: float,
+    seed: int,
+) -> List[Tuple[float, float]]:
+    if horizon_minutes <= 0:
+        raise ValueError("horizon_minutes must be > 0")
+    if arrival_rate_per_hour < 0:
+        raise ValueError("arrival_rate_per_hour must be >= 0")
+    if mean_service_minutes <= 0:
+        raise ValueError("mean_service_minutes must be > 0")
+
+    rng = random.Random(seed)
+    lam_per_min = arrival_rate_per_hour / 60.0
+    if lam_per_min == 0:
+        return []
+
+    events: List[Tuple[float, float]] = []
+    t = 0.0
+    while True:
+        inter_arrival = rng.expovariate(lam_per_min)
+        t += inter_arrival
+        if t > horizon_minutes:
+            break
+        service_dur = rng.expovariate(1.0 / mean_service_minutes)
+        events.append((t, service_dur))
+    return events
+
+
+def simulate_operations_queue(params: QueueSimInput) -> QueueSimResult:
+    """
+    Runs a seeded discrete-event multi-server queue simulation with patience abandonment.
+    INV-DES-01: arrivals == served + abandoned + in_queue ALWAYS holds.
+    """
+    if params.servers < 0:
+        raise ValueError("servers must be >= 0")
+    if params.max_wait_patience_minutes < 0:
+        raise ValueError("max_wait_patience_minutes must be >= 0")
+
+    arrivals_list = _generate_arrivals(
+        params.horizon_minutes,
+        params.arrival_rate_per_hour,
+        params.mean_service_minutes,
+        params.seed,
+    )
+    total_arrivals = len(arrivals_list)
+
+    # Zero-capacity negative control: 0 served, 100% overflow/abandoned
+    if params.servers == 0:
+        abandoned = total_arrivals
+        return QueueSimResult(
+            backend="simpy" if HAS_SIMPY else "exact_heapq_des",
+            arrivals=total_arrivals,
+            served=0,
+            abandoned=abandoned,
+            in_queue=0,
+            avg_wait_minutes=params.max_wait_patience_minutes if total_arrivals > 0 else 0.0,
+            max_wait_minutes=params.max_wait_patience_minutes if total_arrivals > 0 else 0.0,
+            server_utilization=0.0,
+            abandonment_rate=1.0 if total_arrivals > 0 else 0.0,
+            bottleneck_detected=total_arrivals > 0,
+        )
+
+    if HAS_SIMPY and simpy is not None:
+        return _simulate_with_simpy(params, arrivals_list)
+    return _simulate_with_heapq(params, arrivals_list)
+
+
+def _simulate_with_simpy(
+    params: QueueSimInput,
+    arrivals_list: List[Tuple[float, float]],
+) -> QueueSimResult:
+    env = simpy.Environment()
+    resource = simpy.Resource(env, capacity=params.servers)
+
+    served = 0
+    abandoned = 0
+    busy_time = 0.0
+    waits: List[float] = []
+
+    def customer(arrival_t: float, service_dur: float):
+        nonlocal served, abandoned, busy_time
+        yield env.timeout(arrival_t)
+        with resource.request() as req:
+            res = yield req | env.timeout(params.max_wait_patience_minutes)
+            if req in res:
+                wait = env.now - arrival_t
+                waits.append(wait)
+                served += 1
+                effective_dur = min(service_dur, max(0.0, params.horizon_minutes - env.now))
+                busy_time += effective_dur
+                yield env.timeout(service_dur)
+            else:
+                abandoned += 1
+
+    for arr_t, svc_dur in arrivals_list:
+        env.process(customer(arr_t, svc_dur))
+
+    env.run(until=params.horizon_minutes)
+    in_queue = len(arrivals_list) - served - abandoned
+    return _build_result("simpy", params, len(arrivals_list), served, abandoned, in_queue, waits, busy_time)
+
+
+def _simulate_with_heapq(
+    params: QueueSimInput,
+    arrivals_list: List[Tuple[float, float]],
+) -> QueueSimResult:
+    # Min-heap of server free timestamps; size == params.servers
+    server_free_at: List[float] = [0.0] * params.servers
+    heapq.heapify(server_free_at)
+
+    served = 0
+    abandoned = 0
+    in_queue = 0
+    busy_time = 0.0
+    waits: List[float] = []
+
+    for arr_t, svc_dur in arrivals_list:
+        earliest_free = server_free_at[0]
+        start_t = max(arr_t, earliest_free)
+        wait = start_t - arr_t
+
+        if wait > params.max_wait_patience_minutes:
+            # Customer abandons before a server becomes available
+            if arr_t + params.max_wait_patience_minutes <= params.horizon_minutes:
+                abandoned += 1
+            else:
+                in_queue += 1
+            continue
+
+        if start_t > params.horizon_minutes:
+            in_queue += 1
+            continue
+
+        heapq.heappop(server_free_at)
+        waits.append(wait)
+        served += 1
+        end_t = start_t + svc_dur
+        busy_time += min(end_t, params.horizon_minutes) - start_t
+        heapq.heappush(server_free_at, end_t)
+
+    return _build_result(
+        "exact_heapq_des",
+        params,
+        len(arrivals_list),
+        served,
+        abandoned,
+        in_queue,
+        waits,
+        busy_time,
+    )
+
+
+def _build_result(
+    backend: str,
+    params: QueueSimInput,
+    arrivals: int,
+    served: int,
+    abandoned: int,
+    in_queue: int,
+    waits: List[float],
+    busy_time: float,
+) -> QueueSimResult:
+    avg_wait = sum(waits) / len(waits) if waits else 0.0
+    max_wait = max(waits) if waits else 0.0
+    total_capacity_time = params.servers * params.horizon_minutes
+    util = min(1.0, busy_time / total_capacity_time) if total_capacity_time > 0 else 0.0
+    abandon_rate = (abandoned / arrivals) if arrivals > 0 else 0.0
+
+    return QueueSimResult(
+        backend=backend,
+        arrivals=arrivals,
+        served=served,
+        abandoned=abandoned,
+        in_queue=in_queue,
+        avg_wait_minutes=round(avg_wait, 3),
+        max_wait_minutes=round(max_wait, 3),
+        server_utilization=round(util, 4),
+        abandonment_rate=round(abandon_rate, 4),
+        bottleneck_detected=(util >= 0.85 or abandon_rate >= 0.1),
+    )
