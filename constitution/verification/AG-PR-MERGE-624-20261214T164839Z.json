@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T16:48:39Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 624,
+  "prTitle": "feat(enforcement): Option A P0 Hardening \u2014 Live PG RLS, LC-D40a & MeteredAiGatewayFacade Wiring + BAN-006 Ratchet Closure",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/624",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/p0-real-enforcement-hardening",
+  "headRefOid": "eebaca57201406fe5a9f8d8f58a308fbeb5232cb",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
