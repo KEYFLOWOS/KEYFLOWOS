@@ -1,7 +1,7 @@
 {
  "schema": "peopleworks.lc.policy-pack.v1",
  "ownerDecision": "LC-D40 / LC-D41",
- "ontologySha256": "23888a80889217bdb49073e80719213fa2908f1f20a2a3aa57c13cd09dd274ad",
+ "ontologySha256": "e6000b7cb5c8162e8c4435847e306394f3c42737e01c67de97bbc619c1b9eb70",
  "rulesLedgerSummary": {
   "totalExtractedClauses": 540,
   "zeroAiDeterministicCount": 489,
@@ -23,9 +23,9 @@
   "byStatus": {
    "ENFORCED_IN_CODE": 61,
    "HUMAN_OR_POLICY_ONLY": 17,
-   "PARTIALLY_ENFORCED": 74,
+   "PARTIALLY_ENFORCED": 75,
    "SUPERSEDED_OR_WITHDRAWN": 14,
-   "UNENFORCED_PRINCIPLE_ONLY": 374
+   "UNENFORCED_PRINCIPLE_ONLY": 373
   },
   "byPlane": {
    "both": 25,

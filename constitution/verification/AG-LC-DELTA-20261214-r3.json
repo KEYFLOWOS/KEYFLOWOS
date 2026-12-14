@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-14T16:07:00Z",
+ "repoMainCommit": "e730ea2606e1c81ca32b11b40e1807cb0e0f0041",
+ "notes": "Absorbed 1 post-cutoff origin/main .md delta update landed on 2026-12-14 via PR #622 (e730ea260, superseding DELTA-00018 from PR #617: architecture/cca/COMPUTATIONAL-CAPABILITY-PLAN.md Phases A-E 15/15 PROVEN into C05.15 / C05-r8) with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00019",
+   "path": "architecture/cca/COMPUTATIONAL-CAPABILITY-PLAN.md",
+   "format": "md",
+   "sha256": "e8917dca0c772966fb223a04601b675ff59137ccc50f5b44cf9e64613d8adf81",
+   "bytes": 6580,
+   "supersedes": "DELTA-00018",
+   "sections": [
+    "C05.15"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r8",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}
