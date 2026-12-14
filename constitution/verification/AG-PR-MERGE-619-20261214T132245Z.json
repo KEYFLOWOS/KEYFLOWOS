@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T13:22:45Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 619,
+  "prTitle": "feat(cca): Phase C \u2014 E07 PG Knowledge Graph, Hybrid RRF Search & E08 Linear-Time OCR / WGS84 Spatial Engine",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/619",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/cca-phase-c-graph-search-ocr-spatial",
+  "headRefOid": "bfd503cf56a2ee745b0990a3dde1454f1847deae",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
