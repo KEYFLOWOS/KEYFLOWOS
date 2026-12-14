@@ -523,6 +523,37 @@ export class AiUsageService {
     );
   }
 
+  /**
+   * L4-P1 (F229/F230): Resolve the active billing entitlement window from the
+   * tenant's subscription period when present, falling back to the current
+   * calendar month for free / period-less accounts.
+   */
+  private resolveEntitlementPeriod(sub: {
+    subscription?: { currentPeriodStart?: Date | string | null; currentPeriodEnd?: Date | string | null } | null;
+  }): { periodStart: Date; periodEnd: Date } {
+    const rawStart = sub.subscription?.currentPeriodStart;
+    if (rawStart) {
+      const start = rawStart instanceof Date ? new Date(rawStart.getTime()) : new Date(rawStart);
+      if (!Number.isNaN(start.getTime())) {
+        const rawEnd = sub.subscription?.currentPeriodEnd;
+        const parsedEnd = rawEnd
+          ? rawEnd instanceof Date
+            ? new Date(rawEnd.getTime())
+            : new Date(rawEnd)
+          : null;
+        const end =
+          parsedEnd && !Number.isNaN(parsedEnd.getTime())
+            ? parsedEnd
+            : new Date(start.getFullYear(), start.getMonth() + 1, 0, 23, 59, 59);
+        return { periodStart: start, periodEnd: end };
+      }
+    }
+    const now = new Date();
+    const periodStart = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
+    const periodEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+    return { periodStart, periodEnd };
+  }
+
   async checkCredits(businessId: string, creditsNeeded = 1): Promise<{
     allowed: boolean;
     used: number;
@@ -537,14 +568,12 @@ export class AiUsageService {
       return { allowed: true, used: 0, limit: -1, remaining: -1, isUnlimited: true };
     }
 
-    const startOfMonth = new Date();
-    startOfMonth.setDate(1);
-    startOfMonth.setHours(0, 0, 0, 0);
+    const { periodStart } = this.resolveEntitlementPeriod(sub);
 
     const usedAgg = await this.prisma.client.aiUsageLog.aggregate({
       where: {
         businessId,
-        createdAt: { gte: startOfMonth },
+        createdAt: { gte: periodStart },
         // Only what the customer actually asked for. Work the product does on
         // its own behalf — indexing, genome extraction, background scans — is
         // recorded for cost visibility and does not spend their allowance.
@@ -574,13 +603,14 @@ export class AiUsageService {
     const limit = sub.limits.aiCreditsPerMonth;
     const isUnlimited = limit === -1;
 
-    const now = new Date();
-    const periodStart = new Date(now.getFullYear(), now.getMonth(), 1);
-    const periodEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59);
+    const { periodStart, periodEnd } = this.resolveEntitlementPeriod(sub);
 
     const [usageAgg, byFeatureRaw, totalCostAgg] = await Promise.all([
       this.prisma.client.aiUsageLog.aggregate({
-        where: { businessId, createdAt: { gte: periodStart } },
+        // L4-P1 (F229): Customer credit allowance and overage MUST only count
+        // billable customer features, matching checkCredits() — never internal
+        // SYSTEM_AI_FEATURES like semantic_embedding.
+        where: { businessId, createdAt: { gte: periodStart }, billable: true },
         _sum: { creditsUsed: true, estimatedCost: true },
       }),
       this.prisma.client.aiUsageLog.groupBy({

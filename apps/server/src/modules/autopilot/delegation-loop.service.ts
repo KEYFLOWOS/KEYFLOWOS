@@ -1605,18 +1605,14 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
     const currentSettings = await this.governance.getAutonomySettings(businessId);
 
     if (approvalRate >= 0.9 && total >= 15) {
-      const currentToolTier = this.governance.getToolTier(toolName);
-      if (currentToolTier > currentSettings.maxAutoTier && currentToolTier <= 2) {
-        await this.governance.updateAutonomySettings(businessId, {
-          maxAutoTier: currentToolTier as 1 | 2 | 3,
-        });
-        this.logger.log(`Governance auto-promoted maxAutoTier to ${currentToolTier} for business ${businessId} based on ${loopType} approval rate`);
-      }
-
+      // D-336 / OQ-33 (LC-D56 Lens 4 L4-P2): High approval velocity is NOT
+      // evidence of safety or authorization (Capability != Autonomy; Repetition != Verification).
+      // Never auto-promote maxAutoTier from approval history; record a recommendation
+      // signal only so an owner can explicitly change autonomy settings if desired.
       await this.memory.upsert(businessId, {
         category: 'patterns',
         key: `${toolName}_trust_signal`,
-        value: `Loop "${loopType}" has a ${Math.round(approvalRate * 100)}% approval rate over ${total} actions. Auto-execute tier promoted.`,
+        value: `Loop "${loopType}" has a ${Math.round(approvalRate * 100)}% approval rate over ${total} actions. Owner review recommended before any autonomy tier change (D-336: no auto-promotion).`,
         confidence: Math.min(approvalRate, 0.95),
         source: 'pattern_analysis',
         expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
@@ -1628,11 +1624,11 @@ export class DelegationLoopService implements OnModuleInit, OnModuleDestroy {
         loopType,
         approvalRate,
         totalActions: total,
-        recommendation: 'promote_to_auto',
-        tierAdjusted: true,
+        recommendation: 'review_for_manual_promotion',
+        tierAdjusted: false,
       });
 
-      this.logger.log(`Loop ${loopType} trust elevated for business ${businessId}: ${Math.round(approvalRate * 100)}% approval over ${total} actions`);
+      this.logger.log(`Loop ${loopType} trust signal recorded for business ${businessId}: ${Math.round(approvalRate * 100)}% approval over ${total} actions (maxAutoTier unchanged per D-336)`);
     } else if (approvalRate < 0.5 && total >= 10) {
       if (currentSettings.maxAutoTier > 1) {
         const demotedTier = Math.max(1, currentSettings.maxAutoTier - 1) as 1 | 2 | 3;

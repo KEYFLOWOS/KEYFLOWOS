@@ -374,8 +374,17 @@ export class SemanticMemoryService {
     const callerRank = MEMORY_DATA_CLASS_RANK[classified.dataClass];
 
     if (input.sourceType === 'temporal_memory') {
+      // MEM-TEMPORAL-EMBED-DEDUP (LC-D56 Lens 1): Atomically purge any prior
+      // embedding copy for the same (business_id, 'temporal_memory', source_id)
+      // in the same statement so updates never accumulate duplicate vectors.
       await this.prisma.client.$executeRaw(
-        Prisma.sql`INSERT INTO "ai_memory_embeddings" (id, business_id, content, source_type, source_id, embedding, metadata, data_class, module_scope, created_at)
+        Prisma.sql`WITH purged AS (
+          DELETE FROM "ai_memory_embeddings"
+          WHERE business_id = ${input.businessId}::text
+            AND source_type = 'temporal_memory'
+            AND source_id = ${input.sourceId}::text
+        )
+        INSERT INTO "ai_memory_embeddings" (id, business_id, content, source_type, source_id, embedding, metadata, data_class, module_scope, created_at)
         SELECT ${id}::text, ${input.businessId}::text, ${input.content}::text, ${input.sourceType}::text, ${input.sourceId}::text,
                ${vectorLiteral}::vector, ${JSON.stringify(input.metadata ?? {})}::jsonb,
                CASE WHEN ${sqlDataClassRank(Prisma.sql`t.data_class`)} >= ${callerRank}
