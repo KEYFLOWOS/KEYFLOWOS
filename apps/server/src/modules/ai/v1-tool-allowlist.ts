@@ -131,6 +131,12 @@ export const V1_KEY_TOOLS: ReadonlySet<string> = new Set([
   'finance_tax_summary',
   'finance_view_payables',
   'finance_view_receivables',
+  // Deterministic Computational Capability Atlas (CCA) zero-AI read engines (Step 2 wiring).
+  'finance_evaluate_commerce_policy',
+  'finance_forecast_demand_eoq',
+  'finance_parse_financial_document',
+  'finance_segment_customers_rfm',
+  'finance_simulate_cashflow_runway',
   'payments_create_link',
   'payments_list_gateways',
   'payments_list_links',

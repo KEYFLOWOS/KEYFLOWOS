@@ -56,7 +56,7 @@ import { GenomeFactService } from '../business-genome/key-genome/genome-fact.ser
 // for flow-tool-effect-metadata REVIEWED_NON_READ_FAMILY_READ_TOOLS citations.
 import { genomeReaderReadsRevenue, isMoneyLabel, proposalTextStatesMoney } from '../business-genome/key-genome/genome-finance-scope';
 import { createReminderTask, createSentOverdueInvoiceReminderDraft, listSentOverdueInvoices, recommendStaleFollowUps, summarizePaidRevenue } from './legacy-promoted-tools.helper';
-import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service';
+import { isFlowToolReadOnly, v1HiddenModuleForTable, v1HiddenModuleForTool, v1ToolNeedsSight, v1ToolSightRefusal, V1_TOOL_UNAVAILABLE_MESSAGE } from './v1-tool-allowlist'; import { invalidateKeyToolSight, keyToolSightFor, type KeyToolSight } from './key-tool-sight'; import { LegacyModulesService } from '../identity/legacy-modules.service'; import { DeterministicRuntimeService } from '../../core/deterministic/phase-b-runtime.service';
 import {
   blueprintForReader,
   genomeFactsForReader,
@@ -1435,7 +1435,7 @@ export class FlowOrchestratorService implements OnModuleInit {
   }
   private getCashflowForecast() {
     return this.moduleRef.get(CashflowForecastService, { strict: false });
-  }
+  } private getDeterministicRuntime() { return this.moduleRef.get(DeterministicRuntimeService, { strict: false }); }
   private getMoneyMoves() {
     return this.moduleRef.get(MoneyMovesService, { strict: false });
   }
@@ -9243,6 +9243,66 @@ ${triage.standingContext}`;
         });
         return { id: rule.id, rule };
               });
+      }
+
+      case 'finance_simulate_cashflow_runway': {
+        return this.getDeterministicRuntime().simulateCashflowRunway({
+          startingCash: Number(args.startingCash),
+          monthlyRevenueMean: Number(args.monthlyRevenueMean),
+          monthlyRevenueVolatility: Number(args.monthlyRevenueVolatility),
+          monthlyExpenseMean: Number(args.monthlyExpenseMean),
+          monthlyExpenseVolatility:
+            args.monthlyExpenseVolatility !== undefined
+              ? Number(args.monthlyExpenseVolatility)
+              : undefined,
+          horizonMonths: Math.floor(Number(args.horizonMonths)),
+          iterations: args.iterations !== undefined ? Math.floor(Number(args.iterations)) : 1000,
+          seed: args.seed !== undefined ? Math.floor(Number(args.seed)) : 202612,
+        });
+      }
+
+      case 'finance_forecast_demand_eoq': {
+        return this.getDeterministicRuntime().forecastDemandAndEoq({
+          series: Array.isArray(args.series) ? args.series.map(Number) : [],
+          seasonLength: Math.floor(Number(args.seasonLength)),
+          horizon: Math.floor(Number(args.horizon)),
+          orderingCost: args.orderingCost !== undefined ? Number(args.orderingCost) : undefined,
+          holdingCostPerUnitPerYear:
+            args.holdingCostPerUnitPerYear !== undefined
+              ? Number(args.holdingCostPerUnitPerYear)
+              : undefined,
+          leadTimeDays: args.leadTimeDays !== undefined ? Number(args.leadTimeDays) : undefined,
+        });
+      }
+
+      case 'finance_segment_customers_rfm': {
+        const customers = Array.isArray(args.customers)
+          ? args.customers.map((c: Record<string, unknown>) => ({
+              customerId: String(c.customerId ?? ''),
+              recencyDays: Number(c.recencyDays),
+              frequencyCount: Number(c.frequencyCount),
+              monetaryTotal: Number(c.monetaryTotal),
+            }))
+          : [];
+        return { segments: this.getDeterministicRuntime().segmentCustomersRfm(customers) };
+      }
+
+      case 'finance_parse_financial_document': {
+        const docType = args.documentType === 'bank_slip' ? 'bank_slip' : 'receipt';
+        const rawText = typeof args.rawText === 'string' ? args.rawText : '';
+        return {
+          documentType: docType,
+          parsed: this.getDeterministicRuntime().parseFinancialDocument(docType, rawText),
+        };
+      }
+
+      case 'finance_evaluate_commerce_policy': {
+        return this.getDeterministicRuntime().evaluateCommercePolicy({
+          action: String(args.action ?? ''),
+          actorRole: String(args.actorRole ?? ''),
+          ...(args.amount !== undefined ? { amount: Number(args.amount) } : {}),
+          ...(args.discountPct !== undefined ? { discountPct: Number(args.discountPct) } : {}),
+        });
       }
 
       default:

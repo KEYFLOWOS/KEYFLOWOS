@@ -126,6 +126,7 @@ import { ChatwootModule } from './modules/chatwoot/chatwoot.module';
 import { CapabilitiesModule } from './modules/capabilities/capabilities.module';
 import { ForgeModule } from './modules/forge/forge.module';
 import { RiscModule } from './modules/risc/risc.module';
+import { DeterministicModule } from './core/deterministic/deterministic.module';
 
 @Module({
   imports: [
@@ -236,6 +237,7 @@ import { RiscModule } from './modules/risc/risc.module';
     AdminAnalyticsModule,
     AnalyticsModule,
     AdminPlatformModule,
+    DeterministicModule,
     TrashModule,
     PushNotificationModule,
     DeviceModule,

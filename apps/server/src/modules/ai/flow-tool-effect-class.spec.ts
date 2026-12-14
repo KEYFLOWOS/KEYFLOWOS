@@ -154,15 +154,16 @@ describe('RR-TOOL-EFFECT-CLASS: every FLOW_TOOLS entry declares an effect class'
   it('R0 KEEP: no tool changed name, family, riskTier or route; getToolByName still resolves every tool; the count is unchanged', () => {
     // +3 canonical finance intelligence READ tools (TOF-FINANCE-CANONICAL-TOOLS, P44)
     // +6 promoted legacy tools (RR-LEGACY-FALLBACK-REMOVE, P160)
-    expect(FLOW_TOOLS).toHaveLength(295);
+    // +5 CCA Step 2 deterministic READ tools (PR #623: finance_simulate_cashflow_runway, finance_forecast_demand_eoq, finance_segment_customers_rfm, finance_evaluate_commerce_policy, finance_parse_financial_document)
+    expect(FLOW_TOOLS).toHaveLength(300);
     for (const tool of FLOW_TOOLS) {
       expect(getToolByName(tool.name)).toBe(tool);
       expect(['read', 'draft', 'organize', 'execute', 'crud']).toContain(tool.family);
       expect(typeof tool.manualEquivalentRoute).toBe('string');
     }
     const readFamily = FLOW_TOOLS.filter((t) => t.family === 'read');
-    // +3 promoted read-family tools in P160 (finance_list_overdue_invoices, crm_recommend_follow_ups, commerce_summarize_revenue)
-    expect(readFamily).toHaveLength(123);
-    expect(readFamily.filter((t) => !t.changedEntities || t.changedEntities.length === 0)).toHaveLength(121);
+    // +3 promoted read-family tools in P160 + 5 CCA Step 2 deterministic read-family tools in PR #623
+    expect(readFamily).toHaveLength(128);
+    expect(readFamily.filter((t) => !t.changedEntities || t.changedEntities.length === 0)).toHaveLength(126);
   });
 });

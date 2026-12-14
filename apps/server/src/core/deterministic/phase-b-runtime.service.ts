@@ -1,24 +1,38 @@
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import {
   APPROVAL_STATE_MACHINE,
   BOOKING_STATE_MACHINE,
+  CashflowSimulationInput,
+  CashflowSimulationResult,
   CircuitBreakerRegistry,
   CircuitBreakerSnapshot,
   DISCOUNT_AND_REFUND_POLICY,
+  DeliveryQuoteResult,
   DurableSagaRunner,
+  SpatialGeoPoint,
   INVOICE_STATE_MACHINE,
   IdempotencyRecord,
   IdempotencyStorePort,
   LLM_ESCALATION_POLICY,
   PolicyEvaluationResult,
+  RfmCustomerInput,
   SagaRecord,
   SagaStatus,
   SagaStorePort,
+  ServiceZonePolygon,
   SloBurnRateInput,
   SloBurnRateResult,
-  TokenBucketFairnessLimiter,
   StateTransitionResult,
+  TokenBucketFairnessLimiter,
+  calculateEoqReorder,
   computeSloBurnRate,
   evaluatePolicy,
+  forecastHoltWinters,
+  parseOcrBankTransferSlip,
+  parseReceiptDocument,
+  quoteDeliveryByZone,
+  segmentCustomersRfm,
+  simulateCashflowRunway,
 } from '@keyflow/shared';
 
 export interface HomeostasisSnapshot {
@@ -97,17 +111,22 @@ export interface PrismaSagaAndIdempotencyClient {
  * Bridges pure zero-dependency E01/E02/E03/E09 kernels into NestJS runtime services
  * and `/admin/ops` homeostasis telemetry.
  */
+@Injectable()
 export class DeterministicRuntimeService {
   readonly breakers: CircuitBreakerRegistry;
   readonly fairnessLimiter: TokenBucketFairnessLimiter;
 
-  constructor(options?: {
-    readonly clock?: () => number;
-    readonly failureThreshold?: number;
-    readonly cooldownMs?: number;
-    readonly tenantCapacity?: number;
-    readonly tenantRefillPerSecond?: number;
-  }) {
+  constructor(
+    @Optional()
+    @Inject('DETERMINISTIC_RUNTIME_OPTIONS')
+    options?: {
+      readonly clock?: () => number;
+      readonly failureThreshold?: number;
+      readonly cooldownMs?: number;
+      readonly tenantCapacity?: number;
+      readonly tenantRefillPerSecond?: number;
+    },
+  ) {
     this.breakers = new CircuitBreakerRegistry({
       clock: options?.clock,
       failureThreshold: options?.failureThreshold ?? 5,
@@ -155,6 +174,73 @@ export class DeterministicRuntimeService {
 
   evaluateSloBurnRate(input: SloBurnRateInput): SloBurnRateResult {
     return computeSloBurnRate(input);
+  }
+
+  simulateCashflowRunway(input: CashflowSimulationInput): CashflowSimulationResult {
+    return simulateCashflowRunway(input);
+  }
+
+  forecastDemandAndEoq(params: {
+    readonly series: readonly number[];
+    readonly seasonLength: number;
+    readonly horizon: number;
+    readonly orderingCost?: number;
+    readonly holdingCostPerUnitPerYear?: number;
+    readonly leadTimeDays?: number;
+  }) {
+    const forecast = forecastHoltWinters(params.series, params.seasonLength, params.horizon);
+    const meanPeriod =
+      params.series.reduce((acc, v) => acc + v, 0) / Math.max(1, params.series.length);
+    const variance =
+      params.series.reduce((acc, v) => acc + (v - meanPeriod) ** 2, 0) /
+      Math.max(1, params.series.length);
+    const eoq =
+      params.orderingCost !== undefined && params.holdingCostPerUnitPerYear !== undefined
+        ? calculateEoqReorder({
+            annualDemand: Math.max(1, meanPeriod * params.seasonLength),
+            orderingCost: params.orderingCost,
+            holdingCostPerUnit: params.holdingCostPerUnitPerYear,
+            dailyDemandStdDev: Math.sqrt(variance) / 30,
+            leadTimeDays: params.leadTimeDays ?? 7,
+          })
+        : null;
+    return { forecast, eoq };
+  }
+
+  segmentCustomersRfm(
+    customers: ReadonlyArray<{
+      readonly id?: string;
+      readonly customerId?: string;
+      readonly recencyDays: number;
+      readonly frequency?: number;
+      readonly frequencyCount?: number;
+      readonly monetary?: number;
+      readonly monetaryTotal?: number;
+    }>,
+  ) {
+    const normalized: RfmCustomerInput[] = customers.map((c) => ({
+      id: c.id ?? c.customerId ?? '',
+      recencyDays: c.recencyDays,
+      frequency: c.frequency ?? c.frequencyCount ?? 0,
+      monetary: c.monetary ?? c.monetaryTotal ?? 0,
+    }));
+    return segmentCustomersRfm(normalized);
+  }
+
+  parseFinancialDocument(documentType: 'receipt' | 'bank_slip', rawText: string) {
+    return documentType === 'receipt'
+      ? parseReceiptDocument(rawText)
+      : parseOcrBankTransferSlip(rawText);
+  }
+
+  quoteDelivery(params: {
+    readonly origin: SpatialGeoPoint;
+    readonly destination: SpatialGeoPoint;
+    readonly zones: readonly ServiceZonePolygon[];
+    readonly averageSpeedKmh?: number;
+    readonly prepMinutes?: number;
+  }): DeliveryQuoteResult {
+    return quoteDeliveryByZone(params);
   }
 
   async executeProtectedProviderCall<T>(params: {

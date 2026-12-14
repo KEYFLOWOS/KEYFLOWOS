@@ -1652,6 +1652,11 @@ describe('job role tools — derived from the route decorators (V1-21b)', () => 
         finance_profit_and_loss: 'read',
         finance_revenue_breakdown: 'read',
         finance_safe_to_spend: 'read',
+        finance_evaluate_commerce_policy: 'read',
+        finance_forecast_demand_eoq: 'read',
+        finance_parse_financial_document: 'read',
+        finance_segment_customers_rfm: 'read',
+        finance_simulate_cashflow_runway: 'read',
         finance_tax_summary: 'read',
         // FOLLOW3-A6 (D-57): GET receivables/aging and customers/:contactId/balance need revenue:read
         finance_view_receivables: 'read',

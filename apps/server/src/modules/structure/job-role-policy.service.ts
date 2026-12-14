@@ -164,6 +164,8 @@ export const CANONICAL_MODULE_TOOLS: Readonly<
     finance_customer_balance: 'read', finance_list_action_items: 'read', finance_list_bank_accounts: 'read',
     // TOF-FINANCE-CANONICAL-TOOLS (D-57, D-141, D-145): forward finance intelligence reads need revenue read
     finance_cashflow_forecast: 'read', finance_money_moves: 'read', finance_safe_to_spend: 'read',
+    finance_evaluate_commerce_policy: 'read', finance_forecast_demand_eoq: 'read',
+    finance_parse_financial_document: 'read', finance_segment_customers_rfm: 'read', finance_simulate_cashflow_runway: 'read',
     reconcile_list_unmatched: 'read',
     payments_create_link: 'write',
     payments_list_gateways: 'read', payments_list_links: 'read', payments_list_transactions: 'read',
