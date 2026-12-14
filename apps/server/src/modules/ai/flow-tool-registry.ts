@@ -214,9 +214,9 @@ export interface FlowTool {
 
 const FAMILY_FALLBACK_ROUTE: Record<ToolFamily, string> = {
   read: '/app/keyflow-command',
-  draft: '/app/marketing',
+  draft: '/app/store',
   organize: '/app/keyflow-command',
-  execute: '/app/automations',
+  execute: '/app/key-autonomy',
   crud: '/app/crm/contacts',
 };
 

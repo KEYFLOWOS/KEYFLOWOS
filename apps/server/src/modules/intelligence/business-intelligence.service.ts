@@ -143,7 +143,7 @@ export class BusinessIntelligenceService {
         recommendedAction: {
           label: 'View Temporal Flow',
           actionType: 'OPEN_TEMPORAL_FLOW',
-          href: item.eventId ? `/app/temporal-flow?eventId=${item.eventId}` : '/app/temporal-flow',
+          href: item.eventId ? `/app/bookings` : '/app/bookings',
         },
       });
     }
@@ -160,7 +160,7 @@ export class BusinessIntelligenceService {
         recommendedAction: {
           label: 'View Temporal Flow',
           actionType: 'OPEN_TEMPORAL_FLOW',
-          href: '/app/temporal-flow',
+          href: '/app/bookings',
         },
       });
     }
@@ -177,7 +177,7 @@ export class BusinessIntelligenceService {
         recommendedAction: {
           label: 'View Temporal Flow',
           actionType: 'OPEN_TEMPORAL_FLOW',
-          href: '/app/temporal-flow',
+          href: '/app/bookings',
         },
       });
     }

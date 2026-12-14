@@ -433,7 +433,7 @@ describe('BusinessCommandCenterService', () => {
   it('includes executive mode cards', async () => {
     const snapshot = await service.snapshot('biz_1');
     expect(snapshot.executiveModes.length).toBe(8);
-    expect(snapshot.executiveModes[0].href).toContain('/app/key-modes?mode=');
+    expect(snapshot.executiveModes[0].href).toContain('/app/key/chat?mode=');
   });
 
   it('ranks top priorities by priority and type weight', async () => {

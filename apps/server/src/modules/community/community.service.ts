@@ -1327,7 +1327,7 @@ export class CommunityService {
         endorserBusinessId: fromBusinessId,
         endorserName: endorsement.fromBusiness.name,
         skill,
-        link: `/app/community/profile/${fromBusinessId}`,
+        link: `/app/command-center`,
       },
     }).catch(() => {});
 

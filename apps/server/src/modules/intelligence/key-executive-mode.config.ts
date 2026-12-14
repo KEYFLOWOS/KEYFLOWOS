@@ -8,7 +8,7 @@ export const KEY_EXECUTIVE_MODE_CONFIG: Record<KeyExecutiveMode, KeyExecutiveMod
     dnaSections: ['vision', 'business', 'market', 'growth', 'risk'],
     defaultActionLabel: 'Review Strategy',
     defaultActionType: 'OPEN_INTELLIGENCE',
-    defaultHref: '/app/intelligence',
+    defaultHref: '/app/command-center',
   },
   CFO: {
     label: 'KEY CFO',

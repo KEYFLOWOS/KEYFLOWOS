@@ -478,7 +478,7 @@ export class PresenceOverviewService {
         description: 'Your presence is still in draft. Publish it so visitors can find and convert.',
         severity: 'critical',
         ctaLabel: 'Open editor',
-        ctaHref: '/app/presence/pages',
+        ctaHref: '/app/store',
       });
     }
 
@@ -498,7 +498,7 @@ export class PresenceOverviewService {
         description: 'Make sure your hero or contact section invites visitors to book.',
         severity: 'info',
         ctaLabel: 'Edit hero',
-        ctaHref: '/app/presence/pages',
+        ctaHref: '/app/store',
       });
     }
 
@@ -577,7 +577,7 @@ export class PresenceOverviewService {
         description: 'Awards, certifications or guarantees lift conversion.',
         severity: 'info',
         ctaLabel: 'Edit trust',
-        ctaHref: '/app/presence/pages',
+        ctaHref: '/app/store',
       });
     }
 
@@ -599,7 +599,7 @@ export class PresenceOverviewService {
         description: 'Add your logo and colors so your storefront feels like you.',
         severity: 'info',
         ctaLabel: 'Branding',
-        ctaHref: '/app/presence/pages',
+        ctaHref: '/app/store',
       });
     }
 
@@ -610,7 +610,7 @@ export class PresenceOverviewService {
         description: 'A page title and meta description help your site show up in search.',
         severity: 'info',
         ctaLabel: 'SEO',
-        ctaHref: '/app/presence/pages',
+        ctaHref: '/app/store',
       });
     }
 

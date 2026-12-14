@@ -1385,7 +1385,7 @@ export class AiController {
         description: 'Delivery delays can cascade into client dissatisfaction and revenue loss',
         module: 'projects',
         actionLabel: 'View Projects',
-        actionRoute: '/app/projects',
+        actionRoute: '/app/command-center',
       });
     }
 

@@ -166,7 +166,7 @@ export class EntityResolverService {
       id,
       label: p.name,
       subtitle: p.status,
-      href: `/app/projects/${id}`,
+      href: `/app/command-center`,
       workspace: 'operations',
     };
   }
@@ -262,7 +262,7 @@ export class EntityResolverService {
       id,
       label: a.name,
       subtitle: a.type,
-      href: `/app/assets/${id}`,
+      href: `/app/store`,
       workspace: 'operations',
     };
   }

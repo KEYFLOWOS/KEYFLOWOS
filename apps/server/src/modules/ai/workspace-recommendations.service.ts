@@ -180,7 +180,7 @@ export class WorkspaceRecommendationsService {
         sourceModule: 'projects',
         targetModule: 'projects',
         actionLabel: 'View projects',
-        actionRoute: '/app/projects',
+        actionRoute: '/app/command-center',
         severity: 85,
       });
     }
@@ -196,7 +196,7 @@ export class WorkspaceRecommendationsService {
         sourceModule: 'crm',
         targetModule: 'marketing',
         actionLabel: 'Create campaign',
-        actionRoute: '/app/marketing?tab=create',
+        actionRoute: '/app/store',
         severity: 55,
       });
     }
@@ -211,7 +211,7 @@ export class WorkspaceRecommendationsService {
         sourceModule: 'marketing',
         targetModule: 'marketing',
         actionLabel: 'Open campaigns',
-        actionRoute: '/app/marketing?tab=create&submode=campaigns',
+        actionRoute: '/app/store',
         severity: 40,
       });
     }
@@ -243,7 +243,7 @@ export class WorkspaceRecommendationsService {
         sourceModule: 'automations',
         targetModule: 'automations',
         actionLabel: 'Set up flows',
-        actionRoute: '/app/automations',
+        actionRoute: '/app/key-autonomy',
         severity: 50,
       });
     }
@@ -343,7 +343,7 @@ export class WorkspaceRecommendationsService {
             sourceModule: 'marketing',
             targetModule: 'marketing',
             actionLabel: 'Schedule content',
-            actionRoute: '/app/marketing?tab=calendar',
+            actionRoute: '/app/store',
             severity: 50,
           });
         }

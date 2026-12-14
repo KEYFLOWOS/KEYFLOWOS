@@ -307,7 +307,7 @@ export class FlowService {
       quickActions.push({ id: 'follow-up-invoices', label: 'Follow Up Invoices', description: `${pendingInvoices} invoice${pendingInvoices > 1 ? 's' : ''} awaiting payment`, icon: 'Send', href: '/app/commerce?tab=invoices&status=SENT', priority: 2 });
     }
     if (draftPosts > 0) {
-      quickActions.push({ id: 'publish-drafts', label: 'Publish Draft Posts', description: `${draftPosts} post${draftPosts > 1 ? 's' : ''} ready to publish`, icon: 'Send', href: '/app/social', priority: 2 });
+      quickActions.push({ id: 'publish-drafts', label: 'Publish Draft Posts', description: `${draftPosts} post${draftPosts > 1 ? 's' : ''} ready to publish`, icon: 'Send', href: '/app/store', priority: 2 });
     }
     if (activeLeads > 5) {
       quickActions.push({ id: 'convert-leads', label: 'Convert Leads', description: `${activeLeads} leads ready for follow-up`, icon: 'TrendingUp', href: '/app/crm/contacts?status=LEAD', priority: 2 });
@@ -316,7 +316,7 @@ export class FlowService {
       quickActions.push({ id: 'add-service', label: 'Add a Service', description: 'Set up services for bookings', icon: 'Calendar', href: '/app/bookings?tab=services', priority: 2 });
     }
     if (automations.length === 0) {
-      quickActions.push({ id: 'setup-automation', label: 'Setup Automation', description: 'Create your first automated workflow', icon: 'Zap', href: '/app/automations?action=new', priority: 3 });
+      quickActions.push({ id: 'setup-automation', label: 'Setup Automation', description: 'Create your first automated workflow', icon: 'Zap', href: '/app/key-autonomy', priority: 3 });
     }
 
     quickActions.sort((a, b) => a.priority - b.priority);
@@ -488,7 +488,7 @@ export class FlowService {
         description: 'Publish your content to grow your audience',
         urgency: 'low',
         actionLabel: 'Review & Publish',
-        actionHref: '/app/social',
+        actionHref: '/app/store',
       });
     }
 

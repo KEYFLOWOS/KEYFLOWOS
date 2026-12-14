@@ -14,7 +14,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
         "assisted_approval": 8
       },
       "uiSurfaces": [
-        "/app/call-tasks",
+        "/app/crm/contacts",
         "/app/crm",
         "/app/onboarding"
       ],
@@ -167,7 +167,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 1,
           "mode": "agentic",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_get",
@@ -176,7 +176,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 1,
           "mode": "agentic",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_list_stages",
@@ -185,7 +185,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 1,
           "mode": "agentic",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_forecast",
@@ -194,7 +194,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 1,
           "mode": "agentic",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_pipeline_velocity",
@@ -203,7 +203,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 1,
           "mode": "agentic",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_create",
@@ -212,7 +212,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_update",
@@ -221,7 +221,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_move_stage",
@@ -230,7 +230,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_mark_won",
@@ -239,7 +239,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_mark_lost",
@@ -248,7 +248,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "deals_delete",
@@ -257,7 +257,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 3,
           "mode": "assisted_approval",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "call_list_tasks",
@@ -265,8 +265,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/call-tasks",
-          "fullRoute": "/app/call-tasks"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "call_create_task",
@@ -274,8 +274,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/call-tasks",
-          "fullRoute": "/app/call-tasks"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "call_log_outcome",
@@ -283,8 +283,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/call-tasks",
-          "fullRoute": "/app/call-tasks"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "call_generate_script",
@@ -292,8 +292,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "draft",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/call-tasks",
-          "fullRoute": "/app/call-tasks"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "call_schedule_followup",
@@ -301,8 +301,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/call-tasks",
-          "fullRoute": "/app/call-tasks"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "finance_customer_balance",
@@ -320,7 +320,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 1,
           "mode": "agentic",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "crm_update_deal",
@@ -329,7 +329,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "crm_move_deal_stage",
@@ -338,7 +338,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/deals"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "crm_find_duplicates",
@@ -374,7 +374,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 1,
           "mode": "agentic",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/sequences"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "sequence_create",
@@ -383,7 +383,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/sequences"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "sequence_enroll",
@@ -392,7 +392,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 3,
           "mode": "assisted_approval",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/sequences"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "sequence_enroll_overdue",
@@ -401,7 +401,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 3,
           "mode": "assisted_approval",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/sequences"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "sequence_unenroll",
@@ -410,7 +410,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/sequences"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "sequence_pause_resume",
@@ -419,7 +419,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "riskTier": 2,
           "mode": "assisted",
           "route": "/app/crm",
-          "fullRoute": "/app/crm/sequences"
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "present_onboarding_card",
@@ -574,9 +574,9 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
         "agentic": 16
       },
       "uiSurfaces": [
-        "/app/content-ops",
-        "/app/marketing",
-        "/app/seo"
+        "/app/store",
+        "/app/store",
+        "/app/store"
       ],
       "targetsTotal": 3,
       "targetsActive": 2,
@@ -587,7 +587,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "active",
           "mode": "agentic",
           "riskTier": null,
-          "uiSurface": "/app/seo",
+          "uiSurface": "/app/store",
           "requiredTools": [],
           "evaluator": null,
           "coveredBy": "fetch_seo_revenue_attribution",
@@ -609,7 +609,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "assisted_approval",
           "riskTier": 3,
-          "uiSurface": "/app/marketing",
+          "uiSurface": "/app/store",
           "requiredTools": [
             "social_get_analytics",
             "comms_send_broadcast",
@@ -627,8 +627,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "draft",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "draft_campaign_bundle",
@@ -636,8 +636,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "draft",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "queue_campaign",
@@ -645,8 +645,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "send_message_with_approval",
@@ -654,8 +654,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "marketing_create_campaign",
@@ -663,8 +663,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "marketing_send_campaign",
@@ -672,8 +672,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 4,
           "mode": "human_gated",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "marketing_list_campaigns",
@@ -681,8 +681,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "social_create_post",
@@ -690,8 +690,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "social_publish_post",
@@ -699,8 +699,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 4,
           "mode": "human_gated",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "social_list_posts",
@@ -708,8 +708,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "fetch_seo_dashboard",
@@ -717,8 +717,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/seo",
-          "fullRoute": "/app/seo"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "fetch_seo_keywords",
@@ -726,8 +726,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/seo",
-          "fullRoute": "/app/seo"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "fetch_seo_issues",
@@ -735,8 +735,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/seo",
-          "fullRoute": "/app/seo"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "fetch_content_gaps",
@@ -744,8 +744,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/seo",
-          "fullRoute": "/app/seo"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "fetch_seo_revenue_attribution",
@@ -753,8 +753,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/seo",
-          "fullRoute": "/app/seo"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "sync_seo_pages",
@@ -762,8 +762,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/seo",
-          "fullRoute": "/app/seo"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "seo_apply_remediation",
@@ -771,8 +771,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/seo",
-          "fullRoute": "/app/seo"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "generate_content_brief",
@@ -780,8 +780,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "draft",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/seo",
-          "fullRoute": "/app/seo"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "content_list_requests",
@@ -789,8 +789,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "content_get_request",
@@ -798,8 +798,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "content_create_request",
@@ -807,8 +807,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "content_assign_request",
@@ -816,8 +816,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "content_transition_status",
@@ -825,8 +825,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "content_submit_for_review",
@@ -834,8 +834,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "content_upload_deliverables",
@@ -843,8 +843,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "content_deliver_request",
@@ -852,8 +852,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "drive_create_folder",
@@ -861,8 +861,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "drive_create_document",
@@ -870,8 +870,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/content-ops",
-          "fullRoute": "/app/content-ops"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "comms_send_broadcast",
@@ -879,8 +879,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "social_get_analytics",
@@ -888,8 +888,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "marketing_update_campaign",
@@ -897,8 +897,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "social_update_post",
@@ -906,8 +906,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/marketing",
-          "fullRoute": "/app/marketing"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         }
       ],
       "capabilities": [
@@ -1080,8 +1080,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
       "uiSurfaces": [
         "/app/commerce",
         "/app/inventory",
-        "/app/marketplace",
-        "/app/procurement",
+        "/app/store",
+        "/app/inventory",
         "/app/store"
       ],
       "targetsTotal": 3,
@@ -1119,7 +1119,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "agentic",
           "riskTier": 1,
-          "uiSurface": "/app/procurement",
+          "uiSurface": "/app/inventory",
           "requiredTools": [
             "procurement_get_request",
             "procurement_get_stats",
@@ -1326,8 +1326,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/marketplace",
-          "fullRoute": "/app/marketplace"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "marketplace_list_orders",
@@ -1335,8 +1335,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/marketplace",
-          "fullRoute": "/app/marketplace"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "store_list_products",
@@ -1362,8 +1362,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "suppliers_get_connection",
@@ -1371,8 +1371,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "suppliers_list_products",
@@ -1380,8 +1380,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "suppliers_get_cost_profile",
@@ -1452,8 +1452,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_get_request",
@@ -1461,8 +1461,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_list_suppliers",
@@ -1470,8 +1470,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement/suppliers"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_get_stats",
@@ -1479,8 +1479,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_create_request",
@@ -1488,8 +1488,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement/new"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_update_request",
@@ -1497,8 +1497,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_submit_for_review",
@@ -1506,8 +1506,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_select_vendor",
@@ -1515,8 +1515,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_issue_po",
@@ -1524,8 +1524,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_acknowledge_vendor",
@@ -1533,8 +1533,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_mark_fulfilled",
@@ -1542,8 +1542,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         },
         {
           "name": "procurement_mark_invoiced",
@@ -1551,8 +1551,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/procurement",
-          "fullRoute": "/app/procurement"
+          "route": "/app/inventory",
+          "fullRoute": "/app/inventory"
         }
       ],
       "capabilities": [
@@ -1677,7 +1677,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
         "/app/expenses",
         "/app/finance",
         "/app/payments",
-        "/app/retainers"
+        "/app/commerce"
       ],
       "targetsTotal": 4,
       "targetsActive": 3,
@@ -1883,8 +1883,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/retainers",
-          "fullRoute": "/app/retainers"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "retainers_get",
@@ -1892,8 +1892,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/retainers",
-          "fullRoute": "/app/retainers"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "retainers_summary",
@@ -1901,8 +1901,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/retainers",
-          "fullRoute": "/app/retainers"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "retainers_create",
@@ -1910,8 +1910,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/retainers",
-          "fullRoute": "/app/retainers"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "retainers_update",
@@ -1919,8 +1919,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/retainers",
-          "fullRoute": "/app/retainers"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "retainers_log_period",
@@ -1928,8 +1928,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/retainers",
-          "fullRoute": "/app/retainers"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "retainers_update_period",
@@ -1937,8 +1937,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/retainers",
-          "fullRoute": "/app/retainers"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "finance_view_receivables",
@@ -2143,11 +2143,11 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
         "assisted_approval": 5
       },
       "uiSurfaces": [
-        "/app/automations",
+        "/app/key-autonomy",
         "/app/blueprint",
-        "/app/projects",
-        "/app/structure",
-        "/app/time-tracking"
+        "/app/command-center",
+        "/app/settings/team",
+        "/app/bookings"
       ],
       "targetsTotal": 2,
       "targetsActive": 1,
@@ -2169,7 +2169,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "agentic",
           "riskTier": 1,
-          "uiSurface": "/app/projects",
+          "uiSurface": "/app/command-center",
           "requiredTools": [
             "fetch_project_status",
             "projects_get_budget",
@@ -2187,8 +2187,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "draft_project_update",
@@ -2196,8 +2196,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "draft",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "create_task",
@@ -2205,8 +2205,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "create_followup_queue",
@@ -2214,8 +2214,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "enable_flow_with_approval",
@@ -2223,8 +2223,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 4,
           "mode": "human_gated",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "automations_create_playbook",
@@ -2232,8 +2232,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "automations_list_playbooks",
@@ -2241,8 +2241,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "automations_toggle_playbook",
@@ -2250,8 +2250,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "delegation_payment_recovery",
@@ -2259,8 +2259,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "delegation_lead_reactivation",
@@ -2268,8 +2268,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "delegation_post_purchase",
@@ -2277,8 +2277,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "delegation_booking_prep",
@@ -2286,8 +2286,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "delegation_weekly_hygiene",
@@ -2295,8 +2295,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/automations",
-          "fullRoute": "/app/automations"
+          "route": "/app/key-autonomy",
+          "fullRoute": "/app/key-autonomy"
         },
         {
           "name": "projects_list",
@@ -2304,8 +2304,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "projects_list_tasks",
@@ -2313,8 +2313,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "projects_create_task",
@@ -2322,8 +2322,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "projects_complete_task",
@@ -2331,8 +2331,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "time_start_timer",
@@ -2340,8 +2340,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/time-tracking",
-          "fullRoute": "/app/time-tracking"
+          "route": "/app/bookings",
+          "fullRoute": "/app/bookings"
         },
         {
           "name": "time_stop_timer",
@@ -2349,8 +2349,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/time-tracking",
-          "fullRoute": "/app/time-tracking"
+          "route": "/app/bookings",
+          "fullRoute": "/app/bookings"
         },
         {
           "name": "time_log_entry",
@@ -2358,8 +2358,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/time-tracking",
-          "fullRoute": "/app/time-tracking"
+          "route": "/app/bookings",
+          "fullRoute": "/app/bookings"
         },
         {
           "name": "projects_get_budget",
@@ -2367,8 +2367,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "projects_get_timeline",
@@ -2376,8 +2376,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "time_update_entry",
@@ -2385,8 +2385,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/time-tracking",
-          "fullRoute": "/app/time-tracking"
+          "route": "/app/bookings",
+          "fullRoute": "/app/bookings"
         },
         {
           "name": "time_mark_billed",
@@ -2394,8 +2394,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/time-tracking",
-          "fullRoute": "/app/time-tracking"
+          "route": "/app/bookings",
+          "fullRoute": "/app/bookings"
         },
         {
           "name": "payroll_list_rates",
@@ -2403,8 +2403,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "performance_scorecard",
@@ -2412,8 +2412,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "performance_team_summary",
@@ -2421,8 +2421,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "performance_trend",
@@ -2430,8 +2430,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "projects_update_task",
@@ -2439,8 +2439,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "projects_delete_task",
@@ -2448,8 +2448,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "update_business_blueprint",
@@ -2466,8 +2466,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "people_workload",
@@ -2475,8 +2475,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "people_org_chart",
@@ -2484,8 +2484,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "people_recommend_assignee",
@@ -2493,8 +2493,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "people_assign_task",
@@ -2502,8 +2502,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/projects",
-          "fullRoute": "/app/projects"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "structure_get_org_tree",
@@ -2511,8 +2511,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "structure_list_org_units",
@@ -2520,8 +2520,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "structure_list_job_roles",
@@ -2529,8 +2529,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "structure_list_assignments",
@@ -2538,8 +2538,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "structure_find_person",
@@ -2547,8 +2547,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "structure_list_delegation_rules",
@@ -2556,8 +2556,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "structure_get_stats",
@@ -2565,8 +2565,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "structure_create_delegation_rule",
@@ -2574,8 +2574,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "structure_update_delegation_rule",
@@ -2583,8 +2583,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/structure",
-          "fullRoute": "/app/structure"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         }
       ],
       "capabilities": [
@@ -3179,9 +3179,9 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
         "assisted_approval": 5
       },
       "uiSurfaces": [
-        "/app/community",
-        "/app/helpdesk",
-        "/app/key-inbox"
+        "/app/command-center",
+        "/app/crm/contacts",
+        "/app/key/chat"
       ],
       "targetsTotal": 3,
       "targetsActive": 2,
@@ -3192,7 +3192,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "active",
           "mode": "assisted",
           "riskTier": null,
-          "uiSurface": "/app/automations",
+          "uiSurface": "/app/key-autonomy",
           "requiredTools": [],
           "evaluator": null,
           "coveredBy": "delegation_payment_recovery",
@@ -3203,7 +3203,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "active",
           "mode": "assisted",
           "riskTier": null,
-          "uiSurface": "/app/key-inbox",
+          "uiSurface": "/app/key/chat",
           "requiredTools": [],
           "evaluator": null,
           "coveredBy": "inbox_update_thread_status",
@@ -3214,7 +3214,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "agentic",
           "riskTier": 1,
-          "uiSurface": "/app/helpdesk",
+          "uiSurface": "/app/crm/contacts",
           "requiredTools": [
             "helpdesk_list_tickets",
             "helpdesk_create_ticket",
@@ -3232,8 +3232,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/community",
-          "fullRoute": "/app/community"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "helpdesk_list_tickets",
@@ -3241,8 +3241,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/helpdesk",
-          "fullRoute": "/app/helpdesk"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "helpdesk_create_ticket",
@@ -3250,8 +3250,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/helpdesk",
-          "fullRoute": "/app/helpdesk"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "helpdesk_update_ticket",
@@ -3259,8 +3259,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/helpdesk",
-          "fullRoute": "/app/helpdesk"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "helpdesk_reply_to_ticket",
@@ -3268,8 +3268,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/helpdesk",
-          "fullRoute": "/app/helpdesk"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "helpdesk_draft_reply",
@@ -3277,8 +3277,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "draft",
           "riskTier": 1,
           "mode": "assisted",
-          "route": "/app/helpdesk",
-          "fullRoute": "/app/helpdesk"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "helpdesk_delete_ticket",
@@ -3286,8 +3286,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/helpdesk",
-          "fullRoute": "/app/helpdesk"
+          "route": "/app/crm/contacts",
+          "fullRoute": "/app/crm/contacts"
         },
         {
           "name": "inbox_reply_thread",
@@ -3295,8 +3295,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/key-inbox",
-          "fullRoute": "/app/key-inbox"
+          "route": "/app/key/chat",
+          "fullRoute": "/app/key/chat"
         },
         {
           "name": "inbox_update_thread_status",
@@ -3304,8 +3304,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/key-inbox",
-          "fullRoute": "/app/key-inbox"
+          "route": "/app/key/chat",
+          "fullRoute": "/app/key/chat"
         },
         {
           "name": "inbox_list_threads",
@@ -3313,8 +3313,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/key-inbox",
-          "fullRoute": "/app/key-inbox"
+          "route": "/app/key/chat",
+          "fullRoute": "/app/key/chat"
         },
         {
           "name": "inbox_read_thread",
@@ -3322,8 +3322,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/key-inbox",
-          "fullRoute": "/app/key-inbox"
+          "route": "/app/key/chat",
+          "fullRoute": "/app/key/chat"
         },
         {
           "name": "inbox_brief",
@@ -3331,8 +3331,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/key-inbox",
-          "fullRoute": "/app/key-inbox"
+          "route": "/app/key/chat",
+          "fullRoute": "/app/key/chat"
         },
         {
           "name": "inbox_mark_resolved",
@@ -3340,8 +3340,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/key-inbox",
-          "fullRoute": "/app/key-inbox"
+          "route": "/app/key/chat",
+          "fullRoute": "/app/key/chat"
         }
       ],
       "capabilities": [
@@ -3625,11 +3625,11 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
       },
       "uiSurfaces": [
         "/app/approvals",
-        "/app/contracts",
+        "/app/commerce",
         "/app/document-intelligence",
-        "/app/evidence",
-        "/app/governance-flow",
-        "/app/portal"
+        "/app/settings/compliance",
+        "/app/settings/compliance",
+        "/app/store"
       ],
       "targetsTotal": 3,
       "targetsActive": 2,
@@ -3640,7 +3640,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "active",
           "mode": "agentic",
           "riskTier": null,
-          "uiSurface": "/app/contracts",
+          "uiSurface": "/app/commerce",
           "requiredTools": [],
           "evaluator": null,
           "coveredBy": "contract_extract_clauses",
@@ -3662,7 +3662,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "agentic",
           "riskTier": 1,
-          "uiSurface": "/app/contracts",
+          "uiSurface": "/app/commerce",
           "requiredTools": [
             "contract_extract_clauses",
             "contract_extract_terms",
@@ -3680,8 +3680,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contracts_get",
@@ -3689,8 +3689,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contracts_stats",
@@ -3698,8 +3698,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contracts_create",
@@ -3707,8 +3707,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contracts_update",
@@ -3716,8 +3716,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contracts_acknowledge_alert",
@@ -3725,8 +3725,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contracts_delete",
@@ -3734,8 +3734,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "documents_list",
@@ -3761,8 +3761,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/evidence",
-          "fullRoute": "/app/evidence"
+          "route": "/app/settings/compliance",
+          "fullRoute": "/app/settings/compliance"
         },
         {
           "name": "evidence_submit",
@@ -3770,8 +3770,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/evidence",
-          "fullRoute": "/app/evidence"
+          "route": "/app/settings/compliance",
+          "fullRoute": "/app/settings/compliance"
         },
         {
           "name": "evidence_verify",
@@ -3779,8 +3779,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/evidence",
-          "fullRoute": "/app/evidence"
+          "route": "/app/settings/compliance",
+          "fullRoute": "/app/settings/compliance"
         },
         {
           "name": "approval_list",
@@ -3815,8 +3815,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/portal",
-          "fullRoute": "/app/portal"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "portal_grant_access",
@@ -3824,8 +3824,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/portal",
-          "fullRoute": "/app/portal"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "portal_revoke_access",
@@ -3833,8 +3833,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/portal",
-          "fullRoute": "/app/portal"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "portal_update_settings",
@@ -3842,8 +3842,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/portal",
-          "fullRoute": "/app/portal"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "governance_list_risks",
@@ -3851,8 +3851,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/governance-flow",
-          "fullRoute": "/app/governance-flow"
+          "route": "/app/settings/compliance",
+          "fullRoute": "/app/settings/compliance"
         },
         {
           "name": "governance_get_risk",
@@ -3860,8 +3860,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/governance-flow",
-          "fullRoute": "/app/governance-flow"
+          "route": "/app/settings/compliance",
+          "fullRoute": "/app/settings/compliance"
         },
         {
           "name": "governance_risk_summary",
@@ -3869,8 +3869,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/governance-flow",
-          "fullRoute": "/app/governance-flow"
+          "route": "/app/settings/compliance",
+          "fullRoute": "/app/settings/compliance"
         },
         {
           "name": "governance_log_risk",
@@ -3878,8 +3878,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/governance-flow",
-          "fullRoute": "/app/governance-flow"
+          "route": "/app/settings/compliance",
+          "fullRoute": "/app/settings/compliance"
         },
         {
           "name": "governance_update_risk",
@@ -3887,8 +3887,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/governance-flow",
-          "fullRoute": "/app/governance-flow"
+          "route": "/app/settings/compliance",
+          "fullRoute": "/app/settings/compliance"
         },
         {
           "name": "contract_extract_terms",
@@ -3896,8 +3896,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 2,
           "mode": "agentic",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contract_list_tags",
@@ -3905,8 +3905,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contract_create_tag",
@@ -3914,8 +3914,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         },
         {
           "name": "contract_extract_clauses",
@@ -3923,8 +3923,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 2,
           "mode": "agentic",
-          "route": "/app/contracts",
-          "fullRoute": "/app/contracts"
+          "route": "/app/commerce",
+          "fullRoute": "/app/commerce"
         }
       ],
       "capabilities": []
@@ -3941,10 +3941,10 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
       },
       "uiSurfaces": [
         "/app/command-center",
-        "/app/goals",
-        "/app/key",
+        "/app/command-center",
+        "/app/key/chat",
         "/app/keyflow-command",
-        "/app/performance",
+        "/app/settings/team",
         "/app/reports"
       ],
       "targetsTotal": 3,
@@ -4022,8 +4022,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/goals",
-          "fullRoute": "/app/goals"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "goals_get",
@@ -4031,8 +4031,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/goals",
-          "fullRoute": "/app/goals"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "goals_create",
@@ -4040,8 +4040,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/goals",
-          "fullRoute": "/app/goals"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "goals_create_plan",
@@ -4049,8 +4049,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/goals",
-          "fullRoute": "/app/goals"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "goals_delete",
@@ -4058,8 +4058,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/goals",
-          "fullRoute": "/app/goals"
+          "route": "/app/command-center",
+          "fullRoute": "/app/command-center"
         },
         {
           "name": "keyflow_create_note",
@@ -4130,7 +4130,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/key",
+          "route": "/app/key/chat",
           "fullRoute": "/app/key/chat"
         },
         {
@@ -4139,8 +4139,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/performance",
-          "fullRoute": "/app/performance"
+          "route": "/app/settings/team",
+          "fullRoute": "/app/settings/team"
         },
         {
           "name": "command_list_due_obligations",
@@ -4433,7 +4433,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
         "assisted_approval": 3
       },
       "uiSurfaces": [
-        "/app/payroll"
+        "/app/money"
       ],
       "targetsTotal": 3,
       "targetsActive": 0,
@@ -4444,7 +4444,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "human_gated",
           "riskTier": 4,
-          "uiSurface": "/app/payroll",
+          "uiSurface": "/app/money",
           "requiredTools": [
             "payroll_approve_run",
             "payroll_generate_run",
@@ -4459,7 +4459,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "assisted",
           "riskTier": 2,
-          "uiSurface": "/app/performance",
+          "uiSurface": "/app/settings/team",
           "requiredTools": [
             "command_list_due_obligations",
             "fetch_business_summary",
@@ -4474,7 +4474,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "assisted",
           "riskTier": 2,
-          "uiSurface": "/app/structure",
+          "uiSurface": "/app/settings/team",
           "requiredTools": [
             "payroll_list_rates",
             "people_list",
@@ -4492,8 +4492,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/payroll",
-          "fullRoute": "/app/payroll"
+          "route": "/app/money",
+          "fullRoute": "/app/money"
         },
         {
           "name": "payroll_generate_run",
@@ -4501,8 +4501,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/payroll",
-          "fullRoute": "/app/payroll"
+          "route": "/app/money",
+          "fullRoute": "/app/money"
         },
         {
           "name": "payroll_approve_run",
@@ -4510,8 +4510,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/payroll",
-          "fullRoute": "/app/payroll"
+          "route": "/app/money",
+          "fullRoute": "/app/money"
         },
         {
           "name": "payroll_mark_paid",
@@ -4519,8 +4519,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "execute",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/payroll",
-          "fullRoute": "/app/payroll"
+          "route": "/app/money",
+          "fullRoute": "/app/money"
         }
       ],
       "capabilities": []
@@ -4536,7 +4536,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
         "assisted_approval": 1
       },
       "uiSurfaces": [
-        "/app/assets"
+        "/app/store"
       ],
       "targetsTotal": 2,
       "targetsActive": 0,
@@ -4547,7 +4547,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "assisted",
           "riskTier": 2,
-          "uiSurface": "/app/assets",
+          "uiSurface": "/app/store",
           "requiredTools": [
             "assets_get",
             "assets_list",
@@ -4562,7 +4562,7 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "status": "planned",
           "mode": "agentic",
           "riskTier": 1,
-          "uiSurface": "/app/assets",
+          "uiSurface": "/app/store",
           "requiredTools": [
             "assets_get",
             "assets_list",
@@ -4580,8 +4580,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/assets",
-          "fullRoute": "/app/assets"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "assets_get",
@@ -4589,8 +4589,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/assets",
-          "fullRoute": "/app/assets"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "assets_list_folders",
@@ -4598,8 +4598,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "read",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/assets",
-          "fullRoute": "/app/assets"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "assets_tag",
@@ -4607,8 +4607,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/assets",
-          "fullRoute": "/app/assets"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "assets_untag",
@@ -4616,8 +4616,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "organize",
           "riskTier": 1,
           "mode": "agentic",
-          "route": "/app/assets",
-          "fullRoute": "/app/assets"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "assets_update",
@@ -4625,8 +4625,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 2,
           "mode": "assisted",
-          "route": "/app/assets",
-          "fullRoute": "/app/assets"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         },
         {
           "name": "assets_delete",
@@ -4634,8 +4634,8 @@ export const CAPABILITY_MAP_SEED: CapabilityModel = {
           "family": "crud",
           "riskTier": 3,
           "mode": "assisted_approval",
-          "route": "/app/assets",
-          "fullRoute": "/app/assets"
+          "route": "/app/store",
+          "fullRoute": "/app/store"
         }
       ],
       "capabilities": []

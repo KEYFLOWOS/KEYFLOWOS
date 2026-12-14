@@ -755,7 +755,7 @@ export class StorefrontIntelligenceService {
           severity: 'success',
           actionable: true,
           actionType: 'feature_top_product',
-          cta: { label: 'Feature on hero', href: '/app/presence/pages' },
+          cta: { label: 'Feature on hero', href: '/app/store' },
           metric: { label: 'revenue', value: formatMoney(rev, cur) },
           relatedType: 'product',
           relatedId: p.id,
@@ -866,7 +866,7 @@ export class StorefrontIntelligenceService {
         severity: 'warning',
         actionable: true,
         actionType: 'add_budget_field',
-        cta: { label: 'Edit lead forms', href: '/app/presence/pages?focus=forms' },
+        cta: { label: 'Edit lead forms', href: '/app/store' },
         metric: { label: 'gap', value: `${a.inquiriesWithoutBudget}/${a.totalInquiries}` },
         sampleSize: a.totalInquiries,
       });
@@ -884,7 +884,7 @@ export class StorefrontIntelligenceService {
           severity: 'info',
           actionable: true,
           actionType: 'add_faq',
-          cta: { label: 'Edit FAQ', href: '/app/presence/pages?focus=faq' },
+          cta: { label: 'Edit FAQ', href: '/app/store' },
           metric: { label: 'mentions', value: String(top.count) },
           sampleSize: top.count,
         });

@@ -1056,7 +1056,7 @@ EXTRACTED: archetype=service_provider`;
         title: 'Complete your legal setup',
         body: 'KEY can generate your Trinidad & Tobago registration checklist once you confirm your entity type.',
         ctaLabel: 'Set up legal profile',
-        ctaHref: '/app/legal',
+        ctaHref: '/app/settings/compliance',
       },
       {
         key: 'genesis-finance',
