@@ -36,7 +36,8 @@ describe("NAV-B-LINKS + NAV-B-LINKS-KEY: server emitted /app link census", () =>
     let checkedRoutes = 0;
     const unmapped: string[] = [];
     for (const mod of V1_HIDDEN_MODULES) {
-      for (const route of [...mod.routes, ...(mod.pages ?? [])]) {
+      const pages: readonly string[] = "pages" in mod && Array.isArray(mod.pages) ? mod.pages : [];
+      for (const route of [...mod.routes, ...pages]) {
         checkedRoutes++;
         const target = resolveV1AppLink(route);
         if (target === route || isHiddenV1AppLink(target)) {
