@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T11:13:16Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 617,
+  "prTitle": "feat(cca): adopt Computational Capability Atlas (CCA) plan, Phase A engines (E01/E03/E05/E06a/E10a), property proofs & CI gate",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/617",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/cca-phase-a-plan-and-engines",
+  "headRefOid": "9cb338384b0366bc52442c27c8a69184fa002c0f",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
