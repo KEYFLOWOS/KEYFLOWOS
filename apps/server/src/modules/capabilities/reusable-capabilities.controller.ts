@@ -72,7 +72,7 @@ export class ReusableCapabilitiesController {
 
   @Get('archetypes')
   @RequireModuleScope('operations', 'read')
-  @RateLimit({ limit: 60, windowMs: 60_000 })
+  @RateLimit(60, 60_000)
   async listArchetypes(@Param('businessId') businessId: string) {
     const activeComplianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
       this.prisma.client,
@@ -97,7 +97,7 @@ export class ReusableCapabilitiesController {
 
   @Post('archetypes/activate')
   @RequireModuleScope('settings', 'write')
-  @RateLimit({ limit: 20, windowMs: 60_000 })
+  @RateLimit(20, 60_000)
   async activateArchetype(
     @Param('businessId') businessId: string,
     @Body() dto: ActivateArchetypePackDto,
@@ -149,7 +149,7 @@ export class ReusableCapabilitiesController {
 
   @Post('non-phi/check')
   @RequireModuleScope('operations', 'read')
-  @RateLimit({ limit: 120, windowMs: 60_000 })
+  @RateLimit(120, 60_000)
   async checkNonPhi(
     @Param('businessId') businessId: string,
     @Body() dto: NonPhiCheckDto,
@@ -162,7 +162,7 @@ export class ReusableCapabilitiesController {
 
   @Post('lots/allocate-fefo')
   @RequireModuleScope('operations', 'read')
-  @RateLimit({ limit: 60, windowMs: 60_000 })
+  @RateLimit(60, 60_000)
   allocateFefo(@Body() dto: AllocateLotsFefoDto) {
     const asOf = parseDateOrNow(dto.asOfIso);
     const allocation = allocateLotsFefo(dto.lots, dto.sku, dto.requestedQty, asOf);
@@ -175,7 +175,7 @@ export class ReusableCapabilitiesController {
 
   @Post('uom/convert')
   @RequireModuleScope('operations', 'read')
-  @RateLimit({ limit: 120, windowMs: 60_000 })
+  @RateLimit(120, 60_000)
   convertUnits(@Body() dto: ConvertUomDto) {
     try {
       return convertUom(dto.quantity, dto.fromUnit, dto.toUnit, dto.rules);
@@ -186,7 +186,7 @@ export class ReusableCapabilitiesController {
 
   @Post('cadence/evaluate')
   @RequireModuleScope('operations', 'read')
-  @RateLimit({ limit: 60, windowMs: 60_000 })
+  @RateLimit(60, 60_000)
   evaluateCadence(@Body() dto: EvaluateCadenceDto) {
     const asOf = parseDateOrNow(dto.asOfIso);
     const actions = evaluateCadenceSchedule(dto.records, dto.rules, asOf);
@@ -195,7 +195,7 @@ export class ReusableCapabilitiesController {
 
   @Post('credentials/gate-dispatch')
   @RequireModuleScope('operations', 'read')
-  @RateLimit({ limit: 60, windowMs: 60_000 })
+  @RateLimit(60, 60_000)
   gateDispatch(@Body() dto: CredentialGateDispatchDto) {
     const asOf = parseDateOrNow(dto.asOfIso);
     const gated = filterCredentialedWorkers(dto.workers, dto.credentials, dto.requiredCodes, asOf);
@@ -209,7 +209,7 @@ export class ReusableCapabilitiesController {
 
   @Post('commissions/calculate')
   @RequireModuleScope('revenue', 'read')
-  @RateLimit({ limit: 60, windowMs: 60_000 })
+  @RateLimit(60, 60_000)
   calculateCommission(@Body() dto: CalculateCommissionDto) {
     return computeCommissionSplit({
       grossAmountMinor: dto.grossAmountMinor,
@@ -222,14 +222,14 @@ export class ReusableCapabilitiesController {
 
   @Post('billing/split-payer')
   @RequireModuleScope('revenue', 'read')
-  @RateLimit({ limit: 60, windowMs: 60_000 })
+  @RateLimit(60, 60_000)
   splitPayer(@Body() dto: SplitPayerDto) {
     return computeSplitPayerAllocation(dto.totalMinor, dto.rule);
   }
 
   @Post('association/standing')
   @RequireModuleScope('operations', 'read')
-  @RateLimit({ limit: 60, windowMs: 60_000 })
+  @RateLimit(60, 60_000)
   associationStanding(@Body() dto: AssociationStandingDto) {
     const asOf = parseDateOrNow(dto.asOfIso);
     const standing = evaluateMembershipStanding(dto.member, asOf, dto.graceDays ?? 30);
