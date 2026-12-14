@@ -420,6 +420,7 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
 
     expect(res.status).toBe(201);
     expect(res.body.order).toBeDefined();
+    expect(res.body.order.invoiceId).toBe(res.body.invoice.id);
     expect(res.body.order.type).toBe('QUICK_SALE');
     expect(res.body.order.paymentStatus).toBe('PAID');
     expect(res.body.order.paymentMethod).toBe('CASH');
@@ -568,6 +569,7 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
     const first = await postQuickSale(ID.bizA, payload, ID.ownerA, { 'Idempotency-Key': `${P}idem-1` });
     expect(first.status).toBe(201);
     expect(first.body.replayed).toBe(false);
+    expect(first.body.order.invoiceId).toBe(first.body.invoice.id);
 
     const afterFirst = await businessRowCounts(ID.bizA);
     expect((await db.inventoryStock.findUnique({ where: { id: ID.stock1 } })).quantity).toBe(8);
@@ -577,6 +579,7 @@ describe('P83 — QUICK-SALE-SERVER (POST /marketplace/businesses/:businessId/qu
     expect(replay.status).toBe(201);
     expect(replay.body.replayed).toBe(true);
     expect(replay.body.order.id).toBe(first.body.order.id);
+    expect(replay.body.order.invoiceId).toBe(first.body.invoice.id);
     expect(replay.body.invoice.id).toBe(first.body.invoice.id);
     expect(replay.body.payment.id).toBe(first.body.payment.id);
     expect(replay.body.receiptToken).toBe(first.body.receiptToken);
