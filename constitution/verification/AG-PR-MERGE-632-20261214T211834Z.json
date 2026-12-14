@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T21:18:34Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 632,
+  "prTitle": "feat(compounding): end-to-end 4-loop self-improvement engine & Flight Recorder",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/632",
+  "baseRefName": "main",
+  "headRefName": "feat/compounding-self-improvement-engine",
+  "headRefOid": "1bbfc8d9997e04b2b6027a5397e373ca55aef5e9",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
