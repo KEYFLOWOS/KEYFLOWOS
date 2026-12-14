@@ -4,27 +4,26 @@ import { join } from 'node:path';
 import { CognitiveTriageService } from './cognitive-triage.service';
 import { AdaptiveRouterService } from './adaptive-router.service';
 import { UnifiedMemoryRetrievalService } from './unified-memory-retrieval.service';
-import { NO_MODULE_SIGHT } from './key-cortex-salience.service';
 
 describe('LC-D56 Lens 1 & 3: CognitiveRiskContext floor, Korsakoff outage honesty & theatre cleanup', () => {
   it('BG-2: CognitiveRiskContext floors bare acknowledgements out of reflex when a confirmation/destructive effect/contradiction is active', () => {
     const router = new AdaptiveRouterService();
     const triage = new CognitiveTriageService(router);
 
-    const baseline = triage.triage('biz_1', 'hi', false, NO_MODULE_SIGHT);
+    const baseline = triage.triage('biz_1', 'hi', false, undefined);
     expect(baseline.tier).toBe('reflex');
 
-    const withPending = triage.triage('biz_1', 'hi', false, NO_MODULE_SIGHT, {
+    const withPending = triage.triage('biz_1', 'hi', false, undefined, {
       hasPendingConfirmation: true,
     });
     expect(withPending.tier).toBe('standard');
 
-    const withDestructive = triage.triage('biz_1', 'thanks', false, NO_MODULE_SIGHT, {
+    const withDestructive = triage.triage('biz_1', 'thanks', false, undefined, {
       destructiveEffect: true,
     });
     expect(withDestructive.tier).toBe('standard');
 
-    const withContradiction = triage.triage('biz_1', 'hello', false, NO_MODULE_SIGHT, {
+    const withContradiction = triage.triage('biz_1', 'hello', false, undefined, {
       contradictoryEvidence: true,
     });
     expect(withContradiction.tier).toBe('standard');
@@ -58,7 +57,7 @@ describe('LC-D56 Lens 1 & 3: CognitiveRiskContext floor, Korsakoff outage honest
       query: 'overdue invoices',
       semanticSight: {
         includeDocumentExtractionCopies: false,
-        visibleTo: async (hits) => hits.map(() => true),
+        visibleTo: async (hits: unknown[]) => hits.map(() => true),
       } as never,
     });
 
