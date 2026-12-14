@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L176",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2051.00-L176.json",
+  "sha256": "647f6f768cc4e9d54c1f8c5dcfdf443ea188c77d3aeee52629cf24b06be77bcc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "555f295ad03d2189bd4bcb74a8d162d2014040e35f7cfa12dde5d4c7d2d5b4e4"
+ },
+ "result": "PASS",
+ "checked": "Concrete and masonry finishers 47-2051.00 (Cement Masons and Concrete Finishers). Hashes of both payloads and followups.json match the brief; lean_check LEAN_OK. O*NET by script on the pinned 31.0 CSVs: 26 tasks at rows 13800-13825 with exact task text, types, IM values and IM rows; core/supplemental counts, every 'above N' rank and the ties; tools rows, Hot Technology and In Demand counts, occupation_data line 721, emerging_tasks (no rows) all match. relevance.csv 39.5, tier C, lane allocation tierC (min 35). Status counts 0 covered / 0 partial / 26 missing, tested against the tier C rule: every row is a physical or skilled act (place, screed, float, trowel, edge, cure, cut joints, mix, inspect forms) and no reachable page does part of the duty itself. Reverse check of the materials, equipment and scheduling rows against certified L172r2, L161r2 and L162r2 precedents cited by row number (missing 4777, 23471, 13600, 4798, 4800, 4802, 4808, 4813 and others): all carry the stated status. Searches reproduced exactly: the 859,662-line git grep at the pin, the 21 zero-hit terms (0), driveway 1 (industry-templates.ts:198), concrete 32 (31 general-sense); WORK-LEDGER 0 rows for named terms; BUILD-MAP and PROGRAMME-PLAN contractor lines (17241, 17263, 17264, 17296). Onboarding matcher replayed by port over 12 templates: 'concrete contractor' and 'building contractor' reach Trades via 'contractor'; mason and terrazzo phrases fall to Consulting. Owner role access: Complete button shown only on CONFIRMED, booking.completed emitted only with a contact, booking-form.tsx:245 requires staff; auto-invoice from service price and none for an unpriced service; review request 3 days later, needs an email, stopped by Do Not Contact (transactional-email.service.ts:465-468); rebook reminder 42 days. Gmail send DTO has no attachment; document generator rows are tied to operations write; Staff preset matches. V1_HIDDEN_MODULES blocks read: no row says a hidden module is unreachable or counts it as coverage. Upload list says not a complete list and the stated import/scan exceptions exist. ownedEvents prefixes checked for a v1 emitter (booking.). 87 path:line cites in this dossier resolved at the pin and the load-bearing ones were read. Follow-up file reviewed under the 27 review; this dossier adds no follow-up row.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "origin/main moved from the pin 2d2a57cf04 to ac9c644e. Of the cited paths only apps/web/src/lib/nav-config.ts and apps/web/src/app/app/bookings/components/booking-detail-drawer.tsx changed (NAV-B-HIDE Part 1 per-business gate; a new Capture Client Sign-Off SignaturePad on bookings), so cited line numbers there have shifted.",
+   "fix": "No change needed: the dossier is accurate at its declared pin and the cited doors still exist on main. Optionally note the drift in the batch log."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 7070 calls muriatic acid 'a hazardous chemical'. That is true but is an unsourced safety characterisation in a product dossier (no rule or source named).",
+   "fix": "Reword to the plain fact that the task involves an acid wash, or cite the safety source; it does not change the missing rating."
+  },
+  {
+   "severity": "minor",
+   "text": "The booking drawer hosts a v1 time-log widget (time-log-widget.tsx, booking-detail-drawer.tsx:780-787, leverage.controller.ts time-cost at revenue write) that logs minutes, a cost rate and notes per booking. The dossier does not name it; its 'crew on site and hours (not held)' wording sits inside records labelled not held, so it is not a false claim. The same omission is in certified L172r2 and L161r2.",
+   "fix": "Optional: name the time-log widget as the nearest thing to crew hours on a booking, and say it carries no staff id from the web form."
+  },
+  {
+   "severity": "minor",
+   "text": "The cure-hold shape (L148, flooring adhesive) is argued by analogy and the dossier labels it author judgement; the follow-up text is about a different material.",
+   "fix": "None required; keep the author-judgement label."
+  }
+ ]
+}

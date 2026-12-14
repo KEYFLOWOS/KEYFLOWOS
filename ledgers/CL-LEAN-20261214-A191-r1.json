@@ -1,0 +1,179 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A191-r1",
+  "ledgerSequence": "A191",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T05:12:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L176",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2051.00",
+    "27-1027.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2051.00",
+      "title": "Cement Masons and Concrete Finishers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L176r2",
+      "authorBatch": "L176",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-47-2051.00-L176r2.json",
+        "sha256": "1f1b67f5a537d70375d92d6c91cda5185882a1bb82727a04f1e07b8178ea49f9",
+        "bytes": 67759,
+        "driveFileId": "1L93eoA_L9XqLUYu_vsCUSMqicuKI-hXW",
+        "receiptFile": "LEAN-47-2051.00-L176r2-receipt.json",
+        "receiptSha256": "49bb03c37d55fa8c4cb685d412ed4f2545b192b60ce95343109c130f361e3f76",
+        "receiptDriveFileId": "1qOJtm5SoPNJmQdIXbyqaR82unG7Hfxxi"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L176",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2051.00-L176r2-reviewer-sonnet-L176.json",
+        "sha256": "03a2b84b6eabfa6afbb8cf472960435c51d4a33d1c08658e839de2a832cad9dd",
+        "branchPath": "reviews/LEAN/REVIEW-47-2051.00-L176r2-reviewer-sonnet-L176.json",
+        "driveFileId": "1nAjMIUx2l340dI4yfMAJ-858IuvqPkfk",
+        "receiptSha256": "23aae724f45569fe5b87b0aba91d81fbe2c970aa79b9f1948302e6b4878c78b3",
+        "receiptDriveFileId": "1OH3i4HwPBLXuE4UFObBmzrq1L1ke5m53",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.5, relevance.csv:721), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-47-2051.00-L176.json, sha256 647f6f768cc4e9d54c1f8c5dcfdf443ea188c77d3aeee52629cf24b06be77bcc, by author-L176, not certified and not uploaded) passed review first time with four minor findings. Why r2: the r1 review's minor that row 7070 called muriatic acid 'a hazardous chemical' without a source (an unsourced safety characterisation). The r2 change (revision {of L176, r 2}, pin unchanged at KEYFLOWOS 2d2a57cf04 and every claim and cite true there (origin/main has moved to ac9c644e, where some cited lines in nav-config.ts and booking-detail-drawer.tsx shifted, as revision.reason states)): row 7070 says 'hands-on acid washing (the task statement names the acid and the rinse, task_statements.csv:13824, and says nothing of its hazards)', with no hazard claim; row 7049 names the booking drawer's time log (minutes, cost rate and notes per booking at revenue write, no staff member sent from the web form; booking-detail-drawer.tsx:780-787, time-log-widget.tsx:100-111, leverage.controller.ts:105-106), the reviewer's optional point, before 'Not held'. Both rows stay missing; counts unchanged. The same reviewer rechecked r2 as a delta (script diff over every leaf: only rows 7070 and 7049 plus authorSession, batch, notes.priorReview, timing.r2Utc and revision changed; the new 7070 wording matches task_statements.csv:13824 and the time-log cites were read at the pin; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. Rated for a working cement mason in a small Trinidad and Tobago concrete contractor (an owner who finishes and prices the work, two cement masons and three labourers) forming, pouring and finishing slabs, floors, driveways, walks and drains, with repair and occasional decorative work (author judgement; work mix UNVERIFIED); no building code, standard, licence or law is named. Rated set: all 26 tasks (task_statements.csv:13800-13825): 19 Core and 7 Supplemental (7065, 7067, 7072, 7066, 7071, 7070, 7063). Gaps (from the r2 dossier): 0 covered; 0 partial; 26 missing (7047, 7048, 7049, 7051, 7050, 7052, 7055, 7053, 7061, 7054, 7069, 7059, 7068, 7056, 7062, 7057, 7058, 7060, 7064, 7065, 7067, 7072, 7066, 7071, 7070, 7063). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L176r2 and batch 'L176r2' (the r1 payload declares author-L176), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 47-2051.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (row 7070's unsourced 'hazardous chemical'; the optional time-log widget point) were repaired in r2; its drift minor (origin/main ac9c644e shifts lines in nav-config.ts and booking-detail-drawer.tsx) is stated in revision.reason with the pin 2d2a57cf04 kept; its cure-hold minor (the L148 shape argued by analogy, labelled author judgement) asked for no change. All stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: no finding; the delta matches revision.changes exactly and nothing else changed."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2051.00-L176-reviewer-sonnet-L176.json",
+          "result": "PASS",
+          "sha256": "eabcc831a4adb07a7bea5195d0b160109e125f31608374b1615c9e9b2960c2a4",
+          "payloadSha256": "647f6f768cc4e9d54c1f8c5dcfdf443ea188c77d3aeee52629cf24b06be77bcc",
+          "branchPath": "reviews/LEAN/REVIEW-47-2051.00-L176-reviewer-sonnet-L176.json",
+          "driveFileId": "1iBulHcvtz1HlV41M6cO7m05XHFZzFL7i",
+          "receiptSha256": "cb66b545873eb56f21172a3747ee8fd70791a7df8f9b5c7766f480085c458232",
+          "receiptDriveFileId": "16Iy3E8GUE3G3udUggqZBajCkZx3_6r7h",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2051.00-L176r2-reviewer-sonnet-L176.json",
+          "result": "PASS",
+          "sha256": "03a2b84b6eabfa6afbb8cf472960435c51d4a33d1c08658e839de2a832cad9dd",
+          "payloadSha256": "1f1b67f5a537d70375d92d6c91cda5185882a1bb82727a04f1e07b8178ea49f9"
+        }
+      }
+    },
+    {
+      "id": "27-1027.00",
+      "title": "Set and Exhibit Designers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L176r2",
+      "authorBatch": "L176",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-27-1027.00-L176r2.json",
+        "sha256": "5fe4c0dea1f7afbfba815f1db97a0dc2123226b54440f75dbaa292d136c28dcf",
+        "bytes": 84211,
+        "driveFileId": "1sYsSTZxsyMs9dBnCeZebKtkGLesKCEC_",
+        "receiptFile": "LEAN-27-1027.00-L176r2-receipt.json",
+        "receiptSha256": "f3308bf09af78dd5928088dd9a5c784fc3418883101d8dbf646c68b29058dc02",
+        "receiptDriveFileId": "1XMlPo_Whhs0KACvf52BUhVqfVcWYsXha"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L176",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1027.00-L176r2-reviewer-sonnet-L176.json",
+        "sha256": "9aca123c472fa2896c610db740e4a66f2c29dbb7c9796d711d47cdb1d3952782",
+        "branchPath": "reviews/LEAN/REVIEW-27-1027.00-L176r2-reviewer-sonnet-L176.json",
+        "driveFileId": "1yvR1CwCD7hRjPXuu7uQH68IDqxkv_38-",
+        "receiptSha256": "fcb1def85b401c63f71fdae81d43f6038272c0bab8d06a71395de7cbe1522752",
+        "receiptDriveFileId": "1_nD_nPNJ_RsD32HOMY0Ssqw3z-FtPZE4",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.4, relevance.csv:379), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-27-1027.00-L176.json, sha256 41aa5ebb452fa0dc941c9bf8a7a4650584b6d8133254b1ecc281ea9524eead7b, by author-L176, not certified and not uploaded) passed review first time with eight minor findings. Why r2: the r1 review's minor that row 9293 (partial on L093r2 10992) was not reconciled with certified L066r2 21481 (missing). The r2 change (revision {of L176, r 2}, pin unchanged at KEYFLOWOS 2d2a57cf04 and every claim and cite true there (origin/main has moved to ac9c644e, where some cited lines in nav-config.ts and booking-detail-drawer.tsx shifted, as revision.reason states)): row 9293 stays partial and adds a sentence saying why it differs: L066r2 21481 was rated on a project deliverable with a quality check, which has no v1 record (ProjectDeliverable, schema.prisma:10723, belongs to Projects, deferred), while 9293 is sending plans for approval and keeping the answer, which the Gmail link send and the contact note do themselves, as L093r2 10992. Counts unchanged. The same reviewer rechecked r2 as a delta (script diff over every leaf: only row 9293's product text plus authorSession, batch, notes.priorReview, timing.r2Utc and revision changed; L066r2 21481 and L093r2 10992 read and the reconciliation accepted under the tier C rule; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. Rated for a working set and exhibit designer in a small Trinidad and Tobago design studio (an owner-designer, one design assistant, and builders, painters and drivers engaged per job) designing sets for theatre companies, schools and film, television and advertising producers, and exhibits and displays for museums, galleries, trade shows, shop windows and event clients (author judgement; work mix UNVERIFIED); no law, licence or standard is named. Rated set: all 27 tasks (task_statements.csv:7685-7711): 19 Core and 8 Supplemental (9290, 9310, 9301, 9295, 9307, 9309, 9299, 9308). Gaps (from the r2 dossier): 0 covered; 6 partial (9293, 9302, 9288, 9285, 9295, 9307); 21 missing (9289, 9286, 9294, 9305, 9306, 9287, 9297, 9303, 9296, 9300, 9304, 9284, 9291, 9292, 9298, 9290, 9310, 9301, 9309, 9299, 9308). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L176r2 and batch 'L176r2' (the r1 payload declares author-L176), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 27-1027.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 review's row 9293 reconciliation minor was repaired in r2. Its other minors produced no dossier change and stay in the r1 PASS review as backlog: the drift on origin/main ac9c644e (pin kept); ownedEventsNote listing quote.sent and quote.rejected without 'including' (other quote. emitters exist); row 9308 not naming Company Profile, Sales One-Pager and FAQ Document (document-taxonomy.ts:216, 220, 221) as L128r2 3694 did; row 9285's licence-terms 'not drafted' clause without a reason; the optional time-log widget point; the amendment's point (3) not citing the L029 ENGAGEMENT-RECORD amendment (a different subject, not a duplicate); stock 'lowered by an adjustment' where adjustments can also raise stock.",
+          "Reviewer on r2: no finding; the reconciliation holds (the two tasks differ in object) and nothing else changed."
+        ],
+        "priorReview": {
+          "file": "REVIEW-27-1027.00-L176-reviewer-sonnet-L176.json",
+          "result": "PASS",
+          "sha256": "40860ae50e56876d4350381340dbc22dc6d2ea32d510d7de78b97aeeffc85779",
+          "payloadSha256": "41aa5ebb452fa0dc941c9bf8a7a4650584b6d8133254b1ecc281ea9524eead7b",
+          "branchPath": "reviews/LEAN/REVIEW-27-1027.00-L176-reviewer-sonnet-L176.json",
+          "driveFileId": "1gboEqa3CWIdy4-EIcXjkC17eIffbt_yR",
+          "receiptSha256": "8752bec396f4c12beebbb6d3efff36977c67fd945088df5122b1f88507481e68",
+          "receiptDriveFileId": "1eZbXQhlB4QKOPwzY3RypsAFAAoo908pv",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-1027.00-L176r2-reviewer-sonnet-L176.json",
+          "result": "PASS",
+          "sha256": "9aca123c472fa2896c610db740e4a66f2c29dbb7c9796d711d47cdb1d3952782",
+          "payloadSha256": "5fe4c0dea1f7afbfba815f1db97a0dc2123226b54440f75dbaa292d136c28dcf"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L176-followups.json",
+    "sourceFile": "followups.json (batch folder L176; no followups-r2.json)",
+    "sha256": "555f295ad03d2189bd4bcb74a8d162d2014040e35f7cfa12dde5d4c7d2d5b4e4",
+    "driveFileId": "1-8aOaudW6442Wj6sjS-Yu2hho72taWP6",
+    "receiptSha256": "cada4f094ae35292f019138918066ace4459025c17e35be8dd6f7abad33f9de6",
+    "receiptDriveFileId": "1tHCa78IR8jonF4aCi35YFDqxBYXfboDa",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new follow-up row and ONE AMENDMENT, accepted by the reviewer (followups.json has rows [] and one amendsDrafts entry): FU-ATLAS-CASTING-BREAKDOWN (L091, with the L097 costume-plot amendment, lean-L097/followups-r2.json) adds, for a production-facing set or scenic design studio and under the same owner ruling first on the audience, a production's set and prop plot per act or scene (the location in the script, the set used at its current drawing revision from L036 FU-ATLAS-DELIVERABLE-REVISION, the props and set dressing with their source), sharing the L097 per-scene list; set notes from rehearsals; and load-in and strike dates. The reviewer found it new against L091 and the L097 amendment. The cement masons dossier drafts no row and no amendment: its gaps are physical or skilled acts or held by existing drafts named on its rows. No law, code, licence or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "The followups file is the r1 followups.json (author-L176); there is no followups-r2.json in this batch, and it is recorded as LEAN-L176-followups.json. All four reviews name it as followupsPayload (sha256 555f295ad03d2189bd4bcb74a8d162d2014040e35f7cfa12dde5d4c7d2d5b4e4). The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 2d2a57cf04 and every claim is true there (origin/main later moved to ac9c644e, where some cited lines in nav-config.ts and booking-detail-drawer.tsx shifted after the pin). The author notes that main now has Trades and Events onboarding templates. r1 payload sha256: 47-2051.00 647f6f768cc4e9d54c1f8c5dcfdf443ea188c77d3aeee52629cf24b06be77bcc, 27-1027.00 41aa5ebb452fa0dc941c9bf8a7a4650584b6d8133254b1ecc281ea9524eead7b."
+    ]
+  },
+  "batchNotes": [
+    "The fifth batch under LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json). Both dossiers are relevance tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:721, score 39.5, and :379, score 39.4; LC-D58b top of tier C); relevanceTier \"C\" on each entry. tools/lean_check.py accepts relevance.tier A, B or C and lean_errors in tools/atlas_state.py does not read the tier (A121 batch note), so each counts once in v1_leanCertified. tools/lane_check.py prints LANE_OK on both certified payloads (run after LC-D60 on the current allocation file); tools/lean_check.py --onet prints LEAN_OK on both.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer); each keeps its r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L176 (r1 payloads and followups.json) and author-L176r2 (as each r2 payload declares authorSession), recorded as found; reviewer reviewer-sonnet-L176 (claude-sonnet-5-5); recorder recorder-L174-L175 (this session, recording L176 at the coordinator's request). No session is two of these.",
+    "47-2051.00: 26 rows (19 Core, 7 Supplemental); 0 covered, 0 partial, 26 missing; r2 quotes the task in row 7070 with no hazard claim and names the booking time-log widget on row 7049, ratings unchanged. 27-1027.00: 27 rows (19 Core, 8 Supplemental); 0 covered, 6 partial (9293, 9302, 9288, 9285, 9295, 9307), 21 missing; r2 reconciles row 9293 with L066r2 21481 (kept partial, like L093r2 10992), ratings unchanged.",
+    "NO new follow-up row and ONE AMENDMENT, accepted by the reviewer (followups.json has rows [] and one amendsDrafts entry): FU-ATLAS-CASTING-BREAKDOWN (L091, with the L097 costume-plot amendment, lean-L097/followups-r2.json) adds, for a production-facing set or scenic design studio and under the same owner ruling first on the audience, a production's set and prop plot per act or scene (the location in the script, the set used at its current drawing revision from L036 FU-ATLAS-DELIVERABLE-REVISION, the props and set dressing with their source), sharing the L097 per-scene list; set notes from rehearsals; and load-in and strike dates. The reviewer found it new against L091 and the L097 amendment. The cement masons dossier drafts no row and no amendment: its gaps are physical or skilled acts or held by existing drafts named on its rows. No law, code, licence or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "The followups file is the r1 followups.json (author-L176); there is no followups-r2.json in this batch, and it is recorded as LEAN-L176-followups.json. All four reviews name it as followupsPayload (sha256 555f295ad03d2189bd4bcb74a8d162d2014040e35f7cfa12dde5d4c7d2d5b4e4). The r1 dossiers were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 2d2a57cf04 and every claim is true there (origin/main later moved to ac9c644e, where some cited lines in nav-config.ts and booking-detail-drawer.tsx shifted after the pin). The author notes that main now has Trades and Events onboarding templates. r1 payload sha256: 47-2051.00 647f6f768cc4e9d54c1f8c5dcfdf443ea188c77d3aeee52629cf24b06be77bcc, 27-1027.00 41aa5ebb452fa0dc941c9bf8a7a4650584b6d8133254b1ecc281ea9524eead7b."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 351,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A190-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 353
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

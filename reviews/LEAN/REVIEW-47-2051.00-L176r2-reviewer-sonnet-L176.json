@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L176",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2051.00-L176r2.json",
+  "sha256": "1f1b67f5a537d70375d92d6c91cda5185882a1bb82727a04f1e07b8178ea49f9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "555f295ad03d2189bd4bcb74a8d162d2014040e35f7cfa12dde5d4c7d2d5b4e4"
+ },
+ "delta": {
+  "priorReview": "review/REVIEW-47-2051.00-L176-reviewer-sonnet-L176.json",
+  "sha256": "eabcc831a4adb07a7bea5195d0b160109e125f31608374b1615c9e9b2960c2a4"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 47-2051.00 r2. Hashes verified: r2 1f1b67f5... and followups.json 555f295a... unchanged; r1 647f6f76... recorded in revision.r1Payload. Script diff of r1 against r2 over every leaf: changed only authorSession, batch, notes.priorReview, timing.r2Utc, revision, and the product text of rows 7070 (productGaps/24) and 7049 (productGaps/2); no status, id, count, cite elsewhere or followUp changed. revision.changes lists all of it. Row 7070: 'hazardous chemical' replaced by 'hands-on acid washing' with a cite to task_statements.csv:13824; I read that line: 'Apply muriatic acid to clean surface, and rinse with water.' (task 7070, Supplemental), so the new wording is exact and says nothing of hazards; the row stays missing (physical act). Row 7049: names the booking time log; I read booking-detail-drawer.tsx:780-787 (TimeLogWidget refType BOOKING), time-log-widget.tsx:100-111 (minutes, costRate, notes; no staff id in the body) and leverage.controller.ts:105-106 (RequireModuleScope revenue write, Post time-cost), all at the pin 2d2a57cf04 from my archive; 'hours noted against a pour but not per worker' is true. Row stays missing, counts 0/0/26. lean_check --onet LEAN_OK; lane_check LANE_OK.",
+ "findings": []
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L176",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1027.00-L176r2.json",
+  "sha256": "5fe4c0dea1f7afbfba815f1db97a0dc2123226b54440f75dbaa292d136c28dcf"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "555f295ad03d2189bd4bcb74a8d162d2014040e35f7cfa12dde5d4c7d2d5b4e4"
+ },
+ "delta": {
+  "priorReview": "review/REVIEW-27-1027.00-L176-reviewer-sonnet-L176.json",
+  "sha256": "40860ae50e56876d4350381340dbc22dc6d2ea32d510d7de78b97aeeffc85779"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 27-1027.00 r2. Hashes verified: r2 5fe4c0de... and followups.json 555f295a... unchanged; r1 41aa5ebb... recorded in revision.r1Payload. Script diff over every leaf: changed only authorSession, batch, notes.priorReview, timing.r2Utc, revision and the product text of row 9293 (productGaps/4), which gained one reverse-check sentence; status stays partial, counts 0/6/21; revision.changes lists it; nothing else changed. Reconciliation judged under the tier C rule: I read certified L066r2 row 21481 (13-1082.00, missing): it is rated on a project deliverable with a quality check, and says a deliverable has no v1 record because ProjectDeliverable (schema.prisma:10723, confirmed at the pin) belongs to Projects, deferred to V1.2. 9293 names submitting plans for approval, the same shape as L093r2 10992 (partial): the Gmail link send and the contact note do the sending and keeping of the answer themselves. The two tasks differ in object (deliverable plus quality adherence versus plans for approval), so the distinction holds and 9293 is not a missing row by the rule; the product does not claim a hidden module is usable. No new cite beyond L066r2 and L093r2 row numbers, both verified. lean_check --onet LEAN_OK; lane_check LANE_OK.",
+ "findings": []
+}
