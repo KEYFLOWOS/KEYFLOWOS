@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L179",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1012.00-L179.json",
+  "sha256": "06374fccbb68c5783ff14b2010da8e0e94c6772f1ece2384f07c0e8cd4834b49"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4a3fff497919a72d6e24152fcde4f2e98e1d9404d62096dbf4cddb635eed313e"
+ },
+ "result": "HOLD",
+ "checked": "21-1012.00 Educational, Guidance, and Career Counselors and Advisors (tier B, LC-D60). (1) The three sha256 values matched the brief; lean_check LEAN_OK and lane_check LANE_OK; the code is in neither leanCertifiedIds nor depthCertifiedIds. (2) O*NET 31.0 pinned CSVs by my own script: 35 tasks at task_statements.csv:5469-5503 (22 Core, 13 Supplemental, 08/2024 Incumbent), every text, Task ID, type, importance, both row numbers, the order and every 'above N' rank; ratings rows 47477-47791 with IM every ninth line from 47484; 76 software rows 18228-18303, the seven tools, element counts (one wrong, see the hold), 13 Hot Technology, 4 In Demand; occupation_data.csv:275; no emerging task; relevance.csv:275. (3) Product: git fetch origin main gave 4fabeb7d29, the author's pin, so no cited path moved; 148 distinct path:line cites resolved by script on a git archive (all inside their files) and the load-bearing ones read: booking, rebook, review, Do Not Contact, Gmail send and composer, calendar dialog, document generator, approvals, consent, roles, plans, every v1-modules.ts range, nav gate. (4) Reproduced by script: the apps/packages term searches (3,372 files; career, student, scholarship, guidance counsel 0; counsel 1; college 1; school 7 lines in 6 files), 442 model names, the 12-template onboarding matcher replay for all 9 phrases, the BUILD-MAP-001.md search, WORK-LEDGER counts (106, 361, 171; counsel 8, registry 7, propert 2). (5) Ratings: 7 partial (5606, 5631, 23991, 5625, 5623, 18632, 5639) each tested both ways against the certified precedent payloads, 28 missing tested for a missed record duty; 35 precedent rows confirmed by script. (6) roleAccess (generator only with operations write and settings read; Staff counsellor has operations read), approvals filing levels, ownedEvents (booking. has emitters), licensing UNVERIFIED with no named body, counselling content stated as held for an owner ruling with D-395 quoted correctly. (7) 22 absolute-word sentences checked against code (no attachment DTO, no birth field, no upload filed on a contact, recordConsent no caller, caregiver 0 lines, no assignee, Complete button, Staff operations read, BUILD-MAP 0 lines, and others). (8) The three amendments against every followups*.json and the ledger.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in row 18632: 'policies for clients published on the public page from the v1 policy editor (policy-editor.tsx:34-59; saved at storefront write, site.controller.ts:115-118)'. The editor saves each policy under policies.<key> (policy-editor.tsx:198-203, onConfigChange('policies', {[key]: ...})), but the only public reader, the booking page, lists policy links from storefrontConfig.policies.pages only (apps/web/src/app/book/[slug]/page.tsx:1528-1532, policies-section.tsx:44). Nothing in apps/web/src or apps/server/src writes policies.pages (a search for policies near pages finds only that reader and the type at client.ts:5636; site.service.ts:107 merges whatever it is sent), so editor text reaches no public page. The dossier's own row 5616 cites L139 FU-ATLAS-BOOKING-PAGE-FAQ, whose text says exactly this for policies. Calls a capability usable that is not.",
+   "fix": "Drop the clause or say the editor saves policy text that the Your page preview and readiness score read but no public page shows (L139 FU-ATLAS-BOOKING-PAGE-FAQ). The row stays partial on the generator."
+  },
+  {
+   "severity": "hold",
+   "text": "A stated count does not reproduce. toolsNote says '1 each of 15 other elements'. By script the occupation's 76 software rows have 30 elements; after the 21, 7, 4x3, 3x2 and 2x7 listed, 16 elements have one row each (Development environment, CRM, Desktop communications, Network conferencing, Network monitoring, Web platform development, Cloud-based data access and sharing, Instant messaging, Mobile messaging service, Information retrieval or search, Office suite, Desktop publishing, Document management, Data base reporting, Human resources, Video creation and editing), and 21+7+12+6+14+16 = 76.",
+   "fix": "Write '1 each of 16 other elements'."
+  },
+  {
+   "severity": "minor",
+   "text": "Role rows 'Staff counsellor ... sees and completes the sessions booked to them' cite bookings.controller.ts:170-179, which is the booking notes route, not a completion or a per-staff view; the access level (bookings write) is right.",
+   "fix": "Cite the status route, or say writes notes on bookings."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst reports 'state schools?' in 2 entries across the latest followups files of lean-L0* and lean-L1*. That was true when written; lean-L178/followups.json (written 01:34:06, after the author's final check at 01:33:55) adds a third in its PUBLIC-BODY-SCOPE amendment on early childhood centres and budget offices, which does not overlap guidance. The scoped count in the PUBLIC-BODY-SCOPE amendment (L105 to L177: 1, the L145 libraries amendment) reproduces.",
+   "fix": "None needed; optionally add L178 to the cross-reference."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: no new row for this occupation, three amendments, each base draft exists in the file named (L068 and L073 followups-r2.json, L117 followups-r2.json with the L174 amendment in lean-L174/followups.json, L033 followups.json) and all other cited drafts exist in the latest file of their batch. STUDENT-RECORD: justified, adds inbound transcripts with requirement checks, other institutions' programmes, applications made elsewhere, recommendation letters written and counts per client school, none in L068 (applications to the business itself, transcripts issued) or L073 (minors' attendance, behaviour, report cards); no counselling-content field. ADVICE-OUTCOME: justified but thin, it maps the L117 shape (advice, answer, follow-up, outcome) onto programme and career advice and adds outcome kinds, with no point of its own beyond that; not a duplicate of the L174 energy-measures amendment. PUBLIC-BODY-SCOPE: justified, adds state schools' guidance and public colleges, which no earlier amendment names ('public schools?' 0, college 0 in all 20 earlier amendments). Searches by script reproduce (land regist, title search, conveyanc 0 in every earlier entry). No gap needing a new row was left: the unnamed gaps (5629, 5611, 5624, 5627, 5633, 5637, 18629, 5640) are teaching, planning, research or observation with no record of their own, which the dossier states as author judgement.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified without fault: all 35 O*NET rows and ranks; the 7 partials and 28 missing counts; tt and licensing wording (every legal, board or certification point UNVERIFIED, no body named); the Do Not Contact, review-request and rebook text (emails need a contact email and are refused for Do Not Contact; two tasks, the rebook reminder and the notification are not; the review email is not tied to price); document generator only with operations write; nine approval request types and filing levels; nine custom field types; calendar_event. versus /^calendar\\./; 'no v1 upload filed against a contact, booking or generated document' (the only multipart handlers are contact and product imports, bank import, voice) and the list says 'include ... not a complete list'.",
+   "fix": "none"
+  }
+ ]
+}

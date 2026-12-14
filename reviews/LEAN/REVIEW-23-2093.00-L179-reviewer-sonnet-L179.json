@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L179",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-2093.00-L179.json",
+  "sha256": "2b06fc96cfd09cb6cfb1698c82e62034b654e9ca9bbf2df73973b69703d99659"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4a3fff497919a72d6e24152fcde4f2e98e1d9404d62096dbf4cddb635eed313e"
+ },
+ "result": "PASS",
+ "checked": "23-2093.00 Title Examiners, Abstractors, and Searchers (tier B, LC-D60). (1) The three sha256 values matched the brief; lean_check LEAN_OK and lane_check LANE_OK; not in leanCertifiedIds or depthCertifiedIds. (2) O*NET 31.0 pinned CSVs by my own script: 17 tasks at task_statements.csv:5848-5864 (14 Core, 3 Supplemental, 08/2026 Incumbent), every text, Task ID, type, importance, both row numbers, order and every 'above N' rank; ratings rows 50888-51040, IM rows 50895 to 51039 every ninth line; 23 software rows 18842-18864, the seven tools, element counts (5 Data base user interface, 4 Document management, 2 Office suite, 2 Internet browser, 10 singles), 10 Hot Technology, 3 In Demand, the title plant and closing tool names; occupation_data.csv:298; no emerging task; relevance.csv:298. (3) Product: origin/main equals the author's pin 4fabeb7d29, so no cited path moved; 111 distinct path:line cites resolved by script on a git archive (all inside their files), load-bearing ones read: quote send, public accept and convert, pay link, Gmail DTO (to, subject, htmlBody only), contact notes cap, custom field DTO, ContactCustomFieldValue, Booking fields and status values, staff availability and plan seats, expense route with no approval read, document status approval, quote.sent and booking emitters, flow bridge and router prefixes, and every v1-modules.ts range. (4) Reproduced by script: the 12 apps/packages term searches and the real estate, closing statement and escrow hits (3,372 files), 442 model names (only IntellectualPropertyProfile contains property), the 97 catalogue names with 0 containing title or recommend, the 9-phrase onboarding replay plus 'legal searches', the WORK-LEDGER row searches, and the amendsDrafts searches over the latest followups file of all 180 batch folders. (5) Ratings: 5 partial (9235, 9230, 9233, 9238, 9239) each tested both ways against the certified precedents (L085r2 21550, L170r2 1465, L145r2 1702, L146r2 9789, L154r2 3899 against L123r2 9393 and L125r2 17101), 12 missing tested for a missed record duty, the three registry tasks missing by rule; 17 precedent rows confirmed by script. (6) roleAccess (generator used only by the owner with operations write and settings read), approval filing levels, ownedEvents quote. and booking. both have real emitters, no 'legal.' emitter, licensing and tt UNVERIFIED with no body named, the O*NET-quoted Land Titles Act left unchecked. (7) 20 absolute-word sentences checked against code (no attachment, no property or title model, no assignee in the contact-task callers, scan keeps no image via memoryStorage, no received-email page, no fee schedule, no title or recommend catalogue name, and others). (8) FU-ATLAS-TITLE-SEARCH and the PUBLIC-BODY-SCOPE amendment against every followups*.json and the ledger.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. 17 rows, 0 covered, 5 partial (9235, 9230, 9233, 9238, 9239), 12 missing, reproduced by script from productGaps and matching the author's count. Partials follow certified precedent: 9235 on the report half (L085r2 21550, L170r2 1465; finding the encumbrances stays missing like L085r2 21567 and L172 12891); 9230 and 9238 on the record half (L145r2 1702, L146r2 9789); 9233 on the summary half with copying missing; 9239 on the assigning half (L154r2 3899) with directing and evaluating missing as in L123r2 9393 and L125r2 17101. 9237 conferring is missing even with a calendar event (L143r2 13033). 9242 (research from statutes) is missing consistently with L153r2 7619. No record duty is rated missing and no capability is counted that a hidden module supplies.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Registry scope and counselling-style holds: the three land-registry tasks (9236, 9245, 9246) are rated missing by the rating rule and by scope, with the L033 amendment as the vehicle; the dossier names no registry, law, regulator or body, says how land is registered and who may search or certify title was not checked, and leaves the O*NET Land Titles Act text unchecked. Title insurance (9241) and closing money (9244, OQ-ALA-R9 is 'client money (trust accounts) for professional services', open, WORK-LEDGER.json:9260) are not drafted and say why.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 9241 says a quote's 'lines are a description, quantity, unit price and total (QuoteItem, schema.prisma:3592-3602)' without 'including'; the cited range also holds the optional productId (schema.prisma:3601), which the certified L174 text includes.",
+   "fix": "Add 'including' or 'and an optional product'."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says 'a registry is a public body under L033 FU-ATLAS-PUBLIC-BODY-SCOPE' as a plain statement. L033 does not yet name land registries (this batch's amendment adds them) and the ttNote says which office keeps the registers was not checked, so it is author judgement and should be labelled so; no body is named and no fact is invented. Role rows 'sees the searches booked to them' cite bookings.controller.ts:170-179, the booking notes route.",
+   "fix": "Add '(author judgement)' to the registry sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-TITLE-SEARCH point (4), a numbered report signed with who signed and when and kept as versions, has the same shape as point (5) of the L085 amendment of FU-ATLAS-ITEM-VALUATION (lean-L085/followups-r2.json) and as L036 FU-ATLAS-DELIVERABLE-REVISION; the row cross-references neither, so a builder could make three report mechanisms.",
+   "fix": "Name both in the row's note as the same report mechanism, referenced, not amended."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. FU-ATLAS-TITLE-SEARCH is a genuine new row, not a duplicate: a search of the 174 distinct draft row ids and every amendment in the latest followups file of all 180 batch folders finds no earlier entry for title search, title insurance, abstract, conveyancing, land registry, encumbrance, lien (deed 2: the L043 and L085 amendments, neither a search file) and the WORK-LEDGER (361 follow_ups, 171 owner_queue, 106 in_flight) has none; it builds on L008 and L085 (property record), L011, L012, L002 and L037 and says why it is not an amendment of them, with the owner ruling first. The PUBLIC-BODY-SCOPE amendment adds land registries (0 in all 20 earlier entries; no earlier land registry mention anywhere). Every draft and amendment named on a row exists as a row or amendsDrafts entry in the batch file named, and the file is the latest of its batch. FU row shape matches 255 earlier rows. The scoped counts in followups.json reproduce (L178 wrote its followups.json after the author's final check; it does not touch land or title).",
+   "fix": "none"
+  }
+ ]
+}

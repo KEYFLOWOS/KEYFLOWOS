@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L179",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-23-2093.00-L179r2.json",
+  "sha256": "6d4b39a3f41472a1f352e812f17096d9ae995dc63f354c2d33d86a465583f9b1"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "377ebca4c64d4901a97a14ae8e70ec6e99ca26aca9ac826d7091ff93e3fbd5ba"
+ },
+ "delta": {
+  "priorReview": "REVIEW-23-2093.00-L179-reviewer-sonnet-L179.json",
+  "sha256": "eac25404502d23202dfda4bba818be0f0166b84822d7071b83748f58da9b6d4d"
+ },
+ "result": "PASS",
+ "checked": "23-2093.00 r2 delta recheck. Hashes matched; lean_check --onet LEAN_OK and lane_check LANE_OK. A recursive JSON diff of r1 against r2 shows only: batch, authorSession, notes.priorReview, revision, timing.r2Utc, productGaps[0] (9241) product, scopeStatement, roleAccess[7] (Title searcher, bookings) why, and the followups.json to followups-r2.json renames in 13 productGaps followUp fields, productGapsNote and the finalCheck note; each is listed in revision.changes and nothing else changed (17 rows, 5 partial, 12 missing unchanged). Row 9241 now reads 'including price, and an optional product', matching schema.prisma:3592-3602 and the certified L174 wording, status still missing. The registry sentence now reads 'public body, by author judgement'. The searcher bookings row cites the status route bookings.controller.ts:138-140 (bookings write; read at the pin) beside the notes route 170-179. Every renamed follow-up reference points to FU-ATLAS-TITLE-SEARCH or the L033 amendment, both present in followups-r2.json. No new cites beyond 138-140. Pin unchanged, 4fabeb7d292e6088ba30e7297a1e2b44973b096e.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors on this dossier are fixed as described in revision.changes; no unlisted change; no new fact introduced.",
+   "fix": "none"
+  }
+ ]
+}

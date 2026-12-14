@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L179",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1012.00-L179r2.json",
+  "sha256": "cd01d12efab654e2fad0297b0d8b9c69705d4e6816e48cf382678fd565b66cd5"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "377ebca4c64d4901a97a14ae8e70ec6e99ca26aca9ac826d7091ff93e3fbd5ba"
+ },
+ "delta": {
+  "priorReview": "REVIEW-21-1012.00-L179-reviewer-sonnet-L179.json",
+  "sha256": "bc5c43c5f2799c204a433ea772fffcadf210014da802ea15895571a848fd2705"
+ },
+ "result": "PASS",
+ "checked": "21-1012.00 r2 delta recheck. Hashes of r2 dossier and followups-r2.json matched the coordinator; lean_check --onet LEAN_OK and lane_check LANE_OK. A recursive JSON diff of r1 against r2 shows only: batch, authorSession, notes.holdReview, revision, timing.r2Utc, toolsNote, productGaps[26] (18632) product and followUp, roleAccess[8] (Staff counsellor, bookings) why, and the followups.json to followups-r2.json renames in scopeStatement, five productGaps followUp fields, productGapsNote and finalCheck note; every one is listed in revision.changes and nothing else moved (35 rows, 7 partial, 28 missing unchanged). Hold 2: from software_skills.csv grouped by Element Name for 21-1012.00 I get 76 rows in 30 elements, 16 elements with one row (21+7+12+6+14+16=76), so '16 other elements' and the file and filter text are right. Hold 1: row 18632 now says the editor saves policies.<key>, the in-app preview reads it, and the booking page reads only policies.pages. I read policy-editor.tsx:198-203, storefront-preview.tsx:323 and 403, book/[slug]/page.tsx:1528-1532, overview-mode.tsx:581 and site.controller.ts:115-118 at the pin; all match. I re-ran the quoted search over apps/web/src and apps/server/src (.ts and .tsx, tests excluded) and it finds exactly 3 lines (the reader's two and the overview-mode type cast; the search is case-sensitive, a case-insensitive run adds the client.ts:5636 type, a non-writer); no writer of policies.pages exists. Rating: 18632 stays partial on the generated Standard Operating Procedure or Compliance Policy at operations write, the same split the certified L153r2 22422 and L174r2 320 rows use; the editor text is correctly not counted. Minor: bookings.controller.ts:138-140 is the status route at bookings write and 170-179 the notes route, both right. Pin: origin/main unchanged, 4fabeb7d292e6088ba30e7297a1e2b44973b096e. followups-r2.json reviewed in this file's followupsPayload.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 holds are fixed and verified: the toolsNote count (16 single-row elements, file and filter named, reproduced) and the row 18632 claim (now true; the scripted search reproduces at 3 lines). The r1 role-cite minor is fixed. revision.changes is complete and nothing unlisted changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The row 18632 search is case-sensitive and the row does not say so; a case-insensitive run finds a fourth line, the PolicyPage type at apps/web/src/lib/client.ts:5636, which is not a writer, so the conclusion is unchanged.",
+   "fix": "Optionally add 'case-sensitive' to the search description."
+  }
+ ]
+}
