@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T01:49:34Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 596,
+  "prTitle": "feat(mobile): add 3-field phone ContactForm quick-add mode and Command Center 1-thumb capture bar",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/596",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/mobile-wave2-quick-capture",
+  "headRefOid": "62f507341378cf553e8cd32306d97ada76c0ba67",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

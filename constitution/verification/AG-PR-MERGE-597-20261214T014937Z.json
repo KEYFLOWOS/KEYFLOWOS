@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T01:49:37Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 597,
+  "prTitle": "feat(genome): expand onboarding templates to 12 SMB archetypes and add shared Genome Mobile Morph",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/597",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/mobile-wave3-genome-morph-12",
+  "headRefOid": "4893e03d397bc7b81d6796e3386d7b67b7f89e37",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T01:49:56Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 606,
+  "prTitle": "Step 7 (MIGRATION-SET-B): Record synthetic production-like snapshot rehearsal in DEPLOY_RUNBOOK",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/606",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/step7-migration-set-b",
+  "headRefOid": "8cf062b2035ce615968539ebe4b836bdb35e106e",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

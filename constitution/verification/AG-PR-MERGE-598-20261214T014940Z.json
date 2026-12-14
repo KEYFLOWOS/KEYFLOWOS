@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T01:49:40Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 598,
+  "prTitle": "feat(phone-bridge): add 32-capability core, Caribbean bank-slip parser, ESC/POS encoder, and PWA OS Share Target",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/598",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/phone-bridge-wave1-pwa-os",
+  "headRefOid": "b979fa91fcef725e8ce71cd4d65bd22c32a40436",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

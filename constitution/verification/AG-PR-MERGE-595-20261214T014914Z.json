@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T01:49:14Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 595,
+  "prTitle": "fix(bookings): wire Schedule staff, service, and status filters (FU-ATLAS-SCHEDULE-FILTERS-INERT)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/595",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/mobile-wave1-schedule-filters",
+  "headRefOid": "f914f59f21e176075c4f36597dd05e2cd2b77e73",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

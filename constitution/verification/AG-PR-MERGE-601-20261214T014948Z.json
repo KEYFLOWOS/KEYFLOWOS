@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T01:49:48Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 601,
+  "prTitle": "feat(multi-device): add Capacitor native peripheral adapter, Phone/Tablet/Laptop/TV screen modes, and runbook",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/601",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/phone-bridge-wave4-capacitor-multidevice",
+  "headRefOid": "4e88db17e192f3696f87664d844a300c5b5b7357",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}

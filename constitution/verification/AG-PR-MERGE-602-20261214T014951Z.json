@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T01:49:51Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 602,
+  "prTitle": "feat(e2e-screens): wire FieldDispatchBar, SignaturePad, POS barcode/dual-screen, and /app/display TV view",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/602",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/phone-bridge-wave5-e2e-screen-wiring",
+  "headRefOid": "e6b331de142615aea95d7ac2525d87c8c0c7ec09",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
