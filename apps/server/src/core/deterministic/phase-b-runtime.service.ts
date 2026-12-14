@@ -1,4 +1,3 @@
-import { Injectable } from '@nestjs/common';
 import {
   APPROVAL_STATE_MACHINE,
   BOOKING_STATE_MACHINE,
@@ -98,7 +97,6 @@ export interface PrismaSagaAndIdempotencyClient {
  * Bridges pure zero-dependency E01/E02/E03/E09 kernels into NestJS runtime services
  * and `/admin/ops` homeostasis telemetry.
  */
-@Injectable()
 export class DeterministicRuntimeService {
   readonly breakers: CircuitBreakerRegistry;
   readonly fairnessLimiter: TokenBucketFairnessLimiter;

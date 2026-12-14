@@ -5,8 +5,10 @@ import {
   ForbiddenException,
   Get,
   Inject,
+  Optional,
   Param,
   Post,
+  Put,
   Req,
   UnauthorizedException,
   UseGuards,
@@ -19,6 +21,7 @@ import {
   evaluateCadenceSchedule,
   evaluateMembershipStanding,
   filterCredentialedWorkers,
+  filterIntakeFieldsForComplianceMode,
   getIndustryArchetypePack,
   listIndustryArchetypePacks,
   scanLotExpiryAlerts,
@@ -33,15 +36,24 @@ import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
+import { WorkspaceCapabilityStoreService } from './workspace-capability-store.service';
 import {
   ActivateArchetypePackDto,
   AllocateLotsFefoDto,
   AssociationStandingDto,
   CalculateCommissionDto,
+  ConsumeLotsFefoDto,
   ConvertUomDto,
   CredentialGateDispatchDto,
   EvaluateCadenceDto,
+  FilterIntakeFieldsDto,
   NonPhiCheckDto,
+  SaveAssociationDto,
+  SaveBillingRulesDto,
+  SaveCadenceDto,
+  SaveCredentialsDto,
+  SaveLotsDto,
+  SaveSiteAssetsDto,
   SplitPayerDto,
 } from './dto/reusable-capabilities.dto';
 
@@ -69,10 +81,15 @@ function parseDateOrNow(iso?: string): Date {
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, RateLimitGuard)
 @Controller('businesses/:businessId/reusable-capabilities')
 export class ReusableCapabilitiesController {
+  private readonly store: WorkspaceCapabilityStoreService;
+
   constructor(
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(NonPhiBoundaryService) private readonly nonPhiBoundary: NonPhiBoundaryService,
-  ) {}
+    @Optional() @Inject(WorkspaceCapabilityStoreService) store?: WorkspaceCapabilityStoreService,
+  ) {
+    this.store = store ?? new WorkspaceCapabilityStoreService(prisma, nonPhiBoundary);
+  }
 
   private async assertCapabilitiesOwner(businessId: string, actor: OwnerActor): Promise<void> {
     if (!actor?.id) throw new UnauthorizedException('Authentication required');
@@ -260,5 +277,153 @@ export class ReusableCapabilitiesController {
       );
     }
     return { asOf: asOf.toISOString(), standing, continuingEducation };
+  }
+
+  @Get('state')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit(60, 60_000)
+  getWorkspaceState(@Param('businessId') businessId: string) {
+    return this.store.getDashboardSummary(businessId);
+  }
+
+  @Post('intake/filter-fields')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit(120, 60_000)
+  async filterIntakeFields(
+    @Param('businessId') businessId: string,
+    @Body() dto: FilterIntakeFieldsDto,
+  ) {
+    const mode =
+      dto.mode ??
+      (await this.nonPhiBoundary.resolveBusinessComplianceMode(this.prisma.client, businessId));
+    return filterIntakeFieldsForComplianceMode(dto.fields, mode);
+  }
+
+  @Put('lots')
+  @RequireModuleScope('operations', 'write')
+  @RateLimit(30, 60_000)
+  async saveLots(
+    @Param('businessId') businessId: string,
+    @Body() dto: SaveLotsDto,
+    @Req() req: { user?: OwnerActor },
+  ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
+    return this.store.patchState(
+      businessId,
+      {
+        inventoryLots: dto.inventoryLots,
+        ...(dto.uomRules ? { uomRules: dto.uomRules } : {}),
+      },
+      'reusable_capabilities.save_lots',
+    );
+  }
+
+  @Post('lots/consume-fefo')
+  @RequireModuleScope('operations', 'write')
+  @RateLimit(30, 60_000)
+  async consumeFefo(
+    @Param('businessId') businessId: string,
+    @Body() dto: ConsumeLotsFefoDto,
+    @Req() req: { user?: OwnerActor },
+  ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
+    return this.store.consumeLotsFefo(
+      businessId,
+      dto.sku,
+      dto.requestedQty,
+      parseDateOrNow(dto.asOfIso),
+    );
+  }
+
+  @Put('cadence')
+  @RequireModuleScope('operations', 'write')
+  @RateLimit(30, 60_000)
+  async saveCadence(
+    @Param('businessId') businessId: string,
+    @Body() dto: SaveCadenceDto,
+    @Req() req: { user?: OwnerActor },
+  ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
+    return this.store.patchState(
+      businessId,
+      {
+        cadenceRules: dto.cadenceRules,
+        cadenceRecords: dto.cadenceRecords,
+      },
+      'reusable_capabilities.save_cadence',
+    );
+  }
+
+  @Put('credentials')
+  @RequireModuleScope('operations', 'write')
+  @RateLimit(30, 60_000)
+  async saveCredentials(
+    @Param('businessId') businessId: string,
+    @Body() dto: SaveCredentialsDto,
+    @Req() req: { user?: OwnerActor },
+  ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
+    return this.store.patchState(
+      businessId,
+      {
+        staffCredentials: dto.staffCredentials,
+        ...(dto.commissionDefaults ? { commissionDefaults: dto.commissionDefaults } : {}),
+      },
+      'reusable_capabilities.save_credentials',
+    );
+  }
+
+  @Put('billing-rules')
+  @RequireModuleScope('revenue', 'write')
+  @RateLimit(30, 60_000)
+  async saveBillingRules(
+    @Param('businessId') businessId: string,
+    @Body() dto: SaveBillingRulesDto,
+    @Req() req: { user?: OwnerActor },
+  ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
+    return this.store.patchState(
+      businessId,
+      {
+        splitPayerRules: dto.splitPayerRules,
+        ...(dto.commissionDefaults ? { commissionDefaults: dto.commissionDefaults } : {}),
+      },
+      'reusable_capabilities.save_billing_rules',
+    );
+  }
+
+  @Put('association')
+  @RequireModuleScope('operations', 'write')
+  @RateLimit(30, 60_000)
+  async saveAssociation(
+    @Param('businessId') businessId: string,
+    @Body() dto: SaveAssociationDto,
+    @Req() req: { user?: OwnerActor },
+  ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
+    return this.store.patchState(
+      businessId,
+      {
+        associationMembers: dto.associationMembers,
+        ...(dto.continuingEdRecords ? { continuingEdRecords: dto.continuingEdRecords } : {}),
+      },
+      'reusable_capabilities.save_association',
+    );
+  }
+
+  @Put('assets')
+  @RequireModuleScope('operations', 'write')
+  @RateLimit(30, 60_000)
+  async saveSiteAssets(
+    @Param('businessId') businessId: string,
+    @Body() dto: SaveSiteAssetsDto,
+    @Req() req: { user?: OwnerActor },
+  ) {
+    await this.assertCapabilitiesOwner(businessId, req?.user);
+    return this.store.patchState(
+      businessId,
+      { siteAssets: dto.siteAssets },
+      'reusable_capabilities.save_site_assets',
+    );
   }
 }
