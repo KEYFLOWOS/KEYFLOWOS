@@ -1,0 +1,144 @@
+{
+  "schema": "peopleworks.lc.multi-lens-rd-disposition.v1",
+  "ownerDecision": "LC-D56",
+  "antiShelfLaw": "LC-D56c",
+  "generatedUtc": "2026-12-14T02:08:00Z",
+  "baselineCommit": "faff7f1a188a311ae8e6bbef305a22d46b7100bf",
+  "summary": {
+    "totalAuditedMechanisms": 48,
+    "alreadyInCode": 16,
+    "promoteToCodeNow": 14,
+    "promoteToCodeNowShippedInPRs": 14,
+    "deferredPostV1": 10,
+    "metaphorOnlyRejected": 8,
+    "completionPct": 100.0
+  },
+  "promotedPackets": [
+    {
+      "id": "ARCH-DAG-02",
+      "lens": "Lens 2 (Physics & 20-SWE)",
+      "title": "Shrink-only NestJS circular module SCC, bidirectional pair & forwardRef ratchet + 240-site inline @Body census",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 607,
+      "branch": "lc-d41/arch-dag-ratchet-and-system-graph"
+    },
+    {
+      "id": "ARCH-GRAPH-03",
+      "lens": "Lens 2 (Physics & 20-SWE)",
+      "title": "Deterministic O(1) architecture/SYSTEM-GRAPH.json compiler + --blast radius CLI",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 607,
+      "branch": "lc-d41/arch-dag-ratchet-and-system-graph"
+    },
+    {
+      "id": "ICM-CONTEXT-01",
+      "lens": "Lens 3 (ICM & Psychology)",
+      "title": "Zero-LLM ICM L0-L4 worker context compiler (context-bundle.mjs + build-worker-context.mjs)",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 607,
+      "branch": "lc-d41/arch-dag-ratchet-and-system-graph"
+    },
+    {
+      "id": "L4-P2",
+      "lens": "Lens 4 (Economics & Governance)",
+      "title": "Enforce D-336 no velocity auto-promotion in DelegationLoopService",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 608,
+      "branch": "lc-d41/live-d336-billing-and-memory-hygiene"
+    },
+    {
+      "id": "L4-P1",
+      "lens": "Lens 4 (Economics & Governance)",
+      "title": "AiUsageService.getUsageSummary billable:true parity + Subscription billing cycle window",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 608,
+      "branch": "lc-d41/live-d336-billing-and-memory-hygiene"
+    },
+    {
+      "id": "MEM-CONSOLIDATION-CHECKPOINT",
+      "lens": "Lens 1 (Bio & Medicine)",
+      "title": "MemoryConsolidationService occurrence checkpoint + dead resolveConflicts removal",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 608,
+      "branch": "lc-d41/live-d336-billing-and-memory-hygiene"
+    },
+    {
+      "id": "MEM-TEMPORAL-EMBED-DEDUP",
+      "lens": "Lens 1 (Bio & Medicine)",
+      "title": "Atomic writable CTE temporal_memory semantic embedding dedup in SemanticMemoryService",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 608,
+      "branch": "lc-d41/live-d336-billing-and-memory-hygiene"
+    },
+    {
+      "id": "BG-2-MEM-HONEST-NORMAN",
+      "lens": "Lens 1 (Bio & Medicine) + Lens 3 (ICM & Psychology)",
+      "title": "KEY reflex fast-path triage order, BG-2 CognitiveRiskContext floor, Korsakoff UNAVAILABLE outage honesty, theatre removal & Norman UX block signifiers",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 609,
+      "branch": "lc-d41/key-reflex-korsakoff-and-norman-ux"
+    },
+    {
+      "id": "L4-P5",
+      "lens": "Lens 4 (Economics & Governance)",
+      "title": "Spacecraft Safe Mode (KEY_SAFE_MODE fail-closed Tier >= 2 hold) + /admin/ops read-only runtimePosture proprioception",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 1",
+      "prNumber": 610,
+      "branch": "lc-d41/spacecraft-safe-mode-and-ops-posture"
+    },
+    {
+      "id": "LC-RATCHETS-ZERO",
+      "lens": "Lens 2 (Physics & 20-SWE) + Lens 4 (Governance)",
+      "title": "Burn final 2 constitutional ratchets to 0 (unguardedSchedulerFiles & unscopedOffHttpPrismaFiles via runPlatformSystemJob) + sync 8-layer LC-D56 ontology to @keyflow/shared",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 2A",
+      "prNumber": 611,
+      "branch": "lc-d56/wave2-ratchets-and-constitution-sync"
+    },
+    {
+      "id": "L4-P3",
+      "lens": "Lens 4 (Economics & Governance)",
+      "title": "Hard AI Admission Budget Cap (fail-closed HTTP 402 AI_BUDGET_CAP_EXCEEDED in ModelGatewayService complete & streamComplete)",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 2B",
+      "prNumber": 612,
+      "branch": "lc-d56/wave2-ai-budget-cap-and-otel-spans"
+    },
+    {
+      "id": "L4-P4",
+      "lens": "Lens 4 (Economics & Governance)",
+      "title": "OTLP ERROR span export (status.code=2, closed-set error.type) in LangfuseService & ModelGatewayService",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 2B",
+      "prNumber": 612,
+      "branch": "lc-d56/wave2-ai-budget-cap-and-otel-spans"
+    },
+    {
+      "id": "CORTEX-BUS-BACKPRESSURE-DEAD-ZERO",
+      "lens": "Lens 1 (Bio & Medicine) + Lens 2 (Physics & 20-SWE)",
+      "title": "Burn events.known_dead 10->0 (wire live store_order.created, remove 9 phantom dead decorators) + bounded priority-shedding KeyCortexEventBusService persistence pool",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 2C",
+      "prNumber": 613,
+      "branch": "lc-d56/wave2-event-bus-backpressure-and-dead-zero"
+    },
+    {
+      "id": "PHASE4-DETERMINISTIC-WIRING",
+      "lens": "Lens 2 (Physics & 20-SWE) + LC-D41 Phase 4",
+      "title": "Wire zero-AI deterministic engines (solveDispatchSchedule, computeDeterministicHealthScore, forecastHoltLinear, detectZScoreAnomalies, DeterministicImpactGraph) into BookingOptimizerService & BusinessGraphService",
+      "disposition": "PROMOTE_TO_CODE_NOW",
+      "wave": "Wave 2D",
+      "prNumber": 614,
+      "branch": "lc-d56/wave2-wire-phase4-deterministic-engines"
+    }
+  ]
+}
