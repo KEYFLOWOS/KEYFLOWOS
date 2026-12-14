@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T06:44:46Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 615,
+  "prTitle": "feat(capabilities): 6 reusable horizontal engines (Non-PHI guard, FEFO/UOM, cadence, credentials/splits, split-payer/dues, D-388 packs) (LC-D57 Stage 2)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/615",
+  "baseRefName": "main",
+  "headRefName": "lc-d57/stage2-non-phi-lot-uom-and-recall",
+  "headRefOid": "a887c29188f7af421ff6897e2be8aecb7bdcacb9",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
