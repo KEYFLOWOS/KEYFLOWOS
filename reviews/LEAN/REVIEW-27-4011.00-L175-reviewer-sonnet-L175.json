@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L175",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-27-4011.00-L175.json",
+    "sha256": "22b935c1a412a92faf3d53981d4b9c5b7cb9de2dff690e597bf4d72f01f1b5ff"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "621da15a8963aa67aad94add7f02de630fb9d73af3c8a98ca5144c3ac8008190"
+  },
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 3998 (inform users of policies) cites 'A policy book with acknowledgements: L016 draft FU-ATLAS-POLICY-BOOK' as holding the gap. That draft is an insurance agency's book of business (insurers, policies, premiums, claims); it does not hold which client was given which policy and an acknowledgement, and none of its amendments (L055, L062, L062r2, L069) does either. The gap is cited to a draft that does not hold it. The same reference appears in followups.json checkedAgainst. The row also says an acknowledgement is not held, yet a public quote acceptance records the terms version the customer accepted (commerce.controller.ts:1254-1269, quoteTermsVersion, 409 quote_terms_changed), so the claim is overbroad.",
+      "fix": "Cite a draft that does hold it (research draft FU-ATLAS-SERVICE-CONSENT covers a service-safety acknowledgement) or file a row for policy acknowledgement; qualify with 'only a quote's terms-version acceptance is recorded'; fix the checkedAgainst reference."
+    },
+    {
+      "severity": "hold",
+      "text": "followups.json checkedAgainst states '279 files; lean-L174 has none'. It does not reproduce as labelled: files named followups*.json in lean-L001r2 plus lean-L0*/lean-L1*, other than L175's own, number 278 (279 with L175's own). 279 matches only if research/RP-DOSSIER-PURPOSE/followups.json is added to the 278. lean-L174/followups.json exists (rows empty; it amends METER-READINGS and ADVICE-OUTCOME), so 'lean-L174 has none' is false if read as no file. The substance is unaffected: I re-ran the scan over 279 files (796 entries) and found no relevant draft that the dossiers miss.",
+      "fix": "Reword to '278 lean followups files plus the research followups.json (279); lean-L174's has no relevant entry'."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 18651 and EQUIPMENT-REGISTER amendment point (3): 'a calendar event ... with no overlap check' is imprecise. calendar-conflict.service.ts detectOverlaps flags by staffId, assigneeId or contactId, and the v1 create dialog sends none of these. The amendment's 'only as a Service with no staff member' is too wide: a room can be a StaffMember. The conclusion that a booking holds the technician or the resource, not both, stands.",
+      "fix": "Say the dialog sends no staff, contact or assignee so nothing is flagged; add 'or as a staff member named for the room'."
+    },
+    {
+      "severity": "minor",
+      "text": "Rating note: 18651, 3995, 4004, 3998, 18652 and 4005 are partial. All but 3998 are within certified precedent range; 3998 is arguable (L153r2 22418 explaining policies is missing, L007 687 is partial).",
+      "fix": "Re-rate 3998 once the draft reference is fixed."
+    },
+    {
+      "severity": "note",
+      "text": "MD-INV-EQUIPMENT-SERVER is a Med Domain enterprise item reused for AV kit; common in earlier amendments. The EQUIPMENT-REGISTER amendment omits L035.",
+      "fix": "Optional: cite L035."
+    }
+  ],
+  "checked": "Hash of the payload and followups.json against the brief; lean_check LEAN_OK; origin/main drift (pin 3b661bbdda to 2d2a57c: 4 new unwired mobile files, no cited path changed); all 29 coreDuties against O*NET 31.0 (text, IM, Core/Supplemental, task rows 8149-8177, ratings 71399-71659, software rows 22055-22078, Hot 15 / In Demand 3, occupation row 405, emerging_tasks rows 161-162 incl. drone and 'Purchase audio or video equipment'); gap counts (0 covered, 6 partial, 23 missing); cites on the pin; code searches for audio, visual, microphone, projector, lighting, run-of-show, broadcast, videotape; the one 'Audio/Visual Rental' seed product (seed.service.ts:523); WORK-LEDGER and plan searches (MD-INV-EQUIPMENT-SERVER, KP2-EVENTS-DECISION); onboarding replay (event production and av production go to Retail via 'product'); follow-up references for every base draft in the AV rows, including the L016 POLICY-BOOK draft's content; ownedEvents ['booking.'] has real emitters, calendar_event. and asset.expiring_soon not claimed; events never called usable; upload list is not claimed complete; booking overlap by staffId else serviceId (bookings.service.ts:1371-1373); quote terms-version acceptance."
+}

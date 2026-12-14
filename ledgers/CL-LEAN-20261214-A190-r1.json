@@ -1,0 +1,177 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A190-r1",
+  "ledgerSequence": "A190",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T05:04:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L175",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "53-6041.00",
+    "27-4011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-6041.00",
+      "title": "Traffic Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L175",
+      "authorBatch": "L175",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-53-6041.00-L175r2.json",
+        "sha256": "08d83fc39fef690843e77db06e0d68a2c0af9c93db7cd52d87b9e838ce75e3d7",
+        "bytes": 76904,
+        "driveFileId": "1ulYus_bEuUR8h7NnkL-kJpVuwm8I7nxJ",
+        "receiptFile": "LEAN-53-6041.00-L175r2-receipt.json",
+        "receiptSha256": "b7e7f37724da0fc6d910d05b069773dbd839cad330346f1ea96e48db9afa5599",
+        "receiptDriveFileId": "17yE9k2Kylfez7hy598OyibJWXWLTtGH0"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L175",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-6041.00-L175r2-reviewer-sonnet-L175.json",
+        "sha256": "a3a8ee04263e60b7b16af014524476b578ecb137f27426492111c77cce84901e",
+        "branchPath": "reviews/LEAN/REVIEW-53-6041.00-L175r2-reviewer-sonnet-L175.json",
+        "driveFileId": "16hqHHOZkSH2ZAVkkq09YBHbZII10VQ_J",
+        "receiptSha256": "20154cf5bf0199d85396fe8257f036abb5a9ec75c739fa91358351475468106f",
+        "receiptDriveFileId": "126g60qc3yM4c4j1aSreYS8VdxXwqs_9-",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.6, relevance.csv:976), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-53-6041.00-L175.json, sha256 f16e9cbc003f8aed3a165b4bda164d421237d8e2d5a2b425211f016ca5ab8935, by author-L175, not certified and not uploaded) was held by the same reviewer. Why HOLD: only on the shared followups.json count label '279 files; lean-L174 has none', which did not reproduce as labelled (278 lean followups files plus the research followups.json; lean-L174/followups.json exists); the reviewer found no wrong fact in this dossier and no missed draft on a rerun over 279 files and 796 entries. The r2 change (revision {of L175, r 2}, author-L175, pin unchanged at KEYFLOWOS 3b661bbdda): the roleAccessNote says no app role is given to clients, contractors or the public, whose access is through the public links for quotes, booking and payment (the reviewer's minor); references to this batch's follow-up file point to followups-r2.json, whose count label names the globs searched; rows 8638, 8642, 8640 and 8643 unchanged, the reviewer accepting the author's answer on the rating-edge note (they follow certified L169r2 15194, L142r2 9216, L126r2 11753 and L163r2 7938). Ratings and counts unchanged. The same reviewer rechecked r2 as a delta (script diff of r1 against r2, every changed path matching revision.changes; pointer swaps pure substitutions; no new code cite; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. Rated for a traffic technician in a small private traffic and transport consultancy in Trinidad and Tobago doing traffic counts, speed and delay studies, traffic impact studies and traffic management plans for private developers, contractors, estates and schools (author judgement; practice mix UNVERIFIED); a road or municipal authority's own traffic engineering goes to the L175 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; no traffic authority, ordinance, law or licensing body is named. Rated set: all 22 tasks (task_statements.csv:18518-18539): 11 Core and 11 Supplemental (8631, 8637, 20938, 8649, 8641, 8644, 8646, 8647, 8639, 8648, 8650). Gaps (from the r2 dossier): 0 covered; 7 partial (8630, 8634, 8638, 8642, 8640, 8643, 8646); 15 missing (8635, 8632, 8633, 8636, 8645, 8631, 8637, 20938, 8649, 8641, 8644, 8647, 8639, 8648, 8650). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L175 (the same session that wrote r1) and batch 'L175r2', recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 53-6041.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's hold (the shared followups.json count label) and its minors (roleAccessNote 'no access' while public links exist; the EQUIPMENT-REGISTER amendment not citing L035 and saying a room is bookable 'only' as a Service) were repaired in r2 and followups-r2.json and stay in that review as backlog. Its rating-edge minor on rows 8638, 8642, 8640 and 8643 (8643 the weakest; the owner may prefer missing for 8643) asked for no change and none was made; recorded here for the owner.",
+          "Reviewer note on r2: the followups-r2 count '278 lean files plus the research file (279)' reproduces as of the author's 04:37Z rerun; the same globs now give 279 lean files because lean-L176/followups.json was written at 04:41Z; the label is dated, so it holds (noted, not held). No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-6041.00-L175-reviewer-sonnet-L175.json",
+          "result": "HOLD",
+          "sha256": "0fc6567a3aa58a49e3be477bcedffff5591479590a4895ca1458d704607b9899",
+          "payloadSha256": "f16e9cbc003f8aed3a165b4bda164d421237d8e2d5a2b425211f016ca5ab8935",
+          "branchPath": "reviews/LEAN/REVIEW-53-6041.00-L175-reviewer-sonnet-L175.json",
+          "driveFileId": "1P1Z1rIZ04ULLy0lLJTwDKLYSoiZCX3Mx",
+          "receiptSha256": "bc1e9747454fc73803ab0430d3ea0511152c3f785b81a74326c0e61c50e23588",
+          "receiptDriveFileId": "1_CSmJXmz4uITFVOjPSlTUfUKNVWZxEwa"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-6041.00-L175r2-reviewer-sonnet-L175.json",
+          "result": "PASS",
+          "sha256": "a3a8ee04263e60b7b16af014524476b578ecb137f27426492111c77cce84901e",
+          "payloadSha256": "08d83fc39fef690843e77db06e0d68a2c0af9c93db7cd52d87b9e838ce75e3d7"
+        }
+      }
+    },
+    {
+      "id": "27-4011.00",
+      "title": "Audio and Video Technicians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L175",
+      "authorBatch": "L175",
+      "relevanceTier": "C",
+      "payload": {
+        "file": "LEAN-27-4011.00-L175r2.json",
+        "sha256": "ae6df0af736e97c77c9c6922f0ae94692c684d86630199917104dea50d36d6b7",
+        "bytes": 83830,
+        "driveFileId": "1fcTtH-T3yaRcfig-ZmdHPTXIWtOdj6zc",
+        "receiptFile": "LEAN-27-4011.00-L175r2-receipt.json",
+        "receiptSha256": "92d1358b77f66102804f517d21e05e8a6f57f599dd57d871ad5a9f2c20276534",
+        "receiptDriveFileId": "1dTvJ4vZdcFYQblhhALEUv6VmIoCOXk2U"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L175",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-4011.00-L175r2-reviewer-sonnet-L175.json",
+        "sha256": "fbd2defad09687ddf94dfb322df5f0752479542034778c5217c6758cc56e0530",
+        "branchPath": "reviews/LEAN/REVIEW-27-4011.00-L175r2-reviewer-sonnet-L175.json",
+        "driveFileId": "1Z0zpcJz-1WThrYmOLmBoEBzK1e_bGp4V",
+        "receiptSha256": "73e48bbf6602bd735b8f545fed83d4ec634c7eb1febdaceaad02c5a637f7daa7",
+        "receiptDriveFileId": "1-LwQO5DeKMFd1Zg8lbuPTsIVik-q3Nw_",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier C (relevance.tier C, score 39.5, relevance.csv:405), within the top of tier C that LC-D58b allocates to Claude (scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier C (see the A121 batch note). The r1 payload (LEAN-27-4011.00-L175.json, sha256 22b935c1a412a92faf3d53981d4b9c5b7cb9de2dff690e597bf4d72f01f1b5ff, by author-L175, not certified and not uploaded) was held by the same reviewer. Why HOLD: row 3998 (inform users of policies) cited L016 FU-ATLAS-POLICY-BOOK, an insurance agency's book of business that holds no client acknowledgement of a policy, and said no acknowledgement is held, though a public quote acceptance records the terms version accepted (commerce.controller.ts:1254-1269); and the shared followups.json count label '279 files; lean-L174 has none'. The r2 change (revision {of L175, r 2}, author-L175, pin unchanged at KEYFLOWOS 3b661bbdda): row 3998 is missing, following certified L153r2 22418 (telling members policies is spoken help), the generated policy and Gmail email kept as context only, noting that the one acceptance v1 records is a quote's with its terms version (commerce.controller.ts:1254-1263; Quote.acceptedAt, schema.prisma:3565), and its followUp cites the L003 amendment of research draft FU-ATLAS-SERVICE-CONSENT instead of POLICY-BOOK; row 18651 adds that a room can also be a staff member named for it, using a plan seat (plans.ts:342, 394, 442), and says the calendar dialog sends no staff member, contact or assignee, the fields the overlap check groups by (calendar-conflict.service.ts:86-94), so no overlap is flagged; the roleAccessNote says no app role is given to clients and venues, whose access is through the public links; follow-up references point to followups-r2.json; counts went from 0/6/23 (r1) to 0/5/24. The same reviewer rechecked r2 as a delta (script diff of r1 against r2 matching revision.changes exactly; the five other partials, the 24 missing rows' text, coreDuties and O*NET facts unchanged; new cites read at the pin; L153r2 22418 status and the L003 SERVICE-CONSENT amendment read in the batch files; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. Rated for an audio and video technician in a small audio-visual production and rental company in Trinidad and Tobago that supplies sound, lighting, video and presentation equipment with crew for events, hires equipment out, and records and edits some events (author judgement; practice mix UNVERIFIED); no law, licence or standard is named. Rated set: all 29 tasks (task_statements.csv:8149-8177): 11 Core and 18 Supplemental. Gaps (from the r2 dossier): 0 covered; 5 partial (18651, 3995, 4004, 18652, 4005); 24 missing (3980, 18650, 3993, 3990, 18649, 4002, 3987, 3997, 3985, 3984, 4003, 3981, 3982, 3989, 3996, 3992, 3991, 4000, 4001, 3988, 3999, 4006, 3994, 3998). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L175 (the same session that wrote r1) and batch 'L175r2', recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 27-4011.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's two holds (row 3998 citing POLICY-BOOK and saying no acknowledgement is held; the shared count label), its minors (row 18651 and EQUIPMENT-REGISTER point (3) 'no overlap check' and 'only as a Service'; re-rate 3998) and its note (cite L035 in the EQUIPMENT-REGISTER amendment) were repaired in r2 and followups-r2.json and stay in that review as backlog.",
+          "Reviewer note on r2: HOLD repaired; row 3998 missing with L153r2 22418 and the quote terms-version acceptance stated; counts 0/5/24 reproduce by script; the followups-r2 count label is dated (04:37Z) and holds although lean-L176/followups.json (04:41Z) now makes 279 lean files. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-4011.00-L175-reviewer-sonnet-L175.json",
+          "result": "HOLD",
+          "sha256": "d407da8deda127f228354c176678efa36695da95d7d2047ee2cc6b942fea589f",
+          "payloadSha256": "22b935c1a412a92faf3d53981d4b9c5b7cb9de2dff690e597bf4d72f01f1b5ff",
+          "branchPath": "reviews/LEAN/REVIEW-27-4011.00-L175-reviewer-sonnet-L175.json",
+          "driveFileId": "1ao4jA228gXMJMg8gBm-ZFmG7OdHzCUCg",
+          "receiptSha256": "9343ed717e1aac2669fdce2481e5f6095e089a3d9abaffedd9aad2b1695a1489",
+          "receiptDriveFileId": "1F8IOe3jMwZiIyxR2kYb6ytDwrINMF7A0"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-4011.00-L175r2-reviewer-sonnet-L175.json",
+          "result": "PASS",
+          "sha256": "fbd2defad09687ddf94dfb322df5f0752479542034778c5217c6758cc56e0530",
+          "payloadSha256": "ae6df0af736e97c77c9c6922f0ae94692c684d86630199917104dea50d36d6b7"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L175-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L175; supersedes followups.json)",
+    "sha256": "7cc152e62ec3e5459989b0eb067f6ccc7d52f449b70f178e5f8ed3cc1a310ed3",
+    "driveFileId": "1WZCadVy_41JOd-P-iOynpY3w4P9m6pDF",
+    "receiptSha256": "2e019d8ee008ae2b9f7809e83cfb1c5787281396905e5ff339e580d27f8a6214",
+    "receiptDriveFileId": "1qpvopw7lQL_49tyCR5OkCMCb1zzkO-b6",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new follow-up row and THREE AMENDMENTS, accepted by the reviewer (followups.json and followups-r2.json both have rows [] and three amendsDrafts entries): (a) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L167 amendments) adds a road or municipal authority's own traffic engineering: signals, traffic permits, closure procedures and public traffic information; (b) FU-ATLAS-NATURE-SURVEY (L128, with its L167 amendment) adds traffic counts: count stations, count sessions, counts by vehicle class and interval, speeds and delays, and an export; (c) FU-ATLAS-EQUIPMENT-REGISTER (L003, additive to the L096 allocation and the other amendments) adds units reserved to an audio-visual job across its days (load-in, show, strike), checked against other jobs and hires, and kit checked out and back in; r2 adds the L035 pool of interchangeable items and a room that can be a staff member named for it, using a plan seat. No traffic authority, ordinance, law, licence or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (author-L175) supersedes the r1 followups.json (sha256 621da15a8963aa67aad94add7f02de630fb9d73af3c8a98ca5144c3ac8008190) and is recorded as LEAN-L175-followups.json (the name A181, A187 and A188 used for r2 follow-ups); its changes: the checkedAgainst count label '279 files; lean-L174 has none' replaced by the globs searched, 278 lean files (lean-L174/followups.json among them) plus the research followups.json, 279 files and 796 entries, rerun at 04:37Z (lean-L176/followups.json, written at 04:41Z, now makes 279 lean files, which the reviewer noted and did not hold); L016 FU-ATLAS-POLICY-BOOK replaced by research draft FU-ATLAS-SERVICE-CONSENT with its L003 amendment among the referenced drafts; the EQUIPMENT-REGISTER amendment names L035 and the staff-member room. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 3b661bbdda (origin/main at writing; origin/main later moved to 2d2a57c with no cited path changed). r1 payload sha256: 53-6041.00 f16e9cbc003f8aed3a165b4bda164d421237d8e2d5a2b425211f016ca5ab8935, 27-4011.00 22b935c1a412a92faf3d53981d4b9c5b7cb9de2dff690e597bf4d72f01f1b5ff; r1 followups.json 621da15a8963aa67aad94add7f02de630fb9d73af3c8a98ca5144c3ac8008190."
+    ]
+  },
+  "batchNotes": [
+    "The fourth batch under LC-D58 (decisions/CL-OWNER-DECISION-20261214-D58-r1.json). Both dossiers are relevance tier C (research/RP-DOSSIER-PURPOSE/relevance.csv:976, score 39.6, and :405, score 39.5; LC-D58b top of tier C); relevanceTier \"C\" on each entry. tools/lean_check.py accepts relevance.tier A, B or C and lean_errors in tools/atlas_state.py does not read the tier (A121 batch note), so each counts once in v1_leanCertified. tools/lane_check.py prints LANE_OK on both certified payloads (run after LC-D60 on the current allocation file); tools/lean_check.py --onet prints LEAN_OK on both.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer); each keeps its r1 HOLD as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L175 (both r1 and r2 payloads, followups.json and followups-r2.json), as each declares authorSession, recorded as found; reviewer reviewer-sonnet-L175 (claude-sonnet-5-5); recorder recorder-L174-L175. No session is two of these.",
+    "53-6041.00: 22 rows (11 Core, 11 Supplemental); 0 covered, 7 partial (8630, 8634, 8638, 8642, 8640, 8643, 8646), 15 missing; r2 fixes the roleAccessNote and points to followups-r2.json, ratings unchanged (scope a private traffic consultancy, author judgement). 27-4011.00: 29 rows (11 Core, 18 Supplemental); 0 covered, 5 partial (18651, 3995, 4004, 18652, 4005), 24 missing; r2 rates row 3998 missing following L153r2 22418 and cites the L003 amendment of FU-ATLAS-SERVICE-CONSENT; row 18651 adds the staff-member room and corrected overlap wording (counts 0/6/23 to 0/5/24).",
+    "NO new follow-up row and THREE AMENDMENTS, accepted by the reviewer (followups.json and followups-r2.json both have rows [] and three amendsDrafts entries): (a) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L167 amendments) adds a road or municipal authority's own traffic engineering: signals, traffic permits, closure procedures and public traffic information; (b) FU-ATLAS-NATURE-SURVEY (L128, with its L167 amendment) adds traffic counts: count stations, count sessions, counts by vehicle class and interval, speeds and delays, and an export; (c) FU-ATLAS-EQUIPMENT-REGISTER (L003, additive to the L096 allocation and the other amendments) adds units reserved to an audio-visual job across its days (load-in, show, strike), checked against other jobs and hires, and kit checked out and back in; r2 adds the L035 pool of interchangeable items and a room that can be a staff member named for it, using a plan seat. No traffic authority, ordinance, law, licence or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "followups-r2.json (author-L175) supersedes the r1 followups.json (sha256 621da15a8963aa67aad94add7f02de630fb9d73af3c8a98ca5144c3ac8008190) and is recorded as LEAN-L175-followups.json (the name A181, A187 and A188 used for r2 follow-ups); its changes: the checkedAgainst count label '279 files; lean-L174 has none' replaced by the globs searched, 278 lean files (lean-L174/followups.json among them) plus the research followups.json, 279 files and 796 entries, rerun at 04:37Z (lean-L176/followups.json, written at 04:41Z, now makes 279 lean files, which the reviewer noted and did not hold); L016 FU-ATLAS-POLICY-BOOK replaced by research draft FU-ATLAS-SERVICE-CONSENT with its L003 amendment among the referenced drafts; the EQUIPMENT-REGISTER amendment names L035 and the staff-member room. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 3b661bbdda (origin/main at writing; origin/main later moved to 2d2a57c with no cited path changed). r1 payload sha256: 53-6041.00 f16e9cbc003f8aed3a165b4bda164d421237d8e2d5a2b425211f016ca5ab8935, 27-4011.00 22b935c1a412a92faf3d53981d4b9c5b7cb9de2dff690e597bf4d72f01f1b5ff; r1 followups.json 621da15a8963aa67aad94add7f02de630fb9d73af3c8a98ca5144c3ac8008190."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 349,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A189-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 351
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

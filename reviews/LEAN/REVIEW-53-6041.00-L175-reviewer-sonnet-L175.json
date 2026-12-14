@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L175",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-6041.00-L175.json",
+    "sha256": "f16e9cbc003f8aed3a165b4bda164d421237d8e2d5a2b425211f016ca5ab8935"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "621da15a8963aa67aad94add7f02de630fb9d73af3c8a98ca5144c3ac8008190"
+  },
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "followups.json checkedAgainst states '279 files; lean-L174 has none'. It does not reproduce as labelled: files named followups*.json in lean-L001r2 plus lean-L0*/lean-L1*, other than L175's own, number 278 (279 with L175's own). 279 matches only if research/RP-DOSSIER-PURPOSE/followups.json is added to the 278. lean-L174/followups.json exists (rows empty; it amends METER-READINGS and ADVICE-OUTCOME), so 'lean-L174 has none' is false if read as no file. The substance is unaffected: I re-ran the scan over 279 files (796 entries) and found no relevant draft that the dossiers miss.",
+      "fix": "Reword to '278 lean followups files plus the research followups.json (279); lean-L174's has no relevant entry'."
+    },
+    {
+      "severity": "minor",
+      "text": "Rating edge: 8638, 8642, 8640 and 8643 (8643 'Study traffic delays by noting...' is the weakest) are partial on a 'record half'. They follow certified L169r2 15194, L126r2 11753 and L163r2 7938, but sit at the edge of the rule that counting traffic and studying are missing unless keeping the record is itself the duty.",
+      "fix": "Owner may prefer missing for 8643; no change required by precedent."
+    },
+    {
+      "severity": "minor",
+      "text": "The roleAccessNote 'Clients, contractors and the public get no access' is imprecise: public quote, booking and pay links exist. It is true only of app roles.",
+      "fix": "Say 'no app role for clients, contractors or the public; public links exist for quotes, booking and payment'."
+    },
+    {
+      "severity": "minor",
+      "text": "The EQUIPMENT-REGISTER amendment (followups.json) does not cite L035 (issue and return of interchangeable items), which overlaps slightly. It is also wrong to say a room is bookable with an overlap check 'only' as a Service with no staff member: a room can be a StaffMember named for it and gets the staff overlap check.",
+      "fix": "Cite L035; add 'or as a staff member named for the room'."
+    }
+  ],
+  "checked": "Hash of the payload and followups.json against the brief; lean_check LEAN_OK; origin/main drift (pin 3b661bbdda to 2d2a57c: 4 new unwired mobile files, no cited path changed); all 22 coreDuties against O*NET 31.0 (text, IM, Core/Supplemental, task rows 18518-18539, ratings, software rows 31611-31638, Hot/In Demand counts, occupation row 976, no emerging tasks); gap counts (0 covered, 7 partial, 15 missing) and row order; 114 full-path cites on the pin; the 3,374-file code search counts for traffic count, vehicle count, speed survey, pedestrian, signal timing, traffic signal/control/management, barricade, pavement, road, radar, traffic; WORK-LEDGER and plan searches; onboarding matcher replay; follow-up index (279 files, 796 entries) and the PUBLIC-BODY-SCOPE (16 amendments, L163/L165 mention traffic) and NATURE-SURVEY amendments; certified precedent statuses by script; rating test both ways (8635, 8636, 8648, 8649, 8650 correctly missing); document generator role/write check; no invented legal or licence claim; 15+ absolute-word sentences. No wrong fact found in this dossier; the hold is the shared followups.json count label."
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L175",
+  "reviewerModel": "claude-sonnet-5-5",
+  "delta": {
+    "priorReview": "REVIEW-27-4011.00-L175-reviewer-sonnet-L175.json",
+    "sha256": "d407da8deda127f228354c176678efa36695da95d7d2047ee2cc6b942fea589f"
+  },
+  "payload": {
+    "file": "LEAN-27-4011.00-L175r2.json",
+    "sha256": "ae6df0af736e97c77c9c6922f0ae94692c684d86630199917104dea50d36d6b7"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "7cc152e62ec3e5459989b0eb067f6ccc7d52f449b70f178e5f8ed3cc1a310ed3"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Row 3998 hold is fixed: now missing, following certified L153r2 22418 (status missing, confirmed); the quote acceptance with terms version is stated and cited (commerce.controller.ts:1254-1263, Quote.acceptedAt schema.prisma:3565, both verified on the pin); the followUp cites the L003 amendment of research FU-ATLAS-SERVICE-CONSENT, which exists in lean-L003/followups.json and covers a signed, versioned acknowledgement. FU-ATLAS-POLICY-BOOK is gone from the row and from checkedAgainst.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "Counts 0 covered, 5 partial (18651, 3995, 4004, 18652, 4005), 24 missing reproduce by script from the row statuses and match productGapsNote and scopeStatement; 3998 correctly moved to the missing list.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "Row 18651: calendar-conflict.service.ts:86-94 groups by staffId, assigneeId, contactId and plans.ts:342, 394, 442 give the staffMembers limits 1, 5, -1; the staff-member room is now stated. The EQUIPMENT-REGISTER amendment adds the L035 pool (lean-L035/followups-r2.json exists) and the staff-member room.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "followups-r2 count '278 lean files plus the research file (279)' reproduces as of the author's 04:37Z rerun: today the same globs give 279 lean files excluding L175 because lean-L176/followups.json was written at 04:41Z, after the author's count. The label is dated, so it holds.",
+      "fix": "None."
+    }
+  ],
+  "checked": "Hashes of the r2 payload and followups-r2.json against the coordinator's; script diff of r1 against r2 (every changed path listed, followups.json-to-followups-r2.json pointer swaps confirmed as pure substitutions); revision.changes against the diff; lean_check --onet LEAN_OK; lane_check LANE_OK; 27-4011 changes only: batch id; row 3998 status, product, followUp; row 18651 product; followUp pointers of the two EQUIPMENT-REGISTER rows and the operating row; productGapsNote and scopeStatement counts; roleAccessNote; added notes.holdReview, revision and timing.r2Utc, matching revision.changes exactly; the five other partial rows, the 24 missing rows' text, coreDuties and O*NET facts unchanged; new cites (calendar-conflict.service.ts:86-94, plans.ts:342/394/442, commerce.controller.ts:1254-1263, schema.prisma:3565) read at the pin 3b661bbdda; L153r2 22418 status and the L003 SERVICE-CONSENT amendment read in the batch files."
+}

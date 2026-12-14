@@ -1,0 +1,41 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L175",
+  "reviewerModel": "claude-sonnet-5-5",
+  "delta": {
+    "priorReview": "REVIEW-53-6041.00-L175-reviewer-sonnet-L175.json",
+    "sha256": "0fc6567a3aa58a49e3be477bcedffff5591479590a4895ca1458d704607b9899"
+  },
+  "payload": {
+    "file": "LEAN-53-6041.00-L175r2.json",
+    "sha256": "08d83fc39fef690843e77db06e0d68a2c0af9c93db7cd52d87b9e838ce75e3d7"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "7cc152e62ec3e5459989b0eb067f6ccc7d52f449b70f178e5f8ed3cc1a310ed3"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Hold on the count label is fixed: followups-r2.json checkedAgainst now names the globs and says 278 lean files plus the research file, 279 files and 796 entries; I reproduced 278 (and 796 entries over 279 files at that time).",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "roleAccessNote minor is fixed: it now says no app role is given to clients, contractors or the public, whose access is through public links for quotes, booking and payment.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "Rating-edge answer holds: rows 8638, 8642, 8640 and 8643 are unchanged (7 partial, 15 missing) and the author found no factual error. They follow certified L169r2 15194, L126r2 11753, L163r2 7938; my note was a judgement edge, not an error.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "followups-r2 count '278 lean files plus the research file (279)' reproduces as of the author's 04:37Z rerun: today the same globs give 279 lean files excluding L175 because lean-L176/followups.json was written at 04:41Z, after the author's count. The label is dated, so it holds.",
+      "fix": "None."
+    }
+  ],
+  "checked": "Hashes of the r2 payload and followups-r2.json against the coordinator's; script diff of r1 against r2 (every changed path listed, followups.json-to-followups-r2.json pointer swaps confirmed as pure substitutions); revision.changes against the diff; lean_check --onet LEAN_OK; lane_check LANE_OK; 53-6041 changes only: batch id; roleAccessNote; the followUp pointers of rows 8630, 8633, 8638, 8642, 8640, 8643, 8645, 20938, 8641, 8644, 8647, 8648, 8650 plus scopeStatement, productGapsNote and approvals[3], matching revision.changes exactly; added notes.holdReview, revision and timing.r2Utc; ratings, counts (7 partial, 15 missing), coreDuties and O*NET facts unchanged; no new code cite introduced; the review-L175 followups-r2 count reproduced."
+}
