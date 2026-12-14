@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L180",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1012.00-L180r2.json",
+  "sha256": "048109eb77d6a3c04d6127a2a8944c23abd10cb6df82104c1611b23523d72568"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "7913340ab6afa72cc3ddf893a73b0602a16610f92272655124a15dbc302200db"
+ },
+ "result": "PASS",
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-27-1012.00-L180-reviewer-sonnet-L180.json",
+   "sha256": "3517b0598177fc0fd0550cacee4c714eccdacfd4e6b4e7de33c111914cdca888",
+   "result": "PASS"
+  }
+ },
+ "checked": "Hashes of the r2 payload and followups-r2.json match the coordinator's; revision.r1Payload sha256 matches the r1 file on disk; followups revision.r1Payload (7df846a5...) matches followups.json. lean_check LEAN_OK and lane_check LANE_OK on the r2 file. Recursive diff of r2 against r1: changed paths are batch, authorSession, derivedFrom, scopeStatement, productGaps 2, 7, 9, 12, 13, 14 (rows 9252, 9257, 9255, 9254, 20881, 9261), productGapsNote, ownedEventsNote, plus added revision, timing.r2Utc and notes; each of the 7 revision.changes is present and nothing else differs; counts unchanged (0 covered, 1 partial, 15 missing, recounted by script). LC-D61: the four upload sentences now say the product holds an image as a typed link, the form upload removed and the detail panel's Upload tab refused on save (use-products.ts:384-387 read on the pin); no 'product image' upload claim remains anywhere in the file. Minors checked on the pin: quote.created at commerce.service.ts:3443 and quote.sent, accepted, rejected at 2477, 2480, 2488 (lines read, all emits); transfer route marketplace.controller.ts:546-547 (POST inventory/transfer at storefront write, read) and row 20881 no longer misattributes transfer to 9247; row 9254 adds contact email and Do Not Contact (transactional-email.service.ts:465-468 read); scopeStatement and productGapsNote point to followups-r2.json and genome-mobile-morph.ts:223; L178/L179 certified wording. Followups-r2 diff against followups.json: only batch, authorSession, the INDUSTRY and PAYMENT amendment notes, draftBatch, checkedAgainst, writtenUtc.r2 and revision changed; the INDUSTRY amendment now asks for both Retail lists (or the shared matcher) and calls L178 certified (A193); rows [] and ledger counts unchanged.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "All r1 minors resolved; nothing new found in the changed strings.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict: FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment in followups-r2.json is justified, covers both keyword lists, non-duplicate, replay unchanged.",
+   "fix": "none"
+  }
+ ]
+}

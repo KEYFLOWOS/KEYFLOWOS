@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L180",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2041.00-L180r2.json",
+  "sha256": "77d080d3be50e9bc1cfd56c69fde7136d9492d00930145c218eda585f6780aca"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "7913340ab6afa72cc3ddf893a73b0602a16610f92272655124a15dbc302200db"
+ },
+ "result": "PASS",
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-13-2041.00-L180-reviewer-sonnet-L180.json",
+   "sha256": "ecb1ba1e8f418d30127fc0e575f0f2638832004de75e0c5228c472f759b260f0",
+   "result": "HOLD"
+  }
+ },
+ "checked": "Hashes of the r2 payload and followups-r2.json match the coordinator's; revision.r1Payload sha256 matches the r1 file on disk; followups revision.r1Payload (7df846a5...) matches followups.json. lean_check LEAN_OK and lane_check LANE_OK on the r2 file. Recursive diff of r2 against r1: changed paths are batch, authorSession, derivedFrom, journey[3], productGaps 0, 1, 2, 7, 8 (rows 1250, 1254, 1255 and 1252 context, 21164, 1252), productGapsNote, ownedEventsNote, roleAccess[3], plus added revision, timing.r2Utc and notes; every revision.changes entry (10) is present and nothing else differs; no status, row, count or O*NET field changed (0 covered, 4 partial, 7 missing recounted by script). HOLD resolved: the only 'product image' left in the file is inside revision text; row 1250 now lists receipt, payment evidence, logo, avatar and KEY chat as 'not a complete list' and says a product takes an image as an https link with the detail panel's Upload tab refused on save (use-products.ts:384-387, read on the pin: LOCAL_IMAGE_REFUSAL thrown). That matches LC-D61. No other sentence lists a product image as an upload. Trigger minors: Do Not Contact added to row 21164 and journey step 4 (transactional-email.service.ts:465-468 read on the pin, refuses with FAILED); Overview figure named as a third reader with the fixed 14 input (contact-scoring.engine.ts:28-42 read: avgDaysToPay parameter, 50 with no invoices) and Revenue Reports Average Days to Pay as context; 1254 reverse check against L178r2 3399 added; custom-field cite moved to crm.controller.ts:600-606 and crm.service.ts:991-992 (read: contact create route at crm write and setValuesForContact); 'loan.' wording and L178/L179 certified wording fixed. Followups-r2 diff against followups.json: only batch, authorSession, the two amendment notes, the INDUSTRY draftBatch string, checkedAgainst, writtenUtc.r2 and revision changed; rows [] and counts 106 in_flight, 361 follow_ups, 171 owner_queue and 288 files unchanged and still those of my r1 reproduction.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "HOLD reason resolved and all trigger minors folded in; no new problem found in the changed strings.",
+   "fix": "none"
+  },
+  {
+   "severity": "info",
+   "text": "Follow-up verdict: FU-ATLAS-PAYMENT-RELIABILITY-SCALE amendment in followups-r2.json now covers three surfaces (Money tab, contact panel, Overview tab) and names Average Days to Pay; justified, no new row, verified against the pin.",
+   "fix": "none"
+  }
+ ]
+}

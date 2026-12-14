@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A195-r1",
+  "ledgerSequence": "A195",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T10:16:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D61 (decisions/CL-OWNER-DECISION-20261214-D61-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L180",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-2041.00",
+    "27-1012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-2041.00",
+      "title": "Credit Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L180r2",
+      "authorBatch": "L180",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-13-2041.00-L180r2.json",
+        "sha256": "77d080d3be50e9bc1cfd56c69fde7136d9492d00930145c218eda585f6780aca",
+        "bytes": 66595,
+        "driveFileId": "1jubwCzS9Q_aTMD0rfdUpMhqIfULTZhFW",
+        "receiptFile": "LEAN-13-2041.00-L180r2-receipt.json",
+        "receiptSha256": "e75bef26e2a3629ae215f602ccc33a768a560e4a5940cb5aa068e21874f14ba9",
+        "receiptDriveFileId": "1WIev-iepNZf1rd4JS_8SjjwxpJmzBNcy"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L180",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-2041.00-L180r2-reviewer-sonnet-L180.json",
+        "sha256": "6ecee572ab23f24299567a945143f32b93b620c6d48b4361e7495fbefa271684",
+        "branchPath": "reviews/LEAN/REVIEW-13-2041.00-L180r2-reviewer-sonnet-L180.json",
+        "driveFileId": "1wIlLD9l2o2jReMDa_N8r24Te1Lfh81Xo",
+        "receiptSha256": "727f0b35d4931036ff7c95756a1dea8537ae316b63fe5a720eb12b5ec475ee44",
+        "receiptDriveFileId": "1-ACjCBdUir3CJ7cwWsqNRPLe9bsWDv68",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.1, relevance.csv:98), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json, newDossiers.Claude.tierB); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-13-2041.00-L180.json, sha256 e6950fb67f61d7ce0319d89a1950ef6a3d33be5758f67388861775002d87774d, by author-L180, not certified and not uploaded) was held by the same reviewer. Why HOLD: row 1250 listed 'a product image' as a v1 upload, which is false: the product form takes an https link only and the detail panel's Upload tab sets a browser-only marker that the save refuses (use-products.ts:384-387, LOCAL_IMAGE_REFUSAL); the owner ruling LC-D61 (decisions/CL-OWNER-DECISION-20261214-D61-r1.json) has since ordered the same phrase fixed in the certified dossiers that carry it. The r2 change (revision {of L180, r 2}, author-L180r2, pin unchanged at KEYFLOWOS 4fabeb7d29): the product image is deleted from row 1250's upload list, which stays 'not a complete list', with the refused Upload tab cited; the minors are folded in: the overdue and due-soon emails are refused for a contact marked Do Not Contact (transactional-email.service.ts:465-468; row 21164 and journey step 4), the Gmail reminder not filtered; the contact Overview tab's 'Payment Reliability' figure (a fixed 14-day input) named as a third reader and Revenue Reports' 'Average Days to Pay' as context (rows 1250, 1255, 1252); row 1254 adds the reverse check against certified L178r2 row 3399 (missing) and stays partial on the completing and routing half; the Credit analyst custom-field values cited to the contact routes (crm.controller.ts:600-606; crm.service.ts:991-992); the ownedEventsNote says the 'loan.' prefix is named elsewhere; L178 and L179 called certified (A193, A194); follow-up references point to followups-r2.json. Counts unchanged. The same reviewer rechecked r2 as a delta (recursive diff of r2 against r1, every one of the ten revision.changes present and nothing else; no 'product image' upload claim left outside the revision text; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated for a credit analyst employed in-house by a T&T business that sells to other businesses on account (a wholesaler, distributor or service firm invoicing on terms), deciding which customers get credit and on what terms and following the receivables (author judgement; where credit analysts mostly work UNVERIFIED); no lender, credit bureau, regulator or law is named. Rated set: all 11 tasks (task_statements.csv:1961-1971): 7 Core and 4 Supplemental (21164, 1252, 1256, 1253). Gaps (from the r2 dossier): 0 covered; 4 partial (1254, 1251, 21164, 1256); 7 missing (1250, 1255, 1259, 1257, 1258, 1252, 1253). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L180r2 and batch 'L180r2' (the r1 payload declares author-L180), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 13-2041.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's hold (row 1250's product image as a v1 upload) and its minors (Do Not Contact on the overdue and due-soon emails; the Overview tab's Payment Reliability figure and Revenue Reports' Average Days to Pay; the L178r2 3399 reverse check on row 1254; the custom-field values cite, L178 and L179 called in review, the 'loan.' sentence) were repaired in r2 and followups-r2.json and stay in that review as backlog.",
+          "Reviewer note on r2: HOLD resolved, matching LC-D61; all trigger minors folded in; no new problem in the changed strings. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-2041.00-L180-reviewer-sonnet-L180.json",
+          "result": "HOLD",
+          "sha256": "ecb1ba1e8f418d30127fc0e575f0f2638832004de75e0c5228c472f759b260f0",
+          "payloadSha256": "e6950fb67f61d7ce0319d89a1950ef6a3d33be5758f67388861775002d87774d",
+          "branchPath": "reviews/LEAN/REVIEW-13-2041.00-L180-reviewer-sonnet-L180.json",
+          "driveFileId": "1Uh57-MnPpwYX_ihTehnKlld4_hhzUa99",
+          "receiptSha256": "01be80daf7e550ed6be49e330b151d5887e5eced2108f0d2076a972ea5849c7f",
+          "receiptDriveFileId": "1H2O3isM45a1zcerswRsIqAiWKR4pCf5Z"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-2041.00-L180r2-reviewer-sonnet-L180.json",
+          "result": "PASS",
+          "sha256": "6ecee572ab23f24299567a945143f32b93b620c6d48b4361e7495fbefa271684",
+          "payloadSha256": "77d080d3be50e9bc1cfd56c69fde7136d9492d00930145c218eda585f6780aca"
+        }
+      }
+    },
+    {
+      "id": "27-1012.00",
+      "title": "Craft Artists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L180r2",
+      "authorBatch": "L180",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-1012.00-L180r2.json",
+        "sha256": "048109eb77d6a3c04d6127a2a8944c23abd10cb6df82104c1611b23523d72568",
+        "bytes": 61498,
+        "driveFileId": "1-hMUnNKyYZaA2crjZOe0ATTJh1zJGppz",
+        "receiptFile": "LEAN-27-1012.00-L180r2-receipt.json",
+        "receiptSha256": "cc97a666f84a1b5b828e26543c11b7e98a51f25de89664f3a8dd99edf29b2409",
+        "receiptDriveFileId": "1aaJHxpkXrr5Z1pvmZmjMiY4kw2NjB9CS"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L180",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-1012.00-L180r2-reviewer-sonnet-L180.json",
+        "sha256": "7b17733d4aa138f6305d327b1767ab29e30d8378fba1f22c16ce6c4077bb0bf3",
+        "branchPath": "reviews/LEAN/REVIEW-27-1012.00-L180r2-reviewer-sonnet-L180.json",
+        "driveFileId": "1dw8U4ByywNJMS2kidJMYKlIjvIInheBs",
+        "receiptSha256": "e7d076ea17e919ef5f878b281725c1ec0ca02abafe826af5e169b93cc8158df4",
+        "receiptDriveFileId": "1pWfr0kvB1DhNIz_0zsD_PmStVfKlbktz",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 53.1, relevance.csv:369), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json, newDossiers.Claude.tierB); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-27-1012.00-L180.json, sha256 7339d0dd818b588a48ab09d9116358dc3882f532f90e9a64d8a7438329d73bfe, by author-L180, not certified and not uploaded) passed review first time with three minor findings. Why r2: the r1 minors. The r2 change (revision {of L180, r 2}, author-L180r2, pin unchanged at KEYFLOWOS 4fabeb7d29): the ownedEventsNote's quote emitter cites made exact (quote.created at commerce.service.ts:3443; the single-quote emitters at 2477, 2480 and 2488 beside the bulk path at 1465 and 1467); row 20881's cross-reference to row 9247 corrected and the transfer route cited (marketplace.controller.ts:546-547); row 9254 says the review-request email needs a contact email (review-solicitation.service.ts:138) and is refused for a Do Not Contact contact (transactional-email.service.ts:465-468); the shared upload sentence in rows 9252, 9257, 9255 and 9261 adds that the product detail panel's Upload tab is refused on save (use-products.ts:384-387), so no product-image upload claim remains (LC-D61); the INDUSTRY-MATCH-SUBSTRING amendment is located in followups-r2.json and covers genome-mobile-morph.ts:223 too; L178 and L179 called certified (A193, A194). Ratings unchanged. The same reviewer rechecked r2 as a delta (recursive diff of r2 against r1, each of the seven revision.changes present and nothing else; the new cites read at the pin; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated for a self-employed craft artist in Trinidad and Tobago (a potter, woodworker, leather worker, weaver or similar maker, alone or with one studio assistant) selling pieces directly, on commission, at craft fairs and markets and through shops, and shipping some (author judgement; work mix UNVERIFIED); no law, licence or standard is named. Rated set: all 16 tasks (task_statements.csv:7517-7532): 14 Core and 2 Supplemental (9261, 9260). Gaps (from the r2 dossier): 0 covered; 1 partial (9258); 15 missing (9250, 9247, 9252, 9251, 9248, 9253, 9257, 24006, 9255, 9256, 9259, 9254, 20881, 9261, 9260). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L180r2 and batch 'L180r2' (the r1 payload declares author-L180), recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 27-1012.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the INDUSTRY-MATCH amendment naming only industry-templates.ts and calling L178 in review; the quote emitter cites; row 20881's cross-reference, the review-request email conditions on row 9254 and the refused detail-panel Upload tab) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog.",
+          "Reviewer note on r2: all r1 minors resolved; nothing new found in the changed strings. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-27-1012.00-L180-reviewer-sonnet-L180.json",
+          "result": "PASS",
+          "sha256": "3517b0598177fc0fd0550cacee4c714eccdacfd4e6b4e7de33c111914cdca888",
+          "payloadSha256": "7339d0dd818b588a48ab09d9116358dc3882f532f90e9a64d8a7438329d73bfe",
+          "branchPath": "reviews/LEAN/REVIEW-27-1012.00-L180-reviewer-sonnet-L180.json",
+          "driveFileId": "1IfvLVUO9n--9F9sGBE9mUEBJ6sULo8XT",
+          "receiptSha256": "e8e5fe1d07ab39478eb4cd549855adb267e7bcc8993d41fb3bb38dfa7f88e54d",
+          "receiptDriveFileId": "1p_vL4qHigHWc0igff7q7gkijIj4qRjtF",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-1012.00-L180r2-reviewer-sonnet-L180.json",
+          "result": "PASS",
+          "sha256": "7b17733d4aa138f6305d327b1767ab29e30d8378fba1f22c16ce6c4077bb0bf3",
+          "payloadSha256": "048109eb77d6a3c04d6127a2a8944c23abd10cb6df82104c1611b23523d72568"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L180-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L180; supersedes followups.json)",
+    "sha256": "7913340ab6afa72cc3ddf893a73b0602a16610f92272655124a15dbc302200db",
+    "driveFileId": "1zDJTGluc53R03AsFi25XssWAufA_F9dg",
+    "receiptSha256": "3f13ff6b77dd94cdedd8b2dfc645710c33671e886efd477ad7303d59355178de",
+    "receiptDriveFileId": "1sECchGG6tcfOMhPfRYBnCyIonyzRmCpT",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new follow-up row and TWO AMENDMENTS, accepted by the reviewer (followups.json and followups-r2.json both have rows [] and two amendsDrafts entries): (a) FU-ATLAS-PAYMENT-RELIABILITY-SCALE (L039, its first amendment; the base covers the Money tab only): the same server value (received over received plus failed, a 0-1 fraction) is shown on three surfaces that disagree: the Money tab prints it raw with '%' (so 1.0 reads '1%'), the Contacts panel multiplies it by 100 and labels it 'Pays on time', and in r2 the contact Overview tab's 'Payment Reliability' computed with a fixed 14-day input; none reads a due date; r2 also names Revenue Reports' 'Average Days to Pay' (measured from the send date, not the due date); fix the three surfaces in one packet; (b) FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031, with its L035, L098, L177 and L178 amendments): the Retail & E-commerce keyword list names 'craft', 'handmade' and 'jewelry' but not pottery, ceramics, woodwork, leather, weaving, needlework, quilting, candle or soap making, so those and 'artisan' fall back to Consulting (replayed on the pin); in r2 the craft names go into both Retail lists (industry-templates.ts:155-157 and genome-mobile-morph.ts:223). No lender, credit bureau, regulator, law or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (author-L180r2) supersedes the r1 followups.json (author-L180, sha256 7df846a59b151e224214d53aa2e4e672522f6559d57cb6f17beac0a0fd923ee3) and is recorded as LEAN-L180-followups.json; its changes: the PAYMENT-RELIABILITY-SCALE amendment adds the Overview tab's fixed-input figure as a third reader and names 'Average Days to Pay' ('both surfaces' becomes 'the three surfaces'); the INDUSTRY-MATCH-SUBSTRING amendment covers genome-mobile-morph.ts:223 and calls the L178 amendment certified; checkedAgainst calls L178 and L179 certified. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 4fabeb7d29 (the reviewer found origin/main at 99a907a; of the 12 files changed since the pin only flow-orchestrator.service.ts is cited, its cited lines identical). LC-D61 (decisions/CL-OWNER-DECISION-20261214-D61-r1.json) came from the 13-2041.00 r1 HOLD; neither r2 payload claims a product-image upload. r1 payload sha256: 13-2041.00 e6950fb67f61d7ce0319d89a1950ef6a3d33be5758f67388861775002d87774d, 27-1012.00 7339d0dd818b588a48ab09d9116358dc3882f532f90e9a64d8a7438329d73bfe; r1 followups.json 7df846a59b151e224214d53aa2e4e672522f6559d57cb6f17beac0a0fd923ee3."
+    ]
+  },
+  "batchNotes": [
+    "The fourth batch under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json). Both dossiers are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:98 and :369, both score 53.1); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer). 13-2041.00 keeps its r1 HOLD as notes.holdReview; 27-1012.00 keeps its r1 PASS as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L180 (r1 payloads and followups.json) and author-L180r2 (as each r2 payload and followups-r2.json declares authorSession), recorded as found; reviewer reviewer-sonnet-L180 (claude-sonnet-5-5); recorder recorder-L174-L175 (this session, recording L180 at the coordinator's request). No session is two of these.",
+    "13-2041.00: 11 rows (7 Core, 4 Supplemental); 0 covered, 4 partial (1254, 1251, 21164, 1256), 7 missing; r2 deletes the product image from row 1250's upload list (LC-D61) and folds in the minors, statuses unchanged (scope an in-house credit role in a v1 business, author judgement). 27-1012.00: 16 rows (14 Core, 2 Supplemental); 0 covered, 1 partial (9258), 15 missing; r2 applies the reviewer's minors, ratings unchanged.",
+    "NO new follow-up row and TWO AMENDMENTS, accepted by the reviewer (followups.json and followups-r2.json both have rows [] and two amendsDrafts entries): (a) FU-ATLAS-PAYMENT-RELIABILITY-SCALE (L039, its first amendment; the base covers the Money tab only): the same server value (received over received plus failed, a 0-1 fraction) is shown on three surfaces that disagree: the Money tab prints it raw with '%' (so 1.0 reads '1%'), the Contacts panel multiplies it by 100 and labels it 'Pays on time', and in r2 the contact Overview tab's 'Payment Reliability' computed with a fixed 14-day input; none reads a due date; r2 also names Revenue Reports' 'Average Days to Pay' (measured from the send date, not the due date); fix the three surfaces in one packet; (b) FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031, with its L035, L098, L177 and L178 amendments): the Retail & E-commerce keyword list names 'craft', 'handmade' and 'jewelry' but not pottery, ceramics, woodwork, leather, weaving, needlework, quilting, candle or soap making, so those and 'artisan' fall back to Consulting (replayed on the pin); in r2 the craft names go into both Retail lists (industry-templates.ts:155-157 and genome-mobile-morph.ts:223). No lender, credit bureau, regulator, law or standard is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "followups-r2.json (author-L180r2) supersedes the r1 followups.json (author-L180, sha256 7df846a59b151e224214d53aa2e4e672522f6559d57cb6f17beac0a0fd923ee3) and is recorded as LEAN-L180-followups.json; its changes: the PAYMENT-RELIABILITY-SCALE amendment adds the Overview tab's fixed-input figure as a third reader and names 'Average Days to Pay' ('both surfaces' becomes 'the three surfaces'); the INDUSTRY-MATCH-SUBSTRING amendment covers genome-mobile-morph.ts:223 and calls the L178 amendment certified; checkedAgainst calls L178 and L179 certified. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit 4fabeb7d29 (the reviewer found origin/main at 99a907a; of the 12 files changed since the pin only flow-orchestrator.service.ts is cited, its cited lines identical). LC-D61 (decisions/CL-OWNER-DECISION-20261214-D61-r1.json) came from the 13-2041.00 r1 HOLD; neither r2 payload claims a product-image upload. r1 payload sha256: 13-2041.00 e6950fb67f61d7ce0319d89a1950ef6a3d33be5758f67388861775002d87774d, 27-1012.00 7339d0dd818b588a48ab09d9116358dc3882f532f90e9a64d8a7438329d73bfe; r1 followups.json 7df846a59b151e224214d53aa2e4e672522f6559d57cb6f17beac0a0fd923ee3."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 359,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A194-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 361
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
