@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T03:56:19Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 605,
+  "prTitle": "Step 7 (NAV-B-LINKS + NAV-B-LINKS-KEY): Shared V1 link map, web resolver, and 615 server link remaps (D-152)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/605",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/step7-nav-b-links-complete",
+  "headRefOid": "fe88fe932b7f270662043b104632931f19047192",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
