@@ -7670,6 +7670,194 @@ export const FLOW_TOOLS: FlowTool[] = [
       },
     },
   },
+  {
+    name: 'finance_simulate_cashflow_runway',
+    description:
+      'Zero-AI deterministic Monte Carlo cashflow runway simulator (Engine E06a). Computes p10/p25/p50/p75/p90 ending cash quantiles, cash-crunch probability, and recommended safety buffer.',
+    family: 'read',
+    effectClass: 'READ',
+    idempotency: 'NATURAL',
+    reversibility: 'REVERSIBLE',
+    contractVersion: 1,
+    riskLevel: 'low',
+    riskTier: 1 as RiskTier,
+    manualEquivalentRoute: '/app/finance',
+    parameters: {
+      type: 'object',
+      properties: {
+        startingCash: { type: 'number', description: 'Current starting cash balance' },
+        monthlyRevenueMean: { type: 'number', description: 'Expected mean monthly revenue (>= 0)' },
+        monthlyRevenueVolatility: { type: 'number', description: 'Relative monthly revenue volatility in [0, 2] (e.g. 0.25 = 25%)' },
+        monthlyExpenseMean: { type: 'number', description: 'Expected mean monthly expenses (>= 0)' },
+        monthlyExpenseVolatility: { type: 'number', description: 'Optional relative expense volatility in [0, 2] (default 0.10)' },
+        horizonMonths: { type: 'number', description: 'Projection horizon in whole months (1-60)' },
+        iterations: { type: 'number', description: 'Monte Carlo trial count (100-25000, default 1000)' },
+        seed: { type: 'number', description: 'Deterministic integer seed (default 202612)' },
+      },
+      required: [
+        'startingCash',
+        'monthlyRevenueMean',
+        'monthlyRevenueVolatility',
+        'monthlyExpenseMean',
+        'horizonMonths',
+      ],
+    },
+    outputSchema: {
+      type: 'object',
+      description: 'Deterministic Monte Carlo cashflow runway summary',
+      fields: {
+        endingCash: { type: 'object', description: 'p10/p25/p50/p75/p90/mean ending cash quantiles' },
+        cashCrunchProbability: { type: 'number', description: 'Probability of hitting zero cash in [0, 1]' },
+        recommendedSafetyBuffer: { type: 'number', description: 'Recommended cash safety buffer' },
+      },
+    },
+  },
+  {
+    name: 'finance_forecast_demand_eoq',
+    description:
+      'Zero-AI deterministic Seasonal Holt-Winters demand forecast and EOQ inventory safety-stock reorder calculator (Engine E05).',
+    family: 'read',
+    effectClass: 'READ',
+    idempotency: 'NATURAL',
+    reversibility: 'REVERSIBLE',
+    contractVersion: 1,
+    riskLevel: 'low',
+    riskTier: 1 as RiskTier,
+    manualEquivalentRoute: '/app/finance',
+    parameters: {
+      type: 'object',
+      properties: {
+        series: {
+          type: 'array',
+          description: 'Historical numeric demand observations (length >= 2 * seasonLength)',
+          items: { type: 'number' },
+        },
+        seasonLength: { type: 'number', description: 'Periods per seasonal cycle (e.g. 4 quarterly, 12 monthly)' },
+        horizon: { type: 'number', description: 'Future periods to forecast (1-24)' },
+        orderingCost: { type: 'number', description: 'Optional fixed cost per replenishment order' },
+        holdingCostPerUnitPerYear: { type: 'number', description: 'Optional annual holding cost per unit' },
+        leadTimeDays: { type: 'number', description: 'Optional supplier lead time in days (default 7)' },
+      },
+      required: ['series', 'seasonLength', 'horizon'],
+    },
+    outputSchema: {
+      type: 'object',
+      description: 'Seasonal forecast series and optional EOQ reorder guidance',
+      fields: {
+        forecast: { type: 'object', description: 'Holt-Winters forecast output' },
+        eoq: { type: 'object', description: 'EOQ quantity, safety stock, and reorder point when costs provided' },
+      },
+    },
+  },
+  {
+    name: 'finance_segment_customers_rfm',
+    description:
+      'Zero-AI deterministic Recency-Frequency-Monetary (RFM) customer tier segmentation engine (Engine E05).',
+    family: 'read',
+    effectClass: 'READ',
+    idempotency: 'NATURAL',
+    reversibility: 'REVERSIBLE',
+    contractVersion: 1,
+    riskLevel: 'low',
+    riskTier: 1 as RiskTier,
+    manualEquivalentRoute: '/app/finance',
+    parameters: {
+      type: 'object',
+      properties: {
+        customers: {
+          type: 'array',
+          description: 'Customer RFM input rows',
+          items: {
+            type: 'object',
+            properties: {
+              customerId: { type: 'string', description: 'Customer identifier' },
+              recencyDays: { type: 'number', description: 'Days since last order' },
+              frequencyCount: { type: 'number', description: 'Total order count' },
+              monetaryTotal: { type: 'number', description: 'Total historical spend' },
+            },
+            required: ['customerId', 'recencyDays', 'frequencyCount', 'monetaryTotal'],
+          },
+        },
+      },
+      required: ['customers'],
+    },
+    outputSchema: {
+      type: 'object',
+      description: 'Partitioned RFM customer segments',
+      fields: {
+        segments: { type: 'array', description: 'Scored customer tier assignments' },
+      },
+    },
+  },
+  {
+    name: 'finance_parse_financial_document',
+    description:
+      'Zero-AI O(n) linear-time deterministic receipt and bank-transfer slip parser (Engine E08). Extracts currency, exact integer cents, reference, and confidence without guessing.',
+    family: 'read',
+    effectClass: 'READ',
+    idempotency: 'NATURAL',
+    reversibility: 'REVERSIBLE',
+    contractVersion: 1,
+    riskLevel: 'low',
+    riskTier: 1 as RiskTier,
+    manualEquivalentRoute: '/app/finance',
+    parameters: {
+      type: 'object',
+      properties: {
+        documentType: {
+          type: 'string',
+          enum: ['receipt', 'bank_slip'],
+          description: 'Whether to parse a receipt or bank transfer slip',
+        },
+        rawText: { type: 'string', description: 'OCR or pasted plain text of the financial document' },
+      },
+      required: ['documentType', 'rawText'],
+    },
+    outputSchema: {
+      type: 'object',
+      description: 'Parsed deterministic financial document fields and escalation flag',
+      fields: {
+        documentType: { type: 'string', description: 'Document type parsed' },
+        parsed: { type: 'object', description: 'Extracted fields, confidence score, and needsEscalation flag' },
+      },
+    },
+  },
+  {
+    name: 'finance_evaluate_commerce_policy',
+    description:
+      'Zero-AI fail-closed declarative policy evaluator for discounts and refunds (Engine E03). Returns allow, escalate, or deny with full rule trace.',
+    family: 'read',
+    effectClass: 'READ',
+    idempotency: 'NATURAL',
+    reversibility: 'REVERSIBLE',
+    contractVersion: 1,
+    riskLevel: 'low',
+    riskTier: 1 as RiskTier,
+    manualEquivalentRoute: '/app/finance',
+    parameters: {
+      type: 'object',
+      properties: {
+        action: { type: 'string', enum: ['discount', 'refund'], description: 'Commerce action to check' },
+        actorRole: {
+          type: 'string',
+          enum: ['OWNER', 'ADMIN', 'STAFF', 'MEMBER'],
+          description: 'Role of the acting user',
+        },
+        amount: { type: 'number', description: 'Refund amount in currency units (for refund actions)' },
+        discountPct: { type: 'number', description: 'Discount percentage 0-100 (for discount actions)' },
+      },
+      required: ['action', 'actorRole'],
+    },
+    outputSchema: {
+      type: 'object',
+      description: 'Fail-closed policy evaluation verdict and rule trace',
+      fields: {
+        decision: { type: 'string', description: 'allow | escalate | deny' },
+        matchedRuleId: { type: 'string', description: 'Matched policy rule id or null' },
+        reason: { type: 'string', description: 'Human-readable policy rationale' },
+      },
+    },
+  },
 
 ];
 
