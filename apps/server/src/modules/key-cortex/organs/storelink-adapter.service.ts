@@ -198,15 +198,16 @@ export class StorelinkAdapterService extends KeyOrganAdapter {
   // Event bridge
   // ========================================================================
 
-  @OnEvent('storefront.order_created')
-  async onOrderCreated(payload: { businessId: string; orderId: string }): Promise<void> {
+  @OnEvent('store_order.created')
+  async onOrderCreated(payload: { businessId: string; orderId?: string; order?: { id: string } }): Promise<void> {
     if (!this.bus) return;
+    const orderId = payload.orderId ?? payload.order?.id ?? '';
     await this.bus.publish({
       source: this.organId,
       type: 'order.created',
       businessId: payload.businessId,
       payload,
-      metadata: { entityType: 'MarketplaceOrder', entityId: payload.orderId },
+      metadata: { entityType: 'MarketplaceOrder', entityId: orderId },
     });
   }
 
