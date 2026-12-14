@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T05:54:44Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 604,
+  "prTitle": "Step 7 (NAV-B-HIDE-2): Part 2 hidden route families & KEY Worker gate (D-152)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/604",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/step7-nav-b-hide-2",
+  "headRefOid": "a6fa9bd7e43c42014257731c817815da98da1f68",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
