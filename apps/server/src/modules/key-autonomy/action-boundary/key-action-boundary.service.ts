@@ -12,6 +12,7 @@ import { ModuleRef } from '@nestjs/core';
 import type { KeyActionProposal, Prisma } from '@prisma/client';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { isLostTransactionConflict } from '../../../core/prisma/transaction-conflict';
+import { keySafeModeActive } from '../../../core/config/env';
 import { AiExecutionLogService } from '../../ai/ai-execution-log.service';
 import { AiOversightService } from '../../ai/ai-oversight.service';
 import type { BusinessRole } from '../../ai/role-engine.service';
@@ -405,6 +406,35 @@ export class KeyActionBoundaryService {
       });
       this.logger.warn(
         `[boundary] ${capability.name} denied by constitutional ethics gate (${ethicsVerdict.ruleRef ?? 'EG-021'} / ${ethicsVerdict.violatedValue ?? 'safety'}): ${ethicsVerdict.reason}`,
+      );
+      return {
+        actionId: null,
+        capability: capability.name,
+        fingerprint: null,
+        requirement,
+        disposition: 'DENIED',
+        shadow: null,
+        resumable: false,
+      };
+    }
+
+    // LC-D56 (Lens 4 L4-P5 — Spacecraft Safe Mode): When KEY_SAFE_MODE is active,
+    // hold all Tier >= 2 writes fail-closed while keeping auth, reads, diagnostics,
+    // and audit surfaces online.
+    if (keySafeModeActive() && capability.riskTier >= 2) {
+      const safeModeReason =
+        'SAFE_MODE_ACTIVE: KEY_SAFE_MODE is enabled; Tier >= 2 mutating actions are held while reads, auth, diagnostics, and audit remain online.';
+      const requirement = deriveControlRequirement({
+        capability,
+        surface,
+        principal: null,
+        autonomy: {
+          ...UNEVALUATED_AUTONOMY,
+          reason: safeModeReason,
+        },
+      });
+      this.logger.warn(
+        `[boundary] ${capability.name} (tier ${capability.riskTier}) held by KEY_SAFE_MODE on ${surface}`,
       );
       return {
         actionId: null,

@@ -308,6 +308,16 @@ export function keyDisabled(): boolean {
 }
 
 /**
+ * Spacecraft Safe Mode (L4-P5 / LC-D56 Lens 4): KEY_SAFE_MODE.
+ * When active, KeyActionBoundaryService holds autonomous Tier >= 2 writes
+ * (fail-closed SAFE_MODE_ACTIVE) while keeping authentication, read APIs,
+ * diagnostics, and audit surfaces online.
+ */
+export function keySafeModeActive(): boolean {
+  return envFlagOn(process.env.KEY_SAFE_MODE);
+}
+
+/**
  * The guard every cortex @Cron handler runs first: KEY is off, or schedulers
  * are switched off (schedulersDisabled(): DISABLE_SCHEDULERS,
  * KF_DISABLE_SCHEDULERS, or NODE_ENV=test without ENABLE_SCHEDULERS_IN_TEST).
