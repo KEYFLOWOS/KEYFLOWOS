@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T09:52:09Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 621,
+  "prTitle": "feat(capabilities): enforce Non-PHI boundary in KEY AI memory/embeddings & add live 6-engine Operations Workbench UI (LC-D57 Stage 2C)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/621",
+  "baseRefName": "main",
+  "headRefName": "lc-d57/stage2c-ai-non-phi-memory-and-workbenches",
+  "headRefOid": "698a142d84fa35cd577da021c12fb2314fa34ff9",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
