@@ -1,11 +1,19 @@
 import { createHash } from 'node:crypto';
 import { Inject, Injectable, UnprocessableEntityException } from '@nestjs/common';
 import {
+  buildForgePromotionReceipt,
   compileForgeBlueprint,
+  evaluateForgeGateRun,
+  evaluateForgeRepairBudget,
   listStarterForgeTemplates,
   validateForgeBlueprint,
   type ForgeBlueprint,
   type ForgeCompiledPlan,
+  type ForgeGateEvaluationResult,
+  type ForgeGateStepResult,
+  type ForgePromotionReceipt,
+  type ForgeRepairDecision,
+  type ForgeRepairSpendState,
   type ForgeValidationResult,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -134,5 +142,31 @@ export class ForgeService {
     });
 
     return { record, plan };
+  }
+
+  async evaluateGates(
+    businessId: string,
+    blueprint: ForgeBlueprint,
+    gateResults: readonly ForgeGateStepResult[],
+    negativeControlsExecuted: number,
+    spend: ForgeRepairSpendState,
+    commitSha?: string,
+  ): Promise<{
+    verdict: ForgeGateEvaluationResult;
+    repairBudget: ForgeRepairDecision;
+    promotionReceipt: ForgePromotionReceipt | null;
+  }> {
+    const compiled = await this.compile(businessId, blueprint);
+    const verdict = evaluateForgeGateRun(
+      compiled.blueprint,
+      gateResults,
+      negativeControlsExecuted,
+    );
+    const repairBudget = evaluateForgeRepairBudget(compiled.blueprint, spend);
+    const promotionReceipt =
+      verdict.admitted && commitSha
+        ? buildForgePromotionReceipt(compiled, verdict, commitSha)
+        : null;
+    return { verdict, repairBudget, promotionReceipt };
   }
 }

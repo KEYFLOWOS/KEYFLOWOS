@@ -108,4 +108,71 @@ describe('LC-D59 KEYFLOWOS Forge — Blueprint Compiler, Constitutional Validato
     expect(list.length).toBe(1);
     expect(list[0].blueprintId).toBe(saved.record.blueprintId);
   });
+
+  it('Phase 2: admits promotion receipt ONLY when all 7 mandatory gates pass and negative controls execute; fails closed on missing gate or L4-P3 budget exhaustion', async () => {
+    const prisma = makeForgePrisma('hvac_field_service', 'STANDARD');
+    const svc = new ForgeService(prisma as never, new NonPhiBoundaryService());
+    const tpl = listStarterForgeTemplates()[0];
+
+    const allPassing = [
+      'TSC_STRICT',
+      'UNIT_AND_NEGATIVE_CONTROLS',
+      'ARCH_DAG_02_CYCLES',
+      'D388_TENANT_HARDCODE_CENSUS',
+      'NO_FABRICATED_SCREENS',
+      'NON_PHI_CHECK',
+      'SECRET_SCAN',
+    ].map((gateId) => ({ gateId, passed: true, exitCode: 0, durationMs: 120 }));
+
+    // 1. Full green run emits verifiable LC-D42 + HUMAN_ONLY_D239_D240 promotion receipt
+    const ok = await svc.evaluateGates(
+      'biz-hvac-1',
+      tpl,
+      allPassing,
+      2,
+      { iterationsUsed: 1, tokensUsed: 5000, spendUsdCentsUsed: 25 },
+      'abc1234',
+    );
+    expect(ok.verdict.admitted).toBe(true);
+    expect(ok.promotionReceipt?.mergeGateAuthority).toBe('LC-D42');
+    expect(ok.promotionReceipt?.productionDeployApproval).toBe('HUMAN_ONLY_D239_D240');
+
+    // 2. Negative control: omitting D388_TENANT_HARDCODE_CENSUS fails closed with NO receipt
+    const missingGate = await svc.evaluateGates(
+      'biz-hvac-1',
+      tpl,
+      allPassing.filter((g) => g.gateId !== 'D388_TENANT_HARDCODE_CENSUS'),
+      2,
+      { iterationsUsed: 1, tokensUsed: 5000, spendUsdCentsUsed: 25 },
+      'abc1234',
+    );
+    expect(missingGate.verdict.admitted).toBe(false);
+    expect(missingGate.verdict.status).toBe('REJECTED_MISSING_GATE');
+    expect(missingGate.promotionReceipt).toBeNull();
+
+    // 3. Negative control: 0 negative controls executed fails closed as vacuous
+    const vacuous = await svc.evaluateGates(
+      'biz-hvac-1',
+      tpl,
+      allPassing,
+      0,
+      { iterationsUsed: 1, tokensUsed: 5000, spendUsdCentsUsed: 25 },
+      'abc1234',
+    );
+    expect(vacuous.verdict.admitted).toBe(false);
+    expect(vacuous.verdict.status).toBe('REJECTED_VACUOUS_NEGATIVE_CONTROLS');
+    expect(vacuous.promotionReceipt).toBeNull();
+
+    // 4. Negative control: L4-P3 spend/iteration ceiling halts runaway repair loop
+    const halted = await svc.evaluateGates(
+      'biz-hvac-1',
+      tpl,
+      allPassing.map((g, i) => (i === 0 ? { ...g, passed: false, exitCode: 1 } : g)),
+      1,
+      { iterationsUsed: 3, tokensUsed: 45_000, spendUsdCentsUsed: 200 },
+    );
+    expect(halted.verdict.admitted).toBe(false);
+    expect(halted.repairBudget.decision).toBe('HALT_BUDGET_EXCEEDED');
+    expect(halted.repairBudget.code).toBe('FORGE_BUDGET_EXCEEDED');
+  });
 });

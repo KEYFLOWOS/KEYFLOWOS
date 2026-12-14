@@ -4,7 +4,7 @@ import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { RateLimit } from '../../core/decorators/rate-limit.decorator';
 import { RateLimitGuard } from '../../core/guards/rate-limit.guard';
-import { ForgeBlueprintPayloadDto } from './dto/forge.dto';
+import { EvaluateForgeGatesDto, ForgeBlueprintPayloadDto } from './dto/forge.dto';
 import { ForgeService } from './forge.service';
 
 @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard, RateLimitGuard)
@@ -45,6 +45,23 @@ export class ForgeController {
     @Body() dto: ForgeBlueprintPayloadDto,
   ) {
     return this.forge.compile(businessId, dto.blueprint);
+  }
+
+  @Post('evaluate-gates')
+  @RequireModuleScope('operations', 'read')
+  @RateLimit(30, 60_000)
+  evaluateGates(
+    @Param('businessId') businessId: string,
+    @Body() dto: EvaluateForgeGatesDto,
+  ) {
+    return this.forge.evaluateGates(
+      businessId,
+      dto.blueprint,
+      dto.gateResults,
+      dto.negativeControlsExecuted,
+      dto.spend,
+      dto.commitSha,
+    );
   }
 
   @Post('blueprints')
