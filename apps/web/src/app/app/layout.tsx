@@ -29,9 +29,12 @@ import { PageTransition } from "@/components/transitions/page-transition";
 import { KeyboardShortcutsHelp } from "@/components/functional/keyboard-shortcuts-help";
 import { MobileGestureProvider } from "@/components/functional/mobile-gesture-provider";
 import { TtsProvider } from "@/components/tts";
+import { getCachedBusiness } from "@/lib/workspace";
 
 function AppLayoutInner({ children }: { children: React.ReactNode }) {
   const layout = useAppLayout();
+  const cachedBusiness = getCachedBusiness();
+  const businessIndustry = cachedBusiness?.archetype || cachedBusiness?.industry || null;
   const isOnboardingRoute = layout.pathname.startsWith("/app/onboarding");
   // GenomeProvider supplies genome data; useGenomeGate gates the app on
   // ONBOARDING completion only. A user who has NOT finished onboarding is
@@ -156,6 +159,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
         addMenuOpen={layout.addMenuOpen}
         setAddMenuOpen={layout.setAddMenuOpen}
         bottomBarHubs={layout.bottomBarHubs}
+        businessIndustry={businessIndustry}
         visibleOperateSections={layout.visibleOperateSections}
         visibleBuildSections={layout.visibleBuildSections}
         visibleMoreNav={layout.visibleMoreNav}

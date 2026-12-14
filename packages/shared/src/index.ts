@@ -9,3 +9,4 @@ export * from "./v1-modules";
 export * from "./getting-paid";
 export * from "./constitution";
 export * from "./deterministic";
+export * from "./genome-mobile-morph";

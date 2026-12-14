@@ -15,6 +15,7 @@ import type { NavItem, NavSection } from "@/lib/nav-config";
 import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperationsAccess } from "./operations-nav";
 import { sectionsForKey } from "./key-nav";
 import { useKeyEnabled } from "@/hooks/use-key-enabled";
+import { morphHubLabel, resolveGenomeMobileMorph, type GenomeMobileHubId } from "@keyflow/shared";
 
 interface MobileBottomNavV2Props {
   pathname: string;
@@ -28,6 +29,8 @@ interface MobileBottomNavV2Props {
   setAddMenuOpen?: React.Dispatch<React.SetStateAction<boolean>>;
   /** The two hub slots (NAV-A1: use-app-layout's bottomBarFor, by what the business sells and what the member may open). */
   bottomBarHubs?: HubNavItem[];
+  /** Optional business archetype or industry string for Genome Mobile Morph hub vocabulary. */
+  businessIndustry?: string | null;
   visibleOperateSections?: NavSection[];
   visibleBuildSections?: NavSection[];
   visibleMoreNav?: NavItem[];
@@ -74,11 +77,13 @@ export function MobileBottomNavV2({
   addMenuOpen = false,
   setAddMenuOpen,
   bottomBarHubs = DEFAULT_SLOTS,
+  businessIndustry = null,
   visibleOperateSections: operateSectionsIn = [],
   visibleBuildSections: buildSectionsIn = [],
   visibleMoreNav: moreNavIn = [],
 }: MobileBottomNavV2Props) {
   const [launcherOpen, setLauncherOpen] = useState(false);
+  const genomeMorph = useMemo(() => resolveGenomeMobileMorph(businessIndustry), [businessIndustry]);
   // W7-WEB-OPS-SCOPE (D-40): the launcher lists no Purchasing entry for a member the server refuses operations.
   const operationsAccess = useOperationsAccess();
   const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
@@ -121,17 +126,18 @@ export function MobileBottomNavV2({
     const active = isHubActive(hub, pathname);
     // "page" on the hub's own page; "true" anywhere else inside the hub (review COR-4).
     const current = active ? (isHubPage(hub, pathname) ? "page" : "true") : undefined;
+    const displayLabel = morphHubLabel(hub.id as GenomeMobileHubId, hub.label, businessIndustry);
     return (
       <Link
         key={hub.id}
         href={hub.href}
-        aria-label={hub.label}
+        aria-label={displayLabel}
         aria-current={current}
         onClick={() => haptic(8)}
         className={cn(SLOT, active ? "text-primary bg-primary/5" : "text-muted-foreground hover:bg-muted")}
       >
         <Icon className="w-5 h-5" aria-hidden="true" />
-        <span className="text-[11px] leading-tight mt-0.5 font-medium whitespace-nowrap">{hub.label}</span>
+        <span className="text-[11px] leading-tight mt-0.5 font-medium whitespace-nowrap">{displayLabel}</span>
       </Link>
     );
   };
@@ -142,6 +148,7 @@ export function MobileBottomNavV2({
     <>
       <nav
         aria-label="Mobile navigation"
+        data-genome-archetype={genomeMorph?.id ?? undefined}
         className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[var(--kf-z-chrome)] max-w-[calc(100vw-16px)]"
         style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
       >

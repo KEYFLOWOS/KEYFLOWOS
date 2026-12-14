@@ -168,11 +168,124 @@ export const INDUSTRY_TEMPLATES: IndustryTemplate[] = [
       body: 'Hi {{contactName}},\n\nThank you for shopping with {{businessName}}! We appreciate your support for local business.\n\nBrowse our latest collection and enjoy free delivery on orders over $500 TTD. Follow us on social media for exclusive deals!\n\nHappy shopping,\n{{businessName}}',
     },
   },
+  {
+    id: 'trades',
+    label: 'Home Trades & Field Service',
+    keywords: ['trade', 'trades', 'electrician', 'plumber', 'plumbing', 'hvac', 'ac repair', 'handyman', 'carpenter', 'mechanic', 'auto repair', 'contractor', 'roofing', 'welder', 'technician', 'field service'],
+    defaultProducts: [
+      { name: 'Diagnostic & Call-Out Visit', price: 250, currency: 'TTD', category: 'SERVICE', duration: 60, description: 'On-site inspection and written repair estimate' },
+      { name: 'Standard Repair (Up to 2 hrs)', price: 650, currency: 'TTD', category: 'SERVICE', duration: 120, description: 'Labour for standard electrical, plumbing, or AC repair' },
+      { name: 'AC Service & Deep Clean', price: 450, currency: 'TTD', category: 'SERVICE', duration: 90, description: 'Full split-unit wash, filter service, and pressure check' },
+      { name: 'Full Installation Package', price: 2500, currency: 'TTD', category: 'PACKAGE', duration: 240, description: 'Supply-and-fit installation with 90-day workmanship warranty' },
+      { name: 'Emergency After-Hours Call-Out', price: 500, currency: 'TTD', category: 'SERVICE', duration: 60, description: 'Priority same-day or evening response' },
+    ],
+    businessHours: STANDARD_WEEKDAY_HOURS,
+    paymentRecommendations: ['WiPay (job deposits & balance links)', 'Bank transfer for commercial jobs', 'Cash on completion'],
+    emailTemplate: {
+      subject: 'Thank You for Contacting {{businessName}} — Job Confirmed',
+      body: 'Hi {{contactName}},\n\nThanks for trusting {{businessName}} with your job. We will send updates when our technician is on the way along with your digital estimate and receipt.\n\nReply anytime if you need to add photos or gate instructions.\n\nBest regards,\n{{businessName}}',
+    },
+  },
+  {
+    id: 'cleaning',
+    label: 'Cleaning & Property Maintenance',
+    keywords: ['cleaning', 'cleaner', 'maid', 'janitorial', 'landscaping', 'lawn', 'pool', 'pressure wash', 'pest control', 'maintenance', 'property care', 'housekeeping'],
+    defaultProducts: [
+      { name: 'Standard Home Clean (2-3 Bed)', price: 450, currency: 'TTD', category: 'SERVICE', duration: 180, description: 'Full kitchen, bathrooms, bedrooms, and floor clean' },
+      { name: 'Deep Clean / Move-Out Clean', price: 950, currency: 'TTD', category: 'SERVICE', duration: 300, description: 'Top-to-bottom deep clean including cabinets and appliances' },
+      { name: 'Weekly Maintenance Plan (4 Visits)', price: 1600, currency: 'TTD', category: 'PACKAGE', description: 'Recurring weekly home or office upkeep' },
+      { name: 'Lawn & Yard Maintenance', price: 350, currency: 'TTD', category: 'SERVICE', duration: 90, description: 'Mowing, edging, and green-waste tidy' },
+      { name: 'Pressure Wash Driveway & Patio', price: 600, currency: 'TTD', category: 'SERVICE', duration: 120, description: 'High-pressure wash for concrete and pavers' },
+    ],
+    businessHours: STANDARD_WEEKDAY_HOURS,
+    paymentRecommendations: ['WiPay (recurring plans & card links)', 'Bank transfer for commercial contracts', 'Cash on visit completion'],
+    emailTemplate: {
+      subject: 'Welcome to {{businessName}} — Your Space in Good Hands',
+      body: 'Hi {{contactName}},\n\nThank you for booking with {{businessName}}! You can review your scheduled visits, request add-ons, and pay invoices right from your phone.\n\nWe look forward to keeping your property spotless!\n\nWarm regards,\n{{businessName}}',
+    },
+  },
+  {
+    id: 'events',
+    label: 'Events, DJs & Rentals',
+    keywords: ['event', 'events', 'wedding planner', 'dj', 'sound', 'decor', 'party rental', 'tent', 'venue', 'florist', 'mc', 'entertainment', 'balloon'],
+    defaultProducts: [
+      { name: 'Event Consultation & Mood Board', price: 300, currency: 'TTD', category: 'SERVICE', duration: 60, description: 'Venue walkthrough, theme plan, and itemized budget' },
+      { name: 'DJ & Sound Package (4 Hours)', price: 2500, currency: 'TTD', category: 'SERVICE', duration: 240, description: 'Pro DJ setup, speakers, wireless mic, and lighting' },
+      { name: 'Backdrop & Balloon Decor Setup', price: 1800, currency: 'TTD', category: 'PACKAGE', duration: 180, description: 'Custom backdrop arch, florals, and teardown' },
+      { name: 'Tent, Tables & Chairs Rental (50 Guests)', price: 3200, currency: 'TTD', category: 'PACKAGE', description: 'Delivery, setup, and next-day pickup' },
+      { name: 'Full-Day Event Coordination', price: 5500, currency: 'TTD', category: 'PACKAGE', duration: 480, description: 'Vendor management, run-of-show, and on-site lead' },
+    ],
+    businessHours: FOOD_HOURS,
+    paymentRecommendations: ['WiPay (50% booking deposit & balance)', 'Bank transfer for corporate events', 'PayPal for destination clients'],
+    emailTemplate: {
+      subject: 'Your Event with {{businessName}} — Let\'s Make It Unforgettable!',
+      body: 'Hi {{contactName}},\n\nThank you for inquiring with {{businessName}}! Once your booking deposit is confirmed, your event date is locked on our calendar.\n\nLet us know your guest count and theme ideas so we can prepare your quote.\n\nCheers,\n{{businessName}}',
+    },
+  },
+  {
+    id: 'bookkeeping',
+    label: 'Bookkeeping, Tax & Admin',
+    keywords: ['bookkeeping', 'bookkeeper', 'tax', 'tax preparation', 'accountant', 'payroll service', 'notary', 'virtual assistant', 'admin', 'audit', 'cpa', 'compliance'],
+    defaultProducts: [
+      { name: 'Initial Books Health Check', price: 400, currency: 'TTD', category: 'SERVICE', duration: 60, description: 'Review of bank feeds, receivables, and tax readiness' },
+      { name: 'Monthly Bookkeeping — Starter', price: 1500, currency: 'TTD', category: 'PACKAGE', description: 'Monthly reconciliations, expense coding, and P&L report' },
+      { name: 'Monthly Bookkeeping + Payroll', price: 2800, currency: 'TTD', category: 'PACKAGE', description: 'Full books, NIS/PAYE payroll runs, and VAT prep' },
+      { name: 'Annual Tax Return Filing', price: 1800, currency: 'TTD', category: 'SERVICE', description: 'Individual or small-company tax return preparation' },
+      { name: 'Company Registration & Compliance Pack', price: 2200, currency: 'TTD', category: 'PACKAGE', description: 'Filing checklists, registry prep, and annual return reminders' },
+    ],
+    businessHours: STANDARD_WEEKDAY_HOURS,
+    paymentRecommendations: ['WiPay (monthly retainer invoices)', 'Bank transfer', 'PayPal for regional clients'],
+    emailTemplate: {
+      subject: 'Welcome to {{businessName}} — Clarity for Your Numbers',
+      body: 'Hi {{contactName}},\n\nWelcome aboard {{businessName}}! We will keep your monthly reconciliations, filing deadlines, and financial reports clear and on schedule.\n\nBook your onboarding review anytime via our calendar link.\n\nBest regards,\n{{businessName}}',
+    },
+  },
+  {
+    id: 'pet_care',
+    label: 'Pet Grooming & Care',
+    keywords: ['pet', 'dog', 'cat', 'grooming', 'groomer', 'pet sitting', 'dog walking', 'kennel', 'boarding', 'vet', 'animal', 'canine'],
+    defaultProducts: [
+      { name: 'Bath, Brush & Nail Trim', price: 180, currency: 'TTD', category: 'SERVICE', duration: 60, description: 'Gentle shampoo, blow-dry, ear clean, and nail trim' },
+      { name: 'Full Groom & Styling', price: 320, currency: 'TTD', category: 'SERVICE', duration: 120, description: 'Full breed-standard clip, bath, tidy, and bandana' },
+      { name: 'Daycare / Drop-In Visit', price: 120, currency: 'TTD', category: 'SERVICE', duration: 60, description: 'Supervised play, feeding, and photo update' },
+      { name: 'Overnight Pet Boarding (Per Night)', price: 250, currency: 'TTD', category: 'SERVICE', description: 'Safe overnight stay with twice-daily walks' },
+      { name: 'Monthly Grooming Club (2 Grooms)', price: 560, currency: 'TTD', category: 'PACKAGE', description: 'Two scheduled grooms per month with priority booking' },
+    ],
+    businessHours: SALON_HOURS,
+    paymentRecommendations: ['WiPay (deposits & prepaid packs)', 'Cash on pickup', 'Linx/debit at location'],
+    emailTemplate: {
+      subject: 'Welcome to {{businessName}} — Happy Tails Ahead!',
+      body: 'Hi {{contactName}},\n\nThank you for choosing {{businessName}} to care for your furry family member! You can book future grooms, boarding dates, and see pickup reminders right from your phone.\n\nSee you soon,\n{{businessName}}',
+    },
+  },
+  {
+    id: 'childcare',
+    label: 'Tutoring, Lessons & Childcare',
+    keywords: ['tutor', 'tutoring', 'daycare', 'childcare', 'preschool', 'lessons', 'music teacher', 'swim', 'academy', 'after school', 'driving school', 'education'],
+    defaultProducts: [
+      { name: '1-on-1 Tutoring / Lesson (1 Hour)', price: 200, currency: 'TTD', category: 'SERVICE', duration: 60, description: 'Individualized session with progress notes for parents' },
+      { name: 'Small-Group Class (Weekly)', price: 120, currency: 'TTD', category: 'SERVICE', duration: 60, description: 'Interactive small-group session (max 6 learners)' },
+      { name: 'Monthly Term Pack (8 Sessions)', price: 1400, currency: 'TTD', category: 'PACKAGE', description: 'Eight scheduled lessons with homework feedback' },
+      { name: 'After-School Care (Weekly)', price: 500, currency: 'TTD', category: 'PACKAGE', description: 'Supervised homework, snack time, and pickup window' },
+      { name: 'Exam Prep Bootcamp', price: 900, currency: 'TTD', category: 'PACKAGE', duration: 180, description: 'Focused SEA / CSEC / skills readiness workshop' },
+    ],
+    businessHours: STANDARD_WEEKDAY_HOURS,
+    paymentRecommendations: ['WiPay (monthly tuition & term packs)', 'Bank transfer', 'Cash on enrolment'],
+    emailTemplate: {
+      subject: 'Welcome to {{businessName}} — Ready to Learn & Grow!',
+      body: 'Hi {{contactName}},\n\nThank you for enrolling with {{businessName}}! You will receive session reminders, progress updates, and term invoices directly from us.\n\nWe are excited to support your learner this term!\n\nWarm regards,\n{{businessName}}',
+    },
+  },
 ];
 
 export function matchIndustryTemplate(businessType: string): IndustryTemplate {
-  const lower = businessType.toLowerCase();
-  const words = lower.split(/\s+/).filter(Boolean);
+  const lower = businessType.trim().toLowerCase();
+  const normalizedId = lower.replace(/[\s-]+/g, '_');
+
+  const exactMatch = INDUSTRY_TEMPLATES.find((t) => t.id === normalizedId);
+  if (exactMatch) {
+    return exactMatch;
+  }
 
   let best: IndustryTemplate | undefined;
   let bestScore = -1;
