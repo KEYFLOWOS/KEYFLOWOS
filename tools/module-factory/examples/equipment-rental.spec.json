@@ -1,0 +1,27 @@
+{
+  "moduleName": "EquipmentRental",
+  "tableName": "equipment_rentals",
+  "description": "Governed equipment rental order lifecycle generated via KEYFLOWOS Spec-to-Module Factory (E10 / CCA-015)",
+  "fields": [
+    { "name": "customerName", "type": "string", "required": true },
+    { "name": "equipmentCode", "type": "string", "required": true },
+    { "name": "depositAmount", "type": "money", "required": true },
+    { "name": "rentalTotal", "type": "money", "required": true },
+    { "name": "dueAt", "type": "datetime", "required": true }
+  ],
+  "lifecycle": {
+    "initial": "RESERVED",
+    "states": ["RESERVED", "CHECKED_OUT", "RETURNED", "CANCELLED"],
+    "terminalStates": ["RETURNED", "CANCELLED"],
+    "transitions": [
+      { "from": "RESERVED", "event": "DISPATCH", "to": "CHECKED_OUT" },
+      { "from": "RESERVED", "event": "CANCEL", "to": "CANCELLED" },
+      { "from": "CHECKED_OUT", "event": "COMPLETE_RETURN", "to": "RETURNED" }
+    ]
+  },
+  "policy": {
+    "id": "keyflow.equipment_rental.guard",
+    "defaultDecision": "deny",
+    "maxAutonomousDepositWaiver": 250
+  }
+}
