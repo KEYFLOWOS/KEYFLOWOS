@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import QRCode from "qrcode";
-import { Banknote, Landmark, Loader2, Minus, Plus, QrCode, ShoppingBag } from "lucide-react";
+import { Banknote, Landmark, Loader2, Minus, Monitor, Plus, QrCode, ScanBarcode, ShoppingBag } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api";
 import { useLegacyModule } from "@/lib/api/legacy-modules";
 import { fetchAllProducts, type Product } from "@/lib/client";
@@ -12,6 +12,14 @@ import { computeDocumentAmounts, lineAmount } from "@/lib/finance/document-amoun
 import { buildWhatsAppLink, ownBusinessCountry } from "@/lib/whatsapp";
 import { BUSINESS_CHANGED_EVENT, getCachedBusiness, getStoredBusinessId } from "@/lib/workspace";
 import { ContactSelect } from "@/components/contacts/contact-select";
+import { BarcodeScannerModal } from "@/components/mobile/barcode-scanner-modal";
+import {
+  createDualScreenChannel,
+  playPosTone,
+  requestScreenWakeLock,
+  triggerHaptic,
+  useHidBarcodeScanner,
+} from "@/lib/phone-bridge/device-runtime";
 
 /**
  * + New > Quick sale (QUICK-SALE-WEB, journey L; owner rulings D-155 'quicksale', D-160, D-164 'taxorder', D-153
@@ -148,8 +156,19 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sale, setSale] = useState<QuickSaleAnswer | null>(null);
+  const [scannerOpen, setScannerOpen] = useState(false);
   const keyRef = useRef<string>(newKey());
   const inFlight = useRef(false);
+  const dualChannelRef = useRef<ReturnType<typeof createDualScreenChannel> | null>(null);
+
+  useEffect(() => {
+    const ch = createDualScreenChannel();
+    dualChannelRef.current = ch;
+    return () => {
+      ch.close();
+      dualChannelRef.current = null;
+    };
+  }, []);
 
   const [attempt, setAttempt] = useState(0);
 
@@ -218,20 +237,73 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
   });
   const canComplete = picked.length > 0 && !quantityRefused && !mixedCurrencies && !submitting;
 
+  // Broadcast live basket changes to a paired customer-facing monitor/tablet (/app/display).
+  useEffect(() => {
+    const ch = dualChannelRef.current;
+    if (!ch || sale) return;
+    if (picked.length === 0) {
+      ch.publish({ type: "CLEAR_DISPLAY", businessId });
+      return;
+    }
+    ch.publish({
+      type: "BASKET_UPDATE",
+      businessId,
+      currency,
+      total: amounts.total,
+      items: picked.map((line) => ({
+        name: line.product.name,
+        quantity: line.quantity,
+        lineTotal: lineAmount(line.quantity, Number(line.product.price)),
+      })),
+    });
+  }, [businessId, picked, currency, amounts.total, sale]);
+
   /** Any change to the sale is another sale: it gets its own key. */
-  const changed = () => {
+  const changed = useCallback(() => {
     keyRef.current = newKey();
     setError(null);
-  };
+  }, []);
 
-  const setQuantity = (productId: string, value: string) => {
-    changed();
-    setQuantities((prev) => ({ ...prev, [productId]: value }));
-  };
-  const step = (productId: string, by: number) => {
-    const next = readQuantity(quantities[productId] ?? "").quantity + by;
-    setQuantity(productId, next > 0 ? String(next) : "");
-  };
+  const setQuantity = useCallback(
+    (productId: string, value: string) => {
+      changed();
+      setQuantities((prev) => ({ ...prev, [productId]: value }));
+    },
+    [changed],
+  );
+  const step = useCallback(
+    (productId: string, by: number) => {
+      setQuantities((prev) => {
+        const next = readQuantity(prev[productId] ?? "").quantity + by;
+        return { ...prev, [productId]: next > 0 ? String(next) : "" };
+      });
+      changed();
+    },
+    [changed],
+  );
+
+  const handleScannedCode = useCallback(
+    (rawCode: string) => {
+      const code = rawCode.trim().toLowerCase();
+      if (!code || !products) return;
+      const exact = products.find(
+        (p) => (p.sku ?? "").trim().toLowerCase() === code || p.id.toLowerCase() === code,
+      );
+      if (exact) {
+        step(exact.id, 1);
+        triggerHaptic("light");
+        playPosTone("scan");
+      } else {
+        setSearch(rawCode.trim());
+      }
+    },
+    [products, step],
+  );
+
+  useHidBarcodeScanner({
+    enabled: !sale && !scannerOpen && Boolean(products?.length),
+    onScan: handleScannedCode,
+  });
 
   const complete = async () => {
     if (inFlight.current || !canComplete) return;
@@ -258,6 +330,24 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
         setError(res.error || "The sale was not recorded. Try again.");
         return;
       }
+      triggerHaptic("medium");
+      playPosTone("paid");
+      const receiptLink = `${window.location.origin}/pay/link/${encodeURIComponent(res.data.receiptToken)}`;
+      const recordedTotal = Number(res.data.invoice?.total ?? res.data.order.total ?? res.data.payment?.amount ?? amounts.total);
+      const recordedCurrency = res.data.invoice?.currency ?? res.data.order.currency ?? currency;
+      dualChannelRef.current?.publish({
+        type: "PAYMENT_QR",
+        businessId,
+        paymentUrl: receiptLink,
+        amount: recordedTotal,
+        currency: recordedCurrency,
+      });
+      dualChannelRef.current?.publish({
+        type: "KITCHEN_ORDER",
+        businessId,
+        orderNumber: res.data.order.orderNumber,
+        items: picked.map((line) => ({ name: line.product.name, quantity: line.quantity })),
+      });
       setSale(res.data);
     } catch {
       setError(LOST_MESSAGE);
@@ -275,6 +365,7 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
     setContactId("");
     setMethod("cash");
     setError(null);
+    dualChannelRef.current?.publish({ type: "CLEAR_DISPLAY", businessId });
   };
 
   if (sale) return <Receipt sale={sale} fallbackCurrency={currency} onNewSale={startOver} />;
@@ -282,9 +373,32 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
   return (
     <div className="space-y-5">
       <section aria-labelledby="qs-items">
-        <h2 id="qs-items" className="mb-2 text-sm font-medium">
-          Items
-        </h2>
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <h2 id="qs-items" className="text-sm font-medium">
+            Items
+          </h2>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              data-testid="quick-sale-scan-btn"
+              onClick={() => setScannerOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card hover:bg-muted px-2.5 min-h-[36px] text-xs font-medium transition-colors"
+            >
+              <ScanBarcode className="h-3.5 w-3.5 text-primary" aria-hidden />
+              Scan SKU
+            </button>
+            <Link
+              href="/app/display"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="quick-sale-display-btn"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card hover:bg-muted px-2.5 min-h-[36px] text-xs font-medium transition-colors"
+            >
+              <Monitor className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />
+              Display
+            </Link>
+          </div>
+        </div>
         <input
           type="search"
           aria-label="Find an item"
@@ -292,6 +406,12 @@ function QuickSaleForm({ businessId }: { businessId: string }) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className={`kf-input w-full text-sm ${target}`}
+        />
+        <BarcodeScannerModal
+          open={scannerOpen}
+          onClose={() => setScannerOpen(false)}
+          onDetected={handleScannedCode}
+          title="Scan Item Barcode / QR"
         />
         {loadError ? (
           <p role="alert" className="mt-3 text-sm text-red-500">
@@ -474,6 +594,23 @@ function Receipt({ sale, fallbackCurrency, onNewSale }: { sale: QuickSaleAnswer;
     link,
     country: ownBusinessCountry(),
   });
+
+  useEffect(() => {
+    if (!qrOpen) return;
+    let active = true;
+    let handle: { release: () => Promise<void> } | null = null;
+    void requestScreenWakeLock().then((wl) => {
+      if (!active) {
+        void wl?.release();
+      } else {
+        handle = wl;
+      }
+    });
+    return () => {
+      active = false;
+      void handle?.release();
+    };
+  }, [qrOpen]);
 
   useEffect(() => {
     if (!qrOpen || qr) return;

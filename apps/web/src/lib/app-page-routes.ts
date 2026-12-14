@@ -85,6 +85,7 @@ export const APP_PAGE_ROUTES: readonly string[] = [
   "/app/crm/sequences/[id]/analytics",
   "/app/crm/sequences/lifecycle",
   "/app/data-inbox",
+  "/app/display",
   "/app/document-intelligence",
   "/app/documents",
   "/app/documents/[instanceId]",

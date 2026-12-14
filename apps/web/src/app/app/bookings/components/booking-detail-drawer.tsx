@@ -25,6 +25,7 @@ import {
   CreditCard,
   User,
   MapPin,
+  PenTool,
 } from "lucide-react";
 import type { Booking } from "./bookings-types";
 import { STATUS_STYLE, formatTime, formatFullDate, contactName } from "./bookings-types";
@@ -35,6 +36,9 @@ import { canOpenModule } from "@/lib/nav-config";
 import { googleDeepLinks } from "@/lib/google-deep-links";
 import { TimeLogWidget } from "../../commerce/components/time-log-widget";
 import { buildWhatsAppLink, ownBusinessCountry } from "@/lib/whatsapp";
+import { getCachedBusiness } from "@/lib/workspace";
+import { FieldDispatchBar } from "@/components/mobile/field-dispatch-bar";
+import { SignaturePad } from "@/components/mobile/signature-pad";
 import type { BookingCancelInitiator } from "@/lib/client";
 
 interface BookingDetailDrawerProps {
@@ -199,6 +203,8 @@ export default function BookingDetailDrawer({
   businessId,
 }: BookingDetailDrawerProps) {
   const [showReschedule, setShowReschedule] = useState(false);
+  const [showSignOff, setShowSignOff] = useState(false);
+  const [signaturePng, setSignaturePng] = useState<string | null>(null);
   // FU-L-087: Cancel asks who cancelled before anything is sent; nothing is chosen for the owner.
   const [askCancel, setAskCancel] = useState(false);
   const [cancelledBy, setCancelledBy] = useState<BookingCancelInitiator | null>(null);
@@ -572,6 +578,70 @@ export default function BookingDetailDrawer({
             <p className="text-[11px] text-muted-foreground/50 italic">No notes yet</p>
           )}
         </div>
+
+        {selectedBooking.status !== "CANCELLED" && (
+          <FieldDispatchBar
+            location={selectedBooking.location}
+            locationLatLng={selectedBooking.locationLatLng}
+            customerName={contactName(selectedBooking)}
+            customerPhone={contactPhone}
+            businessName={getCachedBusiness()?.name}
+            serviceName={selectedBooking.service?.name}
+          />
+        )}
+
+        {(selectedBooking.status === "CONFIRMED" || selectedBooking.status === "COMPLETED") && (
+          <div className="space-y-2">
+            {!showSignOff && !signaturePng && (
+              <button
+                type="button"
+                data-testid="booking-signoff-toggle"
+                onClick={() => setShowSignOff(true)}
+                className="w-full flex items-center justify-center gap-1.5 px-3 min-h-[40px] rounded-xl text-xs font-medium border border-border/60 bg-card hover:bg-muted/50 transition-colors"
+              >
+                <PenTool className="w-3.5 h-3.5 text-primary" />
+                Capture Client Sign-Off
+              </button>
+            )}
+            {showSignOff && (
+              <SignaturePad
+                label="Customer Job Sign-Off"
+                onCancel={() => setShowSignOff(false)}
+                onSave={(dataUrl) => {
+                  setSignaturePng(dataUrl);
+                  setShowSignOff(false);
+                  if (onUpdateNotes) {
+                    const stamp = `Client signed off on ${new Date().toLocaleDateString()}`;
+                    const merged = selectedBooking.notes ? `${selectedBooking.notes}\n${stamp}` : stamp;
+                    onUpdateNotes(selectedBooking.id, merged);
+                  }
+                }}
+              />
+            )}
+            {signaturePng && (
+              <div
+                data-testid="booking-signoff-preview"
+                className="rounded-xl border border-border/60 bg-card p-3 space-y-1.5"
+              >
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-emerald-600 dark:text-emerald-400">Client Sign-Off Captured</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSignaturePng(null);
+                      setShowSignOff(true);
+                    }}
+                    className="text-muted-foreground underline hover:text-foreground"
+                  >
+                    Re-sign
+                  </button>
+                </div>
+                {/* eslint-disable-next-line @next/next/no-img-element -- client-captured canvas signature data URL */}
+                <img src={signaturePng} alt="Captured client signature" className="max-h-20 rounded-lg bg-white p-1 border border-border/40" />
+              </div>
+            )}
+          </div>
+        )}
 
         {showReschedule && canReschedule && onReschedule ? (
           <div className="kf-card rounded-xl p-3 space-y-3">
