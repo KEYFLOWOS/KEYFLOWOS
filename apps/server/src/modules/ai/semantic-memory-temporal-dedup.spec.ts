@@ -53,7 +53,7 @@ describe('LC-D56 Lens 1: Memory copy dedup & multi-replica consolidation checkpo
         }),
       };
 
-      const aiMemoryFindMany = vi.fn(async () => []);
+      const aiMemoryFindMany = vi.fn(async (_arg?: unknown) => []);
       const prisma = {
         client: {
           business: {
