@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L177",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2012.00-L177r2.json",
+  "sha256": "0998d845e03bb8f2d67d7fd221eb20718f9fa7ad41bf945a71fc3267cfb9cf7f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "74457f55493582df9d866183d5dbf5b6a26f2409c47eb85415756905c709d105"
+ },
+ "delta": {
+  "priorReview": "review/REVIEW-27-2012.00-L177-reviewer-sonnet-L177.json",
+  "sha256": "6e7ebb185a1a36146c02d2bbbe54047fa00c733960cc9ba5a37cf4ba86114ecb"
+ },
+ "result": "PASS",
+ "checked": "27-2012.00 Producers and Directors, r2 delta against r1 (ff5a9d87...). Hash matched. A script diff of every leaf of r1 against r2 found changes only in rows 22518, 22520, 22529 and 22538, roleAccess (owner operations row, production manager operations reason, new analytics read row, Editor row moved), productGapsNote, scopeStatement, derivedFrom, batch and the new revision, timing and notes.holdReview fields; each is listed in revision.changes (the row-level follow-up sentences for 22518 and 22520 are covered by those two entries). Hold 1: 22518 and 22520 are now missing, citing L175r2 3993 (missing) and L176r2 9290 (missing), with 9302 and L154r2 3899 named as the assigning partials; counts 0/5/25 appear in the note, scopeStatement and revision with no leftover '7 partial' or '23 missing'. Hold 2: the generator is out of 22529's counted half, the owner's operations row names 22529's report half, the production manager's operations-none reason is now true, and the new analytics read row is right (Reports door needs revenue and analytics, nav-config.ts:250; Staff preset reads everything but settings, team, ai, team/page.tsx:114,126). Minors: asset-registry :37, 39, v1-modules.ts:517 and the Team visibility wording (create-event-dialog.tsx:128, 265-271) read correct on ac9c644e5d; stale L176 sentence replaced. lean_check --onet printed LEAN_OK and lane_check LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All hold and minor findings of the prior review are fixed; nothing else changed; new cites resolve at the pin.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L177",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1131.00-L177r2.json",
+  "sha256": "e9d96dda0ec543cbe3b9a9e9acebdba81a17e6eba7bab8637a87ed3bcb2cb5c0"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "74457f55493582df9d866183d5dbf5b6a26f2409c47eb85415756905c709d105"
+ },
+ "delta": {
+  "priorReview": "review/REVIEW-29-1131.00-L177-reviewer-sonnet-L177.json",
+  "sha256": "39fb5d429e668c307e9afd66e0da17106f1297ffb1b967399805f9d77455fa2d"
+ },
+ "result": "PASS",
+ "checked": "29-1131.00 Veterinarians, r2 delta against r1 (b3d556bc...). Hash matched. A script diff of every leaf found changes only in journey step 5, rows 4108, 4110 and 20412 (productGaps 1, 4, 6), records[5], scopeStatement, productGapsNote, batch and the new revision, timing and notes.priorReview fields; each is in revision.changes and statuses stay 0 covered, 2 partial, 19 missing. Cites read at the pin ac9c644e5d: asset-registry-panel.tsx:38 is Equipment; v1-modules.ts:517 is the Projects routes line; booking-detail-drawer.tsx:207 declares signaturePng and :611 sets it; use-contact-actions.ts:217-221 and crm.controller.ts:1279-1282 are the hand-added dated task; conciergeDetectType (client.ts:10739) has no caller anywhere else in apps or packages, proven by grep and consistent with the r1 replay. Journey step 5 now states the fixed 42-day reminder, the by-hand task and that #615 and #616 are unmerged (checked open at r1). The three trade-practice phrases carry UNVERIFIED. lean_check --onet printed LEAN_OK and lane_check LANE_OK.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All minor findings of the prior review are fixed; nothing else changed; new cites resolve at the pin.",
+   "fix": "none"
+  }
+ ]
+}

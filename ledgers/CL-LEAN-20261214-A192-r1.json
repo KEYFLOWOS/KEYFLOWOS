@@ -1,0 +1,178 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A192-r1",
+  "ledgerSequence": "A192",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L174-L175",
+  "timestampUtc": "2026-12-14T05:40:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); LC-D57c (decisions/AG-OWNER-DECISION-20261214-D57-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L177",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1131.00",
+    "27-2012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1131.00",
+      "title": "Veterinarians",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L177",
+      "authorBatch": "L177",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1131.00-L177r2.json",
+        "sha256": "e9d96dda0ec543cbe3b9a9e9acebdba81a17e6eba7bab8637a87ed3bcb2cb5c0",
+        "bytes": 96814,
+        "driveFileId": "1J_7UhKSD2NJ81k8hw5x1mla8p2-vdB8J",
+        "receiptFile": "LEAN-29-1131.00-L177r2-receipt.json",
+        "receiptSha256": "bad3f8a5a71d14870269c9bd05c043a97c020b52c91de8c256a7f4688373298f",
+        "receiptDriveFileId": "1HyBx859LKDqZ3L_jEKelEdOUqWE1OHvU"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L177",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1131.00-L177r2-reviewer-sonnet-L177.json",
+        "sha256": "563d7b6992e950f6c864c1facf18a643f0e1b0fe81239cd8100def5cca78edee",
+        "branchPath": "reviews/LEAN/REVIEW-29-1131.00-L177r2-reviewer-sonnet-L177.json",
+        "driveFileId": "1uiuV5HuVviCfw_KTyca4UzAZlvfoPRkA",
+        "receiptSha256": "bfdb2387526a1fda3097e2d9372f66500793d0e2dce92ab5a5d6cbbba05f00ca",
+        "receiptDriveFileId": "1NSRHZZBoO2BNXhHfFUtF1-l44m3bUJCP",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 54.4, relevance.csv:436), first in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-29-1131.00-L177.json, sha256 b3d556bc1d447fd799d1f46eefc17326dc95762e23b65733efe7c7e681009a4b, by author-L177, not certified and not uploaded) passed review first time with five minor findings. Why r2: the r1 minors, cite-precision slips (row 4110 Equipment at asset-registry-panel.tsx:37 for :38; the Projects route list at v1-modules.ts:518 for :517; the drawer's signature state at booking-detail-drawer.tsx:610 for :207, 611) and journey step 5 saying 'a vaccine's yearly recall cannot be set', with unlabelled trade-practice phrases and a scopeStatement silent on the detect-type route having no web caller. The r2 change (revision {of L177, r 2}, author-L177, pin unchanged at KEYFLOWOS ac9c644e5d): the cites are fixed (:38, :517, :207/611); journey step 5 says what main does (the fixed 42-day rebook reminder cannot be set to a vaccine's interval; a dated task can be added by hand, use-contact-actions.ts:217-221, crm.controller.ts:1279-1282) and that PRs #615 and #616 (the LC-D57 engines) are not merged; three phrases (a vaccine's interval, the yearly recall wording, the disposal choices) are marked trade practice, UNVERIFIED; the scopeStatement notes the detect-type client function has no web caller, so the reach today is the template list and the phone-bar labels. Ratings unchanged. The same reviewer rechecked r2 as a delta (script diff of every leaf: only journey step 5, rows 4108, 4110 and 20412, records[5], scopeStatement, productGapsNote and the new batch, revision, timing and notes fields changed, each in revision.changes; new cites read at the pin; lean_check --onet LEAN_OK, lane_check LANE_OK) and passed it. Rated for a veterinarian who owns or works in a small private veterinary practice in Trinidad and Tobago using KEYFLOW as its non-clinical office system beside a veterinary practice-management system (author judgement; practice mix UNVERIFIED); a government veterinary or animal-health service goes to the L177 amendment of L033 FU-ATLAS-PUBLIC-BODY-SCOPE; no ruling names animals or veterinary practices (0 lines in BUILD-MAP-001.md, WORK-LEDGER.json, PROGRAMME-PLAN-001.json), and no board, licence or law is named. Rated set: all 21 tasks (task_statements.csv:8697-8717): 14 Core and 7 Supplemental (4121, 4119, 4122, 4116, 4124, 4114, 4126). Gaps (from the r2 dossier): 0 covered; 2 partial (18534, 4119); 19 missing (4107, 4108, 4106, 4109, 4110, 4112, 20412, 18532, 4115, 18533, 4113, 4123, 4117, 4121, 4122, 4116, 4124, 4114, 4126). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L177 (the same session that wrote r1) and batch 'L177r2', recorded as found. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload, not the payload certified here. Not a supersession: 29-1131.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the three cite slips; journey step 5; the unlabelled trade-practice phrases; the detect-type no-caller sentence) were repaired in r2 and stay in the r1 PASS review as backlog. Its rating minor on row 4119 (directing a clinic's operations, partial on L125r2 17100 and L057r2 968) stays PASS as borderline against L175r2 3993 and L176r2 9290; the reviewer notes the owner may revisit the L125r2 and L057r2 precedents when the rating rule is next restated. Recorded here for the owner.",
+          "Reviewer note on r2: all minor findings of the prior review fixed; nothing else changed; new cites resolve at the pin. No minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1131.00-L177-reviewer-sonnet-L177.json",
+          "result": "PASS",
+          "sha256": "39fb5d429e668c307e9afd66e0da17106f1297ffb1b967399805f9d77455fa2d",
+          "payloadSha256": "b3d556bc1d447fd799d1f46eefc17326dc95762e23b65733efe7c7e681009a4b",
+          "branchPath": "reviews/LEAN/REVIEW-29-1131.00-L177-reviewer-sonnet-L177.json",
+          "driveFileId": "1V6pmDbkPwueER2UaRAUjbueCpnpHUINf",
+          "receiptSha256": "2d39aac595a85c5f7c2ae00f0c76de3a3116e705e1932196e31a597fc25f00a9",
+          "receiptDriveFileId": "1bTs-a9mBqZ-0guSelsvVu-GriBr_URms",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1131.00-L177r2-reviewer-sonnet-L177.json",
+          "result": "PASS",
+          "sha256": "563d7b6992e950f6c864c1facf18a643f0e1b0fe81239cd8100def5cca78edee",
+          "payloadSha256": "e9d96dda0ec543cbe3b9a9e9acebdba81a17e6eba7bab8637a87ed3bcb2cb5c0"
+        }
+      }
+    },
+    {
+      "id": "27-2012.00",
+      "title": "Producers and Directors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L177",
+      "authorBatch": "L177",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-2012.00-L177r2.json",
+        "sha256": "0998d845e03bb8f2d67d7fd221eb20718f9fa7ad41bf945a71fc3267cfb9cf7f",
+        "bytes": 95170,
+        "driveFileId": "1R2KSCbcu03K6Ze1bq6Kgi_UraAXFRCXy",
+        "receiptFile": "LEAN-27-2012.00-L177r2-receipt.json",
+        "receiptSha256": "0201df99e2200d911a1cc2dfba9ad8978c15d54436156ec5fb2c401debb08c44",
+        "receiptDriveFileId": "1wn7vwoD_GUDgY19bFxTH2vtMyaySwHXp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L177",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2012.00-L177r2-reviewer-sonnet-L177.json",
+        "sha256": "146dab35b4407cf4292746f5f5d2223ef155e89985dcdb2118bf01571b534fea",
+        "branchPath": "reviews/LEAN/REVIEW-27-2012.00-L177r2-reviewer-sonnet-L177.json",
+        "driveFileId": "1KdhFlQOR558Cou_tYH5TMPq-kSPxPPIa",
+        "receiptSha256": "b1cc9db7a21cc7f986e7c33a88b6ac3d28c9961e18dbc3490fc6738a14ab4b4a",
+        "receiptDriveFileId": "1rD9ueObpznz5JKS2ZhkxZkaqE1NFqEAX",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 54.1, relevance.csv:382), second in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-27-2012.00-L177.json, sha256 ff5a9d879a558098adcd337c22d70643ac8bb99ee91758001344e77bab503cdf, by author-L177, not certified and not uploaded) was held by the same reviewer. Why HOLD: rows 22518 (coordinate writers, directors, managers and other personnel) and 22520 (supervise and coordinate camera, lighting, design and sound crews) were rated partial 'on their coordinating halves' against certified A190 L175r2 row 3993 and A191 L176r2 row 9290 (both missing); and row 22529 counted the document generator for a production manager whose role has operations none. The r2 change (revision {of L177, r 2}, author-L177, pin unchanged at KEYFLOWOS ac9c644e5d): 22518 and 22520 are missing, citing L175r2 3993 and L176r2 9290 (L176r2 9302 and L154r2 3899 named as the assigning partials), bookings, team and calendar kept as context only; the generator no longer counts for 22529, and the owner's operations row (operations write) names the report half; the production manager's operations-none reason is corrected and an analytics read row added; the cite and wording minors are fixed (asset-registry-panel.tsx:37, 39; v1-modules.ts:517; calendar events visible to the team when set to Team); the stale 'L176 in progress' sentence is replaced. Counts went from 0/7/23 (r1) to 0/5/25. The same reviewer rechecked r2 as a delta (script diff of every leaf: only rows 22518, 22520, 22529 and 22538, roleAccess, productGapsNote, scopeStatement, derivedFrom and the new batch, revision, timing and notes fields changed, each in revision.changes; new cites resolve at the pin) and passed it. Rated for a producer or director who owns or works in a small production company in Trinidad and Tobago making commercials, corporate and event videos, music videos, documentaries and television programmes for clients, and staging some theatre or event productions (author judgement; mix UNVERIFIED); no law, licence or union rule is named. Rated set: all 30 tasks (task_statements.csv:7730-7759): 17 Core, 10 Supplemental and 3 with no Task Type and no rating row (22541, 22542, 22543; Analyst source, 11/2020). Gaps (from the r2 dossier): 0 covered; 5 partial (22532, 22528, 22538, 22539, 22529); 25 missing (22515, 22516, 22517, 22522, 22523, 22519, 22520, 22521, 22524, 22525, 22526, 22527, 22530, 22518, 22533, 22535, 22514, 22536, 22537, 22534, 22540, 22531, 22541, 22542, 22543). The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L177 (the same session that wrote r1) and batch 'L177r2', recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 27-2012.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 HOLD review's two holds (22518 and 22520 status; the generator in 22529 without operations write) and its minors (cite precision on 22538 and v1-modules.ts:517; calendar 'seen by the team'; followups.json calling L176 in progress and the adjacency of L176 point (3) with this batch's point (1)) were repaired in r2 and followups-r2.json and stay in that review as backlog.",
+          "Reviewer note on r2: all hold and minor findings of the prior review fixed; nothing else changed; new cites resolve at the pin. No minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-2012.00-L177-reviewer-sonnet-L177.json",
+          "result": "HOLD",
+          "sha256": "6e7ebb185a1a36146c02d2bbbe54047fa00c733960cc9ba5a37cf4ba86114ecb",
+          "payloadSha256": "ff5a9d879a558098adcd337c22d70643ac8bb99ee91758001344e77bab503cdf",
+          "branchPath": "reviews/LEAN/REVIEW-27-2012.00-L177-reviewer-sonnet-L177.json",
+          "driveFileId": "1kkAeJAq8ti2nIh30I5FqpZ4s54EwTker",
+          "receiptSha256": "c2cf72e615d8a98a123c09dc402303b0b781362712ec07d231d0fa6d810639f2",
+          "receiptDriveFileId": "1BqSk5_t9R4JIcW4JRbItHRkGDqy9f-u7"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-2012.00-L177r2-reviewer-sonnet-L177.json",
+          "result": "PASS",
+          "sha256": "146dab35b4407cf4292746f5f5d2223ef155e89985dcdb2118bf01571b534fea",
+          "payloadSha256": "0998d845e03bb8f2d67d7fd221eb20718f9fa7ad41bf945a71fc3267cfb9cf7f"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L177-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L177; supersedes followups.json)",
+    "sha256": "74457f55493582df9d866183d5dbf5b6a26f2409c47eb85415756905c709d105",
+    "driveFileId": "1o8-rVxCVJ9c-UH5dZ67fMSngCchDmQL9",
+    "receiptSha256": "e3888a16e85b6d9aef95e023f7628936b3cd35096a86d01e17e8d62fcd755a4e",
+    "receiptDriveFileId": "1MpbMiKmV9uOuLxYqWHJp5-sS5gvjVuvt",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new follow-up row and FOUR AMENDMENTS, accepted by the reviewer (followups.json and followups-r2.json both have rows [] and four amendsDrafts entries): (a) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L175 amendments) adds a government veterinary or animal-health service (surveillance of animal diseases, inspection and testing, quarantine, public education on zoonoses); (b) FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031, with the L035 and L098 amendments) adds two new reaches of the substring rule: 'vet' and 'animal' map a veterinary practice to the Pet Grooming & Care template, and the phone bar then shows 'Grooms' and 'Pet Parents' (genome-mobile-morph.ts:376), while 'film production' and similar resolve to Retail and show Customers as Shoppers (genome-mobile-morph.ts:231); (c) research draft FU-ATLAS-ESIGN (its first amendment): the booking drawer's 'Capture Client Sign-Off' (added with PR #602) keeps the signature only in the drawer's state and never stores it, proven from both sides by the reviewer (the web caller to the notes route, which stores text only); (d) FU-ATLAS-CASTING-BREAKDOWN (L091, with the L097 and L176 amendments) adds a shooting schedule by scene and day, a per-day call sheet and the rights obtained per production, one record with the L176 point (3) production dates. No ruling names animals or veterinary practices; no veterinary board, law, licence or union rule is named. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (author-L177) supersedes the r1 followups.json (sha256 89d0e7ee126417b9a9ff089e8920fca3d763257f87d436ab584a1502064c7da8) and is recorded as LEAN-L177-followups.json; its changes: L176 no longer called in progress (L176r2 certified in A191); the ESIGN drawer state cite corrected to booking-detail-drawer.tsx:207, 611 (was :610); the CASTING-BREAKDOWN amendment names the L176 amendment as certified and says the L176 point (3) dates and this schedule are one record. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit ac9c644e5d (the reviewer found origin/main at 4fabeb7d29 with only docs/DEPLOY_RUNBOOK.md changed, which no dossier cites). r1 payload sha256: 29-1131.00 b3d556bc1d447fd799d1f46eefc17326dc95762e23b65733efe7c7e681009a4b, 27-2012.00 ff5a9d879a558098adcd337c22d70643ac8bb99ee91758001344e77bab503cdf; r1 followups.json 89d0e7ee126417b9a9ff089e8920fca3d763257f87d436ab584a1502064c7da8."
+    ]
+  },
+  "batchNotes": [
+    "The first batch under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json: uncovered O*NET tier B codes into Claude's lane before tier C). Both dossiers are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:436, score 54.4, and :382, score 54.1; first and second in Claude's tier B list); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer). 29-1131.00 keeps its r1 PASS as notes.priorReview; 27-2012.00 keeps its r1 HOLD as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L177 (both r1 and r2 payloads, followups.json and followups-r2.json), as each declares authorSession, recorded as found; reviewer reviewer-sonnet-L177 (claude-sonnet-5-5); recorder recorder-L174-L175 (this session, recording L177 at the coordinator's request). No session is two of these.",
+    "29-1131.00: 21 rows (14 Core, 7 Supplemental); 0 covered, 2 partial (18534, 4119), 19 missing; r2 fixes three cites, rewrites journey step 5 (PRs #615 and #616 unmerged), marks three trade-practice phrases UNVERIFIED and notes the detect-type route has no web caller, ratings unchanged. 27-2012.00: 30 rows (17 Core, 10 Supplemental, 3 without Task Type); 0 covered, 5 partial (22532, 22528, 22538, 22539, 22529), 25 missing; r2 rates 22518 and 22520 missing citing L175r2 3993 and L176r2 9290 and takes the generator out of 22529 (counts 0/7/23 to 0/5/25).",
+    "NO new follow-up row and FOUR AMENDMENTS, accepted by the reviewer (followups.json and followups-r2.json both have rows [] and four amendsDrafts entries): (a) FU-ATLAS-PUBLIC-BODY-SCOPE (L033, with its L105 to L175 amendments) adds a government veterinary or animal-health service (surveillance of animal diseases, inspection and testing, quarantine, public education on zoonoses); (b) FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031, with the L035 and L098 amendments) adds two new reaches of the substring rule: 'vet' and 'animal' map a veterinary practice to the Pet Grooming & Care template, and the phone bar then shows 'Grooms' and 'Pet Parents' (genome-mobile-morph.ts:376), while 'film production' and similar resolve to Retail and show Customers as Shoppers (genome-mobile-morph.ts:231); (c) research draft FU-ATLAS-ESIGN (its first amendment): the booking drawer's 'Capture Client Sign-Off' (added with PR #602) keeps the signature only in the drawer's state and never stores it, proven from both sides by the reviewer (the web caller to the notes route, which stores text only); (d) FU-ATLAS-CASTING-BREAKDOWN (L091, with the L097 and L176 amendments) adds a shooting schedule by scene and day, a per-day call sheet and the rights obtained per production, one record with the L176 point (3) production dates. No ruling names animals or veterinary practices; no veterinary board, law, licence or union rule is named. Draft only; nothing is filed on KEYFLOWOS main.",
+    "followups-r2.json (author-L177) supersedes the r1 followups.json (sha256 89d0e7ee126417b9a9ff089e8920fca3d763257f87d436ab584a1502064c7da8) and is recorded as LEAN-L177-followups.json; its changes: L176 no longer called in progress (L176r2 certified in A191); the ESIGN drawer state cite corrected to booking-detail-drawer.tsx:207, 611 (was :610); the CASTING-BREAKDOWN amendment names the L176 amendment as certified and says the L176 point (3) dates and this schedule are one record. Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit ac9c644e5d (the reviewer found origin/main at 4fabeb7d29 with only docs/DEPLOY_RUNBOOK.md changed, which no dossier cites). r1 payload sha256: 29-1131.00 b3d556bc1d447fd799d1f46eefc17326dc95762e23b65733efe7c7e681009a4b, 27-2012.00 ff5a9d879a558098adcd337c22d70643ac8bb99ee91758001344e77bab503cdf; r1 followups.json 89d0e7ee126417b9a9ff089e8920fca3d763257f87d436ab584a1502064c7da8."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 353,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A191-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 355
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

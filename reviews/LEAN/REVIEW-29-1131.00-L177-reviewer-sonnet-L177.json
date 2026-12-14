@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L177",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1131.00-L177.json",
+  "sha256": "b3d556bc1d447fd799d1f46eefc17326dc95762e23b65733efe7c7e681009a4b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "89d0e7ee126417b9a9ff089e8920fca3d763257f87d436ab584a1502064c7da8"
+ },
+ "result": "PASS",
+ "checked": "29-1131.00 Veterinarians. Hash matched; lean_check.py with the pinned O*NET folder printed LEAN_OK. O*NET by script against the pinned CSVs: all 21 tasks (task_statements.csv:8697-8717, 14 Core and 7 Supplemental, 08/2020 Incumbent), every task text, Task ID, IM value and both row numbers, the importance order and every 'above N' rank, the 20 software rows (22683-22702) with their category counts, 7 Hot Technology rows, 0 In Demand, the 11 Medical software rows, the 5 listed tools, emerging_tasks.csv with no row, relevance.csv:436 and the lane file ranking. Product: git fetch origin main (now 4fabeb7d29; only docs/DEPLOY_RUNBOOK.md changed since the pin ac9c644e5d, which the dossier does not cite), then every cite read on the pin: all 537 path:line cites in the three files resolved by script and the load-bearing ones read for content (booking controller, schema Booking/Contact/StaffMember/InventoryStock, booking.completed handlers and the 42-day, invoice, feedback-task, rebooking-notification, booking-completed and review-request paths, Do Not Contact refusal at transactional-email.service.ts:465-468, plans, team presets, approval filing levels, documents controller and taxonomy, asset registry, Gmail composer, calendar, nav-config, dormant gate, v1-modules.ts rows). The 21-row ratings were tested both ways against the certified precedents (every named L-row status read from the payloads, and L175r2/L176r2): 0 covered, 2 partial (18534, 4119), 19 missing reproduce; the clinical, counselling, teaching, attending and research rows are missing as the rule requires. PR #615 and #616 heads 962a7a32bed5 and 293b6dc69ac9 are open and not ancestors of origin/main, and recall-cadence.ts and lot-expiry-uom.ts are absent. Searches re-run by script over the same 3,406 files and every count reproduced exactly (0 for veterin, species, microchip, vaccin, euthan, zoono, livestock, rabies, spay, neuter, radiograph, x-ray, cremat and the postmortem pattern; animals? 2 lines in 2 files; kennel 2/2; pets? 10 lines in 2 files; groom 12/2; breed 1; quarantin 12 lines in 3 files) and the ruling searches of BUILD-MAP-001.md, WORK-LEDGER.json (106/361/171 rows) and PROGRAMME-PLAN-001.json. The onboarding matcher replay reproduces (vet and animal map to Pet Grooming & Care; the phone bar gives Grooms and Pet Parents). roleAccess, approvals, licensing, T&T and ownedEvents (booking. has real emitters; calendar_event. is not matched by /^calendar\\./) were read; no role uses the document generator without operations write; no veterinary law, board, licence or regulator is named; the clinical framing is labelled clinical, author judgement. About 140 absolute-word sentences (only, no, none, nothing, cannot, never) were extracted by script and the roughly 40 product claims among them checked against the code. Follow-ups: the four amendments' base drafts and amendment batches exist in the files named (L033 followups.json, L031 followups-r2.json, research followups.json, L091 followups.json), the search counts of 281 files, 803 entries, 10, 9, 5 and 13 entries reproduce, none duplicates WORK-LEDGER on origin/main, and the ESIGN claim is proven from the web caller (booking-detail-drawer.tsx:593-616, page.tsx:599, client.ts:2491) and the server route (bookings.controller.ts:170-179, bookings.service.ts:1081-1090).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Cite precision: row 4110 gives 'type Equipment (asset-registry-panel.tsx:37)'; line 37 is License and Equipment is line 38 (ASSET_TYPES, :31-42). The scopeStatement and productGapsNote cite packages/shared/src/v1-modules.ts:518 for the Projects route list; the routes array is line 517 (518 is the tables line). The ESIGN amendment and row 20412 say the drawer keeps the image in its state at booking-detail-drawer.tsx:610; :610 is the onSave line, the state is declared at :207 and set at :611.",
+   "fix": "Change to :38, :517 and :207, 611."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 5 says 'a vaccine's yearly recall cannot be set'. Only the fixed 42-day rebook reminder cannot be set to the vaccine's interval (row 4108 says so correctly). A contact task with a due date and a remind-at can be added by hand from the contact page (apps/web/src/app/app/crm/pipeline/hooks/use-contact-actions.ts:217-221; crm.controller.ts:1279-1282), which the batch's own producers dossier cites for deadlines.",
+   "fix": "Say 'the rebook reminder cannot be set to a vaccine's interval; a dated task can be added by hand per owner'."
+  },
+  {
+   "severity": "minor",
+   "text": "Unlabelled animal-health wording: 'a vaccine's yearly recall' (journey step 5), 'a vaccine's interval of months or a year' (row 4108) and the disposal choices 'return of remains, cremation, burial' (records) are trade practice, not O*NET or product facts, and are not marked author judgement or UNVERIFIED as the practice mix is. None is a legal or licensing claim.",
+   "fix": "Add '(trade practice, UNVERIFIED)' or 'author judgement' to the three phrases."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4119 (directing the operations of a clinic) is partial on its staffing, pricing, money and procedures half, following certified L125r2 row 17100 and L057r2 row 968. Tested against the later A190 and A191 rows (L175r2 3993 and L176r2 9290, 'direct and coordinate', both missing) it is borderline: it stays PASS because those rows direct people at work on a production, no later certified row rates a 'direct the operations of a unit' duty missing, and this row names the records it rests on and says the direction itself is not held. The same reasoning does not carry the producers' 22518 and 22520 (see that review).",
+   "fix": "None required; the owner may revisit the L125r2 and L057r2 precedents when the rating rule is next restated."
+  },
+  {
+   "severity": "minor",
+   "text": "The scopeStatement reports the onboarding matcher replay (vet and animal match Pet Grooming & Care) without saying that the detect-type client function (apps/web/src/lib/client.ts:10739) has no web caller, which followups.json does say; the owner-visible reach today is the template list and the phone-bar labels. Row 4112 says the contact page opens a Gmail window; the calendar event 'Team' visibility is an option, not the default (not claimed here).",
+   "fix": "Add the no-caller sentence to the scopeStatement or point it to followups.json."
+  },
+  {
+   "severity": "note",
+   "text": "Verified without change: statuses of all 21 rows (0 covered, 2 partial, 19 missing); the statement that PRs #615 and #616 are unmerged and nothing of them counts; NAV-B-HIDE Part 1 (Events gated at nav-config.ts:361 and events/layout.tsx:6, Projects reachable at nav-config.ts:337); no ruling names an animal or veterinary practice (0 lines in BUILD-MAP-001.md, WORK-LEDGER.json, PROGRAMME-PLAN-001.json); D-395 and D-396 are quoted accurately (BUILD-MAP-001.md:1400-1401); Do Not Contact stops the booking-completed and review-request emails, not the tasks, rebook reminder or notification, and the review request is scheduled on every booking.completed with an email, whatever the price; the document generator is used only by the owner role, who holds operations write and settings read; the staff-less Service is bookable on the public page only and the in-app form requires a staff member; custom-field types are nine; approval filing levels are right; uploads are written as 'not a complete list'; roleAccess presets read correctly from team/page.tsx.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts (no new row is drafted, which is right: each gap is held by a named draft or planned item, or is an act with no record of its own, judgement stated). (1) FU-ATLAS-PUBLIC-BODY-SCOPE amendment: justified and new; the base is in lean-L033/followups.json with 32 amendments, none naming veterinary or animal-health work (the two L117 entries use 'livestock' only as a search term); UNVERIFIED stated for T&T bodies. (2) FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment: justified and not a duplicate; the L031 base already has 'product' matching 'film production' but not the Pet Grooming template (added in 4893e03) or the phone bar (genome-mobile-morph.ts); the replay reproduces ('vet' and 'animal' to Pet Grooming & Care; Grooms and Pet Parents at genome-mobile-morph.ts:376). (3) FU-ATLAS-ESIGN amendment: proven from both sides on the pin (web caller booking-detail-drawer.tsx:593-616 via bookings/page.tsx:599 and client.ts:2491 to the notes route bookings.controller.ts:170-179, which stores text only); SignaturePad is imported by this drawer alone outside tests; PR #602 introduced it. Base draft exists in research/RP-DOSSIER-PURPOSE/followups.json with no earlier amendment. All three are PASS.",
+   "fix": "none"
+  }
+ ]
+}
