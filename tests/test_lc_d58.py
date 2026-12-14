@@ -36,12 +36,20 @@ class TestLcD58(unittest.TestCase):
         self.assertTrue(any(x.startswith("EXCLUDED_V1") for x in L.check_alloc(b)))
 
     def test_payloads(self):
-        self.assertEqual(L.check_payload(self.a, payload(occupationId="13-1041.04")), [])
-        self.assertTrue(L.check_payload(self.a, payload(occupationId="11-9021.00")))
+        cert = {"x"}
+        self.assertEqual(L.check_payload(self.a, payload(occupationId="13-1041.04"), cert), [])
+        self.assertTrue(L.check_payload(self.a, payload(occupationId="11-9021.00"), cert))
         ok = payload(occupationId="x", revision={"reason": "LC-D55c item (j) material-estimate partial"})
-        self.assertEqual(L.check_payload(self.a, ok), [])
-        self.assertTrue(L.check_payload(self.a, payload(occupationId="x", revision={"reason": "LC-D55c item (a)"})))
-        self.assertTrue(L.check_payload(self.a, payload(occupationId="x", revision={"reason": "sweep"})))
+        self.assertEqual(L.check_payload(self.a, ok, cert), [])
+        self.assertTrue(L.check_payload(self.a, payload(occupationId="x", revision={"reason": "LC-D55c item (a)"}), cert))
+        self.assertTrue(L.check_payload(self.a, payload(occupationId="x", revision={"reason": "sweep"}), cert))
+
+    def test_review_r2_of_new_dossier(self):
+        # A review r2 of a not-yet-certified dossier is still a new dossier: the code rule applies, no item needed.
+        r2 = payload(occupationId="47-2021.00", revision={"of": "L172", "r": 2, "reason": "review minors"})
+        self.assertEqual(L.check_payload(self.a, r2, set()), [])
+        off = payload(occupationId="11-9021.00", revision={"of": "L999", "r": 2, "reason": "review minors"})
+        self.assertTrue(L.check_payload(self.a, off, set()))
 
 
 if __name__ == "__main__":

@@ -7,8 +7,9 @@
 --check fails when: the two workers' correction items overlap or do not cover every Section 6 item; a new-dossier code
 is not an O*NET code of relevance.csv; a tier C code scores under the minimum; or any code is excluded for v1
 (scope/V1-SCOPE-EXCLUSIONS.json).
-A payload fails when: it is a correction revision (top-level "revision") whose reason does not name one of Claude's
-items as 'LC-D55c item (x)'; or it is a new dossier for a code that is not in Claude's newDossiers list.
+A payload fails when: it is a correction revision (top-level "revision" on an occupation already in
+leanCertifiedIds) whose reason does not name one of Claude's items as 'LC-D55c item (x)'; or it is a new dossier
+(including a review r2/r3 of one not yet certified) for a code that is not in Claude's newDossiers list.
 Prints LANE_OK or LANE_PROBLEMS with one line per problem; exit 0 / 1."""
 import csv, json, os, re, sys
 
@@ -48,10 +49,19 @@ def check_alloc(a):
     return p
 
 
-def check_payload(a, path):
+def certified_ids():
+    s = json.load(open(os.path.join(ROOT, "state", "ATLAS-STATE.json")))
+    return set(s.get("leanCertifiedIds") or [])
+
+
+def check_payload(a, path, certified=None):
     d = json.load(open(path))
     rev = d.get("revision")
-    if rev:
+    if certified is None:
+        certified = certified_ids()
+    # A revision of an already-certified dossier is an LC-D55c correction. A review r2/r3 of a dossier that is not
+    # certified yet also carries "revision", but it is still a new dossier and falls to the code rule below.
+    if rev and d.get("occupationId") in certified:
         m = ITEM_RE.search(str(rev.get("reason", "")))
         if not m:
             return ["REVISION_NAMES_NO_ITEM: revision.reason must name 'LC-D55c item (x)'"]
