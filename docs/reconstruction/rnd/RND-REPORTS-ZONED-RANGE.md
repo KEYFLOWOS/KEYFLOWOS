@@ -90,12 +90,18 @@ For F1: wait for the slug link with an auto-retrying locator before the read, ke
 ## 5. Recommendation
 
 - **FU-REPORTS-ZONED-RANGE-SERVER** (server, S, P0 ledger priority; server lane under D-408). RED:
-  `apps/server/test/reports-zoned-range.integration.test.ts` (on `pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER` at
-  `44e22b4d2`, fixture prefix `v66r_`): two zones, adjacent ranges summing to the whole, cash basis and cash flow,
-  `startDate`/`endDate`, the timestamp case, 400s, 9999-12-31 and tenancy. GREEN: option 1, plus a clamp at
-  9999-12-31, a 400 for a day not on the calendar, and CSV/PDF file names that use the requested days. Proof: the
-  integration test on Postgres and the whole server unit suite at the head; two lens reviews. Respects BUG-029 and
-  FU-LEDGER-ZONED-FROM; no schema change.
+  `apps/server/test/reports-zoned-range.integration.test.ts` (originally on `pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER` at
+  `44e22b4d2`, fixture prefix `v66r_`; cherry-picked onto `pkt/V1-FU-REPORTS-ZONED-RANGE-SERVER-zoned` off
+  `origin/main` `4fabeb7d2` as `ba848a2aa`): two zones, adjacent ranges summing to the whole, cash basis and cash flow,
+  `startDate`/`endDate`, the timestamp case, 400s, 9999-12-31 and tenancy; plus unit proof
+  `apps/server/src/modules/reports/reports-zoned-range.spec.ts` (RED before fix: 6 failed / 2 KEEP passed). GREEN:
+  implemented option 1 in `apps/server/src/modules/reports/reports.controller.ts` (`beginOfZonedDay` /
+  `endOfZonedDay - 1 ms` with `MIN/MAX_POSTGRES_INSTANT_MS` clamp for `9999-12-31`, 400 for impossible calendar days,
+  invalid/out-of-range timestamps and array query params without hitting DB, timestamps preserving exact instant, and
+  CSV/PDF filenames + dimension PDF headers using requested calendar days across all five range handlers: `pnl`,
+  `cashflow`, `tax-summary`, `revenue-by`, `expense-by`). Proof: unit suite and `apps/server` build green at head;
+  Postgres integration run (`reports-zoned-range.integration.test.ts`) owed on the CI/Postgres runner during wave
+  build; two lens reviews. Respects BUG-029 and FU-LEDGER-ZONED-FROM; no schema change.
 - **FU-E2E-H1-F1-REGRESSION** (web e2e, S, P0). On `pkt/V1-FU-E2E-H1-F1-REGRESSION` at `c2ec4a983`: F1 waits for the
   slug link before reading, final assertions unchanged; H1 adds a today-range P&L check that stays red until the
   server fix merges. It waves after FU-REPORTS-ZONED-RANGE-SERVER.
