@@ -12,6 +12,7 @@ import {
   sendGenomeMessage,
 } from "@/lib/api/business-genome";
 import { createAiQualitySignal } from "@/lib/api/product-analytics";
+import { trackAiToolResultEntities } from "@/lib/telemetry/ai-draft-diff";
 import { useKeyChat } from "./key-chat-store";
 import { useKeyStream, type FlowStreamChunk, getAttachmentType } from "./use-key-stream";
 import { useKeyCognition } from "./use-key-cognition";
@@ -111,11 +112,21 @@ export function useKeyChatActions() {
         });
       }
 
+      if (chunk.variantKey) {
+        chat.updateLastAssistantMessage({ variantKey: chunk.variantKey });
+      }
+
       if (chunk.type === "tool_results" && chunk.toolResults) {
         const lastAssistant = [...chat.messages].reverse().find((m) => m.role === "assistant");
         const updatedPlan = lastAssistant?.plan?.map((step) => {
           const result = chunk.toolResults!.find((r) => r.toolCallId === step.toolCallId);
           if (!result) return step;
+          if (result.success && result.result) {
+            trackAiToolResultEntities(step.name, result.result, {
+              sessionId: chat.activeSessionId ?? undefined,
+              variantKey: lastAssistant?.variantKey,
+            });
+          }
           return {
             ...step,
             status: result.success ? "completed" : "failed",
@@ -280,6 +291,7 @@ export function useKeyChatActions() {
             comment: messageText.slice(0, 500),
             context: {
               sessionId: chat.activeSessionId ?? undefined,
+              variantKey: lastMsg.variantKey,
               actualResponse: lastMsg.content?.slice(0, 600),
               expectedCorrection: messageText.slice(0, 500),
             },

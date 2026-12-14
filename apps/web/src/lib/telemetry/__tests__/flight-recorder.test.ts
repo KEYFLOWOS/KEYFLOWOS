@@ -1,12 +1,20 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { FlightRecorderStore, sanitizeClientText } from "../flight-recorder";
+import { FlightRecorderStore, flightRecorder, sanitizeClientText } from "../flight-recorder";
 import { rankByAdaptiveUsage } from "../adaptive-ranking";
+import {
+  checkAndEmitUndoForDeletePath,
+  clearTrackedAiEntities,
+  emitAiDraftEditDiff,
+  trackAiToolResultEntities,
+} from "../ai-draft-diff";
 
 describe("Client Flight Recorder & Adaptive UI Ranking", () => {
   let store: FlightRecorderStore;
 
   beforeEach(() => {
     store = new FlightRecorderStore();
+    flightRecorder.reset();
+    clearTrackedAiEntities();
   });
 
   it("scrubs tokens, emails, and card numbers before storing breadcrumbs", () => {
@@ -87,5 +95,46 @@ describe("Client Flight Recorder & Adaptive UI Ranking", () => {
     };
     const ranked = rankByAdaptiveUsage(items, usage, now);
     expect(ranked.map((i) => i.id)).toEqual(["bookings", "crm", "commerce"]);
+  });
+
+  it("Wire 5: detects deleting an AI-created entity within 5 minutes and ignores expired or unrelated deletes", () => {
+    const t0 = 1_700_000_000_000;
+    const tracked = trackAiToolResultEntities(
+      "create_invoice",
+      { invoice: { id: "inv_ai_9876" } },
+      { sessionId: "sess_1", variantKey: "standard:v2" },
+      t0,
+    );
+    expect(tracked).toEqual(["inv_ai_9876"]);
+
+    // Negative control: unrelated entity delete does NOT fire undo_within_5m
+    expect(checkAndEmitUndoForDeletePath("/commerce/businesses/b1/invoices/inv_other_111", t0 + 10_000)).toBeNull();
+
+    // Deleting the AI-created entity 90s later fires undo_within_5m
+    const matched = checkAndEmitUndoForDeletePath("/commerce/businesses/b1/invoices/inv_ai_9876", t0 + 90_000);
+    expect(matched?.entityId).toBe("inv_ai_9876");
+    expect(matched?.variantKey).toBe("standard:v2");
+
+    const queued = flightRecorder.drainEventQueue();
+    expect(queued.some((e) => e.eventName === "ai.undo_within_5m")).toBe(true);
+  });
+
+  it("Wire 5: emits draft_approved_no_edit vs draft_edited based on user changes", () => {
+    emitAiDraftEditDiff({
+      module: "commerce",
+      draftText: "Invoice total: TTD 500",
+      finalText: "Invoice total: TTD 500",
+    });
+    emitAiDraftEditDiff({
+      module: "commerce",
+      draftText: "Invoice total: USD 500",
+      finalText: "Invoice total: TTD 500 + 12.5% VAT",
+    });
+
+    const queued = flightRecorder.drainEventQueue();
+    expect(queued.map((e) => e.eventName)).toEqual([
+      "ai.draft_approved_no_edit",
+      "ai.draft_edited",
+    ]);
   });
 });

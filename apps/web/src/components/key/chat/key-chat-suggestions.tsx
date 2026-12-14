@@ -1,9 +1,14 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useKeyChat } from "./key-chat-store";
+import {
+  rankByAdaptiveUsage,
+  readUsageMap,
+  recordModuleLaunch,
+} from "@/lib/telemetry/adaptive-ranking";
 import type { KeyChatMode } from "./types";
 
 interface Suggestion {
@@ -68,10 +73,16 @@ interface KeyChatSuggestionsProps {
 export function KeyChatSuggestions({ onSelect, className }: KeyChatSuggestionsProps) {
   const { chatMode, status } = useKeyChat();
   const isLoading = status === "streaming" || status === "loading";
+  const [usageMap, setUsageMap] = useState(() => readUsageMap());
 
   const suggestions = useMemo(() => {
-    return SUGGESTIONS[chatMode ?? "general"] ?? SUGGESTIONS.general;
-  }, [chatMode]);
+    const mode = chatMode ?? "general";
+    const base = SUGGESTIONS[mode] ?? SUGGESTIONS.general;
+    return rankByAdaptiveUsage(
+      base.map((s) => ({ ...s, id: `suggestion:${mode}:${s.id}` })),
+      usageMap,
+    );
+  }, [chatMode, usageMap]);
 
   return (
     <div className={cn("flex flex-wrap gap-2", className)}>
@@ -82,7 +93,10 @@ export function KeyChatSuggestions({ onSelect, className }: KeyChatSuggestionsPr
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: index * 0.05, duration: 0.2 }}
           disabled={isLoading}
-          onClick={() => onSelect(suggestion.prompt)}
+          onClick={() => {
+            setUsageMap(recordModuleLaunch(suggestion.id, suggestion.label));
+            onSelect(suggestion.prompt);
+          }}
           className={cn(
             "rounded-full border border-border/40 bg-card/60 px-3 py-1.5 text-[11px] font-medium text-foreground",
             "transition-colors hover:bg-card hover:border-border/60 hover:shadow-sm",

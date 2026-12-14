@@ -272,6 +272,46 @@ describe('Compounding Self-Improvement Engine (Server Sensory, Ledger, Proposals
         }),
       );
     });
+
+    it('Wire 5 & 4: mirrors structural BusinessEvents into ProductEvent and emits shadow-replay sweep requests', async () => {
+      const createEvent = vi.fn().mockResolvedValue({ id: 'pe_1' });
+      const emit = vi.fn();
+      const prisma = { client: { productEvent: { create: createEvent } } } as any;
+      const service = new CompoundingIntelligenceService(prisma, { emit } as any);
+
+      await service.onBusinessEventPersisted({
+        businessId: 'biz_1',
+        userId: 'u_1',
+        module: 'invoice',
+        eventName: 'invoice.create',
+        entityType: 'invoice',
+        entityId: 'inv_42',
+        source: 'web',
+      });
+      // Negative control: unknown.* events must be skipped
+      await service.onBusinessEventPersisted({
+        businessId: 'biz_1',
+        eventName: 'unknown.create',
+      });
+
+      expect(createEvent).toHaveBeenCalledTimes(1);
+      expect(createEvent).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({
+            businessId: 'biz_1',
+            eventName: 'invoice.create',
+            entityId: 'inv_42',
+          }),
+        }),
+      );
+
+      const res = service.requestShadowReplaySweep('biz_1');
+      expect(res.triggered).toBe(true);
+      expect(emit).toHaveBeenCalledWith(
+        'compounding.shadow_replay.requested',
+        expect.objectContaining({ businessId: 'biz_1' }),
+      );
+    });
   });
 
   describe('CrossTenantPriorsService (k-Anonymity Privacy Gate)', () => {

@@ -457,6 +457,47 @@ export class CompoundingIntelligenceService {
     await this.attributeBusinessOutcome(payload.businessId, 'commerce', 'quote_accepted', 0.9, payload.quoteId);
   }
 
+  /**
+   * Wire 5: Automatically mirror structural domain mutations (e.g. `invoice.create`,
+   * `contact.create`, `booking.create`) into `ProductEvent` so the N-gram Manual
+   * Workflow Miner discovers repeated multi-step workflows across every module
+   * without per-page manual instrumentation. Zero PII/request bodies stored.
+   */
+  @OnEvent('business_event.persisted')
+  async onBusinessEventPersisted(payload: {
+    businessId?: string;
+    userId?: string | null;
+    module?: string;
+    eventName?: string;
+    entityType?: string;
+    entityId?: string;
+    source?: string;
+  }): Promise<void> {
+    if (!payload?.businessId || !payload.eventName) return;
+    if (!/^[a-z][a-z0-9_.-]{2,64}$/i.test(payload.eventName)) return;
+    if (payload.eventName.startsWith('unknown.')) return;
+    try {
+      await this.prisma.client.productEvent.create({
+        data: {
+          businessId: payload.businessId,
+          userId: payload.userId ?? null,
+          sessionId: payload.userId ? `actor_${payload.userId}` : null,
+          eventName: payload.eventName.toLowerCase(),
+          module: (payload.module ?? payload.entityType ?? 'app').toLowerCase(),
+          entityType: payload.entityType ?? null,
+          entityId: payload.entityId && payload.entityId !== 'unknown' ? payload.entityId : null,
+          properties: {
+            source: payload.source ?? 'business_event_bridge',
+          },
+        },
+      });
+    } catch (err) {
+      this.logger.debug(
+        `[onBusinessEventPersisted] Skipped mirror (${payload.eventName}): ${err instanceof Error ? err.message : String(err)}`,
+      );
+    }
+  }
+
   async attributeBusinessOutcome(
     businessId: string,
     domain: string,
@@ -511,5 +552,18 @@ export class CompoundingIntelligenceService {
       );
       return { attributedCount: 0 };
     }
+  }
+
+  requestShadowReplaySweep(businessId: string): {
+    triggered: boolean;
+    businessId: string;
+    requestedAt: string;
+  } {
+    const requestedAt = new Date().toISOString();
+    this.events?.emit('compounding.shadow_replay.requested', {
+      businessId,
+      requestedAt,
+    });
+    return { triggered: true, businessId, requestedAt };
   }
 }

@@ -333,3 +333,10 @@ export async function fetchCrossTenantPriors(businessId: string, windowDays = 30
     `/analytics/businesses/${encodeURIComponent(businessId)}/compounding/priors?windowDays=${windowDays}`,
   );
 }
+
+export async function triggerShadowReplaySweep(businessId: string) {
+  return apiPost<{ triggered: boolean; businessId: string; requestedAt: string }>({
+    path: `/analytics/businesses/${encodeURIComponent(businessId)}/compounding/shadow-replay`,
+    body: {},
+  });
+}

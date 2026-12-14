@@ -14,6 +14,7 @@ import { fetchWithRetry, providerUnavailableCode, type ProviderUnavailableCode }
 import { refreshAccessToken } from "./workspace";
 import { unsendableRequest } from "./api/_defaults";
 import { flightRecorder } from "./telemetry/flight-recorder";
+import { checkAndEmitUndoForDeletePath } from "./telemetry/ai-draft-diff";
 
 // One-shot reachability check: the first time a network error is observed
 // against API_BASE, log a single loud warning so the developer knows the
@@ -384,6 +385,7 @@ export async function apiDelete<T>(path: string, body?: unknown): Promise<ApiRes
     });
     const data: unknown = await res.json().catch(() => null);
     if (!res.ok) return handleErrorResponse<T>(data, res.statusText, res.status, path);
+    checkAndEmitUndoForDeletePath(path);
     return { data: data as T, error: null };
   } catch (error: unknown) {
     warnUnreachable(error);

@@ -32,6 +32,7 @@
     "test:verify-up": "node --test scripts/tests/verify-up-body.spec.mjs scripts/tests/verify-up-shell.spec.mjs",
     "test:deploy": "node --test scripts/tests/deploy-sh.spec.mjs scripts/tests/deploy-by-key.spec.mjs",
     "monitor:uptime": "bash scripts/uptime-monitor.sh",
+    "os:friction-packets": "node scripts/os/friction-to-packets.mjs",
     "start:prod": "bash scripts/start-prod.sh"
   },
   "devDependencies": {

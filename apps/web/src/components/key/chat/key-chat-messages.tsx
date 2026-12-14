@@ -67,6 +67,7 @@ export function KeyChatMessages({ onConfirmAction, onCardAdvance }: KeyChatMessa
           messageId: assistantMsg.id,
           query: prevUser?.content,
           actualResponse: assistantMsg.content,
+          variantKey: assistantMsg.variantKey,
         });
         break;
       }
@@ -114,6 +115,7 @@ export function KeyChatMessages({ onConfirmAction, onCardAdvance }: KeyChatMessa
         rating: signalType === "copy" ? 5 : 1,
         context: {
           sessionId: sessionId ?? undefined,
+          variantKey: message.variantKey,
           query: precedingPrompt?.slice(0, 400),
           actualResponse: message.content?.slice(0, 600),
         },

@@ -14,6 +14,7 @@ import { DnaConstellation } from "./dna-constellation";
 import { GenomeActionFeed } from "./genome-action-feed";
 import { GenomeMemoryStrip } from "./genome-memory-strip";
 import { GenomeChatFloat } from "./genome-chat-float";
+import { LearnedProposalsCard } from "@/components/intelligence/learned-proposals-card";
 import { useSwipeTabs } from "@/hooks/use-swipe-tabs";
 
 const TABS = [
@@ -116,6 +117,7 @@ export function GenomeHubShell() {
               className="space-y-5"
             >
               <GenomeHero genome={genome} onDnaClick={() => handleTabChange("dna")} />
+              <LearnedProposalsCard />
               <GenomeActionFeed compact />
               <GenomeMemoryStrip compact />
             </motion.div>
@@ -142,6 +144,7 @@ export function GenomeHubShell() {
               transition={{ duration: 0.2 }}
               className="space-y-5"
             >
+              <LearnedProposalsCard />
               <GenomeActionFeed />
             </motion.div>
           )}

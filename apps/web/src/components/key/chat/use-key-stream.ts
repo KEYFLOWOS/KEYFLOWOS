@@ -44,6 +44,7 @@ export interface FlowStreamChunk {
     data?: Record<string, unknown>;
   };
   sessionId?: string;
+  variantKey?: string;
   usage?: {
     promptTokens: number;
     completionTokens: number;

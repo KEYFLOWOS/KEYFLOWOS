@@ -234,5 +234,132 @@ describe('KEY Cortex Implicit Learning, Thompson Bandit & Shadow-Replay Eval Gat
         data: { enabled: false },
       });
     });
+
+    it('Wire 1 & 3: formats approved/learned ValueConstraints into live KEY prompt while excluding dismissed rules', async () => {
+      const {
+        formatLearnedPreferencesBlock,
+        loadLearnedPreferencesBlock,
+        selectActivePromptVariantForBusiness,
+      } = await import('./learned-preferences-prompt');
+
+      const block = formatLearnedPreferencesBlock([
+        {
+          valueKey: 'currency_default:TTD',
+          weight: 0.9,
+          evidenceCount: 4,
+          source: 'compounding_approved',
+          examples: ['Default quotes and invoices to TTD.'],
+        },
+        {
+          valueKey: 'tone:dismissed',
+          weight: 0.95,
+          evidenceCount: 5,
+          source: 'compounding_dismissed',
+          examples: ['Should NEVER appear'],
+        },
+        {
+          valueKey: 'low_conf',
+          weight: 0.3,
+          evidenceCount: 1,
+          source: 'implicit_edit_diff',
+          examples: ['Below threshold'],
+        },
+      ]);
+
+      expect(block).toContain('=== LEARNED BUSINESS PREFERENCES ===');
+      expect(block).toContain('[APPROVED] Default quotes and invoices to TTD.');
+      expect(block).not.toContain('Should NEVER appear');
+      expect(block).not.toContain('Below threshold');
+
+      const prismaMock = {
+        valueConstraint: {
+          findMany: vi.fn().mockResolvedValue([
+            {
+              valueKey: 'tax_default:VAT:12.5',
+              weight: 0.85,
+              evidenceCount: 3,
+              source: 'compounding_approved',
+              examples: ['Apply 12.5% VAT by default.'],
+            },
+          ]),
+        },
+        promptVariant: {
+          findMany: vi.fn().mockResolvedValue([
+            { id: 'v1', variantKey: 'standard', promptTemplate: 'Base', wins: 1, losses: 19, enabled: true },
+            { id: 'v2', variantKey: 'standard:v2', promptTemplate: 'Grounded', wins: 22, losses: 1, enabled: true },
+          ]),
+        },
+      };
+
+      const loaded = await loadLearnedPreferencesBlock(prismaMock, 'biz_1');
+      expect(loaded).toContain('Apply 12.5% VAT by default.');
+
+      const selected = await selectActivePromptVariantForBusiness(
+        prismaMock,
+        'biz_1',
+        'standard',
+        makeSeededRng(77),
+      );
+      expect(selected?.variantKey).toBe('standard:v2');
+      expect(selected?.promptTemplate).toBe('Grounded');
+    });
+
+    it('Wire 4: KeyCortexReflectionService.runShadowReplayAndCanarySweep rolls back regressing canary and promotes passing candidate', async () => {
+      const { KeyCortexReflectionService } = await import('./key-cortex-reflection.service');
+      const checkCanaryRollback = vi.fn().mockResolvedValue({
+        checked: true,
+        rolledBack: true,
+        trials: 12,
+        winRate: 0.4,
+        baselineWinRate: 0.7,
+        reason: 'Regressed',
+      });
+      const evaluateAndPromoteVariant = vi.fn().mockResolvedValue({
+        approved: true,
+        promoted: true,
+        reasons: [],
+        memoryLeaks: 0,
+        baselineScore: 0.8,
+        candidateScore: 1.0,
+        scoreDelta: 0.2,
+        regressedCaseIds: [],
+      });
+
+      const prisma = {
+        client: {
+          promptVariant: {
+            findMany: vi.fn().mockResolvedValue([
+              { variantKey: 'standard', promptTemplate: 'Reply.', selectionRate: 0.9, wins: 14, losses: 6 },
+              { variantKey: 'standard:canary', promptTemplate: 'Old canary', selectionRate: 0.1, wins: 4, losses: 8 },
+            ]),
+          },
+          aiQualitySignal: {
+            findMany: vi.fn().mockResolvedValue([
+              { context: { candidateEvalFixture: { id: 'f1', expectedCorrection: 'Use TTD' } } },
+              { context: { candidateEvalFixture: { id: 'f2', expectedCorrection: 'Add 12.5% VAT' } } },
+            ]),
+          },
+          valueConstraint: { findMany: vi.fn().mockResolvedValue([]) },
+        },
+      } as any;
+
+      const reflection = new KeyCortexReflectionService(
+        prisma,
+        {} as any,
+        {} as any,
+        {} as any,
+        {} as any,
+        undefined,
+        { checkCanaryRollback, evaluateAndPromoteVariant } as any,
+      );
+
+      const summary = await reflection.runShadowReplayAndCanarySweep('biz_1');
+      expect(summary.ran).toBe(true);
+      expect(summary.canariesChecked).toBe(1);
+      expect(summary.rolledBack).toBe(1);
+      expect(summary.promoted).toBe(true);
+      expect(checkCanaryRollback).toHaveBeenCalledWith('biz_1', 'standard:canary', 0.7);
+      expect(evaluateAndPromoteVariant).toHaveBeenCalledTimes(1);
+    });
   });
 });

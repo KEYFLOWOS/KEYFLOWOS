@@ -221,4 +221,10 @@ export class ProductAnalyticsController {
       windowDays: windowDays ? parseInt(windowDays, 10) : undefined,
     });
   }
+
+  @Post('compounding/shadow-replay')
+  @RequireModuleScope('settings', 'write')
+  async triggerShadowReplay(@Param('businessId') businessId: string) {
+    return this.compounding.requestShadowReplaySweep(businessId);
+  }
 }

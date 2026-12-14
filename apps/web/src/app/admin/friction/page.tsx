@@ -14,6 +14,7 @@ import {
 import {
   fetchCrossTenantPriors,
   fetchFrictionLedger,
+  triggerShadowReplaySweep,
   updateFrictionStatus,
   type CrossTenantPriorsReport,
   type FrictionCluster,
@@ -56,6 +57,8 @@ export default function AdminFrictionPage() {
   const [loading, setLoading] = useState<boolean>(true);
   const [copiedFp, setCopiedFp] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [runningReplay, setRunningReplay] = useState<boolean>(false);
+  const [replayNotice, setReplayNotice] = useState<string | null>(null);
 
   useEffect(() => {
     setBusinessId(getStoredBusinessId() ?? "");
@@ -96,6 +99,19 @@ export default function AdminFrictionPage() {
     window.setTimeout(() => setCopiedFp(null), 1500);
   };
 
+  const handleRunShadowReplay = async () => {
+    if (!businessId || runningReplay) return;
+    setRunningReplay(true);
+    setReplayNotice(null);
+    const res = await triggerShadowReplaySweep(businessId);
+    setRunningReplay(false);
+    setReplayNotice(
+      res.error
+        ? `Shadow replay failed: ${res.error}`
+        : "Shadow-replay eval & canary rollback sweep triggered.",
+    );
+  };
+
   const metrics = ledger?.metrics;
 
   return (
@@ -114,7 +130,7 @@ export default function AdminFrictionPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <select
             value={windowDays}
             onChange={(e) => setWindowDays(Number(e.target.value))}
@@ -125,6 +141,16 @@ export default function AdminFrictionPage() {
             <option value={14}>Last 14 days</option>
             <option value={30}>Last 30 days</option>
           </select>
+
+          <button
+            type="button"
+            disabled={!businessId || runningReplay}
+            onClick={() => void handleRunShadowReplay()}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-violet-500/40 bg-violet-500/15 px-3 py-2 text-xs font-medium text-violet-300 hover:bg-violet-500/25 disabled:opacity-50"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            {runningReplay ? "Running Sweep..." : "Run Shadow Replay"}
+          </button>
 
           <button
             type="button"
@@ -146,6 +172,12 @@ export default function AdminFrictionPage() {
           </button>
         </div>
       </div>
+
+      {replayNotice && (
+        <div className="rounded-2xl border border-violet-500/30 bg-violet-500/10 px-4 py-2.5 text-xs text-violet-200">
+          {replayNotice}
+        </div>
+      )}
 
       {!businessId && (
         <div className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
