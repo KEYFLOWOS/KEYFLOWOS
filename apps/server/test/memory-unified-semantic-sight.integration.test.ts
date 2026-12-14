@@ -443,18 +443,20 @@ describe('MEM-UNIFIED-SEMANTIC-SIGHT (D-257, D-234, D-100): the unified memory r
       expect(fact && summary, 'premise: a fact row and a visible summary row exist').toBeTruthy();
       const copy = await db.aiMemoryEmbedding.findFirst({ where: { businessId: ID.biz, sourceType: 'temporal_memory', sourceId: summary.id }, select: { content: true } });
       expect(copy, 'premise: the summary was embedded').toBeTruthy();
-      // A second copy of the summary (visible to the owner) whose own metadata names the fact's copy, another visible source.
+      // MEM-TEMPORAL-EMBED-DEDUP (LC-D56 Lens 1): Storing an updated temporal_memory copy for the same sourceId
+      // atomically replaces the prior copy (1 row, carrying the forged metadata), and retrieval still overrides
+      // semanticSource with the row's canonical (sourceType, sourceId).
       const forged = { sourceType: 'memory', sourceId: fact.id };
       await semantic.store({
         businessId: ID.biz, content: copy.content, sourceType: 'temporal_memory', sourceId: summary.id,
         metadata: { [SEMANTIC_SOURCE_METADATA_KEY]: forged },
       });
       const stored = await db.aiMemoryEmbedding.findMany({ where: { businessId: ID.biz, sourceType: 'temporal_memory', sourceId: summary.id }, select: { metadata: true } });
-      expect(stored, 'premise: two copies of the summary').toHaveLength(2);
-      expect(stored.some((r: any) => (r.metadata as any)?.[SEMANTIC_SOURCE_METADATA_KEY]?.sourceId === fact.id), 'premise: the forged key is stored on a copy').toBe(true);
+      expect(stored, 'premise: deduplicated single copy of the summary').toHaveLength(1);
+      expect(stored.some((r: any) => (r.metadata as any)?.[SEMANTIC_SOURCE_METADATA_KEY]?.sourceId === fact.id), 'premise: the forged key is stored on the copy').toBe(true);
       const owner = await unified.retrieveContext(ID.biz, { query: QUERY, limit: 50, userId: ID.owner, semanticSight: await ownerSight() });
       const hits = owner.filter((f: any) => f.sourceType === 'ai_memory_embedding' && f.content === copy.content);
-      expect(hits, 'both copies are served to the owner').toHaveLength(2);
+      expect(hits, 'deduplicated copy is served to the owner').toHaveLength(1);
       for (const hit of hits) expect(hit.metadata[SEMANTIC_SOURCE_METADATA_KEY]).toEqual({ sourceType: 'temporal_memory', sourceId: summary.id });
     } finally {
       await clearMemory();
