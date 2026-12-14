@@ -34,6 +34,7 @@ import { SectionCard } from "@/components/ui/section-card";
 import { apiGet, apiPost } from "@/lib/api";
 import { fetchAiExecutionLogs, type AiExecutionLogEntry } from "@/lib/client";
 import { fetchAgentConfig, updateAgentConfig, type KeyAgentConfig } from "@/lib/api/key-agent";
+import { DormantFeatureGate } from "@/components/dormant-feature-gate";
 
 interface KeyCommand {
   id: string;
@@ -65,7 +66,7 @@ const LOG_CATEGORY_OPTIONS = ["ALL", "MONEY", "TIME", "PEOPLE", "WORK", "SALES",
 
 const JarvisVoice = dynamic(() => import("../keyflow-command/components/jarvis-voice"), { ssr: false });
 
-export default function KeyWorkerPage() {
+function KeyWorkerPageContent() {
   const router = useRouter();
   const businessId = getStoredBusinessId() ?? "";
   const [showVoice, setShowVoice] = useState(false);
@@ -633,5 +634,13 @@ export default function KeyWorkerPage() {
         </div>
       </div>
     </UnifiedPageShell>
+  );
+}
+
+export default function KeyWorkerPage() {
+  return (
+    <DormantFeatureGate flag="automationPack" moduleKey="key_extras" label="KEY Worker">
+      <KeyWorkerPageContent />
+    </DormantFeatureGate>
   );
 }
