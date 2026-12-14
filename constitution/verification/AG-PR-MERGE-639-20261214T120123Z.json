@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T12:01:23Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 639,
+  "prTitle": "feat(forge,capabilities): LC-D59 KEYFLOWOS Forge Phases 1-2, Studio UI, isolated Sandbox CLI & 11 KEY AI capability tools",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/639",
+  "baseRefName": "main",
+  "headRefName": "lc-d59/forge-phase1-blueprint-compiler-and-studio",
+  "headRefOid": "e1395119d707cd3d4ca062fd52c7fb7689f412de",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
