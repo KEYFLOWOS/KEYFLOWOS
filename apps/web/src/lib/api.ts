@@ -13,6 +13,8 @@ const AI_SUGGEST_URL = process.env.NEXT_PUBLIC_AI_SUGGEST_URL;
 import { fetchWithRetry, providerUnavailableCode, type ProviderUnavailableCode } from "./fetch-with-retry";
 import { refreshAccessToken } from "./workspace";
 import { unsendableRequest } from "./api/_defaults";
+import { flightRecorder } from "./telemetry/flight-recorder";
+import { checkAndEmitUndoForDeletePath } from "./telemetry/ai-draft-diff";
 
 // One-shot reachability check: the first time a network error is observed
 // against API_BASE, log a single loud warning so the developer knows the
@@ -121,6 +123,7 @@ function fetchWithTimeout(
  * on 401 and retries the request once with the new token.
  */
 async function fetchWithRefresh(url: string, init: RequestInit): Promise<Response> {
+  const startedAt = Date.now();
   let res = await fetchWithTimeout(url, init);
   if (res.status === 401) {
     const refreshed = await refreshAccessToken();
@@ -154,6 +157,14 @@ async function fetchWithRefresh(url: string, init: RequestInit): Promise<Respons
       res = await fetchWithTimeout(url, { ...init, headers });
     }
   }
+  const pathPart = url.startsWith(API_BASE) ? url.slice(API_BASE.length) : url;
+  flightRecorder.recordApiCall({
+    method: init.method ?? "GET",
+    path: pathPart,
+    status: res.status,
+    durationMs: Date.now() - startedAt,
+    correlationId: res.headers?.get?.("x-request-id") ?? undefined,
+  });
   return res;
 }
 
@@ -374,6 +385,7 @@ export async function apiDelete<T>(path: string, body?: unknown): Promise<ApiRes
     });
     const data: unknown = await res.json().catch(() => null);
     if (!res.ok) return handleErrorResponse<T>(data, res.statusText, res.status, path);
+    checkAndEmitUndoForDeletePath(path);
     return { data: data as T, error: null };
   } catch (error: unknown) {
     warnUnreachable(error);

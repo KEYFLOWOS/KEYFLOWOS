@@ -61,6 +61,7 @@ import { KeyCortexEventService } from './key-cortex-event.service';
 import { KeyProactiveEngineService } from './key-proactive-engine.service';
 import { TrustExplanationService } from './trust-explanation.service';
 import { KeyCortexLearningService } from './key-cortex-learning.service';
+import { loadLearnedPreferencesBlock } from './learned-preferences-prompt';
 import { KeyCortexSessionService } from './key-cortex-session.service';
 import {
   KeyCortexPromptContextService,
@@ -593,10 +594,21 @@ export class KeyCortexQueryPipelineService {
         // Non-blocking
       }
 
+      const learnedPrefsBlock = await loadLearnedPreferencesBlock(
+        this.prisma?.client,
+        query.businessId,
+      );
+      if (learnedPrefsBlock) {
+        systemPrompt += `\n\n${learnedPrefsBlock}`;
+      }
+
       const detailLevel = this.getCalmModeDetailLevel(session);
       systemPrompt += `\nRespond with ${detailLevel} level of detail.`;
 
       systemPrompt += `\nUse a ${routeDecision.promptVariant} reasoning style.`;
+      if (routeDecision.promptTemplate) {
+        systemPrompt += `\n${routeDecision.promptTemplate}`;
+      }
       if (toneInfo.tone) {
         systemPrompt += `\nAdopt a ${toneInfo.tone} tone.`;
       }
@@ -1334,7 +1346,18 @@ export class KeyCortexQueryPipelineService {
         ? systemPrompt
         : `${systemPrompt}\n\n${structuredInstructions}`;
 
+      const streamLearnedPrefs = await loadLearnedPreferencesBlock(
+        this.prisma?.client,
+        query.businessId,
+      );
+      if (streamLearnedPrefs) {
+        enrichedSystemPrompt += `\n\n${streamLearnedPrefs}`;
+      }
+
       enrichedSystemPrompt += `\nUse a ${routeDecision.promptVariant} reasoning style.`;
+      if (routeDecision.promptTemplate) {
+        enrichedSystemPrompt += `\n${routeDecision.promptTemplate}`;
+      }
       if (toneInfo.tone) {
         enrichedSystemPrompt += `\nAdopt a ${toneInfo.tone} tone.`;
       }

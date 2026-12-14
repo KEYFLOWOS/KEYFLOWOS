@@ -27,6 +27,7 @@ import { useGenomeGate } from "@/hooks/use-genome-gate";
 import { useKeyboardShortcuts, useRouteKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { PageTransition } from "@/components/transitions/page-transition";
 import { KeyboardShortcutsHelp } from "@/components/functional/keyboard-shortcuts-help";
+import { FounderFlightRecorder } from "@/components/functional/founder-flight-recorder";
 import { MobileGestureProvider } from "@/components/functional/mobile-gesture-provider";
 import { TtsProvider } from "@/components/tts";
 import { getCachedBusiness } from "@/lib/workspace";
@@ -168,6 +169,7 @@ function AppLayoutInner({ children }: { children: React.ReactNode }) {
       <PlanLimitDialog planLimit={layout.planLimitHit} onClose={layout.clearPlanLimit} />
       {!isOnboardingRoute && <KeyAgent currentModule={layout.copilotModule} />}
       <KeyboardShortcutsHelp />
+      <FounderFlightRecorder />
       <CelebrationListener />
 
     </div>

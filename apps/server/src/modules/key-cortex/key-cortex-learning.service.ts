@@ -16,7 +16,9 @@ import {
   Inject,
   Optional,
 } from '@nestjs/common';
+import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { Prisma, type PromptVariant } from '@prisma/client';
 import {
@@ -26,6 +28,12 @@ import {
   runCrashIsolatedShadow,
   type MemoryReaderContext,
 } from './memory-class-read-projection';
+import { ValueLearningService } from './value-learning.service';
+import {
+  computeImplicitSignalReward,
+  selectThompsonVariant,
+} from './implicit-signal-learning';
+import { extractAtomicPreference } from '../product-analytics/compounding-intelligence.service';
 
 export type UserResponse = 'accepted' | 'rejected' | 'modified' | 'no_action';
 
@@ -67,6 +75,20 @@ export interface RecordOutcomeInput {
   metadata?: Record<string, unknown>;
 }
 
+export interface RecordImplicitSignalInput {
+  businessId: string;
+  userId?: string;
+  sessionId?: string;
+  commandId?: string;
+  module?: string;
+  signalType: string;
+  variantKey?: string;
+  draftText?: string;
+  finalText?: string;
+  comment?: string;
+  context?: Record<string, unknown>;
+}
+
 export interface AcceptanceRate {
   accepted: number;
   rejected: number;
@@ -84,6 +106,9 @@ export class KeyCortexLearningService {
     @Optional()
     @Inject(AiUsageService)
     private readonly aiUsage?: AiUsageService,
+    @Optional()
+    @Inject(ValueLearningService)
+    private readonly valueLearning?: ValueLearningService,
   ) {}
 
   // ═══════════════════════════════════════════════════════════
@@ -516,35 +541,152 @@ export class KeyCortexLearningService {
   async selectVariant(
     businessId: string,
     variantKey: string,
+    rng: () => number = Math.random,
   ): Promise<PromptVariant | null> {
     try {
-      const variants = await (this.prisma.client as any).promptVariant.findMany({
-        where: { businessId, variantKey, enabled: true },
+      // Support both legacy single-row keys and multi-arm variant families
+      // (e.g., variantKey="standard" matches "standard" and "standard:v2").
+      const variants: PromptVariant[] = await (this.prisma.client as any).promptVariant.findMany({
+        where: {
+          businessId,
+          enabled: true,
+          OR: [
+            { variantKey },
+            { variantKey: { startsWith: `${variantKey}:` } },
+          ],
+        },
       });
 
       if (variants.length === 0) return null;
-      if (variants.length === 1) return variants[0];
-
-      // Softmax over win rate with a small epsilon to avoid zero probabilities.
-      const epsilon = 0.01;
-      const scored = variants.map((v: PromptVariant) => {
-        const trials = v.wins + v.losses;
-        const winRate = trials > 0 ? v.wins / trials : 0.5;
-        return { variant: v, score: Math.exp(winRate / (trials + 1) + epsilon) };
-      });
-
-      const total = scored.reduce((sum: number, s: any) => sum + s.score, 0);
-      let random = Math.random() * total;
-      for (const item of scored) {
-        random -= item.score;
-        if (random <= 0) return item.variant;
-      }
-      return scored[scored.length - 1].variant;
+      return selectThompsonVariant(variants, rng);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
       this.logger.warn(`[selectVariant] Failed: ${msg}`);
       return null;
     }
+  }
+
+  // ═══════════════════════════════════════════════════════════
+  // Loop 1 — Real-Time Implicit Behavioral Signal Learning
+  // ═══════════════════════════════════════════════════════════
+
+  @OnEvent('ai.quality_signal.recorded')
+  async onAiQualitySignalRecorded(payload: {
+    businessId?: string;
+    userId?: string;
+    commandId?: string;
+    module?: string;
+    signalType: string;
+    comment?: string;
+    context?: Record<string, unknown>;
+  }): Promise<void> {
+    if (!payload?.businessId) return;
+    const ctx = payload.context ?? {};
+    await runForTenant(payload.businessId, () =>
+      this.recordImplicitSignal({
+        businessId: payload.businessId!,
+        userId: payload.userId,
+        sessionId: typeof ctx.sessionId === 'string' ? ctx.sessionId : payload.commandId,
+        commandId: payload.commandId,
+        module: payload.module,
+        signalType: payload.signalType,
+        variantKey: typeof ctx.variantKey === 'string' ? ctx.variantKey : undefined,
+        draftText: typeof ctx.draftText === 'string' ? ctx.draftText : undefined,
+        finalText: typeof ctx.finalText === 'string' ? ctx.finalText : undefined,
+        comment: payload.comment,
+        context: ctx,
+      }),
+    );
+  }
+
+  async recordImplicitSignal(input: RecordImplicitSignalInput): Promise<{
+    reward: number;
+    userResponse: UserResponse;
+    extractedPreferenceKey: string | null;
+    variantUpdated: boolean;
+  }> {
+    const scored = computeImplicitSignalReward({
+      signalType: input.signalType,
+      draftText: input.draftText,
+      finalText: input.finalText,
+    });
+
+    let variantUpdated = false;
+    if (input.variantKey && scored.variantWin !== null) {
+      await this.recordVariantOutcome(input.businessId, input.variantKey, scored.variantWin);
+      variantUpdated = true;
+    }
+
+    // Extract immediate procedural preference for Loop 1 next-turn adaptation
+    let extractedPreferenceKey: string | null = null;
+    const prefSourceText =
+      input.comment ||
+      input.finalText ||
+      (typeof input.context?.expectedCorrection === 'string'
+        ? input.context.expectedCorrection
+        : undefined);
+
+    if (scored.extractPreference && prefSourceText && this.valueLearning) {
+      const extracted = extractAtomicPreference(prefSourceText);
+      if (extracted) {
+        extractedPreferenceKey = extracted.key;
+        try {
+          await this.valueLearning.observeFeedback({
+            businessId: input.businessId,
+            valueKey: extracted.key,
+            positive: true,
+            source: `implicit_${input.signalType}`,
+            example: extracted.rule,
+            weightDelta: 0.12,
+          });
+        } catch (err: unknown) {
+          this.logger.warn(
+            `[recordImplicitSignal] ValueLearning update failed: ${err instanceof Error ? err.message : String(err)}`,
+          );
+        }
+      }
+    } else if (scored.antiSycophancyPenalty && this.valueLearning) {
+      try {
+        await this.valueLearning.observeFeedback({
+          businessId: input.businessId,
+          valueKey: `action_trust:${input.module ?? 'key'}`,
+          positive: false,
+          source: 'undo_within_5m',
+          example: `User reverted AI action within 5 minutes (${input.commandId ?? 'unknown'})`,
+          weightDelta: 0.18,
+        });
+      } catch (err: unknown) {
+        this.logger.warn(
+          `[recordImplicitSignal] Anti-sycophancy penalty failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+    }
+
+    if (input.sessionId && scored.userResponse !== 'no_action') {
+      await this.recordFeedback({
+        sessionId: input.sessionId,
+        businessId: input.businessId,
+        userId: input.userId,
+        functionId: input.module,
+        userResponse: scored.userResponse,
+        actualOutcome: input.comment ?? input.signalType,
+        metadata: {
+          implicitSignalType: input.signalType,
+          reward: scored.reward,
+          editRatio: scored.editRatio,
+          antiSycophancyPenalty: scored.antiSycophancyPenalty,
+          extractedPreferenceKey,
+          variantKey: input.variantKey,
+        },
+      });
+    }
+
+    return {
+      reward: scored.reward,
+      userResponse: scored.userResponse,
+      extractedPreferenceKey,
+      variantUpdated,
+    };
   }
 
   // ═══════════════════════════════════════════════════════════

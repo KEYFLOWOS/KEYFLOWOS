@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import { ArrowDown, Sparkles } from "lucide-react";
 import { useKeyChat } from "./key-chat-store";
 import { useKeyChatActions } from "./use-key-chat-actions";
@@ -10,6 +10,9 @@ import { KeyChatEmptyState } from "./key-chat-empty-state";
 import { useKeyChatTts } from "./use-key-chat-tts";
 import { Surface } from "@/components/ui-v2/surface";
 import { Button } from "@/components/ui-v2/button";
+import { createAiQualitySignal } from "@/lib/api/product-analytics";
+import { flightRecorder, openFrictionCaptureHud } from "@/lib/telemetry/flight-recorder";
+import { getStoredBusinessId } from "@/lib/workspace";
 import type { OnboardingStep, KeyChatMessage, KeyChatMode } from "./types";
 
 interface KeyChatMessagesProps {
@@ -25,7 +28,7 @@ function isGrouped(prev: KeyChatMessage | undefined, current: KeyChatMessage) {
 }
 
 export function KeyChatMessages({ onConfirmAction, onCardAdvance }: KeyChatMessagesProps) {
-  const { messages, status, error, setError } = useKeyChat();
+  const { messages, status, error, setError, activeSessionId: sessionId } = useKeyChat();
   const { sendMessage } = useKeyChatActions();
   useKeyChatTts();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -49,6 +52,28 @@ export function KeyChatMessages({ onConfirmAction, onCardAdvance }: KeyChatMessa
     }
   }, [messages, isAtBottom]);
 
+  // Keep Flight Recorder synced with the latest completed KEY assistant turn
+  useEffect(() => {
+    if (isStreaming || messages.length === 0) return;
+    for (let i = messages.length - 1; i >= 0; i--) {
+      if (messages[i].role === "assistant" && messages[i].content) {
+        const assistantMsg = messages[i];
+        const prevUser = messages
+          .slice(0, i)
+          .reverse()
+          .find((m) => m.role === "user");
+        flightRecorder.recordAiTurn({
+          sessionId: sessionId ?? undefined,
+          messageId: assistantMsg.id,
+          query: prevUser?.content,
+          actualResponse: assistantMsg.content,
+          variantKey: assistantMsg.variantKey,
+        });
+        break;
+      }
+    }
+  }, [messages, isStreaming, sessionId]);
+
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -63,9 +88,46 @@ export function KeyChatMessages({ onConfirmAction, onCardAdvance }: KeyChatMessa
     return () => el.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const findPrecedingUserPrompt = useCallback(
+    (assistantIndex: number): string | undefined => {
+      for (let i = assistantIndex - 1; i >= 0; i--) {
+        if (messages[i]?.role === "user" && messages[i].content) {
+          return messages[i].content;
+        }
+      }
+      return undefined;
+    },
+    [messages],
+  );
+
+  const emitImplicitChatSignal = useCallback(
+    (
+      signalType: "copy" | "regenerate",
+      message: KeyChatMessage,
+      precedingPrompt?: string,
+    ) => {
+      const businessId = getStoredBusinessId();
+      if (!businessId) return;
+      void createAiQualitySignal(businessId, {
+        commandId: message.id,
+        module: "key",
+        signalType,
+        rating: signalType === "copy" ? 5 : 1,
+        context: {
+          sessionId: sessionId ?? undefined,
+          variantKey: message.variantKey,
+          query: precedingPrompt?.slice(0, 400),
+          actualResponse: message.content?.slice(0, 600),
+        },
+      });
+    },
+    [sessionId],
+  );
+
   const grouped = useMemo(() => {
     return messages.map((message, index) => ({
       message,
+      index,
       grouped: isGrouped(messages[index - 1], message),
       isLast: index === messages.length - 1,
     }));
@@ -122,21 +184,51 @@ export function KeyChatMessages({ onConfirmAction, onCardAdvance }: KeyChatMessa
               </div>
             )}
 
-            {grouped.map(({ message, grouped, isLast }) => (
-              <KeyMessageBubble
-                key={message.id}
-                message={message}
-                isGrouped={grouped}
-                isStreaming={isStreaming && isLast && message.role === "assistant"}
-              >
-                <KeyMessageRenderer
+            {grouped.map(({ message, index, grouped, isLast }) => {
+              const prevPrompt =
+                message.role === "assistant" ? findPrecedingUserPrompt(index) : undefined;
+              return (
+                <KeyMessageBubble
+                  key={message.id}
                   message={message}
+                  isGrouped={grouped}
                   isStreaming={isStreaming && isLast && message.role === "assistant"}
-                  onConfirm={onConfirmAction}
-                  onCardAdvance={onCardAdvance}
-                />
-              </KeyMessageBubble>
-            ))}
+                  onCopy={
+                    message.role === "assistant"
+                      ? () => emitImplicitChatSignal("copy", message, prevPrompt)
+                      : undefined
+                  }
+                  onRegenerate={
+                    message.role === "assistant" && prevPrompt && !isStreaming
+                      ? () => {
+                          emitImplicitChatSignal("regenerate", message, prevPrompt);
+                          void sendMessage(prevPrompt);
+                        }
+                      : undefined
+                  }
+                  onFlagWrong={
+                    message.role === "assistant" && !isStreaming
+                      ? () => {
+                          flightRecorder.recordAiTurn({
+                            sessionId: sessionId ?? undefined,
+                            messageId: message.id,
+                            query: prevPrompt,
+                            actualResponse: message.content,
+                          });
+                          openFrictionCaptureHud({ category: "ai_wrong" });
+                        }
+                      : undefined
+                  }
+                >
+                  <KeyMessageRenderer
+                    message={message}
+                    isStreaming={isStreaming && isLast && message.role === "assistant"}
+                    onConfirm={onConfirmAction}
+                    onCardAdvance={onCardAdvance}
+                  />
+                </KeyMessageBubble>
+              );
+            })}
             <div ref={endRef} className="h-4 shrink-0" />
           </div>
         )}

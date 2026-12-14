@@ -71,6 +71,8 @@ export interface KeyChatMessage {
   cognition?: KeyCognitionPhase[];
   /** Set while the pipeline is still running, so the trace can animate. */
   cognitionActive?: boolean;
+  /** Active PromptVariant key selected by Thompson Sampling for this assistant turn. */
+  variantKey?: string;
   /** Calibrated confidence and reasoning mode, once synthesis completes. */
   cognitionSummary?: {
     reasoningMode: string;

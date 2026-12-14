@@ -66,7 +66,7 @@ import { BusinessGraphService } from './business-graph.service';
 import { PlannerService } from './planner.service';
 import { getOpenAiToolDefinitions, getToolByName, isReadOnlyTool, RiskLevel, ToolFamily, wrapToolResult, FlowTool, CORTEX_TOOL_BRIDGE, isCortexBridgedTool, PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS } from './flow-tool-registry';
 import { KeyCortexToolRegistryService } from '../key-cortex/key-cortex-tool-registry.service';
-import { classifyActionIntent } from '../key-cortex/action-intent';
+import { classifyActionIntent } from '../key-cortex/action-intent'; import { loadLearnedPreferencesBlock, selectActivePromptVariantForBusiness } from '../key-cortex/learned-preferences-prompt';
 import { KEY_SYSTEM_ACTOR_ID } from '../../core/auth/system-actor';
 import { RetryableConflictException } from '../../core/utils/retryable-conflict';
 import { TransactionalEmailService } from '../notifications/transactional-email.service';
@@ -503,7 +503,7 @@ export interface FlowStreamChunk {
   triage?: { tier: string; score: number; arousal: number; reason: string };
   /** Progress while KEY is deliberating. Observational — nothing branches on it. */
   thinking?: { label: string; step: number; of: number };
-  sessionId?: string;
+  sessionId?: string; variantKey?: string;
   usage?: {
     promptTokens: number;
     completionTokens: number;
@@ -2670,7 +2670,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     assistantPendingConfirmations: PendingConfirmation[] | undefined,
     usage: { promptTokens: number; completionTokens: number; totalTokens: number; creditsUsed: number },
     /** Owner of the conversation, so the session it persists is private to them. */
-    userId?: string,
+    userId?: string, variantKey?: string,
   ): AsyncGenerator<FlowStreamChunk> {
     const sessionMessages: FlowMessage[] = [...conversationHistory];
     if (message.trim() || attachments?.length) {
@@ -2698,7 +2698,7 @@ export class FlowOrchestratorService implements OnModuleInit {
     // passed while the main path went unchecked.
     void this.enforceDoNotSay(businessId, String(assistantContent ?? ''));
     yield { type: 'usage', usage };
-    yield { type: 'done', sessionId };
+    yield { type: 'done', sessionId, ...(variantKey ? { variantKey } : {}) };
   }
 
   /**
@@ -2947,7 +2947,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server);
+    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; }
 
     const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
@@ -3481,7 +3481,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server);
+    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } }
 
     const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
@@ -3594,7 +3594,7 @@ ${triage.standingContext}`;
         ).catch(() => undefined);
         void this.enforceDoNotSay(businessId, deliberation.text);
 
-        yield { type: 'done', sessionId: effectiveSessionId };
+        yield { type: 'done', sessionId: effectiveSessionId, ...(activeVariantKey ? { variantKey: activeVariantKey } : {}) };
         return;
       }
     }
@@ -3700,7 +3700,7 @@ ${triage.standingContext}`;
           undefined,
           undefined,
           usage,
-          userId,
+          userId, activeVariantKey,
         );
         return;
       }
@@ -3949,7 +3949,7 @@ ${triage.standingContext}`;
         toolResults,
         undefined,
         usage,
-        userId,
+        userId, activeVariantKey,
       );
     } catch (error: any) {
       this.logger.error(`Flow stream chat error: ${(error as Error).message}`);
