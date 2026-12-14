@@ -198,7 +198,7 @@ export class CaptureFrictionPacketDto {
   source?: 'founder_hud' | 'auto_detector' | 'user_feedback';
 }
 
-export class UpdateFrictionStatusDto {
+export class TransitionFrictionStatusDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(40)

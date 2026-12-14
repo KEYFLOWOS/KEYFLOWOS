@@ -279,19 +279,26 @@ describe('Compounding Self-Improvement Engine (Server Sensory, Ledger, Proposals
       const prisma = { client: { productEvent: { create: createEvent } } } as any;
       const service = new CompoundingIntelligenceService(prisma, { emit } as any);
 
-      await service.onBusinessEventPersisted({
+      await service.onBusinessEventCreated({
         businessId: 'biz_1',
-        userId: 'u_1',
-        module: 'invoice',
-        eventName: 'invoice.create',
-        entityType: 'invoice',
-        entityId: 'inv_42',
+        actorId: 'u_1',
+        subjectType: 'invoice',
+        subjectId: 'inv_42',
+        action: 'create',
         source: 'web',
+        metadata: { route: '/commerce/businesses/:businessId/invoices' },
       });
-      // Negative control: unknown.* events must be skipped
-      await service.onBusinessEventPersisted({
+      // Negative controls: unknown.* events and analytics/businesses routes must be skipped
+      await service.onBusinessEventCreated({
         businessId: 'biz_1',
-        eventName: 'unknown.create',
+        subjectType: 'unknown',
+        action: 'create',
+      });
+      await service.onBusinessEventCreated({
+        businessId: 'biz_1',
+        subjectType: 'analytics',
+        action: 'create',
+        metadata: { route: '/analytics/businesses/:businessId/events' },
       });
 
       expect(createEvent).toHaveBeenCalledTimes(1);

@@ -84,12 +84,20 @@ export function deriveModuleFromRoute(route: string): string {
   return segments[0] ?? "app";
 }
 
+let fallbackSessionSeq = 0;
+
 function generateSessionId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return `sess_${crypto.randomUUID().slice(0, 12)}`;
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const bytes = new Uint8Array(6);
+    crypto.getRandomValues(bytes);
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return `sess_${hex}`;
   }
-  return `sess_${Math.random().toString(36).slice(2, 14)}`;
+  fallbackSessionSeq += 1;
+  return `sess_${Date.now().toString(36)}_${fallbackSessionSeq.toString(36)}`;
 }
+
+const ANALYTICS_TELEMETRY_PATH_RE = /\/analytics\/businesses\//;
 
 export class FlightRecorderStore {
   private breadcrumbs: ClientBreadcrumb[] = [];
@@ -100,9 +108,12 @@ export class FlightRecorderStore {
   private latestCorrelationId: string | undefined;
   private latestAiTurn: LastAiTurnContext | undefined;
   private currentRoute = "/";
-  private readonly sessionId: string = generateSessionId();
+  private sessionId: string | null = null;
 
   getSessionId(): string {
+    if (!this.sessionId) {
+      this.sessionId = generateSessionId();
+    }
     return this.sessionId;
   }
 
@@ -135,7 +146,7 @@ export class FlightRecorderStore {
     }
     this.eventQueue.push({
       ...event,
-      sessionId: event.sessionId ?? this.sessionId,
+      sessionId: event.sessionId ?? this.getSessionId(),
       module: event.module ?? deriveModuleFromRoute(this.currentRoute),
     });
   }
@@ -206,7 +217,7 @@ export class FlightRecorderStore {
     nowMs = Date.now(),
   ): void {
     // Prevent telemetry recursion on analytics/friction endpoints
-    if (input.path.includes("/analytics/businesses/")) return;
+    if (ANALYTICS_TELEMETRY_PATH_RE.test(input.path)) return;
 
     const cleanPath = normalizeClientRoute(input.path);
     if (input.correlationId) {
@@ -384,7 +395,7 @@ export class FlightRecorderStore {
       capturedAt: new Date(nowMs).toISOString(),
       route: this.currentRoute,
       module: deriveModuleFromRoute(this.currentRoute),
-      sessionId: this.sessionId,
+      sessionId: this.getSessionId(),
       latestCorrelationId: this.latestCorrelationId,
       latestAiTurn: this.latestAiTurn,
       viewport,

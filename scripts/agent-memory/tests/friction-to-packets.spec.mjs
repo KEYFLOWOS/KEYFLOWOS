@@ -8,7 +8,7 @@ import {
   loadPacketsFromDir,
   parseFrictionPacketYaml,
   renderExecutionPacketDraft,
-} from './friction-to-packets.mjs';
+} from '../../os/friction-to-packets.mjs';
 
 describe('scripts/os/friction-to-packets.mjs', () => {
   it('parses YAML packets, clusters by fingerprint, ranks by priority, and renders Execution Packet drafts', () => {

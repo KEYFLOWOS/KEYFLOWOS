@@ -2947,7 +2947,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma.client, businessId), selectActivePromptVariantForBusiness(this.prisma.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; }
+    systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) systemPrompt += `\n\n${pv.promptTemplate}`; }
 
     const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },
@@ -3481,7 +3481,7 @@ ${triage.standingContext}`;
 
     // Join the two halves of perception: what KEY sensed, not just what it was
     // told. Graded by the thalamus so a greeting pays nothing for it.
-    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma.client, businessId), selectActivePromptVariantForBusiness(this.prisma.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } }
+    let activeVariantKey: string | undefined; systemPrompt += await this.buildPerceptionSection(businessId, message, triage?.tier, userId, server); if (userId || server) { const [lp, pv] = await Promise.all([loadLearnedPreferencesBlock(this.prisma?.client, businessId), selectActivePromptVariantForBusiness(this.prisma?.client, businessId, 'standard')]); if (lp) systemPrompt += `\n\n${lp}`; if (pv?.promptTemplate) { systemPrompt += `\n\n${pv.promptTemplate}`; activeVariantKey = pv.variantKey; } }
 
     const messages: GatewayMessage[] = [
       { role: 'system', content: withEvidenceDiscipline(systemPrompt) },

@@ -29,7 +29,7 @@ export function LearnedProposalsCard({
 }: LearnedProposalsCardProps) {
   const businessId = propBusinessId ?? getStoredBusinessId() ?? "";
   const [proposals, setProposals] = useState<CompoundingProposal[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState<boolean>(() => Boolean(businessId));
   const [busyId, setBusyId] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
@@ -45,8 +45,17 @@ export function LearnedProposalsCard({
   }, [businessId, windowDays]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    void fetchCompoundingProposals(businessId, windowDays).then((res) => {
+      if (cancelled) return;
+      if (res.data) setProposals(res.data);
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, windowDays]);
 
   const handleApprove = async (proposal: CompoundingProposal) => {
     if (!businessId || busyId) return;

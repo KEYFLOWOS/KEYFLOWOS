@@ -23,7 +23,7 @@ import {
   IngestAnalyticsEventsBatchDto,
   RecordQualitySignalDto,
   SubmitProductFeedbackDto,
-  UpdateFrictionStatusDto,
+  TransitionFrictionStatusDto,
 } from './dto/product-analytics.dto';
 
 @Controller('analytics/businesses/:businessId')
@@ -167,7 +167,7 @@ export class ProductAnalyticsController {
   async updateFrictionStatus(
     @Param('businessId') businessId: string,
     @Param('id') id: string,
-    @Body() body: UpdateFrictionStatusDto,
+    @Body() body: TransitionFrictionStatusDto,
   ) {
     return this.frictionLedger.updateFrictionStatus(businessId, id, body.status, {
       resolvedCommitSha: body.resolvedCommitSha,

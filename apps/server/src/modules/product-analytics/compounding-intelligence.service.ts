@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { Injectable, Inject, Logger, Optional } from '@nestjs/common';
 import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { FRICTION_EVENT_NAMES, sanitizeTelemetryText } from './friction-ledger.service';
 
 export type ProposalKind = 'learned_preference' | 'workflow_automation';
@@ -442,19 +443,25 @@ export class CompoundingIntelligenceService {
   @OnEvent('invoice.paid')
   async onInvoicePaid(payload: { businessId?: string; invoiceId?: string; amount?: number }) {
     if (!payload?.businessId) return;
-    await this.attributeBusinessOutcome(payload.businessId, 'finance', 'invoice_paid', 0.95, payload.invoiceId);
+    await runForTenant(payload.businessId, () =>
+      this.attributeBusinessOutcome(payload.businessId!, 'finance', 'invoice_paid', 0.95, payload.invoiceId),
+    );
   }
 
   @OnEvent('booking.completed')
   async onBookingCompleted(payload: { businessId?: string; bookingId?: string }) {
     if (!payload?.businessId) return;
-    await this.attributeBusinessOutcome(payload.businessId, 'bookings', 'booking_completed', 0.85, payload.bookingId);
+    await runForTenant(payload.businessId, () =>
+      this.attributeBusinessOutcome(payload.businessId!, 'bookings', 'booking_completed', 0.85, payload.bookingId),
+    );
   }
 
   @OnEvent('quote.accepted')
   async onQuoteAccepted(payload: { businessId?: string; quoteId?: string }) {
     if (!payload?.businessId) return;
-    await this.attributeBusinessOutcome(payload.businessId, 'commerce', 'quote_accepted', 0.9, payload.quoteId);
+    await runForTenant(payload.businessId, () =>
+      this.attributeBusinessOutcome(payload.businessId!, 'commerce', 'quote_accepted', 0.9, payload.quoteId),
+    );
   }
 
   /**
@@ -463,37 +470,52 @@ export class CompoundingIntelligenceService {
    * Workflow Miner discovers repeated multi-step workflows across every module
    * without per-page manual instrumentation. Zero PII/request bodies stored.
    */
-  @OnEvent('business_event.persisted')
-  async onBusinessEventPersisted(payload: {
+  @OnEvent('business_event.created')
+  async onBusinessEventCreated(payload: {
     businessId?: string;
+    actorId?: string | null;
     userId?: string | null;
-    module?: string;
-    eventName?: string;
-    entityType?: string;
-    entityId?: string;
+    eventType?: string;
+    subjectType?: string;
+    subjectId?: string;
+    action?: string;
     source?: string;
+    metadata?: Record<string, unknown>;
   }): Promise<void> {
-    if (!payload?.businessId || !payload.eventName) return;
-    if (!/^[a-z][a-z0-9_.-]{2,64}$/i.test(payload.eventName)) return;
-    if (payload.eventName.startsWith('unknown.')) return;
+    if (!payload?.businessId) return;
+    const route = typeof payload.metadata?.route === 'string' ? payload.metadata.route : '';
+    if (route.includes('analytics/businesses')) return;
+
+    const subjectType = (payload.subjectType ?? '').trim();
+    const action = (payload.action ?? '').trim().toLowerCase();
+    const eventName =
+      subjectType && action
+        ? `${subjectType}.${action}`
+        : (payload.eventType ?? '').trim().toLowerCase();
+    if (!eventName || !/^[a-z][a-z0-9_.-]{2,64}$/i.test(eventName)) return;
+    if (eventName.startsWith('unknown.')) return;
+
+    const userId = payload.userId ?? payload.actorId ?? null;
     try {
-      await this.prisma.client.productEvent.create({
-        data: {
-          businessId: payload.businessId,
-          userId: payload.userId ?? null,
-          sessionId: payload.userId ? `actor_${payload.userId}` : null,
-          eventName: payload.eventName.toLowerCase(),
-          module: (payload.module ?? payload.entityType ?? 'app').toLowerCase(),
-          entityType: payload.entityType ?? null,
-          entityId: payload.entityId && payload.entityId !== 'unknown' ? payload.entityId : null,
-          properties: {
-            source: payload.source ?? 'business_event_bridge',
+      await runForTenant(payload.businessId, () =>
+        this.prisma.client.productEvent.create({
+          data: {
+            businessId: payload.businessId!,
+            userId,
+            sessionId: userId ? `actor_${userId}` : null,
+            eventName: eventName.toLowerCase(),
+            module: (subjectType || 'app').toLowerCase(),
+            entityType: subjectType || null,
+            entityId: payload.subjectId && payload.subjectId !== 'unknown' ? payload.subjectId : null,
+            properties: {
+              source: payload.source ?? 'business_event_bridge',
+            },
           },
-        },
-      });
+        }),
+      );
     } catch (err) {
       this.logger.debug(
-        `[onBusinessEventPersisted] Skipped mirror (${payload.eventName}): ${err instanceof Error ? err.message : String(err)}`,
+        `[onBusinessEventCreated] Skipped mirror (${eventName}): ${err instanceof Error ? err.message : String(err)}`,
       );
     }
   }

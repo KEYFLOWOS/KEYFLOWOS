@@ -247,7 +247,7 @@ export function FounderFlightRecorder() {
 
   return (
     <div
-      className="fixed inset-0 z-[95] flex items-start justify-center bg-black/50 backdrop-blur-xs pt-16 px-4"
+      className="fixed inset-0 z-[var(--kf-z-key-panel)] flex items-start justify-center bg-black/50 backdrop-blur-xs pt-16 px-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}

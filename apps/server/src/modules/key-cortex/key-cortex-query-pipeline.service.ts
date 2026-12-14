@@ -595,7 +595,7 @@ export class KeyCortexQueryPipelineService {
       }
 
       const learnedPrefsBlock = await loadLearnedPreferencesBlock(
-        this.prisma.client,
+        this.prisma?.client,
         query.businessId,
       );
       if (learnedPrefsBlock) {
@@ -1347,7 +1347,7 @@ export class KeyCortexQueryPipelineService {
         : `${systemPrompt}\n\n${structuredInstructions}`;
 
       const streamLearnedPrefs = await loadLearnedPreferencesBlock(
-        this.prisma.client,
+        this.prisma?.client,
         query.businessId,
       );
       if (streamLearnedPrefs) {

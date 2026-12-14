@@ -50,19 +50,17 @@ function buildPacketMarkdown(cluster: FrictionCluster): string {
 }
 
 export default function AdminFrictionPage() {
-  const [businessId, setBusinessId] = useState<string>("");
+  const [businessId] = useState<string>(() =>
+    typeof window !== "undefined" ? (getStoredBusinessId() ?? "") : "",
+  );
   const [windowDays, setWindowDays] = useState<number>(14);
   const [ledger, setLedger] = useState<FrictionLedgerData | null>(null);
   const [priors, setPriors] = useState<CrossTenantPriorsReport | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(() => Boolean(businessId));
   const [copiedFp, setCopiedFp] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [runningReplay, setRunningReplay] = useState<boolean>(false);
   const [replayNotice, setReplayNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    setBusinessId(getStoredBusinessId() ?? "");
-  }, []);
 
   const loadData = useCallback(async () => {
     if (!businessId) {
@@ -80,8 +78,21 @@ export default function AdminFrictionPage() {
   }, [businessId, windowDays]);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    if (!businessId) return;
+    let cancelled = false;
+    void Promise.all([
+      fetchFrictionLedger(businessId, { windowDays, limit: 50 }),
+      fetchCrossTenantPriors(businessId, 30),
+    ]).then(([ledgerRes, priorsRes]) => {
+      if (cancelled) return;
+      if (ledgerRes.data) setLedger(ledgerRes.data);
+      if (priorsRes.data) setPriors(priorsRes.data);
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, windowDays]);
 
   const handleStatusChange = async (cluster: FrictionCluster, status: FrictionStatus) => {
     if (!businessId || !cluster.latestFeedbackId) return;

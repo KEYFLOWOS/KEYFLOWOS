@@ -18,6 +18,7 @@ import {
 } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runForTenant } from '../../core/tenant/tenant-context';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { Prisma, type PromptVariant } from '@prisma/client';
 import {
@@ -581,19 +582,21 @@ export class KeyCortexLearningService {
   }): Promise<void> {
     if (!payload?.businessId) return;
     const ctx = payload.context ?? {};
-    await this.recordImplicitSignal({
-      businessId: payload.businessId,
-      userId: payload.userId,
-      sessionId: typeof ctx.sessionId === 'string' ? ctx.sessionId : payload.commandId,
-      commandId: payload.commandId,
-      module: payload.module,
-      signalType: payload.signalType,
-      variantKey: typeof ctx.variantKey === 'string' ? ctx.variantKey : undefined,
-      draftText: typeof ctx.draftText === 'string' ? ctx.draftText : undefined,
-      finalText: typeof ctx.finalText === 'string' ? ctx.finalText : undefined,
-      comment: payload.comment,
-      context: ctx,
-    });
+    await runForTenant(payload.businessId, () =>
+      this.recordImplicitSignal({
+        businessId: payload.businessId!,
+        userId: payload.userId,
+        sessionId: typeof ctx.sessionId === 'string' ? ctx.sessionId : payload.commandId,
+        commandId: payload.commandId,
+        module: payload.module,
+        signalType: payload.signalType,
+        variantKey: typeof ctx.variantKey === 'string' ? ctx.variantKey : undefined,
+        draftText: typeof ctx.draftText === 'string' ? ctx.draftText : undefined,
+        finalText: typeof ctx.finalText === 'string' ? ctx.finalText : undefined,
+        comment: payload.comment,
+        context: ctx,
+      }),
+    );
   }
 
   async recordImplicitSignal(input: RecordImplicitSignalInput): Promise<{

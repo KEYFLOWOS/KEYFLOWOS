@@ -4,9 +4,7 @@ import {
   ExecutionContext,
   CallHandler,
   Inject,
-  Optional,
 } from '@nestjs/common';
-import { EventEmitter2 } from '@nestjs/event-emitter';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { ResilientEmitterService } from './resilient-emitter.service';
@@ -182,7 +180,6 @@ export class BusinessEventInterceptor implements NestInterceptor {
   constructor(
     @Inject(ResilientEmitterService) private readonly resilient: ResilientEmitterService,
     @Inject(Reflector) private readonly reflector: Reflector,
-    @Optional() private readonly events?: EventEmitter2,
   ) {}
 
   intercept(context: ExecutionContext, next: CallHandler): Observable<any> {
@@ -227,15 +224,14 @@ export class BusinessEventInterceptor implements NestInterceptor {
           const claim = claimOf(req);
           if (claim && !(await claim())) return;
           const after = this.safeSnapshot(response);
-          const resolvedSubjectId = rule
-            ? (rule.subjectId(response) ?? 'unknown')
-            : this.extractSubjectId(response, req.params);
           await this.resilient.emit({
             businessId,
             eventType: `${subjectType}.${action}`,
             subjectType,
             // A rule names its subject; never fall back to a path id of another entity.
-            subjectId: resolvedSubjectId,
+            subjectId: rule
+              ? (rule.subjectId(response) ?? 'unknown')
+              : this.extractSubjectId(response, req.params),
             actorType,
             actorId,
             action: action.toLowerCase(),
@@ -255,18 +251,6 @@ export class BusinessEventInterceptor implements NestInterceptor {
                 : {}),
             },
           });
-
-          if (!routePath.includes('analytics/businesses')) {
-            this.events?.emit('business_event.persisted', {
-              businessId,
-              userId: req.user?.id ?? null,
-              module: subjectType,
-              eventName: `${subjectType}.${action.toLowerCase()}`,
-              entityType: subjectType,
-              entityId: resolvedSubjectId,
-              source,
-            });
-          }
         } catch {
           // Never fail the request because logging failed
         }
