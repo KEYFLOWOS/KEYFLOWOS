@@ -50,25 +50,47 @@ export function IndustryCapabilitiesPanel({ businessId }: { businessId: string |
   const [probeResult, setProbeResult] = useState<NonPhiCheckResult | null>(null);
   const [probing, setProbing] = useState(false);
 
+  const fetchArchetypes = useCallback(async () => {
+    if (!businessId) return null;
+    const res = await apiGet<ArchetypesResponse>(
+      `/businesses/${businessId}/reusable-capabilities/archetypes`
+    );
+    if (res.error) throw new Error(res.error);
+    return res.data ?? null;
+  }, [businessId]);
+
   const load = useCallback(async () => {
     if (!businessId) return;
     setLoading(true);
     try {
-      const res = await apiGet<ArchetypesResponse>(
-        `/businesses/${businessId}/reusable-capabilities/archetypes`
-      );
-      if (res.error) throw new Error(res.error);
-      if (res.data) setData(res.data);
+      const next = await fetchArchetypes();
+      if (next) setData(next);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Failed to load industry capabilities");
     } finally {
       setLoading(false);
     }
-  }, [businessId]);
+  }, [businessId, fetchArchetypes]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (!businessId) return;
+    let cancelled = false;
+    fetchArchetypes()
+      .then((next) => {
+        if (!cancelled && next) setData(next);
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          toast.error(err instanceof Error ? err.message : "Failed to load industry capabilities");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [businessId, fetchArchetypes]);
 
   const handleActivate = async (packId: string) => {
     if (!businessId) return;
