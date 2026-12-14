@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T06:10:06Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 610,
+  "prTitle": "feat(ops): Spacecraft Safe Mode (KEY_SAFE_MODE) + /admin/ops runtime posture proprioception (L4-P5 / LC-D56)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/610",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/spacecraft-safe-mode-and-ops-posture",
+  "headRefOid": "aa8224ffe6a65428f5cae023af02a508598ba666",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
