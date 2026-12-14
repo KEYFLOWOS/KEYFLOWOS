@@ -1,4 +1,5 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
 import { PrismaService } from '../../core/prisma/prisma.service';
@@ -32,10 +33,26 @@ interface MetaMessagingEvent {
   message?: MetaMessagingMessage;
 }
 
+interface MetaCommentChangeValue {
+  id?: string;
+  comment_id?: string;
+  post_id?: string;
+  media?: { id?: string };
+  from?: { id?: string; username?: string; name?: string };
+  text?: string;
+  message?: string;
+}
+
+interface MetaChangeEvent {
+  field?: string;
+  value?: MetaCommentChangeValue;
+}
+
 interface MetaEntry {
   id?: string;
   time?: number;
   messaging?: MetaMessagingEvent[];
+  changes?: MetaChangeEvent[];
 }
 
 interface MetaWebhookBody {
@@ -51,6 +68,7 @@ export class MetaSocialIngestionService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
+    @Optional() @Inject(EventEmitter2) private readonly events?: EventEmitter2,
   ) {}
 
   async receiveInbound(
@@ -62,7 +80,7 @@ export class MetaSocialIngestionService {
       throw new Error('Unrecognized Meta social webhook payload');
     }
 
-    const { channel, senderId, senderName, text, externalMessageId, receivedAt, provider, isLegacy } = parsed;
+    const { channel, senderId, senderName, text, externalMessageId, receivedAt, provider, isLegacy, eventType, postId } = parsed;
 
     if (!senderId) {
       throw new Error('Missing sender id');
@@ -128,6 +146,21 @@ export class MetaSocialIngestionService {
       metadata: { provider, rawPayload },
     });
 
+    // M-Wave 5: Bridge inbound Meta comments & DMs into ViralConversionLoopService via event bus
+    if (this.events && text) {
+      this.events.emit('social.inbound_engagement', {
+        businessId,
+        platform: channel === KEY_INBOX_CHANNELS.INSTAGRAM_DM ? 'INSTAGRAM' : 'FACEBOOK',
+        eventType,
+        externalEventId: externalMessageId ?? message.id,
+        postId: postId ?? null,
+        senderId,
+        senderName: senderName ?? null,
+        text,
+        contactId: resolved.contactId || null,
+      });
+    }
+
     return {
       contactId: resolved.contactId,
       isNew: resolved.isNew,
@@ -147,6 +180,8 @@ export class MetaSocialIngestionService {
     receivedAt: Date;
     provider: 'meta';
     isLegacy: boolean;
+    eventType: 'COMMENT' | 'DM';
+    postId?: string;
     attachments?: MetaMessagingMessage['attachments'];
   } | null {
     const payload = rawPayload as MetaWebhookBody & LegacyDmBody;
@@ -168,10 +203,11 @@ export class MetaSocialIngestionService {
         receivedAt: new Date(),
         provider: 'meta',
         isLegacy: true,
+        eventType: 'DM',
       };
     }
 
-    // Real Meta Graph webhook shape (page / instagram).
+    // Real Meta Graph webhook shape (page / instagram DM or Comment changes).
     if (Array.isArray(payload.entry) && payload.entry.length > 0) {
       const object = (payload.object ?? '').toLowerCase();
       const channel = object === 'instagram' ? KEY_INBOX_CHANNELS.INSTAGRAM_DM : KEY_INBOX_CHANNELS.FACEBOOK_MESSENGER;
@@ -188,7 +224,31 @@ export class MetaSocialIngestionService {
           receivedAt: event.timestamp ? new Date(event.timestamp) : new Date(),
           provider: 'meta',
           isLegacy: false,
+          eventType: 'DM',
           attachments: message.attachments,
+        };
+      }
+
+      // Meta Graph Comment webhook (Instagram comments / Facebook page feed comments)
+      const change = payload.entry[0]?.changes?.[0];
+      const changeVal = change?.value;
+      if (
+        change &&
+        (change.field === 'comments' || change.field === 'feed') &&
+        changeVal?.from?.id &&
+        (changeVal.text || changeVal.message)
+      ) {
+        return {
+          channel,
+          senderId: changeVal.from.id,
+          senderName: changeVal.from.name ?? changeVal.from.username,
+          text: changeVal.text ?? changeVal.message,
+          externalMessageId: changeVal.comment_id ?? changeVal.id,
+          receivedAt: payload.entry[0]?.time ? new Date(payload.entry[0].time * 1000) : new Date(),
+          provider: 'meta',
+          isLegacy: false,
+          eventType: 'COMMENT',
+          postId: changeVal.media?.id ?? changeVal.post_id,
         };
       }
     }
