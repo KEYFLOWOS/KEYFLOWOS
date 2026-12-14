@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { resolveV1AppLink } from '@keyflow/shared';
 import { FLOW_TOOLS, type FlowTool } from '../ai/flow-tool-registry';
 
 /**
@@ -122,7 +123,7 @@ export class CapabilityContractService {
       executionMode: executionModeFor(tool),
       idempotency: idempotencyFor(tool),
       family: tool.family,
-      manualEquivalentRoute: tool.manualEquivalentRoute,
+      manualEquivalentRoute: resolveV1AppLink(tool.manualEquivalentRoute),
       changedEntities: tool.changedEntities ?? [],
     };
   }

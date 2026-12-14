@@ -31,9 +31,9 @@ describe('all three domains are reachable', () => {
   });
 
   it('each points at its own screen', () => {
-    for (const t of named('contracts_')) expect(t.manualEquivalentRoute).toBe('/app/commerce');
+    for (const t of named('contracts_')) expect(t.manualEquivalentRoute).toBe('/app/contracts');
     for (const t of named('reports_')) expect(t.manualEquivalentRoute).toBe('/app/reports');
-    for (const t of named('goals_')) expect(t.manualEquivalentRoute).toBe('/app/command-center');
+    for (const t of named('goals_')) expect(t.manualEquivalentRoute).toBe('/app/goals');
   });
 });
 

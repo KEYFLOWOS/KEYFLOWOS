@@ -410,7 +410,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     parameters: {
       type: 'object',
       properties: {
@@ -470,7 +470,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     parameters: {
       type: 'object',
       properties: {
@@ -501,7 +501,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     parameters: {
       type: 'object',
       properties: {
@@ -591,7 +591,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     parameters: {
       type: 'object',
       properties: {
@@ -625,7 +625,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     changedEntities: ['contactTask'],
     parameters: {
       type: 'object',
@@ -657,7 +657,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['contactTask'],
     followOnSuggestions: ['fetch_client_health'],
     parameters: {
@@ -753,7 +753,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['emailCampaign'],
     followOnSuggestions: ['marketing_list_campaigns'],
     parameters: {
@@ -785,7 +785,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['contactNote', 'activity'],
     parameters: {
       type: 'object',
@@ -851,7 +851,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 4 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['automation'],
     parameters: {
       type: 'object',
@@ -1088,7 +1088,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     parameters: {
       type: 'object',
       properties: {
@@ -1118,7 +1118,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     parameters: {
       type: 'object',
       properties: { dealId: { type: 'string', description: 'Deal id' } },
@@ -1136,7 +1136,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Pipeline stages', fields: { stages: { type: 'array', description: 'Stage records in position order' } } },
   },
@@ -1150,7 +1150,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     parameters: {
       type: 'object',
       properties: {
@@ -1170,7 +1170,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Velocity report', fields: { report: { type: 'object', description: 'Stage timings and bottlenecks' } } },
   },
@@ -1184,7 +1184,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     changedEntities: ['deal'],
     parameters: {
       type: 'object',
@@ -1214,7 +1214,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     changedEntities: ['deal'],
     parameters: {
       type: 'object',
@@ -1241,7 +1241,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     changedEntities: ['deal'],
     parameters: {
       type: 'object',
@@ -1263,7 +1263,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     changedEntities: ['deal'],
     parameters: {
       type: 'object',
@@ -1286,7 +1286,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     changedEntities: ['deal'],
     parameters: {
       type: 'object',
@@ -1309,7 +1309,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     changedEntities: ['deal'],
     parameters: {
       type: 'object',
@@ -1864,7 +1864,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     parameters: {
       type: 'object',
       properties: {
@@ -1887,7 +1887,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     parameters: {
       type: 'object',
       properties: { contractId: { type: 'string', description: 'Contract id' } },
@@ -1905,7 +1905,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Contract stats', fields: { stats: { type: 'object', description: 'Counts, values and renewal pipeline' } } },
   },
@@ -1919,7 +1919,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     changedEntities: ['contract'],
     parameters: {
       type: 'object',
@@ -1950,7 +1950,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     changedEntities: ['contract'],
     parameters: {
       type: 'object',
@@ -1978,7 +1978,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     changedEntities: ['contractAlert'],
     parameters: {
       type: 'object',
@@ -1997,7 +1997,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     changedEntities: ['contract'],
     parameters: {
       type: 'object',
@@ -2054,7 +2054,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/goals',
     parameters: {
       type: 'object',
       properties: { status: { type: 'string', description: 'Filter by status, e.g. ACTIVE' } },
@@ -2072,7 +2072,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/goals',
     parameters: {
       type: 'object',
       properties: { goalId: { type: 'string', description: 'Goal id' } },
@@ -2090,7 +2090,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/goals',
     changedEntities: ['aiGoal'],
     parameters: {
       type: 'object',
@@ -2114,7 +2114,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/goals',
     changedEntities: ['aiPlan'],
     parameters: {
       type: 'object',
@@ -2133,7 +2133,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/goals',
     changedEntities: ['aiGoal'],
     parameters: {
       type: 'object',
@@ -2528,7 +2528,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['emailCampaign'],
     parameters: {
       type: 'object',
@@ -2552,7 +2552,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 4 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['emailCampaign'],
     parameters: {
       type: 'object',
@@ -2573,7 +2573,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     parameters: {
       type: 'object',
       properties: {},
@@ -2595,7 +2595,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['socialPost'],
     parameters: {
       type: 'object',
@@ -2617,7 +2617,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 4 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['socialPost'],
     parameters: {
       type: 'object',
@@ -2638,7 +2638,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     parameters: {
       type: 'object',
       properties: {},
@@ -2660,7 +2660,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['automation'],
     parameters: {
       type: 'object',
@@ -2688,7 +2688,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     parameters: {
       type: 'object',
       properties: {},
@@ -2706,7 +2706,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['automation'],
     parameters: {
       type: 'object',
@@ -2732,7 +2732,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['autopilotTask', 'invoice'],
     parameters: {
       type: 'object',
@@ -2753,7 +2753,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['autopilotTask', 'contact'],
     parameters: {
       type: 'object',
@@ -2774,7 +2774,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['autopilotTask'],
     parameters: {
       type: 'object',
@@ -2795,7 +2795,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['autopilotTask'],
     parameters: {
       type: 'object',
@@ -2816,7 +2816,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/key-autonomy',
+    manualEquivalentRoute: '/app/automations',
     changedEntities: ['autopilotTask'],
     parameters: {
       type: 'object',
@@ -2841,7 +2841,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     parameters: {
       type: 'object',
       properties: {
@@ -2862,7 +2862,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     parameters: {
       type: 'object',
       properties: {
@@ -2883,7 +2883,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     changedEntities: ['projectTask'],
     parameters: {
       type: 'object',
@@ -2907,7 +2907,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     changedEntities: ['projectTask'],
     parameters: {
       type: 'object',
@@ -3026,7 +3026,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/community',
     parameters: {
       type: 'object',
       properties: {
@@ -3050,7 +3050,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketplace',
     parameters: {
       type: 'object',
       properties: {
@@ -3071,7 +3071,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketplace',
     parameters: {
       type: 'object',
       properties: {
@@ -3168,7 +3168,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/seo',
     parameters: { type: 'object', properties: { businessId: { type: 'string', description: 'The business ID' } }, required: ['businessId'] },
     outputSchema: {
       type: 'object',
@@ -3192,7 +3192,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/seo',
     parameters: {
       type: 'object',
       properties: {
@@ -3213,7 +3213,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/seo',
     parameters: {
       type: 'object',
       properties: {
@@ -3234,7 +3234,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/seo',
     parameters: { type: 'object', properties: { businessId: { type: 'string', description: 'The business ID' } }, required: ['businessId'] },
     outputSchema: { type: 'object', description: 'Content gap analysis', fields: { gaps: { type: 'array', description: 'Ranked content opportunities' } } },
   },
@@ -3248,7 +3248,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/seo',
     parameters: { type: 'object', properties: { businessId: { type: 'string', description: 'The business ID' } }, required: ['businessId'] },
     outputSchema: {
       type: 'object',
@@ -3270,7 +3270,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/seo',
     changedEntities: ['seoPage', 'seoIssue'],
     parameters: { type: 'object', properties: { businessId: { type: 'string', description: 'The business ID' } }, required: ['businessId'] },
     outputSchema: { type: 'object', description: 'Sync result', fields: { synced: { type: 'number', description: 'Pages synced' } } },
@@ -3285,7 +3285,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/seo',
     changedEntities: ['seoPage', 'seoIssue'],
     parameters: {
       type: 'object',
@@ -3310,7 +3310,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/seo',
     changedEntities: ['contentBrief'],
     followOnSuggestions: ['fetch_content_briefs'],
     parameters: {
@@ -3339,7 +3339,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     parameters: {
       type: 'object',
       properties: {
@@ -3360,7 +3360,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     parameters: {
       type: 'object',
       properties: {
@@ -3380,7 +3380,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     changedEntities: ['contentRequest'],
     parameters: {
       type: 'object',
@@ -3408,7 +3408,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     changedEntities: ['contentRequest'],
     parameters: {
       type: 'object',
@@ -3430,7 +3430,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     changedEntities: ['contentRequest'],
     parameters: {
       type: 'object',
@@ -3453,7 +3453,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     changedEntities: ['contentRequest'],
     parameters: {
       type: 'object',
@@ -3475,7 +3475,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     changedEntities: ['contentRequest', 'contentDeliveryPackage'],
     parameters: {
       type: 'object',
@@ -3498,7 +3498,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     changedEntities: ['contentRequest', 'contentDeliveryPackage'],
     parameters: {
       type: 'object',
@@ -3523,7 +3523,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/call-tasks',
     parameters: {
       type: 'object',
       properties: {
@@ -3546,7 +3546,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/call-tasks',
     changedEntities: ['callLog'],
     parameters: {
       type: 'object',
@@ -3571,7 +3571,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/call-tasks',
     changedEntities: ['callLog'],
     parameters: {
       type: 'object',
@@ -3595,7 +3595,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/call-tasks',
     changedEntities: ['callLog'],
     parameters: {
       type: 'object',
@@ -3627,7 +3627,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/call-tasks',
     changedEntities: ['contactTask'],
     parameters: {
       type: 'object',
@@ -3656,7 +3656,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/compliance',
+    manualEquivalentRoute: '/app/evidence',
     parameters: {
       type: 'object',
       properties: {
@@ -3677,7 +3677,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/settings/compliance',
+    manualEquivalentRoute: '/app/evidence',
     changedEntities: ['evidence'],
     parameters: {
       type: 'object',
@@ -3703,7 +3703,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/settings/compliance',
+    manualEquivalentRoute: '/app/evidence',
     changedEntities: ['evidence'],
     parameters: {
       type: 'object',
@@ -3803,7 +3803,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     changedEntities: [],
     parameters: {
       type: 'object',
@@ -3825,7 +3825,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/content-ops',
     changedEntities: [],
     parameters: {
       type: 'object',
@@ -3928,7 +3928,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/bookings',
+    manualEquivalentRoute: '/app/time-tracking',
     changedEntities: ['timeEntry'],
     parameters: {
       type: 'object',
@@ -3952,7 +3952,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/bookings',
+    manualEquivalentRoute: '/app/time-tracking',
     changedEntities: ['timeEntry'],
     parameters: {
       type: 'object',
@@ -3973,7 +3973,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/bookings',
+    manualEquivalentRoute: '/app/time-tracking',
     changedEntities: ['timeEntry'],
     parameters: {
       type: 'object',
@@ -4005,7 +4005,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/helpdesk',
     parameters: {
       type: 'object',
       properties: {
@@ -4027,7 +4027,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/helpdesk',
     changedEntities: ['supportTicket'],
     parameters: {
       type: 'object',
@@ -4052,7 +4052,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/helpdesk',
     changedEntities: ['supportTicket'],
     parameters: {
       type: 'object',
@@ -4102,7 +4102,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/portal',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: {
       type: 'object',
@@ -4123,7 +4123,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/portal',
     changedEntities: ['portalAccess'],
     parameters: {
       type: 'object',
@@ -4157,7 +4157,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/portal',
     changedEntities: ['portalAccess'],
     parameters: {
       type: 'object',
@@ -4184,7 +4184,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/portal',
     changedEntities: ['portalAccess'],
     parameters: {
       type: 'object',
@@ -4229,7 +4229,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/retainers',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: {
       type: 'object',
@@ -4247,7 +4247,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/retainers',
     parameters: {
       type: 'object',
       properties: { retainerId: { type: 'string', description: 'Retainer agreement ID' } },
@@ -4274,7 +4274,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/retainers',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: {
       type: 'object',
@@ -4297,7 +4297,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/retainers',
     changedEntities: ['retainerAgreement'],
     parameters: {
       type: 'object',
@@ -4334,7 +4334,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/retainers',
     changedEntities: ['retainerAgreement'],
     parameters: {
       type: 'object',
@@ -4371,7 +4371,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/retainers',
     changedEntities: ['retainerPeriod'],
     parameters: {
       type: 'object',
@@ -4405,7 +4405,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/retainers',
     changedEntities: ['retainerPeriod'],
     parameters: {
       type: 'object',
@@ -4455,7 +4455,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/compliance',
+    manualEquivalentRoute: '/app/governance-flow',
     parameters: {
       type: 'object',
       properties: {
@@ -4480,7 +4480,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/compliance',
+    manualEquivalentRoute: '/app/governance-flow',
     parameters: {
       type: 'object',
       properties: { riskId: { type: 'string', description: 'Risk ID' } },
@@ -4508,7 +4508,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/compliance',
+    manualEquivalentRoute: '/app/governance-flow',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: {
       type: 'object',
@@ -4530,7 +4530,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/settings/compliance',
+    manualEquivalentRoute: '/app/governance-flow',
     changedEntities: ['businessRisk'],
     parameters: {
       type: 'object',
@@ -4568,7 +4568,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/settings/compliance',
+    manualEquivalentRoute: '/app/governance-flow',
     changedEntities: ['businessRisk'],
     parameters: {
       type: 'object',
@@ -4631,7 +4631,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     parameters: {
       type: 'object',
       properties: {
@@ -4659,7 +4659,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     parameters: {
       type: 'object',
       properties: { connectionId: { type: 'string', description: 'Supplier connection ID' } },
@@ -4685,7 +4685,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     parameters: {
       type: 'object',
       properties: {
@@ -4821,7 +4821,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/assets',
     parameters: {
       type: 'object',
       properties: {
@@ -4853,7 +4853,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/assets',
     parameters: {
       type: 'object',
       properties: { assetId: { type: 'string', description: 'Asset ID' } },
@@ -4882,7 +4882,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/assets',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: {
       type: 'object',
@@ -4900,7 +4900,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/assets',
     changedEntities: ['asset'],
     parameters: {
       type: 'object',
@@ -4929,7 +4929,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/assets',
     changedEntities: ['asset'],
     parameters: {
       type: 'object',
@@ -4959,7 +4959,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/assets',
     changedEntities: ['asset'],
     parameters: {
       type: 'object',
@@ -4994,7 +4994,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/assets',
     changedEntities: ['asset'],
     parameters: {
       type: 'object',
@@ -5757,7 +5757,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     changedEntities: ['contract'],
     parameters: {
       type: 'object',
@@ -5781,7 +5781,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Contract tags', fields: { tags: { type: 'array', description: 'Tag rows' } } },
   },
@@ -5795,7 +5795,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     changedEntities: ['contractTag'],
     parameters: {
       type: 'object',
@@ -5821,7 +5821,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/helpdesk',
     changedEntities: ['supportTicketMessage', 'supportTicket'],
     parameters: {
       type: 'object',
@@ -5844,7 +5844,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/helpdesk',
     parameters: {
       type: 'object',
       properties: {
@@ -5865,7 +5865,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/helpdesk',
     changedEntities: ['supportTicket'],
     parameters: {
       type: 'object',
@@ -5886,7 +5886,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['message'],
     parameters: {
       type: 'object',
@@ -5910,7 +5910,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/key/chat',
+    manualEquivalentRoute: '/app/key-inbox',
     changedEntities: ['keyInboxMessage'],
     parameters: {
       type: 'object',
@@ -5932,7 +5932,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/key/chat',
+    manualEquivalentRoute: '/app/key-inbox',
     changedEntities: ['keyInboxThread'],
     parameters: {
       type: 'object',
@@ -5959,7 +5959,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     parameters: {
       type: 'object',
       properties: {
@@ -5980,7 +5980,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     changedEntities: ['deal'],
     parameters: {
       type: 'object',
@@ -6006,7 +6006,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/deals',
     changedEntities: ['deal'],
     parameters: {
       type: 'object',
@@ -6093,7 +6093,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Social analytics overview', fields: { overview: { type: 'object', description: 'Aggregated metrics' } } },
   },
@@ -6128,7 +6128,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     parameters: {
       type: 'object',
       properties: {
@@ -6148,7 +6148,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     parameters: {
       type: 'object',
       properties: {
@@ -6168,7 +6168,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/bookings',
+    manualEquivalentRoute: '/app/time-tracking',
     changedEntities: ['timeEntry'],
     parameters: {
       type: 'object',
@@ -6192,7 +6192,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/bookings',
+    manualEquivalentRoute: '/app/time-tracking',
     changedEntities: ['timeEntry'],
     parameters: {
       type: 'object',
@@ -6265,7 +6265,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Pay rates', fields: { rates: { type: 'array', description: 'Rate rows (staff, amount, currency, period type)' } } },
   },
@@ -6279,7 +6279,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/money',
+    manualEquivalentRoute: '/app/payroll',
     changedEntities: ['payRate'],
     parameters: {
       type: 'object',
@@ -6303,7 +6303,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/money',
+    manualEquivalentRoute: '/app/payroll',
     changedEntities: ['payrollRun', 'payrollItem'],
     parameters: {
       type: 'object',
@@ -6367,7 +6367,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/money',
+    manualEquivalentRoute: '/app/payroll',
     changedEntities: ['payrollRun'],
     parameters: {
       type: 'object',
@@ -6388,7 +6388,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/money',
+    manualEquivalentRoute: '/app/payroll',
     changedEntities: ['payrollRun', 'financialTransaction', 'ledgerEntry'],
     parameters: {
       type: 'object',
@@ -6422,7 +6422,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: {
       type: 'object',
       properties: {
@@ -6444,7 +6444,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: {
       type: 'object',
       properties: {
@@ -6465,7 +6465,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/performance',
     changedEntities: ['staffPerformanceSnapshot'],
     parameters: {
       type: 'object',
@@ -6488,7 +6488,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: {
       type: 'object',
       properties: {
@@ -6513,7 +6513,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/sequences',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Sequences list', fields: { sequences: { type: 'array', description: 'Sequence rows' } } },
   },
@@ -6527,7 +6527,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/sequences',
     changedEntities: ['crmSequence'],
     parameters: {
       type: 'object',
@@ -6551,7 +6551,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/sequences',
     changedEntities: ['crmSequenceEnrollment'],
     parameters: {
       type: 'object',
@@ -6573,7 +6573,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/sequences',
     changedEntities: ['crmSequenceEnrollment'],
     parameters: {
       type: 'object',
@@ -6596,7 +6596,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/sequences',
     changedEntities: ['crmSequenceEnrollment'],
     parameters: {
       type: 'object',
@@ -6617,7 +6617,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/crm/contacts',
+    manualEquivalentRoute: '/app/crm/sequences',
     changedEntities: ['crmSequence'],
     parameters: {
       type: 'object',
@@ -6640,7 +6640,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/commerce',
+    manualEquivalentRoute: '/app/contracts',
     changedEntities: ['contract'],
     parameters: {
       type: 'object',
@@ -6666,7 +6666,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     changedEntities: ['projectTask', 'taskAssignment'],
     parameters: {
       type: 'object',
@@ -6692,7 +6692,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     changedEntities: ['projectTask'],
     parameters: {
       type: 'object',
@@ -6793,7 +6793,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['emailCampaign'],
     parameters: {
       type: 'object',
@@ -6818,7 +6818,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/store',
+    manualEquivalentRoute: '/app/marketing',
     changedEntities: ['socialPost'],
     parameters: {
       type: 'object',
@@ -6934,7 +6934,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/key/chat',
+    manualEquivalentRoute: '/app/key-inbox',
     parameters: {
       type: 'object',
       properties: {
@@ -6963,7 +6963,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/key/chat',
+    manualEquivalentRoute: '/app/key-inbox',
     parameters: {
       type: 'object',
       properties: { threadId: { type: 'string', description: 'The thread to read.' } },
@@ -6985,7 +6985,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/key/chat',
+    manualEquivalentRoute: '/app/key-inbox',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: {
       type: 'object',
@@ -7004,7 +7004,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
     changedEntities: ['InboxThread'],
-    manualEquivalentRoute: '/app/key/chat',
+    manualEquivalentRoute: '/app/key-inbox',
     parameters: {
       type: 'object',
       properties: { threadId: { type: 'string', description: 'The thread to mark resolved.' } },
@@ -7043,7 +7043,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: {
       type: 'object',
       properties: {
@@ -7072,7 +7072,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: {
       type: 'object',
@@ -7094,7 +7094,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: {
       type: 'object',
@@ -7115,7 +7115,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: {
       type: 'object',
       properties: {
@@ -7144,7 +7144,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     riskTier: 2 as RiskTier,
     changedEntities: ['TaskAssignment'],
     followOnSuggestions: ['people_workload'],
-    manualEquivalentRoute: '/app/command-center',
+    manualEquivalentRoute: '/app/projects',
     parameters: {
       type: 'object',
       properties: {
@@ -7188,7 +7188,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Procurement requests', fields: { requests: { type: 'array', description: 'Procurement request rows' }, count: { type: 'number', description: 'Total count' } } },
   },
@@ -7202,7 +7202,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     parameters: {
       type: 'object',
       properties: { requestId: { type: 'string', description: 'Procurement request ID' } },
@@ -7220,7 +7220,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement/suppliers',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Active suppliers', fields: { suppliers: { type: 'array', description: 'Supplier connection rows' } } },
   },
@@ -7234,7 +7234,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Procurement stats', fields: { total: { type: 'number', description: 'Total requests' }, byStatus: { type: 'object', description: 'Counts by status' }, pendingApprovals: { type: 'number', description: 'Requests awaiting approval' } } },
   },
@@ -7248,7 +7248,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement/new',
     changedEntities: ['procurementRequest'],
     parameters: {
       type: 'object',
@@ -7271,7 +7271,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     changedEntities: ['procurementRequest'],
     parameters: {
       type: 'object',
@@ -7294,7 +7294,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     changedEntities: ['procurementRequest'],
     parameters: {
       type: 'object',
@@ -7313,7 +7313,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     changedEntities: ['procurementRequest'],
     parameters: {
       type: 'object',
@@ -7335,7 +7335,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     changedEntities: ['procurementRequest', 'purchaseOrder'],
     parameters: {
       type: 'object',
@@ -7354,7 +7354,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     changedEntities: ['procurementRequest'],
     parameters: {
       type: 'object',
@@ -7373,7 +7373,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     changedEntities: ['procurementRequest'],
     parameters: {
       type: 'object',
@@ -7392,7 +7392,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'medium',
     riskTier: 2 as RiskTier,
-    manualEquivalentRoute: '/app/inventory',
+    manualEquivalentRoute: '/app/procurement',
     changedEntities: ['procurementRequest'],
     parameters: {
       type: 'object',
@@ -7420,7 +7420,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Org chart tree', fields: { units: { type: 'array', description: 'All org units' }, rootUnits: { type: 'array', description: 'Top-level org units' } } },
   },
@@ -7434,7 +7434,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Org units', fields: { units: { type: 'array', description: 'Org unit rows' }, count: { type: 'number', description: 'Total count' } } },
   },
@@ -7448,7 +7448,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Job roles', fields: { roles: { type: 'array', description: 'Job role rows' }, count: { type: 'number', description: 'Total count' } } },
   },
@@ -7462,7 +7462,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Staff assignments', fields: { assignments: { type: 'array', description: 'Assignment rows' }, count: { type: 'number', description: 'Total count' } } },
   },
@@ -7476,7 +7476,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: {
       type: 'object',
       properties: {
@@ -7498,7 +7498,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Delegation rules', fields: { rules: { type: 'array', description: 'Delegation rule rows' }, count: { type: 'number', description: 'Total count' } } },
   },
@@ -7512,7 +7512,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'low',
     riskTier: 1 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     parameters: { type: 'object', properties: {}, required: [] },
     outputSchema: { type: 'object', description: 'Structure stats', fields: { unitCount: { type: 'number', description: 'Org unit count' }, roleCount: { type: 'number', description: 'Job role count' }, assignmentCount: { type: 'number', description: 'Active assignment count' }, delegationCount: { type: 'number', description: 'Active delegation rule count' } } },
   },
@@ -7526,7 +7526,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     changedEntities: ['delegationRule'],
     parameters: {
       type: 'object',
@@ -7552,7 +7552,7 @@ export const FLOW_TOOLS: FlowTool[] = [
     contractVersion: 1,
     riskLevel: 'high',
     riskTier: 3 as RiskTier,
-    manualEquivalentRoute: '/app/settings/team',
+    manualEquivalentRoute: '/app/structure',
     changedEntities: ['delegationRule'],
     parameters: {
       type: 'object',
