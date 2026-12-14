@@ -6,7 +6,16 @@ import { DeterministicController } from '../../modules/deterministic/determinist
 @Global()
 @Module({
   controllers: [DeterministicController],
-  providers: [DeterministicRuntimeService, ComputeSidecarClient],
+  providers: [
+    {
+      provide: DeterministicRuntimeService,
+      useFactory: () => new DeterministicRuntimeService(),
+    },
+    {
+      provide: ComputeSidecarClient,
+      useFactory: () => new ComputeSidecarClient(),
+    },
+  ],
   exports: [DeterministicRuntimeService, ComputeSidecarClient],
 })
 export class DeterministicModule {}

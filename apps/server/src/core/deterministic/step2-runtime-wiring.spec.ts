@@ -94,7 +94,7 @@ describe('CCA Step 2 End-to-End Runtime Wiring (HTTP + 5 KEY Tools + /api/admin/
         `${name} missing from CANONICAL_MODULE_TOOLS.revenue`,
       ).toBe('read');
 
-      const compiled = toProviderToolSchema(tool!);
+      const compiled = toProviderToolSchema(tool!, 'openai');
       expect(compiled.strict).toBe(true);
     }
 

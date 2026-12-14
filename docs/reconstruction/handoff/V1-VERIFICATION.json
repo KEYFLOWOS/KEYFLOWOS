@@ -1356,12 +1356,12 @@
   },
   {
    "id": "NAV-B-HIDE",
-   "verdict": "NOT_FOUND",
-   "checked_at_main": "f57b9667d",
-   "checked_on": "2026-12-04",
-   "batch": "STATUS-RECORDED-DELIVERY part 1 (G-ALIAS-5)",
-   "missing": "all of it: named in a commit body only",
-   "note": "G-ALIAS-5 acknowledgement (RND-STATUS-ID-ALIAS P2.6, cross-reference false positive): the bodies of 1c4870d5d (fix, WA-HELPER: '/me/refer (V1.3, NAV-B-HIDE)' as a census exemption) and 254b16a34 (feat, USAGE-COUNT-SCRIPT: 'NAV-B-HIDE(-2)' in a route list) name it; neither delivers it. No commit on main delivers any of its scope; it stays todo."
+   "verdict": "VERIFIED",
+   "checked_at_main": "a4e738b52",
+   "checked_on": "2026-12-14",
+   "batch": "Track 6 post-merge Step 7 verification (PR #603-#606)",
+   "missing": null,
+   "note": "Delivered in PR #603, merge ac9c644e5 (2026-12-14): per-business legacy gate (apps/web/src/lib/api/legacy-modules.ts, dormant-feature-gate.tsx) and Part 1 v1 hidden route layouts (D-152). Verified on origin/main@a4e738b52 by running apps/web Vitest: dormant-feature-gate-legacy.test.tsx (6/6 PASS) and v1-hidden-routes.census.spec.ts (5/5 PASS)."
   },
   {
    "id": "GATE-JOURNEY-RUN",
@@ -1448,6 +1448,42 @@
     "D-399"
    ],
    "note": "Never delivered and never to be: BUILD-MAP-001.md D-394 (owner, 2026-12-02, \"All recommended\") holds the sentence \"`S0-SEC-LANE-DEPLOY` is moot.\" (OQ-S0-SEC-LANE-MOOT; RND-STATUS-ID-ALIAS P2.2). The later rows that cite D-394 were read and neither undoes it: D-397 (Med Domain readiness plan, under the mandate of D-396 and D-394) and D-399 (4) (Sentry DSN only after Sentry is on the D-394 processor list); neither names this packet."
+  },
+  {
+   "id": "NAV-B-HIDE-2",
+   "verdict": "VERIFIED",
+   "checked_at_main": "a4e738b52",
+   "checked_on": "2026-12-14",
+   "batch": "Track 6 post-merge Step 7 verification (PR #603-#606)",
+   "missing": null,
+   "note": "Delivered in PR #604, merge 39482d01d (2026-12-14): Part 2 hidden route families (marketing, projects, contracts, procurement, automation, flow, KEY-extras layouts) and KEY Worker page gate (D-152). Verified on origin/main@a4e738b52 by running apps/web Vitest: v1-hidden-routes-2.census.spec.ts (3/3 PASS)."
+  },
+  {
+   "id": "NAV-B-LINKS",
+   "verdict": "VERIFIED",
+   "checked_at_main": "a4e738b52",
+   "checked_on": "2026-12-14",
+   "batch": "Track 6 post-merge Step 7 verification (PR #603-#606)",
+   "missing": null,
+   "note": "Delivered in PR #605, merge 95f395888 (2026-12-14): shared V1 link map (packages/shared/src/v1-link-map.ts), web resolver (apps/web/src/lib/v1-link-map.ts), and hub-side server emitters remapped off hidden v1+ routes (D-152). Verified on origin/main@a4e738b52 by running apps/web v1-link-map.test.ts (4/4 PASS) and apps/server app-link-census.spec.ts (2/2 PASS, zero hidden /app links emitted)."
+  },
+  {
+   "id": "NAV-B-LINKS-KEY",
+   "verdict": "VERIFIED",
+   "checked_at_main": "a4e738b52",
+   "checked_on": "2026-12-14",
+   "batch": "Track 6 post-merge Step 7 verification (PR #603-#606)",
+   "missing": null,
+   "note": "Delivered in PR #605, merge 95f395888 (2026-12-14): all KEY emitters (capability-map.seed.ts, flow-tool-registry.ts, role-engine.service.ts, chaser.service.ts, workspace-recommendations.service.ts, key-executive-mode, keyflow-command) remapped to canonical V1 routes (D-152). Verified on origin/main@a4e738b52 by running apps/server app-link-census.spec.ts (2/2 PASS, zero hidden /app/... links across all server source files)."
+  },
+  {
+   "id": "MIGRATION-SET-B",
+   "verdict": "VERIFIED",
+   "checked_at_main": "a4e738b52",
+   "checked_on": "2026-12-14",
+   "batch": "Track 6 post-merge Step 7 verification (PR #603-#606)",
+   "missing": null,
+   "note": "Delivered in PR #606, merge 4fabeb7d2 (2026-12-14): synthetic production-like snapshot rehearsal for Migration Set B recorded in docs/DEPLOY_RUNBOOK.md:748 per owner ruling Option A."
   }
  ],
  "g_alias_5_acknowledged": [

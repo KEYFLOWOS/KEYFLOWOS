@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import {
   APPROVAL_STATE_MACHINE,
   BOOKING_STATE_MACHINE,
@@ -116,13 +116,17 @@ export class DeterministicRuntimeService {
   readonly breakers: CircuitBreakerRegistry;
   readonly fairnessLimiter: TokenBucketFairnessLimiter;
 
-  constructor(options?: {
-    readonly clock?: () => number;
-    readonly failureThreshold?: number;
-    readonly cooldownMs?: number;
-    readonly tenantCapacity?: number;
-    readonly tenantRefillPerSecond?: number;
-  }) {
+  constructor(
+    @Optional()
+    @Inject('DETERMINISTIC_RUNTIME_OPTIONS')
+    options?: {
+      readonly clock?: () => number;
+      readonly failureThreshold?: number;
+      readonly cooldownMs?: number;
+      readonly tenantCapacity?: number;
+      readonly tenantRefillPerSecond?: number;
+    },
+  ) {
     this.breakers = new CircuitBreakerRegistry({
       clock: options?.clock,
       failureThreshold: options?.failureThreshold ?? 5,
