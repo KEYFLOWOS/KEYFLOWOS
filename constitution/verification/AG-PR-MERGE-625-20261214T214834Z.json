@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T21:48:34Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 625,
+  "prTitle": "Option B (P1): Product Memory Unification onto Engine E07 (HNSW + tsvector, Hybrid BM25+RRF, Honest Retrieval, memoryScope, Embed Dedup & Durable Consolidation Checkpoint)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/625",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/p1-memory-e07-unification",
+  "headRefOid": "cd414a8fef2dcb499c9ebc4411eefece9ae051f5",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
