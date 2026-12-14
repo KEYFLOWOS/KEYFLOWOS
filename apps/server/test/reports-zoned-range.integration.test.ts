@@ -155,6 +155,8 @@ beforeAll(async () => {
   const { AuthGuard } = await import('../src/core/auth/auth.guard');
   const { BusinessGuard } = await import('../src/core/auth/business.guard');
   const { ModuleScopeGuard } = await import('../src/core/auth/module-scope.guard');
+  const { PlanLimitGuard } = await import('../src/modules/subscriptions/plan-limit.guard');
+  const { SubscriptionsService } = await import('../src/modules/subscriptions/subscriptions.service');
   const { TenantInterceptor } = await import('../src/core/tenant/tenant.interceptor');
   const { ChartOfAccountsSeederService } = await import('../src/modules/finance/chart-of-accounts-seeder.service');
   const { LedgerBalanceService } = await import('../src/modules/finance/ledger-balance.service');
@@ -170,11 +172,12 @@ beforeAll(async () => {
       AuthGuard,
       BusinessGuard,
       ModuleScopeGuard,
+      PlanLimitGuard,
       ChartOfAccountsSeederService,
       LedgerBalanceService,
       LedgerReportingService,
-      // Off the figures these cases read (the cash flow's upcoming-receivables read tolerates a failed read).
-      { provide: ReceivablesService, useValue: {} },
+      ReceivablesService,
+      { provide: SubscriptionsService, useValue: { checkLimit: async () => ({ allowed: true }) } },
       { provide: ReportsService, useValue: {} },
     ],
   }).compile();

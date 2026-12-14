@@ -99,9 +99,10 @@ For F1: wait for the slug link with an auto-retrying locator before the read, ke
   `endOfZonedDay - 1 ms` with `MIN/MAX_POSTGRES_INSTANT_MS` clamp for `9999-12-31`, 400 for impossible calendar days,
   invalid/out-of-range timestamps and array query params without hitting DB, timestamps preserving exact instant, and
   CSV/PDF filenames + dimension PDF headers using requested calendar days across all five range handlers: `pnl`,
-  `cashflow`, `tax-summary`, `revenue-by`, `expense-by`). Proof: unit suite and `apps/server` build green at head;
-  Postgres integration run (`reports-zoned-range.integration.test.ts`) owed on the CI/Postgres runner during wave
-  build; two lens reviews. Respects BUG-029 and FU-LEDGER-ZONED-FROM; no schema change.
+  `cashflow`, `tax-summary`, `revenue-by`, `expense-by`). Proof: unit suite (61/61 across `reports/`, `route-parity-ledger`,
+  `commonjs-compat`), `apps/server` build (`tsc` exit 0), and live PostgreSQL 16 + Redis integration suites
+  (`reports-zoned-range.integration.test.ts` 9/9 + `money-reports.integration.test.ts` 7/7, 0 skipped) green at head;
+  two lens reviews. Respects BUG-029 and FU-LEDGER-ZONED-FROM; no schema change.
 - **FU-E2E-H1-F1-REGRESSION** (web e2e, S, P0). On `pkt/V1-FU-E2E-H1-F1-REGRESSION` at `c2ec4a983`: F1 waits for the
   slug link before reading, final assertions unchanged; H1 adds a today-range P&L check that stays red until the
   server fix merges. It waves after FU-REPORTS-ZONED-RANGE-SERVER.
