@@ -24,6 +24,13 @@ import {
   isModelRetired,
   type ModelLifecycleEntry,
 } from './model-lifecycle-catalog';
+import { assertMechanismSelection } from '@keyflow/shared';
+import {
+  MeteredAiGatewayFacade,
+  type AiCreditMeterPort,
+  type MeteredLlmInvocation,
+  type MeteredLlmResult,
+} from './metered-ai-gateway.facade';
 
 export type AiProvider = 'openai' | 'anthropic' | 'xai' | 'kimi' | 'google' | 'native' | 'opensource';
 
@@ -93,6 +100,8 @@ export interface GatewayRequest {
   model?: string;
   /** Response format hint (e.g. json_object) */
   responseFormat?: { type: string };
+  /** LC-D40a: Optional explicit deterministic-first escalation justification (>= 20 chars). */
+  llmJustification?: string;
   expectedContract?: ContractType;
 }
 
@@ -859,9 +868,31 @@ export class ModelGatewayService {
     return decrypted;
   }
 
+  /**
+   * Centralized LC-D40a / EG-013 / EG-014 metered LLM invocation door.
+   * Enforces deterministic-first justification (`assertMechanismSelection`) and
+   * credit quota verification (`MeteredAiGatewayFacade`) before provider dispatch.
+   */
+  async completeMetered(
+    input: MeteredLlmInvocation<GatewayRequest>,
+    creditMeter: AiCreditMeterPort,
+  ): Promise<MeteredLlmResult<GatewayResponse>> {
+    assertMechanismSelection('MECH:M11', input.llmJustification);
+    const facade = new MeteredAiGatewayFacade<GatewayRequest, GatewayResponse>(
+      { complete: (req) => this.complete({ ...req, llmJustification: input.llmJustification }) },
+      creditMeter,
+    );
+    return facade.invoke(input);
+  }
+
   async complete(request: GatewayRequest): Promise<GatewayResponse> {
     // V1-24 (D-17): KEY_DISABLED refuses before anything is read or called.
     if (keyDisabled()) throw this.keyDisabledRefusal();
+
+    // LC-D40a: if caller passes llmJustification, validate strictly via constitution.ts
+    if (request.llmJustification !== undefined) {
+      assertMechanismSelection('MECH:M11', request.llmJustification);
+    }
 
     if (!this.routingTableLoaded) {
       await this.loadRoutingConfig();

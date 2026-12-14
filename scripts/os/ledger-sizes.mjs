@@ -152,6 +152,8 @@ export const LEDGERS = [
   { name: 'arch.scc_max_size', file: 'scripts/ci/module-dag-baseline.json', property: 'maxSccSize', kind: 'json-number', direction: 'shrink' },
   { name: 'arch.bidirectional_pairs', file: 'scripts/ci/module-dag-baseline.json', property: 'bidirectionalPairs', kind: 'json-number', direction: 'shrink' },
   { name: 'arch.forward_ref_count', file: 'scripts/ci/module-dag-baseline.json', property: 'forwardRefCount', kind: 'json-number', direction: 'shrink' },
+  // Computational Capability Atlas (CCA): proven capability registry may only grow (never drop below 15).
+  { name: 'cca.capabilities', file: 'architecture/cca/CCA-REGISTRY.json', property: 'capabilities', kind: 'json-array', direction: 'grow' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.
