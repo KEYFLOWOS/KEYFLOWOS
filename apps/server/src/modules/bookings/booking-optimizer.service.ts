@@ -5,6 +5,14 @@ import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
 import { BookingCompletedPayload } from '../../core/event-bus/events.types';
 import { readBusinessDayHours } from './business-hours.util';
+import {
+  solveDispatchSchedule,
+  computeDeterministicHealthScore,
+  type DispatchJob,
+  type DispatchWorker,
+  type DispatchScheduleResult,
+  type HealthScoreResult,
+} from '@keyflow/shared';
 
 interface SlotUtilization {
   date: string;
@@ -648,5 +656,30 @@ export class BookingOptimizerService {
     }
 
     return recs;
+  }
+
+  /**
+   * LC-D56 Wave 2D (M06 — Zero-AI Constraint Scheduler):
+   * Deterministically assign dispatch / appointment jobs to available staff
+   * respecting required skills, territories, time windows, and capacity limits.
+   */
+  optimizeDispatchAssignments(
+    workers: DispatchWorker[],
+    jobs: DispatchJob[],
+  ): DispatchScheduleResult {
+    return solveDispatchSchedule(workers, jobs);
+  }
+
+  /**
+   * LC-D56 Wave 2D (M03 — Zero-AI Deterministic Health Scorer):
+   * Compute a bounded 0..100 schedule health score from utilization and no-show rate.
+   */
+  computeScheduleHealthScore(utilizationRate: number, noShowRate: number): HealthScoreResult {
+    const clampedUtil = Math.max(0, Math.min(100, utilizationRate));
+    const attendanceRate = Math.max(0, Math.min(100, 100 - noShowRate));
+    return computeDeterministicHealthScore([
+      { key: 'utilization', score: clampedUtil, weight: 0.55 },
+      { key: 'attendance', score: attendanceRate, weight: 0.45 },
+    ]);
   }
 }
