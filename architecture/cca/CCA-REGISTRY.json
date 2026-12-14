@@ -227,10 +227,10 @@
       "engineId": "E07",
       "mechanism": "MECH:M07",
       "zeroAi": true,
-      "status": "TARGET",
+      "status": "PROVEN",
       "phase": "C",
-      "codePaths": [],
-      "proofPaths": [],
+      "codePaths": ["packages/shared/src/deterministic/hybrid-search.ts"],
+      "proofPaths": ["apps/server/src/core/deterministic/phase-c-engines.spec.ts"],
       "invariants": [
         "INV-SEARCH-01: All graph and vector queries execute under PostgreSQL tenant RLS"
       ],
@@ -245,10 +245,10 @@
       "engineId": "E08",
       "mechanism": "MECH:M01",
       "zeroAi": true,
-      "status": "TARGET",
+      "status": "PROVEN",
       "phase": "C",
-      "codePaths": [],
-      "proofPaths": [],
+      "codePaths": ["packages/shared/src/deterministic/spatial-ocr.ts"],
+      "proofPaths": ["apps/server/src/core/deterministic/phase-c-engines.spec.ts"],
       "invariants": [
         "INV-OCR-01: Linear-time regexes only (zero ReDoS backtracking)",
         "INV-GEO-01: Spatial containment and distance computed in PostGIS/WGS84"

@@ -7,3 +7,5 @@ export * from './monte-carlo';
 export * from './property-runner';
 export * from './circuit-breaker';
 export * from './saga-outbox';
+export * from './hybrid-search';
+export * from './spatial-ocr';

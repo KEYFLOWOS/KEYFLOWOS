@@ -126,11 +126,13 @@ describe('Computational Capability Atlas (CCA) — Plan & Enforcement Gate', () 
     const expectedFiles = [
       'circuit-breaker.ts',
       'constraint-scheduler.ts',
+      'hybrid-search.ts',
       'impact-graph.ts',
       'monte-carlo.ts',
       'policy-engine.ts',
       'property-runner.ts',
       'saga-outbox.ts',
+      'spatial-ocr.ts',
       'state-machine.ts',
       'stats-engine.ts',
       'index.ts',
