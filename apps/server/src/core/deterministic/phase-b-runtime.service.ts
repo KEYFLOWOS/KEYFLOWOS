@@ -28,18 +28,22 @@ import {
   SloBurnRateResult,
   StateTransitionResult,
   TokenBucketFairnessLimiter,
+  assertMcpPermitted,
   calculateEoqReorder,
   composeControlOutcomes,
+  computeLoopSettingsHash,
   computeSloBurnRate,
   evaluatePolicy,
   forecastHoltWinters,
   parseOcrBankTransferSlip,
   parseReceiptDocument,
   quoteDeliveryByZone,
+  sanitizeWebhookDeliveryLog,
   segmentCustomersRfm,
   signPlanClearanceEnvelope,
   simulateCashflowRunway,
   verifyChildActionAgainstPlanEnvelope,
+  verifyScheduledLoopApproval,
 } from '@keyflow/shared';
 
 export interface HomeostasisSnapshot {
@@ -178,6 +182,29 @@ export class DeterministicRuntimeService {
     ctx: Parameters<typeof KEY_NESTED_LOOP_MACHINE.transition>[2],
   ) {
     return KEY_NESTED_LOOP_MACHINE.transition(from, event, ctx);
+  }
+
+  computeLoopSettingsHash(
+    businessId: string,
+    loopId: string,
+    settings: Readonly<Record<string, unknown>>,
+  ) {
+    return computeLoopSettingsHash(businessId, loopId, settings);
+  }
+
+  verifyLoopApproval(
+    approval: Parameters<typeof verifyScheduledLoopApproval>[0],
+    current: Parameters<typeof verifyScheduledLoopApproval>[1],
+  ) {
+    return verifyScheduledLoopApproval(approval, current);
+  }
+
+  assertMcpAllowed(env: Readonly<Record<string, string | undefined>> = process.env) {
+    return assertMcpPermitted(env);
+  }
+
+  sanitizeWebhookLog(entry: Parameters<typeof sanitizeWebhookDeliveryLog>[0]) {
+    return sanitizeWebhookDeliveryLog(entry);
   }
 
   evaluateInvoiceTransition(

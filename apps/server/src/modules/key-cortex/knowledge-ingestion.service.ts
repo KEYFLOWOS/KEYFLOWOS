@@ -5,6 +5,11 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
+import {
+  assertHealthcareConsentForMemoryWrite,
+  validateWebKnowledgeAdmission,
+  type HealthcareConsentProof,
+} from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 
 export const MAX_PG_INT32 = 2_147_483_647;
@@ -15,6 +20,8 @@ export interface IngestTextInput {
   sourceType: 'url' | 'document' | 'text';
   sourceUrl?: string;
   content: string;
+  confidence?: number;
+  healthcareConsent?: HealthcareConsentProof | null;
 }
 
 export interface KnowledgeSourceMetadata {
@@ -40,6 +47,20 @@ export class KnowledgeIngestionService {
   ) {}
 
   async ingestText(input: IngestTextInput): Promise<string> {
+    // RULE-D-360: Refuse PHI/biometric material without a valid consent ledger proof.
+    assertHealthcareConsentForMemoryWrite(
+      { businessId: input.businessId, text: `${input.title} ${input.content}` },
+      input.healthcareConsent,
+    );
+    // RULE-D-361: Web-learned knowledge requires valid non-SSRF provenance URL & bounded confidence.
+    if (input.sourceType === 'url' && input.sourceUrl) {
+      validateWebKnowledgeAdmission({
+        sourceUrl: input.sourceUrl,
+        content: input.content,
+        confidence: input.confidence ?? 0.5,
+      });
+    }
+
     // Quarantine-first ingestion: supplied material is recorded with provenance
     // and held out of retrieval until explicitly approved via approveSource().
     const source = await this.prisma.client.knowledgeSource.create({
@@ -64,6 +85,12 @@ export class KnowledgeIngestionService {
     url: string,
     title?: string,
   ): Promise<string> {
+    // RULE-D-361: Validate URL protocol and block private/loopback SSRF hosts before registration.
+    validateWebKnowledgeAdmission({
+      sourceUrl: url,
+      content: '',
+      confidence: 0.5,
+    });
     // Metadata registration only: never performs an outbound HTTP fetch here.
     const source = await this.prisma.client.knowledgeSource.create({
       data: {

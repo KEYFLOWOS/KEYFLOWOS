@@ -1,3 +1,4 @@
+import type { HealthcareConsentProof } from '@keyflow/shared';
 import { CortexMemory, MemoryType } from './cortex-genome-contracts';
 import { MemorySource } from '../ai/ai-memory.service';
 import type { MemoryRowDataClass } from '../ai/memory-classification';
@@ -17,6 +18,7 @@ export interface MemoryWriteOptions {
   indexSemantic?: boolean;
   dataClass?: MemoryRowDataClass;
   moduleScope?: string[];
+  healthcareConsent?: HealthcareConsentProof | null;
 }
 
 export interface MemoryDocumentExtractionOptions {

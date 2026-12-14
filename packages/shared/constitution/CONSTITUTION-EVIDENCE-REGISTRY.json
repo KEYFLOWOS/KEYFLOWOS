@@ -4,12 +4,12 @@
   "summary": {
     "DEFERRED_POST_V1": 16,
     "DEFINITION_OR_PROCESS_DIRECTIVE": 81,
-    "ENFORCED_IN_CODE": 296,
+    "ENFORCED_IN_CODE": 303,
     "ENFORCED_ON_ORCHESTRATION_PLANE": 41,
     "HUMAN_OR_POLICY_ONLY": 17,
     "PARTIALLY_ENFORCED": 27,
     "SUPERSEDED_OR_WITHDRAWN": 14,
-    "UNENFORCED_CODE_LAW": 37
+    "UNENFORCED_CODE_LAW": 30
   },
   "entries": [
     {
@@ -2007,10 +2007,15 @@
       "mechanism": "MECH:M04",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-guards.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "Outbound webhook delivery logs stay in memory for now; a later dedicated table keys them by host and webhook id and never stores the URL. They are never Activit"
     },
     {
@@ -4190,10 +4195,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/ai/agent.controller.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "Can staff pause, resume or stop KEY's plans: No, owners and admins only, unless you give a staff member KEY access. (`staffkeyplans`)"
     },
     {
@@ -4202,10 +4211,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/ai/ai.controller.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "Who may enter the business's own AI keys (OpenAI, Anthropic): Only the owner enters or changes the AI keys; admins keep the other AI settings. (`byokkeys`)"
     },
     {
@@ -6816,10 +6829,15 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-guards.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "MCP stays off in production (KEY audit OQ-1) (owner, 2026-11-30, \"yes to all\")."
     },
     {
@@ -6916,10 +6934,16 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-guards.ts",
+        "apps/server/src/modules/key-cortex/unified-memory-writer.service.ts",
+        "apps/server/src/modules/key-cortex/knowledge-ingestion.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "KEY audit Q9 (personal health or biometric data in KEY state): option (b), only under the strict healthcare tier with the consent ledger (V2 E7). Owner conditio"
     },
     {
@@ -6928,10 +6952,15 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-guards.ts",
+        "apps/server/src/modules/key-cortex/knowledge-ingestion.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "KEY audit Q10 (admission of web-learned knowledge): option (b), automatic admission with provenance and confidence tags (owner, 2026-11-30). Provenance and conf"
     },
     {
@@ -7232,10 +7261,15 @@
       "mechanism": "MECH:M03",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-guards.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "IA-012 approvals: (1) a scheduled loop's approval stays valid until the loop's settings change; a loop without a valid approval is skipped and clearly flagged, "
     },
     {
