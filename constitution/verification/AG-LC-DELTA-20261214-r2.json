@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-14T12:07:00Z",
+ "repoMainCommit": "f3d18110aca9a10e5bf8fcbfb99a09c4ee2e189f",
+ "notes": "Absorbed 1 post-cutoff origin/main .md delta landed on 2026-12-14 via PR #617 (f3d18110a / head 9cb338384, architecture/cca/COMPUTATIONAL-CAPABILITY-PLAN.md into C05.15 / C05-r7) with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00018",
+   "path": "architecture/cca/COMPUTATIONAL-CAPABILITY-PLAN.md",
+   "format": "md",
+   "sha256": "d2c26b8f665f7d4f60f15e9168a681617955e83a271a4c54754e00072a5f788a",
+   "bytes": 6349,
+   "sections": [
+    "C05.15"
+   ],
+   "chapterFile": "constitution/chapters/C05-architecture-and-code.md",
+   "chapterRevision": "C05-r7",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}
