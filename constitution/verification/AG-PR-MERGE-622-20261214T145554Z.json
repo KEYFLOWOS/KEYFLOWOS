@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T14:55:54Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 622,
+  "prTitle": "feat(cca): Phase E \u2014 Formal Z3/SMT2 Invariant Proofs, E10 Spec-to-Module Factory & 15/15 PROVEN Enforcement",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/622",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/cca-phase-e-formal-z3-and-module-factory",
+  "headRefOid": "e0f5be183ec9eec7bd763278bf1c21c5ea402aa8",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
