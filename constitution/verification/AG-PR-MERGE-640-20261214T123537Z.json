@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T12:35:37Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 640,
+  "prTitle": "docs(v1): Track 6 \u2014 record post-merge VERIFIED receipts for Step 7 packets (#603-#606)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/640",
+  "baseRefName": "main",
+  "headRefName": "lc-d57/track6-step7-v1-verification-receipts",
+  "headRefOid": "3fef64caf29030d8aa9fc72565bc513e9effce34",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
