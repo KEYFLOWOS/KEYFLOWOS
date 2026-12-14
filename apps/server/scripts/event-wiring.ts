@@ -168,8 +168,8 @@ function buildEventConstants(files: string[]): Map<string, string> {
   return out;
 }
 
-export function analyseEventWiring(): EventWiring {
-  const files = walk(SRC);
+export function analyseEventWiring(srcDir: string = SRC): EventWiring {
+  const files = walk(srcDir);
   const EVENT_CONSTANTS = buildEventConstants(files);
   /** @OnEvent(SOMETHING) where SOMETHING is a name this cannot resolve. */
   const unresolvedListeners = new Set<string>();

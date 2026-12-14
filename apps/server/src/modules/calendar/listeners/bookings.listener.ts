@@ -47,7 +47,8 @@ export class CalendarBookingsListener {
     }
   }
 
-  @OnEvent('booking.deleted', { async: true })
+  // Bookings are soft-cancelled (handled by @OnEvent('booking.cancelled') above);
+  // method remains callable directly if hard-delete projection cleanup is invoked.
   async onBookingDeleted(payload: BookingDeletedPayload): Promise<void> {
     if (!payload?.businessId || !payload?.bookingId) return;
     try {

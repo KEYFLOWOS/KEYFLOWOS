@@ -37,43 +37,20 @@
  * imply absence of the emit.
  */
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { analyseEventWiring } from '../../../scripts/event-wiring';
 
 /**
- * Listeners known to have no emitter, verified by hand on 2026-08-08.
+ * Listeners known to have no emitter.
+ * Burned from 10 -> 0 in LC-D56 Wave 2C: storelink-adapter now binds the live
+ * `store_order.created` event, and the 9 unemitted phantom @OnEvent decorators
+ * were removed while preserving their public methods.
  *
- * Each was checked by listing every occurrence of the name in src/ and
- * confirming the only one is the @OnEvent itself.
- *
- * This list may SHRINK — that is the point. It must never grow.
+ * This list may SHRINK — now at 0, it must never grow.
  */
-const KNOWN_DEAD = [
-  // Bookings can be created and completed but deletion emits nothing, so a
-  // deleted booking never reaches the calendar listener that would tidy up.
-  'booking.deleted',
-
-  // crm.deal.won was here. Both win paths in crm-deals.service now emit it
-  // (moveStage and winDeal, with bulkMoveStage delegating to the first), so the
-  // sequence scheduler's conversion handler finally runs and a customer who has
-  // bought stops being nurtured.
-
-  // The realtime layer. Seven listeners in key-cortex-realtime.service push
-  // these to the browser, and nothing on the server raises them. Note the
-  // near-miss that makes it look wired: the gateway emits 'key:suggestion'
-  // with a COLON to socket.io clients, which is a different bus entirely.
-  'key.alert',
-  'key.approval.requested',
-  'key.approval.resolved',
-  'key.health.update',
-  'key.insight.generated',
-  'key.reasoning.chunk',
-  'key.stats.requested',
-  'key.suggestion',
-
-  // storelink-adapter waits for a storefront order to reach the organ layer.
-  // The store emits its own order events under different names.
-  'storefront.order_created',
-];
+const KNOWN_DEAD: string[] = [];
 
 /**
  * Mentioned in the codebase but not inside anything the analyser recognises as
@@ -155,26 +132,23 @@ describe('every listener has something that can trigger it', () => {
     }
   });
 
-  it('a listener never counts as its own emitter', () => {
-    // `@OnEvent('crm.deal.won', { async: true })` survived a strip that required
-    // the closing paren immediately after the string, so the listener proved
-    // itself alive and the whole exercise reported 2 dead instead of 11.
-    //
-    // That event is now emitted, so it can no longer serve as the canary — a
-    // detector test pinned to a specific defect stops working the moment the
-    // defect is fixed, which is a design flaw in the test rather than a reason
-    // to leave the bug. The canary is now the PROPERTY: at least one listener
-    // whose decorator carries trailing arguments must still be seen as dead.
-    // Any of booking.deleted, key.alert or key.suggestion qualifies today.
-    const withTrailingArgs = ['booking.deleted', 'key.alert', 'key.suggestion'];
-    const stillDetected = withTrailingArgs.filter((e) => wiring.dead.includes(e));
-
-    expect(
-      stillDetected.length,
-      'No listener declared as @OnEvent(name, { async: true }) is being reported ' +
-        'dead. Either they were all fixed — in which case pick a new canary — or ' +
-        'the decorator strip has regressed and every such listener is now ' +
-        'silently proving itself alive.',
-    ).toBeGreaterThan(0);
+  it('a listener never counts as its own emitter (synthetic trailing-arg negative control)', () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kf-event-wiring-canary-'));
+    try {
+      fs.writeFileSync(
+        path.join(tmp, 'canary.listener.ts'),
+        `
+          import { OnEvent } from '@nestjs/event-emitter';
+          export class CanaryListener {
+            @OnEvent('synthetic.canary', { async: true })
+            async onCanary() {}
+          }
+        `,
+      );
+      const res = analyseEventWiring(tmp);
+      expect(res.dead).toContain('synthetic.canary');
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
   });
 });

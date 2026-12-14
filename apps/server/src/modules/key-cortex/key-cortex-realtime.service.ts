@@ -134,8 +134,7 @@ export class KeyCortexRealtimeService implements OnModuleInit {
   // Approval events
   // ================================================================
 
-  /** Forward approval-requested events as approval pushes. */
-  @OnEvent('key.approval.requested', { async: true })
+  /** Forward approval-requested payloads as approval pushes (called directly when wired). */
   async onApprovalRequested(payload: ApprovalRequestedPayload) {
     this.logger.debug(`Approval requested: ${payload.approvalId} (biz:${payload.businessId})`);
 
@@ -147,7 +146,6 @@ export class KeyCortexRealtimeService implements OnModuleInit {
   }
 
   /** Notify clients when an approval was resolved (approved or rejected). */
-  @OnEvent('key.approval.resolved', { async: true })
   async onApprovalResolved(payload: {
     businessId: string;
     approvalId: string;
@@ -167,8 +165,7 @@ export class KeyCortexRealtimeService implements OnModuleInit {
   // Insight events
   // ================================================================
 
-  /** Forward insight-generated events as insight pushes. */
-  @OnEvent('key.insight.generated', { async: true })
+  /** Forward insight-generated payloads as insight pushes. */
   async onInsightGenerated(payload: InsightGeneratedPayload) {
     this.logger.debug(`Insight generated: ${payload.title} (biz:${payload.businessId})`);
 
@@ -183,8 +180,7 @@ export class KeyCortexRealtimeService implements OnModuleInit {
   // Alert events
   // ================================================================
 
-  /** Forward alert events as alert pushes. */
-  @OnEvent('key.alert', { async: true })
+  /** Forward alert payloads as alert pushes. */
   async onAlert(payload: AlertPayload) {
     this.logger.debug(`Alert event: ${payload.title} [${payload.severity}] (biz:${payload.businessId})`);
 
@@ -200,8 +196,7 @@ export class KeyCortexRealtimeService implements OnModuleInit {
   // Suggestion events
   // ================================================================
 
-  /** Forward suggestion events as suggestion pushes. */
-  @OnEvent('key.suggestion', { async: true })
+  /** Forward suggestion payloads as suggestion pushes. */
   async onSuggestion(payload: SuggestionPayload) {
     this.logger.debug(`Suggestion event: ${payload.title} (biz:${payload.businessId})`);
 
@@ -212,8 +207,7 @@ export class KeyCortexRealtimeService implements OnModuleInit {
   // Health events
   // ================================================================
 
-  /** Forward health-update events as health pushes. */
-  @OnEvent('key.health.update', { async: true })
+  /** Forward health-update payloads as health pushes. */
   async onHealthUpdate(payload: HealthUpdatePayload) {
     this.logger.debug(`Health update: score=${payload.score} (biz:${payload.businessId})`);
 
@@ -270,7 +264,6 @@ export class KeyCortexRealtimeService implements OnModuleInit {
   // ================================================================
 
   /** Forward reasoning chunks so the UI can render real-time thought streams. */
-  @OnEvent('key.reasoning.chunk', { async: true })
   async onReasoningChunk(payload: {
     userId: string;
     chunk: { type: string; content: string; done?: boolean; metadata?: Record<string, unknown> };
@@ -288,7 +281,6 @@ export class KeyCortexRealtimeService implements OnModuleInit {
   // ================================================================
 
   /** Emit current connection stats to any monitoring dashboard. */
-  @OnEvent('key.stats.requested', { async: true })
   async onStatsRequested(payload: { requestId: string; businessId?: string }) {
     const stats = {
       totalConnections: this.gateway.getTotalConnections?.() ?? 0,

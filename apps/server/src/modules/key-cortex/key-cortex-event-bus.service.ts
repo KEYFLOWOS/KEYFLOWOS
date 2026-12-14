@@ -43,11 +43,34 @@ export interface KeyCortexEvent {
 
 export type KeyCortexEventHandler = (event: KeyCortexEvent) => Promise<void> | void;
 
+export interface EventBusBackpressureStats {
+  inFlightPersists: number;
+  queuedPersists: number;
+  maxInFlightPersists: number;
+  maxQueuedPersists: number;
+  droppedPersists: number;
+  saturated: boolean;
+}
+
+interface PendingPersistTask {
+  priority: 'critical' | 'high' | 'normal' | 'low';
+  run: () => Promise<void>;
+  label: string;
+}
+
+export const CORTEX_BUS_MAX_INFLIGHT_PERSISTS = 16;
+export const CORTEX_BUS_MAX_QUEUED_PERSISTS = 512;
+
 @Injectable()
 export class KeyCortexEventBusService {
   private readonly logger = new Logger(KeyCortexEventBusService.name);
   private readonly subscribers = new Map<string, Set<KeyCortexEventHandler>>();
   private readonly wildcardSubscribers = new Set<KeyCortexEventHandler>();
+  private inFlightPersists = 0;
+  private droppedPersists = 0;
+  private readonly persistQueue: PendingPersistTask[] = [];
+  private maxInFlightPersists = CORTEX_BUS_MAX_INFLIGHT_PERSISTS;
+  private maxQueuedPersists = CORTEX_BUS_MAX_QUEUED_PERSISTS;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -55,6 +78,77 @@ export class KeyCortexEventBusService {
     // the cognitive store. Appended, so positional construction is unaffected.
     @Optional() private readonly cognitive?: CognitiveEventBusService,
   ) {}
+
+  /** Configure bounded backpressure limits (primarily for tests/tuning). */
+  configureBackpressure(limits: { maxInFlightPersists?: number; maxQueuedPersists?: number }): void {
+    if (typeof limits.maxInFlightPersists === 'number' && limits.maxInFlightPersists >= 1) {
+      this.maxInFlightPersists = Math.trunc(limits.maxInFlightPersists);
+    }
+    if (typeof limits.maxQueuedPersists === 'number' && limits.maxQueuedPersists >= 1) {
+      this.maxQueuedPersists = Math.trunc(limits.maxQueuedPersists);
+    }
+  }
+
+  getBackpressureStats(): EventBusBackpressureStats {
+    return {
+      inFlightPersists: this.inFlightPersists,
+      queuedPersists: this.persistQueue.length,
+      maxInFlightPersists: this.maxInFlightPersists,
+      maxQueuedPersists: this.maxQueuedPersists,
+      droppedPersists: this.droppedPersists,
+      saturated: this.persistQueue.length >= this.maxQueuedPersists,
+    };
+  }
+
+  /**
+   * Enqueue a non-blocking persistence task under bounded concurrency.
+   * When the queue reaches capacity, shed low/normal tasks first while
+   * preserving high/critical events so bursts never exhaust DB connections.
+   */
+  private enqueuePersist(task: PendingPersistTask): boolean {
+    if (this.inFlightPersists < this.maxInFlightPersists) {
+      this.runPersistTask(task);
+      return true;
+    }
+    if (this.persistQueue.length >= this.maxQueuedPersists) {
+      if (task.priority === 'critical' || task.priority === 'high') {
+        const dropIdx = this.persistQueue.findIndex(
+          (t) => t.priority === 'low' || t.priority === 'normal',
+        );
+        if (dropIdx !== -1) {
+          this.persistQueue.splice(dropIdx, 1);
+          this.droppedPersists++;
+          this.persistQueue.push(task);
+          return true;
+        }
+      }
+      this.droppedPersists++;
+      this.logger.warn(
+        `[bus] Backpressure shed ${task.label} (inFlight=${this.inFlightPersists}, queued=${this.persistQueue.length}, dropped=${this.droppedPersists})`,
+      );
+      return false;
+    }
+    this.persistQueue.push(task);
+    return true;
+  }
+
+  private runPersistTask(task: PendingPersistTask): void {
+    this.inFlightPersists++;
+    task
+      .run()
+      .catch((err: unknown) => {
+        this.logger.warn(
+          `[bus] ${task.label} failed: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      })
+      .finally(() => {
+        this.inFlightPersists = Math.max(0, this.inFlightPersists - 1);
+        const next = this.persistQueue.shift();
+        if (next) {
+          this.runPersistTask(next);
+        }
+      });
+  }
 
   /**
    * Mirror a bus event into the cognitive event store.
@@ -165,28 +259,22 @@ export class KeyCortexEventBusService {
       }
     }
 
-    // Persist to audit ledger (non-blocking for bus throughput)
-    this.persistAudit(normalized).catch((err) => {
-      this.logger.warn(`[bus] Audit persist failed: ${(err as Error).message}`);
+    const priority = normalized.metadata?.importance ?? 'normal';
+
+    // Persist to audit ledger under bounded concurrency (CORTEX-BUS-BACKPRESSURE)
+    this.enqueuePersist({
+      priority,
+      label: `Audit persist (${normalized.type})`,
+      run: () => this.persistAudit(normalized),
     });
 
-    // Persist to the cognitive event store as well.
-    //
-    // These are two different tables for two different jobs, not a duplicate
-    // write. persistAudit writes BusinessEvent — the audit ledger.
-    // CognitiveEvent carries a `confidence` column BusinessEvent has no
-    // equivalent for, and it is what UnifiedMemoryRetrievalService reads when
-    // assembling prompt context (unified-memory-retrieval.service.ts).
-    //
-    // That read path was live and this table had NO writer anywhere in the
-    // server, so one branch of KEY's memory fan-out returned nothing on every
-    // query. This is the perception boundary every organ adapter already
-    // publishes through, so it is where those rows should originate.
-    //
+    // Persist to the cognitive event store under the same bounded backpressure pool.
     // Non-blocking and swallowed, exactly like the audit write: recording a
     // perception must never fail the perception.
-    this.persistCognitive(normalized).catch((err) => {
-      this.logger.warn(`[bus] Cognitive persist failed: ${(err as Error).message}`);
+    this.enqueuePersist({
+      priority,
+      label: `Cognitive persist (${normalized.type})`,
+      run: () => this.persistCognitive(normalized),
     });
 
     return normalized;
