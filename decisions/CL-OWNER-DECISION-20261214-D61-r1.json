@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-14T09:55:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261214-D61-r1",
+ "alias": "LC-D61",
+ "answers": [],
+ "ownerAnswers": [
+  {
+   "time": "2026-12-14 America/Port_of_Spain (live)",
+   "question": "118 certified dossiers wrongly say a v1 user can upload a product image (the product form only takes an https link). The mistake came from the author template, which I've now fixed for new batches. This error isn't on the correction list you approved under LC-D55. What should happen to the 118?",
+   "verbatim": "Fix all, phrase-only (Recommended)"
+  }
+ ],
+ "basis": "L180 review REVIEW-13-2041.00-L180-reviewer-sonnet-L180.json (sha256 ecb1ba1e8f418d30127fc0e575f0f2638832004de75e0c5228c472f759b260f0); KEYFLOWOS main 4fabeb7d29 apps/web/src/app/app/commerce/hooks/use-products.ts:384-387",
+ "decision": {
+  "LC-D61a": "Every certified lean dossier that says a v1 user can upload a product image is corrected by one revision that removes or corrects only that claim (revision.reason names LC-D61), with one independent reviewer checking the diff by script and a superseding ledger. The list is scope/CL-CORRECTION-D61-PRODUCT-IMAGE-r1.json (112 found by the detector at decision time, plus 9 payloads to read from Drive; the owner was told 118 from a rougher count). It runs beside tier B in Claude's lane and does not block it.",
+  "LC-D61b": "No new Claude lean payload may claim a product-image upload; tools/lane_check.py refuses it."
+ },
+ "enforcement": [
+  "scope/CL-CORRECTION-D61-PRODUCT-IMAGE-r1.json",
+  "tools/lane_check.py",
+  "tests/test_lc_d61.py"
+ ]
+}

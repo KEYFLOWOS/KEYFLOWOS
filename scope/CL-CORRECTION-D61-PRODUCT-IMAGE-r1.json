@@ -1,0 +1,855 @@
+{
+ "schema": "peopleworks.atlas.correction-scope.v1",
+ "ownerDecision": "LC-D61",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261214-D61-r1.json",
+ "timestampUtc": "2026-12-14T09:55:00Z",
+ "worker": "Claude",
+ "error": "A certified lean dossier says a v1 user can upload a product image. False: the product form takes an https image link only and refuses a file on save (apps/web/src/app/app/commerce/hooks/use-products.ts:384-387, read at KEYFLOWOS main 4fabeb7d29; the refusal is on main since at least 2026-12-11).",
+ "detector": "tools/lane_check.py product_image_claims(): the regex 'product image[^.\"]{0,60}upload|upload[^.\"]{0,120}product image' (case-insensitive) on each sentence of the dossier's claim fields, skipping revision/notes/timing text and sentences that negate the claim",
+ "fix": "one revision per dossier that removes or corrects only that claim; revision.reason names 'LC-D61'; one independent reviewer checks each diff by script; recorded with supersedes",
+ "occupations": [
+  {
+   "id": "11-9021.00",
+   "payload": "LEAN-11-9021.00-L061r3.json",
+   "payloadSha256": "bcbb891779059e44059c0d221ff826ed6b6b8117f50e1cafec9189f04e1379b0",
+   "certifiedBy": "CL-LEAN-20261212-A076-r1.json",
+   "claim": "Not held: the specification and drawings as files on the job: no v1 upload is filed against a contact, quote, booking or job (v1 uploads include an expense rece"
+  },
+  {
+   "id": "11-9199.02",
+   "payload": "LEAN-11-9199.02-L084r2.json",
+   "payloadSha256": "8b4d9200f6fcc5bf7b7c924d6f5aa2bfb1047055a0fef148e2fb9630a594f8dd",
+   "certifiedBy": "CL-LEAN-20261212-A099-r1.json",
+   "claim": "v1 uploads include an expense receipt, a payment's evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list"
+  },
+  {
+   "id": "11-9199.08",
+   "payload": "LEAN-11-9199.08-L059r2.json",
+   "payloadSha256": "b4a56e00eaadd9e19918eb4dde1ea50a5c3811f6ea1bb05bb80e387605e26403",
+   "certifiedBy": "CL-LEAN-20261212-A074-r1.json",
+   "claim": "v1's upload and import doors include an expense receipt, a payment's evidence, a product image, the logo, a member's avatar, KEY chat attachments, a bank statem"
+  },
+  {
+   "id": "13-1011.00",
+   "payload": "LEAN-13-1011.00-L063r3.json",
+   "payloadSha256": "6c6c9cde48aba0c2419b48d1f6b6a9be59fb4ce9c5d8979c9f702740c675ca88",
+   "certifiedBy": "CL-LEAN-20261212-A078-r1.json",
+   "claim": "the v1 uploads named in earlier batches are expense receipts, payment evidence, a product image, the logo, a member's avatar and KEY chat attachments, and that "
+  },
+  {
+   "id": "13-1031.00",
+   "payload": "LEAN-13-1031.00-L055.json",
+   "payloadSha256": "2e32767aa626d7629e7962e7aaf8c2491aa45340afc53266aa1915d809031493",
+   "certifiedBy": "CL-LEAN-20261212-A069-r1.json",
+   "claim": "a claim form the claimant sends cannot be kept against the claimant, since no v1 upload is filed against a contact, client or document: v1 uploads are an expens"
+  },
+  {
+   "id": "13-1032.00",
+   "payload": "LEAN-13-1032.00-L069r2.json",
+   "payloadSha256": "b819b078493d949fa2e09657c7c7607028b4806cf6623fa82f5784f8227aaf76",
+   "certifiedBy": "CL-LEAN-20261212-A084-r1.json",
+   "claim": "the shop's own estimate cannot be kept on the claim or the shop, since no v1 upload is filed against a contact, client or document (v1 uploads include an expens"
+  },
+  {
+   "id": "13-1041.04",
+   "payload": "LEAN-13-1041.04-L172.json",
+   "payloadSha256": "c2a14bc5bad8ffc944863d7427a17b7f963b60c9f445e60a21aab08f9038f599",
+   "certifiedBy": "CL-LEAN-20261214-A187-r1.json",
+   "claim": "Around it the client's documents can be received by email in the business's Gmail, which feeds the KEY inbox threads (apps/server/src/core/connectors/implementa"
+  },
+  {
+   "id": "13-1082.00",
+   "payload": "LEAN-13-1082.00-L066r2.json",
+   "payloadSha256": "1a404fa323c9aeab8917a8836c21925d59cd4347bd1fbf9eb48176d5f1d3debe",
+   "certifiedBy": "CL-LEAN-20261212-A081-r1.json",
+   "claim": "no upload is filed against a contact or a document (v1 uploads include expense receipts, payment evidence, product images, the business logo, member avatars and"
+  },
+  {
+   "id": "13-1121.00",
+   "payload": "LEAN-13-1121.00-L071r2.json",
+   "payloadSha256": "f5f57ac45af7cf165502751c5157b184b77605ec8bc3cbf7a58609dec59b91ee",
+   "certifiedBy": "CL-LEAN-20261212-A086-r1.json",
+   "claim": "signed contracts and floor plans cannot be filed on the event (no v1 upload is filed against a contact, quote, booking or event (v1 uploads include an expense r"
+  },
+  {
+   "id": "13-2023.00",
+   "payload": "LEAN-13-2023.00-L085r2.json",
+   "payloadSha256": "df1ac567dac3207069862b4148537b93688f77c5df92a5e4c2ac543aa88b2046",
+   "certifiedBy": "CL-LEAN-20261212-A100-r1.json",
+   "claim": "v1 uploads include an expense receipt, a payment's evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list"
+  },
+  {
+   "id": "13-2052.00",
+   "payload": "LEAN-13-2052.00-L067r2.json",
+   "payloadSha256": "9784b79bc7116c10648eff990804a8912bb0c907e9f1b3ab1abef1ad778ad784",
+   "certifiedBy": "CL-LEAN-20261212-A082-r1.json",
+   "claim": "what the client brings cannot be kept against them: no v1 upload is filed against a contact, client or document (v1 uploads include an expense receipt, a paymen"
+  },
+  {
+   "id": "13-2071.00",
+   "payload": "LEAN-13-2071.00-L098.json",
+   "payloadSha256": "37ab46dbae32f2ffd362d2aa122dc9379f0cb0a0cd1f1b652d641dc58904dbe7",
+   "certifiedBy": "CL-LEAN-20261212-A113-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "13-2072.00",
+   "payload": "LEAN-13-2072.00-L053.json",
+   "payloadSha256": "a22b5ac5b60e7443045fe7b7aec21b80bc80a9852d6e0302539a24302d7aea9a",
+   "certifiedBy": "CL-LEAN-20261212-A068-r1.json",
+   "claim": "there is no credit or loan file, and no v1 upload is filed against a contact, client or document: v1 uploads are an expense receipt, a payment's evidence, a pro"
+  },
+  {
+   "id": "15-1299.09",
+   "payload": "LEAN-15-1299.09-L058r2.json",
+   "payloadSha256": "56cb87ea39df07c3301c8a4d4620ebc0a13016a3c8d2bf6bb573e23f69244ff1",
+   "certifiedBy": "CL-LEAN-20261212-A073-r1.json",
+   "claim": "no upload is filed against a contact or a document (the v1 uploads include expense receipts, payment evidence, product images, the business logo, member avatars"
+  },
+  {
+   "id": "17-1011.00",
+   "payload": "LEAN-17-1011.00-L112.json",
+   "payloadSha256": "48c1b3c86a3a40c8f416208bd398495b123f691a16c977290c2dc455bd081166",
+   "certifiedBy": "CL-LEAN-20261212-A127-r1.json",
+   "claim": "A drawing file cannot be filed on the client's record in v1 either: no v1 upload is filed against a contact, quote, booking or job: v1 uploads include an expens"
+  },
+  {
+   "id": "17-2199.03",
+   "payload": "LEAN-17-2199.03-L174r2.json",
+   "payloadSha256": "6c5313366244ca0c8f18ce5aea0763bec8e225763fc863f16ae30385e808e222",
+   "certifiedBy": "CL-LEAN-20261214-A189-r1.json",
+   "claim": "a logger file or photograph taken on site is not filed with the site, since no v1 upload is filed against a contact, booking or document (v1 uploads include an "
+  },
+  {
+   "id": "17-3022.00",
+   "payload": "LEAN-17-3022.00-L170r2.json",
+   "payloadSha256": "9fdbb1d21bfba3b15cbc313df79699dee27ee8d4bedebea725ce7aab3eef6086",
+   "certifiedBy": "CL-LEAN-20261212-A185-r1.json",
+   "claim": "a drawing received is not filed against a contact, booking or document (v1 uploads include an expense receipt, payment evidence kept on a customer's invoice, a "
+  },
+  {
+   "id": "21-1012.00",
+   "payload": "LEAN-21-1012.00-L179r2.json",
+   "payloadSha256": "cd01d12efab654e2fad0297b0d8b9c69705d4e6816e48cf382678fd565b66cd5",
+   "certifiedBy": "CL-LEAN-20261214-A194-r1.json",
+   "claim": "Not held: a student record as such (the school and year as a dated history, the subjects and results, the transcripts received, the programmes and colleges appl"
+  },
+  {
+   "id": "21-1013.00",
+   "payload": "LEAN-21-1013.00-L104r2.json",
+   "payloadSha256": "e632ed4882bd3f6d290aa6fe88fb684c0712261d8ebbda049d1dfabf3f2f85ba",
+   "certifiedBy": "CL-LEAN-20261212-A119-r1.json",
+   "claim": "papers filed on the client (no v1 upload is filed against a contact, client or document (v1 uploads include an expense receipt, payment evidence, a product imag"
+  },
+  {
+   "id": "21-1014.00",
+   "payload": "LEAN-21-1014.00-L116r2.json",
+   "payloadSha256": "2139126ba4b578aa5a620fc42dc439a6b37b68456639816d5dcab3e296318d7e",
+   "certifiedBy": "CL-LEAN-20261212-A131-r1.json",
+   "claim": "signed forms filed against the client (no v1 upload is filed against a contact, client or document (v1 uploads include an expense receipt, payment evidence, a p"
+  },
+  {
+   "id": "21-1015.00",
+   "payload": "LEAN-21-1015.00-L101r2.json",
+   "payloadSha256": "ea3494c9f1689aea2fc37feeda89f723c40a61a4bd565e5705555156ec9a6d2a",
+   "certifiedBy": "CL-LEAN-20261212-A116-r1.json",
+   "claim": "a member can attach no plan document to the client (no v1 upload is filed against a contact, client or document (v1 uploads include an expense receipt, payment "
+  },
+  {
+   "id": "21-1022.00",
+   "payload": "LEAN-21-1022.00-L114.json",
+   "payloadSha256": "c2d2c3f16bfbe7eace85214a8be030cbe568a6cbc3e44823ac79a889abad7a4a",
+   "certifiedBy": "CL-LEAN-20261212-A129-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "21-1023.00",
+   "payload": "LEAN-21-1023.00-L124r2.json",
+   "payloadSha256": "117972ef20add13fc4386bedc9e476b65a2d71a036579afe9a2420c4c4276ce2",
+   "certifiedBy": "CL-LEAN-20261212-A139-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "21-1092.00",
+   "payload": "LEAN-21-1092.00-L105r2.json",
+   "payloadSha256": "0146e3b24e172c612756fa897c552709eac87934f5c6bdcce7e96fb98f2f61c2",
+   "certifiedBy": "CL-LEAN-20261212-A120-r1.json",
+   "claim": "Not held: a case folder with its order or referral, conditions, supervising officer, start and end dates and a programme-status vocabulary with exit reason, and"
+  },
+  {
+   "id": "23-1012.00",
+   "payload": "LEAN-23-1012.00-L160r2.json",
+   "payloadSha256": "bbfcb1d65c8280806462e9298a495e2eefaca8e47261a849ae86aa7a8f09b8da",
+   "certifiedBy": "CL-LEAN-20261212-A175-r1.json",
+   "claim": "no v1 upload is filed against a contact, booking or document (v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a mem"
+  },
+  {
+   "id": "23-1021.00",
+   "payload": "LEAN-23-1021.00-L153r2.json",
+   "payloadSha256": "d2d94ea63923a3ca05af26d1d5bb48af970e3f838ad993421f391d537b84fb3a",
+   "certifiedBy": "CL-LEAN-20261212-A169-r1.json",
+   "claim": "Around it, no v1 upload is filed against a contact, booking or document (v1 uploads include an expense receipt, payment evidence, a product image, the business "
+  },
+  {
+   "id": "23-1023.00",
+   "payload": "LEAN-23-1023.00-L139r2.json",
+   "payloadSha256": "532ad76eef93d5029035d45c781518bfc954d22fc2409452b4c30c7316142025",
+   "certifiedBy": "CL-LEAN-20261212-A154-r1.json",
+   "claim": "no v1 upload is filed against a contact, booking or document (v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a mem"
+  },
+  {
+   "id": "23-2093.00",
+   "payload": "LEAN-23-2093.00-L179r2.json",
+   "payloadSha256": "6d4b39a3f41472a1f352e812f17096d9ae995dc63f354c2d33d86a465583f9b1",
+   "certifiedBy": "CL-LEAN-20261214-A194-r1.json",
+   "claim": "Not held: a report tied to the order and the property, numbered and dated, signed by the examiner with who signed and when, with its later updates, and the repo"
+  },
+  {
+   "id": "27-1021.00",
+   "payload": "LEAN-27-1021.00-L152r2.json",
+   "payloadSha256": "73aa775b5e666b16d09c3085526abf645f2218b74288186a0546bbde68cdffec",
+   "certifiedBy": "CL-LEAN-20261212-A167-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list, an"
+  },
+  {
+   "id": "27-1023.00",
+   "payload": "LEAN-27-1023.00-L051.json",
+   "payloadSha256": "51d13840e2a24a652a85d80eea80e9445f1f83fc7abbce7b2f91c7a4002eaa36",
+   "certifiedBy": "CL-LEAN-20261212-A066-r1.json",
+   "claim": "v1 uploads are an expense receipt, payment evidence, a product image, the logo, the avatar and KEY chat attachments), and the flowers it will use are not listed"
+  },
+  {
+   "id": "27-1025.00",
+   "payload": "LEAN-27-1025.00-L168.json",
+   "payloadSha256": "9b3d402d6c7a7b83e4d93d5677e9b75d34acc434421ae376a7016372aab6c933",
+   "certifiedBy": "CL-LEAN-20261212-A183-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, and none is filed again"
+  },
+  {
+   "id": "27-1027.00",
+   "payload": "LEAN-27-1027.00-L176r2.json",
+   "payloadSha256": "5fe4c0dea1f7afbfba815f1db97a0dc2123226b54440f75dbaa292d136c28dcf",
+   "certifiedBy": "CL-LEAN-20261214-A191-r1.json",
+   "claim": "a drawing can be sent to the client or the builder as a link in an email (row 9293), the Gmail send carrying no attachment, and no upload is filed against a con"
+  },
+  {
+   "id": "27-2012.00",
+   "payload": "LEAN-27-2012.00-L177r2.json",
+   "payloadSha256": "0998d845e03bb8f2d67d7fd221eb20718f9fa7ad41bf945a71fc3267cfb9cf7f",
+   "certifiedBy": "CL-LEAN-20261214-A192-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "27-3041.00",
+   "payload": "LEAN-27-3041.00-L132r2.json",
+   "payloadSha256": "e66de25df0a45333471501002116232a4e6ccd85e62956387599c3ccf9508cd2",
+   "certifiedBy": "CL-LEAN-20261212-A147-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence kept on a customer's invoice, a product image, the business logo, a member's avatar and KEY chat attachm"
+  },
+  {
+   "id": "27-3092.00",
+   "payload": "LEAN-27-3092.00-L155r2.json",
+   "payloadSha256": "a23fb624d21caec33bff33aa2ff93b0a06a44a19bd99f72899bfb7621147bd14",
+   "certifiedBy": "CL-LEAN-20261212-A170-r1.json",
+   "claim": "Not held: the transcript itself as a file delivered and kept (the composer sends no attachment, and no file a member attaches is filed against a contact, bookin"
+  },
+  {
+   "id": "27-4011.00",
+   "payload": "LEAN-27-4011.00-L175r2.json",
+   "payloadSha256": "ae6df0af736e97c77c9c6922f0ae94692c684d86630199917104dea50d36d6b7",
+   "certifiedBy": "CL-LEAN-20261214-A190-r1.json",
+   "claim": "No v1 record holds a job's media files: the Assets library is deferred by the v1 gate (packages/shared/src/v1-modules.ts:688-695), reachable today under More un"
+  },
+  {
+   "id": "29-1023.00",
+   "payload": "LEAN-29-1023.00-L116r2.json",
+   "payloadSha256": "58bed21d02f705c9819d96a3e1a2bfa0c4720c59ad95bb0e0231098f5002787e",
+   "certifiedBy": "CL-LEAN-20261212-A131-r1.json",
+   "claim": "The web upload accepts images and PDF among other types up to 10 MB (apps/server/src/modules/uploads/uploads.controller.ts:9-22), but no v1 upload is filed agai"
+  },
+  {
+   "id": "29-1081.00",
+   "payload": "LEAN-29-1081.00-L163.json",
+   "payloadSha256": "e8acd826c5017c3c5105ab0afe5c63507743383eb2534594b56152fb90cfc99a",
+   "certifiedBy": "CL-LEAN-20261212-A178-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1122.01",
+   "payload": "LEAN-29-1122.01-L173r2.json",
+   "payloadSha256": "179105ffc4e92b9f5d68760a2163f53101d8a3b5c03cdb2b1de4a2996a2aa037",
+   "certifiedBy": "CL-LEAN-20261214-A188-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1127.00",
+   "payload": "LEAN-29-1127.00-L130r2.json",
+   "payloadSha256": "510037e4618d00c48ee5d22337b9b0920ea562107abd845fa7190b56afa4bba0",
+   "certifiedBy": "CL-LEAN-20261212-A146-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list, an"
+  },
+  {
+   "id": "29-1131.00",
+   "payload": "LEAN-29-1131.00-L177r2.json",
+   "payloadSha256": "e9d96dda0ec543cbe3b9a9e9acebdba81a17e6eba7bab8637a87ed3bcb2cb5c0",
+   "certifiedBy": "CL-LEAN-20261214-A192-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "29-1141.01",
+   "payload": "LEAN-29-1141.01-L167r2.json",
+   "payloadSha256": "0dfb24d46c537bb7003abf70a1c9abda0f8de6c7e51b53114ba0541f70f9d763",
+   "certifiedBy": "CL-LEAN-20261212-A182-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1161.00",
+   "payload": "LEAN-29-1161.00-L147r2.json",
+   "payloadSha256": "261198c8d5533c54ed7e442e40c0db968402ec89aa100d89b0b92041ecaa8a57",
+   "certifiedBy": "CL-LEAN-20261212-A162-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1181.00",
+   "payload": "LEAN-29-1181.00-L139r2.json",
+   "payloadSha256": "8639ac3100c5aa6b0fd9b11c8f90e0373a8bad1ddad3abe61a6882a5165beb2e",
+   "certifiedBy": "CL-LEAN-20261212-A154-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)."
+  },
+  {
+   "id": "29-1214.00",
+   "payload": "LEAN-29-1214.00-L136r2.json",
+   "payloadSha256": "ba4936dc72a684151b468eee6007b0dc25e2117eb9249c4f16242eba667ebb37",
+   "certifiedBy": "CL-LEAN-20261212-A151-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1218.00",
+   "payload": "LEAN-29-1218.00-L118r2.json",
+   "payloadSha256": "cf8756258133de3b5c4b97a28205fe9c696925f542a0726d1fb0e333a1352a54",
+   "certifiedBy": "CL-LEAN-20261212-A133-r1.json",
+   "claim": "The web upload accepts images and PDF among other types up to 10 MB (apps/server/src/modules/uploads/uploads.controller.ts:9-22), but no v1 upload is filed agai"
+  },
+  {
+   "id": "29-1224.00",
+   "payload": "LEAN-29-1224.00-L120r2.json",
+   "payloadSha256": "6cae8f2d5221ca9a9eb2a46f3136c34b978c6543b88f836aa593363f0415aed4",
+   "certifiedBy": "CL-LEAN-20261212-A135-r1.json",
+   "claim": "the web upload accepts images and PDF among other types up to 10 MB (apps/server/src/modules/uploads/uploads.controller.ts:9-22), but no v1 upload is filed agai"
+  },
+  {
+   "id": "29-1229.02",
+   "payload": "LEAN-29-1229.02-L125r2.json",
+   "payloadSha256": "19956f1acf6ed54e99dc22598a3b2f0a0c1f6ae4509ebd6b8cb7519caad236a0",
+   "certifiedBy": "CL-LEAN-20261212-A140-r1.json",
+   "claim": "A result has no place in v1: no v1 upload is filed against a contact, booking or document (v1 uploads include an expense receipt, payment evidence, a product im"
+  },
+  {
+   "id": "29-1229.03",
+   "payload": "LEAN-29-1229.03-L146.json",
+   "payloadSha256": "d29b607b00fd4ccdb1f1569e8e4ad262e41331a545d6255b417c6290b747a9bf",
+   "certifiedBy": "CL-LEAN-20261212-A161-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1229.04",
+   "payload": "LEAN-29-1229.04-L171r3.json",
+   "payloadSha256": "637f18631a1b29ae799a9a1b1fe634cba835df41dcca80124e14cf9854e36b5f",
+   "certifiedBy": "CL-LEAN-20261212-A186-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1241.00",
+   "payload": "LEAN-29-1241.00-L147r2.json",
+   "payloadSha256": "df24ca8b7331f538293463f42176dad615d9d08ac67863329af22a1a1aea782e",
+   "certifiedBy": "CL-LEAN-20261212-A162-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1299.01",
+   "payload": "LEAN-29-1299.01-L124r2.json",
+   "payloadSha256": "8abd030d5c7d55ba4cb06dd83e284db734d816e53d41ff568438ee852aaf20f9",
+   "certifiedBy": "CL-LEAN-20261212-A139-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "29-1299.02",
+   "payload": "LEAN-29-1299.02-L148r2.json",
+   "payloadSha256": "1da4cdeeaa6b0974bada5d67727f44b1631f40c56a3b092d72a2ea0b88e15bf7",
+   "certifiedBy": "CL-LEAN-20261212-A163-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)."
+  },
+  {
+   "id": "29-2034.00",
+   "payload": "LEAN-29-2034.00-L125r2.json",
+   "payloadSha256": "647173389007bfa30c926846499170f3ab5d93ecdbf0ac2ae5b5b41a76ecb0c9",
+   "certifiedBy": "CL-LEAN-20261212-A140-r1.json",
+   "claim": "the web upload accepts images and PDF among other types up to 10 MB (apps/server/src/modules/uploads/uploads.controller.ts:9-22), but no v1 upload is filed agai"
+  },
+  {
+   "id": "29-2035.00",
+   "payload": "LEAN-29-2035.00-L133r2.json",
+   "payloadSha256": "712f71a9c77a0d4645d82a858583154085d1457fc4d911c8fb7767523962e69a",
+   "certifiedBy": "CL-LEAN-20261212-A148-r1.json",
+   "claim": "the web upload accepts images and PDF among other types up to 10 MB (apps/server/src/modules/uploads/uploads.controller.ts:9-22), but no v1 upload is filed agai"
+  },
+  {
+   "id": "29-2099.05",
+   "payload": "LEAN-29-2099.05-L158.json",
+   "payloadSha256": "e22c57968162aefc6550cadadcb2b0b37f6a3f54e91f39b8b862057c9f0aece4",
+   "certifiedBy": "CL-LEAN-20261212-A173-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence kept on a customer's invoice, a product image, the business logo, a member's avatar and KEY chat attachm"
+  },
+  {
+   "id": "29-9021.00",
+   "payload": "LEAN-29-9021.00-L122r2.json",
+   "payloadSha256": "57f4a065f1f44c551aafed18ccb14fa233da823eb2cb68f8b4073a40d01adf51",
+   "certifiedBy": "CL-LEAN-20261212-A138-r1.json",
+   "claim": "and v1 files no upload against a contact (v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY"
+  },
+  {
+   "id": "29-9091.00",
+   "payload": "LEAN-29-9091.00-L112.json",
+   "payloadSha256": "8c50614c46d485ec0d8ee44998dbce0dbcfebfa48110e60e06278f42fbe5c88b",
+   "certifiedBy": "CL-LEAN-20261212-A127-r1.json",
+   "claim": "Not held on the business side: a document filed on a contact or booking: no v1 upload is filed against a contact, quote, booking or job: v1 uploads include an e"
+  },
+  {
+   "id": "29-9092.00",
+   "payload": "LEAN-29-9092.00-L151r2.json",
+   "payloadSha256": "17c10b7dc1ef709cdffc828a1b5b5b6d9cea450c7aae8e27dbd932822744cd4a",
+   "certifiedBy": "CL-LEAN-20261212-A166-r1.json",
+   "claim": "a referral letter attached (no file a member attaches is filed against a contact, booking or quote (v1 uploads a member makes include an expense receipt, paymen"
+  },
+  {
+   "id": "29-9099.01",
+   "payload": "LEAN-29-9099.01-L154r2.json",
+   "payloadSha256": "bc8f8784779ab6fcd44f2774a948a76812383e23963cac4af5f912e28078043d",
+   "certifiedBy": "CL-LEAN-20261212-A168-r1.json",
+   "claim": "v1 uploads a member makes include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a co"
+  },
+  {
+   "id": "33-2021.00",
+   "payload": "LEAN-33-2021.00-L170r2.json",
+   "payloadSha256": "ba11996042129da19f32420522af3c57156c30fd9e09acd4d17fd0eb71b04abc",
+   "certifiedBy": "CL-LEAN-20261212-A185-r1.json",
+   "claim": "photographs taken are not filed against a contact, booking or document (v1 uploads include an expense receipt, payment evidence kept on a customer's invoice, a "
+  },
+  {
+   "id": "33-3041.00",
+   "payload": "LEAN-33-3041.00-L163r2.json",
+   "payloadSha256": "982b911a15b3229b3b95222c0ec614ce5eebd58d7680aa78e665f7ef1b2cfa4a",
+   "certifiedBy": "CL-LEAN-20261212-A178-r1.json",
+   "claim": "photographs taken are not filed against a contact or booking (v1 uploads include an expense receipt, payment evidence kept on a customer's invoice, a product im"
+  },
+  {
+   "id": "37-1011.00",
+   "payload": "LEAN-37-1011.00-L095r2.json",
+   "payloadSha256": "783588d26fee24dd8b7a94f536be98381ae080067e01e6e8a768f5363f66dad1",
+   "certifiedBy": "CL-LEAN-20261212-A110-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list), a"
+  },
+  {
+   "id": "37-1012.00",
+   "payload": "LEAN-37-1012.00-L069r2.json",
+   "payloadSha256": "1dd8d3be62d13258d67e5a0a8c60b42aad249c0e9870ecc7d95f03fc9f7fe565",
+   "certifiedBy": "CL-LEAN-20261212-A084-r1.json",
+   "claim": "v1 uploads include an expense receipt, a payment's evidence and a product image, as L048r2 listed them, never a complete list), and no history of a lawn or bed "
+  },
+  {
+   "id": "39-3092.00",
+   "payload": "LEAN-39-3092.00-L097r2.json",
+   "payloadSha256": "beea60eacacf1ae2d216ca11a0203ac31919bb3ee55d012e061c5f4bc3febe6a",
+   "certifiedBy": "CL-LEAN-20261212-A112-r1.json",
+   "claim": "the v1 uploads named in earlier batches, for example an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat at"
+  },
+  {
+   "id": "39-5091.00",
+   "payload": "LEAN-39-5091.00-L050r2.json",
+   "payloadSha256": "87139938ee281d815a1ac6e92f0a791051ed09c73b0929a3f784b18def6ebdfa",
+   "certifiedBy": "CL-LEAN-20261212-A065-r1.json",
+   "claim": "the other v1 uploads are the product image (apps/web/src/app/app/commerce/products/product-detail-panel.tsx:426), the business logo (apps/web/src/app/app/settin"
+  },
+  {
+   "id": "41-4011.07",
+   "payload": "LEAN-41-4011.07-L064r2.json",
+   "payloadSha256": "c27b14436cd114e5d3201d3c8addf6440e0fd017cc13fdb9a37ded83a9ed1cd3",
+   "certifiedBy": "CL-LEAN-20261212-A079-r1.json",
+   "claim": "Not held: a data sheet or brochure sent with the email or kept on the customer's record (no v1 upload is filed against a contact, quote, booking or job (v1 uplo"
+  },
+  {
+   "id": "43-4061.00",
+   "payload": "LEAN-43-4061.00-L108.json",
+   "payloadSha256": "041329713f4ea5aa1bde755adaa6098310d0251b30588dac10db81a7e8549f40",
+   "certifiedBy": "CL-LEAN-20261212-A123-r1.json",
+   "claim": "Not held: a case record with the programme, application date, household, decision, amount and period and next review date, the documents received filed against "
+  },
+  {
+   "id": "43-5011.01",
+   "payload": "LEAN-43-5011.01-L109.json",
+   "payloadSha256": "7912be5d923ea4f669bb7f36fdcb445cb62f7de67e388bd13894e6c2ff3bbd95",
+   "certifiedBy": "CL-LEAN-20261212-A124-r1.json",
+   "claim": "no v1 upload is filed against a contact, quote, invoice or booking (v1 uploads include an expense receipt, a payment's evidence, a product image, the business l"
+  },
+  {
+   "id": "43-9041.00",
+   "payload": "LEAN-43-9041.00-L062r2.json",
+   "payloadSha256": "6c808b28cd811ea2a88a1989f8c216e5cd0300571088cb4e5447155730ad606d",
+   "certifiedBy": "CL-LEAN-20261212-A077-r1.json",
+   "claim": "a form a policyholder sends cannot be kept against them, since no v1 upload is filed against a contact, client or document (the v1 uploads L048r2 listed include"
+  },
+  {
+   "id": "43-9071.00",
+   "payload": "LEAN-43-9071.00-L085r2.json",
+   "payloadSha256": "c8214f281d1aed58e05246e4db78f7179f0daea4ccbd8a5317a3d77576d14abe",
+   "certifiedBy": "CL-LEAN-20261212-A100-r1.json",
+   "claim": "completed copies and scans cannot be filed against the customer or the job: no v1 upload is filed against a contact's job, an invoice, a booking or a document ("
+  },
+  {
+   "id": "43-9081.00",
+   "payload": "LEAN-43-9081.00-L127r2.json",
+   "payloadSha256": "c35f281a6ff68ef2cd3775e804dfb984aaa4f6095b8767395ddba2998c08cded",
+   "certifiedBy": "CL-LEAN-20261212-A142-r1.json",
+   "claim": "and a client's copy cannot be filed against the client or the job: the web upload's type list has images, PDF, CSV, Excel and vCard and no Word document type (a"
+  },
+  {
+   "id": "47-1011.00",
+   "payload": "LEAN-47-1011.00-L111.json",
+   "payloadSha256": "16f52c6161e0a8c0784f01bf5845e37edb99faebfa371d26e96ed9e13fb05338",
+   "certifiedBy": "CL-LEAN-20261212-A126-r1.json",
+   "claim": "Not held: the drawings and specification as files on the job and their revisions, since no v1 upload is filed against a contact, a booking or a document (v1 upl"
+  },
+  {
+   "id": "47-1011.03",
+   "payload": "LEAN-47-1011.03-L072.json",
+   "payloadSha256": "ca59c172e08d3b725e2758b9397102c9b567054ca33591e8cc0df4d824bf1133",
+   "certifiedBy": "CL-LEAN-20261212-A087-r1.json",
+   "claim": "Not held: the assessment as a record per site (roof, structure, orientation and tilt, shading, electrical panel, usable area, feasible size) with its photos: no"
+  },
+  {
+   "id": "47-2021.00",
+   "payload": "LEAN-47-2021.00-L172r2.json",
+   "payloadSha256": "830fe0e5e5f72369e3f3dd5d3add2212e4d6082826009ea34513a8af815ff7fe",
+   "certifiedBy": "CL-LEAN-20261214-A187-r1.json",
+   "claim": "the drawings themselves are not filed: no upload is filed against a contact, booking or document (v1 uploads include an expense receipt, payment evidence kept o"
+  },
+  {
+   "id": "47-2041.00",
+   "payload": "LEAN-47-2041.00-L151r2.json",
+   "payloadSha256": "dcfb2db0606c9d547315e335baa8b422bb1f25eef87dd3e005311eb05621d45d",
+   "certifiedBy": "CL-LEAN-20261212-A166-r1.json",
+   "claim": "Not held: a seam plan or room sketch filed with the job, since no file a member attaches is filed against a contact, booking or quote (v1 uploads a member makes"
+  },
+  {
+   "id": "47-2042.00",
+   "payload": "LEAN-47-2042.00-L149r2.json",
+   "payloadSha256": "5f81884b11c6401123fdad9822a23c8ba6ac42aadbb05090513bcbba754587a1",
+   "certifiedBy": "CL-LEAN-20261212-A164-r1.json",
+   "claim": "apps/server/src/modules/crm/dto/create-note.dto.ts:6), but no v1 upload is filed against a contact, booking or quote (v1 uploads include an expense receipt, pay"
+  },
+  {
+   "id": "47-2071.00",
+   "payload": "LEAN-47-2071.00-L162r2.json",
+   "payloadSha256": "bf1ace81a451082d84255abf1c9ad083982ecbef81cd0a2671256386753e0b19",
+   "certifiedBy": "CL-LEAN-20261212-A177-r1.json",
+   "claim": "v1 uploads a member makes include an expense receipt, payment evidence kept on a customer's invoice, a product image, the business logo, a member's avatar and K"
+  },
+  {
+   "id": "47-2142.00",
+   "payload": "LEAN-47-2142.00-L138r2.json",
+   "payloadSha256": "139b666bc7ccffbabf3fa6033f8a86653775baa3de3013750abdf271e07588c2",
+   "certifiedBy": "CL-LEAN-20261212-A153-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "47-2152.00",
+   "payload": "LEAN-47-2152.00-L161r2.json",
+   "payloadSha256": "e86be0d0d613a632465de422b98bb0bab9efa38a7107a58dcf9ffbee95bc5759",
+   "certifiedBy": "CL-LEAN-20261212-A176-r1.json",
+   "claim": "a drawing made elsewhere cannot be filed against the job, since no v1 upload is filed against a contact, booking or quote, v1 uploads including an expense recei"
+  },
+  {
+   "id": "47-2152.04",
+   "payload": "LEAN-47-2152.04-L064r2.json",
+   "payloadSha256": "421fe0e825e50cd74572a9227038138664dbbb25c2b3dabd99e4ee4ce502ebfb",
+   "certifiedBy": "CL-LEAN-20261212-A079-r1.json",
+   "claim": "Not held: that a given owner was shown the procedures, what was handed over (manuals, warranty papers) and the owner's acknowledgement, kept on the job: no v1 u"
+  },
+  {
+   "id": "47-2221.00",
+   "payload": "LEAN-47-2221.00-L131r2.json",
+   "payloadSha256": "6733d22d9cb5e744dff83d23e9cf63a5ea6f1320d6a45bc1fb241a2912ec80db",
+   "certifiedBy": "CL-LEAN-20261212-A145-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "47-4021.00",
+   "payload": "LEAN-47-4021.00-L131r2.json",
+   "payloadSha256": "b5d09387abdd7103bf8ab2a49988cb6b2df5f0cdf061cbe0e02259c2bc8de8e0",
+   "certifiedBy": "CL-LEAN-20261212-A145-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list), a"
+  },
+  {
+   "id": "47-4051.00",
+   "payload": "LEAN-47-4051.00-L165r2.json",
+   "payloadSha256": "25c305f9d47c9eba5e8e4c53ee4e04c61390fe05419c47d01e5a76301f94a8dc",
+   "certifiedBy": "CL-LEAN-20261212-A180-r1.json",
+   "claim": "v1 uploads a member makes include an expense receipt, payment evidence kept on a customer's invoice, a product image, the business logo, a member's avatar and K"
+  },
+  {
+   "id": "47-4061.00",
+   "payload": "LEAN-47-4061.00-L166r2.json",
+   "payloadSha256": "6aafddd551b682015cd496583cd79e8db30d0f8bb34917e1a6143978f63e7fcd",
+   "certifiedBy": "CL-LEAN-20261212-A181-r1.json",
+   "claim": "v1 uploads a member makes include an expense receipt, payment evidence kept on a customer's invoice, a product image, the business logo, a member's avatar and K"
+  },
+  {
+   "id": "47-4099.03",
+   "payload": "LEAN-47-4099.03-L095r2.json",
+   "payloadSha256": "6c7adb143cfa178b919c2c526a62ee419fe42514e878af44b92d08637aa4a143",
+   "certifiedBy": "CL-LEAN-20261212-A110-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "47-5013.00",
+   "payload": "LEAN-47-5013.00-L132r2.json",
+   "payloadSha256": "d28e4ba38d04e327e436f6e766b03fa2a6cd1750ae58444b8662ec4278a0402a",
+   "certifiedBy": "CL-LEAN-20261212-A147-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence kept on a customer's invoice, a product image, the business logo, a member's avatar and KEY chat attachm"
+  },
+  {
+   "id": "47-5032.00",
+   "payload": "LEAN-47-5032.00-L158r2.json",
+   "payloadSha256": "ebe2426ab3a06359d374a02eef7697c9779217db4bc8c160ae1ce25c54058433",
+   "certifiedBy": "CL-LEAN-20261212-A173-r1.json",
+   "claim": "a design drawn elsewhere cannot be filed against the job, since no v1 upload is filed against a contact, booking or quote and v1 uploads include an expense rece"
+  },
+  {
+   "id": "49-2011.00",
+   "payload": "LEAN-49-2011.00-L080r2.json",
+   "payloadSha256": "613014ede675f556ab4c254b6b7c79711d2eda2299e1fc09b77991816edb1a95",
+   "certifiedBy": "CL-LEAN-20261212-A095-r1.json",
+   "claim": "v1 uploads include an expense receipt, a payment's evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list"
+  },
+  {
+   "id": "49-2021.00",
+   "payload": "LEAN-49-2021.00-L156r2.json",
+   "payloadSha256": "7d76143b97081a8aeb09d6d0bd642157e8912ea43a77329f57c7367b0d3b43ab",
+   "certifiedBy": "CL-LEAN-20261212-A171-r1.json",
+   "claim": "Not held: a completed-work check on the job, item by item with pass or fail and who signed it off, and the photos of each item (no v1 page files a photo or a re"
+  },
+  {
+   "id": "49-2093.00",
+   "payload": "LEAN-49-2093.00-L162r2.json",
+   "payloadSha256": "11af6a909910ae631c66cce56efc3fc32442d6fb258c5e73de020aab31a788e9",
+   "certifiedBy": "CL-LEAN-20261212-A177-r1.json",
+   "claim": "v1 uploads a member makes include an expense receipt, payment evidence kept on a customer's invoice, a product image, the business logo, a member's avatar and K"
+  },
+  {
+   "id": "49-2095.00",
+   "payload": "LEAN-49-2095.00-L126r2.json",
+   "payloadSha256": "142024075a7bc4c4a592e3fe4ca1120a5644ff7553c7fed5da111dd87aaa20b8",
+   "certifiedBy": "CL-LEAN-20261212-A141-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "49-2097.00",
+   "payload": "LEAN-49-2097.00-L109.json",
+   "payloadSha256": "447f5aefc983fb6be9f824cfb9b29083a97350d113ddde3f05b8829059c3ff71",
+   "certifiedBy": "CL-LEAN-20261212-A124-r1.json",
+   "claim": "no v1 upload is filed against a contact, quote, invoice or booking (v1 uploads include an expense receipt, a payment's evidence, a product image, the business l"
+  },
+  {
+   "id": "49-2098.00",
+   "payload": "LEAN-49-2098.00-L071.json",
+   "payloadSha256": "66fb6f1d2dbada258ac789792118768068d528373609e6a9eb3b9eaabbd841bb",
+   "certifiedBy": "CL-LEAN-20261212-A086-r1.json",
+   "claim": "the layout or wiring plan filed on the job (no v1 upload is filed against a contact, quote, booking or job (v1 uploads include an expense receipt, a payment's e"
+  },
+  {
+   "id": "49-3021.00",
+   "payload": "LEAN-49-3021.00-L054r2.json",
+   "payloadSha256": "e04a4bf5c16a9e08a6bf698af01092073b82d169fa0772316f19633c6826789c",
+   "certifiedBy": "CL-LEAN-20261212-A070-r1.json",
+   "claim": "v1 uploads are an expense receipt, a payment's evidence, a product image, the logo, a member's avatar and KEY chat attachments, as L048r2 listed them), parts, l"
+  },
+  {
+   "id": "49-3022.00",
+   "payload": "LEAN-49-3022.00-L148r2.json",
+   "payloadSha256": "ebb5435390e44efc9c300745a92085130a3a5d770e93b4d170ccca8d6d6e18f0",
+   "certifiedBy": "CL-LEAN-20261212-A163-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)."
+  },
+  {
+   "id": "49-3023.00",
+   "payload": "LEAN-49-3023.00-L114r2.json",
+   "payloadSha256": "43284000dd3f5a3c3479b65d55b42b79f4109f92d104a4b82f863a72f487a46f",
+   "certifiedBy": "CL-LEAN-20261212-A129-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list);"
+  },
+  {
+   "id": "49-3031.00",
+   "payload": "LEAN-49-3031.00-L117r2.json",
+   "payloadSha256": "049e2d7d74749190f868903beec90888f51cd5704166500a3c38212b69ef5fed",
+   "certifiedBy": "CL-LEAN-20261212-A132-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "49-3041.00",
+   "payload": "LEAN-49-3041.00-L152r2.json",
+   "payloadSha256": "b928f6ce30332ffa3c376aba92346c0fd10444f59743914d3e8a75caf3c448db",
+   "certifiedBy": "CL-LEAN-20261212-A167-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)."
+  },
+  {
+   "id": "49-3042.00",
+   "payload": "LEAN-49-3042.00-L092.json",
+   "payloadSha256": "869b3c965a96a8adb63dec2ffae3ba1299700bc200b820861d09ba877342cab2",
+   "certifiedBy": "CL-LEAN-20261212-A107-r1.json",
+   "claim": "both fields are optional in the request, apps/server/src/modules/uploads/dto/request-upload-url.dto.ts:14-22), but no v1 upload is filed against a contact, quot"
+  },
+  {
+   "id": "49-3043.00",
+   "payload": "LEAN-49-3043.00-L121r2.json",
+   "payloadSha256": "9e93092194a6af58d60c2c1c2b5ae595d514f71950845489bbbebde352e33c58",
+   "certifiedBy": "CL-LEAN-20261212-A136-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "49-3051.00",
+   "payload": "LEAN-49-3051.00-L120r2.json",
+   "payloadSha256": "778684d189dbda0fff31479ba24b60a3edad375abaaa22a159cd63dff8169e45",
+   "certifiedBy": "CL-LEAN-20261212-A135-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "49-3053.00",
+   "payload": "LEAN-49-3053.00-L126r2.json",
+   "payloadSha256": "6ddf62f1dfd82263acf69c3bb02f7a66878228ecb6488490d2dc2a4f1c681494",
+   "certifiedBy": "CL-LEAN-20261212-A141-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "49-9011.00",
+   "payload": "LEAN-49-9011.00-L088r2.json",
+   "payloadSha256": "bdd4de88b6be1d99e62addc090c6edbdaf05635ea86b78efaf3830d0982a9403",
+   "certifiedBy": "CL-LEAN-20261212-A103-r1.json",
+   "claim": "photos of the opening filed with the survey: no v1 upload is filed against a contact, quote or booking (v1 uploads include an expense receipt, a payment's evide"
+  },
+  {
+   "id": "49-9021.00",
+   "payload": "LEAN-49-9021.00-L075r3.json",
+   "payloadSha256": "32d8683bab756336e14d96410a166354948b292a6b0cf1e1c17b6041fbc247d5",
+   "certifiedBy": "CL-LEAN-20261212-A090-r1.json",
+   "claim": "Not held: the drawings, specifications and manufacturer's instructions kept with the job (no v1 upload is filed against a contact, quote, booking or job (v1 upl"
+  },
+  {
+   "id": "49-9031.00",
+   "payload": "LEAN-49-9031.00-L108r2.json",
+   "payloadSha256": "3fa58d4142aede4668e45742f233d76f4b08b08f27497395c0202aed949c75f7",
+   "certifiedBy": "CL-LEAN-20261212-A123-r1.json",
+   "claim": "Not held: a library of manuals and schematics per brand and model that the repairer opens from the job, since no v1 upload is filed against a contact, a booking"
+  },
+  {
+   "id": "49-9052.00",
+   "payload": "LEAN-49-9052.00-L111.json",
+   "payloadSha256": "293a7d0cd7d8c88798d830aa0f2ad724486d367aa67194b398fa7661fcddbe23",
+   "certifiedBy": "CL-LEAN-20261212-A126-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list;"
+  },
+  {
+   "id": "49-9061.00",
+   "payload": "LEAN-49-9061.00-L134r2.json",
+   "payloadSha256": "4aa78d770206a008f88209fa211d2a8394b190290d8ec1f1541e500afa2d1967",
+   "certifiedBy": "CL-LEAN-20261212-A149-r1.json",
+   "claim": "the uploads a v1 page keeps include expense receipts, payment evidence, product images, the business logo, member avatars and KEY chat attachments, and none is "
+  },
+  {
+   "id": "49-9064.00",
+   "payload": "LEAN-49-9064.00-L057.json",
+   "payloadSha256": "e15b1bf1b46eb3721eb7e53bec67c1ead86de9810db5ff03fb2c95c3dfd6fbaa",
+   "certifiedBy": "CL-LEAN-20261212-A072-r1.json",
+   "claim": "v1 uploads are an expense receipt, a payment's evidence, a product image, the logo, a member's avatar and KEY chat attachments, as L048r2 listed them)"
+  },
+  {
+   "id": "49-9071.00",
+   "payload": "LEAN-49-9071.00-L059r2.json",
+   "payloadSha256": "edc9320471579b24ab02de58e008b5850d26a32daaa2203245d071a1a955b68b",
+   "certifiedBy": "CL-LEAN-20261212-A074-r1.json",
+   "claim": "v1's upload and import doors include an expense receipt, a payment's evidence, a product image, the logo, a member's avatar, KEY chat attachments, a bank statem"
+  },
+  {
+   "id": "49-9095.00",
+   "payload": "LEAN-49-9095.00-L135r2.json",
+   "payloadSha256": "75abb34fdd7d1add2b660d5dbb608e4f47c9f79592b6c2409c27a2140c556539",
+   "certifiedBy": "CL-LEAN-20261212-A150-r1.json",
+   "claim": "v1 uploads include an expense receipt, payment evidence, a product image, the business logo, a member's avatar and KEY chat attachments, not a complete list)"
+  },
+  {
+   "id": "53-6041.00",
+   "payload": "LEAN-53-6041.00-L175r2.json",
+   "payloadSha256": "08d83fc39fef690843e77db06e0d68a2c0af9c93db7cd52d87b9e838ce75e3d7",
+   "certifiedBy": "CL-LEAN-20261214-A190-r1.json",
+   "claim": "no v1 upload is filed against a contact, booking or document (v1 uploads include an expense receipt, a payment's evidence, a product image, the business logo, a"
+  }
+ ],
+ "toCheck": [
+  {
+   "id": "27-2032.00",
+   "payload": "LEAN-27-2032.00-L144r2.json",
+   "certifiedBy": "CL-LEAN-20261212-A159-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  },
+  {
+   "id": "29-2043.00",
+   "payload": "LEAN-29-2043.00-L144r2.json",
+   "certifiedBy": "CL-LEAN-20261212-A159-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  },
+  {
+   "id": "29-1071.00",
+   "payload": "LEAN-29-1071.00-L150r3.json",
+   "certifiedBy": "AG-LEAN-20261213-A013-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  },
+  {
+   "id": "29-1217.00",
+   "payload": "LEAN-29-1217.00-L157r3.json",
+   "certifiedBy": "AG-LEAN-20261213-A013-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  },
+  {
+   "id": "29-1229.01",
+   "payload": "LEAN-29-1229.01-L157r4.json",
+   "certifiedBy": "AG-LEAN-20261213-A014-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  },
+  {
+   "id": "31-1122.00",
+   "payload": "LEAN-31-1122.00-L103r3.json",
+   "certifiedBy": "AG-LEAN-20261213-A012-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  },
+  {
+   "id": "43-6012.00",
+   "payload": "LEAN-43-6012.00-L037r3.json",
+   "certifiedBy": "AG-LEAN-20261213-A014-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  },
+  {
+   "id": "45-1011.00",
+   "payload": "LEAN-45-1011.00-L122r3.json",
+   "certifiedBy": "AG-LEAN-20261213-A012-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  },
+  {
+   "id": "49-3011.00",
+   "payload": "LEAN-49-3011.00-AGL001r2.json",
+   "certifiedBy": "AG-LEAN-20261213-A011-r1.json",
+   "note": "payload not in Claude's restored batch folders; read it from Drive before deciding"
+  }
+ ],
+ "droppedAsNegated": [
+  "47-4091.00"
+ ]
+}
