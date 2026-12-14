@@ -58,7 +58,7 @@ describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
   it('proves every ENFORCED_IN_CODE clause has real on-disk production files and non-vacuous test specs', () => {
     const fileCache = new Map();
     const enforced = registry.entries.filter((e) => e.status === 'ENFORCED_IN_CODE');
-    assert.ok(enforced.length >= 303, `ENFORCED_IN_CODE floor violated: ${enforced.length} < 303`);
+    assert.ok(enforced.length >= 333, `ENFORCED_IN_CODE floor violated: ${enforced.length} < 333`);
 
     const missingProd = [];
     const missingSpec = [];
@@ -95,11 +95,12 @@ describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
     assert.deepEqual(vacuousSpec, [], `Vacuous proofSpecFiles without test assertions: ${vacuousSpec.slice(0, 10).join('; ')}`);
   });
 
-  it('holds UNENFORCED_CODE_LAW at or below the active wave ceiling (30 in Wave 3)', () => {
+  it('locks UNENFORCED_CODE_LAW permanently at ZERO (Wave 4 closure of all 371 clauses)', () => {
     const unenforced = registry.entries.filter((e) => e.status === 'UNENFORCED_CODE_LAW');
-    assert.ok(
-      unenforced.length <= 30,
-      `UNENFORCED_CODE_LAW grew above Wave 3 ceiling: ${unenforced.length} > 30`,
+    assert.equal(
+      unenforced.length,
+      0,
+      `UNENFORCED_CODE_LAW must remain 0, found ${unenforced.length}: ${unenforced.map((e) => e.ruleId).join(', ')}`,
     );
   });
 });
