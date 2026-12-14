@@ -208,6 +208,7 @@ export const APP_PAGE_ROUTES: readonly string[] = [
   "/app/settings/team",
   "/app/settings/templates",
   "/app/settings/webhooks",
+  "/app/share-intake",
   "/app/social",
   "/app/social/oauth/[platform]/callback",
   "/app/store",

@@ -121,6 +121,11 @@ export const APPROVED_MANIFEST: readonly string[] = [
   "/icons/icon-152x152.png", "152x152", "image/png", "/icons/icon-192x192.png", "192x192", "image/png", "any",
   "/icons/icon-384x384.png", "384x384", "image/png", "/icons/icon-512x512.png", "512x512", "image/png", "any",
   "/icons/icon-maskable-512x512.png", "512x512", "image/png", "maskable",
+  "New Booking", "Book", "Open Bookings schedule and add an appointment", "/app/bookings", "/icons/icon-192x192.png", "192x192", "image/png",
+  "Add Contact", "Contact", "Save a customer in 3 fields", "/app/crm/contacts?new=1", "/icons/icon-192x192.png", "192x192", "image/png",
+  "Log Expense", "Expense", "Record a receipt or supplier cost", "/app/expenses", "/icons/icon-192x192.png", "192x192", "image/png",
+  "Share & Match Slip", "Slip", "Parse a bank-transfer slip or WhatsApp message", "/app/share-intake", "/icons/icon-192x192.png", "192x192", "image/png",
+  "/app/share-intake", "GET", "title", "text", "url",
 ];
 
 /** The name, content and property of each of the layout's own <meta> tags, read from its source, in order. */

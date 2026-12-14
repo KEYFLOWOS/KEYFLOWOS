@@ -11,3 +11,4 @@ export * from "./getting-paid";
 export * from "./constitution";
 export * from "./deterministic";
 export * from "./genome-mobile-morph";
+export * from "./phone-bridge";
