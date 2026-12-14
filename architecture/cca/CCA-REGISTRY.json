@@ -191,10 +191,17 @@
       "engineId": "E04",
       "mechanism": "MECH:M03",
       "zeroAi": true,
-      "status": "TARGET",
+      "status": "PROVEN",
       "phase": "D",
-      "codePaths": [],
-      "proofPaths": [],
+      "codePaths": [
+        "apps/compute-engine/main.py",
+        "apps/compute-engine/solvers/roster_vrp.py",
+        "apps/server/src/core/deterministic/compute-sidecar.client.ts"
+      ],
+      "proofPaths": [
+        "apps/compute-engine/tests/test_compute_engine.py",
+        "apps/server/src/core/deterministic/phase-d-compute-client.spec.ts"
+      ],
       "invariants": [
         "INV-OR-01: Exact feasibility verification over shift fairness, break rules, and VRP time windows"
       ],
@@ -209,10 +216,17 @@
       "engineId": "E06",
       "mechanism": "MECH:M08",
       "zeroAi": true,
-      "status": "TARGET",
+      "status": "PROVEN",
       "phase": "D",
-      "codePaths": [],
-      "proofPaths": [],
+      "codePaths": [
+        "apps/compute-engine/main.py",
+        "apps/compute-engine/solvers/discrete_event_sim.py",
+        "apps/server/src/core/deterministic/compute-sidecar.client.ts"
+      ],
+      "proofPaths": [
+        "apps/compute-engine/tests/test_compute_engine.py",
+        "apps/server/src/core/deterministic/phase-d-compute-client.spec.ts"
+      ],
       "invariants": [
         "INV-DES-01: Conservation of arrivals = served + abandoned + in_queue"
       ],
