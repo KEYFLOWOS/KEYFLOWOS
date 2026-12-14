@@ -179,3 +179,84 @@ export class AssociationStandingDto {
   @IsBoolean()
   includeContinuingEd?: boolean;
 }
+
+export class FilterIntakeFieldsDto {
+  @IsArray()
+  fields!: Array<{ key: string; label?: string }>;
+
+  @IsOptional()
+  @IsIn(['STANDARD', 'NON_PHI_PRACTICE'])
+  mode?: WorkspaceComplianceMode;
+}
+
+export class SaveLotsDto {
+  @IsArray()
+  inventoryLots!: InventoryLotRecord[];
+
+  @IsOptional()
+  @IsArray()
+  uomRules?: UomConversionRule[];
+}
+
+export class ConsumeLotsFefoDto {
+  @IsString()
+  sku!: string;
+
+  @IsNumber()
+  @Min(1)
+  requestedQty!: number;
+
+  @IsOptional()
+  @IsString()
+  asOfIso?: string;
+}
+
+export class SaveCadenceDto {
+  @IsArray()
+  cadenceRules!: CadenceRule[];
+
+  @IsArray()
+  cadenceRecords!: CadenceTargetRecord[];
+}
+
+export class SaveCredentialsDto {
+  @IsArray()
+  staffCredentials!: StaffCredentialRecord[];
+
+  @IsOptional()
+  @IsObject()
+  commissionDefaults?: { deductionMinor: number; flatRateBps: number };
+}
+
+export class SaveBillingRulesDto {
+  @IsArray()
+  splitPayerRules!: SplitPayerRule[];
+
+  @IsOptional()
+  @IsObject()
+  commissionDefaults?: { deductionMinor: number; flatRateBps: number };
+}
+
+export class SaveAssociationDto {
+  @IsArray()
+  associationMembers!: AssociationMemberRecord[];
+
+  @IsOptional()
+  @IsArray()
+  continuingEdRecords?: ContinuingEdRecord[];
+}
+
+export class SaveSiteAssetsDto {
+  @IsArray()
+  siteAssets!: Array<{
+    assetId: string;
+    label: string;
+    model?: string;
+    serialNumber: string;
+    siteLocation?: string;
+    contactId?: string;
+    warrantyExpiresAt?: string | null;
+    nextCalibrationAt?: string | null;
+    nextPmAt?: string | null;
+  }>;
+}
