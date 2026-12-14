@@ -149,6 +149,10 @@ export interface LlmTraceInput {
   contractType?: string | null;
   /** 'complete' for buffered calls, 'stream' for streamed ones. */
   source?: 'complete' | 'stream';
+  /** L4-P4 (LC-D56): structured error code when the LLM call or admission guard failed. */
+  errorCode?: string | null;
+  /** L4-P4 (LC-D56): sanitized short error description (never prompt/PII). */
+  errorMessage?: string | null;
 }
 
 // ---------------------------------------------------------------------------
@@ -177,7 +181,7 @@ interface ExportTraceServiceRequest {
         startTimeUnixNano: string;
         endTimeUnixNano: string;
         attributes: KeyValue[];
-        status: { code: number };
+        status: { code: number; message?: string };
       }>;
     }>;
   }>;
@@ -185,6 +189,7 @@ interface ExportTraceServiceRequest {
 
 const SPAN_KIND_CLIENT = 3;
 const STATUS_CODE_OK = 1;
+const STATUS_CODE_ERROR = 2;
 
 function str(key: string, value: string): KeyValue {
   return { key, value: { stringValue: value } };
@@ -230,6 +235,18 @@ export function buildTraceExport(input: LlmTraceInput, now = Date.now()): Export
   if (input.contractType) attributes.push(str('key.contract_type', input.contractType));
   if (input.sessionId) attributes.push(str('langfuse.session.id', input.sessionId));
 
+  const isError = Boolean(input.errorCode || input.errorMessage);
+  if (isError) {
+    attributes.push(str('error.type', (input.errorCode ?? 'llm_error').slice(0, 80)));
+  }
+
+  const status: { code: number; message?: string } = isError
+    ? {
+        code: STATUS_CODE_ERROR,
+        message: (input.errorMessage ?? input.errorCode ?? 'llm_error').slice(0, 240),
+      }
+    : { code: STATUS_CODE_OK };
+
   return {
     resourceSpans: [
       {
@@ -246,7 +263,7 @@ export function buildTraceExport(input: LlmTraceInput, now = Date.now()): Export
                 startTimeUnixNano: `${BigInt(startMs) * 1_000_000n}`,
                 endTimeUnixNano: `${BigInt(endMs) * 1_000_000n}`,
                 attributes,
-                status: { code: STATUS_CODE_OK },
+                status,
               },
             ],
           },
