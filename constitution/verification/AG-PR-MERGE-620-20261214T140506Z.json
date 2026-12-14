@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T14:05:06Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 620,
+  "prTitle": "feat(cca): Phase D \u2014 Stateless Python Compute Sidecar (E04 OR-Tools CP-SAT/VRPTW & E06 SimPy DES) + NestJS Client",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/620",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/cca-phase-d-compute-sidecar-ortools-simpy",
+  "headRefOid": "cfd78767bce1e47081052e78dd9c8b97637f2b00",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
