@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-14T23:32:00Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 626,
+  "prTitle": "Constitution Wave 1: Machine-Verified 529-Clause Evidence Registry & Anti-Fake-Green CI Gate",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/626",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/const-wave1-evidence-registry",
+  "headRefOid": "593d73359c0178c71934fdeda94cf52c3ca9bbe0",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
