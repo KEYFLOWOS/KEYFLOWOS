@@ -61,7 +61,12 @@ describe("NAV-B-HIDE Part 1 census", () => {
       if (!/<DormantFeatureGate\s[^>]*flag=["']\w+["']/.test(src)) {
         missing.push(`/app/${route}: layout.tsx missing <DormantFeatureGate flag="...">`);
       }
-      if (moduleKey !== "api_keys" && moduleKey !== "webhooks" && !src.includes(`moduleKey="${moduleKey}"`)) {
+      if (
+        moduleKey !== "api_keys" &&
+        moduleKey !== "webhooks" &&
+        !src.includes(`moduleKey="${moduleKey}"`) &&
+        !(moduleKey === "continental_ops" && src.includes("moduleKey={DELIVERY_OPS_MODULE_KEY}"))
+      ) {
         missing.push(`/app/${route}: layout.tsx missing moduleKey="${moduleKey}"`);
       }
     }

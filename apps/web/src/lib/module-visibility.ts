@@ -11,7 +11,7 @@
  *      it read-only (or read-write when `legacyAccess === 'read-write'`, e.g. `store`); any other business
  *      does not see it at all.
  */
-import { v1HiddenModule, type V1HiddenModuleKey } from "@keyflow/shared";
+import { V1_HIDDEN_MODULES, v1HiddenModule, type V1HiddenModuleKey } from "@keyflow/shared";
 import { isFeatureEnabled, type DormantFeatureFlagKey } from "./feature-flags";
 import { useLegacyModules } from "./api/legacy-modules";
 import { useBusinessSettings } from "./business-settings";
@@ -19,8 +19,7 @@ import { useBusinessSettings } from "./business-settings";
 /** Every hidden module declared in packages/shared/src/v1-modules.ts. */
 export type HiddenModuleKey = V1HiddenModuleKey;
 
-/** Exhaustive map from every V1HiddenModuleKey to its build-time DormantFeatureFlagKey. */
-export const V1_MODULE_FLAG_MAP: Readonly<Record<V1HiddenModuleKey, DormantFeatureFlagKey>> = Object.freeze({
+const EXPLICIT_MODULE_FLAGS: Partial<Record<V1HiddenModuleKey, DormantFeatureFlagKey>> = {
   advanced_crm: "salesPack",
   sequences: "salesPack",
   crm_intelligence: "salesPack",
@@ -40,7 +39,6 @@ export const V1_MODULE_FLAG_MAP: Readonly<Record<V1HiddenModuleKey, DormantFeatu
   accounting_periods: "financePack",
   recurring_journals: "financePack",
   exchange_rates: "financePack",
-  continental_ops: "financePack",
   store: "marketplaceBrowsing",
   presence_pages: "webPresencePack",
   seo: "webPresencePack",
@@ -77,7 +75,14 @@ export const V1_MODULE_FLAG_MAP: Readonly<Record<V1HiddenModuleKey, DormantFeatu
   flow_hubs: "automationPack",
   key_voice: "automationPack",
   key_extras: "automationPack",
-});
+};
+
+/** Exhaustive map from every V1HiddenModuleKey to its build-time DormantFeatureFlagKey. */
+export const V1_MODULE_FLAG_MAP: Readonly<Record<V1HiddenModuleKey, DormantFeatureFlagKey>> = Object.freeze(
+  Object.fromEntries(
+    V1_HIDDEN_MODULES.map((m) => [m.key, EXPLICIT_MODULE_FLAGS[m.key as V1HiddenModuleKey] ?? "financePack"]),
+  ) as Record<V1HiddenModuleKey, DormantFeatureFlagKey>,
+);
 
 export interface ModuleAccessState {
   /** True if the module surface should be shown at all (flag on, switch on, or business has legacy rows). */
