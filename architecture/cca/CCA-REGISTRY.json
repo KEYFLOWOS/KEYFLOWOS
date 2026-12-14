@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.0.0",
+  "adoptedDate": "2026-12-13",
+  "auditAnchor": "main@faff7f1a1",
+  "minCapabilityCount": 15,
+  "engines": ["E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10"],
+  "capabilities": [
+    {
+      "ccaId": "CCA-001",
+      "name": "Declarative Entity Lifecycle State Machine Kernel",
+      "csDomains": ["11. Workflow Orchestration", "3. Software Architecture"],
+      "engineId": "E01",
+      "mechanism": "MECH:M01",
+      "zeroAi": true,
+      "status": "PROVEN",
+      "phase": "A",
+      "codePaths": ["packages/shared/src/deterministic/state-machine.ts"],
+      "proofPaths": ["apps/server/src/core/deterministic/phase-a-engines.spec.ts"],
+      "invariants": [
+        "INV-SM-01: Terminal states never admit outgoing transitions",
+        "INV-SM-02: Invoice PAID transition requires verifiedPaymentTotal >= invoiceTotal",
+        "INV-SM-03: Approval EXECUTED requires APPROVED state, non-expired, and distinct approver"
+      ],
+      "negativeControls": [
+        "DRAFT -> PAID without verified payment MUST return allowed=false with GUARD_FAILED",
+        "VOID -> SENT MUST return allowed=false with TERMINAL_STATE"
+      ]
+    },
+    {
+      "ccaId": "CCA-002",
+      "name": "Transactional Outbox & Durable Saga Execution",
+      "csDomains": ["11. Workflow Orchestration", "12. Distributed Computing", "13. Event-Driven Architecture"],
+      "engineId": "E02",
+      "mechanism": "MECH:M04",
+      "zeroAi": true,
+      "status": "TARGET",
+      "phase": "B",
+      "codePaths": ["apps/server/src/core/event-bus/events.types.ts"],
+      "proofPaths": ["apps/server/src/core/event-bus/event-wiring.spec.ts"],
+      "invariants": [
+        "INV-OUTBOX-01: Domain mutation and outbox record commit in one ACID transaction",
+        "INV-SAGA-01: Interrupted saga resumes from last committed checkpoint without duplicate side effects"
+      ],
+      "negativeControls": [
+        "Simulated crash after step N must not re-execute completed steps 1..N on resume"
+      ]
+    },
+    {
+      "ccaId": "CCA-003",
+      "name": "Declarative Policy-as-Code Evaluation Kernel",
+      "csDomains": ["16. Security Engineering", "3. Software Architecture"],
+      "engineId": "E03",
+      "mechanism": "MECH:M02",
+      "zeroAi": true,
+      "status": "PROVEN",
+      "phase": "A",
+      "codePaths": [
+        "packages/shared/src/deterministic/policy-engine.ts",
+        "packages/shared/src/constitution.ts"
+      ],
+      "proofPaths": ["apps/server/src/core/deterministic/phase-a-engines.spec.ts"],
+      "invariants": [
+        "INV-POL-01: Default-deny fail-closed when no rule matches",
+        "INV-POL-02: Every evaluation returns an auditable rule trace and deterministic decision",
+        "INV-POL-03: MECH:M11 requests without >=20-char justification are rejected"
+      ],
+      "negativeControls": [
+        "Unmatched fact against deny-default pack MUST return decision='deny'",
+        "Refund exceeding policy cap MUST return decision='escalate'"
+      ]
+    },
+    {
+      "ccaId": "CCA-004",
+      "name": "Multi-Constraint Worker & Appointment Scheduling",
+      "csDomains": ["6. Operations Research", "2. Algorithms"],
+      "engineId": "E04",
+      "mechanism": "MECH:M03",
+      "zeroAi": true,
+      "status": "PROVEN",
+      "phase": "A",
+      "codePaths": ["packages/shared/src/deterministic/constraint-scheduler.ts"],
+      "proofPaths": [
+        "apps/server/src/core/deterministic/deterministic-engines.spec.ts",
+        "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+      ],
+      "invariants": [
+        "INV-SCHED-01: Zero overlapping assigned time windows on the same worker",
+        "INV-SCHED-02: Every assigned worker holds all required job skills and territory",
+        "INV-SCHED-03: Every assignment fits strictly within worker availability and capacity caps"
+      ],
+      "negativeControls": [
+        "Overlapping slot on same worker MUST be rejected with NO_AVAILABLE_WINDOW"
+      ]
+    },
+    {
+      "ccaId": "CCA-005",
+      "name": "Exact Integer-Cent Financial Conservation Arithmetic",
+      "csDomains": ["4. Database Engineering", "17. Formal Verification"],
+      "engineId": "E03",
+      "mechanism": "MECH:M01",
+      "zeroAi": true,
+      "status": "PROVEN",
+      "phase": "A",
+      "codePaths": ["packages/shared/src/invoice-balance.ts"],
+      "proofPaths": ["apps/server/src/core/deterministic/phase-a-engines.spec.ts"],
+      "invariants": [
+        "INV-FIN-01: net === paid - refunded (in exact integer cents, zero float drift)",
+        "INV-FIN-02: When not overpaid, net + remaining === total exactly",
+        "INV-FIN-03: Zero float money columns across Prisma schema (EG-018)"
+      ],
+      "negativeControls": [
+        "Partially refunded invoice MUST never report remaining=0 or isFullyPaid=true"
+      ]
+    },
+    {
+      "ccaId": "CCA-006",
+      "name": "Classical Forecasting, Seasonal Holt-Winters, EOQ & RFM Analytics",
+      "csDomains": ["7. Statistical Intelligence", "10. Classical Machine Learning"],
+      "engineId": "E05",
+      "mechanism": "MECH:M06",
+      "zeroAi": true,
+      "status": "PROVEN",
+      "phase": "A",
+      "codePaths": ["packages/shared/src/deterministic/stats-engine.ts"],
+      "proofPaths": [
+        "apps/server/src/core/deterministic/deterministic-engines.spec.ts",
+        "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+      ],
+      "invariants": [
+        "INV-STAT-01: Deterministic reproducible output for identical numeric series",
+        "INV-STAT-02: EOQ quantity and safety-stock reorder point are always finite and >= 0",
+        "INV-STAT-03: RFM segmentation partitions 100% of input customers into canonical tiers"
+      ],
+      "negativeControls": [
+        "Non-finite or empty series MUST throw explicitly rather than returning NaN"
+      ]
+    },
+    {
+      "ccaId": "CCA-007",
+      "name": "Seeded Monte Carlo Cashflow Runway Digital Twin",
+      "csDomains": ["8. Simulation & Digital Twin", "7. Statistical Intelligence"],
+      "engineId": "E06",
+      "mechanism": "MECH:M08",
+      "zeroAi": true,
+      "status": "PROVEN",
+      "phase": "A",
+      "codePaths": ["packages/shared/src/deterministic/monte-carlo.ts"],
+      "proofPaths": ["apps/server/src/core/deterministic/phase-a-engines.spec.ts"],
+      "invariants": [
+        "INV-SIM-01: Quantiles are monotonically ordered (p10 <= p25 <= p50 <= p75 <= p90)",
+        "INV-SIM-02: cashCrunchProbability is strictly bounded in [0, 1]",
+        "INV-SIM-03: Identical input + seed produces bit-identical simulation results"
+      ],
+      "negativeControls": [
+        "Invalid iterations (<=0) or negative volatility MUST throw explicitly"
+      ]
+    },
+    {
+      "ccaId": "CCA-008",
+      "name": "Deterministic Impact Graph, Blast Radius & Topological Ordering",
+      "csDomains": ["9. Graph Intelligence", "1. Data Structures", "2. Algorithms"],
+      "engineId": "E07",
+      "mechanism": "MECH:M05",
+      "zeroAi": true,
+      "status": "PROVEN",
+      "phase": "A",
+      "codePaths": ["packages/shared/src/deterministic/impact-graph.ts"],
+      "proofPaths": [
+        "apps/server/src/core/deterministic/deterministic-engines.spec.ts",
+        "apps/server/src/core/deterministic/phase-a-engines.spec.ts"
+      ],
+      "invariants": [
+        "INV-GRAPH-01: Every edge (u -> v) in an acyclic graph satisfies pos(u) < pos(v) in topological order",
+        "INV-GRAPH-02: Any cycle is detected with hasCycle=true and non-empty cycleNodes"
+      ],
+      "negativeControls": [
+        "Injected cycle A -> B -> C -> A MUST set hasCycle=true"
+      ]
+    },
+    {
+      "ccaId": "CCA-009",
+      "name": "CP-SAT Roster & Vehicle Routing Optimization Sidecar (OR-Tools)",
+      "csDomains": ["6. Operations Research", "25. Embedded Systems & Spatial Computing"],
+      "engineId": "E04",
+      "mechanism": "MECH:M03",
+      "zeroAi": true,
+      "status": "TARGET",
+      "phase": "D",
+      "codePaths": [],
+      "proofPaths": [],
+      "invariants": [
+        "INV-OR-01: Exact feasibility verification over shift fairness, break rules, and VRP time windows"
+      ],
+      "negativeControls": [
+        "Infeasible constraint set MUST return explicit INFEASIBLE status, never fabricated slots"
+      ]
+    },
+    {
+      "ccaId": "CCA-010",
+      "name": "Discrete-Event Clinic & Operations Queue Simulator (SimPy)",
+      "csDomains": ["8. Simulation & Digital Twin"],
+      "engineId": "E06",
+      "mechanism": "MECH:M08",
+      "zeroAi": true,
+      "status": "TARGET",
+      "phase": "D",
+      "codePaths": [],
+      "proofPaths": [],
+      "invariants": [
+        "INV-DES-01: Conservation of arrivals = served + abandoned + in_queue"
+      ],
+      "negativeControls": [
+        "Zero-capacity server pool MUST report 100% queue overflow rather than infinite throughput"
+      ]
+    },
+    {
+      "ccaId": "CCA-011",
+      "name": "PostgreSQL Typed Knowledge Graph & Hybrid RRF Search",
+      "csDomains": ["9. Graph Intelligence", "21. Information Retrieval"],
+      "engineId": "E07",
+      "mechanism": "MECH:M07",
+      "zeroAi": true,
+      "status": "TARGET",
+      "phase": "C",
+      "codePaths": [],
+      "proofPaths": [],
+      "invariants": [
+        "INV-SEARCH-01: All graph and vector queries execute under PostgreSQL tenant RLS"
+      ],
+      "negativeControls": [
+        "Cross-tenant search query MUST return 0 rows from other businesses"
+      ]
+    },
+    {
+      "ccaId": "CCA-012",
+      "name": "Deterministic Document OCR, Slip Parsing & PostGIS Spatial Engine",
+      "csDomains": ["22. Signal & Multimedia Processing", "25. Embedded Systems & Spatial Computing"],
+      "engineId": "E08",
+      "mechanism": "MECH:M01",
+      "zeroAi": true,
+      "status": "TARGET",
+      "phase": "C",
+      "codePaths": [],
+      "proofPaths": [],
+      "invariants": [
+        "INV-OCR-01: Linear-time regexes only (zero ReDoS backtracking)",
+        "INV-GEO-01: Spatial containment and distance computed in PostGIS/WGS84"
+      ],
+      "negativeControls": [
+        "Unparseable receipt MUST return confidence=0 and escalate cleanly rather than guessing amounts"
+      ]
+    },
+    {
+      "ccaId": "CCA-013",
+      "name": "Circuit Breakers, Adaptive Backpressure & OpenTelemetry SLO Control Loop",
+      "csDomains": ["15. Control Systems", "14. Scheduling & Resource Management", "19. Site Reliability Engineering"],
+      "engineId": "E09",
+      "mechanism": "MECH:M04",
+      "zeroAi": true,
+      "status": "TARGET",
+      "phase": "B",
+      "codePaths": ["apps/server/src/core/observability/error-registry.ts"],
+      "proofPaths": ["apps/server/src/core/observability/error-registry.spec.ts"],
+      "invariants": [
+        "INV-SRE-01: Tripped external connector breaker fails fast without cascading timeout exhaustion"
+      ],
+      "negativeControls": [
+        "Consecutive provider 5xx failures MUST trip breaker OPEN before worker pool saturates"
+      ]
+    },
+    {
+      "ccaId": "CCA-014",
+      "name": "Seeded Randomized Property-Based Verification Harness",
+      "csDomains": ["18. Automated Testing", "17. Formal Verification"],
+      "engineId": "E10",
+      "mechanism": "MECH:M09",
+      "zeroAi": true,
+      "status": "PROVEN",
+      "phase": "A",
+      "codePaths": ["packages/shared/src/deterministic/property-runner.ts"],
+      "proofPaths": ["apps/server/src/core/deterministic/phase-a-engines.spec.ts"],
+      "invariants": [
+        "INV-PROP-01: Every property run is deterministic for a given seed and reports the exact failing counterexample"
+      ],
+      "negativeControls": [
+        "Falsified property MUST throw with seed and counterexample payload"
+      ]
+    },
+    {
+      "ccaId": "CCA-015",
+      "name": "Formal Z3 Invariant Proofs & Spec-to-Module Metaprogramming Factory",
+      "csDomains": ["17. Formal Verification", "5. Metaprogramming"],
+      "engineId": "E10",
+      "mechanism": "MECH:M10",
+      "zeroAi": true,
+      "status": "TARGET",
+      "phase": "E",
+      "codePaths": [],
+      "proofPaths": [],
+      "invariants": [
+        "INV-FORMAL-01: Z3 proofs of 6 crown-jewel invariants pass UNSAT on negated safety predicates in CI"
+      ],
+      "negativeControls": [
+        "Mutating any invariant predicate MUST cause Z3 solver to emit SAT counterexample and fail CI"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "adoptedDate": "2026-12-13",
+  "description": "Bidirectional binding between Workforce Atlas occupations/duties and Computational Capability Atlas (CCA) primitives.",
+  "mappings": [
+    {
+      "occupationCode": "O*NET:43-3031",
+      "occupationTitle": "Bookkeeping, Accounting, and Auditing Clerks",
+      "duty": "Reconcile invoices, partial payments, refunds, and credit notes without arithmetic drift",
+      "ccaIds": ["CCA-001", "CCA-005", "CCA-003", "CCA-002"],
+      "primaryMechanism": "MECH:M01",
+      "llmBoundary": "MECH:M11 only explains variance summaries; never computes balances or overrides invoice state guards."
+    },
+    {
+      "occupationCode": "O*NET:29-1021",
+      "occupationTitle": "Dentists, General (and Clinic Schedulers)",
+      "duty": "Assign practitioners, rooms, and time windows without double-booking or certification violations",
+      "ccaIds": ["CCA-004", "CCA-001", "CCA-009", "CCA-010"],
+      "primaryMechanism": "MECH:M03",
+      "llmBoundary": "MECH:M11 translates patient requests into structured time constraints; E04 solves feasible slots."
+    },
+    {
+      "occupationCode": "O*NET:49-9021",
+      "occupationTitle": "Heating, Air Conditioning, and Refrigeration Mechanics (Field Dispatch)",
+      "duty": "Route certified field technicians across territories within customer time windows",
+      "ccaIds": ["CCA-004", "CCA-009", "CCA-012", "CCA-001"],
+      "primaryMechanism": "MECH:M03",
+      "llmBoundary": "MECH:M11 drafts customer ETA messages; E04/E08 enforce skill, zone, and route constraints."
+    },
+    {
+      "occupationCode": "O*NET:11-1021",
+      "occupationTitle": "General and Operations Managers (SMB Owners)",
+      "duty": "Forecast 90-day cashflow runway, inventory reorder points, and customer churn risk",
+      "ccaIds": ["CCA-006", "CCA-007", "CCA-008"],
+      "primaryMechanism": "MECH:M06",
+      "llmBoundary": "MECH:M11 narrates P10/P50/P90 risk bands and recommends actions; E05/E06 compute all numbers deterministically."
+    },
+    {
+      "occupationCode": "O*NET:13-1041",
+      "occupationTitle": "Compliance Officers & Financial Controllers",
+      "duty": "Enforce discount/refund approval ceilings, constitutional hard bans, and blast-radius impact audits",
+      "ccaIds": ["CCA-003", "CCA-008", "CCA-014", "CCA-015"],
+      "primaryMechanism": "MECH:M02",
+      "llmBoundary": "MECH:M11 has zero authority to bypass E03 policy packs or E01 approval guards."
+    },
+    {
+      "occupationCode": "O*NET:39-5012",
+      "occupationTitle": "Hairdressers, Hairstylists, and Cosmetologists",
+      "duty": "Manage recurring bookings, service durations, no-show prevention, and walk-in scheduling",
+      "ccaIds": ["CCA-001", "CCA-004", "CCA-006"],
+      "primaryMechanism": "MECH:M03",
+      "llmBoundary": "MECH:M11 drafts rebooking messages; E01/E04 enforce slot exclusion and capacity."
+    }
+  ]
+}

@@ -195,3 +195,203 @@ export function computeDeterministicHealthScore(
 
   return { score: rounded, band, factors: breakdown };
 }
+
+// ============================================================================
+// CCA-006 / E05 Extensions — Seasonal Holt-Winters, EOQ Safety Stock & RFM
+// ============================================================================
+
+export interface HoltWintersResult {
+  readonly forecast: readonly number[];
+  readonly level: number;
+  readonly trend: number;
+  readonly seasonal: readonly number[];
+}
+
+/**
+ * Additive Holt-Winters triple exponential smoothing for seasonal demand/revenue
+ * (requires at least `2 * seasonLength` historical observations).
+ */
+export function forecastHoltWinters(
+  series: readonly number[],
+  seasonLength: number,
+  horizon: number,
+  alpha = 0.3,
+  beta = 0.1,
+  gamma = 0.2,
+): HoltWintersResult {
+  if (!Number.isInteger(seasonLength) || seasonLength < 2) {
+    throw new Error('forecastHoltWinters: seasonLength must be an integer >= 2');
+  }
+  if (!Array.isArray(series) || series.length < seasonLength * 2) {
+    throw new Error(`forecastHoltWinters: requires at least ${seasonLength * 2} observations`);
+  }
+  if (!Number.isInteger(horizon) || horizon < 1) {
+    throw new Error('forecastHoltWinters: horizon must be a positive integer');
+  }
+  if (!(alpha > 0 && alpha <= 1) || !(beta >= 0 && beta <= 1) || !(gamma >= 0 && gamma <= 1)) {
+    throw new Error('forecastHoltWinters: smoothing parameters out of bounds');
+  }
+  for (const v of series) {
+    if (!Number.isFinite(v)) throw new Error('forecastHoltWinters: non-finite observation');
+  }
+
+  let firstSeasonAvg = 0;
+  let secondSeasonAvg = 0;
+  for (let i = 0; i < seasonLength; i++) {
+    firstSeasonAvg += series[i];
+    secondSeasonAvg += series[i + seasonLength];
+  }
+  firstSeasonAvg /= seasonLength;
+  secondSeasonAvg /= seasonLength;
+
+  let level = firstSeasonAvg;
+  let trend = (secondSeasonAvg - firstSeasonAvg) / seasonLength;
+  const seasonal = Array.from({ length: seasonLength }, (_, i) => series[i] - firstSeasonAvg);
+
+  for (let t = 0; t < series.length; t++) {
+    const sIdx = t % seasonLength;
+    const prevLevel = level;
+    const prevTrend = trend;
+    const prevSeason = seasonal[sIdx];
+    const y = series[t];
+
+    level = alpha * (y - prevSeason) + (1 - alpha) * (prevLevel + prevTrend);
+    trend = beta * (level - prevLevel) + (1 - beta) * prevTrend;
+    seasonal[sIdx] = gamma * (y - level) + (1 - gamma) * prevSeason;
+  }
+
+  const forecast: number[] = [];
+  for (let h = 1; h <= horizon; h++) {
+    const sIdx = (series.length + h - 1) % seasonLength;
+    forecast.push(Number((level + h * trend + seasonal[sIdx]).toFixed(4)));
+  }
+
+  return {
+    forecast,
+    level: Number(level.toFixed(4)),
+    trend: Number(trend.toFixed(4)),
+    seasonal: seasonal.map((s) => Number(s.toFixed(4))),
+  };
+}
+
+export interface EoqInput {
+  /** Annual demand in units (>= 0). */
+  readonly annualDemand: number;
+  /** Fixed cost per purchase order (> 0). */
+  readonly orderingCost: number;
+  /** Annual holding cost per unit (> 0). */
+  readonly holdingCostPerUnit: number;
+  /** Supplier lead time in days (>= 0). */
+  readonly leadTimeDays: number;
+  /** Daily demand standard deviation (>= 0), default 0. */
+  readonly dailyDemandStdDev?: number;
+  /** Service-level Z-factor (e.g. 1.65 for 95%, 2.33 for 99%), default 1.65. */
+  readonly serviceLevelZ?: number;
+}
+
+export interface EoqResult {
+  readonly economicOrderQuantity: number;
+  readonly safetyStock: number;
+  readonly reorderPoint: number;
+  readonly ordersPerYear: number;
+}
+
+/** Deterministic Economic Order Quantity (Wilson formula) + safety stock & reorder point. */
+export function calculateEoqReorder(input: EoqInput): EoqResult {
+  const stdDev = input.dailyDemandStdDev ?? 0;
+  const z = input.serviceLevelZ ?? 1.65;
+
+  if (!Number.isFinite(input.annualDemand) || input.annualDemand < 0) {
+    throw new Error('calculateEoqReorder: annualDemand must be >= 0');
+  }
+  if (!Number.isFinite(input.orderingCost) || input.orderingCost <= 0) {
+    throw new Error('calculateEoqReorder: orderingCost must be > 0');
+  }
+  if (!Number.isFinite(input.holdingCostPerUnit) || input.holdingCostPerUnit <= 0) {
+    throw new Error('calculateEoqReorder: holdingCostPerUnit must be > 0');
+  }
+  if (!Number.isFinite(input.leadTimeDays) || input.leadTimeDays < 0) {
+    throw new Error('calculateEoqReorder: leadTimeDays must be >= 0');
+  }
+  if (!Number.isFinite(stdDev) || stdDev < 0 || !Number.isFinite(z) || z < 0) {
+    throw new Error('calculateEoqReorder: stdDev and serviceLevelZ must be >= 0');
+  }
+
+  if (input.annualDemand === 0) {
+    return { economicOrderQuantity: 0, safetyStock: 0, reorderPoint: 0, ordersPerYear: 0 };
+  }
+
+  const eoq = Math.ceil(Math.sqrt((2 * input.annualDemand * input.orderingCost) / input.holdingCostPerUnit));
+  const dailyDemand = input.annualDemand / 365;
+  const safetyStock = Math.ceil(z * stdDev * Math.sqrt(input.leadTimeDays));
+  const reorderPoint = Math.ceil(dailyDemand * input.leadTimeDays + safetyStock);
+  const ordersPerYear = Number((input.annualDemand / Math.max(1, eoq)).toFixed(2));
+
+  return { economicOrderQuantity: eoq, safetyStock, reorderPoint, ordersPerYear };
+}
+
+export interface RfmCustomerInput {
+  readonly id: string;
+  /** Days since most recent purchase/booking (>= 0). Lower is better. */
+  readonly recencyDays: number;
+  /** Number of paid transactions (>= 0). Higher is better. */
+  readonly frequency: number;
+  /** Total lifetime spend (>= 0). Higher is better. */
+  readonly monetary: number;
+}
+
+export type RfmSegment = 'CHAMPION' | 'LOYAL' | 'POTENTIAL' | 'AT_RISK' | 'DORMANT';
+
+export interface RfmCustomerScore {
+  readonly id: string;
+  readonly rScore: number;
+  readonly fScore: number;
+  readonly mScore: number;
+  readonly compositeScore: number;
+  readonly segment: RfmSegment;
+}
+
+function quintileScore(value: number, sortedAsc: readonly number[], higherIsBetter: boolean): number {
+  if (sortedAsc.length <= 1) return 3;
+  let lessCount = 0;
+  for (const v of sortedAsc) {
+    if (v < value) lessCount++;
+  }
+  const percentile = lessCount / (sortedAsc.length - 1);
+  const rank = higherIsBetter ? percentile : 1 - percentile;
+  return Math.min(5, Math.max(1, Math.floor(rank * 4.9999) + 1));
+}
+
+/** Deterministic RFM (Recency, Frequency, Monetary) customer segmentation (zero AI). */
+export function segmentCustomersRfm(customers: readonly RfmCustomerInput[]): RfmCustomerScore[] {
+  if (!Array.isArray(customers) || customers.length === 0) return [];
+  for (const c of customers) {
+    if (
+      !Number.isFinite(c.recencyDays) || c.recencyDays < 0 ||
+      !Number.isFinite(c.frequency) || c.frequency < 0 ||
+      !Number.isFinite(c.monetary) || c.monetary < 0
+    ) {
+      throw new Error(`segmentCustomersRfm: invalid metrics for customer "${c.id}"`);
+    }
+  }
+
+  const rSorted = customers.map((c) => c.recencyDays).sort((a, b) => a - b);
+  const fSorted = customers.map((c) => c.frequency).sort((a, b) => a - b);
+  const mSorted = customers.map((c) => c.monetary).sort((a, b) => a - b);
+
+  return customers.map((c) => {
+    const rScore = quintileScore(c.recencyDays, rSorted, false);
+    const fScore = quintileScore(c.frequency, fSorted, true);
+    const mScore = quintileScore(c.monetary, mSorted, true);
+    const compositeScore = Number(((rScore + fScore + mScore) / 3).toFixed(2));
+
+    let segment: RfmSegment;
+    if (rScore >= 4 && fScore >= 4 && mScore >= 4) segment = 'CHAMPION';
+    else if (rScore >= 3 && fScore >= 3) segment = 'LOYAL';
+    else if (rScore >= 4 && fScore <= 2) segment = 'POTENTIAL';
+    else if (rScore <= 2 && (fScore >= 3 || mScore >= 3)) segment = 'AT_RISK';
+    else segment = 'DORMANT';
+
+    return { id: c.id, rScore, fScore, mScore, compositeScore, segment };
+  });
+}
