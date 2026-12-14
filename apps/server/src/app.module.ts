@@ -124,6 +124,7 @@ import { VoiceModule } from './modules/voice/voice.module';
 import { LivekitModule } from './modules/livekit/livekit.module';
 import { ChatwootModule } from './modules/chatwoot/chatwoot.module';
 import { CapabilitiesModule } from './modules/capabilities/capabilities.module';
+import { ForgeModule } from './modules/forge/forge.module';
 import { RiscModule } from './modules/risc/risc.module';
 
 @Module({
@@ -260,6 +261,9 @@ import { RiscModule } from './modules/risc/risc.module';
 
     // Platform capability contract + discovery API (Stage 3)
     CapabilitiesModule,
+
+    // KEYFLOWOS Forge — Self-Governing Software Builder (LC-D59)
+    ForgeModule,
 
     // AI Intelligence Layer — JARVIS-like conversational engine
     KeyCortexModule,

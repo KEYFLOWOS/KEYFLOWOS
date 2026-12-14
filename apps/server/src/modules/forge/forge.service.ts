@@ -1,0 +1,138 @@
+import { createHash } from 'node:crypto';
+import { Inject, Injectable, UnprocessableEntityException } from '@nestjs/common';
+import {
+  compileForgeBlueprint,
+  listStarterForgeTemplates,
+  validateForgeBlueprint,
+  type ForgeBlueprint,
+  type ForgeCompiledPlan,
+  type ForgeValidationResult,
+} from '@keyflow/shared';
+import { PrismaService } from '../../core/prisma/prisma.service';
+import { NonPhiBoundaryService } from '../../core/capabilities/non-phi-boundary.service';
+
+export interface SavedForgeBlueprintRecord {
+  blueprintId: string;
+  sha256: string;
+  savedAt: string;
+  moduleName: string;
+  tableName: string;
+  mode: ForgeBlueprint['mode'];
+  complianceMode: ForgeBlueprint['complianceMode'];
+  blueprint: ForgeBlueprint;
+}
+
+function asPlainObject(value: unknown): Record<string, unknown> {
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+/**
+ * KEYFLOWOS Forge Service (LC-D59 Phase 1).
+ *
+ * Governs blueprint constitutional validation, E10-compatible deterministic compilation,
+ * and SHA-256 fingerprinted persistence per business workspace.
+ */
+@Injectable()
+export class ForgeService {
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Inject(NonPhiBoundaryService) private readonly nonPhiBoundary: NonPhiBoundaryService,
+  ) {}
+
+  listTemplates(): ForgeBlueprint[] {
+    return listStarterForgeTemplates();
+  }
+
+  async validate(businessId: string, blueprint: ForgeBlueprint): Promise<ForgeValidationResult> {
+    const workspaceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
+      this.prisma.client,
+      businessId,
+    );
+    const effectiveBlueprint: ForgeBlueprint =
+      workspaceMode === 'NON_PHI_PRACTICE'
+        ? { ...blueprint, complianceMode: 'NON_PHI_PRACTICE' }
+        : blueprint;
+    return validateForgeBlueprint(effectiveBlueprint);
+  }
+
+  async compile(businessId: string, blueprint: ForgeBlueprint): Promise<ForgeCompiledPlan> {
+    const workspaceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
+      this.prisma.client,
+      businessId,
+    );
+    const effectiveBlueprint: ForgeBlueprint =
+      workspaceMode === 'NON_PHI_PRACTICE'
+        ? { ...blueprint, complianceMode: 'NON_PHI_PRACTICE' }
+        : blueprint;
+
+    const validation = validateForgeBlueprint(effectiveBlueprint);
+    if (!validation.valid) {
+      throw new UnprocessableEntityException({
+        statusCode: 422,
+        code: 'FORGE_CONSTITUTION_VIOLATION',
+        message: 'Forge blueprint failed Living Constitution compile-time validation.',
+        violations: validation.violations,
+      });
+    }
+    return compileForgeBlueprint(effectiveBlueprint);
+  }
+
+  async listSavedBlueprints(businessId: string): Promise<SavedForgeBlueprintRecord[]> {
+    const biz = await this.prisma.client.business.findUnique({
+      where: { id: businessId },
+      select: { complianceData: true },
+    });
+    const meta = asPlainObject(biz?.complianceData);
+    return Array.isArray(meta.forgeBlueprints)
+      ? (meta.forgeBlueprints as SavedForgeBlueprintRecord[])
+      : [];
+  }
+
+  async saveBlueprint(
+    businessId: string,
+    blueprint: ForgeBlueprint,
+  ): Promise<{ record: SavedForgeBlueprintRecord; plan: ForgeCompiledPlan }> {
+    const plan = await this.compile(businessId, blueprint);
+    const canonical = JSON.stringify(plan.e10ModuleSpec);
+    const sha256 = createHash('sha256').update(canonical).digest('hex');
+
+    const biz = await this.prisma.client.business.findUnique({
+      where: { id: businessId },
+      select: { complianceData: true },
+    });
+    const prevMeta = asPlainObject(biz?.complianceData);
+    const existing = Array.isArray(prevMeta.forgeBlueprints)
+      ? (prevMeta.forgeBlueprints as SavedForgeBlueprintRecord[])
+      : [];
+
+    const record: SavedForgeBlueprintRecord = {
+      blueprintId: `forge-${plan.kebabName}-${sha256.slice(0, 8)}`,
+      sha256,
+      savedAt: new Date().toISOString(),
+      moduleName: plan.blueprint.moduleName,
+      tableName: plan.blueprint.tableName,
+      mode: plan.blueprint.mode,
+      complianceMode: plan.blueprint.complianceMode,
+      blueprint: plan.blueprint,
+    };
+
+    const nextList = [
+      ...existing.filter((item) => item.moduleName !== record.moduleName),
+      record,
+    ];
+
+    await this.prisma.client.business.update({
+      where: { id: businessId },
+      data: {
+        complianceData: {
+          ...prevMeta,
+          forgeBlueprints: nextList,
+        } as never,
+      },
+    });
+
+    return { record, plan };
+  }
+}
