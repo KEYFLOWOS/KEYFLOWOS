@@ -249,14 +249,22 @@ export class WorkspaceCapabilityStoreService {
       throw new Error('consumeLotsFefo: requestedQty must be a finite non-negative number');
     }
 
+    type FefoTxClient = {
+      $executeRaw?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>;
+      business: {
+        findUnique: (args: {
+          where: { id: string };
+          select: { complianceData: true };
+        }) => Promise<{ complianceData?: unknown } | null>;
+        update: (args: {
+          where: { id: string };
+          data: { complianceData: never };
+        }) => Promise<unknown>;
+      };
+    };
+
     return this.runSerializedForBusiness(businessId, async () => {
-      const executeWithinClient = async (db: {
-        $executeRaw?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>;
-        business: {
-          findUnique: typeof this.prisma.client.business.findUnique;
-          update: typeof this.prisma.client.business.update;
-        };
-      }) => {
+      const executeWithinClient = async (db: FefoTxClient) => {
         if (typeof db.$executeRaw === 'function') {
           const lockKey = `keyflow:fefo:${businessId}`;
           await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
@@ -320,20 +328,8 @@ export class WorkspaceCapabilityStoreService {
         return { allocation, expiryAlerts, updatedLots };
       };
 
-      const prismaWithTx = this.prisma.client as unknown as {
-        $transaction?: <R>(
-          fn: (tx: {
-            $executeRaw?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>;
-            business: {
-              findUnique: typeof this.prisma.client.business.findUnique;
-              update: typeof this.prisma.client.business.update;
-            };
-          }) => Promise<R>,
-        ) => Promise<R>;
-        business: {
-          findUnique: typeof this.prisma.client.business.findUnique;
-          update: typeof this.prisma.client.business.update;
-        };
+      const prismaWithTx = this.prisma.client as unknown as FefoTxClient & {
+        $transaction?: <R>(fn: (tx: FefoTxClient) => Promise<R>) => Promise<R>;
       };
 
       if (typeof prismaWithTx.$transaction === 'function') {
