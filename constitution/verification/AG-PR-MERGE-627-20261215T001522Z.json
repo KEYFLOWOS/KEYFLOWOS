@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T00:15:22Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 627,
+  "prTitle": "Constitution Wave 2: Core C01 & KF-DEC Deterministic Runtime Engines & Architectural Bounds Gate",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/627",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/const-wave2-core-runtime-engines",
+  "headRefOid": "85e400a97540c306ec290d87e958a4e276646ae2",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
