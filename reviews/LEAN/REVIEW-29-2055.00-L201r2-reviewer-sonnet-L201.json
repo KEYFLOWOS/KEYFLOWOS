@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L201",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2055.00-L201r2.json",
+  "sha256": "b0e561fdd090eda0d74c7432e04e65844def0f5e1da97358d0b9348912c7d983"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b1f016e903f6020ad0727f078f9cf096b7821c9ed89bcb6c86ac68ba88d30729"
+ },
+ "result": "PASS",
+ "findings": [],
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-29-2055.00-L201-reviewer-sonnet-L201.json",
+   "sha256": "c9d2e8617a1e1c39045fb62c1b17585ebe7b22650c69a4208171018e262aaa41",
+   "result": "PASS"
+  }
+ },
+ "checked": "Delta recheck of Surgical Technologists 29-2055.00 r2. Hashes match; r1Payload sha256 matches the r1 file. Scripted diff r1 to r2 shows only batch, productGaps[13] (row 24037) product, timing.r2Utc, revision and notes changed, and each maps to revision.changes; no status or count changed (18 rows: 0 covered, 2 partial, 16 missing). lean_check LEAN_OK, lane_check LANE_OK. Row 24037: the sentence now names the 42-day rebook reminder as not stopped, and says the pre-booking reminder email (type booking_reminder, bookings.service.ts:446-452, contactId passed) goes through the same send, where the doNotContact check at transactional-email.service.ts:465-468 refuses it for any type; verified. review-solicitation.service.ts:138 is the email check and :143 the 3-day delay; verified. followups-r2 for this dossier carries the same content as followups.json apart from the L016/L049 title change (13-1041.06 side)."
+}

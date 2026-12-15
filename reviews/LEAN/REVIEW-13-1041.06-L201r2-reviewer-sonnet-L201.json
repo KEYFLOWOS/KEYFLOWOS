@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L201",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.06-L201r2.json",
+  "sha256": "1ef550231426b2c77cb811d8cc330b48fc6ab88056145ec143931d2a6f081fed"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b1f016e903f6020ad0727f078f9cf096b7821c9ed89bcb6c86ac68ba88d30729"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Rows 8925 and 20181 rest on the verb (confer, direct) rather than on death data. This matches how certified L194r3 itself set 5598 apart from L116r2 1601 (conferring) and how L125r2/L123r2/L128r2 rate supervising missing. Judged defensible; corpus is split on Confer rows, so an owner calibration could later move 8925.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-13-1041.06-L201-reviewer-sonnet-L201.json",
+   "sha256": "125167cb31dbaa6c531678bf8f18dee37f3f2ca688c35b808c70d75089e1687d",
+   "result": "HOLD"
+  }
+ },
+ "checked": "Delta recheck of Coroners 13-1041.06 r2. Hashes match; r1Payload sha256 matches r1. Scripted diff shows only batch, productGaps rows 8916, 8919, 8925, 20181, productGapsNote, timing.r2Utc, revision and notes changed, each mapped to revision.changes; statuses unchanged (20 rows: 0 covered, 0 partial, 20 missing). lean_check LEAN_OK, lane_check LANE_OK. Merits of the departures, tested on whether each sibling partial rests on a non-sensitive act equally available to a private forensic practice. Row 8919: siblings L172 12890, L193r2 20719, L186r2 10833, L170r2 22991/23002 are partial on drafting a report with the document generator about premises, products, fires or complaints; the same drafting act is reachable here, but a report finalising a death case necessarily states identity, cause and manner of death and the body's condition, which D-395/D-396 and the batch data rule keep out, so no non-sensitive version of this duty exists: accepted. Row 8916: L186r2 10842, L169r2 15194, L175r2 8638 record meter readings and site conditions; this duty records the position and condition of a dead person's body, necessarily body data: accepted. Row 8925: L194r3 5598/5591 are partial on an agency contact plus follow-up task, which would be available without death detail; but L194r3 itself set that row apart from L116r2 1601 (meeting to exchange information, missing), and this duty is conferring to coordinate between departments, so it follows 1601 and L134r2 576, L143r2 13033: accepted as consistent, noted as the closest call. Row 20181: L194r2 7829 is partial on its coordinating half (bookable staff schedule); this duty names directing only and follows the certified supervising-missing rows: accepted. All siblings named with batch, row and ledger; statuses verified against certified payloads in the r1 review. Follow-ups: FU-ATLAS-DECEASED-DATA-SCOPE title now names the L016 amendment of FU-ATLAS-ENGAGEMENT-RECORD, the L049 amendment, and the L049 amendment of FU-ATLAS-ITEM-CUSTODY; diff of followups r1 to r2 shows only batch, that title, r2Utc, notes, revision."
+}

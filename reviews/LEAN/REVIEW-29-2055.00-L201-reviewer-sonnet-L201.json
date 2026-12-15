@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L201",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2055.00-L201.json",
+  "sha256": "35a055766f505cd819db244900299370b234ce41b9e80567bc5b75b048da9af9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b7aeca25300252850c45be54fe20a4d5a9773b46a44ad8fdf6fdc8f7e078321b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 24037 (do-not-contact / booking-completed chain): 'the reminder' in 'stops the two emails ... but not the tasks, the reminder or the notification' is ambiguous. It means the 42-day rebook reminder; the pre-operation booking reminder email goes through emailService with a contactId, so the do-not-contact check likely stops it too.",
+   "fix": "Reword to 'the 42-day rebook reminder' and say whether the booking reminder email is stopped."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 24037 cites review-solicitation.service.ts:138 for the 3-days-later send. The 3-day interval is at :143; :138 is the email-address check.",
+   "fix": "Cite :143 for the interval and :138 for the email check."
+  },
+  {
+   "severity": "note",
+   "text": "Row 24037 could also name certified L199r2 row 20408 (Schedule patients for treatment times, partial) as consistent. Not required; no departure.",
+   "fix": "none"
+  }
+ ],
+ "checked": "Surgical Technologists 29-2055.00, tier B. Hashes of both payloads and followups.json match; lean_check LEAN_OK and lane_check LANE_OK; pin a5c478be0d equals origin/main. O*NET against the pinned CSVs: 18 tasks (13 Core, 5 Supplemental), all text, importance values and rank figures, task_ratings line refs, 15 software rows (7 Medical software, 5 Hot Technology, 0 In Demand), the 6 tools, titles at sample_of_reported_titles.csv:3897-3906, relevance.csv:491 and the absent emerging_tasks row all match. Row counts 18 (0 covered, 2 partial, 16 missing) match the brief. All full-path cites resolve in range; every 'Lnnn row N (status; CL-LEAN-...)' precedent matches the certified ledger payload and batch tag, and departures from siblings (L165r2, L101r2, L098r2, L099r2) are named with batch, row and ledger. Code claims verified: booking emitters and the /^booking\\./ flow bridge, no booking role hint in the flow-router, the clash check using the service as resource when no staff is set, the booking-completed chain (42-day rebook, Post-Booking task, Suggest rebooking, optimizer, review solicitation, DNC check), Asset Registry fields and the 30-day asset.expiring_soon reminder, stock adjustment reasons, transfers, CalendarEvent with no repeat field, plans.ts caps, team presets, and the approval filing levels. ownedEvents prefix booking. has real emitters. No role uses the document generator (the dossier says so and I found no use). Term searches (surgic, steril, autoclave, operating room, sponge, specimen, suture, preference card) reproduce with 0 relevant hits; 'surg' hits are all 'surge'. Hidden modules (inventory Purchase Orders tab via procurement, v1-modules.ts:658-686) are used only for rating, never as coverage. About 150 absolute-word sentences scanned and over 15 checked against code; no false product claim. Health-data rule (LC-D57c, D-395, D-396, OQ-A2-03) applied correctly: patient and procedure records rated missing. No upload list is written as complete. Not fully checked: end-of-string truncation in a few long rows."
+}

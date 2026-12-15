@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L201",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.06-L201.json",
+  "sha256": "fc33edf2a3bf14f6e6bb1753665db33896d10249170386d8817f53623cb3a043"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b7aeca25300252850c45be54fe20a4d5a9773b46a44ad8fdf6fdc8f7e078321b"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 8919 (Complete reports and forms required to finalize cases) is rated missing and names departures only from L033 23278 and L049r2 20605. It does not name or reconcile the certified investigator siblings that rate report-writing partial: L172 row 12890 (13-1041.04, Prepare correspondence, reports of inspections or investigations, partial, via the document generator), L193r2 row 20719 (13-1041.03, partial), L186r2 row 10833 (13-1041.01, partial), and L170r2 rows 22991 and 23002 (33-2021.00, partial). A grep of the dossier for 12890, 20719, 10833, 22991 and 23002 returns nothing. An unreconciled departure from a certified sibling is a hold.",
+   "fix": "In row 8919 name each of these sibling rows with batch, row and ledger and state why the coroner row differs (the report is a death or cause-of-death record, missing under LC-D57c/D-395/D-396), or re-rate to match."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 8916 (observe and record positions and conditions of bodies) is rated missing and cites L170r2 22996 (missing) as agreeing, but does not name L186r2 row 10842 (observe and record field conditions, partial) or L169r2 15194 and L175r2 8638 (observing and recording, partial).",
+   "fix": "Name L186r2 10842, L169r2 15194 and L175r2 8638 in the row and reconcile: the record is of a body, so it stays missing under the data rule."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8925 (confer with officials to coordinate) is rated missing; L194r3 rows 5598 and 5591 (21-1011, partial) are not named. The corpus is split on Confer rows, so this is judgement, but the departure is unnamed.",
+   "fix": "Name L194r3 5598 and 5591 and say why this row differs."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20181 (direct workers conducting autopsies) is rated missing and names only L016 18833. L194r2 row 7829 (29-1221, Direct and coordinate activities of nurses, partial) is not named.",
+   "fix": "Name L194r2 7829 with a reason."
+  },
+  {
+   "severity": "minor",
+   "text": "The follow-up text names the L002 and L106 funeral drafts but not the L016 and L049 amendments, which appear only in checkedAgainst.",
+   "fix": "Add the L016 and L049 amendments to the FU-ATLAS-DECEASED-DATA-SCOPE note."
+  }
+ ],
+ "checked": "Coroners 13-1041.06, tier B. Hashes of both payloads and followups.json match; lean_check LEAN_OK and lane_check LANE_OK; pin a5c478be0d equals origin/main. O*NET against the pinned CSVs: 20 tasks (19 Core, 1 Supplemental, source Occupational Expert 08/2024), all text, values and ranks match; 28 software rows (3369-3396, 12 Hot Technology, 1 In Demand), the tools, titles at 581-590, occupation_data.csv:71 and the two Revision rows in emerging_tasks.csv:27-28 (8915, 8916) all match. Row counts 20 (0 covered, 0 partial, 20 missing) match the brief. All full-path cites resolve; all 'Lnnn row N (status; CL-LEAN-...)' precedents match certified ledgers. The private forensic practice frame is stated in the scopeStatement as unverified author judgement, with the public office referenced to L033 FU-ATLAS-PUBLIC-BODY-SCOPE, so it is not a silent narrowing. Code claims verified: quote. emitters (commerce.service.ts:3443, 2477-2488), the /^quote\\./ flow bridge, approval filing levels, no upload filed against a contact or booking, assertPayloadAllowed callers (CRM, AI memory, capability store, none in bookings), T&T regulatedIndustry rule item. ownedEvents prefix quote. has real emitters. The document generator is used only for the owner, who holds operations write and settings read in roleAccess. Term searches (coroner, autops, deceas, inquest, next of kin, morgue, funeral, post mortem, medical examiner) return 0 hits; death 4 lines in event-wiring.ts only; forensic 2. Health-data rule applied (body, death and cause records missing). Sibling sweep against the investigator and clinical certified payloads produced the holds above; 31-9092, 33-3021 and 19-4092 have no lean payload so could not be compared. Follow-ups: FU-ATLAS-DECEASED-DATA-SCOPE is new (no hit in the work ledger, programme plan or 327 other followups files), distinct from WELLNESS-DATA-TIER, NON-PHI-GUARD-REACH and SAFEGUARDING-REPORT-RULE, proposes no answer, row shape matches, and its funeral-draft descriptions are accurate; the withdrawn L034 FU-ATLAS-CONTACT-FORGET-DOOR is not cited as live."
+}
