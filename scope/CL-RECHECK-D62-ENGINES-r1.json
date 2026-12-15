@@ -4,7 +4,7 @@
  "decisionFile": "decisions/CL-OWNER-DECISION-20261215-D62-r1.json",
  "timestampUtc": "2026-12-15T23:10:00Z",
  "worker": "Claude",
- "status": "TO_BUILD",
+ "status": "BUILT",
  "engines": {
   "mergedIn": {
    "615": "214ac14b6f",
@@ -27,5 +27,21 @@
  },
  "rule": "An engine counts only where a v1 page reaches it at the pinned KEYFLOWOS commit; the row must cite that page (apps/web/src/app/...) as well as the engine.",
  "buildStep": "First a survey of which engine functions a v1 page reaches at the pin; then a detector run over the certified payloads for rows those functions could raise. Each listed occupation gets one revision whose reason names LC-D62, reviewed independently, with a superseding ledger.",
- "occupations": []
+ "occupations": [
+  {
+   "id": "35-1012.00",
+   "rows": [
+    "2166"
+   ],
+   "proposed": "missing to partial (equipment maintenance schedule via the Compliance equipment register)",
+   "open": "owner-only save vs a supervisor role; the page shows counts, not due items: the reviewer decides"
+  }
+ ],
+ "survey": {
+  "session": "session_017o9EBhgSujo8htk3tDp9Gr/survey-D62",
+  "file": "/home/claude/out/survey-D62/SURVEY-D62.json",
+  "sha256": "ced9f9bb470ad6718ca296fde5596659c6b37b0c7772bba7e8034b37de558b68",
+  "pin": "KEYFLOWOS 23851495b23ee9383d894429c059ec68ceda42b8",
+  "finding": "Only Settings > Compliance (apps/web/src/app/app/settings/compliance/page.tsx:132-135, settings access, no dormant flag) reaches the engines at the pin: an owner-only equipment register with warranty and next-service dates and a count of due alerts; commission, split-payer and dues calculators that save nothing; lot/expiry/UOM and credential dispatch run on sample data only; industry-pack activation changes settings only; the Non-PHI guard cannot raise a row. Every reachable function is capped at partial. 450 certified payloads matched by sha256; 7 keyword candidates; 1 left after triage against the rating rule."
+ }
 }
