@@ -1,4 +1,5 @@
 import { Injectable, Logger, Optional } from '@nestjs/common';
+import { assertHealthcareConsentForMemoryWrite } from '@keyflow/shared';
 import { AiMemoryService, MemoryEntry, MemorySource } from '../ai/ai-memory.service';
 import { SemanticMemoryService } from '../ai/semantic-memory.service';
 import {
@@ -57,6 +58,12 @@ export class UnifiedMemoryWriterService {
     value: string,
     opts?: MemoryWriteOptions,
   ): Promise<CortexMemory> {
+    // RULE-D-360: Personal health or biometric data cannot enter KEY memory state without a valid consent ledger proof.
+    assertHealthcareConsentForMemoryWrite(
+      { businessId, text: `${key} ${value}` },
+      opts?.healthcareConsent,
+    );
+
     const normalizedSource = normalizeSource(opts?.source);
     const classified = classifyAiMemoryWrite({
       category: type,
