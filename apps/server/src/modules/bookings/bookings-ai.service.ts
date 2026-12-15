@@ -241,9 +241,6 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
   }
 
   async scheduleOptimizer(businessId: string) {
-    const start = Date.now();
-    const context = await this.buildBookingsContext(businessId);
-
     const now = new Date();
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
@@ -253,69 +250,92 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       orderBy: { startTime: 'asc' },
     });
 
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const hourDistribution: Record<number, number> = {};
     const dayDistribution: Record<number, number> = {};
-    recentBookings.forEach((b) => {
-      const hour = new Date(b.startTime).getHours();
-      const day = new Date(b.startTime).getDay();
+    let activeCount = 0;
+    let cancelledCount = 0;
+    for (const b of recentBookings) {
+      const dt = new Date(b.startTime);
+      const hour = dt.getHours();
+      const day = dt.getDay();
       hourDistribution[hour] = (hourDistribution[hour] || 0) + 1;
       dayDistribution[day] = (dayDistribution[day] || 0) + 1;
-    });
-
-    const statsContext = `
-Booking patterns (last 30 days, ${recentBookings.length} bookings):
-Hour distribution: ${JSON.stringify(hourDistribution)}
-Day distribution (0=Sun): ${JSON.stringify(dayDistribution)}
-Statuses: ${JSON.stringify(recentBookings.reduce((acc: Record<string, number>, b) => { acc[b.status] = (acc[b.status] || 0) + 1; return acc; }, {}))}`;
-
-    const prompt = `You are a scheduling optimization AI for a Caribbean service business.
-Analyze booking patterns and suggest optimal scheduling strategies.
-
-${context}
-${statsContext}
-
-Respond in valid JSON:
-{
-  "summary": "Brief overview of scheduling patterns",
-  "peakHours": [{"hour": 10, "bookings": 15, "label": "10:00 AM"}],
-  "peakDays": [{"day": "Monday", "bookings": 20}],
-  "gaps": [{"description": "Low bookings on Wednesday afternoons", "suggestion": "Offer promotions"}],
-  "recommendations": [
-    {"title": "Extend peak hours", "description": "...", "impact": "high|medium|low", "category": "scheduling|staffing|pricing"}
-  ],
-  "utilizationScore": 75,
-  "utilizationLabel": "good"
-}`;
-
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'bookings_schedule_optimizer',
-      messages: [
-        { role: 'system', content: prompt },
-        { role: 'user', content: 'Analyze my booking patterns and suggest scheduling optimizations.' },
-      ],
-      maxTokens: 2000,
-      temperature: 0.4,
-      outputCategory: 'reports',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`Schedule optimizer took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch {
-      return {
-        summary: result.content,
-        peakHours: [], peakDays: [], gaps: [], recommendations: [],
-        utilizationScore: 50, utilizationLabel: 'fair',
-      };
+      if (b.status === 'CANCELLED' || b.status === 'NO_SHOW') cancelledCount++;
+      else activeCount++;
     }
+
+    const formatHour = (h: number) => {
+      const suffix = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:00 ${suffix}`;
+    };
+
+    const peakHours = Object.entries(hourDistribution)
+      .map(([h, count]) => ({ hour: Number(h), bookings: count, label: formatHour(Number(h)) }))
+      .sort((a, b) => b.bookings - a.bookings)
+      .slice(0, 5);
+
+    const peakDays = Object.entries(dayDistribution)
+      .map(([d, count]) => ({ day: dayNames[Number(d)] ?? 'Day', bookings: count }))
+      .sort((a, b) => b.bookings - a.bookings)
+      .slice(0, 5);
+
+    const avgDayBookings =
+      recentBookings.length > 0 ? recentBookings.length / Math.max(1, Object.keys(dayDistribution).length) : 0;
+    const gaps = [1, 2, 3, 4, 5]
+      .filter((d) => (dayDistribution[d] ?? 0) < Math.max(1, avgDayBookings * 0.6))
+      .slice(0, 3)
+      .map((d) => ({
+        description: `Low booking volume on ${dayNames[d]} (${dayDistribution[d] ?? 0} bookings in 30 days)`,
+        suggestion: `Offer off-peak promos or automated waitlist fills for ${dayNames[d]} slots`,
+      }));
+
+    const completionRatio = recentBookings.length > 0 ? activeCount / recentBookings.length : 0;
+    const utilizationScore = Math.min(100, Math.max(10, Math.round(completionRatio * 75 + Math.min(25, recentBookings.length))));
+    const utilizationLabel =
+      utilizationScore >= 80 ? 'excellent' : utilizationScore >= 60 ? 'good' : utilizationScore >= 40 ? 'fair' : 'low';
+
+    const recommendations: Array<{ title: string; description: string; impact: string; category: string }> = [];
+    if (peakHours[0]) {
+      recommendations.push({
+        title: `Protect peak capacity around ${peakHours[0].label}`,
+        description: `${peakHours[0].bookings} bookings concentrated at ${peakHours[0].label}. Prioritize high-margin services or extra staff coverage here.`,
+        impact: 'high',
+        category: 'staffing',
+      });
+    }
+    if (gaps.length > 0) {
+      recommendations.push({
+        title: 'Fill off-peak weekday gaps',
+        description: gaps[0].suggestion,
+        impact: 'medium',
+        category: 'scheduling',
+      });
+    }
+    if (recentBookings.length > 0 && cancelledCount / recentBookings.length > 0.15) {
+      recommendations.push({
+        title: 'Enable deposit or 24h reminder automation',
+        description: `${Math.round((cancelledCount / recentBookings.length) * 100)}% of recent bookings were cancelled or no-shows.`,
+        impact: 'high',
+        category: 'pricing',
+      });
+    }
+
+    return {
+      summary: `Deterministic schedule analysis (Engine E04/E05, 0 LLM calls): ${recentBookings.length} bookings over the last 30 days (${utilizationScore}/100 utilization).`,
+      peakHours,
+      peakDays,
+      gaps,
+      recommendations,
+      utilizationScore,
+      utilizationLabel,
+      engine: 'E04/E05',
+      llmCalls: 0,
+    };
   }
 
   async noShowPredictor(businessId: string) {
-    const start = Date.now();
-
     const now = new Date();
     const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
     const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
@@ -344,108 +364,123 @@ Respond in valid JSON:
     ]);
 
     const totalHistorical = historicalBookings.length;
-    const cancelledCount = historicalBookings.filter(b => b.status === 'CANCELLED').length;
-    const cancellationRate = totalHistorical > 0 ? (cancelledCount / totalHistorical * 100).toFixed(1) : '0';
+    const missedCount = historicalBookings.filter(
+      (b) => b.status === 'CANCELLED' || b.status === 'NO_SHOW',
+    ).length;
+    const baseRate = totalHistorical > 0 ? missedCount / totalHistorical : 0.12;
+    const overallCancellationRate = Math.round(baseRate * 1000) / 10;
 
-    const contactCancellations: Record<string, { total: number; cancelled: number; name: string }> = {};
-    historicalBookings.forEach((b) => {
-      if (!b.contact) return;
-      const cid = b.contact.id;
-      if (!contactCancellations[cid]) {
-        contactCancellations[cid] = {
-          total: 0, cancelled: 0,
-          name: `${b.contact.firstName ?? ''} ${b.contact.lastName ?? ''}`.trim() || b.contact.email || 'Unknown',
-        };
+    // Empirical Bayes Beta-Binomial shrinkage prior (pseudo-count k = 4)
+    const priorWeight = 4;
+    const alpha0 = Math.max(0.25, baseRate * priorWeight);
+    const beta0 = Math.max(0.25, (1 - baseRate) * priorWeight);
+
+    const contactHistory: Record<string, { total: number; missed: number; name: string }> = {};
+    const weekdayStats: Record<number, { total: number; missed: number }> = {};
+    for (const b of historicalBookings) {
+      const day = new Date(b.startTime).getDay();
+      if (!weekdayStats[day]) weekdayStats[day] = { total: 0, missed: 0 };
+      weekdayStats[day].total++;
+      const isMissed = b.status === 'CANCELLED' || b.status === 'NO_SHOW';
+      if (isMissed) weekdayStats[day].missed++;
+      if (b.contact) {
+        const cid = b.contact.id;
+        if (!contactHistory[cid]) {
+          contactHistory[cid] = {
+            total: 0,
+            missed: 0,
+            name: `${b.contact.firstName ?? ''} ${b.contact.lastName ?? ''}`.trim() || b.contact.email || 'Unknown',
+          };
+        }
+        contactHistory[cid].total++;
+        if (isMissed) contactHistory[cid].missed++;
       }
-      contactCancellations[cid].total++;
-      if (b.status === 'CANCELLED') contactCancellations[cid].cancelled++;
-    });
-
-    const context = `Historical data (last 90 days):
-Total bookings: ${totalHistorical}
-Cancelled: ${cancelledCount} (${cancellationRate}%)
-Completed: ${historicalBookings.filter(b => b.status === 'COMPLETED').length}
-
-Upcoming bookings (next 7 days): ${upcomingBookings.length}
-${upcomingBookings.map(b => {
-  const contactName = b.contact
-    ? `${b.contact.firstName ?? ''} ${b.contact.lastName ?? ''}`.trim() || b.contact.email || 'Unknown'
-    : 'Walk-in';
-  const contactHistory = b.contact ? contactCancellations[b.contact.id] : null;
-  const historyNote = contactHistory ? ` (${contactHistory.cancelled}/${contactHistory.total} cancelled historically)` : '';
-  return `  - ${b.status} | ${b.service?.name ?? 'Unknown'} | ${contactName}${historyNote} | ${new Date(b.startTime).toISOString()} [ID: ${b.id}]`;
-}).join('\n')}`;
-
-    const prompt = `You are a no-show/cancellation prediction AI for a Caribbean service business.
-Analyze historical booking patterns and predict which upcoming bookings are at risk.
-
-${context}
-
-Respond in valid JSON:
-{
-  "summary": "Brief overview of cancellation patterns",
-  "overallCancellationRate": 15.5,
-  "atRiskBookings": [
-    {
-      "bookingId": "...",
-      "clientName": "...",
-      "serviceName": "...",
-      "scheduledTime": "ISO date",
-      "riskScore": 75,
-      "riskLevel": "high|medium|low",
-      "reasons": ["High cancellation history", "Monday morning slot"],
-      "suggestedAction": "Send reminder 24h before"
     }
-  ],
-  "patterns": [
-    {"pattern": "Monday mornings have 2x cancellation rate", "impact": "high"}
-  ],
-  "recommendations": [
-    {"title": "Implement deposit policy", "description": "...", "expectedImpact": "Reduce no-shows by 30%"}
-  ]
-}`;
 
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'bookings_no_show_predictor',
-      messages: [
-        { role: 'system', content: prompt },
-        { role: 'user', content: 'Predict no-show risks for upcoming bookings and suggest preventive actions.' },
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const atRiskBookings = upcomingBookings
+      .map((b) => {
+        const clientName = b.contact
+          ? `${b.contact.firstName ?? ''} ${b.contact.lastName ?? ''}`.trim() || b.contact.email || 'Unknown'
+          : 'Walk-in';
+        const hist = b.contact ? contactHistory[b.contact.id] : undefined;
+        const posterior = (alpha0 + (hist?.missed ?? 0)) / (alpha0 + beta0 + (hist?.total ?? 0));
+        const day = new Date(b.startTime).getDay();
+        const dayStat = weekdayStats[day];
+        const dayRate = dayStat && dayStat.total >= 3 ? dayStat.missed / dayStat.total : baseRate;
+        const pendingBoost = b.status === 'PENDING' ? 0.12 : 0;
+        const rawProb = Math.min(0.95, Math.max(0.05, posterior * 0.7 + dayRate * 0.3 + pendingBoost));
+        const riskScore = Math.round(rawProb * 100);
+        const riskLevel = riskScore >= 60 ? 'high' : riskScore >= 35 ? 'medium' : 'low';
+        const reasons: string[] = [];
+        if (hist && hist.missed > 0) {
+          reasons.push(`Client history: ${hist.missed}/${hist.total} prior cancellations/no-shows`);
+        }
+        if (b.status === 'PENDING') {
+          reasons.push('Booking is still PENDING confirmation');
+        }
+        if (dayStat && dayStat.total >= 3 && dayRate > baseRate * 1.25) {
+          reasons.push(`${dayNames[day]} has elevated historical cancellation rate (${Math.round(dayRate * 100)}%)`);
+        }
+        if (reasons.length === 0) {
+          reasons.push('Baseline tenant attendance risk');
+        }
+        return {
+          bookingId: b.id,
+          clientName,
+          serviceName: b.service?.name ?? 'Service',
+          scheduledTime: new Date(b.startTime).toISOString(),
+          riskScore,
+          riskLevel,
+          reasons,
+          suggestedAction:
+            riskLevel === 'high'
+              ? 'Request confirmation or deposit 24h before appointment'
+              : riskLevel === 'medium'
+                ? 'Send automated WhatsApp/SMS reminder 24h before'
+                : 'Standard reminder flow',
+        };
+      })
+      .sort((a, b) => b.riskScore - a.riskScore);
+
+    const patterns = Object.entries(weekdayStats)
+      .filter(([, s]) => s.total >= 3 && s.missed / s.total > Math.max(0.15, baseRate))
+      .sort(([, a], [, b]) => b.missed / b.total - a.missed / a.total)
+      .slice(0, 3)
+      .map(([d, s]) => ({
+        pattern: `${dayNames[Number(d)]} bookings show ${Math.round((s.missed / s.total) * 100)}% cancellation/no-show rate (${s.missed}/${s.total})`,
+        impact: s.missed / s.total >= 0.3 ? 'high' : 'medium',
+      }));
+
+    return {
+      summary: `Empirical Bayes no-show risk assessment (Engine E05, 0 LLM calls): ${overallCancellationRate}% 90-day baseline across ${totalHistorical} bookings; ${atRiskBookings.filter((r) => r.riskLevel === 'high').length} high-risk upcoming appointments.`,
+      overallCancellationRate,
+      atRiskBookings,
+      patterns,
+      recommendations: [
+        {
+          title: 'Automated 24h confirmation for high-risk slots',
+          description: 'Prioritize WhatsApp/SMS confirmation and deposit collection for bookings scoring >= 60.',
+          expectedImpact: 'Targets top-decile no-show risk directly',
+        },
       ],
-      maxTokens: 2000,
-      temperature: 0.3,
-      outputCategory: 'general',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`No-show predictor took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch {
-      return {
-        summary: result.content,
-        overallCancellationRate: parseFloat(cancellationRate),
-        atRiskBookings: [], patterns: [], recommendations: [],
-      };
-    }
+      engine: 'E05',
+      llmCalls: 0,
+    };
   }
 
   async revenueInsights(businessId: string) {
-    const start = Date.now();
-
     const now = new Date();
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
     const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
 
-    const [currentPeriodBookings, previousPeriodBookings, services, staff] = await Promise.all([
+    const [currentPeriodBookings, previousPeriodBookings] = await Promise.all([
       this.db.booking.findMany({
         where: { businessId, deletedAt: null, startTime: { gte: thirtyDaysAgo } },
         select: {
           id: true, status: true, startTime: true,
           service: { select: { id: true, name: true, price: true, duration: true } },
           staff: { select: { id: true, name: true } },
-          contact: { select: { id: true, firstName: true, lastName: true } },
         },
       }),
       this.db.booking.findMany({
@@ -455,115 +490,109 @@ Respond in valid JSON:
           service: { select: { price: true } },
         },
       }),
-      this.db.service.findMany({
-        where: { businessId, deletedAt: null },
-        select: { id: true, name: true, price: true, duration: true },
-      }),
-      this.db.staffMember.findMany({
-        where: { businessId, deletedAt: null },
-        select: { id: true, name: true },
-      }),
     ]);
 
-    const completedCurrent = currentPeriodBookings.filter(b => b.status === 'COMPLETED');
-    const currentRevenue = completedCurrent.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0);
-    const completedPrev = previousPeriodBookings.filter(b => b.status === 'COMPLETED');
-    const prevRevenue = completedPrev.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0);
+    const completedCurrent = currentPeriodBookings.filter((b) => b.status === 'COMPLETED');
+    const currentRevenue = Math.round(completedCurrent.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0) * 100) / 100;
+    const completedPrev = previousPeriodBookings.filter((b) => b.status === 'COMPLETED');
+    const prevRevenue = Math.round(completedPrev.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0) * 100) / 100;
+    const revenueGrowth =
+      prevRevenue > 0 ? Math.round(((currentRevenue - prevRevenue) / prevRevenue) * 1000) / 10 : 0;
+    const averageBookingValue =
+      completedCurrent.length > 0 ? Math.round((currentRevenue / completedCurrent.length) * 100) / 100 : 0;
 
     const serviceRevenue: Record<string, { name: string; revenue: number; bookings: number; hours: number }> = {};
-    completedCurrent.forEach((b) => {
-      if (!b.service) return;
-      if (!serviceRevenue[b.service.id]) {
-        serviceRevenue[b.service.id] = { name: b.service.name, revenue: 0, bookings: 0, hours: 0 };
-      }
-      serviceRevenue[b.service.id].revenue += Number(b.service.price);
-      serviceRevenue[b.service.id].bookings++;
-      serviceRevenue[b.service.id].hours += b.service.duration / 60;
-    });
-
     const staffRevenue: Record<string, { name: string; revenue: number; bookings: number }> = {};
-    completedCurrent.forEach((b) => {
-      if (!b.staff) return;
-      if (!staffRevenue[b.staff.id]) {
-        staffRevenue[b.staff.id] = { name: b.staff.name, revenue: 0, bookings: 0 };
-      }
-      staffRevenue[b.staff.id].revenue += Number(b.service?.price ?? 0);
-      staffRevenue[b.staff.id].bookings++;
-    });
-
     const hourlyRevenue: Record<number, number> = {};
-    completedCurrent.forEach((b) => {
+
+    for (const b of completedCurrent) {
+      const price = Number(b.service?.price ?? 0);
+      if (b.service) {
+        if (!serviceRevenue[b.service.id]) {
+          serviceRevenue[b.service.id] = { name: b.service.name, revenue: 0, bookings: 0, hours: 0 };
+        }
+        serviceRevenue[b.service.id].revenue += price;
+        serviceRevenue[b.service.id].bookings++;
+        serviceRevenue[b.service.id].hours += Math.max(0.25, (b.service.duration || 60) / 60);
+      }
+      if (b.staff) {
+        if (!staffRevenue[b.staff.id]) {
+          staffRevenue[b.staff.id] = { name: b.staff.name, revenue: 0, bookings: 0 };
+        }
+        staffRevenue[b.staff.id].revenue += price;
+        staffRevenue[b.staff.id].bookings++;
+      }
       const hour = new Date(b.startTime).getHours();
-      hourlyRevenue[hour] = (hourlyRevenue[hour] || 0) + Number(b.service?.price ?? 0);
-    });
-
-    const context = `Revenue Analysis (last 30 days):
-Current period revenue: $${currentRevenue}
-Previous period revenue: $${prevRevenue}
-Growth: ${prevRevenue > 0 ? (((currentRevenue - prevRevenue) / prevRevenue) * 100).toFixed(1) : 'N/A'}%
-Total bookings (current): ${currentPeriodBookings.length}
-Completed: ${completedCurrent.length}
-Cancelled: ${currentPeriodBookings.filter(b => b.status === 'CANCELLED').length}
-
-Revenue by Service:
-${Object.values(serviceRevenue).sort((a, b) => b.revenue - a.revenue).map(s => `  - ${s.name}: $${s.revenue} (${s.bookings} bookings, ${s.hours.toFixed(1)}h)`).join('\n')}
-
-Revenue by Staff:
-${Object.values(staffRevenue).sort((a, b) => b.revenue - a.revenue).map(s => `  - ${s.name}: $${s.revenue} (${s.bookings} bookings)`).join('\n')}
-
-Peak Revenue Hours:
-${Object.entries(hourlyRevenue).sort(([, a], [, b]) => b - a).slice(0, 5).map(([h, r]) => `  - ${h}:00: $${r}`).join('\n')}
-
-Available services: ${services.length}
-Active staff: ${staff.length}`;
-
-    const prompt = `You are a booking revenue analytics AI for a Caribbean service business (TTD currency).
-Analyze booking revenue data and provide actionable insights.
-
-${context}
-
-Respond in valid JSON:
-{
-  "summary": "Executive summary of revenue performance",
-  "totalRevenue": 15000,
-  "revenueGrowth": 12.5,
-  "averageBookingValue": 250,
-  "topServices": [{"name": "...", "revenue": 5000, "bookings": 20, "revenuePerHour": 500}],
-  "topStaff": [{"name": "...", "revenue": 3000, "bookings": 12}],
-  "peakHours": [{"hour": "10:00 AM", "revenue": 2000}],
-  "trends": [{"trend": "...", "direction": "up|down|stable", "impact": "high|medium|low"}],
-  "recommendations": [
-    {"title": "...", "description": "...", "expectedImpact": "$X additional monthly revenue", "priority": "high|medium|low"}
-  ],
-  "revenueHealthScore": 75,
-  "revenueHealthLabel": "good"
-}`;
-
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'bookings_revenue_insights',
-      messages: [
-        { role: 'system', content: prompt },
-        { role: 'user', content: 'Analyze my booking revenue and provide insights on performance, trends, and optimization opportunities.' },
-      ],
-      maxTokens: 2000,
-      temperature: 0.4,
-      outputCategory: 'reports',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`Revenue insights took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch {
-      return {
-        summary: result.content,
-        totalRevenue: currentRevenue, revenueGrowth: 0,
-        averageBookingValue: completedCurrent.length > 0 ? currentRevenue / completedCurrent.length : 0,
-        topServices: [], topStaff: [], peakHours: [], trends: [], recommendations: [],
-        revenueHealthScore: 50, revenueHealthLabel: 'fair',
-      };
+      hourlyRevenue[hour] = (hourlyRevenue[hour] || 0) + price;
     }
+
+    const formatHour = (h: number) => {
+      const suffix = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${h12}:00 ${suffix}`;
+    };
+
+    const topServices = Object.values(serviceRevenue)
+      .sort((a, b) => b.revenue - a.revenue)
+      .slice(0, 5)
+      .map((s) => ({
+        name: s.name,
+        revenue: Math.round(s.revenue * 100) / 100,
+        bookings: s.bookings,
+        revenuePerHour: Math.round((s.revenue / Math.max(0.25, s.hours)) * 100) / 100,
+      }));
+
+    const topStaff = Object.values(staffRevenue)
+      .sort((a, b) => b.revenue - a.revenue)
+      .slice(0, 5)
+      .map((s) => ({
+        name: s.name,
+        revenue: Math.round(s.revenue * 100) / 100,
+        bookings: s.bookings,
+      }));
+
+    const peakHours = Object.entries(hourlyRevenue)
+      .sort(([, a], [, b]) => b - a)
+      .slice(0, 5)
+      .map(([h, r]) => ({ hour: formatHour(Number(h)), revenue: Math.round(r * 100) / 100 }));
+
+    const direction = revenueGrowth > 2 ? 'up' : revenueGrowth < -2 ? 'down' : 'stable';
+    const revenueHealthScore = Math.min(
+      100,
+      Math.max(20, Math.round(60 + Math.max(-30, Math.min(30, revenueGrowth)) + (completedCurrent.length > 0 ? 10 : 0))),
+    );
+    const revenueHealthLabel =
+      revenueHealthScore >= 80 ? 'excellent' : revenueHealthScore >= 60 ? 'good' : revenueHealthScore >= 40 ? 'fair' : 'needs_attention';
+
+    return {
+      summary: `Deterministic booking revenue report (Engine E05, 0 LLM calls): ${currentRevenue.toFixed(2)} across ${completedCurrent.length} completed bookings (${revenueGrowth >= 0 ? '+' : ''}${revenueGrowth}% vs prior 30 days).`,
+      totalRevenue: currentRevenue,
+      revenueGrowth,
+      averageBookingValue,
+      topServices,
+      topStaff,
+      peakHours,
+      trends: [
+        {
+          trend: `30-day completed booking revenue is ${direction} (${revenueGrowth >= 0 ? '+' : ''}${revenueGrowth}%)`,
+          direction,
+          impact: Math.abs(revenueGrowth) >= 10 ? 'high' : 'medium',
+        },
+      ],
+      recommendations: topServices[0]
+        ? [
+            {
+              title: `Expand high-yield service "${topServices[0].name}"`,
+              description: `Generates ${topServices[0].revenuePerHour}/hr across ${topServices[0].bookings} completed bookings.`,
+              expectedImpact: `Prioritize ${topServices[0].name} during peak hours`,
+              priority: 'high',
+            },
+          ]
+        : [],
+      revenueHealthScore,
+      revenueHealthLabel,
+      engine: 'E05',
+      llmCalls: 0,
+    };
   }
 }

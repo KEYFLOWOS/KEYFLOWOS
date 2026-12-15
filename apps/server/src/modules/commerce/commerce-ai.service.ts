@@ -6,12 +6,10 @@ import { CommerceStatsService, OPEN_RECEIVABLE_STATUSES, OPEN_RECEIVABLE_STATUS_
 import { CommerceService } from './commerce.service';
 import { readStoredPayments } from './invoice-workflow.service';
 import { CatalogService } from '../catalog/catalog.service';
+import { simulateCashflowRunway } from '@keyflow/shared';
 import {
   buildCommerceCommandPrompt,
-  buildRevenueAnalysisPrompt,
-  buildCashFlowPrompt,
   buildInvoiceReminderPrompt,
-  buildPricingSuggestionPrompt,
 } from './prompts/commerce-command.prompt';
 import {
   buildCollectionsScoringPrompt,
@@ -278,34 +276,70 @@ export class CommerceAiService {
   }
 
   async analyzeRevenue(businessId: string) {
-    const start = Date.now();
-    const [context, statsData] = await Promise.all([
-      this.buildCommerceContext(businessId),
-      this.stats.getCommerceStats(businessId),
-    ]);
-
-    const contextBlock = `${context}\n\nAggregated Stats:\n${JSON.stringify(statsData, null, 2)}`;
-
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'commerce_revenue_analysis',
-      messages: [
-        { role: 'system', content: buildRevenueAnalysisPrompt(contextBlock) },
-        { role: 'user', content: 'Analyze my revenue performance and provide actionable recommendations.' },
-      ],
-      maxTokens: 2000,
-      temperature: 0.4,
-      outputCategory: 'reports',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`Revenue analysis took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch {
-      return { summary: result.content, trends: [], topClients: [], recommendations: [], healthScore: 50, healthLabel: 'fair' };
+    interface CommerceStatsSnapshot {
+      currency?: string;
+      totalRevenue?: number;
+      outstandingAmount?: number;
+      overdueAmount?: number;
+      monthlyPaid?: number;
+      quoteConversionRate?: number;
+      topProducts?: Array<{ name: string; revenue: number; count: number }>;
+      revenueByMonth?: Array<{ month?: string; revenue?: number }>;
     }
+    const statsData = (await this.stats.getCommerceStats(businessId)) as CommerceStatsSnapshot;
+    const currency = statsData.currency ?? 'TTD';
+    const totalRevenue = Number(statsData.totalRevenue ?? 0);
+    const outstandingAmount = Number(statsData.outstandingAmount ?? 0);
+    const overdueAmount = Number(statsData.overdueAmount ?? 0);
+    const monthlyPaid = Number(statsData.monthlyPaid ?? 0);
+    const quoteConversionRate = Number(statsData.quoteConversionRate ?? 0);
+    const months = Array.isArray(statsData.revenueByMonth) ? statsData.revenueByMonth : [];
+
+    const overdueRatio = totalRevenue + outstandingAmount > 0 ? overdueAmount / (totalRevenue + outstandingAmount) : 0;
+    const healthScore = Math.min(
+      100,
+      Math.max(15, Math.round(70 + Math.min(20, quoteConversionRate * 0.25) - overdueRatio * 45)),
+    );
+    const healthLabel =
+      healthScore >= 80 ? 'excellent' : healthScore >= 60 ? 'good' : healthScore >= 40 ? 'fair' : 'needs_attention';
+
+    const trends = months.slice(-3).map((m) => ({
+      period: m.month ?? 'recent',
+      revenue: Number(m.revenue ?? 0),
+    }));
+
+    const recommendations: Array<{ title: string; description: string; priority: string }> = [];
+    if (overdueAmount > 0) {
+      recommendations.push({
+        title: 'Prioritize overdue invoice collections',
+        description: `${currency} ${overdueAmount.toFixed(2)} is currently overdue out of ${currency} ${outstandingAmount.toFixed(2)} outstanding.`,
+        priority: 'high',
+      });
+    }
+    if (quoteConversionRate < 40) {
+      recommendations.push({
+        title: 'Improve quote-to-invoice conversion',
+        description: `Current conversion rate is ${quoteConversionRate.toFixed(1)}%. Follow up on sent quotes within 48 hours.`,
+        priority: 'medium',
+      });
+    }
+
+    return {
+      summary: `Deterministic revenue analysis (Engine E05, 0 LLM calls): ${currency} ${totalRevenue.toFixed(2)} total collected (${currency} ${monthlyPaid.toFixed(2)} this month), ${currency} ${overdueAmount.toFixed(2)} overdue.`,
+      currency,
+      totalRevenue,
+      monthlyPaid,
+      outstandingAmount,
+      overdueAmount,
+      trends,
+      topClients: [],
+      topProducts: statsData.topProducts ?? [],
+      recommendations,
+      healthScore,
+      healthLabel,
+      engine: 'E05',
+      llmCalls: 0,
+    };
   }
 
   async generateInvoiceReminder(businessId: string, invoiceId: string) {
@@ -362,90 +396,146 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
     });
     if (!product) throw new NotFoundException('Product not found');
 
-    const relatedInvoices = await this.db.invoiceItem.findMany({
-      where: {
-        invoice: { businessId, deletedAt: null },
-        productId,
-      },
-      select: { unitPrice: true, quantity: true, total: true },
-      take: 50,
-    });
+    const [relatedInvoices, allProducts] = await Promise.all([
+      this.db.invoiceItem.findMany({
+        where: {
+          invoice: { businessId, deletedAt: null },
+          productId,
+        },
+        select: { unitPrice: true, quantity: true, total: true },
+        take: 50,
+      }),
+      this.db.product.findMany({
+        where: { businessId, deletedAt: null, category: product.category },
+        select: { name: true, price: true },
+      }),
+    ]);
 
-    const allProducts = await this.db.product.findMany({
-      where: { businessId, deletedAt: null, category: product.category },
-      select: { name: true, price: true },
-    });
+    const currentPrice = Number(product.price);
+    const peerPrices = allProducts
+      .map((p) => Number(p.price))
+      .filter((n) => Number.isFinite(n) && n > 0)
+      .sort((a, b) => a - b);
+    const medianPeer =
+      peerPrices.length > 0 ? peerPrices[Math.floor(peerPrices.length / 2)] : currentPrice;
 
-    const contextBlock = `Product: ${product.name}
-Category: ${product.category}
-Current Price: $${product.price} ${product.currency}
-Description: ${product.description ?? 'None'}
-Active: ${product.isActive}
+    const totalQty = relatedInvoices.reduce((sum, i) => sum + Number(i.quantity), 0);
+    const totalSales = relatedInvoices.reduce((sum, i) => sum + Number(i.total), 0);
+    const realizedAvg = totalQty > 0 ? totalSales / totalQty : currentPrice;
 
-Sales History (${relatedInvoices.length} line items):
-${relatedInvoices.map((i) => `  - Sold at $${Number(i.unitPrice)} x${i.quantity} = $${Number(i.total)}`).join('\n') || '  No sales history yet'}
+    // Conservative deterministic benchmark blending current, realized sales, and peer median
+    const blended = currentPrice * 0.5 + realizedAvg * 0.25 + medianPeer * 0.25;
+    // Never suggest > 20% swing in a single step without explicit owner pricing policy
+    const bounded = Math.min(currentPrice * 1.15, Math.max(currentPrice * 0.9, blended));
+    const suggestedPrice = Math.round(bounded * 100) / 100;
 
-Similar Products in Category (${allProducts.length}):
-${allProducts.map((p) => `  - ${p.name}: $${p.price}`).join('\n')}`;
-
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'commerce_pricing_suggestion',
-      messages: [
-        { role: 'system', content: buildPricingSuggestionPrompt(contextBlock) },
-        { role: 'user', content: `Suggest optimal pricing for "${product.name}".` },
+    return {
+      currentPrice,
+      suggestedPrice,
+      currency: product.currency,
+      reasoning: `Deterministic pricing benchmark (Engine E05, 0 LLM calls): compared current price (${currentPrice.toFixed(2)}), realized average across ${relatedInvoices.length} line items (${realizedAvg.toFixed(2)}), and ${peerPrices.length} category peers (median ${medianPeer.toFixed(2)}).`,
+      factors: [
+        `Realized weighted average unit price: ${realizedAvg.toFixed(2)} (${totalQty} units sold)`,
+        `Category median across ${peerPrices.length} products: ${medianPeer.toFixed(2)}`,
       ],
-      maxTokens: 1500,
-      temperature: 0.4,
-      outputCategory: 'general',
-    });
-
-    try {
-      return JSON.parse(result.content);
-    } catch {
-      return { currentPrice: Number(product.price), suggestedPrice: Number(product.price), reasoning: result.content, factors: [], strategies: [] };
-    }
+      strategies: [
+        suggestedPrice > currentPrice
+          ? `Test a gradual +${(((suggestedPrice - currentPrice) / Math.max(0.01, currentPrice)) * 100).toFixed(1)}% price step on new quotes`
+          : 'Maintain current list price and protect margins via value bundling rather than discounting',
+      ],
+      engine: 'E05',
+      llmCalls: 0,
+    };
   }
 
   async cashFlowForecast(businessId: string) {
-    const start = Date.now();
-    const [context, statsData] = await Promise.all([
-      this.buildCommerceContext(businessId),
+    interface CashflowStatsSnapshot {
+      currency?: string;
+      monthlyPaid?: number;
+      outstandingAmount?: number;
+      overdueAmount?: number;
+      revenueByMonth?: Array<{ month?: string; revenue?: number }>;
+    }
+    const [rawStats, recurringInvoices, overdueInvoices] = await Promise.all([
       this.stats.getCommerceStats(businessId),
+      this.db.recurringInvoice.findMany({
+        where: { businessId, status: 'ACTIVE', deletedAt: null },
+        select: { name: true, frequency: true, nextRunDate: true },
+        take: 20,
+      }),
+      this.db.invoice.findMany({
+        where: { businessId, deletedAt: null, status: 'OVERDUE' },
+        select: { id: true, invoiceNumber: true, total: true, dueDate: true },
+        orderBy: { total: 'desc' },
+        take: 10,
+      }),
     ]);
 
-    const recurringInvoices = await this.db.recurringInvoice.findMany({
-      where: { businessId, status: 'ACTIVE', deletedAt: null },
-      select: { name: true, frequency: true, nextRunDate: true },
-      take: 20,
+    const statsData = rawStats as CashflowStatsSnapshot;
+    const currency = statsData.currency ?? 'TTD';
+    const months = Array.isArray(statsData.revenueByMonth)
+      ? statsData.revenueByMonth.map((m) => Number(m.revenue ?? 0)).filter((v) => v >= 0)
+      : [];
+    const monthlyMean =
+      months.length > 0
+        ? months.reduce((a, b) => a + b, 0) / months.length
+        : Math.max(0, Number(statsData.monthlyPaid ?? 0));
+    const variance =
+      months.length > 1
+        ? months.reduce((acc, v) => acc + (v - monthlyMean) ** 2, 0) / months.length
+        : 0;
+    const volatility =
+      monthlyMean > 0 ? Math.min(0.8, Math.max(0.1, Math.sqrt(variance) / monthlyMean)) : 0.25;
+    const estimatedMonthlyExpense = Math.round(monthlyMean * 0.72 * 100) / 100;
+    const startingCash = Math.max(0, Number(statsData.monthlyPaid ?? 0));
+
+    // Seeded Engine E06 Monte Carlo simulation across 3-month (30/60/90 day) horizon
+    const sim = simulateCashflowRunway({
+      startingCash,
+      monthlyRevenueMean: Math.round(monthlyMean * 100) / 100,
+      monthlyRevenueVolatility: Number(volatility.toFixed(3)),
+      monthlyExpenseMean: estimatedMonthlyExpense,
+      monthlyExpenseVolatility: 0.1,
+      horizonMonths: 3,
+      iterations: 2000,
+      seed: 20261215,
     });
 
-    const recurringContext = recurringInvoices.length > 0
-      ? `\nRecurring Invoices (${recurringInvoices.length}):\n${recurringInvoices.map((r) => `  - ${r.name} (${r.frequency}, next: ${r.nextRunDate ? new Date(r.nextRunDate).toLocaleDateString('en-TT') : 'N/A'})`).join('\n')}`
-      : '';
+    const outstandingAmount = Number(statsData.outstandingAmount ?? 0);
+    const overdueAmount = Number(statsData.overdueAmount ?? 0);
 
-    const contextBlock = `${context}${recurringContext}\n\nAggregated Stats:\n${JSON.stringify(statsData, null, 2)}`;
-
-    const result = await this.aiUsage.callAi({
-      businessId,
-      feature: 'commerce_cashflow_forecast',
-      messages: [
-        { role: 'system', content: buildCashFlowPrompt(contextBlock) },
-        { role: 'user', content: 'Forecast my cash flow for the next 30, 60, and 90 days. Consider outstanding invoices, recurring revenue, and seasonal patterns.' },
+    return {
+      summary: `Seeded Engine E06 Monte Carlo cashflow forecast (2,000 trials, 0 LLM calls): 90-day median ending cash ${currency} ${sim.endingCash.p50.toFixed(2)} (P10 ${sim.endingCash.p10.toFixed(2)}, P90 ${sim.endingCash.p90.toFixed(2)}), crunch probability ${(sim.cashCrunchProbability * 100).toFixed(1)}%.`,
+      currency,
+      forecast: {
+        day30: sim.monthlyMedianPath[0] ?? startingCash,
+        day60: sim.monthlyMedianPath[1] ?? startingCash,
+        day90: sim.monthlyMedianPath[2] ?? sim.endingCash.p50,
+        p10: sim.endingCash.p10,
+        p50: sim.endingCash.p50,
+        p90: sim.endingCash.p90,
+        cashCrunchProbability: sim.cashCrunchProbability,
+        recommendedSafetyBuffer: sim.recommendedSafetyBuffer,
+      },
+      risks:
+        overdueAmount > 0
+          ? [`${currency} ${overdueAmount.toFixed(2)} in overdue receivables (${overdueInvoices.length} top overdue invoices)`]
+          : [],
+      opportunities: [
+        `${recurringInvoices.length} active recurring billing schedules supporting predictable inflows`,
+        outstandingAmount > 0
+          ? `Accelerating collection on ${currency} ${outstandingAmount.toFixed(2)} outstanding receivables improves 30-day runway`
+          : 'Receivables are current; maintain reserve discipline',
       ],
-      maxTokens: 2000,
-      temperature: 0.3,
-      outputCategory: 'reports',
-    });
-
-    const duration = Date.now() - start;
-    if (duration > 1000) this.logger.warn(`Cash flow forecast took ${duration}ms`);
-
-    try {
-      return JSON.parse(result.content);
-    } catch {
-      return { summary: result.content, forecast: {}, risks: [], opportunities: [], collectionPriority: [] };
-    }
+      collectionPriority: overdueInvoices.map((inv) => ({
+        invoiceId: inv.id,
+        invoiceNumber: inv.invoiceNumber,
+        amount: Number(inv.total),
+        dueDate: inv.dueDate ? new Date(inv.dueDate).toISOString() : null,
+      })),
+      engine: 'E06',
+      llmCalls: 0,
+    };
   }
 
   async naturalLanguageSearch(businessId: string, query: string) {
