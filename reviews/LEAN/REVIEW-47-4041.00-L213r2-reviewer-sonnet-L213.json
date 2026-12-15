@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L213",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewRound": 2,
+ "timestampUtc": "2026-12-15T18:28:56Z",
+ "batch": "L213r2",
+ "payload": {
+  "file": "LEAN-47-4041.00-L213r2.json",
+  "sha256": "1c7705ac10afb17852b2fb28e81be0ec5e62cf7e6be76c1d24cd120b00002d7a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cc0a6276141c3d9377f1abb44181b35319c6ce795505b9819ab718e9e8c7d91f"
+ },
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-47-4041.00-L213-reviewer-sonnet-L213.json",
+   "sha256": "f15a862e6d9f9698155c40ba4ee35c5fcffa6a69fc37259ecffb96868bb26760",
+   "result": "PASS"
+  }
+ },
+ "result": "HOLD",
+ "checked": "Hazardous Materials Removal Workers (47-4041.00) r2 delta. Hashes of both r2 payloads and followups-r2.json match the message. lean_check LEAN_OK and lane_check LANE_OK (run from /home/claude/repo/atlas/tools, atlas checkout not touched). r1Payload shas equal the r1 files. Script diff of r2 against r1 (every key, recursively). Atlas-coordination refetched: 75948e7ea, 209 ledger files, no ledger for L209 to L213, so 'L001 to L208 certified at 75948e7ea' is true and ledgers/ is unchanged from ea079b98e. All 'Lxxx row N (status; ledger)' cites in the r2 file (99) were looked up in the payloads the ledgers certify, matched by sha256: 99 of 99 match, and the 7 whose ledger name my script could not parse (L089r2 3158, L160r2 17357, L080r2 4258, L105r3 9404/9399/9400, L053 15249) were read by hand: all partial in the cited payload. No ratings or statuses changed (all unchanged by diff). Diff changed exactly: productGaps 11584, 11586, 11589 and 11594 product text, productGapsNote, derivedFrom, batch, authorSession, notes.priorReview, timing.r2Utc, revision. My r1 minor (row 11594 naming L083r2 11613) is fixed and correct (partial, A098, with L095r2 21204 and L064r2 17773 and the reason this row differs). Added sibling rows read for the reason each differs; none changes a status. Added sentences contain no new absolute word. Pin 75948e7ea is stated true.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "revision.changes has an entry 'productGaps 4240 followUp: the L212 amendment is described as in a batch without a ledger ... at 75948e7ea (was ea079b98e)'. This dossier has no row 4240 and no productGaps followUp changed (diff: none; 'L212' occurs once, in derivedFrom/other text, not in a followUp). The entry describes a change that was not made here; it belongs to the 31-1121 dossier, whose list omits it. A false revision record is a wrong fact.",
+   "fix": "Delete that entry from LEAN-47-4041.00-L213r2.json revision.changes (and from the 8-item count if stated)."
+  },
+  {
+   "severity": "note",
+   "text": "The four 47 sibling additions (11584, 11586, 11589, 11594) are accurate and the 'differs' reasons are sound; the sibscan note says the other hits were not siblings, which I did not independently re-run.",
+   "fix": "none"
+  }
+ ]
+}

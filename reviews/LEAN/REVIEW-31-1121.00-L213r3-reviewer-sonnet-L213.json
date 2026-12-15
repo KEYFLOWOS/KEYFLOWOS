@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L213",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewRound": 3,
+ "timestampUtc": "2026-12-15T18:30:34Z",
+ "batch": "L213r3",
+ "payload": {
+  "file": "LEAN-31-1121.00-L213r3.json",
+  "sha256": "db2996bc524f722b871049fc152a5745d8250d34cc2811d73e543f89bc027f65"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cc0a6276141c3d9377f1abb44181b35319c6ce795505b9819ab718e9e8c7d91f"
+ },
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-31-1121.00-L213r2-reviewer-sonnet-L213.json",
+   "sha256": "9833776f87cce288a47e835a09098799aeecc20e2dadcd10481febe7b43f40aa",
+   "result": "HOLD"
+  }
+ },
+ "result": "PASS",
+ "checked": "Home Health Aides (31-1121.00) r3 delta. Hash matches the message; lean_check LEAN_OK, lane_check LANE_OK. Script diff against r2: only batch, authorSession, revision (r3, r1Payload and r2Payload shas correct), notes.holdReview and notes.priorRevision changed; productGaps, statuses and every other field are identical. The preserved r2 change list now includes the productGaps 4240 followUp entry, so every r2 change maps to the list. holdReview names my r2 review and its sha 98337762...40aa.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r2 hold (4240 followUp change entry listed in the wrong dossier) is fixed.",
+   "fix": "none"
+  }
+ ]
+}

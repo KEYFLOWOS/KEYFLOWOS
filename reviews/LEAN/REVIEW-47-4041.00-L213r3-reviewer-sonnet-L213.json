@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L213",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewRound": 3,
+ "timestampUtc": "2026-12-15T18:30:34Z",
+ "batch": "L213r3",
+ "payload": {
+  "file": "LEAN-47-4041.00-L213r3.json",
+  "sha256": "98e22a9813c5661e5a78308f713bbb52882bbe38d71f0b1906522d899633222b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cc0a6276141c3d9377f1abb44181b35319c6ce795505b9819ab718e9e8c7d91f"
+ },
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-47-4041.00-L213r2-reviewer-sonnet-L213.json",
+   "sha256": "9f0d37425cf997942bd316e58c4a2699e490a4fd30bfeae4fe3dd209ad4071e9",
+   "result": "HOLD"
+  }
+ },
+ "result": "PASS",
+ "checked": "Hazardous Materials Removal Workers (47-4041.00) r3 delta. Hash matches the message; lean_check LEAN_OK, lane_check LANE_OK. Script diff against r2: only batch, authorSession, revision (r3, r1Payload and r2Payload shas correct), notes.holdReview and notes.priorRevision changed; productGaps, statuses, derivedFrom and every other field are identical. The 4240 followUp entry is gone from this dossier's change list, which now matches the diff (this dossier has no row 4240). holdReview names my r2 review and its sha 9f0d3742...71e9.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r2 hold (4240 followUp change entry listed in the wrong dossier) is fixed.",
+   "fix": "none"
+  }
+ ]
+}

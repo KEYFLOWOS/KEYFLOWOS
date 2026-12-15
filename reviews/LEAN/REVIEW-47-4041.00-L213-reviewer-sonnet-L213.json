@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L213",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4041.00-L213.json",
+  "sha256": "66470998c6a17e1bdf8e8cbcfacd4e3844c6ab7c2ab95ee3f9b1e40b1d9d85eb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "10a132c67e6394fede2c08a0f3cd017b1c97d16d57a9d36cc0dd6f3a57eb4776"
+ },
+ "result": "PASS",
+ "checked": "Hazardous Materials Removal Workers (47-4041.00) only. Hashes of both payloads and followups.json matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 19 tasks (10 Core 14435-14444, 9 Supplemental 14445-14453), every task text, type, importance (IM row, every ninth line 126666-126828), cited row number and 'above N' rank; 171 rating rows; 11 software rows by element (2 Data base user interface and query, 9 singles), 7 Hot Technology rows named, 0 In Demand; the 5 listed tools; 10 reported titles 6095-6104; description at occupation_data.csv:755; 0 emerging rows; relevance.csv:755 (44.5, B). Product at fe0e6a609 (origin/main, fetched, unchanged): all cited path:line (43 files) opened by script and the key ones read (bookings.controller 139-207, calendar 448-450, crm notes 1042-1045, expenses 163-168, marketplace 161-166 and 531-542 with the six adjustment reasons, plans.ts warehouses 0/3/-1, InventoryStock and Warehouse models, custom-field types (nine), Settings > Team presets, approval filing levels 15-25 and 105-121, documents.controller.ts:21 operations write, nav-config 219-223 and 279-282, v1-modules blocks for projects, procurement, suppliers, fixed assets, assets); no deferred module counted. Statuses: 19 rows, 0 covered, 2 partial (11585, 11597), 17 missing, as the brief's expected counts; reverse check on the record words in the 19 task texts gives only 11585 and 11597. All 21 certified-precedent row statuses and ledgers named in the dossier were looked up by script in the payloads the ledgers certify (21 of 21 match); the atlas-coordination claim 'L001 to L208, every number' was verified at ea079b98e (208 batches, none missing, none above 208; origin/atlas-coordination still at ea079b98e). Term searches reproduced exactly (asbestos, abatement, hazmat, hazardous, decontamin, landfill, respirator, e-?waste, mou?ld, forklift, ppe: 0; hazard 3 lines/3 files, all comments; contaminat 1; remediat 10/7; containment 6/3; manifest 9/6; disposal 30/9). Matcher replayed by running industry-templates.ts at the pin under node: 'mold remediation', 'environmental remediation', 'remediation contractor' -> Photography via 'media'; 'asbestos abatement contractor' -> Trades; six asbestos/hazmat phrases -> Consulting. Roles: only the Owner (operations write, settings read) uses the document generator; Staff and Front desk presets and Bookkeeper preset ranges match team/page.tsx; ownedEvents empty, booking., expense., bill., approval. and document. emitters confirmed. 44 absolute-word sentences listed by script and about 20 checked against code or searches. No named statute, licence, regulator or body; licensing UNVERIFIED with body null. followups.json checked against WORK-LEDGER.json at fe0e6a609 (106/361/171 rows) and every followups*.json in /home/user/work/lean-L*.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 11594 (identify asbestos, lead or other hazardous materials with monitoring devices) is missing under the rating rule and names only the certified L184r2 row 19863 (missing) as agreeing. The certified L083r2 row 11613 'Inspect manholes to locate sewer line stoppages' (47-4071.00, A098) is partial on a finding typed into booking notes, so it is a departure from the framing sibling that derivedFrom names, and it is not named in the row. The same shape was certified in L184r2 without naming it, so this is a note, not a hold.",
+   "fix": "Add one clause to row 11594: 'L083r2 row 11613 (partial; CL-LEAN-20261212-A098-r1.json) rated inspecting manholes partial on the booking notes, before the rating rule, which rates identifying with instruments missing; this row differs.'"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json: the FU-ATLAS-INDUSTRY-MATCH-SUBSTRING amendment calls the 'remediation' case new. The L031 base already lists 'media' matching 'mediation services' (Photography); 'remediation' is a further instance of the same defect, which the amendment itself says ('of the kind the draft lists'). The cases are new (no earlier file holds remediation, asbestos, abatement, home care or agency-for-home-care), so the amendment stands.",
+   "fix": "None required; optionally say 'a further instance of the L031 'media' substring match'."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently, no change needed: both amendments are new. FU-ATLAS-WASTE-LOAD-DISPOSAL exists only in L083 (rows) and L183 (amendment); neither, nor any other followups file, holds a container count by type per load, equipment discarded with the waste, or where the receiving site placed the load (searched containers?/drums/discard/placed in every followups*.json; L183 lists 'drums' only as a waste type and quantity by weight or volume). No WORK-LEDGER row matches container, remediat, waste, hazard, disposal, landfill, asbestos or the onboarding matcher. The Non-PHI switch change at fe0e6a609 (pack and keyword checks before the STANDARD return; fail closed on a missing row or lookup) is not stated wrongly anywhere in this dossier; the discount/refund tier rule is not mentioned. Wording pinned to ea079b98e is true at that commit.",
+   "fix": "none"
+  }
+ ]
+}

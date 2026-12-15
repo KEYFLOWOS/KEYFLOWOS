@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L213",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-1121.00-L213.json",
+  "sha256": "7411de176ebd70d431daae4123379f7c3fc57361c4bf80548bbce518bc53eb24"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "10a132c67e6394fede2c08a0f3cd017b1c97d16d57a9d36cc0dd6f3a57eb4776"
+ },
+ "result": "PASS",
+ "checked": "Home Health Aides (31-1121.00) only. Hashes matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: 15 tasks (12 Core 10036-10047, 3 Supplemental 10048-10050), every task text, type, importance (IM rows every ninth line 87354-87480), cited rows and 'above N' ranks; 135 rating rows; 19 software rows by element (3 OS, 2 DB UI, 2 email, 12 singles), 14 Hot Technology rows named, 0 In Demand; the 5 listed tools (24382, 24383, 24387, 24390, 24397); reported titles 4045-4054; description at occupation_data.csv:509; the two emerging rows at emerging_tasks.csv:201-202 (toileting and incontinent care; feeding); records-basis line numbers 10036-10048 map to the right task IDs; relevance.csv:509 (44.4, B). Statuses: 15 rows, 0 covered, 0 partial, 15 missing as expected; reverse error tested: only 4240 contains a record word and it is a clinical record (LC-D57c, D-395, D-396 (1), OQ-A2-03); every partial row of the certified siblings 31-1122 L103r2 (2370-2375, 2377, 2379), 31-1131 L208r3 (19338 stock of medical supplies, no matching aide task), 29-2055 L201r2 and the other health siblings was listed by script and the nearest HHA task mapped by similarity search: the L103r2 rows 2370, 2371, 2372, 2373, 2374, 2375 and 2377 are each named with a reason in the matching row; 29-2061 and 39-9021 are not lean-certified at ea079b98e. All 44 certified-precedent statuses and ledgers named in the dossier match the certified payloads (44 of 44). 'L001 to L208' verified at ea079b98e. Product at fe0e6a609: 40 cited files resolved; read non-phi-boundary.service.ts in full and its diff from a5c478be0d (pack and keyword checks before the STANDARD return; fail closed on missing row or lookup) and found the dossier's account in row 4240 exact; assertPayloadAllowed call sites (crm.service x2, crm-timeline, ai-memory, semantic-memory, capability store; none in bookings); no web caller of governance/.../privacy/tier; booking Complete button at CONFIRMED (drawer 726-733) with the U01 lifecycle machine at the pin; Staff, Front desk and Only their book (team/page.tsx:126, 153-159, 615); Time Off filing level and no consumer of time_off approval; client portal, projects, time tracking and KEY inbox blocks in v1-modules; D-394 (04), D-395, D-396 (1)(5)(7) text at BUILD-MAP-001.md:1399-1401; OQ-MD-01, OQ-MD-10 answered, OQ-A2-02/03/07 and OQ-ALB-01 open; HB-MED-LIVE-DECISION, MD-PRIV-NOTES-RULE-SERVER, KP2-HEALTH-INTAKE-BAR-*, MD-HR-LEAVE-SERVER, MD-INT-CONTRACT-DESIGN present and todo. Term searches reproduced exactly (home.?health, home.?care, care.?plan, bath(e|ing), visit.?note, nurs, evv|electronic visit: 0; vital.?sign 1; mileage 2; caregiver 63 lines/5 files, 0 in apps/web). Matcher replay (node, industry-templates.ts at the pin): 'home care agency' and 'home health agency' -> Consulting via 'agency'; the ten other home-care phrases -> Consulting with no keyword. No example names a client or condition; no law, regulator or body named (the Medical Board named in D-396 (5) is not repeated); licensing UNVERIFIED, body null. 63 absolute-word sentences listed by script and about 20 checked. followups.json checked as for the other dossier.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 4242 (emotional support and instruction to clients and families) names L103r2 row 2374 (partial) and L208r3 row 19345 (missing). Other certified health siblings rated close instruction rows partial before the rating rule: L080r2 row 4258 (31-2011.00, A095) and L105r3 row 9404 (31-2012.00, A120). They are not named, though they are further from the aide's work than the two that are.",
+   "fix": "Optional: add 'L080r2 row 4258 and L105r3 row 9404 (partial) rated instructing patients and families in home programmes and living skills partial, before the rule; this row differs.'"
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says home.?care finds L103 FU-ATLAS-CLIENT-ERRAND-LOG among the drafts; it also hits L022 followups.json planNotes, which cites the planned MD-PARTY-ROLES-DESIGN and MD-PARTY-ROLES-SERVER (PROGRAMME-PLAN-001.json:16716, 16748, todo: the client receiving care split from the booking contact and payer for a home-care business), and a L168 checkedAgainst note. The planned items bear on the dossier's payer and client split (D-396 (5)) and are not referenced.",
+   "fix": "Optional: reference MD-PARTY-ROLES-DESIGN and -SERVER in the scopeStatement or roleAccessNote where D-396 (5) is cited."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently: the amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (home care agency and home health agency to Consulting via 'agency' (industry-templates.ts:121); ten home-care phrases falling back to Consulting) is new: L031 and its L035, L098, L177, L178, L180, L181, L192, L199 and L205 amendments hold no home care, home health, caregiver, remediation or asbestos case (L098 has a credit-counselling 'agency' tie, L178 pre-school spellings). No health claim states that a Non-PHI pack is needed; the guard is described with its switch and its limits (Booking.notes unchecked) and not counted. No sentence calls a certified batch in progress; the L212 amendment is stated as not relied on and L212 has no ledger at ea079b98e.",
+   "fix": "none"
+  }
+ ]
+}

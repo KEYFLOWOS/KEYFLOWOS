@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L213",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewRound": 2,
+ "timestampUtc": "2026-12-15T18:28:56Z",
+ "batch": "L213r2",
+ "payload": {
+  "file": "LEAN-31-1121.00-L213r2.json",
+  "sha256": "d8992a6017a95bdb74b105c039a49f7795ee0041bb6928a64eaf6aec7fab3d5f"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "cc0a6276141c3d9377f1abb44181b35319c6ce795505b9819ab718e9e8c7d91f"
+ },
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-31-1121.00-L213-reviewer-sonnet-L213.json",
+   "sha256": "c7f214d8a2a46542ebd43b466077d4bfe9280d39dab878058d98d382b96ba57e",
+   "result": "PASS"
+  }
+ },
+ "result": "HOLD",
+ "checked": "Home Health Aides (31-1121.00) r2 delta. Hashes of both r2 payloads and followups-r2.json match the message. lean_check LEAN_OK and lane_check LANE_OK (run from /home/claude/repo/atlas/tools, atlas checkout not touched). r1Payload shas equal the r1 files. Script diff of r2 against r1 (every key, recursively). Atlas-coordination refetched: 75948e7ea, 209 ledger files, no ledger for L209 to L213, so 'L001 to L208 certified at 75948e7ea' is true and ledgers/ is unchanged from ea079b98e. All 'Lxxx row N (status; ledger)' cites in the r2 file (99) were looked up in the payloads the ledgers certify, matched by sha256: 99 of 99 match, and the 7 whose ledger name my script could not parse (L089r2 3158, L160r2 17357, L080r2 4258, L105r3 9404/9399/9400, L053 15249) were read by hand: all partial in the cited payload. No ratings or statuses changed (all unchanged by diff). Diff changed: productGaps 4240, 4242, 18694, 20577, 4245, 4246, 18695, 4249, 4253 product text, 4240 followUp, roleAccessNote, productGapsNote, derivedFrom, batch, authorSession, notes, timing.r2Utc, revision. My r1 minors are fixed: row 4242 names L080r2 4258, L105r3 9404 (and L053 15249) as partial with the reason this row differs; roleAccessNote cites MD-PARTY-ROLES-DESIGN/-SERVER (PROGRAMME-PLAN-001.json:16716, 16748) and H1-E8-RELATIONSHIP-SCHEMA/CAREGIVER-SERVER/CAREGIVER-WEB (:2739, 2773, 2915); all five ids exist at fe0e6a609 with status todo. followups-r2.json: the home.?care search reproduced over the draft files (L022 /planNotes/1, L168 /checkedAgainst, L103 rows 0 title and note) and matches the new text; checkedAgainst, referencedNotRepeated and the 'a further instance of the L031 media match' wording changed as listed; no amendment point changed in substance. New 'never partial' / 'only' wording in 4240/4242 rows is a statement of the rule or a restatement, not a new factual absolute.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "The 4240 followUp text changed (L212 amendment now 'in a batch without a ledger on atlas-coordination at 75948e7ea', was ea079b98e) but revision.changes has no entry for it; the entry sits wrongly in the 47-4041.00 r2 list. The diff therefore has one change that does not map to revision.changes.",
+   "fix": "Add to LEAN-31-1121.00-L213r2.json revision.changes: 'productGaps 4240 followUp: the L212 amendment is described as in a batch without a ledger on atlas-coordination at 75948e7ea (was ea079b98e).'"
+  },
+  {
+   "severity": "note",
+   "text": "The statement 'L212 has no ledger at 75948e7ea' is true (ledgers cover L001 to L208 only).",
+   "fix": "none"
+  }
+ ]
+}
