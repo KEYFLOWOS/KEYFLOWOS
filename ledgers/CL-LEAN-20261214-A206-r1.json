@@ -1,0 +1,162 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A206-r1",
+  "ledgerSequence": "A206",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L192",
+  "timestampUtc": "2026-12-15T14:04:18Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L192",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-2022.00",
+    "27-3023.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-2022.00",
+      "title": "Coaches and Scouts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L192",
+      "authorBatch": "L192",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-2022.00-L192.json",
+        "sha256": "7b6965355ebd9fafce2357e44172c3da658080575a521a2bbf3129cb870bc0f8",
+        "bytes": 84246,
+        "driveFileId": "1velEyK-NsSSrg_FKzI9JY_JGYhwZBGih",
+        "receiptFile": "LEAN-27-2022.00-L192-receipt.json",
+        "receiptSha256": "df45d61305c6934b3e71109a5d48a93267b12a95ba4371669778399eabffbae9",
+        "receiptDriveFileId": "1E96SxT-7KdTOZJwuapXYD-LNjn6voj_O"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L192",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2022.00-L192-reviewer-sonnet-L192.json",
+        "sha256": "e10a12abaee62a01f4115f9bb0202af59d7589d7aab2bee5ee15b0edd7ffe23b",
+        "branchPath": "reviews/LEAN/REVIEW-27-2022.00-L192-reviewer-sonnet-L192.json",
+        "driveFileId": "1RF8gp03DIX_p5x4uYBz2EnsZCsGD_0gq",
+        "receiptSha256": "e8fb6777faf506ee950db96275087bd1e4f3544b30bb632d2f38ab329e0b0d2a",
+        "receiptDriveFileId": "1SqmAlDnIjfBxj_lI8ccmbajz8rUqeOAD",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 50.6, research/RP-DOSSIER-PURPOSE/relevance.csv:387), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. Certified from the r1 payload: it passed review first time with minors only, none an r2 trigger, so there is no r2 and no HOLD. Pin KEYFLOWOS a5c478be0d (PR #637 merge). Rated set: 27 tasks, 17 Core and 10 Supplemental (task_statements.csv:7822-7848). Gaps (from the r1 dossier): 0 covered; 7 partial (20111, 20118, 20119, 1755, 20114, 1748, 1761); 20 missing (1742, 20109, 1747, 1750, 1745, 20117, 20115, 1751, 20112, 1752, 1754, 1753, 1756, 1760, 1758, 20116, 1746, 20113, 1757, 20110). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count; KEY chat's LC-D41 zero-AI engines (v1-tool-allowlist.ts:134-139) are also uncounted. Not a supersession: 27-2022.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1, no change asked: the repeated wording 'reachable today under More until NAV-B-HIDE lands (nav-config.ts:83)' is inexact on the pin (since L181 the deferred nav entries carry dormantFlag/hiddenModule tags and use-app-layout.ts hides them unless the flag is on or the business has legacy rows), with no rating affected because hidden modules are never counted; FU-ATLAS-SQUAD-FIXTURES rated P3 'because none of the twelve templates is for sport' is a judgement call (the Fitness template has a 'training' keyword), the row is correctly shaped and its owner-ruling-first wording does not pre-decide the question; row 1756 mentions the Incident Report Template next to the no-health-data rule, mildly tense but not a recommendation to store health data; 1755 (partial) against 1760 (missing) is a boundary pair, both defensible. Payload not edited."
+        ]
+      }
+    },
+    {
+      "id": "27-3023.00",
+      "title": "News Analysts, Reporters, and Journalists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L192",
+      "authorBatch": "L192",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-3023.00-L192r2.json",
+        "sha256": "4152418898613a2b80a6334176ebc34cfa3eaee21745c903c4d55dd4615d23f3",
+        "bytes": 75742,
+        "driveFileId": "10sBU6a5iNZ5AFvfWekieiS4XhCjd0CgO",
+        "receiptFile": "LEAN-27-3023.00-L192r2-receipt.json",
+        "receiptSha256": "cd71f6e3acbd96a14f8b27f7dd7340897a1b2e87e07419ca1cb5f7c940860cd0",
+        "receiptDriveFileId": "1qx2hUfUYUP4Y0_CUdGVgCMXKdPe5UT3R"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L192",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-3023.00-L192r2-reviewer-sonnet-L192.json",
+        "sha256": "69d6a1dceabac97d507fe623cd0ff32494bf5742a9caf46f6ffc5efdf5e9feaf",
+        "branchPath": "reviews/LEAN/REVIEW-27-3023.00-L192r2-reviewer-sonnet-L192.json",
+        "driveFileId": "1gyty1c_rCXv78ePKHDP0_XsVt1iAhUWe",
+        "receiptSha256": "d8059e9d3ef7d0c8a1574e97e7570e0d5f454c808536e33c4d5207fad1ed842c",
+        "receiptDriveFileId": "1ezb5xKy4st4AGPvXLu8Lf9dIh7Bhb9h3",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.7, research/RP-DOSSIER-PURPOSE/relevance.csv:396), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-27-3023.00-L192.json, sha256 32775f1c222175b6510eb11ebe0b86963bb602132cb2f653204614753e6d385b, by author-L192, not certified and not uploaded) passed review first time with minors, two of which the coordinator made r2 triggers. Why r2: sources.product said nav-config.ts changed 'in place, with no line added or removed' since the L181 pin (false: 574 to 575 lines, a Viral Studio entry near line 355; every cited line, 83, 250, 279, 282 and 338, unchanged), and row 22633 said a source's beat is 'Not held' while saying it can be kept as free-text tags. The r2 change (revision {of L192, r 2}, pin unchanged at KEYFLOWOS a5c478be0d, PR #637 merge): the nav-config note corrected; row 22633 says a beat is held only as free-text contact tags (schema.prisma:2517; contact-form.tsx:711), with records[1]'s beat field reworded to match; rows 22650 and 22651 state what a user sees instead of 'reachable under More' (nav entries hide unless the dormant flag is on or the business has records in the module, use-app-layout.ts:218-226; the routes show a coming-soon placeholder or those records under a notice, dormant-feature-gate.tsx:37-45, 98-101, 140-158); statusChanges is empty; ratings unchanged. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 30 tasks, 26 Core and 4 Supplemental (task_statements.csv:7996-8025). Gaps (from the r2 dossier): 0 covered; 3 partial (22629, 22649, 22651); 27 missing (22634, 22630, 22628, 22633, 22637, 22631, 22639, 22636, 22627, 22642, 22640, 22625, 22646, 22638, 22623, 22626, 22647, 22635, 22648, 22641, 22643, 22644, 22650, 22652, 22645, 22624, 22632). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count; KEY chat's LC-D41 zero-AI engines (v1-tool-allowlist.ts:134-139) are also uncounted. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L192 and batch 'L192r2' (the r1 payload declares batch 'L192'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 27-3023.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors that triggered r2 (the nav-config.ts note; row 22633 contradicting itself on the beat; the 'under More' wording on rows 22650 and 22651) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer minors on r1 not acted on, no change asked: roleAccessNote does not say that the assisting reporter's crm write is a per-module grant (Staff preset has crm read only); the smart-list filter list omits createdAfter/Before, minLeadScore and minRevenue (inherited certified phrasing, no rating depends on it); 'a generated document hand edit creates no version' is literally true but updateSection calls logChange. Payload not edited."
+        ],
+        "priorReview": {
+          "file": "REVIEW-27-3023.00-L192-reviewer-sonnet-L192.json",
+          "result": "PASS",
+          "sha256": "44f837ffacac22ba2d91fe773e08b9927658b8615b591b0a1f243e267e47646a",
+          "payloadSha256": "32775f1c222175b6510eb11ebe0b86963bb602132cb2f653204614753e6d385b",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L192",
+          "branchPath": "reviews/LEAN/REVIEW-27-3023.00-L192-reviewer-sonnet-L192.json",
+          "driveFileId": "1-8m3Ue_cTiBXTlMO7xSE3rMsxXhtUrBe",
+          "receiptSha256": "caf003528a2da68ab05a3d79cb42e3f24bc5cc1c9d0d7acb3acfd46769f25e3f",
+          "receiptDriveFileId": "1JuZFhsdQazt-YBgJDErHVFUqUK9Lplno",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-3023.00-L192r2-reviewer-sonnet-L192.json",
+          "result": "PASS",
+          "sha256": "69d6a1dceabac97d507fe623cd0ff32494bf5742a9caf46f6ffc5efdf5e9feaf",
+          "payloadSha256": "4152418898613a2b80a6334176ebc34cfa3eaee21745c903c4d55dd4615d23f3"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L192-followups.json",
+    "sourceFile": "followups.json (batch folder L192; no followups-r2.json)",
+    "sha256": "c0f9cb82294921dc1a2fa81b1d3b0ad534ac250010000f98dc5189d4e670722d",
+    "driveFileId": "1SzsG34Hr49yy1canasTgjH6p1gc12pub",
+    "receiptSha256": "6bf152e91b0c39a8d79b9e56a3d8bc1347001926b47f77511a8895603930d75b",
+    "receiptDriveFileId": "10chul1JRLNDij3LCInBKwXESdRxDCszV",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE new draft row (draft only, not filed): FU-ATLAS-SQUAD-FIXTURES (P3; squads with a parent or guardian linked to each young player, fixtures, results and scouting reports for a sports coaching business or academy; an owner ruling comes first on whether sports clubs and academies are in v1's audience). TWO AMENDMENTS (draft only, not filed): FU-ATLAS-EDITORIAL-PLAN (L132: a freelance reporter's commissions and source list) and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031: 'content writer' lands on Events because 'content' contains 'tent'; 'sports academy' on Tutoring; 'coach' on Consulting). The other gaps are referenced to existing drafts and plan items. Nothing is filed on KEYFLOWOS main.",
+      "The follow-up file of record is the r1 followups.json (author-L192; sha256 c0f9cb82294921dc1a2fa81b1d3b0ad534ac250010000f98dc5189d4e670722d); there is no followups-r2.json in this batch, and it is recorded as LEAN-L192-followups.json. All three reviews name it as followupsPayload. The r1 27-3023.00 dossier was neither uploaded nor certified (r2 supersedes it). Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:387, score 50.6, and :396, score 50.7); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "27-2022.00 is certified from r1 (PASS, minors only, none an r2 trigger). 27-3023.00 is certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 PASS with r2-trigger minors, and keeps the r1 PASS as notes.priorReview. All three reviews are kept in reviews/LEAN.",
+    "Authors: author-L192 (both payloads, r1 and r2, and followups.json, as each file declares); reviewer reviewer-sonnet-L192 (claude-sonnet-5-5); recorder recorder-L192 (this session). No session is two of these.",
+    "27-2022.00: 27 tasks (17 Core, 10 Supplemental); 0 covered, 7 partial (20111, 20118, 20119, 1755, 20114, 1748, 1761), 20 missing. 27-3023.00: 30 tasks (26 Core, 4 Supplemental); 0 covered, 3 partial (22629, 22649, 22651), 27 missing; r2 corrects the nav-config.ts note (574 to 575 lines, cited lines unchanged), row 22633 (a beat is held only as free-text tags, schema.prisma:2517) and what a user sees under More on rows 22650 and 22651, ratings unchanged.",
+    "ONE new draft follow-up row (FU-ATLAS-SQUAD-FIXTURES) and TWO amendments (FU-ATLAS-EDITORIAL-PLAN, L132; FU-ATLAS-INDUSTRY-MATCH-SUBSTRING, L031), all draft only. The follow-up file of record is the r1 followups.json (no followups-r2). Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256 of 27-3023.00: 32775f1c222175b6510eb11ebe0b86963bb602132cb2f653204614753e6d385b. Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count; KEY chat's LC-D41 zero-AI engines are also uncounted."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 381,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A205-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 383
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

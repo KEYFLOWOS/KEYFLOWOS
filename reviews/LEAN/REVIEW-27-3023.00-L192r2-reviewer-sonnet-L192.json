@@ -1,0 +1,23 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L192",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-27-3023.00-L192r2.json",
+    "sha256": "4152418898613a2b80a6334176ebc34cfa3eaee21745c903c4d55dd4615d23f3"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "c0f9cb82294921dc1a2fa81b1d3b0ad534ac250010000f98dc5189d4e670722d"
+  },
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-27-3023.00-L192-reviewer-sonnet-L192.json",
+      "sha256": "44f837ffacac22ba2d91fe773e08b9927658b8615b591b0a1f243e267e47646a",
+      "result": "PASS"
+    }
+  },
+  "result": "PASS",
+  "checked": "r2 of 27-3023.00 (News Analysts, Reporters, and Journalists). Hash 4152418898... verified; r1Payload sha256 32775f1c... matches the r1 file. Script diff of r2 against r1: only productGaps 22633, 22650, 22651, records[1].fields[1], batch, sources.product, revision, notes and timing.r2 differ, and each maps to a revision.changes entry; no rating, count (0 covered, 3 partial, 27 missing), O*NET fact, roleAccess, approval or licensing field changed. On a5c478be0d: nav-config.ts is 574 lines at 13ade4bdab and 575 at the pin (28 insertions, 27 deletions), the Viral Studio entry is at line 355, and the cited nav lines read as stated; Contact.tags is at schema.prisma:2517 and the Tags field at contact-form.tsx:711, so row 22633 now says the beat is held only as free text with no remaining contradiction; use-app-layout.ts:218-226, feature-flags.ts:83-93 (flags off in production) and dormant-feature-gate.tsx placeholder and legacy-notice paths match the new 22650 and 22651 wording, and 'under More' no longer appears in any product row. lean_check LEAN_OK, lane_check LANE_OK. 27-2022.00 r1 and followups.json unchanged.",
+  "findings": []
+}

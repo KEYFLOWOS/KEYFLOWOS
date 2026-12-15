@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L192",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-27-2022.00-L192.json",
+    "sha256": "7b6965355ebd9fafce2357e44172c3da658080575a521a2bbf3129cb870bc0f8"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "c0f9cb82294921dc1a2fa81b1d3b0ad534ac250010000f98dc5189d4e670722d"
+  },
+  "result": "PASS",
+  "checked": "O*NET 31.0 for 27-2022.00 (Coaches and Scouts): all 27 task texts, types (17 Core, 10 Supplemental), importance values and ranks including ties, task_statements.csv lines 7822-7848, task_ratings ranges (IM rows 68481-68715, rating rows 68474-68716, 243 rows), dates 08/2019 matched by script with no diffs; software 39 rows, Hot Technology 8 names, In Demand 0, 9 tools, occupation_data line 387, relevance rows 387 and 1216, emerging_tasks none. Gap rows: 27 rows in duty order, 0 covered, 7 partial (20111, 20118, 20119, 1755, 20114, 1748, 1761), 20 missing, matching the note. Rated against the LC-D52a rule: coaching, scouting, recruiting and attending are missing; only scheduling/booking and record-keeping duties are partial. Checked boundary rows: 20117 (monitor eligibility) is a boundary missing; 1755 (arrange schedules, partial) versus 1760 (arrange camps, missing) is a minor boundary note; 1756 (safety rules) is missing while L003 4556 (same task) is partial, so L192 is the stricter one. Both-ways tests of every partial against the certified precedents. Read the cited code for bookings (overlap check, booking.* emitters at bookings.service.ts 1939, 691, 713, 735, 760 and flow bridge pattern line 32), calendar types (no training or match type), Asset Registry fields and the 30-day asset.expiring_soon reminder, document taxonomy (Budget Template, SOP, Liability Waiver, Incident Report Template), Free plan warehouses 0, Staff preset 'Only their book', and events/budgets modules deferred (V1.3/V1.2). ownedEvents ['booking.'] has real emitters; no role uses the document generator without operations write; no upload list written as complete. No health or clinical datum is placed in KEYFLOW (D-395 quote accurate). Licensing: nothing named, all UNVERIFIED with counsel note. Term-search counts (squad, tournament, league, referee, scholarship all 0; athlet 1, scout 1, roster 2, coach 12 lines in 9 files) reproduced. Follow-ups: FU-ATLAS-SQUAD-FIXTURES is new (not in WORK-LEDGER at the pin, 106 in_flight/361 follow_ups/171 owner_queue, nor in any followups*.json); its overlap with L045 part 1 is acknowledged and the owner-ruling-first wording does not decide the question. Replayed matcher: coach and sports coach to Consulting, swim coach ties Consulting and Tutoring and goes to Consulting, sports/football academy to Tutoring via 'academy', sports club and scout fall back to Consulting; INDUSTRY-MATCH-SUBSTRING amendment is new versus the L035/L098/L177/L178/L180/L181 amendments.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The repeated wording 'reachable today under More until NAV-B-HIDE lands (nav-config.ts:83)' is inexact on the pin a5c478be0d. Since L181 the deferred nav entries (Content, Social, Events, Campaigns, Projects, Capture, Legal) carry dormantFlag/hiddenModule tags, and use-app-layout.ts hides them unless the flag is on or the business has legacy rows in that module. The ratings are unaffected because hidden modules are never counted as coverage.",
+      "fix": "Optional: say 'reachable under More only where its flag is on or the business has legacy rows'. Not required for certification."
+    },
+    {
+      "severity": "minor",
+      "text": "FU-ATLAS-SQUAD-FIXTURES is rated P3 'because none of the twelve templates is for sport'. That is a judgement call: the Fitness template has a 'training' keyword. The row is new, correctly shaped, and the owner-ruling-first wording does not pre-decide the question.",
+      "fix": "None required; owner may re-rate."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 1756 mentions the Incident Report Template for an injury report as a document next to the no-health-data rule. Mildly tense but not a recommendation to store health data.",
+      "fix": "Optional: add 'no injury details held as data'."
+    },
+    {
+      "severity": "minor",
+      "text": "1755 (partial, arrange schedules) against 1760 (missing, arrange camps) is a boundary pair: both turn on the calendar/booking record, but 1760 includes recruiting and venue work outside it. Statuses are defensible.",
+      "fix": "None."
+    }
+  ]
+}

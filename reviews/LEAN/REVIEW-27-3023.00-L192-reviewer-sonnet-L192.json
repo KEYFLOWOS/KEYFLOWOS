@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L192",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-27-3023.00-L192.json",
+    "sha256": "32775f1c222175b6510eb11ebe0b86963bb602132cb2f653204614753e6d385b"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "c0f9cb82294921dc1a2fa81b1d3b0ad534ac250010000f98dc5189d4e670722d"
+  },
+  "result": "PASS",
+  "checked": "O*NET 31.0 for 27-3023.00: all 30 task texts, Core/Supplemental types, importance values and ranks ('above N' and ties), task_statements.csv lines 7996-8025 and task_ratings line ranges (IM rows every 9th line, 70029-70290) matched by script with no diffs; 26 Core and 4 Supplemental; software 41 rows and Hot Technology 14 names, In Demand 0, 9 tools, emerging_tasks none, occupation_data line 396, relevance rows 396 and 1359. Gap rows: 30 rows covering every duty in order, 0 covered, 3 partial (22629, 22649, 22651), 27 missing, matching productGapsNote. Rating rule LC-D52a/D60: writing, interviewing, attending and conferring are missing unless the record is the duty; no hidden module counted as coverage. Checked the 24 named precedent rows against the lean-L* payloads (statuses as claimed) and ran both-ways tests of every partial. Read about 30 cited code lines at the pin (calendar dialog fields and 14 types, Gmail send DTO, no Do Not Contact check, upload allow-list and callers, ContactRelationship API-only, contact search, smart-list filters, task schema, note authorId, 9 custom-field types, Related contacts/Referred by) and resolved all cites in the file. Term-search counts (journalis, newsroom, reporters?, byline, articles?, blog, editorial) reproduced exactly over 3,274 files. Journey, records (4), tools (9), roleAccess (11 rows), approvals (3, filing levels expenses/revenue/content/operations write) and empty ownedEvents checked; document generator needs operations write and no role uses it without it. Licensing: nothing invented, all UNVERIFIED with counsel note; no real outlet or story named. Follow-ups: INDUSTRY-MATCH-SUBSTRING and EDITORIAL-PLAN amendments (new, bases exist in L031 and L132 r2); replayed the 12-template substring matcher by script (content writer/creator to Events via 'tent'; journalist, reporter, columnist, news analyst fall back to Consulting).",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The repeated wording 'reachable today under More until NAV-B-HIDE lands (nav-config.ts:83)' is inexact on the pin a5c478be0d. Since L181 the deferred nav entries (Content, Social, Events, Campaigns, Projects, Capture, Legal) carry dormantFlag/hiddenModule tags, and use-app-layout.ts hides them unless the flag is on or the business has legacy rows in that module. The ratings are unaffected because hidden modules are never counted as coverage.",
+      "fix": "Optional: say 'reachable under More only where its flag is on or the business has legacy rows'. Not required for certification."
+    },
+    {
+      "severity": "minor",
+      "text": "sources.product says nav-config.ts changed 'in place, with no line added or removed' since the L181 pin. git diff 13ade4bdab..a5c478be0d shows 28 insertions and 27 deletions and the file grew from 574 to 575 lines (a Viral Studio line near line 355). All nav-config lines the dossier cites (83, 250, 279, 282, 338) sit before the change and still resolve.",
+      "fix": "Reword to 'tags added to entries; cited lines unchanged'. Cosmetic."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 22633 says a source's beat is 'Not held', but the same row and records[1] say the beat can be kept as free-text tags. Status (missing) is right; the wording is internally inconsistent.",
+      "fix": "Say 'not held as a field; free-text tags only'."
+    },
+    {
+      "severity": "minor",
+      "text": "roleAccessNote does not say that the assisting reporter's crm write is a per-module grant (Staff preset has crm read only). The 2022 dossier states this.",
+      "fix": "Add one clause for symmetry."
+    },
+    {
+      "severity": "minor",
+      "text": "Smart-list filter list ('status, tags, source and age in days') omits createdAfter/Before, minLeadScore and minRevenue. Inherited certified phrasing; no rating depends on it. Also 'a generated document hand edit creates no version' is literally true, but updateSection does call logChange, which stores previous and new content.",
+      "fix": "Optional: add 'including' and mention the change log."
+    }
+  ]
+}
