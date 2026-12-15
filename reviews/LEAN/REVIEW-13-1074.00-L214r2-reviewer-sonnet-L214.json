@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1074.00-L214r2.json",
+  "sha256": "ab9b3c2d9aa622586234dce6521507c5c2292a8b21c9f2b79ea8e3878d991a76"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f370bdc5475766983bc1abe070514d7033c1428d506efde0f6f9d96e2b75e062"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1074.00-L214-reviewer-sonnet-L214.json",
+  "sha256": "423974c448b678f4da184435b8154f2cb25979ab37ad758491f295cf14394c99",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck. Scripted diff of r1 to r2: every changed path maps to revision.changes (batch label, records 2 basis, productGaps 0/2/3/4, productGapsNote, toolsNote; revision, timing.r2, notes added), r1Payload sha matches 1f8fc5f0. The E-Verify gloss is gone (the row is said to have no v1 counterpart, right-to-work in Trinidad and Tobago UNVERIFIED). L046r2 18865/18868/18871 are partial in A062 as now named, with reason. FU-ATLAS-LABOUR-SUPPLY is narrowed to piece counts, the two rates, deductions and margin, and rows 14841/14842 refer the crew's day and hours to the L087, L132 and L111 amendments; followups-r2.json hash matches. No new absolute introduced; counts unchanged (0/1/6). lean_check (with --onet) LEAN_OK, lane_check LANE_OK.",
+   "fix": "none"
+  }
+ ]
+}

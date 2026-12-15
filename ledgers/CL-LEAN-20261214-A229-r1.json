@@ -1,0 +1,184 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A229-r1",
+  "ledgerSequence": "A229",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L214",
+  "timestampUtc": "2026-12-15T18:54:32Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L214",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "53-3032.00",
+    "13-1074.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-3032.00",
+      "title": "Heavy and Tractor-Trailer Truck Drivers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L214",
+      "authorBatch": "L214",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-53-3032.00-L214r2.json",
+        "sha256": "782094a3ffb9c62c909a8789e30f82f64ce9edb42a2e36ed92393f76c8f59fd3",
+        "bytes": 121551,
+        "driveFileId": "1QYvp1JHUxFfITk3RM4LKgQjDD0jN7aMh",
+        "receiptFile": "LEAN-53-3032.00-L214r2-receipt.json",
+        "receiptSha256": "87f134b9819d4a1da73a9201147a28f703e9e317da71a0dfae7471ac15be71bd",
+        "receiptDriveFileId": "1V9Lr8oE-8wZBCGrRy-Oly-mfgkiqsExJ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-3032.00-L214r2-reviewer-sonnet-L214.json",
+        "sha256": "aa1f8bbe1c0825aa7c7cdfea5b6ade90aade02245ef0f60dba7fead9d72cddfe",
+        "branchPath": "reviews/LEAN/REVIEW-53-3032.00-L214r2-reviewer-sonnet-L214.json",
+        "driveFileId": "1v6aFoPwtGtvfSgPnYTVe4SxW0d75LCO2",
+        "receiptSha256": "505da84a1e89b8127217a7f28e5833645d8947ab8002a9fb1fc62a5c42362d98",
+        "receiptDriveFileId": "10PrT6X8xdnmtZMbjkz3XV6NRCMp1upbb",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.4, research/RP-DOSSIER-PURPOSE/relevance.csv:955), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-53-3032.00-L214.json, sha256 642d798050ca5e2da044ed0296bc99006da69cfbf6f556087de1b50717131b34, by author-L214, not certified and not uploaded) was passed with minors by reviewer-sonnet-L214; the minors became r2 triggers under the coordinator's rule. The r2 change (revision of L214, r 2): 'a booking names the driver or the truck, not both' was stricter than the code and now says what the code allows (a booking can carry the driver and a truck Service; on row 10646 the trailer stays in free text); the partial siblings the review listed are named with reasons (L019 row 2630 and L146r2 row 9792 on row 20693; L095r2 row 20130 and L078r2 row 9349 on row 10636); follow-up references point to followups-r2.json. The batch status is pinned to atlas-coordination ea079b98e3; that pin was already in r1's derivedFrom, which r2 leaves unchanged. Pin KEYFLOWOS fe0e6a609 (PR #644 merge). No rating changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 29 tasks, 21 Core and 8 Supplemental (task_statements.csv:18165-18193). Gaps (from the r2 dossier): 0 covered; 3 partial (10638, 10637, 10647); 26 missing (20693, 20692, 10636, 10651, 10643, 10644, 10653, 10646, 10640, 10641, 10645, 10650, 20695, 20694, 20696, 19923, 10662, 10656, 10642, 10635, 10655, 10658, 10660, 20697, 19922, 10659). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L214 and batch 'L214r2' (the r1 payload declares author-L214 and batch 'L214'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 53-3032.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors (the driver-or-truck absolute; the unnamed partial siblings L095r2 20130 and L078r2 9349; FU-ATLAS-LABOUR-SUPPLY only partly new against L087, L132 and L111; the EQUIPMENT-REGISTER and ORDER-DELIVERY amendments overlapping L084, L175 and earlier points) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: the delta maps to revision.changes and the minors are fixed; no further finding."
+        ],
+        "priorReview": {
+          "file": "REVIEW-53-3032.00-L214-reviewer-sonnet-L214.json",
+          "result": "PASS",
+          "sha256": "b2b607a394b5394a8d0a3e1725ae3cc992c87a68565d936d3e2a1e9d0eb19966",
+          "payloadSha256": "642d798050ca5e2da044ed0296bc99006da69cfbf6f556087de1b50717131b34",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+          "branchPath": "reviews/LEAN/REVIEW-53-3032.00-L214-reviewer-sonnet-L214.json",
+          "driveFileId": "1TUFsYZNoHfO20gZ2cgr_xlUctM2r7YnH",
+          "receiptSha256": "3a7800b020a2e9008422597900584058562e1206c9a17b79cb19471ad2c2c5e1",
+          "receiptDriveFileId": "1FNsm3cmdFh4X7dRrsFCsY2Gxzlgse6T9",
+          "note": "r1 PASS with minor notes on the r1 payload; its minors turned into an r2 under the coordinator's rule; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-3032.00-L214r2-reviewer-sonnet-L214.json",
+          "result": "PASS",
+          "sha256": "aa1f8bbe1c0825aa7c7cdfea5b6ade90aade02245ef0f60dba7fead9d72cddfe",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+          "payloadSha256": "782094a3ffb9c62c909a8789e30f82f64ce9edb42a2e36ed92393f76c8f59fd3"
+        }
+      }
+    },
+    {
+      "id": "13-1074.00",
+      "title": "Farm Labor Contractors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L214",
+      "authorBatch": "L214",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-13-1074.00-L214r2.json",
+        "sha256": "ab9b3c2d9aa622586234dce6521507c5c2292a8b21c9f2b79ea8e3878d991a76",
+        "bytes": 57478,
+        "driveFileId": "1h8ihThdix9SE65i_uAGytpx040ozDOYq",
+        "receiptFile": "LEAN-13-1074.00-L214r2-receipt.json",
+        "receiptSha256": "d9ee9f24d533057644013b12474685a444a002428578dd6621847e1c12ac33af",
+        "receiptDriveFileId": "1QEqew0SOzsPGkNdPp-SdLrYxCCkQrPX_"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1074.00-L214r2-reviewer-sonnet-L214.json",
+        "sha256": "4d897151801f62cb3c58626e82bd1ef0958eff7aea996936255e5cc6df04aa92",
+        "branchPath": "reviews/LEAN/REVIEW-13-1074.00-L214r2-reviewer-sonnet-L214.json",
+        "driveFileId": "1E16_9mLmSGYaQpB0fpPp7UIje16GR6nA",
+        "receiptSha256": "06ab481e08b44abd2fa08b83a891ded2f0942e4d7efc0462ed1f9ce02625f5d3",
+        "receiptDriveFileId": "1gUM304meqsE3kWJBpUcX3Bw5qrx2D77U",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.2, research/RP-DOSSIER-PURPOSE/relevance.csv:76), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-13-1074.00-L214.json, sha256 1f8fc5f0f6486b4571902b33dafbb9dd3aa79dac40d04a4a530e6e3a42df8ff8, by author-L214, not certified and not uploaded) was passed with minors by reviewer-sonnet-L214; the minors became r2 triggers. The r2 change (revision of L214, r 2): the unsourced E-Verify gloss in toolsNote is removed and the row is said to have no v1 counterpart; row 14840 names the partial siblings L046r2 rows 18865, 18868 and 18871 with the reason; rows 14842 and 14841 refer the crew's day to the L087 SHIFT-ROTA, L132 WORK-ORDER and L111 SITE-DIARY amendments, and FU-ATLAS-LABOUR-SUPPLY to what is new. The batch status is pinned to atlas-coordination ea079b98e3; that pin was already in r1's derivedFrom, which r2 leaves unchanged. Pin KEYFLOWOS fe0e6a609 (PR #644 merge). No rating changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 7 tasks, all Core (task_statements.csv:1495-1501). Gaps (from the r2 dossier): 0 covered; 1 partial (14838); 6 missing (14839, 14840, 14842, 14841, 14843, 14844). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L214 and batch 'L214r2' (the r1 payload declares author-L214 and batch 'L214'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 13-1074.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors (the driver-or-truck wording; FU-ATLAS-LABOUR-SUPPLY only partly new; unnamed partial siblings, among them L046r2 18865, 18868 and 18871; the unsourced E-Verify gloss) were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: the delta maps to revision.changes and the minors are fixed; no further finding."
+        ],
+        "priorReview": {
+          "file": "REVIEW-13-1074.00-L214-reviewer-sonnet-L214.json",
+          "result": "PASS",
+          "sha256": "423974c448b678f4da184435b8154f2cb25979ab37ad758491f295cf14394c99",
+          "payloadSha256": "1f8fc5f0f6486b4571902b33dafbb9dd3aa79dac40d04a4a530e6e3a42df8ff8",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+          "branchPath": "reviews/LEAN/REVIEW-13-1074.00-L214-reviewer-sonnet-L214.json",
+          "driveFileId": "1TfnAWOpvctKN8bh7cb9VeE2J8GTeUbZ_",
+          "receiptSha256": "330c41fd7078d50494e37f478f2f1d409ebc04f5bfd025bad79965ec18666dd0",
+          "receiptDriveFileId": "1FdPjH6UFKYMf7HhCWrA4YHuQKB-BPD2T",
+          "note": "r1 PASS with minor notes on the r1 payload; its minors turned into an r2 under the coordinator's rule; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1074.00-L214r2-reviewer-sonnet-L214.json",
+          "result": "PASS",
+          "sha256": "4d897151801f62cb3c58626e82bd1ef0958eff7aea996936255e5cc6df04aa92",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+          "payloadSha256": "ab9b3c2d9aa622586234dce6521507c5c2292a8b21c9f2b79ea8e3878d991a76"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L214-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L214; supersedes followups.json)",
+    "sha256": "f370bdc5475766983bc1abe070514d7033c1428d506efde0f6f9d96e2b75e062",
+    "driveFileId": "1rsCMBZOjk0Od-smgjCo_etsw6LNZAgds",
+    "receiptSha256": "8ddfb4b23ff3611668695e3cdd676a79bffd076dbdf92be2b1210c9117763301",
+    "receiptDriveFileId": "1akOviZKe83xl6-aw0bUzFX3slsFVUUbf",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE new row (draft only, not filed): FU-ATLAS-LABOUR-SUPPLY (a crew's day at a client's site, hours or pieces per worker, the client's bill and the worker's pay from the same days), narrowed at r2 to what is new against the L087 SHIFT-ROTA amendment, the L132 WORK-ORDER amendment and L111 FU-ATLAS-SITE-DIARY, which it now references. THREE amendments (draft only, not filed): FU-ATLAS-SHIFT-ROTA (the driver's daily hours log), FU-ATLAS-EQUIPMENT-REGISTER (trailer coupled per trip, trailer condition after a haul, special equipment; cross-referenced to L084 and L175) and FU-ATLAS-ORDER-DELIVERY (consignment papers, weighings, the consignee's receipt; cross-referenced to L195). Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L214, batch L214r2) supersedes the r1 followups.json (sha256 14fc7179e9c6f0686b2bb5aedc5ac8c2ddfa4ff0557851f4419e0520174c49fc, not uploaded; its overlaps were reviewer minors) and is recorded as LEAN-L214-followups.json; it was accepted at the r2 recheck. The r1 dossiers and r1 followups.json were neither uploaded nor certified. Cites pinned to KEYFLOWOS fe0e6a609 (PR #644 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:955, score 44.4, and :76, score 44.2); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All four reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "53-3032.00 and 13-1074.00 are each certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 PASS with minors that became r2 triggers, kept as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: the r1 and r2 payloads, followups.json and followups-r2.json all declare author-L214 (batch 'L214' at r1, 'L214r2' at r2), recorded as found; reviewer reviewer-sonnet-L214 (r1 and r2, claude-sonnet-5-5); recorder recorder-L214 (this session). No session is two of these.",
+    "53-3032.00: 29 tasks (21 Core, 8 Supplemental); 0 covered, 3 partial (10638, 10637, 10647), 26 missing. 13-1074.00: 7 tasks (all Core); 0 covered, 1 partial (14838), 6 missing. r2 changes wording and names siblings only, no rating changed. Both dossiers pin the batch status to atlas-coordination ea079b98e3 (unchanged from r1).",
+    "This batch's pin is KEYFLOWOS fe0e6a609 (PR #644 merge): every product cite is path:line on that commit.",
+    "ONE new draft follow-up row (FU-ATLAS-LABOUR-SUPPLY); THREE amendments (FU-ATLAS-SHIFT-ROTA; FU-ATLAS-EQUIPMENT-REGISTER; FU-ATLAS-ORDER-DELIVERY), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 53-3032.00 642d798050ca5e2da044ed0296bc99006da69cfbf6f556087de1b50717131b34, 13-1074.00 1f8fc5f0f6486b4571902b33dafbb9dd3aa79dac40d04a4a530e6e3a42df8ff8; r1 followups.json 14fc7179e9c6f0686b2bb5aedc5ac8c2ddfa4ff0557851f4419e0520174c49fc. Cites pinned to KEYFLOWOS fe0e6a609 (PR #644 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 427,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A228-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 429
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

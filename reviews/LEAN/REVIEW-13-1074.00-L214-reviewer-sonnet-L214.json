@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1074.00-L214.json",
+  "sha256": "1f8fc5f0f6486b4571902b33dafbb9dd3aa79dac40d04a4a530e6e3a42df8ff8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "14fc7179e9c6f0686b2bb5aedc5ac8c2ddfa4ff0557851f4419e0520174c49fc"
+ },
+ "result": "PASS",
+ "checked": "13-1074.00 Farm Labor Contractors (7 rows, tier B): sha256 matched; lean_check LEAN_OK, lane_check LANE_OK; O*NET 31.0 re-read by script: 7 Core tasks rows 1495-1501, importances and descending order match, description row 76, no sample titles, no emerging tasks; software rows 3685-3697 (13 rows, 10 elements, 9 hot, 0 in demand) and the 5 listed tools match; relevance.csv:76 (44.2, B, 8); counts 0 covered / 1 partial (14838 pays) / 6 missing match the productGapsNote lists; 164 cites resolved; farm-labour term searches reproduce exactly (piece-rate 0, foreman/foremen 0, seasonal worker/farm hand/labourer 0, harvest 3 lines in 3 files, none a farm record) over 3,277 files; onboarding matcher replay reproduces (farm terms match Trades, 'staffing agency' matches Consulting); Staff preset (bookings write, read elsewhere, settings/team/ai/connect none) and team write invite of a foreman (identity.controller.ts:1303-1305) checked; row 14841 (employs foremen) rated missing with the rating rule and the foremen not held as a crew record, true by search; staffing/payroll sibling departures (L046r2 18859, L070r2 21396, L122r2 23340/23365/23355/23354, payrolls L001/L013/L014/L090r2 versus L002/L110r2) checked against ledgers and named with reasons; WORK-LEDGER searches reproduce (payroll rows OQ-STATE-50, OQ-MD-07, OQ-ALB-03 only); no named law/regulator, licensing fields UNVERIFIED; no uploads list, DNC or refund claim; the 'this frame is author judgement, use UNVERIFIED' wording is honest.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Wording 'a booking names the driver or the truck, not both' is stricter than the code: the in-app booking form's staff list is not filtered by service, so a booking can carry both a staff member and a truck Service; the clash resource is the staff member when one is set (bookings.service.ts:1380), and a Service with no staff member is bookable from the public page only. The same wording was certified in L204r2.",
+   "fix": "Say the Service is the clash resource only when no staff member is set."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-LABOUR-SUPPLY is only partly new. Hours-per-crew feeding the client invoice and pay inputs overlaps the L087 amendment of FU-ATLAS-SHIFT-ROTA, the L132 WORK-ORDER amendment (daily crew ticket, invoice lines from signed tickets) and L111 FU-ATLAS-SITE-DIARY (crew hours per site day); its 'build on' list omits them. New parts: piece counts, client rate versus worker pay rate, worker deductions, margin per client and day.",
+   "fix": "Add those three references to 'build on' and narrow the row to the new parts."
+  },
+  {
+   "severity": "minor",
+   "text": "Unnamed partial siblings near rows 14838/14844: L046r2 18865/18868/18871 (recruiting search) and L019 2630 / L146r2 9792 (completeness checks) are partial in the ledgers but not named as departures. The E-Verify gloss 'a United States work-eligibility service' is the author's unsourced remark, not O*NET's.",
+   "fix": "Optional: name them in the sibling note and mark the gloss as author's remark."
+  },
+  {
+   "severity": "note",
+   "text": "No wrong fact, false product claim or missing required field found.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3032.00-L214.json",
+  "sha256": "642d798050ca5e2da044ed0296bc99006da69cfbf6f556087de1b50717131b34"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "14fc7179e9c6f0686b2bb5aedc5ac8c2ddfa4ff0557851f4419e0520174c49fc"
+ },
+ "result": "PASS",
+ "checked": "53-3032.00 Heavy and Tractor-Trailer Truck Drivers (29 rows, tier B): sha256 matched; lean_check LEAN_OK, lane_check LANE_OK; pin fe0e6a609 is still origin/main, only 3 cited files changed since a5c478be0d (bookings.service.ts, commerce.service.ts, commerce-policy-authority.ts) and their cited lines re-read and hold; O*NET 31.0 re-read by script: 29 tasks (21 Core, 8 Supplemental), statements, importances, row numbers, order and every 'above N' rank string match; software rows 31409-31428 (20 rows, 14 elements, 6 hot, 0 in demand) and the 7 listed tools match; reported titles rows 7841-7850; relevance.csv:955 (44.4, B, 16); counts 0 covered / 3 partial (10638, 10637, 10647) / 26 missing match the lists; 334 cites resolved with none out of bounds; trailer term search reproduces (1 line, pdf-builder.ts:134); onboarding matcher replay reproduces (truck terms fall to Consulting); about 30 absolute-word sentences sampled and 10 checked against code; document-generator claims require operations write plus settings read and no role in the dossier uses it without them; ownedEvents booking. has emitters (bookings.service.ts:720, :1945); no uploads list, no named law/regulator; sibling statuses (driver siblings L089r2 3164/3162, L083r2 11601, L096r2 8602, L200r2 11671/11651/11661) match ledgers and departures are named; batch statuses at ea079b98e3 match ledgers A219-A223; pin changes: discount above 20% needs owner or Max Approval Tier 2 (commerce-policy-authority.ts:247-249, :262) not misstated, no refund or Non-PHI claim made.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Wording 'a booking names the driver or the truck, not both' is stricter than the code: the in-app booking form's staff list is not filtered by service, so a booking can carry both a staff member and a truck Service; the clash resource is the staff member when one is set (bookings.service.ts:1380), and a Service with no staff member is bookable from the public page only. The same wording was certified in L204r2.",
+   "fix": "Say the Service is the clash resource only when no staff member is set."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-LABOUR-SUPPLY is only partly new. Hours-per-crew feeding the client invoice and pay inputs overlaps the L087 amendment of FU-ATLAS-SHIFT-ROTA, the L132 WORK-ORDER amendment (daily crew ticket, invoice lines from signed tickets) and L111 FU-ATLAS-SITE-DIARY (crew hours per site day); its 'build on' list omits them. New parts: piece counts, client rate versus worker pay rate, worker deductions, margin per client and day.",
+   "fix": "Add those three references to 'build on' and narrow the row to the new parts."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment to FU-ATLAS-EQUIPMENT-REGISTER: point (2) overlaps the L084 location history and MD-INV-EQUIPMENT-SERVER holder/location; point (3) overlaps L175 'damaged on return raised onto the fault log'. The 'repeats no point' claim holds only against L041/L096/L204. Amendment to FU-ATLAS-ORDER-DELIVERY partly overlaps L047 proof of delivery (acknowledged), L195 receiving tally and L137 scale ticket (acknowledged).",
+   "fix": "Name L084/L175/L195 in the build-on lists, or narrow the points."
+  },
+  {
+   "severity": "minor",
+   "text": "Unnamed partial siblings L095r2 20130 and L078r2 9349 (equipment checks) are not named as departures.",
+   "fix": "Optional: name them."
+  },
+  {
+   "severity": "note",
+   "text": "No wrong fact, false product claim (no hidden capability is called usable) or missing required field found; both follow-up amendments and the new row are acceptable as drafted apart from the minor overlap notes.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L214",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3032.00-L214r2.json",
+  "sha256": "782094a3ffb9c62c909a8789e30f82f64ce9edb42a2e36ed92393f76c8f59fd3"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f370bdc5475766983bc1abe070514d7033c1428d506efde0f6f9d96e2b75e062"
+ },
+ "priorReview": {
+  "file": "REVIEW-53-3032.00-L214-reviewer-sonnet-L214.json",
+  "sha256": "b2b607a394b5394a8d0a3e1725ae3cc992c87a68565d936d3e2a1e9d0eb19966",
+  "result": "PASS"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck. Scripted diff of r1 to r2: every changed path maps to revision.changes (batch label, records 3 and 5 basis, productGaps 0/2/3/5/6/9/11/12/14/16/25, productGapsNote; revision, timing.r2, notes added), r1Payload sha matches 642d7980. The driver-or-truck absolute is replaced by what the code allows (booking-form.tsx:432,465 lists every staff member; bookings.service.ts:1380 guards the truck only when no staff member is set); the phrase survives only inside the revision log. L019 2630 (A034), L146r2 9792 (A161), L095r2 20130 (A110), L078r2 9349 (A093) are partial in those ledgers as named, with reasons. EQUIPMENT-REGISTER amendment names L084, L175 and L204 and ORDER-DELIVERY names L195; followups-r2.json hash matches. No new absolute-word sentence introduced; batch statuses unchanged and still pinned to ea079b98e3. lean_check (with --onet) LEAN_OK, lane_check LANE_OK.",
+   "fix": "none"
+  }
+ ]
+}
