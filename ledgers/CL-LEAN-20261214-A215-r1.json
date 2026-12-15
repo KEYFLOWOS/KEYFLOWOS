@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A215-r1",
+  "ledgerSequence": "A215",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L200",
+  "timestampUtc": "2026-12-15T15:18:37Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L200",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-3051.06",
+    "49-2022.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-3051.06",
+      "title": "Hydroelectric Production Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L200r2",
+      "authorBatch": "L200",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-11-3051.06-L200r2.json",
+        "sha256": "10694ff58bcce523563db3859774dc60165146ed886d3e2d7ad46f4628ef2368",
+        "bytes": 83096,
+        "driveFileId": "1EnovC3mkzqkTrZ4X6A7mdQZXpZmOBmjQ",
+        "receiptFile": "LEAN-11-3051.06-L200r2-receipt.json",
+        "receiptSha256": "a14c0ee42ec04291615ee9cf72551840e5ee89bca0a147658ddae2e7bc2ac415",
+        "receiptDriveFileId": "1yIlZsknvVlHdqxums7b88sLiscj8jJHO"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L200",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3051.06-L200r2-reviewer-sonnet-L200.json",
+        "sha256": "8ebabdfc69bd2ac14bd559eada00ce8391df4010b4d2ef6db16b317b3248aeb1",
+        "branchPath": "reviews/LEAN/REVIEW-11-3051.06-L200r2-reviewer-sonnet-L200.json",
+        "driveFileId": "1ecc0KAnvUmxswwYVxiiILekQrnBktYwK",
+        "receiptSha256": "04db95338b50ef4bc8d1f2e1f87b94a997afd2be061f7e4543b848c8f77839c0",
+        "receiptDriveFileId": "10SL9X9NAUogvnxyRhX3wH43qNoLPGV1n",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.3, research/RP-DOSSIER-PURPOSE/relevance.csv:23), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-11-3051.06-L200.json, sha256 5a9087e46d3d5827e1a1be7b728d061bbc3a49c4d69af25a1958ce5f04c0c112, by author-L200, not certified and not uploaded) passed review first time with minors, folded into the batch r2 while its sibling 49-2022.00 was held. Why r2: row 15512 said a stock adjustment takes 'a reason and a note', but the note is required only for the MANUAL reason (now stated); row 15519's departure named only L097r2 15822, and r2 also names the older-rule compliance-monitoring partials L084r2 rows 15649 and 15655 (A099), L059r2 row 15805 (A074) and L020r2 rows 17604, 17609 and 17616 (A035) with the reason, status missing unchanged; the toolsNote left-out list now names Microsoft Project (software_skills.csv:1298); the L196 follow-up amendment is named as certified (CL-LEAN-20261214-A211-r1.json), not 'in review'; the scopeStatement and row 15506's followUp no longer assign a state-owned utility's station to L033 FU-ATLAS-PUBLIC-BODY-SCOPE. Pin unchanged at KEYFLOWOS a5c478be0d (PR #637 merge); statuses and ratings unchanged. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 18 tasks, 16 Core and 2 Supplemental (task_statements.csv:432-449). Gaps (from the r2 dossier): 0 covered; 4 partial (15515, 15512, 15516, 15502); 14 missing (15520, 15509, 15513, 15514, 15519, 15508, 15518, 15504, 15503, 15505, 15507, 15506, 15510, 15517). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L200r2 and batch 'L200r2' (the r1 payload declares author-L200 and batch 'L200'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 11-3051.06 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors (row 15512 note wording; row 15519's unnamed older-rule partials; the toolsNote omitting Microsoft Project; the L033 assignment and 'recommended' clause in the follow-up; stale 'in review' wording for L196) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer note on r1, no change asked: row 15517 (voltage schedule) is rated missing as setpoints rather than a work schedule, defensible and explained. Reviewer on r2: every change maps to revision.changes and nothing else changed; no minor finding recorded."
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-3051.06-L200-reviewer-sonnet-L200.json",
+          "result": "PASS",
+          "sha256": "3065878454a806a9097b658289c126972ad390d3dd0a620df330113083864a3a",
+          "payloadSha256": "5a9087e46d3d5827e1a1be7b728d061bbc3a49c4d69af25a1958ce5f04c0c112",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L200",
+          "branchPath": "reviews/LEAN/REVIEW-11-3051.06-L200-reviewer-sonnet-L200.json",
+          "driveFileId": "1ClfA3sp11JWdfFeCsnzvBnJqirvR2Swk",
+          "receiptSha256": "57c7cb36d8c4555aa87933c3b432b9d8a55155bf350f13372f318104faf8a572",
+          "receiptDriveFileId": "1NSXF7ZMpm4vO3-P8HUMv4RtFjtQp-tC8",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3051.06-L200r2-reviewer-sonnet-L200.json",
+          "result": "PASS",
+          "sha256": "8ebabdfc69bd2ac14bd559eada00ce8391df4010b4d2ef6db16b317b3248aeb1",
+          "payloadSha256": "10694ff58bcce523563db3859774dc60165146ed886d3e2d7ad46f4628ef2368"
+        }
+      }
+    },
+    {
+      "id": "49-2022.00",
+      "title": "Telecommunications Equipment Installers and Repairers, Except Line Installers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L200r2",
+      "authorBatch": "L200",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-2022.00-L200r2.json",
+        "sha256": "3bd58de6293a4725fba34ebaf7971948e48f3bc594dd939adf6acbd41ece779a",
+        "bytes": 125998,
+        "driveFileId": "1rkjPdKANTTKVWpXKsScK5M40LAmErCvp",
+        "receiptFile": "LEAN-49-2022.00-L200r2-receipt.json",
+        "receiptSha256": "1568acbf86ef34e241deeef118bbe00c7402b43a69f27466a3d9136b46b06cf2",
+        "receiptDriveFileId": "1dJg0a5vpmzllUnpLgnZs2pp2ESes5FpZ"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L200",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-2022.00-L200r2-reviewer-sonnet-L200.json",
+        "sha256": "d6fde5a22c6e9c3c1cda113ae3b03017c8b0b363e64f5c9cf5bfe9283545382e",
+        "branchPath": "reviews/LEAN/REVIEW-49-2022.00-L200r2-reviewer-sonnet-L200.json",
+        "driveFileId": "16_ff5exOFVaJKKtju8op_Ana13Dw0qt2",
+        "receiptSha256": "33f10f6c106e89d380d69529de01314338b355526a743f8bee739f219d860f63",
+        "receiptDriveFileId": "15_eVSqLcrWRWYG5fNnSbz1_4YRi617Cq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.3, research/RP-DOSSIER-PURPOSE/relevance.csv:779), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-49-2022.00-L200.json, sha256 bfc6d2ed39692e6fd8ec063acfd08a118d6860019191d3516492deb053647bb6, by author-L200, not certified and not uploaded) was held by reviewer-sonnet-L200. Why HOLD: row 11658 ('Request support from technical service centers when on-site procedures fail') was rated missing, an unreconciled departure from certified referral rows L196r2 1291 (partial, 15-1232.00, A211), L005 2582, L187r2 10952 and L179r2 23991 (all partial) and this batch's own 11-3051.06 row 15515, whose context lists the same Gmail plus contact-note workaround. Minors: row 11667 (designate cables available for use, missing) against row 11674 (partial on free text); rows 11652, 11653, 11671, 11681 and 11683 did not name older-rule partials (L075r3, L087r2, L095r2); the toolsNote omitted Fluke TechAdvisor; stale 'in review' wording for L196. The r2 change (revision {of L200, r 2}, pin unchanged at KEYFLOWOS a5c478be0d, PR #637 merge): row 11658 re-rated from missing to partial under the rating rule, consistent with those siblings (the request is sent by Gmail and kept as a contact note and task with the service centre as a Supplier or Contractor contact, contact-relationship.ts:6, 9; the spoken call and a referral record linked to the job are missing within the row), its followUp naming the certified L196 amendment of FU-ATLAS-IT-SUPPORT-REQUEST; counts now 2 partial and 38 missing (r1 had 1 partial and 39 missing); row 11667 states why it differs from 11674; the older-rule partials of L075r3 (A090), L087r2 (A102) and L095r2 (A110) are named on seven rows; Fluke Networks TechAdvisor Field Access System added to the toolsNote; L196 named as certified. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 40 tasks, 33 Core and 7 Supplemental (task_statements.csv:14847-14886). Gaps (from the r2 dossier): 0 covered; 2 partial (11674, 11658); 38 missing (11648, 11649, 11651, 11660, 11668, 11652, 11662, 11665, 11664, 11653, 11669, 11655, 11650, 11671, 11657, 11680, 11663, 11654, 11673, 11670, 11661, 11659, 11667, 11666, 11656, 11682, 11676, 11679, 11675, 11684, 11681, 11683, 11677, 11672, 11686, 11678, 11685, 11687). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L200r2 and batch 'L200r2' (the r1 payload declares author-L200 and batch 'L200'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 49-2022.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (row 11658's unreconciled departure) and minors (11667 versus 11674; the unnamed older-rule partials; the toolsNote omitting Fluke TechAdvisor; stale 'in review' wording) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Reviewer on r2: every change maps to revision.changes and nothing else changed; no minor finding recorded."
+        ],
+        "holdReview": {
+          "file": "REVIEW-49-2022.00-L200-reviewer-sonnet-L200.json",
+          "result": "HOLD",
+          "sha256": "061264e0b1ee243d385c29964ea0ab06bcd5a5fb7767c071d3c7ecb3a67012f6",
+          "payloadSha256": "bfc6d2ed39692e6fd8ec063acfd08a118d6860019191d3516492deb053647bb6",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L200",
+          "branchPath": "reviews/LEAN/REVIEW-49-2022.00-L200-reviewer-sonnet-L200.json",
+          "driveFileId": "1fru3DwVD0-8eEC6cDhDRd07RP9J2hl-R",
+          "receiptSha256": "103d47e79f292739cb028475591c0458b5d56bb6ced1b8ca6121b32e88064418",
+          "receiptDriveFileId": "1roz0qGze3LuQGPS8UTNO_KHpetoNBPH9"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-2022.00-L200r2-reviewer-sonnet-L200.json",
+          "result": "PASS",
+          "sha256": "d6fde5a22c6e9c3c1cda113ae3b03017c8b0b363e64f5c9cf5bfe9283545382e",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L200",
+          "payloadSha256": "3bd58de6293a4725fba34ebaf7971948e48f3bc594dd939adf6acbd41ece779a"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L200-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L200; supersedes followups.json)",
+    "sha256": "c9b09c08ae5ff36b20a0bbf412016b4b48b6bcb841ae1ee825f7a8fc75424c1e",
+    "driveFileId": "1VPGUFdGzPd3omuypAa2FjR_QyFLbk4gc",
+    "receiptSha256": "a745be538005bfc016b5248ece2e09765722f6b5e2fd5012279a2159c6c0b246",
+    "receiptDriveFileId": "1mujURvfxw69msfKfUGXYot_fhrAaKr4T",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE new draft row (draft only, not filed), an owner question that proposes no answer or build: FU-ATLAS-UTILITY-OPERATOR-SCOPE (whether generating plants and carriers' own exchanges are in v1's audience, modelled on L072 and L033; r2 turns the 'recommended' clause into two options for the owner, A: KEYFLOW holds the office side and drafted records with plant records left in the plant's systems, B: KEYFLOW holds some plant records too, which no draft proposes, and no longer assigns a state-owned utility's or carrier's plant to L033 FU-ATLAS-PUBLIC-BODY-SCOPE). ONE amendment (draft only, not filed): FU-ATLAS-WORK-ORDER (a client's telephone and data cabling plant, each pair or port with status in use, spare, defective or intercepted, and each layout change). The onboarding matcher sends 'telecommunications installer' to Pet Grooming & Care via 'cat' in 'communications', already covered by L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L200r2, batch L200r2) supersedes the r1 followups.json (sha256 780bf3c3c8369db0f61795da6bb36c539b8328dbb49246cb8095eeeabafe37d3, not uploaded) and is recorded as LEAN-L200-followups.json; r2 also names L196 as certified (CL-LEAN-20261214-A211-r1.json), not 'in review'. Both r2 reviews name followups-r2.json (sha256 c9b09c08ae5ff36b20a0bbf412016b4b48b6bcb841ae1ee825f7a8fc75424c1e) as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:23, score 48.3, and :779, score 48.3); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer). 11-3051.06 had an r1 PASS and keeps it as notes.priorReview; 49-2022.00 had an r1 HOLD and keeps it as notes.holdReview. All four reviews (r1 PASS, r1 HOLD, two r2 PASS) are kept in reviews/LEAN.",
+    "Authors: the r1 payloads and followups.json declare author-L200; the r2 payloads and followups-r2.json declare author-L200r2 (as each file declares, recorded as found); reviewer reviewer-sonnet-L200 (r1 and r2, claude-sonnet-5-5); recorder recorder-L200 (this session). No session is two of these.",
+    "11-3051.06: 18 tasks (16 Core, 2 Supplemental); 0 covered, 4 partial (15515, 15512, 15516, 15502), 14 missing; r2 folds in minors only (row 15512 note wording, row 15519's older-rule partials, Microsoft Project in the toolsNote, L196 certified), ratings unchanged. 49-2022.00: 40 tasks (33 Core, 7 Supplemental); 0 covered, 2 partial (11674, 11658), 38 missing; r2 re-rates row 11658 from missing to partial (consistent with L196r2 1291, L005 2582, L187r2 10952, L179r2 23991 and 11-3051.06 row 15515; r1 had 1 partial and 39 missing) and folds in the minors.",
+    "ONE new draft follow-up row (FU-ATLAS-UTILITY-OPERATOR-SCOPE, an owner question proposing no answer) and ONE amendment (FU-ATLAS-WORK-ORDER), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 11-3051.06 5a9087e46d3d5827e1a1be7b728d061bbc3a49c4d69af25a1958ce5f04c0c112, 49-2022.00 bfc6d2ed39692e6fd8ec063acfd08a118d6860019191d3516492deb053647bb6; r1 followups.json 780bf3c3c8369db0f61795da6bb36c539b8328dbb49246cb8095eeeabafe37d3. Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 399,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A214-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 401
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

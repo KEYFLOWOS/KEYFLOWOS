@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L200",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.06-L200r2.json",
+  "sha256": "10694ff58bcce523563db3859774dc60165146ed886d3e2d7ad46f4628ef2368"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c9b09c08ae5ff36b20a0bbf412016b4b48b6bcb841ae1ee825f7a8fc75424c1e"
+ },
+ "result": "PASS",
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-11-3051.06-L200-reviewer-sonnet-L200.json",
+   "sha256": "3065878454a806a9097b658289c126972ad390d3dd0a620df330113083864a3a",
+   "result": "PASS"
+  }
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Delta recheck at a5c478be0d. Hashes of both r2 payloads and followups-r2.json match. Script diff r1 to r2: r1Payload sha256 matches the r1 file; every changed field maps to revision.changes and nothing else changed (O*NET facts, ratings other than stated, cites unchanged); followups diff limited to the UTILITY-OPERATOR-SCOPE title, checkedAgainst, referencedNotRepeated, revision and writtenUtc. lean_check (pinned O*NET) printed LEAN_OK and lane_check LANE_OK on both. Searched all three r2 files for 'in review' and 'recommended': only the product status 'In Review' and the revision notes quoting the removed wording remain. Certified precedent statuses read from the ledgers: L196r2 1291 (A211), L005 2582 (A020), L187r2 10952 (A202), L179r2 23991 (A194), L084r2 15649/15655 (A099), L059r2 15805 (A074), L020r2 17604/17609/17616 (A035), L075r3 (A090), L087r2 (A102), L095r2 17800 (A110) are all partial as stated. toolsNote additions match software_skills.csv (Microsoft Project line 1298; TechAdvisor Field Access System line 29461). UTILITY-OPERATOR-SCOPE now has no 'recommended', no L033 assignment (left to the owner) and two owner options. 11-3051.06 specific: 15512 now says a reason, and a note when the reason is MANUAL (matches inventory adjust code); 15519 departure names L084r2 15649/15655, L059r2 15805 and L020r2 17604/17609/17616 with the reason and stays missing; counts 0 covered / 4 partial / 14 missing unchanged; scopeStatement and rows 15506 and the ratepayer row no longer assign state-owned plants to L033. All r1 minors addressed.",
+   "fix": "None."
+  }
+ ]
+}

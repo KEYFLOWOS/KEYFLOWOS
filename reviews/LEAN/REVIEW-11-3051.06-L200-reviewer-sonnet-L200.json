@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L200",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.06-L200.json",
+  "sha256": "5a9087e46d3d5827e1a1be7b728d061bbc3a49c4d69af25a1958ce5f04c0c112"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "780bf3c3c8369db0f61795da6bb36c539b8328dbb49246cb8095eeeabafe37d3"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct (11-3051.06, 18 rows): payload, followups and lean_check LEAN_OK; O*NET 31.0 task text, type, importance, ranks and csv rows (task_statements 432-449: 16 Core, 2 Supplemental); software rows 1289-1306 (15 elements, 11 Hot, 0 In Demand) and the six chosen tools; emerging task emerging_tasks.csv:12; relevance and BUILD-MAP lines. All path:line cites resolve and were read: Asset Registry fields and 10 types and the 30-day asset.expiring_soon reminder, calendar dialog (no contact, staff or attendee), Gmail DTO with no attachment, document generator needing operations write (documents.controller.ts:21) with plant-manager and owner roleAccess both holding it, nine approval request types and filing levels, Approved recording approvedAt only, hand edits make no document version, inventory adjust (note required only for MANUAL), BusinessAsset with no maintenance-history field. ownedEvents 'asset.' has real emitters (business-assets.service.ts:69,111,124). Scripted term searches over 3,274 files reproduce (0 lines for hydro, turbine, scada, switchyard, spillway, penstock, dam and the rest). Onboarding replay reproduces ('hydro plant operations and maintenance' lands on cleaning). Counts 0 covered / 4 partial / 14 missing reproduce; partials 15515, 15512, 15516, 15502 agree with certified siblings (L126r2 11745, L097r2, L083r2, L187r2). 97 certified-precedent cites exist. No real person, company, statute or regulator named."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 15512 says 'an adjustment with a reason and a note'; the note is required only for the MANUAL reason (the 49-2022.00 dossier states this correctly).",
+   "fix": "Say a reason, and a note when the reason is MANUAL."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 15519 departure names only L097r2 15822. Older-rule compliance-monitoring partials also exist (11-9199.02 15649/15655, 11-9199.08 15805, 11-9179.02 L020r2 17604/17609/17616) and are not named.",
+   "fix": "Name them in the departure reason, or say why they do not apply."
+  },
+  {
+   "severity": "minor",
+   "text": "15517 (voltage schedule) rated missing as setpoints rather than a work schedule: defensible and explained.",
+   "fix": "None required."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote 'Left out' list omits Microsoft Project.",
+   "fix": "Add it."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-UTILITY-OPERATOR-SCOPE (new row, correctly not an amendment of L033 or L072; counts and cites verified) carries a '(2) ... recommended:' clause and a '(3)' assigning state-owned plants to L033, which edges toward proposing an answer.",
+   "fix": "Drop 'recommended' and the L033 assignment, or phrase them as options for the owner."
+  },
+  {
+   "severity": "minor",
+   "text": "Stale wording: the L196 follow-up amendment is described as 'in review' (followups.json referencedNotRepeated IT-SUPPORT-REQUEST entry and checkedAgainst; for 49-2022.00 also row 11658). L196 is now certified (ledger CL-LEAN-20261214-A211-r1).",
+   "fix": "Reword to say the L196 amendment is certified (A211)."
+  }
+ ]
+}

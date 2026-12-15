@@ -1,0 +1,45 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L200",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2022.00-L200.json",
+  "sha256": "bfc6d2ed39692e6fd8ec063acfd08a118d6860019191d3516492deb053647bb6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "780bf3c3c8369db0f61795da6bb36c539b8328dbb49246cb8095eeeabafe37d3"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 11658 ('Request support from technical service centers when on-site procedures fail...') is rated missing, an unreconciled departure from certified siblings: L196r2 row 1291 (partial, 15-1232.00, CL-LEAN-20261214-A211-r1, 'Refer major hardware or software problems or defective products to vendors or technicians for service'), L005 row 2582, L187r2 row 10952, L179r2 row 23991 (all partial). The row's own context lists the same Gmail plus contact-note mechanism, and 11-3051.06 row 15515 in this same batch rates the equivalent act partial. The row cites only the L196 follow-up amendment, not the certified row.",
+   "fix": "Rate 11658 partial (2 partial, 38 missing; update productGapsNote and counts), or name L196r2 row 1291 and the other referral rows and give the reason for departing."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct (49-2022.00, 40 rows): payload, followups and lean_check LEAN_OK; O*NET 31.0 40 tasks (33 Core, 7 Supplemental), task_statements 14847-14886, all ranks reproduce; software rows 29455-29470 (15 elements, 6 Hot, 2 In Demand) and six chosen tools; relevance and BUILD-MAP lines. Cites read and verified: Booking model (single staffId, notes, location) and booking-completion auto-invoice path, quote_accepted 409 refusal, InvoiceItem.quantity Float, ContactTask fields, Staff preset (bookings write, others read, settings/team/ai/connect none), 'Only their book' scope, Free plan limits (staffMembers 1, warehouses 0, recurringInvoices false), nav-config doors, CrewRole in Continental ops, a crew of two being two unlinked bookings, no upload filing a manual against a client. ownedEvents 'booking.' (bookings.service.ts:1939,713; flow bridge) and 'quote.' (commerce.service.ts:3443,2480) have real emitters. Technician and owner roleAccess are consistent with no document generator use without operations write. Searches reproduce (0 for telecom, pbx, patch panel, voip, intercom, manhole, trench; cross-connect 1 and colour-code 1 unrelated; cables 8 lines all icons; no serial/meter fields). Onboarding replay reproduces ('telecommunications installer' lands on pet_care via 'cat'). Counts 0 covered / 1 partial (11674) / 39 missing reproduce; 11674 agrees with L109 13745, L080r2 11631, L126r2 11747. FU-ATLAS-WORK-ORDER cabling-plant amendment is new and additive; importances quoted (3.81, 3.49, 3.57, 2.67) correct."
+  },
+  {
+   "severity": "minor",
+   "text": "11667 'Designate cables available for use' is rated missing ('free text is not an assignment record') while 11674 gets partial from free text; slightly inconsistent. Within the brief's expected counts.",
+   "fix": "Add a clause on why 11667 differs from 11674, or leave."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 11652, 11653, 11671, 11681, 11683 do not name older-rule partials (49-9021.00 L075r3, 49-9062.00 L087r2, 47-4099.03 L095r2) though they cite later certified siblings that are missing.",
+   "fix": "Name the older partials in the departure reasons."
+  },
+  {
+   "severity": "minor",
+   "text": "toolsNote 'Left out' list omits Fluke TechAdvisor Field Access System.",
+   "fix": "Add it."
+  },
+  {
+   "severity": "minor",
+   "text": "Stale wording: the L196 follow-up amendment is described as 'in review' (followups.json referencedNotRepeated IT-SUPPORT-REQUEST entry and checkedAgainst; for 49-2022.00 also row 11658). L196 is now certified (ledger CL-LEAN-20261214-A211-r1).",
+   "fix": "Reword to say the L196 amendment is certified (A211)."
+  }
+ ]
+}
