@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1081.02-L191.json",
+  "sha256": "d54b54a95b4c6670a53f8a3f4ffd40391a836a1ed6dda9e24d9b398592b7b955"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "17ef696d1d4d647748c62d7e9611d1acf0f53b7d1c5dae57b94c6934ce6386d9"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim on slow movers. Row 15881 says 'Not shown: slow-moving or excess stock', the 'dead.?stock' search note says its 3 lines 'did not trace to a v1 screen', and FU-ATLAS-REORDER-SUGGESTION-BASIS (title and point 4) plus the 15902 and 15881 followUp fields say no page shows inventory turns or slow movers. storefront-intelligence.service.ts:1085-1120 builds a Goods insight '<product> is dead stock ... tied-up cash with no recent sales' (discount_dead_stock) for each stocked, costed product with no store sales in the window, and :1067-1084 builds 'running low ... Restock before you stock out'. It is served by presence.controller.ts GET site/presence/businesses/:businessId/insights (:146) and shown on the v1 page /app/presence/insights (Presence layout tab layout.tsx:81-83; Presence under the Your page door, nav-config.ts:273; only /app/presence/pages is hidden, v1-modules.ts:375-379).",
+   "fix": "Say that Presence > Insights (Goods) shows a dead-stock and a running-low insight from store orders over a fixed window, and that no turns, days-of-cover or per-period slow-mover view exists. Reword the 15881 'Not shown' sentence, the dead.?stock search note, the 15902 and 15881 followUp text, and the follow-up title and point (4)."
+  },
+  {
+   "severity": "hold",
+   "text": "False product claim: a Shipment shows on the calendar. Seven rows (15898, 20009, 15890, 15883, 15899, 15902, 20010) say 'a shipment once written also shows on the calendar as a SHIPMENT item (projection-mappers.ts:431)'. mapMarketplaceOrder (projection-mappers.ts:415-431, backfill.ts:389-415) projects a SHIPMENT-typed item from a store order's metadata.expectedShipAt or expectedDeliveryAt. Nothing maps the Shipment model to the calendar.",
+   "fix": "Say the calendar SHIPMENT item comes from a store order's expected ship or delivery date held in its metadata, not from a Shipment record. Keep the true sentence on the store order page showing the latest shipment's carrier and tracking (order/[token]/page.tsx:214-236)."
+  },
+  {
+   "severity": "hold",
+   "text": "Wrong gap status, row 15902 (partial). The row rests on figures the product only displays (Inventory Overview KPIs, units per warehouse, Valuation tab, and the Alerts 'Suggested PO'), and the dossier itself says the product computes none of on-time delivery, fill rate or inventory turns. Under the rule that a partial resting on a figure the product only displays is held, this is missing.",
+   "fix": "Rate 15902 missing (productGaps counts become 0 covered, 10 partial, 21 missing); update productGapsNote, the records text and followUp for the row."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 15896 partial: the cost-profile Save is broken in the UI (product-detail-panel.tsx:549 POSTs to a path served only as GET/PATCH, product-cost.ts:55, commerce.controller.ts:492/524). The partial still stands on price and tier-price records (L052r2 20707 precedent), but the cost profile cannot be written from the UI.",
+   "fix": "Add that the cost-profile Save does not work today."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 15886 partial rests on rough contact custom fields and notes; row 20012 partial counts a quote and invoice written at revenue write, which the analyst role is not given (revenue read only).",
+   "fix": "Soften 15886 to what a field holds; name the revenue write need on 20012 or drop it from the role claim."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says operations write 'also lets the analyst decide approval requests'. decideStep (approval-request.service.ts:275-298) accepts only the step's named approver or delegate.",
+   "fix": "Say operations write files most approval types and the named approver decides."
+  },
+  {
+   "severity": "minor",
+   "text": "The search note says a search finds 'only that prefix entry' for stock., employee. and hr. It does not reproduce as written: 'stock.' is at flow-router.service.ts:66,113 and flow-role-subscriptions.config.ts:250; 'employee.' and 'hr.' at flow-router.service.ts:69-70,127-128 and flow-role-subscriptions.config.ts:268-269. None is an emitter, so the conclusion holds.",
+   "fix": "Reword to say the only matches are router and subscription prefix lists, not emitters."
+  },
+  {
+   "severity": "minor",
+   "text": "approval.step_rejectd: 'no listener' holds, but onAny consumers (agent-trigger.service.ts:255, event-emitter-flow-bridge.service.ts:142) see the misspelt name, so 'breaks nothing' is slightly overstated. The reorder follow-up's 'store orders only' is loose because Shopify orders also create marketplaceOrder rows (shopify.service.ts:282). 'Statutory returns are outside KEYFLOWOS by D-399' overreaches: D-399 and OQ-MD-07 cover statutory payroll computation, not returns.",
+   "fix": "Soften all three statements."
+  }
+ ],
+ "checked": "13-1081.02 Logistics Analysts (tier B, 31 rows): lean_check LEAN_OK and lane_check LANE_OK; payload sha d54b54a9 matches the brief. O*NET 31.0 by script: 31 task rows at task_statements.csv:1582-1612 (22 Core, 9 Supplemental), ratings rows 13610-13888, every task text, type, IM value and 'above N' rank, 53 software rows (3794-3846), eight chosen tools, Hot 22 and In Demand 10 lists, description row 80, titles 641-646, Relevance.csv line 80 (50.9, B, 16). All 210 path:line cites exist and are in range; spot-read cites and PROGRAMME-PLAN line cites land on the stated ids. Pin a5c478be0d equals origin/main; PRs 615 and 616 merged 2026-12-14. Reproduced counted searches over 3274 .ts/.tsx/.prisma files (bill of lading, inventory turn, carbon, telematic, transit time, freight 8 lines, gps 3, fill rate 1, on-time delivery 1, dead stock 3 lines in storefront-intelligence). Read 92 absolute-word sentences. Partials checked against certified precedent (15898, 15890, 15895, 15883, 15899, 15891, 15884 pass; 15896, 15886, 20012 minor; 15902 held). productGapsNote counts reconcile (31/0/11/20). Approval filing levels, nine custom-field types, document-generator role needs (analyst holds operations write), ownedEvents bill. (emitted expenses.service.ts:692,894) so no always-hold trigger. Stock needs warehouses (Free 0, Flow 3, plans.ts:357,405). No law, regulator or individual pay named. Follow-ups checked for newness against WORK-LEDGER (106/361/171), 310 follow-up files in lean-L0*/L1*, and plan items: FU-ATLAS-REORDER-SUGGESTION-BASIS is new and its 14-day, 7-day, x3 fallback and unlabelled 'Suggested PO' claims are proven (fulfillment-routing.service.ts:2017-2052, inventory-command-center.tsx:1429) but its 'no page shows slow movers' claim is false (hold 1), so it is held until corrected; FU-ATLAS-PAY-STRUCTURE new and verified (JobRole 2311-2330, PayRate 2388-2406); FU-ATLAS-BENEFIT-PROGRAMME-SCOPE new, owner question, no answer proposed."
+}

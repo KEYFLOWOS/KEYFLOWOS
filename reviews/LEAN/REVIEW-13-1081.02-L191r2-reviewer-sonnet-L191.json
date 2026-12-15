@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1081.02-L191r2.json",
+  "sha256": "08500771da6dbbff0b30a4016fc1bc32129ef40d3cf307ce177640cfc656f1eb"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "4fe9a4df49a9d87301bdce7c113f1de5ed32b71b67f5c681f98f01d713de8345"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Cite lines for the dead-stock block read 1105-1120 where the code is at 1107-1121; a one-line drift inside the stated range's neighbourhood, content as claimed.",
+   "fix": "None needed."
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-13-1081.02-L191-reviewer-sonnet-L191.json",
+   "sha256": "50efa5021108be5b0426d4f31b824a09150b15f48fe315ba82ea1b64968d81b1"
+  }
+ },
+ "checked": "r2 delta recheck of 13-1081.02. Hashes of both r2 payloads and followups-r2.json match the coordinator's. Script diff r1 to r2: every changed path (roleAccessNote, approvalsNote, ownedEventsNote, productGapsNote, records[1].basis, productGaps product and followUp for 15881, 15902 and the SHIP-phrase rows, 15896, 15886, 20012, authorSession, batch, revision, notes, timing.r2Utc) maps to revision.changes; nothing else moved; r1Payload sha d54b54a9 matches r1. lean_check LEAN_OK, lane_check LANE_OK. Pin a5c478be0d: row 15881 now names the Presence Insights (Goods) dead-stock and running-low insights, read against storefront-intelligence.service.ts (sold===0, quantity>=3 via MIN_SAMPLES.inventoryUnits, cost>0, 30-day default window, marketplaceOrder source), and stays missing as a fixed rule on one source, not the analyst's identification of reductions (consistent with L183r2 21605); its 'not shown' sentence is limited to turns, days of cover and a period slow-mover list, with the 0-line searches reproducing. All seven shipment rows now say the SHIPMENT item comes from a store order's expectedShipAt or expectedDeliveryAt metadata (projection-mappers.ts:414-431 confirmed). 15902 is missing, counts 0 covered, 10 partial, 21 missing reconcile by lean_check. followups-r2 differs from followups.json only in the reorder row (title, points 1, 3, 4, note), notDrafted[1] and [3], and header fields, as its revision lists; the reorder follow-up no longer claims no page shows slow movers and its 'invoice seller reads as dead stock' point is true. Minors resolved: approver (approval-request.service.ts:293-297), prefix search wording, D-399 reach, step_rejectd consumers, 15896, 15886, 20012."
+}

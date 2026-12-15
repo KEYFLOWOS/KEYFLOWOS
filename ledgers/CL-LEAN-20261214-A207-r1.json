@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A207-r1",
+  "ledgerSequence": "A207",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L191",
+  "timestampUtc": "2026-12-15T14:12:19Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L191",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "13-1081.02",
+    "11-3111.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "13-1081.02",
+      "title": "Logistics Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L191r2",
+      "authorBatch": "L191",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-13-1081.02-L191r2.json",
+        "sha256": "08500771da6dbbff0b30a4016fc1bc32129ef40d3cf307ce177640cfc656f1eb",
+        "bytes": 101003,
+        "driveFileId": "1QlG5C6Xj6yChBCH1TSK56r3GmC73FPMK",
+        "receiptFile": "LEAN-13-1081.02-L191r2-receipt.json",
+        "receiptSha256": "28ccbbebad51b9e3ef1b273f279f86cb11cbbda0b2f0eb131be3b1798500936d",
+        "receiptDriveFileId": "1pVVjiB200pEjGXARBwhEKUhkhY5VceER"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-13-1081.02-L191r2-reviewer-sonnet-L191.json",
+        "sha256": "5fc0d2994e691875af480d3d6f25c481928cdcd041a59fe55c5a4c5a8882b6f7",
+        "branchPath": "reviews/LEAN/REVIEW-13-1081.02-L191r2-reviewer-sonnet-L191.json",
+        "driveFileId": "1e7CFIqxwkxoAQeyJGbs-hnjD3yFLFlV4",
+        "receiptSha256": "465f7b60881ff15b3552dae3f9b8167986e374d56f0af99c4161cdc203227eae",
+        "receiptDriveFileId": "1kvpJG1NcrNutBFkN3bwuID16Qi-JfUo4",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.9, research/RP-DOSSIER-PURPOSE/relevance.csv:80), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-13-1081.02-L191.json, sha256 d54b54a95b4c6670a53f8a3f4ffd40391a836a1ed6dda9e24d9b398592b7b955, by author-L191, not certified and not uploaded) was held by reviewer-sonnet-L191. Why HOLD, three points: (1) row 15881, the dead-stock search note and FU-ATLAS-REORDER-SUGGESTION-BASIS (title and point 4) said no page shows slow movers or inventory turns, but Presence > Insights (Goods) shows a dead-stock insight and a running-low insight (storefront-intelligence.service.ts:1085-1120 and :1067-1084, served by presence.controller.ts); (2) seven rows (15898, 20009, 15890, 15883, 15899, 15902, 20010) said a Shipment, once written, shows on the calendar as a SHIPMENT item (projection-mappers.ts:431), but the calendar SHIPMENT item is projected from a store order's metadata dates (projection-mappers.ts:415-431; backfill.ts:389-415) and nothing maps the Shipment model to the calendar; (3) row 15902 was rated partial only on figures the product displays, which under the rating rule is missing. Minors: the cost-profile Save cannot be written from the UI (row 15896); rows 15886 and 20012 rest on rough custom fields and a revenue-write quote the analyst does not hold; roleAccessNote said operations write lets the analyst decide approvals (only the step's named approver or delegate decides, approval-request.service.ts:275-298); the stock., employee. and hr. prefix search wording; the misspelt approval.step_rejectd event; 'store orders only' loose (Shopify orders also create marketplaceOrder rows); D-399 overreach. The r2 change (revision {of L191, r 2}, pin unchanged at KEYFLOWOS a5c478be0d, PR #637 merge): row 15881 and the search note now name Presence > Insights (Goods) and stay missing (what is missing is turns, days of cover and a slow-mover list per chosen period); the SHIPMENT phrase is corrected on the seven rows and records[1].basis (a calendar item from a store order's metadata dates, not a Shipment record); row 15902 moved from partial to missing (counts now 10 partial and 21 missing); every minor folded in. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 31 tasks, 22 Core and 9 Supplemental (task_statements.csv:1582-1612). Gaps (from the r2 dossier): 0 covered; 10 partial (15898, 15890, 15895, 15883, 15899, 15896, 15891, 15884, 15886, 20012); 21 missing (20009, 15889, 15903, 15893, 15904, 15894, 15905, 15897, 15888, 15901, 15902, 15881, 15892, 15900, 15882, 20010, 15887, 20011, 15885, 20014, 20013). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count; KEY chat's LC-D41 zero-AI engines (v1-tool-allowlist.ts:134-139) are also uncounted. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L191r2 and batch 'L191r2' (the r1 payload declares author-L191 and batch 'L191'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 13-1081.02 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (the slow-mover claim on row 15881, the search note and the reorder follow-up; the Shipment-on-calendar claim on seven rows; row 15902 partial on displayed figures) and minors (row 15896 cost-profile Save; rows 15886 and 20012; roleAccessNote; prefix search wording; approval.step_rejectd; 'store orders only'; D-399 reach) were repaired in r2 and stay in the r1 HOLD review as backlog. Row 15881 stays missing.",
+          "Reviewer note on r2, no change asked: the cite for the dead-stock block reads 1105-1120 where the code is at 1107-1121, a one-line drift with the content as claimed. Payload not edited."
+        ],
+        "holdReview": {
+          "file": "REVIEW-13-1081.02-L191-reviewer-sonnet-L191.json",
+          "result": "HOLD",
+          "sha256": "50efa5021108be5b0426d4f31b824a09150b15f48fe315ba82ea1b64968d81b1",
+          "payloadSha256": "d54b54a95b4c6670a53f8a3f4ffd40391a836a1ed6dda9e24d9b398592b7b955",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+          "branchPath": "reviews/LEAN/REVIEW-13-1081.02-L191-reviewer-sonnet-L191.json",
+          "driveFileId": "1Whkx6EJiy0kZajEOnEIe_Iv3bCOD3dhu",
+          "receiptSha256": "fc48abd11e2d4f3cad683f96508b7285e9f84f21cee672c97c673acb1f0ded6f",
+          "receiptDriveFileId": "1f6_kv283oZuoqQh_7AwG0Ams1iT6_7Hk"
+        },
+        "fixReview": {
+          "file": "REVIEW-13-1081.02-L191r2-reviewer-sonnet-L191.json",
+          "result": "PASS",
+          "sha256": "5fc0d2994e691875af480d3d6f25c481928cdcd041a59fe55c5a4c5a8882b6f7",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+          "payloadSha256": "08500771da6dbbff0b30a4016fc1bc32129ef40d3cf307ce177640cfc656f1eb"
+        }
+      }
+    },
+    {
+      "id": "11-3111.00",
+      "title": "Compensation and Benefits Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L191r2",
+      "authorBatch": "L191",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-11-3111.00-L191r2.json",
+        "sha256": "954be9336f40aec3d756c87137281c4db205edf4828e18ff848f4438144e45cc",
+        "bytes": 72108,
+        "driveFileId": "16LIS2awmplZIENHAldZOlRoy_LLnHkhW",
+        "receiptFile": "LEAN-11-3111.00-L191r2-receipt.json",
+        "receiptSha256": "54188d1f4bd7aedc59948066d9db63e16ae33ed0a13902e778472dcc71664dd1",
+        "receiptDriveFileId": "1zoLwovgmQz204_NagonbYTarwqYEP2Hp"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3111.00-L191r2-reviewer-sonnet-L191.json",
+        "sha256": "2c34fc4f7217d3651dc57b65ffd885631b67e7a21a736376ba1a0bf3c9f6d0fe",
+        "branchPath": "reviews/LEAN/REVIEW-11-3111.00-L191r2-reviewer-sonnet-L191.json",
+        "driveFileId": "1GfYWROx_mHhSkCx4i_-jSbQBBDRnB_m6",
+        "receiptSha256": "326c10a8ba55a91e29cb00e3384937a06bcdae5c7da08aaf42460952b684de48",
+        "receiptDriveFileId": "1eZ7_0kuB_UI8KNIWAeIno58Wx_6kQn1e",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 50.7, research/RP-DOSSIER-PURPOSE/relevance.csv:27), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-11-3111.00-L191.json, sha256 62982b2c169c6c4fd3dce03761d9576ff243ca76d9d7e9b476e61685f0aba07e, by author-L191, not certified and not uploaded) passed review first time with minors. Why r2: the minors were folded in (r2 requested by the coordinator): roleAccessNote and approvalsNote now say a request is decided only by the step's named approver or delegate (approval-request.service.ts:293-297), operations write filing most approval types; the 'employee.'/'hr.' prefix search names the flow-router and role-subscription prefix lists (flow-router.service.ts:69-70, 127-128; flow-role-subscriptions.config.ts:268-269), none an emitter; the misspelt approval.step_rejectd note names the catch-all consumers (agent-trigger.service.ts:255-256; event-emitter-flow-bridge.service.ts:142) instead of saying nothing breaks; D-399 / OQ-MD-07 is cited for statutory payroll computation only, the owner not having ruled on returns as such (row 3276). No status changed; ratings unchanged. Pin unchanged at KEYFLOWOS a5c478be0d (PR #637 merge). The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 22 tasks, 13 Core and 9 Supplemental (task_statements.csv:528-549). Gaps (from the r2 dossier): 0 covered; 6 partial (3267, 3283, 3274, 3287, 3277, 3289); 16 missing (3272, 3276, 3273, 3271, 3285, 3268, 3275, 3270, 3279, 3290, 3269, 3280, 3288, 3278, 3266, 3282). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count; KEY chat's LC-D41 zero-AI engines (v1-tool-allowlist.ts:134-139) are also uncounted. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L191r2 and batch 'L191r2' (the r1 payload declares author-L191 and batch 'L191'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 11-3111.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors (roleAccessNote on who decides approvals; the prefix search wording; the misspelt approval.step_rejectd event note; the reach of D-399 on row 3276) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: all r1 minors resolved; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-11-3111.00-L191-reviewer-sonnet-L191.json",
+          "result": "PASS",
+          "sha256": "8ada1c684d2adbce354e76d1416cae6edf219e9119a5645cf0295b522085086f",
+          "payloadSha256": "62982b2c169c6c4fd3dce03761d9576ff243ca76d9d7e9b476e61685f0aba07e",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+          "branchPath": "reviews/LEAN/REVIEW-11-3111.00-L191-reviewer-sonnet-L191.json",
+          "driveFileId": "1NjExTUeIOgSQ__V6MuYYvfjY4JPETHOj",
+          "receiptSha256": "0484777155df3ae8a3815317df036fd5036cac0448ce9406219f394a5474772b",
+          "receiptDriveFileId": "1BX4D3BIItlSHd14TvBXHF7HcfyYTDPu7",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3111.00-L191r2-reviewer-sonnet-L191.json",
+          "result": "PASS",
+          "sha256": "2c34fc4f7217d3651dc57b65ffd885631b67e7a21a736376ba1a0bf3c9f6d0fe",
+          "payloadSha256": "954be9336f40aec3d756c87137281c4db205edf4828e18ff848f4438144e45cc"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L191-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L191; supersedes followups.json)",
+    "sha256": "4fe9a4df49a9d87301bdce7c113f1de5ed32b71b67f5c681f98f01d713de8345",
+    "driveFileId": "1rPiWlmhkoGIqMWulUVHxMPwnkNm7OYnb",
+    "receiptSha256": "2faa66f632c7b716a881133325456cab53b967c6cf8f1a637f71d4d6d86d48ee",
+    "receiptDriveFileId": "1U3x2l17EVol_xhJqr2J6vlTUW9qYRoAi",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "THREE new draft rows (draft only, not filed) and NO amendment: FU-ATLAS-REORDER-SUGGESTION-BASIS (narrowed in r2 to turns and days of cover per chosen period with a business-set slow-mover window; it no longer says no page shows slow movers, and names the Presence dead-stock insight and its marketplace-order basis, Shopify imports included), FU-ATLAS-PAY-STRUCTURE and FU-ATLAS-BENEFIT-PROGRAMME-SCOPE. 15 references to existing drafts and plan items are named and not repeated. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L191r2) supersedes the r1 followups.json (sha256 17ef696d1d4d647748c62d7e9611d1acf0f53b7d1c5dae57b94c6934ce6386d9, not uploaded) and is recorded as LEAN-L191-followups.json. r2 repairs the reorder draft's slow-mover claim (the r1 HOLD) and folds in the D-399 reach (statutory payroll computation only; returns not ruled) and the approval.step_rejectd consumers. Both r2 reviews name followups-r2.json (sha256 4fe9a4df49a9d87301bdce7c113f1de5ed32b71b67f5c681f98f01d713de8345) as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:80, score 50.9, and :27, score 50.7); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer). 13-1081.02 had an r1 HOLD and keeps it as notes.holdReview; 11-3111.00 had an r1 PASS and keeps it as notes.priorReview. All four reviews (r1 HOLD, r1 PASS, two r2 PASS) are kept in reviews/LEAN.",
+    "Authors: the r1 payloads declare author-L191; the r2 payloads and followups-r2.json declare author-L191r2 (as each file declares, recorded as found); reviewer reviewer-sonnet-L191 (r1 and r2, claude-sonnet-5-5); recorder recorder-L191 (this session). No session is two of these.",
+    "13-1081.02: 31 tasks (22 Core, 9 Supplemental); 0 covered, 10 partial (15898, 15890, 15895, 15883, 15899, 15896, 15891, 15884, 15886, 20012), 21 missing; r2 corrects the slow-mover claim (15881 stays missing), the Shipment-on-calendar phrase on seven rows and moves 15902 from partial to missing (r1 had 11 partial, 20 missing). 11-3111.00: 22 tasks (13 Core, 9 Supplemental); 0 covered, 6 partial (3267, 3283, 3274, 3287, 3277, 3289), 16 missing; r2 folds in minors only, no status changed.",
+    "THREE new draft follow-up rows (FU-ATLAS-REORDER-SUGGESTION-BASIS, FU-ATLAS-PAY-STRUCTURE, FU-ATLAS-BENEFIT-PROGRAMME-SCOPE), NO amendment, 15 references not repeated; draft only, not filed. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 13-1081.02 d54b54a95b4c6670a53f8a3f4ffd40391a836a1ed6dda9e24d9b398592b7b955, 11-3111.00 62982b2c169c6c4fd3dce03761d9576ff243ca76d9d7e9b476e61685f0aba07e; r1 followups.json 17ef696d1d4d647748c62d7e9611d1acf0f53b7d1c5dae57b94c6934ce6386d9. Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count; KEY chat's LC-D41 zero-AI engines are also uncounted."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 383,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A206-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 385
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

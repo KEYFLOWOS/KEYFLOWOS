@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3111.00-L191.json",
+  "sha256": "62982b2c169c6c4fd3dce03761d9576ff243ca76d9d7e9b476e61685f0aba07e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "17ef696d1d4d647748c62d7e9611d1acf0f53b7d1c5dae57b94c6934ce6386d9"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says operations write 'also decides approval requests'. decideStep (approval-request.service.ts:275-298) accepts only the step's named approver or delegate.",
+   "fix": "Say the named approver decides."
+  },
+  {
+   "severity": "minor",
+   "text": "The search note on stock., employee. and hr. prefixes does not reproduce as 'only that prefix entry': employee. and hr. appear at flow-router.service.ts:69-70,127-128 and flow-role-subscriptions.config.ts:268-269. None is an emitter, so the conclusion holds.",
+   "fix": "Reword to router and subscription prefix lists, not emitters."
+  },
+  {
+   "severity": "minor",
+   "text": "'Statutory returns are outside KEYFLOWOS by D-399' (row 3276 and followups notDrafted) overreaches: D-399 and OQ-MD-07 cover statutory payroll computation, not returns. approval.step_rejectd 'no listener' is right but onAny consumers see the misspelt name.",
+   "fix": "Cite OQ-MD-07 for payroll computation only; soften 'breaks nothing'."
+  }
+ ],
+ "checked": "11-3111.00 Compensation and Benefits Managers (tier B, 22 rows): lean_check LEAN_OK and lane_check LANE_OK; payload sha 62982b2c matches the brief. O*NET 31.0 by script: 22 task rows at task_statements.csv:528-549 (13 Core, 9 Supplemental, 08/2023), ratings rows 4268-4465, every task text, type, IM value and rank, 85 software rows (1503-1587), Hot 17 and In Demand 5 lists, description row 27, titles 206-215, Relevance.csv line 27 (50.7, B, 24). All cites exist and are in range; spot-read cites say what is claimed. Six partials (3267, 3283, 3274, 3287, 3277, 3289) checked against certified precedent for generator-document and contact-message partials (L178r2 3404, L181r2 15675, L187r2 15553, L182r2 3477, L170r2 1465, L188r2 7384) and all are consistent; none rests on a note, event, file beside the act, or displayed figure. Counts reconcile (22/0/6/16). Document generator needs operations write, which the manager role holds; ownedEvents approval. is emitted on create and decide (approval-request.service.ts), so no always-hold trigger. Searches reproduced (pay grade, pay band, job family, health insurance, pension 1, benefits plan 1, headcount 2). No law, licence or regulator named (ERISA only inside quoted O*NET text); no individual's pay in any example; the Capacity hourly-rate claim verified (ai-settings.controller.ts:196-198, ai-settings.service.ts:441, team/page.tsx:126) and its role-access question deferred to L090 FU-ATLAS-PAY-INPUT-SOURCES. Shared follow-ups: PAY-STRUCTURE and BENEFIT-PROGRAMME-SCOPE are new against WORK-LEDGER, prior follow-up files and plan items, and OK; the reorder follow-up belongs to the other dossier."
+}

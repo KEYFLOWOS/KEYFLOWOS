@@ -22,8 +22,8 @@
 | `v3_withCatalogues` | `NOT_COUNTED` | — | — | Needs D5 delta dossiers + passing second key | `state/ATLAS-STATE.json` |
 
 <!-- LC-LIVE:BEGIN:ATLAS-STATE -->
-### Live Workforce Atlas Telemetry (`state/ATLAS-STATE.json`, sha `43861adc8ca1`, auto-synced by `tools/lc_sync.py`) `[PROVEN]`
-- **Replay integrity:** `233` (latest: `CL-LEAN-20261214-A206-r1.json`) ledgers replayed in `ledgers/MANIFEST.json`; `checks.ok = true` (`0` errors).
+### Live Workforce Atlas Telemetry (`state/ATLAS-STATE.json`, sha `c7214a8bfc83`, auto-synced by `tools/lc_sync.py`) `[PROVEN]`
+- **Replay integrity:** `234` (latest: `CL-LEAN-20261214-A207-r1.json`) ledgers replayed in `ledgers/MANIFEST.json`; `checks.ok = true` (`0` errors).
 - **Depth-certified IDs (`21`):** `11-1011.00`, `11-1031.00`, `11-2011.00`, `11-2021.00`, `11-2022.00`, `11-2032.00`, `11-2033.00`, `11-3012.00`, `11-9111.00`, `13-1041.00`, `13-1041.07`, `29-1123.00`, `29-1141.00`, `29-2061.00`, `29-2072.00`, `31-9092.00`, `43-4161.00`, `43-4171.00`, `43-5071.00`, `43-6013.00`, `53-7065.00`.
 - **Depth-frozen IDs (`LC-D28`, `1`):** `49-9098.00` (CG-FREEZE-20261210-A016-r1).
 

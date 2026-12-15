@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L191",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3111.00-L191r2.json",
+  "sha256": "954be9336f40aec3d756c87137281c4db205edf4828e18ff848f4438144e45cc"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "4fe9a4df49a9d87301bdce7c113f1de5ed32b71b67f5c681f98f01d713de8345"
+ },
+ "result": "PASS",
+ "findings": [],
+ "notes": {
+  "priorReview": {
+   "file": "REVIEW-11-3111.00-L191-reviewer-sonnet-L191.json",
+   "sha256": "8ada1c684d2adbce354e76d1416cae6edf219e9119a5645cf0295b522085086f"
+  }
+ },
+ "checked": "r2 delta recheck of 11-3111.00. Hashes match. Script diff r1 to r2: roleAccessNote, approvalsNote, ownedEventsNote, productGapsNote, productGaps 3276 product and followUp and the followUp pointers to followups-r2.json, authorSession, batch, revision, notes, timing.r2Utc; each maps to revision.changes, no status changed, r1Payload sha 62982b2c matches. lean_check LEAN_OK, lane_check LANE_OK, counts 0/6/16 unchanged. Minors resolved: only the named approver or delegate decides (approval-request.service.ts:293-297), employee./hr. prefix search names router and subscription lists, step_rejectd note names the onAny consumers (agent-trigger.service.ts:255, event-emitter-flow-bridge.service.ts:142 confirmed), D-399 / OQ-MD-07 cited for statutory payroll computation only. followups-r2 PAY-STRUCTURE and BENEFIT-PROGRAMME-SCOPE rows unchanged from the r1 OK."
+}
