@@ -1,0 +1,159 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A234-r1",
+  "ledgerSequence": "A234",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L219",
+  "timestampUtc": "2026-12-15T20:44:12Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L219",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-2011.00",
+    "27-4032.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-2011.00",
+      "title": "Actors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L219",
+      "authorBatch": "L219",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-2011.00-L219.json",
+        "sha256": "009a53ed0e9b7813e2ef46681d3b2bd4c652c51337768052d3b2dbaf0f892881",
+        "bytes": 73300,
+        "driveFileId": "1jpk0BCNJwqiMLsqRpqcQO2RwOhhIg0ab",
+        "receiptFile": "LEAN-27-2011.00-L219-receipt.json",
+        "receiptSha256": "0ad8c2d5792ee6f1916939b17a2c6f34332a5791270490693e2d39cb9ee6c02f",
+        "receiptDriveFileId": "15TIGWtygwE0IfKkjRAz8NOS0ZE4xxWzM"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L219",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-2011.00-L219-reviewer-sonnet-L219.json",
+        "sha256": "0b6a9d9f444590985d7ffeaaa3c3a0ce72d7df5fb82e9243d68a8523438d05d2",
+        "branchPath": "reviews/LEAN/REVIEW-27-2011.00-L219-reviewer-sonnet-L219.json",
+        "driveFileId": "1JCP-OETtGvoElMCjkNZKXSRi6mIiPQO2",
+        "receiptSha256": "58d50b55b26e3b235d4a8ae2340993bff74ae929f8abd81e8207ab80baf7fa3e",
+        "receiptDriveFileId": "1xK_qeyzf08p5MGGNsAyWn-vc1GBdowOw",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 43.1, research/RP-DOSSIER-PURPOSE/relevance.csv:381), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. Certified from the r1 payload: it passed review first time with minors only, none an r2 trigger for the dossier, so there is no r2 dossier and no HOLD; the one trigger minor (the draft-file count in followups.json) was fixed in followups-r2.json under its own delta review. Pin KEYFLOWOS fe0e6a6091 (PR #644 merge). The dossier states the batch status at atlas-coordination 35d9be97b2 (CL-LEAN A015 to A230), where calling L215, L217 and later batches precedent only was true; A231 (L215) and A232 (L217) were certified afterwards. Rows that depart from certified siblings rated partial name them and say why. Rated set: 18 tasks, 9 Core and 9 Supplemental (task_statements.csv:7712-7729). Gaps (from the r1 dossier): 0 covered; 0 partial; 18 missing (7648, 7644, 7649, 7643, 7646, 7645, 7647, 7652, 7650, 7653, 7656, 7654, 7651, 7655, 7657, 7659, 7661, 7660). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r1 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L219 and batch 'L219', recorded as found. Not a supersession: 27-2011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1, left as backlog in the review file (payload not edited): the CASTING-BREAKDOWN amendment's point (2) is close to L091 point (5) and the L177 amendment's point (3), which the amendment declares; the Asset Registry and the document generator are named by file, not by page path; the 'precedent only' wording for L215, L217 and L218 is pinned to atlas-coordination 35d9be97b2, where it was true.",
+          "Trigger minor, fixed in followups-r2.json: checkedAgainst's '332 files, 900 entries' did not say that 361 files match the glob and 332 hold at least one entry."
+        ]
+      }
+    },
+    {
+      "id": "27-4032.00",
+      "title": "Film and Video Editors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L219",
+      "authorBatch": "L219",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-4032.00-L219.json",
+        "sha256": "d0128ad405b6bd6db9c76d78e8218913c926cad800d952eeb3ee3d166368f6e8",
+        "bytes": 76860,
+        "driveFileId": "1pNyV7lWakGRyTt0HYdlQilA2h4HEPYHF",
+        "receiptFile": "LEAN-27-4032.00-L219-receipt.json",
+        "receiptSha256": "46c08cca04b86be063c97a83771ec18ac6ca6171edbbd71cf4cad6b4471d9190",
+        "receiptDriveFileId": "1zZF9jXjnlyCXexdXhUkT4tmvSa5XRxir"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L219",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-4032.00-L219-reviewer-sonnet-L219.json",
+        "sha256": "59e1b4708372b1c4122dc7d5bb00cdf6b9b24b07d7808960c52973b7269996d7",
+        "branchPath": "reviews/LEAN/REVIEW-27-4032.00-L219-reviewer-sonnet-L219.json",
+        "driveFileId": "1FVGMKwL0ab6EW8YsiHH3UoOFEGMth8x2",
+        "receiptSha256": "f1655f97f7d432836e6fe44c18a7a38368e3a913b1348db0fd0b9af1aec57ae0",
+        "receiptDriveFileId": "1GKwuGDlVsmWbllG3viZwdIf6ScI8HaQU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 43.1, research/RP-DOSSIER-PURPOSE/relevance.csv:411), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. Certified from the r1 payload: it passed review first time with minors only, none an r2 trigger for the dossier, so there is no r2 dossier and no HOLD; the one trigger minor (the draft-file count in followups.json) was fixed in followups-r2.json under its own delta review. Pin KEYFLOWOS fe0e6a6091 (PR #644 merge). The dossier states the batch status at atlas-coordination 35d9be97b2 (CL-LEAN A015 to A230), where calling L215, L217 and later batches precedent only was true; A231 (L215) and A232 (L217) were certified afterwards. Rated set: 22 tasks, 13 Core and 9 Supplemental (task_statements.csv:8285-8306). Gaps (from the r1 dossier): 0 covered; 0 partial; 22 missing (4057, 4052, 4053, 4060, 4061, 4066, 4050, 4058, 4056, 4064, 4059, 4051, 4065, 4055, 4054, 4062, 4069, 4071, 4068, 4063, 4067, 4070). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r1 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L219 and batch 'L219', recorded as found. Not a supersession: 27-4032.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1, left as backlog in the review file (payload not edited): the PROOF-APPROVAL amendment's point (2) restates the base L027 draft, only the after-lock round rule being new; the Asset Registry is cited by file, not by page path; the approvals row for buying music, footage or storage is true and its wording could be clearer; the 'precedent only' wording is pinned to atlas-coordination 35d9be97b2, where it was true.",
+          "Trigger minor, fixed in followups-r2.json: the same checkedAgainst count."
+        ]
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L219-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L219; supersedes followups.json)",
+    "sha256": "6b5246d070b8b70eea7a176709686788b281600af3c4dd939e4a8b515ed9dc6a",
+    "driveFileId": "1jmYcXaky6kF7kTsw9uTPSdSNBjuR3WN5",
+    "receiptSha256": "8d69f777c97e1f41cd9bb4f6db9fb4697e91e3453aa6f986bfda9440416cc54d",
+    "receiptDriveFileId": "1KntHcF0eSs0qewj2XTLi774FxhKUw8oq",
+    "review": {
+      "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L219",
+      "model": "claude-sonnet-5-5",
+      "result": "PASS",
+      "file": "REVIEW-L219-followups-r2-reviewer-sonnet-L219.json",
+      "sha256": "2c9672254f8a79b51f18b2be292186ac4d19d77bcf91e9802233758e255a41ee",
+      "branchPath": "reviews/LEAN/REVIEW-L219-followups-r2-reviewer-sonnet-L219.json",
+      "driveFileId": "1fF3vM2R11h5zkV8dPKab8pu7O0MMpk_Z",
+      "receiptSha256": "69956d7561c50158e9eef68307ea27f333390ae2ce0ff63a5ee2a6a1915f9c1c",
+      "receiptDriveFileId": "12TnHtpPHpihPCPWZqr1mQbHFmF0yWBJ3"
+    },
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. THREE amendments (draft only, not filed): L091 FU-ATLAS-CASTING-BREAKDOWN (the performer's own side; declared minor overlap with L091 and the L177 amendment), L027 FU-ATLAS-PROOF-APPROVAL (video cuts; minor overlap with the base draft and L127) and L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING ('comedian' scores on the Photography & Media keyword 'media', 'video editor' and 'video editing' land on Photography & Media; reproduced by the reviewer at industry-templates.ts:103 and :296). Nothing is filed on KEYFLOWOS main.",
+      "Why followups r2: one trigger minor; checkedAgainst said '332 files, 900 entries' while 361 files matched the glob. r2 (authorSession author-L219, batch L219r2) labels it as 332 files holding at least one rows or amendsDrafts entry and 900 such entries, naming the glob and the saved index; the reviewer's delta recheck (REVIEW-L219-followups-r2-reviewer-sonnet-L219.json, PASS) reproduced the count. followups-r2.json supersedes the r1 followups.json (sha256 cc22d1dfc0648d10a20333d3d68bc492f629d5ae806f471928f1522a5f24d5d2, not uploaded) and is recorded as LEAN-L219-followups.json. Cites pinned to KEYFLOWOS fe0e6a6091 (PR #644 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:381, score 43.1, and :411, score 43.1); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All three reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "27-2011.00 and 27-4032.00 are each certified from r1 (PASS, minors only). The follow-up file went to r2 for one trigger minor and passed its own delta review. All three reviews (two dossier reviews and the followups-r2 review) are kept in reviews/LEAN.",
+    "Authors: both payloads and followups.json declare author-L219 (batch 'L219'); followups-r2.json declares author-L219 (batch 'L219r2'), recorded as found; reviewer reviewer-sonnet-L219 (claude-sonnet-5-5); recorder recorder-L219 (this session). No session is two of these.",
+    "27-2011.00: 18 tasks (9 Core, 9 Supplemental); 0 covered, 0 partial, 18 missing. 27-4032.00: 22 tasks (13 Core, 9 Supplemental); 0 covered, 0 partial, 22 missing. Both dossiers state the batch status at atlas-coordination 35d9be97b2 (CL-LEAN A015 to A230).",
+    "Where the brief differed from the files, the files were followed: the brief says every 27-2011.00 row names the certified siblings rated partial; rows name them where such a sibling departs (12 of the 18 rows mention a partial sibling), so the ledger does not claim it of every row.",
+    "Process note, as the coordinator records it: the reviewer first stopped on a hash mismatch because the coordinator's brief carried the previous batch's followups hash; the coordinator confirmed the on-disk file and corrected the brief before the review (the 27-2011.00 review notes the corrected followups.json hash).",
+    "This batch's pin is KEYFLOWOS fe0e6a6091 (PR #644 merge): every product cite is path:line on that commit.",
+    "NO new draft follow-up row; THREE amendments (FU-ATLAS-CASTING-BREAKDOWN; FU-ATLAS-PROOF-APPROVAL; FU-ATLAS-INDUSTRY-MATCH-SUBSTRING), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 followups.json sha256 cc22d1dfc0648d10a20333d3d68bc492f629d5ae806f471928f1522a5f24d5d2. Cites pinned to KEYFLOWOS fe0e6a6091 (PR #644 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 437,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A233-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 439
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

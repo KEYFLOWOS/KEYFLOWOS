@@ -1,0 +1,64 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L219",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-4032.00-L219.json",
+  "sha256": "d0128ad405b6bd6db9c76d78e8218913c926cad800d952eeb3ee3d166368f6e8"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cc22d1dfc0648d10a20333d3d68bc492f629d5ae806f471928f1522a5f24d5d2"
+ },
+ "result": "PASS",
+ "checked": "Film and Video Editors (27-4032.00) only. Hashes matched (the coordinator corrected the followups.json hash to cc22d1df; the other two matched the brief). lean_check LEAN_OK and lane_check LANE_OK. Pin: origin/main is fe0e6a6091 (git fetch at review time, no later commit), archive extracted to scratch; all 111 distinct cited paths resolved with every line inside the file; O*NET by script: 22 tasks task_statements.csv:8285-8306 (13 Core, 9 Supplemental, all Incumbent, 08/2020), every importance value, its task_ratings row, the 'above N' ranks (including the 4050/4058 tie at 4.37, both above 5) and the ordering; 198 rating rows 72479-72676; 37 software rows 22204-22240 with 15 Hot Technology and 10 In Demand, the six listed tools' rows (22204, 22210, 22215, 22218, 22219, 22223); occupation_data.csv:411, reported titles 3301-3310, emerging task 'Write scripts.' emerging_tasks.csv:166 (New, 08/2020, Incumbent); relevance.csv:411 and :1050 and the tier B allocation. Statuses: 22 rows, 0 covered, 0 partial, 22 missing. Reverse error tested hardest on 4057 (archive), 4056 (time codes), 4062 (sounds and clearances), 4065 (assigning), 4054 (marking frames), 4069 (screenings), 4055 and 4070 (music choice): each task names an act on the media, not keeping a record or schedule; the similarity script against every partial row of 27-4011 L175r2, 27-2012.x, 27-4021 L078r2, 27-1024 L086r2, 27-3031 L088r2, 27-3011 and 27-2032 found no uncited comparable partial; all 38 distinct cited certified rows (L175r2, L177r2, L154r2, L176r2, L152r2, L144r2, L214r2, L119r2, L060r2, L086r2, L078r2, L146r2, L140r2, L132r2) checked against the certified payloads for status, occupation and ledger, and each named departure (partial before the rule, or a task naming rights, clearances, assigning or archive) is real and reasoned; row 4062's reasoning against L177r2 22538 and L060r2 7672 read in those rows. Product at fe0e6a6091: the same booking, quote, invoice, calendar, contact, Gmail, upload and generator cites as the actors review; Content Licensing Agreement taxonomy line 291; Asset Registry types and fields (asset-registry-panel.tsx:37-44, 110-118), content write with HiddenModuleWrites('assets','content') (business-assets.controller.ts:19), 30-day expiry reminder (business-assets.service.ts:71-79) and the Business Genome tab mounting; expenses write for expense and bill, approval filing level expenses write for Expense and Purchase Order and approve at operations write (approval.controller.ts:134-135), bills with no approval (bills.controller.ts:26-31, 51-56); KEY inbox ingestion (gmail-ingestion.service.ts:165, 204) behind the deferred key_inbox module; flow-router content. and design. prefixes; the bridge /^video\\./ and /^calendar\\./ patterns. ownedEvents booking., quote., invoice. have real emitters; the 0-line emitter search for video., media., production. reproduced (only 'media.transcribe' appears, in a router and a subscription config, not an emit). Term searches rerun over 3,277 files and reproduced exactly (footage, time code, films, edit suite, post-production, rough/fine cut/picture lock, colour grade, sound effect 0; film 2 lines in 2 files; video 122 lines in 57 files). Matcher replay: 'video editor', 'video editing' and 'film and video editing' reach Photography & Media through 'video'; 'film editor' falls to Consulting; 'post-production studio' reaches Retail through 'product'. Follow-up novelty: against all 366 followups*.json drafts, the research followups, WORK-LEDGER, PROGRAMME-PLAN and BUILD-MAP (footage 4 entries, none an editor's; time code, rough cut, picture lock 0). Absolute-word sentences scanned by script (108 distinct sentences extracted across both dossiers and followups.json; the editor's own about footage and cuts not being held, read against the upload route and the 122 'video' lines (all deferred or non-footage). No law, standard, licence, regulator or body named; ttNote and licensing UNVERIFIED; no example names a real person or production; no certified batch called in progress; no row counts PRs #615/#616 or a deferred module.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Follow-up amendment of FU-ATLAS-PROOF-APPROVAL, point (2) (the locked cut approved by a named person for the client, with the date) restates what the base L027 draft already holds (keep who approved which version and when); only the rule that a change after lock opens a new round under the L086 count is new. Point (1)'s time-coded comments, each marked done or not and carried to the next version, has the same mechanic as the L127 amendment (each correction ticked made or not made on the next version, release only when all are cleared) with a time code in place of a page and line, and the amendment lists L127 in draftBatch but does not name that shape as the one reused. The new substance (time codes, cut stages, several outlet versions of one cut, media and licences used) is real, so the amendment is accepted.",
+   "fix": "Optional: say that the comment list reuses the L127 correction-sheet shape with a time-code place, and cut point (2) to the lock-then-new-round rule."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says '332 files, 900 entries'. By script 332 is the number of followups*.json files that hold at least one entry (361 files match the glob at the survey start); 900 entries reproduces at the survey start (909 now). derivedFrom calls L215, L217 and L218 precedent only; L215 (A231) and L217 (A232) are now certified, but the line is pinned to atlas-coordination 35d9be97b2 where it was true.",
+   "fix": "Optional wording only."
+  },
+  {
+   "severity": "minor",
+   "text": "The Asset Registry is cited by its panel and controller files; the page path (Settings > Business profile > Business Genome > assets sub-tab) is not named. The roleAccess row for the content module is correct (content write, business-assets.controller.ts:19) and the registry is not hidden by v1-modules.ts.",
+   "fix": "Optional: name the page path."
+  },
+  {
+   "severity": "minor",
+   "text": "The approvals row for buying music, sound effects, stock footage or storage says a bill is entered and paid at expenses write with no approval required. This is true (bills.controller.ts:26-31, 51-56), and the row correctly adds that an Expense or Purchase Order approval request can be filed at expenses write and decided at operations write (approval-request.service.ts:16-17, approval.controller.ts:134-135). Wording could say the approval is optional rather than absent.",
+   "fix": "Optional."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently: the FU-ATLAS-INDUSTRY-MATCH-SUBSTRING text for this dossier ('video editor', 'video editing' to Photography & Media through 'video'; 'film editor' to Consulting; 'post-production studio' to Retail through 'product', already listed as 'film production' by L031/L177) reproduces at industry-templates.ts:103, 157, 296, 307-308. 'video editor' is a whole-word keyword hit, not a substring error; the amendment states it as a product-fit case (seeded products at :105-109 are photography and content packs), which is accurate.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The statement 'the web upload route takes no video or audio type and caps a file at 10 MB' is true of the web app: the hook sends the file's type and size (use-upload.ts:51-61) and the server checks them when present (uploads.controller.ts:9-22, both fields optional in request-upload-url.dto.ts). Money-limit wording (PR #642) verified as in the actors review.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": [
+  {
+   "id": "FU-ATLAS-PROOF-APPROVAL",
+   "verdict": "PASS",
+   "note": "new for video cuts (time codes, stages, outlet versions, media and licences used) against L027, L078, L086 and L127; overlap of point (2) with the base draft and of point (1) with L127 is a minor finding."
+  },
+  {
+   "id": "FU-ATLAS-INDUSTRY-MATCH-SUBSTRING",
+   "verdict": "PASS",
+   "note": "reproduced by script at the pin; no earlier amendment holds video, film or post-production cases."
+  },
+  {
+   "id": "FU-ATLAS-CASTING-BREAKDOWN",
+   "verdict": "not this dossier",
+   "note": "reviewed in the 27-2011.00 review."
+  }
+ ]
+}

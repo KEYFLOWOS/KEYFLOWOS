@@ -1,0 +1,59 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L219",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2011.00-L219.json",
+  "sha256": "009a53ed0e9b7813e2ef46681d3b2bd4c652c51337768052d3b2dbaf0f892881"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "cc22d1dfc0648d10a20333d3d68bc492f629d5ae806f471928f1522a5f24d5d2"
+ },
+ "result": "PASS",
+ "checked": "Actors (27-2011.00) only. Hashes matched (the coordinator corrected the followups.json hash to cc22d1df; the other two matched the brief). lean_check LEAN_OK and lane_check LANE_OK. Pin: origin/main is fe0e6a6091 (git fetch at review time, no later commit), archive extracted to scratch; all 111 distinct cited paths resolved with every line inside the file; O*NET by script: 18 tasks task_statements.csv:7712-7729 (9 Core, 9 Supplemental, Occupational Expert, 08/2026), every importance value and its task_ratings row, the 'above N' ranks and the ordering (Core first, IM descending); 162 rating rows 67511-67672; 19 software rows 21277-21295 with 9 Hot Technology and 0 In Demand, the five listed tools' rows; occupation_data.csv:381, reported titles 3052-3061, emerging task emerging_tasks.csv:155; relevance.csv:381 and :1118 and the tier B allocation. Statuses: 18 rows, 0 covered, 0 partial, 18 missing. Reverse error tested: no task of this occupation names keeping a record, schedule, fee or invoice (7648 attend auditions, 7657 introduce acts and 7653 interviews checked one by one); every partial row of the named certified siblings was matched to the closest actors task by similarity script (27-2012.x, 27-3031, 27-1024, 27-4021, 27-4011, 27-2042, 27-2021, 27-3011, 27-2032, 27-2091), and no uncited comparable partial row turned up; all 38 distinct cited certified rows (L143r2, L177r2, L144r2, L181r2, L175r2, L176r2, L192r2, L128, L079, L091, L063r3, L029, L180r2, L132r2, L127r2, L097r2, L070r2) read from the certified payloads: status, occupation and ledger match, and the 'rated partial before the rule' departures are real (row 3935 and 11036 reasons read in the sibling rows; 22605 basis read). Product at fe0e6a6091: booking.completed/created emit sites (bookings.service.ts:720, 1945), unpriced service raises no invoice (:990), Free plan staffMembers 1, in-app booking form needs staffId (booking-form.tsx:245) with staffId optional in the schema, six booking statuses, Complete at CONFIRMED (drawer 726-733), calendar create dialog fields and Mark done (event-drawer.tsx:305), contact statuses LEAD/PROSPECT/CLIENT/LOST, nine custom-field types, note limit 10,000, Gmail send DTO (to, subject, htmlBody) and one email per recipient, upload allow-list and 10 MB (web hook sends type and size) with the five real upload surfaces listed, document generator operations write (documents.controller.ts:21, class-level HiddenModuleWrites) and its Outputs door, Service Agreement taxonomy line 207, Staff preset (team/page.tsx:113-126), approvals filing levels, PR #642 discount/refund tier rules and the owner counting as tier 3, v1 gate ranges for Events, Projects, Contracts, Content operations, Social, Assets, Portal, Capture, KEY inbox. ownedEvents booking., quote., invoice. have real emitters (bookings.service.ts, commerce.service.ts:3462, 2490, 1237); the 0-line emitter search for audition., performance., production., engagement. reproduced; calendar_event. names and the /^calendar\\./ bridge pattern read. Term searches rerun with the stated method over 3,277 files and reproduced exactly (audition, rehears, actress, stunt, puppet 0; casting 2 lines in 1 file; theatre|theater 1; performer 5 lines in 3 files; entertain 4 lines in 4 files). Matcher replay: comedian goes to Photography & Media through 'media'; actor, actress, voice actor, voice-over artist, theatre company, entertainer, performing artist fall back to Consulting; the same replay of 'film editor', 'video editor' and 'post-production studio' agrees with the editor dossier. Follow-up novelty: all 366 followups*.json files under /home/user/work/lean-L* (909 entries now) and the research followups searched: comedian, time code, rough cut, picture lock 0; self-tape and headshot only the L091 row; WORK-LEDGER (106/361/171 rows) and PROGRAMME-PLAN and BUILD-MAP hold no audition, casting, footage or industry-match item. Absolute-word sentences scanned by script (108 distinct sentences extracted across both dossiers and followups.json; well over 15 read one by one for this dossier) and each read against code or search: all true or correctly hedged ('including', 'not a complete list'). No law, union, guild, licence, regulator or body is named; ttNote and licensing are UNVERIFIED; no real person or company in any example; no sentence calls a certified batch in progress; no row counts PRs #615/#616 or a deferred module as coverage.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Follow-up amendment of FU-ATLAS-CASTING-BREAKDOWN, point (2) (engagement terms with the agreed use of the recorded performance and a reminder before it ends) is close to point (5) of the L091 draft (offer: role, fee, days, usage) and to the rights shape of point (3) of the L177 amendment (media, territory, term, fee, reminder). The amendment says so and frames it as the grantor's side, which is new in substance (no existing amendment holds the performer's own side or the performer's log across castings), so the point is accepted.",
+   "fix": "Optional: say outright that only the performer-side reminder and the performer's own log are new, and that fee, days and usage stay in point (5)."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says '332 files, 900 entries'. By script 332 is the number of followups*.json files that hold at least one entry (361 files match the glob at the survey start); 900 entries reproduces at the survey start (909 now, from L213 to L221 drafts). The derivedFrom and checkedAgainst lines call L215, L217, L218 and 'batches after A230' precedent only; A231 (L215) and A232 (L217) are now certified, but the dossier pins the statement to atlas-coordination 35d9be97b2, where it was true.",
+   "fix": "Optional: write '332 of 361 files hold entries' next time; no change needed to the pinned statement."
+  },
+  {
+   "severity": "minor",
+   "text": "Asset Registry and document-generator doors are named by file, not by the page path (Settings > Business profile > Business Genome > assets sub-tab for the registry). The role row cites business-assets.controller.ts content write for the editor dossier; for actors only the licensing note mentions the registry, correctly.",
+   "fix": "Optional: name the page path where the registry is cited."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently: the amendment of FU-ATLAS-INDUSTRY-MATCH-SUBSTRING is new and reproduces. 'comedian' scores 1.1 on the Photography & Media keyword 'media' (industry-templates.ts:103, substring test at :296) and no earlier amendment names it (L031 lists 'mediation services', L213 'remediation'); 'actor', 'actress', 'voice actor', 'voice-over artist', 'theatre company', 'entertainer' and 'performing artist' score 0 against all 12 templates and fall back to Consulting (:307-308); the 'entertainment' keyword of the Events template does not match 'entertainer'. The 'film production' case is L031/L177's and is credited, not claimed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Money-limit wording (approvalsNote) checked at the pin: discount above 20 percent refused for a non-owner below tier 2 and refund above 500 below tier 3, owner counted as tier 3 (commerce-policy-authority.ts:90), tier set on Settings > Team (team/page.tsx:663), call sites commerce.service.ts:1154, 3395, 3565, 4842, 5644, 5689 and payments-ops.service.ts:194, merged as PR #642. The Non-PHI guard change is not named in either dossier, so nothing there can contradict the new pin.",
+   "fix": "none"
+  }
+ ],
+ "followUpVerdicts": [
+  {
+   "id": "FU-ATLAS-CASTING-BREAKDOWN",
+   "verdict": "PASS",
+   "note": "new against the L091 draft and its L097, L176 and L177 amendments for the performer's own submission and audition log and the grantor-side reminder; overlap with L091 point (5) and L177 point (3) is declared (minor)."
+  },
+  {
+   "id": "FU-ATLAS-INDUSTRY-MATCH-SUBSTRING",
+   "verdict": "PASS",
+   "note": "reproduced by script at the pin with path:line; 'comedian' and the performing-arts titles are in no earlier amendment."
+  },
+  {
+   "id": "FU-ATLAS-PROOF-APPROVAL",
+   "verdict": "not this dossier",
+   "note": "reviewed in the 27-4032.00 review."
+  }
+ ]
+}

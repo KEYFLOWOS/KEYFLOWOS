@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L219",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r2.json",
+  "sha256": "6b5246d070b8b70eea7a176709686788b281600af3c4dd939e4a8b515ed9dc6a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6b5246d070b8b70eea7a176709686788b281600af3c4dd939e4a8b515ed9dc6a"
+ },
+ "priorReview": {
+  "scope": "both L219 dossier reviews (PASS) reviewed followups.json cc22d1df"
+ },
+ "scope": "delta recheck of followups-r2.json only; dossiers unchanged and not re-reviewed",
+ "result": "PASS",
+ "checked": "Hash matched. Key-by-key diff against followups.json: only revision (added), batch (L219 to L219r2) and the checkedAgainst string differ; within checkedAgainst only the draft-file sentence differs (the rest, WORK-LEDGER counts and term results, is identical); rows is empty and amendsDrafts (three amendments) is identical. The relabelled counts reproduce by script: of the 361 followups*.json files matching the glob at the survey start (19:27:41Z), 332 hold at least one rows or amendsDrafts entry and those hold 900 entries; files with none are stated as not counted. The saved index fu.json is in the author's scratch folder and was not read; the reproduction used my own index. Revision field: of L219, r 2, a reason naming the coordinator minor, r1Payload file and sha256 equal to cc22d1df, and changes listing both edits (checkedAgainst and batch/revision), which are the only edits.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Count now reproduces as labelled. The sentence says 'batches after A230 are uncertified precedent', pinned to the survey time; A231 and A232 are certified since, unchanged from the earlier minor.",
+   "fix": "none"
+  }
+ ]
+}
