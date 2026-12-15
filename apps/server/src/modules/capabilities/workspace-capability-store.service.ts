@@ -208,9 +208,32 @@ export class WorkspaceCapabilityStoreService {
     return { businessId, complianceMode, state: nextState };
   }
 
+  private readonly fefoLocks = new Map<string, Promise<unknown>>();
+
+  private runSerializedForBusiness<T>(businessId: string, fn: () => Promise<T>): Promise<T> {
+    const prev = this.fefoLocks.get(businessId) ?? Promise.resolve();
+    const next = prev.then(fn, fn);
+    const cleanup = next.then(
+      () => {
+        if (this.fefoLocks.get(businessId) === cleanup) {
+          this.fefoLocks.delete(businessId);
+        }
+      },
+      () => {
+        if (this.fefoLocks.get(businessId) === cleanup) {
+          this.fefoLocks.delete(businessId);
+        }
+      },
+    );
+    this.fefoLocks.set(businessId, cleanup);
+    return next;
+  }
+
   /**
-   * Atomically allocate and consume stock from persisted workspace inventory lots
-   * in strict FEFO order (quarantining expired lots) and persist remaining balances.
+   * U04 (Defect D-02): Atomically allocate and consume stock from persisted workspace
+   * inventory lots in strict FEFO order inside a serialized transaction guarded by
+   * PostgreSQL `pg_advisory_xact_lock` (and per-tenant in-process queue) so concurrent
+   * allocations never double-allocate or drive balances negative.
    */
   async consumeLotsFefo(
     businessId: string,
@@ -222,35 +245,102 @@ export class WorkspaceCapabilityStoreService {
     expiryAlerts: LotExpiryAlert[];
     updatedLots: InventoryLotRecord[];
   }> {
-    const { state } = await this.getState(businessId);
-    const allocation = allocateLotsFefo(state.inventoryLots, sku, requestedQty, asOf);
-    const deductedByLot = new Map<string, number>();
-    for (const line of allocation.allocations) {
-      deductedByLot.set(line.lotId, (deductedByLot.get(line.lotId) ?? 0) + line.quantityAllocated);
+    if (!Number.isFinite(requestedQty) || requestedQty < 0) {
+      throw new Error('consumeLotsFefo: requestedQty must be a finite non-negative number');
     }
 
-    const updatedLots = state.inventoryLots.map((lot) => {
-      const used = deductedByLot.get(lot.lotId) ?? 0;
-      if (used <= 0) return lot;
-      return {
-        ...lot,
-        quantityAvailable: Math.max(0, lot.quantityAvailable - used),
+    return this.runSerializedForBusiness(businessId, async () => {
+      const executeWithinClient = async (db: {
+        $executeRaw?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>;
+        business: {
+          findUnique: typeof this.prisma.client.business.findUnique;
+          update: typeof this.prisma.client.business.update;
+        };
+      }) => {
+        if (typeof db.$executeRaw === 'function') {
+          const lockKey = `keyflow:fefo:${businessId}`;
+          await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
+        }
+
+        const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(db, businessId);
+        const biz = await db.business.findUnique({
+          where: { id: businessId },
+          select: { complianceData: true },
+        });
+        const prevMeta = asPlainObject(biz?.complianceData);
+        const state = this.normalizeState(prevMeta.capabilityState);
+
+        const allocation = allocateLotsFefo(state.inventoryLots, sku, requestedQty, asOf);
+        const deductedByLot = new Map<string, number>();
+        for (const line of allocation.allocations) {
+          deductedByLot.set(line.lotId, (deductedByLot.get(line.lotId) ?? 0) + line.quantityAllocated);
+        }
+
+        const updatedLots = state.inventoryLots.map((lot) => {
+          const used = deductedByLot.get(lot.lotId) ?? 0;
+          if (used <= 0) return lot;
+          const remaining = lot.quantityAvailable - used;
+          if (remaining < 0) {
+            throw new Error(`FEFO conservation violation on lot ${lot.lotId}: remaining ${remaining} < 0`);
+          }
+          return {
+            ...lot,
+            quantityAvailable: remaining,
+          };
+        });
+
+        if (allocation.allocatedQty > 0) {
+          const patch = { inventoryLots: updatedLots };
+          if (complianceMode === 'NON_PHI_PRACTICE') {
+            this.nonPhiBoundary.assertPayloadAllowed(patch, complianceMode, {
+              businessId,
+              surface: 'reusable_capabilities.consume_fefo',
+            });
+          }
+          const nextState: WorkspaceCapabilityState = {
+            ...state,
+            ...patch,
+            updatedAt: new Date().toISOString(),
+          };
+          await db.business.update({
+            where: { id: businessId },
+            data: {
+              complianceData: {
+                ...prevMeta,
+                capabilityState: nextState,
+              } as never,
+            },
+          });
+        }
+
+        const expiryAlerts = scanLotExpiryAlerts(updatedLots, asOf, {
+          warningDays: 60,
+          criticalDays: 14,
+        });
+        return { allocation, expiryAlerts, updatedLots };
       };
-    });
 
-    if (allocation.allocatedQty > 0) {
-      await this.patchState(
-        businessId,
-        { inventoryLots: updatedLots },
-        'reusable_capabilities.consume_fefo',
-      );
-    }
+      const prismaWithTx = this.prisma.client as unknown as {
+        $transaction?: <R>(
+          fn: (tx: {
+            $executeRaw?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>;
+            business: {
+              findUnique: typeof this.prisma.client.business.findUnique;
+              update: typeof this.prisma.client.business.update;
+            };
+          }) => Promise<R>,
+        ) => Promise<R>;
+        business: {
+          findUnique: typeof this.prisma.client.business.findUnique;
+          update: typeof this.prisma.client.business.update;
+        };
+      };
 
-    const expiryAlerts = scanLotExpiryAlerts(updatedLots, asOf, {
-      warningDays: 60,
-      criticalDays: 14,
+      if (typeof prismaWithTx.$transaction === 'function') {
+        return prismaWithTx.$transaction((tx) => executeWithinClient(tx));
+      }
+      return executeWithinClient(prismaWithTx);
     });
-    return { allocation, expiryAlerts, updatedLots };
   }
 
   /**

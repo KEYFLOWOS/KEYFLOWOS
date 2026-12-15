@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { calculateEoqReorder, forecastHoltLinear } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ownStockRows } from '../../core/inventory/inventory-mode';
 
@@ -198,6 +199,146 @@ export class InventoryRiskService {
           const order = { critical: 0, high: 1, medium: 2, low: 3, none: 4 };
           return order[a.riskLevel] - order[b.riskLevel];
         }),
+    };
+  }
+
+  /**
+   * U04 — Native Engine E05 demand forecast + Wilson EOQ replenishment proposal.
+   * Connects real invoiceItem sales history and live tenant stock levels into
+   * `forecastHoltLinear` + `calculateEoqReorder`, compares against a seasonal-naive
+   * baseline (WAPE), and emits an advisory recommendation (never auto-orders without
+   * owner authorization).
+   */
+  async recommendReplenishment(
+    businessId: string,
+    productId: string,
+    options?: {
+      readonly orderingCost?: number;
+      readonly holdingCostPerUnit?: number;
+      readonly leadTimeDays?: number;
+      readonly serviceLevelZ?: number;
+      readonly lookbackMonths?: number;
+    },
+  ): Promise<{
+    readonly productId: string;
+    readonly productName: string;
+    readonly availableQty: number;
+    readonly monthlyDemandSeries: readonly number[];
+    readonly nextMonthForecast: number;
+    readonly naiveBaselineForecast: number;
+    readonly holtWape: number | null;
+    readonly naiveWape: number | null;
+    readonly economicOrderQuantity: number;
+    readonly safetyStock: number;
+    readonly reorderPoint: number;
+    readonly shouldReorder: boolean;
+    readonly suggestedOrderQty: number;
+    readonly advisoryOnly: true;
+    readonly requiresHumanApproval: true;
+    readonly engine: 'E05';
+    readonly llmCalls: 0;
+  } | null> {
+    const risk = await this.evaluateProduct(productId, businessId);
+    if (!risk) return null;
+
+    const lookbackMonths = Math.min(12, Math.max(3, options?.lookbackMonths ?? 6));
+    const now = new Date();
+    const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - (lookbackMonths - 1), 1));
+
+    const salesItems = await this.db.invoiceItem.findMany({
+      where: {
+        productId,
+        invoice: {
+          businessId,
+          deletedAt: null,
+          status: { in: ['PAID', 'SENT', 'PARTIALLY_PAID', 'OVERDUE'] },
+          createdAt: { gte: start },
+        },
+      },
+      select: { quantity: true, invoice: { select: { createdAt: true } } },
+    });
+
+    const buckets = new Array<number>(lookbackMonths).fill(0);
+    for (const item of salesItems) {
+      const dt = new Date(item.invoice.createdAt);
+      const monthOffset =
+        (dt.getUTCFullYear() - start.getUTCFullYear()) * 12 + (dt.getUTCMonth() - start.getUTCMonth());
+      if (monthOffset >= 0 && monthOffset < lookbackMonths) {
+        buckets[monthOffset] += Math.max(0, Number(item.quantity ?? 0));
+      }
+    }
+
+    const totalDemand = buckets.reduce((a, b) => a + b, 0);
+    const naiveBaselineForecast = buckets[buckets.length - 1] ?? 0;
+
+    let nextMonthForecast = 0;
+    let holtWape: number | null = null;
+    let naiveWape: number | null = null;
+
+    if (totalDemand > 0) {
+      const holt = forecastHoltLinear(buckets, 1);
+      nextMonthForecast = Math.max(0, Number((holt.forecast[0] ?? naiveBaselineForecast).toFixed(2)));
+
+      // Rolling-origin 1-step-ahead WAPE comparator over historical buckets [2..n-1]
+      if (buckets.length >= 3) {
+        let holtAbsErr = 0;
+        let naiveAbsErr = 0;
+        let actualSum = 0;
+        for (let i = 2; i < buckets.length; i++) {
+          const actual = buckets[i];
+          actualSum += actual;
+          const naivePred = buckets[i - 1];
+          const holtStep = forecastHoltLinear(buckets.slice(0, i), 1);
+          const holtPred = Math.max(0, holtStep.forecast[0] ?? naivePred);
+          holtAbsErr += Math.abs(actual - holtPred);
+          naiveAbsErr += Math.abs(actual - naivePred);
+        }
+        if (actualSum > 0) {
+          holtWape = Number((holtAbsErr / actualSum).toFixed(4));
+          naiveWape = Number((naiveAbsErr / actualSum).toFixed(4));
+        }
+      }
+    }
+
+    const avgMonthly = totalDemand / lookbackMonths;
+    const annualDemand = Math.max(0, Math.round(Math.max(nextMonthForecast, avgMonthly) * 12));
+    const mean = avgMonthly;
+    const monthlyVariance =
+      buckets.reduce((acc, v) => acc + (v - mean) ** 2, 0) / Math.max(1, buckets.length);
+    const dailyDemandStdDev = Math.sqrt(monthlyVariance) / Math.sqrt(30);
+
+    const eoq = calculateEoqReorder({
+      annualDemand,
+      orderingCost: Math.max(1, options?.orderingCost ?? 50),
+      holdingCostPerUnit: Math.max(0.01, options?.holdingCostPerUnit ?? 5),
+      leadTimeDays: Math.max(0, options?.leadTimeDays ?? 7),
+      dailyDemandStdDev,
+      serviceLevelZ: options?.serviceLevelZ ?? 1.65,
+    });
+
+    const shouldReorder = annualDemand > 0 && risk.availableQty <= eoq.reorderPoint;
+    const suggestedOrderQty = shouldReorder
+      ? Math.max(eoq.economicOrderQuantity, eoq.reorderPoint - risk.availableQty)
+      : 0;
+
+    return {
+      productId: risk.productId,
+      productName: risk.productName,
+      availableQty: risk.availableQty,
+      monthlyDemandSeries: buckets,
+      nextMonthForecast,
+      naiveBaselineForecast,
+      holtWape,
+      naiveWape,
+      economicOrderQuantity: eoq.economicOrderQuantity,
+      safetyStock: eoq.safetyStock,
+      reorderPoint: eoq.reorderPoint,
+      shouldReorder,
+      suggestedOrderQty,
+      advisoryOnly: true,
+      requiresHumanApproval: true,
+      engine: 'E05',
+      llmCalls: 0,
     };
   }
 }
