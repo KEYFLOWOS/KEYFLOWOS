@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L204",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2161.00-L204.json",
+  "sha256": "b273fcee43794ae4487fe4211055bd589aa9c8cf8768531dd7fd089ab91d06fb"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "7a64c732d16670dc2a0d4a517bfbf5b4d6306f3d2b6db08c80a91ef6f6351e08"
+ },
+ "checked": "47-2161.00 Plasterers and Stucco Masons, hash b273fcee... verified before reading; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 15 tasks (6 Core, 9 Supplemental) with exact text, Task ID, type and IM importance; task_statements rows 14138-14152 and task_ratings IM rows 123993 to 124119 every ninth line, each cite line-checked; the 135 rating rows 123986-124120; the 18 software rows 28959-28976 (13 elements, 6 Hot, 0 In Demand, the 6 chosen tools each matched to its row); description at occupation_data.csv:738; 10 reported titles at 5958-5967; emerging_tasks has no row; the Core-then-Supplemental importance order and all 15 'above N' ranks recomputed. Product: git fetch origin main gave a5c478be0d (not moved, so no cited path changed); every one of 279 path:line cites opened in a git archive of the pin and found inside its file; read the code behind the booking, notes, contact-note, custom-field, calendar, stock, inventory-adjust, plan-limit, quote (accept, 409 quote_accepted, create), expense, bill, Gmail send (to, subject, htmlBody, no attachment), approval filing levels (nine request types), approval decide at operations write, document generator (documents.controller.ts:21, Outputs tab, taxonomy rows 281 and 310), Asset Registry (content write, 30-day reminder), team presets, 'Only their book' and nav cites. Term searches reproduced exactly: 3,274 files; plaster, stucco, trowel, scaffold, mortar and lath all 0; onboarding replay of the twelve template keyword lists gives the author's six results (trades 1.1, cleaning 1.1 for the pool tie, consulting 0 for the rest); Booking model 3858-3899 has 0 lines for group, job, parent, series, project; no booking-module file writes stock (the stock-writer file list is seven files, none in bookings). Scanned all 67 absolute-word sentences by script (only, no, none, nothing, cannot, never, every, all, must, requires) and checked 18 of them against the code or by script, among them: completing a booking takes nothing out of stock; Free warehouses 0 / Flow 3 / KEY Assistant -1 at plans.ts:357, 405, 453; accepted quote cannot be edited; no v1 upload is filed against a contact, booking or quote (the file inputs in apps/web are contact scan and import, expense and payment evidence, logo, avatar, KEY chat, product import, with Capture, Asset library and Content hidden by v1-modules.ts); no attendee in the calendar dialog; nothing requires an approval before an expense or a discount; connect none for every role; Staff preset bookings write, settings/team/ai none, read elsewhere; 'Only their book' at team/page.tsx:615; the nine filing levels. All hold. Ratings both ways: 15 rows = 0 covered, 1 partial (20792), 14 missing, counted by script. 20792 tested against L198r2 11522, L176r2 9295, L113 22952 (all partial, order or purchase named) and L190r2 17765 (missing, no order): consistent. All 14 missing rows follow the certified trade siblings (L198r2 47-2141, L176r2 47-2051, L172r2 47-2021, L161r2 47-3011, L171r2 47-3014, L141r2 47-3012, L138r2 47-2142), and the older partial rows the author names (L060 10715, L086r2 9561, L095r2 17790, L054r2 2938) are named with batch, row and ledger and a reason; each of the 25 cited precedent rows was matched by script to its ledger, payload and status. Reverse check: none of the 15 O*NET tasks names a record, log or schedule (script). No LC-D57 engine, hidden module or 'More' entry is counted (every 'More' sentence read). roleAccess, approvals, ownedEvents, licensing: the generator is used only by the owner and estimator, who hold operations write and settings read; booking. (bookings.service.ts:713, 1939, bridge :32) and quote. (commerce.service.ts:2477-2488, 3443) have emitters; no law, standard, licence or regulator is named and the ttNote is UNVERIFIED. No named person or company; no truncated string (every string end read).",
+ "followupsVerdict": "followups.json verdict: ACCEPT with one minor finding. No new row (rows is empty), so nothing duplicates WORK-LEDGER.json (106 in_flight, 361 follow_ups, 171 owner_queue rows, counted by script; patterns plaster|stucco, odometer|vehicle log|trip log|mileage, light truck|delivery driver|van driver, vehicle, fuel, fleet, courier, driver each find 0 rows) or PROGRAMME-PLAN-001.json (520 items; odometer, vehicle, fleet, fuel, litre 0; 'mileage' 1 = MD-FIELD-TERRITORY-TRAVEL-SERVER). Draft index over 336 followups*.json files (864 entries): '(plaster|stucco)' 0 entries; '(odometer|vehicle log|trip log|log ?book)' 10 (the L041 amendment, L055 METER-READINGS with L084 and L097, L081 CHILDCARE-DAY, L082, L092, L114, L117 and L182 WORK-ORDER), exactly as the author lists; '(light truck|delivery driver|van driver)' 0; ids containing VEHICLE 0. All 28 drafts the dossiers reference exist in the named files. The amendment of L003 FU-ATLAS-EQUIPMENT-REGISTER: the base draft is lean-L003/followups.json (no r2 or r3 exists for L003), with L041, L087 and L096 (r2) amendments. Point (1) (odometer read out and back with date, time and driver, as a reading history on the L055 shape) and point (2) (litres per fill with odometer and the paying expense) are new: L041 holds odometer only as a field, L096 (4) holds fuel and repair cost per unit with no litres, no odometer at fill and no link. Point (3) (the day's pre-use check result and defect found) is already L096 point (3) (pre-use check recorded against the unit and shift, a failed item taking it out of service) plus the L041 defect report, and the amendment text itself says 'from the L096 point (3) check and the L041 defect report': minor, drop it or mark it as a cross-reference. Its product claims reproduce: 'odometer' 0 lines in apps and packages (.ts, .tsx, .prisma, tests excluded, 3,274 files); Expense names project, contact and service (schema.prisma:4967-4969) and has no quantity field (split items hold amount, category, description, tax rate, :4960-4962); the Asset Registry entry holds type, name, provider, URL, identifier, Owner, expiry (asset-registry-panel.tsx:110-118).",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. All 15 O*NET tasks, importances, ranks, tools and counts match the pinned CSVs; lean_check LEAN_OK, lane_check LANE_OK; every one of the 279 path:line cites resolves on a5c478be0d, and origin/main has not moved since the pin. The 15/0/1/14 count reproduces and every status holds under the rating rule, both ways. Statuses of every cited precedent row (25 rows) match the certified payloads.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20792 reasons that working out the materials is missing 'as in L190r2 row 17765', but the closest trade sibling, L198r2 row 11515 (47-2141, calculate amounts of required materials and estimate costs, A213, partial because the quote is the estimate), is not named. The status is the same (partial), so nothing changes, but the half-claim differs from how 11515 treated calculation.",
+   "fix": "Add one clause: 11515 was partial because its task names the cost estimate, which this task does not."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20790 says the site 'signed off with the customer on the job' is not held, while the booking drawer has Capture Client Sign-Off (booking-detail-drawer.tsx:593-619) that stores only a dated note line, and keeps the signature image in page state only (:207, 621-640). The row already says it writes a line into the notes, so the wording is true but reads as contradictory.",
+   "fix": "Say 'a signed-off record kept with the job' or state that the signature picture is not stored."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 20790 and 9887 do not name the older partial siblings L044 row 8069 (sterilize equipment and clean work areas, A059) and L045 rows 7976 and 7979 (spray chemicals; drive a truck with spraying equipment, A060). They are other trades (skin care, pest control), outside the trade siblings the brief lists, and the rows already reconcile L060, L086r2 and L054r2 the same way.",
+   "fix": "Optional: add them to the productGapsNote reconciliation list."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json: ACCEPT. See followupsVerdict.",
+   "fix": "none"
+  }
+ ]
+}

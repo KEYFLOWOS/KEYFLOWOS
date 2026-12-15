@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L204",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2161.00-L204r2.json",
+  "sha256": "c6eff02352aa65ff193039dbd44f8c9633586be78d94b4d1c84504cdc8e673fe"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e1ce7503616164015465dc42d5dcfa21c2bac326d134c119b1d676b29e90609b"
+ },
+ "checked": "47-2161.00 r2: hash c6eff023... verified; lean_check LEAN_OK, lane_check LANE_OK. Script diff of every string against r1 (b273fcee... matches revision.r1Payload): only batch, derivedFrom, timing.r2, notes.priorReview and productGaps 9879, 20790, 20792 and productGapsNote changed, each listed in revision.changes; the O*NET sections, ratings and counts (1 partial, 14 missing) are untouched. Row 20792 names L198r2 11515 (A213, partial on the cost estimate) with a defensible reason; 20790 now says the signature picture is page state only (drawer :207, 621-640) and adds L203r2 8772 (A218, missing in the L203r2 payload); 9879 adds L203r2 8769 (A218, missing); L044 8069 (A059) and L045 7976, 7979 (A060) match their ledger rows (partial). No sentence calls a certified batch in progress.",
+ "followupsVerdict": "followups-r2.json: ACCEPT. rows empty; the EQUIPMENT-REGISTER amendment keeps points (1) odometer out and back and (2) litres per fill; point (3) is now a cross-reference to L096 point (3) and the L041 defect report, not repeated.",
+ "notes": {
+  "priorReview": {
+   "file": "REVIEW-47-2161.00-L204-reviewer-sonnet-L204.json",
+   "sha256": "bca60b723c91eb886b52bd1eaef3b4a7f3050c95aa7521792b7c17b3e5c9ae56",
+   "result": "PASS",
+   "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L204"
+  }
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "PASS. All three r1 minors are repaired as listed; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L204",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-3033.00-L204r2.json",
+  "sha256": "6c7324e1622ca351eefdea30cfd796341b64cd6f6997f2534f19c347350d8334"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e1ce7503616164015465dc42d5dcfa21c2bac326d134c119b1d676b29e90609b"
+ },
+ "checked": "53-3033.00 r2: hash 6c7324e1... verified; lean_check LEAN_OK, lane_check LANE_OK. Script diff against r1 (c24450b9... matches r1Payload): only batch, derivedFrom, timing.r2, notes.holdReview, productGaps 8616, 8617, 8618, 8619, 8624, 8626, 8629, approvals[0] and productGapsNote changed, each in revision.changes; statuses unchanged (2 partial, 11 missing). Each added sibling matched by script to its ledger, payload row and status: L089r2 3164 and 3162 (A104), L083r2 11601 (A098), L092 3005 (A107), L059r2 20671 (A074), L096r2 8602 (A111), L022 5081 (A037), L045 7979, L049 4519, L032 13237, L047 11343, L055 11310 and 11314, L103r2 2377 all partial; L200r2 11671, 11651, 11661 (A215) missing. The reason (older rows, rated partial on the booking, van, expense and stock facts around the act, before the rating rule) is the one accepted for 8626 and is defensible. Receipt wording matches invoices/[id]/page.tsx:294-296, 567, 905 (Print prints the invoice; receipt link only when PAID). Credit-limit wording matches: creditLimit appears in apps/server/src only in the Governance relationship service and types (plus two specs in that module) and nowhere in apps/web/src or schema.prisma. No sentence calls a certified batch in progress.",
+ "followupsVerdict": "followups-r2.json: ACCEPT. rows empty; the EQUIPMENT-REGISTER amendment keeps points (1) odometer out and back and (2) litres per fill; point (3) is now a cross-reference to L096 point (3) and the L041 defect report, not repeated.",
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-53-3033.00-L204-reviewer-sonnet-L204.json",
+   "sha256": "ae818499d0093526ac09754d38c448bea967b109f9fb6f5189a88924275a1cb8",
+   "result": "HOLD",
+   "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L204"
+  }
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "HOLD cleared: rows 8616, 8629, 8619, 8626 (and 8617, 8624) now name the certified siblings with batch, row, ledger and reason; both minors repaired.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The credit-limit sentence says the search finds creditLimit 'in the service and its types only'; the same grep also lists two spec files of that module.",
+   "fix": "Optional: add 'and its tests'."
+  }
+ ]
+}
