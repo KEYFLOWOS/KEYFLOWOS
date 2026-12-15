@@ -1,0 +1,31 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L202",
+  "reviewerModel": "claude-sonnet-5-5",
+  "dossier": "21-1021.00",
+  "batch": "L202r2",
+  "payload": {
+    "file": "LEAN-21-1021.00-L202r2.json",
+    "sha256": "963c767ca920c5534957cccaaeded77645bef9ccbd2d9b4a7de8d69e764093d1"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c3a8277a95235f5993f2a74a377e2f8a13fa98cd18b4f6a7ab00eb0bc236aca4"
+  },
+  "result": "PASS",
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-21-1021.00-L202-reviewer-sonnet-L202.json",
+      "sha256": "347b1f693d5807c1351d8d170c3f633297f789e757727e2a6e55798b31767ce3",
+      "result": "PASS"
+    }
+  },
+  "checked": "Delta recheck of 21-1021.00 r2 only. Hashes of r2 payload and followups-r2 match; r1Payload sha256 matches r1. Script diff r1 to r2: every changed path (derivedFrom, scopeStatement, productGapsNote, batch, timing.r2, product and followUp text of the rows named in revision.changes, revision, notes) maps to revision.changes; no status changed. lean_check LEAN_OK, lane_check LANE_OK. Smart-list filter list now matches contact-lists.tsx:264-272 (status, tags, source, age in days, created after, created before, minimum lead score, minimum revenue). The word 'statutory' no longer appears in any row or in the followups-r2 amendment (replaced by 'public'); remaining 'law/statute' words only deny that any is named. The reader rule is attributed to D-395 (BUILD-MAP-001.md:1400) and OQ-A2-03 to the open note rule for strict-tier businesses (WORK-LEDGER.json:9188), as the sources say. derivedFrom no longer calls certified batches in progress. Counts 0 covered, 3 partial (246, 245, 244), 18 missing by script. followups-r2 changes are wording only, no new rows.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "All r1 minors for this dossier are resolved. No hold.",
+      "fix": "None."
+    }
+  ]
+}

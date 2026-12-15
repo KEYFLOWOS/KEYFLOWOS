@@ -1,0 +1,39 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L202",
+  "reviewerModel": "claude-sonnet-5-5",
+  "dossier": "15-1242.00",
+  "batch": "L202",
+  "payload": {
+    "file": "LEAN-15-1242.00-L202.json",
+    "sha256": "32a1f359abddda07710cf03a08b7b6bb63f4ad7eec684d89a5fa1633a4304c3d"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "779f278538bcec6339f01e8381c95cd1df1a1710ac3dae976db2ce93ed2762e3"
+  },
+  "result": "PASS",
+  "checked": "15-1242.00 Database Administrators only. Hashes match; lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0: all 18 tasks (15 Core, 3 Supplemental) match on text, id, type, IM, order, row cites and 'above N' ranks; 10 listed tool rows plus 288 software rows, 112 Hot, 38 In Demand, 63 elements and the 'other 98 rows in 50 elements' split reproduce; rating-row range, occupation_data line and reported-title lines correct; no emerging_tasks row. Counts 18 rows = 0 covered, 2 partial (1302, 1298), 16 missing by script. All path:line cites resolve at pin a5c478be0d (origin/main unmoved) and the ones read support their claims. Term searches reproduced exactly by script over 3,274 .ts/.tsx/.prisma files (database admin 0, data dictionary 0, maintenance window 0, dba 2 lines/1 file, backup 21 lines/10 files). Onboarding matcher replay for the database phrases matches. Every cited certified-sibling row (L182r2, L196r2, L057r2, L147r2, L173r2, L188r2, L126r2) was checked against the certified payload by ledger sha: occupation and status are as claimed. Roles: owner holds operations write and settings read for the document generator, member uses neither; no role uses it without operations write. ownedEvents is [] so no prefix lacks an emitter. Upload allow-list claim (images, PDF, CSV, Excel, vCard) verified and not written as complete beyond that. No row counts PRs 615/616, none calls a certified batch in review, no example names a child/family/case, no law, regulator, licence or regulated claim (T&T marked UNVERIFIED, no body named). Non-PHI guard described and not counted. Absolute-word sentences extracted by script and the non-boilerplate ones read: held. No truncated strings. Follow-up FU-ATLAS-MAINTENANCE-PLAN: base exists in research/RP-DOSSIER-PURPOSE/followups.json; amendments L018, L071, L087, L092, L131 do not cover client system as covered unit, maintenance window, or backup checks and restore tests; the amendment is new, additive and accurate. referencedNotRedrafted drafts all exist.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 1315 (data dictionary, missing) is reconciled only against L182r2 row 3477 (partial). The certified L198r2 (A213, 15-1232.00) rows 16142 and 16137 rated documenting specifications and reviewing technical design documentation partial although the catalogue has no specification type. The author's reason (no document type named for it; a dictionary is the client's catalogue) is arguable but weaker against L198r2. Row 1314 (reading charts) has a similar weaker point against L198r2 16137.",
+      "fix": "Add L198r2 rows 16142 and 16137 to the reverse check on 1315 and 1314 and say why the rating differs (or align to partial). Not a hold: the reason given is a stated judgement and the status is conservative."
+    },
+    {
+      "severity": "minor",
+      "text": "derivedFrom and sources say L191 and L198 to L201 are in progress. L198 (A213), L199 (A214) and L200 (A215) were certified after the author survey ended (about 15:01Z). The note is stale. Nothing in a row relies on it.",
+      "fix": "Optional: reword to 'in progress at survey time'. No row change."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 1298 follow-up cites L036 FU-ATLAS-DELIVERABLE-REVISION for 'issued to the client by revision'. That draft is about Projects deliverables, which are deferred in v1, so it applies only loosely.",
+      "fix": "Say 'loosely related' or drop the cite."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up verdict: FU-ATLAS-MAINTENANCE-PLAN amendment is new and valid (three points). No new rows are drafted; none needed.",
+      "fix": "None."
+    }
+  ]
+}

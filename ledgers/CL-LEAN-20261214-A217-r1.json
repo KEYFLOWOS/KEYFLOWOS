@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A217-r1",
+  "ledgerSequence": "A217",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L202",
+  "timestampUtc": "2026-12-15T15:34:02Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L202",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1242.00",
+    "21-1021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1242.00",
+      "title": "Database Administrators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L202",
+      "authorBatch": "L202",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-15-1242.00-L202r2.json",
+        "sha256": "280ebad29282ab9c83a11b19e422b04a3a83320a689fc5d147c77aaa6f92d325",
+        "bytes": 75250,
+        "driveFileId": "19I-xn0jJ4n6y8g4mUBvSRPgB_Lybg6Of",
+        "receiptFile": "LEAN-15-1242.00-L202r2-receipt.json",
+        "receiptSha256": "4c5738a955bb436fff1bbfb6acab2de2fa191c90a2adc733cc82235ec5a39aa5",
+        "receiptDriveFileId": "1iA6otsmnclofNRT8Vj0_PJWpgvPt4qLS"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L202",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1242.00-L202r2-reviewer-sonnet-L202.json",
+        "sha256": "dfce107278a66f8fcb7e31607852fd468af27b2e00a6f262c1c4aa7be5b175c4",
+        "branchPath": "reviews/LEAN/REVIEW-15-1242.00-L202r2-reviewer-sonnet-L202.json",
+        "driveFileId": "1mrpBBykMVt9PwE2rKCFYibi3nvO6SiQR",
+        "receiptSha256": "b89b0a396d2bec12d301d7ecdb3f8ffea9fd73dc4b411837e29de784a317a1b5",
+        "receiptDriveFileId": "19vcuB003QRlnYI2R6K4SdNi0RhWiNKku",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.0, research/RP-DOSSIER-PURPOSE/relevance.csv:119), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-15-1242.00-L202.json, sha256 32a1f359abddda07710cf03a08b7b6bb63f4ad7eec684d89a5fa1633a4304c3d, by author-L202, not certified and not uploaded) passed review first time with minors that the coordinator made r2 triggers. Why r2: rows 1315 and 1314 had not been reconciled against certified L198r2 (15-2051.01, A213) rows 16142 and 16137; r2 rates 1315 partial (missing in r1), like 16142 and by the same rule as L182r2 row 3477 (keeping and revising the data definitions as a generated document with versions), and keeps 1314 missing, naming 16137 with the reason it differs; row 1298's follow-up drops L036 FU-ATLAS-DELIVERABLE-REVISION (a deferred Projects deliverable draft) and cites L051 FU-ATLAS-BUSINESS-CORRESPONDENCE point (6); the stale 'in progress' note for L191 and L198 to L200 now says since certified (A207, A213, A214, A216); counts become 0 covered, 3 partial, 15 missing (r1 had 2 partial and 16 missing). Pin unchanged at KEYFLOWOS a5c478be0d (PR #637 merge). Case notes, assessments, safeguarding and health records about a named child or family member are missing under LC-D57c / D-395. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 18 tasks, 15 Core and 3 Supplemental (task_statements.csv:2369-2386). Gaps (from the r2 dossier): 0 covered; 3 partial (1302, 1298, 1315); 15 missing (1299, 1301, 21649, 1305, 21651, 1300, 1303, 21650, 1313, 1306, 1311, 21648, 1309, 1312, 1314). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L202 and batch 'L202r2' (the r1 payload declares the same session and batch 'L202'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 15-1242.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors (rows 1315 and 1314 not reconciled against L198r2 16142 and 16137; row 1298's loose L036 cite; stale 'in progress' note) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: all r1 minors resolved, no hold, no further finding."
+        ],
+        "priorReview": {
+          "file": "REVIEW-15-1242.00-L202-reviewer-sonnet-L202.json",
+          "result": "PASS",
+          "sha256": "1042e445307f52ae9f946da80790f782e8db31cf375d84b34322a76b2b0dbd23",
+          "payloadSha256": "32a1f359abddda07710cf03a08b7b6bb63f4ad7eec684d89a5fa1633a4304c3d",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L202",
+          "branchPath": "reviews/LEAN/REVIEW-15-1242.00-L202-reviewer-sonnet-L202.json",
+          "driveFileId": "16uoIfJx5OdsU6FVJkB2yOLCZXkzMA4i4",
+          "receiptSha256": "7cc7c4bb0e30ca60b0809c20ccdcddafc84194c97a0f4eb06338b79133ed091b",
+          "receiptDriveFileId": "1S0mOYP5C3cY0ULLVN4nBSrU4XbgY_hq0",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1242.00-L202r2-reviewer-sonnet-L202.json",
+          "result": "PASS",
+          "sha256": "dfce107278a66f8fcb7e31607852fd468af27b2e00a6f262c1c4aa7be5b175c4",
+          "payloadSha256": "280ebad29282ab9c83a11b19e422b04a3a83320a689fc5d147c77aaa6f92d325"
+        }
+      }
+    },
+    {
+      "id": "21-1021.00",
+      "title": "Child, Family, and School Social Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L202",
+      "authorBatch": "L202",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-1021.00-L202r2.json",
+        "sha256": "963c767ca920c5534957cccaaeded77645bef9ccbd2d9b4a7de8d69e764093d1",
+        "bytes": 104882,
+        "driveFileId": "1YSvW9UvlNBaao_0Y8341wzyoK3XQwAxg",
+        "receiptFile": "LEAN-21-1021.00-L202r2-receipt.json",
+        "receiptSha256": "0bec826401ee5009d3af41a14350083dcccf0f94ac16c8f9905a4aba38a868b4",
+        "receiptDriveFileId": "1OyUpxzbcDs8C2nu9iZuWdLJPirdU10yv"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L202",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-1021.00-L202r2-reviewer-sonnet-L202.json",
+        "sha256": "3ff4821ef99ae9df567257d6058bd33ef2dda7aab1d4db3187f765c4064e8c70",
+        "branchPath": "reviews/LEAN/REVIEW-21-1021.00-L202r2-reviewer-sonnet-L202.json",
+        "driveFileId": "1PoalrDak8mbRs8EPQ8UMo6c70WC3KlWl",
+        "receiptSha256": "640c63fe71b725e305f4fe204d2cb066a8447784b69c2019ee2a94f6cb985594",
+        "receiptDriveFileId": "1fXDbHll633-exuIOzOsN04t6lFe8iC_l",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 47.9, research/RP-DOSSIER-PURPOSE/relevance.csv:280), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-21-1021.00-L202.json, sha256 25a739193612b99cbab990496a3da90c61724d70bf9f4eeb40728bf09903be12, by author-L202, not certified and not uploaded) passed review first time with minors that the coordinator made r2 triggers. Why r2: the word 'statutory' (rows 251 and 243 and the PUBLIC-BODY-SCOPE amendment), which implied an unsourced law, is replaced by wording on a public authority and labelled author judgement; the smart-list filter wording is completed (status, tags, source, age in days, created after or before, minimum lead score and minimum revenue, contact-lists.tsx:264-272); the reader rule is attributed to D-395's recommended note rule and OQ-A2-03 to the open note rule for strict-tier businesses; the stale 'in progress' note is fixed. No status changed (0 covered, 3 partial, 18 missing). Pin unchanged at KEYFLOWOS a5c478be0d (PR #637 merge). Case notes, assessments, safeguarding and health records about a named child or family member are missing under LC-D57c / D-395; FU-ATLAS-SAFEGUARDING-REPORT-RULE (L193r2, A208) is referenced. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 21 tasks, 12 Core and 9 Supplemental (task_statements.csv:5565-5585). Gaps (from the r2 dossier): 0 covered; 3 partial (246, 245, 244); 18 missing (237, 235, 250, 241, 243, 240, 239, 236, 242, 251, 253, 238, 249, 255, 252, 256, 257, 254). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L202 and batch 'L202r2' (the r1 payload declares the same session and batch 'L202'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 21-1021.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors (stale 'in progress' note; incomplete smart-list filter list; 'statutory' wording; OQ-A2-03 stretched beyond what it says) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: all r1 minors resolved, no hold, no further finding."
+        ],
+        "priorReview": {
+          "file": "REVIEW-21-1021.00-L202-reviewer-sonnet-L202.json",
+          "result": "PASS",
+          "sha256": "347b1f693d5807c1351d8d170c3f633297f789e757727e2a6e55798b31767ce3",
+          "payloadSha256": "25a739193612b99cbab990496a3da90c61724d70bf9f4eeb40728bf09903be12",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L202",
+          "branchPath": "reviews/LEAN/REVIEW-21-1021.00-L202-reviewer-sonnet-L202.json",
+          "driveFileId": "1MHVFhMaK6AmYIDHmALCR-cQhk7ChyWUF",
+          "receiptSha256": "343eaeb904c5e77b5dea6350938cede833326e6aee0cc0bcb1e75d9f720908f0",
+          "receiptDriveFileId": "1PopXnppJqn521KHRyL1lmr-Jl6Chhe73",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-1021.00-L202r2-reviewer-sonnet-L202.json",
+          "result": "PASS",
+          "sha256": "3ff4821ef99ae9df567257d6058bd33ef2dda7aab1d4db3187f765c4064e8c70",
+          "payloadSha256": "963c767ca920c5534957cccaaeded77645bef9ccbd2d9b4a7de8d69e764093d1"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L202-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L202; supersedes followups.json)",
+    "sha256": "c3a8277a95235f5993f2a74a377e2f8a13fa98cd18b4f6a7ab00eb0bc236aca4",
+    "driveFileId": "1ZOLDtVBr-ynXZ9WXZEmm7NYkGSY6MnUc",
+    "receiptSha256": "2a499861dc1c14b62e5d5e0f3f542e88c1d05f341a21f6b9b407f9a361577a35",
+    "receiptDriveFileId": "1PdlSCA7cshlRBH1bcyNb59J_nTlpornR",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. TWO amendments (draft only, not filed): FU-ATLAS-MAINTENANCE-PLAN (a client's database as the covered unit, a maintenance window agreed per system, backup checks and restore tests) and FU-ATLAS-PUBLIC-BODY-SCOPE (L033: adds child protection, foster care and adoption services). r2 changes the wording only: 'statutory' replaced by 'public' and 'the authority's own side' in the PUBLIC-BODY-SCOPE amendment, the L036 FU-ATLAS-DELIVERABLE-REVISION reference replaced by L051 FU-ATLAS-BUSINESS-CORRESPONDENCE, and the checkedAgainst note says L191 and L198 to L200 are certified since indexing. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L202, batch L202r2) supersedes the r1 followups.json (sha256 779f278538bcec6339f01e8381c95cd1df1a1710ac3dae976db2ce93ed2762e3, not uploaded) and is recorded as LEAN-L202-followups.json. Both r2 reviews name followups-r2.json (sha256 c3a8277a95235f5993f2a74a377e2f8a13fa98cd18b4f6a7ab00eb0bc236aca4) as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:119, score 48.0, and :280, score 47.9); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer), each after an r1 PASS whose minors were r2 triggers; each r1 PASS is kept as notes.priorReview. All four reviews (two r1 PASS, two r2 PASS) are kept in reviews/LEAN.",
+    "Authors: every payload and followups file declares author-L202 (r1 batch 'L202', r2 batch 'L202r2'), recorded as found; reviewer reviewer-sonnet-L202 (r1 and r2, claude-sonnet-5-5); recorder recorder-L202 (this session). No session is two of these.",
+    "15-1242.00: 18 tasks (15 Core, 3 Supplemental); 0 covered, 3 partial (1302, 1298, 1315), 15 missing; r2 re-rates row 1315 from missing to partial (consistent with L198r2 16142 and L182r2 3477), keeps 1314 missing and names L198r2 16137 with the reason. 21-1021.00: 21 tasks (12 Core, 9 Supplemental); 0 covered, 3 partial (246, 245, 244), 18 missing; r2 changes wording only, no status changed. Case notes, assessments, safeguarding and health records about a named child or family member are missing under LC-D57c / D-395; FU-ATLAS-SAFEGUARDING-REPORT-RULE (L193r2, A208) is referenced.",
+    "NO new draft follow-up row; TWO amendments (FU-ATLAS-MAINTENANCE-PLAN, FU-ATLAS-PUBLIC-BODY-SCOPE), draft only. followups-r2.json (wording only) supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 15-1242.00 32a1f359abddda07710cf03a08b7b6bb63f4ad7eec684d89a5fa1633a4304c3d, 21-1021.00 25a739193612b99cbab990496a3da90c61724d70bf9f4eeb40728bf09903be12; r1 followups.json 779f278538bcec6339f01e8381c95cd1df1a1710ac3dae976db2ce93ed2762e3. Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 403,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A216-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 405
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

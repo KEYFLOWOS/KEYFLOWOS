@@ -1,0 +1,44 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L202",
+  "reviewerModel": "claude-sonnet-5-5",
+  "dossier": "21-1021.00",
+  "batch": "L202",
+  "payload": {
+    "file": "LEAN-21-1021.00-L202.json",
+    "sha256": "25a739193612b99cbab990496a3da90c61724d70bf9f4eeb40728bf09903be12"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "779f278538bcec6339f01e8381c95cd1df1a1710ac3dae976db2ce93ed2762e3"
+  },
+  "result": "PASS",
+  "checked": "21-1021.00 Child, Family, and School Social Workers only. Hashes match; lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0: all 21 tasks (12 Core, 9 Supplemental) match on text, id, type, IM, order, cites and ranks; the 6 listed software rows (6 Hot, 3 In Demand of 10) match; task dates 08/2018, rating-row range 48341-48529, occupation_data line 280 and reported-title lines 2180-2189 correct. Counts 21 rows = 0 covered, 3 partial (246, 245, 244), 18 missing by script. All path:line cites resolve at the pin and those read support their claims (booking model one contact and one staff member, Compliance page consent list, recordConsent with no web caller, Non-PHI guard facts, booking-completed chain, Do Not Contact scope, Gmail send not checking consent). Term searches reproduced exactly (social work 0, child protect 0, truan 0, caseworker pattern 0, foster 2 lines/1 file being 'fostering', safeguard 5/3, custody 2/2). Onboarding replay: social-work phrases fall back to Consulting, counselling to Retail via 'sell', as stated. Every certified sibling row cited (L101r2, L104r2, L105r2, L114, L116r2, L124r2, L179r2, L193r2, L194r3, L123r2, L125r2, L128r2, L143r2, L147r2, L173r2) matches by ledger sha in occupation and status; partial rows are consistent with siblings and departures are named with batch, row and reason. Roles: no role uses the document generator, so no write-without-operations case. ownedEvents is ['booking.'] and booking.created/confirmed/completed/cancelled/no_show have emitters (bookings.service.ts:691, 713, 735, 760, 1939). Upload claim verified and the list is not written as complete beyond what the code allows. No example names a child, family or abuse case; no law, regulator, licence or regulated claim (T&T UNVERIFIED, no body named). Non-PHI guard described and not counted; no row counts PRs 615/616; no certified batch called in review. Absolute-word sentences read: held. Follow-up FU-ATLAS-PUBLIC-BODY-SCOPE: base L033 exists with 30-odd amendments, none naming foster, adoption or child protection; the new amendment is additive and accurate.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "derivedFrom and sources say L191 and L198 to L201 are in progress. L198 (A213), L199 (A214) and L200 (A215) were certified after the author survey ended (about 15:01Z). The note is stale. Nothing in a row relies on it.",
+      "fix": "Optional: reword to 'in progress at survey time'. No row change."
+    },
+    {
+      "severity": "minor",
+      "text": "The smart-list filter claim ('status, tags, source and age in days', contact-lists.tsx:264-269) omits createdAfter, createdBefore, minLeadScore and minRevenue at lines 270-272 and lacks 'including'.",
+      "fix": "Add 'including' or list the other filters."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 251 and 253 and the PUBLIC-BODY-SCOPE amendment call placement a 'statutory act' of a child protection, foster care or adoption authority. It is labelled author judgement and names no law, so it is not an unsourced law claim, but the word 'statutory' implies one.",
+      "fix": "Use 'public authority's act' instead of 'statutory act'."
+    },
+    {
+      "severity": "minor",
+      "text": "'Who may read a client's notes is open owner question OQ-A2-03' stretches the source: OQ-A2-03 concerns the note rule and review requests, and D-395 holds the reader recommendation.",
+      "fix": "Cite D-395 for the reader recommendation and OQ-A2-03 for the open note rule only."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up verdict: FU-ATLAS-PUBLIC-BODY-SCOPE amendment is new and valid (adds child protection, foster care and adoption). No new rows are drafted; none needed.",
+      "fix": "None."
+    }
+  ]
+}

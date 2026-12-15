@@ -1,0 +1,31 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L202",
+  "reviewerModel": "claude-sonnet-5-5",
+  "dossier": "15-1242.00",
+  "batch": "L202r2",
+  "payload": {
+    "file": "LEAN-15-1242.00-L202r2.json",
+    "sha256": "280ebad29282ab9c83a11b19e422b04a3a83320a689fc5d147c77aaa6f92d325"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "c3a8277a95235f5993f2a74a377e2f8a13fa98cd18b4f6a7ab00eb0bc236aca4"
+  },
+  "result": "PASS",
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-15-1242.00-L202-reviewer-sonnet-L202.json",
+      "sha256": "1042e445307f52ae9f946da80790f782e8db31cf375d84b34322a76b2b0dbd23",
+      "result": "PASS"
+    }
+  },
+  "checked": "Delta recheck of 15-1242.00 r2 only. Hashes of r2 payload and followups-r2 match; r1Payload sha256 matches r1. Script diff r1 to r2: every changed path (derivedFrom, scopeStatement, records[0] and [3], productGapsNote, batch, timing.r2, followUp and product text of rows 1315, 1314, 1298 and cites, revision, notes) maps to revision.changes; no other path changed. lean_check LEAN_OK, lane_check LANE_OK. Row 1315 partial matches certified L198r2 row 16142 (A213, 15-2051.01, partial; payload sha matches ledger) and L182r2 3477; rated on keeping and revising a document, with structured entries and per-edit versions stated missing, consistent with the rating rule. Row 1314 stays missing and names L198r2 16137; that dossier is 15-2051.01 (my r1 wording '15-1232.00' for those rows was my error, the author is right); the reason (charts drawn by another person that no page holds, reading to understand rather than putting a document through review) is defensible. Row 1298 now cites L051 FU-ATLAS-BUSINESS-CORRESPONDENCE point (6), which covers keeping on the contact and sending as an email attachment; the cite applies and the Gmail DTO cite (commerce-actions.dto.ts:117-127) shows no attachment field. derivedFrom no longer calls any certified batch in progress (L201 to L205 only). Counts 0 covered, 3 partial (1302, 1298, 1315), 15 missing by script. followups-r2 differs from followups only in batch label, referencedNotRedrafted[4] (L036 to L051), checkedAgainst, and wording in the dossier-21 note.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "All r1 minors for this dossier are resolved. No hold.",
+      "fix": "None."
+    }
+  ]
+}
