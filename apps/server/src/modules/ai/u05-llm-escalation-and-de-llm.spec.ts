@@ -38,7 +38,8 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
     it('ModelGatewayService.complete refuses DETERMINISTIC_ONLY operationId before any provider call', async () => {
       const prismaStub = { client: {} } as unknown as ConstructorParameters<typeof ModelGatewayService>[0];
       const costStub = {} as unknown as ConstructorParameters<typeof ModelGatewayService>[1];
-      const gateway = new ModelGatewayService(prismaStub, costStub);
+      const langfuseStub = {} as unknown as ConstructorParameters<typeof ModelGatewayService>[2];
+      const gateway = new ModelGatewayService(prismaStub, costStub, langfuseStub);
 
       await expect(
         gateway.complete({
@@ -54,7 +55,8 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
       process.env.LLM_DISABLED = '1';
       const prismaStub = { client: {} } as unknown as ConstructorParameters<typeof ModelGatewayService>[0];
       const costStub = {} as unknown as ConstructorParameters<typeof ModelGatewayService>[1];
-      const gateway = new ModelGatewayService(prismaStub, costStub);
+      const langfuseStub = {} as unknown as ConstructorParameters<typeof ModelGatewayService>[2];
+      const gateway = new ModelGatewayService(prismaStub, costStub, langfuseStub);
 
       await expect(
         gateway.complete({
@@ -123,11 +125,9 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
       } as unknown as ConstructorParameters<typeof BookingsAiService>[0];
 
       const aiUsageSpy = { callAi: vi.fn() };
-      const bookingsStub = {} as unknown as ConstructorParameters<typeof BookingsAiService>[2];
       const svc = new BookingsAiService(
         prismaStub,
         aiUsageSpy as unknown as ConstructorParameters<typeof BookingsAiService>[1],
-        bookingsStub,
       );
 
       const sched = await svc.scheduleOptimizer('biz_1');
