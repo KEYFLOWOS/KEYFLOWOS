@@ -19,6 +19,7 @@ import { CommerceStatsService } from './commerce-stats.service';
 import { CREDITED_STATUSES, InvoiceWorkflowService, InvoiceStatus, appliedCreditsOf, balanceOfStoredRows, computeBalance, creditAwareBalance, isCreditAwareShareableInvoiceStatus, isLegalTransition, ownTenantPayments, roundMoney } from './invoice-workflow.service';
 import { visibleVatNumber } from './invoice-email.types';
 import { computeDocumentAmounts, fromCents, lineAmount, moneyEquals, overpaidMoney, remainingMoney, subtractMoney, sumMoney, toCents } from './money';
+import { assertDiscountAuthorizedByPolicy, assertRefundAuthorizedByPolicy } from './commerce-policy-authority';
 import { computeServiceDeposit as computeServiceDepositRule } from './service-deposit';
 import { CatalogService } from '../catalog/catalog.service';
 import { PublicEventsService } from '../public-events/public-events.service';
@@ -1148,6 +1149,15 @@ export class CommerceService {
       total: calculated.total,
       discountType: input.discountType,
       discountValue: input.discountValue,
+    });
+    // U03 (Engine E03): enforce server-authoritative discount policy ceiling.
+    await assertDiscountAuthorizedByPolicy(this.prisma.client, {
+      businessId: input.businessId,
+      actorUserId: input.actorUserId,
+      discountType: input.discountType,
+      discountValue: input.discountValue,
+      subtotal: calculated.subtotal,
+      discountAmount,
     });
     // V1-37 (D-13): the business currency unless one is named; checked before any write.
     const currency = await this.documentCurrency(input.businessId, input.currency);
@@ -3381,6 +3391,15 @@ export class CommerceService {
     });
     const { subtotal, taxAmount, discountAmount, total } = amounts;
     this.assertQuoteAmounts(subtotal, total);
+    // U03 (Engine E03): enforce server-authoritative discount policy ceiling.
+    await assertDiscountAuthorizedByPolicy(this.prisma.client, {
+      businessId: input.businessId,
+      actorUserId: input.actorUserId,
+      discountType: input.discountType === 'FIXED' ? 'FIXED' : 'PERCENT',
+      discountValue,
+      subtotal,
+      discountAmount,
+    });
     // V1-37 (D-13): the business currency unless one is named; checked before any write.
     const currency = await this.documentCurrency(input.businessId, input.currency);
 
@@ -3541,6 +3560,17 @@ export class CommerceService {
       discountValue,
     });
     this.assertQuoteAmounts(subtotal, total);
+    if (input.discountType !== undefined || input.discountValue !== undefined) {
+      // U03 (Engine E03): enforce server-authoritative discount policy ceiling on discount edits.
+      await assertDiscountAuthorizedByPolicy(this.prisma.client, {
+        businessId: input.businessId,
+        actorUserId: input.actorUserId,
+        discountType: discountType === 'FIXED' ? 'FIXED' : 'PERCENT',
+        discountValue,
+        subtotal,
+        discountAmount,
+      });
+    }
 
     updateData.subtotal = subtotal;
     updateData.taxRate = taxRate;
@@ -4807,6 +4837,14 @@ export class CommerceService {
         );
       }
       const refundable = amount ?? left.amount;
+      // U03 (Engine E03): enforce server-authoritative refund policy inside the
+      // locked transaction before creating the reversal payment or ledger entries.
+      await assertRefundAuthorizedByPolicy(txClient, {
+        businessId,
+        actorId,
+        amount: refundable,
+        allowApiGatewayBookkeeping: options?.allowApiGatewayBookkeeping,
+      });
       const created = await tx.payment.create({
         data: {
           amount: subtractMoney(0, refundable),
@@ -5601,6 +5639,17 @@ export class CommerceService {
         // R0-27 review (ST-27-3): the same amount rules as create, checked before
         // the existing items are deleted, so a refused edit writes nothing.
         this.assertInvoiceAmounts({ subtotal, total, discountType, discountValue });
+        if (input.discountType !== undefined || input.discountValue !== undefined) {
+          // U03 (Engine E03): enforce server-authoritative discount policy ceiling.
+          await assertDiscountAuthorizedByPolicy(txClient, {
+            businessId: input.businessId,
+            actorUserId: input.actorUserId ?? options.initiatedBy ?? actorId,
+            discountType,
+            discountValue,
+            subtotal,
+            discountAmount,
+          });
+        }
         // W3-D89-OVERPAID-EDIT (D-89): nor below the money it holds.
         await CommerceService.assertTotalCoversHeldMoney(txClient, current, total);
         await tx.invoiceItem.deleteMany({ where: { invoiceId: input.invoiceId } });
@@ -5635,6 +5684,17 @@ export class CommerceService {
         });
         // R0-27 review (ST-27-3): a FIXED discount above the stored subtotal is refused.
         this.assertInvoiceAmounts({ subtotal, total, discountType, discountValue });
+        if (input.discountType !== undefined || input.discountValue !== undefined) {
+          // U03 (Engine E03): enforce server-authoritative discount policy ceiling.
+          await assertDiscountAuthorizedByPolicy(txClient, {
+            businessId: input.businessId,
+            actorUserId: input.actorUserId ?? options.initiatedBy ?? actorId,
+            discountType,
+            discountValue,
+            subtotal,
+            discountAmount,
+          });
+        }
         // W3-D89-OVERPAID-EDIT (D-89): nor a total below the money it holds.
         await CommerceService.assertTotalCoversHeldMoney(txClient, current, total);
         updateData.subtotal = subtotal;
