@@ -260,7 +260,8 @@
   "CL-LEAN-20261214-A229-r1.json",
   "CL-LEAN-20261214-A230-r1.json",
   "CL-LEAN-20261214-A231-r1.json",
-  "CL-LEAN-20261214-A232-r1.json"
+  "CL-LEAN-20261214-A232-r1.json",
+  "CL-LEAN-20261214-A233-r1.json"
  ],
  "baseline": {
   "canonical": 131,
@@ -446,9 +447,9 @@
  },
  "v1_leanCertified": {
   "standard": "LC-D52a lean dossier (tools/lean_check.py) + one independent review; separate from breadth and depth",
-  "covered": 435,
+  "covered": 437,
   "denominator": 2211,
-  "percent": 19.6744
+  "percent": 19.7648
  },
  "v3_withCatalogues": "NOT_COUNTED (needs D5 delta dossiers + a passing second key)",
  "checks": {
@@ -2530,6 +2531,14 @@
    "admitted": 0,
    "reversed": 0,
    "declaredAfter": 705
+  },
+  {
+   "file": "CL-LEAN-20261214-A233-r1.json",
+   "before": 705,
+   "after": 705,
+   "admitted": 0,
+   "reversed": 0,
+   "declaredAfter": 705
   }
  ],
  "admittedIds": [
@@ -3315,6 +3324,7 @@
   "13-1131.00",
   "13-1151.00",
   "13-1161.00",
+  "13-1161.01",
   "13-1199.05",
   "13-1199.06",
   "13-2011.00",
@@ -3688,7 +3698,8 @@
   "53-6021.00",
   "53-6031.00",
   "53-6041.00",
-  "53-6061.00"
+  "53-6061.00",
+  "53-7021.00"
  ],
  "limits": [
   "The 134 baseline records are carried as a count; since LC-D16a their IDs are in this manifest, so a later admission of a baseline ID is rejected (BASELINE_DUPLICATE). Their reversal still needs ChatGPT's original ledger entries.",

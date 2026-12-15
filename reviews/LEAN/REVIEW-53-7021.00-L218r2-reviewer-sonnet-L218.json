@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L218",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7021.00-L218r2.json",
+  "sha256": "f4946c183bdc4b97aa0f9e4e3ec1edefd1b92a453b05c484551a406570915497"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "29c028cd550ab9bb3f3f468a6f70d21e48289c9caa6f3c27f2dc4741823fa5f3"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 against r1. Payload and followups-r2 hashes match the message; lean_check LEAN_OK and lane_check LANE_OK on r2; origin/main still fe0e6a6091. Diffed every changed field of r2 against r1 by script. 53-7021.00: the only payload change in productGaps row 24062 is L149 to L149r2 (the label that I flagged); notes.priorReview carries the r1 review file with its sha256 5dc692a6..., r1 payload hash e0f50f1f..., and revision.r1Payload matches; revision.changes lists the label fix and the added revision, priorReview and timing, which is the full diff. No other text changed. Follow-ups: EQUIPMENT-REGISTER point (4) dropped and replaced by a pointer to L096 point (4) and L204r2 point (2) (lean-L096 and lean-L204 followups-r2.json exist); PERMIT-TO-WORK point (1) now reads the L111 locate (lean-L111/followups.json exists); followups-r2 revision.changes names both and nothing else changed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors that r2 set out to fix are fixed; nothing new is wrong in the changed text.",
+   "fix": "none"
+  }
+ ]
+}

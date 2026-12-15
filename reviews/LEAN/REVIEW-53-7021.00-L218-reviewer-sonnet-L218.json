@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L218",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-7021.00-L218.json",
+  "sha256": "e0f50f1fd316f5baf9ad957f00f5557f5ade31bc588431017081a9eeb524601b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "529bb122515ff62b1b26abb656dc4a0a4a9a63a1a971df9786fd382472e19d36"
+ },
+ "result": "PASS",
+ "checked": "Hashes of both payloads and followups.json matched the brief. lean_check with the pinned O*NET folder printed LEAN_OK on both payloads and lane_check LANE_OK. origin/main after 'git fetch origin main' is fe0e6a6091f3078f68183678168d5bb61c56dd56 (the author's pin), so no cited path moved; every cite read from a git archive of that commit. 53-7021.00 Crane and Tower Operators: (a) O*NET by script against the pinned CSVs: 11 tasks at task_statements.csv:18625-18635 (8 Core, 3 Supplemental), every statement, type, IM value, both row numbers, the 'above N' ranks (ties included), 6 software rows 31690-31695, 4 tools chosen, Hot Technology 4 and In Demand 0, occupation_data.csv:983, emerging_tasks 0 rows, relevance.csv:983 (score 43.2, tier B) and lane allocation :197. (b) Status counts 0 covered, 0 partial, 11 missing match the expected counts and the rating rule. Every sibling row named with its ledger (about 45 rows, from the CL-LEAN ledgers on atlas-coordination b5d7feeda3) was read from the certified payload by sha256: each 'rated like' row is missing (L140r2 9851-9860, L161r2 23482, L186r2 8573, L200r2, L214r2, L169r2 23509, L204r2 8620 and others) and each 'differs from' row is partial (L092, L059r2, L083r2, L088r2, L069r2, L111 and others), so no departure is unnamed. (c) Search counts reproduced exactly by my own script over the same 3,273 files: crane 0, outrigg 0, rigging 0, wire.?rope 0, load chart 0, lift plan 0, signall?er 0, banksman 0, ground bearing 0, hoist 1 line in 1 file (apps/server/vitest.unit.config.ts:68); a wider grep of apps, packages and docs for crane, rigging, outrigger and wire rope found nothing. (d) 72 path:line cites resolved to existing lines; read in full: bookings.controller.ts:170-179 and 204-207, booking-form.tsx:245, schema.prisma Booking 3858-3886, BusinessAsset 839-856 (status ACTIVE, PENDING, EXPIRED, ARCHIVED), business-assets controller and the 30-day reminder (service.ts:71-80), asset-registry-panel.tsx:31-42 and 110-118, business-genome-tab.tsx, profile/page.tsx:74-77, documents.controller.ts:21 (operations write), document-taxonomy.ts lines 224, 281, 296, 302, DocumentInstance 7016-7050 (no contact or job field), expenses and bills controllers, expense model 4932-4969, create-note.dto.ts:6 (10,000), plans.ts:357 (Free warehouses 0), marketplace.service.ts:3192-3195, bookings page.tsx:196-221, nav-config.ts:219-223, 279, 282, 338, team/page.tsx:113-126 and 615, approval-request.service.ts:15-25 and 105-121 (nine types; Expense and PO at expenses write; Quote Discount and Refund at revenue write; Content Delivery at content write; Task Completion, Evidence Verification, Time Off and General at operations write), approval.controller.ts:134-135, commerce-policy-authority.ts and policy-engine.ts (discount over 20% escalates to tier 2, refund over 500 to tier 3 for a non-owner; owner counts as tier 3; verified at the new pin), authority-matrix.types.ts:95-101, autonomy and AI settings labels, trinidad-compliance-rules.ts:60-67. (e) v1-modules.ts: Fixed assets 306-313, Projects 512-530, Time tracking 235-242, Procurement 658-674 are deferred and none is counted as coverage; the Asset Registry, the document generator and Bookings are not hidden. (f) ownedEvents 'booking.' has real emitters (bookings.service.ts:720 and 1945) and is forwarded by the flow bridge (:32); 'expense.' and 'invoice.' are correctly left unlisted. (g) roleAccess: the document generator is used only by the owner and office role, which holds operations write and settings read; the crane operator role does not use it. (h) No law, standard, licence or regulator is named for cranes, lifting, rigging or operators; the T&T note and licensing are UNVERIFIED and say so; the two 'regulated' hits are 'the owner has not ruled whether ... is regulated' and the regulatedIndustry product flag. No real person or company is named. (i) Absolute-word sentences: read 59 sentences containing only, no, none, nothing, never, neither, nor, without or 'not held' by script (abs53) and checked 24 of them against code; none is contradicted. (j) Both L218 amendments checked for novelty against every followups*.json (see findings).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 11 O*NET tasks and values, 11 missing statuses, every sibling-row status the dossier cites, 72 cites, the term-search counts (3,273 files; hoist 1 line in 1 file), approvals filing levels, the Asset Registry, document generator and booking facts, the two fe0e6a6091 changes (discount over 20% and refund over 500 for a non-owner below Max Approval Tier 2 and 3 on Settings > Team; the Non-PHI guard now fails closed, which this dossier does not touch), ownedEvents and licensing. Hidden-module treatment is right: none of Fixed assets, Projects, Time tracking or Procurement is counted.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-EQUIPMENT-REGISTER amendment point (4), a part's purchase linked to the expense that paid for it, is not new: L096 point (4) already proposes repair and fuel cost per unit (an expense names a project, contact or service and no asset, schema.prisma:4967-4969) and L204r2 point (2) links the expense that paid a fill. Row 10770's own followUp already points at L096 for repair cost per unit, so the dossier cites the same gap twice. Points (1) to (3) are new at the part-of-a-unit level, but (2) and (3) have the shape of the L087 test record and the L216r2 'failed item withdrawn' point; the amendment names L087 but not L216r2 or L084 or L175.",
+   "fix": "Drop point (4) or say it reuses L096 point (4); say that points (2) and (3) reuse the L087 and L216r2 test-record shape for a part of a unit."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-PERMIT-TO-WORK amendment point (1) lists 'nearby excavations, trenches or known buried services or voids' in the standing-position check. The L111 amendment already holds an excavation type and a locate of buried services. The purpose here differs (does the ground bear the crane) and point (2) outrigger and mat set-up is new, but the amendment does not say whether the buried-service item reuses the L111 locate.",
+   "fix": "Add one clause that the buried-service item reads the L111 locate where one exists and is not a second record."
+  },
+  {
+   "severity": "minor",
+   "text": "The 'around it' context for rows 10768, 10775 and 24062 describes the booking as naming the operator and holds the crane only in notes. A Service with no staff member is itself a bookable resource with an overlap check, from the public booking pages only (bookings.service.ts:1366-1373 area; the in-app form requires a staff member, booking-form.tsx:245). A crane-hire Service per crane would be bookable that way. No claim says a crane cannot be booked, and every status stays missing, so nothing changes.",
+   "fix": "Optional: one clause that a crane can be modelled as a Service with no staff member, public booking pages only."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 24062 names 'L149 row 8255 (CL-LEAN-20261212-A164-r1.json)'; the payload that ledger certifies is LEAN-...-L149r2.json. The row, status and ledger are right; only the batch label lacks r2.",
+   "fix": "Write L149r2."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. FU-ATLAS-PERMIT-TO-WORK amendment (ground at the crane's standing position, outrigger or crawler set-up with mats or blocking): NEW. A script search of all 361 followups*.json under /home/user/work/lean-L*/ (L218 excluded) finds 0 hits for 'outrigg', 0 for 'ground (bearing|stabil|condition)', 0 for 'standing position'; L131 (lift plan) carries load, crane, radius, rigging, signaller, exclusion zone and weather limit but no ground or set-up; L111 is an excavation and buried-service locate type for digging, a different act. FU-ATLAS-EQUIPMENT-REGISTER amendment (wire ropes and wearing parts as parts of the unit, inspection findings against a business-set discard criterion): points (1) to (3) are NEW at the part-of-a-unit level (0 hits for 'wire rope' and for whole-word 'rope' across the 361 files); L097 point (1) is major components replaced with serial, L041 is the unit defect report, L087 and L216r2 are instrument and protective-kit test records. Point (4), a part's purchase linked to the expense that paid for it, restates L096 point (4) (repair cost per unit, expense names no asset) and L204r2 point (2) (the expense that paid a fill). WORK-LEDGER at fe0e6a6091 (106 in_flight, 361 follow_ups, 171 owner_queue) has no row for crane, lifting, rigging, outrigger, wire rope, seo, utm, keyword, traffic source, referrer or ad spend (reproduced by script). No new row is drafted: both occupations' gaps are held by named existing drafts or by D-152 (v1-modules.ts header and KEY-AUDIT-2026-11-30.md:152 say D-152 is the v1 module hide list).",
+   "fix": "none"
+  }
+ ]
+}

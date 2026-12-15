@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L218",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1161.01-L218r2.json",
+  "sha256": "3b16624be697882d3da33be6b038fd21dbf096baf6c71011f7cb324d4f3d7ac7"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "29c028cd550ab9bb3f3f468a6f70d21e48289c9caa6f3c27f2dc4741823fa5f3"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r2 against r1. Payload and followups-r2 hashes match the message; lean_check LEAN_OK and lane_check LANE_OK on r2; origin/main still fe0e6a6091. Diffed every changed field of r2 against r1 by script. 13-1161.01: (a) coreDutiesSelectionNote now says Core-only by task type; 16174 at 3.42 above Core 16193 at 3.39 and 16184 at 3.10 equal to 16185 are true to task_ratings. (b) Row 16193 and the new siblingCheck name L140r2 row 2831 (missing, A155) with a sound reason; status partial unchanged. (c) The Attribution panel sentence in rows 20326, 16192, 16187 and in the Marketing results by channel record (new field, basis) read against fe0e6a6091: attribution-editor.tsx:26-35 sources list; PATCH revenue-attributions at revenue write (leverage.controller.ts:58-59); revenue-reporting.service.ts:552-566 selects campaign, contact source, booking staff and not the attribution table; :351-361 reads it for staff revenue per hour; summarizeBySource (revenue-attribution.service.ts:318) is called only from a test mock; all true. Statuses unchanged. revision.changes (5 entries) attributes each change to its finding and is complete against the diff. Follow-ups: EQUIPMENT-REGISTER point (4) dropped and replaced by a pointer to L096 point (4) and L204r2 point (2) (lean-L096 and lean-L204 followups-r2.json exist); PERMIT-TO-WORK point (1) now reads the L111 locate (lean-L111/followups.json exists); followups-r2 revision.changes names both and nothing else changed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors that r2 set out to fix are fixed; nothing new is wrong in the changed text.",
+   "fix": "none"
+  }
+ ]
+}
