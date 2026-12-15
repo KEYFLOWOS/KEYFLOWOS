@@ -3,8 +3,9 @@
  *
  * Binds `evaluatePolicy(DISCOUNT_AND_REFUND_POLICY, ...)` from `@keyflow/shared` directly
  * inside native Commerce and Payments mutation boundaries using SERVER-LOADED actor roles
- * and approval tiers from PostgreSQL (`Business.ownerId`, `Membership.role`,
- * `Membership.maxApprovalTier`).
+ * and approval tiers from PostgreSQL (`Membership.role`, `Membership.maxApprovalTier`).
+ * Per Living Constitution D-104 (`W10-OWNER-MEMBERSHIP`), business ownership is verified
+ * strictly through `Membership` (`role === 'OWNER'`), never through `Business.ownerId`.
  *
  * Security invariants:
  *  - Caller/DTO role claims are NEVER accepted as inputs.
@@ -24,12 +25,6 @@ import {
 import { isSystemActor, KEY_SYSTEM_ACTOR_ID } from '../../core/auth/system-actor';
 
 export interface PolicyAuthorityDbClient {
-  business?: {
-    findUnique: (args: {
-      where: { id: string };
-      select: { ownerId: true };
-    }) => Promise<{ ownerId: string | null } | null>;
-  };
   membership?: {
     findUnique: (args: {
       where: { userId_businessId: { userId: string; businessId: string } };
@@ -62,7 +57,7 @@ function normalizeRole(raw: string | null | undefined): AuthoritativeActorFacts[
 
 /**
  * Resolve the actor's authoritative role and server-stored approval tier directly
- * from `Business.ownerId` and `Membership` — never from request body/DTO claims.
+ * from `Membership` (D-104) — never from request body/DTO claims or `Business.ownerId`.
  * Fails closed (`ForbiddenException`) if the authority lookup throws.
  */
 export async function resolveAuthoritativeActorRole(
@@ -73,37 +68,26 @@ export async function resolveAuthoritativeActorRole(
   if (!businessId || !actorId) {
     return { actorId: actorId || '', role: 'UNKNOWN', maxApprovalTier: 0 };
   }
-  if (!client?.business?.findUnique || !client?.membership?.findUnique) {
+  if (!client?.membership?.findUnique) {
     throw new ForbiddenException({
       code: 'POLICY_AUTHORITY_UNAVAILABLE',
       message: 'Unable to verify actor policy authority (fail-closed)',
     });
   }
   try {
-    const [business, membership] = await Promise.all([
-      client.business.findUnique({
-        where: { id: businessId },
-        select: { ownerId: true },
-      }),
-      client.membership.findUnique({
-        where: { userId_businessId: { userId: actorId, businessId } },
-        select: { role: true, maxApprovalTier: true },
-      }),
-    ]);
-    if (business?.ownerId && business.ownerId === actorId) {
-      return {
-        actorId,
-        role: 'OWNER',
-        maxApprovalTier: Math.max(membership?.maxApprovalTier ?? 0, 3),
-      };
-    }
+    const membership = await client.membership.findUnique({
+      where: { userId_businessId: { userId: actorId, businessId } },
+      select: { role: true, maxApprovalTier: true },
+    });
     if (!membership) {
       return { actorId, role: 'UNKNOWN', maxApprovalTier: 0 };
     }
+    const role = normalizeRole(membership.role);
+    const storedTier = typeof membership.maxApprovalTier === 'number' ? membership.maxApprovalTier : 0;
     return {
       actorId,
-      role: normalizeRole(membership.role),
-      maxApprovalTier: typeof membership.maxApprovalTier === 'number' ? membership.maxApprovalTier : 0,
+      role,
+      maxApprovalTier: role === 'OWNER' ? Math.max(storedTier, 3) : storedTier,
     };
   } catch (err: unknown) {
     if (err instanceof ForbiddenException) throw err;

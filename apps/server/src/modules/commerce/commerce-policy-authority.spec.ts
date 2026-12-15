@@ -14,11 +14,6 @@ function makeDb(opts: {
   throwOnLookup?: boolean;
 }): PolicyAuthorityDbClient {
   return {
-    business: {
-      findUnique: opts.throwOnLookup
-        ? vi.fn().mockRejectedValue(new Error('DB connection lost'))
-        : vi.fn().mockResolvedValue(opts.ownerId !== undefined ? { ownerId: opts.ownerId } : null),
-    },
     membership: {
       findUnique: opts.throwOnLookup
         ? vi.fn().mockRejectedValue(new Error('DB connection lost'))
@@ -28,17 +23,17 @@ function makeDb(opts: {
 }
 
 describe('U03: CommercePolicyAuthority (Engine E03 DISCOUNT_AND_REFUND_POLICY)', () => {
-  describe('resolveAuthoritativeActorRole (server facts only, fail-closed)', () => {
-    it('identifies business owner from Business.ownerId even without explicit membership row', async () => {
-      const db = makeDb({ ownerId: 'user_owner', membership: null });
+  describe('resolveAuthoritativeActorRole (server facts only, D-104 Membership-only, fail-closed)', () => {
+    it('identifies business owner strictly from Membership.role === OWNER with tier >= 3', async () => {
+      const db = makeDb({ membership: { role: 'OWNER', maxApprovalTier: 0 } });
       const facts = await resolveAuthoritativeActorRole(db, 'biz_1', 'user_owner');
       expect(facts.role).toBe('OWNER');
       expect(facts.maxApprovalTier).toBeGreaterThanOrEqual(3);
     });
 
-    it('returns UNKNOWN for non-members (cross-tenant / unauthorized actor)', async () => {
+    it('returns UNKNOWN for non-members (D-104: never admits missing Membership)', async () => {
       const db = makeDb({ ownerId: 'user_owner', membership: null });
-      const facts = await resolveAuthoritativeActorRole(db, 'biz_1', 'user_outsider');
+      const facts = await resolveAuthoritativeActorRole(db, 'biz_1', 'user_owner');
       expect(facts.role).toBe('UNKNOWN');
       expect(facts.maxApprovalTier).toBe(0);
     });
