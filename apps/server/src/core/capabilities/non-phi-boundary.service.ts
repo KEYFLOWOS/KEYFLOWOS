@@ -39,16 +39,22 @@ export class NonPhiBoundaryService {
     archetypePackId?: string | null,
     explicitMode?: WorkspaceComplianceMode | null,
   ): WorkspaceComplianceMode {
-    if (explicitMode === 'NON_PHI_PRACTICE' || explicitMode === 'STANDARD') {
-      return explicitMode;
+    if (explicitMode === 'NON_PHI_PRACTICE') {
+      return 'NON_PHI_PRACTICE';
     }
     if (archetypePackId) {
       const normalized = archetypePackId.trim().toLowerCase();
       const pack = getIndustryArchetypePack(normalized);
-      if (pack) return pack.complianceMode;
+      if (pack?.complianceMode === 'NON_PHI_PRACTICE') {
+        return 'NON_PHI_PRACTICE';
+      }
       if (NON_PHI_ARCHETYPE_KEYWORDS.has(normalized)) {
         return 'NON_PHI_PRACTICE';
       }
+      if (pack) return pack.complianceMode;
+    }
+    if (explicitMode === 'STANDARD') {
+      return 'STANDARD';
     }
     return 'STANDARD';
   }
@@ -56,6 +62,10 @@ export class NonPhiBoundaryService {
   /**
    * Resolve a business's active compliance mode directly from `Business.complianceData`
    * and `Business.archetype` without requiring any schema migration.
+   *
+   * U06 (Defect D-01): Fails CLOSED to `NON_PHI_PRACTICE` whenever tenant context,
+   * lookup client, business row, or database resolution fails — never silently
+   * downgrades a restricted workspace to `STANDARD`.
    */
   async resolveBusinessComplianceMode(
     prismaClient: unknown,
@@ -63,14 +73,14 @@ export class NonPhiBoundaryService {
   ): Promise<WorkspaceComplianceMode> {
     const client = prismaClient as BusinessComplianceLookup | null | undefined;
     if (!businessId || typeof client?.business?.findUnique !== 'function') {
-      return 'STANDARD';
+      return 'NON_PHI_PRACTICE';
     }
     try {
       const row = await client.business.findUnique({
         where: { id: businessId },
         select: { archetype: true, complianceData: true },
       });
-      if (!row) return 'STANDARD';
+      if (!row) return 'NON_PHI_PRACTICE';
       const meta =
         row.complianceData && typeof row.complianceData === 'object' && !Array.isArray(row.complianceData)
           ? (row.complianceData as Record<string, unknown>)
@@ -86,9 +96,9 @@ export class NonPhiBoundaryService {
       return this.resolveComplianceMode(packId, explicit);
     } catch (err: unknown) {
       this.logger.warn(
-        `[non-phi-guard] Business compliance lookup failed for ${businessId}: ${err instanceof Error ? err.message : String(err)}`,
+        `[non-phi-guard] Business compliance lookup failed for ${businessId} (failing CLOSED to NON_PHI_PRACTICE): ${err instanceof Error ? err.message : String(err)}`,
       );
-      return 'STANDARD';
+      return 'NON_PHI_PRACTICE';
     }
   }
 
