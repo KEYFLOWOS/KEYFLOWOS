@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T20:43:48Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 654,
+  "prTitle": "feat(b08): GBP reputation ops, bounded short-video render bridge & research surveillance",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/654",
+  "baseRefName": "main",
+  "headRefName": "b08/gbp-video-research-engines",
+  "headRefOid": "24343e2d4f759bc3984c92940c4dc675a1fd3d4d",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
