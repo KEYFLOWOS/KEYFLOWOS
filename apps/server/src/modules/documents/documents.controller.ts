@@ -165,8 +165,9 @@ export class DocumentsController {
     @Param('businessId') businessId: string,
     @Param('instanceId') instanceId: string,
     @Body() body: UpdateDocumentStatusDto,
+    @Req() req: { user?: { id?: string } },
   ) {
-    return this.documentsService.updateStatus(businessId, instanceId, body.status);
+    return this.documentsService.updateStatus(businessId, instanceId, body.status, req.user?.id);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
@@ -207,8 +208,9 @@ export class DocumentsController {
     @Param('businessId') businessId: string,
     @Param('reviewId') reviewId: string,
     @Body() body: UpdateDocumentReviewResolutionDto,
+    @Req() req: { user?: { id?: string } },
   ) {
-    return this.documentsService.resolveReview(businessId, reviewId, body);
+    return this.documentsService.resolveReview(businessId, reviewId, body, req.user?.id);
   }
 
   @UseGuards(AuthGuard, BusinessGuard)
