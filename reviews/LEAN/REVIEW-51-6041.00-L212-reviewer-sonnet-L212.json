@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L212",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-51-6041.00-L212.json",
+    "sha256": "699f0fd29c864da6dc3007249ced972a66e52d53a8cd87723c7f38af3e57afaa"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "846079baec2250c1526fbb1988df0c7a7668479076ef5d8bc1e7a8c967c3d958"
+  },
+  "result": "PASS",
+  "checked": "Payload hash; lean_check LEAN_OK; all 26 O*NET tasks (id, text, type, importance, row cites), ordering, ranks, 5 software rows, hot-tech and in-demand counts, description, titles against the pinned 31.0 CSVs. Status counts 0 covered, 1 partial (14068), 25 missing match the rating rule (physical/skilled repair acts missing). Every certified-sibling citation checked against the ledgers by sha256; named departures from older partial siblings carry reasons. Term searches over 3,276 files for shoe, cobbler, leather, heel, saddle, luggage, orthop reproduce. Onboarding matcher replay (13 strings, Retail match for 'shoe repair shop', Consulting fallback). Deposit claim (deposit invoices only on public booking, bookings.service.ts:2542-2551), drop-off item photo upload claim (list is not complete, capture deferred, product image is an https link), stock-adjust reasons, Asset Registry cites, plan limits, nav lines, discount/refund policy (PR #642, 20% and tier rules), role access (no role uses the document generator), ownedEvents booking. emitters verified in code, no repair. prefix. Follow-up FU-ATLAS-WELLNESS-DATA-TIER: new amendment, base draft and plan ids exist, questions propose no answer, grounded in D-395/OQ-A2-03.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "WELLNESS-DATA-TIER amendment question (2) carries an example ('raise left heel 1 cm') and a hearing-aid ear-side precedent beside the question. It is phrased as a question, not an answer.",
+      "fix": "Optional: drop the example from the question text."
+    }
+  ]
+}

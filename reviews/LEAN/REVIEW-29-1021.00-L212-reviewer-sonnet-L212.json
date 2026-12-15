@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L212",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-29-1021.00-L212.json",
+    "sha256": "8b0314f93f7f4d919decc4c5dc1a239716e3ddc680775cba6a5756544812cd5c"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "846079baec2250c1526fbb1988df0c7a7668479076ef5d8bc1e7a8c967c3d958"
+  },
+  "result": "PASS",
+  "checked": "Payload hash; lean_check LEAN_OK; all 20 O*NET tasks (19 Core, 1 Supplemental), ordering, ranks, 39 software rows, 4 hot-tech, emerging task 'Place or restore dental implants.' (emerging_tasks.csv:167), description and titles against pinned 31.0 CSVs. Status counts 0 covered, 2 partial (20564, 6943), 18 missing match the health-data rule (LC-D57c, D-395, OQ-A2-03: every clinical, patient, chart, x-ray, treatment-plan row is missing). 6943 matches certified educational-materials siblings (L151r2 17518, L122r2 22897) and 20564 its partial sibling. Non-PHI guard description in rows 6927/6931/6933 and the amendment checked line by line against non-phi-boundary.service.ts at 3259d3c613 and the diff to a5c478be0d (stored NON_PHI_PRACTICE on, pack id/archetype/keywords on, STANDARD with none off, failed lookup now fails closed); assertPayloadAllowed call sites (CRM, AI memory, semantic memory, capability store; none in bookings), guard keys and pack ids; no pack names dentistry; wording avoids the forbidden phrasings. booking.completed follow-ups (42-day rebook, invoice draft, feedback task, rebook suggestion, notification, emails, review email at 3 days, Do Not Contact emails only) verified in code; ownedEvents booking. has real emitters. Dentist owner has operations write for the document generator, associates do not use it. Nine approval types and filing levels, Staff preset, team admin, Time Off, money limits, Gmail send DTO, calendar dialog fields, inventory adjust reasons, InventoryStock Int quantity. Follow-up FU-ATLAS-NON-PHI-GUARD-REACH: new amendment, base draft L187 exists, no other batch amends it, owner questions propose no answer.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "mechanismNote says 'licensed clinical decision'. This is an unsourced adjective, though identical wording is in certified L165/L167/L168/L171 payloads. No law, board or regulator is named.",
+      "fix": "Optional: say 'clinical decision' only."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 6930 has a typo: 'its bill is a purchase is an expense'.",
+      "fix": "Reword to 'its bill is a purchase, which is an expense'."
+    }
+  ]
+}

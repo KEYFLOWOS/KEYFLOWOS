@@ -1,0 +1,34 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L212",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-29-1021.00-L212r2.json",
+    "sha256": "020a3ba1b99eb7ac2312e4509b0478308486331280ed625a6232c0d581919b91"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "181f3d2e2f97ce4c09e66d606d5cf37fd87c5408ff71e2ae2bea8452837a1964"
+  },
+  "priorReview": {
+    "file": "REVIEW-29-1021.00-L212-reviewer-sonnet-L212.json",
+    "sha256": "51a539871da7527e1c6f347491224f054b44595d134e5f3b16c058156ac96e38",
+    "result": "PASS"
+  },
+  "notes": {
+    "priorReview": {
+      "file": "REVIEW-29-1021.00-L212-reviewer-sonnet-L212.json",
+      "sha256": "51a539871da7527e1c6f347491224f054b44595d134e5f3b16c058156ac96e38",
+      "result": "PASS"
+    }
+  },
+  "result": "PASS",
+  "checked": "Delta recheck. Hashes of r2 dossier and followups-r2 verified. Script diff of r2 against r1 (r1Payload shas match 8b0314f9... and 846079ba...): dossier differs only in mechanismNote ('licensed clinical decision' to 'clinical decision'), productGaps 6930 ('a purchase is an expense' to 'a purchase, which is an expense'), batch L212r2, and added notes/revision; each maps to revision.changes. followups-r2 differs only in the WELLNESS-DATA-TIER proposedNoteAddition (question (2) now has no example or hearing-aid precedent, still a bare question with no proposed answer), batch, notes, revision. Case-insensitive search for licensed/regulated/accredited in both r2 files: remaining hits are the scan word list, 'No data is called regulated', and the code identifier regulatedIndustry; no unsourced licensing wording. lean_check LEAN_OK, lane_check LANE_OK on r2. No rating or other content changed.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Both r1 minors fixed: the unsourced adjective is gone, the 6930 typo is corrected, and the WELLNESS question (2) example is removed. Nothing else changed. Verdict on followups-r2.json: accepted.",
+      "fix": "none"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A227-r1",
+  "ledgerSequence": "A227",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L212",
+  "timestampUtc": "2026-12-15T18:49:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L212",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "51-6041.00",
+    "29-1021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "51-6041.00",
+      "title": "Shoe and Leather Workers and Repairers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L212",
+      "authorBatch": "L212",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-51-6041.00-L212.json",
+        "sha256": "699f0fd29c864da6dc3007249ced972a66e52d53a8cd87723c7f38af3e57afaa",
+        "bytes": 119419,
+        "driveFileId": "1Agi2bNwhthWEuP-BM2G_7fMv31le97B3",
+        "receiptFile": "LEAN-51-6041.00-L212-receipt.json",
+        "receiptSha256": "8ecfe3930b1cf37bbd30beb8ad809251d29b3f6c5c2df67064e97001c2cf2afc",
+        "receiptDriveFileId": "1jJP1yUXqzOPsoBoFKGwARuHHBItCaUfE"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L212",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-51-6041.00-L212-reviewer-sonnet-L212.json",
+        "sha256": "886a9b5d517820b5c302a20667d2d1861b84fcf13f6893da58825efb8688300b",
+        "branchPath": "reviews/LEAN/REVIEW-51-6041.00-L212-reviewer-sonnet-L212.json",
+        "driveFileId": "13Taqr4i5dHBRyKv-W1Wg9MfxmP-t9nE_",
+        "receiptSha256": "0b6d5764067310292fba536e9c19a7e54ae215fb95e96bae71a0d9fedc8d56ba",
+        "receiptDriveFileId": "1e5FxMsGaLjLGqQLFKq4WUhbToPLf3X5o",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r1 payload. Tier B (relevance.tier B, score 45.1, research/RP-DOSSIER-PURPOSE/relevance.csv:877), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. Certified from the r1 payload: it passed review first time with one minor, on the follow-up file only and fixed in followups-r2.json, so there is no r2 dossier and no HOLD. Pin KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches). The dossier states the batch status as the certified batches on atlas-coordination at 3679286b6 (CL-LEAN ledgers up to A222); batches in no ledger at that commit, among them L206, L209 and L210, were read as uncertified precedent only. Rated set: 26 tasks, 7 Core and 19 Supplemental (task_statements.csv:16682-16707). Gaps (from the r1 dossier): 0 covered; 1 partial (14068, estimate and receive payment); 25 missing (14065, 14062, 14063, 14074, 14064, 14079, 14080, 14087, 14067, 14069, 14076, 14070, 14077, 14071, 14075, 14072, 14082, 14083, 14086, 14088, 14085, 14078, 14081, 14073, 14066). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r1 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L212 and batch 'L212', recorded as found. Not a supersession: 51-6041.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minor on r1, on the follow-up file only: the FU-ATLAS-WELLNESS-DATA-TIER amendment's question (2) carried an example and a hearing-aid ear-side precedent beside the question; the example is removed in followups-r2.json, which the r2 recheck of 29-1021.00 accepted. The dossier was not edited."
+        ]
+      }
+    },
+    {
+      "id": "29-1021.00",
+      "title": "Dentists, General",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L212",
+      "authorBatch": "L212",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1021.00-L212r2.json",
+        "sha256": "020a3ba1b99eb7ac2312e4509b0478308486331280ed625a6232c0d581919b91",
+        "bytes": 111336,
+        "driveFileId": "1mq2nX75iKjegkI4pyCKxNYyJnA7C-_YY",
+        "receiptFile": "LEAN-29-1021.00-L212r2-receipt.json",
+        "receiptSha256": "26d4cd74771f8d892cedbbfa05765cbe04dc75ccb84739232330ac01830b53e4",
+        "receiptDriveFileId": "18FQxWRS4rVHm4EgKFnxozlqzKKkGku17"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L212",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1021.00-L212r2-reviewer-sonnet-L212.json",
+        "sha256": "4fca55c47d23d26d29c096326d5d7b7fe7fef37d48ef7fbbf63292fade8f3c55",
+        "branchPath": "reviews/LEAN/REVIEW-29-1021.00-L212r2-reviewer-sonnet-L212.json",
+        "driveFileId": "1WUPcNxk0MPV2prWIq9v6NfFP3b3xA8Bl",
+        "receiptSha256": "5cfca3ee23bcfa8e5cf4ffd7db6d88284e9ec8cff8f37cf61465645528e4675e",
+        "receiptDriveFileId": "1JZFGvdc4kcr8_k3EB9Eu8u3yckpDORXT",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 44.7, research/RP-DOSSIER-PURPOSE/relevance.csv:414), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-29-1021.00-L212.json, sha256 8b0314f93f7f4d919decc4c5dc1a239716e3ddc680775cba6a5756544812cd5c, by author-L212, not certified and not uploaded) was passed with minors by reviewer-sonnet-L212. The r2 change (revision of L212, r 2) folds in the two minors: the unsourced regulatory adjective in mechanismNote ('a licensed clinical decision' becomes 'a clinical decision') and a typo on row 6930. The dossier states the batch status as the certified batches on atlas-coordination at 3679286b6 (CL-LEAN ledgers up to A222); batches in no ledger at that commit, among them L206, L209 and L210, were read as uncertified precedent only. Every patient, chart, x-ray, treatment-plan and diagnosis row stays missing under the health-data rule (LC-D57c, D-395, OQ-A2-03). Pin unchanged at KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches). No rating changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 20 tasks, 19 Core and 1 Supplemental (task_statements.csv:8320-8339). Gaps (from the r2 dossier): 0 covered; 2 partial (20564 managing business aspects, 6943 educational materials); 18 missing (20562, 6925, 6926, 6927, 20563, 6930, 6929, 6931, 6934, 6938, 6933, 6939, 6936, 6937, 6932, 6942, 6941, 6935). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L212 and batch 'L212r2' (the r1 payload declares author-L212 and batch 'L212'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 29-1021.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors (the unsourced adjective 'licensed' in mechanismNote, though the same wording is in certified L165, L167, L168 and L171 payloads; row 6930's typo) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: both minors fixed, nothing else changed; followups-r2.json accepted."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1021.00-L212-reviewer-sonnet-L212.json",
+          "result": "PASS",
+          "sha256": "51a539871da7527e1c6f347491224f054b44595d134e5f3b16c058156ac96e38",
+          "payloadSha256": "8b0314f93f7f4d919decc4c5dc1a239716e3ddc680775cba6a5756544812cd5c",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L212",
+          "branchPath": "reviews/LEAN/REVIEW-29-1021.00-L212-reviewer-sonnet-L212.json",
+          "driveFileId": "1kdE-v-H30rIR7SQQI-Ypx4xDIOrAvRKL",
+          "receiptSha256": "f85bc57574e702e1ec08e8983c610549e97b1f002bc2797a8672ed2bc2400e37",
+          "receiptDriveFileId": "1HWSwZ8_1tisXFFbUVlb1VAtnIlfcwXIG",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1021.00-L212r2-reviewer-sonnet-L212.json",
+          "result": "PASS",
+          "sha256": "4fca55c47d23d26d29c096326d5d7b7fe7fef37d48ef7fbbf63292fade8f3c55",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L212",
+          "payloadSha256": "020a3ba1b99eb7ac2312e4509b0478308486331280ed625a6232c0d581919b91"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L212-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L212; supersedes followups.json)",
+    "sha256": "181f3d2e2f97ce4c09e66d606d5cf37fd87c5408ff71e2ae2bea8452837a1964",
+    "driveFileId": "1udsZMZiAPM_QpmlWEqrsUc5__mC6w2_D",
+    "receiptSha256": "19b417f187a33d0bbc00b25121cd4ce856509b51d2c127e8fafcee1c39b69942",
+    "receiptDriveFileId": "1oS1B74D6SHkZ2A8-agYJfDkhI1feh-Iz",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. TWO amendments (draft only, not filed), questions only with no answer proposed: L194r2 FU-ATLAS-NON-PHI-GUARD-REACH (the Non-PHI guard's changed switch at 3259d3c613, PR #642: a stored STANDARD mode no longer turns the guard off when the archetype or pack id names a Non-PHI pack or keyword, and a failed lookup turns it on; owner questions on a stored STANDARD mode against a 'clinic' archetype and on dental practices, since no pack or guard key names dentistry) and L187r2 FU-ATLAS-WELLNESS-DATA-TIER (whether a shoe workshop may keep a prescription or a customer's foot condition for orthopaedic footwear). The reviewer accepted both as new. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L212, batch L212r2) supersedes the r1 followups.json (sha256 846079baec2250c1526fbb1988df0c7a7668479076ef5d8bc1e7a8c967c3d958, not uploaded; it PASSED at r1 with one minor, an example beside the WELLNESS-DATA-TIER question (2), removed in r2) and is recorded as LEAN-L212-followups.json; it was accepted at the r2 recheck. The r1 29-1021.00 dossier and r1 followups.json were neither uploaded nor certified. Cites pinned to KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:877, score 45.1, and :414, score 44.7); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All three reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "51-6041.00 is certified from r1 (PASS, one minor on the follow-up file only, no r2 trigger). 29-1021.00 is certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 PASS with minors, kept as notes.priorReview. All three reviews are kept in reviews/LEAN.",
+    "Authors: the r1 payloads and followups.json declare author-L212 (batch 'L212'); the 29-1021.00 r2 payload and followups-r2.json declare author-L212 (batch 'L212r2'), recorded as found; reviewer reviewer-sonnet-L212 (r1 and r2, claude-sonnet-5-5); recorder recorder-L212 (this session). No session is two of these.",
+    "51-6041.00: 26 tasks (7 Core, 19 Supplemental); 0 covered, 1 partial (14068), 25 missing. 29-1021.00: 20 tasks (19 Core, 1 Supplemental); 0 covered, 2 partial (20564, 6943), 18 missing; every patient, chart, x-ray, treatment-plan and diagnosis row missing under the health-data rule (LC-D57c, D-395, OQ-A2-03); r2 changes wording only, no rating changed. Both dossiers state the batch status at atlas-coordination 3679286b6.",
+    "This batch's pin is KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches): every product cite is path:line on that commit. At that pin PR #642 also changed the Non-PHI guard's switch (a stored STANDARD mode no longer turns the guard off when the archetype or pack id names a Non-PHI pack or keyword; a failed lookup turns it on). Earlier batches cite a5c478be0d.",
+    "NO new draft follow-up row; TWO amendments (FU-ATLAS-NON-PHI-GUARD-REACH; FU-ATLAS-WELLNESS-DATA-TIER), draft only, questions only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 29-1021.00 8b0314f93f7f4d919decc4c5dc1a239716e3ddc680775cba6a5756544812cd5c; r1 followups.json 846079baec2250c1526fbb1988df0c7a7668479076ef5d8bc1e7a8c967c3d958. Cites pinned to KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 423,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A226-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 425
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
