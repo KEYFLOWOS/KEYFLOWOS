@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T20:14:50Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 648,
+  "prTitle": "fix(b01): server-authoritative document approver & reviewer identity",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/648",
+  "baseRefName": "main",
+  "headRefName": "b01/document-approver-identity",
+  "headRefOid": "50d9eb06f6ce288e7d25a0ee400dd0500e0c870e",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
