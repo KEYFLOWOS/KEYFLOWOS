@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L193",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1094.00-L193r2.json",
+  "sha256": "d30ba2d972efc9dcfbcac98b49dbeacf147c034d50eb5be6f03abd7cc4ea0983"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b4ab4f3feee021da065bf149d9cf27137fec0fb95daefafae11d97f63622b941"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at a5c478be0d: hashes match the coordinator's; lean_check LEAN_OK and lane_check LANE_OK; r1Payload sha256 equals the r1 file; script diff of r2 against r1 shows only the listed changes plus batch, timing.r2 and the notes entry. Rows 19032 and 19031 now say the LC-D57c check runs on contact notes (crm-timeline.service.ts:573-580), tags, custom fields and source detail (crm.service.ts:863-875, 1308-1320), switches on from complianceData, a Settings > Compliance pack or the archetype (non-phi-boundary.service.ts:38-82; onboarding-concierge.service.ts:876, 891, read), refuses nothing in STANDARD (non-phi-guard.ts:208-210), does not check Booking.notes and is not counted; I re-read those cites. A script search of the three r2 files for 'nothing in v1 stops', 'only after a pack' and 'has not activated' finds hits only in revision and notes text. Statuses 3 partial / 26 missing unchanged; all 91 cites resolve. followups-r2: the safeguarding row names the guard, and nothing else beyond its listed rows and amendment changed.",
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-21-1094.00-L193-reviewer-sonnet-L193.json",
+   "sha256": "372875a81446c85e7d06153321a7c36f88b1ed640c4eb09a997b60d27b5d0e02",
+   "result": "HOLD"
+  }
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (false 'nothing in v1 stops clinical text in a contact note') is fixed as the coordinator's lesson requires; no other change.",
+   "fix": "none"
+  }
+ ]
+}

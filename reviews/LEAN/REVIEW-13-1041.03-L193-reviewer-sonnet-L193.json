@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L193",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.03-L193.json",
+  "sha256": "97c089ddfdbd2bf5064b239345b5edf8f7db00f5cd6a1abbdc3f2b84ad71292f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "00ec3d51237a42bef503d5b743ac4d5c18b3af171127a79b23131516e24746ab"
+ },
+ "result": "PASS",
+ "checked": "13-1041.03 Equal Opportunity Representatives and Officers, against origin/main a5c478be0d (unchanged at review time). O*NET by script on the pinned CSVs: all 18 tasks (11 Core, 7 Supplemental; task_statements.csv:1351-1368) text, type, importance and both row cites; the 18 'above N' ranks recomputed; the 7 tools rows (software_skills.csv:3309-3335, 27 rows; 7 Hot, 2 In Demand, element counts 12/3/2/2/2/2/1/1/1/1); occupation_data.csv:69 (the seven grounds quoted match), relevance.csv:69, lane allocation :148; emerging_tasks.csv:24-25 (a Revision of 20722 and a New training task) found. Statuses 0/5/13 recounted (partial 20719, 20722, 10869, 10870, 10876); each partial tested both ways against the L084r2 15638, L186r2 10833, L046r2 18853 and 18863, L142r2 9220, L134r2 572 and L057r2 976 rows read from the certified payloads, and the missing rows against L046r2 18852, L186r2 10835, 10832, 10837, 10834, 10830, L160r2 19052 and L042r2 6972 (partial, excluded by the rating rule, as stated). All 59 path:line cites resolved and read. Document generator: the class decorator at documents.controller.ts:21 gives every POST and PATCH operations write while the two GET reads name no scope (:54-69), so the 'read routes name no module scope' claim and the generator-needs-operations-write claim are true; the EO officer holds operations write and settings read; Settings > Business profile > Outputs door (documents-tab.tsx:287-296; profile/page.tsx:74) and the status select (documents/[instanceId]/page.tsx:909-911), pending-review refusal (documents.service.ts:487-491) and approvedAt-only (:499-505) read; document types at taxonomy :235, 239, 241, 281, 282, 308, 313 and blueprint guidance :65, :68 read; v1-modules.ts hidden ranges (Helpdesk, Payroll, Website pages, Projects) not counted; legal is hidden but its documents stay reachable (v1-modules.ts:571-584). Term search re-run on the pin (3,274 files): equal opportun, affirmative action, ethnic, questionnaire 0; harass 1; grievance 1; discriminat 17 lines in 12 files; survey 11 in 5; no model named vacanc, applicant, candidate or jobposting in schema.prisma. Contact and StaffMember fields read for any protected characteristic (only Contact.ageGroup, free text). Upload sentence says 'including ... not a complete list' and the controller's type list is quoted as 'among other types'. Contact visibility (TEAM, SHARED, PRIVATE) is not settable on any web page, so 'only their book' is the only reader limit a page offers. Listed 101 distinct absolute-word sentences by script across both dossiers and followups.json and checked 25 against the code, all true for this dossier. approvals (nine types and filing levels), ownedEvents (empty; approval. emitters at approval-request.service.ts:267, 353), licensing (unknown, UNVERIFIED) and T&T (no law, regulator or tribunal named; the blueprint's statute text is flagged as an AI drafting instruction and not repeated) are honest; no example names a person, complaint against a named person or protected characteristic of a person.",
+ "followupVerdicts": {
+  "FU-ATLAS-SAFEGUARDING-REPORT-RULE": "ACCEPT as a new owner question: no match in WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue; community health, outreach, abuse, neglect, safeguard, mandatory report, report to authority all 0), in 315 followups files of lean-L0*/ and lean-L1*/ plus the atlas research file (safeguard: L178 CHILDCARE-DAY amendment and L192 SQUAD-FIXTURES; abuse|neglect: L179 STUDENT-RECORD; report to authority: L042 INCIDENT, none asks about a record that a report was made) or PROGRAMME-PLAN-001.json (520 items); proposes no answer, names no law. One wording note: 'the only places such a note could go are free text ... with no restriction per note' omits that a Non-PHI pack (Settings > Compliance) makes crm-timeline.service.ts:573-580 refuse notes with clinical markers (see the HOLD finding); the row itself is not a hold.",
+  "FU-ATLAS-EO-MONITORING-DATA": "ACCEPT as a new owner question: equal opportun, discriminat, protected characteristic, harass, grievance, affirmative, diversity, demographic, self-declar, ethnic find 0 entries in WORK-LEDGER, the followups files and the plan; not a duplicate of FU-ATLAS-WELLNESS-DATA-TIER (L187r2, fitness data tier) or FU-ATLAS-NON-PHI-GUARD-REACH (L194, free-text health data); the model-name search (0 models) and the 4 zero-hit terms reproduce; proposes no answer, names no law (T&T law UNVERIFIED).",
+  "FU-ATLAS-STAFF-FILE amendment": "ACCEPT: base draft exists in lean-L004/followups.json (no later r2/r3 of the base; amendments in L006, L010, L012, L099, L020, L046, L087, L090 read); the L006 amendment has only 'employee complaints ... readable by the owner and the investigator only', so complainant who may be an applicant, stages with time limits, interviews, filed report and a General approval for corrective action are new. Minor: item (2) 'the ground ... as coded values' would hold a protected characteristic of a complainant before the owner rules; tie it to FU-ATLAS-EO-MONITORING-DATA question (1).",
+  "references": "All 62 'FU-... (lean-Lxxx/followups*.json)' pairs resolve to an id in the named file; no unknown FU id; the plan items and WORK-LEDGER lines cited resolve (16469, 14213, 14249, 16343, 5302, 5681, 2841, 6794, 17972, 17425, 17455, 18033; 9180, 9188, 9220, 9268, 7693, 5330)."
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 18 tasks, importances, ranks, tools, the emerging-task note and row cites; the 5 partial and 13 missing statuses and their precedent rows; every cite (59) including the document-generator chain at operations write; 'v1 holds no record for an equal opportunity complaint with restricted readers' (Membership and StaffMember name no contact, document reads carry no scope, contact notes follow CRM view-all, no note-level reader); the nine approval types; no false absolute found in the sampled sentences; the two new follow-ups and the FU-ATLAS-STAFF-FILE amendment accepted (followupVerdicts).",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment item (2) of FU-ATLAS-STAFF-FILE proposes 'the ground ... as coded values' on an equal opportunity complaint. A ground is a protected characteristic of the complainant, and FU-ATLAS-EO-MONITORING-DATA question (1) asks whether any may be held at all, so the amendment pre-supposes an answer the owner has not given.",
+   "fix": "Add to item (2): 'only if the owner rules yes on FU-ATLAS-EO-MONITORING-DATA question (1)'."
+  },
+  {
+   "severity": "minor",
+   "text": "The 20719 row drafts an investigation report with the Incident Report Template, whose catalogue description is 'workplace incidents, injuries, or property damage' (document-taxonomy.ts:282); it is the nearest type, not a complaint-report type.",
+   "fix": "Say 'the nearest type, an Incident Report Template (description: workplace incidents, injuries or property damage)'."
+  }
+ ]
+}

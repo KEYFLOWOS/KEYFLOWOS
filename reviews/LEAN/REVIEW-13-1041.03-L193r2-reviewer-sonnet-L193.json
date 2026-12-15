@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L193",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.03-L193r2.json",
+  "sha256": "91644e28c23118f94acb6985692a322aebcdbc0cc81df13813596bcdf34ff087"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "b4ab4f3feee021da065bf149d9cf27137fec0fb95daefafae11d97f63622b941"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at a5c478be0d: hashes match the coordinator's; lean_check LEAN_OK and lane_check LANE_OK; r1Payload sha256 equals the r1 file; script diff of r2 against r1 shows only the listed changes plus batch, timing.r2 and the notes entry. Row 20719 now names the Incident Report Template as the nearest type with its catalogue description (document-taxonomy.ts:282) and a search of that file for 'complaint' finding 0 lines, which I reproduced (0). Statuses 5 partial / 13 missing unchanged. followups-r2: FU-ATLAS-STAFF-FILE amendment item (2) now holds the complaint ground only if the owner rules yes on FU-ATLAS-EO-MONITORING-DATA question (1).",
+ "notes": {
+  "priorReview": {
+   "file": "REVIEW-13-1041.03-L193-reviewer-sonnet-L193.json",
+   "sha256": "a007f7dce29b2e8784ac0b88e48a2c2d08e216c6c3996ec576233727195942ff",
+   "result": "PASS"
+  }
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 minors folded in; nothing else changed.",
+   "fix": "none"
+  }
+ ]
+}
