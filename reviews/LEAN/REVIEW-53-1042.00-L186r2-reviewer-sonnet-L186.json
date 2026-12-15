@@ -1,0 +1,24 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L186",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-1042.00-L186r2.json",
+    "sha256": "6bc116fabc6686f4ab5078178df13aa455630e06729545839811e89fcfc4e8ba"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "6daf0d9b2163bfe171ba34f570df19830de2ac23dd1ef8aec880f48452b051e6"
+  },
+  "result": "PASS",
+  "notes": {
+    "holdReview": {
+      "file": "REVIEW-53-1042.00-L186-reviewer-sonnet-L186.json",
+      "sha256": "df654b716550864739ce7f7eda7a58a4beebf255879e63dd83920b622a67aa1b",
+      "result": "HOLD",
+      "resolved": "all holds and minors resolved"
+    }
+  },
+  "checked": "53-1042.00 r2 delta: payload and followups-r2 hashes match; flat diff against r1 shows only rows 8561, 8568, 8578 (productGaps), journey step 1 branch and step 2 text, productGapsNote, roleAccess Crew supervisor why, toolsNote, sources.product and r2 metadata, each mapped to revision.changes; revision.r1Payload sha matches; Hot 8 and In Demand 8 recounted from pinned CSV with rows named correctly; row 8561 filter wiring read at bookings/page.tsx:196-239, 965-971 and stays partial, consistent with certified L134r2 574, L125r2 22828 and L122r2 23354 (all partial), and not covered because staffing judgement is missing; 8568 missing and matches certified L110r2 8863, L181r2 15662, L159r2 19206 and L134r2 570 (all missing in the payloads); 8578 and journey cite ACCEPTED (commerce.service.ts:3285-3291) and Convert to invoice (quotes-panel.tsx:1345-1346, controller 1359-1362), verified; counts 0/7/17 by script; no FILTERS-INERT reference left outside revision text; lean_check LEAN_OK, lane_check LANE_OK.",
+  "findings": []
+}

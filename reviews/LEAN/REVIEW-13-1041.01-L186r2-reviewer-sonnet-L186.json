@@ -1,0 +1,24 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L186",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-13-1041.01-L186r2.json",
+    "sha256": "38d77bc62c1b3ad73593c668ee021d3fe4ed4f9dbd6e654e431c232f21261f86"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "6daf0d9b2163bfe171ba34f570df19830de2ac23dd1ef8aec880f48452b051e6"
+  },
+  "result": "PASS",
+  "notes": {
+    "holdReview": {
+      "file": "REVIEW-13-1041.01-L186-reviewer-sonnet-L186.json",
+      "sha256": "4af688cf2f3aa026396f3b6325dc80575024d164b7519b5093767f038283311b",
+      "result": "HOLD",
+      "resolved": "all holds and minors resolved"
+    }
+  },
+  "checked": "13-1041.01 r2 delta: payload and followups-r2 hashes match; flat diff against r1 shows only toolsNote, sources.product, batch, authorSession, timing.r2Utc, revision and notes.holdReview, each mapped to revision.changes; revision.r1Payload sha matches r1; Hot Technology recounted from pinned software_skills.csv = 13 (the 13 named match) and In Demand = 3; PR #615/#616 wording now merged but uncounted; ratings and counts unchanged 0/3/23; lean_check LEAN_OK, lane_check LANE_OK.",
+  "findings": []
+}

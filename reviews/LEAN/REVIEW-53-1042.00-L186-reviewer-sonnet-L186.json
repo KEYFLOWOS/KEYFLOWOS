@@ -1,0 +1,48 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L186",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-1042.00-L186.json",
+    "sha256": "fdf825381ca556903f9b8f57b46070de300aaa4521a9759f29b889bbdca39750"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "caa962ecc659aa5513f59111d2065d1c14e3003316cf104c9a758f09ed0ef699"
+  },
+  "result": "HOLD",
+  "checked": "53-1042.00 First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand: payload hash; lean_check LEAN_OK; 24 rows (18 Core, 6 Supplemental) against pinned O*NET tasks 17932-17955 and ratings 157817-158032; software rows 31205-31219 (15); title rows 7744-7753 and occupation_data line 943; all path:line cites resolve at pin; term searches (labourer, material handling, bill of lading, forklift, timesheet = 0; roster 1, loading bay/dock 2, performance review 8 lines in 6 files) reproduce; WORK-LEDGER hits (crew = OQ-E3-03, shift 3 rows); 8 partials (8570, 8561, 8579, 8568, 8577, 8583, 8578, 8580) against certified L178r2, L122r2, L134r2, L130r2, L161r2, L183r2, L043, L110r2 precedents; Schedule tab filter wiring read in bookings/page.tsx and master-calendar.tsx; booking, invoice autoGenerate (price 0), booking.confirmed and booking.completed emitters, Approvals levels, Staff preset, plan limits (staff 1/5, warehouses 0/3), inventory adjustment UI and InventoryStock fields; document generator roles hold operations write; ownedEvents booking. has an emitter; no hidden module as coverage; follow-ups amendments and referencedNotRepeated.",
+  "followupVerdict": "Both amendments sound (bases exist, new, justified, not duplicates; no new row needed). The referencedNotRepeated mention of FU-ATLAS-SCHEDULE-FILTERS-INERT is stale and should be dropped with row 8561.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 8561 states the Bookings Schedule tab Staff, Service and Status filters change nothing on this pin (L161 draft FU-ATLAS-SCHEDULE-FILTERS-INERT). FALSE at pin c126546f81: apps/web/src/app/app/bookings/page.tsx:195-239 derives filteredBookings, calendarStatuses and calendarAllowedSourceIds from the three filters, passes them to MasterCalendar (staffId, statuses, allowedSourceIds), and master-calendar.tsx (61-65, 106-108, 134-146, 206-214) applies them. The L161 draft was written against the older pin f5039c63.",
+      "fix": "Delete the sentence and the FU-ATLAS-SCHEDULE-FILTERS-INERT reference (also in followups referencedNotRepeated)."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 8568 (evaluate employee performance and prepare appraisals) is rated partial only on a generated Performance Review Template that is the business's own document and not linked to the worker; the row itself says evaluating is missing. Certified L110r2 8863, L181r2 15662, L159r2 19206 and L134r2 570 rate the same case missing. Wrong gap status.",
+      "fix": "Rate 8568 missing (7 partial, 17 missing) and update the counts text and journey."
+    },
+    {
+      "severity": "hold",
+      "text": "toolsNote says Hot Technology rows 9 and In Demand rows 9. By script over the pinned CSV both are 8 (Hot: Access, Excel, Office, Outlook, PowerPoint, Word, Oracle, SAP; In Demand: Inventory management systems, Excel, Office, Outlook, PowerPoint, Word, SAP, WMS). Counts not reproducible.",
+      "fix": "Change both to 8."
+    },
+    {
+      "severity": "minor",
+      "text": "sources.product says LC-D57 engines PRs #615 and #616 are unmerged. They merged 2026-12-14 (08:05Z and 09:29Z), before the pin (09:52Z). They are correctly uncounted, but the wording is wrong.",
+      "fix": "Use the L184r2 wording: merged, but no owner ruling lets them count."
+    },
+    {
+      "severity": "minor",
+      "text": "Journey step 1 and row 8578 say a quote accepted at the link converts to an invoice. Acceptance only sets ACCEPTED; conversion is a separate Convert to invoice action (quotes-panel.tsx:1346/1524) or the KEY default trigger Quote Accepted to Convert to Invoice (ai/default-triggers.constants.ts:34).",
+      "fix": "Say a member converts it, or KEY default trigger does."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 8579 (estimate rated partial via quote lines) follows certified L161r2 23477 and L183r2 15850 but is the second-weakest partial.",
+      "fix": "None required."
+    }
+  ]
+}

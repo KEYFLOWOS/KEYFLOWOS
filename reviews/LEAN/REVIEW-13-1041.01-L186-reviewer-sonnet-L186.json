@@ -1,0 +1,38 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L186",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-13-1041.01-L186.json",
+    "sha256": "37818bb5ad1bd02f034e07ed72a55ad31630035fe597f0b7db7fcf1bf8e459b2"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "caa962ecc659aa5513f59111d2065d1c14e3003316cf104c9a758f09ed0ef699"
+  },
+  "result": "HOLD",
+  "checked": "13-1041.01 Environmental Compliance Inspectors: payload hash; lean_check LEAN_OK; 26 rows (15 Core, 11 Supplemental) against pinned O*NET task ids, text, type, IM and rank (1325-1350, 11297-11530); software rows 3282-3308 (27) and In Demand 3; title rows 557-566 and occupation_data line 68; all 657 path:line cites resolve at pin c126546f81 (143 distinct, none moved on main); term searches (wastewater, notice of violation, pretreat, storm water, discharge permit, pesticide, hazardous, effluent, flow meter, laborator = 0; pollut 2, chain of custody 2, inspection 9 lines, environmental 16 lines) reproduce; WORK-LEDGER 106/361/171; 3 partials (10831, 10833, 10842) against certified precedents; inspector role (operations write, settings read), document generator needs operations write, ownedEvents booking. has an emitter; no hidden module used as coverage; no invented statute or licence claim; follow-ups FU-ATLAS-SITE-REMEDIATION-FILE and FU-ATLAS-PUBLIC-BODY-SCOPE amendments.",
+  "followupVerdict": "Both amendments sound: base drafts exist (L183 followups-r2, L033 followups), amendments are new, justified, not duplicates; cross-references correct; no new row needed.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "toolsNote says \"Hot Technology rows, by script: 14\". Script over the pinned technology_skills CSV gives 13 (In Demand 3 is correct). A count not reproducible by script.",
+      "fix": "Change 14 to 13."
+    },
+    {
+      "severity": "minor",
+      "text": "sources.product says LC-D57 engines PRs #615 and #616 are unmerged. They merged 2026-12-14 (08:05Z and 09:29Z), before the pin (09:52Z). They are correctly uncounted, but the wording is wrong.",
+      "fix": "Use the L184r2 wording: merged, but no owner ruling lets them count."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up checkedAgainst list of environmental hits names only some of the 18 entries found (L036, L039, L061 notDrafted not named). It is a finds list and nothing relevant is missed.",
+      "fix": "Optional: name them or say \"among\"."
+    },
+    {
+      "severity": "minor",
+      "text": "Possible gap with no own draft: a client site hazardous-substance register (row 10839). It is partly covered by the L170 checklist amendment and the L083 waste draft.",
+      "fix": "None required; mention the partial coverage if desired."
+    }
+  ]
+}
