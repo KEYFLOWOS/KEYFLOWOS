@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T21:35:56Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 651,
+  "prTitle": "feat(b04): self-adapting needs-driven workspace UI (dormant capacity until needed)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/651",
+  "baseRefName": "main",
+  "headRefName": "b04/self-adapting-needs-workspace",
+  "headRefOid": "37d3b1efa46fcf4257ac1fd2510d710cf986ee6a",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
