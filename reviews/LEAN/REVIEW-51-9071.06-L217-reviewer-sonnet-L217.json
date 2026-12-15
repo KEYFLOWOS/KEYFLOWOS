@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L217",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9071.06-L217.json",
+  "sha256": "47356b3fc906e95e4a00b6da53cb1c387385835beef7df88aceb563ec74f1d8a"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6435f7073939fe6528e297a4cc951c4aa01aa1cd045cc5bfdfab28b07b43405b"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "followups.json amendment of FU-ATLAS-PRECIOUS-ITEM-SPEC, point 4 (rough parcels in carats, lots, and a cutting record of rough carats in and polished carats out 'so yield is read per lot') overlaps the existing draft FU-ATLAS-CUT-YIELD (lean-L209/followups.json: a breakdown of one bought item into outputs, yield as a share of input weight, and a yield list by period) and the L209r2 amendment of FU-ATLAS-PRODUCTION-ORDER (A224). The amendment cites neither, and its checkedAgainst sentence that no existing draft holds 'rough parcels or cutting yield' is false: the search terms never included 'yield'. Points 1-3 (polish and symmetry grades, identification readings, clarity entries with plot diagram) are new (0 hits for symmetry, refractive, specific gravity across drafts).",
+   "fix": "Make point 4 explicitly additive: reuse CUT-YIELD's breakdown record and yield list, and name only what is new (carat weights, parcels and lots by grade, per-stone records). Correct the checkedAgainst sentence and cite CUT-YIELD and the L209r2 PRODUCTION-ORDER amendment."
+  },
+  {
+   "severity": "minor",
+   "text": "FU-ATLAS-SUSTAINABILITY-INDICATORS amendment point 1 (distance and fuel per vehicle) overlaps the L204 amendment of FU-ATLAS-EQUIPMENT-REGISTER (odometer, fuel fills, fuel use per distance per van) and 'fuel' is already an indicator kind in the base. Not applicable to the gem dossier rows; the amendment is shared in followups.json. New content is carrier, mode, load, business-entered emission factors and emissions per vehicle/carrier/delivery.",
+   "fix": "Cross-reference L204 and the base kinds; state the new part only."
+  },
+  {
+   "severity": "note",
+   "text": "FU-ATLAS-RETURN-RESTOCK amendment (disposition and period summary) checked against the base, the L031 amendment and L215 SUPPLIER-CLAIM: new, not duplicated.",
+   "fix": "None."
+  },
+  {
+   "severity": "minor",
+   "text": "Typo in row 15098: 'free text in free text'. productGapsNote lists 'a generated document' as a place for free text while roleAccessNote says no role uses the generator (consistent only if read as owner-only).",
+   "fix": "Fix the typo; drop or qualify 'a generated document'."
+  },
+  {
+   "severity": "note",
+   "text": "Pin note: ledgers at 92f5d9bc9a end at A229; A230 (L216r2) was certified later. Wording is pinned to a commit so no status changes.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "Checked for this dossier: sha256 matches; lean_check LEAN_OK; O*NET 31.0 for 51-9071.06: 22 tasks (10 Core, 12 Supplemental) ids, text, types, IM values, ranks, rows correct; tool rows 30879-30885 (7 rows, 6 elements, 0 hot, 0 in demand); titles 7530-7538; emerging task 315; relevance.csv:919. Status counts 22 rows: 0 covered, 1 partial (15096), 21 missing, as stated. All path:line cites exist at the pin and match. Term searches over 3,277 files reproduce (diamond, carat, lapidar, loupe, refractometer etc. 0 hits; 'jewel' 3 lines; 'clarity' 9 lines none about stones; 'gem' 1 line 'Hidden gem'). Sibling claims and departures (15096 vs L094r2 23640; 15100 vs L038r2 18789; 15110/15112; etc.) match ledger statuses. No role uses the document generator; ownedEvents 'quote.' has emitters (commerce.service.ts:3462, :2490). Image upload refused in the product detail panel so 'https link only' holds; /app/assets is hidden. No named laws, persons or companies.",
+   "fix": "None."
+  }
+ ]
+}

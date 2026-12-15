@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L217",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-51-9071.06-L217r2.json",
+  "sha256": "85aa8fe7794011b3ab8198477412ec3a9a1f74f2827744f1a810d153f49a9a41"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "30b61e5b90968a6664d9a70b0615bb80bf2dd87b6034904cc091a3accb533696"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck of 51-9071.06 r2 against r1: the r1 hold is fixed. FU-ATLAS-CUT-YIELD is confirmed withdrawn in L209r2 (lean-L209/followups-r2.json rows: 'FU-ATLAS-CUT-YIELD withdrawn; its new points filed as an amendment of L046 FU-ATLAS-PRODUCTION-ORDER, additive to the L207r2 amendment'), and that amendment holds breaking one bought item into outputs, each output's yield as a share of input weight and a yield list by period. Point (4) of the PRECIOUS-ITEM-SPEC amendment now reuses it and keeps only carat weights, parcels sorted into lots and per-stone records as new; checkedAgainst now includes a 'yield' search with its hits and states the withdrawal correctly.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "Row 15101 followUp, records[3] basis and productGaps[11] now credit breakdown and yield to the L209r2 amendment; the four followUp pointers (rows 15093, 15096, 15095, 15099) now name followups-r2.json. Row 15098 typo fixed. productGapsNote now reads 'a generated document' for a member with operations write and settings read, which matches roleAccess (Owner holds operations write and settings read; no other role has both). A leaf-by-leaf diff of r1 to r2 shows only these changes plus the batch, notes.holdReview, revision and timing fields; nothing else moved and no row status changed.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "revision.changes attributes each change to the right finding and row; the 'generated-document place' minor and the typo minor are both listed. No new wrong fact in the changed text.",
+   "fix": "None."
+  }
+ ]
+}

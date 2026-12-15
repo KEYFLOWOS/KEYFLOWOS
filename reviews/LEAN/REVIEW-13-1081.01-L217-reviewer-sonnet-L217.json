@@ -1,0 +1,46 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L217",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1081.01-L217.json",
+  "sha256": "5d40c38153a7af5d564278311007d002df1315f8182daeec0a20234854cb66b3"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "6435f7073939fe6528e297a4cc951c4aa01aa1cd045cc5bfdfab28b07b43405b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The Shipment record is labelled 'not reachable in v1' and row 15876 says goods movement to customers 'is not a v1 record'. But store orders' Add Tracking (store/fulfillment-panel.tsx posting orders/:id/fulfill, action add_tracking; marketplace.service.ts ~2411-2437) creates or updates a Shipment (carrier, tracking number, destination) for businesses on the D-263 store-legacy list. Certified L203r2 used the same label. Row statuses unaffected (all missing).",
+   "fix": "Say 'hidden or deferred, and written by store-order tracking for stores already selling online'."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows say a member with operations write can mark a document Approved; documents.service.ts:487-491 refuses Approved while review tasks are pending.",
+   "fix": "Add 'once pending reviews are cleared'."
+  },
+  {
+   "severity": "minor",
+   "text": "'Not held: a version history of hand edits': the document page shows Versions (created on AI tweaks) and an Audit Log of INLINE_EDIT events (type, section, user, time). Same wording is inherited from certified L191r2 and L203r2.",
+   "fix": "Reword to 'no restorable version of hand edits; an audit entry is kept'."
+  },
+  {
+   "severity": "minor",
+   "text": "The inventory-risk row calls it 'one of the LC-D57 deterministic engines'; commit 83e1d5dbf names it Engine E05 (U04), not one of D57d's six engines. API-only and not counted, so no status effect.",
+   "fix": "Drop the LC-D57 attribution."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: RETURN-RESTOCK amendment is new; SUSTAINABILITY-INDICATORS amendment overlaps L204 EQUIPMENT-REGISTER on distance and fuel (minor, see gem review); PRECIOUS-ITEM-SPEC amendment is a hold in the gem review and is not used by this dossier.",
+   "fix": "See gem review."
+  },
+  {
+   "severity": "info",
+   "text": "Checked for this dossier: sha256 matches; lean_check LEAN_OK; O*NET 31.0 for 13-1081.01: 30 tasks (29 Core, 1 Supplemental) correct; software rows 3746-3793 (48 rows, 17 elements, Hot 23, In Demand 4); titles 635-640; emerging task row 31 (Revision of 19998); occupation_data row 79; relevance.csv:79; lane file lines 195/196. Status counts 30 rows: 0 covered, 6 partial (15870, 15861, 15872, 15868, 20007, 20001), 24 missing, as stated. All cites exist at the pin and match. Term searches reproduce (reverse logistic, route optimi, carbon, co2, emissions factor, distribution cent, time stud, facility layout 0 hits; 'logistic' 4 lines; 'freight' 8 lines in 4 files). Sibling departures (15866 vs 23637; 15864 vs L146/L074r2; 20007/20001 vs 19541/19546/19540) are named with reasons and match ledgers. The engineer role has operations write plus settings read, correct for the document generator (documents.controller.ts:21). ownedEvents [] is right. Warehouse create is a name-only prompt (inventory/page.tsx:115-131). Cost-profile Save POST vs server GET/PATCH confirmed. No named laws, persons or companies.",
+   "fix": "None."
+  }
+ ]
+}

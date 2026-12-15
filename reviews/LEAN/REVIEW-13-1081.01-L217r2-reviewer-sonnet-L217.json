@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L217",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1081.01-L217r2.json",
+  "sha256": "6de2b0794164d168673ff76a2c1451cc95ae31deb2441480708a72fec1a923c2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "30b61e5b90968a6664d9a70b0615bb80bf2dd87b6034904cc091a3accb533696"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "Delta recheck of 13-1081.01 r2 against r1: all four r1 minors fixed. (1) Shipment now 'hidden or deferred, and written by store-order tracking for a business that has already sold online'; cites fulfillment-panel.tsx:137, marketplace.service.ts:2409 and 2418-2439 (shipment create or update with carrier, tracking number, destination) and v1-modules.ts:357-371 (store, D-263, legacyAccess read-write) all read correctly at the pin. (2) 'Approved once pending reviews are cleared' now in the shared document-status text, journey step 5 and approvals[0], cited documents.service.ts:487-491 (the 'Cannot approve: N pending review(s)' check). (3) Row 15870 now says no restorable version of hand edits with an audit entry kept; documents.service.ts:479 logs INLINE_EDIT and page.tsx:1319 is the Audit Log control. (4) Row 15880 no longer attributes inventory-risk to the LC-D57 engines.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "Leaf-by-leaf diff r1 to r2 shows only these edits, the followUp pointers changed to followups-r2.json, and the batch, notes.priorReview, revision and timing fields; ratings and statuses are unchanged. revision.changes attributes each change to the correct finding and rows.",
+   "fix": "None."
+  },
+  {
+   "severity": "info",
+   "text": "Follow-ups: the SUSTAINABILITY-INDICATORS amendment now refers distance and fuel to the L204 EQUIPMENT-REGISTER amendment and the base fuel kind, keeping outside carriers, mode and load as new; RETURN-RESTOCK unchanged and new. followups-r2.json also fixes the PRECIOUS-ITEM-SPEC overlap.",
+   "fix": "None."
+  }
+ ]
+}
