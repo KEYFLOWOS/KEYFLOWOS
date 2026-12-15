@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L190",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-37-3012.00-L190.json",
+    "sha256": "01702a1266ece370598715712737047eaaf32a9df9485d3a97cf548158a05f42"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "353cfa8fe2fb3d71a0c76bf07993292f274510097a66fe5912ecd3309a77daf9"
+  },
+  "result": "HOLD",
+  "checked": "Payload and followups sha256 match the brief. lean_check LEAN_OK, lane_check LANE_OK (also --check). O*NET 31.0 checked by script for 37-3012.00: 12 tasks (9 Core, 3 Supplemental, task_statements.csv:11350-11361), importances and ranks, 7 of 10 tools with their rows, Hot Technology 5 and In Demand 0, 9 elements, occupation_data.csv:582, titles 4652-4661, emerging_tasks.csv:233, ratings rows 99173-99280, Relevance.csv line 582 (51.0, tier B). Status counts 0 covered / 1 partial (24043) / 11 missing reproduce; the partial passes both ways and the missing rows match certified precedents (L045 partial row 7974, L161r2, L010, L109, L127r2 missing), no reverse error. Every cited path:line read with git show at pin a5c478be0d (origin/main unchanged, no drift): bookings controller and drawer, booking-form, today-strip, performance-view, schema.prisma Booking and InventoryStock, plans.ts, inventory-command-center, documents and business-assets controllers (HiddenModuleWrites), approval-request service, team page, industry-templates and its one caller, compute-sidecar client. D1 search counts reproduced exactly over 3274 files (pesticid, herbicid, fungicid, insecticid, sprayer, nozzle, agitator, fertili 0; spray 1; lawn 3 lines in 2 files) and doc-line searches of WORK-LEDGER, BUILD-MAP and PLAN. Onboarding replay of all phrases matches. About 25 absolute-word sentences sampled by script and confirmed. ownedEvents booking. and quote. have real emitters; no LC-D57 counting; no named law, licence or regulator claim; no hidden module counted as coverage; no truncated strings. Referenced drafts all exist and hold what is said (L045 PESTICIDE-USE-RECORD, L069/L070, L001r2, L003/L017/L041, L064, L026, L097, L061, L035, L110/L138, L011, L018, ESIGN, L004/L020, L031, L032/L089). FU-ATLAS-JOB-ROUTE newness re-searched with the brief's terms (route, routing, dispatch, travel, itinerary, stop) across WORK-LEDGER, PLAN and lean-L0*/L1* followups.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 24044 followUp (and followups.json checkedAgainst/rowsNote) say FU-ATLAS-JOB-ROUTE is new and that no existing draft or plan item holds it. That is not true. L055 FU-ATLAS-METER-READINGS part (4) already holds a route-ordered round for a person on a phone whose stops are bookings, and its note points to PLAN H1-E3-DISPATCH-BOARD-WEB (:2068) and H1-E3-CREW-MOBILE-WEB (:2137, today's jobs on a phone). PLAN MD-FIELD-TERRITORY-TRAVEL-SERVER (docs/reconstruction/PROGRAMME-PLAN-001.json:17209, phase 7, todo) holds territories per field team and a travel buffer between visits. L050 FU-ATLAS-REPEAT-BOOKING and L006 FU-ATLAS-CALL-CYCLE (visits due, by area) hold the repeat-visit and by-area parts. The author's narrow search found only L049's run sheet because it did not use the brief's terms (travel, itinerary, dispatch, stop).",
+      "fix": "Do not file FU-ATLAS-JOB-ROUTE as new. Reference L055 point (4) and the plan items MD-FIELD-TERRITORY-TRAVEL-SERVER, H1-E3-DISPATCH-BOARD-WEB and H1-E3-CREW-MOBILE-WEB, amend or re-scope the draft to the residue they do not hold (a day's travel on one map route, a printed route sheet for booked jobs, zones on a site), correct checkedAgainst and rowsNote to name the broader search terms, and reword the 24044 followUp so it no longer says new."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 24044 says a technician's jobs for a day in a chosen order are not held, and the draft's Today text leaves out that the Bookings schedule can be filtered by staff member (bookings/page.tsx:196-221) and shows that member's day in time order. Only the chosen order and the map route are missing.",
+      "fix": "State that the schedule filters by staff and orders by time, and narrow the gap to the chosen order and the route."
+    },
+    {
+      "severity": "minor",
+      "text": "The Asset Registry 'reminder 30 days before expiry' is a temporal asset.expiring_soon event with a reminderAt (business-assets.service.ts:71-79). That a person sees it on a page was not verified.",
+      "fix": "Say an event is scheduled, not that a reminder is shown, unless a page is cited."
+    },
+    {
+      "severity": "note",
+      "text": "All other facts, cites, counts, status decisions and referenced drafts in this dossier verified. The O*NET facts are all correct.",
+      "fix": "None."
+    }
+  ]
+}

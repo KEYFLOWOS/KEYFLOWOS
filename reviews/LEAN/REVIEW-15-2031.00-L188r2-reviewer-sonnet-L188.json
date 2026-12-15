@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L188",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2031.00-L188r2.json",
+  "sha256": "9d14715bc6ad55029afe792c056196f1e8625325dd4cd7cc547d77b52e384879"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c6eb6ecb5bec7fd292e1895928fbdc9f556802ab5b75cbb4234eaa86f3a7554b"
+ },
+ "notes": {
+  "priorReview": {
+   "file": "REVIEW-15-2031.00-L188-reviewer-sonnet-L188.json",
+   "sha256": "819e92fd71043a45841cdfbfe2f96a59da4baa886a240e129c537e4ca05c82b4",
+   "result": "PASS"
+  }
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 15-2031.00 r2 on a5c478be0d. Hashes of r2 and followups-r2.json match; lean_check LEAN_OK, lane_check LANE_OK. Scripted flat diff against r1: only batch, authorSession, notes.priorReview, timing.r2Utc, productGaps 7383 and 7390 text, ownedEventsNote and the id suffix in productGapsNote differ; revision.r1Payload sha 4f83665b matches r1; every change maps to revision.changes. Recount 0 covered, 3 partial, 14 missing. New cites read: document-taxonomy.ts:227, 232, 234 (Meeting Agenda, Document Register, Change Log), connector.listener.ts:24, 37 and calendar-action-intelligence.service.ts:63 are as stated. 7382 partial versus 7387 missing: argument kept and judged sound (records versus watching the work; L183r2 21621 and L174r2 20859 read earlier).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors resolved; no rating or O*NET change.",
+   "fix": "none"
+  }
+ ]
+}

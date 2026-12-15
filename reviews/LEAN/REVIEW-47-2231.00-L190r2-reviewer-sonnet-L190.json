@@ -1,0 +1,30 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L190",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-47-2231.00-L190r2.json",
+    "sha256": "038afb459f68a18fe7328bfcc598b0cbc89d7524a9b9c06e8e5ae068870f006c"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "7bb43b8ef5698055903c9c0ff80003b26c72b8032bf87aa881b26d62e453c48a"
+  },
+  "result": "PASS",
+  "checked": "Delta recheck of 47-2231.00 r2 against r1. Hashes of r2 payload and followups-r2.json match the coordinator; revision.r1Payload sha256 matches the r1 file. A recursive script diff shows only: batch, timing.r2Utc, notes, revision added, and scopeStatement, derivedFrom and productGaps row 17743 (product) changed; every change maps to revision.changes, nothing else changed; counts 0 covered / 1 partial (17763) / 25 missing, statuses unchanged. lean_check LEAN_OK, lane_check LANE_OK. Serial-warranty search on the pin: case-insensitive grep of apps/web/src for serial-warrant, serialWarrant and serial_warrant gives exactly 1 line, industry-capabilities-panel.tsx:39, the label CAP-SERIAL-WARRANTY-DISPATCH; the r2 scopeStatement states 1 line, a label, with the pattern and scope; the conclusion that no web file calls the routes stands. derivedFrom now says certified L187r2 row 15556 is cited for its status; 11-9179.01 is in leanCertifiedIds and its status is missing. Row 17743: REBOOK_AFTER_DAYS = 42 at bookings.service.ts:87 and raiseRebookObligation at :522-530 read; named as a prompt that books nothing, status missing unchanged. FU-ATLAS-JOB-ROUTE is not referenced by this dossier; followups-r2.json holds no new row.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Both r1 findings are resolved: the hold (serial-warranty count now 1 line, a label, reproduced) and the minors (derivedFrom wording, rebook reminder in row 17743).",
+      "fix": "None."
+    }
+  ],
+  "notes": {
+    "holdReview": {
+      "file": "review/REVIEW-47-2231.00-L190-reviewer-sonnet-L190.json",
+      "sha256": "2b5358a425becc13eab6ba82a4ff2f900066458536088d712d5f9a4895783872",
+      "result": "HOLD",
+      "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L190"
+    }
+  }
+}

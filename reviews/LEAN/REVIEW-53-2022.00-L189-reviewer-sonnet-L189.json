@@ -1,0 +1,49 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L189",
+  "reviewerModel": "claude-sonnet-5-5",
+  "round": 1,
+  "payload": {
+    "file": "LEAN-53-2022.00-L189.json",
+    "sha256": "00c4df6bedbf243634f7fc062e43967f94086f41a4aa4420ccc4f7b751049c91"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "7be49e7c1469fd1dc7beb60c9f4a72b890245c5ac2c6364829a2dd2f39b3b2bd"
+  },
+  "result": "PASS",
+  "notes": "No hold-level defect. lean_check (with --onet) LEAN_OK and lane_check LANE_OK; id is in newDossiers.Claude.tierB. Pin a5c478be0d equals origin/main, so no cited path moved. Counts match the brief: 27 rows, 0 covered, 7 partial (10619, 10623, 10620, 10633, 10624, 10627, 10625), 20 missing. Follow-ups: no new rows. Three amendments checked. FU-ATLAS-AIR-CARRIER-SCOPE (L072 base) has no earlier amendment, so the L189 text is new. FU-ATLAS-PUBLIC-BODY-SCOPE (L033 base): the 22 existing amendment batches were listed and none names air traffic control, airside operations or a military airfield, so this is new and not a repeat of L175, L184 or L186. FU-ATLAS-STUDENT-RECORD (L068 base): only L073 and L179 amend it, and the contract-training-for-a-client points are new. All 27 referenced draft id and file pairs exist; planned items resolve as todo.",
+  "checked": "53-2022.00 Airfield Operations Specialists, checked by script against the pinned O*NET 31.0 CSVs: task_statements lines 18091-18117 (14 Core, 13 Supplemental, Incumbent, 08/2021), task_ratings 159221-159463 (243 rows) and the above-N ranks 27 of 27; software_skills 31357-31379 (23 rows); 14 Hot Technology and 2 In Demand names; 16 elements; the 8 tool rows and the 15 left-out names; occupation_data line 951; titles 7806-7815; emerging_tasks 328-331. Term searches reproduced exactly (apps and packages, ts/tsx/prisma, no tests): 0 lines each for airport, airfield, aircraft, aviation, airstrip, hangar, wildlife, notam; WORK-LEDGER has no row for airport, airfield, aircraft, aviation, air traffic or military. Industry template scoring recomputed: airfield operations, airport operations, aviation services and airstrip fall back to consulting; aircraft handling scores on retail via craft. ownedEvents booking. has real emitters (bookings.service.ts 1939, 691, 713, 735, 760) and the bridge pattern at line 32; approval. and expense. are real and named as not claimed; no prefix lacks an emitter. No role uses the document generator without operations write (documents.controller.ts:21). Hidden modules (Projects, Procurement, Suppliers, KEY inbox, Events, Budgets, Marketing, Assets library) are stated as deferred and none counted as coverage. The seven partials were tested against certified precedents (L184r2 870, L186r2 8561, L115r2 2709/2710, L030r2 dispatcher relay and record rows) and the 20 missing against the strict rule for physical, skilled and coordinating acts. Roughly 30 absolute-word claims verified (no upload filed against a contact or booking with the list written as not complete; calendar dialog sends no assignee or attendee; StaffMember has no login; one booking per class time; approval records time not approver; message.sent carries recipient and subject only and no v1 page lists it).",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 23940 (log of who was let airside) does not reference the existing L009 draft FU-ATLAS-VISITOR-LOG.",
+      "fix": "Add FU-ATLAS-VISITOR-LOG as a referenced draft on that row in a later pass."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 10619 says sending to a saved list in one step is not held. That is accurate, but it leaves out the Contacts bulk-bar WhatsApp broadcast, which opens one wa.me link per selected contact and is not a one-step send.",
+      "fix": "Optionally name the per-contact wa.me broadcast so the sentence is complete."
+    },
+    {
+      "severity": "minor",
+      "text": "The scope statement and row 20456 cite D-395 (a healthcare-business beta rule) for keeping injury details out of a KEYFLOW record. This extends the rule by analogy and is not a stated legal fact.",
+      "fix": "Word it as a product caution by analogy to D-395, not as a rule that applies to airfields."
+    },
+    {
+      "severity": "minor",
+      "text": "The AIR-CARRIER-SCOPE amendment says the airfield licence or certificate stays in the operator's approved systems, which presumes one exists. It is hedged by UNVERIFIED. Crew duty and rest limits are carried over from the certified L072 text.",
+      "fix": "None needed; the owner decides the audience question."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 10633 (post display and status boards, resting on Team calendar events) and 10627 (plan flight schedules with others) are the weakest partials. 10633 has no clean certified precedent (L115r2 2709 is nearest); 10627 leans on L186r2 8561. Both are consistent with the precedents and not hold-worthy.",
+      "fix": "None; flag for the certifier if the board row is questioned."
+    },
+    {
+      "severity": "minor",
+      "text": "The message log is called missing. message.sent is persisted with recipient and subject but no v1 page lists it, so the claim holds only if read as no page.",
+      "fix": "None; the wording already says no page."
+    }
+  ]
+}

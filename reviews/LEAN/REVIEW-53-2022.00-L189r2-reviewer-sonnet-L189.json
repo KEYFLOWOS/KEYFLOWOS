@@ -1,0 +1,36 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L189",
+  "reviewerModel": "claude-sonnet-5-5",
+  "round": 2,
+  "payload": {
+    "file": "LEAN-53-2022.00-L189r2.json",
+    "sha256": "7480ff61dd177b9cc53c3e975e64674cc882b10c1fc336631fbe9ec20d35a465"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "7be49e7c1469fd1dc7beb60c9f4a72b890245c5ac2c6364829a2dd2f39b3b2bd"
+  },
+  "result": "PASS",
+  "notes": {
+    "priorReview": {
+      "file": "REVIEW-53-2022.00-L189-reviewer-sonnet-L189.json",
+      "sha256": "d99456489909603e0488a194277043739044be3c2ca4ee91e5382bc477f16215",
+      "result": "PASS"
+    },
+    "summary": "Delta recheck of r2 against r1. No hold-level defect. Every r1 minor that asked for a change is resolved; the two borderline partials stay partial on certified precedents. lean_check (with --onet) LEAN_OK and lane_check LANE_OK."
+  },
+  "checked": "53-2022.00 r2 delta only. Hash of the r2 file verified. A script diff of r1 and r2 found changes only in notes, revision, timing.r2, authorSession, batch, scopeStatement, records[4].fields[2], and productGaps 2 (23940 followUp), 3 (20456), 12 (10619), 20 (10633) and 23 (10627), each listed in revision.changes; statusChanges is empty, nothing else differs, and revision.r1Payload sha256 equals the r1 payload (00c4df6b...9c91). Counts are still 0 covered, 7 partial, 20 missing. Minors on a5c478be0d: D-395 (BUILD-MAP-001.md:1400, a healthcare-business beta rule) is now an analogy labelled author judgement in scopeStatement, row 20456 and the record field; row 23940 now references L009 FU-ATLAS-VISITOR-LOG (present in lean-L009/followups.json); row 10619 now names the Contacts bulk Broadcast (bulk-action-bar.tsx:222, pipeline-tab-content.tsx:399, broadcast-drawer.tsx:3-7 and 31-43: one window.open WhatsApp link per contact, 800 ms apart, no API client, so not a one-step send), which is accurate. Precedent rows were read in the author files and are partial: L115r2 2709 and 2710, L186r2 8561, L129r2 12983. The 10633 and 10627 ratings stay partial: 10633 says plainly that no certified row rates a status board and rests on 2709 plus the rating rule, and 10627 cites 8561 and 12983 and keeps the conferring as missing within the row.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 10619: the broadcast handler opens every selected contact's link in one loop from a single click, 800 ms apart, so the wording one link at a time is loose; browsers may also block repeated pop-ups. The not-a-one-step-send conclusion still holds because each message is sent by the member in WhatsApp.",
+      "fix": "Optional: say one link per contact, opened in turn from one click."
+    },
+    {
+      "severity": "minor",
+      "text": "The AIR-CARRIER licence sentence stays as written in followups.json, hedged UNVERIFIED. Accepted as in r1.",
+      "fix": "None."
+    }
+  ]
+}

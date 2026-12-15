@@ -1,0 +1,35 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L190",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-37-3012.00-L190r2.json",
+    "sha256": "c8396f663bb5eac9522abefd33fb46e3d5f302914967f6efe7160fe9dc59df38"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "7bb43b8ef5698055903c9c0ff80003b26c72b8032bf87aa881b26d62e453c48a"
+  },
+  "result": "PASS",
+  "checked": "Delta recheck of 37-3012.00 r2 against r1. Hashes of r2 payload and followups-r2.json match the coordinator; revision.r1Payload sha256 matches the r1 file. A recursive script diff of r1 against r2 shows only: batch, timing.r2Utc, notes, revision added, and productGaps rows 24044 (product, followUp), 11231 and 11233 (product); every change maps to revision.changes, nothing else changed; row statuses unchanged, counts 0 covered / 1 partial (24043) / 11 missing. lean_check LEAN_OK, lane_check LANE_OK. On pin a5c478be0d (origin/main unchanged): FU-ATLAS-JOB-ROUTE no longer appears as a row (followups-r2.json rows empty); its remainder is amendsDrafts on L055 FU-ATLAS-METER-READINGS point (4). Re-read L055 (4): a round in route order on a phone, stops are bookings; no map route or route sheet. PLAN H1-E3-DISPATCH-BOARD-WEB (:2068, by location and day), H1-E3-CREW-MOBILE-WEB (:2137, today's jobs), MD-FIELD-TERRITORY-TRAVEL-SERVER (:17209, territories and travel buffer) read in full: none holds a job round for non-meter bookings, one map route or a route sheet. Searched latest followups of lean-L0*/L1* for map route, route sheet, driving route: only L049's funeral run sheet (attendants), unrelated. Row 24044 references read: bookings/page.tsx:196-221 staff, service and status filters; :965 MasterCalendar with staffId filter; booking-detail-drawer.tsx:495-506 one booking's Maps link; schema.prisma:3886 locationLatLng; main.py:109-110 and sidecar client :92, :96. Asset Registry wording: business-assets.service.ts:71-79 schedules asset.expiring_soon with reminderAt 30 days before, now said without a page. Revised followUp and amendment text carries no new unsourced claim.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "All three r1 findings are resolved: the hold (FU-ATLAS-JOB-ROUTE withdrawn, remainder folded into an amendment of L055 point (4) with the plan items and L050/L006 referenced) and both minors (staff filter statement, Asset Registry event wording).",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 24044 says the Schedule tab 'shows the filtered bookings on the calendar by time (:965)'. The MasterCalendar at :965 gets the staff filter (staffId) and statuses, not the filteredBookings list; the list view at :863 uses filteredBookings. The statement about one technician's day reading in time order still holds.",
+      "fix": "Optional: say the calendar takes the staff filter."
+    }
+  ],
+  "notes": {
+    "holdReview": {
+      "file": "review/REVIEW-37-3012.00-L190-reviewer-sonnet-L190.json",
+      "sha256": "45f7c85d89648b6bcd209698ef5b2737234fd28ebd98ac81f945ef168857b8f0",
+      "result": "HOLD",
+      "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L190"
+    }
+  }
+}

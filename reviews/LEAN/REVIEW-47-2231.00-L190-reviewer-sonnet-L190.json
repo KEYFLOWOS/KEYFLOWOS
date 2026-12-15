@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L190",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-47-2231.00-L190.json",
+    "sha256": "086d68035bd28a264d125777746a36cec4e6f895163fe6c46a925eb978be66ab"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "353cfa8fe2fb3d71a0c76bf07993292f274510097a66fe5912ecd3309a77daf9"
+  },
+  "result": "HOLD",
+  "checked": "Payload and followups sha256 match the brief. lean_check LEAN_OK, lane_check LANE_OK (also --check). O*NET 31.0 checked by script for 47-2231.00: 26 tasks (25 Core, 1 Supplemental, task_statements.csv:14226-14251), importances and ranks, tools rows 29025-29032 (6 of 8 listed, Hot Technology 6, In Demand 2; names and examples re-read), occupation_data.csv:743, titles 6008-6017, no emerging-tasks row, ratings rows 124778-125011, Relevance.csv line 743 (51.0, tier B). Status counts 0 / 1 partial (17763) / 25 missing reproduce; the partial passes both ways and the 25 missing rows match certified precedents (L184r2 row 870 partial, L097r2 15813 partial, L069r2 11215 partial, L161r2 23467 and 23461, L187r2 15556, L109, L127r2, L175r2 missing); no reverse error. Every cited path:line read with git show at pin a5c478be0d (no drift): bookings, booking drawer sign-off (signature kept in React state), booking-form, schema.prisma Booking, InventoryStock quantity Int, inventory-command-center reasons and transfer, plans.ts, recurring-invoice dto and service, crm custom-field definitions, approval-request service and controller, team page roles, documents and business-assets controllers, industry-templates, compute-engine vrptw and sidecar client. D2 search counts reproduced over 3274 files (photovolt, solar, inverter, kwh, irradian, net.?meter, interconnect, string voltage/current 0; pv\\b 6 lines in 3 files all variables; polarity 1) and doc-line searches 0. Onboarding replay matches. About 25 absolute-word sentences sampled by script and confirmed. ownedEvents prefixes have real emitters; no LC-D57 counting; no named law, licence or regulator claim; no truncated strings. All referenced drafts exist and hold what is said. This dossier does not reference FU-ATLAS-JOB-ROUTE.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "The D2 scopeStatement says a case-insensitive search of apps/web/src for 'serial-warrant', 'serialWarrant' and 'serial_warrant' finds 0 lines. Re-run it gives 1 line: apps/web/src/app/app/settings/compliance/industry-capabilities-panel.tsx:39, the label \"CAP-SERIAL-WARRANTY-DISPATCH\": \"Serial & Warranty\". It is a label, not a call to the routes, so the substance (no web file calls the serial-warranty routes) holds, but the count as written is not reproducible by script.",
+      "fix": "Change the count to 1 line and name the file and line as a capability label, or exclude it from the pattern and say so."
+    },
+    {
+      "severity": "minor",
+      "text": "derivedFrom says L187, L188 and L189 were not cited, but row 17764 and productGapsNote cite certified L187r2 row 15556 (status missing). L187r2 is in leanCertifiedIds and the status is correct.",
+      "fix": "Say that L187r2 row 15556 is cited, or drop the sentence."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 17743 says visits due are not held but omits the existing rebook reminder in bookings.service.ts. It is a prompt, not a booked series, so the status holds.",
+      "fix": "Mention the rebook reminder and that it books nothing."
+    },
+    {
+      "severity": "note",
+      "text": "Everything else in this dossier verified. The O*NET facts are all correct.",
+      "fix": "None."
+    }
+  ]
+}

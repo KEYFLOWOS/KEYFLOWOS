@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L188",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-2096.00-L188r2.json",
+  "sha256": "31dc73a162cbd9d67ea94c04c7cabaed4a17602572867cfc017c3d3093b43300"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c6eb6ecb5bec7fd292e1895928fbdc9f556802ab5b75cbb4234eaa86f3a7554b"
+ },
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-49-2096.00-L188-reviewer-sonnet-L188.json",
+   "sha256": "2d0244a7874eebb804113f4979f284b3182445d9b7e4116fc50eca3926a219cb",
+   "result": "HOLD"
+  }
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 49-2096.00 r2 on a5c478be0d. Hashes match; lean_check LEAN_OK, lane_check LANE_OK. Scripted flat diff against r1: only batch, authorSession, notes.holdReview, timing.r2Utc, approvals[1], productGaps 13729 (product, followUp) and 13735 (product, followUp), scopeStatement and the id suffix in productGapsNote differ; r1Payload sha e878f238 matches; all map to revision.changes. Recount 0/2/10. Hold fixed: approvals[1] now says an accepted quote is refused with 409 quote_accepted (commerce.service.ts:3490-3492, 304-309, re-read), extra work is a new quote, in-place revision only before acceptance; 13729 same. L109 and L177 amendments named, both exist in the files cited and hold the text; both added to followups-r2.json referencedNotRepeated (rows and amendsDrafts empty). signaturePng search marked case-sensitive (4 lines). WhatsApp now the wa.me link, whatsapp.ts confirms wa.me helper.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hold and all minors resolved; PASS.",
+   "fix": "none"
+  }
+ ]
+}

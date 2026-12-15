@@ -1,0 +1,39 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L189",
+  "reviewerModel": "claude-sonnet-5-5",
+  "round": 1,
+  "payload": {
+    "file": "LEAN-13-1151.00-L189.json",
+    "sha256": "3a52cd583152b7fcbefc8ac737dc5c00d93d1bbbad14749867cfea307900d5ab"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "7be49e7c1469fd1dc7beb60c9f4a72b890245c5ac2c6364829a2dd2f39b3b2bd"
+  },
+  "result": "PASS",
+  "notes": "No hold-level defect. lean_check (with --onet) LEAN_OK and lane_check LANE_OK; id is in newDossiers.Claude.tierB. Pin a5c478be0d equals origin/main. Counts match the brief: 20 rows, 0 covered, 7 partial (20475, 103, 98, 20476, 105, 95, 111), 13 missing. Follow-ups: no new rows. Three amendments checked. FU-ATLAS-AIR-CARRIER-SCOPE (L072 base) has no earlier amendment, so the L189 text is new. FU-ATLAS-PUBLIC-BODY-SCOPE (L033 base): the 22 existing amendment batches were listed and none names air traffic control, airside operations or a military airfield, so this is new and not a repeat of L175, L184 or L186. FU-ATLAS-STUDENT-RECORD (L068 base): only L073 and L179 amend it, and the contract-training-for-a-client points are new. All 27 referenced draft id and file pairs exist; planned items resolve as todo.",
+  "checked": "13-1151.00 Training and Development Specialists, checked by script against the pinned O*NET 31.0 CSVs: task_statements lines 1715-1734 (18 Core, 2 Supplemental, Occupational Expert, 08/2022), task_ratings 14807-14986 (180 rows) and the above-N ranks 20 of 20; software_skills 4321-4437 (117 rows, 32 elements, with the counts 51, 7, 5, 5 and 4 each for four elements); 27 Hot Technology and 5 In Demand names; the 9 tool rows; occupation_data line 86; titles 687-696; no emerging_tasks rows for this occupation. Term searches reproduced exactly: 0 lines each for trainee, syllabus and training needs; curricul 1 line (walkthrough-definitions.ts:463); instructor 2 lines (genome-mobile-morph.ts:402, archetype-packs.ts:260); document-taxonomy.ts has 0 lines for training, course and manual; byService, byContact and byClient in apps/web/src give 4 lines, all in lib/client.ts 6071, 6072, 6082, 6083; NetworkTabPanel has no importer. WORK-LEDGER has no row for trainee, curricul, learner, instructor, training or course. Industry template scoring recomputed: corporate training and training provider go to fitness; training and development consultancy ties fitness and consulting at 1.1 and fitness wins; the fitness default products are as stated. The flow bridge prefixes (/^calendar\\./ at line 91, /^message\\./) and the Gmail composer (EmailEditor toolbar; Compose from Contacts reaches the dormant marketing gate) were read. The nine custom-field types, nine approval types and their filing levels, and the six BookingStatus values were confirmed. The Staff, Front desk and Bookkeeper presets, the reports rule (revenue and analytics read), Gmail send at revenue write, and the document generator at operations write were confirmed; the specialist role holds operations write plus settings read. The seven partials were tested against certified precedents (L142r2 20236 and 9229, L151r2 17518 and 17510, L129r2 12983 and 12986) and the 13 missing against the strict rule for teaching, planning and skilled acts (L142r2 9217, L129r2 20750, L173r2 18000, L179r2 18634). The STUDENT-RECORD amendment points (needs assessment per client, cohort, instructors per delivery, evaluation, client report) were checked against L073 and L179 and found new.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Learner and cohort rows rest on the existing STUDENT-RECORD draft. Its L189 amendment is new, but it widens the draft from students to the client organisation's staff, so a certifier may want the audience question confirmed.",
+      "fix": "None for this batch; the owner settles the audience when the draft is built."
+    },
+    {
+      "severity": "minor",
+      "text": "Compose from a Contacts bulk action reaches /app/marketing, which sits behind the dormant Content is coming soon gate. The dossier treats that as not usable, which is correct, but the sentence is short on the path taken.",
+      "fix": "Optionally name the redirect through useOpenComposer."
+    },
+    {
+      "severity": "minor",
+      "text": "The message.sent event is persisted with recipient and subject but no v1 page lists it, so a message log is missing only in the sense of no page.",
+      "fix": "None; the wording already says no page."
+    },
+    {
+      "severity": "minor",
+      "text": "Several partials rest on the same Team calendar and approvals pages. They match the certified L142r2, L151r2 and L129r2 statuses, so none is hold-worthy.",
+      "fix": "None."
+    }
+  ]
+}
