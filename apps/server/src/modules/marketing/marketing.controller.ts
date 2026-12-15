@@ -1,6 +1,7 @@
 import { Controller, Get, Post, Patch, Delete, Inject, Param, Body, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
+import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { MarketingCampaignService } from './marketing-campaign.service';
 import { GrowthBanditService } from './growth-bandit.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
@@ -48,6 +49,8 @@ export class MarketingController {
   }
 
   @Get('viral/bandit/arms')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
   async listBanditArms(@Param('businessId') businessId: string) {
     return this.bandit.listBanditArms(businessId);
   }
@@ -70,6 +73,8 @@ export class MarketingController {
   }
 
   @Get('viral/remix-queue')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
   async getRemixQueue(@Param('businessId') businessId: string) {
     return this.bandit.getRemixQueue(businessId);
   }
