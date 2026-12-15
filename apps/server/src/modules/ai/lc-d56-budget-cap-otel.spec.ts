@@ -8,12 +8,17 @@ import {
 } from './model-gateway.service';
 import { LLMCostService } from './llm-cost.service';
 import { LangfuseService, buildTraceExport } from './langfuse.service';
+import { createTrustedEscalationEvidence } from './llm-mechanism-registry';
 
 function makeRequest(overrides: Partial<GatewayRequest> = {}): GatewayRequest {
+  const operationId = overrides.operationId ?? 'chat';
+  const messages = overrides.messages ?? [{ role: 'user', content: 'Summarize today' }];
   return {
     businessId: 'biz-budget-1',
+    operationId,
     taskCategory: 'general',
-    messages: [{ role: 'user', content: 'Summarize today' }],
+    messages,
+    escalationEvidence: overrides.escalationEvidence ?? createTrustedEscalationEvidence(operationId, messages),
     ...overrides,
   };
 }

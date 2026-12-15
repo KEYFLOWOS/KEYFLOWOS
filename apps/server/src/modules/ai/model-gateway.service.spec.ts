@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi, type Mock } from 'vitest';
 import { Logger } from '@nestjs/common';
 import { ModelGatewayService, SELECTABLE_PROVIDERS, KEY_DISABLED_NOT_COVERED, keyDisabledBootLine, type GatewayRequest, type AiProvider, type AiMode, type TaskCategory } from './model-gateway.service';
-import { computeInputDigest, createTrustedEscalationEvidence } from './llm-mechanism-registry';
+import { createTrustedEscalationEvidence } from './llm-mechanism-registry';
 import { LLMCostService } from './llm-cost.service';
 import { LangfuseService } from './langfuse.service';
 

@@ -152,9 +152,17 @@ describe('streamChat over the real gateway and an Anthropic stream that fails (r
     ['a tool_use block then a clean close without message_stop', [...ANTHROPIC_TOOL_BLOCK]],
   ])('%s: the complete tool call is not put to governance or executed, and nothing is finalized', async (_title, events) => {
     const real = realGatewayOverAnthropic(events);
-    const t = makeOrchestrator((businessId: string, _userId: unknown, _feature: unknown, req: any) =>
-      real.streamComplete({ ...req, businessId, taskCategory: 'general' }),
-    );
+    const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
+    const t = makeOrchestrator((businessId: string, _userId: unknown, feature: unknown, req: any) => {
+      const opId = (typeof feature === 'string' ? feature : 'flow_chat_stream') as never;
+      return real.streamComplete({
+        ...req,
+        businessId,
+        operationId: opId,
+        escalationEvidence: createTrustedEscalationEvidence(opId, req.messages),
+        taskCategory: 'general',
+      });
+    });
 
     const chunks = await run(t.orchestrator);
 

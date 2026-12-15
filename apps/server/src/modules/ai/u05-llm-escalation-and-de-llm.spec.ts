@@ -5,7 +5,6 @@ import {
   assertOperationLlmEligible,
   getModelEgressSnapshot,
   resetModelEgressSnapshot,
-  computeInputDigest,
   createTrustedEscalationEvidence,
 } from './llm-mechanism-registry';
 import { ModelGatewayService } from './model-gateway.service';

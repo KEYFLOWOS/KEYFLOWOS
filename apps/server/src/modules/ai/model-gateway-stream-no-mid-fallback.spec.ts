@@ -49,10 +49,15 @@ function gatewayWith(script: Script) {
   return { svc, callProviderStream, recordProviderError, loggedErrors };
 }
 
+import { createTrustedEscalationEvidence } from './llm-mechanism-registry';
+
+const requestMessages: GatewayRequest['messages'] = [{ role: 'user', content: 'Hi' }];
 const request: GatewayRequest = {
   businessId: 'biz-stream-1',
+  operationId: 'chat',
   taskCategory: 'general',
-  messages: [{ role: 'user', content: 'Hi' }],
+  messages: requestMessages,
+  escalationEvidence: createTrustedEscalationEvidence('chat', requestMessages),
 };
 
 async function collect(svc: ModelGatewayService): Promise<StreamChunk[]> {

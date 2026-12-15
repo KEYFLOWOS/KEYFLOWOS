@@ -105,13 +105,17 @@ function createGateway(path: DispatchPath) {
 async function dispatch(
   gateway: ModelGatewayService,
   path: DispatchPath,
-  req: Omit<GatewayRequest, 'businessId' | 'taskCategory'>,
+  req: Omit<GatewayRequest, 'businessId' | 'taskCategory' | 'operationId'> & { operationId?: GatewayRequest['operationId'] },
 ): Promise<void> {
+  const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
+  const operationId = req.operationId ?? 'chat';
   const fullReq: GatewayRequest = {
     businessId: 'biz_p157_r2',
+    operationId,
     taskCategory: 'general',
     providerOverride: 'anthropic',
     model: 'claude-3-5-sonnet-20241022',
+    escalationEvidence: req.escalationEvidence ?? createTrustedEscalationEvidence(operationId, req.messages),
     ...req,
   };
   if (path === 'callAnthropic') {

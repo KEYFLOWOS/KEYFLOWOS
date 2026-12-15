@@ -446,7 +446,7 @@ describe('AiUsageService', () => {
       await expect(
         service.callAi({
           businessId: 'biz-1',
-          feature: 'unknown_feature' as any,
+          feature: 'unknown_feature' as never,
           messages: [{ role: 'user', content: 'Hello' }],
         }),
       ).rejects.toThrow(/unregistered|not registered/i);

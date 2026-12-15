@@ -173,11 +173,17 @@ function stubAllProviders(svc: ModelGatewayService) {
   return { ...spies, warnSpy };
 }
 
+import { createTrustedEscalationEvidence } from './llm-mechanism-registry';
+
 function baseRequest(overrides: Partial<GatewayRequest> = {}): GatewayRequest {
+  const operationId = overrides.operationId ?? 'chat';
+  const messages = overrides.messages ?? [{ role: 'user', content: 'Hello' }];
   return {
     businessId: 'biz-lifecycle-1',
+    operationId,
     taskCategory: 'general',
-    messages: [{ role: 'user', content: 'Hello' }],
+    messages,
+    escalationEvidence: overrides.escalationEvidence ?? createTrustedEscalationEvidence(operationId, messages),
     ...overrides,
   };
 }

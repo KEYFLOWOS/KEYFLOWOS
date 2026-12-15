@@ -20,12 +20,13 @@
  *      sources across 6 concrete sabotage scenarios and proves this verifier
  *      detects and FAILS every single mutation!
  */
-import { describe, it } from 'node:test';
+import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+
+let ts;
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SERVER_SRC = path.join(ROOT, 'apps/server/src');
@@ -283,12 +284,23 @@ export function auditGatewayAndUsageConsolidation(gatewaySrc, usageSrc, facadeSr
 }
 
 describe('U05-R1 Step 16: AST-Based Model Authorization Enforcement & Mutation-Negative Controls', () => {
-  const registrySrc = fs.readFileSync(REGISTRY_FILE, 'utf8');
-  const policySrc = fs.readFileSync(POLICY_FILE, 'utf8');
-  const gatewaySrc = fs.readFileSync(GATEWAY_FILE, 'utf8');
-  const usageSrc = fs.readFileSync(USAGE_FILE, 'utf8');
-  const facadeSrc = fs.readFileSync(FACADE_FILE, 'utf8');
-  const registry = parseRegistryFromAst(registrySrc);
+  let registrySrc;
+  let policySrc;
+  let gatewaySrc;
+  let usageSrc;
+  let facadeSrc;
+  let registry;
+
+  before(async () => {
+    const mod = await import('typescript');
+    ts = mod.default ?? mod;
+    registrySrc = fs.readFileSync(REGISTRY_FILE, 'utf8');
+    policySrc = fs.readFileSync(POLICY_FILE, 'utf8');
+    gatewaySrc = fs.readFileSync(GATEWAY_FILE, 'utf8');
+    usageSrc = fs.readFileSync(USAGE_FILE, 'utf8');
+    facadeSrc = fs.readFileSync(FACADE_FILE, 'utf8');
+    registry = parseRegistryFromAst(registrySrc);
+  });
 
   it('AST-01: parses >= 190 canonical operations and >= 16 DETERMINISTIC_ONLY entries from MODEL_OPERATION_REGISTRY', () => {
     assert.ok(registry.size >= 190, `Expected >= 190 registered ops, got ${registry.size}`);

@@ -7,7 +7,7 @@
  * (zero mocked policy logic; independent egress-attempt assertions).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ForbiddenException, ServiceUnavailableException } from '@nestjs/common';
+import { ForbiddenException } from '@nestjs/common';
 import {
   authorizeModelInvocation,
   bindTrustedOperation,
@@ -65,9 +65,9 @@ function makeGateway(): ModelGatewayService {
       },
       aiRoutingConfig: { findMany: vi.fn().mockResolvedValue([]) },
     },
-  } as any;
-  const gateway = new ModelGatewayService(prisma, undefined as any, undefined as any);
-  (gateway as any).routingTableLoaded = true;
+  } as never;
+  const gateway = new ModelGatewayService(prisma, undefined as never, undefined as never);
+  (gateway as never).routingTableLoaded = true;
   return gateway;
 }
 
@@ -87,13 +87,13 @@ function makeAiUsage(gateway: ModelGatewayService) {
       },
       business: { findUnique: vi.fn().mockResolvedValue({ metaData: {} }) },
     },
-  } as any;
+  } as never;
   const subs = {
     getActiveSubscription: vi.fn().mockResolvedValue({ plan: 'FLOW', status: 'ACTIVE', subscription: null }),
-  } as any;
-  const templates = { resolveTemplate: vi.fn().mockResolvedValue(null) } as any;
+  } as never;
+  const templates = { resolveTemplate: vi.fn().mockResolvedValue(null) } as never;
   const svc = new AiUsageService(prisma, subs, templates, gateway);
-  vi.spyOn(svc as any, 'assertCreditsFor').mockImplementation(async () => {
+  vi.spyOn(svc as never, 'assertCreditsFor').mockImplementation(async () => {
     await checkCredits('biz_1', 1);
   });
   return { svc, checkCredits };
@@ -125,7 +125,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
   it('ADV-01: missing operationId (undefined) is rejected fail-closed with 0 provider attempts', () => {
     expect(() =>
       authorizeModelInvocation({
-        operationId: undefined as any,
+        operationId: undefined as never,
         entryPoint: 'gateway.complete',
         businessId: 'biz_1',
         inputPayload: [{ role: 'user', content: 'hello' }],
@@ -143,7 +143,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
   it('ADV-03: unregistered arbitrary operationId is denied (default-deny, no unknown-operation allow path)', () => {
     expect(() =>
       authorizeModelInvocation({
-        operationId: 'rogue_unregistered_ai_op' as any,
+        operationId: 'rogue_unregistered_ai_op' as never,
         entryPoint: 'gateway.complete',
         businessId: 'biz_1',
         inputPayload: [{ role: 'user', content: 'bypass' }],
@@ -155,7 +155,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     for (const protoKey of ['__proto__', 'constructor', 'toString', 'valueOf', 'hasOwnProperty']) {
       expect(() =>
         authorizeModelInvocation({
-          operationId: protoKey as any,
+          operationId: protoKey as never,
           entryPoint: 'gateway.complete',
           businessId: 'biz_1',
           inputPayload: [{ role: 'user', content: 'proto' }],
@@ -167,7 +167,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
   it('ADV-05: whitespace-smuggled operationId (" email_draft ") is rejected fail-closed', () => {
     expect(() =>
       authorizeModelInvocation({
-        operationId: ' email_draft ' as any,
+        operationId: ' email_draft ' as never,
         entryPoint: 'gateway.complete',
         businessId: 'biz_1',
         inputPayload: [{ role: 'user', content: 'smuggle' }],
@@ -177,25 +177,26 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
 
   it('ADV-06: gateway.complete() and gateway.streamComplete() both refuse unregistered operations with 0 provider dispatch', async () => {
     const gateway = makeGateway();
-    const callSpy = vi.spyOn(gateway as any, 'callProvider');
-    const streamSpy = vi.spyOn(gateway as any, 'callProviderStream');
+    const callSpy = vi.spyOn(gateway as never, 'callProvider');
+    const streamSpy = vi.spyOn(gateway as never, 'callProviderStream');
 
     await expect(
       gateway.complete({
         businessId: 'biz_1',
-        operationId: 'unregistered_custom_task' as any,
+        operationId: 'unregistered_custom_task' as never,
         taskCategory: 'general',
         messages: [{ role: 'user', content: 'hi' }],
       }),
     ).rejects.toThrow(ModelAuthorizationDeniedException);
 
     await expect(async () => {
-      for await (const _chunk of gateway.streamComplete({
+      for await (const chunk of gateway.streamComplete({
         businessId: 'biz_1',
-        operationId: 'unregistered_custom_task' as any,
+        operationId: 'unregistered_custom_task' as never,
         taskCategory: 'general',
         messages: [{ role: 'user', content: 'hi' }],
       })) {
+        void chunk;
         // should never yield
       }
     }).rejects.toThrow(ModelAuthorizationDeniedException);
@@ -210,7 +211,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
 
   it('ADV-07: ModelGatewayService.complete() unconditionally blocks DETERMINISTIC_ONLY even with long justification & providerOverride', async () => {
     const gateway = makeGateway();
-    const callSpy = vi.spyOn(gateway as any, 'callProvider');
+    const callSpy = vi.spyOn(gateway as never, 'callProvider');
     const msgs = [{ role: 'user' as const, content: 'optimize schedule' }];
 
     await expect(
@@ -228,15 +229,16 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
 
   it('ADV-08: ModelGatewayService.streamComplete() unconditionally blocks DETERMINISTIC_ONLY before provider dispatch', async () => {
     const gateway = makeGateway();
-    const streamSpy = vi.spyOn(gateway as any, 'callProviderStream');
+    const streamSpy = vi.spyOn(gateway as never, 'callProviderStream');
 
     await expect(async () => {
-      for await (const _chunk of gateway.streamComplete({
+      for await (const chunk of gateway.streamComplete({
         businessId: 'biz_1',
         operationId: 'bookings_no_show_predictor',
         taskCategory: 'classification',
         messages: [{ role: 'user', content: 'predict no show' }],
       })) {
+        void chunk;
         // should never yield
       }
     }).rejects.toThrow(/DETERMINISTIC_ONLY/);
@@ -252,7 +254,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
       remaining: 1000,
       isUnlimited: true,
     });
-    const callSpy = vi.spyOn(gateway as any, 'callProvider');
+    const callSpy = vi.spyOn(gateway as never, 'callProvider');
 
     await expect(
       gateway.completeMetered(
@@ -316,10 +318,11 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     for (const alias of ['cash_flow_forecast', 'no_show_predictor', 'schedule_optimizer'] as CanonicalOperationId[]) {
       expect(DETERMINISTIC_ONLY_OPERATIONS[alias]).toBeDefined();
       await expect(async () => {
-        for await (const _chunk of svc.trackAndStream('biz_1', 'usr_1', alias, {
+        for await (const chunk of svc.trackAndStream('biz_1', 'usr_1', alias, {
           messages: [{ role: 'user', content: 'try alias bypass' }],
         })) {
-          // should never yield
+        void chunk;
+        // should never yield
         }
       }).rejects.toThrow(/DETERMINISTIC_ONLY/);
     }
@@ -349,10 +352,11 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     const { svc } = makeAiUsage(gateway);
 
     await expect(async () => {
-      for await (const _chunk of svc.trackAndStream('biz_1', 'usr_1', 'flow_chat_stream', {
+      for await (const chunk of svc.trackAndStream('biz_1', 'usr_1', 'flow_chat_stream', {
         operationId: 'email_draft',
         messages: [{ role: 'user', content: 'override stream op' }],
       })) {
+        void chunk;
         // should never yield
       }
     }).rejects.toThrow(/override/i);
@@ -389,7 +393,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
       escalationEvidenceHash: 'abc',
       budgetBound: true,
       decidedAt: new Date().toISOString(),
-    } as any;
+    } as never;
 
     expect(() =>
       verifyAuthorizationGrant(forgedGrant, {
@@ -559,7 +563,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     ).rejects.toThrow(ModelEgressDisabledException);
 
     await expect(async () => {
-      for await (const _chunk of gateway.streamComplete({
+      for await (const chunk of gateway.streamComplete({
         businessId: 'biz_1',
         operationId: 'flow_chat_stream',
         providerOverride: 'native',
@@ -567,7 +571,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
         messages: msgs,
         escalationEvidence: createTrustedEscalationEvidence('flow_chat_stream', msgs),
       })) {
-        // never
+        void chunk; // never
       }
     }).rejects.toThrow(ModelEgressDisabledException);
 
@@ -578,8 +582,8 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
       ModelEgressDisabledException,
     );
     await expect(async () => {
-      for await (const _chunk of svc.trackAndStream('biz_1', 'usr_1', 'flow_chat_stream', { messages: msgs })) {
-        // never
+      for await (const chunk of svc.trackAndStream('biz_1', 'usr_1', 'flow_chat_stream', { messages: msgs })) {
+        void chunk; // never
       }
     }).rejects.toThrow(ModelEgressDisabledException);
 
@@ -598,7 +602,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     });
     expect(session).toBeNull();
 
-    const livekit = new LivekitService({ client: {} } as any);
+    const livekit = new LivekitService({ client: {} } as never);
     await expect(livekit.createVoiceSession('biz_1', 'usr_1')).rejects.toThrow(ModelEgressDisabledException);
     expect(getModelEgressSnapshot().totalAttempts).toBe(0);
   });
@@ -627,7 +631,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     const eleven = new ElevenLabsVoiceProvider();
     await expect(eleven.synthesize('biz_1', 'hello')).rejects.toThrow(ModelEgressDisabledException);
 
-    const diag = new DiagnosticsService({} as any, undefined as any, undefined as any, undefined as any);
+    const diag = new DiagnosticsService({} as never, undefined as never, undefined as never, undefined as never);
     const check = await diag.checkOpenAI();
     expect(check.status).toBe('warn');
     expect(check.message).toMatch(/ALL_MODEL_EGRESS_DISABLED/);
@@ -728,7 +732,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
   it('ADV-27: under ALL_MODEL_EGRESS_DISABLED=1 and LLM_DISABLED=1, all 6 de-LLM conversions execute deterministically with 0 egress attempts', async () => {
     process.env.LLM_DISABLED = '1';
     process.env.ALL_MODEL_EGRESS_DISABLED = '1';
-    const failAi = { callAi: vi.fn().mockRejectedValue(new Error('MUST NOT CALL AI')) } as any;
+    const failAi = { callAi: vi.fn().mockRejectedValue(new Error('MUST NOT CALL AI')) } as never;
     const dbMock = {
       business: { findUnique: vi.fn().mockResolvedValue({ timezone: 'America/Port_of_Spain' }) },
       booking: { findMany: vi.fn().mockResolvedValue([]) },
@@ -743,11 +747,11 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
       },
       invoiceItem: { findMany: vi.fn().mockResolvedValue([]) },
     };
-    const prisma = { client: dbMock } as any;
-    const stats = { getCommerceStats: vi.fn().mockResolvedValue({ currency: 'TTD', totalRevenue: 0, monthlyPaid: 0, outstandingAmount: 0, overdueAmount: 0, quoteConversionRate: 0, revenueByMonth: [] }) } as any;
+    const prisma = { client: dbMock } as never;
+    const stats = { getCommerceStats: vi.fn().mockResolvedValue({ currency: 'TTD', totalRevenue: 0, monthlyPaid: 0, outstandingAmount: 0, overdueAmount: 0, quoteConversionRate: 0, revenueByMonth: [] }) } as never;
 
-    const bookingsAi = new BookingsAiService(prisma, failAi, {} as any);
-    const commerceAi = new CommerceAiService(prisma, failAi, stats, {} as any, {} as any);
+    const bookingsAi = new BookingsAiService(prisma, failAi, {} as never);
+    const commerceAi = new CommerceAiService(prisma, failAi, stats, {} as never, {} as never);
 
     await bookingsAi.scheduleOptimizer('biz_1');
     await bookingsAi.noShowPredictor('biz_1');
@@ -780,10 +784,10 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     const gateway = makeGateway();
     const msgs = [{ role: 'user' as const, content: 'draft email' }];
 
-    const openaiSpy = vi.spyOn(gateway as any, 'callOpenAi').mockImplementation(async () => {
+    const openaiSpy = vi.spyOn(gateway as never, 'callOpenAi').mockImplementation(async () => {
       throw new ModelAuthorizationDeniedException('DETERMINISTIC_MECHANISM_REQUIRED', 'Mid-flight policy denial');
     });
-    const anthropicSpy = vi.spyOn(gateway as any, 'callAnthropic');
+    const anthropicSpy = vi.spyOn(gateway as never, 'callAnthropic');
 
     await expect(
       gateway.complete({
@@ -805,7 +809,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     const gateway = makeGateway();
     const msgs = [{ role: 'user' as const, content: 'stream chat' }];
 
-    const openaiStreamSpy = vi.spyOn(gateway as any, 'streamOpenAi').mockImplementation(() => ({
+    const openaiStreamSpy = vi.spyOn(gateway as never, 'streamOpenAi').mockImplementation(() => ({
       [Symbol.asyncIterator]() {
         return {
           async next() {
@@ -814,17 +818,17 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
         };
       },
     }));
-    const anthropicStreamSpy = vi.spyOn(gateway as any, 'streamAnthropic');
+    const anthropicStreamSpy = vi.spyOn(gateway as never, 'streamAnthropic');
 
     await expect(async () => {
-      for await (const _chunk of gateway.streamComplete({
+      for await (const chunk of gateway.streamComplete({
         businessId: 'biz_1',
         operationId: 'flow_chat_stream',
         taskCategory: 'tool-calling',
         messages: msgs,
         escalationEvidence: createTrustedEscalationEvidence('flow_chat_stream', msgs),
       })) {
-        // never
+        void chunk; // never
       }
     }).rejects.toThrow(ModelEgressDisabledException);
 
@@ -902,7 +906,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
         },
         recurringExpense: { findMany: vi.fn().mockResolvedValue([{ amount: 500, frequency: 'MONTHLY' }]) },
       },
-    } as any;
+    } as never;
     const stats = {
       getCommerceStats: vi.fn().mockResolvedValue({
         currency: 'TTD',
@@ -912,8 +916,8 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
         overdueAmount: 0,
         revenueByMonth: [{ month: '2026-10', revenue: 9000 }, { month: '2026-11', revenue: 11000 }],
       }),
-    } as any;
-    const svc = new CommerceAiService(prisma, { callAi: vi.fn() } as any, stats, {} as any, {} as any);
+    } as never;
+    const svc = new CommerceAiService(prisma, { callAi: vi.fn() } as never, stats, {} as never, {} as never);
 
     const resA = await svc.cashFlowForecast('tenant_alpha');
     const resB = await svc.cashFlowForecast('tenant_beta');
@@ -923,7 +927,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     expect(resA.inputBasis.expenseBasis).toBe('recorded_and_recurring_expenses');
     expect(resA.inputBasis.varianceMethod).toBe('sample_n_minus_1');
     expect(resA.inputBasis.simulationSeed).not.toBe(resB.inputBasis.simulationSeed);
-    expect((resA as any).llmCalls).toBeUndefined();
+    expect((resA as never).llmCalls).toBeUndefined();
   });
 
   it('ADV-34: zero-history tenant receives honest 0 / insufficient_data scores (NOT fabricated 12%, 60, or 70)', async () => {
@@ -934,7 +938,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
         availability: { findMany: vi.fn().mockResolvedValue([]) },
         invoice: { findMany: vi.fn().mockResolvedValue([]) },
       },
-    } as any;
+    } as never;
     const stats = {
       getCommerceStats: vi.fn().mockResolvedValue({
         currency: 'TTD',
@@ -945,10 +949,10 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
         quoteConversionRate: 0,
         revenueByMonth: [],
       }),
-    } as any;
+    } as never;
 
-    const bookingsAi = new BookingsAiService(prisma, { callAi: vi.fn() } as any, {} as any);
-    const commerceAi = new CommerceAiService(prisma, { callAi: vi.fn() } as any, stats, {} as any, {} as any);
+    const bookingsAi = new BookingsAiService(prisma, { callAi: vi.fn() } as never, {} as never);
+    const commerceAi = new CommerceAiService(prisma, { callAi: vi.fn() } as never, stats, {} as never, {} as never);
 
     const sched = await bookingsAi.scheduleOptimizer('biz_zero');
     expect(sched.utilizationScore).toBe(0);
@@ -985,8 +989,8 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
           ]),
         },
       },
-    } as any;
-    const svc = new BookingsAiService(prisma, { callAi: vi.fn() } as any, {} as any);
+    } as never;
+    const svc = new BookingsAiService(prisma, { callAi: vi.fn() } as never, {} as never);
     const out = await svc.scheduleOptimizer('biz_tt');
 
     expect(out.timezone).toBe('America/Port_of_Spain');
