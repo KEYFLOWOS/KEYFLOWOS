@@ -9,6 +9,7 @@ import {
   type CreativeDna,
 } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { runWithTenant } from '../../core/tenant/tenant-context';
 import { GrowthBanditService } from './growth-bandit.service';
 import { TrendRadarService } from './trend-radar.service';
 
@@ -207,8 +208,11 @@ export class ViralConversionLoopService {
    */
   @OnEvent('social.inbound_engagement')
   async onMetaInboundEngagement(event: InboundSocialTriggerEvent): Promise<void> {
+    if (!event?.businessId) return;
     try {
-      await this.handleSocialCommentTrigger(event);
+      await runWithTenant(event.businessId, 'system', () =>
+        this.handleSocialCommentTrigger(event),
+      );
     } catch (err) {
       this.logger.warn(
         `Viral conversion trigger event handler skipped: ${(err as Error).message}`,
