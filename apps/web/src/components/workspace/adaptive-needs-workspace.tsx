@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Sparkles,
@@ -19,6 +19,8 @@ import {
   resolveAdaptiveWorkspace,
   type OperationalNeedId,
 } from "@keyflow/shared";
+import { apiGet } from "@/lib/api";
+import { getStoredBusinessId } from "@/lib/workspace";
 
 const STORAGE_KEY = "keyflow.adaptiveWorkspace.v1";
 
@@ -60,6 +62,41 @@ export function AdaptiveNeedsWorkspace() {
   const [prefs, setPrefs] = useState<PersistedWorkspacePrefs>(() => loadInitialPrefs());
   const [draftInput, setDraftInput] = useState<string>(prefs.plainEnglishNeeds);
   const [showDormant, setShowDormant] = useState(false);
+
+  useEffect(() => {
+    const businessId = getStoredBusinessId();
+    if (!businessId || prefs.packId || prefs.selectedNeeds.length > 0) return;
+    const controller = new AbortController();
+    void apiGet<{ archetype?: string | null; industry?: string | null }>(
+      `/identity/businesses/${encodeURIComponent(businessId)}`,
+      { signal: controller.signal },
+    ).then((res) => {
+      const biz = res?.data;
+      if (!biz || controller.signal.aborted) return;
+      if (biz.archetype && PACK_DEFAULT_NEEDS[biz.archetype]) {
+        const next: PersistedWorkspacePrefs = {
+          packId: biz.archetype,
+          selectedNeeds: [...PACK_DEFAULT_NEEDS[biz.archetype]],
+          plainEnglishNeeds: "",
+        };
+        setPrefs(next);
+        persistPrefs(next);
+      } else if (biz.industry) {
+        const inferred = parseNeedsFromPlainEnglish(biz.industry);
+        const next: PersistedWorkspacePrefs = {
+          packId: inferred.recommendedPackId,
+          selectedNeeds: [...inferred.inferredNeeds],
+          plainEnglishNeeds: biz.industry,
+        };
+        setPrefs(next);
+        setDraftInput(biz.industry);
+        persistPrefs(next);
+      }
+    }).catch(() => {
+      // Fail gracefully into interactive local needs intake when offline or unauthenticated.
+    });
+    return () => controller.abort();
+  }, [prefs.packId, prefs.selectedNeeds.length]);
 
   const plan = useMemo(
     () =>
