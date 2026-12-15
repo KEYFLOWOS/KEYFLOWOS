@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T07:35:33Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 637,
+  "prTitle": "feat(marketing): M-Wave 5 \u2014 Comment/DM -> WhatsApp -> Paid TTD Closed Loop, Meta Webhook Bridge & Viral Studio Launch Link",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/637",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/m-wave5-comment-dm-ttd-closed-loop",
+  "headRefOid": "3d1069aec98c5e9ed86ee2f1d696eb6de00bf3f9",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
