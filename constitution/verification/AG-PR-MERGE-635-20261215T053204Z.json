@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T05:32:04Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 635,
+  "prTitle": "feat(marketing): M-Wave 3 \u2014 Trend & Demand Radar (WhatsApp FAQs, SEO GSC, T&T Calendar) & Daily 3-Prompt Phone Generator",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/635",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/m-wave3-trend-demand-radar",
+  "headRefOid": "0625fdcc04314159a78575c0cfa7e300cacefec6",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
