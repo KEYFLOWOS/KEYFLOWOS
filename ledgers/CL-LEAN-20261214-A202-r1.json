@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A202-r1",
+  "ledgerSequence": "A202",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L187",
+  "timestampUtc": "2026-12-15T13:12:05Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L187",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "11-9179.01",
+    "21-2011.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "11-9179.01",
+      "title": "Fitness and Wellness Coordinators",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L187",
+      "authorBatch": "L187",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-11-9179.01-L187r2.json",
+        "sha256": "28334dcd3a094f78f5d519ae9d45e50e40118276609449ae6dd5fd9cdf69a7d0",
+        "bytes": 98260,
+        "driveFileId": "1_tBI0ojvk60SXzcvj2lPK0nlvlQqgSbf",
+        "receiptFile": "LEAN-11-9179.01-L187r2-receipt.json",
+        "receiptSha256": "b9bc1f243cea4a64092ae3109f93778cb62212a02a5bb04a6477e9d9afd4cddb",
+        "receiptDriveFileId": "1UUaTmmL729CXQPH4k-BicjC4Xh1weEMs"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-9179.01-L187r2-reviewer-sonnet-L187.json",
+        "sha256": "9ecc83c28043ed4bde2b588ed07d0e2ea3deff531f44a23b1659db3eb53d3b73",
+        "branchPath": "reviews/LEAN/REVIEW-11-9179.01-L187r2-reviewer-sonnet-L187.json",
+        "driveFileId": "1zQ16ROXDbIXIMoVM3W9bcdim0lnl28Mf",
+        "receiptSha256": "fbcf28a100a02100511b0f3bd6f170a28337ac81c508fcf2c056d95ce3bce690",
+        "receiptDriveFileId": "17K690-WBSWcFiQ_6zUE--tAuO9qtKPu6",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 51.4, research/RP-DOSSIER-PURPOSE/relevance.csv:52), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-11-9179.01-L187.json, sha256 eb83513981d7d436ae866e308b683958dc7afd5e243968c6c37e4db2973f5a7a, by author-L187, not certified and not uploaded) was held by reviewer-sonnet-L187. Why HOLD: row 20316 said costs per programme cannot be got because an expense names no programme, false at the pin (the expense form's Link to Business Entity has Client and Service selectors; Expense stores serviceId and contactId; the expenses summary builds byService and byContact, though no web page renders them); and the draft follow-up FU-ATLAS-WELLNESS-DATA-TIER pre-decided the owner's data rule with a recommended default and a 'never' list; minors: the contact custom-field wording (only Text and Textarea hold free text), the Reports daily series (completed counts COMPLETED, CONFIRMED and PENDING), the rebooking-suggestion wording, the email-editor cite range, the WhatsApp Broadcast drawer, and OQ-ALB-01 not cited. The r2 change (revision {of L187, r 2}, pin unchanged at KEYFLOWOS a5c478be0d, PR #637 merge): row 20316 corrected to say an expense can name a Client and a Service and that no page totals those links, and it stays partial (tested both ways by the reviewer: the Expenses form and the Reports Expenses tab do part of the tracking; consistent with certified L129r2 12986 and L110r2 81); the follow-up rewritten as a neutral owner question; a new L029 amendment for the Reports completed series; the drawer named; OQ-ALB-01 cited; ratings unchanged. Rated set: all 24 tasks (22 Core, 2 Supplemental; task_statements.csv:1033-1056). Gaps (from the r2 dossier): 0 covered; 10 partial (15558, 15557, 15544, 15546, 15553, 15548, 15547, 20316, 20317, 15551); 14 missing (15562, 15552, 15561, 15559, 23945, 15560, 15556, 15549, 15550, 15545, 20315, 15555, 15554, 20314). The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L187 and batch 'L187r2' (the r1 payload declares batch 'L187'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 11-9179.01 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (row 20316; FU-ATLAS-WELLNESS-DATA-TIER pre-deciding the owner rule) and minors (custom-field wording; Reports completed series; rebooking wording and email-editor cite; WhatsApp Broadcast drawer; OQ-ALB-01) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Reviewer minors on r2, no change asked: URL and EMAIL custom fields also hold typed strings, so 'free text' for Text and Textarea only is a fair simplification, not an exact statement; the timing.finalCheckUtc note still quotes the old wording 'the referral record says KEYFLOW keeps no copy of the Gmail send' as history (an earlier wording that no product row or record repeats), and the reviewer suggested optionally marking it superseded in r2; payload not edited."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-9179.01-L187-reviewer-sonnet-L187.json",
+          "result": "HOLD",
+          "sha256": "d0bd3068943a13e74fff2806e45075bab7728b0ac3c862c3afc10d0db7c4e68f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+          "branchPath": "reviews/LEAN/REVIEW-11-9179.01-L187-reviewer-sonnet-L187.json",
+          "driveFileId": "11uFV0vJKj-eWR319Ms4Zk3xDnkgDieyU",
+          "receiptSha256": "e81240e552a012fe8e7f86563d92306227ca7c91e1f68a2b8255111283a82e75",
+          "receiptDriveFileId": "1vF60aCqumo8uRnQEDplRR3283t1I8XrT",
+          "payloadSha256": "eb83513981d7d436ae866e308b683958dc7afd5e243968c6c37e4db2973f5a7a"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-9179.01-L187r2-reviewer-sonnet-L187.json",
+          "result": "PASS",
+          "sha256": "9ecc83c28043ed4bde2b588ed07d0e2ea3deff531f44a23b1659db3eb53d3b73",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+          "payloadSha256": "28334dcd3a094f78f5d519ae9d45e50e40118276609449ae6dd5fd9cdf69a7d0"
+        }
+      }
+    },
+    {
+      "id": "21-2011.00",
+      "title": "Clergy",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L187",
+      "authorBatch": "L187",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-21-2011.00-L187r2.json",
+        "sha256": "01e074106698485c105fb25489ddef9f959c5426d17ecdf2c85f8a770899548e",
+        "bytes": 68378,
+        "driveFileId": "1HuezHyDHpMNMMwyP8jCrGoQM-CrCmr5B",
+        "receiptFile": "LEAN-21-2011.00-L187r2-receipt.json",
+        "receiptSha256": "3a923e2be84cb3505209e563e468dc1f36ccd87d0e202ff34a0915aebfb8f4b4",
+        "receiptDriveFileId": "1ACAKMFNttEC4o0UHcxhjNc7f4RXJHVG9"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-21-2011.00-L187r2-reviewer-sonnet-L187.json",
+        "sha256": "66621958ed10696959109023906ad4be85e8b2656112b9ef00ab87825cc96f9a",
+        "branchPath": "reviews/LEAN/REVIEW-21-2011.00-L187r2-reviewer-sonnet-L187.json",
+        "driveFileId": "1GwZD_DX6DQh8hDmOsCjQ70TJJUVWpDhh",
+        "receiptSha256": "9e1d47a3bdb53c001b0d7246e622e53c4e04f2ddacbdb6e577d581baf38d3e05",
+        "receiptDriveFileId": "1kgSM-UpMGLtI2HSVpBBpqBMoLfPRl-Tp",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 51.2, research/RP-DOSSIER-PURPOSE/relevance.csv:289), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-21-2011.00-L187.json, sha256 8b05e5718ac60054eb8f96ccfb7a0cb6dfc1badeb4c8526ba5d29ff923ce6ea3, by author-L187, not certified and not uploaded) was held by reviewer-sonnet-L187. Why HOLD: row 10952 and the Pastoral care record said a Gmail send writes no KEYFLOW record, false at the pin (sendEmail emits message.sent with the recipient and subject, which the flow bridge forwards and the event bus persists; the event carries no body); minors: the WhatsApp Broadcast drawer not named in row 10938 and a toolsNote line on group messaging, journey steps 1 and 2 being author judgement, and the shared follow-up row not concerning this dossier. The r2 change (revision {of L187, r 2}, pin unchanged at KEYFLOWOS a5c478be0d, PR #637 merge): row 10952 and the Pastoral care record corrected (the recipient and subject are kept as a message.sent event; a subject must not name the person or the reason; no pastoral detail enters KEYFLOW); journey step 4 likewise; the Contacts bulk WhatsApp Broadcast drawer named and toolsNote corrected (v1 has no group chat); OQ-ALB-01 cited in row 10940; journey steps 1 and 2 marked as the author's judgement; the rebooking-notification wording and the email-editor cite tightened; ratings unchanged. Rated set: all 21 tasks, all Core (task_statements.csv:5701-5721). Gaps (from the r2 dossier): 0 covered; 3 partial (10938, 10952, 10951); 18 missing (10934, 10936, 10935, 10937, 10939, 10940, 10943, 10950, 10941, 10942, 20748, 10944, 10947, 10945, 10948, 10949, 20749, 10953). The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L187 and batch 'L187r2' (the r1 payload declares batch 'L187'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 21-2011.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (row 10952 and the Pastoral care record on the Gmail send) and minors (WhatsApp Broadcast drawer and toolsNote; journey steps 1 and 2; OQ-ALB-01) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Reviewer minor on r2, no change asked: the timing.finalCheckUtc note (unchanged from r1) still quotes the old wording 'the referral record says KEYFLOW keeps no copy of the Gmail send' as history; it describes an earlier wording and no product row or record repeats it, and the reviewer suggested optionally marking it superseded in r2; payload not edited."
+        ],
+        "holdReview": {
+          "file": "REVIEW-21-2011.00-L187-reviewer-sonnet-L187.json",
+          "result": "HOLD",
+          "sha256": "1d00d04a22dcb923ed52d3cf42a42489aff07c54d62f43fee0d7b69037997bda",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+          "branchPath": "reviews/LEAN/REVIEW-21-2011.00-L187-reviewer-sonnet-L187.json",
+          "driveFileId": "1VUCIAbRzS1NKmCOKEJ8DA3KAmj0TLXr0",
+          "receiptSha256": "467f124d6797a15b9677ee788ecbcc0e5bc5da6b824e868a42efaf023b55bd57",
+          "receiptDriveFileId": "1fvXoUtfCdGNcyiyvacSEKuHijsT0Hyf1",
+          "payloadSha256": "8b05e5718ac60054eb8f96ccfb7a0cb6dfc1badeb4c8526ba5d29ff923ce6ea3"
+        },
+        "fixReview": {
+          "file": "REVIEW-21-2011.00-L187r2-reviewer-sonnet-L187.json",
+          "result": "PASS",
+          "sha256": "66621958ed10696959109023906ad4be85e8b2656112b9ef00ab87825cc96f9a",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+          "payloadSha256": "01e074106698485c105fb25489ddef9f959c5426d17ecdf2c85f8a770899548e"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L187-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L187; supersedes followups.json)",
+    "sha256": "7aa78920dd154137da05d9ab5203bb92fa707ab56ab13aaca817f1aeb3cf2a0d",
+    "driveFileId": "1qN6pamQ-FuKcG4mrNDKaTSWElcrc_cvV",
+    "receiptSha256": "0aff9108d3ef81fce7df717a7ce86ec20f0838e5854e8a9276b58bc169cf61e0",
+    "receiptDriveFileId": "1HI5HsSbYWVN_76SQvYDpBJ0Ul-9xv1yk",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE new draft row and ONE AMENDMENT, accepted by the reviewer (both r1 and r2 reviews). New draft row (draft only, not filed): FU-ATLAS-WELLNESS-DATA-TIER (P2): a neutral owner question, not a feature and with no answer proposed: which data rule binds a fitness or wellness business in v1 (strict, ordinary or its own tier; which participant data it may keep; whether review requests and rebooking nudges follow such a service; how onboarding states the rule); D-395, LC-D57c and OQ-A2-03 name no fitness or wellness business. Amendment (draft only, not filed): L029 FU-ATLAS-REPORT-TABS-TRUTH: the Reports daily series counts CONFIRMED and PENDING as completed (and CANCELLED and NO_SHOW as missed), and the No-Show Rate card counts cancelled bookings (reports.service.ts:178, 402, 423-429). Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L187) supersedes the r1 followups.json (sha256 b7d27c0f44c4a0650df335974b9805a9a18c9f4e929e5d90e9e0e39d601e060d, not uploaded) and is recorded as LEAN-L187-followups.json. The r1 row recommended a default and a 'never' list and was held; the r2 row asks four neutral questions. Both r2 reviews name followups-r2.json (sha256 7aa78920dd154137da05d9ab5203bb92fa707ab56ab13aaca817f1aeb3cf2a0d) as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge)."
+    ]
+  },
+  "batchNotes": [
+    "The tenth batch recorded under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json) by this recorder line. Both dossiers are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:52, score 51.4, and :289, score 51.2); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 HOLD; each keeps its r1 HOLD as notes.holdReview. All four reviews (two r1 HOLD, two r2 PASS) are kept in reviews/LEAN.",
+    "Authors: author-L187 (r1 and r2 payloads and both follow-up files, as declared); reviewer reviewer-sonnet-L187 (r1 and r2, claude-sonnet-5-5); recorder recorder-L187 (this session). No session is two of these.",
+    "11-9179.01: 24 tasks (22 Core, 2 Supplemental); 0 covered, 10 partial (15558, 15557, 15544, 15546, 15553, 15548, 15547, 20316, 20317, 15551), 14 missing; r2 corrects row 20316 (an expense can name a Client and a Service; no page totals them; stays partial), the follow-up and the minors, ratings unchanged. 21-2011.00: 21 tasks, all Core; 0 covered, 3 partial (10938, 10952, 10951), 18 missing; r2 corrects row 10952 and the Pastoral care record (the Gmail send keeps recipient and subject as a message.sent event, no body), ratings unchanged.",
+    "ONE new draft follow-up row (draft only, not filed): FU-ATLAS-WELLNESS-DATA-TIER (P2, a neutral owner question: which data rule binds a fitness or wellness business; D-395 and OQ-A2-03 name none). ONE amendment: FU-ATLAS-REPORT-TABS-TRUTH (L029: the Reports completed series counts CONFIRMED and PENDING; the No-Show Rate card counts cancelled bookings). followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 11-9179.01 eb83513981d7d436ae866e308b683958dc7afd5e243968c6c37e4db2973f5a7a, 21-2011.00 8b05e5718ac60054eb8f96ccfb7a0cb6dfc1badeb4c8526ba5d29ff923ce6ea3; r1 followups.json b7d27c0f44c4a0650df335974b9805a9a18c9f4e929e5d90e9e0e39d601e060d. Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 373,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A201-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 375
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

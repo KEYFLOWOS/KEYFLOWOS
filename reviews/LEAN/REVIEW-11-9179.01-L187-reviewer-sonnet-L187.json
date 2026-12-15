@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-11-9179.01-L187.json",
+    "sha256": "eb83513981d7d436ae866e308b683958dc7afd5e243968c6c37e4db2973f5a7a"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "b7d27c0f44c4a0650df335974b9805a9a18c9f4e929e5d90e9e0e39d601e060d"
+  },
+  "result": "HOLD",
+  "checked": "Fitness and Wellness Coordinators 11-9179.01, tier B (LC-D60). lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 re-read: 24 tasks at task_statements 1033-1056 (22 Core, 2 Supplemental, Occupational Expert 08/2022), every IM value, task text, type and row cite matches; rows 8723-8938 (216); software 2739-2754 (16, Hot 8, In Demand 2); 13 element rows. Status counts reproduce: 0 covered, 10 partial (15558, 15557, 15544, 15546, 15553, 15548, 15547, 20316, 20317, 15551), 14 missing. All 201 path:line cites resolve at pin a5c478be (origin/main still equals the pin). Read in code: Schedule filters, Reports daily series, No-Show Rate, expense form Link to Business Entity, Gmail send, WhatsApp broadcast drawer, Do Not Contact scope, 3-day review email, 42-day rebook reminder, approval creation levels, document generator operations write, role presets. roleAccess: the coordinator holds operations write for the generator and General approval. ownedEvents booking. has real emitters. No LC-D57 engine or hidden module counted as coverage. D-395 and OQ-A2-03 quotes accurate. Term searches (gym 3, yoga 3, workout 2, webinar 1) reproduce. Precedent rows (L056, L097r2, L174r2) exist with the stated status, so no partial rating is held. Follow-up FU-ATLAS-WELLNESS-DATA-TIER checked for novelty (0 hits for wellness data tier and non-PHI over 303 follow-up files) and for facts.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 20316 says costs per programme or strategy cannot be got because 'an expense names no programme'. That is false at the pin. The v1 expense form has a 'Link to Business Entity' section with Project, Client and Service selectors (apps/web/src/app/app/expenses/components/expense-form-sidesheet.tsx, about lines 955-1030) and Expense carries serviceId and contactId (apps/server/src/modules/expenses/expenses.service.ts:598-601). The server summary even builds byService and byContact (expenses.service.ts:1484-1507), though no web page shows them. Same class as the earlier held 'no expense report groups by client'.",
+      "fix": "Say an expense can name a Service or a Client from the expense form, and that no v1 page totals spend per service or client. Keep the row partial or missing as now."
+    },
+    {
+      "severity": "hold",
+      "text": "Follow-up FU-ATLAS-WELLNESS-DATA-TIER (cited by rows 15545, 15554, 20314) states a recommended default of a cleared-or-not flag and that the tier 'never' holds measures, conditions, injuries, counselling content, insurance or HRA data. That pre-decides part of the owner rule and proposes a screening-derived health datum, which contradicts the dossier's own scopeStatement (screening results are listed as kept out) and the row's own 'no health record is proposed' (LC-D57c, D-395).",
+      "fix": "Remove the recommended default and the 'never' list; ask the owner neutrally which data, if any, a wellness workspace may hold, naming D-395 and OQ-A2-03 as the existing rulings. The facts in the row (D-395, OQ-A2-03, industry-templates.ts:86-92, the review-request email) all verified and the row is new against the ledger and drafts."
+    },
+    {
+      "severity": "minor",
+      "text": "Same follow-up row says contact custom fields of nine types accept any text. Only Text and Textarea hold free text; Number, Date, Select and the rest do not.",
+      "fix": "Say Text and Textarea fields accept free text."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 15544 describes the Reports daily series as completed against missed. The series 'completed' counts COMPLETED, CONFIRMED and PENDING and 'missed' counts CANCELLED and NO_SHOW (reports.service.ts:423-429), and the No-Show Rate is the cancelled share (reports.service.ts:178, 402). The mislabel is the product's, not the dossier's.",
+      "fix": "Add the series definition to FU-ATLAS-REPORT-TABS-TRUTH (L029 draft holds the No-Show point)."
+    },
+    {
+      "severity": "minor",
+      "text": "The rebooking-suggestion notification uses the average interval between completed bookings of the same service (bounded 7 to 90 days), not 'a gap'. The email-editor cite 146-170 omits the lists and alignment buttons that sit just after line 170. The Contacts page also has a WhatsApp Broadcast drawer (broadcast-drawer.tsx, bulk-action-bar.tsx:222, wa.me link per selected contact) that rows 15547 and 20317 do not mention.",
+      "fix": "Tighten the wording and mention the drawer in the messaging rows; the ratings stay."
+    },
+    {
+      "severity": "minor",
+      "text": "The counselling booking itself reveals who is counselled; the dossier does not cite OQ-ALB-01 for that as comparable dossiers do.",
+      "fix": "Add OQ-ALB-01 to the sensitive-service note."
+    },
+    {
+      "severity": "note",
+      "text": "Rows 15557 and 15546 (Asset Registry + calendar event + task + bill) mirror the certified L056 and L097r2 rows; oversee/arrange-maintenance rows are partial in 34 of 41 certified precedents. The FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN boilerplate is shared with many certified dossiers. No legal, licence or regulated claim is made without UNVERIFIED.",
+      "fix": "None."
+    }
+  ]
+}

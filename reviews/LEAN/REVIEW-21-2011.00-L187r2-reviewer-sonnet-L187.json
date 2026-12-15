@@ -1,0 +1,34 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+  "reviewerModel": "claude-sonnet-5-5",
+  "round": "r2 delta recheck",
+  "payload": {
+    "file": "LEAN-21-2011.00-L187r2.json",
+    "sha256": "01e074106698485c105fb25489ddef9f959c5426d17ecdf2c85f8a770899548e"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "7aa78920dd154137da05d9ab5203bb92fa707ab56ab13aaca817f1aeb3cf2a0d"
+  },
+  "notes": {
+    "holdReview": {
+      "file": "review/REVIEW-21-2011.00-L187-reviewer-sonnet-L187.json",
+      "sha256": "1d00d04a22dcb923ed52d3cf42a42489aff07c54d62f43fee0d7b69037997bda",
+      "result": "HOLD",
+      "payload": {
+        "file": "LEAN-21-2011.00-L187.json",
+        "sha256": "8b05e5718ac60054eb8f96ccfb7a0cb6dfc1badeb4c8526ba5d29ff923ce6ea3"
+      }
+    }
+  },
+  "result": "PASS",
+  "checked": "Clergy 21-2011.00 r2. Hashes of r2 and r1 match; revision.r1Payload sha256 equals the r1 file. Scripted diff r1 to r2: changed only productGaps indices 5, 6, 15 and 17 (rows 10938, 10940, one cite-widened Gmail-phrase row, and 10952), toolsNote, records[2] (Pastoral care) fields[2], journey steps 1, 2 and 4, plus batch, revision, timing.r2 and notes; each maps to a revision.changes line; no status, task text or other record changed. Counts 0 covered, 3 partial (10938, 10952, 10951), 18 missing. lean_check LEAN_OK and lane_check LANE_OK. All cites resolve. Row 10952: gmail.service.ts:1027-1031 calls emitMessageSent with to, subject and externalId; gmail.connector.ts:233-245 emits message.sent carrying to, subject, contactId; the flow bridge pattern /^message\\./ is at event-emitter-flow-bridge.service.ts:79 and the bus persistAudit and persistCognitive runs are at key-cortex-event-bus.service.ts:268 and 277 (277 is the label line of the cognitive enqueue, adjacent). The event carries no body, so the corrected claim (recipient and subject kept, no body, subject must not name the person or reason) is accurate; rating stays partial. The Pastoral care record and journey step 4 now say the subject names neither the member nor the reason. toolsNote no longer says v1 does not do group messaging: it says no group chat, names the Contacts bulk WhatsApp Broadcast (broadcast-drawer.tsx:31-43, one link per selected contact, no server call). OQ-ALB-01 cited in row 10940 (WORK-LEDGER.json:9268). Journey steps 1 and 2 are marked as the author's description and not a product fact or a faith claim. No claim about any faith, its practice or its law; no pastoral detail put into KEYFLOW; legal and licensing statements stay UNVERIFIED. The followups-r2 file's wellness row does not concern this dossier.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The r1 timing.finalCheckUtc note (kept unchanged in r2, both dossiers) still says 'the referral record says KEYFLOW keeps no copy of the Gmail send'. It describes an earlier wording and no product row or record repeats it, but it now reads as a live claim and contradicts the corrected row 10952.",
+      "fix": "Optional: add 'superseded in r2' to that note."
+    }
+  ]
+}

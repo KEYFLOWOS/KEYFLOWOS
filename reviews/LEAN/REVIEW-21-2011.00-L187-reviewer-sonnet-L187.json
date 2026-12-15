@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-21-2011.00-L187.json",
+    "sha256": "8b05e5718ac60054eb8f96ccfb7a0cb6dfc1badeb4c8526ba5d29ff923ce6ea3"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "b7d27c0f44c4a0650df335974b9805a9a18c9f4e929e5d90e9e0e39d601e060d"
+  },
+  "result": "HOLD",
+  "checked": "Clergy 21-2011.00, tier B (LC-D60). lean_check LEAN_OK and lane_check LANE_OK. O*NET 31.0 re-read: 21 Core tasks at task_statements 5701-5721 (Incumbent 08/2023), every IM value, task text and row cite matches; rows 49565-49753 (189); software 18512-18523 (12, Hot 6, In Demand 0); occupation_data line 289. Status counts reproduce: 0 covered, 3 partial (10938, 10952, 10951), 18 missing. All path:line cites resolve at pin a5c478be. The dossier does not use the document generator, so no operations-write gap; the Reports door needs revenue read and analytics read, which the treasurer role holds with operations write. ownedEvents is empty (no unsupported prefix). Faith checks: no claim about any faith, its practice or its law is made; licensing and law statements are marked UNVERIFIED and name no law or regulator; no record puts pastoral counselling detail in KEYFLOW. Religious-term searches over apps and packages (church, pastor, sermon, ministry, donat, tithe, funeral, chaplain, faith, spiritual, volunteer) give 0 hits, religio 1 (document-blueprints.ts:354), wedding 10 lines in 6 files, matching the dossier. Upload list is written as 'not a complete list' and no upload is filed against contact, booking or document. Gmail send path, Do Not Contact scope and the 3-day review email read in code. No LC-D57 engine or hidden module counted as coverage. The shared followups file was read; no row there changes this dossier except as noted.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 10952 and the Pastoral care record say the Gmail send 'writes no KEYFLOW record of the message' (gmail.service.ts:981-1026) and that 'KEYFLOW keeps no copy of the Gmail send'. That is false at the pin. sendEmail ends by emitting message.sent with the recipient and subject through gmailConnector.emitMessageSent (gmail.service.ts:1027-1031; gmail.connector.ts:233). The key-cortex flow bridge forwards /^message\\./ (event-emitter-flow-bridge.service.ts) and the event bus persists it to businessEvent and cognitiveEvent (key-cortex-event-bus.service.ts, persistAudit and persistCognitive). This is a privacy claim about pastoral referrals, so it matters.",
+      "fix": "Say no page shows or stores the message body or a copy of it, but the recipient and subject are written to the event ledger; keep the partial or missing rating and say a minister should not put a name in the subject."
+    },
+    {
+      "severity": "minor",
+      "text": "The Contacts page has a WhatsApp Broadcast drawer (broadcast-drawer.tsx, bulk-action-bar.tsx:222, wa.me link per selected contact) not mentioned in row 10938. The toolsNote line that GroupMe-style group messaging is not done in v1 is arguable for the same reason.",
+      "fix": "Name the drawer and say it opens one wa.me link per contact and keeps no record."
+    },
+    {
+      "severity": "minor",
+      "text": "Journey steps 1 and 2 (marriage-preparation narrative) are author judgement, not read in the product; no faith-law claim is made.",
+      "fix": "Mark them as the author's description of the work, not a product fact."
+    },
+    {
+      "severity": "minor",
+      "text": "The follow-ups file's FU-ATLAS-WELLNESS-DATA-TIER is held in the 11-9179.01 review (recommended default pre-decides the rule); it is not cited by this dossier. FU-ATLAS-HUMAN-APPROVAL-NOT-HUMAN boilerplate ('must be decided by a named person') is shared with many certified dossiers.",
+      "fix": "None for this dossier."
+    }
+  ]
+}

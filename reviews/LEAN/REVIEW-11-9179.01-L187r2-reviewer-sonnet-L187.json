@@ -1,0 +1,39 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L187",
+  "reviewerModel": "claude-sonnet-5-5",
+  "round": "r2 delta recheck",
+  "payload": {
+    "file": "LEAN-11-9179.01-L187r2.json",
+    "sha256": "28334dcd3a094f78f5d519ae9d45e50e40118276609449ae6dd5fd9cdf69a7d0"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "7aa78920dd154137da05d9ab5203bb92fa707ab56ab13aaca817f1aeb3cf2a0d"
+  },
+  "notes": {
+    "holdReview": {
+      "file": "review/REVIEW-11-9179.01-L187-reviewer-sonnet-L187.json",
+      "sha256": "d0bd3068943a13e74fff2806e45075bab7728b0ac3c862c3afc10d0db7c4e68f",
+      "result": "HOLD",
+      "payload": {
+        "file": "LEAN-11-9179.01-L187.json",
+        "sha256": "eb83513981d7d436ae866e308b683958dc7afd5e243968c6c37e4db2973f5a7a"
+      }
+    }
+  },
+  "result": "PASS",
+  "checked": "Fitness and Wellness Coordinators 11-9179.01 r2. Hashes of r2, r1 and followups-r2 match the coordinator; revision.r1Payload sha256 equals the r1 file. Scripted diff r1 to r2: changed only productGaps rows 15558, 15544, 20316, 15547, 20317, 15545, 15554, 20314 (product or followUp), plus batch, revision, timing.r2 and notes; each change maps to a revision.changes line and no status, task, rating, scopeStatement or other row changed. Counts 0 covered, 10 partial, 14 missing. lean_check LEAN_OK and lane_check LANE_OK. All 215 path:line cites in r2 and followups-r2 resolve. Row 20316: expense form has Project, Client and Service selectors (expense-form-sidesheet.tsx:986, 1004, 1022 under the 'Link to Business Entity' heading at 981); Expense.contactId and serviceId at schema.prisma:4968-4969; byContact and byService built at expenses.service.ts:1484-1507; no web page under apps/web/src renders them (client.ts:6071-6072 only types the API reply). Rating tested both ways: missing would need no reachable page to track cost, but the Expenses form and the Reports Expenses tab (category and vendor totals) do part of the tracking, so partial holds, consistent with certified L129r2 12986 and L110r2 81; the service link strengthens, not changes, it. Reports series: reports.service.ts:423-429 and bookings-view.tsx:258-259 confirm Completed counts COMPLETED, CONFIRMED and PENDING and Missed/No-show counts CANCELLED and NO_SHOW. L029 amendment is new: the only FU-ATLAS-REPORT-TABS-TRUTH entry in all other drafts is L029's own row, whose points cover utilisation, the cancelled-share No-Show card and marketing zeros, not the daily series. FU-ATLAS-WELLNESS-DATA-TIER now asks four neutral questions with D-395, LC-D57c and OQ-A2-03 as existing rulings, proposes no default, has no 'never' list, proposes no clearance flag, says no health record is proposed, and agrees with the scopeStatement (health data kept out until the owner rules). Custom-field types read in custom-field-definition.dto.ts:3-13: nine (TEXT, TEXTAREA, NUMBER, DATE, SELECT, MULTI_SELECT, CHECKBOX, URL, EMAIL); the row now says Text or Textarea take free text, two of the nine. WhatsApp Broadcast drawer cites (bulk-action-bar.tsx:222, pipeline-tab-content.tsx:399, broadcast-drawer.tsx:3-7, 31-43) read: one wa.me link per selected contact with a phone, name-personalised, no API import. OQ-ALB-01 at WORK-LEDGER.json:9268 cited in row 15545. Email-editor cite 146-210 covers the toolbar. Rebooking notification described by average interval of 7 to 90 days.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "URL and EMAIL custom fields also hold typed strings, so 'free text' for Text and Textarea only is a fair simplification rather than an exact statement; the row does not say 'only'.",
+      "fix": "None needed."
+    },
+    {
+      "severity": "minor",
+      "text": "The r1 timing.finalCheckUtc note (kept unchanged in r2, both dossiers) still says 'the referral record says KEYFLOW keeps no copy of the Gmail send'. It describes an earlier wording and no product row or record repeats it, but it now reads as a live claim and contradicts the corrected row 10952.",
+      "fix": "Optional: add 'superseded in r2' to that note."
+    }
+  ]
+}
