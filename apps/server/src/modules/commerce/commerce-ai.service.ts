@@ -276,7 +276,18 @@ export class CommerceAiService {
   }
 
   async analyzeRevenue(businessId: string) {
-    const statsData = await this.stats.getCommerceStats(businessId);
+    interface CommerceStatsSnapshot {
+      currency?: string;
+      totalRevenue?: number;
+      outstandingAmount?: number;
+      overdueAmount?: number;
+      monthlyPaid?: number;
+      quoteConversionRate?: number;
+      topProducts?: Array<{ name: string; revenue: number; count: number }>;
+      revenueByMonth?: Array<{ month?: string; revenue?: number }>;
+    }
+    const statsData = (await this.stats.getCommerceStats(businessId)) as CommerceStatsSnapshot;
+    const currency = statsData.currency ?? 'TTD';
     const totalRevenue = Number(statsData.totalRevenue ?? 0);
     const outstandingAmount = Number(statsData.outstandingAmount ?? 0);
     const overdueAmount = Number(statsData.overdueAmount ?? 0);
@@ -292,7 +303,7 @@ export class CommerceAiService {
     const healthLabel =
       healthScore >= 80 ? 'excellent' : healthScore >= 60 ? 'good' : healthScore >= 40 ? 'fair' : 'needs_attention';
 
-    const trends = months.slice(-3).map((m: { month?: string; revenue?: number }) => ({
+    const trends = months.slice(-3).map((m) => ({
       period: m.month ?? 'recent',
       revenue: Number(m.revenue ?? 0),
     }));
@@ -301,7 +312,7 @@ export class CommerceAiService {
     if (overdueAmount > 0) {
       recommendations.push({
         title: 'Prioritize overdue invoice collections',
-        description: `${statsData.currency} ${overdueAmount.toFixed(2)} is currently overdue out of ${statsData.currency} ${outstandingAmount.toFixed(2)} outstanding.`,
+        description: `${currency} ${overdueAmount.toFixed(2)} is currently overdue out of ${currency} ${outstandingAmount.toFixed(2)} outstanding.`,
         priority: 'high',
       });
     }
@@ -314,8 +325,8 @@ export class CommerceAiService {
     }
 
     return {
-      summary: `Deterministic revenue analysis (Engine E05, 0 LLM calls): ${statsData.currency} ${totalRevenue.toFixed(2)} total collected (${statsData.currency} ${monthlyPaid.toFixed(2)} this month), ${statsData.currency} ${overdueAmount.toFixed(2)} overdue.`,
-      currency: statsData.currency,
+      summary: `Deterministic revenue analysis (Engine E05, 0 LLM calls): ${currency} ${totalRevenue.toFixed(2)} total collected (${currency} ${monthlyPaid.toFixed(2)} this month), ${currency} ${overdueAmount.toFixed(2)} overdue.`,
+      currency,
       totalRevenue,
       monthlyPaid,
       outstandingAmount,
@@ -438,7 +449,14 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
   }
 
   async cashFlowForecast(businessId: string) {
-    const [statsData, recurringInvoices, overdueInvoices] = await Promise.all([
+    interface CashflowStatsSnapshot {
+      currency?: string;
+      monthlyPaid?: number;
+      outstandingAmount?: number;
+      overdueAmount?: number;
+      revenueByMonth?: Array<{ month?: string; revenue?: number }>;
+    }
+    const [rawStats, recurringInvoices, overdueInvoices] = await Promise.all([
       this.stats.getCommerceStats(businessId),
       this.db.recurringInvoice.findMany({
         where: { businessId, status: 'ACTIVE', deletedAt: null },
@@ -453,16 +471,18 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
       }),
     ]);
 
+    const statsData = rawStats as CashflowStatsSnapshot;
+    const currency = statsData.currency ?? 'TTD';
     const months = Array.isArray(statsData.revenueByMonth)
-      ? statsData.revenueByMonth.map((m: { revenue?: number }) => Number(m.revenue ?? 0)).filter((v: number) => v >= 0)
+      ? statsData.revenueByMonth.map((m) => Number(m.revenue ?? 0)).filter((v) => v >= 0)
       : [];
     const monthlyMean =
       months.length > 0
-        ? months.reduce((a: number, b: number) => a + b, 0) / months.length
+        ? months.reduce((a, b) => a + b, 0) / months.length
         : Math.max(0, Number(statsData.monthlyPaid ?? 0));
     const variance =
       months.length > 1
-        ? months.reduce((acc: number, v: number) => acc + (v - monthlyMean) ** 2, 0) / months.length
+        ? months.reduce((acc, v) => acc + (v - monthlyMean) ** 2, 0) / months.length
         : 0;
     const volatility =
       monthlyMean > 0 ? Math.min(0.8, Math.max(0.1, Math.sqrt(variance) / monthlyMean)) : 0.25;
@@ -485,8 +505,8 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
     const overdueAmount = Number(statsData.overdueAmount ?? 0);
 
     return {
-      summary: `Seeded Engine E06 Monte Carlo cashflow forecast (2,000 trials, 0 LLM calls): 90-day median ending cash ${statsData.currency} ${sim.endingCash.p50.toFixed(2)} (P10 ${sim.endingCash.p10.toFixed(2)}, P90 ${sim.endingCash.p90.toFixed(2)}), crunch probability ${(sim.cashCrunchProbability * 100).toFixed(1)}%.`,
-      currency: statsData.currency,
+      summary: `Seeded Engine E06 Monte Carlo cashflow forecast (2,000 trials, 0 LLM calls): 90-day median ending cash ${currency} ${sim.endingCash.p50.toFixed(2)} (P10 ${sim.endingCash.p10.toFixed(2)}, P90 ${sim.endingCash.p90.toFixed(2)}), crunch probability ${(sim.cashCrunchProbability * 100).toFixed(1)}%.`,
+      currency,
       forecast: {
         day30: sim.monthlyMedianPath[0] ?? startingCash,
         day60: sim.monthlyMedianPath[1] ?? startingCash,
@@ -499,12 +519,12 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
       },
       risks:
         overdueAmount > 0
-          ? [`${statsData.currency} ${overdueAmount.toFixed(2)} in overdue receivables (${overdueInvoices.length} top overdue invoices)`]
+          ? [`${currency} ${overdueAmount.toFixed(2)} in overdue receivables (${overdueInvoices.length} top overdue invoices)`]
           : [],
       opportunities: [
         `${recurringInvoices.length} active recurring billing schedules supporting predictable inflows`,
         outstandingAmount > 0
-          ? `Accelerating collection on ${statsData.currency} ${outstandingAmount.toFixed(2)} outstanding receivables improves 30-day runway`
+          ? `Accelerating collection on ${currency} ${outstandingAmount.toFixed(2)} outstanding receivables improves 30-day runway`
           : 'Receivables are current; maintain reserve discipline',
       ],
       collectionPriority: overdueInvoices.map((inv) => ({
