@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "0.1.0",
+  "asOf": "2026-12-15",
+  "status": "PROPOSED_RESEARCH_SEED",
+  "repository": "KEYFLOWOS/KEYFLOWOS",
+  "inspectedCommit": "a5c478be0dcac2f6bc471b84ceadc53c8abaa349",
+  "sources": [
+    {
+      "id": "RD-001",
+      "citation": "Meissner et al. (2026), Evolving transition-state search; MIT code/data",
+      "sources": [
+        {
+          "label": "Evolving transition-state search",
+          "url": "https://doi.org/10.1038/s41524-026-02301-9"
+        },
+        {
+          "label": "MIT code/data",
+          "url": "https://doi.org/10.5281/zenodo.18336672"
+        }
+      ],
+      "evidenceSummary": "Fixed independent validator; adaptive unresolved-case search; 52.83 to 80.88% on 10,073 benchmark reactions; static/adaptive trade-off",
+      "proposedTransfer": "E10/E06 targeted regression search; preserve variant and per-case evidence",
+      "engineIds": [
+        "E06",
+        "E10"
+      ],
+      "reviewDepth": "Article inspected; code not reproduced",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-002",
+      "citation": "Novikov et al. (2025), AlphaEvolve",
+      "sources": [
+        {
+          "label": "AlphaEvolve",
+          "url": "https://arxiv.org/abs/2506.13131"
+        }
+      ],
+      "evidenceSummary": "LLM mutations plus external fitness, algorithm archive; infrastructure and math examples",
+      "proposedTransfer": "E10 candidate generation offline, E04/E09 optimization",
+      "engineIds": [
+        "E04",
+        "E09",
+        "E10"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-003",
+      "citation": "Romera-Paredes et al. (2023), FunSearch",
+      "sources": [
+        {
+          "label": "FunSearch",
+          "url": "https://doi.org/10.1038/s41586-023-06924-6"
+        }
+      ],
+      "evidenceSummary": "Search over executable solutions with evaluator; bin packing and cap sets",
+      "proposedTransfer": "E04 heuristic discovery; deploy approved pure functions",
+      "engineIds": [
+        "E04"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-004",
+      "citation": "Lange et al. (2025/ICLR 2026), ShinkaEvolve",
+      "sources": [
+        {
+          "label": "ShinkaEvolve",
+          "url": "https://arxiv.org/abs/2509.19349"
+        }
+      ],
+      "evidenceSummary": "Parent sampling, novelty rejection, bandit model selection; reported 150-sample circle packing result",
+      "proposedTransfer": "E10 deduplication, experiment-budget scheduler",
+      "engineIds": [
+        "E10"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-005",
+      "citation": "Agrawal et al. (2025), GEPA",
+      "sources": [
+        {
+          "label": "GEPA",
+          "url": "https://arxiv.org/abs/2507.19457"
+        }
+      ],
+      "evidenceSummary": "Trace reflection and Pareto prompt evolution; reported up to 35x fewer rollouts than comparator",
+      "proposedTransfer": "KEY prompt tuning only where model needed; extract stable rules",
+      "engineIds": [],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-006",
+      "citation": "Zhang et al. (2025), Darwin Godel Machine",
+      "sources": [
+        {
+          "label": "Darwin Godel Machine",
+          "url": "https://arxiv.org/abs/2505.22954"
+        }
+      ],
+      "evidenceSummary": "Agent code archive; SWE-bench 20 to 50% reported; sandbox and oversight",
+      "proposedTransfer": "E10 research-only agent harness mutations, no evaluator/policy authority",
+      "engineIds": [
+        "E10"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-007",
+      "citation": "Cheng et al. (2025/2026), ADRS systems research, ACM SIGOPS discussion",
+      "sources": [
+        {
+          "label": "ADRS systems research",
+          "url": "https://arxiv.org/abs/2512.14806"
+        },
+        {
+          "label": "ACM SIGOPS discussion",
+          "url": "https://www.sigops.org/2026/let-the-barbarians-in-how-ai-can-accelerate-systems-performance-research/"
+        }
+      ],
+      "evidenceSummary": "Ten systems problems; reported gains on specific load balancing/cloud scheduling; multi-file challenges",
+      "proposedTransfer": "E04/E09 benchmark lab, staged evaluators",
+      "engineIds": [
+        "E04",
+        "E09"
+      ],
+      "reviewDepth": "Authors' research discussion inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-008",
+      "citation": "Mouret & Clune (2015), MAP-Elites",
+      "sources": [
+        {
+          "label": "MAP-Elites",
+          "url": "https://arxiv.org/abs/1504.04909"
+        }
+      ],
+      "evidenceSummary": "Quality-diversity archive across behavioural descriptors; non-LLM",
+      "proposedTransfer": "E10 retain alternative feasible heuristics, select by context",
+      "engineIds": [
+        "E10"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-009",
+      "citation": "Hoare (1969), Axiomatic Basis",
+      "sources": [
+        {
+          "label": "Axiomatic Basis",
+          "url": "https://doi.org/10.1145/363235.363259"
+        }
+      ],
+      "evidenceSummary": "Preconditions/postconditions and deductive properties",
+      "proposedTransfer": "E01/E03/E10 explicit contracts and refinement proofs",
+      "engineIds": [
+        "E01",
+        "E03",
+        "E10"
+      ],
+      "reviewDepth": "Bibliographic record/abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-010",
+      "citation": "Lamport (1978), Time, Clocks and Ordering",
+      "sources": [
+        {
+          "label": "Time, Clocks and Ordering",
+          "url": "https://doi.org/10.1145/359545.359563"
+        }
+      ],
+      "evidenceSummary": "Causal partial order and logical clocks",
+      "proposedTransfer": "E02/E07 event provenance, versioned coordination",
+      "engineIds": [
+        "E02",
+        "E07"
+      ],
+      "reviewDepth": "Bibliographic record/abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-011",
+      "citation": "Claessen & Hughes (2000), QuickCheck",
+      "sources": [
+        {
+          "label": "QuickCheck",
+          "url": "https://doi.org/10.1145/351240.351266"
+        }
+      ],
+      "evidenceSummary": "Generated test inputs check properties; distinguish sampling from proof",
+      "proposedTransfer": "E10 property tests with replayable seeds/counterexamples",
+      "engineIds": [
+        "E10"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-012",
+      "citation": "Harel (1987), Statecharts90035-9)",
+      "sources": [
+        {
+          "label": "Statecharts",
+          "url": "https://doi.org/10.1016/0167-6423(87"
+        }
+      ],
+      "evidenceSummary": "Hierarchy, concurrency, communication in state models",
+      "proposedTransfer": "E01 compositional business workflow semantics",
+      "engineIds": [
+        "E01"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-013",
+      "citation": "Solar-Lezama et al. (2006), Combinatorial Sketching",
+      "sources": [
+        {
+          "label": "Combinatorial Sketching",
+          "url": "https://doi.org/10.1145/1168917.1168907"
+        }
+      ],
+      "evidenceSummary": "Bounded program synthesis via sketches/specifications and SAT",
+      "proposedTransfer": "E10 synthesize constrained strategies without LLM",
+      "engineIds": [
+        "E10"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-014",
+      "citation": "Codd (1970), Relational Model",
+      "sources": [
+        {
+          "label": "Relational Model",
+          "url": "https://doi.org/10.1145/362384.362685"
+        }
+      ],
+      "evidenceSummary": "Relational data model, consistency and data independence",
+      "proposedTransfer": "E03/E07 normalized evidence records and constraints",
+      "engineIds": [
+        "E03",
+        "E07"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    },
+    {
+      "id": "RD-015",
+      "citation": "Garcia-Molina & Salem (1987), Sagas",
+      "sources": [
+        {
+          "label": "Sagas",
+          "url": "https://doi.org/10.1145/38713.38742"
+        }
+      ],
+      "evidenceSummary": "Long transactions decomposed into compensable transactions",
+      "proposedTransfer": "E02 durable recovery with explicit compensation semantics",
+      "engineIds": [
+        "E02"
+      ],
+      "reviewDepth": "Abstract inspected",
+      "admissionStatus": "RESEARCH_ONLY",
+      "replicationStatus": "NOT_RUN",
+      "productionStatus": "NOT_VERIFIED"
+    }
+  ]
+}

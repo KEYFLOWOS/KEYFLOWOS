@@ -1,0 +1,307 @@
+{
+  "schemaVersion": "0.2.0",
+  "asOf": "2026-12-15",
+  "status": "ACQUISITION_PLAN_NOT_COMPLETE",
+  "records": [
+    {
+      "id": "D01",
+      "data_class": "Research bibliography and citation graph",
+      "source": "OpenAlex",
+      "url": "https://help.openalex.org/hc/en-us/articles/24397285563671-About-the-data",
+      "required_fields": "DOI, authors, topic, cited works, OA locations",
+      "acquisition_method": "API/snapshot; verify terms and quota",
+      "engines": "ALL",
+      "status": "SOURCE_IDENTIFIED"
+    },
+    {
+      "id": "D02",
+      "data_class": "DOI metadata and corrections",
+      "source": "Crossref",
+      "url": "https://www.crossref.org/documentation/retrieve-metadata/rest-api/",
+      "required_fields": "DOI, versions, license, retractions and updates",
+      "acquisition_method": "REST API",
+      "engines": "ALL",
+      "status": "SOURCE_IDENTIFIED"
+    },
+    {
+      "id": "D03",
+      "data_class": "Computing bibliography",
+      "source": "dblp",
+      "url": "https://dblp.org/",
+      "required_fields": "canonical CS authors, venues, records",
+      "acquisition_method": "Check data/API terms",
+      "engines": "ALL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D04",
+      "data_class": "Preprint versions",
+      "source": "arXiv",
+      "url": "https://arxiv.org/",
+      "required_fields": "version, abstract, full text where licensed",
+      "acquisition_method": "API and repository; license review",
+      "engines": "ALL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D05",
+      "data_class": "Scholarly full text and supplements",
+      "source": "ACM, IEEE, Springer, USENIX",
+      "url": "https://www.usenix.org/publications",
+      "required_fields": "methods, proofs, experiments, limitations",
+      "acquisition_method": "Authorized copies only; no paywall bypass",
+      "engines": "ALL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D06",
+      "data_class": "Research software archive",
+      "source": "Software Heritage",
+      "url": "https://www.softwareheritage.org/save-reference-research-software/",
+      "required_fields": "SWHID, source revisions, provenance",
+      "acquisition_method": "Archive lookup; check code license",
+      "engines": "ALL",
+      "status": "SOURCE_IDENTIFIED"
+    },
+    {
+      "id": "D07",
+      "data_class": "Research artifact datasets and code",
+      "source": "Zenodo",
+      "url": "https://zenodo.org/",
+      "required_fields": "DOI, version, checksum, datasets, scripts",
+      "acquisition_method": "API; check individual record license",
+      "engines": "ALL",
+      "status": "SOURCE_IDENTIFIED"
+    },
+    {
+      "id": "D08",
+      "data_class": "Computational reproducibility requirements",
+      "source": "ICSE artifact evaluation",
+      "url": "https://conf.researchr.org/track/icse-2026/icse-2026-artifact-evaluation",
+      "required_fields": "artifact evaluation criteria, environment, instructions",
+      "acquisition_method": "Manual standard extraction",
+      "engines": "E10",
+      "status": "SOURCE_IDENTIFIED"
+    },
+    {
+      "id": "D09",
+      "data_class": "Classical ML tasks",
+      "source": "OpenML",
+      "url": "https://docs.openml.org/benchmark/",
+      "required_fields": "task ID, fixed splits, target, metrics",
+      "acquisition_method": "API; individual dataset terms",
+      "engines": "E05",
+      "status": "SOURCE_IDENTIFIED"
+    },
+    {
+      "id": "D10",
+      "data_class": "Mathematical optimization instances",
+      "source": "MIPLIB",
+      "url": "https://miplib.zib.de/",
+      "required_fields": "instances, objectives, bounds, solution status",
+      "acquisition_method": "Download scoped benchmarks",
+      "engines": "E04",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D11",
+      "data_class": "Operations research benchmarks",
+      "source": "OR-Library",
+      "url": "https://people.brunel.ac.uk/~mastjjb/jeb/orlib/",
+      "required_fields": "scheduling, allocation, routing cases",
+      "acquisition_method": "Download; verify license",
+      "engines": "E04",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D12",
+      "data_class": "Forecasting benchmarks",
+      "source": "M4",
+      "url": "https://github.com/Mcompetitions/M4-methods",
+      "required_fields": "historical series, holdout, baseline forecasts",
+      "acquisition_method": "Pin revision, verify license",
+      "engines": "E05",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D13",
+      "data_class": "Formal solver benchmarks",
+      "source": "SMT-LIB",
+      "url": "https://smt-lib.org/",
+      "required_fields": "logic, constraint sets, expected SAT/UNSAT",
+      "acquisition_method": "Pin benchmark release",
+      "engines": "E03,E10",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D14",
+      "data_class": "Software vulnerability cases",
+      "source": "NIST SARD",
+      "url": "https://samate.nist.gov/SARD/",
+      "required_fields": "test programs, vulnerability class, expected result",
+      "acquisition_method": "Scoped safe fixtures only",
+      "engines": "E10",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D15",
+      "data_class": "Process/event data",
+      "source": "4TU ResearchData",
+      "url": "https://data.4tu.nl/",
+      "required_fields": "event logs, timestamps, case IDs, process labels",
+      "acquisition_method": "License and privacy review",
+      "engines": "E01,E02,E07",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D16",
+      "data_class": "Occupational and duty taxonomy",
+      "source": "O*NET",
+      "url": "https://www.onetcenter.org/database.html",
+      "required_fields": "occupation, task, work activity, tools, source release",
+      "acquisition_method": "Reuse existing PeopleWorks licensed snapshot",
+      "engines": "ALL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D17",
+      "data_class": "Source tree, dependency locks and symbols",
+      "source": "KEYFLOWOS/KEYFLOWOS",
+      "url": "https://github.com/KEYFLOWOS/KEYFLOWOS",
+      "required_fields": "commit, files, AST, symbols, DI, dependencies",
+      "acquisition_method": "Authorized exact-head census",
+      "engines": "ALL",
+      "status": "PARTIAL_READ"
+    },
+    {
+      "id": "D18",
+      "data_class": "Constitution and CCA registry",
+      "source": "Living Constitution",
+      "url": "https://chatgpt.com/space/page_602eadcf5c108191bdb7a91993f35cd4",
+      "required_fields": "law IDs, evidence, owner, revision, CCA mappings",
+      "acquisition_method": "Read exact revision; preserve existing authority",
+      "engines": "ALL",
+      "status": "PARTIAL_READ"
+    },
+    {
+      "id": "D19",
+      "data_class": "Entrypoints and mutation sinks",
+      "source": "Internal repository",
+      "url": "https://github.com/KEYFLOWOS/KEYFLOWOS",
+      "required_fields": "routes, tool IDs, queues, cron, hooks, writes, call edges",
+      "acquisition_method": "AST + DI + runtime census",
+      "engines": "ALL",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D20",
+      "data_class": "Database semantics and schema",
+      "source": "Internal repository",
+      "url": "https://github.com/KEYFLOWOS/KEYFLOWOS",
+      "required_fields": "models, migrations, RLS, constraints, transaction boundaries",
+      "acquisition_method": "Schema only; no secrets or tenant records",
+      "engines": "E02,E03,E07",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D21",
+      "data_class": "CI and deployment proof",
+      "source": "Internal GitHub Actions",
+      "url": "https://github.com/KEYFLOWOS/KEYFLOWOS/actions",
+      "required_fields": "exact SHA, tests, artifacts, image digest, environment",
+      "acquisition_method": "Read-only authenticated access",
+      "engines": "E09,E10",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D22",
+      "data_class": "Runtime and usage evidence",
+      "source": "Approved internal observability",
+      "url": null,
+      "required_fields": "trace ID, operation ID, engine ID/version, committed effect, latency, tokens, errors",
+      "acquisition_method": "Redacted scoped staging traces; no raw prompts or PHI",
+      "engines": "ALL",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D23",
+      "data_class": "Business workflow ground truth",
+      "source": "Approved tenant process documentation",
+      "url": null,
+      "required_fields": "roles, input/output, constraints, exceptions, handoffs, actual baseline",
+      "acquisition_method": "Synthetic first; approval for real data",
+      "engines": "ALL",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D24",
+      "data_class": "Financial and inventory fixtures",
+      "source": "Synthetic reference generator",
+      "url": null,
+      "required_fields": "money precision, reconciliation, stock lots, duplicate events, races",
+      "acquisition_method": "Generate seeded adversarial fixtures",
+      "engines": "E03,E05",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D25",
+      "data_class": "Booking and dispatch fixtures",
+      "source": "Synthetic reference generator",
+      "url": null,
+      "required_fields": "skills, availability, time windows, routing, concurrency",
+      "acquisition_method": "Generate seeded fixtures and small exact oracle",
+      "engines": "E01,E04",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D26",
+      "data_class": "Provider failures and recovery fixtures",
+      "source": "Synthetic fault injection",
+      "url": null,
+      "required_fields": "timeouts, crash checkpoints, duplicate webhook, retry budgets",
+      "acquisition_method": "Sandbox; no live external side effects",
+      "engines": "E02,E09",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D27",
+      "data_class": "Experiment baseline and cost data",
+      "source": "Internal approved evaluation harness",
+      "url": null,
+      "required_fields": "dataset digest, seeds, hardware, variant, runtime, token cost, quality, uncertainty",
+      "acquisition_method": "Preregister and capture equal budget comparisons",
+      "engines": "ALL",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D28",
+      "data_class": "License and security policy",
+      "source": "SPDX license list",
+      "url": "https://spdx.org/licenses/",
+      "required_fields": "license ID, obligations, dependency licenses, review",
+      "acquisition_method": "Review all artifact reuse before admission",
+      "engines": "ALL",
+      "status": "CANDIDATE"
+    },
+    {
+      "id": "D29",
+      "data_class": "User interaction evidence",
+      "source": "Approved usability studies",
+      "url": null,
+      "required_fields": "task completion, time, error, accessibility, user feedback",
+      "acquisition_method": "Consent; aggregate or synthetic data",
+      "engines": "ALL",
+      "status": "NOT_ACQUIRED"
+    },
+    {
+      "id": "D30",
+      "data_class": "Historical research leads",
+      "source": "v0.1 source register",
+      "url": null,
+      "required_fields": "15 existing research entries; DOI and review depth",
+      "acquisition_method": "Preserve record status and verify full evidence",
+      "engines": "ALL",
+      "status": "SEED_METADATA_PRESENT"
+    }
+  ]
+}
