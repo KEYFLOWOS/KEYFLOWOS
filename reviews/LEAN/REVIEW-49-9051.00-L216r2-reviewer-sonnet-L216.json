@@ -1,0 +1,28 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L216",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "/home/user/work/lean-L216/LEAN-49-9051.00-L216r2.json",
+    "sha256": "320e3113beca9aaecad1f34ddd954e243299bf100d78929581d04c7f75816157"
+  },
+  "followupsPayload": {
+    "file": "/home/user/work/lean-L216/followups-r2.json",
+    "sha256": "f1d69f8475da557800ca69744b6aebf78bed4781e47f47f79f0688a8fb5d6957"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Delta recheck of r2 against r1. Hashes verified; r1Payload shas match my r1 review; script diff of every changed path maps to revision.changes (no unlisted change; no row status or count changed). Fixed: ledger range A015 to A225; scopeStatement utility claim marked author judgement, UNVERIFIED; row 8423 names L092 row 3001 (49-3042.00, A107-r1, partial; confirmed partial in lean-L092) with the reason it departs, and productGapsNote and derivedFrom list it; 8430 wording; EQUIPMENT-REGISTER amendment cut to new points (class issued to a named lineworker; withdrawal on a failed test) cross-referencing L087; UTILITY-OPERATOR-SCOPE claim marked UNVERIFIED. lean_check LEAN_OK and lane_check LANE_OK. Only new absolute-word text is 'No record is needed for the act/duty itself' (not a product claim) and revision metadata; no new absolute product claim.",
+      "fix": "None."
+    }
+  ],
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-49-9051.00-L216-reviewer-sonnet-L216.json",
+      "sha256": "a5b4e5ae596799d8fab299edd5c48be151617d22e7786310bd2599832fce2bcc",
+      "result": "PASS"
+    }
+  }
+}

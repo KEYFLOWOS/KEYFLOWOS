@@ -1,0 +1,41 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L216",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "/home/user/work/lean-L216/LEAN-49-9051.00-L216.json",
+    "sha256": "faddc30f8ad97cfc794431443eef0a9cc102c7454b7bb357d9d661e27da0fdd1"
+  },
+  "followupsPayload": {
+    "file": "/home/user/work/lean-L216/followups.json",
+    "sha256": "5e79912171f60b23d85e3fd09e4b5d5c3c63d34bced8e5a9ffc304e06b2eb0f4"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Checked 49-9051.00 only: lean_check LEAN_OK; 23 tasks at rows 15494-15516 (22 Core/1 Supplemental, Incumbent 08/2021), 207 rating rows, 8431 rank 'above 4', software rows 29853-29862 (10, Hot 6, In Demand 0), tool rows, reported titles 6572-6581 (Lineman, Lineworker, Troubleman) and description row 810 match pinned CSVs. Statuses 0 covered / 1 partial (8419) / 22 missing follow the rating rule (field work, climbing, splicing, testing, inspecting are missing). 206 cites (89 distinct) in range; booking notes/Complete, Booking.location, stock whole units (commerce.service.ts:888-896), plans.ts caps, documents.controller.ts:21 @HiddenModuleWrites('legal','operations') read and true. Zero-hit searches (power line, lineman, pole, bucket truck, crane, substation, insulator, trench) reproduced; grounding 10, splic 22, electric 17 match. Onboarding replay: 'power line contractor' to trades via 'contractor', 'overhead line construction' to consulting fallback reproduced. Document generator used by Owner roles only (operations write); lineworker roles do not use it. ownedEvents booking. has emitters. No law or licence named.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "scopeStatement and the UTILITY-OPERATOR-SCOPE amendment say most lineworkers work for the electricity utility or network owner; this is an unsourced general claim not marked as author judgement or UNVERIFIED (the 15-1244 equivalent is marked).",
+      "fix": "Mark it author judgement, UNVERIFIED."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 8423 does not name the older certified L092 row 3001 'Repair and replace damaged or worn parts' (weak similarity).",
+      "fix": "Optionally name it as a sibling."
+    },
+    {
+      "severity": "minor",
+      "text": "CL-LEAN ledgers are described as A001 to A225; the CL-LEAN set at the cited atlas-coordination commit starts at A015 (A001-A014 are other families). Wording is loose, the A223-A225 facts are right.",
+      "fix": "Say A015 to A225 or 'the certified ledgers to A225'."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-ups: amendment points labelled new or additive partly restate certified drafts (downtime event shape in the L097 amendment of FU-ATLAS-METER-READINGS; reading with a threshold flag in L055 METER-READINGS; next-due and withdrawn-when-overdue in L087 calibration). The genuinely new parts are the per-client event log, start and shutdown control record, and issue to a named lineworker with class and failed-test withdrawal.",
+      "fix": "Cite METER-READINGS and L087 in the amendments so the recorder does not create a duplicate."
+    }
+  ]
+}

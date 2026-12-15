@@ -1,0 +1,28 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L216",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "/home/user/work/lean-L216/LEAN-15-1244.00-L216r2.json",
+    "sha256": "d546a1d16d82a8fe7160fac29cead69aa4987ab1579be0958f5d0866a320a08b"
+  },
+  "followupsPayload": {
+    "file": "/home/user/work/lean-L216/followups-r2.json",
+    "sha256": "f1d69f8475da557800ca69744b6aebf78bed4781e47f47f79f0688a8fb5d6957"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Delta recheck of r2 against r1. Hashes verified; r1Payload shas match my r1 review; script diff of every changed path maps to revision.changes (no unlisted change; no row status or count changed). Fixed: ledger range A015 to A225 (211 files at 66808a4ecc counted by script); Software cite 37-44 (types License, Equipment, Software at asset-registry-panel.tsx); 'No record is needed for the duty/act itself' on 15207 and 1327; MAINTENANCE-PLAN points (1) and (3) cut to the new parts with cross-references to the L097 amendment point (2) and L055 points (2) and (3) of METER-READINGS. lean_check LEAN_OK and lane_check LANE_OK. Only new absolute-word text is 'No record is needed for the act/duty itself' (not a product claim) and revision metadata; no new absolute product claim.",
+      "fix": "None."
+    }
+  ],
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-15-1244.00-L216-reviewer-sonnet-L216.json",
+      "sha256": "d1f4b9defe3757238ca7aeec49f2a5d2883cc2cd8982df20826e030b5b5a9c03",
+      "result": "PASS"
+    }
+  }
+}

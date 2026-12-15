@@ -1,0 +1,41 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L216",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "/home/user/work/lean-L216/LEAN-15-1244.00-L216.json",
+    "sha256": "5f4090457253f744114b5dfd53dcb31f8ac68979270a72d30650e46a41e9dc9c"
+  },
+  "followupsPayload": {
+    "file": "/home/user/work/lean-L216/followups.json",
+    "sha256": "5e79912171f60b23d85e3fd09e4b5d5c3c63d34bced8e5a9ffc304e06b2eb0f4"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Checked 15-1244.00 only: lean_check LEAN_OK; all 20 task statements, types, IM values, row ids 2430-2449, 180 rating rows, Core 18/Supplemental 2, 11 tool rows, 261 software rows, Hot 95, In Demand 18, top-8 counts, reported titles and description match the pinned O*NET 31.0 CSVs. Statuses 0 covered / 4 partial (1330, 1332, 1321, 1333) / 16 missing follow the rating rule; named certified sibling rows (L211r2 A226 etc.) exist with the stated status. 213 path:line cites (97 distinct) resolve inside file ranges at pin fe0e6a6091, many read and true. Search counts (firewall, disaster recovery, vpn 2, uptime 16, outage 63, backups 21) reproduced exactly. Onboarding keyword replay (network administration to bookkeeping via 'admin'; IT support to consulting fallback) reproduced. Roles use no document generator without operations write; ownedEvents booking. has real emitters (bookings.service.ts:720, :1945). No law, regulator or licence named. Absolute-word sentences (54) read and hold.",
+      "fix": "None."
+    },
+    {
+      "severity": "minor",
+      "text": "Software asset type is at asset-registry-panel.tsx:44 but the cited range 37-38 covers only License and Equipment.",
+      "fix": "Widen the cite to 37-44."
+    },
+    {
+      "severity": "minor",
+      "text": "Phrase 'Not held: nothing the act itself needs' on several rows is odd wording, not a product claim.",
+      "fix": "Reword to 'No record is needed for the act itself'."
+    },
+    {
+      "severity": "minor",
+      "text": "CL-LEAN ledgers are described as A001 to A225; the CL-LEAN set at the cited atlas-coordination commit starts at A015 (A001-A014 are other families). Wording is loose, the A223-A225 facts are right.",
+      "fix": "Say A015 to A225 or 'the certified ledgers to A225'."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-ups: amendment points labelled new or additive partly restate certified drafts (downtime event shape in the L097 amendment of FU-ATLAS-METER-READINGS; reading with a threshold flag in L055 METER-READINGS; next-due and withdrawn-when-overdue in L087 calibration). The genuinely new parts are the per-client event log, start and shutdown control record, and issue to a named lineworker with class and failed-test withdrawal.",
+      "fix": "Cite METER-READINGS and L087 in the amendments so the recorder does not create a duplicate."
+    }
+  ]
+}
