@@ -167,13 +167,26 @@ export class WorkspaceCapabilityStoreService {
     businessId: string,
     patch: Partial<Omit<WorkspaceCapabilityState, 'updatedAt'>>,
     surface: string,
+    txClient?: {
+      business: {
+        findUnique: (args: {
+          where: { id: string };
+          select: { complianceData: true };
+        }) => Promise<{ complianceData?: unknown } | null>;
+        update: (args: {
+          where: { id: string };
+          data: { complianceData: never };
+        }) => Promise<unknown>;
+      };
+    },
   ): Promise<{
     businessId: string;
     complianceMode: WorkspaceComplianceMode;
     state: WorkspaceCapabilityState;
   }> {
+    const db = txClient ?? this.prisma.client;
     const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-      this.prisma.client,
+      db,
       businessId,
     );
     if (complianceMode === 'NON_PHI_PRACTICE') {
@@ -183,7 +196,7 @@ export class WorkspaceCapabilityStoreService {
       });
     }
 
-    const biz = await this.prisma.client.business.findUnique({
+    const biz = await db.business.findUnique({
       where: { id: businessId },
       select: { complianceData: true },
     });
@@ -195,7 +208,7 @@ export class WorkspaceCapabilityStoreService {
       updatedAt: new Date().toISOString(),
     };
 
-    await this.prisma.client.business.update({
+    await db.business.update({
       where: { id: businessId },
       data: {
         complianceData: {
@@ -208,9 +221,32 @@ export class WorkspaceCapabilityStoreService {
     return { businessId, complianceMode, state: nextState };
   }
 
+  private readonly fefoLocks = new Map<string, Promise<unknown>>();
+
+  private runSerializedForBusiness<T>(businessId: string, fn: () => Promise<T>): Promise<T> {
+    const prev = this.fefoLocks.get(businessId) ?? Promise.resolve();
+    const next = prev.then(fn, fn);
+    const cleanup = next.then(
+      () => {
+        if (this.fefoLocks.get(businessId) === cleanup) {
+          this.fefoLocks.delete(businessId);
+        }
+      },
+      () => {
+        if (this.fefoLocks.get(businessId) === cleanup) {
+          this.fefoLocks.delete(businessId);
+        }
+      },
+    );
+    this.fefoLocks.set(businessId, cleanup);
+    return next;
+  }
+
   /**
-   * Atomically allocate and consume stock from persisted workspace inventory lots
-   * in strict FEFO order (quarantining expired lots) and persist remaining balances.
+   * U04 (Defect D-02): Atomically allocate and consume stock from persisted workspace
+   * inventory lots in strict FEFO order inside a serialized transaction guarded by
+   * PostgreSQL `pg_advisory_xact_lock` (and per-tenant in-process queue) so concurrent
+   * allocations never double-allocate or drive balances negative.
    */
   async consumeLotsFefo(
     businessId: string,
@@ -222,35 +258,82 @@ export class WorkspaceCapabilityStoreService {
     expiryAlerts: LotExpiryAlert[];
     updatedLots: InventoryLotRecord[];
   }> {
-    const { state } = await this.getState(businessId);
-    const allocation = allocateLotsFefo(state.inventoryLots, sku, requestedQty, asOf);
-    const deductedByLot = new Map<string, number>();
-    for (const line of allocation.allocations) {
-      deductedByLot.set(line.lotId, (deductedByLot.get(line.lotId) ?? 0) + line.quantityAllocated);
+    if (!Number.isFinite(requestedQty) || requestedQty < 0) {
+      throw new Error('consumeLotsFefo: requestedQty must be a finite non-negative number');
     }
 
-    const updatedLots = state.inventoryLots.map((lot) => {
-      const used = deductedByLot.get(lot.lotId) ?? 0;
-      if (used <= 0) return lot;
-      return {
-        ...lot,
-        quantityAvailable: Math.max(0, lot.quantityAvailable - used),
+    type FefoTxClient = {
+      $executeRaw?: (strings: TemplateStringsArray, ...values: unknown[]) => Promise<unknown>;
+      business: {
+        findUnique: (args: {
+          where: { id: string };
+          select: { complianceData: true };
+        }) => Promise<{ complianceData?: unknown } | null>;
+        update: (args: {
+          where: { id: string };
+          data: { complianceData: never };
+        }) => Promise<unknown>;
       };
-    });
+    };
 
-    if (allocation.allocatedQty > 0) {
-      await this.patchState(
-        businessId,
-        { inventoryLots: updatedLots },
-        'reusable_capabilities.consume_fefo',
-      );
-    }
+    return this.runSerializedForBusiness(businessId, async () => {
+      const executeWithinClient = async (db: FefoTxClient) => {
+        if (typeof db.$executeRaw === 'function') {
+          const lockKey = `keyflow:fefo:${businessId}`;
+          await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
+        }
 
-    const expiryAlerts = scanLotExpiryAlerts(updatedLots, asOf, {
-      warningDays: 60,
-      criticalDays: 14,
+        const biz = await db.business.findUnique({
+          where: { id: businessId },
+          select: { complianceData: true },
+        });
+        const prevMeta = asPlainObject(biz?.complianceData);
+        const state = this.normalizeState(prevMeta.capabilityState);
+
+        const allocation = allocateLotsFefo(state.inventoryLots, sku, requestedQty, asOf);
+        const deductedByLot = new Map<string, number>();
+        for (const line of allocation.allocations) {
+          deductedByLot.set(line.lotId, (deductedByLot.get(line.lotId) ?? 0) + line.quantityAllocated);
+        }
+
+        const updatedLots = state.inventoryLots.map((lot) => {
+          const used = deductedByLot.get(lot.lotId) ?? 0;
+          if (used <= 0) return lot;
+          const remaining = lot.quantityAvailable - used;
+          if (remaining < 0) {
+            throw new Error(`FEFO conservation violation on lot ${lot.lotId}: remaining ${remaining} < 0`);
+          }
+          return {
+            ...lot,
+            quantityAvailable: remaining,
+          };
+        });
+
+        if (allocation.allocatedQty > 0) {
+          await this.patchState(
+            businessId,
+            { inventoryLots: updatedLots },
+            'reusable_capabilities.consume_fefo',
+            db,
+          );
+        }
+
+        const expiryAlerts = scanLotExpiryAlerts(updatedLots, asOf, {
+          warningDays: 60,
+          criticalDays: 14,
+        });
+        return { allocation, expiryAlerts, updatedLots };
+      };
+
+      const prismaWithTx = this.prisma.client as unknown as FefoTxClient & {
+        $transaction?: <R>(fn: (tx: FefoTxClient) => Promise<R>) => Promise<R>;
+      };
+
+      if (typeof prismaWithTx.$transaction === 'function') {
+        return prismaWithTx.$transaction((tx) => executeWithinClient(tx));
+      }
+      return executeWithinClient(prismaWithTx);
     });
-    return { allocation, expiryAlerts, updatedLots };
   }
 
   /**
