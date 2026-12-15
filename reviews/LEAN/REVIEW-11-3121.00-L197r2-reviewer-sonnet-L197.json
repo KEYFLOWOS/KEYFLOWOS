@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3121.00-L197r2.json",
+  "sha256": "b53dd80c32d1fdb2240c3572ddb890d67604ef6e242991155985de102a0175ec"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f208ffa6db1942da5e58ddabb8cdaa984814770230c1a894067e0f3a52145378"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 11-3121.00 r2 only. Hashes of r2 payload and followups-r2.json match; r1Payload sha256 (cafb7fac...) matches. Scripted flat diff: 21 changed paths (scopeStatement, derivedFrom, journey 4, productGaps 5 to 9, 12, 17 to 20, 22, productGapsNote, records 3 field list) each mapped to revision.changes; statuses identical, counts 6 partial and 20 missing. Health data: every staff health or injury sentence (scopeStatement, rows 987, 983, 997) now cites D-395, LC-D57c and L187r2 FU-ATLAS-WELLNESS-DATA-TIER; EO-MONITORING-DATA occurrences listed by script and all are for protected characteristics or the L193 vacancy-model search, none for health; row 997 followUp names WELLNESS-DATA-TIER. Row 989 names L046r2 18870 (partial, A062, status confirmed in the payload), L179r2 5624 (missing) and L191r2 3269 (missing, same wording) with a defensible reason; row 992 names L189 103 (partial, confirmed). Minors: JobRole and PayRate lists say 'including'; spend by categories the business has set up; open-tasks-per-member counted by assignee (identity.service.ts:1590-1592 and tasks-tab-panel.tsx:42 read; assignee not sent); L193 cited from followups-r2.json. FU-ATLAS-INCIDENT amendment in followups-r2.json now holds the injury detail to D-395, LC-D57c and WELLNESS-DATA-TIER and limits EO-MONITORING-DATA to protected characteristics. lean_check LEAN_OK, lane_check LANE_OK.",
+ "followUpVerdicts": [
+  {
+   "id": "FU-ATLAS-INCIDENT (L197 amendment)",
+   "verdict": "ACCEPT"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 HOLD findings repaired and all r1 minors resolved. No status changed. The FU-ATLAS-INCIDENT amendment is now correctly referenced; verdict ACCEPT.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-11-3121.00-L197-reviewer-sonnet-L197.json",
+   "sha256": "e97e7fc7af67006aef5a70606253a34d02acd5f1528b5e3c1fe84e1ddc79017b",
+   "result": "HOLD"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6061.00-L197r2.json",
+  "sha256": "45e5565c9911500edf6714158d518f6d4dce63ac49ab41abe8e0f8d34aee039d"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "f208ffa6db1942da5e58ddabb8cdaa984814770230c1a894067e0f3a52145378"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 53-6061.00 r2 only. Hashes of r2 payload and followups-r2.json match the coordinator; r1Payload sha256 in revision (981b448a...) matches. Scripted flat diff r1 to r2: 10 changed paths (authorSession, batch, scopeStatement, ownedEventsNote, productGaps 0, 1, 8, 10, 7 and productGapsNote), each mapped to revision.changes; productGaps statuses identical, counts 4 partial and 8 missing. Rows 13172 and 13176 now name L042 2318 (partial, A057), L072r2 9643 and 9639 (partial, A087) and L010 4553 (partial, A025) with ledgers; I read each status in the sibling payloads and they match; the reason (later certified L125r2 22821, L127r2 4277, L145r2 17521, L186r2 8573 and the rating rule) is defensible and consistent with the dossier. Row 13175 names L029 23702 and L072r2 9641 (both partial, confirmed). scopeStatement: absolute-word sentences re-scanned; 'only' removed and replaced by 'in places including'; no remaining sentence contradicts a row. ownedEventsNote now states booking.completed follow-ups; I read review-solicitation.service.ts:38-43, flow.listener.ts:705-712 and cross-module-agent.service.ts:922, all @OnEvent('booking.completed'). L193 now cited from followups-r2.json. lean_check LEAN_OK, lane_check LANE_OK.",
+ "followUpVerdicts": [
+  {
+   "id": "FU-ATLAS-SLOT-CAPACITY (L197 amendment)",
+   "verdict": "ACCEPT"
+  }
+ ],
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Both r1 HOLD findings repaired and all r1 minors resolved (L193 citation, completion follow-ups sentence, 13175 siblings). No status changed. The FU-ATLAS-SLOT-CAPACITY amendment in followups-r2.json is unchanged in substance except the L193 citation; verdict stays ACCEPT.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-53-6061.00-L197-reviewer-sonnet-L197.json",
+   "sha256": "d8e1dec1719e7c7c1a0b57a437ebe29854a6da9294d3172a206d3ded427cb73f",
+   "result": "HOLD"
+  }
+ }
+}

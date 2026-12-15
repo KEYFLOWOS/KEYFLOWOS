@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A212-r1",
+  "ledgerSequence": "A212",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L197",
+  "timestampUtc": "2026-12-15T14:51:58Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L197",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "53-6061.00",
+    "11-3121.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-6061.00",
+      "title": "Passenger Attendants",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L197r2",
+      "authorBatch": "L197",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-53-6061.00-L197r2.json",
+        "sha256": "45e5565c9911500edf6714158d518f6d4dce63ac49ab41abe8e0f8d34aee039d",
+        "bytes": 52064,
+        "driveFileId": "1IC8JdUX9P3iJISinVWUbrV75ZsDcQ7OZ",
+        "receiptFile": "LEAN-53-6061.00-L197r2-receipt.json",
+        "receiptSha256": "299705f636cc10b968836b917012722a22c15b6867341574137c14f881f97573",
+        "receiptDriveFileId": "1PGUg6Cgk74nimwXcsAUOnvuVR0FNwQ2g"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-6061.00-L197r2-reviewer-sonnet-L197.json",
+        "sha256": "027227309c29edf12472b48d73fc6b69079ddd7bd1cabe29b91f2e1944e78048",
+        "branchPath": "reviews/LEAN/REVIEW-53-6061.00-L197r2-reviewer-sonnet-L197.json",
+        "driveFileId": "1ZJS5j8W6S_Mt9iRwYZG5Wf-uyHA1f-Wx",
+        "receiptSha256": "c4e20a4416b1cd4b06c6e430d94431ade00194b13379defcf77dd8b95dbd79fa",
+        "receiptDriveFileId": "1a0KFAaEm5F6kLjusGUtab9n_NyurwqZa",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 49.2, research/RP-DOSSIER-PURPOSE/relevance.csv:980), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-53-6061.00-L197.json, sha256 981b448a633dcb843e2d7ff139c18866b80b892908e2993474b9a8f895c51e58, by author-L197, not certified and not uploaded) was held by reviewer-sonnet-L197. Why HOLD: (a) rows 13172 and 13176 departed from certified siblings without naming them: row 13172 (boarding assistance) is missing, while certified L042 row 2318 (CL-LEAN-20261212-A057-r1.json) and L072r2 row 9643 (A087) rated the same workaround partial; row 13176 (pre-departure check) against L072r2 9639 and 9644 (A087), L010 4553 (A025) and L029 23704 (A044); (b) the scopeStatement said v1 holds a pre-departure check 'only' as a calendar event marked done and a complaint 'only' as a contact note and task, contradicted by the dossier's own rows (a Quality Control Checklist drafted with the generator, a contact task, booking notes and a calendar event's description). Minors: L193 cited as 'in review' although certified in A208; the completion follow-ups (booking.completed) not mentioned; row 13175's siblings not named. The r2 change (revision {of L197, r 2}, pin unchanged at KEYFLOWOS a5c478be0d, PR #637 merge): rows 13176, 13172 and 13175 name those siblings with batch, row, ledger and status and say why each row stays missing (later L145r2 17521, L186r2 8573, L125r2 22821, L127r2 4277 and the rating rule); productGapsNote names the departures; the scopeStatement 'only' sentences are replaced by 'in places including' (generator checklist, booking notes, a calendar event's description); L193 cited from lean-L193/followups-r2.json; ownedEventsNote names the three booking.completed listeners; no status changed; ratings unchanged. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 12 tasks, 9 Core and 3 Supplemental (task_statements.csv:18590-18601). Gaps (from the r2 dossier): 0 covered; 4 partial (13174, 13183, 13182, 13178); 8 missing (13176, 13175, 13177, 20841, 13173, 13179, 13172, 13184). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. Staff health and injury data is missing under D-395, LC-D57c and L187r2 FU-ATLAS-WELLNESS-DATA-TIER. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L197r2 and batch 'L197r2' (the r1 payload declares author-L197 and batch 'L197'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 53-6061.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed departures on rows 13172 and 13176; the 'only' sentences in the scopeStatement) and minors (L193 cited as in review; the completion follow-ups; row 13175's siblings) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Reviewer on r2: both r1 HOLD findings repaired and all r1 minors resolved; no status changed; the FU-ATLAS-SLOT-CAPACITY amendment is unchanged in substance except the L193 citation; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-6061.00-L197-reviewer-sonnet-L197.json",
+          "result": "HOLD",
+          "sha256": "d8e1dec1719e7c7c1a0b57a437ebe29854a6da9294d3172a206d3ded427cb73f",
+          "payloadSha256": "981b448a633dcb843e2d7ff139c18866b80b892908e2993474b9a8f895c51e58",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+          "branchPath": "reviews/LEAN/REVIEW-53-6061.00-L197-reviewer-sonnet-L197.json",
+          "driveFileId": "1z1ivS8MqNCXJGUwYYJ8aq3JY4EwwuTEE",
+          "receiptSha256": "185d12290e6bc5cd600da9d9d3301ae225cc8da2ac77ea5c5debf328774a82bd",
+          "receiptDriveFileId": "1WXojorh-e-GgMP5bQcbyKHxtuM2krLhe"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-6061.00-L197r2-reviewer-sonnet-L197.json",
+          "result": "PASS",
+          "sha256": "027227309c29edf12472b48d73fc6b69079ddd7bd1cabe29b91f2e1944e78048",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+          "payloadSha256": "45e5565c9911500edf6714158d518f6d4dce63ac49ab41abe8e0f8d34aee039d"
+        }
+      }
+    },
+    {
+      "id": "11-3121.00",
+      "title": "Human Resources Managers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L197r2",
+      "authorBatch": "L197",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-11-3121.00-L197r2.json",
+        "sha256": "b53dd80c32d1fdb2240c3572ddb890d67604ef6e242991155985de102a0175ec",
+        "bytes": 83570,
+        "driveFileId": "1e4X9LIoiDryF9bF2mtitwtLW9xWGV095",
+        "receiptFile": "LEAN-11-3121.00-L197r2-receipt.json",
+        "receiptSha256": "a4377b0829417cc8ab3263b5577f98e1ef40e8dd45ae0a31f734cf40e8ca37ae",
+        "receiptDriveFileId": "1ZgHdCTGA1iWPEr_uIIjKecvu-RBBSnAd"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-11-3121.00-L197r2-reviewer-sonnet-L197.json",
+        "sha256": "4374f415e024d264bc5713cbb80f55237b0443770bb64228dc7ca32e9afb87ed",
+        "branchPath": "reviews/LEAN/REVIEW-11-3121.00-L197r2-reviewer-sonnet-L197.json",
+        "driveFileId": "1roBVsWtafs3g_TQM9i63L2lVuYqTn4du",
+        "receiptSha256": "2228d0bd9f6e2b69476cb7022144ef862f5caa2e8f4e302608d4318a95b52b21",
+        "receiptDriveFileId": "1G5Z9ABZw-tt9SVaTK35NOlt1HN_sZxbk",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.6, research/RP-DOSSIER-PURPOSE/relevance.csv:28), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-11-3121.00-L197.json, sha256 cafb7fac9a48365475164d01ce11673e354660a668859b9cdded9b0a35138a21, by author-L197, not certified and not uploaded) was held by reviewer-sonnet-L197. Why HOLD: (a) the scopeStatement and rows 987, 983 and 997 attributed staff health data (an injury, a condition) to L193 FU-ATLAS-EO-MONITORING-DATA as the open owner question, but that question covers protected characteristics for equal-opportunity monitoring only and does not ask whether an employer may hold a member's injury or health detail; (b) row 989 (new employee orientation) is missing while certified L046r2 row 18870 (13-1071.00, CL-LEAN-20261212-A062-r1.json) rated the same workaround partial, and the departure was not named. Minors: JobRole and PayRate field lists written as complete (omitting permissions, default approval tier, colour and currency); row 1001 spend read by expense categories the business must set up; row 1000's open tasks per member count task assignees, which no v1 page sets; L193 cited as 'in review'; row 992's sibling L189 103 not named. The r2 change (revision {of L197, r 2}, pin unchanged at KEYFLOWOS a5c478be0d, PR #637 merge): a member's health data is held to D-395, LC-D57c and L187r2 FU-ATLAS-WELLNESS-DATA-TIER (lean-L187/followups-r2.json) as the open question, and L193 FU-ATLAS-EO-MONITORING-DATA is cited for protected characteristics only (scopeStatement and rows 987, 983 and 997; row 997's followUp names the wellness question for the injury detail); row 989 and productGapsNote name L046r2 18870 (A062, partial), L179r2 5624 (A194) and L191r2 3269 (A207, missing) and say why the row is missing; row 992 names L189 103 (A204, partial); field lists say 'including'; rows 1001 and 1000 corrected; L193 cited from followups-r2.json and noted certified (A208); no status changed; ratings unchanged. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 26 tasks, 23 Core and 3 Supplemental (task_statements.csv:550-575). Gaps (from the r2 dossier): 0 covered; 6 partial (986, 1001, 993, 985, 984, 1007); 20 missing (990, 991, 998, 999, 987, 989, 988, 983, 997, 994, 982, 995, 996, 1003, 992, 1000, 1004, 1005, 1002, 1006). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. Staff health and injury data is missing under D-395, LC-D57c and L187r2 FU-ATLAS-WELLNESS-DATA-TIER. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L197r2 and batch 'L197r2' (the r1 payload declares author-L197 and batch 'L197'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 11-3121.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (the wrong owner-question reference for staff health data; row 989's unnamed departure from L046r2 18870) and minors (field lists without 'including'; rows 1001 and 1000; L193 cited as in review; row 992's sibling) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Reviewer on r2: both r1 HOLD findings repaired and all r1 minors resolved; no status changed; the FU-ATLAS-INCIDENT amendment is now correctly referenced; no minor finding on r2."
+        ],
+        "holdReview": {
+          "file": "REVIEW-11-3121.00-L197-reviewer-sonnet-L197.json",
+          "result": "HOLD",
+          "sha256": "e97e7fc7af67006aef5a70606253a34d02acd5f1528b5e3c1fe84e1ddc79017b",
+          "payloadSha256": "cafb7fac9a48365475164d01ce11673e354660a668859b9cdded9b0a35138a21",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+          "branchPath": "reviews/LEAN/REVIEW-11-3121.00-L197-reviewer-sonnet-L197.json",
+          "driveFileId": "1Kw9XC5WMB2lclNyydoxbbQ-doihGGtMB",
+          "receiptSha256": "9408c802e70f96e224d62cb99d8fd18bf7518e4ed8bb707540f1a59e09c0d391",
+          "receiptDriveFileId": "1TVzvgM73dAccquCv3G2Ibl7A-T5e8k3m"
+        },
+        "fixReview": {
+          "file": "REVIEW-11-3121.00-L197r2-reviewer-sonnet-L197.json",
+          "result": "PASS",
+          "sha256": "4374f415e024d264bc5713cbb80f55237b0443770bb64228dc7ca32e9afb87ed",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+          "payloadSha256": "b53dd80c32d1fdb2240c3572ddb890d67604ef6e242991155985de102a0175ec"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L197-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L197; supersedes followups.json)",
+    "sha256": "f208ffa6db1942da5e58ddabb8cdaa984814770230c1a894067e0f3a52145378",
+    "driveFileId": "1pfcZjTSqm_e2Jd7WizMtNi7zKfQ6CUE8",
+    "receiptSha256": "079a44519004b8d06ff2c718cba20adbf02b3e03706d5fd5841a0c281be57c9d",
+    "receiptDriveFileId": "1iJ5T2LimODuioWwezYRJkvB8wnfkUA59",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new draft row and TWO AMENDMENTS (followups-r2.json has rows [] and two amendsDrafts entries), draft only, not filed: FU-ATLAS-SLOT-CAPACITY (L002: a route's ordered stops with times, boarded and alighted marks with counts per stop, and an end-of-trip check that no one is left aboard) and FU-ATLAS-INCIDENT (L003: a work accident to a staff member, days lost, the report and claim to the employer's insurer, with injury detail held to D-395, LC-D57c and L187r2 FU-ATLAS-WELLNESS-DATA-TIER, corrected in r2, and L193 FU-ATLAS-EO-MONITORING-DATA named for protected characteristics only). Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L197r2, batch L197r2) supersedes the r1 followups.json (sha256 8061be4784ea0a6ccb8b10e70db031fdc386de04790ea703c8cf0a7d806ca62b, not uploaded) and is recorded as LEAN-L197-followups.json. r2 also cites L193 from its certified followups-r2.json (L191r2 and L193r2 noted certified, A207 and A208). Both r2 reviews name followups-r2.json (sha256 f208ffa6db1942da5e58ddabb8cdaa984814770230c1a894067e0f3a52145378) as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:980, score 49.2, and :28, score 48.6); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 HOLD; each keeps its r1 HOLD as notes.holdReview. All four reviews (two r1 HOLD, two r2 PASS) are kept in reviews/LEAN.",
+    "Authors: the r1 payloads and followups.json declare author-L197; the r2 payloads and followups-r2.json declare author-L197r2 (as each file declares, recorded as found); reviewer reviewer-sonnet-L197 (r1 and r2, claude-sonnet-5-5); recorder recorder-L197 (this session). No session is two of these.",
+    "53-6061.00: 12 tasks (9 Core, 3 Supplemental); 0 covered, 4 partial (13174, 13183, 13182, 13178), 8 missing; r2 names the certified siblings behind rows 13172, 13176 and 13175 and removes the 'only' sentences, no status changed. 11-3121.00: 26 tasks (23 Core, 3 Supplemental); 0 covered, 6 partial (986, 1001, 993, 985, 984, 1007), 20 missing; r2 holds a member's health data to D-395, LC-D57c and L187r2 FU-ATLAS-WELLNESS-DATA-TIER (L193 FU-ATLAS-EO-MONITORING-DATA for protected characteristics only) and names L046r2 18870 on row 989, no status changed.",
+    "NO new follow-up row; TWO amendments (draft only, not filed): FU-ATLAS-SLOT-CAPACITY (L002) and FU-ATLAS-INCIDENT (L003). followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 53-6061.00 981b448a633dcb843e2d7ff139c18866b80b892908e2993474b9a8f895c51e58, 11-3121.00 cafb7fac9a48365475164d01ce11673e354660a668859b9cdded9b0a35138a21; r1 followups.json 8061be4784ea0a6ccb8b10e70db031fdc386de04790ea703c8cf0a7d806ca62b. Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 393,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A211-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 395
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

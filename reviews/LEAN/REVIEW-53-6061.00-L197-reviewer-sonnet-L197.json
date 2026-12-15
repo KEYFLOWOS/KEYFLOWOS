@@ -1,0 +1,49 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6061.00-L197.json",
+  "sha256": "981b448a633dcb843e2d7ff139c18866b80b892908e2993474b9a8f895c51e58"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8061be4784ea0a6ccb8b10e70db031fdc386de04790ea703c8cf0a7d806ca62b"
+ },
+ "result": "HOLD",
+ "checked": "Passenger Attendants 53-6061.00 only. Hashes of both payloads and followups.json matched the brief. lean_check LEAN_OK and lane_check LANE_OK (run from /home/claude/repo/atlas/tools). O*NET by my own script against the pinned CSVs: all 12 task texts, types, Task IDs, task_statements rows 18590-18601, IM rows and values, the 'above N' ranks, 6 software rows (31677-31682), Hot Technology 3 and In Demand 0, titles 8039-8048, description row 980, relevance.csv:980 (score 49.2, tier B). KEYFLOWOS origin/main fetched: still a5c478be0d, so no cited path changed. Read the 80 distinct path:line cites on the pin (git archive) and checked the claims they carry: calendar dialog fields (create-event-dialog.tsx:165-174) and Mark done; booking drawer No-show and Complete (event-drawer.tsx:104, 136-138; booking-detail-drawer.tsx:726-733); overlap check on staff or service (bookings.service.ts:1371-1373); six BookingStatus values; Service with no seat count; booking form needs a staff member (:245); public page staffId optional (page.tsx:966); documents.controller.ts:21 and 71-72 (generator needs operations write, reached by Settings > Business profile > Outputs); nine custom-field types incl. CHECKBOX; contact note 10,000 characters and authorId; contact task fields; refund route has no approval step; nine approval types and their filing levels; Staff preset; Helpdesk and Time tracking in V1_HIDDEN_MODULES (neither counted as coverage). Reproduced by script every stated count: 0 lines for alight, disembark, seat.?(number|map|assign), wheelchair, timetable, bus-stop terms; boarding 4; manifest 9; flow-router.service.ts search 0 lines; quoted 'reservation.' 3 lines; WORK-LEDGER 106 in_flight, 361 follow_ups, 171 owner_queue and its hit counts (seat 1, insurer 3, manifest 11, others 0); earlier-draft searches 7, 16, 5 and 1 entries over 319 followups files. Scanned 74 absolute-word sentences and checked 25 of them against code or by search (findings 2 and 4). Status check: 12 rows, 0 covered, 4 partial (13174, 13183, 13182, 13178), 8 missing, as stated; compared every row with certified siblings L072r2 (A087), L020r2 (A035), L029 (A044), L042 (A057), L010 (A025), L015 (A029), L145r2, L186r2 and the cited precedent statuses (all quoted statuses are right). roleAccess, approvals and licensing honest; ownedEvents 'booking.' has real emitters (bookings.service.ts:713, 760; bridge :32); no document-generator use without operations write; no named law, regulator, licence, standard or person; ttNote and licensing UNVERIFIED. Follow-up: amendment of FU-ATLAS-SLOT-CAPACITY checked against base L002 and its nine amendments, WORK-LEDGER, plan items and every followups file.",
+ "followUpVerdicts": [
+  {
+   "id": "FU-ATLAS-SLOT-CAPACITY (L197 amendment)",
+   "verdict": "ACCEPT",
+   "why": "Base draft is in lean-L002/followups.json and the nine listed amendments (L003, L004, L010, L015, L020, L021, L029, L100, L106) match the files. None of them, nor any other entry of the 319 followups files, WORK-LEDGER (638 rows) or plan items (520), names ordered stops with times, alighting marks, per-stop counts or an end-of-trip check (searched alight|disembark, ordered stops|each stop|per stop|route..stops, end of trip, aboard, boarding stop). L010 (roll call, published programme) and L029 (boarded or no-show, count against capacity) are adjacent, and the amendment says so. Each added point is new. No law named."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Unreconciled departures from certified siblings (brief: every departure must name batch, row and ledger and say why). (a) Row 13172 'Provide boarding assistance to elderly, sick, or injured people' is missing, with the booking note or contact custom field called 'context only'. The certified L042 row 2318 'Assist travelers and guests with disabilities' (39-6011.00, CL-LEAN-20261212-A057-r1.json) rated the same workaround partial (a guest's access need in a contact field or booking notes, 'the help itself is physical'), and L072r2 row 9643 (A087) rated recording passengers' special-assistance needs partial the same way. The dossier names the later missing rows (L125r2 22821, L127r2 4277) but not L042 2318. (b) Row 13176 names only L072r2 9644 and L029 23704 as departures, but L072r2 row 9639 'Verify that first aid kits and other emergency equipment ... are in working order' (A087) and L010 row 4553 'Assemble and check the required supplies and equipment prior to departure' (39-7011.00, CL-LEAN-20261212-A025-r1.json) were also partial and are not named. Row 13175 is near L029 23702 and L072r2 9641 (both partial) and also unnamed, a note only.",
+   "fix": "In rows 13172 and 13176 and in productGapsNote ('Where this batch differs...'), name L042 2318 (A057), L072r2 9639 (A087) and L010 4553 (A025) with their ledgers and give the reason (the rating rule and the later certified L125r2 22821 (A140), L145r2 17521 (A160), L186r2 8573 (A201)), or rate the rows as the siblings did. The statuses themselves are defensible under the rating rule; the gap is the missing reconciliation."
+  },
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in scopeStatement: v1 'holds ... a pre-departure check only as a calendar event marked done, and a complaint only as a contact note and task'. The dossier's own rows show other v1 places: a checklist drafted as a Quality Control Checklist with the generator (row 13176), a contact task, a booking's notes and a calendar event's description for a complaint (row 13174; booking notes via bookings.controller.ts:170-179). 'Only' is contradicted by v1 pages.",
+   "fix": "Reword to 'a pre-departure check as free text in places including a calendar event marked done, and a complaint in places including a contact note and task', or drop 'only'."
+  },
+  {
+   "severity": "minor",
+   "text": "L193 is cited as 'lean-L193/followups.json, in review' (scopeStatement, 13172's neighbours, followups.json). The atlas copy holds CL-LEAN-20261214-A208-r1.json certifying L193r2, and lean-L193/followups-r2.json exists; the rows cited (FU-ATLAS-SAFEGUARDING-REPORT-RULE) are in both files.",
+   "fix": "Cite followups-r2.json and drop 'in review'."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 5 marks each CONFIRMED booking Complete; booking.completed then fires the product's follow-ups for every passenger contact (review request when the contact has an email, invoice draft by price, rebook nudges). The dossier does not say so, though it states nothing false about it. Row 13177's 'no record is part of it' and similar sentences check out.",
+   "fix": "Optional: one sentence in ownedEventsNote that completing a booking sets off follow-ups to each passenger contact."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: every O*NET fact, all 80 cites, every reproduced count, the precedent statuses quoted (L145r2 17521 missing, L186r2 8573 missing, L192 1756 missing, L125r2 22808 and 22821 missing, L127r2 4277 missing, L107r2 23929 partial, L153r2 22417 partial, L187r2 15551 partial, L072r2 9647 partial), the partial rows 13174, 13183, 13182 and 13178 (consistent with L020r2 5103, 5106, L042 2315, L015 9752, L072r2 9647), the staff-less Service wording (public page only; in-app form needs staff), the generator wording (operations write, settings read door), approvals filing levels, and the UNVERIFIED T&T and licensing text (no law, regulator or licence named).",
+   "fix": "none"
+  }
+ ]
+}

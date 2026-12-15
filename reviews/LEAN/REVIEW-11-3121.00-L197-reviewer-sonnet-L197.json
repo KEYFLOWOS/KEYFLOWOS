@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L197",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3121.00-L197.json",
+  "sha256": "cafb7fac9a48365475164d01ce11673e354660a668859b9cdded9b0a35138a21"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "8061be4784ea0a6ccb8b10e70db031fdc386de04790ea703c8cf0a7d806ca62b"
+ },
+ "result": "HOLD",
+ "checked": "Human Resources Managers 11-3121.00 only. Hashes matched the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by my own script against the pinned CSVs: all 26 task texts, types (23 Core, 3 Supplemental), Task IDs, rows 550-575, IM rows and values and the 'above N' ranks (ties 988/983 and 997/994 right), 102 software rows (1588-1689) with the per-element counts in toolsNote, Hot Technology 15 and In Demand 7 (the seven named), the 8 chosen tool rows, titles 216-222, description row 28, relevance.csv:28 (48.6, tier B). Origin/main still a5c478be0d. Read the 120 distinct path:line cites on the pin and checked what they carry: Remove and invite at team write and the membership delete (identity.controller.ts:1304-1305, 1345-1346; identity.service.ts:1293, 1401, 1408, 1457, 1539), Activity tab at team read, team dashboard, Capacity list at operations read with hourly rate, skills at operations write, Time Off and General filing at operations write, approval.created emit (approval-request.service.ts:267), decision by named approver or delegate (:293-297), generator and its door, document types (offer letter 238, handbook 239, job description 241, termination 243, vendor 274, whistleblower 313, incident report 282), bills and expenses guards, EMPLOYEE and SUPPLIER relationships, JobRole and PayRate fields, V1_HIDDEN_MODULES entries (payroll V1.2, budgets V1.2, structure, performance, contracts, time_tracking, helpdesk), D-152, D-156, D-399 and OQ-MD-07 and OQ-ALB-03 in WORK-LEDGER, plan item ids and lines. Reproduced by script: 0 lines for health.?insurance and collective.?(bargain|agreement); pension 1, benefits plan 1, outplacement 1, exit.?interview 2, grievance 1; no model named vacancy, applicant, candidate or job posting; no emitter of employee., hr., onboarding., candidate. or application. outside the router. Scanned 83 absolute-word sentences and checked 25 against code or search. Statuses: 26 rows, 0 covered, 6 partial (986, 1001, 993, 985, 984, 1007), 20 missing, as stated; compared every row with L191r2 (A207, the seven same-wording rows all agree), L046r2 (A062), L189 (A204), L193r2 (A208) and the cited precedents (all quoted statuses right). roleAccess has operations write wherever the generator is used; approvals filing levels right; ownedEvents 'approval.' has a real emitter; Time Off blocks no bookings; no named law, regulator, licence, standard or person. Follow-up: amendment of FU-ATLAS-INCIDENT checked against base L003 and its 13 amendments, L096 and L059 text, WORK-LEDGER, plan items and every followups file.",
+ "followUpVerdicts": [
+  {
+   "id": "FU-ATLAS-INCIDENT (L197 amendment)",
+   "verdict": "HOLD",
+   "why": "The base draft (lean-L003/followups.json) and the 13 listed amendments exist and match, and the work-accident points (member as the person involved, days lost and return-to-work, the employer's insurer, the report sent, a count per period) are new: the only hits for work.?accident|industrial.?accident|days.?lost|lost.?time|employer.?s insur are the L111 site-diary row, and L096 records a vehicle accident's insurer claim number, which the amendment acknowledges. But it says the injury detail 'waits on the owner's answer to L193 FU-ATLAS-EO-MONITORING-DATA'. That row (lean-L193/followups.json and followups-r2.json) asks only whether an employer may hold protected characteristics (sex, age, disability, religion, ethnicity) of applicants and members for equal-opportunity monitoring, and as counts per group; it asks nothing about an injury or any health datum. Injury detail is health data governed by D-395 (BUILD-MAP-001.md:1400) and LC-D57c, with the open question in L187r2 FU-ATLAS-WELLNESS-DATA-TIER, so the reference is wrong.",
+   "fix": "Replace the reference with D-395, LC-D57c and L187r2 FU-ATLAS-WELLNESS-DATA-TIER (lean-L187/followups-r2.json); keep EO-MONITORING-DATA only for protected characteristics. Also fix the same sentence in the dossier (finding 1) and the 'referencedNotRepeated' line for EO-MONITORING-DATA (it lists rows 987, 983, 997, 1005; keep 987 and 983, move 997)."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong owner-question reference for staff health data. scopeStatement, rows 987, 983 and 997 say staff health data (an injury, a condition) and protected characteristics 'are missing under the health-data rule (D-395; LC-D57c), and whether an employer may hold them is the open owner question L193 FU-ATLAS-EO-MONITORING-DATA'. That question covers protected characteristics for equal-opportunity monitoring only; it does not ask whether an employer may hold a member's injury or health detail. Row 997 (an injured member's health detail in an accident report) and the INCIDENT amendment rely on it.",
+   "fix": "Say: health data of a named member is held to D-395 and LC-D57c, with L187r2 FU-ATLAS-WELLNESS-DATA-TIER the open question on which data rule binds a business; protected characteristics (sex, age, disability, religion, ethnicity) are the open L193 FU-ATLAS-EO-MONITORING-DATA question. Apply in scopeStatement, 987, 983 and 997."
+  },
+  {
+   "severity": "hold",
+   "text": "Unreconciled departure from a certified HR sibling (brief: every departure must name batch, row and ledger and say why). Row 989 'Plan and conduct new employee orientation' is missing, but the certified L046r2 row 18870 'Schedule or conduct new employee orientations' (13-1071.00, CL-LEAN-20261212-A062-r1.json) is partial on the same workaround (a calendar event plus a generated Employee Handbook; 'nothing records that the new hire attended'). The dossier names L046r2 only for 983 and 996, and cites L179r2 5624 for 989. L191r2 row 3269 (A207, identical wording) is missing, which supports the status, but the departure from L046r2 18870 is not stated.",
+   "fix": "In row 989 and productGapsNote name L046r2 18870 (A062) and L191r2 3269 (A207) and say why: the rating rule treats conducting an orientation as teaching, so the event and handbook are context only. Row 992 is near L189 row 103 'Assess training needs' (13-1151.00, CL-LEAN-20261214-A204-r1.json, partial on collecting answers): name it too (note-level)."
+  },
+  {
+   "severity": "minor",
+   "text": "Field lists written as complete: 'its JobRole holds a name, description and a level from 0 to 10 and no pay range' (rows 988, 1003, 984; JobRole also holds permissions, defaultApprovalTier and color, schema.prisma:2311-2330) and 'the deferred PayRate ... holds an hourly or monthly amount with an effective date' (also currency). Same wording as certified L191r2.",
+   "fix": "Write 'holds fields including a name, description and level' and 'including an hourly or monthly amount'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1001 says wages, benefits and training already spent 'are read by category' on Reports. Expense categories are business-defined (ExpenseCategory); no such categories are seeded, so this holds only if the business sets them up. Row 1000 lists a Team dashboard of 'open tasks per member': the count reads ContactTask assignees, which no v1 page sets (assignee is set by API only), so it shows zero in practice (same wording as certified L046r2 row 18853). L193 is also cited as 'in review' though L193r2 is certified (A208) and lean-L193/followups-r2.json exists.",
+   "fix": "'by category the business has set up'; add 'assignee set by API only'; cite followups-r2.json and drop 'in review'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: every O*NET fact, all 120 cites, counts, precedent statuses (L046r2 18852/18854/18862/18868/18866/18853/21097, L191r2 same-wording rows, L183r2, L125r2, L123r2, L128r2, L179r2, L110r2, L186r2, L187r2, L176r2, L129r2, L132r2), approvals and filing levels, roleAccess (operations write for the generator; Gmail send needs revenue write, which the HR role lacks, stated honestly), ownedEvents 'approval.', the payroll and OQ-MD-07/D-399 account, and UNVERIFIED T&T and licensing (no statute or body named; the generator prompt's statute names are not repeated).",
+   "fix": "none"
+  }
+ ]
+}
