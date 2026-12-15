@@ -1,0 +1,2848 @@
+{
+  "schema": "keyflowos.system-graph.v1",
+  "moduleCount": 111,
+  "totalModuleEdges": 371,
+  "maxSccSize": 58,
+  "cyclicModuleCount": 58,
+  "cyclicSccCount": 1,
+  "cyclicSccs": [
+    [
+      "ai",
+      "analytics",
+      "approvals",
+      "autopilot",
+      "blueprint",
+      "bookings",
+      "business-assets",
+      "business-command-center",
+      "business-events",
+      "business-genesis",
+      "business-genome",
+      "calendar",
+      "call-tasks",
+      "capabilities",
+      "catalog",
+      "command",
+      "commerce",
+      "communications",
+      "community",
+      "content-ops",
+      "contracts",
+      "crm",
+      "documents",
+      "email-marketing",
+      "evidence",
+      "expenses",
+      "finance",
+      "flow",
+      "google-drive",
+      "growth-intelligence",
+      "identity",
+      "ingestion",
+      "intelligence",
+      "key-autonomy",
+      "key-cortex",
+      "key-inbox",
+      "keyflow-command",
+      "marketplace",
+      "mcp",
+      "momentum",
+      "notifications",
+      "onboarding-concierge",
+      "payments",
+      "payroll",
+      "procurement",
+      "projects",
+      "public-events",
+      "realtime",
+      "reports",
+      "seo",
+      "site",
+      "social",
+      "structure",
+      "supplier",
+      "task-assignments",
+      "temporal-flow",
+      "timeline",
+      "whatsapp"
+    ]
+  ],
+  "bidirectionalPairCount": 48,
+  "bidirectionalPairs": [
+    [
+      "ai",
+      "autopilot"
+    ],
+    [
+      "ai",
+      "bookings"
+    ],
+    [
+      "ai",
+      "business-genesis"
+    ],
+    [
+      "ai",
+      "calendar"
+    ],
+    [
+      "ai",
+      "call-tasks"
+    ],
+    [
+      "ai",
+      "commerce"
+    ],
+    [
+      "ai",
+      "communications"
+    ],
+    [
+      "ai",
+      "community"
+    ],
+    [
+      "ai",
+      "contracts"
+    ],
+    [
+      "ai",
+      "crm"
+    ],
+    [
+      "ai",
+      "email-marketing"
+    ],
+    [
+      "ai",
+      "expenses"
+    ],
+    [
+      "ai",
+      "finance"
+    ],
+    [
+      "ai",
+      "identity"
+    ],
+    [
+      "ai",
+      "ingestion"
+    ],
+    [
+      "ai",
+      "key-autonomy"
+    ],
+    [
+      "ai",
+      "key-cortex"
+    ],
+    [
+      "ai",
+      "key-inbox"
+    ],
+    [
+      "ai",
+      "keyflow-command"
+    ],
+    [
+      "ai",
+      "mcp"
+    ],
+    [
+      "ai",
+      "onboarding-concierge"
+    ],
+    [
+      "ai",
+      "projects"
+    ],
+    [
+      "ai",
+      "reports"
+    ],
+    [
+      "ai",
+      "seo"
+    ],
+    [
+      "ai",
+      "structure"
+    ],
+    [
+      "autopilot",
+      "crm"
+    ],
+    [
+      "autopilot",
+      "momentum"
+    ],
+    [
+      "blueprint",
+      "business-genome"
+    ],
+    [
+      "bookings",
+      "commerce"
+    ],
+    [
+      "business-events",
+      "key-cortex"
+    ],
+    [
+      "business-genome",
+      "intelligence"
+    ],
+    [
+      "business-genome",
+      "key-autonomy"
+    ],
+    [
+      "business-genome",
+      "key-cortex"
+    ],
+    [
+      "business-genome",
+      "temporal-flow"
+    ],
+    [
+      "catalog",
+      "commerce"
+    ],
+    [
+      "commerce",
+      "crm"
+    ],
+    [
+      "commerce",
+      "finance"
+    ],
+    [
+      "commerce",
+      "notifications"
+    ],
+    [
+      "communications",
+      "crm"
+    ],
+    [
+      "community",
+      "crm"
+    ],
+    [
+      "crm",
+      "timeline"
+    ],
+    [
+      "identity",
+      "site"
+    ],
+    [
+      "key-autonomy",
+      "key-cortex"
+    ],
+    [
+      "key-autonomy",
+      "temporal-flow"
+    ],
+    [
+      "key-cortex",
+      "key-inbox"
+    ],
+    [
+      "key-cortex",
+      "temporal-flow"
+    ],
+    [
+      "marketplace",
+      "site"
+    ],
+    [
+      "payments",
+      "site"
+    ]
+  ],
+  "adjacency": {
+    "actions": [],
+    "activity": [],
+    "admin-analytics": [],
+    "admin-auth": [],
+    "admin-platform": [],
+    "ai": [
+      "activity",
+      "approvals",
+      "assets",
+      "autopilot",
+      "blueprint",
+      "bookings",
+      "business-genesis",
+      "business-genome",
+      "calendar",
+      "call-tasks",
+      "catalog",
+      "command",
+      "commerce",
+      "communications",
+      "community",
+      "content-ops",
+      "contracts",
+      "crm",
+      "email-marketing",
+      "evidence",
+      "expenses",
+      "finance",
+      "flow",
+      "google-drive",
+      "governance",
+      "helpdesk",
+      "identity",
+      "ingestion",
+      "key-autonomy",
+      "key-cortex",
+      "key-inbox",
+      "keyflow-command",
+      "marketplace",
+      "mcp",
+      "notifications",
+      "onboarding-concierge",
+      "payments",
+      "payroll",
+      "portal",
+      "procurement",
+      "projects",
+      "reports",
+      "retainers",
+      "seo",
+      "social",
+      "staff-performance",
+      "structure",
+      "subscriptions",
+      "supplier",
+      "task-assignments",
+      "time-tracking",
+      "timeline",
+      "whatsapp"
+    ],
+    "analytics": [
+      "crm",
+      "subscriptions"
+    ],
+    "api-keys": [],
+    "approvals": [
+      "governance",
+      "key-autonomy",
+      "key-cortex"
+    ],
+    "assets": [],
+    "automation": [
+      "ai",
+      "crm",
+      "flow",
+      "subscriptions"
+    ],
+    "autopilot": [
+      "ai",
+      "business-events",
+      "commerce",
+      "crm",
+      "momentum",
+      "notifications"
+    ],
+    "blueprint": [
+      "business-genome",
+      "temporal-flow"
+    ],
+    "bookings": [
+      "ai",
+      "catalog",
+      "commerce",
+      "crm",
+      "finance",
+      "notifications",
+      "payments",
+      "public-events",
+      "subscriptions",
+      "timeline"
+    ],
+    "business-assets": [
+      "temporal-flow"
+    ],
+    "business-command-center": [
+      "ai",
+      "blueprint",
+      "business-assets",
+      "business-genome",
+      "commerce",
+      "crm",
+      "finance",
+      "intelligence",
+      "key-autonomy",
+      "temporal-flow"
+    ],
+    "business-events": [
+      "key-cortex"
+    ],
+    "business-genesis": [
+      "ai",
+      "blueprint",
+      "business-genome",
+      "documents",
+      "governance"
+    ],
+    "business-genome": [
+      "blueprint",
+      "finance",
+      "intelligence",
+      "key-autonomy",
+      "key-cortex",
+      "temporal-flow"
+    ],
+    "calendar": [
+      "ai",
+      "bookings",
+      "business-events",
+      "crm",
+      "subscriptions",
+      "temporal-flow"
+    ],
+    "call-tasks": [
+      "ai",
+      "crm"
+    ],
+    "capabilities": [
+      "ai"
+    ],
+    "catalog": [
+      "commerce",
+      "subscriptions"
+    ],
+    "change-orders": [],
+    "chatwoot": [
+      "ai"
+    ],
+    "command": [
+      "crm",
+      "notifications",
+      "realtime",
+      "timeline"
+    ],
+    "commerce": [
+      "ai",
+      "bookings",
+      "business-events",
+      "catalog",
+      "crm",
+      "finance",
+      "google-drive",
+      "notifications",
+      "public-events",
+      "subscriptions",
+      "task-assignments",
+      "time-tracking",
+      "timeline"
+    ],
+    "communications": [
+      "ai",
+      "command",
+      "crm",
+      "key-inbox",
+      "notifications",
+      "structure",
+      "task-assignments",
+      "timeline",
+      "whatsapp"
+    ],
+    "community": [
+      "ai",
+      "catalog",
+      "crm",
+      "notifications",
+      "subscriptions"
+    ],
+    "connect": [
+      "crm"
+    ],
+    "content": [],
+    "content-ops": [
+      "approvals",
+      "commerce",
+      "google-drive"
+    ],
+    "continental-ops": [],
+    "contracts": [
+      "ai",
+      "ingestion"
+    ],
+    "conversion": [
+      "catalog",
+      "commerce",
+      "crm",
+      "notifications"
+    ],
+    "crm": [
+      "ai",
+      "autopilot",
+      "business-events",
+      "commerce",
+      "communications",
+      "community",
+      "evidence",
+      "subscriptions",
+      "task-assignments",
+      "timeline",
+      "whatsapp"
+    ],
+    "deterministic": [],
+    "device": [
+      "ai",
+      "business-events",
+      "business-genome",
+      "command"
+    ],
+    "diagnostics": [
+      "ai",
+      "business-events"
+    ],
+    "documents": [
+      "ai",
+      "google-drive",
+      "identity",
+      "notifications"
+    ],
+    "education": [
+      "subscriptions"
+    ],
+    "email-marketing": [
+      "ai",
+      "commerce",
+      "crm",
+      "notifications",
+      "subscriptions"
+    ],
+    "event-stream": [
+      "ai",
+      "key-cortex"
+    ],
+    "events": [
+      "commerce",
+      "crm",
+      "subscriptions"
+    ],
+    "evidence": [
+      "business-events"
+    ],
+    "expenses": [
+      "ai",
+      "commerce",
+      "finance",
+      "subscriptions",
+      "timeline"
+    ],
+    "feature-flags": [],
+    "finance": [
+      "ai",
+      "command",
+      "commerce",
+      "crm",
+      "google-drive",
+      "notifications",
+      "timeline"
+    ],
+    "flow": [
+      "bookings",
+      "command",
+      "commerce",
+      "communications",
+      "crm",
+      "notifications",
+      "realtime",
+      "timeline"
+    ],
+    "flow-signal": [],
+    "forge": [],
+    "gamification": [
+      "commerce"
+    ],
+    "google-drive": [
+      "notifications"
+    ],
+    "governance": [],
+    "growth-intelligence": [
+      "ai",
+      "crm"
+    ],
+    "helpdesk": [
+      "subscriptions"
+    ],
+    "identity": [
+      "ai",
+      "blueprint",
+      "crm",
+      "notifications",
+      "site"
+    ],
+    "ingestion": [
+      "ai",
+      "commerce",
+      "key-inbox"
+    ],
+    "integration-hub": [],
+    "intelligence": [
+      "blueprint",
+      "business-assets",
+      "business-genome",
+      "commerce",
+      "crm",
+      "finance",
+      "temporal-flow"
+    ],
+    "key-autonomy": [
+      "ai",
+      "blueprint",
+      "business-events",
+      "business-genome",
+      "capabilities",
+      "helpdesk",
+      "identity",
+      "key-cortex",
+      "structure",
+      "temporal-flow"
+    ],
+    "key-connector": [],
+    "key-cortex": [
+      "activity",
+      "ai",
+      "analytics",
+      "autopilot",
+      "blueprint",
+      "bookings",
+      "business-command-center",
+      "business-events",
+      "business-genome",
+      "capabilities",
+      "catalog",
+      "command",
+      "commerce",
+      "communications",
+      "content",
+      "crm",
+      "expenses",
+      "finance",
+      "flow",
+      "flow-signal",
+      "growth-intelligence",
+      "identity",
+      "integration-hub",
+      "intelligence",
+      "key-autonomy",
+      "key-connector",
+      "key-inbox",
+      "keystore",
+      "notifications",
+      "portal",
+      "product-analytics",
+      "projects",
+      "reports",
+      "site",
+      "social",
+      "temporal-flow",
+      "timeline"
+    ],
+    "key-inbox": [
+      "ai",
+      "business-events",
+      "business-genome",
+      "key-cortex"
+    ],
+    "keyflow-command": [
+      "ai",
+      "bookings"
+    ],
+    "keystore": [],
+    "lead-forms": [
+      "crm",
+      "subscriptions"
+    ],
+    "livekit": [
+      "ai",
+      "crm"
+    ],
+    "marketing": [
+      "growth-intelligence",
+      "social"
+    ],
+    "marketplace": [
+      "commerce",
+      "crm",
+      "expenses",
+      "finance",
+      "notifications",
+      "site",
+      "subscriptions"
+    ],
+    "mcp": [
+      "ai"
+    ],
+    "momentum": [
+      "ai",
+      "autopilot",
+      "crm"
+    ],
+    "notifications": [
+      "commerce",
+      "push-notifications",
+      "timeline"
+    ],
+    "onboarding-concierge": [
+      "ai",
+      "blueprint",
+      "catalog",
+      "crm"
+    ],
+    "os": [
+      "command",
+      "commerce",
+      "finance"
+    ],
+    "payments": [
+      "commerce",
+      "finance",
+      "identity",
+      "site"
+    ],
+    "payroll": [
+      "finance"
+    ],
+    "people-flow": [
+      "commerce",
+      "crm",
+      "timeline"
+    ],
+    "phone-voice": [
+      "ai",
+      "key-autonomy"
+    ],
+    "portal": [],
+    "procurement": [
+      "business-events",
+      "crm",
+      "timeline"
+    ],
+    "product-analytics": [],
+    "projects": [
+      "ai",
+      "blueprint",
+      "evidence",
+      "task-assignments",
+      "timeline"
+    ],
+    "public-events": [
+      "crm"
+    ],
+    "push-notifications": [],
+    "realtime": [
+      "ai",
+      "key-cortex"
+    ],
+    "reports": [
+      "ai",
+      "commerce",
+      "finance",
+      "subscriptions"
+    ],
+    "retainers": [],
+    "risc": [
+      "identity"
+    ],
+    "security-audit": [],
+    "seo": [
+      "ai",
+      "feature-flags"
+    ],
+    "shopify": [
+      "catalog",
+      "crm"
+    ],
+    "site": [
+      "ai",
+      "catalog",
+      "commerce",
+      "crm",
+      "finance",
+      "identity",
+      "marketplace",
+      "notifications",
+      "payments",
+      "public-events",
+      "subscriptions"
+    ],
+    "slack": [],
+    "social": [
+      "key-inbox",
+      "subscriptions"
+    ],
+    "sop": [],
+    "staff-performance": [],
+    "structure": [
+      "ai",
+      "crm"
+    ],
+    "subscriptions": [],
+    "supplier": [
+      "catalog",
+      "crm"
+    ],
+    "task-assignments": [
+      "business-events"
+    ],
+    "templates": [
+      "catalog"
+    ],
+    "temporal": [],
+    "temporal-flow": [
+      "ai",
+      "business-genome",
+      "key-autonomy",
+      "key-cortex"
+    ],
+    "time-tracking": [],
+    "timeline": [
+      "crm"
+    ],
+    "trash": [
+      "catalog",
+      "crm"
+    ],
+    "uploads": [],
+    "voice": [
+      "ai"
+    ],
+    "webhooks": [
+      "crm",
+      "payments",
+      "subscriptions"
+    ],
+    "whatsapp": [
+      "key-inbox",
+      "structure"
+    ]
+  },
+  "reverseAdjacency": {
+    "actions": [],
+    "activity": [
+      "ai",
+      "key-cortex"
+    ],
+    "admin-analytics": [],
+    "admin-auth": [],
+    "admin-platform": [],
+    "ai": [
+      "automation",
+      "autopilot",
+      "bookings",
+      "business-command-center",
+      "business-genesis",
+      "calendar",
+      "call-tasks",
+      "capabilities",
+      "chatwoot",
+      "commerce",
+      "communications",
+      "community",
+      "contracts",
+      "crm",
+      "device",
+      "diagnostics",
+      "documents",
+      "email-marketing",
+      "event-stream",
+      "expenses",
+      "finance",
+      "growth-intelligence",
+      "identity",
+      "ingestion",
+      "key-autonomy",
+      "key-cortex",
+      "key-inbox",
+      "keyflow-command",
+      "livekit",
+      "mcp",
+      "momentum",
+      "onboarding-concierge",
+      "phone-voice",
+      "projects",
+      "realtime",
+      "reports",
+      "seo",
+      "site",
+      "structure",
+      "temporal-flow",
+      "voice"
+    ],
+    "analytics": [
+      "key-cortex"
+    ],
+    "api-keys": [],
+    "approvals": [
+      "ai",
+      "content-ops"
+    ],
+    "assets": [
+      "ai"
+    ],
+    "automation": [],
+    "autopilot": [
+      "ai",
+      "crm",
+      "key-cortex",
+      "momentum"
+    ],
+    "blueprint": [
+      "ai",
+      "business-command-center",
+      "business-genesis",
+      "business-genome",
+      "identity",
+      "intelligence",
+      "key-autonomy",
+      "key-cortex",
+      "onboarding-concierge",
+      "projects"
+    ],
+    "bookings": [
+      "ai",
+      "calendar",
+      "commerce",
+      "flow",
+      "key-cortex",
+      "keyflow-command"
+    ],
+    "business-assets": [
+      "business-command-center",
+      "intelligence"
+    ],
+    "business-command-center": [
+      "key-cortex"
+    ],
+    "business-events": [
+      "autopilot",
+      "calendar",
+      "commerce",
+      "crm",
+      "device",
+      "diagnostics",
+      "evidence",
+      "key-autonomy",
+      "key-cortex",
+      "key-inbox",
+      "procurement",
+      "task-assignments"
+    ],
+    "business-genesis": [
+      "ai"
+    ],
+    "business-genome": [
+      "ai",
+      "blueprint",
+      "business-command-center",
+      "business-genesis",
+      "device",
+      "intelligence",
+      "key-autonomy",
+      "key-cortex",
+      "key-inbox",
+      "temporal-flow"
+    ],
+    "calendar": [
+      "ai"
+    ],
+    "call-tasks": [
+      "ai"
+    ],
+    "capabilities": [
+      "key-autonomy",
+      "key-cortex"
+    ],
+    "catalog": [
+      "ai",
+      "bookings",
+      "commerce",
+      "community",
+      "conversion",
+      "key-cortex",
+      "onboarding-concierge",
+      "shopify",
+      "site",
+      "supplier",
+      "templates",
+      "trash"
+    ],
+    "change-orders": [],
+    "chatwoot": [],
+    "command": [
+      "ai",
+      "communications",
+      "device",
+      "finance",
+      "flow",
+      "key-cortex",
+      "os"
+    ],
+    "commerce": [
+      "ai",
+      "autopilot",
+      "bookings",
+      "business-command-center",
+      "catalog",
+      "content-ops",
+      "conversion",
+      "crm",
+      "email-marketing",
+      "events",
+      "expenses",
+      "finance",
+      "flow",
+      "gamification",
+      "ingestion",
+      "intelligence",
+      "key-cortex",
+      "marketplace",
+      "notifications",
+      "os",
+      "payments",
+      "people-flow",
+      "reports",
+      "site"
+    ],
+    "communications": [
+      "ai",
+      "crm",
+      "flow",
+      "key-cortex"
+    ],
+    "community": [
+      "ai",
+      "crm"
+    ],
+    "connect": [],
+    "content": [
+      "key-cortex"
+    ],
+    "content-ops": [
+      "ai"
+    ],
+    "continental-ops": [],
+    "contracts": [
+      "ai"
+    ],
+    "conversion": [],
+    "crm": [
+      "ai",
+      "analytics",
+      "automation",
+      "autopilot",
+      "bookings",
+      "business-command-center",
+      "calendar",
+      "call-tasks",
+      "command",
+      "commerce",
+      "communications",
+      "community",
+      "connect",
+      "conversion",
+      "email-marketing",
+      "events",
+      "finance",
+      "flow",
+      "growth-intelligence",
+      "identity",
+      "intelligence",
+      "key-cortex",
+      "lead-forms",
+      "livekit",
+      "marketplace",
+      "momentum",
+      "onboarding-concierge",
+      "people-flow",
+      "procurement",
+      "public-events",
+      "shopify",
+      "site",
+      "structure",
+      "supplier",
+      "timeline",
+      "trash",
+      "webhooks"
+    ],
+    "deterministic": [],
+    "device": [],
+    "diagnostics": [],
+    "documents": [
+      "business-genesis"
+    ],
+    "education": [],
+    "email-marketing": [
+      "ai"
+    ],
+    "event-stream": [],
+    "events": [],
+    "evidence": [
+      "ai",
+      "crm",
+      "projects"
+    ],
+    "expenses": [
+      "ai",
+      "key-cortex",
+      "marketplace"
+    ],
+    "feature-flags": [
+      "seo"
+    ],
+    "finance": [
+      "ai",
+      "bookings",
+      "business-command-center",
+      "business-genome",
+      "commerce",
+      "expenses",
+      "intelligence",
+      "key-cortex",
+      "marketplace",
+      "os",
+      "payments",
+      "payroll",
+      "reports",
+      "site"
+    ],
+    "flow": [
+      "ai",
+      "automation",
+      "key-cortex"
+    ],
+    "flow-signal": [
+      "key-cortex"
+    ],
+    "forge": [],
+    "gamification": [],
+    "google-drive": [
+      "ai",
+      "commerce",
+      "content-ops",
+      "documents",
+      "finance"
+    ],
+    "governance": [
+      "ai",
+      "approvals",
+      "business-genesis"
+    ],
+    "growth-intelligence": [
+      "key-cortex",
+      "marketing"
+    ],
+    "helpdesk": [
+      "ai",
+      "key-autonomy"
+    ],
+    "identity": [
+      "ai",
+      "documents",
+      "key-autonomy",
+      "key-cortex",
+      "payments",
+      "risc",
+      "site"
+    ],
+    "ingestion": [
+      "ai",
+      "contracts"
+    ],
+    "integration-hub": [
+      "key-cortex"
+    ],
+    "intelligence": [
+      "business-command-center",
+      "business-genome",
+      "key-cortex"
+    ],
+    "key-autonomy": [
+      "ai",
+      "approvals",
+      "business-command-center",
+      "business-genome",
+      "key-cortex",
+      "phone-voice",
+      "temporal-flow"
+    ],
+    "key-connector": [
+      "key-cortex"
+    ],
+    "key-cortex": [
+      "ai",
+      "approvals",
+      "business-events",
+      "business-genome",
+      "event-stream",
+      "key-autonomy",
+      "key-inbox",
+      "realtime",
+      "temporal-flow"
+    ],
+    "key-inbox": [
+      "ai",
+      "communications",
+      "ingestion",
+      "key-cortex",
+      "social",
+      "whatsapp"
+    ],
+    "keyflow-command": [
+      "ai"
+    ],
+    "keystore": [
+      "key-cortex"
+    ],
+    "lead-forms": [],
+    "livekit": [],
+    "marketing": [],
+    "marketplace": [
+      "ai",
+      "site"
+    ],
+    "mcp": [
+      "ai"
+    ],
+    "momentum": [
+      "autopilot"
+    ],
+    "notifications": [
+      "ai",
+      "autopilot",
+      "bookings",
+      "command",
+      "commerce",
+      "communications",
+      "community",
+      "conversion",
+      "documents",
+      "email-marketing",
+      "finance",
+      "flow",
+      "google-drive",
+      "identity",
+      "key-cortex",
+      "marketplace",
+      "site"
+    ],
+    "onboarding-concierge": [
+      "ai"
+    ],
+    "os": [],
+    "payments": [
+      "ai",
+      "bookings",
+      "site",
+      "webhooks"
+    ],
+    "payroll": [
+      "ai"
+    ],
+    "people-flow": [],
+    "phone-voice": [],
+    "portal": [
+      "ai",
+      "key-cortex"
+    ],
+    "procurement": [
+      "ai"
+    ],
+    "product-analytics": [
+      "key-cortex"
+    ],
+    "projects": [
+      "ai",
+      "key-cortex"
+    ],
+    "public-events": [
+      "bookings",
+      "commerce",
+      "site"
+    ],
+    "push-notifications": [
+      "notifications"
+    ],
+    "realtime": [
+      "command",
+      "flow"
+    ],
+    "reports": [
+      "ai",
+      "key-cortex"
+    ],
+    "retainers": [
+      "ai"
+    ],
+    "risc": [],
+    "security-audit": [],
+    "seo": [
+      "ai"
+    ],
+    "shopify": [],
+    "site": [
+      "identity",
+      "key-cortex",
+      "marketplace",
+      "payments"
+    ],
+    "slack": [],
+    "social": [
+      "ai",
+      "key-cortex",
+      "marketing"
+    ],
+    "sop": [],
+    "staff-performance": [
+      "ai"
+    ],
+    "structure": [
+      "ai",
+      "communications",
+      "key-autonomy",
+      "whatsapp"
+    ],
+    "subscriptions": [
+      "ai",
+      "analytics",
+      "automation",
+      "bookings",
+      "calendar",
+      "catalog",
+      "commerce",
+      "community",
+      "crm",
+      "education",
+      "email-marketing",
+      "events",
+      "expenses",
+      "helpdesk",
+      "lead-forms",
+      "marketplace",
+      "reports",
+      "site",
+      "social",
+      "webhooks"
+    ],
+    "supplier": [
+      "ai"
+    ],
+    "task-assignments": [
+      "ai",
+      "commerce",
+      "communications",
+      "crm",
+      "projects"
+    ],
+    "templates": [],
+    "temporal": [],
+    "temporal-flow": [
+      "blueprint",
+      "business-assets",
+      "business-command-center",
+      "business-genome",
+      "calendar",
+      "intelligence",
+      "key-autonomy",
+      "key-cortex"
+    ],
+    "time-tracking": [
+      "ai",
+      "commerce"
+    ],
+    "timeline": [
+      "ai",
+      "bookings",
+      "command",
+      "commerce",
+      "communications",
+      "crm",
+      "expenses",
+      "finance",
+      "flow",
+      "key-cortex",
+      "notifications",
+      "people-flow",
+      "procurement",
+      "projects"
+    ],
+    "trash": [],
+    "uploads": [],
+    "voice": [],
+    "webhooks": [],
+    "whatsapp": [
+      "ai",
+      "communications",
+      "crm"
+    ]
+  },
+  "modulesDir": "apps/server/src/modules",
+  "totalFiles": 1435,
+  "totalCrossModuleFileEdges": 1350,
+  "forwardRefCount": 219,
+  "forwardRefFileCount": 96,
+  "fileCounts": {
+    "actions": 3,
+    "activity": 2,
+    "admin-analytics": 3,
+    "admin-auth": 3,
+    "admin-platform": 7,
+    "ai": 113,
+    "analytics": 7,
+    "api-keys": 4,
+    "approvals": 8,
+    "assets": 8,
+    "automation": 4,
+    "autopilot": 6,
+    "blueprint": 7,
+    "bookings": 22,
+    "business-assets": 5,
+    "business-command-center": 7,
+    "business-events": 7,
+    "business-genesis": 25,
+    "business-genome": 56,
+    "calendar": 23,
+    "call-tasks": 10,
+    "capabilities": 8,
+    "catalog": 4,
+    "change-orders": 3,
+    "chatwoot": 3,
+    "command": 13,
+    "commerce": 92,
+    "communications": 31,
+    "community": 14,
+    "connect": 15,
+    "content": 2,
+    "content-ops": 11,
+    "continental-ops": 16,
+    "contracts": 10,
+    "conversion": 10,
+    "crm": 92,
+    "deterministic": 1,
+    "device": 5,
+    "diagnostics": 3,
+    "documents": 6,
+    "education": 4,
+    "email-marketing": 12,
+    "event-stream": 3,
+    "events": 15,
+    "evidence": 8,
+    "expenses": 8,
+    "feature-flags": 4,
+    "finance": 43,
+    "flow": 18,
+    "flow-signal": 8,
+    "forge": 4,
+    "gamification": 4,
+    "google-drive": 5,
+    "governance": 16,
+    "growth-intelligence": 8,
+    "helpdesk": 4,
+    "identity": 27,
+    "ingestion": 7,
+    "integration-hub": 7,
+    "intelligence": 18,
+    "key-autonomy": 33,
+    "key-connector": 12,
+    "key-cortex": 162,
+    "key-inbox": 16,
+    "keyflow-command": 6,
+    "keystore": 14,
+    "lead-forms": 4,
+    "livekit": 4,
+    "marketing": 12,
+    "marketplace": 11,
+    "mcp": 3,
+    "momentum": 6,
+    "notifications": 8,
+    "onboarding-concierge": 12,
+    "os": 3,
+    "payments": 11,
+    "payroll": 4,
+    "people-flow": 4,
+    "phone-voice": 5,
+    "portal": 6,
+    "procurement": 6,
+    "product-analytics": 7,
+    "projects": 9,
+    "public-events": 9,
+    "push-notifications": 4,
+    "realtime": 3,
+    "reports": 5,
+    "retainers": 3,
+    "risc": 6,
+    "security-audit": 3,
+    "seo": 9,
+    "shopify": 4,
+    "site": 22,
+    "slack": 2,
+    "social": 16,
+    "sop": 4,
+    "staff-performance": 4,
+    "structure": 14,
+    "subscriptions": 6,
+    "supplier": 9,
+    "task-assignments": 9,
+    "templates": 3,
+    "temporal": 3,
+    "temporal-flow": 12,
+    "time-tracking": 3,
+    "timeline": 5,
+    "trash": 3,
+    "uploads": 4,
+    "voice": 7,
+    "webhooks": 8,
+    "whatsapp": 5
+  },
+  "forwardRefsByModule": {
+    "actions": 0,
+    "activity": 0,
+    "admin-analytics": 0,
+    "admin-auth": 0,
+    "admin-platform": 0,
+    "ai": 39,
+    "analytics": 0,
+    "api-keys": 0,
+    "approvals": 4,
+    "assets": 0,
+    "automation": 2,
+    "autopilot": 5,
+    "blueprint": 0,
+    "bookings": 0,
+    "business-assets": 0,
+    "business-command-center": 6,
+    "business-events": 0,
+    "business-genesis": 0,
+    "business-genome": 36,
+    "calendar": 2,
+    "call-tasks": 0,
+    "capabilities": 0,
+    "catalog": 0,
+    "change-orders": 0,
+    "chatwoot": 2,
+    "command": 0,
+    "commerce": 6,
+    "communications": 2,
+    "community": 1,
+    "connect": 0,
+    "content": 0,
+    "content-ops": 2,
+    "continental-ops": 0,
+    "contracts": 2,
+    "conversion": 2,
+    "crm": 2,
+    "deterministic": 0,
+    "device": 0,
+    "diagnostics": 0,
+    "documents": 0,
+    "education": 0,
+    "email-marketing": 2,
+    "event-stream": 0,
+    "events": 2,
+    "evidence": 0,
+    "expenses": 1,
+    "feature-flags": 0,
+    "finance": 4,
+    "flow": 4,
+    "flow-signal": 0,
+    "forge": 0,
+    "gamification": 0,
+    "google-drive": 0,
+    "governance": 0,
+    "growth-intelligence": 0,
+    "helpdesk": 0,
+    "identity": 0,
+    "ingestion": 0,
+    "integration-hub": 0,
+    "intelligence": 0,
+    "key-autonomy": 6,
+    "key-connector": 0,
+    "key-cortex": 69,
+    "key-inbox": 1,
+    "keyflow-command": 0,
+    "keystore": 0,
+    "lead-forms": 0,
+    "livekit": 0,
+    "marketing": 0,
+    "marketplace": 2,
+    "mcp": 0,
+    "momentum": 3,
+    "notifications": 1,
+    "onboarding-concierge": 0,
+    "os": 0,
+    "payments": 3,
+    "payroll": 1,
+    "people-flow": 0,
+    "phone-voice": 1,
+    "portal": 0,
+    "procurement": 0,
+    "product-analytics": 0,
+    "projects": 0,
+    "public-events": 0,
+    "push-notifications": 0,
+    "realtime": 0,
+    "reports": 0,
+    "retainers": 0,
+    "risc": 0,
+    "security-audit": 0,
+    "seo": 0,
+    "shopify": 0,
+    "site": 3,
+    "slack": 0,
+    "social": 0,
+    "sop": 0,
+    "staff-performance": 0,
+    "structure": 0,
+    "subscriptions": 0,
+    "supplier": 0,
+    "task-assignments": 0,
+    "templates": 0,
+    "temporal": 0,
+    "temporal-flow": 1,
+    "time-tracking": 0,
+    "timeline": 0,
+    "trash": 0,
+    "uploads": 0,
+    "voice": 0,
+    "webhooks": 0,
+    "whatsapp": 2
+  },
+  "hubs": [
+    {
+      "module": "ai",
+      "files": 113,
+      "inModules": 41,
+      "outModules": 53,
+      "totalDegree": 94,
+      "forwardRefs": 39
+    },
+    {
+      "module": "crm",
+      "files": 92,
+      "inModules": 37,
+      "outModules": 11,
+      "totalDegree": 48,
+      "forwardRefs": 2
+    },
+    {
+      "module": "key-cortex",
+      "files": 162,
+      "inModules": 9,
+      "outModules": 37,
+      "totalDegree": 46,
+      "forwardRefs": 69
+    },
+    {
+      "module": "commerce",
+      "files": 92,
+      "inModules": 24,
+      "outModules": 13,
+      "totalDegree": 37,
+      "forwardRefs": 6
+    },
+    {
+      "module": "finance",
+      "files": 43,
+      "inModules": 14,
+      "outModules": 7,
+      "totalDegree": 21,
+      "forwardRefs": 4
+    },
+    {
+      "module": "notifications",
+      "files": 8,
+      "inModules": 17,
+      "outModules": 3,
+      "totalDegree": 20,
+      "forwardRefs": 1
+    },
+    {
+      "module": "subscriptions",
+      "files": 6,
+      "inModules": 20,
+      "outModules": 0,
+      "totalDegree": 20,
+      "forwardRefs": 0
+    },
+    {
+      "module": "key-autonomy",
+      "files": 33,
+      "inModules": 7,
+      "outModules": 10,
+      "totalDegree": 17,
+      "forwardRefs": 6
+    },
+    {
+      "module": "bookings",
+      "files": 22,
+      "inModules": 6,
+      "outModules": 10,
+      "totalDegree": 16,
+      "forwardRefs": 0
+    },
+    {
+      "module": "business-genome",
+      "files": 56,
+      "inModules": 10,
+      "outModules": 6,
+      "totalDegree": 16,
+      "forwardRefs": 36
+    },
+    {
+      "module": "site",
+      "files": 22,
+      "inModules": 4,
+      "outModules": 11,
+      "totalDegree": 15,
+      "forwardRefs": 3
+    },
+    {
+      "module": "timeline",
+      "files": 5,
+      "inModules": 14,
+      "outModules": 1,
+      "totalDegree": 15,
+      "forwardRefs": 0
+    },
+    {
+      "module": "catalog",
+      "files": 4,
+      "inModules": 12,
+      "outModules": 2,
+      "totalDegree": 14,
+      "forwardRefs": 0
+    },
+    {
+      "module": "business-events",
+      "files": 7,
+      "inModules": 12,
+      "outModules": 1,
+      "totalDegree": 13,
+      "forwardRefs": 0
+    },
+    {
+      "module": "communications",
+      "files": 31,
+      "inModules": 4,
+      "outModules": 9,
+      "totalDegree": 13,
+      "forwardRefs": 2
+    },
+    {
+      "module": "blueprint",
+      "files": 7,
+      "inModules": 10,
+      "outModules": 2,
+      "totalDegree": 12,
+      "forwardRefs": 0
+    },
+    {
+      "module": "identity",
+      "files": 27,
+      "inModules": 7,
+      "outModules": 5,
+      "totalDegree": 12,
+      "forwardRefs": 0
+    },
+    {
+      "module": "temporal-flow",
+      "files": 12,
+      "inModules": 8,
+      "outModules": 4,
+      "totalDegree": 12,
+      "forwardRefs": 1
+    },
+    {
+      "module": "business-command-center",
+      "files": 7,
+      "inModules": 1,
+      "outModules": 10,
+      "totalDegree": 11,
+      "forwardRefs": 6
+    },
+    {
+      "module": "command",
+      "files": 13,
+      "inModules": 7,
+      "outModules": 4,
+      "totalDegree": 11,
+      "forwardRefs": 0
+    },
+    {
+      "module": "flow",
+      "files": 18,
+      "inModules": 3,
+      "outModules": 8,
+      "totalDegree": 11,
+      "forwardRefs": 4
+    },
+    {
+      "module": "autopilot",
+      "files": 6,
+      "inModules": 4,
+      "outModules": 6,
+      "totalDegree": 10,
+      "forwardRefs": 5
+    },
+    {
+      "module": "intelligence",
+      "files": 18,
+      "inModules": 3,
+      "outModules": 7,
+      "totalDegree": 10,
+      "forwardRefs": 0
+    },
+    {
+      "module": "key-inbox",
+      "files": 16,
+      "inModules": 6,
+      "outModules": 4,
+      "totalDegree": 10,
+      "forwardRefs": 1
+    },
+    {
+      "module": "marketplace",
+      "files": 11,
+      "inModules": 2,
+      "outModules": 7,
+      "totalDegree": 9,
+      "forwardRefs": 2
+    },
+    {
+      "module": "expenses",
+      "files": 8,
+      "inModules": 3,
+      "outModules": 5,
+      "totalDegree": 8,
+      "forwardRefs": 1
+    },
+    {
+      "module": "payments",
+      "files": 11,
+      "inModules": 4,
+      "outModules": 4,
+      "totalDegree": 8,
+      "forwardRefs": 3
+    },
+    {
+      "module": "calendar",
+      "files": 23,
+      "inModules": 1,
+      "outModules": 6,
+      "totalDegree": 7,
+      "forwardRefs": 2
+    },
+    {
+      "module": "community",
+      "files": 14,
+      "inModules": 2,
+      "outModules": 5,
+      "totalDegree": 7,
+      "forwardRefs": 1
+    },
+    {
+      "module": "projects",
+      "files": 9,
+      "inModules": 2,
+      "outModules": 5,
+      "totalDegree": 7,
+      "forwardRefs": 0
+    },
+    {
+      "module": "business-genesis",
+      "files": 25,
+      "inModules": 1,
+      "outModules": 5,
+      "totalDegree": 6,
+      "forwardRefs": 0
+    },
+    {
+      "module": "email-marketing",
+      "files": 12,
+      "inModules": 1,
+      "outModules": 5,
+      "totalDegree": 6,
+      "forwardRefs": 2
+    },
+    {
+      "module": "google-drive",
+      "files": 5,
+      "inModules": 5,
+      "outModules": 1,
+      "totalDegree": 6,
+      "forwardRefs": 0
+    },
+    {
+      "module": "reports",
+      "files": 5,
+      "inModules": 2,
+      "outModules": 4,
+      "totalDegree": 6,
+      "forwardRefs": 0
+    },
+    {
+      "module": "structure",
+      "files": 14,
+      "inModules": 4,
+      "outModules": 2,
+      "totalDegree": 6,
+      "forwardRefs": 0
+    },
+    {
+      "module": "task-assignments",
+      "files": 9,
+      "inModules": 5,
+      "outModules": 1,
+      "totalDegree": 6,
+      "forwardRefs": 0
+    },
+    {
+      "module": "approvals",
+      "files": 8,
+      "inModules": 2,
+      "outModules": 3,
+      "totalDegree": 5,
+      "forwardRefs": 4
+    },
+    {
+      "module": "documents",
+      "files": 6,
+      "inModules": 1,
+      "outModules": 4,
+      "totalDegree": 5,
+      "forwardRefs": 0
+    },
+    {
+      "module": "ingestion",
+      "files": 7,
+      "inModules": 2,
+      "outModules": 3,
+      "totalDegree": 5,
+      "forwardRefs": 0
+    },
+    {
+      "module": "onboarding-concierge",
+      "files": 12,
+      "inModules": 1,
+      "outModules": 4,
+      "totalDegree": 5,
+      "forwardRefs": 0
+    },
+    {
+      "module": "social",
+      "files": 16,
+      "inModules": 3,
+      "outModules": 2,
+      "totalDegree": 5,
+      "forwardRefs": 0
+    },
+    {
+      "module": "whatsapp",
+      "files": 5,
+      "inModules": 3,
+      "outModules": 2,
+      "totalDegree": 5,
+      "forwardRefs": 2
+    },
+    {
+      "module": "automation",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 4,
+      "totalDegree": 4,
+      "forwardRefs": 2
+    },
+    {
+      "module": "content-ops",
+      "files": 11,
+      "inModules": 1,
+      "outModules": 3,
+      "totalDegree": 4,
+      "forwardRefs": 2
+    },
+    {
+      "module": "conversion",
+      "files": 10,
+      "inModules": 0,
+      "outModules": 4,
+      "totalDegree": 4,
+      "forwardRefs": 2
+    },
+    {
+      "module": "device",
+      "files": 5,
+      "inModules": 0,
+      "outModules": 4,
+      "totalDegree": 4,
+      "forwardRefs": 0
+    },
+    {
+      "module": "evidence",
+      "files": 8,
+      "inModules": 3,
+      "outModules": 1,
+      "totalDegree": 4,
+      "forwardRefs": 0
+    },
+    {
+      "module": "growth-intelligence",
+      "files": 8,
+      "inModules": 2,
+      "outModules": 2,
+      "totalDegree": 4,
+      "forwardRefs": 0
+    },
+    {
+      "module": "momentum",
+      "files": 6,
+      "inModules": 1,
+      "outModules": 3,
+      "totalDegree": 4,
+      "forwardRefs": 3
+    },
+    {
+      "module": "procurement",
+      "files": 6,
+      "inModules": 1,
+      "outModules": 3,
+      "totalDegree": 4,
+      "forwardRefs": 0
+    },
+    {
+      "module": "public-events",
+      "files": 9,
+      "inModules": 3,
+      "outModules": 1,
+      "totalDegree": 4,
+      "forwardRefs": 0
+    },
+    {
+      "module": "realtime",
+      "files": 3,
+      "inModules": 2,
+      "outModules": 2,
+      "totalDegree": 4,
+      "forwardRefs": 0
+    },
+    {
+      "module": "analytics",
+      "files": 7,
+      "inModules": 1,
+      "outModules": 2,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "business-assets",
+      "files": 5,
+      "inModules": 2,
+      "outModules": 1,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "call-tasks",
+      "files": 10,
+      "inModules": 1,
+      "outModules": 2,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "capabilities",
+      "files": 8,
+      "inModules": 2,
+      "outModules": 1,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "contracts",
+      "files": 10,
+      "inModules": 1,
+      "outModules": 2,
+      "totalDegree": 3,
+      "forwardRefs": 2
+    },
+    {
+      "module": "events",
+      "files": 15,
+      "inModules": 0,
+      "outModules": 3,
+      "totalDegree": 3,
+      "forwardRefs": 2
+    },
+    {
+      "module": "governance",
+      "files": 16,
+      "inModules": 3,
+      "outModules": 0,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "helpdesk",
+      "files": 4,
+      "inModules": 2,
+      "outModules": 1,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "keyflow-command",
+      "files": 6,
+      "inModules": 1,
+      "outModules": 2,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "os",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 3,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "people-flow",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 3,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "seo",
+      "files": 9,
+      "inModules": 1,
+      "outModules": 2,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "supplier",
+      "files": 9,
+      "inModules": 1,
+      "outModules": 2,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "webhooks",
+      "files": 8,
+      "inModules": 0,
+      "outModules": 3,
+      "totalDegree": 3,
+      "forwardRefs": 0
+    },
+    {
+      "module": "activity",
+      "files": 2,
+      "inModules": 2,
+      "outModules": 0,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "diagnostics",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 2,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "event-stream",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 2,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "lead-forms",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 2,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "livekit",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 2,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "marketing",
+      "files": 12,
+      "inModules": 0,
+      "outModules": 2,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "mcp",
+      "files": 3,
+      "inModules": 1,
+      "outModules": 1,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "payroll",
+      "files": 4,
+      "inModules": 1,
+      "outModules": 1,
+      "totalDegree": 2,
+      "forwardRefs": 1
+    },
+    {
+      "module": "phone-voice",
+      "files": 5,
+      "inModules": 0,
+      "outModules": 2,
+      "totalDegree": 2,
+      "forwardRefs": 1
+    },
+    {
+      "module": "portal",
+      "files": 6,
+      "inModules": 2,
+      "outModules": 0,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "shopify",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 2,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "time-tracking",
+      "files": 3,
+      "inModules": 2,
+      "outModules": 0,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "trash",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 2,
+      "totalDegree": 2,
+      "forwardRefs": 0
+    },
+    {
+      "module": "assets",
+      "files": 8,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "chatwoot",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 1,
+      "totalDegree": 1,
+      "forwardRefs": 2
+    },
+    {
+      "module": "connect",
+      "files": 15,
+      "inModules": 0,
+      "outModules": 1,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "content",
+      "files": 2,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "education",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 1,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "feature-flags",
+      "files": 4,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "flow-signal",
+      "files": 8,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "gamification",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 1,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "integration-hub",
+      "files": 7,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "key-connector",
+      "files": 12,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "keystore",
+      "files": 14,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "product-analytics",
+      "files": 7,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "push-notifications",
+      "files": 4,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "retainers",
+      "files": 3,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "risc",
+      "files": 6,
+      "inModules": 0,
+      "outModules": 1,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "staff-performance",
+      "files": 4,
+      "inModules": 1,
+      "outModules": 0,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "templates",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 1,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "voice",
+      "files": 7,
+      "inModules": 0,
+      "outModules": 1,
+      "totalDegree": 1,
+      "forwardRefs": 0
+    },
+    {
+      "module": "actions",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "admin-analytics",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "admin-auth",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "admin-platform",
+      "files": 7,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "api-keys",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "change-orders",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "continental-ops",
+      "files": 16,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "deterministic",
+      "files": 1,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "forge",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "security-audit",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "slack",
+      "files": 2,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "sop",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "temporal",
+      "files": 3,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    },
+    {
+      "module": "uploads",
+      "files": 4,
+      "inModules": 0,
+      "outModules": 0,
+      "totalDegree": 0,
+      "forwardRefs": 0
+    }
+  ],
+  "topBidirectional": [
+    {
+      "a": "ai",
+      "b": "key-cortex",
+      "fwdFileEdges": 30,
+      "revFileEdges": 81,
+      "totalFileEdges": 111
+    },
+    {
+      "a": "business-genome",
+      "b": "key-cortex",
+      "fwdFileEdges": 1,
+      "revFileEdges": 37,
+      "totalFileEdges": 38
+    },
+    {
+      "a": "ai",
+      "b": "crm",
+      "fwdFileEdges": 26,
+      "revFileEdges": 8,
+      "totalFileEdges": 34
+    },
+    {
+      "a": "key-autonomy",
+      "b": "key-cortex",
+      "fwdFileEdges": 3,
+      "revFileEdges": 27,
+      "totalFileEdges": 30
+    },
+    {
+      "a": "commerce",
+      "b": "crm",
+      "fwdFileEdges": 21,
+      "revFileEdges": 5,
+      "totalFileEdges": 26
+    },
+    {
+      "a": "commerce",
+      "b": "finance",
+      "fwdFileEdges": 9,
+      "revFileEdges": 16,
+      "totalFileEdges": 25
+    },
+    {
+      "a": "business-genome",
+      "b": "key-autonomy",
+      "fwdFileEdges": 2,
+      "revFileEdges": 22,
+      "totalFileEdges": 24
+    },
+    {
+      "a": "ai",
+      "b": "commerce",
+      "fwdFileEdges": 12,
+      "revFileEdges": 11,
+      "totalFileEdges": 23
+    },
+    {
+      "a": "ai",
+      "b": "key-autonomy",
+      "fwdFileEdges": 11,
+      "revFileEdges": 10,
+      "totalFileEdges": 21
+    },
+    {
+      "a": "blueprint",
+      "b": "business-genome",
+      "fwdFileEdges": 9,
+      "revFileEdges": 12,
+      "totalFileEdges": 21
+    },
+    {
+      "a": "ai",
+      "b": "finance",
+      "fwdFileEdges": 16,
+      "revFileEdges": 2,
+      "totalFileEdges": 18
+    },
+    {
+      "a": "crm",
+      "b": "timeline",
+      "fwdFileEdges": 10,
+      "revFileEdges": 2,
+      "totalFileEdges": 12
+    },
+    {
+      "a": "ai",
+      "b": "structure",
+      "fwdFileEdges": 8,
+      "revFileEdges": 3,
+      "totalFileEdges": 11
+    },
+    {
+      "a": "business-genome",
+      "b": "intelligence",
+      "fwdFileEdges": 3,
+      "revFileEdges": 8,
+      "totalFileEdges": 11
+    },
+    {
+      "a": "ai",
+      "b": "business-genesis",
+      "fwdFileEdges": 1,
+      "revFileEdges": 9,
+      "totalFileEdges": 10
+    },
+    {
+      "a": "ai",
+      "b": "autopilot",
+      "fwdFileEdges": 1,
+      "revFileEdges": 8,
+      "totalFileEdges": 9
+    },
+    {
+      "a": "business-genome",
+      "b": "temporal-flow",
+      "fwdFileEdges": 6,
+      "revFileEdges": 3,
+      "totalFileEdges": 9
+    },
+    {
+      "a": "ai",
+      "b": "communications",
+      "fwdFileEdges": 2,
+      "revFileEdges": 6,
+      "totalFileEdges": 8
+    },
+    {
+      "a": "ai",
+      "b": "key-inbox",
+      "fwdFileEdges": 2,
+      "revFileEdges": 6,
+      "totalFileEdges": 8
+    },
+    {
+      "a": "ai",
+      "b": "projects",
+      "fwdFileEdges": 1,
+      "revFileEdges": 6,
+      "totalFileEdges": 7
+    },
+    {
+      "a": "business-events",
+      "b": "key-cortex",
+      "fwdFileEdges": 1,
+      "revFileEdges": 6,
+      "totalFileEdges": 7
+    },
+    {
+      "a": "commerce",
+      "b": "notifications",
+      "fwdFileEdges": 4,
+      "revFileEdges": 3,
+      "totalFileEdges": 7
+    },
+    {
+      "a": "key-cortex",
+      "b": "key-inbox",
+      "fwdFileEdges": 6,
+      "revFileEdges": 1,
+      "totalFileEdges": 7
+    },
+    {
+      "a": "payments",
+      "b": "site",
+      "fwdFileEdges": 2,
+      "revFileEdges": 5,
+      "totalFileEdges": 7
+    },
+    {
+      "a": "ai",
+      "b": "calendar",
+      "fwdFileEdges": 1,
+      "revFileEdges": 5,
+      "totalFileEdges": 6
+    },
+    {
+      "a": "ai",
+      "b": "contracts",
+      "fwdFileEdges": 3,
+      "revFileEdges": 3,
+      "totalFileEdges": 6
+    },
+    {
+      "a": "catalog",
+      "b": "commerce",
+      "fwdFileEdges": 2,
+      "revFileEdges": 4,
+      "totalFileEdges": 6
+    },
+    {
+      "a": "key-cortex",
+      "b": "temporal-flow",
+      "fwdFileEdges": 4,
+      "revFileEdges": 2,
+      "totalFileEdges": 6
+    },
+    {
+      "a": "marketplace",
+      "b": "site",
+      "fwdFileEdges": 3,
+      "revFileEdges": 3,
+      "totalFileEdges": 6
+    },
+    {
+      "a": "ai",
+      "b": "bookings",
+      "fwdFileEdges": 3,
+      "revFileEdges": 2,
+      "totalFileEdges": 5
+    },
+    {
+      "a": "ai",
+      "b": "email-marketing",
+      "fwdFileEdges": 1,
+      "revFileEdges": 4,
+      "totalFileEdges": 5
+    },
+    {
+      "a": "ai",
+      "b": "identity",
+      "fwdFileEdges": 2,
+      "revFileEdges": 3,
+      "totalFileEdges": 5
+    },
+    {
+      "a": "ai",
+      "b": "mcp",
+      "fwdFileEdges": 4,
+      "revFileEdges": 1,
+      "totalFileEdges": 5
+    },
+    {
+      "a": "autopilot",
+      "b": "crm",
+      "fwdFileEdges": 3,
+      "revFileEdges": 2,
+      "totalFileEdges": 5
+    },
+    {
+      "a": "bookings",
+      "b": "commerce",
+      "fwdFileEdges": 4,
+      "revFileEdges": 1,
+      "totalFileEdges": 5
+    },
+    {
+      "a": "communications",
+      "b": "crm",
+      "fwdFileEdges": 4,
+      "revFileEdges": 1,
+      "totalFileEdges": 5
+    },
+    {
+      "a": "key-autonomy",
+      "b": "temporal-flow",
+      "fwdFileEdges": 4,
+      "revFileEdges": 1,
+      "totalFileEdges": 5
+    },
+    {
+      "a": "ai",
+      "b": "call-tasks",
+      "fwdFileEdges": 2,
+      "revFileEdges": 2,
+      "totalFileEdges": 4
+    },
+    {
+      "a": "ai",
+      "b": "community",
+      "fwdFileEdges": 1,
+      "revFileEdges": 3,
+      "totalFileEdges": 4
+    },
+    {
+      "a": "ai",
+      "b": "expenses",
+      "fwdFileEdges": 2,
+      "revFileEdges": 2,
+      "totalFileEdges": 4
+    },
+    {
+      "a": "ai",
+      "b": "keyflow-command",
+      "fwdFileEdges": 1,
+      "revFileEdges": 3,
+      "totalFileEdges": 4
+    },
+    {
+      "a": "ai",
+      "b": "onboarding-concierge",
+      "fwdFileEdges": 2,
+      "revFileEdges": 2,
+      "totalFileEdges": 4
+    },
+    {
+      "a": "ai",
+      "b": "reports",
+      "fwdFileEdges": 2,
+      "revFileEdges": 2,
+      "totalFileEdges": 4
+    },
+    {
+      "a": "ai",
+      "b": "seo",
+      "fwdFileEdges": 2,
+      "revFileEdges": 2,
+      "totalFileEdges": 4
+    },
+    {
+      "a": "autopilot",
+      "b": "momentum",
+      "fwdFileEdges": 2,
+      "revFileEdges": 2,
+      "totalFileEdges": 4
+    },
+    {
+      "a": "ai",
+      "b": "ingestion",
+      "fwdFileEdges": 1,
+      "revFileEdges": 2,
+      "totalFileEdges": 3
+    },
+    {
+      "a": "community",
+      "b": "crm",
+      "fwdFileEdges": 1,
+      "revFileEdges": 2,
+      "totalFileEdges": 3
+    },
+    {
+      "a": "identity",
+      "b": "site",
+      "fwdFileEdges": 1,
+      "revFileEdges": 2,
+      "totalFileEdges": 3
+    }
+  ]
+}
