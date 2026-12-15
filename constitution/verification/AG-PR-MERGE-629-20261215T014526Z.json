@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T01:45:26Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 629,
+  "prTitle": "Constitution Wave 4: Lock Final 30 Product, Permission & UI Rulings (UNENFORCED_CODE_LAW -> 0)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/629",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/const-wave4-product-rulings-lock",
+  "headRefOid": "325d2cd1b47b9b33c6e6353730c07897ac819ad6",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
