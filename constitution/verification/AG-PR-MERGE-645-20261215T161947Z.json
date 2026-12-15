@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T16:19:47Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 645,
+  "prTitle": "feat(u04): atomic serialized FEFO stock allocation (D-02) & native Engine E05 EOQ replenishment",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/645",
+  "baseRefName": "main",
+  "headRefName": "u04/atomic-fefo-and-inventory-eoq",
+  "headRefOid": "67a4655f223a01cf0f8333874047eafde0998fd2",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
