@@ -1,0 +1,62 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261215T181000Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-15T18:10:00Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261215-r150.md",
+      "driveId": "1p04OmcDaYhVGv63Ut8qY1O9MUV23Bs3r",
+      "sha256": "9d7a0ba86e35f77bf66c3555738b529078d5554c893ef93e6c277c04c9a5073b"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261215-r123.md",
+      "driveId": "1IGVUxFxPIvWpF-fkgoH6YRNbcLXXa2oO",
+      "sha256": "3a066f775eb502b0632a9f766d483322a4fe0790e6f3c219ae2492205d4e8c3c"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261215-r178.json",
+      "driveId": "1IbY66Sbxo1S0XzvCmgpgTR3aeeREu4rs",
+      "sha256": "4b1c70f35aa9392d995d3b889edf2b0a3ee799e332133dd92f74d6e586b768f7"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "2588ba4e6fdac48302de4786cae2079d234260eb25876856a8d50167a12b94c6"
+    },
+    {
+      "file": "ledgers/MANIFEST.json",
+      "sha256": "7389b354b1fc311cfcbee895adcdb2df2d52647aec77df80489f53ef7b3836de"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A223-r1.json",
+      "driveId": "142LrfR1SwkmssuAJszTcQmIWFZV-uGgn",
+      "sha256": "8188d66849dcf772c71c3d0e51f4349524f02edec7a44473a89ddc3a56a5dc46"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "6422c2f4620c72aacac73a016279ead5d275ce033714d3250e0a538be60e5968"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "d068fc5f707ad94718d44bf0e2446e0e6e964f97b3723206715c1e5d8b9d18e9"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261215T171700Z-001.json",
+      "driveId": "1jYT4UrsrUKqi6OCeHnPZn1MbMi7iMcAW",
+      "sha256": "b26b49fe19717750041d1356004453387574f0c51b83ad3eb76dc5153130b5a8"
+    },
+    {
+      "file": "runs/Antigravity/20261215T171700Z.json",
+      "driveId": "1rCMDVvBxzRca5CNuhl7D2BsK4XRmkA8g",
+      "sha256": "54d5e27851a1a3706ea2fc013cc55ab4af0bf10c0556d91a52dcd77f73dddfa0"
+    }
+  ],
+  "summary": "LC-D33/D40..D61 hourly sync @ea079b98e (r123 full / r150 bundle / r178 mirror): Inbox CL=221 (0 new) & CG=360 (0 new; 0 OWNER_DIRECTIVE; 0 open AG reviews). Observed origin/main advanced 3fb99edad->fe0e6a609 (PR #644 merged; 0 .md drift across 1,240 .md files, 29/29 deltas closed, 0 main writes). ATLAS-STATE (+A223 47-2111.00, 49-9098.00): v1 705/2211 (31.886%), v2 817/2666 (30.6452%, paired 112/455), depth 21/2211 (0.9498%, 1 frozen), lean 417/2211 (18.8602%), 0 errors; C07 synced. Full CI green w/ jsonschema 4.26.0 (prepush + 121/121 test_orchestration + 13/13 unittest + 0.9649 dev eval PASS). Legacy B011-B019/P003-r1/D7/D8-v3 closed; D8 calibration BLOCKED.",
+  "needsAck": false
+}
