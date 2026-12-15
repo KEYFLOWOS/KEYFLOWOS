@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L207",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4011.01-L207.json",
+  "sha256": "6288d809b74748f5ab982bb50f39a13834b706c8564c0a717c46601dc41754b6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2030b74393c681066c039c9d608b0991aef7ae8b71df1ba3a4b30c24bb515f7e"
+ },
+ "result": "HOLD",
+ "checked": "Dossier 47-4011.01 (Energy Auditors), sha256 verified first against the brief. lean_check LEAN_OK and lane_check LANE_OK. O*NET: all 21 task texts/types/IDs and file rows, 21 IM rows, rank computation, 61 software rows with Hot (22) and In Demand (8) counts, 33 analytical rows, 19 elements, six tool rows, emerging_tasks row, reported titles, relevance row. Product: fetched origin/main (still a5c478be0d), extracted a git archive, resolved every path:line and bare-file cite (documents, commerce quote/invoice/Gmail, bookings, contact notes and tasks, Asset Registry, approvals filing levels, nav doors, team presets, v1-modules ranges). Re-ran the term search over 3,274 .ts/.tsx/.prisma files (test paths skipped) and reproduced the 0-line counts, 'meters' 3 and 'energy' 8; replayed the onboarding matcher on the 12 templates for the six phrases. Sampled 20 absolute-word sentences by script (no/only/none/nothing/never/all) and checked each against code (for example no attachment on Gmail send, document linked to no contact, approval records time not approver, no field for client bills, Free plan no warehouse, contact task assignee). Tested both partials and the 19 missing rows against certified siblings (47-4011.00 L184r2, 17-2199.03 L174r2, 47-4099.03 L095r2, 47-2231 L190r2, 13-1041.* r2, 33-2021 L170r2) by script from the certified payloads: found the unnamed L095r2/L186r2 departures. Checked roleAccess, approvals, ownedEvents, licensing, T&T, hidden-module treatment, certified-batch status wording, and the three follow-up drafts (newness against WORK-LEDGER and 341 followups files).",
+ "followupsVerdicts": {
+  "FU-ATLAS-HAZARDOUS-STOCK": "NEW, accepted on substance. WORK-LEDGER at a5c478be0d (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for hazard, flammab, dangerous goods, safety data sheet, sds, msds, chemical, pesticide, hazmat, flash point. Across the 341 lean-L0*/L1*/L2* followups files plus the research draft file (924 row/amend entries) the nearest are L096 ORDER-DELIVERY amendment (handling class on a consignment, which point (4) references, not repeats), L045 PESTICIDE-USE-RECORD (use per job, no per-product hazard class, data sheet or storage cap), L060 FUEL-FORECOURT (tanks and dips), L097 PERMIT-TO-WORK, L183 WASTE-LOAD-DISPOSAL (a hazardous mark on waste, not stock), L206 WORK-ORDER; none holds a hazard class, data sheet or storage cap per product or warehouse, and no plan item in PROGRAMME-PLAN-001.json or V1-PLAN-RECUT.json matches. No law, standard or regulator is named; T&T is UNVERIFIED. Minor: it lists a warehouse as holding 'a name, address, type and one capacity number' without 'including' (Warehouse also has city, country and an active flag, schema.prisma:5821-5831).",
+  "FU-ATLAS-PRODUCTION-ORDER amendment": "Base exists (L046 followups-r2.json, with L076, L083, L085, L089, L137 amendments, all confirmed). Additive: process readings per batch against limits (operating conditions, distinct from the L083 product quality inspection), by-products and conversion yield per batch (L083 point (5) is first-pass yield, scrap and rework only; L046 point (3) adds one output with scrap). Accepted. It cites the stock-decimal prerequisite L060 and L004 correctly.",
+  "FU-ATLAS-UTILITY-OPERATOR-SCOPE amendment": "Base exists (L200 followups-r2.json, row with option A and option B). The amendment adds fuel production plants and the 15462 'biofuels power generation facilities' wording and proposes no answer (all questions). The onboarding replay it quotes ('biodiesel production' to Retail & E-commerce through 'product', 'ethanol plant' to Consulting) reproduces by script on the 12 templates. Accepted.",
+  "wording": "One hold on followups.json: the 'in progress' wording above (applies to both dossiers' review)."
+ },
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Unreconciled departures from a certified energy sibling the author itself used. productGapsNote says 'Departures from certified siblings are named on the rows: 18087 ... and row 18081', but the certified L095r2 dossier (47-4099.03, CL-LEAN-20261212-A110-r1.json, payload hash matches the ledger) rates partial: row 21205 'Determine amount of air leakage in buildings, using a blower door machine' (this batch's row 18072 'Perform tests such as blower-door tests', rated missing 'as row 18071'), row 21204 'Test combustible appliances, such as gas appliances' (row 19561 health and safety issues, missing) and row 17787 'Inspect buildings to identify required weatherization measures' (rows 18073 and 19561, missing). L186r2 row 10842 (13-1041.01, CL-LEAN-20261214-A201-r1.json, partial: observe and record field conditions, reporting data such as flow meter readings) is likewise unnamed against rows 18078 and 18071. The missing status is right under this batch's rating rule, but each departure must name batch, row and ledger and say why, and the sentence claiming the list is complete is wrong.",
+   "fix": "On rows 18072, 18073, 19561 (and 18078, 18071) add one sentence each: 'This departs from the certified L095r2 row 21205/21204/17787 (47-4099.03, CL-LEAN-20261212-A110-r1.json), rated partial under the older rule on the booking notes that carry the result; this batch rates testing and inspecting missing unless keeping the record is itself the duty', and for 10842 name L186r2 (CL-LEAN-20261214-A201-r1.json). Correct productGapsNote so it lists all departures."
+  },
+  {
+   "severity": "hold",
+   "text": "False product claim on row 19561: the follow-up is 'set as a dated contact task ... with an open or done status, a priority, a due date, a reminder and an assignee (ContactTask ...)'. The ContactTask model has assigneeId, but no v1 page sets it: every caller of addContactTask (crm/contacts/[contactId]/tasks/page.tsx:64, recommendations/page.tsx:71, pipeline/hooks/use-contact-actions.ts:217-221) passes no assigneeId, and the contact task has a title but no note field. The assignee is set by API only.",
+   "fix": "Say a contact task has a title, status, priority, due date and reminder, and that its assignee is set by API only (no v1 page sets it)."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json (checkedAgainst) calls certified batches 'in progress': 'L191 in progress, read for precedent only' and 'lean-L203 to lean-L206 (in progress, precedent only)'. L191 is certified (CL-LEAN-20261214-A207-r1.json) and L203 is certified (CL-LEAN-20261214-A218-r1.json); certified batches run up to L203.",
+   "fix": "Say L191 and L203 are certified and L204 to L206 are not yet certified (or drop the status words); re-run the search statement unchanged."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18074 says 'no v1 upload is filed against a contact, booking or document'. A business-card scan stores its image against the contact it creates (ContactMedia, apps/server/src/modules/crm/crm-import.service.ts:706-713). The substance (no report or audit file is filed on the client) holds.",
+   "fix": "Say 'no v1 upload is filed against a contact, booking or document other than the photo of a scanned business card'."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says each of the 8 'energy' lines is 'a voice, theme or greeting style'; packages/ui/src/components/flow-graph-placeholder.tsx:49 is placeholder text ('edges animate energy'). Count (8 lines, 4 files) reproduces.",
+   "fix": "Say 'a voice, theme, greeting style or placeholder text'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 18085 repeats itself inside brackets ('parts can be products held as stock on a paid plan (parts can be products held as stock per warehouse ...)').",
+   "fix": "Delete the inner repeat."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 21 tasks (14374-14394), importances, rating rows (126117-126297), 20 Core and 1 Supplemental, ranks ('above N', ties 18081/18072), 61 software rows (29132-29192), 22 Hot and 8 In Demand rows, 33 Analytical rows and 19 elements, the six tool rows, emerging_tasks.csv:277, titles at sample_of_reported_titles.csv:6066-6075, relevance.csv:752, occupation_data.csv:752 against the pinned CSVs; lean_check LEAN_OK and lane_check LANE_OK. Counts 21 rows, 0 covered, 2 partial (18074, 18086), 19 missing match the brief. origin/main is still a5c478be0d; every path:line cite (about 115, including the bare-file cites) was read from a git archive of it. Hidden modules (Projects, Expense budgets, Contracts, Procurement, KEY inbox, Client portal) are rated hidden, never coverage. The document generator is used only by roles with operations write plus settings read. ownedEvents booking. and quote. have emitters (bookings.service.ts:1939, 713; commerce.service.ts:2477-2490) and no wording ties the review email to price. T&T, licensing and 'regulated' are properly UNVERIFIED and no law, standard, licence or regulator is named. The partial 18074 is consistent with L174r2 row 20861, L170r2 row 23002 and 13-1041.04 L172 row 12890 (all partial); partial 18086 with L095r2 row 17796 and L064r2 row 17662; the missing departures named (18087, 18081) are correct against the ledgers."
+  }
+ ]
+}

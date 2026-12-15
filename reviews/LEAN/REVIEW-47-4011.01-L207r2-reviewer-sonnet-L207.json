@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L207",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-4011.01-L207r2.json",
+  "sha256": "de4a2b254ce45d1c1619ab7df745e9198ec28e5cdafadc4141a436a236649af3"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 holds and minors fixed at a5c478be0d. 18074: the author's rebuttal of my r1 minor is correct, so the minor is withdrawn.",
+   "fix": "none"
+  }
+ ],
+ "checked": "47-4011.01 energy auditors r2: hashes matched; lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools; revision.r1Payload sha 6288d809 matches r1; script diff vs r1 shows only /batch, derivedFrom, notes, scopeStatement, productGapsNote and the product text of rows 18074, 19561, 18072, 18078, 18071, 18085, 18073, each listed in revision.changes; counts stay 0/2/19; departures L095r2 21205/21204/17787 and L186r2 10842 named with batch, row and ledger, reasons follow the tier-B rating rule, ratings unchanged (missing); assignee stated API only with the three addContactTask callers; row 18074 claim verified at a5c478be0d: ContactMedia has one writer (crm-import.service.ts:706, createContactFromOcr), reached only by the import/image/ocr route; client.ts:2026 createContactFromOcr is imported by no page; the business-card scan page calls scanContactImage (/import/scan), whose service path writes no ContactMedia; certified L191, L203, L204 (A207, A218, A219) no longer called in progress.",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6e72494a8eebf34116a8b395da3ed9f0c35c0e6d5f706df6c0416fde9a2fd72a"
+ },
+ "followupsVerdicts": "PASS: followups-r2 differs from r1 only in batch, checkedAgainst (certified batches named, L205/L206 not yet certified), the HAZARDOUS-STOCK title ('including') and the UTILITY-OPERATOR-SCOPE fuel-billing sentence, plus timing and revision, each listed.",
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-47-4011.01-L207-reviewer-sonnet-L207.json",
+   "sha256": "2805f5712f153344fb1e41f5c2f406770246d933b4b051842003be5551ecd818",
+   "result": "HOLD"
+  }
+ }
+}

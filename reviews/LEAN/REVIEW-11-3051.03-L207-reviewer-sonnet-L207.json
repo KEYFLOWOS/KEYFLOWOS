@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L207",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.03-L207.json",
+  "sha256": "eee1903df2373960c5df8bf87d14e2825955aeb40a2f1792445de02464587006"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "2030b74393c681066c039c9d608b0991aef7ae8b71df1ba3a4b30c24bb515f7e"
+ },
+ "result": "HOLD",
+ "checked": "Dossier 11-3051.03 (Biofuels Production Managers), sha256 verified first. lean_check LEAN_OK, lane_check LANE_OK. O*NET: all 14 task texts and IDs, IM rows and ranks, 13 software rows (Hot 7, In Demand 0, 12 elements), tool rows, occupation_data and relevance rows, no emerging row. Product: git fetch (origin/main unchanged at a5c478be0d), archive extracted, every path:line and bare-file cite resolved (approvals page and service, marketplace stock routes and reasons, plans.ts, InventoryStock/Warehouse/Product models, calendar dialog and drawer, documents taxonomy and status select, asset registry service, bills and expenses, nav doors, v1-modules ranges). Re-ran the 3,274-file search for all ten plant terms, 'hazard', 'lot number' and replayed the onboarding matcher for the six phrases. Read the stock-tracked billing rule in commerce.service.ts and found the decimal-quantity contradiction. Sampled 18 absolute-word sentences by script and checked each (for example no contact/staff/assignee on the calendar dialog, nothing requires approval before a bill, Free plan no warehouse, no work-order model, Staff preset levels, contact task assignee). Compared every row with certified siblings by script from the certified payloads (11-3051.06 L200r2, 11-3051.00 L083r2, 11-9199.02/.08/.09/.11 r2, 13-1041.01 L186r2, 47-4011.00 L184r2): found the unnamed partial-sibling departures. Checked roleAccess (document generator only with operations write), approvals, ownedEvents emitters, licensing, T&T wording, hidden modules, certified-batch status wording. Follow-ups: HAZARDOUS-STOCK against WORK-LEDGER (106/361/171 rows) and 341 followups files plus plan JSONs; PRODUCTION-ORDER and UTILITY-OPERATOR-SCOPE bases and each amendment point for newness.",
+ "followupsVerdicts": {
+  "FU-ATLAS-HAZARDOUS-STOCK": "NEW, accepted on substance. WORK-LEDGER at a5c478be0d (106 in_flight, 361 follow_ups, 171 owner_queue) has 0 rows for hazard, flammab, dangerous goods, safety data sheet, sds, msds, chemical, pesticide, hazmat, flash point. Across the 341 lean-L0*/L1*/L2* followups files plus the research draft file (924 row/amend entries) the nearest are L096 ORDER-DELIVERY amendment (handling class on a consignment, which point (4) references, not repeats), L045 PESTICIDE-USE-RECORD (use per job, no per-product hazard class, data sheet or storage cap), L060 FUEL-FORECOURT (tanks and dips), L097 PERMIT-TO-WORK, L183 WASTE-LOAD-DISPOSAL (a hazardous mark on waste, not stock), L206 WORK-ORDER; none holds a hazard class, data sheet or storage cap per product or warehouse, and no plan item in PROGRAMME-PLAN-001.json or V1-PLAN-RECUT.json matches. No law, standard or regulator is named; T&T is UNVERIFIED. Minor: it lists a warehouse as holding 'a name, address, type and one capacity number' without 'including' (Warehouse also has city, country and an active flag, schema.prisma:5821-5831).",
+  "FU-ATLAS-PRODUCTION-ORDER amendment": "Base exists (L046 followups-r2.json, with L076, L083, L085, L089, L137 amendments, all confirmed). Additive: process readings per batch against limits (operating conditions, distinct from the L083 product quality inspection), by-products and conversion yield per batch (L083 point (5) is first-pass yield, scrap and rework only; L046 point (3) adds one output with scrap). Accepted. It cites the stock-decimal prerequisite L060 and L004 correctly.",
+  "FU-ATLAS-UTILITY-OPERATOR-SCOPE amendment": "Base exists (L200 followups-r2.json, row with option A and option B). The amendment adds fuel production plants and the 15462 'biofuels power generation facilities' wording and proposes no answer (all questions). The onboarding replay it quotes ('biodiesel production' to Retail & E-commerce through 'product', 'ethanol plant' to Consulting) reproduces by script on the 12 templates. Accepted.",
+  "wording": "One hold on followups.json: the 'in progress' wording above (applies to both dossiers' review)."
+ },
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in journey step 3 (and the 15462 and 'Fuel sales' rows that pair it): 'the fuel is added to stock and sold to a fleet buyer on an invoice with a decimal quantity'. A product that holds stock rows is stock-tracked (inventory-mode.ts:62-73), and an invoice or quote line naming it with a fractional quantity is refused with 'Stock-tracked products must be billed in whole units' (apps/server/src/modules/commerce/commerce.service.ts:888-896 and 955-972; STOCK_TRACKED_WHOLE_UNITS_MESSAGE in dto/document-line-item.dto.ts). Decimals (up to 2) are accepted only on a line for a product with no stock record. Row 15462 states both facts (decimal line, stock in whole units) without saying they cannot be the same product, and L060 FU-ATLAS-FUEL-FORECOURT, which the author cites, states the rule.",
+   "fix": "Reword step 3 and the Fuel sales record: finished fuel either sits in stock in whole units and is billed in whole units, or is billed on a line with a decimal quantity for a product with no stock record (so it leaves no stock movement); a litre-accurate stock is the L060 prerequisite."
+  },
+  {
+   "severity": "hold",
+   "text": "False product claim on row 15454: 'work given to a member can be a dated contact task ... with an open or done status, a priority, a due date, a reminder and an assignee'. No v1 page sets a contact task's assignee (every addContactTask caller omits assigneeId: crm/contacts/[contactId]/tasks/page.tsx:64, recommendations/page.tsx:71, pipeline/hooks/use-contact-actions.ts:217-221); it is set by API only, and the task has a title but no note field. So work cannot be given to a member from a v1 page.",
+   "fix": "Say a contact task has a title, status, priority, due date and reminder, and its assignee is set by API only; work cannot be assigned to a member from a v1 page."
+  },
+  {
+   "severity": "hold",
+   "text": "Unreconciled departures from certified plant-manager siblings. The author names no departure, yet the certified L083r2 dossier (11-3051.00, CL-LEAN-20261212-A098-r1.json), which derivedFrom names as the source of the production texts, rates partial: row 35 'Review operations and confer with technical or administrative staff to resolve production or processing problems' (this batch's 15453, missing, justified only by L143r2 row 13033 on attending practice), row 32 'Direct or coordinate production, processing ...' (15462), row 39 'Set and monitor product standards, examining samples ... directing testing' (15452) and row 36 'Hire, train, evaluate, or discharge staff' (15449, 15454). The certified L097r2 dossier (11-9199.09, CL-LEAN-20261212-A112-r1.json) rates partial row 15808 'Train or coordinate the training of employees in operations, safety, environmental issues' (15449 is near identical, missing) and row 15822 'Supervise employees or subcontractors to ensure quality of work or adherence to safety' (15454 and 15450, missing); L084r2 row 15644 (CL-LEAN-20261212-A099-r1.json) and L059r2 row 15791 (CL-LEAN-20261212-A074-r1.json) rate training partial. The missing statuses match this batch's rating rule and the expected counts, but each departure must name batch, row and ledger and say why. productGapsNote cites only agreeing (missing) precedents.",
+   "fix": "On rows 15449, 15450, 15452, 15453, 15454 and 15462 add the departure sentence naming L083r2 rows 32, 35, 36, 39 and L097r2 rows 15808, 15822 (with ledgers above), with the reason (older rule rated partial on a calendar event or contact note that merely surrounds the act; this batch rates supervising, training, conferring and directing missing unless keeping the record is the duty); add the list to productGapsNote."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json (checkedAgainst) calls certified batches 'in progress': 'L191 in progress, read for precedent only' and 'lean-L203 to lean-L206 (in progress, precedent only)'. L191 is certified (CL-LEAN-20261214-A207-r1.json) and L203 is certified (CL-LEAN-20261214-A218-r1.json); certified batches run up to L203.",
+   "fix": "Say L191 and L203 are certified and L204 to L206 are not yet certified (or drop the status words); re-run the search statement unchanged."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccess: the journey follows spending on the Reports page, whose door needs revenue read AND analytics read (nav-config.ts:250 with the every() test at :449), but the Plant manager has no analytics entry; and row 15454 says operators are invited at team write, which no listed role holds.",
+   "fix": "Add analytics read for the Plant manager and team write (or name the owner) for the invitation."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json HAZARDOUS-STOCK says a warehouse 'holds a name, address, type and one capacity number'; Warehouse also has city, country and an active flag (schema.prisma:5821-5831), and the list lacks 'including'.",
+   "fix": "Write 'including a name, address, type and one capacity number'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 14 tasks (399-412), Incumbent source 07/2016, importances and rating rows (3143-3268 range), ranks, 13 software rows (1267-1279), 7 Hot and 0 In Demand, 12 elements, six tool rows, no emerging task, relevance.csv:21, occupation_data.csv:21; lean_check LEAN_OK, lane_check LANE_OK. 14 rows, 0 covered, 2 partial (15460, 15457), 12 missing, matching the brief. Term counts reproduce by script over 3,274 files ('biofuel', 'biodiesel', 'ethanol', 'feedstock', 'flammab', 'tank', 'distillation|distiller', 'batch record|number|no', 'msds|safety data sheet', 'dangerous goods' all 0; 'hazard' 3 comment lines; 'lot number|no' 15 lines in 3 files); the six-reason stock adjustment list, note required for Manual, movements log, Free plan warehouses 0, approval filing levels and decide level, Purchase Order and General request types, Approvals form with no amount, Budget Template, Health & Safety, Environmental and SOP types, asset.created/updated/deleted/expiring_soon emitters and approval.created/step emitters all verified; ownedEvents approval. and asset. have emitters, and calendar_event.* is correctly described. Partials 15460 (L053 row 3407, L083r2 row 43) and 15457 (L200r2 row 15516, L174r2 row 323, L097r2 row 15821, L083r2 row 33) are consistent with siblings; 15458, 15461, 15455 agree with L200r2 rows 15513, 15518, 15510. T&T and licensing are UNVERIFIED with no law, standard or regulator named."
+  }
+ ]
+}

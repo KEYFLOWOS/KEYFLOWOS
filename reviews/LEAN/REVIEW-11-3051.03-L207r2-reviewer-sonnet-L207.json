@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L207",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3051.03-L207r2.json",
+  "sha256": "be16f8a03da3d521c0df119bb0fc49eee3cdc584d557f9a6c6fd6f859517e79b"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 holds and minors fixed at a5c478be0d.",
+   "fix": "none"
+  }
+ ],
+ "checked": "11-3051.03 biofuels production managers r2: hashes matched; lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools; revision.r1Payload sha eee1903d matches r1; script diff vs r1 shows only /batch, derivedFrom, notes, productGapsNote, journey step 3 branch, Fuel sales record, product text of rows 15454, 15462, 15450, 15453, 15449, 15452 and two added roleAccess rows (Plant manager analytics read; Owner team write), all listed in revision.changes; counts stay 0/2/12; departures L083r2 32/35/36/39, L097r2 15808/15822, L084r2 15644, L059r2 15791 named with batch, row and ledger, reasons follow the rating rule, ratings unchanged; assignee API only; fractional quantity fix matches commerce.service.ts:888-896 and document-line-item.dto.ts:14,20 (whole units for stock-tracked, 2 decimals only with no stock record) in journey, record and row 15462; document-generator rows carry operations write and settings read; no certified batch up to L204 called in progress.",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6e72494a8eebf34116a8b395da3ed9f0c35c0e6d5f706df6c0416fde9a2fd72a"
+ },
+ "followupsVerdicts": "PASS: followups-r2 differs from r1 only in batch, checkedAgainst (certified batches named, L205/L206 not yet certified), the HAZARDOUS-STOCK title ('including') and the UTILITY-OPERATOR-SCOPE fuel-billing sentence, plus timing and revision, each listed.",
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-11-3051.03-L207-reviewer-sonnet-L207.json",
+   "sha256": "596dc62be9b74bd5fc0ec0643a31ed08d42f7d021fd2651f6d000c38818f607c",
+   "result": "HOLD"
+  }
+ }
+}
