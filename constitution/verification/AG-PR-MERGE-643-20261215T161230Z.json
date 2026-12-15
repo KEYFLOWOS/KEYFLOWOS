@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T16:12:30Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 643,
+  "prTitle": "feat(u01): bind Engine E01 NativeBookingLifecycle state machine across BookingsService",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/643",
+  "baseRefName": "main",
+  "headRefName": "u01/booking-lifecycle-e01",
+  "headRefOid": "cedb593746f5fcbdc33ae07094591a7ff2ab8377",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
