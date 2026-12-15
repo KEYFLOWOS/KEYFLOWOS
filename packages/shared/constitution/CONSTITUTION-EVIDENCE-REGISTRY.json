@@ -2,12 +2,11 @@
   "schema": "keyflowos.constitution.evidence-registry.v1",
   "totalClauses": 529,
   "summary": {
-    "DEFERRED_POST_V1": 16,
-    "DEFINITION_OR_PROCESS_DIRECTIVE": 81,
-    "ENFORCED_IN_CODE": 333,
-    "ENFORCED_ON_ORCHESTRATION_PLANE": 41,
+    "DEFERRED_POST_V1": 17,
+    "DEFINITION_OR_PROCESS_DIRECTIVE": 95,
+    "ENFORCED_IN_CODE": 344,
+    "ENFORCED_ON_ORCHESTRATION_PLANE": 42,
     "HUMAN_OR_POLICY_ONLY": 17,
-    "PARTIALLY_ENFORCED": 27,
     "SUPERSEDED_OR_WITHDRAWN": 14
   },
   "entries": [
@@ -2013,10 +2012,11 @@
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
         "packages/shared/src/deterministic/constitutional-guards.ts",
-        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+        "apps/server/src/modules/webhooks/webhook-dispatcher.service.ts"
       ],
       "proofSpecFiles": [
-        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
       ],
       "verificationKind": "runtime_guard",
       "notes": "Outbound webhook delivery logs stay in memory for now; a later dedicated table keys them by host and webhook id and never stores the URL. They are never Activit"
@@ -2874,10 +2874,15 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/identity/identity.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/modules/identity/tenant-genesis.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave5b-partial-closure.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "D-104 confirmed as built for sign-in: a recorded owner who is a member of no live business is answered 403 OWNER_MEMBERSHIP_REQUIRED at bootstrap and is restore"
     },
     {
@@ -3303,10 +3308,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/commerce/accounting.controller.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/test/payroll-discard.integration.test.ts",
+        "apps/server/src/core/deterministic/constitution-wave5b-partial-closure.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "A legacy PAID payroll run with no posting is posted on a repeat mark-paid, dated its original paidAt; a closed period refuses that with 409. No separate backfil"
     },
     {
@@ -3956,10 +3966,10 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "The nine open dependency-update PRs (#199 to #207): Freeze them until after the gate, except security fixes. (`dependabot`)"
     },
     {
@@ -4467,10 +4477,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/communications/communications.controller.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/test/provider-outage-connect.integration.test.ts",
+        "apps/server/src/core/deterministic/constitution-wave5b-partial-closure.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "A Gmail outage on a send (Release 0 case R0-CMF4, three cases): Approve, retroactively, the change merged in #211: a send Gmail answers with a server error is r"
     },
     {
@@ -4651,10 +4666,15 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/connect/connect.controller.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/test/connect-sync-actor.integration.test.ts",
+        "apps/server/src/core/deterministic/constitution-wave5b-partial-closure.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "Contact syncs and form backfills: The connector rule (D-181) covers the Google and Outlook contact syncs, the Google Forms backfill and process-new, and disconn"
     },
     {
@@ -4894,10 +4914,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/crm/crm-data-quality.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/test/data-quality-fix-scope.integration.test.ts",
+        "apps/server/src/core/deterministic/constitution-wave5b-partial-closure.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "O8, data-quality mass assignment: Confirmed as the P0 packet FU-DATAQUALITY-MASS-ASSIGN, already merged. (`massassign`)"
     },
     {
@@ -5062,10 +5087,10 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "Merge authority for CI repair PRs (owner ruling 2026-11-22, in session; #80 comment 7078367961): D-239's merge authority also covers small CI or infrastructure "
     },
     {
@@ -5542,10 +5567,10 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "Production is redeployed now (it runs f5d58ef7 of 16 Nov, 596 commits behind main), by the owner from the hosting workspace; S0-SEC-LANE-DEPLOY is the next gate"
     },
     {
@@ -5554,10 +5579,10 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "Ten real Trinidad and Tobago service businesses run the launch build for two weeks before the gate, measured by counts only (days from first quote to first paid"
     },
     {
@@ -6465,10 +6490,10 @@
       "mechanism": "MECH:M04",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "A speed tracker in the hourly check (owner, 2026-11-27 ~21:40 UTC, multiple-choice answers in the orchestrator session `session_017o9EBfFipLMDKriFTiae7Y`). Each"
     },
     {
@@ -6477,10 +6502,10 @@
       "mechanism": "MECH:M05",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "Production redeploy timing (owner, 2026-11-27 ~21:40 UTC, multiple-choice answers in the orchestrator session `session_017o9EBfFipLMDKriFTiae7Y`): the redeploy "
     },
     {
@@ -6797,10 +6822,10 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "Production redeploy timing, amending D-321 (owner, 2026-11-30 ~14:40 UTC, Claude session `session_01TnVBvFAnsdkiqtdcH2kV3W`, #273 7281834650). Production is red"
     },
     {
@@ -6962,10 +6987,11 @@
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
         "packages/shared/src/deterministic/constitutional-guards.ts",
-        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+        "apps/server/src/core/deterministic/deterministic.module.ts"
       ],
       "proofSpecFiles": [
-        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
       ],
       "verificationKind": "runtime_guard",
       "notes": "MCP stays off in production (KEY audit OQ-1) (owner, 2026-11-30, \"yes to all\")."
@@ -6988,10 +7014,10 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFERRED_POST_V1",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "deferred_post_v1",
       "notes": "KEY audit Q3 (personal, non-business memory): option (a), a separate store and product after the beta; no personal data in the business store. The owner delegat"
     },
     {
@@ -7355,10 +7381,10 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "Execution to 100% of every plan with no false green: `docs/reconstruction/EXECUTION-PLAN-001.md` sets the order (phase 0 drain the queue, 1 truth reconciliation"
     },
     {
@@ -7394,10 +7420,11 @@
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
         "packages/shared/src/deterministic/constitutional-guards.ts",
-        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+        "apps/server/src/modules/ai/agent-trigger.service.ts"
       ],
       "proofSpecFiles": [
-        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts"
+        "apps/server/src/core/deterministic/constitution-wave3-security-guards.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
       ],
       "verificationKind": "runtime_guard",
       "notes": "IA-012 approvals: (1) a scheduled loop's approval stays valid until the loop's settings change; a loop without a valid approval is skipped and clearly flagged, "
@@ -7408,10 +7435,10 @@
       "mechanism": "MECH:M04",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "Programme cut, owner answers (\"all recommended\", 2026-12-01): the recommended option is the ruling for 33 of the 35 questions in `PROGRAMME-PLAN-001.json` (each"
     },
     {
@@ -7420,10 +7447,15 @@
       "mechanism": "MECH:M11",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/core/config/rest-scope-census.spec.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/test/stripe-ops-tenancy.integration.test.ts",
+        "apps/server/src/core/deterministic/constitution-wave5b-partial-closure.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "Starting a checkout by invoice id needs revenue write, not read (owner, 2026-12-01; follow-up to V1-AR-ACCESS-2a). Reading the status and the gateway list by id"
     },
     {
@@ -7462,10 +7494,15 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-guards.ts",
+        "apps/server/src/modules/ai/agent-trigger.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "Six rulings (owner, 2026-12-01, \"all recommended\"). IA-012 Packet B: (1) a scheduled loop's approval stays valid when its approver leaves the business or loses "
     },
     {
@@ -7552,14 +7589,10 @@
       "mechanism": "MECH:M03",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [
-        "scripts/agent-memory/lib.mjs",
-        "scripts/agent-memory/next.mjs",
-        "scripts/agent-memory/roadmap.mjs"
-      ],
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
+      "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "Operating system for the programme (owner, 2026-12-02: \"we don't have a proper autonomous loop and deterministic end-to-end plans; we are disorganised\"). (1) On"
     },
     {
@@ -8271,10 +8304,15 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "4. **Intelligence before autonomy.** KEY becomes more useful before it becomes more autonomous. Autonomy expands only on independently verified performance, thr"
     },
     {
@@ -8315,10 +8353,11 @@
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
         "packages/shared/src/deterministic/constitutional-clearance.ts",
-        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+        "apps/server/src/modules/ai/agent-state-machine.service.ts"
       ],
       "proofSpecFiles": [
-        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
+        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
       ],
       "verificationKind": "runtime_guard",
       "notes": "**KEY's loop, nested inside it:** perception \u2192 context \u2192 reasoning \u2192 governance \u2192 action \u2192 observation \u2192 evidence \u2192 memory and learning. [LC] (LIB-00496)"
@@ -8341,10 +8380,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/modules/ai/agent-state-machine.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "**The action law.** Before an action executes, every gate below must pass, in order: [LC][TARGET][PARTIALLY IMPLEMENTED in source] (LIB-00496)"
     },
     {
@@ -8387,10 +8431,15 @@
       "mechanism": "MECH:M05",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/modules/ai/agent-state-machine.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "- **Principal lineage** is never one actor field. It is requestedBy, proposedBy, approvedBy, executedBy, executedFor and delegatedBy. [LC][TARGET] (LIB-00545)"
     },
     {
@@ -8402,10 +8451,12 @@
       "status": "ENFORCED_IN_CODE",
       "productionFiles": [
         "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/modules/ai/agent-state-machine.service.ts",
         "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
       ],
       "proofSpecFiles": [
-        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
+        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
       ],
       "verificationKind": "runtime_guard",
       "notes": "- **Hierarchical clearance.** A parent plan clears child actions only when their exact capability identities and material parameters were inside the approved pa"
@@ -8479,7 +8530,8 @@
         "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
       ],
       "proofSpecFiles": [
-        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
+        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave5a-deep-wiring.spec.ts"
       ],
       "verificationKind": "runtime_guard",
       "notes": "Conflicts are recorded, never silently reconciled. [LC]"
@@ -8711,10 +8763,10 @@
       "mechanism": "MECH:M10",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "4. **`[LC]` Explicit amendment chain \u2014 Production redeploy timing (`D-266` \u2192 `D-321` \u2192 `D-341`):** `D-266` (2026-11-24) ordered redeploy now by the owner; `D-32"
     },
     {
@@ -8822,10 +8874,10 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "- **Eight draft user-visible promises (`LIB-01152` \u00a73):** (1) one business memory; (2) immediate useful outcome (60-second target remains a test hypothesis); (3"
     },
     {
@@ -8867,10 +8919,10 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "- Every active packet holds exactly one state: `CHARACTERIZING | IMPLEMENTING | PROVING | FIXING_PROOF_FAILURES | READY_TO_MERGE | MERGED | CHECKPOINTED | BLOCK"
     },
     {
@@ -8903,10 +8955,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "scripts/os/ledger-sizes.mjs"
+      ],
+      "proofSpecFiles": [
+        "scripts/ci/gate-ledger-monotonic.spec.mjs",
+        "scripts/ci/constitution-371-enforcement.spec.mjs"
+      ],
+      "verificationKind": "ast_ci_gate",
       "notes": "- **No silent scope reduction:** never delete/weaken proof obligations, edit gates to pass, convert failures into skips without justification, or hide unresolve"
     },
     {
@@ -9032,10 +9089,10 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
+      "status": "DEFINITION_OR_PROCESS_DIRECTIVE",
       "productionFiles": [],
       "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "verificationKind": "non_code_ruling",
       "notes": "- `server` lane \u2192 **Antigravity** (`WIP limit: 6`); `web`, `docs`, `gate`, `both` \u2192 **Claude** (`WIP limit: 3`, owner asked to raise to 6). `[LC]` (`LIB-01144`,"
     },
     {
@@ -9160,10 +9217,14 @@
       "mechanism": "MECH:M05",
       "plane": "orchestration",
       "originalLedgerStatus": "PARTIALLY_ENFORCED",
-      "status": "PARTIALLY_ENFORCED",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_ON_ORCHESTRATION_PLANE",
+      "productionFiles": [
+        "packages/shared/constitution/POLICY-PACK.json"
+      ],
+      "proofSpecFiles": [
+        "scripts/ci/constitution-ratchets.spec.mjs"
+      ],
+      "verificationKind": "ast_ci_gate",
       "notes": "Absorbed from `PROTOCOL.md` (v2.5 on branch `atlas-coordination` @ `b1254939d`, `[LC]` / `[IMPLEMENTED]`). Governs Claude, ChatGPT, and Antigravity working acro"
     },
     {

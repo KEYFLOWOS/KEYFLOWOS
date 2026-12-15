@@ -157,6 +157,7 @@ export const LEDGERS = [
   // Living Constitution Evidence Registry (Wave 1): enforced code laws only grow, unenforced code laws only shrink.
   { name: 'constitution.enforced_in_code', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'ENFORCED_IN_CODE' }, kind: 'json-array', direction: 'grow' },
   { name: 'constitution.unenforced_code_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'UNENFORCED_CODE_LAW' }, kind: 'json-array', direction: 'shrink' },
+  { name: 'constitution.partially_enforced_laws', file: 'packages/shared/constitution/CONSTITUTION-EVIDENCE-REGISTRY.json', property: 'entries', where: { key: 'status', value: 'PARTIALLY_ENFORCED' }, kind: 'json-array', direction: 'shrink' },
 ];
 
 // Count data rows of the single markdown table whose header line matches.

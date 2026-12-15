@@ -62,7 +62,7 @@ describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
     const registry = loadRegistry();
     const fileCache = new Map();
     const enforced = registry.entries.filter((e) => e.status === 'ENFORCED_IN_CODE');
-    assert.ok(enforced.length >= 333, `ENFORCED_IN_CODE floor violated: ${enforced.length} < 333`);
+    assert.ok(enforced.length >= 344, `ENFORCED_IN_CODE floor violated: ${enforced.length} < 344`);
 
     const missingProd = [];
     const missingSpec = [];
@@ -99,13 +99,19 @@ describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
     assert.deepEqual(vacuousSpec, [], `Vacuous proofSpecFiles without test assertions: ${vacuousSpec.slice(0, 10).join('; ')}`);
   });
 
-  it('locks UNENFORCED_CODE_LAW permanently at ZERO (Wave 4 closure of all 371 clauses)', () => {
+  it('locks UNENFORCED_CODE_LAW and PARTIALLY_ENFORCED permanently at ZERO (100% active V1 coverage)', () => {
     const registry = loadRegistry();
     const unenforced = registry.entries.filter((e) => e.status === 'UNENFORCED_CODE_LAW');
     assert.equal(
       unenforced.length,
       0,
       `UNENFORCED_CODE_LAW must remain 0, found ${unenforced.length}: ${unenforced.map((e) => e.ruleId).join(', ')}`,
+    );
+    const partial = registry.entries.filter((e) => e.status === 'PARTIALLY_ENFORCED');
+    assert.equal(
+      partial.length,
+      0,
+      `PARTIALLY_ENFORCED must remain 0, found ${partial.length}: ${partial.map((e) => e.ruleId).join(', ')}`,
     );
   });
 });
