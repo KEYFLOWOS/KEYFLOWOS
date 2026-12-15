@@ -1,0 +1,38 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-43-9021.00-L184.json",
+    "sha256": "72ee72d1e736de61374027d4a88036b2a16b664aa0b85d8eaa30cf5e66910116"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "1b3b52790b75c4461c3c52d1ddd5472c5cea2e2e47ace8b03ae0cfaf878a63b4"
+  },
+  "notes": "Follow-up verdicts: FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED PASS (new; all three points proven from the web caller and the server route; no overlap in WORK-LEDGER or 296 lean followups files). amendsDrafts FU-ATLAS-ROUTINE-CHECKLIST (L003) PASS (8 amenders match, additive to L170). amendsDrafts FU-ATLAS-PUBLIC-BODY-SCOPE (L033) PASS (20 amenders match). Pin c126546f81; origin/main later moved to a4e738b52 (PR #638, 10 files, none is a cited path). PRs #615 and #616 are merged; no row counts an LC-D57 engine or capability file.",
+  "result": "PASS",
+  "checked": "Hash verified; lean_check LEAN_OK. O*NET 31.0 by script: 9 tasks (5 Core, 4 Supplemental) at lines 13240-13248, ranks match; 26 software rows (28143-28168), 13 elements, hot 9, in-demand 4, occupation_data 687, titles 5521-5528, no emerging tasks, all match. 221-cite set resolved at the pin; relevance.csv:687 confirmed. Search counts reproduced (data entry 7/5, double key 16/9, verification 45/19, keystroke 8, cryptograph 18/14, braille 3/2, ingestion emit 1). Statuses: 0 covered, 5 partial (11405, 11402, 11404, 11401, 11406), 4 missing (11403, 11407, 11408, 11409), as stated; clerical precedents (43-3031, 43-3021, 43-9022, 43-4071, 43-9061, 43-6014, 43-9081, 43-9111) consistent. Product claims tested against code: contact import sends no mapping, Skip Duplicates runs the same import as Import All (matched rows merged), history API-only (fetchImportJobs no caller), check-duplicates first 100, scan route stores no image, Gmail has no attachment and sends one email per recipient, document has no contact link, Approved stores no approver, Data quality has exactly 5 kinds, priority NORMAL/HIGH/LOW, Activity tab 50 items, ingestion.* only from hidden Drive intake; contact.created/merged, expense.created, booking.* have v1 emitters. No role claimed to use the document generator. Import source list (csv, xlsx, vcf, Google, Device, URL) not written as complete in a false way. No named statute or regulator; no LC-D57 capability file counted.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "'The member who ran it (not held)' / 'names no member who ran it' (and FU point 3): ContactImport has no member column, true, but each contact gets a contact.imported timeline event with the importer's actorId (crm-import.service.ts:597-603); the timeline page shows only an actor-type label (timeline/page.tsx:387-391).",
+      "fix": "Reword to say the import record holds no member, while the per-contact timeline event stores the actor but shows only a type label."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 11406 mentions a keyer calendar event at bookings write, but the keyer roleAccess lists no bookings access (the Staff preset gives bookings write).",
+      "fix": "Say it applies to the Staff preset or add bookings to the roleAccess."
+    },
+    {
+      "severity": "minor",
+      "text": "TeamActivityLog field list (member, module, action, record, time) omits title, detail and meta and lacks 'including'.",
+      "fix": "Add 'including' or list all fields."
+    },
+    {
+      "severity": "note",
+      "text": "Row 11403 could name Reconcile bank as around-context (precedent 43-3031 2503 partial); missing stands per L127r2 5161 and 43-9081.",
+      "fix": "none"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184b",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-43-9021.00-L184r2.json",
+    "sha256": "44d1824e3043a8482c5cf77f46bb70112cabc453587624d3ff8b22a377960d73"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "9671db1d664e010e6e29a7bf8e0850039a871d523458a3c479307c40b4b68e7d"
+  },
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-43-9021.00-L184-reviewer-sonnet-L184.json",
+      "sha256": "9637d609ea162540a8ebfbca95badaef0c10fa624eb5d292c2d595608f34d50f",
+      "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184",
+      "result": "PASS"
+    },
+    "text": "Replaced the unavailable r1 reviewer (reviewer-sonnet-L184) for the r2 delta check, independently. Follow-up verdict followups-r2.json PASS: differs from followups.json (1b3b5279...) only in batch/authorSession/r1AuthorSession/revision/writtenUtc.r2Utc and row FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED point (3), the one listed change; the correction is true (contact.imported event with actorId, crm-import.service.ts:594-601, the import route requires actorUserId; Timeline shows actorLabel(actorType) only, timeline/page.tsx:387-391); amendsDrafts unchanged. Pin c126546f81 read with git show only. PRs #615/#616 merged, but no row counts an LC-D57 file or engine (searched)."
+  },
+  "result": "PASS",
+  "checked": "Hashes verified; revision.r1Payload sha256 matches the r1 file. Script diff r1 vs r2: every changed path maps to a revision.changes entry (records[2] fields and basis, row 11406 product, new keyer bookings-write roleAccess row, followUp file-name references, batch/authorSession/timing.r2Utc/revision/notes.priorReview); nothing else changed. Counts reproduce: 0 covered, 5 partial, 4 missing. lean_check LEAN_OK, lane_check LANE_OK. Verified on c126546f81: contact.imported event with actorId (crm-import.service.ts:594-601), Timeline shows actor-type label only (timeline/page.tsx:387-391); calendar create needs bookings write (calendar.controller.ts:448-450), Staff preset gives bookings write (team/page.tsx:126) and team none (:114); TeamActivityLog fields in schema.prisma:2233-2244 are id, businessId, userId, module, action, entityType, entityId, title, detail, meta, createdAt, so the stated list (business, member, module, action, record type and id, title, detail, metadata, time) is complete apart from the row key. Row 11406 rated both ways: partial stands because the Activity tab (supervisor, team read) and the dated contact note at crm write do part of the log duty itself; the calendar event alone would be around-context, and the new text says so; missing would drop a real log, covered would claim a per-keyer batch log that is not held. All three r1 minors resolved.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "TeamActivityLog list leaves out the row's own id key, immaterial.",
+      "fix": "none"
+    }
+  ]
+}

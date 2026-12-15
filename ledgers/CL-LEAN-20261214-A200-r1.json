@@ -1,0 +1,183 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A200-r1",
+  "ledgerSequence": "A200",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L184",
+  "timestampUtc": "2026-12-15T12:31:07Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L184",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-4011.00",
+    "43-9021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-4011.00",
+      "title": "Construction and Building Inspectors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L184r2",
+      "authorBatch": "L184",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-4011.00-L184r2.json",
+        "sha256": "6463a18adb488fbdb7bbede4a3347de0bcb07a76f13173046cfb52ba8703645b",
+        "bytes": 78945,
+        "driveFileId": "1KGGVwsXJjky0k33eu87787GbY2osP5hS",
+        "receiptFile": "LEAN-47-4011.00-L184r2-receipt.json",
+        "receiptSha256": "64dfda99578d72a47ac38b7b3c05bfb4a46583388da82502836669c781daf32c",
+        "receiptDriveFileId": "1cQGfXO-Xgr402ElzA42TKhj-ww5mp97F"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184b",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-4011.00-L184r2-reviewer-sonnet-L184b.json",
+        "sha256": "836f2221ff63dcb146a6647cef5589e071adaec10c7b894ca5eebee636624e8d",
+        "branchPath": "reviews/LEAN/REVIEW-47-4011.00-L184r2-reviewer-sonnet-L184b.json",
+        "driveFileId": "1nkuzV650NkMUDRyxuapfCDlhbw9dx5fo",
+        "receiptSha256": "adc5584220fc09fad9cac95990a73aade9cf568715c2aa2a18efccb00e187f9e",
+        "receiptDriveFileId": "1YNYVtvO9RzNfw1Ev9KpEIUBVdkiVa0OU",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 52.0, research/RP-DOSSIER-PURPOSE/relevance.csv:751), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-47-4011.00-L184.json, sha256 82193321f800b371f392caf114a3cfc3ca776eac0a0a498bcd43ef452769b982, by author-L184, not certified and not uploaded) passed review first time with two minor findings. Why r2: r1 minors that trigger r2: a wrong cite (quote.* pointed at the bulk path) and an incomplete door (the Asset Registry door omitted Settings > Business Genome and its content-write need). The r2 change (revision {of L184, r 2}, author-L184r2, pin unchanged at KEYFLOWOS c126546f81): the Asset Registry door is Settings > Business Genome with content write and the server's 30-day reminder; a Principal content-write roleAccess row added; quote.* cites at the single-quote emitters; ratings unchanged. The r2 delta check by reviewer-sonnet-L184b (script diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK; new claims verified at the pin) passed it. Rated set: all 19 tasks (11 Core, 8 Supplemental; task_statements.csv:14355-14373). Gaps (from the r2 dossier): 0 covered; 1 partial (870); 18 missing (20447, 871, 875, 869, 878, 872, 20446, 873, 20445, 880, 19866, 19864, 19865, 20448, 19863, 20449, 20450, 19867). PRs #615/#616 (LC-D57) were merged on main after the batch began; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L184r2 and batch 'L184r2' (the r1 payload declares author-L184), recorded as found. The r2 delta check was done by a second reviewer, reviewer-sonnet-L184b, because the first reviewer (reviewer-sonnet-L184) could not be resumed; both reviewers are recorded. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload by reviewer-sonnet-L184, not the payload certified here. Not a supersession: 47-4011.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the Asset Registry door and content-write need on row 20445 and the Principal settings-read reason; the quote.sent/quote.rejected cites at the bulk path 1465/1467) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer note on r1, not an L184 defect: older precedents L111 r1 (20291) and L061r3 (3318, 19522) rated site inspection partial on calendar and booking-note workarounds that the current rule and L170r2, L172, L131r2, L134r2 rate missing; row 20449 (estimate) is an author-judgement reconciliation of L162r2/L059r2 (partial) against L085r2 (missing), accepted. Reviewer note on r2: the Principal content-write row and 20445 stay consistent with certified precedents L101r2, L108r2, L113r2, L114r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-4011.00-L184-reviewer-sonnet-L184.json",
+          "result": "PASS",
+          "sha256": "3bf254c265764086b62fc92327c98b63015923280142288430b47aab264bd9d0",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184",
+          "payloadSha256": "82193321f800b371f392caf114a3cfc3ca776eac0a0a498bcd43ef452769b982",
+          "branchPath": "reviews/LEAN/REVIEW-47-4011.00-L184-reviewer-sonnet-L184.json",
+          "driveFileId": "15YaaL1VvOVPrFTIlzibEEfYsxR1nNEDw",
+          "receiptSha256": "aacbd1e1bed514d0dd17a8d294b861432e06acd78864fb187d2e28b898ac86d9",
+          "receiptDriveFileId": "1Xknqubp9KYHWBf8iYBVk8qLhZdIdepui",
+          "note": "r1 PASS with minor notes on the r1 payload by reviewer-sonnet-L184, which could not be resumed for the r2 check; superseded by the r2 delta check PASS by reviewer-sonnet-L184b before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-4011.00-L184r2-reviewer-sonnet-L184b.json",
+          "result": "PASS",
+          "sha256": "836f2221ff63dcb146a6647cef5589e071adaec10c7b894ca5eebee636624e8d",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184b",
+          "payloadSha256": "6463a18adb488fbdb7bbede4a3347de0bcb07a76f13173046cfb52ba8703645b"
+        }
+      }
+    },
+    {
+      "id": "43-9021.00",
+      "title": "Data Entry Keyers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L184r2",
+      "authorBatch": "L184",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-43-9021.00-L184r2.json",
+        "sha256": "44d1824e3043a8482c5cf77f46bb70112cabc453587624d3ff8b22a377960d73",
+        "bytes": 50148,
+        "driveFileId": "1Ppl7r5PgEpEOOc3Q3WkV2t9sFm87UqSN",
+        "receiptFile": "LEAN-43-9021.00-L184r2-receipt.json",
+        "receiptSha256": "ecefae60cc5d71be1b9d140e9ba96e99c9eedfd6f413a9e751381de143041316",
+        "receiptDriveFileId": "1O2U6auHiF4O8zsmH3voIZ-UE5gSRoqNv"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184b",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-43-9021.00-L184r2-reviewer-sonnet-L184b.json",
+        "sha256": "c7692c33b493db4a13cd347992dbc728b5a3e9a3eff4b157ec4b3bc1786035fb",
+        "branchPath": "reviews/LEAN/REVIEW-43-9021.00-L184r2-reviewer-sonnet-L184b.json",
+        "driveFileId": "1G3n9UcMbwrNMxMDMSlz2ZSNPe6mmzuTX",
+        "receiptSha256": "78df92b0e2811c52eaeafe56b0c8525d6b33df3e3cbb6c92f43f6d23113e0ba5",
+        "receiptDriveFileId": "1DBSt82OQpx910Gs3EfyYeHar5pkvk_m6",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 51.9, research/RP-DOSSIER-PURPOSE/relevance.csv:687), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-43-9021.00-L184.json, sha256 72ee72d1e736de61374027d4a88036b2a16b664aa0b85d8eaa30cf5e66910116, by author-L184, not certified and not uploaded) passed review first time with three minor findings. Why r2: r1 minors that trigger r2: false role access (row 11406 offered a bookings calendar event to a keyer role with no bookings access), an incomplete TeamActivityLog field list, and the importer detail. The r2 change (revision {of L184, r 2}, author-L184r2, pin unchanged at KEYFLOWOS c126546f81): each contact's contact.imported event stores the importer while the Timeline shows only an actor-type label; the calendar event offered only with bookings write and a keyer bookings-write row added; still partial via the Activity tab (the r2 reviewer tested row 11406 both ways); the TeamActivityLog field list complete. Ratings unchanged. The r2 delta check by reviewer-sonnet-L184b (script diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK; new claims verified at the pin) passed it. Rated set: all 9 tasks (5 Core, 4 Supplemental; task_statements.csv:13240-13248). Gaps (from the r2 dossier): 0 covered; 5 partial (11405, 11402, 11404, 11401, 11406); 4 missing (11403, 11407, 11408, 11409). PRs #615/#616 (LC-D57) were merged on main after the batch began; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L184r2 and batch 'L184r2' (the r1 payload declares author-L184), recorded as found. The r2 delta check was done by a second reviewer, reviewer-sonnet-L184b, because the first reviewer (reviewer-sonnet-L184) could not be resumed; both reviewers are recorded. The r1 PASS review is kept as priorReview: it is a PASS of the r1 payload by reviewer-sonnet-L184, not the payload certified here. Not a supersession: 43-9021.00 was never lean-certified before.",
+        "minorFindings": [
+          "Reviewer minors on r1 (the importer detail on the import record and FU point 3; row 11406's calendar event offered to a keyer role with no bookings access; the TeamActivityLog field list without 'including') were repaired in r2 and followups-r2.json and stay in the r1 PASS review as backlog.",
+          "Reviewer notes, not findings: on r1, row 11403 could name Reconcile bank as around-context (missing stands per L127r2 5161 and 43-9081); on r2, the TeamActivityLog list leaves out the row's own id key, immaterial."
+        ],
+        "priorReview": {
+          "file": "REVIEW-43-9021.00-L184-reviewer-sonnet-L184.json",
+          "result": "PASS",
+          "sha256": "9637d609ea162540a8ebfbca95badaef0c10fa624eb5d292c2d595608f34d50f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184",
+          "payloadSha256": "72ee72d1e736de61374027d4a88036b2a16b664aa0b85d8eaa30cf5e66910116",
+          "branchPath": "reviews/LEAN/REVIEW-43-9021.00-L184-reviewer-sonnet-L184.json",
+          "driveFileId": "17QwsXEIAB6sSEf_WmboKgi3HcacvBF7_",
+          "receiptSha256": "9b19c7cc3c4d35bd7c9b0e84991bcb977801e9a440f9d304c59caf5a746ba334",
+          "receiptDriveFileId": "1Mmwv2ZO7jhhfKnmxML3vb2TctIK8s5kX",
+          "note": "r1 PASS with minor notes on the r1 payload by reviewer-sonnet-L184, which could not be resumed for the r2 check; superseded by the r2 delta check PASS by reviewer-sonnet-L184b before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-43-9021.00-L184r2-reviewer-sonnet-L184b.json",
+          "result": "PASS",
+          "sha256": "c7692c33b493db4a13cd347992dbc728b5a3e9a3eff4b157ec4b3bc1786035fb",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184b",
+          "payloadSha256": "44d1824e3043a8482c5cf77f46bb70112cabc453587624d3ff8b22a377960d73"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L184-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L184; supersedes followups.json)",
+    "sha256": "9671db1d664e010e6e29a7bf8e0850039a871d523458a3c479307c40b4b68e7d",
+    "driveFileId": "1op3PwVlz84uwvMy_A053iKlfKQ78eaDa",
+    "receiptSha256": "4ff69e9955c58dd6a841bdca74d8b888133928eb2fe3194c79e0b8b82a4cf7aa",
+    "receiptDriveFileId": "15f5Km5NUbfq5j0ij7QBdvCqEEGyPabzA",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE new follow-up row and TWO AMENDMENTS, accepted by the reviewers (r1 by reviewer-sonnet-L184, r2 by reviewer-sonnet-L184b). New row (DRAFT only, not in WORK-LEDGER, not filed): FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED (a product-defect draft): the contacts import never sends the member's column mapping; 'Skip Duplicates' runs the same import as 'Import All', so matching rows merge; import history is API-only; proven from the web caller and the server route by the r1 reviewer; r2 corrects point (3) on the importer (the import record has no member field, while each contact's contact.imported timeline event stores the importer and the Timeline shows only an actor-type label). Amendments: (a) FU-ATLAS-ROUTINE-CHECKLIST (L003): stage inspections of a client's build, measured values against a tolerance, an estimated repair cost per finding; (b) FU-ATLAS-PUBLIC-BODY-SCOPE (L033): a building control authority. Draft only; nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L184r2, r1AuthorSession author-L184, recorded as found) supersedes the r1 followups.json (author-L184, sha256 1b3b52790b75c4461c3c52d1ddd5472c5cea2e2e47ace8b03ae0cfaf878a63b4) and is recorded as LEAN-L184-followups.json; it differs from followups.json only in batch, authorSession, r1AuthorSession, revision, writtenUtc.r2Utc and point (3) of FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED (reviewer-sonnet-L184b checked this by script). Both r2 reviews name it as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites are pinned to KEYFLOWOS commit c126546f81."
+    ]
+  },
+  "batchNotes": [
+    "The eighth batch recorded under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json) by this recorder line. Both dossiers are relevance tier B (research/RP-DOSSIER-PURPOSE/relevance.csv:751, score 52.0, and :687, score 51.9); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 with a prior PASS on r1; each keeps its r1 PASS as notes.priorReview. The r2 delta check was done by a second reviewer, reviewer-sonnet-L184b, because the first reviewer, reviewer-sonnet-L184, could not be resumed; the entry's review is reviewer-sonnet-L184b's r2 PASS and both reviewers are recorded. All four reviews are kept in reviews/LEAN.",
+    "Authors: author-L184 (r1 payloads and followups.json) and author-L184r2 (as each r2 payload and followups-r2.json declare authorSession), recorded as found; reviewers reviewer-sonnet-L184 (r1) and reviewer-sonnet-L184b (r2), both claude-sonnet-5-5; recorder recorder-L184 (this session). No session is two of these.",
+    "47-4011.00: 19 tasks (11 Core, 8 Supplemental); 0 covered, 1 partial (870), 18 missing; r2 names the Business Genome door with content write and the 30-day reminder, adds a Principal content-write row and cites quote.* at the single-quote emitters, ratings unchanged. 43-9021.00: 9 tasks (5 Core, 4 Supplemental); 0 covered, 5 partial (11405, 11402, 11404, 11401, 11406), 4 missing (11403, 11407, 11408, 11409); r2 states the contact.imported actor, offers the calendar event only with bookings write (a keyer bookings-write row added), completes the TeamActivityLog field list, ratings unchanged.",
+    "ONE new follow-up row and TWO AMENDMENTS, accepted by the reviewers (r1 by reviewer-sonnet-L184, r2 by reviewer-sonnet-L184b). New row (DRAFT only, not in WORK-LEDGER, not filed): FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED (a product-defect draft): the contacts import never sends the member's column mapping; 'Skip Duplicates' runs the same import as 'Import All', so matching rows merge; import history is API-only; proven from the web caller and the server route by the r1 reviewer; r2 corrects point (3) on the importer (the import record has no member field, while each contact's contact.imported timeline event stores the importer and the Timeline shows only an actor-type label). Amendments: (a) FU-ATLAS-ROUTINE-CHECKLIST (L003): stage inspections of a client's build, measured values against a tolerance, an estimated repair cost per finding; (b) FU-ATLAS-PUBLIC-BODY-SCOPE (L033): a building control authority. Draft only; nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 47-4011.00 82193321f800b371f392caf114a3cfc3ca776eac0a0a498bcd43ef452769b982, 43-9021.00 72ee72d1e736de61374027d4a88036b2a16b664aa0b85d8eaa30cf5e66910116; r1 followups.json 1b3b52790b75c4461c3c52d1ddd5472c5cea2e2e47ace8b03ae0cfaf878a63b4. Cites pinned to KEYFLOWOS c126546f81. PRs #615/#616 (LC-D57) were merged on main after the batch began; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 369,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A199-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 371
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-47-4011.00-L184.json",
+    "sha256": "82193321f800b371f392caf114a3cfc3ca776eac0a0a498bcd43ef452769b982"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "1b3b52790b75c4461c3c52d1ddd5472c5cea2e2e47ace8b03ae0cfaf878a63b4"
+  },
+  "notes": "Follow-up verdicts: FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED PASS (new; all three points proven from the web caller and the server route; no overlap in WORK-LEDGER or 296 lean followups files). amendsDrafts FU-ATLAS-ROUTINE-CHECKLIST (L003) PASS (8 amenders match, additive to L170). amendsDrafts FU-ATLAS-PUBLIC-BODY-SCOPE (L033) PASS (20 amenders match). Pin c126546f81; origin/main later moved to a4e738b52 (PR #638, 10 files, none is a cited path). PRs #615 and #616 are merged; no row counts an LC-D57 engine or capability file.",
+  "result": "PASS",
+  "checked": "Hash verified; lean_check LEAN_OK. O*NET 31.0 by script: 19 tasks (11 Core, 8 Supplemental) at lines 14355-14373, text, type, IM values, ranks and order match; 29 software rows (29103-29131), 16 elements, hot 10, in-demand 4, 8 tool rows, occupation_data 751, titles 6056-6065, emerging_tasks 276 all match. 221 unique cites resolved at the pin (tree re-extracted and diffed identical); v1-modules.ts ranges and defer-v1plus treatments confirmed. Search counts (building codes, permits, inspection, plan review, elevator, inspector, zero-hit terms) reproduced with the stated method over 3225 files; BUILD-MAP and PROGRAMME-PLAN inspection lines confirmed. Statuses: 0 covered, 1 partial (870), 18 missing, as stated; tier B rule applied; inspection, measuring, plan approval and reading source documents rated missing; cited precedents (L170r2, L172, L131r2, L134r2, L127r2, L162r2, L059r2, L085r2) reproduce. Document generator used only by roles with operations write and settings read. Quote ownedEvents prefix has v1 emitters; no complete upload list claimed falsely; no named statute, regulator or code; no hidden capability called usable; no LC-D57 capability file counted.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 20445 and the Principal settings-read reason: the Asset Registry door is Settings > Business Genome (profile?tab=business-genome redirects to /app/genome). Certified precedents L101r2, L108r2, L113r2, L114r2 add 'kept at content write (business-assets.controller.ts:19)'; L184 omits content write. The 30-day reminder is business-assets.service.ts:71-79, not only the web panel cite.",
+      "fix": "Name the Business Genome door and the content-write requirement; add the service cite."
+    },
+    {
+      "severity": "minor",
+      "text": "ownedEventsNote cites quote.sent/quote.rejected at commerce.service.ts:1465/1467 (bulk path). The prefix is valid; the single path at 2477-2488 and quote.created at 3443 are the better cites.",
+      "fix": "Cite 2477-2488 and 3443."
+    },
+    {
+      "severity": "note",
+      "text": "Older precedents L111 r1 (20291) and L061r3 (3318, 19522) rated site inspection partial on calendar/booking-note workarounds that the current rule and L170r2, L172, L131r2, L134r2 rate missing. L184 follows the rule; this is a precedent inconsistency, not an L184 defect. Row 20449 (estimate) is an author-judgement reconciliation of L162r2/L059r2 (partial) against L085r2 (missing); acceptable.",
+      "fix": "none"
+    }
+  ]
+}

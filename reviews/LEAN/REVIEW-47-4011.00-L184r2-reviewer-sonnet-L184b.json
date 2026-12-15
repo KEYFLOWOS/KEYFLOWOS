@@ -1,0 +1,31 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184b",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-47-4011.00-L184r2.json",
+    "sha256": "6463a18adb488fbdb7bbede4a3347de0bcb07a76f13173046cfb52ba8703645b"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "9671db1d664e010e6e29a7bf8e0850039a871d523458a3c479307c40b4b68e7d"
+  },
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-47-4011.00-L184-reviewer-sonnet-L184.json",
+      "sha256": "3bf254c265764086b62fc92327c98b63015923280142288430b47aab264bd9d0",
+      "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L184",
+      "result": "PASS"
+    },
+    "text": "Replaced the unavailable r1 reviewer (reviewer-sonnet-L184) for the r2 delta check, independently. Follow-up verdict followups-r2.json PASS: differs from followups.json (1b3b5279...) only in batch/authorSession/r1AuthorSession/revision/writtenUtc.r2Utc and row FU-ATLAS-CONTACT-IMPORT-CHOICES-IGNORED point (3), the one listed change; the correction is true (contact.imported event with actorId, crm-import.service.ts:594-601, the import route requires actorUserId; Timeline shows actorLabel(actorType) only, timeline/page.tsx:387-391); amendsDrafts unchanged. Pin c126546f81 read with git show only. PRs #615/#616 merged, but no row counts an LC-D57 file or engine (searched)."
+  },
+  "result": "PASS",
+  "checked": "Hashes of r2 files, followups-r2.json and both r1 reviews verified; revision.r1Payload sha256 matches the r1 file. Script diff r1 vs r2 (followups-r2.json renamed for this batch only): every changed path maps to a revision.changes entry (20445 product, roleAccess Principal settings-read reason plus new content-write row, ownedEventsNote quote cites, followUp file-name references, batch/authorSession/timing.r2Utc/revision/notes.priorReview) and nothing else changed. Counts reproduce: 0 covered, 1 partial, 18 missing. lean_check LEAN_OK (--onet pinned CSVs), lane_check LANE_OK. Verified on c126546f81: Business Genome door nav-config.ts:285, Asset Registry launcher genome-quick-launcher.tsx:35, business-genome-tab.tsx:385-388, @HiddenModuleWrites('assets','content') at business-assets.controller.ts:19 (a write-scope check only), 30-day reminder service.ts:71-79, owner admin default team/page.tsx:123, quote.created 3443 and quote.sent/accepted/rejected on status change 2477-2488 (bulk path is 1465/1467). Both r1 minors resolved.",
+  "findings": [
+    {
+      "severity": "note",
+      "text": "The Principal content-write row and 20445 stay consistent with certified precedents L101r2, L108r2, L113r2, L114r2; status missing unchanged.",
+      "fix": "none"
+    }
+  ]
+}
