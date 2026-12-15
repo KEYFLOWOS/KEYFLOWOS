@@ -33,10 +33,13 @@ const VALID_STATUSES = new Set([
 
 const TEST_ASSERTION_RE = /\b(it|test|describe|assert)\s*\(/;
 
-describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
-  const registry = JSON.parse(readFileSync(REGISTRY_PATH, 'utf8'));
+function loadRegistry() {
+  return JSON.parse(readFileSync(REGISTRY_PATH, 'utf8'));
+}
 
+describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
   it('has valid schema, 529 unique clauses, and exact summary counts matching entries', () => {
+    const registry = loadRegistry();
     assert.equal(registry.schema, 'keyflowos.constitution.evidence-registry.v1');
     assert.ok(Array.isArray(registry.entries), 'entries must be an array');
     assert.equal(registry.entries.length, 529, 'must account for all 529 extracted clauses');
@@ -56,6 +59,7 @@ describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
   });
 
   it('proves every ENFORCED_IN_CODE clause has real on-disk production files and non-vacuous test specs', () => {
+    const registry = loadRegistry();
     const fileCache = new Map();
     const enforced = registry.entries.filter((e) => e.status === 'ENFORCED_IN_CODE');
     assert.ok(enforced.length >= 344, `ENFORCED_IN_CODE floor violated: ${enforced.length} < 344`);
@@ -96,6 +100,7 @@ describe('Living Constitution Evidence Registry & Anti-Fake-Green Gate', () => {
   });
 
   it('locks UNENFORCED_CODE_LAW and PARTIALLY_ENFORCED permanently at ZERO (100% active V1 coverage)', () => {
+    const registry = loadRegistry();
     const unenforced = registry.entries.filter((e) => e.status === 'UNENFORCED_CODE_LAW');
     assert.equal(
       unenforced.length,

@@ -7,7 +7,7 @@ import { MemoryConsolidationService } from '../../modules/key-cortex/memory-cons
 import { SemanticMemoryService } from '../../modules/ai/semantic-memory.service';
 import { admitAllSemanticSightForTests } from '../../../test/helpers/semantic-sight.js';
 
-function makeRetrievalPrisma(overrides?: Record<string, any>) {
+function makeRetrievalPrisma(overrides?: Record<string, unknown>) {
   return {
     client: {
       aiMemory: { findMany: vi.fn().mockResolvedValue([]) },
@@ -78,7 +78,7 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
         ]),
       };
 
-      const svc = new UnifiedMemoryRetrievalService(prisma as any, semantic as any);
+      const svc = new UnifiedMemoryRetrievalService(prisma as never, semantic as never);
       const diag = await svc.retrieveContextWithDiagnostics('biz_tt', {
         query: 'VAT filing deadline BIR',
         semanticSight: admitAllSemanticSightForTests(false),
@@ -123,7 +123,7 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
         },
       });
 
-      const svc = new UnifiedMemoryRetrievalService(prisma as any, { search: vi.fn().mockResolvedValue([]) } as any);
+      const svc = new UnifiedMemoryRetrievalService(prisma as never, { search: vi.fn().mockResolvedValue([]) } as never);
       const diag = await svc.retrieveContextWithDiagnostics('biz_tt', {
         query: 'VAT filing deadline',
         sourceTypes: ['temporal_flow_memory'],
@@ -144,7 +144,7 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
         search: vi.fn().mockRejectedValue(new Error('pgvector index offline')),
       };
 
-      const svc = new UnifiedMemoryRetrievalService(prisma as any, semantic as any);
+      const svc = new UnifiedMemoryRetrievalService(prisma as never, semantic as never);
       const diag = await svc.retrieveContextWithDiagnostics('biz_tt', {
         query: 'overdue invoices',
         semanticSight: admitAllSemanticSightForTests(false),
@@ -202,7 +202,7 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
         },
       });
 
-      const svc = new UnifiedMemoryRetrievalService(prisma as any, { search: vi.fn().mockResolvedValue([]) } as any);
+      const svc = new UnifiedMemoryRetrievalService(prisma as never, { search: vi.fn().mockResolvedValue([]) } as never);
 
       expect(await svc.resolveAgentMemoryScope('biz_tt')).toBe('user');
 
@@ -264,7 +264,7 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
         store: vi.fn().mockResolvedValue('tfm_1'),
       };
 
-      const svc = new TemporalFlowMemoryService(prisma as any, semantic as any);
+      const svc = new TemporalFlowMemoryService(prisma as never, semantic as never);
 
       // 1) createMemory updating existing row deletes old embeddings BEFORE re-embedding
       await svc.createMemory({
@@ -296,7 +296,7 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
     it('SemanticMemoryService.deleteBySource scopes deletion by businessId, sourceType, and sourceId', async () => {
       const deleteMany = vi.fn().mockResolvedValue({ count: 2 });
       const prisma = { client: { aiMemoryEmbedding: { deleteMany } } };
-      const svc = new SemanticMemoryService(prisma as any, { emit: vi.fn() } as any, {} as any);
+      const svc = new SemanticMemoryService(prisma as never, { emit: vi.fn() } as never, {} as never);
 
       const count = await svc.deleteBySource('biz_1', 'temporal_memory', 'tfm_9');
       expect(count).toBe(2);
@@ -321,17 +321,24 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
         conflictsResolved: 0,
       });
 
+      interface IdempotencyKeyLookup {
+        where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+      }
+      interface IdempotencyKeyUpsert extends IdempotencyKeyLookup {
+        create: { status: string; response: unknown };
+      }
+
       const prisma = {
         client: {
           business: {
             findMany: vi.fn().mockResolvedValue([{ id: 'biz_1', timezone: 'America/Port_of_Spain' }]),
           },
           idempotencyKey: {
-            findUnique: vi.fn().mockImplementation(async ({ where }: any) => {
+            findUnique: vi.fn().mockImplementation(async ({ where }: IdempotencyKeyLookup) => {
               const k = `${where.businessId_idempotencyKey.businessId}:${where.businessId_idempotencyKey.idempotencyKey}`;
               return checkpoints.get(k) ?? null;
             }),
-            upsert: vi.fn().mockImplementation(async ({ where, create }: any) => {
+            upsert: vi.fn().mockImplementation(async ({ where, create }: IdempotencyKeyUpsert) => {
               const k = `${where.businessId_idempotencyKey.businessId}:${where.businessId_idempotencyKey.idempotencyKey}`;
               checkpoints.set(k, { status: create.status, response: create.response });
               return create;
@@ -345,14 +352,14 @@ describe('Option B — P1 Product Memory Unification onto Engine E07', () => {
       vi.stubEnv('ENABLE_SCHEDULERS_IN_TEST', '1');
       try {
         // Instance 1 runs consolidation and writes durable checkpoint
-        const svc1 = new MemoryConsolidationService(prisma as any, circadian as any);
+        const svc1 = new MemoryConsolidationService(prisma as never, circadian as never);
         svc1.run = runSpy;
         await svc1.scheduledConsolidation(nightTimestamp);
         expect(runSpy).toHaveBeenCalledTimes(1);
         expect(prisma.client.idempotencyKey.upsert).toHaveBeenCalledTimes(1);
 
         // Instance 2 (simulating container restart — empty in-memory Map!) sees durable checkpoint and skips!
-        const svc2 = new MemoryConsolidationService(prisma as any, circadian as any);
+        const svc2 = new MemoryConsolidationService(prisma as never, circadian as never);
         svc2.run = runSpy;
         await svc2.scheduledConsolidation(nightTimestamp);
         expect(runSpy).toHaveBeenCalledTimes(1);
