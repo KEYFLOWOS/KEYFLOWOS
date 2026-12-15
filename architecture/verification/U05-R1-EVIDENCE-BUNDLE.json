@@ -4,11 +4,11 @@
   "constitutionalAuthority": "LC-D40a",
   "closureStatus": "OPEN_PENDING_INDEPENDENT_REVIEW",
   "selfCertificationProhibited": true,
-  "generatedAt": "2026-12-15T23:15:26.807Z",
+  "generatedAt": "2026-12-15T23:32:37.953Z",
   "commits": {
     "auditedMergePr644Sha": "fe0e6a6091f3078f68183678168d5bb61c56dd56",
     "rebasedBaseOriginMainSha": "23851495b23ee9383d894429c059ec68ceda42b8",
-    "candidateCodeCommitSha": "b61678496aa0555e985df5e90a20957ba5c2da1a",
+    "candidateCodeCommitSha": "af7035c4a2b87adafbfd12c0e7749b0b5feb3033",
     "branch": "u05-r1/deterministic-first-model-auth"
   },
   "artifact_1_operationRegistryAndProviderEgressCensus": {
@@ -4972,7 +4972,7 @@
   ],
   "artifact_4_adversarialAcceptanceResults": {
     "suiteFile": "apps/server/src/modules/ai/u05-r1-adversarial-acceptance.spec.ts",
-    "candidateCodeCommitSha": "b61678496aa0555e985df5e90a20957ba5c2da1a",
+    "candidateCodeCommitSha": "af7035c4a2b87adafbfd12c0e7749b0b5feb3033",
     "totalTests": 37,
     "passed": 37,
     "failed": 0,
@@ -5184,7 +5184,7 @@
   "artifact_5_mutationNegativeControlResults": {
     "suiteFile": "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
     "ciWorkflowStep": ".github/workflows/ci-cd.yml (Enforce U05-R1 model authorization AST & mutation-negative controls (LC-D40a))",
-    "candidateCodeCommitSha": "b61678496aa0555e985df5e90a20957ba5c2da1a",
+    "candidateCodeCommitSha": "af7035c4a2b87adafbfd12c0e7749b0b5feb3033",
     "totalTests": 9,
     "passed": 9,
     "failed": 0,

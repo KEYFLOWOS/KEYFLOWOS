@@ -10,7 +10,7 @@
 | Authority | `LC-D40a` — U05-R1 Remediation Order |
 | Audited Merge Baseline (PR #644) | `fe0e6a6091f3078f68183678168d5bb61c56dd56` |
 | Rebased `origin/main` Base | `23851495b` (includes Stage 2 PRs `#648–#654`) |
-| Candidate Code Commit SHA | `b61678496aa0555e985df5e90a20957ba5c2da1a` |
+| Candidate Code Commit SHA | `af7035c4a2b87adafbfd12c0e7749b0b5feb3033` |
 | Branch | `u05-r1/deterministic-first-model-auth` |
 | Machine-Readable Evidence Bundle | [`U05-R1-EVIDENCE-BUNDLE.json`](./U05-R1-EVIDENCE-BUNDLE.json) |
 
@@ -47,7 +47,7 @@ All six deterministic engines remain preserved and enhanced with real DB inputs,
 | 16 | AST-based enforcement & mutation-negative controls | `scripts/ci/u05-r1-model-auth-ast.spec.mjs`, `.github/workflows/ci-cd.yml` | **9/9 PASS** (`AST-01..03`, `MUT-01..06`); **144/144 PASS** across all CI architecture censuses | VERIFIED |
 | 17 | Real application journeys on migrated DB + actual API routes + independent egress monitor | PostgreSQL 16.16 (48/48 Prisma migrations), live `apps/server/dist/main.js`, out-of-band Node `--import` egress hook | **19/19 PASS**; independent monitor observed `httpRequestsObserved >= 15`, `externalAttempts: 0`, `externalSuccesses: 0`; negative-control self-test detected external probe | VERIFIED |
 | 18 | Investigate & resolve failed required journey specs in E2E run `49602709217` | `plans.ts` (`FREE.limits.warehouses: 0 -> 1`), `g-sell-online.spec.ts`, `settings/business/{page,use-business-settings}.ts`, `pipeline-tab-content.tsx` (`defaultQuickMode={false}`) | All 34/34 run failures root-caused (31 warehouse limit, 2 VAT field, 1 mobile full form); verified via unit (21/21 web) + live Postgres 16 API; full Playwright E2E awaits PR CI run | REMEDIATED_AWAITING_CI_PLAYWRIGHT |
-| 19 | Machine-readable evidence bundle bound to candidate commit SHA | `U05-R1-EVIDENCE-BUNDLE.json`, `U05-R1-CROSSWALK.md` | Bound to `b61678496aa0555e985df5e90a20957ba5c2da1a` | VERIFIED |
+| 19 | Machine-readable evidence bundle bound to candidate commit SHA | `U05-R1-EVIDENCE-BUNDLE.json`, `U05-R1-CROSSWALK.md` | Bound to `af7035c4a2b87adafbfd12c0e7749b0b5feb3033` | VERIFIED |
 | 20 | Submit candidate for independent review before constitutional closure | GitHub PR on `KEYFLOWOS/KEYFLOWOS` | Awaiting independent reviewer validation | OPEN_PENDING_INDEPENDENT_REVIEW |
 
 ## Remaining Limitations & Unresolved Items (Honest Disclosure)
