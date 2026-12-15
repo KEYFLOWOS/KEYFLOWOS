@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L196",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1232.00-L196r2.json",
+  "sha256": "17186c0ccb7032dc240ba98956bc9cc4a0a66a7a3730028b90d8c2da960077ef"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c0adad7f764938fb6731b53d275bffe0e12a417851f45c730144b2b3d4a224e2"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 15-1232.00 r2. sha256 of r2 payload and followups-r2.json match the brief; r1Payload sha matches a9604191. Script diff r1 to r2: changes only in roleAccess[10] (Technician revenue none to read, why cites team/page.tsx:126) and roleAccessNote, productGaps[0] (row 1285), productGaps[3] (row 1282), followUp text pointing to followups-r2.json, batch, revision, timing.r2, notes; each maps to revision.changes; ratings unchanged (4 partial, 12 missing). Verified at a5c478be0d: Staff preset gives read on revenue (STAFF_DENIED is settings, team, ai; team/page.tsx:114,126). Row 1285 now says L182r2 3465 is partial on its coordinating half and this row matches the missing testing and monitoring half; ledger CL-LEAN-20261214-A197-r1 exists. Row 1282 names L028 2408 and L021 18567, both partial in their payloads, ledgers A043 and A036 exist; the departure is defensible (a technical problem, not a policy question), and the claim that the store editor saves faqEntries and policies by type while /book reads faq.entries and policies.pages holds (store/page.tsx:96; book/[slug]/page.tsx:1499-1505, 1528-1532). lean_check LEAN_OK, lane_check LANE_OK.",
+ "findings": [],
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-15-1232.00-L196-reviewer-sonnet-L196.json",
+   "sha256": "27c183706cb51e5e003f6db5773e072bc239e07d74f8a73112c209056a651ccc",
+   "result": "PASS"
+  }
+ }
+}

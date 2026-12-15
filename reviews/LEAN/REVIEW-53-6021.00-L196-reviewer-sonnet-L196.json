@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L196",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6021.00-L196.json",
+  "sha256": "aeb53d587dd7fcfa1ae29b6bf6666d47ef9d06abecc87c1375a838ca65be014f"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d4e4ca7bb85cc8abbcb5d129f82359155747cf9de728bc8231757621fb1314ff"
+ },
+ "result": "PASS",
+ "checked": "53-6021.00 Parking Attendants. Payload and followups.json sha256 matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET by my own script: all 15 tasks (statement, type, importance, order, ranks; task_statements.csv:18478-18492, ratings 162551-162685), software rows 31581-31588 (8), Hot Technology 4, In Demand 0, element counts 3/2/1/1/1, tools rows, no emerging_tasks row, occupation_data.csv:973, relevance.csv row 973 (49.3, tier B), 07/2015 date. Counts 15 rows, 0 covered, 3 partial (20835, 20836, 20837), 12 missing match the note. Product at a5c478be0d: cites resolve and I read the load-bearing ones (booking one-per-attendant overlap check, service as resource, Quick sale gating, payments page, document-taxonomy, plan limits, key_inbox and other hidden-module entries). Searches reproduced: valet, car park, licence/number plate, gratuit 0; parking 7 lines in one file (memory-eval-suite.ts); claim check/ticket/tag 6 lines in 4 files; cash drawer 4 in 2; emit and eventType for valet, parking, vehicle, ticket., tag. 0, so empty ownedEvents is right; WORK-LEDGER has no valet, parking, vehicle or tip rows; no tip field in schema.prisma. Onboarding matcher replay agrees (valet phrases fall to consulting). Precedent rows (L042 2316, L035r2 4475, L004 2144, L114r2 23523, L107r2 23929, L060r2 10715, L005, L021, L020r2, L028) checked by script; collecting-fee partial is consistent. No named law, regulator or licence; examples generic, CorePark Valet and SMS Valet are O*NET tool names. Always-hold items do not trigger. Absolute-word sentences (about 43) checked.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 20836 and the 'Fees taken at the stand' record basis say Money > Payments lists payments in a 'Recent activity' table of date, provider, customer, description, amount and status (payments/page.tsx:613-621) and that cash is read there. That table lists gateway transactions only (stripe, paypal and wipay filter by provider; its empty state says 'Connect a payment gateway'). Hand-recorded cash appears in the separate 'Payments recorded by hand and quick sales' section (RecordedPayments, payments/page.tsx:781-860; method, date, customer, invoice, no recorder column). The conclusion (day's cash readable by date, no recorder column, partial) still holds.",
+   "fix": "Cite payments/page.tsx:781-860 and name that section for the cash read."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 3191 has a stray phrase 'one class time holds one booking'; the explanation after it (staff overlap check, service as resource, one booking per attendant) is correct.",
+   "fix": "Delete the stray phrase."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up FU-ATLAS-ITEM-CUSTODY amendment is valid and not duplicated in WORK-LEDGER or plan items. Point (2) release is explicitly 'as L042 point (1)'. Point (4) damage claim largely restates L042 (1) plus L008's loss or damage claim without naming L008. Points (1) vehicle ticket and (3) tariff are new but neighbour L137 FU-ATLAS-PRODUCE-INTAKE and L017 hourly rates, and the key hook point does not name FU-ATLAS-KEY-SYSTEM-REGISTER (L038). Overlap with L163 FU-ATLAS-PARKING-NOTICE is acknowledged.",
+   "fix": "Optionally name L008, L137, L017 and L038 in the amendment."
+  }
+ ]
+}

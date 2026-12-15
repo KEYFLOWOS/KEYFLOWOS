@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L196",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-53-6021.00-L196r2.json",
+  "sha256": "d294ec12abe4dca4efb145fb40c9ab178787895922821b155926576f2060fe34"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c0adad7f764938fb6731b53d275bffe0e12a417851f45c730144b2b3d4a224e2"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of 53-6021.00 r2. sha256 of r2 payload and followups-r2.json match the brief; r1Payload sha matches aeb53d58. Script diff r1 to r2: changes only in productGaps[4] (row 20836), productGaps[6] (row 3191), records[2] basis, followUp text pointing to followups-r2.json, batch, revision, timing.r2, notes; each maps to revision.changes; ratings unchanged (3 partial, 12 missing). Verified at a5c478be0d: row 20836 now cites the section 'Payments recorded by hand and quick sales' (payments/page.tsx:786-860, heading :809, row text :837-838) and says the Recent activity table lists gateway transactions with the empty state 'Connect a payment gateway' (:603-608); all true. Row 3191 stray phrase removed; overlap check cited at bookings.service.ts:1359-1373, which shows staff or service as the resource. Followups-r2: ITEM-CUSTODY point (4) dropped and cross-referenced to L042 point (1) and L008, L137 PRODUCE-INTAKE, L017 STAY-RATES and L038 KEY-SYSTEM-REGISTER named, all ids present in their files. lean_check LEAN_OK, lane_check LANE_OK.",
+ "findings": [],
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-53-6021.00-L196-reviewer-sonnet-L196.json",
+   "sha256": "1c96e4f968dfb9a7984657d0837fdbeb5adef2e245abd3057246a275b2535345",
+   "result": "PASS"
+  }
+ }
+}

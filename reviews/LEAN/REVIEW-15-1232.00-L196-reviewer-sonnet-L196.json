@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L196",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1232.00-L196.json",
+  "sha256": "a9604191dedd95147ae1b04a822a6f72011d6b847ae5857622607ad54950f909"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d4e4ca7bb85cc8abbcb5d129f82359155747cf9de728bc8231757621fb1314ff"
+ },
+ "result": "PASS",
+ "checked": "15-1232.00 Computer User Support Specialists. Payload and followups.json sha256 matched; lean_check LEAN_OK, lane_check LANE_OK. O*NET by my own script against the pinned 31.0 CSVs: all 16 tasks (statement, type, importance, order, ranks; task_statements.csv:2294-2309, ratings 19397-19540), software rows 6966-7223 (258), Hot Technology 113, In Demand 12, element counts, tools rows, no emerging_tasks row, occupation_data.csv:116, relevance.csv row 116 (49.4, tier B). Counts 16 rows, 0 covered, 4 partial (1287, 1291, 1292, 1290), 12 missing match the note. Product at a5c478be0d: 68 files and 146 path:line cites resolve; I read the load-bearing ones (booking notes route, Gmail send with no Do Not Contact check at gmail.service.ts:981-1034, email-editor toolbar, Free plan limits, nine approval types, Front desk and Staff presets, Helpdesk and Projects and Client portal hidden-module entries, HiddenModuleWrites as scope only, Asset Registry content write). Searches reproduced: remote desktop/access/support 0; troubleshoot 5 lines; it support 5; helpdesk 187 lines in 46 files; emit/eventType for it., helpdesk. 0 so empty ownedEvents is right. Hidden Helpdesk is context only, not coverage. Precedent rows (L182r2 3465/3479/3473, L080r2, L057r2 15198) checked by script; departures name batch, row and reason. No named law, regulator, licence, real person or company. Always-hold items do not trigger. Absolute-word sentences (about 39) checked.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "roleAccess gives the technician revenue none (marked author judgement), but the Staff preset described in the note gives revenue read.",
+   "fix": "Say revenue read for the Staff preset, or note why the technician is set tighter."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1285 says L182r2 3465 rated testing and monitoring 'on its missing half', yet 3465 is partial overall. Explained, but confusing.",
+   "fix": "State that 3465 is partial and the missing half is the testing part."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 1282 (answer user inquiries, missing) agrees with L182r2 3464 and L057r2 15198, but older desk siblings (L028 2408, L021 18567, partial through the published FAQ) are not named.",
+   "fix": "Name them and say why this row differs."
+  },
+  {
+   "severity": "note",
+   "text": "followups.json says '317 files when indexed'; 320 followups files exist now (L193, L194, L195 r2 and L197 arrived later). Time drift, not an error.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up FU-ATLAS-IT-SUPPORT-REQUEST amendment is valid and not in WORK-LEDGER or plan items. Point (1), vendor referral with case number, is new but neighbours L087 'returned to the maker' and L018 'engineer or manufacturer consulted' without naming them. Point (2), how-to question kind, overlaps L057 point (1) in linking to the system. The 'approval decided by a named person' wording is existing boilerplate in certified dossiers (L101, L104, L105).",
+   "fix": "Optionally name L087 and L018 in point (1)."
+  }
+ ]
+}
