@@ -4,12 +4,11 @@
   "summary": {
     "DEFERRED_POST_V1": 16,
     "DEFINITION_OR_PROCESS_DIRECTIVE": 81,
-    "ENFORCED_IN_CODE": 303,
+    "ENFORCED_IN_CODE": 333,
     "ENFORCED_ON_ORCHESTRATION_PLANE": 41,
     "HUMAN_OR_POLICY_ONLY": 17,
     "PARTIALLY_ENFORCED": 27,
-    "SUPERSEDED_OR_WITHDRAWN": 14,
-    "UNENFORCED_CODE_LAW": 30
+    "SUPERSEDED_OR_WITHDRAWN": 14
   },
   "entries": [
     {
@@ -1930,10 +1929,14 @@
       "mechanism": "MECH:M11",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/commerce/document-number.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Numbering continues from a business's highest existing number, legacy INV-<timestamp> numbers included; a scanned invoice number already in use falls back to th"
     },
     {
@@ -2567,10 +2570,15 @@
       "mechanism": "MECH:M04",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/core/auth/sign-in-cutoff.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/auth/auth.middleware.spec.ts",
+        "apps/server/src/modules/risc/risc.service.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "D-97 confirmed as built: an account-disabled event sets the sign-in cutoff only when its reason is hijacking; other reasons (bulk-account and so on) are logged "
     },
     {
@@ -2579,10 +2587,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/trash/trash.controller.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/modules/commerce/d46-write-routes.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "D-95 confirmed as built: staff records map to Team write, and community posts and landing pages to Content write."
     },
     {
@@ -2846,10 +2858,14 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/core/authority/module-vocabulary.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/authority/permission-scopes-array-readers.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "D-114 confirmed as built: an ADMIN whose explicit scope map has no revenue key is read as revenue 'none' for KEY plan money steps, as the module-scope guard rea"
     },
     {
@@ -2870,10 +2886,14 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/core/config/approval-model-registry.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/tenant/background-tenancy-census.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "D-103 confirmed as built: a KEY proposal whose outcome cannot be written even after three retries is taken over after its 15-minute lease, and the retry may fil"
     },
     {
@@ -3364,10 +3384,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/structure/job-role-policy.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/modules/structure/job-role-policy.service.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "The legacy 'finance' job-role key no longer reaches finance_post_journal_entry (the D-35 narrowing is accepted); owners re-grant from the Team page."
     },
     {
@@ -3620,10 +3644,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/components/layout/business-switcher.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/web/src/components/layout/__tests__/business-switcher.test.tsx"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "A business switcher for owners with more than one business (D-10): A small switcher in the account menu. (`switcher`)"
     },
     {
@@ -3954,10 +3982,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/api-keys/api-keys.controller.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "Who may revoke an API key: Owners and admins can revoke any key. (`apikeyrevoke`)"
     },
     {
@@ -4068,10 +4100,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/crm/crm-duplicate.util.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "A website or chat visitor gives an email you already have: Create a new lead marked \u201cpossible duplicate\u201d for you to merge; the visitor sees the same neutral ans"
     },
     {
@@ -4227,10 +4263,14 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/core/connectors/connector-binding.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/connectors/implementations/whatsapp.connector.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "The WhatsApp \u201ctest connection\u201d button: The test only reports the result and never switches WhatsApp back on, so any member may run it. (`whatsappsmoke`)"
     },
     {
@@ -4475,10 +4515,15 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/key-cortex/key-cortex-consciousness.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/modules/key-cortex/key-cortex-conscious-surface.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Deep think for an owner with an explicit permission map: The map must cover every module the owner role reads by default. (`deepthinkmap`)"
     },
     {
@@ -4487,10 +4532,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/crm/crm-duplicate.util.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "The duplicate check on a contact the member cannot open: Treat it as new, as the list and detail screens do. (`dupvisibility`)"
     },
     {
@@ -4520,10 +4569,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/components/layout/app-header.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/web/src/components/layout/__tests__/key-off-nav.test.tsx",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "The header's Ask KEY button: Opens the KEY chat drawer. (`askkeydrawer`)"
     },
     {
@@ -4532,10 +4586,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/hooks/__tests__/use-app-layout-logout-toasts.test.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/web/src/hooks/__tests__/use-app-layout-logout-toasts.test.tsx",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Toast messages: Show above the KEY drawer and dialogs. (`toastlayer`)"
     },
     {
@@ -4544,10 +4603,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/components/layout/app-header.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "The header on the narrowest phones: Below 360px it hides the logo so every control fits. (`narrowheader`)"
     },
     {
@@ -4572,10 +4635,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/community/community.controller.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Liking a community post: The member's own action, not a content write. (`communitylike`)"
     },
     {
@@ -4685,10 +4752,14 @@
       "mechanism": "MECH:M10",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/crm/crm-duplicate.util.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "A5, the Release 0 case that pins a `+1 868 555 0100` create to that spelling: Approve the amendment, so numbers typed with `+` are also stored in E.164; the r0_"
     },
     {
@@ -4773,10 +4844,15 @@
       "mechanism": "MECH:M05",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/e2e/journeys/i-today.spec.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/web/e2e/journeys/i-today.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "e2e_journey",
       "notes": "O5, journey C4's doors: Confirmed: built by SWP-CONTACT-DETAIL, TODAY-4BLOCK and SWP-INV-DETAIL; the journey stays strict. (`c4doors`)"
     },
     {
@@ -4785,10 +4861,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/app/book/[slug]/product/[productId]/page.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/web/src/app/book/[slug]/product/[productId]/__tests__/product-page-gate.test.tsx",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "O6, \"Refer / Link\" in v1: Confirmed: hidden. (`referlinkhide`)"
     },
     {
@@ -4797,10 +4878,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/crm/crm-duplicate.util.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "O7, a local number in the import preview: Confirmed: read under the business country. (`importlocalnumber`)"
     },
     {
@@ -5765,10 +5850,14 @@
       "mechanism": "MECH:M04",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/lib/key-inbox/channels.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Web form and lead form submissions sit under All on the contact Timeline, not under Email (owner ruling 2026-11-25, in session): a form is not an email the cust"
     },
     {
@@ -5883,10 +5972,14 @@
       "mechanism": "MECH:M07",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/app/app/crm/pipeline/contacts-database.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "On the Customers page the Favorites strip and the duplicate-contacts banner stay above the search, as at base (owner ruling 2026-11-26, answering owner question"
     },
     {
@@ -5895,10 +5988,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/app/app/crm/contacts/[contactId]/__tests__/contact-header-plain-status.test.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/web/src/app/app/crm/contacts/[contactId]/__tests__/contact-header-plain-status.test.tsx",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "A contact with status CLIENT reads \"Client\" on screen (owner ruling 2026-11-26, answering owner question 59). (`clientlabel`)"
     },
     {
@@ -5907,10 +6005,14 @@
       "mechanism": "MECH:M03",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/hooks/use-key-enabled.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "A browser tab reads the KEY_DISABLED switch once and keeps the answer until reload; no re-check on focus, timer or refusal (owner ruling 2026-11-26, answering o"
     },
     {
@@ -5934,10 +6036,15 @@
       "mechanism": "MECH:M03",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/app/app/settings/team/page.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/web/src/app/app/settings/team/__tests__/team-page-states.test.tsx",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "The Team page's role presets stay as built: Front desk is bookings write and CRM read; Bookkeeper is revenue read and expenses read (owner ruling 2026-11-26, an"
     },
     {
@@ -6028,10 +6135,14 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/conversion/referral-reward.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Customer-referral privacy (owner question 42, owner, 2026-11-27 ~02:30 UTC (relayed 02:58), answering the WEDGE-HIDE-STORE worker's questions in session `sessio"
     },
     {
@@ -6040,10 +6151,15 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/e2e/journeys/b-catalog.spec.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/web/e2e/journeys/b-catalog.spec.ts",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "e2e_journey",
       "notes": "Journey B1 product fields (owner question 54, owner, 2026-11-27 ~02:30 UTC (relayed 02:58), answering the WEDGE-HIDE-STORE worker's questions in session `sessio"
     },
     {
@@ -6413,10 +6529,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/app/book/[slug]/product/[productId]/page.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/web/src/app/book/[slug]/__tests__/booking-reuse-divergence.test.tsx",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Storefront trust-copy clipping, `;` and `:` (owner, 2026-11-28 ~12:20 UTC, \"All recommended please go ahead\" in the orchestrator session `session_017o9EBfFipLMD"
     },
     {
@@ -6449,10 +6570,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/app/book/[slug]/product/[productId]/page.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/web/src/app/book/[slug]/product/[productId]/__tests__/product-page-gate.test.tsx",
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Storefront item badges (owner, 2026-11-28 ~15:20 UTC, \"Let the owner choose\" in the orchestrator session `session_017o9EBfFipLMDKriFTiae7Y`, answering board row"
     },
     {
@@ -6793,10 +6919,14 @@
       "mechanism": "MECH:M11",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/web/src/components/key/chat/key-live-voice.tsx"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave4-product-rulings.spec.ts"
+      ],
+      "verificationKind": "unit_contract",
       "notes": "Voice is hidden in v1 until the IA-012 fixes land (owner, 2026-11-30, \"yes to all\" in reply to the Claude lane's recommendation)."
     },
     {
