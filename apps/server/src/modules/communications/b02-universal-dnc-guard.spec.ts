@@ -7,7 +7,7 @@ import {
   CONTACT_DO_NOT_CONTACT_CODE,
   DNC_LOOKUP_FAILED_CODE,
   evaluateOutboundContactEligibility,
-} from './outbound-dnc-guard';
+} from '../../core/communications/outbound-dnc-guard';
 import { AiMessageSenderService } from '../ai/ai-message-sender.service';
 import { KeyInboxReplySenderService } from '../key-inbox/key-inbox-reply-sender.service';
 

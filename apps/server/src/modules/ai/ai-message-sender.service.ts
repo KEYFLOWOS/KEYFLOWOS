@@ -7,7 +7,7 @@ import { TimelineService } from '../timeline/timeline.service';
 import {
   evaluateOutboundContactEligibility,
   type DncGuardDbClient,
-} from '../communications/outbound-dnc-guard';
+} from '../../core/communications/outbound-dnc-guard';
 
 /**
  * D-82 (2026-11-09): business email to a contact leaves only from the

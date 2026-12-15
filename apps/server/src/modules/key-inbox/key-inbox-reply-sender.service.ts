@@ -7,7 +7,7 @@ import { KEY_INBOX_CHANNELS, KEY_INBOX_SEND_STATUSES } from './key-inbox.constan
 import {
   evaluateOutboundContactEligibility,
   type DncGuardDbClient,
-} from '../communications/outbound-dnc-guard';
+} from '../../core/communications/outbound-dnc-guard';
 
 export type SendReplyStatus = 'DRAFT' | 'QUEUED' | 'SENT' | 'FAILED' | 'NOT_SUPPORTED';
 
