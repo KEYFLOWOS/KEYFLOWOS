@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L215",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3061.00-L215r2.json",
+  "sha256": "b970e3cb824f6692536d763178f493cc2c376466713c1f7dd0e6dc4cb5115c0d"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b904f917a9e9e5f9df3238c690ba49d659126169dbdfebc7a903408046955a1f"
+ },
+ "result": "PASS",
+ "checked": "Hashes verified. Diffed r2 against r1 by script: every changed field maps to a revision.changes line, r1Payload sha matches, statuses and followUps unchanged. lean_check LEAN_OK and lane_check LANE_OK run from /home/claude/repo/atlas/tools; all cites resolve at fe0e6a6091; every siblingCheck search reproduces exactly at 66808a4ecca3; new absolute words scanned. 11-3061.00: the three late siblings (L173r2 18014, L179r2 9239, L194r3 5603) are named with a true reason (rated on the assigning and scheduling half, confirmed in their rows); five partial-row siblingCheck entries added (L054 7232, L006 13146, L010 23171, L068 15605, L138r2 19381, L137r2 11381 statuses and reasons confirmed); other late siblings (L200r2, L174, L207r2, L209, L191r2, L197r2) correctly explained; Archived and 'including' wording fixed.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All prior findings fixed; no new wrong fact or absolute found.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "priorReview": {
+   "file": "REVIEW-11-3061.00-L215-reviewer-sonnet-L215.json",
+   "sha256": "8d951d0bc2b28799e63288dd005d733231f43a35a0b152396176a3e9a0187d6f",
+   "result": "PASS",
+   "note": "three minor findings (sibling reason, partial-row siblingCheck, list wording), all addressed in r2"
+  }
+ }
+}

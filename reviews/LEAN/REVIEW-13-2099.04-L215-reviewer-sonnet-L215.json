@@ -1,0 +1,43 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L215",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2099.04-L215.json",
+  "sha256": "73505cf234bb91647ede0b0de74356ccbb540108e2e500b5078594ce79cd4836"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b904f917a9e9e5f9df3238c690ba49d659126169dbdfebc7a903408046955a1f"
+ },
+ "result": "HOLD",
+ "checked": "13-2099.04 Fraud Examiners, Investigators and Analysts: payload hash verified, lean_check and lane_check; O*NET facts re-derived by script (23 tasks with Core and Supplemental split, IM values and rows, ranks, 28 software rows, 15 Hot, 6 In Demand, 19 elements, description line 110, reported titles 881-890); 109 cites resolved at fe0e6a6091 and the load-bearing ones read, centred on the Team Activity tab, the activity route and its offset and userId parameters, the Accountant ZIP and audit-log.csv, the per-contact Audit panel and D-277, the finance intelligence detectors and action panel, Gmail send, calendar dialog, upload allow-list, document read routes, CRM view-all defaults and the PR #642 refund and discount tiers; fraud, investigat, whistle, subpoena, case-file and testify term counts reproduced; 24 siblingCheck searches rerun and the audit and investigation siblings (13-1041.01, 13-1041.03, 13-1041.04, 13-2011) compared; approvals, roleAccess (generator holders have operations write), empty ownedEvents and UNVERIFIED T and T and licensing checked; the Activity tab claims and the D-277 wording verified for FU-ATLAS-ACTIVITY-LOG-SEARCH.",
+ "followUpVerdicts": "FU-ATLAS-SUPPLIER-CLAIM: new and accurate. Searched WORK-LEDGER.json at fe0e6a6091 (106 in_flight, 361 follow_ups, 171 owner_queue, counts reproduced) and all 359 followups*.json under /home/user/work/lean-L*/ for supplier/vendor claim, debit/credit note, supplier credit, short delivery, overcharge and return-to-supplier: no row covers it; the nearest drafts (L031 amendment of FU-ATLAS-RETURN-RESTOCK, L023 FU-ATLAS-SUPPLIER-BILL-DETAIL, L092 FU-ATLAS-CORE-EXCHANGE core credit) are named or distinct, and the new row correctly extends them to cases with no returned item. The term counts (0 lines each for debit.?note, vendor.?credit, supplier.?credit, supplier.?claim) reproduce on the pin. FU-ATLAS-ACTIVITY-LOG-SEARCH: new and accurate. The Team Activity tab asks for limit=50 and a module only (team/page.tsx:833-843), filters by module only (684-760), has no member or date control, no paging and no export; the route takes limit, offset, module and userId (identity.controller.ts:1364-1379; identity.service.ts:1566-1580), no date; audit-log.csv for a period exists in the Accountant ZIP at revenue read (accountant-export.service.ts:184-185, 517-527). D-277 at BUILD-MAP-001.md:1283 does retire the per-contact Audit log, and FU-CONTACT-PANEL-PRUNE-DELETE is at WORK-LEDGER.json:7190. Only overlap (L059 LOSS-EXCEPTION-REPORT, L057 sign-in security point 4) is named and excluded.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute product claim in the 16057 row: 'The fixed checks the product runs do not make it partial: ... they test expenses alone.' The finance intelligence service the same row cites (apps/server/src/modules/finance/finance-intelligence.service.ts:697-725) runs eight fixed detections, not one: CASHFLOW_RISK (:303), SLOW_PAYER (:368, invoices), MARGIN_DECLINE (:426), OVERSPENDING (:511), MISSING_RECEIPT (:567), UNCATEGORISED (:599), TAX_RESERVE_GAP (:658) and DUPLICATE_EXPENSE (:697); the finance action panel the row cites (apps/web/src/app/app/finance/_intel-panel.tsx:186-189) labels several of them (Upload receipt, Categorise, Reconcile, Move to reserve). Six are not duplicate or receipt checks and three do not read expenses at all. Row 16050 ('the detection checks are the fixed ones of row 16057') and productGapsNote repeat the narrower picture. The status (missing) is unaffected, because none of these is a test the examiner defines.",
+   "fix": "Reword to: the product's own scan runs eight fixed checks (cash flow risk, slow payers, margin decline, overspending, missing receipts, uncategorised expenses, tax reserve gap, duplicate expense) that the business cannot define or tune, which are not the examiner's analysis; keep them as context and rated missing. Adjust the 16050 and productGapsNote sentences to match."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16054 (and 16051) say the Activity tab shows 'each row naming the member, module, action, title and time'. The tab renders the member's name, title, optional detail, module and a relative time; the action key is stored (TeamActivityLog.action) but not shown (team/page.tsx:735-760).",
+   "fix": "Say the rows store member, module, action, title and time, and the tab shows the member, title, detail, module and time."
+  },
+  {
+   "severity": "minor",
+   "text": "The status list 'Draft, In Review or Approved' (rows 16053, 16054, 16046, 16050, 16052 and records[3]) omits Archived (apps/web/src/app/app/documents/[instanceId]/page.tsx:909-912) and is not marked 'including'.",
+   "fix": "Write 'including Draft, In Review and Approved' or add Archived."
+  },
+  {
+   "severity": "minor",
+   "text": "siblingCheck rows are reproduced exactly, and the late (A187 and after) departures are explained in their rows, except that the 16051 row justifies departing from missing siblings by 'documents it names include the business's own records', which fits L172 row 12893 and L201r2 row 8930 but not L208r3 row 20239 (23-1022.00, Conduct hearings to obtain evidence), which the pattern also finds.",
+   "fix": "Add one clause saying L208r3 row 20239 is a judicial hearing act, not gathering the business's own records."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 23 tasks (task_statements.csv:2180-2202; 20 Core, Supplemental ids 16039, 16042, 16040), importances, row numbers (task_ratings.csv every ninth line 18378-18576), Core-first order and 'above N' ranks, 28 software rows (6014-6041), 15 Hot, 6 In Demand, 19 elements with their counts, all 8 tool rows, occupation_data.csv:110 and sample_of_reported_titles.csv:881-890 (883 is Certified Fraud Examiner) against the pinned CSVs by script. Statuses: 23 rows, 0 covered, 5 partial (16053, 16054, 16046, 16051, 16050), 18 missing, as expected; Evidence, Governance and risks, Helpdesk, KEY inbox and the message intake inbox are cited as deferred (v1-modules.ts:585-611, 189-208, 806-811) and none counts. All 109 distinct cites exist at fe0e6a6091; I read the load-bearing ones: Activity tab (limit 50, module only, no date, no export, route takes offset and userId), Accountant ZIP at revenue read with audit-log.csv read page by page, AuditTabPanel found only in its own file, D-277 at BUILD-MAP-001.md:1283, FU-CONTACT-PANEL-PRUNE-DELETE at WORK-LEDGER.json:7190, the PR #642 tiers (refund above 500 needs tier 3, discount above 20% tier 2), the Non-PHI change at the pin (stored STANDARD no longer overrides a Non-PHI archetype; failed lookup fails closed; the dossier makes no claim about it), Gmail send DTO has to, subject and htmlBody only (no attachment), calendar dialog fields, Mark done, ContactTask fields, Incident Report Template at taxonomy:282, upload allow-list (types named 'among other types', upload list marked not complete; the only contact-media write is an API route no page calls), documents read routes with no module scope, crm default viewAll for read and write, 'Only their book' (team/page.tsx:615), Membership and StaffMember have no contact. The term counts reproduce exactly (fraud 4 lines in 4 files, investigat 19 in 13, whistle 3 in 2, subpoena, case.?file and testif 0). ownedEvents is empty with a note; no law, regulator or licence is named; no example names a person or a case. The 24 siblingCheck searches reproduce exactly at 66808a4ecca3 and at the newer ea789b779ae5, and the ratings agree with 13-1041.03 (L193r2), 13-1041.04 (L172), 13-1041.01 (L186r2) and 13-2011 (L032r2) on like tasks.",
+   "fix": "none"
+  }
+ ]
+}

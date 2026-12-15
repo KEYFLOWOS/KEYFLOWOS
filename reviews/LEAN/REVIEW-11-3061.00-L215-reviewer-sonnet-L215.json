@@ -1,0 +1,38 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L215",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3061.00-L215.json",
+  "sha256": "116d6253c57d4f2c7e25181ae7d2ec9e44ae72fbd199ab777c029bae247a0b62"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b904f917a9e9e5f9df3238c690ba49d659126169dbdfebc7a903408046955a1f"
+ },
+ "result": "PASS",
+ "checked": "11-3061.00 Purchasing Managers: payload hash verified, lean_check and lane_check; all O*NET facts re-derived by script from the pinned CSVs (tasks, IM values and rows, ranks, 34 software rows, Hot/In Demand/element counts, description and reported-title rows); 130 cites resolved at fe0e6a6091 and about 70 read, centred on Purchase Order and General approval filing levels, the document generator door, stock and bill routes, the Inventory tabs and plan limits, the hidden-module deferrals of Procurement and Suppliers and their NAV treatment; term-search, caller-search and WORK-LEDGER counts reproduced; 13 siblingCheck searches rerun against the certified payloads; sibling rows of 13-1023, 13-1022, 11-3071.04 and 43-3061 compared with the dossier's partial and missing ratings; roleAccess, approvals (PR #642 tiers), ownedEvents and licensing checked.",
+ "followUpVerdicts": "FU-ATLAS-SUPPLIER-CLAIM: new and accurate. Searched WORK-LEDGER.json at fe0e6a6091 (106 in_flight, 361 follow_ups, 171 owner_queue, counts reproduced) and all 359 followups*.json under /home/user/work/lean-L*/ for supplier/vendor claim, debit/credit note, supplier credit, short delivery, overcharge and return-to-supplier: no row covers it; the nearest drafts (L031 amendment of FU-ATLAS-RETURN-RESTOCK, L023 FU-ATLAS-SUPPLIER-BILL-DETAIL, L092 FU-ATLAS-CORE-EXCHANGE core credit) are named or distinct, and the new row correctly extends them to cases with no returned item. The term counts (0 lines each for debit.?note, vendor.?credit, supplier.?credit, supplier.?claim) reproduce on the pin. FU-ATLAS-ACTIVITY-LOG-SEARCH: new and accurate. The Team Activity tab asks for limit=50 and a module only (team/page.tsx:833-843), filters by module only (684-760), has no member or date control, no paging and no export; the route takes limit, offset, module and userId (identity.controller.ts:1364-1379; identity.service.ts:1566-1580), no date; audit-log.csv for a period exists in the Accountant ZIP at revenue read (accountant-export.service.ts:184-185, 517-527). D-277 at BUILD-MAP-001.md:1283 does retire the per-contact Audit log, and FU-CONTACT-PANEL-PRUNE-DELETE is at WORK-LEDGER.json:7190. Only overlap (L059 LOSS-EXCEPTION-REPORT, L057 sign-in security point 4) is named and excluded.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 1032 (and the productGapsNote) says the older certified partial supervising rows were 'certified before the rating rule', but its own siblingCheck lists three certified after it that are also partial for directing or supervising staff: L173r2 row 18014 (A188), L179r2 row 9239 (A194) and L194r3 row 5603 (A210). The missing status matches the batch's expected counts, and the other 54 departures are older, but the stated reason is not true for these three.",
+   "fix": "Name L173r2 18014, L179r2 9239 and L194r3 5603 in row 1032 as later certified partial rows that this row departs from, and say why (the task names directing staff, not keeping a record), instead of 'before the rating rule'."
+  },
+  {
+   "severity": "minor",
+   "text": "siblingCheck has 13 entries, one per missing row; the five partial rows (1027, 1033, 1022, 1020, 1034) have none, whereas the 13-2099.04 dossier checks its partial rows. The brief asks for every certified sibling with a different status. A script search for 'bid' over the certified payloads finds L054 row 7232 (11-9141.00, Solicit and analyze bids from contractors, certified missing) while row 1033 is partial and names only partial bid siblings (L023r2 row 2548, L177r2 row 22539); the task differs (solicit and analyze, not prepare an award paper), but the row should say so.",
+   "fix": "Add siblingCheck entries for the five partial rows (or state that the stated search finds none) and name L054 row 7232 in row 1033's reasoning."
+  },
+  {
+   "severity": "minor",
+   "text": "Lists written without 'including' that are not complete: documents can be marked 'Draft, In Review or Approved' in rows 1027, 1033, 1022, 1034 and others, but the status dropdown also has Archived (apps/web/src/app/app/documents/[instanceId]/page.tsx:909-912); records[2] lists a supplier bill's fields (vendor, amount, category, due date) and row 1020 lists a stock movement's fields without 'including' (Expense, schema.prisma:4932-4962, has many more; StockMovement 5866-5880 also holds warehouse, product and reference).",
+   "fix": "Write 'Draft, In Review, Approved or Archived' (or 'including Draft, In Review and Approved') and add 'including' to those two field lists."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: lean_check LEAN_OK; all 18 tasks (task_statements.csv:450-467, all Core), every importance and both row numbers, the 'above N' ranks, IM rows every ninth line 3609-3762, 34 software rows (1307-1340), 12 Hot, 6 In Demand (named correctly), 17 elements and their counts, all 8 tool rows, occupation_data.csv:24 and sample_of_reported_titles.csv:181-190 against the pinned CSVs by script. Statuses: 18 rows, 0 covered, 5 partial (1027, 1033, 1022, 1020, 1034), 13 missing, as expected; no row counts Procurement, Suppliers, Contracts, Expense budgets, Fixed assets or Market strategy as coverage; each deferred module cite (v1-modules.ts:658-686, 559-569, 279-287, 306-313, 612-622) is right. All 130 distinct path:line cites exist within their files at fe0e6a6091 (origin/main is still fe0e6a6091); I read about 70 of them, including documents.controller.ts:21 (operations write), approval-request.service.ts:15-25 and 105-121 (nine-type map), approval.controller.ts:134-135, the Approvals form (approvals/page.tsx:146-154, 383-398), reject sends no reason ([id]/page.tsx:134-146), nav-config 219-223, 245-250, 279-282, 338, use-app-layout.ts:218-226, plans.ts:357/405 (Free 0 warehouses, Flow 3, enforced by RequirePlanLimit('warehouses')), marketplace.controller.ts movements/adjust/export routes, six reason codes, bills.controller.ts, expenses.dto.ts:3-8, nine custom-field types, policy-engine.ts 174/183/212/221 and commerce-policy-authority.ts:113-126 (the PR #642 tiers: refund above 500 needs tier 3, discount above 20% tier 2). The author's term counts reproduce exactly on the pin (3,277 files; requisition 1, surplus 1, all others 0), as do the recommendReplenishment and upsertExpenseBudget caller searches. ownedEvents 'bill.' has real emitters (expenses.service.ts:692, 894). Every role that uses the document generator holds operations write plus settings read. Licensing and the T and T note are UNVERIFIED and name no law, regulator or licence; no example names a person or a company. The 13 sibling searches reproduce exactly (every differing list matches by script over the latest certified payload per occupation at atlas-coordination 66808a4ecca3, and is unchanged at the newer ea789b779ae5); notes.certifiedBatches (249) matches the payloads the ledgers certify; every L-row cited in the 18 gap rows (128 references) exists and the cited statuses are right.",
+   "fix": "none"
+  }
+ ]
+}

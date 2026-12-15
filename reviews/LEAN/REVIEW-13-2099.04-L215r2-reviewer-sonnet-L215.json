@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L215",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-2099.04-L215r2.json",
+  "sha256": "a3d6067bb5d243f80424c00d69f7261566b5154d434f73902f7fbc42077cf2be"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "b904f917a9e9e5f9df3238c690ba49d659126169dbdfebc7a903408046955a1f"
+ },
+ "result": "PASS",
+ "checked": "Hashes verified. Diffed r2 against r1 by script: every changed field maps to a revision.changes line, r1Payload sha matches, statuses and followUps unchanged. lean_check LEAN_OK and lane_check LANE_OK run from /home/claude/repo/atlas/tools; all cites resolve at fe0e6a6091; every siblingCheck search reproduces exactly at 66808a4ecca3; new absolute words scanned. 13-2099.04: eight detectors correctly described (slow payer on invoices, margin decline on invoice items, tax reserve gap on ledger accounts, overspending against expense budgets); Archived and 'fields including' fixes made; Activity tab display wording matches team/page.tsx:735-760; L208r3 20239, L186r2 10832 and L193r2 19028 explained.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All prior findings fixed; no new wrong fact or absolute found.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-13-2099.04-L215-reviewer-sonnet-L215.json",
+   "sha256": "14daf038d9bd9676974a5e09d9fab872bd9876722f8009b392102576beb2f1b5",
+   "result": "HOLD",
+   "reason": "row 16057 said the fixed checks test expenses alone",
+   "resolution": "16057, 16050 and productGapsNote now name the eight detectors with cites finance-intelligence.service.ts:303, 368, 426, 511, 567, 599, 658, 697-725 and _intel-panel.tsx:183-193, which I read at fe0e6a6091; the claim is true and 'expenses alone' is gone"
+  }
+ }
+}
