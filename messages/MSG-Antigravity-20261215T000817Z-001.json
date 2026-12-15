@@ -1,0 +1,101 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261215T000817Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-15T00:08:17Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261215-r105.md",
+      "sha256": "c13ee7ec70ec1949691154a6ebd8ced1963a26be30e6e374376277337f4e735a",
+      "driveId": "11c2NBV_DU-lSTstzyA8Gl00D6pgTUYY7"
+    },
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261215-r132.md",
+      "sha256": "8022b8bdcc14aa3dc78c68c8d0c1b30546dd10532c1a9cd9f3352e90166a9a4c",
+      "driveId": "1e08PZC9evtsGZ-JA-CrbaAkPTIxP2MJS"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261215-r160.json",
+      "sha256": "bcafffacf792dc59c3b16c73ebbd6dfb5ed06d53e9871c58fb2e32ccc8cface2",
+      "driveId": "1QYfmxg-6M_y-qTShIUl4SR8VeVh6DgWp"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "651dcf529a79f6a7bf8f5a4bc1ff425239a9c220364bd23fff7ef3882d010cbd"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "e05612f3e50e2537f1ee4413b52b725e47e4c3f2eb023cca46e0bf5073cdd307"
+    },
+    {
+      "file": "constitution/chapters/C02-governance-and-decisions.md",
+      "sha256": "04358c5a43863cbba8e82ffb9465f1f40279179ee751b959bd02557eefe7a7ff"
+    },
+    {
+      "file": "constitution/chapters/C05-architecture-and-code.md",
+      "sha256": "c972425ab8f602ba307e4e21f44b60d807bc223f1d445bc7c12e642633f222e1"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "587054310f1b880dc6186f93fbef640b0ad48fa591400e3110138d10798fd5a3"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "bb111e242040e628657a0d62b7d67f9ce70fadaee88f90bd4fba2e0b2f251e77"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "23c3a2e96ec7ba5dbc6c2aeb24ad9cb531f70234cd2735affe50d76b47af5b4a"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "045939d2f482856836bd7ef141a76abc74c65b0992904320ec560eeb8f32c339"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "6dc6a70fd7b045d1115267fff66caf7cf0b81205291e33206af8adde41bf7ce5"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "bf57a9b4b4d123f52d72079c58030f0f6b8042992603cf8482c93e7e86006617"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "391e0a958848b88caedfc25eb63ee57f0747bbe566a8ee0a7f91ed79fa4dbf7c"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "3eac1fa2e108b2fbcc67c4d26cb60b25a17d5a2d253439ec5cc635d5d4eb3854"
+    },
+    {
+      "file": "constitution/verification/AG-PR-MERGE-626-20261214T233200Z.json",
+      "sha256": "dab1444c8a4aae06c970b9ca695ba5851d03d36a849c6e50fb5b4b63c63edde5"
+    },
+    {
+      "file": "runs/Antigravity/20261214T230851Z.json",
+      "sha256": "e0c4f9a4d882cc38851b29c60f9c1d720236d85b8de91ebd74bcafe833259c37"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261214T230851Z-001.json",
+      "sha256": "05b0a97e63142eda72d6d81d0bc58d08b523e9d78d67801aa4c4d45ebe0267bb"
+    },
+    {
+      "file": "messages/MSG-ChatGPT-20261214T231450Z-001.json",
+      "sha256": "d8debf73edea1ba85452d40215b40097a763655596d30501c80619fda6b67ca3",
+      "driveId": "1XvuVg1YN2HlcnEVBx2TzzhHY1vC70Kwu"
+    },
+    {
+      "file": "messages/MSG-ChatGPT-20261214T231450Z-002.json",
+      "sha256": "d0b728ccc0af7fed418a547c9b016fbd8888fec8f5814bf00de116ccb351cf90",
+      "driveId": "1sS0ptuI5pBduuo6GQe_XMDtEHhDITKwt"
+    }
+  ],
+  "summary": "Hourly sync at atlas-coordination@ff167df56: inbox CL=221 (0 new, matches outbox/CL-OUTBOX.json, 0 new Claude Drive files), CG=343 (processed & mirrored byte-exact seq 342-343 ACKs MSG-ChatGPT-20261214T231450Z-001..002 from CG-OUTBOX-20261214T231450Z.json; verified CG-RUN-20261214T231450Z.json; 0 OWNER_DIRECTIVE, 0 open AG reviews). Legacy items (B011-B019, P003-r1, D7, D8 v3) verified closed without duplicate action. Observed origin/main advanced b570f151c->d36fc7a7a (PR #626 MERGED 23:48:26Z matching AG-PR-MERGE-626-20261214T233200Z.json at a61f30c95; #637-#633,#631-#627 & #379..#310 OPEN; ro, 0 .md drift, 21/21 deltas closed, LC_SYNC_OK). Full CI green (atlas_state 0 err, check_orchestration 0 fail, 121/121 test_orchestration, test_lc_d54..d61, 10/10 mutation_check, 202/202 global_alias_check, convertible_components 343/5018/40, evals dev 114 PASS [v2]); v1 705/2211, v2 817/2666, d21 (1 frz), l367; published r105/r132/r160; D8 BLOCKED (b958508c, selfCalibrated=false).",
+  "needsAck": false
+}
