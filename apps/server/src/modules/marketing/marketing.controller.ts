@@ -176,6 +176,8 @@ export class MarketingController {
   // --- M-Wave 5: Comment/DM -> WhatsApp -> Paid TTD Closed Loop & Telemetry ---
 
   @Get('viral/triggers/rules')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
   async listTriggerRules(@Param('businessId') businessId: string) {
     return this.conversionLoop.listTriggerRules(businessId);
   }
@@ -211,6 +213,8 @@ export class MarketingController {
   }
 
   @Get('viral/telemetry/overview')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
   async getViralTelemetryOverview(@Param('businessId') businessId: string) {
     return this.conversionLoop.getViralTelemetryOverview(businessId);
   }

@@ -5,12 +5,20 @@ import { TrendRadarService } from './trend-radar.service';
 import { MetaSocialIngestionService } from '../social/meta-social-ingestion.service';
 
 function createLoopMocks() {
-  const kvStore = new Map<string, any>();
+  const kvStore = new Map<string, Record<string, unknown>>();
+
+  interface IdemWhereArgs {
+    where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+  }
+  interface IdemUpsertArgs extends IdemWhereArgs {
+    create: Record<string, unknown>;
+    update: Record<string, unknown>;
+  }
 
   const prisma = {
     client: {
       business: {
-        findFirst: vi.fn(async ({ where }: any) => {
+        findFirst: vi.fn(async ({ where }: { where: { id: string } }) => {
           if (where.id === 'biz_clinic') {
             return {
               id: 'biz_clinic',
@@ -39,11 +47,11 @@ function createLoopMocks() {
       seoKeyword: { findMany: vi.fn(async () => []) },
       socialEngagement: { create: vi.fn(async () => ({ id: 'eng_1' })) },
       idempotencyKey: {
-        findUnique: vi.fn(async ({ where }: any) => {
+        findUnique: vi.fn(async ({ where }: IdemWhereArgs) => {
           const key = `${where.businessId_idempotencyKey.businessId}::${where.businessId_idempotencyKey.idempotencyKey}`;
           return kvStore.get(key) ?? null;
         }),
-        upsert: vi.fn(async ({ where, create, update }: any) => {
+        upsert: vi.fn(async ({ where, create, update }: IdemUpsertArgs) => {
           const key = `${where.businessId_idempotencyKey.businessId}::${where.businessId_idempotencyKey.idempotencyKey}`;
           const next = kvStore.has(key) ? { ...kvStore.get(key), ...update } : { ...create };
           kvStore.set(key, next);
@@ -53,9 +61,9 @@ function createLoopMocks() {
     },
   };
 
-  const bandit = new GrowthBanditService(prisma as any);
-  const trendRadar = new TrendRadarService(prisma as any, bandit);
-  const service = new ViralConversionLoopService(prisma as any, bandit, trendRadar);
+  const bandit = new GrowthBanditService(prisma as never);
+  const trendRadar = new TrendRadarService(prisma as never, bandit);
+  const service = new ViralConversionLoopService(prisma as never, bandit, trendRadar);
 
   return { prisma, bandit, trendRadar, service };
 }
@@ -211,9 +219,9 @@ describe('M-Wave 5 — ViralConversionLoopService (Comment/DM -> WhatsApp -> Pai
 
   it('bridges real Instagram Graph comment webhook from MetaSocialIngestionService via social.inbound_engagement', async () => {
     const { prisma } = createLoopMocks();
-    const emitted: Array<{ event: string; payload: any }> = [];
+    const emitted: Array<{ event: string; payload: Record<string, unknown> }> = [];
     const mockEvents = {
-      emit: vi.fn((event: string, payload: any) => {
+      emit: vi.fn((event: string, payload: Record<string, unknown>) => {
         emitted.push({ event, payload });
       }),
     };
@@ -226,10 +234,10 @@ describe('M-Wave 5 — ViralConversionLoopService (Comment/DM -> WhatsApp -> Pai
     };
 
     const meta = new MetaSocialIngestionService(
-      prisma as any,
-      keyInbox as any,
-      entityResolution as any,
-      mockEvents as any,
+      prisma as never,
+      keyInbox as never,
+      entityResolution as never,
+      mockEvents as never,
     );
 
     await meta.receiveInbound('biz_hvac', {
