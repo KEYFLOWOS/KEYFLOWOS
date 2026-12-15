@@ -1,0 +1,29 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L208",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-23-1022.00-L208r3.json",
+    "sha256": "819e61b4477a02092c2c4fe1d4908d6735a979584ae2063164139e79f9e694bf"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "33593a7df9484d68c160b81b171c7416db3898f848082be148df8c09c8945146"
+  },
+  "result": "PASS",
+  "checked": [
+    "r3 sha256 verified; r1Payload and r2Payload in revision match the real sha256 of the r1 and r2 files",
+    "script diff r3 against r2: changed paths are derivedFrom (one sentence), batch, authorSession, timing.r3Utc (added), revision (of, r, reason, r2Payload, changes), notes.holdReview (now names the r2 review, sha256 matches) and notes.priorRevision (added, equals the r2 revision exactly); all map to revision.changes, nothing else changed, no row, rating or status touched",
+    "git fetch origin: atlas-coordination now 19a78c0eb (only constitution/INGESTION-STATE.json differs from the cited 4906c411e); ledger scan: batches L172 to L205 and L207 are each certified (A187 to A221, A220 holds L205, A221 holds L207) and L206 is not, so 'certified batches run L172 to L205 and L207 (A187 to A221)' is true",
+    "no batch is called in progress: remaining 'in progress' strings occur only in revision/timing history and quoted search terms; no uncertified batch is cited as certified (derivedFrom cites only certified ledgers and says any other batch is read for precedent only)",
+    "lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools"
+  ],
+  "notes": {
+    "holdReview": {
+      "file": "REVIEW-23-1022.00-L208r2-reviewer-sonnet-L208.json",
+      "sha256": "3e8ced88571d3f55a6898db8ea5aab8cd513a7922f01e79e10b23eddc2bb22f5",
+      "result": "HOLD"
+    }
+  },
+  "findings": []
+}

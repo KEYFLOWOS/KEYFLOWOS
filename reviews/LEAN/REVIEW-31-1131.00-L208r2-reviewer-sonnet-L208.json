@@ -1,0 +1,35 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L208",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-31-1131.00-L208r2.json",
+    "sha256": "2eeeebc0178772325b331f7b32e0ab2f487fc6621bd70ab38c7b4b7977d4eb85"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "33593a7df9484d68c160b81b171c7416db3898f848082be148df8c09c8945146"
+  },
+  "result": "HOLD",
+  "checked": [
+    "r2 sha256 and r1Payload sha256 verified; lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools",
+    "script diff r2 against r1: every changed path maps to a revision.changes entry, nothing unlisted changed",
+    "r1 minors fixed: HB-MED-LIVE-DECISION scope, D-396(5) attribution, bookings.controller.ts 204-207 and 161-167, team/page.tsx :157 and range :153-159 (153 opens the preset, 157 is the crm read, 159 closes it)",
+    "row 19334 now names invoice due-soon and overdue reminders (flow.listener.ts:103-105 cron, 210-229 overdue handler, 687 due-soon send), the 42-day rebook reminder and ContactTask.remindAt; cites read at a5c478be0d; no new absolute added",
+    "ledger scan: L205 is certified at A220 (CL-LEAN-20261214-A220-r1.json, 29-2032.00 and 15-1299.08); L204 certified at A219"
+  ],
+  "notes": {
+    "holdReview": {
+      "file": "REVIEW-31-1131.00-L208-reviewer-sonnet-L208.json",
+      "sha256": "2d38d990b2ae1b4945c1e8de39e9b23016b09dfcd78c8fd004434a65cad91a2a",
+      "result": "HOLD"
+    }
+  },
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "derivedFrom (and the revision note) says batches L205 to L207 are in progress. L205 is certified at ledger A220 (CL-LEAN-20261214-A220-r1.json, recorded 2026-12-15T16:18:31Z). Calling a certified batch in progress is a hold.",
+      "fix": "Say L205 is certified (A220) and name only the uncertified batches as in progress, re-checking the ledger before the file is cut; for example 'L206 and L207' if still uncertified."
+    }
+  ]
+}

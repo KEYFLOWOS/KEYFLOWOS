@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L208",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-1131.00-L208.json",
+  "sha256": "a8d334c6f6d59f5233809c87b1cab09dd1b2975046041a17a7323d9b5e966384"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "33593a7df9484d68c160b81b171c7416db3898f848082be148df8c09c8945146"
+ },
+ "result": "HOLD",
+ "checked": "31-1131.00 Nursing Assistants, tier B (relevance.csv:511 read: 46.1, B). Payload hash matched a8d334c6...; lean_check LEAN_OK and lane_check LANE_OK re-run from /home/claude/repo/atlas/tools. O*NET by script against the pinned CSVs: 33 tasks (task_statements.csv:10062-10094, 26 Core and 7 Supplemental), every Task ID, statement, type, IM value and both row numbers; row order (Core first, IM descending, ties in file order); all 33 'above N' ranks recomputed; 297 rating rows, IM rows every ninth line 87588-87876; 18 software rows 24409-24426 with element counts (8 Medical software, 10 singles), 7 Hot Technology and 0 In Demand; 6 tools rows; no emerging row; occupation_data.csv:511 and reported titles 4065-4074. Code at a5c478be0d (origin/main re-fetched, still that commit, so no cited path moved): all 159 path:line cites of both dossiers and followups.json resolved in a git archive and the load-bearing ones read (approval-request.service.ts:15-25 and 105-121, approvals/page.tsx:146-155, marketplace.controller.ts:161-166 and 531-553, marketplace.service.ts:599-604 and 3192-3195, inventory-command-center.tsx six adjustment reasons and Low Stock badge, plans.ts warehouses 0 on Free and 3 on Flow, team/page.tsx presets, nav-config.ts Inventory door, non-phi-boundary.service.ts, non-phi-guard.ts keys, crm.service.ts and crm-timeline.service.ts guard calls, healthcare-privacy.controller.ts:54-55, relationship-crm.controller.ts:107-117, v1-modules.ts gate and portal). Term searches reproduced exactly by script (apps and packages, .ts/.tsx/.prisma, spec and test paths skipped, case-insensitive, no letter or digit before the pattern): nurs, bedpan, bed.?bath, bedridden, care.?home, nursing.?home, intake.?and.?output|fluid.?intake and dietary 0 lines each; vital.?sign 1 line; allerg 6 lines in 2 files; caregiver 63 lines in 5 files with the 44/9/8/1/1 split; assertPayloadAllowed call sites; apps/web/src 0 lines for caregiver, healthcare-privacy, privacy/tier, privacyTier; linkCaregiverRelationship one caller. Onboarding matcher replayed: all six nursing-home phrases fall back to Consulting. Non-PHI sentences checked against NPHI_lesson.txt and the code: two ways the guard switches on, what it covers (tags, custom values, source detail, notes), what it does not (Booking.notes), strict tier set only by an API route; none says 'only after a pack is activated'. LC-D57 engines not counted anywhere. Rating: counts 33 rows, 0 covered, 1 partial (19338), 32 missing reproduced; the 'record'/'document' reverse check reproduced (19327, 19324, 19333, 19332, 19348); every clinical record row missing under D-395/D-396(1)/OQ-A2-03; 23 certified precedent rows named with a status and ledger looked up by script in the certified payloads, every named status correct, and the departures from L103r2 2370-2373, 2375, L079r2 2053, L105r3 9409 each name batch, row and ledger with a reason; no task ID is shared with a certified sibling dossier; the 19338 partial matches L095r2 9522, L134r2 580 and L133r2 19230 (31-1121, 39-9021 have no certified lean dossier and 29-2061 only an older depth one, so were not comparable). Absolute-word scan by script: 152 distinct sentences with only, no, none, nothing, cannot, never, every, all, any, Act, Law, regulated; 18 sampled and checked in full (the 'only when regulatedIndustry' T&T line, 'Only their book', 'ai none' for Staff, 'no items or amount' on the approval form, 'no approval step' on discount and refund, 'Free plan allows no warehouse', 'six reasons', 'caregiver link API-only', 'strict tier set only through an API route', guard 'does not cover Booking.notes', 'Nobody uses the document generator', 'None claimed' ownedEvents with the inventory. emit lines, 'paying never grants record access', 'lot and use-by not held', 'no dedicated care-round record', 'residents never named', 'No data is called regulated', 'the reminders v1 sends are booking reminder emails'); one fails (row 19334) and one is a sentence-level hold (derivedFrom, L191). No named statute, board, licence, regulator, standard or real party, patient or company (grep); T&T note, licensing and 'regulated' wording all UNVERIFIED or negated; D-396(5)'s board is not named. Strings: all 483 checked by script for unbalanced brackets, doubled spaces and cut-off ends; none truncated. ownedEvents [] with note; roleAccess has no generator use; approval filing levels (expenses write for Purchase Order, revenue write for Quote Discount and Refund, operations write for Time Off and the decision) correct; Time Off approval blocks no bookings. followups.json reviewed with this dossier (see its verdict).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "derivedFrom ends 'batches L191 and L204 to L207 are in progress and were read for precedent only', but L191 is certified: ledgers/CL-LEAN-20261214-A207-r1.json (recorded 2026-12-15T14:12:19Z, authorBatch L191, LEAN-13-1081.02-L191r2.json and LEAN-11-3111.00-L191r2.json, both PASS) is in the ledgers the author says were read, and the reviewer brief holds on any sentence calling a certified batch 'in progress'. Nothing in the dossier relies on L191, so the fault is the sentence alone (grep of all three files: one hit for L191, in derivedFrom).",
+   "fix": "Write 'batches L204 to L207 are in progress and were read for precedent only' and drop L191 (or cite it as certified, CL-LEAN-20261214-A207-r1.json). Change nothing else."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 19334 says 'the reminders v1 sends are booking reminder emails to a booking's contact before a booking (bookings.service.ts:396-403, 446-452)'. That is a false absolute: v1 also sends automatic invoice due-soon and overdue reminders (apps/server/src/modules/flow/flow.listener.ts:105, 210-229, 663), schedules a rebook reminder 42 days after a completed booking (bookings.service.ts:87, 524-528), and a contact task carries a reminder time (ContactTask.remindAt, packages/db/prisma/schema.prisma:3305). The row's status (missing, a care act) is right; only the sentence is wrong.",
+   "fix": "Reword the reverse-check sentence, for example: 'the reminders v1 sends about a person's own appointment are booking reminder emails (bookings.service.ts:396-403, 446-452); v1 also sends invoice reminders (flow.listener.ts:210-229), a rebook reminder (bookings.service.ts:524-528) and holds a reminder time on a contact task (schema.prisma:3305); none is a reminder to take a medicine, and no medication schedule is proposed'. Change nothing else in the row."
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement calls HB-MED-LIVE-DECISION 'whether a strict-tier healthcare business may hold even non-clinical records of real clients'. The plan item (PROGRAMME-PLAN-001.json:16343-16362) asks about a strict-tier home-care business and its clients' home-visit records (name, address, time, service type, no clinical content); a residential home is not named.",
+   "fix": "Say 'the open ruling HB-MED-LIVE-DECISION asks this for a strict-tier home-care business; a residential home is not named (author judgement that it is alike)'."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says 'paying never grants record access (D-396 (5))'. D-396 (5) states it for Med Domain's payers (BUILD-MAP-001.md:1401); the same words are in plan item MD-PARTY-ROLES-DESIGN (PROGRAMME-PLAN-001.json:16716). It is not a ruling about a nursing home.",
+   "fix": "Write 'the owner's ruling for Med Domain (D-396 (5)) is that paying never grants record access; applying it to a nursing home is author judgement'."
+  },
+  {
+   "severity": "note",
+   "text": "Row 19338's 'Add Stock Record' door and the ward-cupboard transfer both need a warehouse; the dossier correctly says the Free plan allows none, and the Inventory page (apps/web/src/app/app/inventory/page.tsx:115-118) is where one is created. No fault; noted so a later reader knows the warehouse step was checked and is reachable outside the dormant /app/marketplace page (v1-modules.ts:765-777).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently and correct: every O*NET fact and count; all 23 certified precedent rows named with a status; all 17 follow-up ids named in the batch exist in the files named; every term-search count; the Non-PHI wording; the rating of all 33 rows (0 covered, 1 partial, 32 missing); no deferred module and no LC-D57 engine counted as coverage; no new follow-up is needed (see the followups verdict).",
+   "fix": "none"
+  }
+ ]
+}
