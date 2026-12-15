@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L225",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2041.00-L225.json",
+  "sha256": "1ccafc0863e0268de4ddc2f56a5318098cc22c54661e77725bc77608a31e1d10"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d256baf89b25c6bba1f988e3278bb957ac638ecc5ad41c6572762475fdd164f9"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Certified sibling partials not named with a reason, each rated partial on the same workaround (a calendar event, a contact note, an email) this dossier treats as 'context only' for a missing row. (a) Row 22545 (direct groups at rehearsals) and 22544: L079 row 22603 'Practice performances, individually or in rehearsal with other musicians, to master individual pieces of music' (27-2042.00, CL-LEAN-20261212-A094-r1.json) is partial on a rehearsal as a calendar event at bookings write plus an email to the players, the very workaround the row lists; only L079 22574, 22581 and 22590 are named. (b) Rows 22551 and 22567 (transcribe into notation) and 22560 (develop musical ideas): L144r2 row 11043 'Record dance movements and their technical aspects' and row 11036 'Develop ideas for creating dances, keeping notes and sketches to record influences' (27-2032.00, CL-LEAN-20261212-A159-r1.json) are partial on a written account in a calendar event description or contact note, and L144 is the very draft this batch amends; the dossier cites L144r2 rows 11028, 11029, 11030, 11031, 11033 and 11034 (all missing) and omits these two partials. (c) Row 22552 (audition and select performers): L091 rows 11017 'Select performers for roles or submit lists of suitable performers to producers or directors' and 11015 'Review performer information ... to decide whom to ...' (27-2012.04, CL-LEAN-20261212-A106-r1.json, partial); only 11018 and 11026 are named. (d) Row 22548 (select music to be performed): L060 row 7672 'Select, acquire, and maintain programs, music, films, and other needed materials and obtain legal clearances' (27-2012.03, CL-LEAN-20261212-A075-r1.json, partial). (e) Row 22557 (confer with producers and directors): L093r2 row 10991 'Confer with clients, editors, writers, art directors, and other interested parties regarding the nature and content' (27-1013.00, partial); only L154r2 3901 is named.",
+   "fix": "Name each in its row and in siblingCheck with a reason (for example 'rated before the rating rule on the calendar event or note around the act', or 'its task names keeping notes', as 11036 does) or re-rate for consistency; at minimum name 22603, 11043, 11036, 11017 and 7672. Ratings may stay."
+  },
+  {
+   "severity": "minor",
+   "text": "[trigger] Approval row 'Release a commissioned piece to the client' says 'the request names no file or work'. An ApprovalRequest has a free title, description and a payload Json 'the actual data being approved' (schema.prisma:10619-10623); what is true is that the v1 Approvals form sends only a type, a title, a description and approvers (apps/web/src/app/app/approvals/page.tsx:146-155) and holds no file or work reference.",
+   "fix": "Say 'the v1 form sends no file or work reference'."
+  },
+  {
+   "severity": "minor",
+   "text": "[trigger] Same pin note as the 53-1042.01 review: origin/main is now 23851495b2 (PR #651); nav-config.ts, the only cited path that changed, gains a 'My Workspace' item under Settings (lines after 279 move by one: Approvals :338 becomes :339). The dossier is pinned to aa5436312b and the cites are true as written.",
+   "fix": "Optional note in sources.product."
+  },
+  {
+   "severity": "minor",
+   "text": "The Content Delivery approval is filed at content write, but no roleAccess row lists content. The owner holds admin on every module but connect by default (team/page.tsx:123), so the claim holds, but the module is not listed with the roles that use it.",
+   "fix": "Add an Owner content write row or say the owner's default covers it."
+  },
+  {
+   "severity": "minor",
+   "text": "Approval row 'Hire extra players or a hall' and the follow-up for 22553 are fine, but followups.json CASTING-BREAKDOWN point (2) (players called, confirmed or declined, with a substitute) also overlaps L091 point (6) (call list per shoot day: who, call time, attended) and the L177 point (2) call sheet with each person's confirmation; only the L079 point (1) overlap is named.",
+   "fix": "Name L091 point (6) and the L177 call sheet as the shape point (2) builds on."
+  },
+  {
+   "severity": "note",
+   "text": "Verified independently: hashes of both payloads and followups.json match the brief; lean_check LEAN_OK and lane_check LANE_OK. 27-2041.00: all 30 tasks (27 Core, 1 Supplemental, 2 blank Task Type), importances, task_statements rows 7897-7926 and task_ratings rows (69149-69400, 252 rows), occupation_data.csv:391, 86 software rows 21540-21625 (9 elements, 77 Music or sound editing and 2 Presentation, Hot 5, In Demand 0), the 6 chosen tools, no emerging_tasks row, and every 'above N' rank reproduce by script; tasks 22572 and 22573 have no task_ratings row at all (importance null correct). Counts 0 covered, 4 partial (22553, 22556, 22565, 22571), 26 missing reproduce. relevance.csv:391 (41.5, B, 0) and lane allocation :212 verified. Product facts checked at aa5436312b: calendar events at bookings write, dialog fields and no contact, staff, assignee or attendee, event types (calendar-utils.ts:34-49) naming no rehearsal or performance, Mark done, no repeat on bookings or CalendarEvent; the upload allow-list (uploads.controller.ts:9-20: images, PDF, CSV, Excel, vCard; no audio or notation) is stated with 'including'; quote create, public accept naming the terms version, acceptedAt, in-app accept, convert to invoice; custom-field types are nine (custom-field-definition.dto.ts:3-13); the Gmail window has no attachment field and no Do Not Contact check (gmail.service.ts:981-1034); document generator, taxonomy lines 201, 206, 207, 247, status list and approvedBy per PR #648; approvals filing levels, discount above 20% needs owner or Max Approval Tier 2, refund above 500 escalates; quote.sent and quote.accepted are emitted (commerce.service.ts:2487, 2490) and /^quote\\./ is a flow bridge pattern (:76), so 'quote.' is a real prefix; 'calendar_event.' is not matched by /^calendar\\./. Statuses of the 18 distinct siblings the partial rows cite were reproduced by script (L063r3 12868, L060 7662, L177r2 22529, L163r2 7956, L176r2 9302, L192r2 22651, L002 13158, L004 4530 and the rest) with correct ledgers. The four partials are accepted: 22553 and 22571 keep a schedule, 22556 and 22565 keep a document or an assignment; the 26 missing rows are conducting, composing, arranging, notating, auditioning, conferring, recording and learning, missing under the rating rule. No law, body, registry, union or licence is named without 'not checked'; no real person or company is used as an example; no certified batch is called in progress. Absolute-word sentences were extracted by script and 30 checked; none is false.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts (checked by script against WORK-LEDGER.json at aa5436312b: 106 in_flight, 361 follow_ups, 171 owner_queue; the 'recycl, music, rehears, repertoire, scale ticket, collection round|pickup|pick-up, performing right|royalt' zero hits and the 'weigh' (OQ-RND-P-01) and 'grant' (V1-FU-LEDGER-273, OQ-E4-04) hits reproduce; and against all 375 followups*.json under lean-L*/ with L225 excluded). FU-ATLAS-PRODUCE-INTAKE amendment (53-1042.01): NEW in substance (running balance per material grade; the processor's settlement of a shipped lot against the outbound ticket; per-grade period summary); minor overlap with L137 point (4), a day list of tickets by material and customer with net totals, which the amendment does not name. FU-ATLAS-REPEAT-BOOKING amendment (53-1042.01): NEW in substance (series on set weekdays, containers at a site, an occurrence missed with a reason, the customer's pickup requests against the series); L050 already has an occurrence skipped or cancelled, which the amendment's 'missed with a reason' extends rather than repeats. FU-ATLAS-CASTING-BREAKDOWN amendment (27-2041.00): NEW in substance (concert programme with forces, seating per work, part sent to each player, works performed); point (2) players called, confirmed or declined and a substitute overlaps L079 point (1) (named, 'building on') and also L091 point (6) call list and the L177 point (2) call sheet with each person's confirmation, which it does not name. FU-ATLAS-REPERTOIRE-WORK amendment (27-2041.00): NEW; no earlier amendment exists (L175 and L176 only name the id in their search notes); point (4) correctly points at point (3) of the L221 amendment of L132 FU-ATLAS-EDITORIAL-PLAN, which exists. All 22 FU-ATLAS ids and every 'LNNN draft/amendment' attribution in both dossiers and followups.json resolve to the named batch file. No new row is drafted and none is needed beyond these four amendments.",
+   "fix": "none"
+  }
+ ],
+ "checked": "27-2041.00 only (not copied from the 53-1042.01 review): payload hash 1ccafc08 and followups hash d256baf8 verified; lean_check LEAN_OK and lane_check LANE_OK run from /home/claude/repo/atlas/tools; the 30 O*NET tasks including the two unrated ones (no task_ratings row), 252 rating rows, 86 software rows (9 elements, Hot 5, In Demand 0) and the 6 tools checked by script; relevance row and lane line read; pin aa5436312b archived and read, 61 cited paths and every line range resolved, the calendar, quote, Gmail, upload, document, approval and event cites read; the 4 partials tested and the 26 missing rows searched against the 442 certified payloads (7106 rows) by exact text, similarity and keyword with the brief's families 27-2042 (L079), 27-2011.00 and 27-4032.00 (L219), 27-2012 (L060, L091, L154, L177r2), 27-2032 (L144) and 13-1199 read in full; roleAccess (assistant has revenue none so no Gmail; owner has operations write and settings read), approvals, ownedEvents ('quote.' emitted), licensing and T&T (nothing named, UNVERIFIED) checked; the FU-ATLAS-CASTING-BREAKDOWN amendment checked against L091, L097, L176, L177, L219 and L079 and FU-ATLAS-REPERTOIRE-WORK against L144, L175, L176 and the L221 EDITORIAL-PLAN amendment."
+}

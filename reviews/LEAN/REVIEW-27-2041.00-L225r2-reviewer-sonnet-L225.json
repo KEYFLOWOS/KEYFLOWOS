@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L225",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-2041.00-L225r2.json",
+  "sha256": "8ac4dd4ea164d2e936026dbe80960677eeca8e53ac93814b5b1ed2cd4552c905"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e56f0e61ad419d8ac4414038d550314ddb33420ffbc8784a4a1af8223acfcff6"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold is fixed. L079 22603 (rows 22544 and 22545), L144r2 11043 (22551, 22567) and 11036 (22560), L091 11017 and 11015 (22552), L060r2 7672 (22548) and L093r2 10991 (22557) are named in the row text with batch, row, occupation, ledger and a reason, and appear in siblingCheck, whose 30 rows were rebuilt by pattern; row 22558 has no 22603 mention but its own siblingCheck row is present and the reason applies as for 22545, so I do not hold. All 386 differingSiblings and 44 notComparable entries across both dossiers match their ledgers by script. No rating changed: 0 covered, 4 partial (22553, 22556, 22565, 22571), 26 missing, identical to r1, and 22572 and 22573 keep importance null.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The r1 minors are fixed: the Release a commissioned piece approval now says the v1 form sends no file or work reference and the stored request has a payload field the form does not fill (approvals/page.tsx:146-155, schema.prisma:10619-10623, both read true); roleAccess gains an Owner content write row for filing a Content Delivery request (the only sections that differ from r1 besides productGaps and siblingCheck are roleAccess, approvals and approvalsNote, as listed); the email fallback cite :797-811 and nav-config :339 are correct. revision.changes attributes each change correctly and I found no unlisted change.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Delta recheck by script against the r1 payload: every productGaps status is identical (23 and 30 rows), coreDuties and all other unchanged sections are identical, and productGaps text only gained appended sentences; the only top-level changes are those listed in revision.changes (re-pin to origin/main 23851495b2, atlas-coordination 1da21c9d7, scopeStatement, siblingCheck, notes.holdReview with the r1 review hash, timing). lean_check LEAN_OK and lane_check LANE_OK. All 61 cited paths exist on the r2 pin with every line range in range (345 cites); the 13 files changed since aa5436312b touch only nav-config.ts among cited paths, and its cited lines (219, 247, 250, 279 unchanged; Approvals :339) read correctly; documents.service.ts:797-811 is the actor-email fallback to the first member; approvals/page.tsx:146-155 sends only type, title, description and steps; schema.prisma:10619-10623 shows description and payload Json. ledgers on atlas-coordination are unchanged between bb710a197 and 1da21c9d7 (222 ledgers).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts (followups-r2.json e56f0e61): the four amendments remain NEW. revision.changes is accurate: only the CASTING-BREAKDOWN draftBatch and point (2) now name the L091 point (6) call list and L177 point (2) call sheet, the PRODUCE-INTAKE point (3) names the L137 point (4) day list, and source and checkedAgainst are re-pinned to 23851495b2; no other amendment text differs from r1 (diffed by script). WORK-LEDGER.json is not among the 13 files changed between aa5436312b and 23851495b2, so the 106/361/171 counts and the zero-hit search terms stand.",
+   "fix": "none"
+  }
+ ],
+ "checked": "27-2041.00 r2 only: payload 8ac4dd4e and followups-r2 e56f0e61 hashed; the 30 rating statuses, importance nulls of 22572 and 22573, coreDuties and every unlisted section diffed against r1 and equal; roleAccess and approvals diffs read (new Owner content write row, payload wording); the siblingCheck rows 22544, 22545, 22548, 22551, 22552, 22557, 22560 and 22567 matched to the ledgers; schema payload field and the approvals form read on 23851495b2; revision.changes compared with the diff."
+}
