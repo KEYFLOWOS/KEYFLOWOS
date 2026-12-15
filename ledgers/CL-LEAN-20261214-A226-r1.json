@@ -1,0 +1,183 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A226-r1",
+  "ledgerSequence": "A226",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L211",
+  "timestampUtc": "2026-12-15T18:43:24Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L211",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1212.00",
+    "49-9041.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1212.00",
+      "title": "Information Security Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L211",
+      "authorBatch": "L211",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-15-1212.00-L211r2.json",
+        "sha256": "e9c8c962bcabfb267eb25746aa60f12d6979f1be8716289cbf06aff71a07bc91",
+        "bytes": 74030,
+        "driveFileId": "1AYfJ4WRvXEJDW9U-71z1AQE0gnQM8D75",
+        "receiptFile": "LEAN-15-1212.00-L211r2-receipt.json",
+        "receiptSha256": "36f49e16b6bf6568c3b5afaa31dfcd288b41709a2ae1cf6a818052babd9c2f42",
+        "receiptDriveFileId": "1BuwzQiBRQ2pXXWgvVlRHt3ouBkxRJ4U_"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1212.00-L211r2-reviewer-sonnet-L211.json",
+        "sha256": "cc13a753690431b0c1aa5b8a56e7c3a85529f1baca32907785c1877e27ca2cbf",
+        "branchPath": "reviews/LEAN/REVIEW-15-1212.00-L211r2-reviewer-sonnet-L211.json",
+        "driveFileId": "1KsLSH0dJypdNPOzbxhWTACNBTxQcjcMe",
+        "receiptSha256": "fc534c77e0e99ba5e7d57ff5e8f53d5bb0d8b321857df442863a8d013e6ea18f",
+        "receiptDriveFileId": "11IAvWWV2T_EUej7XqrIoASmsqtGKH9Ae",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.2, research/RP-DOSSIER-PURPOSE/relevance.csv:113), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-15-1212.00-L211.json, sha256 9de01fd5a70706dd123f33bbc5f4c7d109c678337c262610ecfde4d984e62599, by author-L211, not certified and not uploaded) was held by reviewer-sonnet-L211. Why HOLD: approvalsNote said the product's money limits do not apply to a member's decisions, false at 3259d3c613: since PR #642 a non-owner below the needed Max Approval Tier is refused a discount above 20% on a quote or invoice and a refund above 500 (commerce-policy-authority.ts, called from commerce.service.ts). Minors: journey steps 1, 3, 4 and 5 gave acts needing the owner's access to 'the analyst'; row 5314 did not name the certified partial L202r2 row 1298 and L205r2 row 14674; followups.json counted 212 lean batch folders where 211 is right; the MAINTENANCE-PLAN point (4) access review did not cross-reference L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY point (4); client systems could also be Asset Registry entries. The r2 change (revision of L211, r 2): approvalsNote states the PR #642 limits; the owner's journey steps are named as the owner's; row 5314 names L202r2 row 1298 and L205r2 row 14674 with the reason it differs; the count corrected to 211 and the L057 cross-reference added in followups-r2.json; the client-system record adds the Asset Registry entry. Both r2 dossiers state the batch status as the certified batches on atlas-coordination at 3679286b6 (CL-LEAN ledgers up to A222). Pin unchanged at KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches). No rating changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 11 tasks, all Core (task_statements.csv:2242-2252). Gaps (from the r2 dossier): 0 covered; 2 partial (5322, 5318); 9 missing (5314, 5316, 5321, 5320, 5317, 5323, 5315, 5319, 5313). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L211 and batch 'L211r2' (the r1 payload declares author-L211 and batch 'L211'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 15-1212.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (approvalsNote's false claim that the product's money limits do not apply to a member, against PR #642) and minors (the owner's journey steps; row 5314's unnamed partial siblings; the 212 count; the missing L057 cross-reference; the Asset Registry for client systems) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Reviewer on r2: the hold and minors fixed, the PR #642 wording verified at 3259d3c613; no further finding."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1212.00-L211-reviewer-sonnet-L211.json",
+          "result": "HOLD",
+          "sha256": "badbff60e67394b3bc3b97effb339a501cc6cc0ac8c76721228208859173ff3b",
+          "payloadSha256": "9de01fd5a70706dd123f33bbc5f4c7d109c678337c262610ecfde4d984e62599",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+          "branchPath": "reviews/LEAN/REVIEW-15-1212.00-L211-reviewer-sonnet-L211.json",
+          "driveFileId": "11qMChzRvFjohFVStSVml-JFFrLTUTibi",
+          "receiptSha256": "b0527ad997d2fa3c7c9d9a6bfddcbe82529cb8b1775ee941cc4f395e2cfd06bb",
+          "receiptDriveFileId": "1FwiXXu4VryGTYMnkejWddGJ9edK0mm-m"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1212.00-L211r2-reviewer-sonnet-L211.json",
+          "result": "PASS",
+          "sha256": "cc13a753690431b0c1aa5b8a56e7c3a85529f1baca32907785c1877e27ca2cbf",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+          "payloadSha256": "e9c8c962bcabfb267eb25746aa60f12d6979f1be8716289cbf06aff71a07bc91"
+        }
+      }
+    },
+    {
+      "id": "49-9041.00",
+      "title": "Industrial Machinery Mechanics",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L211",
+      "authorBatch": "L211",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-49-9041.00-L211r2.json",
+        "sha256": "a4d5a3499c3a5ba676bad626eb8b92c80deb9c2d62c0913a7387d08209be9e5c",
+        "bytes": 86994,
+        "driveFileId": "1ScYdP0lv7_40_6MOqcq_XPf0PQwF2PNg",
+        "receiptFile": "LEAN-49-9041.00-L211r2-receipt.json",
+        "receiptSha256": "865710e7b71f0b96c833c46652e284221fe947fb1c529f1d79e19f3c4043a814",
+        "receiptDriveFileId": "1RPyNIuew1AZzVox4cO6HrCpk76ylrN_B"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-49-9041.00-L211r2-reviewer-sonnet-L211.json",
+        "sha256": "325571bdd976e565ac7a58f157091c77761561b66d874c2b9f9fa59257345764",
+        "branchPath": "reviews/LEAN/REVIEW-49-9041.00-L211r2-reviewer-sonnet-L211.json",
+        "driveFileId": "1xVhORRC4meMyPAN2j5-URYdMTBBXtuRT",
+        "receiptSha256": "934211428780b252cd4147af4163d1bd9f24ed7e1cf2aa04894f1585802ed490",
+        "receiptDriveFileId": "1kJ87GPcGxcpVUQ8-sWxZZLSLijAyySrl",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 45.2, research/RP-DOSSIER-PURPOSE/relevance.csv:806), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-49-9041.00-L211.json, sha256 f06ff0d199622db8791247b024b4234274face6a5f8008f2770f0ed913ac97d2, by author-L211, not certified and not uploaded) was passed with minors by reviewer-sonnet-L211. The r2 change (revision of L211, r 2) folds in the minors: the client machine can also be an Asset Registry Equipment entry with a free-text Owner naming the client, which keeps no repair history (the shared sentence on the twelve rows 11813 to 11821 and 11825 to 11827, listed by script in the r2 revision, and the record); the journey's meter test labelled 11818 and 11821; an Owner content-write row for the Asset Registry added to roleAccess (business-assets.controller.ts:19, 37). approvalsNote takes the same PR #642 wording: since PR #642 a non-owner below the needed Max Approval Tier is refused a discount above 20% on a quote or invoice and a refund above 500 (commerce-policy-authority.ts, called from commerce.service.ts). Both r2 dossiers state the batch status as the certified batches on atlas-coordination at 3679286b6 (CL-LEAN ledgers up to A222). Pin unchanged at KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches). No rating changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 16 tasks, 15 Core and 1 Supplemental (task_statements.csv:15427-15442). Gaps (from the r2 dossier): 0 covered; 3 partial (11822, 11824, 23935); 13 missing (11815, 11814, 11820, 11813, 11817, 11816, 11819, 11818, 11821, 11823, 11825, 11827, 11826). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L211 and batch 'L211r2' (the r1 payload declares author-L211 and batch 'L211'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 49-9041.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors (the Asset Registry missing as a place to name a client's machine; journey step 2's loose 11821 label; the Owner's Asset Registry content write not listed) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: the minors fixed and the PR #642 wording true at 3259d3c613; no further finding."
+        ],
+        "priorReview": {
+          "file": "REVIEW-49-9041.00-L211-reviewer-sonnet-L211.json",
+          "result": "PASS",
+          "sha256": "6fe17c471c6074a02f742c02b227d6560f927e16ed7d50702ca47d2ec7d24de6",
+          "payloadSha256": "f06ff0d199622db8791247b024b4234274face6a5f8008f2770f0ed913ac97d2",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+          "branchPath": "reviews/LEAN/REVIEW-49-9041.00-L211-reviewer-sonnet-L211.json",
+          "driveFileId": "15os8-DQe69XUSk-MckeP469StObjyJ0E",
+          "receiptSha256": "3703b89143db83201d854fd48caa6b931cc8afa71c9b152e21e30928dda8de5e",
+          "receiptDriveFileId": "1FFO7ZdqhfA5rNbLZ2TsrCFEx-3wpMmr4",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-49-9041.00-L211r2-reviewer-sonnet-L211.json",
+          "result": "PASS",
+          "sha256": "325571bdd976e565ac7a58f157091c77761561b66d874c2b9f9fa59257345764",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+          "payloadSha256": "a4d5a3499c3a5ba676bad626eb8b92c80deb9c2d62c0913a7387d08209be9e5c"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L211-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L211; supersedes followups.json)",
+    "sha256": "135220e3f2a98aefb0ac89663bc420d672e49fe4b99bb1ce2265b68c458eb59c",
+    "driveFileId": "1HDfbTRYOPCOdDFPndVZNcru3c7yWWpMs",
+    "receiptSha256": "a3a5afe56e58b9e0c2daef36d789695610d627db39995aa2f05c8b03c9476d0c",
+    "receiptDriveFileId": "1TebSN5qKKRhDWEtF17iGAiR0p3Vqwsdy",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. TWO amendments (draft only, not filed): the research draft FU-ATLAS-MAINTENANCE-PLAN (per client system: security measures and last review, virus-protection updates, risk assessments and tests as due items, and a periodic access review cross-referencing L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY point (4)) and L003 FU-ATLAS-INCIDENT (a security violation: the user, the procedure broken, containment, the talk with the user and a repeat count); the reviewer found both new. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L211, batch L211r2) supersedes the r1 followups.json (sha256 c8e2587688eb66685df2efccd7163956366b79adf2a0c7806f9baea9a0aa6da2, not uploaded; its folder count of 212 is corrected to 211 and the L057 cross-reference added) and is recorded as LEAN-L211-followups.json; it was accepted at the r2 recheck. The r1 dossiers and r1 followups.json were neither uploaded nor certified. Cites pinned to KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:113, score 45.2, and :806, score 45.2); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All four reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "15-1212.00 is certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 HOLD, kept as notes.holdReview. 49-9041.00 is certified from r2 (PASS on a delta recheck) after an r1 PASS with minors, kept as notes.priorReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: the r1 and r2 payloads, followups.json and followups-r2.json all declare author-L211 (batch 'L211' at r1, 'L211r2' at r2), recorded as found; reviewer reviewer-sonnet-L211 (r1 and r2, claude-sonnet-5-5); recorder recorder-L211 (this session). No session is two of these.",
+    "15-1212.00: 11 tasks (all Core); 0 covered, 2 partial (5322, 5318), 9 missing; r2 corrects approvalsNote for PR #642 and names the partial siblings of row 5314, no rating changed. 49-9041.00: 16 tasks (15 Core, 1 Supplemental); 0 covered, 3 partial (11822, 11824, 23935), 13 missing; r2 folds in the minors, no rating changed. Both r2 dossiers pin the batch status to atlas-coordination 3679286b6.",
+    "This batch's pin is KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches): every product cite is path:line on that commit. Earlier batches cite a5c478be0d.",
+    "NO new draft follow-up row; TWO amendments (FU-ATLAS-MAINTENANCE-PLAN; FU-ATLAS-INCIDENT), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 15-1212.00 9de01fd5a70706dd123f33bbc5f4c7d109c678337c262610ecfde4d984e62599, 49-9041.00 f06ff0d199622db8791247b024b4234274face6a5f8008f2770f0ed913ac97d2; r1 followups.json c8e2587688eb66685df2efccd7163956366b79adf2a0c7806f9baea9a0aa6da2. Cites pinned to KEYFLOWOS 3259d3c613 (PR #642 merge; newer than the a5c478be0d pin of earlier batches). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 421,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A225-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 423
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

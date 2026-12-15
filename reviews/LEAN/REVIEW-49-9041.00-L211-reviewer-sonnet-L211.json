@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9041.00-L211.json",
+  "sha256": "f06ff0d199622db8791247b024b4234274face6a5f8008f2770f0ed913ac97d2"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c8e2587688eb66685df2efccd7163956366b79adf2a0c7806f9baea9a0aa6da2"
+ },
+ "result": "PASS",
+ "checked": "49-9041.00 Industrial Machinery Mechanics. Hashes match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: the 16 tasks (15 Core, 1 Supplemental, rows 15427-15442), exact text and ids, 16 IM rows (135432 to 135567) and importances, the 16 ranks (ties 11822/11819 at 4.05 above 7), all 15 software rows 29813-29827 with elements (4 industrial control, 11 single), Hot 6 (the six named rows) and In Demand 0, 10 reported titles 6535-6544, description row 806, emerging_tasks empty, relevance.csv:806. Product: read each cited line at git archive 3259d3c613 (bookings, calendar, CRM note/task/custom field, schema models Booking, ContactNote, ContactTask, InventoryStock, InvoiceItem, DocumentInstance, plans.ts Free/Flow/KEYFLOW limits, marketplace inventory upsert and adjust with the Manual-note rule and six reason codes, commerce.service.ts:889-897 whole-unit refusal (the brief's 888-896 shifted by one on this pin), revenue-composer.tsx:301-307 sends productId while invoices/new:201 and [id]/edit:189 do not, approval-request and bills controllers, v1-modules.ts ranges for Projects, Fixed assets, Continental ops, Procurement, Suppliers, flow-router and bridge lines for ownedEventsNote). origin/main moved to 3fb99edad; its three changed files are not cited. Reproduced by script the searches over the 3,276 files: millwright, lubric, spare parts?, cmms 0; machinery 3/3; weld 3/3 (the three named lines); work ?orders? 5 lines in 3 files; preventive/preventative maintenance 6 lines in 6 files; lock-?out|tag-?out 28 lines in 6 files (identity, admin-auth, account-lockout, auth module, auth middleware, auth-security); emit search for field_service., dispatch., technician., equipment., maintenance. 0; onboarding replay of all 9 phrases on the 12 templates reproduced (trades 'mechanic'/'contractor', cleaning 'maintenance', retail 'shop', pet_care 'cat' inside 'fabrication', fallback consulting). Ratings: 16 rows, 0 covered, 3 partial (11822, 11824, 23935), 13 missing, as expected; every named certified sibling (L130r2, L166r2, L059r2, L080r2, L114r2, L117r2, L162r2, L126r2, L200r2, L108r2, L088r2, L075r3, L131r2, L054r2, L187r2, L159r2, L064r2, L061r3, L152r2, L010, L006, L023) read from its certified payload by sha256, status and ledger match; the L206 49-9098.00 (order parts partial, weld and fabricate missing) and 47-2111.00 draft payloads agree with these statuses. Booking-on-each-missing-row and stock-on-11814/11824 lists reproduced. Non-PHI, discount and refund limits: not touched by this dossier; its approvalsNote is limited to a member's purchase and is accurate at the pin. Absolute-word scan: 72 sentences listed, about 30 read against code or search.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Record 'Client machine (not held)' and rows 11814 to 11827 give the places a client's machine can be named (booking notes, a contact note, one Text custom field per contact) but not the Asset Registry, which takes an Equipment entry with a provider, an identifier and a free-text Owner that can name the client (asset-registry-panel.tsx:38, 110-118; L057 and L131 amendments say so). It holds no repair history, so 'the client's machine as a unit with its history' remains not held and no status changes.",
+   "fix": "Optional: add the Equipment entry to the list of places a machine can be named, saying it keeps no history."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey step 2 labels the meter test with (11821, analysing results) although the act is 11818 (observe and test with a meter); the step's duty is 11818 so the pairing is merely loose.",
+   "fix": "Write (11818 and 11821)."
+  },
+  {
+   "severity": "minor",
+   "text": "Documents the Owner uses (Maintenance Schedule, row 11815) rely on Settings read for the Owner; the roleAccess table lists it, but the Owner's content write for the Asset Registry mention on row 11823 is not listed (context only).",
+   "fix": "Optional: add content write to the Owner rows or drop the registry mention."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; every row status including the partial 11822, 11824, 23935 and the departures from older certified rows (L059r2, L080r2, L054r2, L088r2, L075r3, L064r2, L061r3), each named with batch, ledger and reason; roleAccess honest (the mechanic lacks expenses write and operations write and does not use the generator, the storefront write is a named per-module grant, the Staff preset read and bookings write levels are right); approvals (Purchase Order and Expense filed at expenses write, decided at operations write, bills need no approval); the Free plan has no warehouse and Flow has 3 (plans.ts:357, 405); a Service with no staff is not assumed (the in-app form requires a staff member and the dossier says so); ownedEvents [] with an honest search note; T&T note UNVERIFIED with no law, standard, regulator or body; no real person or company. followups.json: this dossier adds no row and no amendment; every draft id the rows reference exists in the batch named (FU-ATLAS-WORK-ORDER L080/L057/L064, MAINTENANCE-PLAN L018/L087, ROUTINE-CHECKLIST L003, PERMIT-TO-WORK L097, SERVICE-CONSUMPTION L001r2, PARTS-CATALOG L031, RECORD-FILING L011, SHIFT-ROTA L004/L029, PROGRAMME-PARTICIPATION L078) and holds the gap named; planned H1-E3-DISPATCH-SCHEMA is at PROGRAMME-PLAN-001.json:1820, status todo.",
+   "fix": "none"
+  }
+ ]
+}

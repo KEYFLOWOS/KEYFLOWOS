@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1212.00-L211.json",
+  "sha256": "9de01fd5a70706dd123f33bbc5f4c7d109c678337c262610ecfde4d984e62599"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "c8e2587688eb66685df2efccd7163956366b79adf2a0c7806f9baea9a0aa6da2"
+ },
+ "result": "HOLD",
+ "checked": "15-1212.00 Information Security Analysts. Hashes of both payloads and followups.json match the brief; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 11 tasks (ids, exact text, Core, rows 2242-2252), the 11 IM rows (18936 to 19026) and importances, the 11 ranks, the 10 tool rows (6481, 6488, 6530, 6535, 6541, 6618, 6625, 6639, 6640, 6644, 6654, 6659), 245 software rows, 26/19/19/18/15/13/10/9/9/8 element counts, 99 other rows in 49 elements, Hot 93, In Demand 14, 8 reported titles 911-918, description row 113, emerging_tasks empty, relevance.csv:113. Product: opened 78 distinct cited paths at git archive 3259d3c613 and read each cited line range (documents.controller.ts:21, documents-tab.tsx, nav-config.ts:279-282, v1-modules.ts ranges for Helpdesk, Projects, Governance, Suppliers, KEY inbox, security-audit not-tracked checks, team page Staff preset and Only their book scope, identity team routes and activity log, Gmail send/DTO/no Do Not Contact check, email-editor toolbar, booking-form staff requirement and Location, calendar dialog fields and Mark done, taxonomy rows 224-282, documents.service version and approval lines, approval-request and bills controllers). origin/main has moved to 3fb99edad (PR #645): its diff touches only u04-fefo spec, workspace-capability-store.service.ts and inventory-risk.service.ts, none cited. Searches reproduced by script over the 3,276 .ts/.tsx/.prisma files (tests and node_modules skipped): firewall, anti-?virus, malware, penetration, phishing, intrusion, disaster recovery 0; vulnerabilit 4 lines in 4 files; security incident 1; encrypt 465 lines in 47 files, 152 in token-encryption.ts; emit search for it., security. prefixes 0, so ownedEvents [] is honest; onboarding replay on the 12 templates reproduced. Ratings: 11 rows, 0 covered, 2 partial (5322, 5318), 9 missing, as expected; every cited certified sibling row (L202r2, L205r2, L196r2, L182r2, L183r2, L186r2, L184r2, L176r2, L113, L057r2, L084r2, L087r2, L059r2, L041, L115r2, L111, L023) read from its certified payload by sha256 and its status and ledger match the sentence. Absolute-word scan: 72 sentences listed by script, about 30 read against code. Money-limit sentence checked against the new pin (commerce-policy-authority.ts) and found wrong.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "approvalsNote states 'The product's money limits do not apply to a member's decisions'. At the pin 3259d3c613 (PR #642) that is false: assertDiscountAuthorizedByPolicy and assertRefundAuthorizedByPolicy (apps/server/src/modules/commerce/commerce-policy-authority.ts) are called from commerce.service.ts (about lines 1150-1160, 3391-3402, 3560-3573, 4837-4847, 5639-5650) and refuse a discount above 20% on a quote or invoice and a refund above 500 for a non-owner whose Membership.maxApprovalTier is below the tier needed (the member's tier shows on Settings > Team, team/page.tsx:465). Only the two settings named in the sentence (Settings > Autonomy Max daily spend, Authority Grants Max Amount) are as described. The dossier's own pin note names PR #642 but does not use it.",
+   "fix": "Reword to: the Settings > Autonomy 'Max daily spend' limit is enforced on KEY and the Authority Grants 'Max Amount' is stored but not enforced for members, and no limit applies to a member's purchase or to the decisions below; a discount above 20% on a quote or invoice and a refund above 500 are refused for a non-owner below the needed Max Approval Tier (commerce-policy-authority.ts, with the commerce.service.ts call sites). The 49-9041.00 wording ('a member's purchase') is already accurate."
+  },
+  {
+   "severity": "minor",
+   "text": "Journey steps 1, 3, 4 and 5 say 'the analyst' quotes (revenue write), sends from the Gmail composer (revenue write) and drafts and approves documents (operations write), but roleAccess gives 'Analyst (member)' only revenue read and operations read and says the owner drafts the documents and sends the client emails. Read as the Owner (lead analyst) the journey is consistent; as written a reader can take the member role to do them.",
+   "fix": "Name 'the lead analyst (owner)' in steps 1, 3, 4 and 5, and 'the analyst (member)' only in step 2."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 5314 (missing) names L202r2 row 1301 and L183r2 row 21612 as its siblings but not L202r2 row 1298 ('develop standards and guidelines ... to protect vulnerable information', partial on setting them down as written guidelines) or L205r2 row 14674 (guidelines for implementing secure systems, partial). The status is defensible (plans rated like L183r2; the written plan is rated on 5322) but the nearest partial siblings are not named.",
+   "fix": "Add one sentence: 5314 names developing plans and meeting emergency needs, not setting standards down as guidelines as L202r2 1298 does, and its written form is rated on 5322."
+  },
+  {
+   "severity": "minor",
+   "text": "Followups amendment of FU-ATLAS-MAINTENANCE-PLAN point (4), the periodic access review per client system, is new against the base and every amendment (the base row and L018, L071, L087, L092, L131, L202 hold no access review), but the same shape already exists for the firm's own members in L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY point (4) and L084's amendment of it; neither is cross-referenced in the point (the draft is in referencedNotRedrafted only).",
+   "fix": "Add 'the same review L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY point (4) asks for the firm's own members, here for a client system's users, kept as that point's record rather than a second review record'."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json checkedAgainst says 'each of the 212 lean batch folders (lean-L001 to lean-L210 with lean-L001r2)'. By that definition the count is 211 (210 plus L001r2); 212 only if lean-L211 itself is counted. I searched all lean-L*/followups*.json (213 folders now, with L212) for firewall, encrypt, virus/malware/antivirus and patch: 0, 0, 0 and 21 entries, the 21 as the author describes, so the substance holds.",
+   "fix": "Say 211 folders, or 'those 211 and this batch's own'."
+  },
+  {
+   "severity": "minor",
+   "text": "Client systems could also be listed as Asset Registry entries (Software, Equipment, License with provider, identifier and a free-text Owner that can name the client), as L202r2 and L131 say; rows 5316 and 5321 mention the registry only for the firm's own subscriptions. 'Not held' (reviews, dates, per-device protection) is still right.",
+   "fix": "Optional: add the client-system use of the registry to the Client system security profile record."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all O*NET facts; all rows' statuses and the 2/9/0 split; every named certified sibling's status and ledger; v1 gate treatment (Helpdesk, Projects, Governance, Suppliers, KEY inbox hidden and not counted; documents v1-reachable via Settings > Business profile > Outputs at operations write; the Asset Registry is the Business Genome one, not the hidden Assets library); no real person or company, no named law, standard or regulator (T&T note UNVERIFIED, no body); ownedEvents [] honest; search counts reproduce; the Non-PHI guard is not mentioned. Followups: both amendments exist on real bases (research row FU-ATLAS-MAINTENANCE-PLAN; L003 row FU-ATLAS-INCIDENT), cites verified, points (1)-(3) and the incident points are new against the base and the 6 earlier amendments of the first draft and the 13 of the second (searched all followups*.json), and every referenced draft id exists in the batch named.",
+   "fix": "none"
+  }
+ ]
+}

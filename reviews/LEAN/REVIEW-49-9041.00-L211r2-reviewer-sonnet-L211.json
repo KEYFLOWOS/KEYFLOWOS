@@ -1,0 +1,23 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9041.00-L211r2.json",
+  "sha256": "a4d5a3499c3a5ba676bad626eb8b92c80deb9c2d62c0913a7387d08209be9e5c"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "135220e3f2a98aefb0ac89663bc420d672e49fe4b99bb1ce2265b68c458eb59c"
+ },
+ "result": "PASS",
+ "findings": [],
+ "checked": "49-9041.00 Industrial Machinery Mechanics r2. Hashes match the coordinator's values; lean_check LEAN_OK and lane_check LANE_OK on r2. Scripted diff of r2 against r1: every changed path maps to revision.changes and r1Payload sha matches (f06ff0d1). Absolute-word scan of the changed text: only 'no history', 'no product limit' type phrases, each verified. Same PR #642 approvalsNote wording, true at 3259d3c613. Minors fixed: Asset Registry Equipment entry (free-text Owner, no history) added to the shared productGaps sentence and a new Owner content-write roleAccess row (business-assets.controller.ts:19, 37; HiddenModuleWrites assets content), the later roleAccess rows shifted only; journey step 2 label corrected. notes.priorReview carries the r1 review and sha. Pin unchanged.",
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-49-9041.00-L211-reviewer-sonnet-L211.json",
+   "sha256": "6fe17c471c6074a02f742c02b227d6560f927e16ed7d50702ca47d2ec7d24de6",
+   "result": "PASS"
+  }
+ }
+}

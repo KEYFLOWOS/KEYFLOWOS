@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L211",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1212.00-L211r2.json",
+  "sha256": "e9c8c962bcabfb267eb25746aa60f12d6979f1be8716289cbf06aff71a07bc91"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "135220e3f2a98aefb0ac89663bc420d672e49fe4b99bb1ce2265b68c458eb59c"
+ },
+ "result": "PASS",
+ "findings": [],
+ "checked": "15-1212.00 Information Security Analysts r2. Hashes match the coordinator's values; lean_check LEAN_OK and lane_check LANE_OK on r2. Scripted diff of r2 against r1: every changed path maps to revision.changes and r1Payload sha matches (9de01fd5). Absolute-word scan of the changed text: only 'no history', 'no product limit' type phrases, each verified. Hold fixed: approvalsNote now says Autonomy Max daily spend is enforced on KEY, Authority Grants Max Amount is stored but not enforced for members, and since PR #642 a discount above 20% is refused for a non-owner below Max Approval Tier 2 and a refund above 500 below tier 3. Verified at 3259d3c613: policy-engine.ts escalationTier 2 and 3 rules, commerce-policy-authority.ts:90 owner counts as tier 3, team/page.tsx:663 Max Approval Tier control, and the call sites in commerce.service.ts and payments-ops.service.ts exist. Minors fixed: journey roles (lead analyst owner vs analyst member), row 5314 now names L202r2 row 1298 and L205r2 row 14674, followups point (4) cross-references L057 FU-ATLAS-MEMBER-SIGN-IN-SECURITY point (4), count reads 211, Asset Registry mention for client systems (asset-registry-panel.tsx:38, 110-118). Pin 3259d3c613 unchanged; origin/main moved to 3fb99edad touching none of the cited files.",
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-15-1212.00-L211-reviewer-sonnet-L211.json",
+   "sha256": "badbff60e67394b3bc3b97effb339a501cc6cc0ac8c76721228208859173ff3b",
+   "result": "HOLD",
+   "fixed": true
+  }
+ }
+}
