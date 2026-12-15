@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T15:47:30Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 647,
+  "prTitle": "feat(u07): isolated offline 4-Arm MAP-Elites R&D lab & frozen E04 dispatch evaluator",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/647",
+  "baseRefName": "main",
+  "headRefName": "u07/rd-lab-e04-dispatch-pilot",
+  "headRefOid": "85e28b5fbc928ee1dcf33d5cabcd692fc7dba567",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
