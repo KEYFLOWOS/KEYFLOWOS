@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L185",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1199.05-L185.json",
+  "sha256": "1ba69b12da4e9eda28c88e89108b1d8362e3f6b521ecdc68d0bb1535c81b05f6"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "35636be3d98c16a44a0a97bec65f52af84cbc3eb3b45ad0641bb522e5ec36ccf"
+ },
+ "result": "HOLD",
+ "checked": "Sustainability Specialists (13-1199.05), tier B, 14 rows: 0 covered, 6 partial (15968, 15976, 15975, 15977, 15974, 15972), 8 missing, recounted by script. Hashes of the payload and followups.json match the brief; lean_check LEAN_OK; origin/main fetched and equal to the pin c126546f81 (no cited path can have moved). O*NET by script against the pinned CSVs: all 14 tasks (task_statements.csv:1805-1818) are Core, same text and IDs, importance equal to the IM row of task_ratings.csv (rows 15617-15742, 126 rows, IM every ninth line 15624-15741), order is descending IM then file order, every 'above N' rank reproduces; software 38 rows (4692-4729), 26 Hot, 6 In Demand (Excel, Office, Outlook, Power BI, PowerPoint, Tableau), element counts (8 elements above 1, 15 single) reproduce, all 9 chosen tool rows match category and example, the LCA/GaBi/SoFi/SimaPro rows 4707, 4721-4723 are right, description occupation_data.csv:91, emerging_tasks.csv:35; relevance.csv:91 and the lane file tierB entry match. All 128 distinct path:line cites of both dossiers and followups.json resolve inside their files on the pin and the key ones were read by eye (document generator, Approvals, Gmail, calendar, expenses, Reports, team presets, v1-modules). Term searches reproduce exactly: '\\bsustainab\\w*' 15 lines in 12 files, carbon/recycl/kwh/greenhouse 0, esg 1 line (document-blueprints.ts:219); the ten schema words each 0 lines. Each of the 6 partials was tested both ways against the certified precedents read from the ledger-certified payloads (L170r2 1465, L180r2 1251, L041 21360, L128r2 3694, L093r2 20990, L180r2 9258, L089r2 2178, L066r2 21472, L178r2 5205, L174r2 334, plus strict-era policy rows L174r2 320, L178r2 3404, L173r2 18005): each cited precedent exists with the status stated and the same kind of reachable page doing part of the act; the 8 missing rows match L174r2 18156, L147r2 18460, L172 20844, L178r2 3398/3403, L128r2 20866, L129r2 20750; none rests on a note or event alone. Hidden modules (Goals, Procurement, Suppliers, Projects, Campaigns, Social, Content, Market, Governance, Budgets, Pages builder) are rated hidden and never counted, and Projects is correctly 'reachable under More until NAV-B-HIDE'. roleAccess: every role that uses the generator holds operations write (documents.controller.ts:21, HiddenModuleWrites) and settings read; approval filing levels (nine types, PO expenses write, General operations write) and deciding at operations write reproduce; Staff and Bookkeeper preset statements match team/page.tsx; ownedEvents is empty with a note and the emitters named (expense.created, approval.*) are real. ttNote and licensing UNVERIFIED and name no law, standard, regulator or scheme (scripted scan for ISO, LEED, GRI, EPA, Act, Law, regulator and similar finds none). About 40 absolute-word sentences were sampled by script and checked against code: no attachment on Gmail send (SendGmailMessageDto), no v1 upload filed against a contact or document (uploads allow list, ObjectUploader and file inputs), Expense has no quantity or unit, one Number custom field value per contact and field (unique index), approval records time not approver (documents.service.ts:499-505), generator document has no contact link (DocumentInstance), calendar dialog sends no contact or attendee, the approval form sends no amount, the only web caller that sets an expense budget is the planner, Goals store has no web caller, hand edit logs without a version and AI tweak saves one. Strings were scanned for truncation, doubled spaces and unbalanced brackets (none). Follow-up: see followupsNote.",
+ "followupsNote": "FU-ATLAS-SUSTAINABILITY-INDICATORS is new. WORK-LEDGER.json on origin/main c126546f81 (106 in_flight, 361 follow_ups, 171 owner_queue rows, recounted by script, whole-row JSON text, case-insensitive, no letter, digit or underscore before the term): sustainab, energy, recycl, waste, indicator, BusinessGoal, 'grant applic', funding, brochure, outreach, emission, carbon, initiative, utility, esg and SUSTAINABILITY-INDICATORS find 0 rows; environment 2, goal 2, kpi 6, as the author states, none about a business's sustainability indicators. Across the 297 followups*.json files of lean-L0*/ and lean-L1*/ (this batch excluded) plus the atlas research followups.json, sustainab, emission, KPI and SUSTAINABILITY-INDICATORS find 0 entries; baseline 6, carbon 2 and recycl 2 reproduce; none holds a business's own indicators, baselines, targets, off-track flags or initiatives with saving and approval. L055 METER-READINGS (with L056, L072, L174 amendments), L083 WASTE-LOAD-DISPOSAL, L178 OPERATING-BUDGET, L117/L174 ADVICE-OUTCOME and L183 BUSINESS-RISK-REGISTER were read in full: each is built on or distinguished correctly, none holds the gap. WORK-LEDGER shape (id, title, lane, size, priority, source, note, rnd, status) matches. All 16 referenced draft ids exist in the named batch files. L183 is called 'in review, not certified' (no ledger certifies it).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False product claim in records[2] (Sustainability initiative), fields[3]: 'progress notes (free text, for example task notes, calendar descriptions and contact notes)'. A v1 contact task has no notes field: ContactTask holds title, due date, status, priority, reminder, completed time, assignee, source and two flags only (packages/db/prisma/schema.prisma:3296-3320), the web client's addContactTask and updateContactTask send a title, due date, priority, assignee and reminder only (apps/web/src/lib/client.ts:1179-1213), and the contact tasks page has a single 'Add a new task...' title input (apps/web/src/app/app/crm/contacts/[contactId]/tasks/page.tsx:152). The task models that do carry a description (Task, CrmTask, ProjectTask) are written by KEY, or sit behind the deferred Projects module, and no reachable member page edits them. The dossier's own rows describe the contact task correctly (status, priority, due date, reminder, assignee), so this one example contradicts them.",
+   "fix": "Reword to 'progress notes (free text, for example calendar descriptions and contact notes; a contact task has a title but no note)'. No other row, count, rating or follow-up needs to change."
+  },
+  {
+   "severity": "minor",
+   "text": "Expense field list is written as complete without 'including': 'which holds an amount, date, vendor, notes, tags and a business-defined category and no quantity or unit' (rows 15980 and 15974, and the same wording in followups.json row FU-ATLAS-SUSTAINABILITY-INDICATORS). Expense also holds currency, tax, payment method, receipt link, bill status and due date, recurring flags, split items and optional contact, project and service links (schema.prisma:4932-4970). The substance (no quantity, no unit, no initiative link) is correct.",
+   "fix": "Say 'including an amount, date, vendor, notes, tags and a business-defined category, and no quantity or unit'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 15977 says that in the Gmail window 'the recipients are typed in'. The compose modal also offers the first 50 contacts as suggestions one at a time (compose-modal.tsx:310-337, 342); still no saved list or group, so the gap is right.",
+   "fix": "'typed or picked one at a time from contact suggestions'."
+  },
+  {
+   "severity": "minor",
+   "text": "Search-count timing, followups.json checkedAgainst: 'indicator finds 4' reproduces only if L183's followups-r2.json is left out; L183 FU-ATLAS-BUSINESS-RISK-REGISTER is now in both lean-L183/followups.json and followups-r2.json (r2 was written 11:03-11:04 UTC, after the author's search), so the same term finds 5 entries counted once per file today. Same draft id, no change to the verdict.",
+   "fix": "State the count as 4 draft ids or as 5 entries including L183's r2 file."
+  },
+  {
+   "severity": "minor",
+   "text": "Rating risk, not a hold: 15974 (identify or procure resources) is partial on a Purchase Order approval request with no items or amount plus an expense entry, which is a thin page-does-part-of-the-act case; it matches the certified L089r2 2178 and the strict-era (A140+) 'requisition or purchase' rows, of which 14 of 20 are partial, so it is kept. 15975 and 15968 rest on the generator, as certified L174r2 320 and L178r2 3404 do.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: follow-up verdict is that FU-ATLAS-SUSTAINABILITY-INDICATORS is new and builds on, not repeats, L055/L056 meter readings, L083 waste loads and L178 operating budget; no amendment is needed; no law, standard, regulator or scheme is named anywhere; the LC-D57 engines are not counted; L183 is not called certified; origin/main has not moved from the pin.",
+   "fix": "none"
+  }
+ ]
+}

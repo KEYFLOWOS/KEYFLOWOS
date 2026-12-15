@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L185",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1199.05-L185r2.json",
+  "sha256": "d76c630cfe35c9134136e5f71d4bbc667828b0fc164bdec7c31a3cafe0877e96"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e0a310feada66fdc1c19decf25f32656e28c7d996a305d8cb864f2802892a26a"
+ },
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-13-1199.05-L185-reviewer-sonnet-L185.json",
+   "sha256": "633487087f3fcb3f1a01da4e970943e99e33305bcdaa1844e3e11f3aa30f1b19",
+   "result": "HOLD"
+  }
+ },
+ "result": "PASS",
+ "checked": "Sustainability Specialists (13-1199.05) r2. Hashes of r2 payloads and followups-r2.json match the coordinator's; revision.r1Payload sha256 matches the r1 file on disk (and my r1 review hashes in notes match). lean_check LEAN_OK and lane_check LANE_OK on the r2 file. Recursive diff of r2 against r1 by script: every changed path maps to a revision.changes entry, nothing else changed (batch label, derivedFrom, notes, timing r2 only besides the listed rows). origin/main has moved to a4e738b52 (10 files in capabilities, settings/compliance and non-phi-guard), none of them a cited path; cites still read on the pin c126546f81. crm.controller.ts:1788-1791 on the pin is guards, crm read scope, rate limit and @Get('businesses/:businessId/tasks') listTasks. L183 certified A198 confirmed in ledgers/CL-LEAN-20261214-A198-r1.json (batch L183, r2 payloads), and lean-L183/followups-r2.json holds the DONATIONS amendment cited. Hold resolved: records[2] fields[3] now reads 'calendar descriptions and contact notes; a contact task has a title but no note'; verified on the pin that ContactTask (schema.prisma:3296-3320) and the web task calls (client.ts:1179-1213) carry no note and a script search of both r2 dossiers and followups-r2.json finds no other task-notes claim. Minors resolved: expense field list in rows 15980 and 15974 and the follow-up title now say 'fields including'; row 15977 recipients now 'typed or picked one at a time from contact suggestions drawn from the first 50 contacts' (compose-modal.tsx:310-337, 342, read, true); the 15972 follow-up cites L183 followups-r2.json as certified A198. No rating or count changed (14 rows, 0 covered, 6 partial, 8 missing); all path:line cites still resolve.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 holds and minors on this dossier are resolved. The one open item is the followups-r2.json count label below, which sits in the follow-up file, not this payload.",
+   "fix": "none"
+  },
+  {
+   "severity": "hold",
+   "text": "followups-r2.json checkedAgainst says 'indicator finds 5 entries over 4 draft ids'. Rerun by script (297 followups*.json files of lean-L0*/ and lean-L1*/ plus the atlas research file, this folder excluded, entry once per file, case-insensitive, no letter, digit or underscore before 'indicator'): 5 entries reproduce (L099 ROUTINE-CHECKLIST 1, L137 PRODUCE-INTAKE 2, L183 BUSINESS-RISK-REGISTER 2) but they are 3 draft ids, not 4. The other counts (0 for sustainab, emission, KPI, SUSTAINABILITY-INDICATORS; baseline 6; carbon 2; recycl 2) reproduce. A count must reproduce as labelled.",
+   "fix": "Change 'over 4 draft ids' to 'over 3 draft ids'. Nothing else in the file or either dossier is affected."
+  }
+ ]
+}

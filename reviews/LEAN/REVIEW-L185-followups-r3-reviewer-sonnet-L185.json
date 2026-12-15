@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L185",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "followups-r3.json",
+  "sha256": "37047f9d446502101a9cb98a3ed66ede459045dbdb7c975c4f0c392de0a63861"
+ },
+ "followupsPayload": {
+  "file": "followups-r3.json",
+  "sha256": "37047f9d446502101a9cb98a3ed66ede459045dbdb7c975c4f0c392de0a63861"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1199.05-L185r2-reviewer-sonnet-L185.json",
+  "sha256": "9b076d6a82f2e3b0a3c669c3752d5ec85fe3dbcb61e63ada33315ead463ec1e7",
+  "note": "held followups-r2.json on the '4 draft ids' count"
+ },
+ "result": "PASS",
+ "checked": "Hash of followups-r3.json matches. Recursive diff against followups-r2.json by script: only checkedAgainst ('over 4 draft ids' now 'over 3 draft ids', exact pattern and file set appended), the batch label and the revision block changed; revision.r1Payload is followups-r2.json with sha256 e0a310fe... which matches the file on disk; revision.changes lists the one change; rows (FU-ATLAS-SUSTAINABILITY-INDICATORS) unchanged. Rerun of the stated search: case-insensitive (?<![A-Za-z0-9_])indicator over the rows and amends* lists of 297 followups*.json files in lean-L0*/ and lean-L1*/ (lean-L185 excluded) plus the atlas research followups.json: 5 entries over 3 draft ids (FU-ATLAS-ROUTINE-CHECKLIST, FU-ATLAS-PRODUCE-INTAKE, FU-ATLAS-BUSINESS-RISK-REGISTER); file count 297 equals my earlier run. Neither r2 dossier names this batch's followups-r2.json or r3 (their 'followups-r2' mentions are other batches' files such as lean-L083 and lean-L084).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Resolved: the count label now reproduces exactly. Both r2 dossiers still point to this batch's follow-ups as '(followups.json)', the r1 file; the recorder should treat followups-r3.json as the follow-up file of record.",
+   "fix": "none"
+  }
+ ]
+}
