@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-15T06:06:00Z",
+ "repoMainCommit": "5bda4196be8387f730d03759d8ecfd63fb3ce9a0",
+ "notes": "Absorbed 1 post-cutoff origin/main .md delta update landed on 2026-12-15 via PR #635 (5bda4196b, superseding DELTA-00022 from PR #634: docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md MarketingController M-Wave 3 route into C06.26 / C06-r13) with explicit C01.6 truth classes and privacy verification.",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00023",
+   "path": "docs/reconstruction/REST-SCOPE-CENSUS-2026-11-13.md",
+   "format": "md",
+   "sha256": "05455019b23b34f44b5dde9e70839044bf3a26c4ed351574734cc2f7bad2a53a",
+   "bytes": 330426,
+   "supersedes": "DELTA-00022",
+   "sections": [
+    "C06.26"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r13",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}
