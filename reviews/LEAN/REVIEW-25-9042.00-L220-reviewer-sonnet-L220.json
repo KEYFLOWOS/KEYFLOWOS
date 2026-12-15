@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-9042.00-L220.json",
+    "sha256": "c03ca1f86c41f967efed723e33ea1b019790e3ac0bde0ef4cbf95c8159cccb8b"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "61243958787c5971b30560805e1b183407a5607c732dc8d8576f245ac5d96d24"
+  },
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "25-9042.00 approvalsNote says the product sets no money figure and that its money limits do not apply to a member's own acts. At pin fe0e6a6091 this is false: commerce-policy-authority.ts (PR #642), enforced in commerce.service.ts (assertDiscountAuthorizedByPolicy, assertRefundAuthorizedByPolicy) and payments-ops.service.ts:194, requires the OWNER role or Max Approval Tier >= 2 for a discount above 20%, and the OWNER role or Tier >= 3 for a refund above 500 (DISCOUNT_AND_REFUND_POLICY in packages/shared/src/deterministic/policy-engine.ts). The tier is set per member on Settings > Team. The refund approvals row also carries moneyLimit null. Row ref: approvals[1] 'Refund a family for a cancelled project or trip'.",
+      "fix": "Say product ceilings exist (refund above 500 needs owner or Tier 3; discount above 20% needs owner or Tier 2, set per member on Settings > Team), that the Autonomy and Authority Grants limits are a separate mechanism, and give the refund row the 500 figure with its tier."
+    },
+    {
+      "severity": "minor",
+      "text": "FU-ATLAS-STUDENT-RECORD amendment point (1) partly overlaps L045 CHILDCARE-DAY (records about children readable per room) and L073 point (6) (pastoral notes readable only by named staff). It is new in the class/teacher/assistant shape and in the one-owner and bulk-Reassign facts, which I verified true (Contact.ownerId schema:2539; contacts-database.tsx:740; crm.controller.ts:757-762).",
+      "fix": "Cite CHILDCARE-DAY and the L073 pastoral-notes point and state only the delta."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent cites point at atlas-coordination 35d9be97b2 (ledgers to A230); origin is now at A232. No row is affected.",
+      "fix": "None needed; refresh the pin note at certification."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up verdict: STUDENT-RECORD amendment points (2) collection per class/project and (3) assistant-entered results confirmed by the teacher are new; point (1) new with the minor overlap above.",
+      "fix": "n/a"
+    }
+  ],
+  "checked": "25-9042.00 only: sha256 of 3 payloads; lean_check LEAN_OK and lane_check LANE_OK; relevance row 363 (42.7, tier B); 28 O*NET tasks (19 Core, 9 Supplemental) with texts, types, importances; 29 tool rows (16 elements, 5 Hot) and the 8 listed tools; status counts 0 covered, 5 partial (22468, 22477, 22479, 22464, 22458), 23 missing; 54 precedent row cites matched certified payloads; code cites resolved at pin (contact ownerId and bulk Reassign, ContactShare never written, DocumentInstance has no contact link, invoice payment-method list complete, nine custom field types, UNDER_18 age group, Inventory at /app/inventory); term counts pupil 0, student 1, teacher 2, attendance 10, worksheet 5, tutor 10, lesson 231; onboarding replay (school, teaching assistant, montessori to consulting; preschool to childcare); follow-up FU ids; no child named; no unsourced law claims."
+}

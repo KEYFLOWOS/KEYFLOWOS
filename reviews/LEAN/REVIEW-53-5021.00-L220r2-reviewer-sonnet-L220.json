@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-5021.00-L220r2.json",
+    "sha256": "0b5112907c419f9ea2383657cd6567e810a381a44c6ad527a2ba6772928eb7d7"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "ead6818641e257857820a5faff81fbc5c5d42b17bc5ee2e6a9fb15cb2f55e75a"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Stale this-batch references remain in historical timing text: timing.note and timing.finalCheckUtc.note still say 'followups.json' (not followups-r2.json), and derivedFrom, timing.sharedSurveyUtc.note say scratch reads were at 35d9be97b2. The revision text says the follow-up file name was changed in all places; these timing notes were left. They describe the earlier run and no row depends on them.",
+      "fix": "Optional: name followups-r2.json in the two timing notes or mark them as the r1 run."
+    },
+    {
+      "severity": "note",
+      "text": "Hold fixed: approvalsNote now states refund above 500 needs owner or Tier 3 and discount above 20% owner or Tier 2, with cites that resolve at the pin (policy-engine.ts:174-184, 212-222; commerce-policy-authority.ts:63-80, 113-125; commerce.service.ts:4842, 1154, 3395, 3565, 5644, 5689; payments-ops.service.ts:194; team/page.tsx:663; identity.controller.ts:1341; autonomy/page.tsx:156; ai/page.tsx:886). Refund row 'Refund a fare or charter fee for a cancelled trip' has moneyLimit 500 and names Tier 3. Minor on AIR-CARRIER-SCOPE overlap fixed: point (2) cites SITE-DIARY and L087 and states the delta only. Pin minor fixed in derivedFrom and notes.batchStatus (6bf6e58cdb). Follow-up verdict: new, with overlap now cited.",
+      "fix": "n/a"
+    }
+  ],
+  "checked": "53-5021.00 r2 delta only: sha256 of the dossier and followups-r2.json; lean_check LEAN_OK and lane_check LANE_OK; every changed cite opened at the pin; refund row moneyLimit 500, other 3 approvals rows null (none is a refund or discount); revision.changes 4 items attributed to review findings 1 (hold), 2 and 3 (minors) correctly; AIR-CARRIER-SCOPE amendment cites SITE-DIARY and L087; no new unsupported claim in changed text."
+}

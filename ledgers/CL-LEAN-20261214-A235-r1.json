@@ -1,0 +1,185 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A235-r1",
+  "ledgerSequence": "A235",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L220",
+  "timestampUtc": "2026-12-15T21:40:00Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L220",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "53-5021.00",
+    "25-9042.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "53-5021.00",
+      "title": "Captains, Mates, and Pilots of Water Vessels",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L220",
+      "authorBatch": "L220",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-53-5021.00-L220r2.json",
+        "sha256": "0b5112907c419f9ea2383657cd6567e810a381a44c6ad527a2ba6772928eb7d7",
+        "bytes": 114088,
+        "driveFileId": "18GR8GD8ggHcpBoYFU1U6vq2V6fs8eM6F",
+        "receiptFile": "LEAN-53-5021.00-L220r2-receipt.json",
+        "receiptSha256": "8c0b1de4c88028000350b8a7e49e5ee9f54836294cbbc61823549db3b89cd7ae",
+        "receiptDriveFileId": "1Q5MSim5F7J6c6Rh8Mq1VSUfFiWyiQfGy"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-53-5021.00-L220r2-reviewer-sonnet-L220.json",
+        "sha256": "59f60d935a10d5b09ae98c41e6601aa5abd03434bdc1887a9d3d0e391ff7b340",
+        "branchPath": "reviews/LEAN/REVIEW-53-5021.00-L220r2-reviewer-sonnet-L220.json",
+        "driveFileId": "16VaRLLnAoKw4IE5XWyapauiG9yKALzb_",
+        "receiptSha256": "f3b14d834c25f6c56c58b8f1bdbd3af5d5d1501d8f33df592d695fb703563c02",
+        "receiptDriveFileId": "1JSI7gueu0ENGb7I5taSqFa1zl2ytTs_n",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 43.0, research/RP-DOSSIER-PURPOSE/relevance.csv:969), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-53-5021.00-L220.json, sha256 9ad573d1abef343e1e433e225764177d78c279913b2a92da73b5ab45c0ea73ba, by author-L220, not certified and not uploaded) was held by reviewer-sonnet-L220. Why HOLD: approvalsNote said the product sets no money figure and its money limits do not apply to a member's own acts, false at fe0e6a6091: commerce-policy-authority.ts (PR #642), enforced in commerce.service.ts and payments-ops.service.ts:194, refuses a non-owner below Max Approval Tier 2 a discount above 20% and below Tier 3 a refund above 500. Minors: the AIR-CARRIER-SCOPE amendment's point (2) repeated the SITE-DIARY shape (L061 and its L087 amendment) without citing it; precedent cites pinned to 35d9be97b2. The r2 change (revision of L220, r 2), as its revision.changes lists it: approvalsNote states the refund (above 500, Max Approval Tier 3) and discount (above 20%, Tier 2) ceilings enforced on non-owners with path:line cites, and that the Autonomy and Authority Grants limits are separate mechanisms on KEY; the refund approvals row carries moneyLimit 500 (was null), names Max Approval Tier 3 and adds the ceiling with cites ('Refund a fare or charter fee for a cancelled trip'); references to this batch's follow-up amendment name followups-r2.json (7 places), where the amendment now cites L061 FU-ATLAS-SITE-DIARY and its L087 amendment; derivedFrom and notes.batchStatus state the certified batches at atlas-coordination 6bf6e58cdb (was 35d9be97b2). Pin unchanged at KEYFLOWOS fe0e6a6091 (PR #644 merge). No rating changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 30 tasks: 25 Core, 4 Supplemental and 1 (23831) with a blank task type and no rating row (task_statements.csv:18397-18426). Gaps (from the r2 dossier): 0 covered; 5 partial (23812, 23819, 23824, 23826, 23829); 25 missing (23802, 23803, 23804, 23805, 23806, 23807, 23808, 23809, 23810, 23811, 23813, 23814, 23815, 23817, 23816, 23818, 23820, 23821, 23822, 23823, 23825, 23827, 23828, 23830, 23831). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L220 and batch 'L220r2' (the r1 payload declares author-L220 and batch 'L220'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 53-5021.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (approvalsNote denying the PR #642 refund and discount ceilings) and minors (the AIR-CARRIER-SCOPE overlap with SITE-DIARY; the batch-status commit) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "Non-trigger minor left as backlog (r2 recheck): the historical timing notes still name followups.json and the earlier atlas commit 35d9be97b2 for scratch reads; no row depends on them.",
+          "Reviewer on r2: the hold fixed, the ceiling cites resolve at the pin."
+        ],
+        "holdReview": {
+          "file": "REVIEW-53-5021.00-L220-reviewer-sonnet-L220.json",
+          "result": "HOLD",
+          "sha256": "8a2a2f4265efc977df272c2845f3fc2c42d88b4f1b871789ab2fa96129076de6",
+          "payloadSha256": "9ad573d1abef343e1e433e225764177d78c279913b2a92da73b5ab45c0ea73ba",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+          "branchPath": "reviews/LEAN/REVIEW-53-5021.00-L220-reviewer-sonnet-L220.json",
+          "driveFileId": "1r-zlIW8_Q5jAeQQHBr2p_tPRYVDwZyA4",
+          "receiptSha256": "3c6559355e338b24096c605bba22b552e6754fe29edd9a32bd8ed259d356eb78",
+          "receiptDriveFileId": "1zH4R6VEHn1LDwO11MDCMxs1aigIBAqts"
+        },
+        "fixReview": {
+          "file": "REVIEW-53-5021.00-L220r2-reviewer-sonnet-L220.json",
+          "result": "PASS",
+          "sha256": "59f60d935a10d5b09ae98c41e6601aa5abd03434bdc1887a9d3d0e391ff7b340",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+          "payloadSha256": "0b5112907c419f9ea2383657cd6567e810a381a44c6ad527a2ba6772928eb7d7"
+        }
+      }
+    },
+    {
+      "id": "25-9042.00",
+      "title": "Teaching Assistants, Preschool, Elementary, Middle, and Secondary School, Except Special Education",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L220",
+      "authorBatch": "L220",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-25-9042.00-L220r2.json",
+        "sha256": "1538f22ff997b2fc8d65b47f10dc1893d013ecb5dc20bcc2821a9a1f6a30d9ae",
+        "bytes": 114398,
+        "driveFileId": "1Bh_iQuwCWbNWPnY9xB2_sGBg34n2TXKy",
+        "receiptFile": "LEAN-25-9042.00-L220r2-receipt.json",
+        "receiptSha256": "8f6004a5b7cbbcea626dd3244b5c2af09ead43469f0acd1fbdbd6aa2b51912b1",
+        "receiptDriveFileId": "1v3CHXAXULLwP2Xu3fRMvIhG3LW__z6o5"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-25-9042.00-L220r2-reviewer-sonnet-L220.json",
+        "sha256": "243899869dde257a444d86a6bd4ad64fce5b3228bc01fda9e34ffeb30c66510a",
+        "branchPath": "reviews/LEAN/REVIEW-25-9042.00-L220r2-reviewer-sonnet-L220.json",
+        "driveFileId": "11LpJJZGaWXf6F5Ikth53iwa3Y_7SUWC8",
+        "receiptSha256": "88c3e0e08619b476448cb2b3551649a7069859462bda927b386047e59bfeaac8",
+        "receiptDriveFileId": "188PSidWL1yXkl_QoMMeZyYi5kTToyJoG",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 42.7, research/RP-DOSSIER-PURPOSE/relevance.csv:363), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-25-9042.00-L220.json, sha256 c03ca1f86c41f967efed723e33ea1b019790e3ac0bde0ef4cbf95c8159cccb8b, by author-L220, not certified and not uploaded) was held by reviewer-sonnet-L220. Why HOLD: the same: approvalsNote said the product sets no money figure and its money limits do not apply to a member's own acts, false at fe0e6a6091: commerce-policy-authority.ts (PR #642), enforced in commerce.service.ts and payments-ops.service.ts:194, refuses a non-owner below Max Approval Tier 2 a discount above 20% and below Tier 3 a refund above 500. Minors: the STUDENT-RECORD amendment's point (1) partly overlapped L045 FU-ATLAS-CHILDCARE-DAY and the L073 amendment point (6); precedent cites pinned to 35d9be97b2. The r2 change (revision of L220, r 2), as its revision.changes lists it: approvalsNote states the refund (above 500, Max Approval Tier 3) and discount (above 20%, Tier 2) ceilings enforced on non-owners with path:line cites, and that the Autonomy and Authority Grants limits are separate mechanisms on KEY; the refund approvals row carries moneyLimit 500 (was null), names Max Approval Tier 3 and adds the ceiling with cites ('Refund a family for a cancelled project or trip'); references to this batch's follow-up amendment name followups-r2.json (3 places), where point (1) now names its overlap with CHILDCARE-DAY and L073 point (6); derivedFrom and notes.batchStatus state the certified batches at atlas-coordination 6bf6e58cdb (was 35d9be97b2). Pin unchanged at KEYFLOWOS fe0e6a6091 (PR #644 merge). No rating changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 28 tasks, 19 Core and 9 Supplemental (task_statements.csv:7423-7450). Gaps (from the r2 dossier): 0 covered; 5 partial (22468, 22477, 22479, 22464, 22458); 23 missing (22478, 22481, 22463, 22480, 22465, 22460, 22476, 22457, 22470, 22471, 22456, 22483, 22474, 22459, 22461, 22482, 22466, 22472, 22454, 22467, 22473, 22469, 22462). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L220 and batch 'L220r2' (the r1 payload declares author-L220 and batch 'L220'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 25-9042.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (the same approval-ceiling claim) and minors (the STUDENT-RECORD overlap; the batch-status commit) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "Non-trigger minor left as backlog (r2 recheck): the historical timing notes still name followups.json and the earlier atlas commit 35d9be97b2 for scratch reads; no row depends on them.",
+          "Reviewer on r2: the hold fixed, the ceiling cites resolve at the pin; the STUDENT-RECORD overlap named."
+        ],
+        "holdReview": {
+          "file": "REVIEW-25-9042.00-L220-reviewer-sonnet-L220.json",
+          "result": "HOLD",
+          "sha256": "5d759dd9bfc9818fd7e4fd7f5dd3787c7415e3fe6bafd6b02e2cc3eca31b7e8a",
+          "payloadSha256": "c03ca1f86c41f967efed723e33ea1b019790e3ac0bde0ef4cbf95c8159cccb8b",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+          "branchPath": "reviews/LEAN/REVIEW-25-9042.00-L220-reviewer-sonnet-L220.json",
+          "driveFileId": "1AcBtrvyEaRD4q-akOHJ-VObg6L4yOemC",
+          "receiptSha256": "e091e0d9b7c2070985650d36b07b4293d5d222b253d55eca1caea0d93cab4221",
+          "receiptDriveFileId": "1XmJ9QaxC3pm45NDTGpgTezPRuvUNUrJ8"
+        },
+        "fixReview": {
+          "file": "REVIEW-25-9042.00-L220r2-reviewer-sonnet-L220.json",
+          "result": "PASS",
+          "sha256": "243899869dde257a444d86a6bd4ad64fce5b3228bc01fda9e34ffeb30c66510a",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+          "payloadSha256": "1538f22ff997b2fc8d65b47f10dc1893d013ecb5dc20bcc2821a9a1f6a30d9ae"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L220-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L220; supersedes followups.json)",
+    "sha256": "ead6818641e257857820a5faff81fbc5c5d42b17bc5ee2e6a9fb15cb2f55e75a",
+    "driveFileId": "14EKIHGUxUnmpeHNnxbGP534GVt1mvQ6P",
+    "receiptSha256": "56aa3f0ae4386d4310c54a60e98cad9419b1f1298bbf7389437bfe0d88c34215",
+    "receiptDriveFileId": "1EGyprmxWgMPpLShgNI53zryIQJckTSuP",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. TWO amendments (draft only, not filed): L072 FU-ATLAS-AIR-CARRIER-SCOPE (an owner question whether small boat operators are in v1; if so a trip log per vessel and crew watches with berths; point (2) builds on L061 FU-ATLAS-SITE-DIARY and its L087 occurrence-book amendment and states only the trip-specific delta) and L068 FU-ATLAS-STUDENT-RECORD (per-class scope for a teacher and an assistant, since a contact has one owner; a collection per class and project; results entered by an assistant and confirmed by the teacher; point (1) names its overlap with L045 FU-ATLAS-CHILDCARE-DAY and the L073 amendment point (6)). The reviewer found both new in substance. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L220, batch L220r2) supersedes the r1 followups.json (sha256 61243958787c5971b30560805e1b183407a5607c732dc8d8576f245ac5d96d24, not uploaded; its two overlaps were reviewer minors) and is recorded as LEAN-L220-followups.json; it was accepted at the r2 rechecks. The r1 dossiers and r1 followups.json were neither uploaded nor certified. Cites pinned to KEYFLOWOS fe0e6a6091 (PR #644 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:969, score 43.0, and :363, score 42.7); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All four reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "53-5021.00 and 25-9042.00 are each certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 HOLD on the same approval-ceiling claim, kept as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: the r1 and r2 payloads, followups.json and followups-r2.json all declare author-L220 (batch 'L220' at r1, 'L220r2' at r2), recorded as found; reviewer reviewer-sonnet-L220 (r1 and r2, claude-sonnet-5-5); recorder recorder-L220 (this session). No session is two of these.",
+    "53-5021.00: 30 tasks (25 Core, 4 Supplemental, 1 with a blank type); 0 covered, 5 partial, 25 missing. 25-9042.00: 28 tasks (19 Core, 9 Supplemental); 0 covered, 5 partial, 23 missing. r2 changes approvalsNote, one approvals row each, follow-up pointers and the batch-status commit; no rating changed.",
+    "Where the brief differed from the files, the files were followed: r2 also moves each dossier's batch status from atlas-coordination 35d9be97b2 to 6bf6e58cdb (a review minor), and the follow-up citations are made in followups-r2.json.",
+    "This batch's pin is KEYFLOWOS fe0e6a6091 (PR #644 merge): every product cite is path:line on that commit.",
+    "NO new draft follow-up row; TWO amendments (FU-ATLAS-AIR-CARRIER-SCOPE; FU-ATLAS-STUDENT-RECORD), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 53-5021.00 9ad573d1abef343e1e433e225764177d78c279913b2a92da73b5ab45c0ea73ba, 25-9042.00 c03ca1f86c41f967efed723e33ea1b019790e3ac0bde0ef4cbf95c8159cccb8b; r1 followups.json 61243958787c5971b30560805e1b183407a5607c732dc8d8576f245ac5d96d24. Cites pinned to KEYFLOWOS fe0e6a6091 (PR #644 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 439,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A234-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 441
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

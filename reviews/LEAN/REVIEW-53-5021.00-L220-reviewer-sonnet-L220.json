@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-53-5021.00-L220.json",
+    "sha256": "9ad573d1abef343e1e433e225764177d78c279913b2a92da73b5ab45c0ea73ba"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "61243958787c5971b30560805e1b183407a5607c732dc8d8576f245ac5d96d24"
+  },
+  "result": "HOLD",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "53-5021.00 approvalsNote says the product sets no money figure and that its money limits do not apply to a member's own acts. At pin fe0e6a6091 this is false: commerce-policy-authority.ts (PR #642), enforced in commerce.service.ts (assertDiscountAuthorizedByPolicy, assertRefundAuthorizedByPolicy) and payments-ops.service.ts:194, requires the OWNER role or Max Approval Tier >= 2 for a discount above 20%, and the OWNER role or Tier >= 3 for a refund above 500 (DISCOUNT_AND_REFUND_POLICY in packages/shared/src/deterministic/policy-engine.ts). The tier is set per member on Settings > Team. The refund approvals row also carries moneyLimit null. Row ref: approvals[2] 'Refund a fare or charter fee for a cancelled trip'.",
+      "fix": "Say product ceilings exist (refund above 500 needs owner or Tier 3; discount above 20% needs owner or Tier 2, set per member on Settings > Team), that the Autonomy and Authority Grants limits are a separate mechanism, and give the refund row the 500 figure with its tier."
+    },
+    {
+      "severity": "minor",
+      "text": "FU-ATLAS-AIR-CARRIER-SCOPE amendment point (2) (timed log entries of position and weather, closed and kept unchanged after the trip, incident entry linking to FU-ATLAS-INCIDENT) repeats the shape of FU-ATLAS-SITE-DIARY (L061 r3) and its L087 amendment, which the amendment does not cite. The author search used only trip log/voyage terms. New parts: small-water-carrier scope question, vessel and persons-on-board record, watches with berths.",
+      "fix": "Cite SITE-DIARY and L087 in the amendment and state only the delta."
+    },
+    {
+      "severity": "minor",
+      "text": "Precedent cites point at atlas-coordination 35d9be97b2 (ledgers to A230). Origin is now at 82b9b1ae7 (A232; L215, L216r2, L217r2 certified). No row is affected. Sibling 53-7021.00 (L218) is not yet certified; its rows are all missing and consistent.",
+      "fix": "None needed; refresh the pin note at certification."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up verdict: the AIR-CARRIER-SCOPE amendment is new in substance with the minor overlap above.",
+      "fix": "n/a"
+    }
+  ],
+  "checked": "53-5021.00 only: sha256 of 3 payloads; lean_check LEAN_OK and lane_check LANE_OK; relevance row 969 (43.0, tier B); 30 O*NET tasks (25 Core, 4 Supplemental, 1 blank type 23831) with texts, types, importances; 18 tool rows and the 8 listed tools; status counts 0 covered, 5 partial (23812, 23819, 23824, 23826, 23829), 25 missing; 69 precedent row cites found in certified payloads with matching statuses; code cites resolved at pin (booking-form staff requirement, bookings.service overlap, approval-request, expense model has no vessel field, asset.expiring_soon at 30 days, Document taxonomy templates); term counts vessel 1, boat 1, captain 3, harbour 21, crew 194 lines; onboarding replay (boat and ferry to consulting, water taxi to bookkeeping); follow-up search counts and FU ids; upload lists use 'including'; roles using the document generator hold operations write; booking. owned prefix has emitters."
+}

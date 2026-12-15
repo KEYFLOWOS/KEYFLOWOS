@@ -1,0 +1,27 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L220",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-9042.00-L220r2.json",
+    "sha256": "1538f22ff997b2fc8d65b47f10dc1893d013ecb5dc20bcc2821a9a1f6a30d9ae"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "ead6818641e257857820a5faff81fbc5c5d42b17bc5ee2e6a9fb15cb2f55e75a"
+  },
+  "result": "PASS",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Stale this-batch references remain in historical timing text: timing.note and timing.finalCheckUtc.note still say 'followups.json' (not followups-r2.json), and derivedFrom, timing.sharedSurveyUtc.note say scratch reads were at 35d9be97b2. The revision text says the follow-up file name was changed in all places; these timing notes were left. They describe the earlier run and no row depends on them.",
+      "fix": "Optional: name followups-r2.json in the two timing notes or mark them as the r1 run."
+    },
+    {
+      "severity": "note",
+      "text": "Hold fixed: approvalsNote now states the refund (above 500, Tier 3) and discount (above 20%, Tier 2) ceilings for non-owners with cites that resolve at the pin (same set as 53-5021.00). Refund row 'Refund a family for a cancelled project or trip' has moneyLimit 500 and names Tier 3. Minor on STUDENT-RECORD overlap fixed: point (1) names L045 CHILDCARE-DAY and the L073 point (6) and keeps only the class/teacher/assistant shape and the one-owner and bulk-Reassign facts as new. Pin minor fixed (6bf6e58cdb). Follow-up verdict: new, with overlap now cited.",
+      "fix": "n/a"
+    }
+  ],
+  "checked": "25-9042.00 r2 delta only: sha256 of the dossier and followups-r2.json; lean_check LEAN_OK and lane_check LANE_OK; changed cites opened at the pin; refund row moneyLimit 500, the other 2 approvals rows null (supplies, time off); revision.changes 4 items attributed correctly to findings 1 (hold), 2 and 3 (minors); STUDENT-RECORD amendment cites CHILDCARE-DAY once and L073 five times; no new unsupported claim in changed text."
+}
