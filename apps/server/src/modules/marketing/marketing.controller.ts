@@ -135,6 +135,8 @@ export class MarketingController {
   }
 
   @Get('viral/envelope')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
   async getMarketingEnvelope(@Param('businessId') businessId: string) {
     return this.mediaPipeline.loadEnvelope(businessId);
   }
@@ -158,6 +160,8 @@ export class MarketingController {
   }
 
   @Get('viral/cadence/plan')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
   async getWeeklyCadencePlan(@Query('startDate') startDate?: string) {
     return this.mediaPipeline.buildWeeklyCadencePlan(startDate);
   }

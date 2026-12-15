@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -156,13 +157,20 @@ export function ViralStudioClient() {
   }, []);
 
   useEffect(() => {
-    const id = getStoredBusinessId();
-    setBusinessId(id);
-    if (id) {
-      void loadStudioData(id);
-    } else {
-      setLoading(false);
-    }
+    let cancelled = false;
+    void Promise.resolve().then(async () => {
+      if (cancelled) return;
+      const id = getStoredBusinessId();
+      setBusinessId(id);
+      if (id) {
+        await loadStudioData(id);
+      } else {
+        setLoading(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [loadStudioData]);
 
   const handleSelectPrompt = (prompt: DailyPromptCard) => {
@@ -473,10 +481,12 @@ export function ViralStudioClient() {
 
             <div className="relative w-44 aspect-[9/16] rounded-2xl border-2 border-border bg-gradient-to-b from-slate-900 to-slate-950 overflow-hidden shadow-inner">
               {capturedPreviewUrl && (
-                <img
+                <Image
                   src={capturedPreviewUrl}
                   alt="Captured frame preview"
-                  className="absolute inset-0 w-full h-full object-cover opacity-70"
+                  fill
+                  unoptimized
+                  className="object-cover opacity-70"
                 />
               )}
               {/* Top danger zone */}
