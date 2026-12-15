@@ -10,12 +10,18 @@ import {
   type StudioCaptureSubmission,
   type StudioMediaAssemblyRequest,
 } from './viral-media-pipeline.service';
+import {
+  ViralConversionLoopService,
+  type AttributedOrderPaidInput,
+  type InboundSocialTriggerEvent,
+} from './viral-conversion-loop.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { CreateMarketingCampaignDto, UpdateMarketingCampaignDto } from './dto/marketing-campaign.dto';
 import {
   AttachCreativeDnaDto,
   EvaluateExternalTrendsDto,
   SelectBanditArmDto,
+  UpsertTriggerRuleDto,
   VerifyMarketingEnvelopeDto,
 } from './dto/viral-growth.dto';
 import type { MarketingAutonomyEnvelopeSettings } from '@keyflow/shared';
@@ -29,6 +35,7 @@ export class MarketingController {
     @Inject(GrowthBanditService) private readonly bandit: GrowthBanditService,
     @Inject(TrendRadarService) private readonly trendRadar: TrendRadarService,
     @Inject(ViralMediaPipelineService) private readonly mediaPipeline: ViralMediaPipelineService,
+    @Inject(ViralConversionLoopService) private readonly conversionLoop: ViralConversionLoopService,
   ) {}
 
   @Get('campaigns')
@@ -164,5 +171,51 @@ export class MarketingController {
   @RequireModuleScope('content', 'read')
   async getWeeklyCadencePlan(@Query('startDate') startDate?: string) {
     return this.mediaPipeline.buildWeeklyCadencePlan(startDate);
+  }
+
+  // --- M-Wave 5: Comment/DM -> WhatsApp -> Paid TTD Closed Loop & Telemetry ---
+
+  @Get('viral/triggers/rules')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  async listTriggerRules(@Param('businessId') businessId: string) {
+    return this.conversionLoop.listTriggerRules(businessId);
+  }
+
+  @Post('viral/triggers/rules')
+  async upsertTriggerRule(
+    @Param('businessId') businessId: string,
+    @Body() body: UpsertTriggerRuleDto,
+  ) {
+    return this.conversionLoop.upsertTriggerRule(businessId, body);
+  }
+
+  @Post('viral/triggers/process-comment')
+  async processCommentTrigger(
+    @Param('businessId') businessId: string,
+    @Body() body: Omit<InboundSocialTriggerEvent, 'businessId'>,
+  ) {
+    return this.conversionLoop.handleSocialCommentTrigger({
+      ...body,
+      businessId,
+    });
+  }
+
+  @Post('viral/attribution/order-paid')
+  async recordAttributedOrderPaid(
+    @Param('businessId') businessId: string,
+    @Body() body: Omit<AttributedOrderPaidInput, 'businessId'>,
+  ) {
+    return this.conversionLoop.onAttributedOrderPaid({
+      ...body,
+      businessId,
+    });
+  }
+
+  @Get('viral/telemetry/overview')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  async getViralTelemetryOverview(@Param('businessId') businessId: string) {
+    return this.conversionLoop.getViralTelemetryOverview(businessId);
   }
 }

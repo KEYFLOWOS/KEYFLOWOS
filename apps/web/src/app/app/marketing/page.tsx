@@ -785,6 +785,13 @@ export default function ContentPage() {
       }
       headerRight={
         <div className="flex items-center gap-1.5">
+          <Link
+            href="/app/marketing/studio"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-orange-500/40 bg-orange-500/10 px-2.5 py-1.5 text-xs font-medium text-orange-400 hover:bg-orange-500/20 transition-colors"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Viral Studio</span>
+          </Link>
           <NotesTrigger pageKey="marketing" variant="header" />
           {showSearch ? (
             <div className="flex items-center gap-1 bg-muted/30 border border-border/30 rounded-md px-2 py-1">

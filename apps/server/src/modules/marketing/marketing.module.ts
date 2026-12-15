@@ -8,6 +8,7 @@ import { MarketingCampaignService } from './marketing-campaign.service';
 import { GrowthBanditService } from './growth-bandit.service';
 import { TrendRadarService } from './trend-radar.service';
 import { ViralMediaPipelineService } from './viral-media-pipeline.service';
+import { ViralConversionLoopService } from './viral-conversion-loop.service';
 
 @Module({
   imports: [
@@ -22,12 +23,14 @@ import { ViralMediaPipelineService } from './viral-media-pipeline.service';
     GrowthBanditService,
     TrendRadarService,
     ViralMediaPipelineService,
+    ViralConversionLoopService,
   ],
   exports: [
     MarketingCampaignService,
     GrowthBanditService,
     TrendRadarService,
     ViralMediaPipelineService,
+    ViralConversionLoopService,
   ],
 })
 export class MarketingModule {}
