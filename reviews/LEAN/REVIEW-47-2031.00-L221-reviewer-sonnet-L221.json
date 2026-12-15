@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2031.00-L221.json",
+  "sha256": "81dbf0a44dc4a736baa61b53bf269caf740f10db15afb63033220d70c8477014"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e89bb45d60790eebe0f034644d53a27461e50d75a083721cee3faebb5a230021"
+ },
+ "result": "HOLD",
+ "checked": "Carpenters: 29 tasks (task_statements.csv:13708-13736), 261 rating rows, 16 software rows (5 Hot, 0 In Demand), 6 tools, occupation_data:716 and emerging task (emerging_tasks.csv:272) checked against the pinned O*NET 31.0 CSVs; lean_check LEAN_OK; row counts 0 covered, 5 partial, 24 missing; zero-count terms (lumber, timber, scaffold, punch list, board foot, cut list, hot work, work permit) and counts for carpent, subcontract, joiner, take-off reproduced; ownedEvents booking. and quote. valid; discount-above-20% approval point at the pin; approvals filing levels, bookings sign-off and upload allow-list cites read; sibling statuses against the CL-LEAN ledgers; INDUSTRY-MATCH-SUBSTRING replayed with the matcher.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Unnamed departure from a certified sibling. Certified 49-9071.00 (L059r2, ledger A074) rated partial: row 20672 repair machines, equipment or structures; 3024 inspect/operate/test; 3028 plan and lay out repair work; 20676 train or manage subcontractors. The carpenters dossier rates the matching rows 23446, 23449, 23442, 23431 and 23458 missing (or lower) and never names L059r2 (grep gives 0), while naming the older L083r2 and L095r2. L206r3 names these same rows as a departure the batch brief requires.",
+   "fix": "Add a sentence naming L059r2 rows 20672, 3024, 3028, 20676 and why the carpenter rows differ (physical on-site work, no repair record in v1)."
+  },
+  {
+   "severity": "minor",
+   "text": "The INDUSTRY-MATCH-SUBSTRING amendment repeats 'woodwork' from the L180 amendment and the 'reaches Trades through contractor' example resembles L213.",
+   "fix": "Mark the overlap or drop the repeated terms."
+  },
+  {
+   "severity": "minor",
+   "text": "The emerging task is noted but not given a row rating.",
+   "fix": "State that it is rated with the nearest core row, or add a row."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else verified: O*NET facts, ledger statuses, FU ids and paths (17 and 17), cites in range, content of about 60 cites correct. INDUSTRY-MATCH-SUBSTRING amendment is new and accurate: carpenter, finish carpenter and framing contractor reach Trades; carpentry, joinery, joiner, cabinet maker, woodwork, construction fall back to Consulting. Verdict: accept.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2031.00-L221r2.json",
+  "sha256": "daaa60b06e319e0bccdb4c856de0461f85240c7e300b4a520074c250a4d6795b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "458a283d955714e2e08c9a25c47d76ed0c7b0f77a22ee7899af24430cf8a0339"
+ },
+ "result": "PASS",
+ "checked": "r2 delta recheck of the carpenters dossier. lean_check LEAN_OK. L059r2 rows 20672, 3024, 3028, 20676 are partial in ledger A074 and are now named, with reasons, on the eight rows; L206r3 rows 2874, 2876, 2880, 2886 are missing in A223 as the dossier says; row counts remain 5 partial, 24 missing. emergingTaskNote: the L110r2 (13-1051.00, A125) payload leaves the same drone task unrated as a 'not a rated task' note, so the precedent holds. Org-unit filter cites bookings/page.tsx:199, 391, 894 read at the pin. siblingCheck and revision.changes attribution; INDUSTRY-MATCH-SUBSTRING overlap wording against the L180 and L213 amendments.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "productGapsNote still says 'one amendment in followups.json'; the batch file is now followups-r2.json.",
+   "fix": "Say followups-r2.json."
+  },
+  {
+   "severity": "note",
+   "text": "Hold fixed (L059r2 named with reasons). Minors fixed: emerging task note, overlap marked in the amendment, org-unit filter. Nothing new wrong; revision.changes attribution correct.",
+   "fix": "none"
+  }
+ ]
+}

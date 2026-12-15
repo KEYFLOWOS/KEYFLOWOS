@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3043.00-L221.json",
+  "sha256": "b70c38f9fa87409629864e43131acff94cea775db759622aa188e7d12d015fce"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "e89bb45d60790eebe0f034644d53a27461e50d75a083721cee3faebb5a230021"
+ },
+ "result": "HOLD",
+ "checked": "Writers and Authors: 20 tasks (task_statements.csv:8081-8100), 180 rating rows, 54 software rows (28 Hot, 9 In Demand), 6 tools and occupation_data:400 checked against the pinned O*NET 31.0 CSVs; lean_check LEAN_OK; row counts 0 covered, 2 partial, 18 missing; term-search counts (manuscript, royalt, literary, ghostwrit, copyright, copywrit, publisher) reproduced; ownedEvents quote. valid; cited sibling row statuses and ledgers checked; EDITORIAL-PLAN and INDUSTRY-MATCH-SUBSTRING amendments replayed; about 60 path:line cites read at pin fe0e6a609.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Unnamed departure from a certified sibling. Row 22665 (copyright procedure) is rated missing, but certified L177r2 row 22538 'Obtain rights to scripts or to such items as existing video footage' is partial (ledger A192, after the current rating rule) on a generated licence document, an Asset Registry entry and an expense. The writers dossier never names 22538 (grep gives 0) and gives no reason 22665 differs.",
+   "fix": "Name L177r2 row 22538 in the 22665 note and say why this row is missing (or re-rate it partial to match)."
+  },
+  {
+   "severity": "minor",
+   "text": "Older certified partials not named: L088r2 20557 (prepare/edit organizational publications), 1775 and 1769 (research and strategy), L132r2 1777 (proofread).",
+   "fix": "Name them in the relevant row notes or the departure line."
+  },
+  {
+   "severity": "minor",
+   "text": "Bookings page filter list 'staff, service and status' omits the org-unit filter.",
+   "fix": "Add the org-unit filter."
+  },
+  {
+   "severity": "minor",
+   "text": "ContactTask cite schema.prisma:3296-3308 is loose; the model sits at about 3292-3305. A hand edit of a document section also writes a change-log entry, though not a version.",
+   "fix": "Tighten the range; mention the change log."
+  },
+  {
+   "severity": "note",
+   "text": "Everything else verified: O*NET facts, statuses, FU ids and paths, 225 cites in range. EDITORIAL-PLAN amendment is new in substance (author's side: record whether commissioned or not, simultaneous submissions, rights granted, royalty statements, copywriter brief); it overlaps L192 point (1) in part but says it shares that status list. INDUSTRY-MATCH-SUBSTRING amendment reproduces exactly and is new; 'woodwork' overlaps the L180 amendment slightly. Verdict on both: accept.",
+   "fix": "none"
+  }
+ ]
+}

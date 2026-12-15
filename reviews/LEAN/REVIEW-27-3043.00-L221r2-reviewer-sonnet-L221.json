@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-3043.00-L221r2.json",
+  "sha256": "8ca58cc2135e97506fe06e98445f1d1a2d9cf1038fe5563e9786f7d47554de7a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "458a283d955714e2e08c9a25c47d76ed0c7b0f77a22ee7899af24430cf8a0339"
+ },
+ "result": "PASS",
+ "checked": "r2 delta recheck of the writers dossier. lean_check LEAN_OK. Row 22665 re-rated partial: the certified L177r2 row 22538 (A192), L206r3 row 2879 (A223) and L175r2 row 4004 (A190) are partial in the ledger payloads; the partial rests on the Asset Registry entry (asset-registry-panel.tsx:31-42, 110-118), the expense and the generated licence document, all read at the pin, not on filing the copyright; counts now 3 partial, 17 missing agree with the rows. L132r2 1777 and L088r2 20557, 1775, 1769 named with correct statuses; ContactTask cite 3296-3305 and documents.service.ts:473-479 change-log cite read; siblingCheck statuses and ledgers match the certified payloads; EDITORIAL-PLAN amendment text and revision.changes attribution against my r1 findings.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Several notes still point to followups.json (productGapsNote 'two amendments in followups.json', the amendsDrafts references on rows) while the batch's file is now followups-r2.json; only row 22665 was updated.",
+   "fix": "Say followups-r2.json throughout in the next revision, or note that the name changed."
+  },
+  {
+   "severity": "note",
+   "text": "Hold fixed: 22665 partial is honest, since the partial half is the paperwork and fee kept (the 22538 shape) and the filing with a registry is stated as not done. Minors fixed: older sibling partials named, change-log sentence, ContactTask cite. Nothing new wrong; revision.changes attribution correct. The org-unit filter minor I raised in r1 belongs to the carpenters dossier (bookings/page.tsx:199, 391, 894), where r2 fixed it.",
+   "fix": "none"
+  }
+ ]
+}

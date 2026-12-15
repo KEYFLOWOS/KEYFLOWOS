@@ -1,0 +1,185 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A236-r1",
+  "ledgerSequence": "A236",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L221",
+  "timestampUtc": "2026-12-15T21:44:11Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L221",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "27-3043.00",
+    "47-2031.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "27-3043.00",
+      "title": "Writers and Authors",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L221",
+      "authorBatch": "L221",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-27-3043.00-L221r2.json",
+        "sha256": "8ca58cc2135e97506fe06e98445f1d1a2d9cf1038fe5563e9786f7d47554de7a",
+        "bytes": 88615,
+        "driveFileId": "1tOGAUEkXLh63x5g6dRQWEbGpLg37X4Ph",
+        "receiptFile": "LEAN-27-3043.00-L221r2-receipt.json",
+        "receiptSha256": "4135fbf94a341304677fecf8b770b8e53b1cd8c613d9b1fd6faa765cf8a9e35d",
+        "receiptDriveFileId": "15ijfZBiB-Ri76p3DLMZuzDByW2kerCon"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-27-3043.00-L221r2-reviewer-sonnet-L221.json",
+        "sha256": "a509419b25d0088d1246a007526146f4847f374f321e5fa601c62e8b3cbdb65f",
+        "branchPath": "reviews/LEAN/REVIEW-27-3043.00-L221r2-reviewer-sonnet-L221.json",
+        "driveFileId": "1i1qb57C9w0VP3CMNzHMs_V4FYt4aIbli",
+        "receiptSha256": "4f893b1763b5fe7b22ed2b79c3768bd62be4231f186174c88a35239468ece6b2",
+        "receiptDriveFileId": "1ZIqFzKqpeaW4jvOSzKZ2tJx6ZT_iCDdB",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 42.6, research/RP-DOSSIER-PURPOSE/relevance.csv:400), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-27-3043.00-L221.json, sha256 b70c38f9fa87409629864e43131acff94cea775db759622aa188e7d12d015fce, by author-L221, not certified and not uploaded) was held by reviewer-sonnet-L221. Why HOLD: row 22665 (the copyright procedure) was rated missing while the certified L177r2 row 22538 (obtain rights; A192, under the current rating rule) is partial, and the dossier never named it. Minors: older certified partials not named (L132r2 row 1777; L088r2 rows 20557, 1775 and 1769); the bookings filter list omitting the org-unit filter; the ContactTask cite range; a hand edit of a document section also writes a change-log entry. The r2 change (revision of L221, r 2), as its revision.changes lists it: row 22665 is re-rated missing to partial to match L177r2 row 22538, naming also the L206r3 row 2879 and L175r2 row 4004 and adding the registration fee as an expense, so the partial count goes from 2 to 3 and productGapsNote is updated; rows 22668, 22657, 22658 and 22656 name the older partials L132r2 row 1777 and L088r2 rows 20557, 1775 and 1769 with why they differ; rows 22668 and 22664 say a hand edit writes a change-log entry (documents.service.ts:473-479); rows 22667 and 22666 cite ContactTask at schema.prisma:3296-3305; a top-level siblingCheck is added, listing every named differing sibling with its status and ledger; derivedFrom and notes.batchStatus pin the status wording at atlas-coordination 6bf6e58cd. The org-unit filter is added in the 47-2031.00 dossier, not this one (the r2 reviewer notes that minor belongs there). Pin unchanged at KEYFLOWOS fe0e6a6091 (PR #644 merge). One rating changed (22665, missing to partial). The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 20 tasks, 16 Core and 4 Supplemental (task_statements.csv:8081-8100). Gaps (from the r2 dossier): 0 covered; 3 partial (22664, 22667, 22665); 17 missing (22671, 22668, 22654, 22662, 22655, 22657, 22670, 22672, 22666, 22658, 22653, 22669, 22663, 22661, 22660, 22656, 22659). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L221 and batch 'L221r2' (the r1 payload declares author-L221 and batch 'L221'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 27-3043.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (row 22665 not matching or naming the certified partial L177r2 row 22538) and minors (older partial siblings; the ContactTask cite; the change-log sentence) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Non-trigger minor left as backlog (r2 recheck): some notes, among them productGapsNote, still say followups.json, not followups-r2.json.",
+          "Reviewer on r2: 22665 partial is honest (the paperwork and fee kept, the filing with a registry stated as not done); minors fixed; revision.changes attribution correct."
+        ],
+        "holdReview": {
+          "file": "REVIEW-27-3043.00-L221-reviewer-sonnet-L221.json",
+          "result": "HOLD",
+          "sha256": "d2278b8b82cfac466c3fffb94fa5d12268bd532d58b6b28e52865dcf0ab1462b",
+          "payloadSha256": "b70c38f9fa87409629864e43131acff94cea775db759622aa188e7d12d015fce",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+          "branchPath": "reviews/LEAN/REVIEW-27-3043.00-L221-reviewer-sonnet-L221.json",
+          "driveFileId": "1kPZbdn75JzqsrCgwW0IlQbSdoWm7U62Y",
+          "receiptSha256": "3d28c45e5cba80b67d8a2e7da4b758590a25f8f8b4c9332a2bf42f0b9e49bc37",
+          "receiptDriveFileId": "1hy-Vni8NZEzUirQdc823Qy7iaKskHSih"
+        },
+        "fixReview": {
+          "file": "REVIEW-27-3043.00-L221r2-reviewer-sonnet-L221.json",
+          "result": "PASS",
+          "sha256": "a509419b25d0088d1246a007526146f4847f374f321e5fa601c62e8b3cbdb65f",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+          "payloadSha256": "8ca58cc2135e97506fe06e98445f1d1a2d9cf1038fe5563e9786f7d47554de7a"
+        }
+      }
+    },
+    {
+      "id": "47-2031.00",
+      "title": "Carpenters",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L221",
+      "authorBatch": "L221",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-2031.00-L221r2.json",
+        "sha256": "daaa60b06e319e0bccdb4c856de0461f85240c7e300b4a520074c250a4d6795b",
+        "bytes": 98349,
+        "driveFileId": "1i3FrqRWafvCmgrymgDBDI_CoVtUFOfs9",
+        "receiptFile": "LEAN-47-2031.00-L221r2-receipt.json",
+        "receiptSha256": "e8cc448b770d48b2918a5f983e506fa57ce23ca701bea99195765e9b9ed03624",
+        "receiptDriveFileId": "1lNipilautJzumYdR_2Vpe2n6rEXAYI-I"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2031.00-L221r2-reviewer-sonnet-L221.json",
+        "sha256": "6e817b7d3cbf45f99bcc5660748b6ab700f3bdad68cfef0cf4a68c27d4f0a9e2",
+        "branchPath": "reviews/LEAN/REVIEW-47-2031.00-L221r2-reviewer-sonnet-L221.json",
+        "driveFileId": "1FOuhJ1wTHO5fDEOmyN6MU1GLrDfkvSh0",
+        "receiptSha256": "fc18a6bbd03dac9528e783cc91ab173e8d22545f0e6127c2b1107910ee8cad06",
+        "receiptDriveFileId": "1D6cfUY2VViRPXDrrafZhOA6_F5LPrJRT",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 42.5, research/RP-DOSSIER-PURPOSE/relevance.csv:716), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-47-2031.00-L221.json, sha256 81dbf0a44dc4a736baa61b53bf269caf740f10db15afb63033220d70c8477014, by author-L221, not certified and not uploaded) was held by reviewer-sonnet-L221. Why HOLD: the certified L059r2 dossier (49-9071.00, A074) rates rows 20672, 3024, 3028 and 20676 partial and this dossier rated the matching rows missing without naming it. Minors: the INDUSTRY-MATCH-SUBSTRING amendment repeating 'woodwork' (L180) and resembling L213's 'contractor' example; the emerging drone task noted but not given a rating note. The r2 change (revision of L221, r 2), as its revision.changes lists it: rows 23439, 23446, 23449, 23442, 23435, 23431 and 23458 name the L059r2 partial rows with why each differs, following the later L206r3 rows, and row 23437 names L059r2 row 20676 as rated alike; productGapsNote names them; an emergingTaskNote says the drone task is not rated, as L110r2 left the same task; row 23445 adds the Bookings Schedule tab's org-unit filter (bookings/page.tsx:199, 391, 894); a top-level siblingCheck is added, listing every named differing sibling with its status and ledger; derivedFrom and notes.batchStatus pin the status wording at atlas-coordination 6bf6e58cd; the amendment overlaps are marked in followups-r2.json. Pin unchanged at KEYFLOWOS fe0e6a6091 (PR #644 merge). No rating changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 29 tasks, 25 Core and 4 Supplemental (task_statements.csv:13708-13736). Gaps (from the r2 dossier): 0 covered; 5 partial (23436, 23437, 23445, 23454, 23438); 24 missing (23432, 23430, 23433, 23434, 23435, 23439, 23446, 23447, 23440, 23449, 23452, 23458, 23448, 23451, 23442, 23444, 23431, 23443, 23453, 23441, 23457, 23456, 23455, 23450). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L221 and batch 'L221r2' (the r1 payload declares author-L221 and batch 'L221'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 47-2031.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (the certified L059r2 partial rows not named) and minors (the amendment's 'woodwork' and 'contractor' overlaps; the emerging task) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "Non-trigger minor left as backlog (r2 recheck): some notes, among them productGapsNote, still say followups.json, not followups-r2.json.",
+          "Reviewer on r2: the hold fixed with reasons; minors fixed; revision.changes attribution correct."
+        ],
+        "holdReview": {
+          "file": "REVIEW-47-2031.00-L221-reviewer-sonnet-L221.json",
+          "result": "HOLD",
+          "sha256": "99dec8cc8dbfd1bf31c8db4be861613410e9f65c98e2e9bdcac6d35aa8e31d5a",
+          "payloadSha256": "81dbf0a44dc4a736baa61b53bf269caf740f10db15afb63033220d70c8477014",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+          "branchPath": "reviews/LEAN/REVIEW-47-2031.00-L221-reviewer-sonnet-L221.json",
+          "driveFileId": "1qLwtO4X84P5TM5S7QWdctzya0z6skjvS",
+          "receiptSha256": "cd24756a7ceff5c98f2af17cb69e128d3473ec52744efed1c06d53146b319598",
+          "receiptDriveFileId": "1DPwDe9PJNqnlruLqocBZSw6VMPRnVPgb"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2031.00-L221r2-reviewer-sonnet-L221.json",
+          "result": "PASS",
+          "sha256": "6e817b7d3cbf45f99bcc5660748b6ab700f3bdad68cfef0cf4a68c27d4f0a9e2",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L221",
+          "payloadSha256": "daaa60b06e319e0bccdb4c856de0461f85240c7e300b4a520074c250a4d6795b"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L221-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L221; supersedes followups.json)",
+    "sha256": "458a283d955714e2e08c9a25c47d76ed0c7b0f77a22ee7899af24430cf8a0339",
+    "driveFileId": "1noPq0q7PF1VrWh6j87BNqVnQGNSHmclJ",
+    "receiptSha256": "36b6f3275c3d67d591aae7bb71d58bfe8cb61655547672f833654862255c21ce",
+    "receiptDriveFileId": "1jF-Rxs7Yxw-MThvHUv2iDEiLy60wDI8C",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. TWO amendments (draft only, not filed): L132 FU-ATLAS-EDITORIAL-PLAN (the author's side: works, simultaneous submissions, rights granted, royalty statements, copywriter brief; point (3) now names the registration fee and row 22665's r2 partial rating) and L031 FU-ATLAS-INDUSTRY-MATCH-SUBSTRING ('carpentry', 'joinery', 'cabinet maker', 'woodworking', 'construction' and most writer names fall back to Consulting; distinct from L219's points; the overlap with the L180 'woodwork' and L213 'contractor' amendments is marked at r2). The reviewer found both new in substance. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L221, batch L221r2) supersedes the r1 followups.json (sha256 e89bb45d60790eebe0f034644d53a27461e50d75a083721cee3faebb5a230021, not uploaded) and is recorded as LEAN-L221-followups.json; it was accepted at the r2 rechecks. The r1 dossiers and r1 followups.json were neither uploaded nor certified. Cites pinned to KEYFLOWOS fe0e6a6091 (PR #644 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:400, score 42.6, and :716, score 42.5); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All four reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "27-3043.00 and 47-2031.00 are each certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 HOLD on an unnamed certified sibling, kept as notes.holdReview. All four reviews are kept in reviews/LEAN.",
+    "Authors: the r1 and r2 payloads, followups.json and followups-r2.json all declare author-L221 (batch 'L221' at r1, 'L221r2' at r2), recorded as found; reviewer reviewer-sonnet-L221 (r1 and r2, claude-sonnet-5-5); recorder recorder-L221 (this session). No session is two of these.",
+    "27-3043.00: 20 tasks (16 Core, 4 Supplemental); 0 covered, 3 partial (22664, 22667, 22665), 17 missing; r2 re-rates 22665 missing to partial. 47-2031.00: 29 tasks (25 Core, 4 Supplemental); 0 covered, 5 partial, 24 missing; no rating changed. Each r2 dossier carries a top-level siblingCheck and pins its batch status at atlas-coordination 6bf6e58cd.",
+    "Where the brief differed from the files, the files were followed: the bookings org-unit filter is added in 47-2031.00 only, not in 27-3043.00; L206r3 row 2879 and L175r2 row 4004 are named in row 22665 itself; r2 also pins both dossiers' batch status at 6bf6e58cd and adds a change-log sentence to 27-3043.00 rows 22668 and 22664.",
+    "This batch's pin is KEYFLOWOS fe0e6a6091 (PR #644 merge): every product cite is path:line on that commit.",
+    "NO new draft follow-up row; TWO amendments (FU-ATLAS-EDITORIAL-PLAN; FU-ATLAS-INDUSTRY-MATCH-SUBSTRING), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 27-3043.00 b70c38f9fa87409629864e43131acff94cea775db759622aa188e7d12d015fce, 47-2031.00 81dbf0a44dc4a736baa61b53bf269caf740f10db15afb63033220d70c8477014; r1 followups.json e89bb45d60790eebe0f034644d53a27461e50d75a083721cee3faebb5a230021. Cites pinned to KEYFLOWOS fe0e6a6091 (PR #644 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 441,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A235-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 443
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
