@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L205",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1116bebae07d367521d3e4f2a474cb02daf9ab2e6b310c5d30cfbe366200905f"
+ },
+ "payload": {
+  "file": "LEAN-15-1299.08-L205r2.json",
+  "sha256": "aecef87bcd78c7d6c9ea5fc4d317eb113b50545ed6d3ac5ed6250c3edabee1a2"
+ },
+ "result": "PASS",
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-15-1299.08-L205-reviewer-sonnet-L205.json",
+   "sha256": "82801013a86c24c83d3c60eecdcd35b6186cf22429c38bc9675e67ce28c2c2b0",
+   "r1Result": "HOLD",
+   "r2Summary": "r1 hold and both minors fixed and verified on the pin."
+  },
+  "followUpVerdict": "followups-r2.json accepted as for 29-2032.00 (amendment only, new against L031 and its amendments, reach caveat carried); the dossier references point to the r2 files."
+ },
+ "checked": "15-1299.08 computer systems engineers/architects r2 against r1: sha256 of the r2 payload and followups-r2.json verified; lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools; flat script diff of r2 against r1 shows changes only at authorSession, batch, derivedFrom, notes.holdReview, productGaps row 14689, revision, scopeStatement and timing, each mapped to revision.changes (6), r1Payload sha cf7398e9 matches r1; counts 0/3/25 unchanged. r1 hold fixed: derivedFrom now names L191, L201, L202 (15-1242.00) and L203 as certified with A207, A216, A217, A218 and L204 as in progress (no ledger). Row 14689 minors: the garbled sentence is gone, the invoice.paid review path is added and read on the pin (review-solicitation.service.ts:54-66 onInvoicePaid schedules a review request; :263-268 keys it to a completed booking's invoice or deposit invoice), with the 'including' filter wording. scopeStatement reach caveat present and its callers re-read. No new absolute introduced by the r2 text.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 points fixed; nothing further.",
+   "fix": "none"
+  }
+ ]
+}

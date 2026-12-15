@@ -1,0 +1,30 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L205",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-2032.00-L205r3.json",
+  "sha256": "b0d310e8d5bffa0c9447b4cda8e56542857c51ccb5ae419ce75278da9914523a"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1116bebae07d367521d3e4f2a474cb02daf9ab2e6b310c5d30cfbe366200905f"
+ },
+ "result": "PASS",
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-29-2032.00-L205r2-reviewer-sonnet-L205.json",
+   "sha256": "15af5a693d64023cce89884d74dc566fdca706b0bd4f7818bb448725a0a56c8b",
+   "r2Result": "HOLD",
+   "r3Summary": "the r2 hold on row 437 is fixed"
+  }
+ },
+ "checked": "29-2032.00 sonographers r3 against r2: sha256 verified; lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools; flat script diff shows productGaps/6 (row 437) as the only content change, the rest being batch, authorSession, timing.r3, revision and notes.holdReview/priorHoldReview; revision.r2Payload sha 71220d0a matches the r2 file and r1Payload 39669bbb matches r1; ratings unchanged (0/3/16). Row 437 on pin a5c478be0d: the calendar PATCH (calendar.controller.ts:465, bookings write) and projection writing endTime (calendar-projection.service.ts:186-195) exist; master-calendar.tsx:314-319 sends a new start and an end moved by the same delta, so the length is kept; master-calendar is mounted in bookings/page.tsx; no other web caller sends endAt for a booking. 'No v1 page lengthens a booking' is true; reschedule :1667-1670 and booking edit :183-193 cites hold. Followups-r2 unchanged and accepted.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Row 437 fixed; no new absolute. The cite 313-319 starts one line early (314-319 holds the code); harmless.",
+   "fix": "none"
+  }
+ ]
+}

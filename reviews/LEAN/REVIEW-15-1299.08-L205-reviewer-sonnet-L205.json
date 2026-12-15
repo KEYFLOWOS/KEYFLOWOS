@@ -1,0 +1,39 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L205",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1299.08-L205.json",
+  "sha256": "cf7398e9f773d81090c90e24d85e46d26d23b3eb2911fbde498769d8ebf6bddc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "d569ad6e34d1f0ddb85c0da7c2b9b42aa260da26daf0ecd686793d65bda5aff5"
+ },
+ "result": "HOLD",
+ "notes": {
+  "followupVerdict": "No new row; the one amendment (FU-ATLAS-INDUSTRY-MATCH-SUBSTRING, 'ultrasound') belongs to the 29-2032.00 dossier and is sound (see that review). For this dossier the four IT matcher cases in scopeStatement ('IT consultancy' 1.1 and 'IT consulting' 2.2 to Consulting through 'consult'; 'systems integration', 'solutions architect', 'computer systems engineering' fall back to Consulting) reproduce by script, and the L031 reference stands. Cross-references to L011, L013, L026, L036, L057, L078, L080 and the research drafts are present in the files named. The 'in progress' sentence in followups.json checkedAgainst needs the same fix as this dossier's derivedFrom."
+ },
+ "checked": "15-1299.08 Computer Systems Engineers/Architects, L205. Hashes of the payload and followups.json match the brief. lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools. O*NET by script against the pinned CSVs: all 28 tasks (task_statements.csv:2763-2790, 27 Core and 1 Supplemental), text, type and IM value of each (task_ratings.csv), Core-first descending order with ties in file order, every 'above N' rank, the 267 software rows 10902-11168 (132 Hot Technology, 22 In Demand, the element counts 29/28/17/16/16/15/11/10 and 125 rows across 61 other elements), the eight tools rows (JIRA at 10942), occupation_data.csv:137, reported titles 1096-1105, no emerging_tasks row, relevance.csv:137 and lane allocation line 172. Product at a5c478be0d (origin/main unchanged; git archive read-only): all 177 distinct path:line cites resolve inside their files and about 120 were read: Gmail composer (DTO has to, subject, htmlBody only; toolbar has headings, lists, links, alignment; one send per recipient), contact notes (10,000 characters), custom field types (nine; TEXT and URL exist), ContactTask panel fields, document generator and taxonomy rows (SOP 224, Change Log 234, Data Handling 254, Budget 201, Proposal 206, Contractor SOW 248), version rules, quote create and public acceptance with terms version, recurring invoice scheduler and plan gate (Free false, Flow and KEYFLOW true), booking chain and Do Not Contact scope, expenses and bills routes, approvals filing map, team presets, nav lines, v1-modules lines 189-199, 279-284, 512-517, 697-704, WORK-LEDGER:5898, flow router 'it.' route and bridge pattern. Term searches reproduce exactly over the 3,274 files: system.?design, penetration, network.?diagram, architecture.?diagram 0 lines; architect 29 lines in 21 files; vulnerabilit 4 in 4; server.?config 2 in 2; my own emit search for 'it.' and 'helpdesk.' finds 0. All 67 certified-sibling references (48 distinct) were asserted by script against the ledger payloads: 0 mismatches, including the stated departures (14666 from L058r2 16155, 14676 from L058r2 16163, 14680 from L058r2 16170 and 16166, 14687 following L167r2 1496, 14677/14685 from L196r2 1292, 14683/14684 from L182r2 3477, 14690 from L196r2 1290), each stated in the row with batch, row and ledger and defensible. Counts by script: 28 rows, 0 covered, 3 partial (14674, 14689, 14668), 25 missing, id lists equal; 'none of the other 22' recounted. Partials tested both ways against L182r2 3465 and 3477, L196r2 1290, L198r2 16137 and 16142 and L126r2 11752. ownedEvents is empty and the note's 'it.' and 'helpdesk.' reasoning is right. Document generator users (owner, engineer member) hold operations write and settings read. No law, standard or regulator is named. 61 absolute-word sentences scanned; about 20 checked. No truncated strings.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong statement of certification status. derivedFrom says 'batches L191 and L201 to L204 are in progress (among them L202, 15-1242.00)', and L202 15-1242.00 is certified in A217 (the brief's own cut). The atlas ledgers show L191 certified (CL-LEAN-20261214-A207-r1.json), L201 (A216), L202 (A217) and L203 (A218); only L204 has no ledger. The brief holds on any text calling a certified batch (up to L202, A217) in review or in progress. The same sentence is in followups.json checkedAgainst.",
+   "fix": "Say that L191, L201, L202 and L203 are certified (ledgers A207, A216, A217, A218) and that nothing here depends on them beyond the precedent rows already checked, or drop the 'in progress' clause. Make the same change in followups.json checkedAgainst."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 14689 contains a garbled sentence: 'each installation visit is a working session or site visit can be a booking of a priced Service ...'. The meaning is clear (an installation visit can be a booking) but it reads as a splice.",
+   "fix": "'each installation visit can be a booking of a priced Service ...'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 14689 lists the follow-ups of a completed booking and the Do Not Contact scope but omits that a paid invoice with a contact also schedules a review request (review-solicitation.service.ts:54-66, keyed to the booking at :263-268), which the 29-2032.00 dossier states. Not false, but an incomplete list for a row that says 'what follows includes'.",
+   "fix": "Add 'a paid invoice with a contact also schedules a review request (review-solicitation.service.ts:54-66)'."
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct, no change asked: partial status of 14674, 14689 and 14668 and missing status of the other 25; the three departures from L058r2 and 14687 following L167r2 1496; the claim that a generated document goes as pasted text because the Gmail send has no attachment; 'no diagram, specification file or configuration export can be kept with the client' (no v1 upload is filed against a contact, booking or document; scan-card import uses memory storage; a URL custom field exists but is a link, not the file); Projects, Helpdesk, Team performance and budgets described as deferred and never counted; the NAV-B-HIDE-ALIASES note (WORK-LEDGER.json:5898); recurring invoices refused on Free; quote acceptance with terms version and acceptedAt; roleAccess (Staff preset gives crm read, operations read, settings none, so the engineer needs grants); approvals; licensing and T&T UNVERIFIED with no body named; no example names a real person, patient or company beyond O*NET software names."
+  }
+ ]
+}

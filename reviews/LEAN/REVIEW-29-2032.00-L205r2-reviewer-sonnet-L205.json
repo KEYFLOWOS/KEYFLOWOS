@@ -1,0 +1,36 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L205",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "1116bebae07d367521d3e4f2a474cb02daf9ab2e6b310c5d30cfbe366200905f"
+ },
+ "payload": {
+  "file": "LEAN-29-2032.00-L205r2.json",
+  "sha256": "71220d0a7b2cfe605582d53a9bcc1ad876dab2f6803e32be5af8022ec17cdf22"
+ },
+ "result": "HOLD",
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-29-2032.00-L205-reviewer-sonnet-L205.json",
+   "sha256": "bf1dad28ab872cc25babc1082f021475205e0a34fcfc29b5b15e8dc5b7de8059",
+   "r1Result": "HOLD",
+   "r2Summary": "r1 hold on certification wording fixed; r1 hold on the end-time claim replaced by an absolute that is still false at the API level; minors fixed."
+  },
+  "followUpVerdict": "followups-r2.json: 0 new rows, 1 amendment to FU-ATLAS-INDUSTRY-MATCH-SUBSTRING, accepted. Replayed on the pin: 'ultrasound' and 'ultrasound clinic' match Events through 'sound' (industry-templates.ts:210, 296); 'sonography' and 'diagnostic imaging centre' fall back to Consulting; archetype 'events' leaves the Non-PHI guard off. New against L031 and its amendments (L035, L098, L177, L178, L180, L181, L192, L199): none names 'sound' or an ultrasound practice. Reach caveat now carried; checkedAgainst no longer says in progress for certified batches."
+ },
+ "checked": "29-2032.00 sonographers r2 against r1: sha256 of the r2 payload and followups-r2.json verified; lean_check LEAN_OK and lane_check LANE_OK run from /home/claude/repo/atlas/tools; flat script diff of r2 against r1 shows changes only at authorSession, batch, derivedFrom, journey step 2 branch, notes.holdReview, productGaps rows 437, 448, 445 and 444, revision, scopeStatement and timing, each mapped to revision.changes (8), r1Payload sha 39669bbb matches r1; counts 0/3/16 unchanged. Both r1 holds checked at pin a5c478be0d: certification wording (L191 A207, L201 A216, L202 A217, L203 A218 certified; L204 has no ledger, in progress) fixed; the end-time claim replaced, but the new absolute fails (see finding). Minors: rows 448 and 445 filter lists now say 'including', the 'never both' overlap line cites bookings.service.ts:1371-1373 and is correct (staff, else service), row 444 now says the generator is AI-written, its context is outside the Non-PHI guard, with OQ-A2-07 and D-381. Booking write paths read: reschedule :1652-1770, PATCH booking, waitlist, calendar sync, calendar projection.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Row 437 now says 'A booking cannot be lengthened in v1' and lists Reschedule and the booking edit as the only paths. That is a false absolute. The calendar events route PATCH businesses/:businessId/events/:eventId (apps/server/src/modules/calendar/calendar.controller.ts:465-467, bookings write) passes endAt through calendar-query.service.ts:444-455 to applyPatchToSource, which for a booking source writes data.endTime (apps/server/src/modules/calendar/calendar-projection.service.ts:186-195, slot check at :326-366), so the API can set a booking's end time independently of the service duration. The web client's only caller that sends endAt (apps/web/src/app/app/calendar/master-calendar.tsx:316-320) moves start and end by the same amount, so no v1 page lengthens one.",
+   "fix": "Reword row 437 to 'no v1 page lengthens a booking': Reschedule sends only a new start time (bookings.controller.ts:161-168) and the server sets the end to start plus the service's duration (bookings.service.ts:1667-1670); an edit of a booking changes only its location (bookings.controller.ts:183-193); a drag on the calendar moves start and end by the same amount (master-calendar.tsx:316-320); the calendar events route accepts a new endAt for a booking (calendar.controller.ts:465, calendar-projection.service.ts:186-195) but no web page sends one. Keep 'a longer scan takes a service with a longer duration or a further booking' as context. Journey step 2 can stay."
+  },
+  {
+   "severity": "note",
+   "text": "All other r2 changes verified: derivedFrom certification wording and ledger names, scopeStatement reach caveat (intake-chat-step.tsx:27, 60 unimported; conciergeDetectType client.ts:10744 no caller; key-onboarding-card.tsx:788-795), rows 448, 445, 444 as above. No new false absolute found apart from row 437.",
+   "fix": "none"
+  }
+ ]
+}
