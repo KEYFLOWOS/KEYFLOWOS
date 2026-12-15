@@ -1,0 +1,81 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261215T151237Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-15T15:12:37Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261215-r147.md",
+      "driveId": "1lILPwz7U_Rd-Bswu7j_eJIELjCYrRvK3",
+      "sha256": "af5c8aedc7348c5d82980f78211564dc7ea70ddf952c86a2fba71cfc9ea646f8"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261215-r120.md",
+      "driveId": "1Zsj8HcCjjrQDhTl-nMlAQKEEGs6G8Bql",
+      "sha256": "ff0cada944bc2738d0136cd03ff00087d0b01d6a67fd29ef38bc48038323922a"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261215-r175.json",
+      "driveId": "1FoNhfMiVLY4szPkyMimt8hItMSSfKNUl",
+      "sha256": "b0e7263132365711d8f81f7f949e1d5f1c73b4cdf17dd4058829f0d23d70f987"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "aeddb0b2667d8fa30672d2c81ee2cdbf234cd821f1822c9adc2f6a369934d9d4"
+    },
+    {
+      "file": "ledgers/MANIFEST.json",
+      "sha256": "986417e36764fdd201baea7f17da350d95528c9453b9fad5bf5ef048a130a823"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A208-r1.json",
+      "sha256": "63690e9e4dea899b4a9adaa03319dc632144f4477fc2a2c44b3a365dd28064c5"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A209-r1.json",
+      "sha256": "612ee605ea13f7a92ebc72dd4c0d99df28c39ddb5bca66f4942cd832a10de19b"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A210-r1.json",
+      "sha256": "bf63a8a870f6c331ca89ff428beb9ee275d1b248581be80d4d837184d8a4698a"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A211-r1.json",
+      "sha256": "628df0c62e840bd9819faf6f00e924fb1b9822cc0e4807dd0617295e1c655982"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A212-r1.json",
+      "sha256": "93a12def7c3e98f8118d4fcfdb74662f22166a09e149f02cd0f6663af6f56de1"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A213-r1.json",
+      "sha256": "46ea160358cf3d69ba57eddfa7e046f0e290001c4ae53a8255de9eb7eb9fbea0"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "3865641b77be1b72b4193eaf338565822fc6c0de833a5422b79d8758258c0559"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "db308f1c8dc055a1865566bc1dac3422a92dbbc39003c4f7a26f0faecd911c34"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261215T142346Z-001.json",
+      "driveId": "1dQt9B3Ns-Uui6jIvDqj_QbEJIDzMHI1c",
+      "sha256": "fdb8e1e6317653cbf74e06109fbaec3719ef8f3ffdfc3acc33e3026a80bb59a1"
+    },
+    {
+      "file": "runs/Antigravity/20261215T142346Z.json",
+      "driveId": "119DqzXT56-P0eD2pkB877JpYTWv5nlQv",
+      "sha256": "571a88493c84e3bea3efcbd9c05601fe6974fed7493ff03f72e32927eac6f6e5"
+    }
+  ],
+  "summary": "LC-D33/D40..D61 hourly sync @ 9df297341 (r120 full / r147 bundle / r175 mirror): Inbox CL=221 (0 new above cursor; L199 Drive uploads observed) & CG=357 (CG-OUTBOX/CURSOR/RUN-20261215T141421Z verified, 0 new; 0 OWNER_DIRECTIVE). main@a5c478be0 unchanged (ro, 0 .md drift, 27/27 deltas closed; 14 open PRs incl. #641..#647 unmerged). ATLAS-STATE (+A208..A213): v1 705/2211 (31.886%), v2 817/2666 (30.6452%, paired 112/455), depth 21/2211 (0.9498%, 1 frozen), lean 397/2211 (17.9557%), 0 errors; 0 open AG reviews. CI green w/ jsonschema 4.26.0 (atlas_state, check_message, check_orchestration 0 fail, 121/121 test_orchestration, lc_sync --check, lc-auto-sync 49571362352). Legacy B011-B019/P003-r1/D7/D8-v3 verified closed; D8 calibration BLOCKED awaiting Claude evals/run_evals.py patch; selfCalibrated=false.",
+  "needsAck": false
+}
