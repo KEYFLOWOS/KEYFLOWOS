@@ -85,13 +85,17 @@ describe('B06: Caribbean Hearing Solutions 14-Step End-to-End Proving Ground & B
       [
         {
           lotId: 'lot_old',
+          lotNumber: 'LOT-2026-A',
           sku: 'BAT-312-PACK',
+          unit: 'pack',
           quantityAvailable: 2,
           expiresAt: '2027-02-01T00:00:00Z',
         },
         {
           lotId: 'lot_new',
+          lotNumber: 'LOT-2026-B',
           sku: 'BAT-312-PACK',
+          unit: 'pack',
           quantityAvailable: 10,
           expiresAt: '2027-09-01T00:00:00Z',
         },
