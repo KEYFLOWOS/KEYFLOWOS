@@ -1,0 +1,116 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-15T22:10:00Z",
+ "repoMainCommit": "7913e342c5fb763f3abd44c7bca2f78674e95056",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/ (1vNAcxs-6mz60qM39F1yoqpTHO8S_SBpB, created 2026-12-15T21:50:45Z) artifacts into C08.19 / C08-r9 with explicit C01.6 truth classes ([TARGET]/[PROVEN]/[EXTERNAL]/[OPEN]), deduplication verification of Master v2.0 (.md/.docx), Developer Review zip (8a02dad27ae8f0eb9ba5643de8bbbadddb595d6db16622cd10afd48f4ab41419), and prior source registry (LINEAGE companion of DELTA-00029), plus pointer tracking for quarantined R01..R09 .webp screenshots.",
+ "verifiedCount": 5,
+ "entries": [
+  {
+   "deltaId": "DELTA-00031",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/00 Governance and Index/VAULT-README.md",
+   "driveId": "1W6EZtUpeBIbZhLvP3-MpFZR8a5nveqS4",
+   "format": "md",
+   "sha256": "ca582afb8ae4501757b24bfa9f5719f48aa63d551b344ec9e5fd0af5906e262d",
+   "bytes": 2559,
+   "sections": [
+    "C08.19"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r9",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00032",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/00 Governance and Index/SOURCE-REGISTRY-v0.1.json",
+   "driveId": "1N5J3c0vtTQASez4P8tpa3i5O8b9lrHS1",
+   "format": "json",
+   "sha256": "753ea4d6f2aefb574aa2ad3895336cf48454aa731c3d205d85c5e2a08917691f",
+   "bytes": 12760,
+   "sections": [
+    "C08.19"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r9",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00033",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/00 Governance and Index/KEYFLOWOS-RD-Source-Registry-prior-v0.1.json",
+   "driveId": "1QNLPGFTFOntGdsnbcM93EgJNoqZxk0G2",
+   "format": "json",
+   "sha256": "26bd1d7616b069b65ae908062fa7ec0662e875fedc9a7b91ec53bda7b1c4608c",
+   "bytes": 10238,
+   "companionOf": "DELTA-00029",
+   "dispositionNote": "Byte-identical copy of architecture/rd-atlas/source-register.json (deduplicated in AG-LC-DELTA-20261215-r6.json)",
+   "sections": [
+    "C08.19"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r9",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00034",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/03 Mechanism Atlas/KEYFLOWOS-RD-Atlas-v0.1.md",
+   "driveId": "1Dc5q9EQKycRz-WnzhIEspebIUn21tfPr",
+   "format": "md",
+   "sha256": "e7dbfa9fecef926277fde6e9f095b593f4b7d706be28499256f1eb693935fb8c",
+   "bytes": 21449,
+   "sections": [
+    "C08.19"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r9",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00035",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/05 Code and Constitution Traceability/KEYFLOWOS-Independent-RD-Audit-v0.1.md",
+   "driveId": "1PLJ1kz9cj_2x_C65N-XbJV84E6CrEG0r",
+   "format": "md",
+   "sha256": "d03a8e9ed96f3601087251055c3ba2c7917c5a67051ae9585918ac0ae6dadd7f",
+   "bytes": 17144,
+   "sections": [
+    "C08.19"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r9",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ],
+ "deduplicatedAndQuarantinedVaultItems": {
+  "05 Code and Constitution Traceability/KEYFLOWOS_Computational_RnD_Master_v2.0.md": {
+   "driveId": "1RhTDrKbR1rAMIv3XwL9ikNQjpyr2KOo1",
+   "sha256": "1c0d68f7e586ab5dd9fd14a4b45a84536ff6e1a8f516d5e6b07f74d0e06ae1f5",
+   "identicalTo": "DELTA-00026"
+  },
+  "05 Code and Constitution Traceability/KEYFLOWOS_Computational_RnD_Master_v2.0.docx": {
+   "driveId": "1rj8kYorJWSWVvhN1kjrDVWb_qz0PB0ec",
+   "sha256": "8e9cd0139fcd18b67be0ab12a60c48ed342b175c18e0a01300fae752ff6cf93d",
+   "identicalTo": "DELTA-00027"
+  },
+  "08 Agent Handoffs/KEYFLOWOS_RnD_Developer_Review_v2.0.zip": {
+   "driveId": "1qkA0pfEmo8Rumwfw__KbPm0ax0deHzta",
+   "sha256": "8a02dad27ae8f0eb9ba5643de8bbbadddb595d6db16622cd10afd48f4ab41419",
+   "identicalTo": "Chatgpt/KEYFLOWOS_RnD_Developer_Review_v2.0.zip"
+  },
+  "09 Intake and Quarantine/R01..R09.webp": [
+   "R01-MoE.webp (1qgZ9UgsRIxbulagVDMNd-d8mEgftozDy, 94812 B)",
+   "R02-BPE.webp (1fPpg5RsATyMHkN9PO3AIlW5HEwEjR5jI, 123984 B)",
+   "R03-CoT.webp (1wVFNN5zDFRlADA1-uLymWUxXmaLWBFr-, 81392 B)",
+   "R04-ViT.webp (1u7crhEPRKWONW-2V9Jq9LBzsDcM0ZriB, 98118 B)",
+   "R05-CLIP.webp (11yuhHWXaMSY4JDD87sSxc6zKNrmfk6i4, 131046 B)",
+   "R06-FAISS.webp (1p1MGWliLA3dkCl9xz7Rf8O7bxYPpAjHS, 119074 B)",
+   "R07-Transformer.webp (1zeIAjj0JxbpLguUk6HbaP8Q1tR6aCAxZ, 91870 B)",
+   "R08-InstructGPT.webp (12VfmBsjRHHKKZJIevux0h51vHwPnn1TV, 89462 B)",
+   "R09-BERT.webp (1CBy-QuZRqLLNMCvadM1MUCrSEcco4uJQ, 128668 B)"
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-15T22:10:00Z",
+ "repoMainCommit": "7913e342c5fb763f3abd44c7bca2f78674e95056",
+ "notes": "Absorbed newly added origin/main .md file landed via PR #652 (7913e342c, merged 2026-12-15T21:54:56Z): architecture/benchmark-001/README.md (DELTA-00030, ABSORBED) into C06.29 / C06-r16 with explicit C01.6 truth classes ([IMPLEMENTED]/[PROVEN]/[LC]/[OPEN]), companion verification of architecture/benchmark-001/BENCHMARK-001.json (7,269 B, sha256 cdbdfe04e597793de27b43a1572e65b6e1d4f132eec08bb3967fe24800b21cb1, 13 workflows BM001-01..BM001-13), read-only verification of merged PRs #653 (d14275281), #654 (d5bd0cbff), #649 (aa5436312), and #652 (7913e342c), and OPEN status observation on PR #651.",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00030",
+   "path": "architecture/benchmark-001/README.md",
+   "prNumber": 652,
+   "mergeCommit": "7913e342c5fb763f3abd44c7bca2f78674e95056",
+   "format": "md",
+   "sha256": "d4c7c8189fb4c0395fa7e8c4f047c1aee0930db8f86bfd4169793cd93c4e58fc",
+   "bytes": 698,
+   "sections": [
+    "C06.29"
+   ],
+   "chapterFile": "constitution/chapters/C06-delivery-and-current-state.md",
+   "chapterRevision": "C06-r16",
+   "chapterCited": true,
+   "privacyClean": true,
+   "companionArtifacts": {
+    "architecture/benchmark-001/BENCHMARK-001.json": {
+     "sha256": "cdbdfe04e597793de27b43a1572e65b6e1d4f132eec08bb3967fe24800b21cb1",
+     "bytes": 7269,
+     "workflows": 13
+    }
+   }
+  }
+ ]
+}
