@@ -167,13 +167,26 @@ export class WorkspaceCapabilityStoreService {
     businessId: string,
     patch: Partial<Omit<WorkspaceCapabilityState, 'updatedAt'>>,
     surface: string,
+    txClient?: {
+      business: {
+        findUnique: (args: {
+          where: { id: string };
+          select: { complianceData: true };
+        }) => Promise<{ complianceData?: unknown } | null>;
+        update: (args: {
+          where: { id: string };
+          data: { complianceData: never };
+        }) => Promise<unknown>;
+      };
+    },
   ): Promise<{
     businessId: string;
     complianceMode: WorkspaceComplianceMode;
     state: WorkspaceCapabilityState;
   }> {
+    const db = txClient ?? this.prisma.client;
     const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(
-      this.prisma.client,
+      db,
       businessId,
     );
     if (complianceMode === 'NON_PHI_PRACTICE') {
@@ -183,7 +196,7 @@ export class WorkspaceCapabilityStoreService {
       });
     }
 
-    const biz = await this.prisma.client.business.findUnique({
+    const biz = await db.business.findUnique({
       where: { id: businessId },
       select: { complianceData: true },
     });
@@ -195,7 +208,7 @@ export class WorkspaceCapabilityStoreService {
       updatedAt: new Date().toISOString(),
     };
 
-    await this.prisma.client.business.update({
+    await db.business.update({
       where: { id: businessId },
       data: {
         complianceData: {
@@ -270,7 +283,6 @@ export class WorkspaceCapabilityStoreService {
           await db.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`;
         }
 
-        const complianceMode = await this.nonPhiBoundary.resolveBusinessComplianceMode(db, businessId);
         const biz = await db.business.findUnique({
           where: { id: businessId },
           select: { complianceData: true },
@@ -298,27 +310,12 @@ export class WorkspaceCapabilityStoreService {
         });
 
         if (allocation.allocatedQty > 0) {
-          const patch = { inventoryLots: updatedLots };
-          if (complianceMode === 'NON_PHI_PRACTICE') {
-            this.nonPhiBoundary.assertPayloadAllowed(patch, complianceMode, {
-              businessId,
-              surface: 'reusable_capabilities.consume_fefo',
-            });
-          }
-          const nextState: WorkspaceCapabilityState = {
-            ...state,
-            ...patch,
-            updatedAt: new Date().toISOString(),
-          };
-          await db.business.update({
-            where: { id: businessId },
-            data: {
-              complianceData: {
-                ...prevMeta,
-                capabilityState: nextState,
-              } as never,
-            },
-          });
+          await this.patchState(
+            businessId,
+            { inventoryLots: updatedLots },
+            'reusable_capabilities.consume_fefo',
+            db,
+          );
         }
 
         const expiryAlerts = scanLotExpiryAlerts(updatedLots, asOf, {
