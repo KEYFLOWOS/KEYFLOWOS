@@ -411,8 +411,9 @@ function createSeededRng(seedInput: number | string): () => number {
   let state = 0;
   if (typeof seedInput === 'number') {
     state = seedInput >>> 0;
-  } else {
-    for (let i = 0; i < seedInput.length; i++) {
+  } else if (typeof seedInput === 'string') {
+    const limit = Math.min(seedInput.length, 256);
+    for (let i = 0; i < limit; i++) {
       state = (Math.imul(31, state) + seedInput.charCodeAt(i)) >>> 0;
     }
   }
