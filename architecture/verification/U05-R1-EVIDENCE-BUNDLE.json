@@ -4,11 +4,11 @@
   "constitutionalAuthority": "LC-D40a",
   "closureStatus": "OPEN_PENDING_INDEPENDENT_REVIEW",
   "selfCertificationProhibited": true,
-  "generatedAt": "2026-12-15T22:56:50.473Z",
+  "generatedAt": "2026-12-15T23:15:26.807Z",
   "commits": {
     "auditedMergePr644Sha": "fe0e6a6091f3078f68183678168d5bb61c56dd56",
     "rebasedBaseOriginMainSha": "23851495b23ee9383d894429c059ec68ceda42b8",
-    "candidateCodeCommitSha": "9bb787c0d9cbbbfb7d7003d8e19250f575a90087",
+    "candidateCodeCommitSha": "b61678496aa0555e985df5e90a20957ba5c2da1a",
     "branch": "u05-r1/deterministic-first-model-auth"
   },
   "artifact_1_operationRegistryAndProviderEgressCensus": {
@@ -4972,7 +4972,7 @@
   ],
   "artifact_4_adversarialAcceptanceResults": {
     "suiteFile": "apps/server/src/modules/ai/u05-r1-adversarial-acceptance.spec.ts",
-    "candidateCodeCommitSha": "9bb787c0d9cbbbfb7d7003d8e19250f575a90087",
+    "candidateCodeCommitSha": "b61678496aa0555e985df5e90a20957ba5c2da1a",
     "totalTests": 37,
     "passed": 37,
     "failed": 0,
@@ -5184,7 +5184,7 @@
   "artifact_5_mutationNegativeControlResults": {
     "suiteFile": "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
     "ciWorkflowStep": ".github/workflows/ci-cd.yml (Enforce U05-R1 model authorization AST & mutation-negative controls (LC-D40a))",
-    "candidateCodeCommitSha": "9bb787c0d9cbbbfb7d7003d8e19250f575a90087",
+    "candidateCodeCommitSha": "b61678496aa0555e985df5e90a20957ba5c2da1a",
     "totalTests": 9,
     "passed": 9,
     "failed": 0,
@@ -5544,11 +5544,6 @@
       "id": "LIM-02",
       "severity": "CI_PENDING",
       "summary": "All 3 root causes behind the 34 failures in post-merge E2E run 49602709217 (PLANS.FREE.limits.warehouses=0 -> 31 failures; missing VAT registration input on /app/settings/business -> 2 failures; ContactForm mobile quickMode on Open full form -> 1 failure) are fixed and verified via unit + live PostgreSQL 16 HTTP API journeys, but full Chromium Playwright execution across all 18 specs awaits the GitHub Actions CI run on this candidate PR."
-    },
-    {
-      "id": "LIM-03",
-      "severity": "CI_PENDING",
-      "summary": "Full 11-shard server test typecheck (apps/server run typecheck:tests) exceeded the local 7.8 GiB VM RAM envelope when run locally; apps/server tsc --noEmit (0 errors), apps/voice-agent tsc --noEmit (0 errors), and ESLint (0 errors) all passed locally, and the full 11-shard test typecheck will run on GitHub Actions CI."
     },
     {
       "id": "LIM-04",
