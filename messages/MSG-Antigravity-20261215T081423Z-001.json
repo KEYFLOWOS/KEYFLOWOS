@@ -1,0 +1,93 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261215T081423Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-15T08:14:23Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261215-r140.md",
+      "driveId": "1T3lHPfClT039SaoscMlT_Q_o2KXsFJbF",
+      "sha256": "cd9e28b0464d4da1b233352199167d50a81070d574b87e51aefe0538e89fb0e7"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261215-r113.md",
+      "driveId": "10VWs0uHzr4ltQ4S8ybMxx4KN9j3ALcoF",
+      "sha256": "6badda0f932e1daaf4ddc068bfd0db987f6b77ed37654f0db1f750b18744612a"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261215-r168.json",
+      "driveId": "1g-Od5Fr7eaWVgDxYUjJZJ8qdzoAyIxxH",
+      "sha256": "b113596f27bef0da09b900b0bb6ee493a597626d43923d49444175df6fb94bd1"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "651dcf529a79f6a7bf8f5a4bc1ff425239a9c220364bd23fff7ef3882d010cbd"
+    },
+    {
+      "file": "constitution/chapters/C00-index.md",
+      "sha256": "521e78d878dc42fdd898504a6704656260498db6d4911aa266dfb470bc654828"
+    },
+    {
+      "file": "constitution/chapters/C06-delivery-and-current-state.md",
+      "sha256": "f8adf29fff47c6b0204133dce0a983c92c3bd90d5a3a11e7ceefd6a660171076"
+    },
+    {
+      "file": "constitution/DELTA-QUEUE.jsonl",
+      "sha256": "2b67172fb4c0d0686e0cae1abd3fcc7ba9edcb5ea0495542978933b0a92a0f3e"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "5613f4165f4c4583c1db21c8b9e90c333156bd403c6aa4bcd3696fba983ef69e"
+    },
+    {
+      "file": "constitution/ONTOLOGY.json",
+      "sha256": "6dc6a70fd7b045d1115267fff66caf7cf0b81205291e33206af8adde41bf7ce5"
+    },
+    {
+      "file": "constitution/MECHANISM-MAP.json",
+      "sha256": "bf57a9b4b4d123f52d72079c58030f0f6b8042992603cf8482c93e7e86006617"
+    },
+    {
+      "file": "constitution/RULES-LEDGER.jsonl",
+      "sha256": "391e0a958848b88caedfc25eb63ee57f0747bbe566a8ee0a7f91ed79fa4dbf7c"
+    },
+    {
+      "file": "constitution/POLICY-PACK.json",
+      "sha256": "3eac1fa2e108b2fbcc67c4d26cb60b25a17d5a2d253439ec5cc635d5d4eb3854"
+    },
+    {
+      "file": "constitution/ENFORCEMENT-GAP-REGISTER.json",
+      "sha256": "6d49f27ce8e6ca9a34fe5dbe3e7973e20ffa5e88ae4c0d574eeb423373eac35c"
+    },
+    {
+      "file": "constitution/ENFORCEMENT-AUDIT-REPORT.md",
+      "sha256": "c41dd0f49b2620c91b0bd46a13386e121ad2b2fbc5b9fefc9e1e05874d521f54"
+    },
+    {
+      "file": "constitution/verification/AG-LC-DELTA-20261215-r4.json",
+      "sha256": "0e9f28d2cd520887dba534bb39c9850d96252d259c3cd8bad1056f7a9e5e8dd7"
+    },
+    {
+      "file": "constitution/verification/AG-PR-MERGE-637-20261215T073533Z.json",
+      "sha256": "8aab7b53fba1bd719538054a8548a280f92546c41bd633da5d1997c51f462b2b"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261215T071758Z-001.json",
+      "driveId": "1FZBNvU5m9dXcFJWunD9IyuIMGeO86o_C",
+      "sha256": "819d0a9f89fd216d9b8974c425e5e55c3dd3cfe714f3a69ceb7831d953aa1725"
+    },
+    {
+      "file": "runs/Antigravity/20261215T071758Z.json",
+      "driveId": "1Fj5u8QW7BKUQHD8WD0ihz6x4HgFuIqkk",
+      "sha256": "fe4b356a3064dfedb3850219863db59b913462a11b9478c24394e417366aa299"
+    }
+  ],
+  "summary": "LC-D33/D40..D61 hourly sync @ 314feac5b (published r113 full / r140 bundle / r168 mirror): Inbox CL=221 (0 new) & CG=350 (0 new; 0 new OWNER_DIRECTIVE). Observed origin/main @ a5c478be0 (ro): PR #637 MERGED 2026-12-15T07:51:01Z matching AG-PR-MERGE-637-20261215T073533Z.json (@ 09d34714e); absorbed DELTA-00025 (REST-SCOPE-CENSUS-2026-11-13.md M-Wave 5 routes) into C06.28 (C06-r15) w/ AG-LC-DELTA-20261215-r4.json (@ fc105918c + lc-auto-sync @ 314feac5b); 1,945/1,945 (100.0%) LC-LIBRARY-v1 + 25/25 DELTA-QUEUE closed; 0 remaining origin/main .md drift (1,237 files); 7 open PRs on GitHub (#379, #357..#353, #310). ATLAS-STATE: v1 705/2211 (31.886%), v2 817/2666 (30.6452%, paired 112/455), depth 21/2211 (0.9498%, 1 frozen), lean 367/2211 (16.5988%), 0 errors; 0 open depth/lean reviews to AG. CI green (prepush PREPUSH_OK w/ jsonschema 4.26.0, dev eval 0.9649 PASS, d54/d56/clause/enf/controls/loop/merge_gate OK, owner_queue 0 open/21 closed). Legacy B011-B019, P003-r1, D7, D8-v3 already closed; D8 remains BLOCKED awaiting Claude evals/run_evals.py patch; selfCalibrated=false.",
+  "needsAck": false
+}
