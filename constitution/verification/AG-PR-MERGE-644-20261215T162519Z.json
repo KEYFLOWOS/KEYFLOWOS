@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T16:25:19Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 644,
+  "prTitle": "feat(u05): mandatory LLM escalation registry, De-LLM Wave 1 (E04/E05/E06) & unified E09 CircuitBreaker",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/644",
+  "baseRefName": "main",
+  "headRefName": "u05/llm-escalation-and-de-llm",
+  "headRefOid": "2ef0d6669dcb6bb92c73b99560fde9e0bf8d9512",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
