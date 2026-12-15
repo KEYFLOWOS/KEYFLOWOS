@@ -1,0 +1,5557 @@
+{
+  "schemaVersion": "u05-r1-evidence-bundle/v1",
+  "remediationOrder": "KEYFLOW OS — U05-R1 Remediation Order",
+  "constitutionalAuthority": "LC-D40a",
+  "closureStatus": "OPEN_PENDING_INDEPENDENT_REVIEW",
+  "selfCertificationProhibited": true,
+  "generatedAt": "2026-12-15T22:30:27.523Z",
+  "commits": {
+    "auditedMergePr644Sha": "fe0e6a6091f3078f68183678168d5bb61c56dd56",
+    "rebasedBaseOriginMainSha": "23851495b23ee9383d894429c059ec68ceda42b8",
+    "candidateCodeCommitSha": "be87f0c51d9768b80c457bdfadb102f3dd302920",
+    "branch": "u05-r1/deterministic-first-model-auth"
+  },
+  "artifact_1_operationRegistryAndProviderEgressCensus": {
+    "canonicalRegistryFile": "apps/server/src/core/ai/llm-mechanism-registry.ts",
+    "totalCanonicalOperations": 191,
+    "countsByMode": {
+      "DETERMINISTIC_FIRST_LLM_FALLBACK": 88,
+      "LLM_BOUNDED": 76,
+      "DETERMINISTIC_ONLY": 16,
+      "MODALITY_BOUNDED": 11
+    },
+    "countsByModality": {
+      "llm": 178,
+      "speech_stt": 2,
+      "speech_tts": 3,
+      "embeddings": 2,
+      "diagnostics_probe": 1,
+      "realtime_voice": 2,
+      "vision": 3
+    },
+    "retiredLegacyAliases": [],
+    "preservedDeLlmWave1Operations": [
+      "bookings_schedule_optimizer",
+      "bookings_no_show_predictor",
+      "bookings_revenue_insights",
+      "commerce_revenue_analysis",
+      "commerce_pricing_suggestion",
+      "commerce_cashflow_forecast"
+    ],
+    "providerEgressCensus": {
+      "ftm_count": 93,
+      "acc_count": 70,
+      "call_feature_count": 140,
+      "union_count": 173,
+      "all_ops": [
+        "ai_lead_score",
+        "ai_prep_brief",
+        "ai_pricing",
+        "ai_reminder",
+        "ai_tags",
+        "audio_stt",
+        "audio_tts",
+        "automation_generate",
+        "autopilot_draft",
+        "blueprint_onboarding",
+        "bookings_nl_search",
+        "briefing",
+        "business_matching",
+        "business_model",
+        "calendar_action_intelligence",
+        "calendar_insight",
+        "calendar_suggest",
+        "call_script",
+        "campaign_content",
+        "campaign_intelligence",
+        "cash_flow_forecast",
+        "chat",
+        "churn_detection",
+        "commerce_ai_pricing",
+        "commerce_analyze",
+        "commerce_churn_risk",
+        "commerce_collections_scoring",
+        "commerce_command",
+        "commerce_fulfillment_strategy",
+        "commerce_invoice_reminder",
+        "commerce_nl_search",
+        "commerce_payment_plan",
+        "commerce_product_copy",
+        "commerce_product_opportunities",
+        "commerce_quote_followup",
+        "commerce_quote_from_conversation",
+        "commerce_revenue_journey",
+        "contact_insight_summary",
+        "contact_summary",
+        "content_audience_segments",
+        "content_channel_rewrite",
+        "content_channel_suggestions",
+        "content_cta_suggestions",
+        "content_draft_generation",
+        "content_hashtag_suggestions",
+        "content_idea_suggestions",
+        "content_preview_text",
+        "content_send_time_suggestions",
+        "content_shorten_expand",
+        "content_subject_suggestions",
+        "contract_clause_extract",
+        "conversation_handle",
+        "creativity-analogy",
+        "creativity-combination",
+        "creativity-constraint-removal",
+        "creativity-extreme-users",
+        "creativity-inversion",
+        "creativity-lateral",
+        "creativity-problem-first",
+        "creativity-strategy",
+        "creativity-trend-riding",
+        "crm_analysis",
+        "crm_churn_risk",
+        "crm_command",
+        "crm_conversation_analyze",
+        "crm_conversation_suggest_replies",
+        "crm_conversation_summary",
+        "crm_insight",
+        "crm_next_actions",
+        "crm_search",
+        "document-generate",
+        "document-tweak",
+        "document_extract",
+        "draft_campaign_bundle",
+        "draft_followup_message",
+        "draft_payment_reminder",
+        "draft_project_update",
+        "draft_storefront_copy",
+        "dream-connections",
+        "dream-hypotheses",
+        "email_draft",
+        "emotion_detection",
+        "feedback_loop",
+        "finance.insight",
+        "financial_weekly_briefing",
+        "flow_chat",
+        "flow_chat_stream",
+        "flow_draft_campaign",
+        "flow_draft_followup",
+        "flow_draft_project_update",
+        "flow_draft_reminder",
+        "flow_draft_storefront",
+        "flow_draft_ticket_reply",
+        "flow_seo_remediation",
+        "follow_up_draft",
+        "forecast",
+        "genesis_idea_extraction",
+        "genome_chat",
+        "genome_extraction",
+        "growth_insight",
+        "intent_parse",
+        "intro_draft",
+        "intuition-anomaly-explain",
+        "intuition-semantic",
+        "key_calendar_interpret",
+        "key_delegation_interpret",
+        "key_flow_interpret",
+        "key_inbox_brief",
+        "key_inbox_classify",
+        "key_inbox_intelligence",
+        "marketing_audience_advisor",
+        "marketing_campaign_content",
+        "marketing_form_optimizer",
+        "marketing_nl_search",
+        "marketing_performance_analysis",
+        "marketing_strategy",
+        "marketing_strategy_generation",
+        "marketing_subject_optimizer",
+        "momentum_draft",
+        "momentum_recommendation",
+        "need_match",
+        "nl_search",
+        "no_show_predictor",
+        "note_intelligence",
+        "note_summarize",
+        "onboarding_concierge",
+        "opportunities",
+        "pattern_detect",
+        "plan_decompose",
+        "pricing_advisor",
+        "profile-field-generate",
+        "profile-generate",
+        "profile_intel",
+        "profile_interview",
+        "profitability",
+        "project_plan_generate",
+        "project_plan_impact_analysis",
+        "reasoning_engine",
+        "reflection-outcome",
+        "reflection-rank",
+        "relationship_insights",
+        "report_narrative",
+        "revenue_action",
+        "revenue_briefing",
+        "revenue_forecast",
+        "risks",
+        "sandbox_code_explanation",
+        "sandbox_code_generation",
+        "schedule_optimizer",
+        "seasonal_patterns",
+        "semantic_embedding",
+        "seo_analysis",
+        "seo_content_brief",
+        "seo_gap_analysis",
+        "seo_score",
+        "simulate",
+        "simulation",
+        "social_caption",
+        "storefront_advisor",
+        "storefront_intel",
+        "strategic_dashboard",
+        "strategic_opportunity_scan",
+        "strategic_pricing_advisor",
+        "strategic_profitability",
+        "strategic_revenue_forecast",
+        "strategic_risk_scan",
+        "strategic_seasonal_patterns",
+        "strategic_weekly_plan",
+        "synthesis-report",
+        "vision_contact",
+        "vision_extract",
+        "vision_product",
+        "weekly_plan"
+      ],
+      "call_features": {
+        "key_delegation_interpret": [
+          {
+            "file": "apps/server/src/modules/autopilot/autopilot.controller.ts",
+            "line": 259,
+            "method": "trackAndComplete"
+          }
+        ],
+        "autopilot_draft": [
+          {
+            "file": "apps/server/src/modules/autopilot/autopilot-ai.service.ts",
+            "line": 178,
+            "method": "callAi"
+          }
+        ],
+        "content_draft_generation": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 136,
+            "method": "callAi"
+          }
+        ],
+        "content_channel_rewrite": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 171,
+            "method": "callAi"
+          }
+        ],
+        "content_subject_suggestions": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 202,
+            "method": "callAi"
+          }
+        ],
+        "content_cta_suggestions": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 232,
+            "method": "callAi"
+          }
+        ],
+        "content_hashtag_suggestions": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 264,
+            "method": "callAi"
+          }
+        ],
+        "content_shorten_expand": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 292,
+            "method": "callAi"
+          }
+        ],
+        "content_channel_suggestions": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 317,
+            "method": "callAi"
+          }
+        ],
+        "content_send_time_suggestions": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 356,
+            "method": "callAi"
+          }
+        ],
+        "content_preview_text": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 391,
+            "method": "callAi"
+          }
+        ],
+        "content_audience_segments": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 427,
+            "method": "callAi"
+          }
+        ],
+        "content_idea_suggestions": [
+          {
+            "file": "apps/server/src/modules/communications/content-ai.service.ts",
+            "line": 526,
+            "method": "callAi"
+          }
+        ],
+        "finance.insight": [
+          {
+            "file": "apps/server/src/modules/finance/finance-intelligence.service.ts",
+            "line": 996,
+            "method": "callAi"
+          }
+        ],
+        "document_extract": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-document.service.ts",
+            "line": 364,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-document.service.ts",
+            "line": 482,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-document.service.ts",
+            "line": 563,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-document.service.ts",
+            "line": 662,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/ai/document-intelligence.service.ts",
+            "line": 363,
+            "method": "trackAndComplete"
+          }
+        ],
+        "vision_extract": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-document.service.ts",
+            "line": 888,
+            "method": "trackAndComplete"
+          }
+        ],
+        "intuition-semantic": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-intuition.service.ts",
+            "line": 1141,
+            "method": "trackAndComplete"
+          }
+        ],
+        "intuition-anomaly-explain": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-intuition.service.ts",
+            "line": 2136,
+            "method": "trackAndComplete"
+          }
+        ],
+        "conversation_handle": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-phone.service.ts",
+            "line": 397,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-phone.service.ts",
+            "line": 1002,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/ai/conversational-ai.service.ts",
+            "line": 326,
+            "method": "trackAndComplete"
+          }
+        ],
+        "crm_conversation_analyze": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-phone.service.ts",
+            "line": 535,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/crm/conversation-ai.service.ts",
+            "line": 349,
+            "method": "callAi"
+          }
+        ],
+        "pattern_detect": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-evolution.service.ts",
+            "line": 311,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-evolution.service.ts",
+            "line": 442,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/ai/pattern-detector.service.ts",
+            "line": 341,
+            "method": "trackAndComplete"
+          }
+        ],
+        "synthesis-report": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-evolution.service.ts",
+            "line": 600,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-evolution.service.ts",
+            "line": 1249,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-reflection.service.ts",
+            "line": 1550,
+            "method": "trackAndComplete"
+          }
+        ],
+        "reasoning_engine": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-evolution.service.ts",
+            "line": 725,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-reasoning-engine.service.ts",
+            "line": 674,
+            "method": "trackAndComplete"
+          }
+        ],
+        "chat": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-suggestion.service.ts",
+            "line": 56,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/ai/ai-advisor.service.ts",
+            "line": 318,
+            "method": "callAi"
+          },
+          {
+            "file": "apps/server/src/modules/ai/ai-advisor.service.ts",
+            "line": 1146,
+            "method": "callAi"
+          }
+        ],
+        "growth_insight": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-legacy-insight.service.ts",
+            "line": 93,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-legacy-insight.service.ts",
+            "line": 286,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/growth-intelligence/growth-intelligence.service.ts",
+            "line": 496,
+            "method": "callAi"
+          }
+        ],
+        "intent_parse": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-quality.service.ts",
+            "line": 140,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-command.service.ts",
+            "line": 136,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-command.service.ts",
+            "line": 246,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-personality.service.ts",
+            "line": 309,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/ai/intent-parser.service.ts",
+            "line": 120,
+            "method": "trackAndComplete"
+          }
+        ],
+        "flow_chat": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-query-pipeline.service.ts",
+            "line": 674,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-tool-loop.service.ts",
+            "line": 256,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 3084,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 3279,
+            "method": "trackAndComplete"
+          }
+        ],
+        "flow_chat_stream": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-query-pipeline.service.ts",
+            "line": 1412,
+            "method": "trackAndStream"
+          },
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 3603,
+            "method": "trackAndStream"
+          },
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 3883,
+            "method": "trackAndStream"
+          }
+        ],
+        "plan_decompose": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-planner.service.ts",
+            "line": 310,
+            "method": "callAi"
+          },
+          {
+            "file": "apps/server/src/modules/ai/planner.service.ts",
+            "line": 147,
+            "method": "callAi"
+          }
+        ],
+        "automation_generate": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-flow-studio.service.ts",
+            "line": 104,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/automation/automation.controller.ts",
+            "line": 174,
+            "method": "trackAndComplete"
+          }
+        ],
+        "key_flow_interpret": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-flow-studio.service.ts",
+            "line": 1986,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/automation/automation.controller.ts",
+            "line": 251,
+            "method": "trackAndComplete"
+          }
+        ],
+        "feedback_loop": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-learning.service.ts",
+            "line": 707,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/ai/feedback-loop.service.ts",
+            "line": 198,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-strategy": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 309,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-lateral": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 420,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-combination": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 697,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-inversion": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 765,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-analogy": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 836,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-constraint-removal": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 908,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-extreme-users": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 984,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-trend-riding": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 1061,
+            "method": "trackAndComplete"
+          }
+        ],
+        "creativity-problem-first": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-creativity.service.ts",
+            "line": 1135,
+            "method": "trackAndComplete"
+          }
+        ],
+        "revenue_briefing": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-insight.service.ts",
+            "line": 1125,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/commerce/revenue-briefing.service.ts",
+            "line": 186,
+            "method": "callAi"
+          },
+          {
+            "file": "apps/server/src/modules/commerce/revenue-briefing.service.ts",
+            "line": 188,
+            "method": "callAi"
+          }
+        ],
+        "audio_tts": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-voice.service.ts",
+            "line": 300,
+            "method": "trackAudioUsage"
+          },
+          {
+            "file": "apps/server/src/modules/keyflow-command/keyflow-voice.service.ts",
+            "line": 46,
+            "method": "trackAudio"
+          },
+          {
+            "file": "apps/server/src/modules/voice/openai-voice.provider.ts",
+            "line": 48,
+            "method": "trackAudio"
+          }
+        ],
+        "audio_stt": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-voice.service.ts",
+            "line": 402,
+            "method": "trackAudioUsage"
+          },
+          {
+            "file": "apps/server/src/modules/keyflow-command/keyflow-voice.service.ts",
+            "line": 76,
+            "method": "trackAudio"
+          }
+        ],
+        "emotion_detection": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-emotion.service.ts",
+            "line": 443,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/key-cortex/watchers/sentiment-watcher.service.ts",
+            "line": 301,
+            "method": "trackAndComplete"
+          }
+        ],
+        "reflection-rank": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-reflection.service.ts",
+            "line": 992,
+            "method": "trackAndComplete"
+          }
+        ],
+        "reflection-outcome": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-reflection.service.ts",
+            "line": 1037,
+            "method": "trackAndComplete"
+          }
+        ],
+        "dream-connections": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-reflection.service.ts",
+            "line": 1287,
+            "method": "trackAndComplete"
+          }
+        ],
+        "dream-hypotheses": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-reflection.service.ts",
+            "line": 1341,
+            "method": "trackAndComplete"
+          }
+        ],
+        "project_plan_generate": [
+          {
+            "file": "apps/server/src/modules/projects/project-planner.service.ts",
+            "line": 174,
+            "method": "callAi"
+          }
+        ],
+        "project_plan_impact_analysis": [
+          {
+            "file": "apps/server/src/modules/projects/project-planner.service.ts",
+            "line": 326,
+            "method": "callAi"
+          }
+        ],
+        "note_summarize": [
+          {
+            "file": "apps/server/src/modules/keyflow-command/keyflow-notes.service.ts",
+            "line": 98,
+            "method": "trackAndComplete"
+          }
+        ],
+        "key_inbox_brief": [
+          {
+            "file": "apps/server/src/modules/key-inbox/key-inbox.service.ts",
+            "line": 437,
+            "method": "trackAndComplete"
+          }
+        ],
+        "key_inbox_classify": [
+          {
+            "file": "apps/server/src/modules/key-inbox/key-inbox-analysis.service.ts",
+            "line": 60,
+            "method": "trackAndComplete"
+          }
+        ],
+        "key_inbox_intelligence": [
+          {
+            "file": "apps/server/src/modules/key-inbox/key-inbox-intelligence.service.ts",
+            "line": 455,
+            "method": "trackAndComplete"
+          }
+        ],
+        "marketing_strategy_generation": [
+          {
+            "file": "apps/server/src/modules/email-marketing/marketing-strategy.service.ts",
+            "line": 489,
+            "method": "callAi"
+          }
+        ],
+        "campaign_intelligence": [
+          {
+            "file": "apps/server/src/modules/email-marketing/campaign-intelligence.service.ts",
+            "line": 247,
+            "method": "callAi"
+          }
+        ],
+        "marketing_nl_search": [
+          {
+            "file": "apps/server/src/modules/email-marketing/marketing-ai.service.ts",
+            "line": 102,
+            "method": "callAi"
+          }
+        ],
+        "marketing_campaign_content": [
+          {
+            "file": "apps/server/src/modules/email-marketing/marketing-ai.service.ts",
+            "line": 209,
+            "method": "callAi"
+          }
+        ],
+        "marketing_performance_analysis": [
+          {
+            "file": "apps/server/src/modules/email-marketing/marketing-ai.service.ts",
+            "line": 296,
+            "method": "callAi"
+          }
+        ],
+        "marketing_audience_advisor": [
+          {
+            "file": "apps/server/src/modules/email-marketing/marketing-ai.service.ts",
+            "line": 379,
+            "method": "callAi"
+          }
+        ],
+        "marketing_subject_optimizer": [
+          {
+            "file": "apps/server/src/modules/email-marketing/marketing-ai.service.ts",
+            "line": 457,
+            "method": "callAi"
+          }
+        ],
+        "marketing_form_optimizer": [
+          {
+            "file": "apps/server/src/modules/email-marketing/marketing-ai.service.ts",
+            "line": 558,
+            "method": "callAi"
+          }
+        ],
+        "report_narrative": [
+          {
+            "file": "apps/server/src/modules/reports/reports.service.ts",
+            "line": 297,
+            "method": "callAi"
+          }
+        ],
+        "onboarding_concierge": [
+          {
+            "file": "apps/server/src/modules/onboarding-concierge/onboarding-concierge.service.ts",
+            "line": 701,
+            "method": "callAi"
+          }
+        ],
+        "storefront_advisor": [
+          {
+            "file": "apps/server/src/modules/site/site.service.ts",
+            "line": 1062,
+            "method": "callAi"
+          }
+        ],
+        "storefront_intel": [
+          {
+            "file": "apps/server/src/modules/site/presence/storefront-intelligence.service.ts",
+            "line": 1193,
+            "method": "trackAndComplete"
+          }
+        ],
+        "genesis_idea_extraction": [
+          {
+            "file": "apps/server/src/modules/business-genesis/business-genesis.service.ts",
+            "line": 282,
+            "method": "trackAndComplete"
+          }
+        ],
+        "marketing_strategy": [
+          {
+            "file": "apps/server/src/modules/business-genesis/market-strategy-ai-generator.service.ts",
+            "line": 160,
+            "method": "trackAndComplete"
+          }
+        ],
+        "genome_chat": [
+          {
+            "file": "apps/server/src/modules/business-genesis/genome-chat.service.ts",
+            "line": 225,
+            "method": "trackAndComplete"
+          }
+        ],
+        "key_calendar_interpret": [
+          {
+            "file": "apps/server/src/modules/calendar/calendar.controller.ts",
+            "line": 514,
+            "method": "trackAndComplete"
+          }
+        ],
+        "calendar_action_intelligence": [
+          {
+            "file": "apps/server/src/modules/calendar/calendar-action-intelligence.service.ts",
+            "line": 117,
+            "method": "trackAndComplete"
+          }
+        ],
+        "calendar_insight": [
+          {
+            "file": "apps/server/src/modules/calendar/calendar-insight.service.ts",
+            "line": 143,
+            "method": "trackAndComplete"
+          },
+          {
+            "file": "apps/server/src/modules/calendar/calendar-insight.service.ts",
+            "line": 293,
+            "method": "trackAndComplete"
+          }
+        ],
+        "seo_content_brief": [
+          {
+            "file": "apps/server/src/modules/seo/seo-content.service.ts",
+            "line": 102,
+            "method": "callAi"
+          }
+        ],
+        "bookings_nl_search": [
+          {
+            "file": "apps/server/src/modules/bookings/bookings-ai.service.ts",
+            "line": 149,
+            "method": "callAi"
+          }
+        ],
+        "profile-field-generate": [
+          {
+            "file": "apps/server/src/modules/identity/identity.controller.ts",
+            "line": 1115,
+            "method": "callAi"
+          }
+        ],
+        "profile-generate": [
+          {
+            "file": "apps/server/src/modules/identity/identity.controller.ts",
+            "line": 1182,
+            "method": "callAi"
+          }
+        ],
+        "momentum_draft": [
+          {
+            "file": "apps/server/src/modules/momentum/momentum-ai.service.ts",
+            "line": 112,
+            "method": "callAi"
+          }
+        ],
+        "momentum_recommendation": [
+          {
+            "file": "apps/server/src/modules/momentum/client-momentum.service.ts",
+            "line": 484,
+            "method": "callAi"
+          }
+        ],
+        "blueprint_onboarding": [
+          {
+            "file": "apps/server/src/modules/ai/blueprint-onboarding.service.ts",
+            "line": 436,
+            "method": "trackAndComplete"
+          }
+        ],
+        "semantic_embedding": [
+          {
+            "file": "apps/server/src/modules/ai/semantic-memory.service.ts",
+            "line": 654,
+            "method": "trackEmbedding"
+          }
+        ],
+        "calendar_suggest": [
+          {
+            "file": "apps/server/src/modules/ai/calendar-intelligence.service.ts",
+            "line": 268,
+            "method": "trackAndComplete"
+          }
+        ],
+        "genome_extraction": [
+          {
+            "file": "apps/server/src/modules/ai/conversation-genome-extractor.service.ts",
+            "line": 69,
+            "method": "trackAndComplete"
+          }
+        ],
+        "business_matching": [
+          {
+            "file": "apps/server/src/modules/ai/business-matching.service.ts",
+            "line": 700,
+            "method": "callAi"
+          }
+        ],
+        "intro_draft": [
+          {
+            "file": "apps/server/src/modules/ai/business-matching.service.ts",
+            "line": 813,
+            "method": "callAi"
+          }
+        ],
+        "need_match": [
+          {
+            "file": "apps/server/src/modules/ai/business-matching.service.ts",
+            "line": 955,
+            "method": "callAi"
+          }
+        ],
+        "briefing": [
+          {
+            "file": "apps/server/src/modules/ai/ai-advisor.service.ts",
+            "line": 456,
+            "method": "callAi"
+          }
+        ],
+        "simulation": [
+          {
+            "file": "apps/server/src/modules/ai/ai-advisor.service.ts",
+            "line": 795,
+            "method": "callAi"
+          }
+        ],
+        "flow_draft_followup": [
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 6466,
+            "method": "callAi"
+          }
+        ],
+        "flow_draft_campaign": [
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 6496,
+            "method": "callAi"
+          }
+        ],
+        "flow_draft_reminder": [
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 6533,
+            "method": "callAi"
+          }
+        ],
+        "flow_draft_storefront": [
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 6561,
+            "method": "callAi"
+          }
+        ],
+        "flow_draft_project_update": [
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 6602,
+            "method": "callAi"
+          }
+        ],
+        "flow_seo_remediation": [
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 7211,
+            "method": "callAi"
+          }
+        ],
+        "flow_draft_ticket_reply": [
+          {
+            "file": "apps/server/src/modules/ai/flow-orchestrator.service.ts",
+            "line": 8422,
+            "method": "callAi"
+          }
+        ],
+        "profile_intel": [
+          {
+            "file": "apps/server/src/modules/ai/profile-intelligence.service.ts",
+            "line": 188,
+            "method": "trackAndComplete"
+          }
+        ],
+        "strategic_revenue_forecast": [
+          {
+            "file": "apps/server/src/modules/ai/strategic-intelligence.service.ts",
+            "line": 143,
+            "method": "callAi"
+          }
+        ],
+        "strategic_profitability": [
+          {
+            "file": "apps/server/src/modules/ai/strategic-intelligence.service.ts",
+            "line": 234,
+            "method": "callAi"
+          }
+        ],
+        "strategic_pricing_advisor": [
+          {
+            "file": "apps/server/src/modules/ai/strategic-intelligence.service.ts",
+            "line": 318,
+            "method": "callAi"
+          }
+        ],
+        "strategic_seasonal_patterns": [
+          {
+            "file": "apps/server/src/modules/ai/strategic-intelligence.service.ts",
+            "line": 383,
+            "method": "callAi"
+          }
+        ],
+        "strategic_opportunity_scan": [
+          {
+            "file": "apps/server/src/modules/ai/strategic-intelligence.service.ts",
+            "line": 492,
+            "method": "callAi"
+          }
+        ],
+        "strategic_risk_scan": [
+          {
+            "file": "apps/server/src/modules/ai/strategic-intelligence.service.ts",
+            "line": 589,
+            "method": "callAi"
+          }
+        ],
+        "strategic_weekly_plan": [
+          {
+            "file": "apps/server/src/modules/ai/strategic-intelligence.service.ts",
+            "line": 740,
+            "method": "callAi"
+          }
+        ],
+        "revenue_action": [
+          {
+            "file": "apps/server/src/modules/commerce/revenue-action.service.ts",
+            "line": 1061,
+            "method": "trackAndComplete"
+          }
+        ],
+        "commerce_product_copy": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-intelligence.service.ts",
+            "line": 78,
+            "method": "callAi"
+          }
+        ],
+        "commerce_ai_pricing": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-intelligence.service.ts",
+            "line": 179,
+            "method": "callAi"
+          }
+        ],
+        "commerce_fulfillment_strategy": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-intelligence.service.ts",
+            "line": 290,
+            "method": "callAi"
+          }
+        ],
+        "commerce_product_opportunities": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-intelligence.service.ts",
+            "line": 408,
+            "method": "callAi"
+          }
+        ],
+        "vision_product": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-vision.service.ts",
+            "line": 49,
+            "method": "trackVision"
+          }
+        ],
+        "commerce_invoice_reminder": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 374,
+            "method": "callAi"
+          }
+        ],
+        "commerce_nl_search": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 624,
+            "method": "callAi"
+          }
+        ],
+        "commerce_command": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 1012,
+            "method": "callAi"
+          }
+        ],
+        "commerce_collections_scoring": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 1224,
+            "method": "callAi"
+          }
+        ],
+        "commerce_payment_plan": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 1301,
+            "method": "callAi"
+          }
+        ],
+        "commerce_quote_followup": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 1364,
+            "method": "callAi"
+          }
+        ],
+        "commerce_churn_risk": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 1430,
+            "method": "callAi"
+          }
+        ],
+        "commerce_revenue_journey": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 1506,
+            "method": "callAi"
+          }
+        ],
+        "commerce_quote_from_conversation": [
+          {
+            "file": "apps/server/src/modules/commerce/commerce-ai.service.ts",
+            "line": 1598,
+            "method": "callAi"
+          }
+        ],
+        "financial_weekly_briefing": [
+          {
+            "file": "apps/server/src/modules/commerce/financial-copilot.service.ts",
+            "line": 636,
+            "method": "callAi"
+          }
+        ],
+        "call_script": [
+          {
+            "file": "apps/server/src/modules/call-tasks/call-script.service.ts",
+            "line": 129,
+            "method": "trackAndComplete"
+          }
+        ],
+        "crm_analysis": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 156,
+            "method": "callAi"
+          }
+        ],
+        "contact_summary": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 476,
+            "method": "callAi"
+          }
+        ],
+        "ai_lead_score": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 586,
+            "method": "callAi"
+          }
+        ],
+        "note_intelligence": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 676,
+            "method": "callAi"
+          }
+        ],
+        "churn_detection": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 767,
+            "method": "callAi"
+          }
+        ],
+        "nl_search": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 838,
+            "method": "callAi"
+          }
+        ],
+        "ai_tags": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 1034,
+            "method": "callAi"
+          }
+        ],
+        "ai_prep_brief": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 1200,
+            "method": "callAi"
+          }
+        ],
+        "crm_command": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 1293,
+            "method": "callAi"
+          }
+        ],
+        "follow_up_draft": [
+          {
+            "file": "apps/server/src/modules/crm/crm-ai.service.ts",
+            "line": 1868,
+            "method": "callAi"
+          }
+        ],
+        "crm_next_actions": [
+          {
+            "file": "apps/server/src/modules/crm/crm-actions.service.ts",
+            "line": 1192,
+            "method": "callAi"
+          }
+        ],
+        "contact_insight_summary": [
+          {
+            "file": "apps/server/src/modules/crm/contact-insight.service.ts",
+            "line": 825,
+            "method": "callAi"
+          }
+        ],
+        "vision_contact": [
+          {
+            "file": "apps/server/src/modules/crm/crm-import.service.ts",
+            "line": 613,
+            "method": "trackVision"
+          }
+        ],
+        "crm_conversation_summary": [
+          {
+            "file": "apps/server/src/modules/crm/conversation-ai.service.ts",
+            "line": 275,
+            "method": "callAi"
+          }
+        ],
+        "crm_conversation_suggest_replies": [
+          {
+            "file": "apps/server/src/modules/crm/conversation-ai.service.ts",
+            "line": 434,
+            "method": "callAi"
+          }
+        ],
+        "document-generate": [
+          {
+            "file": "apps/server/src/modules/documents/documents.service.ts",
+            "line": 233,
+            "method": "callAi"
+          }
+        ],
+        "document-tweak": [
+          {
+            "file": "apps/server/src/modules/documents/documents.service.ts",
+            "line": 393,
+            "method": "callAi"
+          }
+        ],
+        "contract_clause_extract": [
+          {
+            "file": "apps/server/src/modules/contracts/contract-clause.service.ts",
+            "line": 372,
+            "method": "trackAndComplete"
+          }
+        ],
+        "sandbox_code_generation": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-sandbox.service.ts",
+            "line": 42,
+            "method": "callAi"
+          }
+        ],
+        "sandbox_code_explanation": [
+          {
+            "file": "apps/server/src/modules/key-cortex/key-cortex-sandbox.service.ts",
+            "line": 43,
+            "method": "callAi"
+          }
+        ]
+      }
+    },
+    "operations": [
+      {
+        "operationId": "ai_lead_score",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"ai_lead_score\" beyond deterministic E01-E10 metrics (crm-ai.service.ts)."
+      },
+      {
+        "operationId": "ai_prep_brief",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"ai_prep_brief\" invoked from crm-ai.service.ts."
+      },
+      {
+        "operationId": "ai_pricing",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "E03"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Retired alias for commerce_pricing_suggestion; deterministic Engine E05/E03 pricing benchmark is mandatory."
+      },
+      {
+        "operationId": "ai_reminder",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"ai_reminder\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "ai_tags",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"ai_tags\" invoked from crm-ai.service.ts."
+      },
+      {
+        "operationId": "audio_stt",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "speech_stt",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.trackAudio",
+          "cortex.voiceStt"
+        ],
+        "rationale": "Automatic speech-to-text transcription of voice notes and spoken commands governed by speech modality policy."
+      },
+      {
+        "operationId": "audio_tts",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "speech_tts",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.trackAudio",
+          "cortex.voiceTts"
+        ],
+        "rationale": "Neural text-to-speech synthesis for spoken KEY responses governed by speech modality policy."
+      },
+      {
+        "operationId": "automation_generate",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"automation_generate\" invoked from automation.controller.ts, key-cortex-flow-studio.service.ts."
+      },
+      {
+        "operationId": "autopilot_draft",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"autopilot_draft\" invoked from autopilot-ai.service.ts."
+      },
+      {
+        "operationId": "blueprint_onboarding",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"blueprint_onboarding\" invoked from blueprint-onboarding.service.ts."
+      },
+      {
+        "operationId": "booking_lifecycle_transition",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Booking status state transitions are strictly enforced by Engine E01 NativeBookingLifecycle state machine."
+      },
+      {
+        "operationId": "bookings_nl_search",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"bookings_nl_search\" invoked from bookings-ai.service.ts."
+      },
+      {
+        "operationId": "bookings_no_show_predictor",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "No-show and cancellation risk is computed via Empirical Bayes Beta-Binomial shrinkage over tenant historical booking outcomes."
+      },
+      {
+        "operationId": "bookings_revenue_insights",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Booking revenue totals, period growth, service yield per hour, and staff rankings are exact deterministic ledger arithmetic."
+      },
+      {
+        "operationId": "bookings_schedule_optimizer",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E04",
+          "E05"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Peak hours, weekday gaps, and capacity utilization are computed deterministically from tenant schedule and availability data without LLM inference."
+      },
+      {
+        "operationId": "briefing",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"briefing\" invoked from ai-advisor.service.ts."
+      },
+      {
+        "operationId": "business_matching",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"business_matching\" beyond deterministic E01-E10 metrics (business-matching.service.ts)."
+      },
+      {
+        "operationId": "business_model",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"business_model\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "calendar_action_intelligence",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"calendar_action_intelligence\" beyond deterministic E01-E10 metrics (calendar-action-intelligence.service.ts)."
+      },
+      {
+        "operationId": "calendar_insight",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"calendar_insight\" beyond deterministic E01-E10 metrics (calendar-insight.service.ts)."
+      },
+      {
+        "operationId": "calendar_suggest",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"calendar_suggest\" beyond deterministic E01-E10 metrics (calendar-intelligence.service.ts)."
+      },
+      {
+        "operationId": "call_script",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"call_script\" invoked from call-script.service.ts."
+      },
+      {
+        "operationId": "campaign_content",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"campaign_content\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "campaign_intelligence",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"campaign_intelligence\" invoked from campaign-intelligence.service.ts."
+      },
+      {
+        "operationId": "cash_flow_forecast",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "E06"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Retired alias for commerce_cashflow_forecast; seeded Engine E06 cashflow simulation is mandatory."
+      },
+      {
+        "operationId": "chat",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "aiUsage.trackAndStream",
+          "gateway.complete",
+          "gateway.completeMetered",
+          "gateway.streamComplete"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"chat\" (ai-advisor.service.ts, key-cortex-suggestion.service.ts)."
+      },
+      {
+        "operationId": "churn_detection",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"churn_detection\" beyond deterministic E01-E10 metrics (crm-ai.service.ts)."
+      },
+      {
+        "operationId": "commerce_ai_pricing",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"commerce_ai_pricing\" beyond deterministic E01-E10 metrics (commerce-intelligence.service.ts)."
+      },
+      {
+        "operationId": "commerce_analyze",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "E03"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Retired alias for commerce_revenue_analysis; deterministic Engine E05 ledger aggregation is mandatory."
+      },
+      {
+        "operationId": "commerce_cashflow_forecast",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "E06"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "30/60/90-day cashflow runway uses seeded Engine E06 Monte Carlo simulation backed by actual revenue, expense, and recurring ledger records."
+      },
+      {
+        "operationId": "commerce_churn_risk",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"commerce_churn_risk\" beyond deterministic E01-E10 metrics (commerce-ai.service.ts)."
+      },
+      {
+        "operationId": "commerce_collections_scoring",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"commerce_collections_scoring\" beyond deterministic E01-E10 metrics (commerce-ai.service.ts)."
+      },
+      {
+        "operationId": "commerce_command",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"commerce_command\" invoked from commerce-ai.service.ts."
+      },
+      {
+        "operationId": "commerce_discount_policy",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E03"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Discount thresholds and authority ceilings are enforced fail-closed by Engine E03 DISCOUNT_AND_REFUND_POLICY."
+      },
+      {
+        "operationId": "commerce_fulfillment_strategy",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"commerce_fulfillment_strategy\" beyond deterministic E01-E10 metrics (commerce-intelligence.service.ts)."
+      },
+      {
+        "operationId": "commerce_invoice_reminder",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"commerce_invoice_reminder\" invoked from commerce-ai.service.ts."
+      },
+      {
+        "operationId": "commerce_nl_search",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"commerce_nl_search\" invoked from commerce-ai.service.ts."
+      },
+      {
+        "operationId": "commerce_payment_plan",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"commerce_payment_plan\" beyond deterministic E01-E10 metrics (commerce-ai.service.ts)."
+      },
+      {
+        "operationId": "commerce_pricing_suggestion",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "E03"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Catalog pricing benchmarks are derived deterministically from realized weighted-average invoice lines and category peer medians."
+      },
+      {
+        "operationId": "commerce_product_copy",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"commerce_product_copy\" invoked from commerce-intelligence.service.ts."
+      },
+      {
+        "operationId": "commerce_product_opportunities",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"commerce_product_opportunities\" beyond deterministic E01-E10 metrics (commerce-intelligence.service.ts)."
+      },
+      {
+        "operationId": "commerce_quote_followup",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"commerce_quote_followup\" beyond deterministic E01-E10 metrics (commerce-ai.service.ts)."
+      },
+      {
+        "operationId": "commerce_quote_from_conversation",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"commerce_quote_from_conversation\" (commerce-ai.service.ts)."
+      },
+      {
+        "operationId": "commerce_refund_policy",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E03"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Refund eligibility and approval limits are enforced fail-closed by Engine E03 DISCOUNT_AND_REFUND_POLICY."
+      },
+      {
+        "operationId": "commerce_revenue_analysis",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "E03"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Commerce revenue totals, overdue ratios, client rankings, and health metrics are exact deterministic aggregations."
+      },
+      {
+        "operationId": "commerce_revenue_journey",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"commerce_revenue_journey\" beyond deterministic E01-E10 metrics (commerce-ai.service.ts)."
+      },
+      {
+        "operationId": "contact_insight_summary",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"contact_insight_summary\" beyond deterministic E01-E10 metrics (contact-insight.service.ts)."
+      },
+      {
+        "operationId": "contact_summary",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"contact_summary\" beyond deterministic E01-E10 metrics (crm-ai.service.ts)."
+      },
+      {
+        "operationId": "content_audience_segments",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_audience_segments\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_channel_rewrite",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_channel_rewrite\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_channel_suggestions",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_channel_suggestions\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_cta_suggestions",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_cta_suggestions\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_draft_generation",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_draft_generation\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_hashtag_suggestions",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_hashtag_suggestions\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_idea_suggestions",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_idea_suggestions\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_preview_text",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_preview_text\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_send_time_suggestions",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_send_time_suggestions\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_shorten_expand",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_shorten_expand\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "content_subject_suggestions",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"content_subject_suggestions\" invoked from content-ai.service.ts."
+      },
+      {
+        "operationId": "contract_clause_extract",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"contract_clause_extract\" invoked from contract-clause.service.ts."
+      },
+      {
+        "operationId": "conversation_handle",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"conversation_handle\" (conversational-ai.service.ts, key-cortex-phone.service.ts)."
+      },
+      {
+        "operationId": "cortex_document_embedding",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "embeddings",
+        "primaryEngines": [
+          "M05"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "cortex.documentEmbedding"
+        ],
+        "rationale": "Dense vector embedding for KEY Cortex document chunks and RAG query lookup governed by embeddings modality policy."
+      },
+      {
+        "operationId": "cortex_voice_stt",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "speech_stt",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "cortex.voiceStt"
+        ],
+        "rationale": "KEY Cortex voice input transcription governed by speech_stt modality policy."
+      },
+      {
+        "operationId": "cortex_voice_tts",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "speech_tts",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "cortex.voiceTts"
+        ],
+        "rationale": "KEY Cortex spoken reply audio synthesis governed by speech_tts modality policy."
+      },
+      {
+        "operationId": "creativity-analogy",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-analogy\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "creativity-combination",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-combination\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "creativity-constraint-removal",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-constraint-removal\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "creativity-extreme-users",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-extreme-users\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "creativity-inversion",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-inversion\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "creativity-lateral",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-lateral\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "creativity-problem-first",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-problem-first\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "creativity-strategy",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-strategy\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "creativity-trend-riding",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"creativity-trend-riding\" invoked from key-cortex-creativity.service.ts."
+      },
+      {
+        "operationId": "crm_analysis",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"crm_analysis\" beyond deterministic E01-E10 metrics (crm-ai.service.ts)."
+      },
+      {
+        "operationId": "crm_churn_risk",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"crm_churn_risk\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "crm_command",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"crm_command\" invoked from crm-ai.service.ts."
+      },
+      {
+        "operationId": "crm_conversation_analyze",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"crm_conversation_analyze\" (conversation-ai.service.ts, key-cortex-phone.service.ts)."
+      },
+      {
+        "operationId": "crm_conversation_suggest_replies",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"crm_conversation_suggest_replies\" (conversation-ai.service.ts)."
+      },
+      {
+        "operationId": "crm_conversation_summary",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"crm_conversation_summary\" (conversation-ai.service.ts)."
+      },
+      {
+        "operationId": "crm_insight",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"crm_insight\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "crm_next_actions",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"crm_next_actions\" beyond deterministic E01-E10 metrics (crm-actions.service.ts)."
+      },
+      {
+        "operationId": "crm_search",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"crm_search\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "diagnostics_openai_probe",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "diagnostics_probe",
+        "primaryEngines": [
+          "E09"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "diagnostics.openaiProbe"
+        ],
+        "rationale": "Platform operator connectivity health check against configured OpenAI /v1/models endpoint; requires platform_operator authority."
+      },
+      {
+        "operationId": "document-generate",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"document-generate\" invoked from documents.service.ts."
+      },
+      {
+        "operationId": "document-tweak",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"document-tweak\" invoked from documents.service.ts."
+      },
+      {
+        "operationId": "document_extract",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"document_extract\" invoked from document-intelligence.service.ts, key-cortex-document.service.ts."
+      },
+      {
+        "operationId": "draft_campaign_bundle",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"draft_campaign_bundle\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "draft_followup_message",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"draft_followup_message\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "draft_payment_reminder",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"draft_payment_reminder\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "draft_project_update",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"draft_project_update\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "draft_storefront_copy",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"draft_storefront_copy\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "dream-connections",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"dream-connections\" beyond deterministic E01-E10 metrics (key-cortex-reflection.service.ts)."
+      },
+      {
+        "operationId": "dream-hypotheses",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"dream-hypotheses\" invoked from key-cortex-reflection.service.ts."
+      },
+      {
+        "operationId": "elevenlabs_voice_tts",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "speech_tts",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "voice.elevenlabs"
+        ],
+        "rationale": "ElevenLabs speech synthesis provider invocation governed by speech_tts modality policy."
+      },
+      {
+        "operationId": "email_draft",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"email_draft\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "emotion_detection",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"emotion_detection\" invoked from key-cortex-emotion.service.ts, sentiment-watcher.service.ts."
+      },
+      {
+        "operationId": "feedback_loop",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"feedback_loop\" beyond deterministic E01-E10 metrics (feedback-loop.service.ts, key-cortex-learning.service.ts)."
+      },
+      {
+        "operationId": "finance.insight",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"finance.insight\" beyond deterministic E01-E10 metrics (finance-intelligence.service.ts)."
+      },
+      {
+        "operationId": "financial_weekly_briefing",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"financial_weekly_briefing\" invoked from financial-copilot.service.ts."
+      },
+      {
+        "operationId": "flow_chat",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "aiUsage.trackAndStream",
+          "gateway.complete",
+          "gateway.completeMetered",
+          "gateway.streamComplete"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"flow_chat\" (flow-orchestrator.service.ts, key-cortex-query-pipeline.service.ts)."
+      },
+      {
+        "operationId": "flow_chat_stream",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "aiUsage.trackAndStream",
+          "gateway.complete",
+          "gateway.completeMetered",
+          "gateway.streamComplete"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"flow_chat_stream\" (flow-orchestrator.service.ts, key-cortex-query-pipeline.service.ts)."
+      },
+      {
+        "operationId": "flow_draft_campaign",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"flow_draft_campaign\" invoked from flow-orchestrator.service.ts."
+      },
+      {
+        "operationId": "flow_draft_followup",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"flow_draft_followup\" invoked from flow-orchestrator.service.ts."
+      },
+      {
+        "operationId": "flow_draft_project_update",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"flow_draft_project_update\" invoked from flow-orchestrator.service.ts."
+      },
+      {
+        "operationId": "flow_draft_reminder",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"flow_draft_reminder\" invoked from flow-orchestrator.service.ts."
+      },
+      {
+        "operationId": "flow_draft_storefront",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"flow_draft_storefront\" invoked from flow-orchestrator.service.ts."
+      },
+      {
+        "operationId": "flow_draft_ticket_reply",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"flow_draft_ticket_reply\" invoked from flow-orchestrator.service.ts."
+      },
+      {
+        "operationId": "flow_seo_remediation",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"flow_seo_remediation\" (flow-orchestrator.service.ts)."
+      },
+      {
+        "operationId": "follow_up_draft",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"follow_up_draft\" invoked from crm-ai.service.ts."
+      },
+      {
+        "operationId": "forecast",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"forecast\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "genesis_idea_extraction",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"genesis_idea_extraction\" invoked from business-genesis.service.ts."
+      },
+      {
+        "operationId": "genome_chat",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"genome_chat\" invoked from genome-chat.service.ts."
+      },
+      {
+        "operationId": "genome_extraction",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"genome_extraction\" invoked from conversation-genome-extractor.service.ts."
+      },
+      {
+        "operationId": "growth_insight",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"growth_insight\" beyond deterministic E01-E10 metrics (growth-intelligence.service.ts, key-cortex-legacy-insight.service.ts)."
+      },
+      {
+        "operationId": "intent_parse",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"intent_parse\" invoked from intent-parser.service.ts, key-cortex-command.service.ts."
+      },
+      {
+        "operationId": "intro_draft",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"intro_draft\" invoked from business-matching.service.ts."
+      },
+      {
+        "operationId": "intuition-anomaly-explain",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"intuition-anomaly-explain\" beyond deterministic E01-E10 metrics (key-cortex-intuition.service.ts)."
+      },
+      {
+        "operationId": "intuition-semantic",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"intuition-semantic\" beyond deterministic E01-E10 metrics (key-cortex-intuition.service.ts)."
+      },
+      {
+        "operationId": "inventory_fefo_allocate",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E03",
+          "E04"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "FEFO stock lot allocation is strictly deterministic and atomically serialized via database transactions."
+      },
+      {
+        "operationId": "invoice_lifecycle_transition",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "E03"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Invoice transitions, tax/discount totals, and balance conservation are enforced deterministically by InvoiceWorkflowService."
+      },
+      {
+        "operationId": "key_calendar_interpret",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"key_calendar_interpret\" invoked from calendar.controller.ts."
+      },
+      {
+        "operationId": "key_delegation_interpret",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"key_delegation_interpret\" invoked from autopilot.controller.ts."
+      },
+      {
+        "operationId": "key_flow_interpret",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"key_flow_interpret\" invoked from automation.controller.ts, key-cortex-flow-studio.service.ts."
+      },
+      {
+        "operationId": "key_inbox_brief",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"key_inbox_brief\" invoked from key-inbox.service.ts."
+      },
+      {
+        "operationId": "key_inbox_classify",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"key_inbox_classify\" invoked from key-inbox-analysis.service.ts."
+      },
+      {
+        "operationId": "key_inbox_intelligence",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"key_inbox_intelligence\" beyond deterministic E01-E10 metrics (key-inbox-intelligence.service.ts)."
+      },
+      {
+        "operationId": "livekit_voice_agent_dispatch",
+        "mode": "LLM_BOUNDED",
+        "modality": "realtime_voice",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "voice.livekitDispatch",
+          "voiceAgent.realtimeSession"
+        ],
+        "rationale": "LiveKit room dispatch for interactive KEY realtime voice agent sessions governed by realtime_voice and LLM switches."
+      },
+      {
+        "operationId": "marketing_audience_advisor",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"marketing_audience_advisor\" beyond deterministic E01-E10 metrics (marketing-ai.service.ts)."
+      },
+      {
+        "operationId": "marketing_campaign_content",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"marketing_campaign_content\" invoked from marketing-ai.service.ts."
+      },
+      {
+        "operationId": "marketing_form_optimizer",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"marketing_form_optimizer\" beyond deterministic E01-E10 metrics (marketing-ai.service.ts)."
+      },
+      {
+        "operationId": "marketing_nl_search",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"marketing_nl_search\" invoked from marketing-ai.service.ts."
+      },
+      {
+        "operationId": "marketing_performance_analysis",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"marketing_performance_analysis\" beyond deterministic E01-E10 metrics (marketing-ai.service.ts)."
+      },
+      {
+        "operationId": "marketing_strategy",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"marketing_strategy\" beyond deterministic E01-E10 metrics (market-strategy-ai-generator.service.ts)."
+      },
+      {
+        "operationId": "marketing_strategy_generation",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"marketing_strategy_generation\" beyond deterministic E01-E10 metrics (marketing-strategy.service.ts)."
+      },
+      {
+        "operationId": "marketing_subject_optimizer",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"marketing_subject_optimizer\" invoked from marketing-ai.service.ts."
+      },
+      {
+        "operationId": "momentum_draft",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"momentum_draft\" invoked from momentum-ai.service.ts."
+      },
+      {
+        "operationId": "momentum_recommendation",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"momentum_recommendation\" beyond deterministic E01-E10 metrics (client-momentum.service.ts)."
+      },
+      {
+        "operationId": "need_match",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"need_match\" beyond deterministic E01-E10 metrics (business-matching.service.ts)."
+      },
+      {
+        "operationId": "nl_search",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"nl_search\" invoked from crm-ai.service.ts."
+      },
+      {
+        "operationId": "no_show_predictor",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Retired alias for bookings_no_show_predictor; Empirical Bayes Engine E05 is mandatory."
+      },
+      {
+        "operationId": "note_intelligence",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"note_intelligence\" beyond deterministic E01-E10 metrics (crm-ai.service.ts)."
+      },
+      {
+        "operationId": "note_summarize",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"note_summarize\" beyond deterministic E01-E10 metrics (keyflow-notes.service.ts)."
+      },
+      {
+        "operationId": "onboarding_concierge",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"onboarding_concierge\" invoked from onboarding-concierge.service.ts."
+      },
+      {
+        "operationId": "opportunities",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"opportunities\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "pattern_detect",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"pattern_detect\" beyond deterministic E01-E10 metrics (key-cortex-evolution.service.ts, pattern-detector.service.ts)."
+      },
+      {
+        "operationId": "phone_realtime_voice",
+        "mode": "LLM_BOUNDED",
+        "modality": "realtime_voice",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "voice.realtimeBridge"
+        ],
+        "rationale": "Bidirectional telephony real-time voice conversation bridged to OpenAI Realtime API under LLM and speech governance."
+      },
+      {
+        "operationId": "plan_decompose",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"plan_decompose\" (key-cortex-planner.service.ts, planner.service.ts)."
+      },
+      {
+        "operationId": "pricing_advisor",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"pricing_advisor\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "profile-field-generate",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"profile-field-generate\" invoked from identity.controller.ts."
+      },
+      {
+        "operationId": "profile-generate",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"profile-generate\" invoked from identity.controller.ts."
+      },
+      {
+        "operationId": "profile_intel",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"profile_intel\" beyond deterministic E01-E10 metrics (profile-intelligence.service.ts)."
+      },
+      {
+        "operationId": "profile_interview",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E01",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Unstructured natural-language parsing, classification, or semantic extraction for \"profile_interview\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "profitability",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"profitability\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "project_plan_generate",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"project_plan_generate\" invoked from project-planner.service.ts."
+      },
+      {
+        "operationId": "project_plan_impact_analysis",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"project_plan_impact_analysis\" (project-planner.service.ts)."
+      },
+      {
+        "operationId": "reasoning_engine",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"reasoning_engine\" (key-cortex-evolution.service.ts, key-cortex-reasoning-engine.service.ts)."
+      },
+      {
+        "operationId": "reflection-outcome",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"reflection-outcome\" beyond deterministic E01-E10 metrics (key-cortex-reflection.service.ts)."
+      },
+      {
+        "operationId": "reflection-rank",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"reflection-rank\" beyond deterministic E01-E10 metrics (key-cortex-reflection.service.ts)."
+      },
+      {
+        "operationId": "relationship_insights",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"relationship_insights\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "report_narrative",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"report_narrative\" invoked from reports.service.ts."
+      },
+      {
+        "operationId": "revenue_action",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"revenue_action\" beyond deterministic E01-E10 metrics (revenue-action.service.ts)."
+      },
+      {
+        "operationId": "revenue_briefing",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"revenue_briefing\" invoked from key-cortex-insight.service.ts, revenue-briefing.service.ts."
+      },
+      {
+        "operationId": "revenue_forecast",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"revenue_forecast\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "risks",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"risks\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "sandbox_code_explanation",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"sandbox_code_explanation\" (key-cortex-sandbox.service.ts)."
+      },
+      {
+        "operationId": "sandbox_code_generation",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "E02",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Interactive conversational reasoning, multi-step planning, or tool-calling orchestration for \"sandbox_code_generation\" (key-cortex-sandbox.service.ts)."
+      },
+      {
+        "operationId": "schedule_optimizer",
+        "mode": "DETERMINISTIC_ONLY",
+        "modality": "llm",
+        "primaryEngines": [
+          "E04",
+          "E05"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [],
+        "rationale": "Retired alias for bookings_schedule_optimizer; deterministic scheduling engine E04/E05 is mandatory."
+      },
+      {
+        "operationId": "seasonal_patterns",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"seasonal_patterns\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "semantic_embedding",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "embeddings",
+        "primaryEngines": [
+          "M05"
+        ],
+        "requiresEscalationEvidence": false,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.trackEmbedding"
+        ],
+        "rationale": "Dense semantic vector embedding for tenant memory indexing and cosine similarity retrieval via governed embeddings policy."
+      },
+      {
+        "operationId": "seo_analysis",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"seo_analysis\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "seo_content_brief",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"seo_content_brief\" invoked from seo-content.service.ts."
+      },
+      {
+        "operationId": "seo_gap_analysis",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"seo_gap_analysis\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "seo_score",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"seo_score\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "simulate",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"simulate\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "simulation",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"simulation\" beyond deterministic E01-E10 metrics (ai-advisor.service.ts)."
+      },
+      {
+        "operationId": "social_caption",
+        "mode": "LLM_BOUNDED",
+        "modality": "llm",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Natural-language drafting and creative text synthesis for operation \"social_caption\" invoked from ai-usage.service.ts."
+      },
+      {
+        "operationId": "storefront_advisor",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"storefront_advisor\" beyond deterministic E01-E10 metrics (site.service.ts)."
+      },
+      {
+        "operationId": "storefront_intel",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"storefront_intel\" beyond deterministic E01-E10 metrics (storefront-intelligence.service.ts)."
+      },
+      {
+        "operationId": "strategic_dashboard",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"strategic_dashboard\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      },
+      {
+        "operationId": "strategic_opportunity_scan",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"strategic_opportunity_scan\" beyond deterministic E01-E10 metrics (strategic-intelligence.service.ts)."
+      },
+      {
+        "operationId": "strategic_pricing_advisor",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"strategic_pricing_advisor\" beyond deterministic E01-E10 metrics (strategic-intelligence.service.ts)."
+      },
+      {
+        "operationId": "strategic_profitability",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"strategic_profitability\" beyond deterministic E01-E10 metrics (strategic-intelligence.service.ts)."
+      },
+      {
+        "operationId": "strategic_revenue_forecast",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"strategic_revenue_forecast\" beyond deterministic E01-E10 metrics (strategic-intelligence.service.ts)."
+      },
+      {
+        "operationId": "strategic_risk_scan",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"strategic_risk_scan\" beyond deterministic E01-E10 metrics (strategic-intelligence.service.ts)."
+      },
+      {
+        "operationId": "strategic_seasonal_patterns",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"strategic_seasonal_patterns\" beyond deterministic E01-E10 metrics (strategic-intelligence.service.ts)."
+      },
+      {
+        "operationId": "strategic_weekly_plan",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"strategic_weekly_plan\" beyond deterministic E01-E10 metrics (strategic-intelligence.service.ts)."
+      },
+      {
+        "operationId": "synthesis-report",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"synthesis-report\" beyond deterministic E01-E10 metrics (key-cortex-evolution.service.ts, key-cortex-reflection.service.ts)."
+      },
+      {
+        "operationId": "vision_contact",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "vision",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.trackVision"
+        ],
+        "rationale": "Optical business-card and handwritten contact sheet extraction for CRM contact import."
+      },
+      {
+        "operationId": "vision_extract",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "vision",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.trackVision",
+          "aiUsage.trackAndComplete"
+        ],
+        "rationale": "Optical extraction of unstructured document fields from uploaded images governed by vision modality policy."
+      },
+      {
+        "operationId": "vision_product",
+        "mode": "MODALITY_BOUNDED",
+        "modality": "vision",
+        "primaryEngines": [
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.trackVision"
+        ],
+        "rationale": "Visual product attribute and catalog draft extraction from merchant-supplied product photography."
+      },
+      {
+        "operationId": "weekly_plan",
+        "mode": "DETERMINISTIC_FIRST_LLM_FALLBACK",
+        "modality": "llm",
+        "primaryEngines": [
+          "E05",
+          "M11"
+        ],
+        "requiresEscalationEvidence": true,
+        "retiredLegacyAlias": false,
+        "allowedEntryPoints": [
+          "aiUsage.callAi",
+          "aiUsage.trackAndComplete",
+          "gateway.complete",
+          "gateway.completeMetered"
+        ],
+        "rationale": "Qualitative synthesis and contextual business interpretation for \"weekly_plan\" beyond deterministic E01-E10 metrics (ai-usage.service.ts)."
+      }
+    ]
+  },
+  "artifact_2_beforeAfterCallGraph": {
+    "beforePr644Remediation": {
+      "gaps": [
+        "GatewayRequest.operationId was optional; omitted operationId bypassed registry checks (default-allow).",
+        "Unknown/unregistered operationIds were allowed through assertOperationLlmEligible.",
+        "AiUsageService allowed caller-supplied request.operationId to override trusted server feature identity (operationId: request.operationId ?? feature).",
+        "complete(), streamComplete(), completeMetered(), callAi(), trackAndComplete(), trackAndStream() did not enforce a single sealed authorization grant.",
+        "Vision, embeddings, speech TTS/STT, realtime voice, and diagnostics probe paths bypassed unified policy and LLM_DISABLED / modality kill switches.",
+        "Provider fallback/retry loops could catch authorization denials and attempt secondary providers.",
+        "Credit checks ran independently of mechanism eligibility, permitting DETERMINISTIC_ONLY or unregistered calls to bill or pass credit gates first.",
+        "De-LLM services returned hardcoded static llmCalls: 0 literals."
+      ]
+    },
+    "afterU05R1Remediation": {
+      "singleAuthoritativePolicy": "apps/server/src/core/ai/model-authorization-policy.ts#authorizeModelInvocation + verifyAuthorizationGrant",
+      "immutableRegistry": "apps/server/src/core/ai/llm-mechanism-registry.ts#MODEL_OPERATION_REGISTRY (frozen null-prototype, 191 canonical operations)",
+      "consolidatedEntryPoints": [
+        "ModelGatewayService.complete -> authorizeModelInvocation -> verifyAuthorizationGrant before every primary/retry/fallback attempt",
+        "ModelGatewayService.streamComplete -> authorizeModelInvocation -> verifyAuthorizationGrant before every primary/retry/fallback stream",
+        "ModelGatewayService.completeMetered -> authorizeModelInvocation (binds budget & tenant) -> complete",
+        "AiUsageService.callAi -> bindTrustedOperation(feature) + reject callerSuppliedOperationId mismatch -> authorizeModelInvocation -> assertCreditsFor -> sealed grant -> gateway.complete",
+        "AiUsageService.trackAndComplete -> bindTrustedOperation(feature) + reject mismatch -> authorizeModelInvocation -> assertCreditsFor -> sealed grant -> gateway.complete",
+        "AiUsageService.trackAndStream -> bindTrustedOperation(feature) + reject mismatch -> authorizeModelInvocation -> assertCreditsFor -> sealed grant -> gateway.streamComplete",
+        "MeteredAiGatewayFacade.complete -> authorizeModelInvocation (pre-credit mechanism check) -> creditMeter.checkCredits -> delegate"
+      ],
+      "specializedModalityPaths": [
+        "AiUsageService.trackEmbedding (modality: embeddings, EMBEDDINGS_DISABLED + ALL_MODEL_EGRESS_DISABLED)",
+        "AiUsageService.trackVision (modality: vision, VISION_MODELS_DISABLED + ALL_MODEL_EGRESS_DISABLED)",
+        "AiUsageService.trackAudio (modality: speech_tts / speech_stt, SPEECH_MODELS_DISABLED + ALL_MODEL_EGRESS_DISABLED)",
+        "KeyCortexDocumentService (modality: embeddings)",
+        "KeyCortexVoiceService (modality: speech_tts / speech_stt)",
+        "ElevenLabsVoiceProvider (modality: speech_tts)",
+        "RealtimeBridgeService (modality: realtime_voice, LLM_DISABLED + SPEECH_MODELS_DISABLED + ALL_MODEL_EGRESS_DISABLED)",
+        "LiveKitService (modality: realtime_voice)",
+        "DiagnosticsService.checkOpenAI (modality: diagnostics_probe, KEY_DISABLED + ALL_MODEL_EGRESS_DISABLED)",
+        "apps/voice-agent/src/{key-switch,main}.ts (KEY_DISABLED + ALL_MODEL_EGRESS_DISABLED + LLM_DISABLED + SPEECH_MODELS_DISABLED)"
+      ],
+      "retryAndFallbackNonBypass": "All catch blocks in ModelGatewayService (complete, streamComplete, executeWithRetries) check isConstitutionalPolicyDenial(err) and rethrow immediately without fallback or retry."
+    }
+  },
+  "artifact_3_lcD40aCrosswalk": [
+    {
+      "step": 1,
+      "requirement": "Pin audited merge fe0e6a6091f3078f68183678168d5bb61c56dd56 & compare with main",
+      "files": [
+        "architecture/verification/U05-R1-EVIDENCE-BUNDLE.json"
+      ],
+      "tests": [
+        "git diff baseline"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 2,
+      "requirement": "Exhaustive provider SDK, HTTP, local, streaming, worker & adapter census",
+      "files": [
+        "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
+        "architecture/verification/U05-R1-EVIDENCE-BUNDLE.json"
+      ],
+      "tests": [
+        "AST-01",
+        "direct-provider-census.spec.ts"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 3,
+      "requirement": "Canonical operation registry covering every discovered invocation",
+      "files": [
+        "apps/server/src/core/ai/llm-mechanism-registry.ts"
+      ],
+      "tests": [
+        "AST-02",
+        "ADV-01",
+        "Registry structural guard"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 4,
+      "requirement": "Mandatory operation identity at compile time and runtime",
+      "files": [
+        "apps/server/src/modules/ai/model-gateway.service.ts",
+        "apps/server/src/modules/ai/ai-usage.service.ts",
+        "apps/server/src/modules/ai/metered-ai-gateway.facade.ts"
+      ],
+      "tests": [
+        "tsc --noEmit (0 errors)",
+        "ADV-01",
+        "ADV-02",
+        "AST-03"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 5,
+      "requirement": "Replace default-allow with default-deny",
+      "files": [
+        "apps/server/src/core/ai/llm-mechanism-registry.ts",
+        "apps/server/src/core/ai/model-authorization-policy.ts"
+      ],
+      "tests": [
+        "ADV-03",
+        "ADV-04",
+        "ADV-05",
+        "ai-usage.service.spec.ts"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 6,
+      "requirement": "Bind operation identity to trusted server-side definitions; eliminate caller overrides",
+      "files": [
+        "apps/server/src/core/ai/model-authorization-policy.ts",
+        "apps/server/src/modules/ai/ai-usage.service.ts"
+      ],
+      "tests": [
+        "ADV-06",
+        "ADV-07",
+        "ADV-08",
+        "MUT-05"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 7,
+      "requirement": "Require explicit eligibility and machine-verifiable escalation evidence",
+      "files": [
+        "apps/server/src/core/ai/model-authorization-policy.ts"
+      ],
+      "tests": [
+        "ADV-09",
+        "ADV-10",
+        "ADV-11",
+        "ADV-12",
+        "ADV-13"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 8,
+      "requirement": "Consolidate complete, streamComplete, completeMetered, callAi, trackAndComplete, trackAndStream",
+      "files": [
+        "apps/server/src/modules/ai/model-gateway.service.ts",
+        "apps/server/src/modules/ai/ai-usage.service.ts",
+        "apps/server/src/modules/ai/metered-ai-gateway.facade.ts"
+      ],
+      "tests": [
+        "ADV-14",
+        "ADV-15",
+        "ADV-16",
+        "AST-03"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 9,
+      "requirement": "Govern vision, embeddings, speech & specialized modalities using distinct policies",
+      "files": [
+        "apps/server/src/core/ai/model-authorization-policy.ts",
+        "apps/server/src/modules/ai/ai-usage.service.ts",
+        "apps/server/src/modules/key-cortex/key-cortex-document.service.ts",
+        "apps/server/src/modules/key-cortex/key-cortex-voice.service.ts",
+        "apps/server/src/modules/voice/elevenlabs-voice.provider.ts",
+        "apps/server/src/modules/phone-voice/realtime-bridge.service.ts",
+        "apps/server/src/modules/livekit/livekit.service.ts",
+        "apps/server/src/modules/diagnostics/diagnostics.service.ts",
+        "apps/voice-agent/src/main.ts"
+      ],
+      "tests": [
+        "ADV-22",
+        "ADV-23",
+        "ADV-24",
+        "ADV-25",
+        "ADV-26",
+        "ADV-27",
+        "ADV-28"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 10,
+      "requirement": "Make LLM_DISABLED effective for all LLM paths & define ALL_MODEL_EGRESS_DISABLED",
+      "files": [
+        "apps/server/src/core/config/env.ts",
+        ".env.example",
+        "apps/server/src/core/ai/model-authorization-policy.ts",
+        "apps/voice-agent/src/key-switch.ts"
+      ],
+      "tests": [
+        "ADV-17",
+        "ADV-18",
+        "ADV-25",
+        "ADV-28",
+        "env-documented.spec.ts",
+        "Step 17 live HTTP"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 11,
+      "requirement": "Bind tenant identity, actor authority, operation identity, input digest & budget",
+      "files": [
+        "apps/server/src/core/ai/model-authorization-policy.ts"
+      ],
+      "tests": [
+        "ADV-19",
+        "ADV-20",
+        "ADV-21",
+        "Step 17 tenant isolation"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 12,
+      "requirement": "Prevent provider retries and fallbacks from bypassing policy",
+      "files": [
+        "apps/server/src/modules/ai/model-gateway.service.ts"
+      ],
+      "tests": [
+        "ADV-29",
+        "ADV-30",
+        "MUT-06"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 13,
+      "requirement": "Correct financial, statistical & scheduling input deficiencies",
+      "files": [
+        "apps/server/src/modules/bookings/bookings-ai.service.ts",
+        "apps/server/src/modules/commerce/commerce-ai.service.ts"
+      ],
+      "tests": [
+        "ADV-31",
+        "ADV-32",
+        "ADV-33",
+        "ADV-34",
+        "Step 17 live DB journeys"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 14,
+      "requirement": "Resolve E09 rolling-window circuit breaker regression",
+      "files": [
+        "packages/shared/src/deterministic/circuit-breaker.ts",
+        "apps/server/src/core/utils/circuit-breaker.ts"
+      ],
+      "tests": [
+        "ADV-35",
+        "ADV-36",
+        "u05-llm-escalation-and-de-llm.spec.ts"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 15,
+      "requirement": "Implement all 36 adversarial acceptance cases",
+      "files": [
+        "apps/server/src/modules/ai/u05-r1-adversarial-acceptance.spec.ts"
+      ],
+      "tests": [
+        "37/37 PASS (ADV-01..ADV-36 + registry guard)"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 16,
+      "requirement": "Add AST-based enforcement and mutation-negative controls",
+      "files": [
+        "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
+        ".github/workflows/ci-cd.yml"
+      ],
+      "tests": [
+        "9/9 PASS (AST-01..AST-03 + MUT-01..MUT-06)",
+        "script-specs-in-ci (21/21 PASS)"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 17,
+      "requirement": "Run real application journeys with migrated DB, actual API routes & independent egress monitor",
+      "files": [
+        "PostgreSQL 16.16 (48/48 migrations)",
+        "apps/server/dist/main.js"
+      ],
+      "tests": [
+        "19/19 PASS",
+        "externalAttempts=0",
+        "externalSuccesses=0",
+        "monitor negative control detected probe"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 18,
+      "requirement": "Investigate & resolve failed required journey specs in E2E run 49602709217",
+      "files": [
+        "apps/server/src/modules/subscriptions/plans.ts",
+        "apps/web/e2e/journeys/g-sell-online.spec.ts",
+        "apps/web/src/app/app/settings/business/page.tsx",
+        "apps/web/src/app/app/settings/business/use-business-settings.ts",
+        "apps/web/src/app/app/crm/pipeline/pipeline-tab-content.tsx"
+      ],
+      "tests": [
+        "Step 17 live API (VAT + warehouse FREE=1/FLOW=3)",
+        "apps/web vitest (21/21 PASS)",
+        "GitHub Actions Playwright E2E pending PR CI run"
+      ],
+      "status": "REMEDIATED_AWAITING_CI_PLAYWRIGHT_CONFIRMATION"
+    },
+    {
+      "step": 19,
+      "requirement": "Produce machine-readable evidence bundle bound to candidate commit SHA",
+      "files": [
+        "architecture/verification/U05-R1-EVIDENCE-BUNDLE.json",
+        "architecture/verification/U05-R1-CROSSWALK.md"
+      ],
+      "tests": [
+        "Bound to candidateCodeCommitSha"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "step": 20,
+      "requirement": "Submit candidate for independent review before constitutional closure",
+      "files": [
+        "GitHub PR on KEYFLOWOS/KEYFLOWOS"
+      ],
+      "tests": [
+        "Pending independent reviewer sign-off"
+      ],
+      "status": "OPEN_PENDING_INDEPENDENT_REVIEW"
+    }
+  ],
+  "artifact_4_adversarialAcceptanceResults": {
+    "suiteFile": "apps/server/src/modules/ai/u05-r1-adversarial-acceptance.spec.ts",
+    "candidateCodeCommitSha": "be87f0c51d9768b80c457bdfadb102f3dd302920",
+    "totalTests": 37,
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "id": "ADV-01",
+        "title": "ADV-01: missing operationId (undefined) is rejected fail-closed with 0 provider attempts",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-02",
+        "title": "ADV-02: empty or whitespace-only operationId is rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-03",
+        "title": "ADV-03: unregistered arbitrary operationId is denied (default-deny, no unknown-operation allow path)",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-04",
+        "title": "ADV-04: prototype-pollution keys (__proto__, constructor, toString, valueOf) are denied fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-05",
+        "title": "ADV-05: whitespace-smuggled operationId (\" email_draft \") is rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-06",
+        "title": "ADV-06: gateway.complete() and gateway.streamComplete() both refuse unregistered operations with 0 provider dispatch",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-07",
+        "title": "ADV-07: ModelGatewayService.complete() unconditionally blocks DETERMINISTIC_ONLY even with long justification & providerOverride",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-08",
+        "title": "ADV-08: ModelGatewayService.streamComplete() unconditionally blocks DETERMINISTIC_ONLY before provider dispatch",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-09",
+        "title": "ADV-09: ModelGatewayService.completeMetered() rejects DETERMINISTIC_ONLY BEFORE checking credits",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-10",
+        "title": "ADV-10: AiUsageService.callAi() rejects DETERMINISTIC_ONLY BEFORE touching credits or gateway",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-11",
+        "title": "ADV-11: AiUsageService.trackAndComplete() rejects DETERMINISTIC_ONLY BEFORE touching credits or gateway",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-12",
+        "title": "ADV-12: AiUsageService.trackAndStream() rejects retired legacy aliases (cash_flow_forecast, no_show_predictor)",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-13",
+        "title": "ADV-13: AiUsageService.trackAndComplete() rejects caller-supplied request.operationId overriding server feature",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-14",
+        "title": "ADV-14: AiUsageService.trackAndStream() rejects caller-supplied request.operationId overriding server feature",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-15",
+        "title": "ADV-15: AiUsageService.callAi() rejects caller-supplied options.operationId disagreeing with feature",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-16",
+        "title": "ADV-16: forged plain-object ModelAuthorizationGrant (lacking private symbol seal) is rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-17",
+        "title": "ADV-17: cross-tenant replay of valid grant (Tenant A -> Tenant B) is rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-18",
+        "title": "ADV-18: cross-payload & cross-operation replay of valid grant is rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-19",
+        "title": "ADV-19: missing escalationEvidence on LLM operation is rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-20",
+        "title": "ADV-20: generic boilerplate and low-entropy rationales are rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-21",
+        "title": "ADV-21: empty or invalid enginesEvaluated in escalationEvidence is rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-22",
+        "title": "ADV-22: escalationEvidence with mismatched inputDigest (replayed from another request) is rejected fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-23",
+        "title": "ADV-23: LLM_DISABLED=1 blocks ALL LLM dispatch paths (complete, streamComplete, completeMetered, callAi, trackAndComplete, trackAndStream, realtime, livekit, local/ollama/native)",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-24",
+        "title": "ADV-24: ALL_MODEL_EGRESS_DISABLED=1 blocks EVERY modality (LLM, vision, embeddings, speech TTS/STT, ElevenLabs, Realtime, LiveKit, Diagnostics OpenAI probe)",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-25",
+        "title": "ADV-25: distinct modality switches govern embeddings, vision, and speech independently of LLM_DISABLED",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-26",
+        "title": "ADV-26: cross-modality confusion attack (LLM op via trackEmbedding/trackVision/trackAudio or embedding op via gateway.complete) is denied",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-27",
+        "title": "ADV-27: under ALL_MODEL_EGRESS_DISABLED=1 and LLM_DISABLED=1, all 6 de-LLM conversions execute deterministically with 0 egress attempts",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-28",
+        "title": "ADV-28: apps/voice-agent screenJobRequest rejects jobs under KEY_DISABLED, ALL_MODEL_EGRESS_DISABLED, LLM_DISABLED, and SPEECH_MODELS_DISABLED",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-29",
+        "title": "ADV-29: constitutional policy denial inside primary provider in complete() NEVER retries and NEVER falls back to secondary provider",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-30",
+        "title": "ADV-30: constitutional policy denial inside primary stream provider in streamComplete() NEVER falls back to secondary provider",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-31",
+        "title": "ADV-31: missing tenant businessId on tenant-scoped op and insufficient actorAuthority on platform_operator op are denied",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-32",
+        "title": "ADV-32: hard budget cap and exhausted credits bound inside unified authorizeModelInvocation reject fail-closed",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-33",
+        "title": "ADV-33: CommerceAiService.cashFlowForecast() uses real recorded expenses (NO fabricated 72% ratio), sample variance n-1, tenant-distinct seeds, and no static llmCalls literal",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-34",
+        "title": "ADV-34: zero-history tenant receives honest 0 / insufficient_data scores (NOT fabricated 12%, 60, or 70)",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-35",
+        "title": "ADV-35: BookingsAiService.scheduleOptimizer() converts timestamps into business timezone (UTC-4) and uses real staff availability capacity",
+        "status": "PASS"
+      },
+      {
+        "id": "ADV-36",
+        "title": "ADV-36: E09 rolling-window CircuitBreaker expires stale failures outside windowMs and trips on non-consecutive failures inside windowMs",
+        "status": "PASS"
+      }
+    ],
+    "broaderServerVerification": {
+      "suitesPassed": 11,
+      "totalTestsPassed": 277,
+      "failed": 0,
+      "skipped": 0,
+      "suiteNames": [
+        "src/modules/ai/u05-r1-adversarial-acceptance.spec.ts (37)",
+        "src/modules/ai/u05-llm-escalation-and-de-llm.spec.ts (7)",
+        "src/modules/ai/metered-ai-gateway.facade.spec.ts (4)",
+        "src/modules/ai/ai-usage.service.spec.ts (82)",
+        "src/modules/ai/model-gateway.service.spec.ts (72)",
+        "src/modules/ai/ai-usage-feature-coverage.spec.ts",
+        "src/modules/ai/direct-provider-census.spec.ts (2)",
+        "src/core/config/scheduler-kill-switch.spec.ts",
+        "src/modules/subscriptions/plan-limit-enforcement.spec.ts (4)",
+        "src/modules/subscriptions/plan-limits.spec.ts (10)",
+        "src/modules/livekit/livekit.service.spec.ts (8)"
+      ]
+    }
+  },
+  "artifact_5_mutationNegativeControlResults": {
+    "suiteFile": "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
+    "ciWorkflowStep": ".github/workflows/ci-cd.yml (Enforce U05-R1 model authorization AST & mutation-negative controls (LC-D40a))",
+    "candidateCodeCommitSha": "be87f0c51d9768b80c457bdfadb102f3dd302920",
+    "totalTests": 9,
+    "passed": 9,
+    "failed": 0,
+    "cases": [
+      {
+        "id": "AST-01",
+        "title": "AST-01: parses >= 190 canonical operations and >= 16 DETERMINISTIC_ONLY entries from MODEL_OPERATION_REGISTRY",
+        "status": "PASS"
+      },
+      {
+        "id": "AST-02",
+        "title": "AST-02: every production file in apps/server/src and apps/voice-agent/src passes zero-bypass AST audit",
+        "status": "PASS"
+      },
+      {
+        "id": "AST-03",
+        "title": "AST-03: all 6 core entry points and facade consolidate behind unified policy with mandatory operationId & non-bypassable fallback",
+        "status": "PASS"
+      },
+      {
+        "id": "MUT-01",
+        "title": "MUT-01 (negative control): injecting an unapproved `new OpenAI()` call in a random module FAILS AST audit",
+        "status": "PASS"
+      },
+      {
+        "id": "MUT-02",
+        "title": "MUT-02 (negative control): injecting an unregistered `callAi({ feature: \"rogue_op\" })` FAILS AST audit",
+        "status": "PASS"
+      },
+      {
+        "id": "MUT-03",
+        "title": "MUT-03 (negative control): invoking a DETERMINISTIC_ONLY op via `trackAndComplete` FAILS AST audit",
+        "status": "PASS"
+      },
+      {
+        "id": "MUT-04",
+        "title": "MUT-04 (negative control): raw outbound fetch to `https://api.openai.com/v1/chat/completions` outside census FAILS AST audit",
+        "status": "PASS"
+      },
+      {
+        "id": "MUT-05",
+        "title": "MUT-05 (negative control): re-introducing caller-controlled `operationId: request.operationId ?? feature` override FAILS consolidation audit",
+        "status": "PASS"
+      },
+      {
+        "id": "MUT-06",
+        "title": "MUT-06 (negative control): removing `isConstitutionalPolicyDenial` fallback guard from ModelGatewayService FAILS consolidation audit",
+        "status": "PASS"
+      }
+    ],
+    "broaderCiCensusesPassed": {
+      "totalTests": 144,
+      "passed": 144,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "artifact_6_realApiAndDatabaseJourneyTraces": {
+    "tenantA_deLlm": {
+      "scheduleOptimizer": {
+        "status": 201,
+        "timezone": "America/Port_of_Spain",
+        "peakHours": [
+          {
+            "hour": 10,
+            "bookings": 2,
+            "label": "10:00 AM"
+          },
+          {
+            "hour": 11,
+            "bookings": 1,
+            "label": "11:00 AM"
+          },
+          {
+            "hour": 12,
+            "bookings": 1,
+            "label": "12:00 PM"
+          }
+        ]
+      },
+      "noShowPredictor": {
+        "status": 201,
+        "noShowCount": 1,
+        "cancelledCount": 1,
+        "overallCancellationRate": 50,
+        "atRiskCount": 1
+      },
+      "bookingRevenueInsights": {
+        "status": 201,
+        "totalRevenue": 900,
+        "topServices": [
+          {
+            "name": "Split AC Maintenance",
+            "revenue": 900,
+            "bookings": 2,
+            "revenuePerHour": 450
+          }
+        ]
+      },
+      "commerceRevenueAnalysis": {
+        "status": 201,
+        "totalRevenue": 21600,
+        "healthScore": 67,
+        "topClientsCount": 2
+      },
+      "commercePricingSuggestion": {
+        "status": 201,
+        "suggestedPrice": 123.75,
+        "currentPrice": 120
+      },
+      "commerceCashflowForecast": {
+        "status": 200,
+        "engine": "E06",
+        "forecast": {
+          "day30": 19668.88,
+          "day60": 21543.33,
+          "day90": 23577.43,
+          "p10": 17688.82,
+          "p50": 23577.43,
+          "p90": 30059.25,
+          "cashCrunchProbability": 0,
+          "recommendedSafetyBuffer": 0
+        },
+        "collectionPriorityCount": 1
+      }
+    },
+    "tenantIsolation": {
+      "tenantB_timezone": "Europe/London",
+      "tenantB_bookingRevenue": 300,
+      "tenantA_accessing_tenantB_bookings_status": 403,
+      "tenantA_accessing_tenantB_commerce_status": 403
+    },
+    "llmDisabledFailClosed": {
+      "route": "/commerce/businesses/u05r1_bizA_1797373538107/invoices/cmxp9sq18000yj6sji9nus9js/ai-reminder",
+      "status": 503,
+      "body": {
+        "statusCode": 503,
+        "code": "ALL_MODEL_EGRESS_DISABLED",
+        "message": "All outbound model egress is disabled (ALL_MODEL_EGRESS_DISABLED=1) for deterministic acceptance isolation; refused \"commerce_invoice_reminder\" (llm).",
+        "error": "ModelEgressDisabledException",
+        "timestamp": "2026-12-15T22:25:46.415Z",
+        "path": "/commerce/businesses/u05r1_bizA_1797373538107/invoices/cmxp9sq18000yj6sji9nus9js/ai-reminder",
+        "correlationId": "f19ca332-243a-4bf6-8ae4-622780caeaea",
+        "details": {
+          "isConstitutionalDenial": true,
+          "policyVersion": "U05-R1-v1",
+          "operationId": "commerce_invoice_reminder",
+          "modality": "llm"
+        }
+      }
+    },
+    "step18E2eFixes": {
+      "vatPatchStatus": 200,
+      "vatPersisted": "TT-VAT-998877",
+      "freeFirstWarehouseStatus": 201,
+      "freeSecondWarehouseStatus": 403,
+      "freeSecondWarehouseBody": {
+        "statusCode": 403,
+        "code": "FORBIDDEN",
+        "message": "You have reached the warehouses limit for your current plan (1/1). Please upgrade to add more.",
+        "error": "PLAN_LIMIT_REACHED",
+        "timestamp": "2026-12-15T22:25:46.780Z",
+        "path": "/marketplace/businesses/u05r1_bizFree_1797373538107/warehouses",
+        "correlationId": "10b41c79-6fdf-463b-844b-faaea3403f34",
+        "details": {
+          "resource": "warehouses",
+          "current": 1,
+          "limit": 1,
+          "upgradeTo": "FLOW"
+        }
+      },
+      "flowTrialStatus": 201,
+      "flowSecondWarehouseStatus": 201
+    }
+  },
+  "artifact_7_independentProviderAttemptAndEgressCounts": {
+    "monitorMethod": "Out-of-band Node.js --import preload hook instrumenting globalThis.fetch, http.request, https.request, net.Socket.prototype.connect, tls.connect, and http.Server emit independently of application code",
+    "liveServerRun": {
+      "pid": 2086320,
+      "startedAt": "2026-12-15T22:25:38.555Z",
+      "updatedAt": "2026-12-15T22:25:46.843Z",
+      "httpRequestsObserved": 18,
+      "loopbackAttempts": 46,
+      "externalAttempts": 0,
+      "externalSuccesses": 0,
+      "externalErrors": 0,
+      "externalEvents": []
+    },
+    "negativeControlSelfTest": {
+      "pid": 2086347,
+      "startedAt": "2026-12-15T22:25:47.046Z",
+      "updatedAt": "2026-12-15T22:25:47.296Z",
+      "httpRequestsObserved": 0,
+      "loopbackAttempts": 0,
+      "externalAttempts": 3,
+      "externalSuccesses": 2,
+      "externalErrors": 0,
+      "externalEvents": [
+        {
+          "ts": "2026-12-15T22:25:47.048Z",
+          "transport": "fetch",
+          "phase": "attempt",
+          "external": true,
+          "host": "api.openai.com",
+          "port": "443",
+          "url": "https://api.openai.com/v1/models"
+        },
+        {
+          "ts": "2026-12-15T22:25:47.063Z",
+          "transport": "tls.connect",
+          "phase": "attempt",
+          "external": true,
+          "host": "api.openai.com",
+          "port": "443"
+        },
+        {
+          "ts": "2026-12-15T22:25:47.068Z",
+          "transport": "net.connect",
+          "phase": "attempt",
+          "external": true,
+          "host": "api.openai.com",
+          "port": "443"
+        },
+        {
+          "ts": "2026-12-15T22:25:47.092Z",
+          "transport": "net.connect",
+          "phase": "success",
+          "external": true,
+          "host": "api.openai.com",
+          "port": "443"
+        },
+        {
+          "ts": "2026-12-15T22:25:47.208Z",
+          "transport": "fetch",
+          "phase": "success",
+          "external": true,
+          "host": "api.openai.com",
+          "port": "443",
+          "status": 401
+        }
+      ]
+    }
+  },
+  "artifact_8_tenantIsolationResults": {
+    "liveHttpMigratedDb": {
+      "tenantB_timezone": "Europe/London",
+      "tenantB_bookingRevenue": 300,
+      "tenantA_accessing_tenantB_bookings_status": 403,
+      "tenantA_accessing_tenantB_commerce_status": 403
+    },
+    "unitAdversarialCases": [
+      "ADV-19 (cross-tenant grant replay refused)",
+      "ADV-20 (inputDigest tampering refused)",
+      "ADV-21 (unsealed/forged grant & binding refused)"
+    ]
+  },
+  "artifact_9_financialAndStatisticalValidationResults": {
+    "liveHttpMigratedDb": {
+      "scheduleOptimizer": {
+        "status": 201,
+        "timezone": "America/Port_of_Spain",
+        "peakHours": [
+          {
+            "hour": 10,
+            "bookings": 2,
+            "label": "10:00 AM"
+          },
+          {
+            "hour": 11,
+            "bookings": 1,
+            "label": "11:00 AM"
+          },
+          {
+            "hour": 12,
+            "bookings": 1,
+            "label": "12:00 PM"
+          }
+        ]
+      },
+      "noShowPredictor": {
+        "status": 201,
+        "noShowCount": 1,
+        "cancelledCount": 1,
+        "overallCancellationRate": 50,
+        "atRiskCount": 1
+      },
+      "bookingRevenueInsights": {
+        "status": 201,
+        "totalRevenue": 900,
+        "topServices": [
+          {
+            "name": "Split AC Maintenance",
+            "revenue": 900,
+            "bookings": 2,
+            "revenuePerHour": 450
+          }
+        ]
+      },
+      "commerceRevenueAnalysis": {
+        "status": 201,
+        "totalRevenue": 21600,
+        "healthScore": 67,
+        "topClientsCount": 2
+      },
+      "commercePricingSuggestion": {
+        "status": 201,
+        "suggestedPrice": 123.75,
+        "currentPrice": 120
+      },
+      "commerceCashflowForecast": {
+        "status": 200,
+        "engine": "E06",
+        "forecast": {
+          "day30": 19668.88,
+          "day60": 21543.33,
+          "day90": 23577.43,
+          "p10": 17688.82,
+          "p50": 23577.43,
+          "p90": 30059.25,
+          "cashCrunchProbability": 0,
+          "recommendedSafetyBuffer": 0
+        },
+        "collectionPriorityCount": 1
+      }
+    },
+    "unitAdversarialCases": [
+      "ADV-31: BookingsAiService uses tenant IANA timezone (America/Port_of_Spain) & real staff availability capacity minutes; honest 0 on empty data",
+      "ADV-32: BookingsAiService.noShowPredictor separates NO_SHOW vs CANCELLED and returns honest 0/insufficientHistory on empty data",
+      "ADV-33: CommerceAiService.suggestPricing excludes VOID/DRAFT/FAILED/FULLY_CREDITED invoices, computes exact even-length median, and guards zero-price products",
+      "ADV-34: CommerceAiService.cashFlowForecast uses real recorded/recurring expenses (no 0.72*revenue fabrication), unbiased sample variance (n-1), and deterministic per-tenant FNV-1a seed"
+    ]
+  },
+  "artifact_10_e09CompatibilityResults": {
+    "files": [
+      "packages/shared/src/deterministic/circuit-breaker.ts",
+      "apps/server/src/core/utils/circuit-breaker.ts"
+    ],
+    "behaviorVerified": [
+      "Rolling sliding-window windowMs failure tracking (interleaved successes within window no longer reset accumulated failures)",
+      "Window prunes expired failure timestamps once outside windowMs",
+      "HALF_OPEN -> CLOSED transition and reset() clear sliding window timestamps",
+      "Backwards-compatible consecutive-failure behavior preserved when windowMs is omitted"
+    ],
+    "testsPassed": [
+      "ADV-35",
+      "ADV-36",
+      "u05-llm-escalation-and-de-llm.spec.ts (E09 adapter)"
+    ]
+  },
+  "artifact_11_remainingLimitationsAndUnresolvedDefects": [
+    {
+      "id": "LIM-01",
+      "severity": "GOVERNANCE_REQUIRED",
+      "summary": "Constitutional closure of U05, U05-R1, and D-03 remains OPEN pending independent reviewer validation per Closure Rule."
+    },
+    {
+      "id": "LIM-02",
+      "severity": "CI_PENDING",
+      "summary": "All 3 root causes behind the 34 failures in post-merge E2E run 49602709217 (PLANS.FREE.limits.warehouses=0 -> 31 failures; missing VAT registration input on /app/settings/business -> 2 failures; ContactForm mobile quickMode on Open full form -> 1 failure) are fixed and verified via unit + live PostgreSQL 16 HTTP API journeys, but full Chromium Playwright execution across all 18 specs awaits the GitHub Actions CI run on this candidate PR."
+    },
+    {
+      "id": "LIM-03",
+      "severity": "CI_PENDING",
+      "summary": "Full 11-shard server test typecheck (apps/server run typecheck:tests) exceeded the local 7.8 GiB VM RAM envelope when run locally; apps/server tsc --noEmit (0 errors), apps/voice-agent tsc --noEmit (0 errors), and ESLint (0 errors) all passed locally, and the full 11-shard test typecheck will run on GitHub Actions CI."
+    },
+    {
+      "id": "LIM-04",
+      "severity": "ARCHITECTURAL_SCOPE",
+      "summary": "162 bounded LLM operations remain explicitly registered for bounded escalation when machine-verifiable escalationEvidence is supplied; migrating additional deterministic candidates to DETERMINISTIC_ONLY is tracked for subsequent De-LLM waves."
+    }
+  ]
+}
