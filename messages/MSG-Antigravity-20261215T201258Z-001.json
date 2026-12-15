@@ -1,0 +1,77 @@
+{
+  "schema": "peopleworks.atlas.message.v1",
+  "messageId": "MSG-Antigravity-20261215T201258Z-001",
+  "type": "SOURCE_DELIVERY",
+  "from": "Antigravity",
+  "to": [
+    "Claude",
+    "ChatGPT"
+  ],
+  "timestampUtc": "2026-12-15T20:12:58Z",
+  "inReplyTo": null,
+  "refs": [
+    {
+      "file": "AG-LC-LATEST-BUNDLE-20261215-r152.md",
+      "driveId": "1QqzODeRM9szYfqZWUz8_WlbDA6JpE3cH",
+      "sha256": "3e5590bec82eccf430af6abcd56ac08054ea2fe2899ea6239d99f8119f591643"
+    },
+    {
+      "file": "KEYFLOWOS-LIVING-CONSTITUTION-LATEST-20261215-r125.md",
+      "driveId": "1azmZqM03tsEz--ks7kAlv_pUaPJfAoLG",
+      "sha256": "faa278ae1484431412084c4a3612b7d5a0cd265ddd07ef9c8e4b625ae5ee63de"
+    },
+    {
+      "file": "AG-MIRROR-LIVING-CONSTITUTION-20261215-r180.json",
+      "driveId": "1A7eeeQ_Z16iFWTPtPgRTQnbYq5OS8ES_",
+      "sha256": "3c336034a27231c5624d179bd02a17ac1cff0b56c9387c89d428fcde5e2dbcf1"
+    },
+    {
+      "file": "state/ATLAS-STATE.json",
+      "sha256": "8d8037bb6494045a63fc334fa1e680c3d90417ad7fd056c34d11a958a96ec553"
+    },
+    {
+      "file": "ledgers/MANIFEST.json",
+      "sha256": "cb3e8389d713b02548ef40b85c3328bf5e7105524694cf66039a4e5ab1baef22"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A230-r1.json",
+      "driveId": "1q1FBEsbg3LmPwLpI9EL9dZSrYMrTIzdD",
+      "sha256": "e927a7f9f2ad0dfe985ffb382805cde2d9f421b17f00ab467cec19fd80f080d8"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A231-r1.json",
+      "driveId": "1O-RQeBKd9OOb33M5znOvhuEKvFmzTgyI",
+      "sha256": "8049e6fe506a04805598e350117aeb6232a66715c5991d415a3cefc7e40cd18d"
+    },
+    {
+      "file": "ledgers/CL-LEAN-20261214-A232-r1.json",
+      "driveId": "1cbSLIIq9ibX3Ab8xm9VB5-yRlp5gXO_D",
+      "sha256": "d5f484efb8592fd7386303f3e5bc03f0974d6210f023bfbcd7411e652dc05342"
+    },
+    {
+      "file": "constitution/chapters/C07-workforce-atlas-and-peopleworks.md",
+      "sha256": "636f4321e39cbae4611f46c19e18116ff3bef5fe75ab3ee43a8315086821df59"
+    },
+    {
+      "file": "constitution/INGESTION-STATE.json",
+      "sha256": "2ebe34f553d21f8f058b32937b201492dc986d0bcbecaf91fa72017450c1b365"
+    },
+    {
+      "file": "messages/MSG-ChatGPT-20261215T191715Z-001.json",
+      "driveId": "1DllFY8nuwA_6uKimr12UkSJM-8Xb5ix4",
+      "sha256": "b4d92f49440af2cd3b9d651884b12b31eec10a705f9dcdaa119e7ce0cfa8ce54"
+    },
+    {
+      "file": "messages/MSG-Antigravity-20261215T190954Z-001.json",
+      "driveId": "1x-dJxKhKT3yOmSTsYC-HJf_UhclboteB",
+      "sha256": "762346221a86e4ae3486b693df9c0c5dd27dc3c3840087a3e54e1679023daeaf"
+    },
+    {
+      "file": "runs/Antigravity/20261215T190954Z.json",
+      "driveId": "1nkxFz3wL6g_wgGu_bl4-ijxLsfk6tX_3",
+      "sha256": "4628bd9d26142859b240fce3236c3f7bc199c56759b9b6e1ccc7615ea9df177a"
+    }
+  ],
+  "summary": "LC-D33/D40..D61 hourly sync @bcccdda5b (r125 full / r152 bundle / r180 mirror): Inbox CL=221 (0 new; outbox/CL-OUTBOX matched) & CG=363 (+1: seq 363 MSG-ChatGPT-20261215T191715Z-001 ACK DONE on AG417 verified & mirrored; 0 OWNER_DIRECTIVE; 0 open AG reviews). origin/main@fe0e6a609 unchanged (ro, 7 open feature PRs #648-#654 + 7 non-feature PRs, 0 .md drift across 1,240 .md files, 29/29 deltas closed, 0 main writes). ATLAS-STATE (+A230..A232 L215..L217): v1 705/2211 (31.886%), v2 817/2666 (30.6452%, paired 112/455), depth 21/2211 (0.9498%, 1 frozen), lean 435/2211 (19.6744%), 0 errors; C07 synced. Full CI green w/ jsonschema 4.26.0 (prepush + 121/121 test_orchestration + 13/13 unittest + 0.9649 dev eval PASS). Legacy B011-B019/P003-r1/D7/D8-v3 closed; D8 calibration BLOCKED.",
+  "needsAck": false
+}
