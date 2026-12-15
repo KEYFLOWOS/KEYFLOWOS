@@ -4,6 +4,10 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { GmailService } from '../commerce/gmail.service';
 import { WhatsAppService } from '../whatsapp/whatsapp.service';
 import { TimelineService } from '../timeline/timeline.service';
+import {
+  evaluateOutboundContactEligibility,
+  type DncGuardDbClient,
+} from '../communications/outbound-dnc-guard';
 
 /**
  * D-82 (2026-11-09): business email to a contact leaves only from the
@@ -28,7 +32,7 @@ export interface SendMessageResult {
   messageId?: string;
   channel: string;
   error?: string;
-  /** EMAIL_ACCOUNT_NOT_CONNECTED when an email could not go out because the business has no usable Gmail. */
+  /** EMAIL_ACCOUNT_NOT_CONNECTED or CONTACT_DO_NOT_CONTACT / CONSENT_REVOKED when blocked. */
   errorCode?: string;
 }
 
@@ -55,11 +59,33 @@ export class AiMessageSenderService {
         phone: true,
         whatsappNumber: true,
         preferredChannel: true,
+        doNotContact: true,
       },
     });
 
     if (!contact) {
       return { success: false, channel: params.channel, error: 'Contact not found' };
+    }
+
+    const dncDecision = await evaluateOutboundContactEligibility(
+      this.prisma.client as unknown as DncGuardDbClient,
+      {
+        businessId: params.businessId,
+        contactId: contact.id,
+        channel: params.channel,
+        contactSnapshot: contact,
+      },
+    );
+    if (!dncDecision.allowed) {
+      this.logger.warn(
+        `Blocked outbound ${params.channel} send to contact=${contact.id} business=${params.businessId}: ${dncDecision.code}`,
+      );
+      return {
+        success: false,
+        channel: params.channel,
+        error: dncDecision.reason,
+        errorCode: dncDecision.code,
+      };
     }
 
     switch (params.channel) {

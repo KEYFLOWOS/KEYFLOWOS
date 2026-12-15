@@ -4,6 +4,10 @@ import type { KeyInboxMessage, KeyInboxThread } from '@prisma/client';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { BusinessEventService } from '../business-events/business-event.service';
 import { KEY_INBOX_CHANNELS, KEY_INBOX_SEND_STATUSES } from './key-inbox.constants';
+import {
+  evaluateOutboundContactEligibility,
+  type DncGuardDbClient,
+} from '../communications/outbound-dnc-guard';
 
 export type SendReplyStatus = 'DRAFT' | 'QUEUED' | 'SENT' | 'FAILED' | 'NOT_SUPPORTED';
 
@@ -34,6 +38,26 @@ export class KeyInboxReplySenderService {
     userId?: string,
   ): Promise<SendReplyResult> {
     const channel = thread.channel?.toLowerCase() ?? '';
+
+    const dncDecision = await evaluateOutboundContactEligibility(
+      this.prisma.client as unknown as DncGuardDbClient,
+      {
+        businessId,
+        contactId: thread.contactId,
+        channel,
+      },
+    );
+    if (!dncDecision.allowed) {
+      const result: SendReplyResult = {
+        success: false,
+        status: KEY_INBOX_SEND_STATUSES.FAILED,
+        error: dncDecision.reason,
+      };
+      await this.persistSendResult(message.id, result, userId);
+      this.emitReplyEvent(businessId, thread.id, message.id, 'key_inbox.reply_failed', userId, result);
+      return result;
+    }
+
     const referenceMessage = await this.getLatestInboundMessage(thread.id);
 
     if (channel === KEY_INBOX_CHANNELS.WHATSAPP || channel === KEY_INBOX_CHANNELS.SMS) {
