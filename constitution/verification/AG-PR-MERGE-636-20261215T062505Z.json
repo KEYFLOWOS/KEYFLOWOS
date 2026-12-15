@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T06:25:05Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 636,
+  "prTitle": "feat(marketing): M-Wave 4 \u2014 Phone-First 15s Viral Studio, Safe-Zone FFmpeg Planner & D-360/D-380 Governed Submission",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/636",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/m-wave4-phone-viral-studio-media",
+  "headRefOid": "32a3e0c462f009c095d8836d22de1b4e5f147566",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
