@@ -221,6 +221,7 @@ export const APP_PAGE_ROUTES: readonly string[] = [
   "/app/whatsapp",
   "/app/work/projects",
   "/app/workflows",
+  "/app/workspace",
 ];
 
 const STATIC = new Set(APP_PAGE_ROUTES.filter((r) => !r.includes("[")));

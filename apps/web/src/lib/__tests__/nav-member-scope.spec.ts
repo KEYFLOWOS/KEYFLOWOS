@@ -283,6 +283,7 @@ const MODULE_TABLE: Record<string, { modules: string[]; cite: string[] }> = {
   "/app/portal": { modules: ["storefront", "crm"], cite: [SRV("portal/portal.controller.ts", "GET businesses/:businessId/access"), "hub:page"] },
   // Settings
   "/app/profile": { modules: ["settings"], cite: ["unscoped:modules/identity/identity.controller.ts#GET businesses/:businessId", "hub:settings"] },
+  "/app/workspace": { modules: ["settings"], cite: ["hub:settings"] },
   "/app/genome": { modules: ["settings"], cite: ["unscoped:modules/business-genome/key-genome/key-genome.controller.ts#GET recommendations", "hub:settings"] },
   "/app/settings/billing": { modules: ["settings"], cite: ["unscoped:modules/subscriptions/subscriptions.controller.ts#GET businesses/:businessId/billing-dashboard", "hub:settings"] },
   // FU-ME-NOTIFICATIONS-SCOPE (D-276): the Me menu. My account is every member's own (GET identity/me); Notifications
