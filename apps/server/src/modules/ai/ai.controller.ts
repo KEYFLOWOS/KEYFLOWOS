@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, forwardRef, Get, Inject, NotFoundException, Param, Post, Put, Query, Req, UseGuards, UnauthorizedException, BadRequestException, ForbiddenException } from '@nestjs/common';
+import { Body, Controller, Delete, forwardRef, Get, Inject, NotFoundException, Optional, Param, Post, Put, Query, Req, UseGuards, UnauthorizedException, BadRequestException, ForbiddenException } from '@nestjs/common';
 import { OPEN_RECEIVABLE_STATUS_LIST } from '../commerce/commerce-stats.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import type { Prisma } from '@prisma/client';
@@ -80,6 +80,7 @@ import { AutopilotRulesService } from './autopilot-rules.service';
 import { AgentHealthService } from './agent-health.service';
 import { JourneyOrchestratorService } from './journey-orchestrator.service';
 import { MorningBriefingService } from './morning-briefing.service';
+import { EveningSweepService } from './evening-sweep.service';
 import { UnifiedInboxService } from './unified-inbox.service';
 import { GoalTrackerService } from './goal-tracker.service';
 import { WorkloadAggregatorService } from './workload-aggregator.service';
@@ -285,12 +286,26 @@ export class AiController {
     @Inject(KeyActionProposalService) private readonly proposals: KeyActionProposalService,
     @Inject(forwardRef(() => KeyCortexApprovalOrchestratorService))
     private readonly approvalOrchestrator: KeyCortexApprovalOrchestratorService,
+    @Optional() @Inject(EveningSweepService) private readonly eveningSweep?: EveningSweepService,
   ) {}
 
   @Public('Public AI module health probe endpoint')
   @Get('health')
   health() {
     return { status: 'ok', module: 'ai' };
+  }
+
+  @UseGuards(AuthGuard, BusinessGuard, ModuleScopeGuard)
+  @RequireModuleScope('revenue', 'read')
+  @Get('businesses/:businessId/ai/evening-sweep')
+  async runEveningSweep(
+    @Param('businessId') businessId: string,
+    @Query('includeWeeklyRollup') includeWeeklyRollup?: string,
+  ) {
+    const svc = this.eveningSweep ?? new EveningSweepService(this.prisma);
+    return svc.runEveningSweep(businessId, {
+      includeWeeklyRollup: includeWeeklyRollup === 'true' ? true : undefined,
+    });
   }
 
   /**

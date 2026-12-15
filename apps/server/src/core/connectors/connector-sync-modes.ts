@@ -42,7 +42,7 @@ export interface ConnectorSyncClassification {
  */
 export const CONNECTOR_SYNC_MODES: Record<ConnectorType, ConnectorSyncClassification> = {
   // ── Google OAuth ──────────────────────────────────────────────────────────
-  gmail: { modes: [ConnectorSyncMode.CALLBACK_INGEST, ConnectorSyncMode.STATUS_ONLY], note: 'Ingest via gmail-ingestion.service on connect; sync() refreshes status only.' },
+  gmail: { modes: [ConnectorSyncMode.PULL_SYNC, ConnectorSyncMode.CALLBACK_INGEST], note: 'Incremental historyId pull via gmail-ingestion.service.syncInbox() plus OAuth callback backfill.' },
   google_calendar: { modes: [ConnectorSyncMode.PUSH_OR_PUBLISH, ConnectorSyncMode.STATUS_ONLY], note: 'Push bookings to Calendar in a dedicated method; sync() counts local bookings only.' },
   google_drive: { modes: [ConnectorSyncMode.CALLBACK_INGEST, ConnectorSyncMode.STATUS_ONLY], note: 'sync() counts local documentInstance rows; no provider pull.' },
   google_forms: { modes: [ConnectorSyncMode.WEBHOOK_INGEST, ConnectorSyncMode.CALLBACK_INGEST], note: 'Ingest via google-forms-ingestion; sync() refreshes status only.' },
