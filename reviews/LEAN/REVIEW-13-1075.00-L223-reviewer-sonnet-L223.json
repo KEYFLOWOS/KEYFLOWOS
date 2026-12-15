@@ -1,0 +1,51 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L223",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1075.00-L223.json",
+  "sha256": "fdacbe7187606127423a2f271bfe15491c33751341871409df034556eae5fbc9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9d8b66baec3e5ce3a03c808d271a80cf98df1ec0d8740a6bfa2b358d7b18f6d7"
+ },
+ "result": "HOLD",
+ "checked": "13-1075.00 Labor Relations Specialists (employer-side labour relations officer). Hashes of the payload and followups.json match the brief; lean_check prints LEAN_OK. O*NET by script against the pinned CSVs: 28 tasks (20 Core, 8 Supplemental) with id, text, type, IM importance and both row numbers; every 'above N' rank; 21 software rows (11 Hot Technology, 7 In Demand, 10 elements) and the six chosen HR tools; occupation_data:77; the five reported titles; no emerging tasks: all match. Product: all 225 path:line cites resolve at fe0e6a6091 (0 out of range); I read the calendar dialog, Gmail send (no attachment, no Do Not Contact or consent check), upload allow-list (no Word type), document taxonomy lines 23, 206, 235, 238, 239, 243, 281, 310, 313 and blueprint lines 68 and 69, the generator at operations write (documents.controller.ts:21), General approval filing and decision levels, the approvals list route (no module scope), Settings > Team 'Only their book' (team/page.tsx:615), team dashboard and activity routes, member removal, contact relationship types, v1-modules blocks for Contracts, Legal checklist, Payroll, Time tracking, Structure, Team performance, Helpdesk and Client portal. Term-search counts reproduced by script on 3,273 files (collective bargain 0, labour relations 0, reprimands 0, EEO 0, grievances 1, unions 72 in 43, disciplin 31 in 10, arbitrat 5 in 1, mediat 2 in 1, industrial relations 2 in 1, hearings 14 in 8, witness 10 in 5, employee satisfaction 0, surveys 11 in 5): exact. Status counts 0 covered, 6 partial (18895, 18894, 18892, 18898, 18899, 18888), 22 missing match the expected counts and the rows; each partial is a v1-reachable page where keeping the record or the letter, schedule, policy or approval is the duty, and none counts a hidden module, LC-D57 or PR 615/616. roleAccess: the officer who uses the generator holds operations write and settings read; the Worker role does not use it. approvals: ceilings stated correctly, no 'no money limits' claim; ownedEvents [] is honest and the calendar_event./flow-bridge note is right. Sibling check: every missing row compared by script (id match and TF-IDF similarity) against all 7,020 certified rows in the 440 ledger payloads (220 CL-LEAN ledgers at origin/atlas-coordination 9bbb4165c), including 13-1071, 13-1041.03, 11-3121, 11-3111, 23-1022, 23-1011, 11-9199.02; the named siblings (90 cites) all exist with the stated occupation, ledger and status; 13-1141.00 and 13-1041.00 have no certified payload. Follow-up: searched WORK-LEDGER.json on origin/main (361 follow_ups, 106 in_flight, 171 owner_queue) and all 371 followups*.json under lean-L0*/ for grievance, disciplinary, union, collective, bargain, arbitrat, employee relations, labour relations: no draft covers an agreement, bargaining rounds or a grievance under an agreement. No unsourced labour, employment, union, arbitration or court law, body or regulator is named; ttNote and licensing are UNVERIFIED; no example names a worker, person or company; no certified batch is called in progress. origin/main has moved to 0894280a1 (PR #648 changed documents.controller.ts and documents.service.ts, both cited here).",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Certified sibling rows rated partial are not named with a reason on the missing rows they match. Each of these was rated partial on the same kind of workaround this dossier treats as context (a contact note, a calendar event, an email): (a) row 18889 (present the position at arbitration or negotiation): L043r2 row 3779 'Represent clients in court or before government agencies' (23-1011.00, partial, CL-LEAN-20261212-A058-r1.json, rated partial on the hearing kept as a booking or calendar event); row 18889 names only L197r2 998 and L191r2 3282. (b) row 18884 (mediate): L081 row 18496 'Arbitrate disputes between parties...' (23-2011.00, partial, CL-LEAN-20261212-A096-r1.json); and rows 18886, 18884 and 18890 (negotiate, resolutions): L043r2 row 3786 'Negotiate settlements of civil disputes' (A058, offers kept as contact notes, partial); neither is named. (c) row 18902 (research case law or outcomes of earlier hearings): L081 row 21062 'Investigate facts and law of cases and search pertinent sources' (23-2011.00, partial, A096); unnamed. (d) row 18883 (investigate and evaluate union complaints): L069r2 row 11216 'Investigate work-related complaints to verify problems and to determine responses' (37-1012.00, partial, CL-LEAN-20261212-A084-r1.json) and L084r2 row 15656 'Conduct or direct the internal investigation of compliance issues' (11-9199.02, partial, CL-LEAN-20261212-A099-r1.json); only L054 7222 is named as partial. (e) row 18877 (advise management on contract administration and discipline): L043r2 row 3773 'Advise clients concerning business transactions, claim liability... legal rights' (partial, A058); unnamed. (f) rows 18885 and 18893 (monitor or review compliance with agreements): L084r2 rows 15649 'Monitor compliance systems to ensure their effectiveness' and 15655 'Conduct periodic internal reviews or audits' (A099, partial); unnamed. I do not ask for a status change; the batch rule is that each differing certified partial is named with a reason.",
+   "fix": "Add each unnamed certified partial (batch, row, occupation, ledger) to the 'differs from' sentence of the rows above with the reason (rated before the rating rule as the brief now applies it, because it counted a note, event or email kept around the act), and add the same pairs to siblingCheck. Re-run the by-status sibling search over all certified rows so that no other missing row keeps an unnamed partial of the same kind. The followups need no change."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "Rows 18898, 18899 and 18888 say a generated document's approval records 'the time and not who approved (documents.service.ts:499-505)'. That is true at the pinned fe0e6a6091, but origin/main has since moved to 0894280a1 and PR #648 (b01 document approver identity) rewrote exactly those lines: updateStatus now takes the authenticated actor, refuses APPROVED without one (DOCUMENT_APPROVER_IDENTITY_REQUIRED) and stores approvedBy and the actor in the change log; resolveReview does the same. documents.controller.ts (cited at :21 for operations write) also changed, though line 21 and the operations write rule are unchanged. The claim is not wrong at the pin, so I do not hold on it, but it is false on current main.",
+   "fix": "In the repair either re-pin to current main and reword the three rows (approval now records the approver), or keep the pin and add 'at fe0e6a6091; changed on main by PR #648' to the sentence."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "Row 18887 names L046r2 18853, L042r2 6994 and L108 9739 as differing partials, but leaves out three certified partials of the same kind with the same reason available: L197r2 row 993 and L191r2 row 3277 'Maintain records and compile statistical reports concerning personnel-related data' (11-3121.00 A212, 11-3111.00 A207) and L193r2 row 20719 'Prepare reports related to investigations of equal opportunity complaints' (13-1041.03, A208).",
+   "fix": "Name them in the same sentence."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "Row 18899 says 'a way to ask workers and collect their answers' is missing and that no employee survey exists. The term search is right (0 lines for employee satisfaction, no questionnaire), but a lead-forms module and form-webhook ingestion exist in the server (apps/server/src/modules/lead-forms, core/connectors/form-webhook.controller.ts); they collect leads, not workers' answers, and I did not check whether v1 shows them.",
+   "fix": "Narrow the wording to 'no survey or questionnaire for workers' or note the lead forms are customer-facing."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "Follow-up verdict, new draft FU-ATLAS-COLLECTIVE-AGREEMENT: not a duplicate. Searching all 371 followups*.json and WORK-LEDGER.json finds no draft for a collective agreement, bargaining rounds or a grievance under an agreement, and none for union agreements (the only 'union' and 'arbitrat' hits are FU-ATLAS-CASTING-BREAKDOWN, FU-ATLAS-DEPOSIT-TAKING and FU-ATLAS-PUBLIC-BODY-SCOPE, unrelated). Parts (c) grievance stages with time limits and (d) disciplinary hearing outcome decided by a General approval request restate L193 amendment of FU-ATLAS-STAFF-FILE points (3) to (5) (stages, time limits, interviews, report, outcome by approval); the draft says it reuses that amendment, which is why it is not a duplicate. L004 STAFF-FILE (disciplinary write-ups) is the other neighbour. The owner question comes first, as required. The notDrafted line is consistent with the rows.",
+   "fix": "Say in (c) and (d) which words extend L193 (the clause invoked, the representative present, appeal) and which repeat it. Accepted as written."
+  },
+  {
+   "severity": "info",
+   "text": "Verified true and not held: the officer role holds operations write for the document generator and approvals; Worker operations read with the approvals list readable by any member is correct (list route has no RequireModuleScope; listForBusiness returns every request of the business); the Gmail send has no attachment and checks neither Do Not Contact nor consent; the upload allow-list has no Word type; the T&T, licensing and 'regulated' text names no law or body; the generator's prompt-text laws (document-blueprints.ts:58, 432) are explicitly not repeated. The author's count of '973 FU entries' reads 975 on my script because L222 followups landed at 21:08Z; immaterial.",
+   "fix": "none"
+  }
+ ]
+}

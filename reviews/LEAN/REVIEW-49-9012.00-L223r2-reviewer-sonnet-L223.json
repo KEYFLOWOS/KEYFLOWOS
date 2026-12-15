@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L223",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9012.00-L223r2.json",
+  "sha256": "f9b2ce4fb24c3df339b353aa907a968e4b28f17b84f9968ce39fafeca41c6b02"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "0bb94ffafc294ede7b0ab3a5942fcc169be07cea7989ce8e99e3e8fee3f08ba2"
+ },
+ "priorReview": {
+  "file": "REVIEW-49-9012.00-L223-reviewer-sonnet-L223.json",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at KEYFLOWOS d14275281 (= origin/main). lean_check LEAN_OK; sha256 matches. No productGaps status changed (script, r1 vs r2); only batch, derivedFrom, timing, sources, scopeStatement, productGaps text, productGapsNote, siblingCheck, notes{} differ, and every changed row appears in revision.changes. All cites resolve at d14275281 (0 out of range); term-search counts rerun on 3,276 files and unchanged; every named sibling exists with the stated occupation and ledger (0 wrong). Sibling pairs from r1 checked by script as named.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 hold pairs are now named with a reason and in siblingCheck (L075r3 23581, 23556, 23565, 23553, 23552, 23562; L080r2 11637, 11640; L082r3 8353; L084r2 13839; L092 3006) plus others. The custom-field cite now names the definition route and the value write (contact-form.tsx:397, crm.controller.ts:738-743, crm.service.ts:1537-1538), and the journey adds the automatic invoice (bookings.service.ts:719-734, 2729): all verified. None of this dossier's cited files changed between the pins. Follow-up amendment now names L206 point (3) and L087 EQUIPMENT-REGISTER; still new.",
+   "fix": "none"
+  }
+ ]
+}

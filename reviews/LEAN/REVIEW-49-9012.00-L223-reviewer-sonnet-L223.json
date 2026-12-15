@@ -1,0 +1,45 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L223",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9012.00-L223.json",
+  "sha256": "d90e0211feefd7b22604565718ead7b4fb29939cec470ac0617293c9e67acb8e"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9d8b66baec3e5ce3a03c808d271a80cf98df1ec0d8740a6bfa2b358d7b18f6d7"
+ },
+ "result": "HOLD",
+ "checked": "49-9012.00 Control and Valve Installers and Repairers (valve, regulator, thermostat, gauge and meter service). Hashes of the payload and followups.json match the brief; lean_check prints LEAN_OK. O*NET by script against the pinned CSVs: 32 tasks (3 Core, 29 Supplemental) with id, text, type, IM importance and both row numbers; the rank 'above N' of every task; 21 software rows (13 Hot Technology, 3 In Demand, 16 elements) and the six chosen tools; occupation_data:803; the four reported titles; no emerging tasks: all match. Product: all 134 path:line cites resolve at fe0e6a6091 (0 out of range) and about 100 distinct cites were read (booking, notes, stock adjust reasons, plans.ts warehouses, quote accept and convert, Asset Registry, Gmail send, approvals, nav doors, emitters booking.created/booking.completed/quote.created/quote.converted and the flow-bridge patterns). Term-search counts reproduced by script on 3,273 files (valves? 0, thermostats? 0, lubricat 0, calibrat 127 in 22 files, regulators? 6 in 5, meters? 3 in 2, gauges? 24 in 10, work orders 5 in 3): exact. Status counts 0 covered, 2 partial (11780, 11777), 30 missing match the expected counts and the rows. Sibling check: every missing row compared by script (id match and TF-IDF text similarity) against all 7,020 certified rows in the 440 ledger payloads (220 CL-LEAN ledgers at origin/atlas-coordination 9bbb4165c), including 49-9041, 49-9071, 47-2152, 49-9021, 47-2111; the named siblings' status, ledger and occupation all verified (91 cites, 0 wrong). Absolute-claim scan: 51 sentences with only/no/none/nothing/cannot/never/every/without listed and 18 tested against code (document generator unused by any role; gmail.service sendEmail has no Do Not Contact or consent check; completing a booking takes nothing out of stock; no stock path in bookings.service; calendar dialog sends no contact, staff or attendee; InventoryStock.quantity Int; six stock reasons; Staff preset bookings write; approvals filing levels and the nine types; 20% discount and 500 refund ceilings; ContactCustomFieldValue unique per contact and definition). No law, standard, licence or regulator is named; ttNote and licensing are UNVERIFIED and honest. ownedEvents booking. and quote. both have real emitters. No Non-PHI or PRs 615/616 claim; no certified batch is called in progress. origin/main has moved to 0894280a1 (PR #648, #650): documents.controller.ts and documents.service.ts changed; this dossier cites neither.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Certified sibling rows rated partial are not named with a reason on the missing rows they match. The productGapsNote says 49-9021.00 L075r3 (CL-LEAN-20261212-A090-r1.json) was searched, yet no row names any of its partials, and L075r3 rated the very workaround this dossier treats as context (a result typed into the visit's booking notes) as partial: (a) rows 11783 and 11787 (test valves, regulators or meter seams for leaks): L075r3 row 23581 'Test pipes, lines, components, and connections for leaks' is partial (leak test typed into booking notes); row 11783 names only 3066, 13813 and the others and row 11787 names no sibling at all. (b) rows 11784, 11796, 11800 and 11791 (install, adjust, repair thermostats and meter components): L075r3 row 23556 'Install, connect, or adjust thermostats, humidistats, or timers' is partial; unnamed. (c) rows 11778, 11797 and 11791 (turn adjustments until gauges meet specification): L075r3 row 23565 'Adjust system controls to settings recommended by manufacturer' is partial; unnamed. (d) rows 11779, 11802, 11788 and 11792 (repair, replace defective parts): L075r3 row 23553 'Repair or replace defective equipment, components, or wiring' (A090), L080r2 row 11637 'Repair, adjust, or replace electrical or mechanical components or parts' (49-2011.00, CL-LEAN-20261212-A095-r1.json) and L082r3 row 8353 'Replace defective parts, using hand tools, arbor presses...' (49-3052.00, CL-LEAN-20261212-A097-r1.json, near-verbatim to row 11792) are partial; row 11779 names only 20672, rows 11792 and 11788 name none of these. (e) row 11794 (install, inspect and test meters, relays, power sources): L075r3 rows 23552 'Test electrical circuits or components for continuity' and 23562 'Inspect and test systems... detect and locate malfunctions', and L084r2 row 13839 'Inspect machines and meters to determine causes of malfunctions and fix minor problems' (49-9091.00, CL-LEAN-20261212-A099-r1.json) are partial; only L055 24046 is named. (f) rows 11782 and 11801 (lubricate, clean moving parts): L080r2 row 11640 'Clean, oil, or adjust mechanical parts' (A095) is partial; only 3005 and 3065 are named. (g) row 11799 (measure tolerances with gauges, micrometers, calipers): L092 row 3006 'Examine parts for damage or excessive wear, using micrometers and gauges' (49-3042.00, CL-LEAN-20261212-A107-r1.json) is partial; unnamed. The statuses themselves (missing) follow the rating rule and I do not ask for a change of any status; the rule of this batch is that each differing certified partial is named with a reason.",
+   "fix": "On each listed row add the unnamed certified partial sibling (batch, row, occupation, ledger) to the 'differs from' sentence with the reason (rated before the rating rule as the brief now applies it, because it counted a result typed into booking notes), and add the same pairs to siblingCheck. Re-run the by-status sibling search so that no other row is left with an unnamed partial of the same kind (for example the other L075r3, L080r2 and L084r2 rows). Alternatively re-rate a row partial where its duty is the record. No product claim needs to change."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "Row 11777 (and 11780) cite apps/server/src/modules/crm/crm-custom-fields.controller.ts:44-47 for typing a reading into a contact Text custom field. Those lines are the POST route that creates a custom-field definition (custom-field-definitions) at crm write; they do not write a contact's value. The unique-per-contact-and-definition claim (schema.prisma:2726) is right and the claim that a new reading overwrites the last stands.",
+   "fix": "Cite the route or contact update path that sets a value, or say the cite is the definition route."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "Journey step 5 says the office completes the booking and then invoices the customer (commerce.controller.ts:914-921). It omits that completing a booking with a contact also raises booking.completed, a rebook obligation and an automatic invoice attempt (bookings.service.ts:720-734, autoGenerateInvoiceForCompletedBooking). Not a false claim, but the product does more here than the step says.",
+   "fix": "Add one clause: completion also drafts the invoice automatically when the service has a price."
+  },
+  {
+   "severity": "minor",
+   "trigger": false,
+   "text": "Follow-up verdict, amendment of FU-ATLAS-WORK-ORDER: new in its specifics (set point and tolerance kept on the unit; as-found and as-left readings per test point with applied value, reading, error and pass or fail; a certificate per unit naming the reference instrument by serial with its own calibration date, sent and filed; a due list per customer). No followups*.json of the 371 under lean-L0*/ and nothing in WORK-LEDGER.json on origin/main covers as-found/as-left per test point. It does partly overlap L206 amendment point (3) (a completion record generated from typed results and handed to the client), L087 points (1)-(2) (readings with limit and pass or fail, instrument with calibration due) and the L087 EQUIPMENT-REGISTER amendment (certificate number, as-found result of the business's own instruments); the amendment names L080, L057 and L087 but not L206.",
+   "fix": "Name L206 point (3) and L087 EQUIPMENT-REGISTER in the amendment as the neighbours it extends. The amendment is accepted."
+  },
+  {
+   "severity": "info",
+   "text": "Verified true and not held: no role uses the document generator; ownedEvents booking. and quote. have real emitters at the pin; the approvals text states the 20% discount and 500 refund ceilings for non-owners (Tier 2 and Tier 3) and makes no 'no money limits' claim; every absolute sentence tested is correct at fe0e6a6091 (six stock reasons marked 'including', fields marked 'including', nine approval types complete); the technician and office roles are honest; the T&T, licensing and 'regulated' text names no body or law. The author's count of '973 FU entries' in the follow-up index reads 975 on my script because L222 followups landed at 21:08Z after the index; immaterial.",
+   "fix": "none"
+  }
+ ]
+}

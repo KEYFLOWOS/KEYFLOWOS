@@ -1,0 +1,26 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L223",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1075.00-L223r2.json",
+  "sha256": "54a0d234f3a53ea282515d6200f35fd304ad6e26f190d96d635f7a5d5f158dcb"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "0bb94ffafc294ede7b0ab3a5942fcc169be07cea7989ce8e99e3e8fee3f08ba2"
+ },
+ "priorReview": {
+  "file": "REVIEW-13-1075.00-L223-reviewer-sonnet-L223.json",
+  "result": "HOLD"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck at KEYFLOWOS d14275281 (= origin/main). lean_check LEAN_OK; sha256 matches. No productGaps status changed (script, r1 vs r2); only batch, derivedFrom, timing, sources, scopeStatement, productGaps text, productGapsNote, siblingCheck, notes{} differ, and every changed row appears in revision.changes. All cites resolve at d14275281 (0 out of range); term-search counts rerun on 3,276 files and unchanged; every named sibling exists with the stated occupation and ledger (0 wrong). Sibling pairs from r1 checked by script as named.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 hold pairs are named with a reason and in siblingCheck (L043r2 3779, 3786, 3773; L081 18496, 21062; L069r2 11216; L084r2 15656, 15649, 15655), and 18887 names L197r2 993, L191r2 3277, L193r2 20719. Document approval text now matches d14275281 (documents.service.ts:491-498, 518-523 record approvedBy; AI call at :233). PR #653 claim verified: contract-risk-evaluator.ts (evaluateContractRisk) is imported only by b07-memory-and-contract-risk.spec.ts, sits in the deferred Contracts module, and no row counts it. 18899 wording narrowed to survey or questionnaire. FU-ATLAS-COLLECTIVE-AGREEMENT now says which words extend L193; still not a duplicate; WORK-LEDGER has no grievance, collective or calibration row.",
+   "fix": "none"
+  }
+ ]
+}
