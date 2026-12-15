@@ -1,13 +1,24 @@
-import { Controller, Get, Post, Patch, Delete, Inject, Param, Body, UseGuards } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Delete, Inject, Param, Body, Query, Req, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
 import { MarketingCampaignService } from './marketing-campaign.service';
 import { GrowthBanditService } from './growth-bandit.service';
 import { TrendRadarService } from './trend-radar.service';
+import {
+  ViralMediaPipelineService,
+  type StudioCaptureSubmission,
+  type StudioMediaAssemblyRequest,
+} from './viral-media-pipeline.service';
 import { HiddenModuleWrites } from '../../core/auth/hidden-module-writes.decorator';
 import { CreateMarketingCampaignDto, UpdateMarketingCampaignDto } from './dto/marketing-campaign.dto';
-import { AttachCreativeDnaDto, EvaluateExternalTrendsDto, SelectBanditArmDto } from './dto/viral-growth.dto';
+import {
+  AttachCreativeDnaDto,
+  EvaluateExternalTrendsDto,
+  SelectBanditArmDto,
+  VerifyMarketingEnvelopeDto,
+} from './dto/viral-growth.dto';
+import type { MarketingAutonomyEnvelopeSettings } from '@keyflow/shared';
 
 @HiddenModuleWrites('marketing', 'content')
 @Controller('marketing/businesses/:businessId')
@@ -17,6 +28,7 @@ export class MarketingController {
     @Inject(MarketingCampaignService) private readonly campaigns: MarketingCampaignService,
     @Inject(GrowthBanditService) private readonly bandit: GrowthBanditService,
     @Inject(TrendRadarService) private readonly trendRadar: TrendRadarService,
+    @Inject(ViralMediaPipelineService) private readonly mediaPipeline: ViralMediaPipelineService,
   ) {}
 
   @Get('campaigns')
@@ -105,5 +117,52 @@ export class MarketingController {
   @RequireModuleScope('content', 'read')
   async getDailyPhonePrompts(@Param('businessId') businessId: string) {
     return this.trendRadar.generateDailyPhonePrompts(businessId);
+  }
+
+  // --- M-Wave 4: Phone-First Viral Studio, Media Assembly & D-360/D-380 Envelope ---
+
+  @Post('viral/studio/prepare-media')
+  async prepareStudioMedia(@Body() body: StudioMediaAssemblyRequest) {
+    return this.mediaPipeline.prepareMediaAssemblyPlan(body);
+  }
+
+  @Post('viral/studio/submit')
+  async submitStudioCapture(
+    @Param('businessId') businessId: string,
+    @Body() body: StudioCaptureSubmission,
+  ) {
+    return this.mediaPipeline.submitStudioCapture(businessId, body);
+  }
+
+  @Get('viral/envelope')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  async getMarketingEnvelope(@Param('businessId') businessId: string) {
+    return this.mediaPipeline.loadEnvelope(businessId);
+  }
+
+  @Post('viral/envelope/approve')
+  async approveMarketingEnvelope(
+    @Param('businessId') businessId: string,
+    @Req() req: { user?: { id?: string } },
+    @Body() body: MarketingAutonomyEnvelopeSettings,
+  ) {
+    const userId = req?.user?.id ?? 'owner';
+    return this.mediaPipeline.saveEnvelopeApproval(businessId, userId, body);
+  }
+
+  @Post('viral/envelope/verify')
+  async verifyMarketingEnvelope(
+    @Param('businessId') businessId: string,
+    @Body() body: VerifyMarketingEnvelopeDto,
+  ) {
+    return this.mediaPipeline.verifyDraftEnvelope(businessId, body);
+  }
+
+  @Get('viral/cadence/plan')
+  @UseGuards(ModuleScopeGuard)
+  @RequireModuleScope('content', 'read')
+  async getWeeklyCadencePlan(@Query('startDate') startDate?: string) {
+    return this.mediaPipeline.buildWeeklyCadencePlan(startDate);
   }
 }

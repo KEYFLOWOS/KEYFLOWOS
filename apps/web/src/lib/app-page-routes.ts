@@ -151,6 +151,7 @@ export const APP_PAGE_ROUTES: readonly string[] = [
   "/app/marketing-flow",
   "/app/marketing/case-studies",
   "/app/marketing/lists",
+  "/app/marketing/studio",
   "/app/marketplace",
   "/app/money",
   "/app/money/actions",
