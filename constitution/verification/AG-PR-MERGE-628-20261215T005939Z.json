@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T00:59:39Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 628,
+  "prTitle": "Constitution Wave 3: Loop-Drift (D-380), MCP Prod-Off (D-352), PHI/Biometric Consent (D-360), Web Provenance/SSRF (D-361) & Webhook Redaction (D-83)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/628",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/const-wave3-security-loop-phi-web-gates",
+  "headRefOid": "ca294acbe8c4e8a9efa82fb3ddfad74b48abac49",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
