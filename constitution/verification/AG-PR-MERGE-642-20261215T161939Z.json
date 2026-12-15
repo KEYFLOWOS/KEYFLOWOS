@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T16:19:39Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 642,
+  "prTitle": "feat(u03): bind Engine E03 server-authoritative refund & discount policy across Commerce & Payments",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/642",
+  "baseRefName": "main",
+  "headRefName": "u03/refund-discount-policy-authority",
+  "headRefOid": "d0de4791546dc4593b48285ca6a6663659b84bbb",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
