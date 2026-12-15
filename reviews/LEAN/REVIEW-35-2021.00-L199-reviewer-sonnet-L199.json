@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L199",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2021.00-L199.json",
+  "sha256": "032d167c26a592c693c059eb8d5757fcb6f60e229c78b587cdd3eabebc4fcc51"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9c994ff5af0fd4b8d7cf1db639dceedf6e9ae121624a09e9d8d78a27083a7815"
+ },
+ "result": "PASS",
+ "checked": "Food Preparation Workers (35-2021.00) only. Hash verified first. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script: 31 tasks (24 Core, 7 Supplemental, task_statements.csv:11030-11060, Incumbent 08/2024), every task text, type, IM value and row number, the 'above N' ranks, 279 rating rows, 15 software rows (11 Database user interface and query), 2 Hot Technology, 0 In Demand, 1 emerging row (line 224, 'Check and log refrigerator, freezer, and cooler temperatures', not used as a duty), occupation_data.csv:565, relevance.csv:565 and the lane entry. Product: pin a5c478be0d equals origin/main; resolver opened all 44 cited files and every path:line; I read the cited lines for the Inventory page and its six adjustment reasons, Add Stock Record, Add Warehouse limit and the Free plan warehouses 0, the 'Suggested PO' calculation (30-day lines, 14-day lead time, 7 days safety, 3 x reorder level at least 10), Record Payment methods (complete list of six) and the over-payment prompt, quick sale methods and the D-263 gate note, Purchase Order filing and decision levels, the Presence > Insights dead-stock rule (three units, a cost, none sold, store orders counted), the Revenue by Service / Product panel and its door at nav-config.ts:250, the Asset Registry create fields, the v1 gate entries for Evidence, Flows and automations, Fixed assets, Procurement, Suppliers and connections, and the 'inventory.' emitters and router. Re-ran by script: the term search (haccp, food.?safety, dietary, fridge|freezer|refrigerat = 0; allerg = 6 lines in 2 files with the five memory-eval lines and the guard key; recipe = 12 lines in 10 files; ingredient = 3 lines in 3 files; temperatur = 254 lines in 82 files), the literal stockMovement.create search (9 lines, the files and lines listed), and the matcher replay (restaurant, restaurant kitchen, cafe, catering, food preparation, food prep to Food & Beverage; 'deli' to Consulting; 'caterer' to Pet Care through 'cat'). Rating: 31 rows = 0 covered, 4 partial (18730, 18732, 18733, 2216), 27 missing, as stated and recounted by script. Tested both ways against the certified kitchen dossiers (35-2012 L077r2, 35-2014 L089r2, 35-2011 L076r2, 35-2015 L096, 35-3041 L107r2, 35-3023 L031, 35-9031 L035r2, 43-4151 L013, 35-1012 L004) by reading each cited sibling's status from the ledger payloads: all statuses match what the rows say; the 18730, 18732, 18733 and 2216 partials each match 1 to 3 certified partials, and the many physical rows that depart from certified partials each name batch, row and reason. Followups: base rows and amendment chains for FU-ATLAS-WELLNESS-DATA-TIER and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING checked for newness by exact search across WORK-LEDGER.json (106/361/171 rows reproduced; 17 patterns, 0 rows), every followups*.json in lean-L0* and lean-L1*, and the plan; every FU id named in the dossier exists in the file named. Absolute-word scan (92 sentences) and a seeded sample of 24 read against the code; roleAccess levels, approval filing levels, ownedEvents (none claimed), upload and field lists ('including' or complete), no real person, law, regulator or 'regulated' claim; string ends checked for truncation.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified, no defect: all O*NET facts; all 44 cited files resolve and the lines say what the rows claim; every search count reproduces exactly as labelled; the onboarding replay for both added words; Inventory, stock, payment and approval claims (including the complete six-method payment list and the six adjustment reasons given with 'including'); no deferred module is counted and the 'reachable today under More' wording is true (nav-config.ts:83); roleAccess matches the Staff preset and the filing levels; ownedEvents is empty and the note correctly says 'inventory.' is emitted and routed to the supervisor; no named person, law, regulator or 'regulated' claim; T&T note and licensing are UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "scopeStatement says the 12 'recipe' lines are posting recipes, flow recipes and comments, 'none a food recipe'. One of them is apps/web/src/app/app/profile/components/business-builder-constants.ts:162, a hint on the Intellectual Property question that names 'unique recipes/formulas'. It is a free-text prompt, not a feature, so no status changes, but the description omits it.",
+   "fix": "Mention the hint (a free-text prompt that names recipes) in the search result."
+  },
+  {
+   "severity": "minor",
+   "text": "Many missing rows depart from certified partials (cleaning, cooking, portioning, storing, serving rows of L077r2, L089r2, L076r2, L096, L107r2, L031) and name batch, row and reason (the strict rating rule the coordinator set), but give no ledger id. 'a named person's diet or allergy is health data under the batch brief': the brief says allergens about a named person; 'diet' is wider (a medical diet is the case in L050).",
+   "fix": "Add ledger ids and say 'medical diet' in a revision."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdicts. FU-ATLAS-WELLNESS-DATA-TIER (35-2021 rows 21005, 2222): base row exists in lean-L187/followups-r2.json (latest; no r3); no other batch amends it (searched every followups*.json in lean-L0*/lean-L1*: L192, L194, L197 only reference it). The amendment proposes no answer (three questions only). New: the food-business scope (restaurant, caterer, kitchen), the link to L050 FU-ATLAS-CLIENT-MENU-PLAN with its L077 and L107 amendments (all three verified to hold diet and allergy lists), and the dish having no allergen field (the 'allerg' search reproduces: 6 lines, none in schema.prisma). ACCEPT, with minor notes: its 'Today a contact note ... custom field Text or Textarea ... booking notes' sentence restates the base row's sentence, and 'diet' is broader than the brief's allergen rule (the base L050 row says 'medical diets'). FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (35-2021 scopeStatement): base row exists in lean-L031/followups-r2.json (latest); amendments L035, L098, L177, L178, L180, L181 and L192 read: none names 'caterer', 'deli' or the 'cat' keyword (searched lean-L0*/lean-L1* followups*.json for caterer, \"'cat'\" and \\bdeli\\b: only this batch and the in-progress L200 'telecommunications installer' via 'cat', a different word). Replayed the matcher at the pin: 'caterer' scores Pet Care 1.1 through 'cat' (industry-templates.ts:246, 296) and 'deli' falls back to Consulting (:307-309); 'catering' matches Food & Beverage (:139). ACCEPT as new. Minor: 'catering' also contains 'cat' and ties Pet Care at 1.1, won only by list order, which could be added. followups.json: rows is empty (no new draft row), WORK-LEDGER search reproduces (106 in_flight, 361 follow_ups, 171 owner_queue rows; the 17 patterns find 0 rows); every referenced FU id exists as a row or amendment in the file named.",
+   "fix": "none"
+  }
+ ]
+}

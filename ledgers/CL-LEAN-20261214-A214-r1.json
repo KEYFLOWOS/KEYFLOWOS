@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A214-r1",
+  "ledgerSequence": "A214",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L199",
+  "timestampUtc": "2026-12-15T15:12:34Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L199",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "29-1124.00",
+    "35-2021.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "29-1124.00",
+      "title": "Radiation Therapists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L199r2",
+      "authorBatch": "L199",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-29-1124.00-L199r2.json",
+        "sha256": "efafd7d6e49152deb4bbefdd77783acafd570e1189b7981c7db23589971715c4",
+        "bytes": 97192,
+        "driveFileId": "1iG4Yz_uh9lXvxCmM_OTAhDLowL5N2b9k",
+        "receiptFile": "LEAN-29-1124.00-L199r2-receipt.json",
+        "receiptSha256": "3972380fda50185f8c0ffbccef58d0a88fbecf8e559e20b07d4db2a86c34623b",
+        "receiptDriveFileId": "1SkH8wbjvNUQUOyM8mELiU_ua8cDn8MQr"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L199",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-29-1124.00-L199r2-reviewer-sonnet-L199.json",
+        "sha256": "1668d1532e948813143a772505ec5008a82d93061df4f63ff0b78807099c9083",
+        "branchPath": "reviews/LEAN/REVIEW-29-1124.00-L199r2-reviewer-sonnet-L199.json",
+        "driveFileId": "1FdadVJ-JaeDE4Z9PfxD6IpuP0G5Uidds",
+        "receiptSha256": "329d802f3b10656d2945d7904ad4fd8b2ecb784fc355019327f036ae10a6a7c3",
+        "receiptDriveFileId": "1t0dD3_RpPlalIj-_6IOjKpmJZ4wUdvf0",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.5, research/RP-DOSSIER-PURPOSE/relevance.csv:428), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-29-1124.00-L199.json, sha256 5b6189c4172a3f69f125546e4ad710ea5efb1e75e1fe628cdc35db656d17b387, by author-L199, not certified and not uploaded) passed review first time with minors that were r2 triggers. Why r2: row 4101 (liaison, missing) named L125r2 22829 and L143r2 13033 but not the L194r3 siblings; r2 cites certified L194r3 row 5597 (missing) and 5591 (partial, with the reason it differs) with ledger A210. Row 4089 said the Non-PHI guard refuses 'dosages'; the pattern (non-phi-guard.ts:120-124) is a medication dose such as 'Rx:' or '20mg BID', which a radiation dose in grays does not match, and r2 describes it correctly. Every certified sibling row named in the dossier now carries its atlas ledger id (for example L125r2 22824 (A140)). Minors folded in: Do Not Contact does not stop the 42-day rebook reminder (row 4091, distinct from the booking reminder email); the booking reminder email also needs the contact to have an email (bookings.service.ts:439); the Centre owner's service creation cited to bookings.controller.ts:464-466; roleAccessNote says 'no member or portal access' and names the public booking, quote and invoice links. Pin unchanged at KEYFLOWOS a5c478be0d (PR #637 merge); status unchanged; ratings unchanged. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 22 tasks, 19 Core and 3 Supplemental (task_statements.csv:8538-8559). Gaps (from the r2 dossier): 0 covered; 1 partial (20408); 21 missing (4086, 4085, 4088, 4090, 4091, 4087, 4092, 4093, 4095, 4089, 4094, 4097, 4099, 4096, 4098, 4101, 4102, 4100, 4103, 4104, 4105). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. Patient, treatment and clinical records are missing under LC-D57c / D-395; the Non-PHI guard is not counted for any row. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L199r2 and batch 'L199r2' (the r1 payload declares author-L199 and batch 'L199'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 29-1124.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors that were r2 triggers (row 4101's unnamed L194r3 siblings; row 4089's dosage pattern; departures named without a ledger id) and the other r1 minors (rows 4091 and 20408 reminder wording; roleAccess wording) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: all r1 minors for this dossier are fixed and true at the pin; no new finding."
+        ],
+        "priorReview": {
+          "file": "REVIEW-29-1124.00-L199-reviewer-sonnet-L199.json",
+          "result": "PASS",
+          "sha256": "025a5bce79984a8291d530f43dd1a8e2d2934f75b574f1cab3d834e4fbb2638b",
+          "payloadSha256": "5b6189c4172a3f69f125546e4ad710ea5efb1e75e1fe628cdc35db656d17b387",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L199",
+          "branchPath": "reviews/LEAN/REVIEW-29-1124.00-L199-reviewer-sonnet-L199.json",
+          "driveFileId": "1DQDRsg2tg3QcwImvK6Q-ER_-wtHNITdF",
+          "receiptSha256": "b5c5c6663479556df9e1d654b3357510fd211e442fe8640e82eb9aa5fb7d8d46",
+          "receiptDriveFileId": "1Bo5K3RbE6zEKX-hsB9TLtqTrohcFxDhB",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-29-1124.00-L199r2-reviewer-sonnet-L199.json",
+          "result": "PASS",
+          "sha256": "1668d1532e948813143a772505ec5008a82d93061df4f63ff0b78807099c9083",
+          "payloadSha256": "efafd7d6e49152deb4bbefdd77783acafd570e1189b7981c7db23589971715c4"
+        }
+      }
+    },
+    {
+      "id": "35-2021.00",
+      "title": "Food Preparation Workers",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L199r2",
+      "authorBatch": "L199",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-35-2021.00-L199r2.json",
+        "sha256": "e827c3f797c8930cb5e1f44dec9f8e4e7a2ebc5600b83df4f4abf1c40a791df5",
+        "bytes": 71568,
+        "driveFileId": "1_8qpDTp8ntWz3UiVq51Slm7jDRzQ0riK",
+        "receiptFile": "LEAN-35-2021.00-L199r2-receipt.json",
+        "receiptSha256": "3328ec641c64494f62de065450ac1ba9b2f423e7fedc0cd3ddf4c8a18663c89b",
+        "receiptDriveFileId": "1kHroUmmBxHkhMS3vcB12faKCLJ9U6W9K"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L199",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-35-2021.00-L199r2-reviewer-sonnet-L199.json",
+        "sha256": "27589ca6bec59fcf74a4dd20b658c3f6973663bcc5f0c0a489fa92d70e9eedb1",
+        "branchPath": "reviews/LEAN/REVIEW-35-2021.00-L199r2-reviewer-sonnet-L199.json",
+        "driveFileId": "1F7S0GwbaaNHMEFITJIq1gyi31TZwZluf",
+        "receiptSha256": "f19c2ff6223606293a1d1dce868d946e594922ea075797f2f8362038eb1170d5",
+        "receiptDriveFileId": "1n5vO5JRVyxtLr2t0PpL6BolPbOYb9DPY",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.4, research/RP-DOSSIER-PURPOSE/relevance.csv:565), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-35-2021.00-L199.json, sha256 032d167c26a592c693c059eb8d5757fcb6f60e229c78b587cdd3eabebc4fcc51, by author-L199, not certified and not uploaded) passed review first time with minors that were r2 triggers. Why r2: the departures from certified partial siblings (cleaning, cooking, portioning, storing and serving rows of L077r2, L089r2, L076r2, L096, L107r2 and L031) named batch, row and reason but no ledger id; r2 gives each its atlas ledger id (for example L077r2 row 9486 (A092)) on rows 18728, 2204, 2210, 2197, 2203, 18729, 21005, 2207, 2200, 2209, 2206, 2215 and 2199. The scopeStatement's 'recipe' search note (12 lines in 10 files) omitted the Business Builder's Intellectual Property prompt that names 'unique recipes/formulas' (business-builder-constants.ts:162); r2 names it and the other hit groups, count unchanged. 'Diet or allergy' was stated wider than the brief's rule: r2 says a named person's allergies are health data under the brief and a medical diet prescribed for a named person is by author judgement (scopeStatement, rows 21005 and 2222, the health-data record and productGapsNote). Pin unchanged at KEYFLOWOS a5c478be0d (PR #637 merge); ratings unchanged. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 31 tasks, 24 Core and 7 Supplemental (task_statements.csv:11030-11060). Gaps (from the r2 dossier): 0 covered; 4 partial (18730, 18732, 18733, 2216); 27 missing (18728, 2204, 2210, 2208, 2197, 2203, 18734, 18731, 18729, 21005, 2207, 2213, 2217, 2200, 2220, 2201, 2209, 2221, 2206, 2214, 2211, 2212, 2215, 2222, 2199, 2219, 2218). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. Patient, treatment and clinical records are missing under LC-D57c / D-395; the Non-PHI guard is not counted for any row. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L199r2 and batch 'L199r2' (the r1 payload declares author-L199 and batch 'L199'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 35-2021.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors that were r2 triggers (departures named without a ledger id; the 'recipe' search note omitting the Business Builder prompt; 'diet' stated wider than the brief's rule) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: all r1 minors for this dossier are fixed and true at the pin; no new finding."
+        ],
+        "priorReview": {
+          "file": "REVIEW-35-2021.00-L199-reviewer-sonnet-L199.json",
+          "result": "PASS",
+          "sha256": "97aee4167cc88c3df1c0cd2f6be4c86a624301e031eaa9a6eb48d69454031779",
+          "payloadSha256": "032d167c26a592c693c059eb8d5757fcb6f60e229c78b587cdd3eabebc4fcc51",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L199",
+          "branchPath": "reviews/LEAN/REVIEW-35-2021.00-L199-reviewer-sonnet-L199.json",
+          "driveFileId": "1kUyeEFOPwmrmP54V3hD_ijjeRmlpVr2m",
+          "receiptSha256": "072533d2e29433ae4f8ef195d4693def633a492c8e52d490c627f73045a6bf62",
+          "receiptDriveFileId": "1YQkTJ2k-o-yW_rYuk9Z-a3KIiRzZfJgZ",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-35-2021.00-L199r2-reviewer-sonnet-L199.json",
+          "result": "PASS",
+          "sha256": "27589ca6bec59fcf74a4dd20b658c3f6973663bcc5f0c0a489fa92d70e9eedb1",
+          "payloadSha256": "e827c3f797c8930cb5e1f44dec9f8e4e7a2ebc5600b83df4f4abf1c40a791df5"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L199-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L199; supersedes followups.json)",
+    "sha256": "706a266a997642d41ff29c2a16f12dabb1aa6c5728735fbece04c5836104158c",
+    "driveFileId": "1E-ChmtMGACTEioZpiBPwIdRy4hKplmhx",
+    "receiptSha256": "3ccc3f691ba0d07de39451d7d48d76ec7d3c955b726600aaad69eac127b730f3",
+    "receiptDriveFileId": "1Hzn_P5JPV33PutL756auhIcSVhLBD4sQ",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new draft row and TWO AMENDMENTS (followups-r2.json has rows [] and two amendsDrafts entries), draft only, not filed: FU-ATLAS-WELLNESS-DATA-TIER (L187r2: an owner question on whether a food business may keep a named person's allergies or a medical diet prescribed for them; two questions, no answer proposed; r2 no longer restates the base row's free-text sentence) and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031: 'caterer' matches the Pet Care onboarding template because it contains 'cat', 'catering' ties with Pet Care and is won by list order, and 'deli' falls back to Consulting, replayed by the reviewer). Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L199r2, batch L199r2) supersedes the r1 followups.json (sha256 9c994ff5af0fd4b8d7cf1db639dceedf6e9ae121624a09e9d8d78a27083a7815, not uploaded) and is recorded as LEAN-L199-followups.json. Both r2 reviews name followups-r2.json (sha256 706a266a997642d41ff29c2a16f12dabb1aa6c5728735fbece04c5836104158c) as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:428, score 48.5, and :565, score 48.4); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 PASS whose minors were r2 triggers; each keeps its r1 PASS as notes.priorReview. All four reviews (two r1 PASS, two r2 PASS) are kept in reviews/LEAN.",
+    "Authors: the r1 payloads and followups.json declare author-L199; the r2 payloads and followups-r2.json declare author-L199r2 (as each file declares, recorded as found); reviewer reviewer-sonnet-L199 (r1 and r2, claude-sonnet-5-5); recorder recorder-L199 (this session). No session is two of these.",
+    "29-1124.00: 22 tasks (19 Core, 3 Supplemental); 0 covered, 1 partial (20408), 21 missing; r2 cites L194r3 5597 and 5591 (A210) on row 4101, corrects the guard's medication-dose pattern on row 4089 and names every certified sibling with its ledger id, ratings unchanged. 35-2021.00: 31 tasks (24 Core, 7 Supplemental); 0 covered, 4 partial (18730, 18732, 18733, 2216), 27 missing; r2 names the ledger id of every departure, completes the 'recipe' search note (12 lines in 10 files) and states a named person's allergies as health data and a medical diet as author judgement, ratings unchanged.",
+    "NO new follow-up row; TWO amendments (draft only, not filed): FU-ATLAS-WELLNESS-DATA-TIER (L187r2) and FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (L031). followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 29-1124.00 5b6189c4172a3f69f125546e4ad710ea5efb1e75e1fe628cdc35db656d17b387, 35-2021.00 032d167c26a592c693c059eb8d5757fcb6f60e229c78b587cdd3eabebc4fcc51; r1 followups.json 9c994ff5af0fd4b8d7cf1db639dceedf6e9ae121624a09e9d8d78a27083a7815. Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 397,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A213-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 399
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

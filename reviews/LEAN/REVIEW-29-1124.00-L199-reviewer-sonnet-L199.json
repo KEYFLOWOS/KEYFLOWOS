@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L199",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1124.00-L199.json",
+  "sha256": "5b6189c4172a3f69f125546e4ad710ea5efb1e75e1fe628cdc35db656d17b387"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "9c994ff5af0fd4b8d7cf1db639dceedf6e9ae121624a09e9d8d78a27083a7815"
+ },
+ "result": "PASS",
+ "checked": "Radiation Therapists (29-1124.00) only. Hash verified first. lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: 22 tasks (19 Core, 3 Supplemental, task_statements.csv:8538-8559), every task text, type, IM value and both row numbers, the 'above N' ranks, 198 rating rows, 20 software rows (14 Medical software), 6 Hot Technology, 0 In Demand, 0 emerging rows, occupation_data.csv:428 description, relevance.csv:428 and the lane-allocation entry. Product: pin a5c478be0d equals origin/main after git fetch; git archive of the pin; a resolver opened all 72 cited files and every path:line (0 outside the file) and I read the cited lines for the booking, calendar, Gmail, approvals, consent, asset registry, non-PHI guard, plans, team preset and v1-modules cites. Re-ran by script: the 'radiat', 'radiother', 'dosimetr', 'linac', 'linear accelerator' (0 lines) and 'oncolog' (1 line) term search, the assertPayloadAllowed call-site search (6 sites: ai x2, crm x3, capability store; none in bookings), the apps/web search for healthcare-privacy, privacy/tier and privacyTier (0) and for recordConsent (1, the definition), and the onboarding matcher replay for the five radiotherapy words (all Consulting). Verified the completed-booking follow-up list (rebook reminder, invoice draft, feedback task, Suggest rebooking task, completed and review-request emails, rebooking notification) and its Do Not Contact and invoice.paid wording; the Non-PHI guard wording against the NPHI lesson (switch, archetype path, bookings not covered); the Time Off and approval-filing levels (nine types); Staff and Front desk presets; plan seat and booking caps; ownedEvents 'booking.' emitters and the bridge pattern; the calendar_event. note; D-381, D-395, D-396, LC-D57c, HB-MED-LIVE-DECISION, OQ-A2-02, -03, -07, OQ-ALB-01 texts. Rating: 22 rows = 0 covered, 1 partial (20408), 21 missing, as the author states; recounted by script and the listed missing ids match. Every status named against certified siblings by script (L125r2, L143r2, L133r2, L174r2, L056, L097r2, L123, L101r2, L098r2, L141r2, L165r2, L147r2, L173r2, L128r2, L123r2): each cited row has the status stated, and I tested the missing rows against the L194r2 (29-1221) and L194r3 (21-1011) partials. Absolute-word scan by script over the dossier (106 sentences) with a seeded sample of 24 sentences from both dossiers and followups read against the code; document generator, Asset Registry and upload rules; no named law, regulator, licence or real person; every string end checked for truncation.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Verified, no defect: all O*NET facts; all 72 cited files resolve and the cited lines say what the rows claim; the three search counts reproduce exactly (0, 0, 0, 0, 0 and 1 line); the five onboarding phrases all fall back to Consulting; the guard wording matches the NPHI lesson (guard on through a stored mode or the archetype, tags, custom fields, source detail and contact notes covered, booking notes not, strict tier separate and set only through an API route with no web caller); every cited FU or plan id exists in the file named; no LC-D57 engine is counted; no row calls a deferred module unreachable; nobody in the dossier uses the document generator; ownedEvents 'booking.' has v1 emitters; no law, regulator or licence is named and the T&T note and licensing are UNVERIFIED.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4101 (liaison, missing) names L125r2 22829 and L143r2 13033 but not the L194r3 21-1011 siblings: 5597 'Act as liaisons between clients and medical staff' (missing) matches its wording and supports the status, while 5591 'Coordinate ... with ... health professionals' (partial, on the contact, covering note and follow-up task half) is the nearest partial. The status is consistent with the 'confer/liaison is missing, coordinate is partial' split in the ledgers; L143r2 13033 is 'Attend scheduled practice' (an athlete's attendance), a loose cite for 'conferring'.",
+   "fix": "Name L194r3 5597 and 5591 in row 4101 in the next revision; no status change."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 4089 says the guard refuses 'dosages'; the pattern (non-phi-guard.ts:121-124) is a medication dose such as 'Rx:' or '20mg BID', not a radiation dose in Gy, so a radiation dose typed into a contact note is not refused by that rule.",
+   "fix": "Say 'medication dosages' (and that radiation doses are not matched)."
+  },
+  {
+   "severity": "minor",
+   "text": "roleAccessNote says a patient, family member or payer 'gets no access'. True of members and of the deferred Client portal, but a contact does reach public booking, quote and invoice links; and the Centre owner row cites staff routes (bookings.controller.ts:539-542, 595-597) for 'the machine as a staff-less service', while creating a Service needs storefront write or bookings admin (bookings.controller.ts:464-466). The owner is admin by default, so access is not misstated for the role as defined.",
+   "fix": "Say 'no member or portal access' and cite :464-466 for the service."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 20408 gives the booking reminder email without its condition that the contact has an email (bookings.service.ts:432); row 4091 says Do Not Contact does not stop 'the reminder', meaning the 42-day rebook reminder, which a reader may confuse with the booking reminder email that Do Not Contact does stop (transactional-email.service.ts:465).",
+   "fix": "Write 'rebook reminder' and add the email condition."
+  },
+  {
+   "severity": "minor",
+   "text": "Departures from certified siblings (4089, 4092, 4101, 4103, 4104) name batch, row and status and give a reason, but no ledger id (for example A140 for L125r2); the departure reasons themselves are sound (4104 follows L141r2 19243 and L165r2 19311, which are missing).",
+   "fix": "Add the ledger ids when a revision is next made."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-ups: this dossier drafts no row and amends nothing; it references FU-ATLAS-NON-PHI-GUARD-REACH (lean-L194/followups-r2.json, exists) and FU-ATLAS-WELLNESS-DATA-TIER (lean-L187/followups-r2.json, exists) without repeating them. FU-ATLAS-WELLNESS-DATA-TIER (35-2021 rows 21005, 2222): base row exists in lean-L187/followups-r2.json (latest; no r3); no other batch amends it (searched every followups*.json in lean-L0*/lean-L1*: L192, L194, L197 only reference it). The amendment proposes no answer (three questions only). New: the food-business scope (restaurant, caterer, kitchen), the link to L050 FU-ATLAS-CLIENT-MENU-PLAN with its L077 and L107 amendments (all three verified to hold diet and allergy lists), and the dish having no allergen field (the 'allerg' search reproduces: 6 lines, none in schema.prisma). ACCEPT, with minor notes: its 'Today a contact note ... custom field Text or Textarea ... booking notes' sentence restates the base row's sentence, and 'diet' is broader than the brief's allergen rule (the base L050 row says 'medical diets'). FU-ATLAS-INDUSTRY-MATCH-SUBSTRING (35-2021 scopeStatement): base row exists in lean-L031/followups-r2.json (latest); amendments L035, L098, L177, L178, L180, L181 and L192 read: none names 'caterer', 'deli' or the 'cat' keyword (searched lean-L0*/lean-L1* followups*.json for caterer, \"'cat'\" and \\bdeli\\b: only this batch and the in-progress L200 'telecommunications installer' via 'cat', a different word). Replayed the matcher at the pin: 'caterer' scores Pet Care 1.1 through 'cat' (industry-templates.ts:246, 296) and 'deli' falls back to Consulting (:307-309); 'catering' matches Food & Beverage (:139). ACCEPT as new. Minor: 'catering' also contains 'cat' and ties Pet Care at 1.1, won only by list order, which could be added. followups.json: rows is empty (no new draft row), WORK-LEDGER search reproduces (106 in_flight, 361 follow_ups, 171 owner_queue rows; the 17 patterns find 0 rows); every referenced FU id exists as a row or amendment in the file named.",
+   "fix": "none"
+  }
+ ]
+}

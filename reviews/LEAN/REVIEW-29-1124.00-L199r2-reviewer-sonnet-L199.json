@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L199",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1124.00-L199r2.json",
+  "sha256": "efafd7d6e49152deb4bbefdd77783acafd570e1189b7981c7db23589971715c4"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "706a266a997642d41ff29c2a16f12dabb1aa6c5728735fbece04c5836104158c"
+ },
+ "result": "PASS",
+ "notes": {
+  "priorReview": {
+   "file": "REVIEW-29-1124.00-L199-reviewer-sonnet-L199.json",
+   "sha256": "025a5bce79984a8291d530f43dd1a8e2d2934f75b574f1cab3d834e4fbb2638b",
+   "result": "PASS"
+  }
+ },
+ "checked": "Radiation Therapists r2. Hashes of r2 payload and followups-r2 match the coordinator's. Script diff of r2 against r1: 33 changed paths, all text in productGaps product/followUp, roleAccess[6].why, roleAccessNote, productGapsNote, plus batch, authorSession, timing.r2, revision, notes.priorReview; every one maps to revision.changes; no status, duty, O*NET field or count changed; r1Payload sha256 matches the r1 file. Counts recounted: 1 partial, 21 missing. lean_check LEAN_OK (with --onet) and lane_check LANE_OK. At a5c478be0d: row 4101 now cites L194r3 5597 and 5591 (A210; ledger file CL-LEAN-20261214-A210 exists) with A158 and A140 on the other siblings; row 4089 describes the guard as a medication-dosage pattern (mg, mcg, IU with route or frequency, or Rx:) and says a dose in grays does not match, which agrees with non-phi-guard.ts:120-124; 4091 says rebook reminder; 20408 adds the contact-email condition (bookings.service.ts:439); roleAccess cites bookings.controller.ts:464-466; roleAccessNote reads no member or portal access. Every certified sibling carries a ledger id (the two my regex flagged, 13033 and 5591, carry A158 and A210 later in the sentence).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors for this dossier are fixed and true at the pin; no new finding.",
+   "fix": "none"
+  }
+ ]
+}

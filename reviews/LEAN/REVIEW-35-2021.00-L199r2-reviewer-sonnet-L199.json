@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L199",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2021.00-L199r2.json",
+  "sha256": "e827c3f797c8930cb5e1f44dec9f8e4e7a2ebc5600b83df4f4abf1c40a791df5"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "706a266a997642d41ff29c2a16f12dabb1aa6c5728735fbece04c5836104158c"
+ },
+ "result": "PASS",
+ "notes": {
+  "priorReview": {
+   "file": "REVIEW-35-2021.00-L199-reviewer-sonnet-L199.json",
+   "sha256": "97aee4167cc88c3df1c0cd2f6be4c86a624301e031eaa9a6eb48d69454031779",
+   "result": "PASS"
+  }
+ },
+ "checked": "Food Preparation Workers r2. Hashes match. Script diff of r2 against r1: 31 changed paths, all productGaps product/followUp text, records[4] (name, basis, field wording), scopeStatement, productGapsNote, batch, authorSession, timing.r2, revision, notes.priorReview; each maps to revision.changes; no status, duty, O*NET field or count changed; r1Payload sha256 matches. Counts recounted: 4 partial, 27 missing. lean_check LEAN_OK and lane_check LANE_OK. At a5c478be0d: the recipe search reproduces by script (12 lines in 10 files) and the note now names the Business Builder Intellectual Property prompt at business-builder-constants.ts:162; every certified sibling named (43 mentions) carries a ledger id; the scopeStatement now says allergies are health data under the brief and a medical diet by author judgement, not 'diet'. followups-r2.json: rows empty; the WELLNESS-DATA-TIER amendment no longer restates the base row's free-text sentence, proposes no answer, and the INDUSTRY-MATCH-SUBSTRING amendment is unchanged in substance and still new.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 minors for this dossier are fixed and true at the pin; no new finding.",
+   "fix": "none"
+  }
+ ]
+}
