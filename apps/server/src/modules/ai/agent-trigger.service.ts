@@ -1,5 +1,11 @@
 import { Injectable, Logger, Inject, OnModuleInit, BadRequestException, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
+import {
+  computeLoopSettingsHash,
+  verifyScheduledLoopApproval,
+  type ScheduledLoopApprovalEnvelope,
+  type ScheduledLoopApprovalVerdict,
+} from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { isBusinessOwnerMember } from '../../core/auth/business-owner';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -443,6 +449,58 @@ export class AgentTriggerService implements OnModuleInit {
 
   private getNestedValue(obj: any, path: string): any {
     return path.split('.').reduce((o, p) => o?.[p], obj);
+  }
+
+  /**
+   * RULE-D-380 & RULE-D-385: Computes the canonical settings hash for a scheduled trigger loop
+   * and verifies its recorded approval envelope (persists across approver departure until
+   * settings mutate or approval is explicitly revoked).
+   */
+  computeTriggerSettingsHash(trigger: {
+    readonly businessId: string;
+    readonly id: string;
+    readonly eventPattern: string;
+    readonly objective: string;
+    readonly maxRiskTier?: number | null;
+    readonly schedule?: string | null;
+    readonly condition?: unknown;
+  }): string {
+    return computeLoopSettingsHash(trigger.businessId, trigger.id, {
+      eventPattern: trigger.eventPattern,
+      objective: trigger.objective,
+      maxRiskTier: trigger.maxRiskTier ?? null,
+      schedule: trigger.schedule ?? null,
+      condition: conditionWithoutWriter(trigger.condition),
+    });
+  }
+
+  verifyTriggerScheduleApproval(
+    trigger: {
+      readonly businessId: string;
+      readonly id: string;
+      readonly eventPattern: string;
+      readonly objective: string;
+      readonly maxRiskTier?: number | null;
+      readonly schedule?: string | null;
+      readonly condition?: unknown;
+    },
+    approval: ScheduledLoopApprovalEnvelope | null | undefined,
+  ): ScheduledLoopApprovalVerdict {
+    const verdict = verifyScheduledLoopApproval(approval, {
+      businessId: trigger.businessId,
+      loopId: trigger.id,
+      settings: {
+        eventPattern: trigger.eventPattern,
+        objective: trigger.objective,
+        maxRiskTier: trigger.maxRiskTier ?? null,
+        schedule: trigger.schedule ?? null,
+        condition: conditionWithoutWriter(trigger.condition),
+      },
+    });
+    if (!verdict.valid) {
+      this.logger.warn(verdict.reason);
+    }
+    return verdict;
   }
 
   private inferModule(eventName: string): string {

@@ -1,4 +1,17 @@
 import { Injectable, Logger, Inject } from '@nestjs/common';
+import {
+  KEY_NESTED_LOOP_MACHINE,
+  assertValidPrincipalLineage,
+  evaluateActionLawPipeline,
+  verifyChildActionAgainstPlanEnvelope,
+  type ActionLawGateChecks,
+  type ChildActionClearanceProbe,
+  type KeyNestedLoopContext,
+  type KeyNestedLoopEvent,
+  type KeyNestedLoopStage,
+  type PrincipalLineage,
+  type SignedPlanClearanceEnvelope,
+} from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 
@@ -51,6 +64,36 @@ export class AgentStateMachineService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(EventEmitter2) private readonly events: EventEmitter2,
   ) {}
+
+  /**
+   * RULE-C01-LC-020 + RULE-C01-LC-016 + RULE-C01-LC-019: Verifies a child plan step against its
+   * signed parent plan envelope, validates 6-field PrincipalLineage, and checks the ordered 7-gate Action Law.
+   */
+  verifyStepDispatchEnvelope(input: {
+    readonly envelope: SignedPlanClearanceEnvelope;
+    readonly child: ChildActionClearanceProbe;
+    readonly lineage: Partial<PrincipalLineage>;
+    readonly gateChecks: ActionLawGateChecks;
+    readonly requiresApproval?: boolean;
+  }) {
+    const lineage = assertValidPrincipalLineage(input.lineage, {
+      requiresApproval: input.requiresApproval,
+    });
+    const hierarchical = verifyChildActionAgainstPlanEnvelope(input.envelope, input.child);
+    if (!hierarchical.cleared) {
+      return { admitted: false as const, stage: 'hierarchical_plan_clearance' as const, denial: hierarchical, lineage };
+    }
+    const actionLaw = evaluateActionLawPipeline(input.gateChecks);
+    if (!actionLaw.admitted) {
+      return { admitted: false as const, stage: 'action_law' as const, denial: actionLaw, lineage };
+    }
+    return { admitted: true as const, matchedStepId: hierarchical.matchedStepId, lineage, actionLaw };
+  }
+
+  /** RULE-C01-LC-014: Advances KEY's nested causal loop FSM (structurally impossible to skip GOVERNANCE before ACTION). */
+  advanceKeyLoopStage(from: KeyNestedLoopStage, event: KeyNestedLoopEvent, ctx: KeyNestedLoopContext) {
+    return KEY_NESTED_LOOP_MACHINE.transition(from, event, ctx);
+  }
 
   async transition(
     planId: string,

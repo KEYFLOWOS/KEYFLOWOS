@@ -1,5 +1,6 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
+import { sanitizeWebhookDeliveryLog, type SanitizedWebhookDeliveryLog } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
 import { createHmac } from 'crypto';
@@ -38,6 +39,8 @@ export interface WebhookDeliveryLog {
   businessId: string;
   event: string;
   url: string;
+  /** RULE-D-83: Host-only projection (stripped of path secrets and query tokens). */
+  host?: string;
   status: 'success' | 'failed';
   statusCode: number | null;
   attempts: number;
@@ -60,6 +63,20 @@ export class WebhookDispatcherService {
       logs = logs.filter((l) => l.webhookId === webhookId);
     }
     return logs.slice(-limit).reverse();
+  }
+
+  /** RULE-D-83: Host-and-webhookId-keyed delivery log projection that NEVER exposes raw URLs or tokens. */
+  getSanitizedDeliveryLogs(businessId: string, webhookId?: string, limit = 50): SanitizedWebhookDeliveryLog[] {
+    return this.getDeliveryLogs(businessId, webhookId, limit).map((l) =>
+      sanitizeWebhookDeliveryLog({
+        webhookId: l.webhookId,
+        rawUrl: l.url,
+        statusCode: l.statusCode,
+        attempt: Math.max(1, l.attempts),
+        ok: l.status === 'success',
+        recordedAt: l.timestamp,
+      }),
+    );
   }
 
   async sendTestEvent(webhookId: string, businessId: string): Promise<WebhookDeliveryLog> {
@@ -433,8 +450,15 @@ export class WebhookDispatcherService {
       }
     }
 
+    const sanitizedFailure = sanitizeWebhookDeliveryLog({
+      webhookId: webhook.id,
+      rawUrl: webhook.url,
+      statusCode: lastStatusCode,
+      attempt: WebhookDispatcherService.MAX_RETRIES,
+      ok: false,
+    });
     this.logger.error(
-      `Webhook ${webhook.id} delivery failed after ${WebhookDispatcherService.MAX_RETRIES} attempts for ${event} → ${webhook.url}`,
+      `Webhook ${webhook.id} delivery failed after ${WebhookDispatcherService.MAX_RETRIES} attempts for ${event} → host=${sanitizedFailure.host}`,
     );
 
     const log: WebhookDeliveryLog = {
@@ -443,12 +467,13 @@ export class WebhookDispatcherService {
       businessId,
       event,
       url: webhook.url,
+      host: sanitizedFailure.host,
       status: 'failed',
       statusCode: lastStatusCode,
       attempts: WebhookDispatcherService.MAX_RETRIES,
       duration: Date.now() - startTime,
       error: lastError,
-      timestamp: new Date().toISOString(),
+      timestamp: sanitizedFailure.recordedAt,
     };
     this.addLog(log);
     return log;
