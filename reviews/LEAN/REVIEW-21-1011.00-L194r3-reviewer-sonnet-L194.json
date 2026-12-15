@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L194",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1011.00-L194r3.json",
+  "sha256": "b2ac8b732316a4f4977f7c988374ce19df0dcc032094c085bad8435383edb517"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c35435a253587640735ba32632495989c1cbd98654da0cdc57203228afba578b"
+ },
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-21-1011.00-L194r2-reviewer-sonnet-L194.json",
+   "sha256": "c3871cced309726348cda50416d0bb9280439fc367f804c54bb88ca790809364",
+   "result": "PASS"
+  }
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of r3 against r2 by script (recursive JSON diff): r3 sha b2ac8b73\u2026b517 matches; revision.r1Payload names the r2 file and sha 1442b3cd\u20266f44 (matches); notes.priorReview names my r2 review and sha; the only changed paths are batch, notes, timing.r3 and productGaps 5594 and 5595 product wording (word-level diff read), each in revision.changes. New wording at a5c478be0d: create-booking.dto.ts:35-36 has @IsOptional staffId (the booking API accepts no staff); book/[slug]/page.tsx:966 sends staffId: bd.staffId || undefined; booking-form.tsx:245 requires bookingStaffId; bookings.service.ts:1359-1373 overlap check unchanged. Statuses 0 covered / 4 partial / 19 missing. lean_check LEAN_OK, lane_check LANE_OK. Follow-ups unchanged (followups-r2.json, PASS in r2).",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "My r2 minor is fixed: the staff-less booking is now said to be accepted by the booking API and sent by the public page, with the in-app form requiring staff. No new absolute found in the two rows.",
+   "fix": "none"
+  }
+ ]
+}

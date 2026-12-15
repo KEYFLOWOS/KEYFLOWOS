@@ -1,0 +1,34 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L194",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1011.00-L194r2.json",
+  "sha256": "1442b3cd78cc07198879575a3524701920a966d975877c8eefc490deaf4a6f44"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c35435a253587640735ba32632495989c1cbd98654da0cdc57203228afba578b"
+ },
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-21-1011.00-L194-reviewer-sonnet-L194.json",
+   "sha256": "2d93eaad16edb66da3ac0a31876539e215a5472e54968afe96606efa9d8006fc",
+   "result": "HOLD"
+  }
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of L194r2 against r1 by script (recursive JSON diff): revision.r1Payload sha256 equals the r1 file's (1299135f\u20260007); r2 sha 1442b3cd\u20266f44 matches; the only changed paths are authorSession, batch, notes, timing.r2, scopeStatement, roleAccess[7].why and productGaps 5583, 5584, 5591, 5598, 5589, 5601, 5594, 5595, 5603 (word-level diff read), each listed in revision.changes and nothing else changed. lean_check LEAN_OK, lane_check LANE_OK (both r2 dossiers). Counts 23 rows: 0 covered, 4 partial, 19 missing (unchanged). New claims checked on a5c478be0d: ContactTask assigneeId is accepted by create-task.dto.ts:17-19 but addContactTask callers (tasks/page.tsx:64, recommendations/page.tsx:71, use-contact-actions.ts:217) send no assigneeId; public booking page sends staffId: bd.staffId || undefined (book/[slug]/page.tsx:966) and the in-app form needs bookingStaffId (booking-form.tsx:245); invoice.paid handler schedules a review request (review-solicitation.service.ts:54-61, key rule :263-268) and Do Not Contact was already stated; performance-view.tsx:135 excludes CANCELLED; team/page.tsx:113-123 gives the owner admin on ai; L114 row 262 is partial with the quoted text, and the 5595 reason it stays missing is defensible. Follow-ups: followups-r2.json (sha256 c35435a2\u2026578b) diffed against followups.json by script; every change maps to its revision.changes; FU-ATLAS-NON-PHI-GUARD-REACH point (4) now says the guard runs from complianceData or from the pack id or Business.archetype (non-phi-boundary.service.ts:38-86 read on the pin), the row has rnd {cluster null, state needed} and status todo, and the plan items S3-E7-PRIVACY-SETTINGS-WEB (:5647, its existing_state :5669), MD-PROFILE-HEALTH-ENTERPRISE-DESIGN (:16406), S3-HD-ADMISSION-SWITCH (:4982), MD-PRIV-NOTES-RULE-SERVER (:16469), KP2-HEALTH-INTAKE-BAR-SERVER/-WEB (:14213, 14249), OQ-A2-01 (WORK-LEDGER.json:9172) and L067/L187/L193 drafts all exist at the cited lines and files; the plan searches for non.?PHI, NON_PHI, LC-D57, archetype pack, complianceMode and assertPayloadAllowed reproduce as 0.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "The r1 HOLD (false absolute 'only after the owner has activated a Non-PHI pack') is fixed and verified on pin a5c478be0d (origin/main unchanged): non-phi-boundary.service.ts:38-86 resolves NON_PHI_PRACTICE from an explicit complianceData mode, else from a stored pack id or Business.archetype (pack or the five keywords); an explicit STANDARD keeps it off (:42-44); the concierge writes Business.archetype (onboarding-concierge.service.ts:876, 891). The strict tier lives in Business.metaData (healthcare-privacy.service.ts:122-130, 682-684), which the guard does not read (:69-72). Matches NPHI_lesson.txt. Every guard sentence found by script (all sentences with guard or non-PHI plus only/never/nothing/no/every/all) is now true, and the guard is still not counted.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "The server's create-booking DTO also accepts a booking with no staffId (create-booking.dto.ts:33-36, spec 78-81), so the API can make one too; the dossier says the public page 'can' make one and the in-app form requires staff, which is true, and does not claim 'only'.",
+   "fix": "Optional: add 'or the API'."
+  }
+ ]
+}

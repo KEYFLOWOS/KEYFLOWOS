@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L194",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1011.00-L194.json",
+  "sha256": "1299135fb3d3954b6a71eec577b6f24d10e8ebd02c17513a85b940b1c1830007"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fce341de03b41d3b1fc940b441217c4a73d242b7db3a2b2ade724f8f148da2d4"
+ },
+ "result": "HOLD",
+ "checked": "21-1011.00 Substance Abuse and Behavioral Disorder Counselors: hashes; lean_check LEAN_OK and lane_check LANE_OK; all 23 Core tasks (task_statements.csv 5446-5468), ratings 47270-47476, 28 software rows (18200-18227), 5 Hot Technology, 0 In Demand, 14 Medical software, 6 tools, ranks and importances re-computed by script; 182 distinct path:line cites opened on pin a5c478be (all in bounds); 23 rows = 0 covered, 4 partial (5591, 5598, 5603, 5589), 19 missing; certified precedents for the six partial ratings (L116r2, L124r2, L171r3, L114) both ways, including the stated 5584 departure; term searches (addict, rehab, sobri, urine, drug test, detox, relapse = 0; substance, counsel, therap = 1 each) reproduced; onboarding matcher replayed for 16 phrases (counsellor/counselling fall to Retail via 'sell'); booking.* emitters, rebook 42 days, review-solicitation with Do Not Contact, approval types, document generator owner-only with operations write; no upload list; no named law or regulator.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute in rows 5583 and 5584: 'only after the owner has activated a Non-PHI pack'. On the pin, non-phi-boundary.service.ts:18-24, 47-51, 62-82 also resolves NON_PHI_PRACTICE from Business.archetype ('clinic', 'clinic_operations_non_phi', 'medical_distribution', 'audiology_practice_non_phi', 'professional_association') with no pack activation. The onboarding concierge writes Business.archetype from LLM-extracted free text (onboarding-concierge.service.ts:876, 891) and the review card has a free-text Archetype field (key-onboarding-card.tsx:346). So the guard can be on without a pack.",
+   "fix": "Say the guard runs when the Non-PHI pack or Business.archetype resolves to NON_PHI_PRACTICE (non-phi-boundary.service.ts:18-24, 47-51, 62-82; onboarding-concierge.service.ts:876, 891), and that activating a pack on Settings > Compliance is one route, not the only one."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json is held with this batch (it is the shared follow-up payload; both reviews give the same verdict). (i) Its point (4), 'a practice stays in STANDARD mode unless the owner finds the pack', is the same false absolute (archetype route above). (ii) The row is not new in part: plan items S3-E7-PRIVACY-SETTINGS-WEB (its existing_state already says nothing in apps/web calls the governance privacy routes), MD-PROFILE-HEALTH-ENTERPRISE-DESIGN, S3-HD-ADMISSION-SWITCH and OQ-A2-01 are neither cited nor searched, and draft lean-L067 FU-ATLAS-OPTICAL-DISPENSARY-SCOPE already says the tier is STANDARD unless set through an API route no web page calls (healthcare-privacy.types.ts:81; controller:54-55). Search terms omitted 'privacy tier' and 'strict tier' and a plan-item search. What is new is the LC-D57 guard reach list and its being unconnected to the tier. (iii) The follow-up row lacks the FU-shape fields every WORK-LEDGER row has: 'rnd' and 'status'.",
+   "fix": "Narrow the row to the guard reach list plus its disconnection from the tier; cite the four plan items and L067; add a plan-item search and the terms 'privacy tier' and 'strict tier' to checkedAgainst; correct (4); add rnd (for example {\"cluster\": null, \"state\": \"needed\"}) and status \"todo\"."
+  },
+  {
+   "severity": "info",
+   "text": "Verified correct: O*NET facts, row counts and statuses, ownedEvents prefix 'booking.' has real emitters, document generator attributed only to owner roles with operations write, no upload list, no named law, all six partial ratings match certified precedents, all draft IDs exist.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 5594/5595: 'booking of a service with no staff member' omits 'public booking pages only' (row 5583 says the in-app form requires staff).",
+   "fix": "Add 'on public booking pages'."
+  },
+  {
+   "severity": "minor",
+   "text": "'assignee' is listed as a v1 task attribute in rows 5591, 5598, 5589, 5601, but web callers of addContactTask never send assigneeId (API-only).",
+   "fix": "Say assignee is API-only, as the 29 dossier row 7829 does."
+  },
+  {
+   "severity": "minor",
+   "text": "Missing-rated row 5595 has a partial certified neighbour (L114 262) that is not named. The rating follows the RATING RULE (clinical acts missing unless a non-clinical record or schedule is itself the duty).",
+   "fix": "Name L114 262 and the reason for the departure."
+  },
+  {
+   "severity": "minor",
+   "text": "Review requests also fire on invoice.paid (review-solicitation.service.ts); not mentioned. Owner roleAccess ai 'none' departs from the product's admin default (labelled restrictive until ruled). 'Due this week' panel lists all obligations, not only rebooks. Staff load excludes cancelled bookings.",
+   "fix": "Optional wording fixes."
+  }
+ ]
+}

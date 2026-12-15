@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L194",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1221.00-L194r2.json",
+  "sha256": "ac943081d125eab446d0c0663f028662fdec611180d552da4a25cd15afa44297"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "c35435a253587640735ba32632495989c1cbd98654da0cdc57203228afba578b"
+ },
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-29-1221.00-L194-reviewer-sonnet-L194.json",
+   "sha256": "456bde0cddcf638b31f770b6c5d32d2f27dc1fe635719adb96e130a9f880b2a7",
+   "result": "HOLD"
+  }
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of L194r2 against r1 by script (recursive JSON diff): revision.r1Payload sha256 equals the r1 file's (f58f04e1\u20266145); r2 sha ac943081\u20264297 matches; the only changed paths are authorSession, batch, notes, timing.r2, scopeStatement, roleAccess[7].why and productGaps 7820, 7821, 7822, 7823, 7824, 7825, 7826, 7828, 7830, 7831 (word-level diff read), each listed in revision.changes and nothing else changed. lean_check LEAN_OK, lane_check LANE_OK. Counts 17 rows: 0 covered, 2 partial (7829, 7828), 15 missing (unchanged). The seven neighbour notes (7821 -> L075r2 7771 and L102 7787, 7796; 7823 -> L102 7789; 7824 -> L075r2 7776 and L102 7794; 7825 -> L075r2 7775 and L102 7793; 7826 -> L075r2 7773 and L102 7790; 7830 -> L102 7799; 7831 -> L075r2 7782) were checked against the certified payloads: each cited row exists with status partial and the quoted task text, and each note gives a reason consistent with the rating rule and health-data rule. New claims on a5c478be0d: assignee API-only (as for 21); 'Due this week' panel (due-obligations-panel.tsx:140) lists all obligations, a client to rebook among them; review request on invoice.paid (review-solicitation.service.ts:54-61, :263-268); owner default admin on ai (team/page.tsx:113-123); scopeStatement 'immuni' and 'guardian' search results unchanged and still reproduce. Follow-ups: followups-r2.json (sha256 c35435a2\u2026578b) diffed against followups.json by script; every change maps to its revision.changes; FU-ATLAS-NON-PHI-GUARD-REACH point (4) now says the guard runs from complianceData or from the pack id or Business.archetype (non-phi-boundary.service.ts:38-86 read on the pin), the row has rnd {cluster null, state needed} and status todo, and the plan items S3-E7-PRIVACY-SETTINGS-WEB (:5647, its existing_state :5669), MD-PROFILE-HEALTH-ENTERPRISE-DESIGN (:16406), S3-HD-ADMISSION-SWITCH (:4982), MD-PRIV-NOTES-RULE-SERVER (:16469), KP2-HEALTH-INTAKE-BAR-SERVER/-WEB (:14213, 14249), OQ-A2-01 (WORK-LEDGER.json:9172) and L067/L187/L193 drafts all exist at the cited lines and files; the plan searches for non.?PHI, NON_PHI, LC-D57, archetype pack, complianceMode and assertPayloadAllowed reproduce as 0.",
+ "findings": [
+  {
+   "severity": "info",
+   "text": "The r1 HOLD (false absolute 'only after the owner has activated a Non-PHI pack') is fixed and verified on pin a5c478be0d (origin/main unchanged): non-phi-boundary.service.ts:38-86 resolves NON_PHI_PRACTICE from an explicit complianceData mode, else from a stored pack id or Business.archetype (pack or the five keywords); an explicit STANDARD keeps it off (:42-44); the concierge writes Business.archetype (onboarding-concierge.service.ts:876, 891). The strict tier lives in Business.metaData (healthcare-privacy.service.ts:122-130, 682-684), which the guard does not read (:69-72). Matches NPHI_lesson.txt. Every guard sentence found by script (all sentences with guard or non-PHI plus only/never/nothing/no/every/all) is now true, and the guard is still not counted.",
+   "fix": "none"
+  }
+ ]
+}

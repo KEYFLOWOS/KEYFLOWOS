@@ -1,0 +1,47 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L194",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1221.00-L194.json",
+  "sha256": "f58f04e1c3a196f9537c299aabfd2c23723012a4971928255c666f8e512d6145"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "fce341de03b41d3b1fc940b441217c4a73d242b7db3a2b2ade724f8f148da2d4"
+ },
+ "result": "HOLD",
+ "checked": "29-1221.00 Pediatricians, General: hashes; lean_check LEAN_OK and lane_check LANE_OK; 17 tasks (13 Core 9099-9111, 4 Supplemental 9112-9115), ratings 79580-79732, 20 software rows (23108-23127), 4 Hot (eClinicalWorks, Epic, MEDITECH, Access), 1 In Demand (Epic), 14 Medical software, Core-only ranks, emerging_tasks 0 rows, relevance.csv:274 and :454 re-computed by script; cites opened on pin a5c478be; 17 rows = 0 covered, 2 partial (7829, 7828), 15 missing; physician precedents (L075r2 7773-7782, L102 7790-7791, L118r2 7811, L136r2 22717, L171r3, L174r2) checked both ways including the 7822 departure with its four named partial precedents and health-data rule (D-395, D-396, LC-D57c); term searches (p(a)ediatr, vaccin, well child, growth chart = 0; immuni = 4 lines in 2 files; guardian = 2 lines in 2 files) reproduced; task assignee is API-only (row 7829 correct); LC-D57 guard reach (assertPayloadAllowed call sites) and tier switch checked; no upload list; no named law or regulator.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "False absolute in rows 7821 and 7822: 'only after the owner has activated a Non-PHI pack'. On the pin, non-phi-boundary.service.ts:18-24, 47-51, 62-82 also resolves NON_PHI_PRACTICE from Business.archetype ('clinic', 'clinic_operations_non_phi', 'medical_distribution', 'audiology_practice_non_phi', 'professional_association') with no pack activation. The onboarding concierge writes Business.archetype from LLM-extracted free text (onboarding-concierge.service.ts:876, 891) and the review card has a free-text Archetype field (key-onboarding-card.tsx:346). So the guard can be on without a pack.",
+   "fix": "Say the guard runs when the Non-PHI pack or Business.archetype resolves to NON_PHI_PRACTICE (non-phi-boundary.service.ts:18-24, 47-51, 62-82; onboarding-concierge.service.ts:876, 891), and that activating a pack on Settings > Compliance is one route, not the only one."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json is held with this batch (it is the shared follow-up payload; both reviews give the same verdict). (i) Its point (4), 'a practice stays in STANDARD mode unless the owner finds the pack', is the same false absolute (archetype route above). (ii) The row is not new in part: plan items S3-E7-PRIVACY-SETTINGS-WEB (its existing_state already says nothing in apps/web calls the governance privacy routes), MD-PROFILE-HEALTH-ENTERPRISE-DESIGN, S3-HD-ADMISSION-SWITCH and OQ-A2-01 are neither cited nor searched, and draft lean-L067 FU-ATLAS-OPTICAL-DISPENSARY-SCOPE already says the tier is STANDARD unless set through an API route no web page calls (healthcare-privacy.types.ts:81; controller:54-55). Search terms omitted 'privacy tier' and 'strict tier' and a plan-item search. What is new is the LC-D57 guard reach list and its being unconnected to the tier. (iii) The follow-up row lacks the FU-shape fields every WORK-LEDGER row has: 'rnd' and 'status'.",
+   "fix": "Narrow the row to the guard reach list plus its disconnection from the tier; cite the four plan items and L067; add a plan-item search and the terms 'privacy tier' and 'strict tier' to checkedAgainst; correct (4); add rnd (for example {\"cluster\": null, \"state\": \"needed\"}) and status \"todo\"."
+  },
+  {
+   "severity": "info",
+   "text": "Verified correct: O*NET facts (17 tasks, 20 software rows, Hot and In Demand flags, relevance rows), counts and statuses, 7822 departure and its four named precedents, document generator attribution, no upload list, no named law, draft IDs exist.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "Missing-rated rows 7826 (L075r2 7773, L102 7790), 7821, 7823, 7825 and 7831 (L075r2 7782) have partial certified neighbours that are not named. Ratings follow the RATING RULE.",
+   "fix": "Name the neighbours and the departure reason for each."
+  },
+  {
+   "severity": "minor",
+   "text": "Rows 7826 and 7828 list 'an assignee' as a v1 task attribute; web callers never send assigneeId (row 7829 correctly says API-only).",
+   "fix": "Make 7826 and 7828 say API-only."
+  },
+  {
+   "severity": "minor",
+   "text": "Review requests also fire on invoice.paid; not mentioned. Owner roleAccess ai 'none' departs from the product's admin default.",
+   "fix": "Optional wording fixes."
+  }
+ ]
+}
