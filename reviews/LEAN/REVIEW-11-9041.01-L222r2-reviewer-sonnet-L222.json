@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L222",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewRound": 2,
+ "timestampUtc": "2026-12-15T22:10:00Z",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e847af00657caac6b7d8ec06d349ef59a33c17e2a9fe218733c7fc289bbc2a06"
+ },
+ "pinChecked": "KEYFLOWOS d14275281151159864c86c65cf3543045e116fba (r2 pin, origin/main after PRs #648/#650/#653); delta against fe0e6a6091",
+ "payload": {
+  "file": "LEAN-11-9041.01-L222r2.json",
+  "sha256": "fd497f6e52b93b2d03c7e995ccb3a90def2e85e9c12f655518bcd095dced8efb"
+ },
+ "checked": "11-9041.01 r2 delta: hash fd497f6e; lean_check LEAN_OK; 117 distinct path:line cites in range at d14275281 and only documents.service.ts 491-498 and 514-523 changed content (approval needs a signed-in member, writes approvedBy and approvedAt), the new 'records who approved and when' wording is accurate and documents.controller.ts:21 is unchanged; r1 holds fixed: rows 15567, 15568 and 15580 now name L068 15595 and 15612, L036 1070 and L083r2 38 with reasons, sibling name/status/ledger mismatches 0; trigger minors fixed (stale 'not who approved' wording appears only inside revision.changes, 'fields including' in the GenomeExperiment text, count labels reproduce, siblingCheck label corrected); 18 missing statuses unchanged; revision.changes attribution matches my r1 findings.",
+ "result": "PASS",
+ "followUpVerdicts": {
+  "followups-r2.json": "PASS. r2 file hash e847af00 matches. The 3.71 importance for 15568 is corrected to 3.68 (task_ratings.csv:6129); the remaining '3.71' sits only in revision.changes describing the fix. Count labels now read 369 files match the glob for L001 to L221, 339 hold at least one FU entry, 973 entries over every list key, and these reproduce. L222 amendment text otherwise unchanged from r1 PASS."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "revision.changes of the 11-9041.01 dossier does not list the followups 3.71 to 3.68 fix; it is recorded in followups-r2.json revision.changes instead.",
+   "fix": "Optional: mention it in the dossier changes list."
+  }
+ ]
+}

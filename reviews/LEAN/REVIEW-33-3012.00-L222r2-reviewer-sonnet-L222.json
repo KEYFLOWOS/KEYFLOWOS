@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L222",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewRound": 2,
+ "timestampUtc": "2026-12-15T22:10:00Z",
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "e847af00657caac6b7d8ec06d349ef59a33c17e2a9fe218733c7fc289bbc2a06"
+ },
+ "pinChecked": "KEYFLOWOS d14275281151159864c86c65cf3543045e116fba (r2 pin, origin/main after PRs #648/#650/#653); delta against fe0e6a6091",
+ "payload": {
+  "file": "LEAN-33-3012.00-L222r2.json",
+  "sha256": "9c0482734873b4da19ddf04d52b055f15848cf49a85667db91fd58bb2b555383"
+ },
+ "checked": "33-3012.00 r2 delta: hash 9c048273; lean_check LEAN_OK; 117 distinct cites in range at d14275281 with only the two documents.service.ts ranges changed and accurately reworded; r1 sibling holds fixed (2102 names 9427 and 2791, 2112 names 837, 15260 names 13174, 2108 names 3318 and 9519, 2113 names 1106 and 21401, 2114 names 4575, 15257 names 18323; mismatches 0); trigger minors fixed. Row 2118 partial to missing: precedents exist and are missing at their certified ledgers: L132r2 1789 (A147, 27-3041.00, supervise and coordinate work of reporters and other editors), L195r2 8202 (A209, 43-5011.00, coordinate and supervise packing and shipping workers), L219 4065 (A234, 27-4032.00, supervise and coordinate film editing, assembling and recording workers). The row names L150r2 4082 and L134r2 574 (partial) as departures with reasons, and L012r2 9704 and L035r2 2307 as earlier-rated. The move follows the rule that supervising and coordinating workers is a physical or skilled act and is honest. Counts now 26 missing, 1 partial (2109), 0 covered, matching productGapsNote.",
+ "result": "PASS",
+ "followUpVerdicts": {
+  "followups-r2.json": "PASS. r2 file hash e847af00 matches. The 3.71 importance for 15568 is corrected to 3.68 (task_ratings.csv:6129); the remaining '3.71' sits only in revision.changes describing the fix. Count labels now read 369 files match the glob for L001 to L221, 339 hold at least one FU entry, 973 entries over every list key, and these reproduce. L222 amendment text otherwise unchanged from r1 PASS."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 2118 says 'same wording' but the three precedents are close, not identical (reporters and editors; packing and shipping; film editing). The move itself is sound.",
+   "fix": "Say 'closely similar wording'."
+  },
+  {
+   "severity": "minor",
+   "text": "The 2112 sibling L011 837 is named in the row text but not in siblingCheck (pattern does not hit it).",
+   "fix": "Add it to siblingCheck or note it was found by reading."
+  }
+ ]
+}

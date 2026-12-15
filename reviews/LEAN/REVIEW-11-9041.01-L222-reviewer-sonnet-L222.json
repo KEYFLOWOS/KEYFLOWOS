@@ -1,0 +1,66 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L222",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewRound": 1,
+ "timestampUtc": "2026-12-15T21:25:00Z",
+ "payload": {
+  "file": "LEAN-11-9041.01-L222.json",
+  "sha256": "6eb3128957120a87da14ee0b67daf9fefea7ec49fdd835367a9a3a2e668a7f24"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a40fd9cd56f0c616b5ea5ef2b4a6d72a440ab9591abf55c650e5c68513939dd1"
+ },
+ "pinChecked": "KEYFLOWOS fe0e6a6091 (author pin) and origin/main 0894280a1d (moved after the author's fetch; documents.service.ts and documents.controller.ts changed, no other cited path)",
+ "checked": "For 11-9041.01 only: hash; lean_check; the 18 tasks, importances, row numbers, ranks, 8 tool rows, 31 software rows, occupation and relevance rows and the absence of emerging tasks against the pinned CSVs; the 18 missing ratings against the certified research, analysis, design and report precedents (statuses read from the ledgers) and against the certified siblings of 11-9041.00, 11-3051.x, 11-9121.01 and 17-2199.03; the biofuel and research term searches, the onboarding replay, and the Projects, Time tracking, Expense budgets, Fixed assets, Procurement and Suppliers gate ranges; the document-generator, asset-registry, quote, approval, discount and refund cites at fe0e6a6091 and the movement of origin/main to 0894280a1d; roleAccess for the generator; the ENGAGEMENT-RECORD amendment against WORK-LEDGER and every followups file.",
+ "result": "HOLD",
+ "followUpVerdicts": {
+  "FU-ATLAS-ENGAGEMENT-RECORD (L222 amendment)": "HOLD on one fact, otherwise new. Points (1) to (5) are new against the L002 draft and its 20 amendments in lean-L0*/L1*/L2* (searches over every FU entry of the 369 files: experiment 0, research project 0, laboratory notebook 0, pilot plant 0) and against WORK-LEDGER.json on origin/main (106 in_flight, 361 follow_ups, 171 owner_queue: biofuel, biodiesel, experiment, research project 0 rows). Every cited FU id, file and plan item exists (R23-BUSINESS-LEARNING-REGISTERS-DESIGN todo at PROGRAMME-PLAN-001.json:15959-15960; the plan shows 4 'experiment' lines). The O*NET importance of 15568 is wrong (3.71, should be 3.68). No row proposed, as the dossier says."
+ },
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Wrong O*NET importance in followups.json (the FU-ATLAS-ENGAGEMENT-RECORD amendment, which serves this dossier): it says 'importance 4.10, 15567 3.92, 15568 3.71 and 15579 3.58'. Task 15568 ('Prepare biofuels research and development reports...') has IM 3.68 (task_ratings.csv:6129); 3.71 is task 15576 (row 6120). 15574 4.10 (:6075), 15567 3.92 (:6093) and 15579 3.58 (:6147) are right, and the dossier's own coreDuties and ranks say 3.68 correctly.",
+   "fix": "Change 3.71 to 3.68 in followups-r2.json; delta-review the amendment text."
+  },
+  {
+   "severity": "hold",
+   "text": "Certified sibling partials not named with a reason (brief sibling set includes 11-9121 and 11-3051). (a) Rows 15567 (experimental plans) and 15568 (R&D reports) name no row of 11-9121.01. L068 row 15595 (11-9121.01, CL-LEAN-20261212-A083-r1.json, partial: 'Prepare study-related documentation, such as protocol worksheets, procedural manuals, adverse event reports...', rated partial on the generator's SOP type at operations write and a sponsor progress report by Gmail at revenue write) is the same mechanism this dossier lists as context and still rates missing. L068 row 15612 is the only hit of 15567's own stated pattern ('study (protocol|design)') and is not named either. (b) Row 15568 (and 15580) do not name L036 row 1070 (11-9041.00, A051, partial, 'Present and explain proposals, reports, or findings to clients') or L083r2 row 38 (11-3051.00, A098, partial, 'Prepare and maintain production reports or personnel records'), although L209 row 15472 and L174r2 row 20861, the same kind, are named. The missing status can stand (15595 names controlled study documents and a sponsor report; these rows name the plan and the research report themselves), but the departure is not reconciled as the dossier's productGapsNote promises ('the row names it, its batch and ledger, and says why').",
+   "fix": "Add L068 15595 and 15612 to rows 15567 and 15568, L036 1070 and L083r2 38 to 15568 (and 15580 for 1070), each with the reason; no status change expected."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "[trigger minor] Row 15574 describes GenomeExperiment as 'each a hypothesis, an action, a success metric, baseline and target values, a duration and a status' with no 'including'. The model (packages/db/prisma/schema.prisma:1435-1457) also has riskLevel, a result Json and start and end times, so the list is not complete. The conclusion (no laboratory run, condition or sample) holds, but the brief requires 'including' on an incomplete field list.",
+   "fix": "Write 'fields including a hypothesis, ...'."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "[trigger minor] followups.json checkedAgainst says every followups*.json under /home/user/work/lean-L*/ gave '339 files and 973 FU entries among drafts and amendsDrafts'. By script the glob matches 369 files for L001 to L221 (371 with L222 and L223); 339 of them hold at least one FU entry, and the 973 entries come from several list keys, not only drafts and amendsDrafts: rows 327, amendsDrafts 590, amendsFiled 20, amendsL001Drafts 12, amendsL004Drafts 9, amendsL002Drafts 5, amendsL003Drafts 3, amendsEarlierDrafts 2, withdrawn 2, and one each of amendsL006Drafts, amendsL007Drafts, amendsL009Drafts. The totals reproduce, the labels do not (same class as the L219 trigger minor on the 332/361 files).",
+   "fix": "Say '369 files match the glob (L001 to L221), 339 hold at least one FU entry, 973 entries in total, counted over every list key that holds FU-* ids'."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "[trigger minor] Stale on origin/main. The author pinned fe0e6a6091; origin/main is now 0894280a1d (PR #648 'b01/document-approver-identity' and PR #650). documents.service.ts changed: updateStatus now refuses APPROVED without an authenticated actor and stores approvedBy with approvedAt (documents.service.ts, the block that was 499-505 at the pin). The sentence 'approval recording the time and not who approved (documents.service.ts:499-505)' is true at fe0e6a6091 and false on main; documents.controller.ts:21 (HiddenModuleWrites('legal','operations')) is unchanged. No other cited path changed (git diff fe0e6a6091 origin/main lists 8 files; only the two documents files are cited).",
+   "fix": "Say 'at fe0e6a6091' on each such sentence, or reword to 'approval recording who approved and when from 0894280a1d'."
+  },
+  {
+   "severity": "minor",
+   "text": "siblingCheck rows carry a 'search' pattern, but the sibling lists were also read by hand: re-running each stated pattern over the current certified payloads does not return some of the siblings the row names (11-9041.01 rows 15574, 15567, 15580, 15579, 15581, 15564; 33-3012.00 rows 15254, 15255, 2107, 15261, 2112, 2118, 2117). Every named sibling's batch, row, occupation, status and ledger is right (checked by script, 37 and 62 entries, 0 mismatches); only the label 'search: Python re ...' over-claims.",
+   "fix": "Say 'pattern plus siblings read in full' on those rows."
+  },
+  {
+   "severity": "minor",
+   "text": "approvals row 'Price contract research below the usual rate' gives moneyLimit null while its own product text names the product's ceiling (a discount above 20% refused to a non-owner below Max Approval Tier 2). The text is accurate (policy-engine.ts:217, 221; commerce-policy-authority.ts:118; called at commerce.service.ts:1154 and 3395, refund ceiling 500 and Tier 3 at policy-engine.ts:179, 183, enforced at commerce.service.ts:4842 and payments-ops.service.ts:194); only the null field sits oddly beside it.",
+   "fix": "Optional: put 20% (discount, Tier 2) in moneyLimit or say why it is null."
+  },
+  {
+   "severity": "info",
+   "text": "Checked and right: all 18 tasks (task_statements.csv:738-755: 10 Core and 8 Supplemental), every importance and row number, the 'above N' ranks, 8 tool rows and the 31 software rows (software_skills.csv:2200-2230; 18 Hot, 0 In Demand; 21 elements, counts 4/3/3/2/2/2 and 15 singles), occupation_data.csv:37, relevance.csv:37, no emerging task; lean_check LEAN_OK. Statuses: 0 covered, 0 partial, 18 missing, as expected. The research and design rows follow the certified research precedents, whose statuses I read from the ledgers: L169r2 1649, L159 19210, L117r2 10985, L164 1904, L142 19139, L152 6908, L174 333, L167r2 1496 all missing; the five partial research siblings named in 15574 (L014 2780, L127 20908, L049 18926, L094r2 5439, L112 4233) are partial, with reasons. All 124 distinct path:line cites in both dossiers and followups.json exist and are in range at fe0e6a6091; I read the key ones (documents.controller.ts:21 HiddenModuleWrites('legal','operations'); calendar.controller.ts:448-450 bookings write; business-assets.controller.ts:19 content write via HiddenModuleWrites('assets','content'); approval-request.service.ts:15-25; approval.controller.ts:134-135; team/page.tsx:113-114, 126, 582-589, 615; nav-config.ts:250 (every), 279, 282, 338; v1-modules.ts ranges; uploads allow-list without Word; email-editor toolbar; gmail send with no Do Not Contact check; document-taxonomy.ts:206, 224, 235, 268). Term-search counts reproduce exactly on 3,273 .ts/.tsx/.prisma files under apps and packages (biofuel 0, biodiesel 0, biomass 0, feedstock 0, ethanol 0, fermentation 0, laboratory notebook 0, research project 0, pilot plant 0, grant application/proposal/funding 0, R&D 1; document-taxonomy.ts 0 for research, experiment, technical report, laborator). The onboarding replay reproduces (all seven research phrases fall back to Consulting; 'biofuel product development' reaches Retail via 'product'). No law, regulator, licence or body is named without a source; ttNote and licensing are UNVERIFIED; no person named. ownedEvents ['approval.'] has real emitters (approval-request.service.ts:267, 353, 553-559). roleAccess: document generator only under operations write (manager) with settings read as the door; scientists have none of it. LC-D57 counts in no row. Sentences with absolute words (66 found by script, all read; 20+ checked against code or CSV): none false.",
+   "fix": "none"
+  }
+ ]
+}

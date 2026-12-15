@@ -1,0 +1,50 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L222",
+ "reviewerModel": "claude-sonnet-5-5",
+ "reviewRound": 1,
+ "timestampUtc": "2026-12-15T21:25:00Z",
+ "payload": {
+  "file": "LEAN-33-3012.00-L222.json",
+  "sha256": "7368c8a112532e72b3e28bd2e25e94dd3af8f341c4986983ac0e968b49ea2957"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "a40fd9cd56f0c616b5ea5ef2b4a6d72a440ab9591abf55c650e5c68513939dd1"
+ },
+ "pinChecked": "KEYFLOWOS fe0e6a6091 (author pin) and origin/main 0894280a1d (moved after the author's fetch; documents.service.ts and documents.controller.ts changed, no other cited path)",
+ "checked": "For 33-3012.00 only: hash; lean_check; the 27 tasks, importances, row numbers, ranks, 13 software rows, occupation and relevance rows and the emerging task; the 25 missing and 2 partial ratings (2109, 2118) at fe0e6a6091; the L134r2 frame for the twenty custody rows and the L113, L105r2, L150r2 and L170r2 precedents; the certified siblings of 33-1012, 33-9021, 33-9032, 33-3051 and 21-1092 and every partial hit of each row's stated pattern; the custody term searches and onboarding replay; the Incident Report Template, generator, calendar, staff and booking cites; ownedEvents and the calendar_event.* note; approvals against the discount and refund ceilings and Time Off; the PUBLIC-BODY-SCOPE amendment against L033 and its amendments.",
+ "result": "HOLD",
+ "followUpVerdicts": {
+  "FU-ATLAS-PUBLIC-BODY-SCOPE (L222 amendment)": "PASS. New against L033 and its 45 amendments and WORK-LEDGER.json: no entry has 'custody of (detained|persons)', 'escort contract|prisoner (transport|escort)|court custody', 'detention cent' or 'jail'; 'inmate' appears only in L105, 'prisoner' only in L134 (prisoners' property and release). Point (1), private custody and escort contractors, is new. Point (2), onboarding fallbacks for prison, jail, correctional facility, prisoner transport and the 'tent' false match for 'detention centre', is the same kind as L105's point (3) for probation and is declared additive; the phrases and the false match are new (replay reproduces). All O*NET figures in the note are right (15252 4.67, 15253 4.60, 15256 4.55, 15255 4.47, 2117 4.40, 2105 4.12, 2103 4.43, 15257 4.23; software rows 24837, 24834, 24836, 24832). No row proposed."
+ },
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Certified sibling partials not named with a reason, on rows the dossier rates missing. (1) Row 2102 (guard facility entrances to screen visitors) names L010 4542, L014 2775, L113 22949 and L009 20431 but not two other partial hits of its own stated pattern 'visitor': L048r2 row 9427 (31-9094.00, CL-LEAN-20261212-A063-r1.json, partial, 'Receive and screen telephone calls and visitors', kept as contact note or task, 'visitors have no log') and L013 row 2791 (43-6014.00, A028, partial, 'Greet visitors or callers and handle their inquiries or direct them to the appropriate persons'). 9427 is the closest wording to this task in the ledgers. (2) Row 2112 (arrange daily schedules, visits and appointments) names L134r2 574 and L105r2 1625 but not L011 row 837 (43-9061.00, A026, partial, 'Complete work schedules, manage calendars, and arrange appointments'). (3) Row 15260 (counsel inmates and respond to questions, concerns and requests) names L073r2 5215 and L076r2 6920 but not L197r2 row 13174 (53-6061.00, A212, partial, 'Respond to passengers' questions, requests, or complaints', partial on the complaint kept as a contact note). The same defect continues on rows 2108, 2113, 2114 and 15257, where partial hits of the row's own stated pattern are not named (for example L061r3 3318 and L095r2 9519 for 2108; L023 1106 and L044 21401 for 2113; L003 4575 for 2114; L167r2 18323 for 15257). The statuses can stand (the usual reasons apply: a business's own customers, or rated before the rating rule), but the dossier's productGapsNote promises that every departure is named with its reason.",
+   "fix": "Add the siblings above to rows 2102, 2112 and 15260, and either name or state why not for the partial hits of the stated patterns on 2108, 2113, 2114 and 15257; no status change expected."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "[trigger minor] followups.json checkedAgainst says every followups*.json under /home/user/work/lean-L*/ gave '339 files and 973 FU entries among drafts and amendsDrafts'. By script the glob matches 369 files for L001 to L221 (371 with L222 and L223); 339 of them hold at least one FU entry, and the 973 entries come from several list keys, not only drafts and amendsDrafts: rows 327, amendsDrafts 590, amendsFiled 20, amendsL001Drafts 12, amendsL004Drafts 9, amendsL002Drafts 5, amendsL003Drafts 3, amendsEarlierDrafts 2, withdrawn 2, and one each of amendsL006Drafts, amendsL007Drafts, amendsL009Drafts. The totals reproduce, the labels do not (same class as the L219 trigger minor on the 332/361 files).",
+   "fix": "Say '369 files match the glob (L001 to L221), 339 hold at least one FU entry, 973 entries in total, counted over every list key that holds FU-* ids'."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "[trigger minor] Stale on origin/main. The author pinned fe0e6a6091; origin/main is now 0894280a1d (PR #648 'b01/document-approver-identity' and PR #650). documents.service.ts changed: updateStatus now refuses APPROVED without an authenticated actor and stores approvedBy with approvedAt (documents.service.ts, the block that was 499-505 at the pin). The sentence 'approval recording the time and not who approved (documents.service.ts:499-505)' is true at fe0e6a6091 and false on main; documents.controller.ts:21 (HiddenModuleWrites('legal','operations')) is unchanged. No other cited path changed (git diff fe0e6a6091 origin/main lists 8 files; only the two documents files are cited).",
+   "fix": "Say 'at fe0e6a6091' on each such sentence, or reword to 'approval recording who approved and when from 0894280a1d'."
+  },
+  {
+   "severity": "minor",
+   "text": "siblingCheck rows carry a 'search' pattern, but the sibling lists were also read by hand: re-running each stated pattern over the current certified payloads does not return some of the siblings the row names (11-9041.01 rows 15574, 15567, 15580, 15579, 15581, 15564; 33-3012.00 rows 15254, 15255, 2107, 15261, 2112, 2118, 2117). Every named sibling's batch, row, occupation, status and ledger is right (checked by script, 37 and 62 entries, 0 mismatches); only the label 'search: Python re ...' over-claims.",
+   "fix": "Say 'pattern plus siblings read in full' on those rows."
+  },
+  {
+   "severity": "info",
+   "text": "Checked and right: all 27 tasks (task_statements.csv:10568-10594: 21 Core and 6 Supplemental), every importance and row number (task_ratings.csv), the 'above N' ranks, all 13 software rows (software_skills.csv:24832-24844; 8 Hot, 0 In Demand; 10 elements, 4 plus 9 singles), occupation_data.csv:538, relevance.csv:538 and the emerging task (emerging_tasks.csv:211, 'Conduct security checks of the premises.', New, 08/2023); lean_check LEAN_OK. Statuses match the expected counts: 0 covered, 2 partial (2109, 2118), 25 missing. Frame: L134r2 (CL-LEAN-20261212-A149-r1.json) does say the policing and justice acts are 'missing and out of v1's audience' pending the L033 owner question, rows 571, 573, 582 missing, rows 569 and 574 partial, so the twenty custody rows follow the L134r2 frame. Partials at the pin: 2109 rests on the Incident Report Template (document-taxonomy.ts:282 exists), the generator at operations write (documents.controller.ts:21; the supervisor role holds operations write and settings read, the officer does not use it), a calendar event description (calendar.controller.ts:448-450, bookings write, Staff preset bookings write) and a Gmail send at revenue write; keeping the written occurrence report is the duty. 2118 rests on staff members and weekly availability (bookings.controller.ts:539-542, 595-597), a booking with one staff member (:204-207; Booking.staffId schema.prisma:3870; in-app form requires staff, booking-form.tsx:245) and the staff filter on the Bookings page; coordinating officers' shifts is the schedule duty, as L150r2 4082 and L134r2 574. Term-search counts reproduce on 3,273 files (inmate 0, jail 0, correctional 0, detain|detention 0, contraband 0, shakedown 0, commissary 0, visitor log 0, cell block 0, parole 0, prison 1, custod 2, head count 2). The onboarding replay reproduces ('detention centre' reaches Events through 'tent'; prison, jail, correctional facility, prisoner transport, custody services and corrections fall back to Consulting). No prison, corrections, criminal-justice, use-of-force or privacy law or body is named; ttNote and licensing are UNVERIFIED; no detained person or other person is named in any example. approvals: no money limits claimed; the 20% and Tier 2 discount and 500 and Tier 3 refund ceilings are stated right; Time Off is filed at operations write and blocks no bookings (MD-HR-LEAVE-SERVER todo, verified). ownedEvents is empty and the note is accurate (booking.created :1945 and booking.completed :720 emit; calendar_event.* is not matched by /^calendar\\./ at event-emitter-flow-bridge.service.ts:91; no 'visitor.' or 'shift.' emitter). Sentences with absolute words (70 found by script, all read; 20+ checked): none false.",
+   "fix": "none"
+  }
+ ]
+}
