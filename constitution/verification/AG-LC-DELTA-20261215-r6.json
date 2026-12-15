@@ -1,0 +1,65 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-15T17:15:00Z",
+ "repoMainCommit": "3fb99edada93f902bb076efc4760f0cef606dc50",
+ "notes": "Absorbed 2 newly added origin/main .md files landed via PR #641 (1623828da, merged 2026-12-15T16:23:12Z): architecture/rd-atlas/INDEPENDENT-ENGINEERING-ASSESSMENT-v2.0.md (DELTA-00028, ABSORBED) and architecture/rd-atlas/README.md (DELTA-00029, ABSORBED) into C08.18 / C08-r8 with explicit C01.6 truth classes ([IMPLEMENTED]/[PROVEN]/[TARGET]/[EXTERNAL]/[OPEN]), VPS IP redaction for C09/EG-003 privacy hygiene, deduplication verification of architecture/rd-atlas/MASTER-SPECIFICATION-v2.0.md (identical sha256 to DELTA-00026) and the 3 JSON registries, and independent verification of subsequent merged PRs #647 (4c6bc8f81), #646 (3684b6293), #643 (e536aab05), #642 (3259d3c61), and #645 (3fb99edad).",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00028",
+   "path": "architecture/rd-atlas/INDEPENDENT-ENGINEERING-ASSESSMENT-v2.0.md",
+   "prNumber": 641,
+   "mergeCommit": "1623828da31fd1e17081b6475185f7382966b12b",
+   "format": "md",
+   "sha256": "d5b15895d43aea013a2f4749af258d298b39a9126568b13655461f1e57ac6f1a",
+   "bytes": 55313,
+   "sections": [
+    "C08.18"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r8",
+   "chapterCited": true,
+   "privacyClean": true,
+   "redactionsApplied": [
+    "Redacted raw production VPS IP literal in C08.18 synthesis per C09 / LC-D40b EG-003"
+   ]
+  },
+  {
+   "deltaId": "DELTA-00029",
+   "path": "architecture/rd-atlas/README.md",
+   "prNumber": 641,
+   "mergeCommit": "1623828da31fd1e17081b6475185f7382966b12b",
+   "format": "md",
+   "sha256": "6469187197b38d43c31e3ef2a84089317e97364150755cfe096869a79faee15a",
+   "bytes": 1809,
+   "sections": [
+    "C08.18"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r8",
+   "chapterCited": true,
+   "privacyClean": true,
+   "deduplicatedCompanionFiles": {
+    "architecture/rd-atlas/MASTER-SPECIFICATION-v2.0.md": {
+     "sha256": "1c0d68f7e586ab5dd9fd14a4b45a84536ff6e1a8f516d5e6b07f74d0e06ae1f5",
+     "bytes": 89346,
+     "identicalTo": "DELTA-00026"
+    },
+    "architecture/rd-atlas/source-register.json": {
+     "sha256": "26bd1d7616b069b65ae908062fa7ec0662e875fedc9a7b91ec3bda7b1c4608c",
+     "bytes": 10238
+    },
+    "architecture/rd-atlas/data-catalog.json": {
+     "sha256": "dad89ddcc2b511a071bb43c17a4c00065d8ff64ddeac9c7f0c7cb668355f3efc",
+     "bytes": 11263
+    },
+    "architecture/rd-atlas/research-taxonomy.json": {
+     "sha256": "d9e6fe79b9641d7688c8421906286147e19d2c5c3c24e136f18a5db6dde31fb6",
+     "bytes": 14922
+    }
+   }
+  }
+ ]
+}
