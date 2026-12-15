@@ -87,7 +87,7 @@ describe('Constitution Wave 3 — Security, Loop-Drift, MCP, PHI Consent & Web-P
           updatedAt: new Date(),
         }),
       };
-      const writer = new UnifiedMemoryWriterService(aiMemory as any);
+      const writer = new UnifiedMemoryWriterService(aiMemory as never);
 
       // Negative control 1: unconsented clinical diagnosis rejected BEFORE upsert
       await expect(
@@ -125,7 +125,7 @@ describe('Constitution Wave 3 — Security, Loop-Drift, MCP, PHI Consent & Web-P
   describe('RULE-D-361: Web-Learned Knowledge Provenance & Confidence Admission Gate', () => {
     it('blocks SSRF/private hosts, bad schemes, and invalid confidence while admitting valid public https sources', async () => {
       const knowledgeSource = { create: vi.fn().mockResolvedValue({ id: 'ks_ok' }) };
-      const ingestion = new KnowledgeIngestionService({ client: { knowledgeSource } } as any);
+      const ingestion = new KnowledgeIngestionService({ client: { knowledgeSource } } as never);
 
       // Negative controls: SSRF localhost/metadata & javascript: scheme & out-of-range confidence
       await expect(ingestion.ingestUrl('biz_1', 'http://127.0.0.1:8080/admin')).rejects.toThrow(
