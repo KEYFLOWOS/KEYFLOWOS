@@ -1,0 +1,45 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2051.01-L198r2.json",
+  "sha256": "f8cbd5820a768027d0fae8247a7ebb05a5a52d466fb7826a59bbc9387c7b27e2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "8940a59111017ccfcf1cd512432707e424c84d73718190f6c7e1281ccc1ecd81"
+ },
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-15-2051.01-L198-reviewer-sonnet-L198.json",
+   "sha256": "dd68daba8cdd221c4e3ce7b2830b16c011593e88583fab863024ff87de3344d5",
+   "result": "PASS",
+   "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198"
+  }
+ },
+ "result": "PASS",
+ "checked": "BI Analysts r2 delta: scripted diff shows only productGaps product text on 9 rows plus productGapsNote, batch, timing.r2Utc, revision, notes; statuses unchanged, counts 7 partial and 10 missing. Rows 16141/16149/16148 name L032r2 21519 (A047), L048r2 7277 and 7282 (A063), L058r2 16168 (A073) as older partials; the author's L058r2 label is right (payload LEAN-15-1299.09-L058r2; the ledger says L058), my r1 label L058 was the ledger form. Later rows L188r2 7383/7380 (A203), L182r2 3474 (A197) are missing as stated. Row 16134 names L018 11248 (A033) and L026 9687 (A041) partial against L057r2 15198 (A072) and L182r2 3464 missing; all verified. Competitor model exists at schema.prisma:2074-2088 and its only writer is market-strategy.repository.ts:55 (createManyAndReturn, called from genesis-market-strategy.service.ts:63), with the Market module deferred at v1-modules.ts:612; so the rewritten rows 16148 and 16146 are true. All eight Revenue presets listed match revenue-reports-view.tsx:34-43. Version wording (documents.service.ts:260, 424-444; updateSection writes none) holds; reports/page.tsx:477 cite added.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hashes match the coordinator's: r2 payload, followups-r2.json. r1Payload sha256 in revision equals the r1 file hash. lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools. Pin a5c478be0d.",
+   "fix": ""
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json names S3-E5-PACK-SCHEDULE, S3-E5-PACK-CONTRACT-DESIGN and S3-E5-PACK-SIGNOFF. The follow-up is still new (r1 check unchanged).",
+   "fix": ""
+  },
+  {
+   "severity": "note",
+   "text": "Every change maps to revision.changes; nothing else changed.",
+   "fix": ""
+  },
+  {
+   "severity": "note",
+   "text": "Reasons hold: the older partials were rated on figures the Reports page only displays, which the current rule excludes.",
+   "fix": ""
+  }
+ ]
+}

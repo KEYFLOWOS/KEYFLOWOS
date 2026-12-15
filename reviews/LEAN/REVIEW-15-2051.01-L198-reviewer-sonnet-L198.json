@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-2051.01-L198.json",
+  "sha256": "92f11357e9203ad884b9fd38b5bfd8e6cd5e22f669ec1dd0e2ce666e9e29ebdc"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "bc7282bc8140c30289cf1f3978969cda970f91624c79f0236a4c4c8b200c4612"
+ },
+ "result": "PASS",
+ "checked": "Business Intelligence Analysts (15-2051.01): pin a5c478be; hash match; LEAN_OK and LANE_OK; all 17 Core tasks, ratings, software (203 rows, 51 elements, 100 hot, 14 in-demand), description line 145 and titles 1156-1165 against the O*NET CSVs; 10 missing and 7 partial (16150, 16140, 16142, 16143, 16136, 16135, 16137) recounted; 751 cites across both files resolved with about 280 distinct ones read; business intelligence (36 lines in 23 files), data warehouse, report builder, power bi/tableau/looker, scheduled report and competitive/market intelligence term counts reproduced; Reports door and AND semantics, Weekly Financial Briefing (owner, Monday 7am), Report model single writer refused in v1, DocumentInstance no contact field, contacts export 31 columns, SendGmailMessageDto fields; document generator roles hold operations write plus settings read; ownedEvents empty so no emitter needed; no legal or licensing claim; sibling analyst rows from L188r2, L094r2, L182r2, L084r2, L013, L118r2, L142r2, L181r2, L057r2, L016, L191r2 matched.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "lean_check LEAN_OK and lane_check LANE_OK. No wrong O*NET fact, no false product claim, no missing required field, no generator-without-operations-write, no upload list written as complete when it is not.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Analysis rows 16149, 16141 and 16148 (missing) differ from older certified partials L048r2 7277 and 7282, L058r2 16168, L032r2 21519. Those were rated partial because the Reports page displays figures, which the current tier-B rule excludes; the rows follow L188r2 and L182r2 but do not name the older ones.",
+   "fix": "Add one line naming the older partial siblings as pre-rule and superseded."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16134 (missing) differs from L018 11248 and L026 9687 (partial, early batches). It cites the stricter L057r2 and L182r2 instead.",
+   "fix": "Name L018 and L026 as superseded."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 16139 (missing) differs from 'Maintain databases' partials; productGapsNote reconciles this as analyst systems versus business records.",
+   "fix": "Optionally cite the note in the row."
+  },
+  {
+   "severity": "minor",
+   "text": "Revenue Reports preset list (7 of 8; 'Collected vs. Expected' left out) is not written with 'including' in 16150, 16141 and 16145.",
+   "fix": "Add 'including' or list all 8."
+  },
+  {
+   "severity": "minor",
+   "text": "16142 'versions come from generation and AI revision, not hand edits' is true only for section edits (updateSection creates no version). The 16150 AI-insights claim cites only the page subtitle (reports/page.tsx:265); the empty state at :477 also mentions it.",
+   "fix": "Qualify to section edits; add the :477 cite."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up FU-ATLAS-REPORT-DEFINITION-DELIVERY checked for newness: no hit in WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue), in any of the 322 followups*.json under lean-L*, in the atlas research followups, or in PROGRAMME-PLAN (520 packets) for a saved or scheduled report definition. Cited plan lines verified. Verdict: NEW, shape matches follow_ups, no amendsDrafts needed.",
+   "fix": ""
+  }
+ ]
+}

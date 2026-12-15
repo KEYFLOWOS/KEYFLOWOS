@@ -1,0 +1,181 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A213-r1",
+  "ledgerSequence": "A213",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L198",
+  "timestampUtc": "2026-12-15T15:03:01Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L198",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "47-2141.00",
+    "15-2051.01"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "47-2141.00",
+      "title": "Painters, Construction and Maintenance",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L198",
+      "authorBatch": "L198",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-2141.00-L198r2.json",
+        "sha256": "591356c8f535044af57418eff73ba6dd218b695196c859d5e51f2028f3e62752",
+        "bytes": 87645,
+        "driveFileId": "1Sb_MA6Oe0w_zOGjfQVErk0b8C6wZrAu_",
+        "receiptFile": "LEAN-47-2141.00-L198r2-receipt.json",
+        "receiptSha256": "e607f0d3aa8a02bb290129bb72bafd57d7a09e786d3138c8e24005e1f58b035d",
+        "receiptDriveFileId": "1gfTR36fnsi9Ur83vkIxwkm_1fdd1h6np"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-2141.00-L198r2-reviewer-sonnet-L198.json",
+        "sha256": "5b6091d46419978093bcb23320ef121884325fd92ebd965edd52e87ff595e3ba",
+        "branchPath": "reviews/LEAN/REVIEW-47-2141.00-L198r2-reviewer-sonnet-L198.json",
+        "driveFileId": "1oK7ZOT7awd12MRLH5wokqPO8hA0SwIwR",
+        "receiptSha256": "6e7f5ab7210f645da154c97cb9289d50e1a6581db5043200bd1869b10accf75e",
+        "receiptDriveFileId": "1Kr6MHTn4_Z159yeJfXAdAfC2EGzV161E",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.6, research/RP-DOSSIER-PURPOSE/relevance.csv:733), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-47-2141.00-L198.json, sha256 4503b2e6ffaa49b73d85ebed75fd36d06887953b812327b03ab3490b2e1baebe, by author-L198, not certified and not uploaded) passed review first time with minors that were r2 triggers. Why r2: row 11516 (missing) differed from older certified partial siblings (L030r2 2728, L085r2 13288, L090r2 10008, L108r2 13793 and L114r2 23527, from batches before the current rating rule) without naming them; r2 names them with batch, row and ledger, and says why the row follows the later certified L135r2 13884 and L156r2 19407 and the current rating rule (reading or receiving a work order is reading, and only keeping the record counts); the Asset Registry location is corrected to the Business profile's Business Genome tab (More menu, /app/profile?tab=business-genome&section=assets; profile/page.tsx:77; business-genome-tab.tsx:160, 208-210, 217, 385-387) on rows 11523 and 11517; 'nothing linking them' is made true: the bookings share customer, service and site with no field grouping them, backed by a script search of the Booking model (schema.prisma:3858-3899) for group, job, parent, series or project (0 lines). Pin unchanged at KEYFLOWOS a5c478be0d (PR #637 merge); ratings unchanged. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 17 tasks, 15 Core and 2 Supplemental (task_statements.csv:14037-14053). Gaps (from the r2 dossier): 0 covered; 2 partial (11515, 11522); 15 missing (11511, 11516, 11514, 11512, 11523, 11517, 11519, 11513, 11521, 11518, 11525, 11526, 11520, 11524, 11527). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L198 and batch 'L198r2' (the r1 payload declares batch 'L198'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 47-2141.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors that were r2 triggers (row 11516's unnamed older partial siblings; the 'nothing linking them' absolute; the Asset Registry route and preset-list wording) were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer notes on r1, no change asked: the nav-config.ts cite :83 in the dossier is correct (the brief's :82 is not the line holding the NAV-B-HIDE text); the r1 follow-up omitted the adjacent plan packets PACK-SCHEDULE, PACK-CONTRACT-DESIGN and PACK-SIGNOFF (added in followups-r2.json). Reviewer on r2: every change maps to revision.changes, the 11516 reason holds; no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-47-2141.00-L198-reviewer-sonnet-L198.json",
+          "result": "PASS",
+          "sha256": "c652ecdb7b811ec79b7f285c3b8089f68896a3372ddafa991f22528091fe141f",
+          "payloadSha256": "4503b2e6ffaa49b73d85ebed75fd36d06887953b812327b03ab3490b2e1baebe",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198",
+          "branchPath": "reviews/LEAN/REVIEW-47-2141.00-L198-reviewer-sonnet-L198.json",
+          "driveFileId": "1X1fJ_SwxglKIL0dnonriGn8SIemAZlj1",
+          "receiptSha256": "de1bd186499ec100da0b29a5313a6b61a6c979765195ce464a0fb0a44b7b5079",
+          "receiptDriveFileId": "16lElUpfrlmTS6yyvc_x-OVepBOoAtMig",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-2141.00-L198r2-reviewer-sonnet-L198.json",
+          "result": "PASS",
+          "sha256": "5b6091d46419978093bcb23320ef121884325fd92ebd965edd52e87ff595e3ba",
+          "payloadSha256": "591356c8f535044af57418eff73ba6dd218b695196c859d5e51f2028f3e62752"
+        }
+      }
+    },
+    {
+      "id": "15-2051.01",
+      "title": "Business Intelligence Analysts",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L198",
+      "authorBatch": "L198",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-15-2051.01-L198r2.json",
+        "sha256": "f8cbd5820a768027d0fae8247a7ebb05a5a52d466fb7826a59bbc9387c7b27e2",
+        "bytes": 71995,
+        "driveFileId": "1u8BSvSo7MYqnGQBcdUg789ovQxDPqgeE",
+        "receiptFile": "LEAN-15-2051.01-L198r2-receipt.json",
+        "receiptSha256": "fad30cabe252b5e80080e625d4c4fe2f5e64fc23c6c62b0d14ecefe53e97ca8a",
+        "receiptDriveFileId": "1n-SaE-ZHErFHrs6LUV4jmXL0te4mN4qO"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-2051.01-L198r2-reviewer-sonnet-L198.json",
+        "sha256": "a6f6fcffa09131e2401929bf4f897bb54e2ce87155ee6f4d422b2181616f0e25",
+        "branchPath": "reviews/LEAN/REVIEW-15-2051.01-L198r2-reviewer-sonnet-L198.json",
+        "driveFileId": "1zPmIM0DbSIzvI0aeEeqSb6v-Gp0yIARF",
+        "receiptSha256": "f51d86023271c23033b20e04c84847159a4d4638bc199fad1189fa523a90b134",
+        "receiptDriveFileId": "1w9FvC7t65Nsw3KiVE6UzIgKM-Y8dnQ3k",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 48.5, research/RP-DOSSIER-PURPOSE/relevance.csv:145), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-15-2051.01-L198.json, sha256 92f11357e9203ad884b9fd38b5bfd8e6cd5e22f669ec1dd0e2ce666e9e29ebdc, by author-L198, not certified and not uploaded) passed review first time with minors that were r2 triggers. Why r2: rows 16149, 16141 and 16148 (missing) differed from older certified partials (L032r2 21519, L048r2 7277 and 7282, L058r2 16168), which were rated partial because the Reports page displays figures, and row 16134 from L018 11248 and L026 9687, without naming them; r2 names them with ledgers and says why the rows follow the later certified L188r2 7383 and 7380, L182r2 3474, L057r2 15198 and L182r2 3464 and the current tier-B rule. The Revenue Reports preset list now shows all eight presets (adding collected against expected); a hand edit of a document section writes no version (documents.service.ts:450); the AI-insights cite adds reports/page.tsx:477. A false absolute found in r2: rows 16148 and 16146 said there is no record type for outside market data, but a Competitor model exists (schema.prisma:2074-2088), written only by the AI market-strategy generation (market-strategy.repository.ts:32, 55) from the onboarding card or the deferred Market page (v1-modules.ts:612), context only; r2 states this. Pin unchanged at KEYFLOWOS a5c478be0d (PR #637 merge); ratings unchanged. The same reviewer rechecked r2 as a delta (scripted diff r1 vs r2, every changed path maps to a revision.changes entry and nothing else changed; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 17 tasks, all Core (task_statements.csv:2916-2932). Gaps (from the r2 dossier): 0 covered; 7 partial (16150, 16140, 16142, 16143, 16136, 16135, 16137); 10 missing (16139, 16134, 16141, 16144, 16146, 16145, 16149, 16148, 16138, 16147). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L198 and batch 'L198r2' (the r1 payload declares batch 'L198'), recorded as found. The r1 PASS review is kept as priorReview. Not a supersession: 15-2051.01 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 minors that were r2 triggers (unnamed older partial siblings on rows 16149, 16141, 16148 and 16134; the Revenue Reports preset list not complete; the 16142 versions claim; the 16150 AI-insights cite) and the Competitor-model absolute found in r2 were repaired in r2 and stay in the r1 PASS review as backlog.",
+          "Reviewer on r2: every change maps to revision.changes and nothing else changed; the reasons for the older partials hold (they were rated on figures the Reports page only displays); no minor finding on r2."
+        ],
+        "priorReview": {
+          "file": "REVIEW-15-2051.01-L198-reviewer-sonnet-L198.json",
+          "result": "PASS",
+          "sha256": "dd68daba8cdd221c4e3ce7b2830b16c011593e88583fab863024ff87de3344d5",
+          "payloadSha256": "92f11357e9203ad884b9fd38b5bfd8e6cd5e22f669ec1dd0e2ce666e9e29ebdc",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198",
+          "branchPath": "reviews/LEAN/REVIEW-15-2051.01-L198-reviewer-sonnet-L198.json",
+          "driveFileId": "16LbMc4yrBjEerLSu-5wix1Sb_c6OQ5tq",
+          "receiptSha256": "4139740fb2fc910388484f6d5c7430916145dbb5101813e6984249ae8c3c1d78",
+          "receiptDriveFileId": "1DsPmYsr88FFpZVm00fe0lHZSBYwp2Vq6",
+          "note": "r1 PASS with minor notes on the r1 payload; superseded by the r2 delta recheck PASS before certification"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-2051.01-L198r2-reviewer-sonnet-L198.json",
+          "result": "PASS",
+          "sha256": "a6f6fcffa09131e2401929bf4f897bb54e2ce87155ee6f4d422b2181616f0e25",
+          "payloadSha256": "f8cbd5820a768027d0fae8247a7ebb05a5a52d466fb7826a59bbc9387c7b27e2"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L198-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L198; supersedes followups.json)",
+    "sha256": "8940a59111017ccfcf1cd512432707e424c84d73718190f6c7e1281ccc1ecd81",
+    "driveFileId": "1J3k0-ofXvFW27QfkSPc_z4Wba_FJS4Wj",
+    "receiptSha256": "3d57fb8d8da20e01be3228340239656caa0420c1df80106a6f18f8344bb2e046",
+    "receiptDriveFileId": "1gJMSsh3sB9sXA7WNFmpZ0hfbeyMSLas7",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "ONE new draft row (draft only, not filed) and NO amendment: FU-ATLAS-REPORT-DEFINITION-DELIVERY (saved report definitions with documented measures, delivery to chosen recipients on a schedule, and a log of who got what). Both reviews checked it for newness (no hit in WORK-LEDGER, the 322 followups files, the atlas research followups or the programme plan for a saved or scheduled report definition); r2 names the adjacent plan packets S3-E5-PACK-SCHEDULE, S3-E5-PACK-CONTRACT-DESIGN and S3-E5-PACK-SIGNOFF beside ASSEMBLER, RENDER and WEB, and says how the draft differs (any report a member defines over any period, recipients that may include contacts, automatic delivery with a log) and that it should reuse the pack's definitions, rendering and approval. Nothing is filed on KEYFLOWOS main.",
+      "followups-r2.json (authorSession author-L198, batch L198r2) supersedes the r1 followups.json (sha256 bc7282bc8140c30289cf1f3978969cda970f91624c79f0236a4c4c8b200c4612, not uploaded) and is recorded as LEAN-L198-followups.json. Both r2 reviews name followups-r2.json (sha256 8940a59111017ccfcf1cd512432707e424c84d73718190f6c7e1281ccc1ecd81) as followupsPayload; the r1 reviews name the r1 followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified (r2 supersedes them). Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:733, score 48.6, and :145, score 48.5); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads.",
+    "Both are certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 PASS whose minors were r2 triggers; each keeps its r1 PASS as notes.priorReview. All four reviews (two r1 PASS, two r2 PASS) are kept in reviews/LEAN.",
+    "Authors: author-L198 (r1 and r2 payloads and both follow-up files, as each file declares); reviewer reviewer-sonnet-L198 (r1 and r2, claude-sonnet-5-5); recorder recorder-L198 (this session). No session is two of these.",
+    "47-2141.00: 17 tasks (15 Core, 2 Supplemental); 0 covered, 2 partial (11515, 11522), 15 missing; r2 names the older partial siblings of row 11516, corrects the Asset Registry location and makes 'nothing linking them' true, ratings unchanged. 15-2051.01: 17 tasks, all Core; 0 covered, 7 partial (16150, 16140, 16142, 16143, 16136, 16135, 16137), 10 missing; r2 names the older partial siblings of rows 16149, 16141, 16148 and 16134, states the Competitor model (written only by AI generation) on rows 16148 and 16146, and completes the preset list, ratings unchanged.",
+    "ONE new draft follow-up row (FU-ATLAS-REPORT-DEFINITION-DELIVERY), NO amendment, draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 47-2141.00 4503b2e6ffaa49b73d85ebed75fd36d06887953b812327b03ab3490b2e1baebe, 15-2051.01 92f11357e9203ad884b9fd38b5bfd8e6cd5e22f669ec1dd0e2ce666e9e29ebdc; r1 followups.json bc7282bc8140c30289cf1f3978969cda970f91624c79f0236a4c4c8b200c4612. Cites pinned to KEYFLOWOS a5c478be0d (PR #637 merge). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 395,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A212-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 397
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}

@@ -1,0 +1,57 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2141.00-L198.json",
+  "sha256": "4503b2e6ffaa49b73d85ebed75fd36d06887953b812327b03ab3490b2e1baebe"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "bc7282bc8140c30289cf1f3978969cda970f91624c79f0236a4c4c8b200c4612"
+ },
+ "result": "PASS",
+ "checked": "Painters, Construction and Maintenance (47-2141.00): pin a5c478be; hash match; LEAN_OK and LANE_OK; all 17 tasks, types, importance, ratings, software rows (12, 3 PM, 2 Graphics, 4 hot), description, 10 reported titles and the 2 emerging tasks against the O*NET CSVs; 15 missing and 2 partial (11515, 11522) recounted; every cite resolved; painter, scaffold, varnish, caulk, drop cloth, colour code, lead paint, paint(ing|s) and primer term counts reproduced (0/0/0/0/0/0/0/10 lines in 6 files/4 in 1); onboarding matcher replay (painting contractor to trades via contractor, painting and decorating to events via decor, painter fallback to consulting); document generator used only by operations-write owner/estimator roles, Staff role does not use it; ownedEvents booking. and quote. each have a real emitter; no statute, licence or regulated claim; sibling rows from L138r2, L161r2, L045, L176r2, L072, L059r2 matched.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "lean_check LEAN_OK and lane_check LANE_OK. No wrong O*NET fact, no false product claim, no missing required field, no generator-without-operations-write, no ownedEvents prefix without emitter, no upload list written as complete when it is not.",
+   "fix": ""
+  },
+  {
+   "severity": "note",
+   "text": "Departure check: the 15 missing rows agree with certified L138r2 (all missing, incl. scaffold and sanding rows); the two partials agree with L161r2 23477, L045 20760, L176r2 9295, L072 17739.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Row 11516 (missing) departs from older partial siblings L114r2 23527, L085r2 13288, L090r2 10008, L108r2 13793, L030r2 2728. It follows later L156r2 19407 and L135r2 13884 (missing) and names L140r2 9867, but does not name the older partial group. Judged reconciled by the tier-B rule, so not a hold.",
+   "fix": "Name the older partial siblings in the row text as pre-rule batches superseded by L156r2/L135r2."
+  },
+  {
+   "severity": "minor",
+   "text": "'nothing linking them' for a crew's per-member bookings is slightly absolute: the bookings share contact, service and location, only no group field exists.",
+   "fix": "Reword to 'no group field links them'."
+  },
+  {
+   "severity": "minor",
+   "text": "Asset Registry route is worded Settings > Business profile > Business Genome. The real path is the Genome hub quick launcher (/app/profile?tab=business-genome&section=assets).",
+   "fix": "Reword the location to the Genome hub > Asset Registry."
+  },
+  {
+   "severity": "minor",
+   "text": "Brief cites nav-config.ts:82; dossier cites :83, which is the line holding the NAV-B-HIDE text. Dossier is correct.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up FU-ATLAS-REPORT-DEFINITION-DELIVERY checked for newness: no hit in WORK-LEDGER (106 in_flight, 361 follow_ups, 171 owner_queue), in any of the 322 followups*.json under lean-L*, in the atlas research followups, or in PROGRAMME-PLAN (520 packets) for a saved or scheduled report definition. Cited plan lines verified. Verdict: NEW, shape matches follow_ups, no amendsDrafts needed.",
+   "fix": ""
+  },
+  {
+   "severity": "minor",
+   "text": "Follow-up cites ASSEMBLER, RENDER and WEB packets but omits S3-E5-PACK-SCHEDULE, PACK-CONTRACT-DESIGN and PACK-SIGNOFF as adjacent plan items; 'not a saved, scheduled report' is slightly loose.",
+   "fix": "Add the three adjacent packet ids to the follow-up text."
+  }
+ ]
+}

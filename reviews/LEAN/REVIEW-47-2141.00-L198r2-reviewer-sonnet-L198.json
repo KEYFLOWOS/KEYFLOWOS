@@ -1,0 +1,45 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2141.00-L198r2.json",
+  "sha256": "591356c8f535044af57418eff73ba6dd218b695196c859d5e51f2028f3e62752"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "8940a59111017ccfcf1cd512432707e424c84d73718190f6c7e1281ccc1ecd81"
+ },
+ "notes": {
+  "priorReview": {
+   "file": "review/REVIEW-47-2141.00-L198-reviewer-sonnet-L198.json",
+   "sha256": "c652ecdb7b811ec79b7f285c3b8089f68896a3372ddafa991f22528091fe141f",
+   "result": "PASS",
+   "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L198"
+  }
+ },
+ "result": "PASS",
+ "checked": "Painters r2 delta: scripted diff of r2 against r1 changes only productGaps product text (rows with the job fragment, 11516, the two Asset Registry rows), productGapsNote, batch, timing.r2Utc, revision, notes; no status, duty or other field changed. Counts 2 partial and 15 missing. 11516 text names L030r2 2728 (A045), L085r2 13288 (A100), L090r2 10008 (A105), L108r2 13793 (A123), L114r2 23527 (A129) as partial, and L135r2 13884 (A150), L156r2 19407 (A171) as missing: row ids, statuses and task text verified against the certified payloads, ledger numbers verified. Booking model schema.prisma:3858-3899 has no group, job, parent, series or project field (0 lines), so the rewritten 'no field that groups them' is true. Asset Registry: profile/page.tsx:77 genome tab, business-genome-tab.tsx SUB_TABS puts assets in the non-primary More menu, route /app/profile?tab=business-genome&section=assets, panel at :385-387. All verified.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Hashes match the coordinator's: r2 payload, followups-r2.json. r1Payload sha256 in revision equals the r1 file hash. lean_check LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools. Pin a5c478be0d.",
+   "fix": ""
+  },
+  {
+   "severity": "note",
+   "text": "followups-r2.json names S3-E5-PACK-SCHEDULE, S3-E5-PACK-CONTRACT-DESIGN and S3-E5-PACK-SIGNOFF. The follow-up is still new (r1 check unchanged).",
+   "fix": ""
+  },
+  {
+   "severity": "note",
+   "text": "Every change maps to revision.changes; nothing else changed.",
+   "fix": ""
+  },
+  {
+   "severity": "note",
+   "text": "The 11516 reason holds: under the current rule reading or receiving a work order is reading, and only keeping the record counts. Older partials are pre-rule batches.",
+   "fix": ""
+  }
+ ]
+}
