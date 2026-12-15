@@ -230,7 +230,7 @@ async function memoryApp() {
   const savedEnv: Partial<Record<(typeof PATH_ENV)[number], string | undefined>> = {};
   for (const name of PATH_ENV) savedEnv[name] = process.env[name];
   const usage = {
-    trackEmbedding: async (businessId: string, userId: string | undefined, feature: Parameters<AiUsageService['trackEmbedding']>[2], texts: string[], model?: string) => {
+    trackEmbedding: async (businessId: string, userId: string | undefined, feature: Parameters<typeof realUsage.trackEmbedding>[2], texts: string[], model?: string) => {
       if (embeddingPath.current !== 'on') {
         for (const name of PATH_ENV) delete process.env[name];
         if (embeddingPath.current === 'key_disabled') process.env.KEY_DISABLED = '1';
