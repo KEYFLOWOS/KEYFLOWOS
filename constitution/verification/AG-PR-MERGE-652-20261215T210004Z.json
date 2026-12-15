@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T21:00:04Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 652,
+  "prTitle": "feat(b06): CHS 14-step end-to-end proving ground, ITE order gate & BENCHMARK-001 registry",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/652",
+  "baseRefName": "main",
+  "headRefName": "b06/chs-14-step-benchmark-001",
+  "headRefOid": "72cf3cf2846bf2060a3bfdf3b17301c6fc5e9aaf",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
