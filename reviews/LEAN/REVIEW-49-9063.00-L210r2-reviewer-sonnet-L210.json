@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L210",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9063.00-L210r2.json",
+  "sha256": "a21d3992d021d648c294ce1821dac7a186e9f54fbc229418e6f29b238dd3c906"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "854dcd345acd1ff38b39c7fcfd1c22fd9637d98c810d58cd15d43ac9a85dce4e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "The r1 hold (derivedFrom in-progress claim) and the r1 minor (older partial siblings of repair, install and test rows) are fixed; the follow-up cross-reference minor is fixed.",
+   "fix": "None."
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-49-9063.00-L210-reviewer-sonnet-L210.json",
+   "sha256": "1f8e796a805fcd762e2eabbf94f464213771b0da53037db3496ffb24a1ebc31a",
+   "result": "HOLD",
+   "payload": {
+    "file": "LEAN-49-9063.00-L210.json",
+    "sha256": "86639f7d54b58b6215ee989afbafd12427d36cbf85817c464aea41e5b5e36d28"
+   }
+  }
+ },
+ "checked": "Delta recheck of r2 against r1 by script: both dossiers' r1Payload shas equal my r1 payload hashes; every differing path maps to a revision.changes entry and nothing else changed (batch, derivedFrom, named productGaps, timing.r2, revision, notes). derivedFrom now pins atlas-coordination at 19a78c0ebc: that commit exists with 207 CL-LEAN ledgers through A221 (L205 A220, L207 A221 certified; L206, L208, L209 in no ledger, so 'read as uncertified' is true there). lean_check LEAN_OK and lane_check LANE_OK on the r2 file. Every sibling status newly named was read by script from the certified payloads and matches. Counts and ratings unchanged. followups-r2.json: only point (2) of the FU-ATLAS-WORK-ORDER amendment and the batch/revision/notes fields differ; the cross-referenced L064, L082 and L156 amendments exist and hold the several-units shape. 49-9063.00 specifics: ten rows (11865, 11867, 11869, 11870, 11871, 11872, 11873, 11878, 11896, 11898) now name the older certified partial siblings L087r2 3063/3066/23981, L057 14976/14979, L080r2 11637, L088r2 8393, L075r3 23553 and L082r3 8356 (all partial in their certified payloads) with the reason: rated before the rating rule as the brief now applies it, on the booking, notes, stock, quote or invoice around the act, and the row follows the later missing rows (L109 13741, L152r2 13749/13754, L162r2 11727/11732, L188r2 13728, L190r2 17740, L108r2 13788/13794, L109 13737, L114r2 23541, L057 14980, all missing). L079 22581 (partial) is named for the playing row with a defensible distinction. check_review.py is for the older LC-D36 format and was not applicable."
+}

@@ -1,0 +1,52 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L210",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1222.00-L210.json",
+  "sha256": "1d622d470c14ecfde1254f7f2ae9ae311f76e48034e0456fb6e6c0c6c5064aa9"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "92aa9a1427ba543fac3b60405459649ce39fb77474654517d1c9a69ff6575d65"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "derivedFrom says 'batches L205 to L209 are in progress and were read for precedent only'. L205 (ledgers CL-LEAN-20261214-A220) and L207 (A221) are already certified, so the sentence is a certified batch called in progress. It is not pinned to a commit either, so it was false when written.",
+   "fix": "Reword to name the certified batches by ledger id (A220 for L205, A221 for L207) and say any batch not yet in a ledger was read as uncertified, or drop the sentence."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 17179 is rated missing, which matches the expected counts, but the row names only siblings that agree with it and does not name a certified sibling that was rated partial: L125r2 row 17100 (29-1229.02, 'Direct the operations of short stay or specialty units', A140, partial on cover-shift bookings and staff hours) and L100 row 7765 (29-1211.00, 'Manage anesthesiological services', A115, partial); the row names only L174r2 326 (missing) and L187r2 15557 (partial). An unnamed departure from a certified sibling's status.",
+   "fix": "Add a sentence to row 17179 naming that partial sibling and saying why this row differs (rated under the health-data rule / clinical-lab management is a clinical act, or the task names no schedule or record)."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 17180 is rated missing, which matches the expected counts, but the row names only siblings that agree with it and does not name a certified sibling that was rated partial: L104r2 row 17677 (29-2099.08, A119, identical wording, partial: a conference day as a calendar event plus a fee expense); the row names only missing siblings L147r2 18459, L173r2 18016 and L145r2 17529. An unnamed departure from a certified sibling's status.",
+   "fix": "Add a sentence to row 17180 naming that partial sibling and saying why this row differs (the task names no record or schedule, or the earlier rating predates the rating rule)."
+  },
+  {
+   "severity": "hold",
+   "text": "Row 17182 is rated missing, which matches the expected counts, but the row names only siblings that agree with it and does not name a certified sibling that was rated partial: L075r2 row 20120 (29-1215.00 'Train residents', A090, partial) and L100 row 17436 (29-2099.01 'Assist in training', A115, partial). An unnamed departure from a certified sibling's status.",
+   "fix": "Add a sentence to row 17182 naming that partial sibling and saying why this row differs (teaching clinical laboratory practice is a clinical act and no training record is named)."
+  },
+  {
+   "severity": "minor",
+   "text": "followups.json: amendment point (2) (several units per customer) restates the shape already used by L064, L082 and L156. The amendment says so itself ('rather than a second shape'), so it is not a duplicate, only a note.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict PASS. rows is empty and the WORK-LEDGER search reproduces (106 in_flight, 361 follow_ups, 171 owner_queue; 0 hits for patholog, laborator, specimen, autops). The single amendment of FU-ATLAS-WORK-ORDER is new in its tuning-specific fields and is not overlapped by the L204r2 EQUIPMENT-REGISTER amendment. It belongs to the 49-9063 dossier; the 29-1222 dossier proposes no follow-up.",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "timing.finalCheckUtc mentions instrument-dossier wording changes; harmless shared text.",
+   "fix": "None."
+  }
+ ],
+ "checked": "29-1222.00 Physicians, Pathologists. O*NET 31.0 by script: 19 tasks (14 Core, 5 Supplemental), text, type, importance and row numbers 0 mismatches; 102 software rows (81 Medical software, hot 5, in-demand 0); task_ratings 79733-79903, task_statements 9116-9134, occupation_data 455, sample titles 3643-3651; emerging_tasks 0 rows; rank statements reproduce. lean_check LEAN_OK and lane_check LANE_OK. Counts 19 missing / 0 covered / 0 partial match the expected rating (clinical rows always missing, D-395, D-396 (1), LC-D57c, OQ-A2-03). All cited code (about 120 lines read, 182 unique paths, none changed since pin a5c478be0d) matches. Term searches over 3,274 .ts/.tsx/.prisma files reproduce (specimen 0, autops 0, histolog|cytolog 0, laborator 0, patholog 5 lines in 4 files, biops 2 in 1, lab-results 17 in 4). Onboarding matcher replay falls back to Consulting. Programme plan items, OQ-A2-02/03/07 and D-381, D-395, D-396 quotes accurate; the medical board in D-396 (5) is correctly not named. About 70 sibling statuses cited by the author match their certified payloads; I also scanned 6,502 certified gap rows for same-wording siblings and found the three unnamed partial departures above. No unsourced law or regulated claim, no real person or company example, no role uses the document generator without operations write, no ownedEvents prefix without an emitter, no upload list written as complete. 20 absolute-word sentences sampled, all true at the pin. At the time I checked, L208 was not yet in the ledgers I read (A220, A221 only)."
+}

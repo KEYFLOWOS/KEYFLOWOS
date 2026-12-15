@@ -1,0 +1,33 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L210",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-29-1222.00-L210r2.json",
+  "sha256": "36e56a1fb5270969ded780f6f17a4df68baf5af042eb2058ff3e7ecfc694b8b6"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "854dcd345acd1ff38b39c7fcfd1c22fd9637d98c810d58cd15d43ac9a85dce4e"
+ },
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "All r1 holds fixed: the derivedFrom status is pinned and true at 19a78c0ebc; the three partial siblings are named with defensible reasons. 'Row 17179 reason' is sound: no record is named by the task. The minor on follow-up point (2) is fixed by cross-reference.",
+   "fix": "None."
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-29-1222.00-L210-reviewer-sonnet-L210.json",
+   "sha256": "a6a2de4ac70a500131c7d9414aa47d6d833aa56f5110ce47fada3926d3b869c3",
+   "result": "HOLD",
+   "payload": {
+    "file": "LEAN-29-1222.00-L210.json",
+    "sha256": "1d622d470c14ecfde1254f7f2ae9ae311f76e48034e0456fb6e6c0c6c5064aa9"
+   }
+  }
+ },
+ "checked": "Delta recheck of r2 against r1 by script: both dossiers' r1Payload shas equal my r1 payload hashes; every differing path maps to a revision.changes entry and nothing else changed (batch, derivedFrom, named productGaps, timing.r2, revision, notes). derivedFrom now pins atlas-coordination at 19a78c0ebc: that commit exists with 207 CL-LEAN ledgers through A221 (L205 A220, L207 A221 certified; L206, L208, L209 in no ledger, so 'read as uncertified' is true there). lean_check LEAN_OK and lane_check LANE_OK on the r2 file. Every sibling status newly named was read by script from the certified payloads and matches. Counts and ratings unchanged. followups-r2.json: only point (2) of the FU-ATLAS-WORK-ORDER amendment and the batch/revision/notes fields differ; the cross-referenced L064, L082 and L156 amendments exist and hold the several-units shape. 29-1222.00 specifics: rows 17179, 17180, 17182 now name L125r2 17100 and L100 7765 (partial), L104r2 17677 (partial), and L075r2 20120 and L100 17436 (partial), each with a reason under the rating rule: no record named by the task, attending and teaching are missing even with a calendar event (L143r2 13033, L125r2 17101, L123r2 9393, L128r2 24020 all missing), and laboratory teaching is clinical. All named sibling rows statuses verified. The checker check_review.py is for the older LC-D36 review format and was not applicable to this schema."
+}

@@ -1,0 +1,42 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L210",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-49-9063.00-L210.json",
+  "sha256": "86639f7d54b58b6215ee989afbafd12427d36cbf85817c464aea41e5b5e36d28"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "92aa9a1427ba543fac3b60405459649ce39fb77474654517d1c9a69ff6575d65"
+ },
+ "result": "HOLD",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "derivedFrom says 'batches L205 to L209 are in progress and were read for precedent only'. L205 (ledgers CL-LEAN-20261214-A220) and L207 (A221) are already certified, so the sentence is a certified batch called in progress. It is not pinned to a commit either, so it was false when written.",
+   "fix": "Reword to name the certified batches by ledger id (A220 for L205, A221 for L207) and say any batch not yet in a ledger was read as uncertified, or drop the sentence."
+  },
+  {
+   "severity": "minor",
+   "text": "Older certified partial siblings of 'repair or replace parts', 'install' and 'test or calibrate' exist in 49-2011 (row 11637), 49-9011, 49-3052 and 49-9062 (L087/A102 rows 3066 and 23981) and are not named in the matching rows. Rows are missing as required by the rating rule and the expected 24-row count, and these siblings are outside the sibling list the brief names.",
+   "fix": "Optionally add one clause per row naming the older partial siblings and the rating rule that differs."
+  },
+  {
+   "severity": "minor",
+   "text": "Amendment point (2) of FU-ATLAS-WORK-ORDER restates the several-units-per-customer shape of L064, L082 and L156; the amendment says so itself.",
+   "fix": "None needed."
+  },
+  {
+   "severity": "note",
+   "text": "Follow-up verdict PASS. The single amendment (a tuning record per instrument) is new in its tuning-specific fields: pitch standard, temperament, per-note cents readings, pitch raise, voicing and humidity at tuning appear in no earlier draft or amendment. 'tuning' hits only L109 (sound and display systems) and L202 (not drafted). Not overlapped by the L204r2 EQUIPMENT-REGISTER amendment (a vehicle log). Trade-specific typed readings are an accepted precedent (L075, L109, L182).",
+   "fix": "None."
+  },
+  {
+   "severity": "note",
+   "text": "Asset Registry is under the Business Genome More menu (SUB_TABS 'assets' has no primary flag), as the dossier says. The only ownedEvents prefix is booking. and has real emitters (bookings.service.ts:1939, 691, 713, 735, 760); calendar_event. does not match /^calendar\\./ as stated.",
+   "fix": "None."
+  }
+ ],
+ "checked": "49-9063.00 Musical Instrument Repairers and Tuners. O*NET 31.0 by script: 24 tasks (12 Core, 12 Supplemental), text, type, importance and rows 0 mismatches; 10 software rows, all Analytical or scientific software, 0 hot, 0 in-demand; task_ratings 136730-136945, task_statements 15572-15595, occupation_data 814, sample titles 6612-6621; emerging_tasks has one New task at line 301, handled correctly; rank statements reproduce. lean_check LEAN_OK and lane_check LANE_OK. Counts 24 missing / 0 covered / 0 partial match expectation (physical and skilled acts missing). Term searches reproduce (piano 0, musical 0, musician 0, steelpan/panyard 0, luthier|violin|guitar 0, instrument 2 lines in 2 files, music 12 in 7, tun 14 in 9). Onboarding replay: instrument phrases fall to Consulting, 'instrument repair shop' and 'music shop' to Retail via shop, 'piano technician' to Trades via technician. Code claims read: role presets, 30-day expiring reminder in Asset Registry, calendar Mark done, inventory adjustment reasons, plan limits (Free 1 staff and 0 warehouses, Flow 5 and 3), booking form requires staff, 42-day rebook obligation, completion invoicing, flow router prefixes. 49's owner has operations write so document generator use is allowed. Roughly 70 sibling statuses checked; no unsourced law or regulated claim (T&T checklist 'regulatedIndustry' only at trinidad-compliance-rules.ts:60-67), no real person or company example, no upload list written as complete, no truncated strings. At the time I checked, L208 was not yet in the ledgers I read (A220, A221 only)."
+}
