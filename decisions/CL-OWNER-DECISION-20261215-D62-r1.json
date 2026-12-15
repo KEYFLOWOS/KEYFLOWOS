@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.owner-decision.v1",
+ "workerName": "Claude",
+ "timestampUtc": "2026-12-15T23:10:00Z",
+ "recordedBy": "Claude, in a live session with the owner (not by an unattended run)",
+ "decisionId": "CL-OWNER-DECISION-20261215-D62-r1",
+ "alias": "LC-D62",
+ "answers": [],
+ "ownerAnswers": [
+  {"time": "2026-12-15 18:58 America/Port_of_Spain (live)", "question": "Three open questions: (1) should PRs #615/#616 (the LC-D57 engines) count; (2) the LC-D61 product-image correction pass; (3) should that pass also fix the 'reachable today under More' sentence in certified dossiers.", "verbatim": "1.counr them\n2.ensure the user has all standard and convenient capabioity\n3. Recommended"},
+  {"time": "2026-12-15 America/Port_of_Spain (live, follow-up)", "question": "Where should #615/#616 count?", "verbatim": "New and certified (Recommended)"},
+  {"time": "2026-12-15 America/Port_of_Spain (live, follow-up)", "question": "For product images, which do you mean?", "verbatim": "Spec upload, fix text now (Recommended)"}
+ ],
+ "basis": "KEYFLOWOS PR #615 (merge 214ac14b6f) and PR #616 (merge 94f1c71cc8); apps/web/src/hooks/use-app-layout.ts:218-226; decisions/CL-OWNER-DECISION-20261214-D61-r1.json",
+ "decision": {
+  "LC-D62a": "The LC-D57 engines merged in PRs #615/#616 (Non-PHI guard; lot, expiry and unit of measure; recall and maintenance cadence; credentials and commission splits; split payer and dues; industry archetype packs) count in Claude lean dossiers, but only where a v1 page reaches them at the pinned KEYFLOWOS commit: a covered or partial row that cites an engine file must also cite that page (tools/lane_check.py LC_D62_ENGINE_WITHOUT_V1_PAGE). This applies to new dossiers and to certified ones: certified dossiers where an engine changes a rating get one revision whose reason names LC-D62, an independent review and a superseding ledger; the list is scope/CL-RECHECK-D62-ENGINES-r1.json, built after a survey of which engine functions a v1 page reaches.",
+  "LC-D62b": "Users should have the standard, convenient capability of uploading a product image. Claude writes a capability packet (a spec only, no product code; PROTOCOL section 10, LC-D58e) for product-image upload. The LC-D61 correction goes ahead now, so certified dossiers say what v1 does today (an https link only).",
+  "LC-D62c": "The unconditional 'reachable (today) under More' sentence is corrected in the same wording-only pass as LC-D61, run after the batches now in flight are certified: a deferred module is under More only when its dormant flag is on or the business already used the module (use-app-layout.ts:218-226). The list is scope/CL-CORRECTION-D62-MORE-r1.json (238 certified dossiers by the detector). No new Claude payload may make the unconditional claim (tools/lane_check.py LC_D62_MORE_UNCONDITIONAL)."
+ },
+ "enforcement": [
+  "scope/CL-CORRECTION-D62-MORE-r1.json",
+  "scope/CL-RECHECK-D62-ENGINES-r1.json",
+  "scope/CL-PACKET-D62-IMAGE-UPLOAD-r1.json",
+  "tools/lane_check.py",
+  "tests/test_lc_d62.py"
+ ]
+}

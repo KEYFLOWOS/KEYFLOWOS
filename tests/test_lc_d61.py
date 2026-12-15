@@ -37,7 +37,7 @@ class TestLcD61(unittest.TestCase):
         occ = self.scope["occupations"][0]["id"]
         p = payload(occupationId=occ, revision={"reason": "LC-D61: remove the product-image upload claim"})
         self.assertEqual(L.check_payload(self.a, p, {occ}), [])
-        out = sorted(L.certified_ids() - L.d61_ids())[0]
+        out = sorted(L.certified_ids() - L.d61_ids() - L.scope_ids(L.D62_MORE))[0]  # LC-D62c lets an LC-D61 revision also fix the More wording
         q = payload(occupationId=out, revision={"reason": "LC-D61: remove the claim"})
         self.assertTrue(any(x.startswith("LC_D61_NOT_IN_SCOPE") for x in L.check_payload(self.a, q, {out})))
 

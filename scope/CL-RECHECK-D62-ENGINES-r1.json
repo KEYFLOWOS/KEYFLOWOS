@@ -1,0 +1,31 @@
+{
+ "schema": "peopleworks.atlas.correction-scope.v1",
+ "ownerDecision": "LC-D62",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261215-D62-r1.json",
+ "timestampUtc": "2026-12-15T23:10:00Z",
+ "worker": "Claude",
+ "status": "TO_BUILD",
+ "engines": {
+  "mergedIn": {
+   "615": "214ac14b6f",
+   "616": "94f1c71cc8"
+  },
+  "paths": [
+   "packages/shared/src/capabilities/",
+   "apps/server/src/core/capabilities/",
+   "apps/server/src/modules/capabilities/",
+   "apps/web/src/app/app/settings/compliance/"
+  ],
+  "names": [
+   "Non-PHI guard",
+   "lot, expiry and unit of measure (FEFO)",
+   "recall and maintenance cadence",
+   "credentials and commission splits",
+   "split payer and dues",
+   "industry archetype packs"
+  ]
+ },
+ "rule": "An engine counts only where a v1 page reaches it at the pinned KEYFLOWOS commit; the row must cite that page (apps/web/src/app/...) as well as the engine.",
+ "buildStep": "First a survey of which engine functions a v1 page reaches at the pin; then a detector run over the certified payloads for rows those functions could raise. Each listed occupation gets one revision whose reason names LC-D62, reviewed independently, with a superseding ledger.",
+ "occupations": []
+}

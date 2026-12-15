@@ -531,6 +531,18 @@
     "tools/prepush.sh"
    ],
    "note": "LC-D61: product-image upload correction. tools/lane_check.py refuses any Claude lean payload claiming a product-image upload (LC_D61_PRODUCT_IMAGE_UPLOAD) and any LC-D61 revision outside the scope file (LC_D61_NOT_IN_SCOPE). Tests: tests/test_lc_d61.py (CI and prepush)."
+  },
+  "CL-OWNER-DECISION-20261215-D62-r1": {
+   "enforcedBy": [
+    "scope/CL-CORRECTION-D62-MORE-r1.json",
+    "scope/CL-RECHECK-D62-ENGINES-r1.json",
+    "scope/CL-PACKET-D62-IMAGE-UPLOAD-r1.json",
+    "tools/lane_check.py",
+    "tests/test_lc_d62.py",
+    ".github/workflows/atlas-check.yml",
+    "tools/prepush.sh"
+   ],
+   "note": "LC-D62: LC-D57 engines (#615/#616) count only with a v1 page cited (LC_D62_ENGINE_WITHOUT_V1_PAGE); no unconditional 'under More' claim (LC_D62_MORE_UNCONDITIONAL); LC-D62 corrections stay inside the two scope files (LC_D62_NOT_IN_SCOPE); LC-D61 revisions may also fix the More wording. Image-upload capability packet tracked in scope/CL-PACKET-D62-IMAGE-UPLOAD-r1.json. Tests: tests/test_lc_d62.py (CI and prepush)."
   }
  }
 }

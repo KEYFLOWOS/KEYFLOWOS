@@ -9,7 +9,10 @@ is not an O*NET code of relevance.csv; a tier C code scores under the minimum; o
 (scope/V1-SCOPE-EXCLUSIONS.json).
 A payload fails when: it claims a product image is a v1 upload (LC-D61); it is an LC-D61 correction (revision.reason
 names 'LC-D61') for an occupation not in scope/CL-CORRECTION-D61-PRODUCT-IMAGE-r1.json; it is a correction revision (top-level "revision" on an occupation already in
-leanCertifiedIds) whose reason does not name one of Claude's items as 'LC-D55c item (x)'; or it is a new dossier
+leanCertifiedIds) whose reason does not name one of Claude's items as 'LC-D55c item (x)'; it says a gated module is
+reachable under More unconditionally (LC-D62c); it rates a row covered or partial on an LC-D57 engine file without citing a v1
+page (LC-D62a); it is an LC-D62 correction outside scope/CL-CORRECTION-D62-MORE-r1.json and scope/CL-RECHECK-D62-ENGINES-r1.json;
+or it is a new dossier
 (including a review r2/r3 of one not yet certified) for a code that is not in Claude's newDossiers list.
 Prints LANE_OK or LANE_PROBLEMS with one line per problem; exit 0 / 1."""
 import csv, json, os, re, sys
@@ -92,6 +95,55 @@ def product_image_claims(d):
     return out
 
 
+D62_MORE = os.path.join(ROOT, "scope", "CL-CORRECTION-D62-MORE-r1.json")
+D62_ENGINES = os.path.join(ROOT, "scope", "CL-RECHECK-D62-ENGINES-r1.json")
+# LC-D62c (owner 2026-12-15 live): a deferred module is under More only when its dormant flag is on or the business
+# already used it (use-app-layout.ts:218-226); never write that it is reachable under More unconditionally.
+MORE_UNCONDITIONAL = re.compile(r"reachable (?:today )?under More(?! only)", re.I)
+MORE_CONDITION = re.compile(r"only when|dormant|already used", re.I)
+# LC-D62a (owner 2026-12-15 live): the LC-D57 engines of PRs #615/#616 count, but only where a v1 page reaches them.
+ENGINE_PATH = re.compile(r"packages/shared/src/capabilities/|apps/server/src/(?:core|modules)/capabilities/")
+V1_PAGE_PATH = re.compile(r"apps/web/src/app/")
+
+
+def text_claims(d, pattern, unless=None):
+    out = []
+
+    def walk(x, key=""):
+        if key in SKIP_KEYS:
+            return
+        if isinstance(x, dict):
+            for k, v in x.items():
+                walk(v, k)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v, key)
+        elif isinstance(x, str):
+            for s in re.split(r"(?<=[.;])\s+", x):
+                if pattern.search(s) and not (unless and unless.search(s)):
+                    out.append(s.strip()[:160])
+    walk(d)
+    return out
+
+
+def engine_rows_without_page(d):
+    """Covered or partial rows that cite an LC-D57 engine file but no v1 page (LC-D62a)."""
+    out = []
+    for r in d.get("productGaps") or []:
+        if not isinstance(r, dict) or r.get("status") not in ("covered", "partial"):
+            continue
+        t = json.dumps(r)
+        if ENGINE_PATH.search(t) and not V1_PAGE_PATH.search(t):
+            out.append(str(r.get("duty")))
+    return out
+
+
+def scope_ids(path):
+    if not os.path.exists(path):
+        return set()
+    return {o["id"] for o in json.load(open(path)).get("occupations", [])}
+
+
 def d61_ids():
     if not os.path.exists(D61):
         return set()
@@ -107,9 +159,19 @@ def check_payload(a, path, certified=None):
     claims = product_image_claims(d)
     if claims:
         return [f"LC_D61_PRODUCT_IMAGE_UPLOAD: a v1 product image is an https link only (use-products.ts:384-387): {claims[0]}"]
-    if rev and d.get("occupationId") in certified and "LC-D61" in str(rev.get("reason", "")):
-        if d.get("occupationId") not in d61_ids():
-            return [f"LC_D61_NOT_IN_SCOPE {d.get('occupationId')}"]
+    more = text_claims(d, MORE_UNCONDITIONAL, MORE_CONDITION)
+    if more:
+        return [f"LC_D62_MORE_UNCONDITIONAL: under More only when its dormant flag is on or the business already used the module (use-app-layout.ts:218-226): {more[0]}"]
+    eng = engine_rows_without_page(d)
+    if eng:
+        return [f"LC_D62_ENGINE_WITHOUT_V1_PAGE: an LC-D57 engine counts only where a v1 page reaches it; cite the page (row {eng[0]})"]
+    reason = str((rev or {}).get("reason", ""))
+    if rev and d.get("occupationId") in certified and ("LC-D61" in reason or "LC-D62" in reason):
+        occ = d.get("occupationId")
+        if "LC-D61" in reason and occ not in d61_ids() and occ not in scope_ids(D62_MORE):
+            return [f"LC_D61_NOT_IN_SCOPE {occ}"]
+        if "LC-D62" in reason and "LC-D61" not in reason and occ not in scope_ids(D62_MORE) | scope_ids(D62_ENGINES):
+            return [f"LC_D62_NOT_IN_SCOPE {occ}"]
         return []
     # A revision of an already-certified dossier is an LC-D55c correction. A review r2/r3 of a dossier that is not
     # certified yet also carries "revision", but it is still a new dossier and falls to the code rule below.

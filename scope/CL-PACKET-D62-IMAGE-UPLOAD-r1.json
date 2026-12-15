@@ -1,0 +1,10 @@
+{
+ "schema": "peopleworks.atlas.capability-packet-scope.v1",
+ "ownerDecision": "LC-D62",
+ "decisionFile": "decisions/CL-OWNER-DECISION-20261215-D62-r1.json",
+ "worker": "Claude",
+ "packetId": "Claude-RSCH-20261215-P001",
+ "status": "TO_WRITE",
+ "subject": "Product-image upload for v1 products (today the product form takes an https link only and refuses a file: apps/web/src/app/app/commerce/hooks/use-products.ts:384-387)",
+ "rules": ["spec only, no product code (PROTOCOL section 10, LC-D58e)", "reviewed by a worker other than the author", "lives in Drive Claude/ with a receipt and readback, like a dossier batch", "does not change atlas coverage until the product ships it"]
+}
