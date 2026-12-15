@@ -158,19 +158,19 @@ export class ViralConversionLoopService {
     const ruleId =
       input.ruleId ??
       `rule_${input.keyword.trim().toLowerCase().replace(/[^a-z0-9]/g, '_')}_${Date.now()}`;
+    const publicReplies =
+      input.publicReplies && input.publicReplies.length > 0
+        ? Array.from(input.publicReplies)
+        : [
+            'Just sent the details to your DM!',
+            'Check your inbox — sent your instant link!',
+            'Sent it over to your DM right now!',
+          ];
     const rule: CommentTriggerRule = {
       ruleId,
-      businessId,
       postId: input.postId ?? null,
       keyword: input.keyword.trim().toUpperCase(),
-      publicReplies:
-        input.publicReplies && input.publicReplies.length > 0
-          ? [...input.publicReplies]
-          : [
-              'Just sent the details to your DM!',
-              'Check your inbox — sent your instant link!',
-              'Sent it over to your DM right now!',
-            ],
+      publicReplies,
       dmMessageTemplate:
         input.dmMessageTemplate ??
         'Hey {{name}}! Here is your instant booking & TT$ pricing link: {{url}}',
@@ -179,6 +179,7 @@ export class ViralConversionLoopService {
       dna: input.dna ?? null,
       active: input.active ?? true,
       createdAt: new Date().toISOString(),
+      businessId,
     };
 
     const next = [...existing.filter((r) => r.ruleId !== ruleId), rule];

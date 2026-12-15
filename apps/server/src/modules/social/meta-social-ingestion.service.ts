@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { KeyInboxService } from '../key-inbox/key-inbox.service';
 import { EntityResolutionService } from '../../core/connectors/entity-resolution.service';
@@ -68,7 +68,7 @@ export class MetaSocialIngestionService {
     @Inject(PrismaService) private readonly prisma: PrismaService,
     @Inject(KeyInboxService) private readonly keyInbox: KeyInboxService,
     @Inject(EntityResolutionService) private readonly entityResolution: EntityResolutionService,
-    @Optional() @Inject(EventEmitter2) private readonly events?: EventEmitter2,
+    @Inject(EventEmitter2) private readonly events?: EventEmitter2,
   ) {}
 
   async receiveInbound(
