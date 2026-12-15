@@ -6,14 +6,22 @@ import { TrendRadarService } from './trend-radar.service';
 import type { CreativeDna } from '@keyflow/shared';
 
 function createStudioMocks() {
-  const kvStore = new Map<string, any>();
-  const posts = new Map<string, any>();
+  const kvStore = new Map<string, Record<string, unknown>>();
+  const posts = new Map<string, Record<string, unknown>>();
   let seq = 1;
+
+  interface IdemWhereArgs {
+    where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+  }
+  interface IdemUpsertArgs extends IdemWhereArgs {
+    create: Record<string, unknown>;
+    update: Record<string, unknown>;
+  }
 
   const prisma = {
     client: {
       business: {
-        findFirst: vi.fn(async ({ where }: any) => {
+        findFirst: vi.fn(async ({ where }: { where: { id: string } }) => {
           if (where.id === 'biz_clinic') {
             return {
               id: 'biz_clinic',
@@ -38,16 +46,16 @@ function createStudioMocks() {
         findMany: vi.fn(async () => [{ name: 'Keratin Treatment', price: 650 }]),
       },
       socialPost: {
-        findFirst: vi.fn(async ({ where }: any) => posts.get(where.id) ?? null),
+        findFirst: vi.fn(async ({ where }: { where: { id: string } }) => posts.get(where.id) ?? null),
       },
       keyInboxMessage: { findMany: vi.fn(async () => []) },
       seoKeyword: { findMany: vi.fn(async () => []) },
       idempotencyKey: {
-        findUnique: vi.fn(async ({ where }: any) => {
+        findUnique: vi.fn(async ({ where }: IdemWhereArgs) => {
           const key = `${where.businessId_idempotencyKey.businessId}::${where.businessId_idempotencyKey.idempotencyKey}`;
           return kvStore.get(key) ?? null;
         }),
-        upsert: vi.fn(async ({ where, create, update }: any) => {
+        upsert: vi.fn(async ({ where, create, update }: IdemUpsertArgs) => {
           const key = `${where.businessId_idempotencyKey.businessId}::${where.businessId_idempotencyKey.idempotencyKey}`;
           const next = kvStore.has(key) ? { ...kvStore.get(key), ...update } : { ...create };
           kvStore.set(key, next);
@@ -74,11 +82,11 @@ function createStudioMocks() {
     }),
   };
 
-  const bandit = new GrowthBanditService(prisma as any);
-  const trendRadar = new TrendRadarService(prisma as any, bandit);
+  const bandit = new GrowthBanditService(prisma as never);
+  const trendRadar = new TrendRadarService(prisma as never, bandit);
   const service = new ViralMediaPipelineService(
-    prisma as any,
-    social as any,
+    prisma as never,
+    social as never,
     bandit,
     trendRadar,
   );

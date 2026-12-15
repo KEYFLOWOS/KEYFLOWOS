@@ -320,6 +320,7 @@ const MODULE_TABLE: Record<string, { modules: string[]; cite: string[] }> = {
   "/app/change-orders": { modules: ["projects"], cite: ["unscoped:modules/change-orders/change-order.controller.ts#GET businesses/:businessId", "data:modules/change-orders/change-order.service.ts:projects project, the project's id and name on every row"] },
   // Marketing
   "/app/communicate/campaigns": { modules: [], cite: ["unscoped:modules/email-marketing/email-marketing.controller.ts#GET businesses/:businessId/campaigns"] },
+  "/app/marketing/studio": { modules: ["content"], cite: [SRV("marketing/marketing.controller.ts", "GET viral/envelope")] },
   "/app/marketing/lists": { modules: ["content"], cite: [SRV("email-marketing/marketing-sync.controller.ts", "GET businesses/:businessId/lists")] },
   "/app/marketing/case-studies": { modules: ["revenue"], cite: ["unscoped:modules/site/site.controller.ts#GET businesses/:businessId/case-studies", "data:modules/site/case-study.service.ts:revenue recentRevenue, stored in metrics and answered by the list read", "tracked:modules/site/case-study.service.ts:revenue recentRevenue FU-CASE-STUDY-REVENUE pre-existing server exposure, tracked; nav unchanged by orchestrator decision 2026-11-22 under D-100"] },
   "/app/content-ops": { modules: [], cite: ["unscoped:modules/content-ops/content-ops.controller.ts#GET businesses/:businessId/content-requests"] },

@@ -7,8 +7,8 @@ import {
 import { GrowthBanditService } from './growth-bandit.service';
 
 function createRadarMockPrisma() {
-  const kvStore = new Map<string, any>();
-  const businesses: Record<string, any> = {
+  const kvStore = new Map<string, Record<string, unknown>>();
+  const businesses: Record<string, Record<string, unknown>> = {
     biz_hvac_tt: {
       id: 'biz_hvac_tt',
       name: 'Island Cool HVAC',
@@ -104,16 +104,24 @@ function createRadarMockPrisma() {
     },
   ];
 
+  interface IdemWhereArgs {
+    where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+  }
+  interface IdemUpsertArgs extends IdemWhereArgs {
+    create: Record<string, unknown>;
+    update: Record<string, unknown>;
+  }
+
   return {
     client: {
       business: {
-        findFirst: vi.fn(async ({ where }: any) => businesses[where.id] ?? null),
+        findFirst: vi.fn(async ({ where }: { where: { id: string } }) => businesses[where.id] ?? null),
       },
       service: {
-        findMany: vi.fn(async ({ where }: any) => services[where.businessId] ?? []),
+        findMany: vi.fn(async ({ where }: { where: { businessId: string } }) => services[where.businessId] ?? []),
       },
       keyInboxMessage: {
-        findMany: vi.fn(async ({ where }: any) =>
+        findMany: vi.fn(async ({ where }: { where: { businessId: string; direction: string } }) =>
           inboxMessages.filter(
             (m) =>
               m.businessId === where.businessId &&
@@ -122,16 +130,16 @@ function createRadarMockPrisma() {
         ),
       },
       seoKeyword: {
-        findMany: vi.fn(async ({ where }: any) =>
+        findMany: vi.fn(async ({ where }: { where: { businessId: string } }) =>
           seoKeywords.filter((k) => k.businessId === where.businessId),
         ),
       },
       idempotencyKey: {
-        findUnique: vi.fn(async ({ where }: any) => {
+        findUnique: vi.fn(async ({ where }: IdemWhereArgs) => {
           const key = `${where.businessId_idempotencyKey.businessId}::${where.businessId_idempotencyKey.idempotencyKey}`;
           return kvStore.get(key) ?? null;
         }),
-        upsert: vi.fn(async ({ where, create, update }: any) => {
+        upsert: vi.fn(async ({ where, create, update }: IdemUpsertArgs) => {
           const key = `${where.businessId_idempotencyKey.businessId}::${where.businessId_idempotencyKey.idempotencyKey}`;
           const next = kvStore.has(key) ? { ...kvStore.get(key), ...update } : { ...create };
           kvStore.set(key, next);
@@ -159,8 +167,8 @@ describe('M-Wave 3 — TrendRadarService & Daily 3-Prompt Phone Generator', () =
 
   it('ingests tenant WhatsApp FAQs + SEO GSC + T&T payday signals with zero cross-tenant leakage and rejects off-brand noise', async () => {
     const prisma = createRadarMockPrisma();
-    const bandit = new GrowthBanditService(prisma as any);
-    const radar = new TrendRadarService(prisma as any, bandit);
+    const bandit = new GrowthBanditService(prisma as never);
+    const radar = new TrendRadarService(prisma as never, bandit);
 
     const res = await radar.scanTrendRadar('biz_hvac_tt', {
       now: new Date('2026-12-15T14:00:00Z'), // T&T Payday + Christmas window
@@ -199,8 +207,8 @@ describe('M-Wave 3 — TrendRadarService & Daily 3-Prompt Phone Generator', () =
 
   it('generates 3 deterministic daily phone capture prompts anchored to verified TTD catalog pricing', async () => {
     const prisma = createRadarMockPrisma();
-    const bandit = new GrowthBanditService(prisma as any);
-    const radar = new TrendRadarService(prisma as any, bandit);
+    const bandit = new GrowthBanditService(prisma as never);
+    const radar = new TrendRadarService(prisma as never, bandit);
 
     const run1 = await radar.generateDailyPhonePrompts('biz_hvac_tt', {
       now: new Date('2026-12-15T14:00:00Z'),

@@ -1925,9 +1925,17 @@ Every other route is applied (above).
 
 | route | verb | path | disposition | reason |
 | --- | --- | --- | --- | --- |
+| `MarketingController.approveMarketingEnvelope` | POST | `/marketing/businesses/:businessId/viral/envelope/approve` | applied | `content:write` (M-Wave 4: gated by class-level @HiddenModuleWrites('marketing', 'content')) |
+| `MarketingController.attachCreativeDna` | POST | `/marketing/businesses/:businessId/viral/posts/:postId/dna` | applied | `content:write` (M-Wave 2: gated by class-level @HiddenModuleWrites('marketing', 'content')) |
 | `MarketingController.createCampaign` | POST | `/marketing/businesses/:businessId/campaigns` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('marketing', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write) |
 | `MarketingController.deleteCampaign` | DELETE | `/marketing/businesses/:businessId/campaigns/:id` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('marketing', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write) |
+| `MarketingController.evaluateExternalTrends` | POST | `/marketing/businesses/:businessId/viral/trends/evaluate` | applied | `content:write` (M-Wave 3: gated by class-level @HiddenModuleWrites('marketing', 'content')) |
+| `MarketingController.prepareStudioMedia` | POST | `/marketing/businesses/:businessId/viral/studio/prepare-media` | applied | `content:write` (M-Wave 4: gated by class-level @HiddenModuleWrites('marketing', 'content')) |
+| `MarketingController.selectBanditArm` | POST | `/marketing/businesses/:businessId/viral/bandit/select` | applied | `content:write` (M-Wave 2: gated by class-level @HiddenModuleWrites('marketing', 'content')) |
+| `MarketingController.submitStudioCapture` | POST | `/marketing/businesses/:businessId/viral/studio/submit` | applied | `content:write` (M-Wave 4: gated by class-level @HiddenModuleWrites('marketing', 'content')) |
+| `MarketingController.syncBanditFeedback` | POST | `/marketing/businesses/:businessId/viral/feedback/sync` | applied | `content:write` (M-Wave 2: gated by class-level @HiddenModuleWrites('marketing', 'content')) |
 | `MarketingController.updateCampaign` | PATCH | `/marketing/businesses/:businessId/campaigns/:id` | applied | `content:write` (SWP-CENSUS-HIDDEN, D-152: @HiddenModuleWrites('marketing', 'content') on the class gates every member write of this hidden module; was open: follow-up SWEEP-CENSUS: content write) |
+| `MarketingController.verifyMarketingEnvelope` | POST | `/marketing/businesses/:businessId/viral/envelope/verify` | applied | `content:write` (M-Wave 4: gated by class-level @HiddenModuleWrites('marketing', 'content')) |
 
 ### MarketplaceController (`marketplace/marketplace.controller.ts`)
 

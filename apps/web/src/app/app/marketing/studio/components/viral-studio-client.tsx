@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -156,13 +157,20 @@ export function ViralStudioClient() {
   }, []);
 
   useEffect(() => {
-    const id = getStoredBusinessId();
-    setBusinessId(id);
-    if (id) {
-      void loadStudioData(id);
-    } else {
-      setLoading(false);
-    }
+    let cancelled = false;
+    void Promise.resolve().then(async () => {
+      if (cancelled) return;
+      const id = getStoredBusinessId();
+      setBusinessId(id);
+      if (id) {
+        await loadStudioData(id);
+      } else {
+        setLoading(false);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [loadStudioData]);
 
   const handleSelectPrompt = (prompt: DailyPromptCard) => {
@@ -473,10 +481,12 @@ export function ViralStudioClient() {
 
             <div className="relative w-44 aspect-[9/16] rounded-2xl border-2 border-border bg-gradient-to-b from-slate-900 to-slate-950 overflow-hidden shadow-inner">
               {capturedPreviewUrl && (
-                <img
+                <Image
                   src={capturedPreviewUrl}
                   alt="Captured frame preview"
-                  className="absolute inset-0 w-full h-full object-cover opacity-70"
+                  fill
+                  unoptimized
+                  className="object-cover opacity-70"
                 />
               )}
               {/* Top danger zone */}
@@ -661,7 +671,7 @@ export function ViralStudioClient() {
       </main>
 
       {/* Thumb-Reach Sticky Mobile Approval Bar */}
-      <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-border/40 bg-background/95 backdrop-blur px-4 py-3">
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-border/40 bg-background/95 backdrop-blur px-4 py-3">
         <div className="mx-auto max-w-5xl flex items-center justify-between gap-2">
           <button
             type="button"

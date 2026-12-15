@@ -38,7 +38,7 @@ describe('Constitution Wave 5a — Deep Caller Wiring Across NestJS Services', (
   });
 
   describe('2. AgentStateMachineService (RULE-C01-LC-020, C01-LC-014, C01-LC-016, C01-LC-019)', () => {
-    const asm = new AgentStateMachineService({} as any, { emit: vi.fn() } as any);
+    const asm = new AgentStateMachineService({} as never, { emit: vi.fn() } as never);
 
     it('enforces Hierarchical Plan Clearance, 6-field PrincipalLineage, ordered 7-gate Action Law, and KEY Loop FSM', () => {
       const envelope = runtime.signPlanClearance({
@@ -133,13 +133,13 @@ describe('Constitution Wave 5a — Deep Caller Wiring Across NestJS Services', (
 
   describe('3. AgentTriggerService (RULE-D-380 Settings Drift & RULE-D-385 Approver-Departure Preservation)', () => {
     const triggerSvc = new AgentTriggerService(
-      {} as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      {} as any,
-      {} as any,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
+      {} as never,
     );
 
     it('preserves approval when approver leaves business (D-385) and invalidates immediately on settings drift (D-380)', () => {
@@ -180,8 +180,9 @@ describe('Constitution Wave 5a — Deep Caller Wiring Across NestJS Services', (
 
   describe('4. WebhookDispatcherService (RULE-D-83 Host-Only Sanitized Logs)', () => {
     it('projects sanitized delivery logs with host + webhookId only (zero raw URL or query token leak)', () => {
-      const dispatcher = new WebhookDispatcherService({} as any);
-      (dispatcher as any).deliveryLogs.push({
+      const dispatcher = new WebhookDispatcherService({} as never);
+      const internalLogs = (dispatcher as unknown as { deliveryLogs: Array<Record<string, unknown>> }).deliveryLogs;
+      internalLogs.push({
         id: 'del_1',
         webhookId: 'wh_1',
         businessId: 'biz_tt',
@@ -206,19 +207,29 @@ describe('Constitution Wave 5a — Deep Caller Wiring Across NestJS Services', (
 
   describe('5. Durable Postgres ConflictLedger (RULE-C01-LC-025) & Intelligence-Before-Autonomy (RULE-C01-LC-011)', () => {
     it('persists OPEN conflict durably via IdempotencyKey across restarts', async () => {
-      const rows = new Map<string, any>();
+      interface StoredIdemRow {
+        businessId?: string;
+        idempotencyKey?: string;
+        status?: string;
+        response?: unknown;
+        error?: string | null;
+      }
+      interface IdemWhere {
+        where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+      }
+      const rows = new Map<string, StoredIdemRow>();
       const client = {
         idempotencyKey: {
-          findUnique: vi.fn().mockImplementation(async ({ where }: any) => {
+          findUnique: vi.fn().mockImplementation(async ({ where }: IdemWhere) => {
             const k = `${where.businessId_idempotencyKey.businessId}:${where.businessId_idempotencyKey.idempotencyKey}`;
             return rows.get(k) ?? null;
           }),
-          create: vi.fn().mockImplementation(async ({ data }: any) => {
+          create: vi.fn().mockImplementation(async ({ data }: { data: StoredIdemRow }) => {
             const k = `${data.businessId}:${data.idempotencyKey}`;
             rows.set(k, { ...data, response: null, error: null });
             return data;
           }),
-          update: vi.fn().mockImplementation(async ({ where, data }: any) => {
+          update: vi.fn().mockImplementation(async ({ where, data }: IdemWhere & { data: StoredIdemRow }) => {
             const k = `${where.businessId_idempotencyKey.businessId}:${where.businessId_idempotencyKey.idempotencyKey}`;
             const prev = rows.get(k) ?? {};
             rows.set(k, { ...prev, ...data });
@@ -245,8 +256,8 @@ describe('Constitution Wave 5a — Deep Caller Wiring Across NestJS Services', (
       });
       expect(second.status).toBe('CONFLICT_RECORDED');
       const storedRow = rows.get('biz_tt:conflict-ledger:billing.currency');
-      expect(storedRow.status).toBe('pending');
-      expect(storedRow.error).toMatch(/^OPEN_CONFLICT:/);
+      expect(storedRow?.status).toBe('pending');
+      expect(storedRow?.error).toMatch(/^OPEN_CONFLICT:/);
     });
 
     it('blocks autonomy tier expansion without independent verification evidence and human approval (RULE-C01-LC-011)', () => {
