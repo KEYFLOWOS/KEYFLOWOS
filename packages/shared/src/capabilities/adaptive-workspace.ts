@@ -143,7 +143,7 @@ export const OPERATIONAL_NEED_CATALOG: readonly OperationalNeedSpec[] = Object.f
     description: 'Track annual membership dues renewals, good-standing status, and member events.',
     href: '/app/events',
     actionLabel: 'Open Membership',
-    keywords: ['association', 'dues', 'member standing', 'members', 'society', 'oncology', 'hematology', 'caoh', 'conference', 'tuition', 'school'],
+    keywords: ['association', 'dues', 'member standing', 'members', 'society', 'oncology', 'hematology', 'conference', 'tuition', 'school'],
   },
   {
     id: 'double_entry_accounting',
@@ -261,11 +261,11 @@ export const PACK_DEFAULT_NEEDS: Readonly<Record<string, readonly OperationalNee
 
 const ARCHETYPE_DETECTION_RULES: ReadonlyArray<{ packId: string; cues: readonly string[] }> = [
   { packId: 'audiology_practice_non_phi', cues: ['hearing', 'audiology', 'audiologist', 'ite', 'hearing aid', 'ear'] },
-  { packId: 'medical_distribution', cues: ['medical supply', 'medical equipment', 'biomedical', 'hospital supply', 'med domain'] },
+  { packId: 'medical_distribution', cues: ['medical supply', 'medical equipment', 'biomedical', 'hospital supply', 'medical distributor'] },
   { packId: 'clinic_operations_non_phi', cues: ['clinic', 'doctor', 'physician', 'dental', 'practice', 'patient', 'front desk'] },
   { packId: 'hvac_field_service', cues: ['hvac', 'air condition', 'chiller', 'compressor', 'coil', 'mechanical', 'refrigeration'] },
   { packId: 'salon_studio', cues: ['salon', 'hair', 'stylist', 'beauty', 'barber', 'spa', 'nails'] },
-  { packId: 'professional_association', cues: ['association', 'oncology', 'hematology', 'society', 'membership dues', 'caoh'] },
+  { packId: 'professional_association', cues: ['association', 'oncology', 'hematology', 'society', 'membership dues', 'medical society'] },
   { packId: 'grocery_retail', cues: ['grocery', 'supermarket', 'perishable', 'produce', 'food store'] },
   { packId: 'hardware_retail', cues: ['hardware', 'lumber', 'building supply', 'plumbing supply', 'tools store'] },
   { packId: 'school_academy', cues: ['school', 'academy', 'tuition', 'students', 'training institute'] },
