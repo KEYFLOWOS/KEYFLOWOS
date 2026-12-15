@@ -308,6 +308,15 @@ export function keyDisabled(): boolean {
 }
 
 /**
+ * U05 — Deterministic-Only / Zero-LLM Egress Switch: LLM_DISABLED.
+ * Distinct from KEY_DISABLED so deterministic operations and non-LLM workflows
+ * can be independently verified with outbound LLM model dispatch disabled.
+ */
+export function llmDisabled(): boolean {
+  return envFlagOn(process.env.LLM_DISABLED);
+}
+
+/**
  * Spacecraft Safe Mode (L4-P5 / LC-D56 Lens 4): KEY_SAFE_MODE.
  * When active, KeyActionBoundaryService holds autonomous Tier >= 2 writes
  * (fail-closed SAFE_MODE_ACTIVE) while keeping authentication, read APIs,

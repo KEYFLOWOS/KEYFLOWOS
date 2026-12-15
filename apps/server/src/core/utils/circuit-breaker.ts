@@ -1,17 +1,18 @@
 /**
- * Lightweight circuit breaker for external API calls.
+ * Consolidated Circuit Breaker adapter backed by canonical Engine E09 (`@keyflow/shared`).
  *
- * States:
- *   CLOSED  – requests pass through normally.
- *   OPEN    – after {failureThreshold} failures in {windowMs}, rejects fast.
- *   HALF_OPEN – after {resetTimeoutMs}, allows 1 probe request.
- *
- * Usage:
- *   const cb = new CircuitBreaker('openai', { failureThreshold: 5, resetTimeoutMs: 30000 });
- *   const result = await cb.execute(() => openai.chat.completions.create(params));
+ * Retains the existing `new CircuitBreaker(name, options)` and `CircuitBreakerError`
+ * API used by `ModelGatewayService` and `ResilientEmitterService` while delegating
+ * state-machine transitions (`CLOSED -> OPEN -> HALF_OPEN -> CLOSED`) to the single
+ * shared Engine E09 `CircuitBreaker` kernel (eliminating duplicate breaker logic).
  */
+import {
+  CircuitBreaker as SharedE09CircuitBreaker,
+  CircuitOpenError,
+  type CircuitState,
+} from '@keyflow/shared';
 
-export type CircuitState = 'CLOSED' | 'OPEN' | 'HALF_OPEN';
+export type { CircuitState };
 
 export interface CircuitBreakerOptions {
   /** Failures within window to trip the breaker (default 5) */
@@ -24,82 +25,42 @@ export interface CircuitBreakerOptions {
 
 export class CircuitBreaker {
   readonly name: string;
-  private readonly failureThreshold: number;
-  private readonly windowMs: number;
-  private readonly resetTimeoutMs: number;
-
-  private state: CircuitState = 'CLOSED';
-  private failures: number[] = []; // timestamps
-  private nextAttempt = 0;
+  private readonly inner: SharedE09CircuitBreaker;
   private halfOpenPending = false;
 
   constructor(name: string, options: CircuitBreakerOptions = {}) {
     this.name = name;
-    this.failureThreshold = options.failureThreshold ?? 5;
-    this.windowMs = options.windowMs ?? 60_000;
-    this.resetTimeoutMs = options.resetTimeoutMs ?? 30_000;
+    this.inner = new SharedE09CircuitBreaker({
+      name,
+      failureThreshold: options.failureThreshold ?? 5,
+      cooldownMs: options.resetTimeoutMs ?? 30_000,
+      halfOpenSuccessThreshold: 1,
+    });
   }
 
   getState(): CircuitState {
-    return this.state;
+    return this.inner.getState();
   }
 
   async execute<T>(fn: () => Promise<T>): Promise<T> {
-    if (this.state === 'OPEN') {
-      if (Date.now() < this.nextAttempt) {
-        throw new CircuitBreakerError(
-          `Circuit breaker '${this.name}' is OPEN`,
-          this.name,
-        );
-      }
-      this.state = 'HALF_OPEN';
-      this.halfOpenPending = false;
-    }
-
-    if (this.state === 'HALF_OPEN' && this.halfOpenPending) {
+    const current = this.inner.getState();
+    if (current === 'HALF_OPEN' && this.halfOpenPending) {
       throw new CircuitBreakerError(
         `Circuit breaker '${this.name}' is HALF_OPEN with pending probe`,
         this.name,
       );
     }
-
-    if (this.state === 'HALF_OPEN') {
-      this.halfOpenPending = true;
-    }
-
+    const tookProbe = current === 'HALF_OPEN';
+    if (tookProbe) this.halfOpenPending = true;
     try {
-      const result = await fn();
-      this.onSuccess();
-      return result;
-    } catch (err: any) {
-      this.onFailure();
+      return await this.inner.execute(fn);
+    } catch (err: unknown) {
+      if (err instanceof CircuitOpenError) {
+        throw new CircuitBreakerError(`Circuit breaker '${this.name}' is OPEN`, this.name);
+      }
       throw err;
-    }
-  }
-
-  private onSuccess(): void {
-    if (this.state === 'HALF_OPEN') {
-      this.state = 'CLOSED';
-      this.failures = [];
-      this.halfOpenPending = false;
-    }
-  }
-
-  private onFailure(): void {
-    const now = Date.now();
-    this.failures.push(now);
-    this.failures = this.failures.filter((t) => now - t <= this.windowMs);
-
-    if (this.state === 'HALF_OPEN') {
-      this.state = 'OPEN';
-      this.nextAttempt = now + this.resetTimeoutMs;
-      this.halfOpenPending = false;
-      return;
-    }
-
-    if (this.failures.length >= this.failureThreshold) {
-      this.state = 'OPEN';
-      this.nextAttempt = now + this.resetTimeoutMs;
+    } finally {
+      if (tookProbe) this.halfOpenPending = false;
     }
   }
 }

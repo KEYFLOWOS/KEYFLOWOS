@@ -17,7 +17,7 @@ import {
   ProviderHttpError,
   type ProviderFailureClass,
 } from './provider-failure-class';
-import { keyDisabled } from '../../core/config/env';
+import { keyDisabled, llmDisabled } from '../../core/config/env';
 import {
   MODEL_LIFECYCLE_CATALOG,
   MODEL_LIFECYCLE_CATALOG_TOKEN,
@@ -25,6 +25,7 @@ import {
   type ModelLifecycleEntry,
 } from './model-lifecycle-catalog';
 import { assertMechanismSelection } from '@keyflow/shared';
+import { assertOperationLlmEligible } from './llm-mechanism-registry';
 import {
   MeteredAiGatewayFacade,
   type AiCreditMeterPort,
@@ -100,6 +101,8 @@ export interface GatewayRequest {
   model?: string;
   /** Response format hint (e.g. json_object) */
   responseFormat?: { type: string };
+  /** U05 / LC-D40a: Authoritative operation/feature identifier checked against DETERMINISTIC_ONLY_OPERATIONS. */
+  operationId?: string;
   /** LC-D40a: Optional explicit deterministic-first escalation justification (>= 20 chars). */
   llmJustification?: string;
   expectedContract?: ContractType;
@@ -889,10 +892,17 @@ export class ModelGatewayService {
     // V1-24 (D-17): KEY_DISABLED refuses before anything is read or called.
     if (keyDisabled()) throw this.keyDisabledRefusal();
 
-    // LC-D40a: if caller passes llmJustification, validate strictly via constitution.ts
-    if (request.llmJustification !== undefined) {
-      assertMechanismSelection('MECH:M11', request.llmJustification);
+    // U05: LLM_DISABLED refuses outbound LLM dispatch independently of KEY_DISABLED.
+    if (llmDisabled()) {
+      throw new ServiceUnavailableException({
+        code: 'LLM_DISABLED',
+        message: 'Outbound LLM dispatch is disabled (LLM_DISABLED=1). Deterministic engines remain active.',
+      });
     }
+
+    // U05 / LC-D40a: prohibit DETERMINISTIC_ONLY operationIds unconditionally and
+    // enforce assertMechanismSelection when justification is provided.
+    assertOperationLlmEligible(request.operationId, request.llmJustification);
 
     if (!this.routingTableLoaded) {
       await this.loadRoutingConfig();

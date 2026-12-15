@@ -393,6 +393,7 @@ export class AiUsageService {
 
       const response = await this.gateway.complete({
         businessId,
+        operationId: feature,
         taskCategory,
         messages: gatewayMessages,
         maxTokens,
@@ -805,6 +806,7 @@ export class AiUsageService {
     try {
       const response = await this.gateway.complete({
         ...request,
+        operationId: request.operationId ?? feature,
         businessId,
         taskCategory,
       });
