@@ -85,6 +85,7 @@ import { RoleEngineService } from './role-engine.service';
 import { UnifiedInboxService } from './unified-inbox.service';
 import { JourneyOrchestratorService } from './journey-orchestrator.service';
 import { MorningBriefingService } from './morning-briefing.service';
+import { EveningSweepService } from './evening-sweep.service';
 import { GoalTrackerService } from './goal-tracker.service';
 import { WorkloadAggregatorService } from './workload-aggregator.service';
 import { TaskPrioritizerService } from './task-prioritizer.service';
@@ -155,6 +156,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     UnifiedInboxService,
     JourneyOrchestratorService,
     MorningBriefingService,
+    EveningSweepService,
     GoalTrackerService,
     WorkloadAggregatorService,
     TaskPrioritizerService,
@@ -213,6 +215,7 @@ import { AiApprovalsService } from './ai-approvals.service';
     UnifiedInboxService,
     JourneyOrchestratorService,
     MorningBriefingService,
+    EveningSweepService,
     GoalTrackerService,
     WorkloadAggregatorService,
     TaskPrioritizerService,
