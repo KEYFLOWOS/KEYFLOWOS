@@ -67,7 +67,7 @@ function makeGateway(): ModelGatewayService {
     },
   } as never;
   const gateway = new ModelGatewayService(prisma, undefined as never, undefined as never);
-  (gateway as never).routingTableLoaded = true;
+  (gateway as unknown as { routingTableLoaded: boolean }).routingTableLoaded = true;
   return gateway;
 }
 
@@ -732,7 +732,8 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
   it('ADV-27: under ALL_MODEL_EGRESS_DISABLED=1 and LLM_DISABLED=1, all 6 de-LLM conversions execute deterministically with 0 egress attempts', async () => {
     process.env.LLM_DISABLED = '1';
     process.env.ALL_MODEL_EGRESS_DISABLED = '1';
-    const failAi = { callAi: vi.fn().mockRejectedValue(new Error('MUST NOT CALL AI')) } as never;
+    const callAiSpy = vi.fn().mockRejectedValue(new Error('MUST NOT CALL AI'));
+    const failAi = { callAi: callAiSpy } as never;
     const dbMock = {
       business: { findUnique: vi.fn().mockResolvedValue({ timezone: 'America/Port_of_Spain' }) },
       booking: { findMany: vi.fn().mockResolvedValue([]) },
@@ -750,7 +751,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     const prisma = { client: dbMock } as never;
     const stats = { getCommerceStats: vi.fn().mockResolvedValue({ currency: 'TTD', totalRevenue: 0, monthlyPaid: 0, outstandingAmount: 0, overdueAmount: 0, quoteConversionRate: 0, revenueByMonth: [] }) } as never;
 
-    const bookingsAi = new BookingsAiService(prisma, failAi, {} as never);
+    const bookingsAi = new BookingsAiService(prisma, failAi);
     const commerceAi = new CommerceAiService(prisma, failAi, stats, {} as never, {} as never);
 
     await bookingsAi.scheduleOptimizer('biz_1');
@@ -760,7 +761,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     await commerceAi.suggestPricing('biz_1', 'p1');
     await commerceAi.cashFlowForecast('biz_1');
 
-    expect(failAi.callAi).not.toHaveBeenCalled();
+    expect(callAiSpy).not.toHaveBeenCalled();
     expect(getModelEgressSnapshot().totalAttempts).toBe(0);
   });
 
@@ -927,7 +928,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
     expect(resA.inputBasis.expenseBasis).toBe('recorded_and_recurring_expenses');
     expect(resA.inputBasis.varianceMethod).toBe('sample_n_minus_1');
     expect(resA.inputBasis.simulationSeed).not.toBe(resB.inputBasis.simulationSeed);
-    expect((resA as never).llmCalls).toBeUndefined();
+    expect((resA as unknown as Record<string, unknown>).llmCalls).toBeUndefined();
   });
 
   it('ADV-34: zero-history tenant receives honest 0 / insufficient_data scores (NOT fabricated 12%, 60, or 70)', async () => {
@@ -951,7 +952,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
       }),
     } as never;
 
-    const bookingsAi = new BookingsAiService(prisma, { callAi: vi.fn() } as never, {} as never);
+    const bookingsAi = new BookingsAiService(prisma, { callAi: vi.fn() } as never);
     const commerceAi = new CommerceAiService(prisma, { callAi: vi.fn() } as never, stats, {} as never, {} as never);
 
     const sched = await bookingsAi.scheduleOptimizer('biz_zero');
@@ -990,7 +991,7 @@ describe('U05-R1 Adversarial Acceptance Suite (36 Cases: ADV-01..ADV-36)', () =>
         },
       },
     } as never;
-    const svc = new BookingsAiService(prisma, { callAi: vi.fn() } as never, {} as never);
+    const svc = new BookingsAiService(prisma, { callAi: vi.fn() } as never);
     const out = await svc.scheduleOptimizer('biz_tt');
 
     expect(out.timezone).toBe('America/Port_of_Spain');
