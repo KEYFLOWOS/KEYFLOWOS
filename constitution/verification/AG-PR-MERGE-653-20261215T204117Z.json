@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T20:41:17Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 653,
+  "prTitle": "feat(b07): organizational memory decision extraction & contract risk escalation gate",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/653",
+  "baseRefName": "main",
+  "headRefName": "b07/memory-decisions-and-contract-risk",
+  "headRefOid": "09d40f7d193bc631cfe83678ac94d73ffec49f5e",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
