@@ -1,4 +1,11 @@
-import { Injectable, Inject, Logger, NotFoundException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  Inject,
+  Logger,
+  NotFoundException,
+  BadRequestException,
+  ForbiddenException,
+} from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiUsageService } from '../ai/ai-usage.service';
 import { BusinessContextService } from '../identity/business-context.service';
@@ -481,7 +488,15 @@ export class DocumentsService {
     return this.getInstance(businessId, instanceId);
   }
 
-  async updateStatus(businessId: string, instanceId: string, status: string) {
+  async updateStatus(businessId: string, instanceId: string, status: string, actorId?: string) {
+    const resolvedActorId = typeof actorId === 'string' && actorId.trim().length > 0 ? actorId.trim() : null;
+    if (status === 'APPROVED' && !resolvedActorId) {
+      throw new ForbiddenException({
+        code: 'DOCUMENT_APPROVER_IDENTITY_REQUIRED',
+        message: 'Authenticated approver identity is required to approve a document.',
+      });
+    }
+
     const inst = await this.getInstance(businessId, instanceId);
 
     if (status === 'APPROVED') {
@@ -501,12 +516,25 @@ export class DocumentsService {
       if (currentVersion) {
         await this.prisma.client.documentVersion.update({
           where: { id: currentVersion.id },
-          data: { approvalStatus: 'APPROVED', approvedAt: new Date() },
+          data: {
+            approvalStatus: 'APPROVED',
+            approvedBy: resolvedActorId,
+            approvedAt: new Date(),
+          },
         });
       }
     }
 
-    await this.logChange(businessId, instanceId, 'STATUS_CHANGE', 'CHANGE', null, inst.status, status, 'user');
+    await this.logChange(
+      businessId,
+      instanceId,
+      'STATUS_CHANGE',
+      'CHANGE',
+      null,
+      inst.status,
+      status,
+      resolvedActorId ?? 'system',
+    );
     return this.getInstance(businessId, instanceId);
   }
 
@@ -587,7 +615,20 @@ export class DocumentsService {
     return { version1, version2 };
   }
 
-  async resolveReview(businessId: string, reviewId: string, body: { status: string; notes?: string; resolvedBy?: string }) {
+  async resolveReview(
+    businessId: string,
+    reviewId: string,
+    body: { status: string; notes?: string; resolvedBy?: string },
+    actorId?: string,
+  ) {
+    const resolvedActorId = typeof actorId === 'string' && actorId.trim().length > 0 ? actorId.trim() : null;
+    if (!resolvedActorId) {
+      throw new ForbiddenException({
+        code: 'REVIEW_RESOLVER_IDENTITY_REQUIRED',
+        message: 'Authenticated reviewer identity is required to resolve a document review.',
+      });
+    }
+
     const review = await this.prisma.client.reviewTask.findFirst({
       where: { id: reviewId, businessId },
     });
@@ -595,7 +636,12 @@ export class DocumentsService {
 
     return this.prisma.client.reviewTask.update({
       where: { id: reviewId },
-      data: { status: body.status, notes: body.notes, resolvedBy: body.resolvedBy || 'user', resolvedAt: new Date() },
+      data: {
+        status: body.status,
+        notes: body.notes,
+        resolvedBy: resolvedActorId,
+        resolvedAt: new Date(),
+      },
     });
   }
 
