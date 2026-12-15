@@ -1,0 +1,30 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L209",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-11-3051.04-L209r2.json",
+    "sha256": "caf0353ec28baf0fb881e0996dbd0f877e74f706f369898f17e313ab93524276"
+  },
+  "followupsPayload": {
+    "file": "followups-r2.json",
+    "sha256": "41c32dd7857508af2e3a8afc4d603eea6cc7a4f4a5a35a3b4a0f36aa9ef5b445"
+  },
+  "result": "PASS",
+  "checked": "Delta recheck at a5c478be0d. Hashes of the r2 payloads and followups-r2.json matched; r1Payload shas match the r1 files. Script diff of r2 against r1 found only the changes listed in revision.changes (productGaps text, roleAccess additions, journey, records wording, ownedEventsNote, provenance, derivedFrom, timing, notes); no status changed (butcher 0/3/8, plant 0/5/14, as expected); lean_check LEAN_OK and lane_check LANE_OK on both. Minors fixed: 15473 names L207r2 15457 (partial) and L041 21352 (missing) with the reason, statuses re-read by script; 15472 and journey step 5 now say the document email goes to the signed-in member or else the first member (documents.service.ts:733-775 re-read) and the owner gets the text by Gmail without attachment (commerce-actions.dto.ts:117-127 re-read); roleAccess adds the plant manager's analytics read and team write; ownedEventsNote says asset events go to the temporal event service (business-assets.service.ts:127-150 re-read), expiring-soon scheduled on create only, and no flow-router route is claimed; provenance sentence corrected. ownedEvents unchanged (approval., asset.).",
+  "notes": {
+    "priorReview": {
+      "file": "review/REVIEW-11-3051.04-L209-reviewer-sonnet-L209.json",
+      "sha256": "e644c6852f4aa042606cf3b770735959d64bab8dd0f3a1c8f8891078c0d0c62c",
+      "result": "PASS",
+      "resolved": "all minors folded in"
+    }
+  },
+  "findings": [
+    {
+      "severity": "note",
+      "text": "Follow-ups r2: FU-ATLAS-CUT-YIELD withdrawn and filed as an amendment of L046 FU-ATLAS-PRODUCTION-ORDER; its five points (input taken out by weight with supplier and cost and cutter, per-output yield share, waste classes, cost carried to cuts by weight or value share giving cost per kg per cut, referencing the L025 cost-profile save) are new against the L207r2 point (2) (several outputs and a yield per batch), which it names as the base. FU-ATLAS-PRICE-LABELS amendment unchanged except it names LEAN-51-3021.00-L209r2. All referenced ids exist in the files named. Verdict: accepted.",
+      "fix": "None."
+    }
+  ]
+}

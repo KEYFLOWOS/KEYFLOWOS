@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L209",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-51-3021.00-L209.json",
+    "sha256": "6be00ed494d8404f24d23a1327968a07fd723d17feec0b9f46c6d7e31e90836c"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "ff026e2f5db1fa1889484d3dad6969d83fa292414349085fab7ba8e83aa5be0d"
+  },
+  "result": "HOLD",
+  "checked": "Hash matched; lean_check LEAN_OK. O*NET by script: 11 tasks (rows 15971-15981), 99 IM ratings, ranks, 6 software rows (30162-30167), occupation_data:840, emerging_tasks:305, relevance score 45.8 B all match. Row counts 11/0 covered/3 partial/8 missing as expected. Term-search counts reproduced exactly on 3,274 files (butcher and meat terms 0; cold chain 4 lines). 112 path:line cites resolved at a5c478be0d; approvals, calendar, ContactTask, inventory, invoice, Free plan, document taxonomy and documents.controller operations-write checks read. Onboarding matcher replayed (butcher shop and meat shop reach retail). No hidden-module row counts (store, procurement, suppliers), no real name, no document generator or asset use, ownedEvents [] correct. Sibling status comparison against CL-LEAN ledgers found the unnamed departures.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Rating rule: statuses depart from certified siblings without the departure being named in the row with a reason. (1) 8790 supervise/direct staff is missing, but certified L089r2 row 2180 (35-2014 'Coordinate and supervise work of kitchen staff'), L028 18768, L028r2 2238 and L061r3 11132 are partial. (2) 8792 negotiate with suppliers is missing, but L083r2 row 45 (11-3051.00 'Negotiate materials prices with suppliers'), L061r3 11144 (35-1011 'Meet with sales representatives to negotiate prices or order supplies') and L041 21364 are partial. (3) 8791 is partial where L005 row 698 (41-2031 'Maintain records related to sales') is covered; the reason (the received/issued stock half, no per-cut record) is not stated against it. (4) 8787 differs from L089r2 18724 (partial) and 8784 from L061r3 11134 (food display, partial), L032 13241 and L007 671, also unnamed. The statuses may well be right under the current rule (these older partial rows predate it), but the brief requires every departure to be named.",
+      "fix": "In each affected row add one sentence naming the certified sibling row (batch and row id) and why this row differs, for example 'older partial rows such as L089r2 2180 were rated before the rule that supervising is missing unless the record is the duty', as the plant dossier already does."
+    },
+    {
+      "severity": "minor",
+      "text": "Provenance sentence says origin/main pointed at a5c478be0d at the 16:10Z fetch; origin/main had already moved to 4c6bc8f81 (PR #647 merge, 15:47Z). No cited path, v1-modules.ts or WORK-LEDGER.json changed, so no fact is affected.",
+      "fix": "Say 'pinned at' rather than 'origin/main pointed at it'."
+    },
+    {
+      "severity": "minor",
+      "text": "The 'walk-in customer' invoice step omits that an invoice needs a named contact (create-invoice.dto contactId required) and that the Free plan caps invoices at 5 a month; 'only for a cut with no stock record' omits an explicit inventoryMode 'tracked'; the contact-task 'specification' is the title only (no note field); roleAccess omits bookings write that the Staff preset grants for the calendar workaround.",
+      "fix": "Add the contact requirement and plan cap; widen the wording to 'a product not set to tracked'."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up FU-ATLAS-CUT-YIELD: the claim that it is new/distinct is incomplete. The note separates it only from L046 FU-ATLAS-PRODUCTION-ORDER, but the L207r2 amendment of FU-ATLAS-PRODUCTION-ORDER (lean-L207/followups-r2.json, point 2) already asks for more than one output per order (main product plus by-products, each added to stock naming the order) and a conversion yield per batch listed by batch and period. Truly new in CUT-YIELD: cost carried to each output by weight or value share, per-output yield as a share of input weight, waste classes (trim, fat, bone, loss), cost per kg per cut feeding the cost profile. Verified not in WORK-LEDGER.json (origin/main 4c6bc8f81 identical to a5c478be0d: 0 hits for carcass, butcher, meat, yield, random weight, price label, per kg). Title string is complete (ends with a closing quote and no cut word); every referenced draft id exists in the file named.",
+      "fix": "Name the L207r2 PRODUCTION-ORDER amendment in the row and state what CUT-YIELD adds beyond it, or file it as a further amendment of PRODUCTION-ORDER."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up amendment of L005 FU-ATLAS-PRICE-LABELS: verdict NEW. The L005 row (barcode/printable label sheet), the L027 date-label, L050 meal-label, L051, L092 and L137 weight-label amendments do not cover a random-weight pack label with price per kg times net weight giving the total, or the sale reading weight and total from the label. All referenced drafts exist. FU-ATLAS-UTILITY-OPERATOR-SCOPE (L200r2) is referenced, not amended. Small overlap with FU-ATLAS-COUNTER-CHECKOUT (scanning at the counter) is acknowledged in the text.",
+      "fix": "None required."
+    }
+  ]
+}

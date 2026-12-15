@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L209",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-11-3051.04-L209.json",
+    "sha256": "680311bb6c0e2ee45575de4ed5f2d26bc10ca9c1d543959703c88740a310c706"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "ff026e2f5db1fa1889484d3dad6969d83fa292414349085fab7ba8e83aa5be0d"
+  },
+  "result": "PASS",
+  "checked": "Hash matched; lean_check LEAN_OK. O*NET by script: 19 tasks (rows 413-431), 171 ratings (3269-3439), 9 software rows (1280-1288), occupation_data:22, relevance 45.7 B match; no emerging task. Rows 19/0/5 partial (15474, 15473, 15472, 15464, 15466)/14 missing as expected. Plant term searches (biomass, ash, boiler, wood chip, gasif and others) 0 lines, reproduced. Cites resolved; documents.controller.ts:21 operations write held by the plant manager role that uses the generator; business-assets content write and Asset Registry path verified; approval.created emitters at approval-request.service.ts:267/:353; asset. prefix matches certified L207r2/L200r2 precedent. Named older partial siblings (L097r2, L056, L083r2 32, L041, L061r3, L200r2 15508) checked; statuses agree with L083r2, L207r2, L200r2. No hidden-module counts, no unsourced law (licensing UNVERIFIED), no in-progress wording on certified batches.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Journey step 5 says the generated report is 'sent to the owner'; the document send-email goes to the signed-in member's inbox, or else the first member (documents.service.ts:733-775), not a chosen recipient.",
+      "fix": "Say 'emailed to the signed-in member'."
+    },
+    {
+      "severity": "minor",
+      "text": "15472 and the Reports door need analytics read, which the listed plant manager role lacks, and no listed role holds team write for inviting operators (same minor as L207).",
+      "fix": "Add the access or soften the sentence."
+    },
+    {
+      "severity": "minor",
+      "text": "15473 is near-verbatim L207r2 15457 (partial; consistent) and L041 21352 'Prepare and manage departmental budgets' (missing, older rule) is also unnamed; the expiry reminder is a temporal-flow event written only on create, and asset events do not reach the flow-router bus, though 9 certified dossiers list 'asset.' (consistent with L207r2/L200r2 precedent). Provenance sentence has the same origin/main 15:47Z versus 16:10Z inconsistency as the butcher dossier.",
+      "fix": "Optionally name L207r2 15457 and L041 21352 in the row text."
+    },
+    {
+      "severity": "minor",
+      "text": "Follow-up FU-ATLAS-CUT-YIELD: the claim that it is new/distinct is incomplete. The note separates it only from L046 FU-ATLAS-PRODUCTION-ORDER, but the L207r2 amendment of FU-ATLAS-PRODUCTION-ORDER (lean-L207/followups-r2.json, point 2) already asks for more than one output per order (main product plus by-products, each added to stock naming the order) and a conversion yield per batch listed by batch and period. Truly new in CUT-YIELD: cost carried to each output by weight or value share, per-output yield as a share of input weight, waste classes (trim, fat, bone, loss), cost per kg per cut feeding the cost profile. Verified not in WORK-LEDGER.json (origin/main 4c6bc8f81 identical to a5c478be0d: 0 hits for carcass, butcher, meat, yield, random weight, price label, per kg). Title string is complete (ends with a closing quote and no cut word); every referenced draft id exists in the file named.",
+      "fix": "Name the L207r2 PRODUCTION-ORDER amendment in the row and state what CUT-YIELD adds beyond it, or file it as a further amendment of PRODUCTION-ORDER."
+    },
+    {
+      "severity": "note",
+      "text": "Follow-up amendment of L005 FU-ATLAS-PRICE-LABELS: verdict NEW. The L005 row (barcode/printable label sheet), the L027 date-label, L050 meal-label, L051, L092 and L137 weight-label amendments do not cover a random-weight pack label with price per kg times net weight giving the total, or the sale reading weight and total from the label. All referenced drafts exist. FU-ATLAS-UTILITY-OPERATOR-SCOPE (L200r2) is referenced, not amended. Small overlap with FU-ATLAS-COUNTER-CHECKOUT (scanning at the counter) is acknowledged in the text.",
+      "fix": "None required."
+    }
+  ]
+}
