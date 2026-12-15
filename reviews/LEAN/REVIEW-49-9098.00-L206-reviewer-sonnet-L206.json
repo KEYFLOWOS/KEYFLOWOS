@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L206",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-49-9098.00-L206.json",
+    "sha256": "6e5a95d9592bd647fc490d6c9f29d0d06126c82a9d68d999f6cccb60c2ec40a9"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "b76f2e86be4a9938fc208d099973fd336c8364d1ccf788c107beec88344bc7b5"
+  },
+  "result": "HOLD",
+  "checked": "O*NET 49-9098.00: 16 tasks (14 Core, 2 Supplemental), ratings, 5 tools, 12 software rows and titles against pinned CSVs; 1 partial (20151) and 15 missing against L201r2, L158r2, L059r2; stock adjust and transfer, approval and purchase-order claims; helper per-module grants (storefront, expenses, operations read); ownedEvents booking. and approval. emitters; mechanic, weld, machinery term counts; onboarding replay for helper phrasings; certified-batch wording.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "derivedFrom says 'L203 to L205 are in progress and were not cited'. L203 is certified (A218); the same false sentence is in followups.json checkedAgainst.",
+      "fix": "Drop 'in progress' from derivedFrom and from followups.json checkedAgainst; name only genuinely uncertified batches (L204, L205, L207, L208). L202 (A217) and L203 (A218) are certified."
+    },
+    {
+      "severity": "minor",
+      "text": "A 'Technician' role appears in the journey and approvals but not in roleAccess.",
+      "fix": "Add it to roleAccess or use the Owner-technician name."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 3081, 3080 and 20152 list a contact task among free-text holders; it has a 200-character title and no note field.",
+      "fix": "Say 'a contact task's title'."
+    },
+    {
+      "severity": "minor",
+      "text": "'circuit' term count includes 'short-circuit' idiom comments.",
+      "fix": "Reword the term description."
+    }
+  ]
+}

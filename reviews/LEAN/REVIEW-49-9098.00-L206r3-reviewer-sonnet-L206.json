@@ -1,0 +1,39 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L206",
+  "reviewerModel": "claude-sonnet-5-5",
+  "reviewRound": 2,
+  "timestampUtc": "2026-12-15T17:00:00Z",
+  "revisionsCovered": [
+    "L206r2",
+    "L206r3"
+  ],
+  "payload": {
+    "file": "LEAN-49-9098.00-L206r3.json",
+    "sha256": "a959476cd5eb2837a587f0912a8ed94fa4b69b03ac8306a34b7d17475c350968"
+  },
+  "followupsPayload": {
+    "file": "followups-r3.json",
+    "sha256": "53653fd1d32863083c0b1ecd964efb8fb4998b0bf53bd793ee4707ad9508a485"
+  },
+  "notes": {
+    "holdReview": {
+      "file": "review/REVIEW-49-9098.00-L206-reviewer-sonnet-L206.json",
+      "sha256": "8695885951111e90defacfd111f572406171a5cbef8673d10d025375aae3a655",
+      "result": "HOLD",
+      "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L206",
+      "payload": {
+        "file": "LEAN-49-9098.00-L206.json"
+      }
+    }
+  },
+  "result": "PASS",
+  "checked": "Delta recheck covering r2 and r3 together. Hashes of r2, r3 and followups r2 and r3 verified against the coordinator's list. Script diff r1 to r2 and r2 to r3 (word level): every changed path maps to its revision.changes; r3 changes only derivedFrom, checkedAgainst, authorSession, batch, revision, notes.priorRevision and timing; r2Payload and r1Payload shas match the files; ratings and coreDuties unchanged. Batch-status wording checked on atlas-coordination at 4906c411e and at the current head: L172 to L205 and L207 certified in A187 to A221 (L205 in A220, L207 in A221), L206 and L208 to L210 not certified; no 'in progress' claim about any batch remains outside quoted change-log history. lean_check (with --onet pinned CSVs) LEAN_OK and lane_check LANE_OK on r2 and r3. 49-9098.00 specifics, at a5c478be0d: the Technician role is now in roleAccess (bookings write, crm read, storefront write, with the storefront grant flagged as author judgement) and matches the journey and the approvals row 'Take a part from stock for a job', which needs no approval; the Owner-technician decides the Purchase Order request at operations write; L204r2 row 20792 (A219) is partial as cited and row 20151 stays partial; contact-task wording fixed; rows still 0 covered, 1 partial, 15 missing; the only 'assignee' in the dossier is the earlier 'no assignee' statement about the calendar dialog, unchanged from r1.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The r3 dossiers still cite followups-r2.json (amendsDrafts) and followups-r3.json amendsDrafts[0].dossier still names LEAN-47-2111.00-L206r2. The amendment content is identical in r2 and r3, so nothing is wrong, but the pointers are one revision behind.",
+      "fix": "Optional: point to the r3 files at the next revision."
+    }
+  ]
+}

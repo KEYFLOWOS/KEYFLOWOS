@@ -1,0 +1,47 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L206",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-47-2111.00-L206.json",
+    "sha256": "4002d18e960e80344b9d7b085b5fd4e2327b37282788cb6892d72f2388d0a6f9"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "b76f2e86be4a9938fc208d099973fd336c8364d1ccf788c107beec88344bc7b5"
+  },
+  "result": "HOLD",
+  "checked": "O*NET 47-2111.00: 21 tasks (20 Core, 1 Supplemental), ratings, 6 tools, 30 software rows and sample titles against pinned CSVs; 3 partial rows (2879, 2892, 2885) and 18 missing against certified siblings by sha256; electrical term-search counts reproduced; Asset Registry licence expiry and banner; journey steps against Electrician roleAccess (crm and storefront write); quote, booking and invoice claims; ownedEvents emitters; WORK-ORDER electrical-installation amendment overlap; certified-batch wording.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Journey contradicts roleAccess. Step 6 has the electrician write what was done and the readings into the booking notes and a contact note, but the Electrician role (Staff preset) has crm read only and a contact note needs crm write (crm.controller.ts:1042-1045). Step 4 has the electrician and helper take cable and fittings out of stock by an adjustment, but stock adjustment needs storefront write (marketplace.controller.ts:531-542) and only the Owner-electrician has it.",
+      "fix": "Attribute these acts to the Owner-electrician, or grant crm write and storefront write to the Electrician in roleAccess with a why."
+    },
+    {
+      "severity": "hold",
+      "text": "derivedFrom says 'L203 to L205 are in progress and were not cited'. L203 is certified (ledger CL-LEAN-20261214-A218-r1.json, 47-2022.00 and 11-3071.04 as L203r2). followups.json checkedAgainst also calls L202 to L205, L207 and L208 'still in progress'; L202 is certified in A217.",
+      "fix": "Drop 'in progress' from derivedFrom and from followups.json checkedAgainst; name only genuinely uncertified batches (L204, L205, L207, L208). L202 (A217) and L203 (A218) are certified."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 2879: the reminder is a stored TemporalFlowEvent whose hub page is hidden; the visible cue is the Upcoming expirations banner. It is set only on create, so an edited expiry sets no new reminder. Partial is still correct (consistent with L175r2 row 4004).",
+      "fix": "Name the banner as the visible cue and state that the reminder is set only on create."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 2878, 2874, 2876, 2886, 2881 list a contact task among free-text holders, but a contact task has a 200-character title and no note field.",
+      "fix": "Say 'a contact task's title'."
+    },
+    {
+      "severity": "minor",
+      "text": "Amendment points (2), (3) and (4) partly overlap earlier WORK-ORDER and related amendments the author did not name: L071 (1), L075 (2)/(4), L087 (1)-(4), L111 (3)/(5), L156 (4)/(5), L170 (2)-(3), L126 (2). The danger notice was compared only with L035 FU-ATLAS-INCIDENT.",
+      "fix": "Reconcile in the text and say what each point adds (licence number, who did and who checked, outside inspection reference, generation from records)."
+    },
+    {
+      "severity": "minor",
+      "text": "The 'circuit' term count includes 'short-circuit' idiom comments, so 'software circuit breaker or illustration' is slightly imprecise. Also a Free plan has one staff seat against the 'two to four electricians' frame (note).",
+      "fix": "Reword the term description."
+    }
+  ]
+}

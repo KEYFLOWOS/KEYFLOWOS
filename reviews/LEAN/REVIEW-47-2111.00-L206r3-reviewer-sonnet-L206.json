@@ -1,0 +1,39 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L206",
+  "reviewerModel": "claude-sonnet-5-5",
+  "reviewRound": 2,
+  "timestampUtc": "2026-12-15T17:00:00Z",
+  "revisionsCovered": [
+    "L206r2",
+    "L206r3"
+  ],
+  "payload": {
+    "file": "LEAN-47-2111.00-L206r3.json",
+    "sha256": "c6d1d462f849e4b958300eb00136d290c6c71ca77233ee6a1f5c87028fcb1cba"
+  },
+  "followupsPayload": {
+    "file": "followups-r3.json",
+    "sha256": "53653fd1d32863083c0b1ecd964efb8fb4998b0bf53bd793ee4707ad9508a485"
+  },
+  "notes": {
+    "holdReview": {
+      "file": "review/REVIEW-47-2111.00-L206-reviewer-sonnet-L206.json",
+      "sha256": "3a44361c1d2aea345d3f175116d6d179d2106e5e48aec66ebc03d07f20041e55",
+      "result": "HOLD",
+      "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L206",
+      "payload": {
+        "file": "LEAN-47-2111.00-L206.json"
+      }
+    }
+  },
+  "result": "PASS",
+  "checked": "Delta recheck covering r2 and r3 together. Hashes of r2, r3 and followups r2 and r3 verified against the coordinator's list. Script diff r1 to r2 and r2 to r3 (word level): every changed path maps to its revision.changes; r3 changes only derivedFrom, checkedAgainst, authorSession, batch, revision, notes.priorRevision and timing; r2Payload and r1Payload shas match the files; ratings and coreDuties unchanged. Batch-status wording checked on atlas-coordination at 4906c411e and at the current head: L172 to L205 and L207 certified in A187 to A221 (L205 in A220, L207 in A221), L206 and L208 to L210 not certified; no 'in progress' claim about any batch remains outside quoted change-log history. lean_check (with --onet pinned CSVs) LEAN_OK and lane_check LANE_OK on r2 and r3. 47-2111.00 specifics, at a5c478be0d: journey steps 4 and 6 now give the stock adjustment (storefront write) and the contact note (crm write) to the Owner-electrician, who holds both in roleAccess; the Electrician writes booking notes only (bookings write); row 2879 cites business-assets.service.ts:71-80, 86-111, 135-149, 164-165 and the Upcoming expirations banner at asset-registry-panel.tsx:219-236, all read and true (reminder on create only; update emits asset.updated); create-task.dto.ts:6-7 and ContactTask schema 3296-3310 show a 200-character title and no note field; plans.ts:342 staffMembers 1; legacy-modules.service.ts:81 short-circuit comment; L203r2 row 8780 (A218) is missing as cited; rows still 0 covered, 3 partial, 18 missing. Amendment: followups r3 keeps as new only boards and circuits, results keyed per circuit with polarity and trip test, licence numbers and outside inspection reference and generation, and dated revisions; the danger notice is dropped and referenced to the L170, L087, L126 and L035 amendments; L064, L071 (1), L075 (2)/(4), L087, L111 (3)/(5), L156 (4)/(5) are named as held elsewhere; no assignee claim was added; rows stay empty.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "The r3 dossiers still cite followups-r2.json (amendsDrafts) and followups-r3.json amendsDrafts[0].dossier still names LEAN-47-2111.00-L206r2. The amendment content is identical in r2 and r3, so nothing is wrong, but the pointers are one revision behind.",
+      "fix": "Optional: point to the r3 files at the next revision."
+    }
+  ]
+}
