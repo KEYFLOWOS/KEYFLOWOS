@@ -131,6 +131,33 @@ describe('U03: CommercePolicyAuthority (Engine E03 DISCOUNT_AND_REFUND_POLICY)',
       expect(res.allowed).toBe(true);
       expect(res.bypassedForSettledProviderWebhook).toBe(true);
     });
+
+    it('bounds unattributed internal service & system-actor refunds (PA-17c / SOT-10e) to <= 500 ceiling', async () => {
+      const db = makeDb({ ownerId: 'user_owner', membership: null });
+      const smallService = await assertRefundAuthorizedByPolicy(db, {
+        businessId: 'biz_1',
+        actorId: null,
+        amount: 40,
+      });
+      expect(smallService.allowed).toBe(true);
+
+      const smallCortex = await assertRefundAuthorizedByPolicy(db, {
+        businessId: 'biz_1',
+        actorId: KEY_SYSTEM_ACTOR_ID,
+        initiatedBy: 'key_cortex',
+        amount: 10,
+      });
+      expect(smallCortex.allowed).toBe(true);
+
+      await expect(
+        assertRefundAuthorizedByPolicy(db, {
+          businessId: 'biz_1',
+          actorId: KEY_SYSTEM_ACTOR_ID,
+          initiatedBy: 'key_cortex',
+          amount: 750,
+        }),
+      ).rejects.toThrow(ForbiddenException);
+    });
   });
 
   describe('assertDiscountAuthorizedByPolicy (native invoice/quote discount authority)', () => {

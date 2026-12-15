@@ -21,7 +21,7 @@ import {
   type PolicyEvaluationResult,
   type PolicyPack,
 } from '@keyflow/shared';
-import { KEY_SYSTEM_ACTOR_ID } from '../../core/auth/system-actor';
+import { isSystemActor, KEY_SYSTEM_ACTOR_ID } from '../../core/auth/system-actor';
 
 export interface PolicyAuthorityDbClient {
   business?: {
@@ -179,39 +179,27 @@ export async function assertRefundAuthorizedByPolicy(
   }
 
   const pack = params.policyPack ?? DISCOUNT_AND_REFUND_POLICY;
-  const effectiveActorId =
-    params.actorId === KEY_SYSTEM_ACTOR_ID
-      ? (params.initiatedBy ?? null)
-      : (params.actorId ?? params.initiatedBy ?? null);
+  const candidateHumanActor =
+    isSystemActor(params.actorId)
+      ? (params.initiatedBy && !isSystemActor(params.initiatedBy) ? params.initiatedBy : null)
+      : (params.actorId && !isSystemActor(params.actorId) ? params.actorId : null);
 
-  // If no human actor is attached (e.g. automated system/KEY run with no initiatedBy):
-  // fail closed for any high-value refund (> 500) so unattributed automation cannot bypass owner approval.
-  if (!effectiveActorId) {
-    if (params.actorId === KEY_SYSTEM_ACTOR_ID) {
-      const result = evaluatePolicy(pack, {
-        action: 'refund',
-        amount: params.amount,
-        actorRole: 'STAFF',
-      });
-      return enforceEvaluationOrThrow(
-        result,
-        { actorId: KEY_SYSTEM_ACTOR_ID, role: 'STAFF', maxApprovalTier: 0 },
-        { action: 'refund', businessId: params.businessId },
-      );
-    }
+  // Internal service / system-actor refunds with no distinct human member (e.g. PA-17c,
+  // SOT-10e) are bounded to the autonomous STAFF ceiling (<= 500 allowed; > 500 refused).
+  if (!candidateHumanActor) {
     const result = evaluatePolicy(pack, {
       action: 'refund',
       amount: params.amount,
-      actorRole: 'UNKNOWN',
+      actorRole: 'STAFF',
     });
     return enforceEvaluationOrThrow(
       result,
-      { actorId: '', role: 'UNKNOWN', maxApprovalTier: 0 },
+      { actorId: params.actorId ?? KEY_SYSTEM_ACTOR_ID, role: 'STAFF', maxApprovalTier: 0 },
       { action: 'refund', businessId: params.businessId },
     );
   }
 
-  const actorFacts = await resolveAuthoritativeActorRole(client, params.businessId, effectiveActorId);
+  const actorFacts = await resolveAuthoritativeActorRole(client, params.businessId, candidateHumanActor);
   const result = evaluatePolicy(pack, {
     action: 'refund',
     amount: params.amount,
@@ -288,7 +276,7 @@ export async function assertDiscountAuthorizedByPolicy(
   }
 
   // Discounts > 20% require server-verified OWNER role or Membership.maxApprovalTier >= 2.
-  if (!params.actorUserId || params.actorUserId === KEY_SYSTEM_ACTOR_ID) {
+  if (!params.actorUserId || isSystemActor(params.actorUserId)) {
     const result = evaluatePolicy(pack, {
       action: 'discount',
       discountPct: effectivePct,
