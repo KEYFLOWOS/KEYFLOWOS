@@ -18,9 +18,16 @@
 import { BadRequestException, ConflictException } from '@nestjs/common';
 import { createStateMachine, type StateTransitionResult } from '@keyflow/shared';
 
-export type NativeBookingStatus = 'PENDING' | 'CONFIRMED' | 'CANCELLED' | 'COMPLETED' | 'NO_SHOW';
+export type NativeBookingStatus =
+  | 'UNCONFIRMED'
+  | 'PENDING'
+  | 'CONFIRMED'
+  | 'CANCELLED'
+  | 'COMPLETED'
+  | 'NO_SHOW';
 
 export type NativeBookingEvent =
+  | 'HOLD_UNCONFIRMED'
   | 'SET_PENDING'
   | 'CONFIRM'
   | 'COMPLETE'
@@ -28,6 +35,7 @@ export type NativeBookingEvent =
   | 'MARK_NO_SHOW';
 
 const STATUS_TO_EVENT: Readonly<Record<NativeBookingStatus, NativeBookingEvent>> = {
+  UNCONFIRMED: 'HOLD_UNCONFIRMED',
   PENDING: 'SET_PENDING',
   CONFIRMED: 'CONFIRM',
   COMPLETED: 'COMPLETE',
@@ -42,9 +50,13 @@ export const NATIVE_BOOKING_STATE_MACHINE = createStateMachine<
 >({
   name: 'NativeBookingLifecycle',
   initial: 'PENDING',
-  states: ['PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED', 'NO_SHOW'],
+  states: ['UNCONFIRMED', 'PENDING', 'CONFIRMED', 'CANCELLED', 'COMPLETED', 'NO_SHOW'],
   terminalStates: ['COMPLETED'],
   transitions: [
+    // From UNCONFIRMED (waitlist placeholder hold)
+    { from: 'UNCONFIRMED', event: 'CONFIRM', to: 'CONFIRMED', sideEffects: ['booking.confirmed'] },
+    { from: 'UNCONFIRMED', event: 'SET_PENDING', to: 'PENDING', sideEffects: ['booking.pending'] },
+    { from: 'UNCONFIRMED', event: 'CANCEL', to: 'CANCELLED', sideEffects: ['booking.cancelled'] },
     // From PENDING
     { from: 'PENDING', event: 'CONFIRM', to: 'CONFIRMED', sideEffects: ['booking.confirmed'] },
     { from: 'PENDING', event: 'COMPLETE', to: 'COMPLETED', sideEffects: ['booking.completed'] },
