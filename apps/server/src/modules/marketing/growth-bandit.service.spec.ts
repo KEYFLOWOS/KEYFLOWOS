@@ -6,26 +6,37 @@ import {
 import type { CreativeDna } from '@keyflow/shared';
 
 function createMockPrisma() {
-  const kvStore = new Map<string, any>();
+  const kvStore = new Map<string, Record<string, unknown>>();
   const posts = new Map<string, { id: string; businessId: string; deletedAt: null }>();
+
+  interface PostFindFirstArgs {
+    where: { id: string; businessId: string };
+  }
+  interface IdemWhereArgs {
+    where: { businessId_idempotencyKey: { businessId: string; idempotencyKey: string } };
+  }
+  interface IdemUpsertArgs extends IdemWhereArgs {
+    create: Record<string, unknown>;
+    update: Record<string, unknown>;
+  }
 
   return {
     posts,
     kvStore,
     client: {
       socialPost: {
-        findFirst: vi.fn(async ({ where }: any) => {
+        findFirst: vi.fn(async ({ where }: PostFindFirstArgs) => {
           const p = posts.get(where.id);
           if (p && p.businessId === where.businessId && p.deletedAt === null) return p;
           return null;
         }),
       },
       idempotencyKey: {
-        findUnique: vi.fn(async ({ where }: any) => {
+        findUnique: vi.fn(async ({ where }: IdemWhereArgs) => {
           const key = `${where.businessId_idempotencyKey.businessId}::${where.businessId_idempotencyKey.idempotencyKey}`;
           return kvStore.get(key) ?? null;
         }),
-        upsert: vi.fn(async ({ where, create, update }: any) => {
+        upsert: vi.fn(async ({ where, create, update }: IdemUpsertArgs) => {
           const key = `${where.businessId_idempotencyKey.businessId}::${where.businessId_idempotencyKey.idempotencyKey}`;
           const existing = kvStore.get(key);
           const next = existing ? { ...existing, ...update } : { ...create };
@@ -40,7 +51,7 @@ function createMockPrisma() {
 describe('M-Wave 2 — GrowthBanditService & Creative DNA Closed-Loop Feedback', () => {
   it('simulates a 30-post closed-loop cycle shifting slot allocation toward high-TTD-converting hook archetypes', async () => {
     const prisma = createMockPrisma();
-    const service = new GrowthBanditService(prisma as any);
+    const service = new GrowthBanditService(prisma as never);
     const bizId = 'biz_trinidad_hvac';
 
     const armRewards: Record<string, { shares: number; saves: number; dmRate: number; revTtd: number }> = {
@@ -158,9 +169,9 @@ describe('M-Wave 2 — GrowthBanditService & Creative DNA Closed-Loop Feedback',
     };
 
     const service = new GrowthBanditService(
-      prisma as any,
-      mockAnalytics as any,
-      mockAttribution as any,
+      prisma as never,
+      mockAnalytics as never,
+      mockAttribution as never,
     );
 
     // Cross-tenant attach must throw NotFoundException
