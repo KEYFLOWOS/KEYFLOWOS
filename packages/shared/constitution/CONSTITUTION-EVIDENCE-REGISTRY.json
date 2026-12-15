@@ -4,12 +4,12 @@
   "summary": {
     "DEFERRED_POST_V1": 16,
     "DEFINITION_OR_PROCESS_DIRECTIVE": 81,
-    "ENFORCED_IN_CODE": 287,
+    "ENFORCED_IN_CODE": 296,
     "ENFORCED_ON_ORCHESTRATION_PLANE": 41,
     "HUMAN_OR_POLICY_ONLY": 17,
     "PARTIALLY_ENFORCED": 27,
     "SUPERSEDED_OR_WITHDRAWN": 14,
-    "UNENFORCED_CODE_LAW": 46
+    "UNENFORCED_CODE_LAW": 37
   },
   "entries": [
     {
@@ -7777,10 +7777,15 @@
       "mechanism": "MECH:M05",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/db/prisma/schema.prisma",
+        "apps/web/src/app/app/genome/page.tsx"
+      ],
+      "proofSpecFiles": [
+        "scripts/ci/constitution-architectural-bounds.spec.mjs"
+      ],
+      "verificationKind": "ast_ci_gate",
       "notes": "Blueprint and Genome are not synonyms (`[TARGET]` (ACCEPTED))"
     },
     {
@@ -7941,10 +7946,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "apps/server/src/modules/key-cortex/memory-path-registry.ts"
+      ],
+      "proofSpecFiles": [
+        "scripts/ci/constitution-architectural-bounds.spec.mjs"
+      ],
+      "verificationKind": "ast_ci_gate",
       "notes": "Legacy residue requires consumer proof before retirement (`[TARGET]` (ACCEPTED))"
     },
     {
@@ -7953,10 +7962,14 @@
       "mechanism": "MECH:M09",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "scripts/ci/constitution-architectural-bounds.spec.mjs"
+      ],
+      "proofSpecFiles": [
+        "scripts/ci/constitution-architectural-bounds.spec.mjs"
+      ],
+      "verificationKind": "ast_ci_gate",
       "notes": "Tests and verification claims must be evidence-specific (`[TARGET]` (ACCEPTED METHODOLOGICAL RULE))"
     },
     {
@@ -8078,10 +8091,14 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "scripts/ci/honest-capability-registry.spec.mjs"
+      ],
+      "proofSpecFiles": [
+        "scripts/ci/constitution-architectural-bounds.spec.mjs"
+      ],
+      "verificationKind": "ast_ci_gate",
       "notes": "3. **Manual capability parity.** A user must never need AI to perform a business capability that KEY may perform on the user's behalf. [LC][TARGET] (LIB-00496)"
     },
     {
@@ -8114,10 +8131,15 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "**The organization loop:** observe \u2192 understand \u2192 prioritize \u2192 decide \u2192 authorize \u2192 act \u2192 verify \u2192 learn \u2192 adapt. [LC]"
     },
     {
@@ -8126,10 +8148,15 @@
       "mechanism": "MECH:M04",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "**KEY's loop, nested inside it:** perception \u2192 context \u2192 reasoning \u2192 governance \u2192 action \u2192 observation \u2192 evidence \u2192 memory and learning. [LC] (LIB-00496)"
     },
     {
@@ -8208,10 +8235,15 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "- **Hierarchical clearance.** A parent plan clears child actions only when their exact capability identities and material parameters were inside the approved pa"
     },
     {
@@ -8220,10 +8252,15 @@
       "mechanism": "MECH:M02",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/modules/key-autonomy/action-boundary/control-clearance.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "- **Control outcomes:** AUTO, DIRECT_HUMAN, QUICK_CONFIRM, FORMAL_APPROVAL, ADMIN_APPROVAL, STEP_UP_AUTH, EXPLICIT_DELEGATION and BLOCK. The impact tier (how co"
     },
     {
@@ -8272,10 +8309,15 @@
       "mechanism": "MECH:M01",
       "plane": "production-main",
       "originalLedgerStatus": "UNENFORCED_PRINCIPLE_ONLY",
-      "status": "UNENFORCED_CODE_LAW",
-      "productionFiles": [],
-      "proofSpecFiles": [],
-      "verificationKind": "pending_wave",
+      "status": "ENFORCED_IN_CODE",
+      "productionFiles": [
+        "packages/shared/src/deterministic/constitutional-clearance.ts",
+        "apps/server/src/core/deterministic/phase-b-runtime.service.ts"
+      ],
+      "proofSpecFiles": [
+        "apps/server/src/core/deterministic/constitution-wave2-core-engines.spec.ts"
+      ],
+      "verificationKind": "runtime_guard",
       "notes": "Conflicts are recorded, never silently reconciled. [LC]"
     },
     {

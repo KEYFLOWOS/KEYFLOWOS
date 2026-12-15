@@ -227,6 +227,32 @@ export function isStricter(now: ControlRequirement, before: ControlRequirement):
   return REQUIREMENT_RANK[now.kind] > REQUIREMENT_RANK[before.kind];
 }
 
+/**
+ * RULE-C01-LC-021: Maps a ControlRequirement + autonomy/auth context onto the canonical
+ * 8-outcome constitutional control ladder (`AUTO < DIRECT_HUMAN < QUICK_CONFIRM <
+ * EXPLICIT_DELEGATION < FORMAL_APPROVAL < ADMIN_APPROVAL < STEP_UP_AUTH < BLOCK`).
+ */
+export function toCanonicalControlOutcome(
+  requirement: ControlRequirement,
+  context?: {
+    readonly requiresAdminApproval?: boolean;
+    readonly requiresStepUpAuth?: boolean;
+    readonly explicitDelegation?: boolean;
+    readonly directHumanSurface?: boolean;
+  },
+): 'AUTO' | 'DIRECT_HUMAN' | 'QUICK_CONFIRM' | 'EXPLICIT_DELEGATION' | 'FORMAL_APPROVAL' | 'ADMIN_APPROVAL' | 'STEP_UP_AUTH' | 'BLOCK' {
+  if (requirement.kind === 'DENY') return 'BLOCK';
+  if (context?.requiresStepUpAuth) return 'STEP_UP_AUTH';
+  if (requirement.kind === 'HUMAN_APPROVAL') {
+    if (context?.requiresAdminApproval || requirement.minApprovalTier >= 3) return 'ADMIN_APPROVAL';
+    return 'FORMAL_APPROVAL';
+  }
+  if (requirement.kind === 'PRINCIPAL_CONFIRMATION') {
+    return context?.explicitDelegation ? 'EXPLICIT_DELEGATION' : 'QUICK_CONFIRM';
+  }
+  return context?.directHumanSurface ? 'DIRECT_HUMAN' : 'AUTO';
+}
+
 // ------------------------------------------------------------ control evidence
 
 export interface ControlEvidence {
