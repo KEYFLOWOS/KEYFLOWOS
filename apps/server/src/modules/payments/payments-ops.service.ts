@@ -15,6 +15,7 @@ import {
 import { CurrencyRatesService } from './currency-rates.service';
 import { PaymentsService } from './payments.service';
 import { balanceOfStoredRows } from '../commerce/invoice-workflow.service';
+import { assertRefundAuthorizedByPolicy } from '../commerce/commerce-policy-authority';
 
 export type GatewayId = 'stripe' | 'paypal' | 'wipay';
 
@@ -174,6 +175,29 @@ export class PaymentsOpsService {
         ? await this.stripe.isOwnCharge(businessId, input.chargeId)
         : await this.ownsRecordedCharge(businessId, gatewayId, input.chargeId);
     if (!own) throw new NotFoundException('Charge not found');
+
+    // U03 (Engine E03): verify server-loaded refund authority BEFORE asking the
+    // external payment gateway to move money.
+    const recordedPayment =
+      input.amount == null
+        ? await this.prisma.client.payment.findFirst({
+            where: { businessId, providerPaymentId: input.chargeId, status: 'SUCCESSFUL' },
+            select: { amount: true },
+          })
+        : null;
+    const policyAmount =
+      input.amount != null
+        ? input.amount
+        : recordedPayment
+          ? Math.abs(Number(recordedPayment.amount))
+          : 1;
+    await assertRefundAuthorizedByPolicy(this.prisma.client, {
+      businessId,
+      actorId,
+      initiatedBy: options.initiatedBy ?? null,
+      amount: policyAmount,
+    });
+
     try {
       const refund = await gw.refundCharge(businessId, input);
       // W10-REFUND-CHARGE-DOOR (SOT-10b; V1-29 refund convention, D-14, D-102):
