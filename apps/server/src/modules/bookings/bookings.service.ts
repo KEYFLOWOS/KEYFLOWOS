@@ -28,6 +28,11 @@ import { TransactionalEmailService } from '../notifications/transactional-email.
 import { PublicEventsService } from '../public-events/public-events.service';
 import { TimelineService } from '../timeline/timeline.service';
 import { BookingWaitlistService } from './booking-waitlist.service';
+import {
+  assertBookingReschedulable,
+  assertBookingStatusTransition,
+  type NativeBookingStatus,
+} from './booking-lifecycle-machine';
 import { schedulersDisabled } from '../../core/config/env';
 import { getTenantContext } from '../../core/tenant/tenant-context';
 import {
@@ -615,6 +620,8 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
         'Invalid status. Must be one of: PENDING, CONFIRMED, CANCELLED, COMPLETED, NO_SHOW',
       );
     }
+    // U01 (Engine E01): enforce legal booking lifecycle transitions before any write.
+    assertBookingStatusTransition(booking.status, status as NativeBookingStatus);
     // V1-16: back from CANCELLED or NO_SHOW, the booking takes its slot again,
     // through the claim (writeBookingStatus).
     // FOLLOW3-D18 review (SEC-D18-1, CR-D18-1): the cancel that moves the
@@ -1659,9 +1666,8 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     if (!booking) {
       throw new BadRequestException('Booking not found');
     }
-    if (booking.status === 'CANCELLED' || booking.status === 'COMPLETED') {
-      throw new BadRequestException('Cannot reschedule a cancelled or completed booking');
-    }
+    // U01 (Engine E01): enforce terminal/cancelled reschedule prohibition.
+    assertBookingReschedulable(booking.status);
 
     const previousStartTime = booking.startTime;
     const previousEndTime = booking.endTime;
@@ -1971,6 +1977,10 @@ export class BookingsService implements OnModuleInit, OnModuleDestroy {
     // V1-16: confirming a cancelled or no-show booking takes its slot again,
     // through the claim. A booking that is not there fails in the update, as before.
     const current = await this.prisma.client.booking.findUnique({ where: { id: bookingId } });
+    if (current) {
+      // U01 (Engine E01): prevent confirming an already COMPLETED terminal booking.
+      assertBookingStatusTransition(current.status, 'CONFIRMED');
+    }
     const booking = current
       ? await this.writeBookingStatus(current, 'CONFIRMED', write)
       : await write(this.prisma.client, { id: bookingId });
