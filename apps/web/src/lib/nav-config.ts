@@ -277,11 +277,12 @@ export const hubNav: HubNavItem[] = [
   },
   {
     id: "settings", label: "Settings", href: "/app/settings", icon: Settings, module: "settings",
-    alsoActiveOn: ["/app/settings", "/app/profile", "/app/genome", "/app/structure", "/app/key-connect", "/app/templates", "/app/trash"],
+    alsoActiveOn: ["/app/settings", "/app/profile", "/app/genome", "/app/workspace", "/app/structure", "/app/key-connect", "/app/templates", "/app/trash"],
     items: [
       { label: "Business profile", href: "/app/profile", icon: BrainCircuit },
       // NAV-A2 (journey F; D-105, D-138): the payments page.
       { label: "Getting paid", href: "/app/settings/business", icon: Wallet },
+      { label: "My Workspace", href: "/app/workspace", icon: LayoutDashboard },
       { label: "Business Genome", href: "/app/genome", icon: Dna },
       { label: "Plan & billing", href: "/app/settings/billing", icon: CreditCard },
       { label: "Team", href: "/app/settings/team", icon: Users, module: "team" },
