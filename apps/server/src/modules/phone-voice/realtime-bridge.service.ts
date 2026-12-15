@@ -1,6 +1,15 @@
 import { Injectable, Logger } from '@nestjs/common';
 import WebSocket from 'ws';
 import { keyDisabled } from '../../core/config/env';
+import {
+  authorizeModelInvocation,
+  bindTrustedOperation,
+  computeInputDigest,
+  createTrustedEscalationEvidence,
+  isConstitutionalPolicyDenial,
+  recordModelProviderAttempt,
+  verifyAuthorizationGrant,
+} from '../../core/ai/model-authorization-policy';
 
 const REALTIME_URL = 'wss://api.openai.com/v1/realtime?model=gpt-realtime';
 
@@ -29,6 +38,8 @@ export class RealtimeBridgeService {
   private readonly logger = new Logger(RealtimeBridgeService.name);
 
   async openSession(opts: {
+    businessId?: string;
+    actorId?: string;
     instructions: string;
     tools: RealtimeToolDef[];
     events: RealtimeBridgeEvents;
@@ -40,11 +51,44 @@ export class RealtimeBridgeService {
       this.logger.warn('Realtime bridge refused: KEY is switched off on this server (KEY_DISABLED)');
       return null;
     }
+
+    // U05-R1 Steps 9-10: Enforce realtime_voice policy (LLM_DISABLED,
+    // ALL_MODEL_EGRESS_DISABLED, SPEECH_MODELS_DISABLED, escalation evidence).
+    const inputPayload = { instructions: opts.instructions, toolNames: opts.tools.map((t) => t.name) };
+    let grant;
+    try {
+      grant = authorizeModelInvocation({
+        operationId: 'phone_realtime_voice',
+        trustedBinding: bindTrustedOperation('phone_realtime_voice'),
+        entryPoint: 'voice.realtimeBridge',
+        expectedModality: 'realtime_voice',
+        businessId: opts.businessId ?? 'system:telephony',
+        actorId: opts.actorId,
+        actorAuthority: 'tenant_member',
+        inputPayload,
+        escalationEvidence: createTrustedEscalationEvidence('phone_realtime_voice', inputPayload),
+      });
+    } catch (err) {
+      if (isConstitutionalPolicyDenial(err)) {
+        this.logger.warn(`Realtime bridge refused by policy: ${err instanceof Error ? err.message : String(err)}`);
+        return null;
+      }
+      throw err;
+    }
+
     const apiKey = process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
     if (!apiKey) {
       this.logger.error('Realtime bridge: AI_INTEGRATIONS_OPENAI_API_KEY is not set');
       return null;
     }
+
+    verifyAuthorizationGrant(grant, {
+      operationId: 'phone_realtime_voice',
+      businessId: grant.businessId,
+      inputDigest: computeInputDigest(inputPayload),
+      modality: 'realtime_voice',
+    });
+    recordModelProviderAttempt(grant, 'openai-realtime');
 
     const ws = new WebSocket(REALTIME_URL, {
       headers: {

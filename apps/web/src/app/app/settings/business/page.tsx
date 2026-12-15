@@ -18,7 +18,7 @@ function SkeletonBusiness() {
 }
 
 export default function BusinessSettingsPage() {
-  const { loading, business, status } = useBusinessSettings();
+  const { loading, business, status, form, setField, saving, handleSave } = useBusinessSettings();
 
   if (loading) return <SkeletonBusiness />;
 
@@ -40,7 +40,7 @@ export default function BusinessSettingsPage() {
     >
       <div>
         <h1 className="text-xl font-semibold tracking-tight">Business Settings</h1>
-        <p className="text-sm text-muted-foreground mt-0.5">Payments, branding, and workspace configuration.</p>
+        <p className="text-sm text-muted-foreground mt-0.5">Payments, tax registration, branding, and workspace configuration.</p>
       </div>
       {status && (
         <motion.div
@@ -56,6 +56,57 @@ export default function BusinessSettingsPage() {
           {status.message}
         </motion.div>
       )}
+
+      <section aria-labelledby="tax-vat-heading" className="kf-card p-6 space-y-4">
+        <div>
+          <h2 id="tax-vat-heading" className="text-base font-semibold tracking-tight">Tax &amp; VAT Registration</h2>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            Printed on taxed invoices, receipts, and PDFs whenever tax is charged.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label htmlFor="business-vat-number" className="block text-sm font-medium text-foreground">
+              VAT registration number
+            </label>
+            <input
+              id="business-vat-number"
+              name="vatNumber"
+              type="text"
+              value={form.vatNumber}
+              onChange={(e) => setField("vatNumber", e.target.value)}
+              placeholder="e.g. VAT-123456"
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            />
+          </div>
+          <div className="space-y-1.5">
+            <label htmlFor="business-default-tax-rate" className="block text-sm font-medium text-foreground">
+              Default tax rate (%)
+            </label>
+            <input
+              id="business-default-tax-rate"
+              name="defaultTaxRate"
+              type="number"
+              step="0.1"
+              min="0"
+              max="100"
+              value={form.defaultTaxRate}
+              onChange={(e) => setField("defaultTaxRate", e.target.value)}
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+            />
+          </div>
+        </div>
+        <div className="flex justify-end">
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => void handleSave()}
+            className="kf-btn-primary px-4 py-2 text-sm font-medium rounded-lg disabled:opacity-50"
+          >
+            {saving ? "Saving..." : "Save"}
+          </button>
+        </div>
+      </section>
 
       <div className="kf-card p-6">
         <PaymentsTab />

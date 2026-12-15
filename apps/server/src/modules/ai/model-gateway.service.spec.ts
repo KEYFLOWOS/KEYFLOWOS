@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi, type Mock } from 'vitest';
 import { Logger } from '@nestjs/common';
 import { ModelGatewayService, SELECTABLE_PROVIDERS, KEY_DISABLED_NOT_COVERED, keyDisabledBootLine, type GatewayRequest, type AiProvider, type AiMode, type TaskCategory } from './model-gateway.service';
+import { computeInputDigest, createTrustedEscalationEvidence } from './llm-mechanism-registry';
 import { LLMCostService } from './llm-cost.service';
 import { LangfuseService } from './langfuse.service';
 
@@ -49,10 +50,21 @@ function createService(envOverrides: Record<string, string | null> = {}): ModelG
 }
 
 function baseRequest(overrides: Partial<GatewayRequest> = {}): GatewayRequest {
+  const operationId = overrides.operationId ?? 'chat';
+  const messages = overrides.messages ?? [{ role: 'user', content: 'Hello', tool_calls: undefined, tool_call_id: undefined }];
+  const escalationEvidence =
+    overrides.escalationEvidence ??
+    createTrustedEscalationEvidence(
+      operationId,
+      messages,
+      'Conversational user prompt routed through ModelGatewayService test suite after deterministic checks',
+    );
   return {
     businessId: 'biz-1',
+    operationId,
     taskCategory: 'general',
-    messages: [{ role: 'user', content: 'Hello', tool_calls: undefined, tool_call_id: undefined }],
+    messages,
+    escalationEvidence,
     ...overrides,
   };
 }

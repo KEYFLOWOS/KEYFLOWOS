@@ -240,29 +240,101 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     });
   }
 
+  private resolveLocalTimeParts(date: Date, timeZone: string): { hour: number; day: number } {
+    const weekdayMap: Record<string, number> = {
+      Sun: 0,
+      Mon: 1,
+      Tue: 2,
+      Wed: 3,
+      Thu: 4,
+      Fri: 5,
+      Sat: 6,
+    };
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone,
+        weekday: 'short',
+        hour: 'numeric',
+        hourCycle: 'h23',
+      }).formatToParts(date);
+      const weekdayToken = parts.find((p) => p.type === 'weekday')?.value ?? 'Mon';
+      const hourToken = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+      return {
+        hour: Number.isFinite(hourToken) ? ((hourToken % 24) + 24) % 24 : date.getUTCHours(),
+        day: weekdayMap[weekdayToken] ?? date.getUTCDay(),
+      };
+    } catch {
+      return { hour: date.getUTCHours(), day: date.getUTCDay() };
+    }
+  }
+
+  private async getBusinessTimezone(businessId: string): Promise<string> {
+    if (typeof (this.db as any).business?.findUnique !== 'function') {
+      return 'America/Port_of_Spain';
+    }
+    const biz = await this.db.business.findUnique({
+      where: { id: businessId },
+      select: { timezone: true },
+    });
+    return biz?.timezone || 'America/Port_of_Spain';
+  }
+
+  private parseHhMmMinutes(value: string): number | null {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(value.trim());
+    if (!m) return null;
+    const h = Number(m[1]);
+    const min = Number(m[2]);
+    if (h < 0 || h > 23 || min < 0 || min > 59) return null;
+    return h * 60 + min;
+  }
+
   async scheduleOptimizer(businessId: string) {
     const now = new Date();
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
 
-    const recentBookings = await this.db.booking.findMany({
-      where: { businessId, deletedAt: null, startTime: { gte: thirtyDaysAgo } },
-      select: { startTime: true, endTime: true, status: true, staffId: true, serviceId: true },
-      orderBy: { startTime: 'asc' },
-    });
+    const [timeZone, recentBookings, availabilities] = await Promise.all([
+      this.getBusinessTimezone(businessId),
+      this.db.booking.findMany({
+        where: { businessId, deletedAt: null, startTime: { gte: thirtyDaysAgo } },
+        select: {
+          startTime: true,
+          endTime: true,
+          status: true,
+          staffId: true,
+          serviceId: true,
+          service: { select: { duration: true } },
+        },
+        orderBy: { startTime: 'asc' },
+      }),
+      typeof (this.db as any).availability?.findMany === 'function'
+        ? this.db.availability.findMany({
+            where: { staff: { businessId, deletedAt: null } },
+            select: { dayOfWeek: true, startTime: true, endTime: true, staffId: true },
+          })
+        : Promise.resolve([] as Array<{ dayOfWeek: number; startTime: string; endTime: string; staffId: string }>),
+    ]);
 
     const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const hourDistribution: Record<number, number> = {};
     const dayDistribution: Record<number, number> = {};
     let activeCount = 0;
     let cancelledCount = 0;
+    let bookedActiveMinutes = 0;
+
     for (const b of recentBookings) {
       const dt = new Date(b.startTime);
-      const hour = dt.getHours();
-      const day = dt.getDay();
+      const { hour, day } = this.resolveLocalTimeParts(dt, timeZone);
       hourDistribution[hour] = (hourDistribution[hour] || 0) + 1;
       dayDistribution[day] = (dayDistribution[day] || 0) + 1;
-      if (b.status === 'CANCELLED' || b.status === 'NO_SHOW') cancelledCount++;
-      else activeCount++;
+      if (b.status === 'CANCELLED' || b.status === 'NO_SHOW') {
+        cancelledCount++;
+      } else {
+        activeCount++;
+        const rawEnd = b.endTime ? new Date(b.endTime).getTime() : NaN;
+        const durationFromTimes = Number.isFinite(rawEnd) ? Math.max(0, (rawEnd - dt.getTime()) / 60000) : 0;
+        const durationMin = durationFromTimes > 0 ? durationFromTimes : Math.max(15, Number((b as any).service?.duration ?? 60));
+        bookedActiveMinutes += durationMin;
+      }
     }
 
     const formatHour = (h: number) => {
@@ -281,33 +353,76 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       .sort((a, b) => b.bookings - a.bookings)
       .slice(0, 5);
 
-    const avgDayBookings =
-      recentBookings.length > 0 ? recentBookings.length / Math.max(1, Object.keys(dayDistribution).length) : 0;
-    const gaps = [1, 2, 3, 4, 5]
-      .filter((d) => (dayDistribution[d] ?? 0) < Math.max(1, avgDayBookings * 0.6))
-      .slice(0, 3)
-      .map((d) => ({
-        description: `Low booking volume on ${dayNames[d]} (${dayDistribution[d] ?? 0} bookings in 30 days)`,
-        suggestion: `Offer off-peak promos or automated waitlist fills for ${dayNames[d]} slots`,
-      }));
+    // Derive operating days and real weekly available minutes from staff availability records
+    let weeklyCapacityMinutes = 0;
+    const configuredDays = new Set<number>();
+    for (const slot of availabilities) {
+      const startMin = this.parseHhMmMinutes(slot.startTime);
+      const endMin = this.parseHhMmMinutes(slot.endTime);
+      if (startMin !== null && endMin !== null && endMin > startMin) {
+        weeklyCapacityMinutes += endMin - startMin;
+        configuredDays.add(slot.dayOfWeek);
+      }
+    }
 
-    const completionRatio = recentBookings.length > 0 ? activeCount / recentBookings.length : 0;
-    const utilizationScore = Math.min(100, Math.max(10, Math.round(completionRatio * 75 + Math.min(25, recentBookings.length))));
+    const operatingDays =
+      configuredDays.size > 0
+        ? [...configuredDays].sort((a, b) => a - b)
+        : Object.keys(dayDistribution).length > 0
+          ? Object.keys(dayDistribution).map(Number).sort((a, b) => a - b)
+          : [1, 2, 3, 4, 5];
+
+    const avgDayBookings =
+      recentBookings.length > 0 ? recentBookings.length / Math.max(1, operatingDays.length) : 0;
+    const gaps = recentBookings.length > 0
+      ? operatingDays
+          .filter((d) => (dayDistribution[d] ?? 0) < Math.max(1, avgDayBookings * 0.6))
+          .slice(0, 3)
+          .map((d) => ({
+            description: `Low booking volume on ${dayNames[d]} (${dayDistribution[d] ?? 0} bookings in 30 days)`,
+            suggestion: `Offer off-peak promos or automated waitlist fills for ${dayNames[d]} slots`,
+          }))
+      : [];
+
+    // True capacity-based utilization when availability exists; honest 0 on zero bookings.
+    const thirtyDayCapacityMinutes = weeklyCapacityMinutes > 0 ? (weeklyCapacityMinutes / 7) * 30 : 0;
+    let utilizationScore: number;
+    let utilizationBasis: 'staff_availability_minutes' | 'attendance_ratio_fallback' | 'insufficient_data';
+    if (recentBookings.length === 0) {
+      utilizationScore = 0;
+      utilizationBasis = 'insufficient_data';
+    } else if (thirtyDayCapacityMinutes > 0) {
+      utilizationScore = Math.min(100, Math.max(0, Math.round((bookedActiveMinutes / thirtyDayCapacityMinutes) * 100)));
+      utilizationBasis = 'staff_availability_minutes';
+    } else {
+      const completionRatio = activeCount / recentBookings.length;
+      utilizationScore = Math.min(100, Math.max(0, Math.round(completionRatio * 100)));
+      utilizationBasis = 'attendance_ratio_fallback';
+    }
+
     const utilizationLabel =
-      utilizationScore >= 80 ? 'excellent' : utilizationScore >= 60 ? 'good' : utilizationScore >= 40 ? 'fair' : 'low';
+      utilizationBasis === 'insufficient_data'
+        ? 'insufficient_data'
+        : utilizationScore >= 80
+          ? 'excellent'
+          : utilizationScore >= 60
+            ? 'good'
+            : utilizationScore >= 40
+              ? 'fair'
+              : 'low';
 
     const recommendations: Array<{ title: string; description: string; impact: string; category: string }> = [];
     if (peakHours[0]) {
       recommendations.push({
         title: `Protect peak capacity around ${peakHours[0].label}`,
-        description: `${peakHours[0].bookings} bookings concentrated at ${peakHours[0].label}. Prioritize high-margin services or extra staff coverage here.`,
+        description: `${peakHours[0].bookings} bookings concentrated at ${peakHours[0].label} (${timeZone}). Prioritize high-margin services or extra staff coverage here.`,
         impact: 'high',
         category: 'staffing',
       });
     }
     if (gaps.length > 0) {
       recommendations.push({
-        title: 'Fill off-peak weekday gaps',
+        title: 'Fill off-peak operating-day gaps',
         description: gaps[0].suggestion,
         impact: 'medium',
         category: 'scheduling',
@@ -323,7 +438,14 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     }
 
     return {
-      summary: `Deterministic schedule analysis (Engine E04/E05, 0 LLM calls): ${recentBookings.length} bookings over the last 30 days (${utilizationScore}/100 utilization).`,
+      summary:
+        recentBookings.length === 0
+          ? `Deterministic schedule analysis (Engine E04/E05, timezone ${timeZone}): no bookings recorded in the last 30 days.`
+          : `Deterministic schedule analysis (Engine E04/E05, timezone ${timeZone}): ${recentBookings.length} bookings over the last 30 days (${utilizationScore}/100 utilization, basis: ${utilizationBasis}).`,
+      timezone: timeZone,
+      utilizationBasis,
+      bookedActiveMinutes: Math.round(bookedActiveMinutes),
+      availableCapacityMinutes: Math.round(thirtyDayCapacityMinutes),
       peakHours,
       peakDays,
       gaps,
@@ -331,7 +453,6 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       utilizationScore,
       utilizationLabel,
       engine: 'E04/E05',
-      llmCalls: 0,
     };
   }
 
@@ -340,7 +461,8 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
     const sevenDaysFromNow = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000);
 
-    const [historicalBookings, upcomingBookings] = await Promise.all([
+    const [timeZone, historicalBookings, upcomingBookings] = await Promise.all([
+      this.getBusinessTimezone(businessId),
       this.db.booking.findMany({
         where: { businessId, deletedAt: null, startTime: { gte: ninetyDaysAgo, lt: now } },
         select: {
@@ -364,24 +486,28 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     ]);
 
     const totalHistorical = historicalBookings.length;
-    const missedCount = historicalBookings.filter(
-      (b) => b.status === 'CANCELLED' || b.status === 'NO_SHOW',
-    ).length;
-    const baseRate = totalHistorical > 0 ? missedCount / totalHistorical : 0.12;
-    const overallCancellationRate = Math.round(baseRate * 1000) / 10;
+    const noShowCount = historicalBookings.filter((b) => b.status === 'NO_SHOW').length;
+    const cancelledOnlyCount = historicalBookings.filter((b) => b.status === 'CANCELLED').length;
+    const missedCount = noShowCount + cancelledOnlyCount;
+    const insufficientHistory = totalHistorical === 0;
+    const observedRate = totalHistorical > 0 ? missedCount / totalHistorical : 0;
+    const overallCancellationRate = Math.round(observedRate * 1000) / 10;
 
-    // Empirical Bayes Beta-Binomial shrinkage prior (pseudo-count k = 4)
+    // Empirical Bayes Beta-Binomial shrinkage prior:
+    // Use observed tenant base rate when history exists; otherwise a weak uninformative Beta(1, 7) prior (explicitly flagged).
     const priorWeight = 4;
-    const alpha0 = Math.max(0.25, baseRate * priorWeight);
-    const beta0 = Math.max(0.25, (1 - baseRate) * priorWeight);
+    const alpha0 = insufficientHistory ? 1 : Math.max(0.25, observedRate * priorWeight);
+    const beta0 = insufficientHistory ? 7 : Math.max(0.25, (1 - observedRate) * priorWeight);
 
-    const contactHistory: Record<string, { total: number; missed: number; name: string }> = {};
+    const contactHistory: Record<string, { total: number; missed: number; noShows: number; cancelled: number; name: string }> = {};
     const weekdayStats: Record<number, { total: number; missed: number }> = {};
     for (const b of historicalBookings) {
-      const day = new Date(b.startTime).getDay();
+      const { day } = this.resolveLocalTimeParts(new Date(b.startTime), timeZone);
       if (!weekdayStats[day]) weekdayStats[day] = { total: 0, missed: 0 };
       weekdayStats[day].total++;
-      const isMissed = b.status === 'CANCELLED' || b.status === 'NO_SHOW';
+      const isNoShow = b.status === 'NO_SHOW';
+      const isCancelled = b.status === 'CANCELLED';
+      const isMissed = isNoShow || isCancelled;
       if (isMissed) weekdayStats[day].missed++;
       if (b.contact) {
         const cid = b.contact.id;
@@ -389,15 +515,20 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
           contactHistory[cid] = {
             total: 0,
             missed: 0,
+            noShows: 0,
+            cancelled: 0,
             name: `${b.contact.firstName ?? ''} ${b.contact.lastName ?? ''}`.trim() || b.contact.email || 'Unknown',
           };
         }
         contactHistory[cid].total++;
         if (isMissed) contactHistory[cid].missed++;
+        if (isNoShow) contactHistory[cid].noShows++;
+        if (isCancelled) contactHistory[cid].cancelled++;
       }
     }
 
     const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const priorMean = alpha0 / (alpha0 + beta0);
     const atRiskBookings = upcomingBookings
       .map((b) => {
         const clientName = b.contact
@@ -405,24 +536,28 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
           : 'Walk-in';
         const hist = b.contact ? contactHistory[b.contact.id] : undefined;
         const posterior = (alpha0 + (hist?.missed ?? 0)) / (alpha0 + beta0 + (hist?.total ?? 0));
-        const day = new Date(b.startTime).getDay();
+        const { day } = this.resolveLocalTimeParts(new Date(b.startTime), timeZone);
         const dayStat = weekdayStats[day];
-        const dayRate = dayStat && dayStat.total >= 3 ? dayStat.missed / dayStat.total : baseRate;
+        const dayRate = dayStat && dayStat.total >= 3 ? dayStat.missed / dayStat.total : priorMean;
         const pendingBoost = b.status === 'PENDING' ? 0.12 : 0;
-        const rawProb = Math.min(0.95, Math.max(0.05, posterior * 0.7 + dayRate * 0.3 + pendingBoost));
+        const rawProb = Math.min(0.95, Math.max(0.02, posterior * 0.7 + dayRate * 0.3 + pendingBoost));
         const riskScore = Math.round(rawProb * 100);
         const riskLevel = riskScore >= 60 ? 'high' : riskScore >= 35 ? 'medium' : 'low';
         const reasons: string[] = [];
         if (hist && hist.missed > 0) {
-          reasons.push(`Client history: ${hist.missed}/${hist.total} prior cancellations/no-shows`);
+          reasons.push(
+            `Client history: ${hist.noShows} no-shows and ${hist.cancelled} cancellations out of ${hist.total} prior bookings`,
+          );
         }
         if (b.status === 'PENDING') {
           reasons.push('Booking is still PENDING confirmation');
         }
-        if (dayStat && dayStat.total >= 3 && dayRate > baseRate * 1.25) {
-          reasons.push(`${dayNames[day]} has elevated historical cancellation rate (${Math.round(dayRate * 100)}%)`);
+        if (dayStat && dayStat.total >= 3 && dayRate > Math.max(0.15, observedRate * 1.25)) {
+          reasons.push(`${dayNames[day]} (${timeZone}) has elevated historical miss rate (${Math.round(dayRate * 100)}%)`);
         }
-        if (reasons.length === 0) {
+        if (insufficientHistory) {
+          reasons.push('Insufficient 90-day tenant history; scored using uninformative Beta(1,7) prior');
+        } else if (reasons.length === 0) {
           reasons.push('Baseline tenant attendance risk');
         }
         return {
@@ -444,16 +579,23 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       .sort((a, b) => b.riskScore - a.riskScore);
 
     const patterns = Object.entries(weekdayStats)
-      .filter(([, s]) => s.total >= 3 && s.missed / s.total > Math.max(0.15, baseRate))
+      .filter(([, s]) => s.total >= 3 && s.missed / s.total > Math.max(0.15, observedRate))
       .sort(([, a], [, b]) => b.missed / b.total - a.missed / a.total)
       .slice(0, 3)
       .map(([d, s]) => ({
-        pattern: `${dayNames[Number(d)]} bookings show ${Math.round((s.missed / s.total) * 100)}% cancellation/no-show rate (${s.missed}/${s.total})`,
+        pattern: `${dayNames[Number(d)]} bookings (${timeZone}) show ${Math.round((s.missed / s.total) * 100)}% cancellation/no-show rate (${s.missed}/${s.total})`,
         impact: s.missed / s.total >= 0.3 ? 'high' : 'medium',
       }));
 
     return {
-      summary: `Empirical Bayes no-show risk assessment (Engine E05, 0 LLM calls): ${overallCancellationRate}% 90-day baseline across ${totalHistorical} bookings; ${atRiskBookings.filter((r) => r.riskLevel === 'high').length} high-risk upcoming appointments.`,
+      summary: insufficientHistory
+        ? `Empirical Bayes no-show risk assessment (Engine E05, timezone ${timeZone}): insufficient 90-day history (0 historical bookings); ${atRiskBookings.length} upcoming bookings scored with weak prior.`
+        : `Empirical Bayes no-show risk assessment (Engine E05, timezone ${timeZone}): ${overallCancellationRate}% 90-day miss rate (${noShowCount} no-shows, ${cancelledOnlyCount} cancellations across ${totalHistorical} bookings); ${atRiskBookings.filter((r) => r.riskLevel === 'high').length} high-risk upcoming appointments.`,
+      timezone: timeZone,
+      insufficientHistory,
+      historicalSampleSize: totalHistorical,
+      noShowCount,
+      cancelledCount: cancelledOnlyCount,
       overallCancellationRate,
       atRiskBookings,
       patterns,
@@ -465,7 +607,6 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
         },
       ],
       engine: 'E05',
-      llmCalls: 0,
     };
   }
 
@@ -474,7 +615,8 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
     const sixtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
 
-    const [currentPeriodBookings, previousPeriodBookings] = await Promise.all([
+    const [timeZone, currentPeriodBookings, previousPeriodBookings] = await Promise.all([
+      this.getBusinessTimezone(businessId),
       this.db.booking.findMany({
         where: { businessId, deletedAt: null, startTime: { gte: thirtyDaysAgo } },
         select: {
@@ -496,6 +638,8 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
     const currentRevenue = Math.round(completedCurrent.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0) * 100) / 100;
     const completedPrev = previousPeriodBookings.filter((b) => b.status === 'COMPLETED');
     const prevRevenue = Math.round(completedPrev.reduce((sum, b) => sum + Number(b.service?.price ?? 0), 0) * 100) / 100;
+    const growthBasis =
+      prevRevenue > 0 ? 'period_over_period' : currentRevenue > 0 ? 'no_prior_period_revenue' : 'no_revenue';
     const revenueGrowth =
       prevRevenue > 0 ? Math.round(((currentRevenue - prevRevenue) / prevRevenue) * 1000) / 10 : 0;
     const averageBookingValue =
@@ -522,7 +666,7 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
         staffRevenue[b.staff.id].revenue += price;
         staffRevenue[b.staff.id].bookings++;
       }
-      const hour = new Date(b.startTime).getHours();
+      const { hour } = this.resolveLocalTimeParts(new Date(b.startTime), timeZone);
       hourlyRevenue[hour] = (hourlyRevenue[hour] || 0) + price;
     }
 
@@ -557,28 +701,45 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       .map(([h, r]) => ({ hour: formatHour(Number(h)), revenue: Math.round(r * 100) / 100 }));
 
     const direction = revenueGrowth > 2 ? 'up' : revenueGrowth < -2 ? 'down' : 'stable';
-    const revenueHealthScore = Math.min(
-      100,
-      Math.max(20, Math.round(60 + Math.max(-30, Math.min(30, revenueGrowth)) + (completedCurrent.length > 0 ? 10 : 0))),
-    );
+    const revenueHealthScore =
+      completedCurrent.length === 0
+        ? 0
+        : Math.min(100, Math.max(20, Math.round(60 + Math.max(-30, Math.min(30, revenueGrowth)) + 10)));
     const revenueHealthLabel =
-      revenueHealthScore >= 80 ? 'excellent' : revenueHealthScore >= 60 ? 'good' : revenueHealthScore >= 40 ? 'fair' : 'needs_attention';
+      completedCurrent.length === 0
+        ? 'insufficient_data'
+        : revenueHealthScore >= 80
+          ? 'excellent'
+          : revenueHealthScore >= 60
+            ? 'good'
+            : revenueHealthScore >= 40
+              ? 'fair'
+              : 'needs_attention';
 
     return {
-      summary: `Deterministic booking revenue report (Engine E05, 0 LLM calls): ${currentRevenue.toFixed(2)} across ${completedCurrent.length} completed bookings (${revenueGrowth >= 0 ? '+' : ''}${revenueGrowth}% vs prior 30 days).`,
+      summary:
+        completedCurrent.length === 0
+          ? `Deterministic booking revenue report (Engine E05, timezone ${timeZone}): no completed bookings recorded in the last 30 days.`
+          : `Deterministic booking revenue report (Engine E05, timezone ${timeZone}): ${currentRevenue.toFixed(2)} across ${completedCurrent.length} completed bookings (${growthBasis === 'period_over_period' ? `${revenueGrowth >= 0 ? '+' : ''}${revenueGrowth}% vs prior 30 days` : growthBasis}).`,
+      timezone: timeZone,
+      growthBasis,
+      pricingBasis: 'service_catalog_price',
       totalRevenue: currentRevenue,
       revenueGrowth,
       averageBookingValue,
       topServices,
       topStaff,
       peakHours,
-      trends: [
-        {
-          trend: `30-day completed booking revenue is ${direction} (${revenueGrowth >= 0 ? '+' : ''}${revenueGrowth}%)`,
-          direction,
-          impact: Math.abs(revenueGrowth) >= 10 ? 'high' : 'medium',
-        },
-      ],
+      trends:
+        completedCurrent.length > 0
+          ? [
+              {
+                trend: `30-day completed booking revenue is ${direction} (${revenueGrowth >= 0 ? '+' : ''}${revenueGrowth}%)`,
+                direction,
+                impact: Math.abs(revenueGrowth) >= 10 ? 'high' : 'medium',
+              },
+            ]
+          : [],
       recommendations: topServices[0]
         ? [
             {
@@ -592,7 +753,6 @@ Only include filters relevant to the query. Current date: ${new Date().toISOStri
       revenueHealthScore,
       revenueHealthLabel,
       engine: 'E05',
-      llmCalls: 0,
     };
   }
 }

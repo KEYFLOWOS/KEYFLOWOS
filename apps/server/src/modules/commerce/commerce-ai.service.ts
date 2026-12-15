@@ -275,6 +275,34 @@ export class CommerceAiService {
     return null;
   }
 
+  private toMonthlyRunRate(amount: number, frequency: string | null | undefined): number {
+    if (!Number.isFinite(amount) || amount <= 0) return 0;
+    switch ((frequency ?? 'MONTHLY').toUpperCase()) {
+      case 'WEEKLY':
+        return amount * (52 / 12);
+      case 'BIWEEKLY':
+        return amount * (26 / 12);
+      case 'QUARTERLY':
+        return amount / 3;
+      case 'YEARLY':
+      case 'ANNUALLY':
+        return amount / 12;
+      case 'MONTHLY':
+      default:
+        return amount;
+    }
+  }
+
+  private deterministicTenantSeed(businessId: string, periodKey: string): number {
+    const input = `${businessId}:${periodKey}`;
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < input.length; i++) {
+      h ^= input.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h || 1;
+  }
+
   async analyzeRevenue(businessId: string) {
     interface CommerceStatsSnapshot {
       currency?: string;
@@ -286,22 +314,61 @@ export class CommerceAiService {
       topProducts?: Array<{ name: string; revenue: number; count: number }>;
       revenueByMonth?: Array<{ month?: string; revenue?: number }>;
     }
-    const statsData = (await this.stats.getCommerceStats(businessId)) as CommerceStatsSnapshot;
+    const [rawStats, paidInvoices] = await Promise.all([
+      this.stats.getCommerceStats(businessId),
+      typeof (this.db as any).invoice?.findMany === 'function'
+        ? this.db.invoice.findMany({
+            where: { businessId, deletedAt: null, status: 'PAID' },
+            select: {
+              total: true,
+              contactId: true,
+              contact: { select: { firstName: true, lastName: true, email: true } },
+            },
+            take: 500,
+          })
+        : Promise.resolve([] as Array<{ total: unknown; contactId: string | null; contact?: { firstName?: string | null; lastName?: string | null; email?: string | null } | null }>),
+    ]);
+
+    const statsData = rawStats as CommerceStatsSnapshot;
     const currency = statsData.currency ?? 'TTD';
-    const totalRevenue = Number(statsData.totalRevenue ?? 0);
-    const outstandingAmount = Number(statsData.outstandingAmount ?? 0);
-    const overdueAmount = Number(statsData.overdueAmount ?? 0);
-    const monthlyPaid = Number(statsData.monthlyPaid ?? 0);
-    const quoteConversionRate = Number(statsData.quoteConversionRate ?? 0);
+    const totalRevenue = Number.isFinite(Number(statsData.totalRevenue)) ? Math.max(0, Number(statsData.totalRevenue)) : 0;
+    const outstandingAmount = Number.isFinite(Number(statsData.outstandingAmount)) ? Math.max(0, Number(statsData.outstandingAmount)) : 0;
+    const overdueAmount = Number.isFinite(Number(statsData.overdueAmount)) ? Math.max(0, Number(statsData.overdueAmount)) : 0;
+    const monthlyPaid = Number.isFinite(Number(statsData.monthlyPaid)) ? Math.max(0, Number(statsData.monthlyPaid)) : 0;
+    const quoteConversionRate = Number.isFinite(Number(statsData.quoteConversionRate)) ? Math.max(0, Number(statsData.quoteConversionRate)) : 0;
     const months = Array.isArray(statsData.revenueByMonth) ? statsData.revenueByMonth : [];
 
+    const hasRevenueActivity = totalRevenue > 0 || outstandingAmount > 0 || overdueAmount > 0 || paidInvoices.length > 0;
     const overdueRatio = totalRevenue + outstandingAmount > 0 ? overdueAmount / (totalRevenue + outstandingAmount) : 0;
-    const healthScore = Math.min(
-      100,
-      Math.max(15, Math.round(70 + Math.min(20, quoteConversionRate * 0.25) - overdueRatio * 45)),
-    );
-    const healthLabel =
-      healthScore >= 80 ? 'excellent' : healthScore >= 60 ? 'good' : healthScore >= 40 ? 'fair' : 'needs_attention';
+    const healthScore = hasRevenueActivity
+      ? Math.min(100, Math.max(15, Math.round(70 + Math.min(20, quoteConversionRate * 0.25) - overdueRatio * 45)))
+      : 0;
+    const healthLabel = !hasRevenueActivity
+      ? 'insufficient_data'
+      : healthScore >= 80
+        ? 'excellent'
+        : healthScore >= 60
+          ? 'good'
+          : healthScore >= 40
+            ? 'fair'
+            : 'needs_attention';
+
+    const clientMap = new Map<string, { name: string; revenue: number; invoices: number }>();
+    for (const inv of paidInvoices) {
+      if (!inv.contactId) continue;
+      const existing = clientMap.get(inv.contactId) ?? {
+        name: `${inv.contact?.firstName ?? ''} ${inv.contact?.lastName ?? ''}`.trim() || inv.contact?.email || 'Client',
+        revenue: 0,
+        invoices: 0,
+      };
+      existing.revenue += Number(inv.total ?? 0);
+      existing.invoices += 1;
+      clientMap.set(inv.contactId, existing);
+    }
+    const topClients = [...clientMap.values()]
+      .sort((a, b) => b.revenue - a.revenue)
+      .slice(0, 5)
+      .map((c) => ({ name: c.name, revenue: Math.round(c.revenue * 100) / 100, invoices: c.invoices }));
 
     const trends = months.slice(-3).map((m) => ({
       period: m.month ?? 'recent',
@@ -316,7 +383,7 @@ export class CommerceAiService {
         priority: 'high',
       });
     }
-    if (quoteConversionRate < 40) {
+    if (hasRevenueActivity && quoteConversionRate < 40) {
       recommendations.push({
         title: 'Improve quote-to-invoice conversion',
         description: `Current conversion rate is ${quoteConversionRate.toFixed(1)}%. Follow up on sent quotes within 48 hours.`,
@@ -325,20 +392,21 @@ export class CommerceAiService {
     }
 
     return {
-      summary: `Deterministic revenue analysis (Engine E05, 0 LLM calls): ${currency} ${totalRevenue.toFixed(2)} total collected (${currency} ${monthlyPaid.toFixed(2)} this month), ${currency} ${overdueAmount.toFixed(2)} overdue.`,
+      summary: !hasRevenueActivity
+        ? `Deterministic revenue analysis (Engine E05): no recorded revenue or receivables activity yet (${currency}).`
+        : `Deterministic revenue analysis (Engine E05): ${currency} ${totalRevenue.toFixed(2)} total collected (${currency} ${monthlyPaid.toFixed(2)} this month), ${currency} ${overdueAmount.toFixed(2)} overdue.`,
       currency,
       totalRevenue,
       monthlyPaid,
       outstandingAmount,
       overdueAmount,
       trends,
-      topClients: [],
+      topClients,
       topProducts: statsData.topProducts ?? [],
       recommendations,
       healthScore,
       healthLabel,
       engine: 'E05',
-      llmCalls: 0,
     };
   }
 
@@ -399,11 +467,11 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
     const [relatedInvoices, allProducts] = await Promise.all([
       this.db.invoiceItem.findMany({
         where: {
-          invoice: { businessId, deletedAt: null },
+          invoice: { businessId, deletedAt: null, status: { notIn: ['VOID', 'DRAFT', 'FAILED', 'FULLY_CREDITED'] } },
           productId,
         },
         select: { unitPrice: true, quantity: true, total: true },
-        take: 50,
+        take: 200,
       }),
       this.db.product.findMany({
         where: { businessId, deletedAt: null, category: product.category },
@@ -411,32 +479,46 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
       }),
     ]);
 
-    const currentPrice = Number(product.price);
+    const currentPrice = Number.isFinite(Number(product.price)) ? Math.max(0, Number(product.price)) : 0;
     const peerPrices = allProducts
       .map((p) => Number(p.price))
       .filter((n) => Number.isFinite(n) && n > 0)
       .sort((a, b) => a - b);
+    // Exact statistical median (average of middle pair when even)
     const medianPeer =
-      peerPrices.length > 0 ? peerPrices[Math.floor(peerPrices.length / 2)] : currentPrice;
+      peerPrices.length === 0
+        ? currentPrice
+        : peerPrices.length % 2 === 1
+          ? peerPrices[Math.floor(peerPrices.length / 2)]!
+          : (peerPrices[peerPrices.length / 2 - 1]! + peerPrices[peerPrices.length / 2]!) / 2;
 
-    const totalQty = relatedInvoices.reduce((sum, i) => sum + Number(i.quantity), 0);
-    const totalSales = relatedInvoices.reduce((sum, i) => sum + Number(i.total), 0);
+    const validLines = relatedInvoices.filter(
+      (i) => Number.isFinite(Number(i.quantity)) && Number(i.quantity) > 0 && Number.isFinite(Number(i.total)) && Number(i.total) >= 0,
+    );
+    const totalQty = validLines.reduce((sum, i) => sum + Number(i.quantity), 0);
+    const totalSales = validLines.reduce((sum, i) => sum + Number(i.total), 0);
     const realizedAvg = totalQty > 0 ? totalSales / totalQty : currentPrice;
 
-    // Conservative deterministic benchmark blending current, realized sales, and peer median
-    const blended = currentPrice * 0.5 + realizedAvg * 0.25 + medianPeer * 0.25;
-    // Never suggest > 20% swing in a single step without explicit owner pricing policy
-    const bounded = Math.min(currentPrice * 1.15, Math.max(currentPrice * 0.9, blended));
-    const suggestedPrice = Math.round(bounded * 100) / 100;
+    let suggestedPrice: number;
+    if (currentPrice <= 0) {
+      const anchor = realizedAvg > 0 ? realizedAvg : medianPeer;
+      suggestedPrice = Math.round(anchor * 100) / 100;
+    } else {
+      const blended = currentPrice * 0.5 + realizedAvg * 0.25 + medianPeer * 0.25;
+      const bounded = Math.min(currentPrice * 1.15, Math.max(currentPrice * 0.9, blended));
+      suggestedPrice = Math.round(bounded * 100) / 100;
+    }
 
     return {
       currentPrice,
       suggestedPrice,
       currency: product.currency,
-      reasoning: `Deterministic pricing benchmark (Engine E05, 0 LLM calls): compared current price (${currentPrice.toFixed(2)}), realized average across ${relatedInvoices.length} line items (${realizedAvg.toFixed(2)}), and ${peerPrices.length} category peers (median ${medianPeer.toFixed(2)}).`,
+      sampleLineItems: validLines.length,
+      peerCount: peerPrices.length,
+      reasoning: `Deterministic pricing benchmark (Engine E05): compared current price (${currentPrice.toFixed(2)}), realized average across ${validLines.length} non-void invoice line items (${realizedAvg.toFixed(2)}), and ${peerPrices.length} category peers (exact median ${medianPeer.toFixed(2)}).`,
       factors: [
-        `Realized weighted average unit price: ${realizedAvg.toFixed(2)} (${totalQty} units sold)`,
-        `Category median across ${peerPrices.length} products: ${medianPeer.toFixed(2)}`,
+        `Realized weighted average unit price: ${realizedAvg.toFixed(2)} (${totalQty} units sold across ${validLines.length} lines)`,
+        `Category exact median across ${peerPrices.length} products: ${medianPeer.toFixed(2)}`,
       ],
       strategies: [
         suggestedPrice > currentPrice
@@ -444,24 +526,28 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
           : 'Maintain current list price and protect margins via value bundling rather than discounting',
       ],
       engine: 'E05',
-      llmCalls: 0,
     };
   }
 
   async cashFlowForecast(businessId: string) {
     interface CashflowStatsSnapshot {
       currency?: string;
+      totalRevenue?: number;
       monthlyPaid?: number;
       outstandingAmount?: number;
       overdueAmount?: number;
       revenueByMonth?: Array<{ month?: string; revenue?: number }>;
     }
-    const [rawStats, recurringInvoices, overdueInvoices] = await Promise.all([
+    const now = new Date();
+    const ninetyDaysAgo = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+    const periodKey = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+
+    const [rawStats, recurringInvoices, overdueInvoices, recentExpenses, recurringExpenses] = await Promise.all([
       this.stats.getCommerceStats(businessId),
       this.db.recurringInvoice.findMany({
         where: { businessId, status: 'ACTIVE', deletedAt: null },
-        select: { name: true, frequency: true, nextRunDate: true },
-        take: 20,
+        select: { name: true, frequency: true, amount: true, nextRunDate: true },
+        take: 50,
       }),
       this.db.invoice.findMany({
         where: { businessId, deletedAt: null, status: 'OVERDUE' },
@@ -469,44 +555,139 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
         orderBy: { total: 'desc' },
         take: 10,
       }),
+      typeof (this.db as any).expense?.findMany === 'function'
+        ? this.db.expense.findMany({
+            where: { businessId, deletedAt: null, status: { not: 'VOID' }, date: { gte: ninetyDaysAgo } },
+            select: { amount: true, date: true, status: true },
+            take: 1000,
+          })
+        : Promise.resolve([] as Array<{ amount: unknown; date: Date; status: string }>),
+      typeof (this.db as any).recurringExpense?.findMany === 'function'
+        ? this.db.recurringExpense.findMany({
+            where: { businessId, isActive: true, cancelledAt: null },
+            select: { amount: true, frequency: true },
+            take: 100,
+          })
+        : Promise.resolve([] as Array<{ amount: unknown; frequency: string }>),
     ]);
 
     const statsData = rawStats as CashflowStatsSnapshot;
     const currency = statsData.currency ?? 'TTD';
     const months = Array.isArray(statsData.revenueByMonth)
-      ? statsData.revenueByMonth.map((m) => Number(m.revenue ?? 0)).filter((v) => v >= 0)
+      ? statsData.revenueByMonth.map((m) => Number(m.revenue ?? 0)).filter((v) => Number.isFinite(v) && v >= 0)
       : [];
-    const monthlyMean =
+
+    const recurringMonthlyInflow = recurringInvoices.reduce(
+      (sum, r) => sum + this.toMonthlyRunRate(Number((r as any).amount ?? 0), r.frequency),
+      0,
+    );
+    const historicalRevenueMean =
       months.length > 0
         ? months.reduce((a, b) => a + b, 0) / months.length
         : Math.max(0, Number(statsData.monthlyPaid ?? 0));
-    const variance =
+    const monthlyRevenueMean = Math.max(historicalRevenueMean, recurringMonthlyInflow);
+
+    // Unbiased sample variance (n - 1) instead of population variance (n)
+    const sampleVariance =
       months.length > 1
-        ? months.reduce((acc, v) => acc + (v - monthlyMean) ** 2, 0) / months.length
+        ? months.reduce((acc, v) => acc + (v - historicalRevenueMean) ** 2, 0) / (months.length - 1)
         : 0;
-    const volatility =
-      monthlyMean > 0 ? Math.min(0.8, Math.max(0.1, Math.sqrt(variance) / monthlyMean)) : 0.25;
-    const estimatedMonthlyExpense = Math.round(monthlyMean * 0.72 * 100) / 100;
-    const startingCash = Math.max(0, Number(statsData.monthlyPaid ?? 0));
+    const revenueVolatility =
+      months.length > 1 && historicalRevenueMean > 0
+        ? Math.min(0.8, Math.max(0.05, Math.sqrt(sampleVariance) / historicalRevenueMean))
+        : 0.25;
+
+    // Real recorded expense monthly aggregation + active recurring expenses (NEVER fabricated 72% ratio)
+    const expensesByMonth = new Map<string, number>();
+    let totalRecordedExpenses90d = 0;
+    for (const exp of recentExpenses) {
+      const amt = Number(exp.amount ?? 0);
+      if (!Number.isFinite(amt) || amt <= 0) continue;
+      totalRecordedExpenses90d += amt;
+      const d = new Date(exp.date);
+      const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+      expensesByMonth.set(key, (expensesByMonth.get(key) ?? 0) + amt);
+    }
+    const expenseMonthValues = [...expensesByMonth.values()];
+    const observedMonthlyExpenseMean =
+      expenseMonthValues.length > 0 ? totalRecordedExpenses90d / Math.max(1, Math.min(3, expenseMonthValues.length)) : 0;
+    const recurringMonthlyExpense = recurringExpenses.reduce(
+      (sum, r) => sum + this.toMonthlyRunRate(Number(r.amount ?? 0), r.frequency),
+      0,
+    );
+    const monthlyExpenseMean = Math.round(Math.max(observedMonthlyExpenseMean, recurringMonthlyExpense) * 100) / 100;
+    const expenseBasis =
+      expenseMonthValues.length > 0 && recurringMonthlyExpense > 0
+        ? 'recorded_and_recurring_expenses'
+        : expenseMonthValues.length > 0
+          ? 'recorded_expenses_90d'
+          : recurringMonthlyExpense > 0
+            ? 'recurring_expenses'
+            : 'no_recorded_expenses';
+
+    const expenseVariance =
+      expenseMonthValues.length > 1
+        ? expenseMonthValues.reduce((acc, v) => acc + (v - observedMonthlyExpenseMean) ** 2, 0) /
+          (expenseMonthValues.length - 1)
+        : 0;
+    const expenseVolatility =
+      expenseMonthValues.length > 1 && observedMonthlyExpenseMean > 0
+        ? Math.min(0.6, Math.max(0.05, Math.sqrt(expenseVariance) / observedMonthlyExpenseMean))
+        : 0.1;
+
+    // Honest net recorded cash basis (inflows minus recorded expenses over observed window, floored at 0 for runway input)
+    const grossRecordedInflows = Number.isFinite(Number(statsData.totalRevenue))
+      ? Math.max(0, Number(statsData.totalRevenue))
+      : Math.max(0, Number(statsData.monthlyPaid ?? 0));
+    const netRecordedCashPosition = Math.round((grossRecordedInflows - totalRecordedExpenses90d) * 100) / 100;
+    const startingCash = Math.max(0, netRecordedCashPosition);
+    const startingCashBasis =
+      grossRecordedInflows > 0 || totalRecordedExpenses90d > 0
+        ? 'net_recorded_inflows_minus_90d_expenses'
+        : 'no_recorded_cash_history';
+
+    const tenantSeed = this.deterministicTenantSeed(businessId, periodKey);
 
     // Seeded Engine E06 Monte Carlo simulation across 3-month (30/60/90 day) horizon
     const sim = simulateCashflowRunway({
       startingCash,
-      monthlyRevenueMean: Math.round(monthlyMean * 100) / 100,
-      monthlyRevenueVolatility: Number(volatility.toFixed(3)),
-      monthlyExpenseMean: estimatedMonthlyExpense,
-      monthlyExpenseVolatility: 0.1,
+      monthlyRevenueMean: Math.round(monthlyRevenueMean * 100) / 100,
+      monthlyRevenueVolatility: Number(revenueVolatility.toFixed(3)),
+      monthlyExpenseMean,
+      monthlyExpenseVolatility: Number(expenseVolatility.toFixed(3)),
       horizonMonths: 3,
       iterations: 2000,
-      seed: 20261215,
+      seed: tenantSeed,
     });
 
     const outstandingAmount = Number(statsData.outstandingAmount ?? 0);
     const overdueAmount = Number(statsData.overdueAmount ?? 0);
+    const risks: string[] = [];
+    if (overdueAmount > 0) {
+      risks.push(`${currency} ${overdueAmount.toFixed(2)} in overdue receivables (${overdueInvoices.length} top overdue invoices)`);
+    }
+    if (expenseBasis === 'no_recorded_expenses') {
+      risks.push('No expense records found in the last 90 days; forecast assumes zero recorded outflows until expenses are logged.');
+    }
+    if (months.length < 3) {
+      risks.push(`Limited revenue history (${months.length} month(s)); volatility estimate has wider uncertainty.`);
+    }
 
     return {
-      summary: `Seeded Engine E06 Monte Carlo cashflow forecast (2,000 trials, 0 LLM calls): 90-day median ending cash ${currency} ${sim.endingCash.p50.toFixed(2)} (P10 ${sim.endingCash.p10.toFixed(2)}, P90 ${sim.endingCash.p90.toFixed(2)}), crunch probability ${(sim.cashCrunchProbability * 100).toFixed(1)}%.`,
+      summary: `Seeded Engine E06 Monte Carlo cashflow forecast (2,000 trials, expense basis: ${expenseBasis}): 90-day median ending cash ${currency} ${sim.endingCash.p50.toFixed(2)} (P10 ${sim.endingCash.p10.toFixed(2)}, P90 ${sim.endingCash.p90.toFixed(2)}), crunch probability ${(sim.cashCrunchProbability * 100).toFixed(1)}%.`,
       currency,
+      inputBasis: {
+        startingCashBasis,
+        netRecordedCashPosition,
+        expenseBasis,
+        sampleRevenueMonths: months.length,
+        monthlyRevenueMean: Math.round(monthlyRevenueMean * 100) / 100,
+        monthlyExpenseMean,
+        recurringMonthlyInflow: Math.round(recurringMonthlyInflow * 100) / 100,
+        recurringMonthlyExpense: Math.round(recurringMonthlyExpense * 100) / 100,
+        varianceMethod: 'sample_n_minus_1',
+        simulationSeed: tenantSeed,
+      },
       forecast: {
         day30: sim.monthlyMedianPath[0] ?? startingCash,
         day60: sim.monthlyMedianPath[1] ?? startingCash,
@@ -517,12 +698,9 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
         cashCrunchProbability: sim.cashCrunchProbability,
         recommendedSafetyBuffer: sim.recommendedSafetyBuffer,
       },
-      risks:
-        overdueAmount > 0
-          ? [`${currency} ${overdueAmount.toFixed(2)} in overdue receivables (${overdueInvoices.length} top overdue invoices)`]
-          : [],
+      risks,
       opportunities: [
-        `${recurringInvoices.length} active recurring billing schedules supporting predictable inflows`,
+        `${recurringInvoices.length} active recurring billing schedules (${currency} ${recurringMonthlyInflow.toFixed(2)}/mo run rate)`,
         outstandingAmount > 0
           ? `Accelerating collection on ${currency} ${outstandingAmount.toFixed(2)} outstanding receivables improves 30-day runway`
           : 'Receivables are current; maintain reserve discipline',
@@ -534,7 +712,6 @@ Items: ${invoice.items.map((i: any) => `${i.description} ($${Number(i.total)})`)
         dueDate: inv.dueDate ? new Date(inv.dueDate).toISOString() : null,
       })),
       engine: 'E06',
-      llmCalls: 0,
     };
   }
 

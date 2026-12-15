@@ -17,7 +17,7 @@ import {
   ProviderHttpError,
   type ProviderFailureClass,
 } from './provider-failure-class';
-import { keyDisabled, llmDisabled } from '../../core/config/env';
+import { allModelEgressDisabled, keyDisabled, llmDisabled } from '../../core/config/env';
 import {
   MODEL_LIFECYCLE_CATALOG,
   MODEL_LIFECYCLE_CATALOG_TOKEN,
@@ -25,7 +25,21 @@ import {
   type ModelLifecycleEntry,
 } from './model-lifecycle-catalog';
 import { assertMechanismSelection } from '@keyflow/shared';
-import { assertOperationLlmEligible } from './llm-mechanism-registry';
+import {
+  type ActorAuthorityLevel,
+  type CanonicalOperationId,
+  authorizeModelInvocation,
+  bindTrustedOperation,
+  computeInputDigest,
+  createTrustedEscalationEvidence,
+  isConstitutionalPolicyDenial,
+  recordModelProviderAttempt,
+  recordModelProviderSuccess,
+  verifyAuthorizationGrant,
+  type EscalationEvidence,
+  type ModelAuthorizationGrant,
+  type TrustedOperationBinding,
+} from './llm-mechanism-registry';
 import {
   MeteredAiGatewayFacade,
   type AiCreditMeterPort,
@@ -101,8 +115,17 @@ export interface GatewayRequest {
   model?: string;
   /** Response format hint (e.g. json_object) */
   responseFormat?: { type: string };
-  /** U05 / LC-D40a: Authoritative operation/feature identifier checked against DETERMINISTIC_ONLY_OPERATIONS. */
-  operationId?: string;
+  /** U05-R1 / LC-D40a: Mandatory canonical operation identifier registered in MODEL_OPERATION_REGISTRY. */
+  operationId: CanonicalOperationId;
+  /** U05-R1: Machine-verifiable escalation evidence bound to inputDigest. */
+  escalationEvidence?: EscalationEvidence;
+  /** U05-R1: Unforgeable server-side trusted operation binding. */
+  trustedBinding?: TrustedOperationBinding;
+  /** U05-R1: Pre-authorized sealed grant from MeteredAiGatewayFacade / AiUsageService. */
+  authorizationGrant?: ModelAuthorizationGrant;
+  /** U05-R1: Authenticated actor identity and authority level bound into the authorization decision. */
+  actorId?: string;
+  actorAuthority?: ActorAuthorityLevel;
   /** LC-D40a: Optional explicit deterministic-first escalation justification (>= 20 chars). */
   llmJustification?: string;
   expectedContract?: ContractType;
@@ -872,37 +895,66 @@ export class ModelGatewayService {
   }
 
   /**
-   * Centralized LC-D40a / EG-013 / EG-014 metered LLM invocation door.
-   * Enforces deterministic-first justification (`assertMechanismSelection`) and
-   * credit quota verification (`MeteredAiGatewayFacade`) before provider dispatch.
+   * Centralized LC-D40a / EG-013 / EG-014 / U05-R1 metered LLM invocation door.
+   * Enforces canonical operation identity, pre-credit mechanism authorization,
+   * machine-verifiable escalation evidence, and credit quota binding via
+   * `MeteredAiGatewayFacade` + unified `authorizeModelInvocation`.
    */
   async completeMetered(
     input: MeteredLlmInvocation<GatewayRequest>,
     creditMeter: AiCreditMeterPort,
   ): Promise<MeteredLlmResult<GatewayResponse>> {
     assertMechanismSelection('MECH:M11', input.llmJustification);
+    const trustedBinding = bindTrustedOperation(input.operationId);
+    const escalationEvidence =
+      input.escalationEvidence ??
+      createTrustedEscalationEvidence(input.operationId, input.request?.messages ?? input.request, input.llmJustification);
     const facade = new MeteredAiGatewayFacade<GatewayRequest, GatewayResponse>(
-      { complete: (req) => this.complete({ ...req, llmJustification: input.llmJustification }) },
+      {
+        complete: (req) =>
+          this.complete({
+            ...req,
+            operationId: input.operationId,
+            trustedBinding,
+            escalationEvidence,
+            actorId: input.actorId ?? req.actorId,
+            actorAuthority: input.actorAuthority ?? req.actorAuthority,
+            llmJustification: input.llmJustification,
+          }),
+      },
       creditMeter,
     );
-    return facade.invoke(input);
+    return facade.invoke({ ...input, escalationEvidence });
   }
 
   async complete(request: GatewayRequest): Promise<GatewayResponse> {
     // V1-24 (D-17): KEY_DISABLED refuses before anything is read or called.
     if (keyDisabled()) throw this.keyDisabledRefusal();
 
-    // U05: LLM_DISABLED refuses outbound LLM dispatch independently of KEY_DISABLED.
-    if (llmDisabled()) {
-      throw new ServiceUnavailableException({
-        code: 'LLM_DISABLED',
-        message: 'Outbound LLM dispatch is disabled (LLM_DISABLED=1). Deterministic engines remain active.',
-      });
-    }
-
-    // U05 / LC-D40a: prohibit DETERMINISTIC_ONLY operationIds unconditionally and
-    // enforce assertMechanismSelection when justification is provided.
-    assertOperationLlmEligible(request.operationId, request.llmJustification);
+    // U05-R1 Steps 4-11: Unified fail-closed authorization policy (default-deny,
+    // DETERMINISTIC_ONLY ban, LLM_DISABLED, ALL_MODEL_EGRESS_DISABLED, modality
+    // policy, tenant/actor/operation/inputDigest/evidence binding).
+    const inputDigest = computeInputDigest(request.messages);
+    const grant = request.authorizationGrant
+      ? (() => {
+          verifyAuthorizationGrant(request.authorizationGrant, {
+            operationId: request.operationId,
+            businessId: request.businessId,
+            inputDigest,
+          });
+          return request.authorizationGrant;
+        })()
+      : authorizeModelInvocation({
+          operationId: request.operationId,
+          trustedBinding: request.trustedBinding,
+          entryPoint: 'gateway.complete',
+          businessId: request.businessId,
+          actorId: request.actorId,
+          actorAuthority: request.actorAuthority,
+          inputPayload: request.messages,
+          escalationEvidence: request.escalationEvidence,
+          llmJustification: request.llmJustification,
+        });
 
     if (!this.routingTableLoaded) {
       await this.loadRoutingConfig();
@@ -994,6 +1046,8 @@ export class ModelGatewayService {
           candidate.provider,
           candidate.model,
           preferences,
+          grant,
+          inputDigest,
         );
 
         const response: GatewayResponse = {
@@ -1041,6 +1095,10 @@ export class ModelGatewayService {
 
         return response;
       } catch (err: any) {
+        // U05-R1 Step 12: NEVER fall back to another provider after a constitutional policy denial.
+        if (isConstitutionalPolicyDenial(err)) {
+          throw err;
+        }
         lastError = err as Error;
         this.logger.error(
           `Provider ${candidate.provider}/${candidate.model} failed: ${lastError.message}`,
@@ -1246,6 +1304,33 @@ export class ModelGatewayService {
       return;
     }
 
+    // U05-R1 Steps 4-11: Enforce the EXACT SAME unified fail-closed authorization
+    // policy on streaming completions (default-deny, DETERMINISTIC_ONLY ban,
+    // LLM_DISABLED, ALL_MODEL_EGRESS_DISABLED, modality/entrypoint allowlist,
+    // tenant/actor/operation/inputDigest/evidence binding).
+    const inputDigest = computeInputDigest(request.messages);
+    const grant = request.authorizationGrant
+      ? (() => {
+          verifyAuthorizationGrant(request.authorizationGrant, {
+            operationId: request.operationId,
+            businessId: request.businessId,
+            inputDigest,
+          });
+          return request.authorizationGrant;
+        })()
+      : authorizeModelInvocation({
+          operationId: request.operationId,
+          trustedBinding: request.trustedBinding,
+          entryPoint: 'gateway.streamComplete',
+          expectedModality: 'llm',
+          businessId: request.businessId,
+          actorId: request.actorId,
+          actorAuthority: request.actorAuthority,
+          inputPayload: request.messages,
+          escalationEvidence: request.escalationEvidence,
+          llmJustification: request.llmJustification,
+        });
+
     if (!this.routingTableLoaded) {
       await this.loadRoutingConfig();
     }
@@ -1347,7 +1432,14 @@ export class ModelGatewayService {
       let yieldedFromCandidate = false;
       try {
         const startTime = Date.now();
-        const stream = this.callProviderStream(request, candidate.provider, candidate.model, preferences);
+        const stream = this.callProviderStream(
+          request,
+          candidate.provider,
+          candidate.model,
+          preferences,
+          grant,
+          inputDigest,
+        );
         let lastUsageChunk: StreamChunk | undefined;
 
         for await (const chunk of stream) {
@@ -1368,6 +1460,7 @@ export class ModelGatewayService {
         }
 
         const latencyMs = Date.now() - startTime;
+        recordModelProviderSuccess(grant, candidate.provider);
         this.recordProviderSuccess(candidate.provider, latencyMs, preferences);
 
         const usage = lastUsageChunk?.usage ?? {
@@ -1394,6 +1487,10 @@ export class ModelGatewayService {
 
         return;
       } catch (err: any) {
+        // U05-R1 Step 12: NEVER fall back past a constitutional policy denial.
+        if (isConstitutionalPolicyDenial(err)) {
+          throw err;
+        }
         lastError = err as Error;
         const failureClass = classifyProviderFailure(err);
         this.recordProviderError(candidate.provider, preferences, failureClass);
@@ -1439,7 +1536,17 @@ export class ModelGatewayService {
     provider: AiProvider,
     model: string,
     preferences: AiPreferences,
+    grant: ModelAuthorizationGrant,
+    inputDigest: string,
   ): AsyncGenerator<StreamChunk> {
+    // U05-R1 Step 12: Re-verify sealed authorization grant & live kill switches
+    // immediately before EVERY provider stream attempt (including fallbacks).
+    verifyAuthorizationGrant(grant, {
+      operationId: request.operationId,
+      businessId: request.businessId,
+      inputDigest,
+    });
+
     if (isModelRetired(provider, model, this.getLifecycleCatalog())) {
       throw new ServiceUnavailableException({
         code: 'provider_unavailable' as AiUnavailableCode,
@@ -1449,6 +1556,7 @@ export class ModelGatewayService {
       });
     }
 
+    recordModelProviderAttempt(grant, provider);
     const normalizedMessages = this.normalizeMessages(request.messages, provider);
 
     switch (provider) {
@@ -2452,15 +2560,18 @@ export class ModelGatewayService {
     provider: AiProvider,
     model: string,
     preferences: AiPreferences,
+    grant: ModelAuthorizationGrant,
+    inputDigest: string,
   ): Promise<GatewayResponse> {
     let lastError: Error | null = null;
 
     for (let attempt = 0; attempt <= ModelGatewayService.MAX_RETRIES; attempt++) {
       try {
         const startTime = Date.now();
-        const result = await this.callProvider(request, provider, model, preferences);
+        const result = await this.callProvider(request, provider, model, preferences, grant, inputDigest);
         const latencyMs = Date.now() - startTime;
 
+        recordModelProviderSuccess(grant, provider);
         this.recordProviderSuccess(provider, latencyMs, preferences);
 
         return {
@@ -2471,6 +2582,10 @@ export class ModelGatewayService {
           fallbackUsed: false,
         };
       } catch (err: any) {
+        // U05-R1 Step 12: Constitutional policy denials MUST NEVER retry or trip provider fallback.
+        if (isConstitutionalPolicyDenial(err)) {
+          throw err;
+        }
         lastError = err as Error;
         const failureClass = classifyProviderFailure(err);
         this.recordProviderError(provider, preferences, failureClass);
@@ -2492,7 +2607,17 @@ export class ModelGatewayService {
     provider: AiProvider,
     model: string,
     preferences: AiPreferences,
+    grant: ModelAuthorizationGrant,
+    inputDigest: string,
   ): Promise<Omit<GatewayResponse, 'provider' | 'model' | 'latencyMs' | 'fallbackUsed' | 'fallbackProvider'>> {
+    // U05-R1 Step 12: Re-verify sealed authorization grant & live kill switches
+    // immediately before EVERY provider attempt (including retries & fallbacks).
+    verifyAuthorizationGrant(grant, {
+      operationId: request.operationId,
+      businessId: request.businessId,
+      inputDigest,
+    });
+
     if (isModelRetired(provider, model, this.getLifecycleCatalog())) {
       throw new ServiceUnavailableException({
         code: 'provider_unavailable' as AiUnavailableCode,
@@ -2502,6 +2627,7 @@ export class ModelGatewayService {
       });
     }
 
+    recordModelProviderAttempt(grant, provider);
     const normalizedMessages = this.normalizeMessages(request.messages, provider);
 
     switch (provider) {

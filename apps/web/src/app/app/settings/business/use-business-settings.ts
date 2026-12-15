@@ -29,6 +29,7 @@ export type Business = {
   primaryColor: string | null;
   secondaryColor: string | null;
   defaultTaxRate: number | null;
+  vatNumber?: string | null;
   invoiceTemplate: string | null;
   quoteTemplate: string | null;
   tagline: string | null;
@@ -57,6 +58,7 @@ export type FormState = {
   primaryColor: string;
   secondaryColor: string;
   defaultTaxRate: string;
+  vatNumber: string;
   invoiceTemplate: string;
   quoteTemplate: string;
   tagline: string;
@@ -86,6 +88,7 @@ function businessToForm(data: Business): FormState {
     primaryColor: data.primaryColor || "#F97316",
     secondaryColor: data.secondaryColor || "#14B8A6",
     defaultTaxRate: (data.defaultTaxRate ?? 12.5).toString(),
+    vatNumber: data.vatNumber || "",
     invoiceTemplate: data.invoiceTemplate || "classic",
     quoteTemplate: data.quoteTemplate || "classic",
     tagline: data.tagline || "",
@@ -101,7 +104,7 @@ const emptyForm: FormState = {
   facebook: "", instagram: "", twitter: "", linkedin: "",
   tiktok: "", youtube: "", whatsapp: "",
   primaryColor: "#F97316", secondaryColor: "#14B8A6",
-  defaultTaxRate: "12.5", invoiceTemplate: "classic", quoteTemplate: "classic",
+  defaultTaxRate: "12.5", vatNumber: "", invoiceTemplate: "classic", quoteTemplate: "classic",
   tagline: "", description: "",
   city: "", country: "",
 };

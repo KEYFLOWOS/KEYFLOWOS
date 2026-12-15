@@ -9,6 +9,19 @@ import { ModelGatewayService, TaskCategory, GatewayMessage, BudgetStatus, AiProv
 import OpenAI from 'openai';
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { keyDisabled } from '../../core/config/env';
+import {
+  type ActorAuthorityLevel,
+  type CanonicalOperationId,
+  authorizeModelInvocation,
+  bindTrustedOperation,
+  computeInputDigest,
+  createTrustedEscalationEvidence,
+  isConstitutionalPolicyDenial,
+  recordModelProviderAttempt,
+  recordModelProviderSuccess,
+  verifyAuthorizationGrant,
+  type EscalationEvidence,
+} from './llm-mechanism-registry';
 
 /**
  * R0-07a: the platform OpenAI key for the AI calls that bypass the model
@@ -55,7 +68,7 @@ type AiResponseMode = 'user_text' | 'structured_json';
 interface AiCallOptions {
   businessId: string;
   userId?: string;
-  feature: string;
+  feature: CanonicalOperationId;
   messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>;
   model?: string;
   maxTokens?: number;
@@ -65,6 +78,12 @@ interface AiCallOptions {
   taskCategory?: TaskCategory;
   /** @deprecated Use responseMode: 'structured_json' instead */
   skipQualityDirectives?: boolean;
+  /** U05-R1: Optional explicit escalation evidence; built from trusted registry + inputDigest when omitted. */
+  escalationEvidence?: EscalationEvidence;
+  /** U05-R1: Actor authority level bound into the authorization grant. */
+  actorAuthority?: ActorAuthorityLevel;
+  /** Optional untrusted operationId field — if supplied and unequal to feature, rejected fail-closed. */
+  operationId?: string;
 }
 
 interface AiCallResult {
@@ -365,6 +384,25 @@ export class AiUsageService {
       options.responseMode === 'structured_json' ||
       options.skipQualityDirectives === true;
 
+    // U05-R1 Steps 4-11: Evaluate operation eligibility, anti-override binding,
+    // DETERMINISTIC_ONLY ban, kill switches, and escalation evidence BEFORE
+    // touching rate limits or credits (credits NEVER authorize ineligible ops).
+    const initialEvidence =
+      options.escalationEvidence ??
+      createTrustedEscalationEvidence(feature, options.messages);
+    authorizeModelInvocation({
+      operationId: feature,
+      callerSuppliedOperationId: options.operationId,
+      trustedBinding: bindTrustedOperation(feature),
+      entryPoint: 'aiUsage.callAi',
+      expectedModality: 'llm',
+      businessId,
+      actorId: userId,
+      actorAuthority: options.actorAuthority ?? 'tenant_member',
+      inputPayload: options.messages,
+      escalationEvidence: initialEvidence,
+    });
+
     this.checkRateLimit(businessId);
 
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
@@ -391,9 +429,33 @@ export class AiUsageService {
         content: m.content,
       }));
 
+      const trustedBinding = bindTrustedOperation(feature);
+      const callEvidence =
+        options.escalationEvidence && computeInputDigest(gatewayMessages) === options.escalationEvidence.inputDigest
+          ? options.escalationEvidence
+          : createTrustedEscalationEvidence(feature, gatewayMessages);
+      const authorizationGrant = authorizeModelInvocation({
+        operationId: feature,
+        callerSuppliedOperationId: options.operationId,
+        trustedBinding,
+        entryPoint: 'aiUsage.callAi',
+        expectedModality: 'llm',
+        businessId,
+        actorId: userId,
+        actorAuthority: options.actorAuthority ?? 'tenant_member',
+        inputPayload: gatewayMessages,
+        escalationEvidence: callEvidence,
+        budget: { creditsAllowed: true, creditsNeeded: creditCost },
+      });
+
       const response = await this.gateway.complete({
         businessId,
         operationId: feature,
+        trustedBinding,
+        escalationEvidence: callEvidence,
+        authorizationGrant,
+        actorId: userId,
+        actorAuthority: options.actorAuthority ?? 'tenant_member',
         taskCategory,
         messages: gatewayMessages,
         maxTokens,
@@ -443,6 +505,7 @@ export class AiUsageService {
               estimatedCost: result.estimatedCost + retry.estimatedCost,
             };
           } catch (retryErr) {
+            if (isConstitutionalPolicyDenial(retryErr)) throw retryErr;
             this.logger.warn(`Quality retry failed for ${feature}: ${(retryErr as Error).message}`);
           }
         }
@@ -792,13 +855,50 @@ export class AiUsageService {
   async trackAndComplete(
     businessId: string,
     userId: string | undefined,
-    feature: string,
-    request: Omit<GatewayRequest, 'businessId' | 'taskCategory'> & { taskCategory?: TaskCategory },
+    feature: CanonicalOperationId,
+    request: Omit<GatewayRequest, 'businessId' | 'taskCategory' | 'operationId'> & {
+      taskCategory?: TaskCategory;
+      operationId?: string;
+    },
   ): Promise<GatewayResponse> {
+    // U05-R1 Steps 4-11: Bind trusted operation from server-side `feature` param,
+    // reject any caller-supplied `request.operationId` override mismatch, and
+    // authorize BEFORE rate-limit or credit checks.
+    const trustedBinding = bindTrustedOperation(feature);
+    const escalationEvidence =
+      request.escalationEvidence ??
+      createTrustedEscalationEvidence(feature, request.messages, request.llmJustification);
+    authorizeModelInvocation({
+      operationId: feature,
+      callerSuppliedOperationId: request.operationId,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackAndComplete',
+      businessId,
+      actorId: userId ?? request.actorId,
+      actorAuthority: request.actorAuthority ?? 'tenant_member',
+      inputPayload: request.messages,
+      escalationEvidence,
+      llmJustification: request.llmJustification,
+    });
+
     this.checkRateLimit(businessId);
 
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
     await this.assertCreditsFor(businessId, feature, creditCost);
+
+    const authorizationGrant = authorizeModelInvocation({
+      operationId: feature,
+      callerSuppliedOperationId: request.operationId,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackAndComplete',
+      businessId,
+      actorId: userId ?? request.actorId,
+      actorAuthority: request.actorAuthority ?? 'tenant_member',
+      inputPayload: request.messages,
+      escalationEvidence,
+      llmJustification: request.llmJustification,
+      budget: { creditsAllowed: true, creditsNeeded: creditCost },
+    });
 
     const taskCategory = this.resolveTaskCategory(feature, request.taskCategory);
     const startTime = Date.now();
@@ -806,7 +906,12 @@ export class AiUsageService {
     try {
       const response = await this.gateway.complete({
         ...request,
-        operationId: request.operationId ?? feature,
+        operationId: feature,
+        trustedBinding,
+        escalationEvidence,
+        authorizationGrant,
+        actorId: userId ?? request.actorId,
+        actorAuthority: request.actorAuthority ?? 'tenant_member',
         businessId,
         taskCategory,
       });
@@ -841,33 +946,94 @@ export class AiUsageService {
       ).catch((err) => this.logger.error(`Background usage log failed: ${(err as Error).message}`));
       return response;
     } catch (error: any) {
-      if (error instanceof ForbiddenException) throw error;
+      if (isConstitutionalPolicyDenial(error) || error instanceof ForbiddenException) throw error;
       this.logger.error(`trackAndComplete failed for ${feature}: ${(error as Error).message}`);
       throw error;
     }
   }
 
   /**
-   * Wraps gateway.streamComplete() with rate limiting, credit enforcement, and
-   * usage logging. Yields stream chunks transparently; accumulates usage from the
-   * final 'usage' chunk and writes one aiUsageLog row.
+   * Wraps gateway.streamComplete() with unified U05-R1 authorization, rate
+   * limiting, credit enforcement, and usage logging.
    *
    * V1-24b (SEC-V124-2): a stream the gateway refused before calling any
    * provider (a coded error chunk: KEY_DISABLED's reason key_disabled, or
    * R0-07's provider_not_configured / provider_unavailable) that carried no
-   * usage chunk is not billed: no aiUsageLog row, no credit spent. It used to
-   * be logged as a credited row naming 'openai' / 'gpt-4o'.
+   * usage chunk is not billed: no aiUsageLog row, no credit spent.
    */
   async *trackAndStream(
     businessId: string,
     userId: string | undefined,
-    feature: string,
-    request: Omit<GatewayRequest, 'businessId' | 'taskCategory'> & { taskCategory?: TaskCategory },
+    feature: CanonicalOperationId,
+    request: Omit<GatewayRequest, 'businessId' | 'taskCategory' | 'operationId'> & {
+      taskCategory?: TaskCategory;
+      operationId?: string;
+    },
   ): AsyncGenerator<StreamChunk> {
+    // Preserve V1-24b KEY_DISABLED coded stream error chunk before credit/DB access.
+    // Delegate refusal through gateway.streamComplete (whose first line refuses KEY_DISABLED
+    // with zero provider egress), while fail-closing if any non-error chunk were ever yielded.
+    if (keyDisabled()) {
+      const taskCategory = this.resolveTaskCategory(feature, request.taskCategory);
+      const refusalStream = this.gateway.streamComplete({
+        ...request,
+        operationId: feature,
+        businessId,
+        taskCategory,
+      });
+      let yieldedRefusal = false;
+      for await (const chunk of refusalStream) {
+        if (chunk.type === 'error') {
+          yield chunk;
+          yieldedRefusal = true;
+          break;
+        }
+      }
+      if (!yieldedRefusal) {
+        const refusal = keyDisabledRefusal();
+        const body = refusal.getResponse() as { code: AiUnavailableCode; reason: 'key_disabled' };
+        yield { type: 'error', error: refusal.message, code: body.code, reason: body.reason };
+      }
+      return;
+    }
+
+    const trustedBinding = bindTrustedOperation(feature);
+    const escalationEvidence =
+      request.escalationEvidence ??
+      createTrustedEscalationEvidence(feature, request.messages, request.llmJustification);
+    authorizeModelInvocation({
+      operationId: feature,
+      callerSuppliedOperationId: request.operationId,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackAndStream',
+      expectedModality: 'llm',
+      businessId,
+      actorId: userId ?? request.actorId,
+      actorAuthority: request.actorAuthority ?? 'tenant_member',
+      inputPayload: request.messages,
+      escalationEvidence,
+      llmJustification: request.llmJustification,
+    });
+
     this.checkRateLimit(businessId);
 
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
     await this.assertCreditsFor(businessId, feature, creditCost);
+
+    const authorizationGrant = authorizeModelInvocation({
+      operationId: feature,
+      callerSuppliedOperationId: request.operationId,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackAndStream',
+      expectedModality: 'llm',
+      businessId,
+      actorId: userId ?? request.actorId,
+      actorAuthority: request.actorAuthority ?? 'tenant_member',
+      inputPayload: request.messages,
+      escalationEvidence,
+      llmJustification: request.llmJustification,
+      budget: { creditsAllowed: true, creditsNeeded: creditCost },
+    });
 
     const taskCategory = this.resolveTaskCategory(feature, request.taskCategory);
     const startTime = Date.now();
@@ -881,6 +1047,12 @@ export class AiUsageService {
     try {
       const stream = this.gateway.streamComplete({
         ...request,
+        operationId: feature,
+        trustedBinding,
+        escalationEvidence,
+        authorizationGrant,
+        actorId: userId ?? request.actorId,
+        actorAuthority: request.actorAuthority ?? 'tenant_member',
         businessId,
         taskCategory,
       });
@@ -932,28 +1104,54 @@ export class AiUsageService {
         creditCost,
       ).catch((err) => this.logger.error(`Background usage log failed: ${(err as Error).message}`));
     } catch (error: any) {
-      if (error instanceof ForbiddenException) throw error;
+      if (isConstitutionalPolicyDenial(error) || error instanceof ForbiddenException) throw error;
       this.logger.error(`trackAndStream failed for ${feature}: ${(error as Error).message}`);
       throw error;
     }
   }
 
   /**
-   * Wraps OpenAI embeddings API with rate limiting, credit enforcement, and
-   * usage logging.
+   * Wraps OpenAI embeddings API under the distinct `embeddings` modality policy
+   * with rate limiting, credit enforcement, and usage logging.
    */
   async trackEmbedding(
     businessId: string,
     userId: string | undefined,
-    feature: string,
+    feature: CanonicalOperationId,
     texts: string[],
     model = 'text-embedding-3-small',
   ): Promise<number[][]> {
+    const trustedBinding = bindTrustedOperation(feature);
+    const inputPayload = { model, texts };
+    authorizeModelInvocation({
+      operationId: feature,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackEmbedding',
+      expectedModality: 'embeddings',
+      businessId,
+      actorId: userId,
+      actorAuthority: 'tenant_member',
+      inputPayload,
+    });
+
     const apiKey = this.requireDirectOpenAiKey();
     this.checkRateLimit(businessId);
 
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
     await this.assertCreditsFor(businessId, feature, creditCost);
+
+    const grant = authorizeModelInvocation({
+      operationId: feature,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackEmbedding',
+      expectedModality: 'embeddings',
+      businessId,
+      actorId: userId,
+      actorAuthority: 'tenant_member',
+      inputPayload,
+      budget: { creditsAllowed: true, creditsNeeded: creditCost },
+    });
+    const inputDigest = computeInputDigest(inputPayload);
 
     const startTime = Date.now();
     const client = new OpenAI({
@@ -962,7 +1160,15 @@ export class AiUsageService {
     });
 
     try {
+      verifyAuthorizationGrant(grant, {
+        operationId: feature,
+        businessId,
+        inputDigest,
+        modality: 'embeddings',
+      });
+      recordModelProviderAttempt(grant, 'openai');
       const response = await client.embeddings.create({ model, input: texts });
+      recordModelProviderSuccess(grant, 'openai');
       const latencyMs = Date.now() - startTime;
 
       // Estimate tokens: ~1 token per 4 characters (rough heuristic)
@@ -994,30 +1200,58 @@ export class AiUsageService {
       ).catch((err) => this.logger.error(`Background usage log failed: ${(err as Error).message}`));
       return embeddings;
     } catch (error: any) {
-      if (error instanceof ForbiddenException) throw error;
+      if (isConstitutionalPolicyDenial(error) || error instanceof ForbiddenException) throw error;
       this.logger.error(`trackEmbedding failed for ${feature}: ${(error as Error).message}`);
       throw error;
     }
   }
 
   /**
-   * Wraps OpenAI vision-capable chat completion with rate limiting, credit
-   * enforcement, and usage logging. Accepts messages with vision content arrays.
+   * Wraps OpenAI vision-capable chat completion under the distinct `vision`
+   * modality policy with rate limiting, credit enforcement, and usage logging.
    */
   async trackVision(
     businessId: string,
     userId: string | undefined,
-    feature: string,
+    feature: CanonicalOperationId,
     messages: Array<{ role: string; content: any }>,
     maxTokens = 1200,
     temperature = 0.2,
     model = 'gpt-4o',
   ): Promise<{ content: string | null; usage: { promptTokens: number; completionTokens: number; totalTokens: number; estimatedCost: number } }> {
+    const trustedBinding = bindTrustedOperation(feature);
+    const escalationEvidence = createTrustedEscalationEvidence(feature, messages);
+    authorizeModelInvocation({
+      operationId: feature,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackVision',
+      expectedModality: 'vision',
+      businessId,
+      actorId: userId,
+      actorAuthority: 'tenant_member',
+      inputPayload: messages,
+      escalationEvidence,
+    });
+
     const apiKey = this.requireDirectOpenAiKey();
     this.checkRateLimit(businessId);
 
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
     await this.assertCreditsFor(businessId, feature, creditCost);
+
+    const grant = authorizeModelInvocation({
+      operationId: feature,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackVision',
+      expectedModality: 'vision',
+      businessId,
+      actorId: userId,
+      actorAuthority: 'tenant_member',
+      inputPayload: messages,
+      escalationEvidence,
+      budget: { creditsAllowed: true, creditsNeeded: creditCost },
+    });
+    const inputDigest = computeInputDigest(messages);
 
     const startTime = Date.now();
     const client = new OpenAI({
@@ -1026,12 +1260,20 @@ export class AiUsageService {
     });
 
     try {
+      verifyAuthorizationGrant(grant, {
+        operationId: feature,
+        businessId,
+        inputDigest,
+        modality: 'vision',
+      });
+      recordModelProviderAttempt(grant, 'openai');
       const response = await client.chat.completions.create({
         model,
         messages: messages as OpenAI.Chat.Completions.ChatCompletionMessageParam[],
         max_tokens: maxTokens,
         temperature,
       });
+      recordModelProviderSuccess(grant, 'openai');
 
       const latencyMs = Date.now() - startTime;
       const choice = response.choices[0];
@@ -1067,20 +1309,20 @@ export class AiUsageService {
       ).catch((err) => this.logger.error(`Background usage log failed: ${(err as Error).message}`));
       return { content, usage: { promptTokens, completionTokens, totalTokens, estimatedCost } };
     } catch (error: any) {
-      if (error instanceof ForbiddenException) throw error;
+      if (isConstitutionalPolicyDenial(error) || error instanceof ForbiddenException) throw error;
       this.logger.error(`trackVision failed for ${feature}: ${(error as Error).message}`);
       throw error;
     }
   }
 
   /**
-   * Wraps OpenAI audio APIs (TTS and STT) with rate limiting, credit
-   * enforcement, and usage logging.
+   * Wraps OpenAI audio APIs (TTS and STT) under the distinct `speech_tts` /
+   * `speech_stt` modality policies with rate limiting, credit enforcement, and usage logging.
    */
   async trackAudio(
     businessId: string,
     userId: string | undefined,
-    feature: string,
+    feature: CanonicalOperationId,
     mode: 'tts' | 'stt',
     params: {
       text?: string;
@@ -1090,11 +1332,38 @@ export class AiUsageService {
       model?: string;
     },
   ): Promise<Buffer | string> {
+    const expectedModality = mode === 'tts' ? 'speech_tts' : 'speech_stt';
+    const trustedBinding = bindTrustedOperation(feature);
+    const inputPayload = { mode, text: params.text, voice: params.voice, audioFile: params.audioFile, model: params.model };
+    authorizeModelInvocation({
+      operationId: feature,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackAudio',
+      expectedModality,
+      businessId,
+      actorId: userId,
+      actorAuthority: 'tenant_member',
+      inputPayload,
+    });
+
     const apiKey = this.requireDirectOpenAiKey();
     this.checkRateLimit(businessId);
 
     const creditCost = AI_CREDIT_COSTS[feature] || 1;
     await this.assertCreditsFor(businessId, feature, creditCost);
+
+    const grant = authorizeModelInvocation({
+      operationId: feature,
+      trustedBinding,
+      entryPoint: 'aiUsage.trackAudio',
+      expectedModality,
+      businessId,
+      actorId: userId,
+      actorAuthority: 'tenant_member',
+      inputPayload,
+      budget: { creditsAllowed: true, creditsNeeded: creditCost },
+    });
+    const inputDigest = computeInputDigest(inputPayload);
 
     const startTime = Date.now();
     const client = new OpenAI({
@@ -1103,6 +1372,14 @@ export class AiUsageService {
     });
 
     try {
+      verifyAuthorizationGrant(grant, {
+        operationId: feature,
+        businessId,
+        inputDigest,
+        modality: expectedModality,
+      });
+      recordModelProviderAttempt(grant, 'openai');
+
       let result: Buffer | string;
       let model = params.model || 'gpt-4o-mini-tts';
       let estimatedCost = 0;
@@ -1126,6 +1403,7 @@ export class AiUsageService {
         // STT: $0.006 per minute (approx $0.0001 per second)
         estimatedCost = 0.0001;
       }
+      recordModelProviderSuccess(grant, 'openai');
 
       const latencyMs = Date.now() - startTime;
 
@@ -1150,7 +1428,7 @@ export class AiUsageService {
       ).catch((err) => this.logger.error(`Background usage log failed: ${(err as Error).message}`));
       return result;
     } catch (error: any) {
-      if (error instanceof ForbiddenException) throw error;
+      if (isConstitutionalPolicyDenial(error) || error instanceof ForbiddenException) throw error;
       this.logger.error(`trackAudio failed for ${feature}: ${(error as Error).message}`);
       throw error;
     }

@@ -17,6 +17,13 @@ export interface CircuitBreakerConfig {
   readonly name: string;
   readonly failureThreshold: number;
   readonly cooldownMs: number;
+  /**
+   * Optional rolling failure window in ms. When set (> 0), failures are tracked
+   * as timestamps within `[now - windowMs, now]` and stale failures expire
+   * automatically without resetting on interleaved successes. When omitted,
+   * consecutive-failure semantics apply.
+   */
+  readonly windowMs?: number;
   readonly halfOpenSuccessThreshold?: number;
   readonly clock?: () => number;
 }
@@ -25,6 +32,8 @@ export interface CircuitBreakerSnapshot {
   readonly name: string;
   readonly state: CircuitState;
   readonly consecutiveFailures: number;
+  readonly windowMs: number | null;
+  readonly windowFailureCount: number;
   readonly halfOpenSuccesses: number;
   readonly totalRequests: number;
   readonly totalFailures: number;
@@ -50,11 +59,13 @@ export class CircuitBreaker {
   private readonly name: string;
   private readonly failureThreshold: number;
   private readonly cooldownMs: number;
+  private readonly windowMs: number | null;
   private readonly halfOpenSuccessThreshold: number;
   private readonly now: () => number;
 
   private state: CircuitState = 'CLOSED';
   private consecutiveFailures = 0;
+  private failureTimestamps: number[] = [];
   private halfOpenSuccesses = 0;
   private openedAtMs: number | null = null;
   private totalRequests = 0;
@@ -71,6 +82,12 @@ export class CircuitBreaker {
     if (!Number.isFinite(config.cooldownMs) || config.cooldownMs < 0) {
       throw new Error('CircuitBreaker cooldownMs must be >= 0');
     }
+    if (
+      config.windowMs !== undefined &&
+      (!Number.isFinite(config.windowMs) || config.windowMs <= 0)
+    ) {
+      throw new Error('CircuitBreaker windowMs must be a finite number > 0 when provided');
+    }
     const halfOpenSuccessThreshold = config.halfOpenSuccessThreshold ?? 1;
     if (!Number.isInteger(halfOpenSuccessThreshold) || halfOpenSuccessThreshold < 1) {
       throw new Error('CircuitBreaker halfOpenSuccessThreshold must be an integer >= 1');
@@ -78,6 +95,7 @@ export class CircuitBreaker {
     this.name = config.name;
     this.failureThreshold = config.failureThreshold;
     this.cooldownMs = config.cooldownMs;
+    this.windowMs = config.windowMs ?? null;
     this.halfOpenSuccessThreshold = halfOpenSuccessThreshold;
     this.now = config.clock ?? (() => Date.now());
   }
@@ -87,9 +105,24 @@ export class CircuitBreaker {
     return this.state;
   }
 
+  private pruneWindow(nowMs: number): void {
+    if (this.windowMs === null) return;
+    const cutoff = nowMs - this.windowMs;
+    // Retain only failures strictly inside the active rolling window (now - windowMs, now].
+    let firstValid = 0;
+    while (firstValid < this.failureTimestamps.length && this.failureTimestamps[firstValid]! <= cutoff) {
+      firstValid += 1;
+    }
+    if (firstValid > 0) {
+      this.failureTimestamps = this.failureTimestamps.slice(firstValid);
+    }
+  }
+
   private refreshState(): void {
+    const nowMs = this.now();
+    this.pruneWindow(nowMs);
     if (this.state === 'OPEN' && this.openedAtMs !== null) {
-      if (this.now() - this.openedAtMs >= this.cooldownMs) {
+      if (nowMs - this.openedAtMs >= this.cooldownMs) {
         this.state = 'HALF_OPEN';
         this.halfOpenSuccesses = 0;
       }
@@ -124,6 +157,7 @@ export class CircuitBreaker {
       if (this.halfOpenSuccesses >= this.halfOpenSuccessThreshold) {
         this.state = 'CLOSED';
         this.consecutiveFailures = 0;
+        this.failureTimestamps = [];
         this.halfOpenSuccesses = 0;
         this.openedAtMs = null;
       }
@@ -133,11 +167,19 @@ export class CircuitBreaker {
   }
 
   recordFailure(): void {
+    const nowMs = this.now();
+    this.refreshState();
     this.totalFailures += 1;
     this.consecutiveFailures += 1;
-    if (this.state === 'HALF_OPEN' || this.consecutiveFailures >= this.failureThreshold) {
+    if (this.windowMs !== null) {
+      this.failureTimestamps.push(nowMs);
+      this.pruneWindow(nowMs);
+    }
+    const effectiveFailures =
+      this.windowMs !== null ? this.failureTimestamps.length : this.consecutiveFailures;
+    if (this.state === 'HALF_OPEN' || effectiveFailures >= this.failureThreshold) {
       this.state = 'OPEN';
-      this.openedAtMs = this.now();
+      this.openedAtMs = nowMs;
       this.halfOpenSuccesses = 0;
     }
   }
@@ -145,6 +187,7 @@ export class CircuitBreaker {
   reset(): void {
     this.state = 'CLOSED';
     this.consecutiveFailures = 0;
+    this.failureTimestamps = [];
     this.halfOpenSuccesses = 0;
     this.openedAtMs = null;
   }
@@ -155,6 +198,8 @@ export class CircuitBreaker {
       name: this.name,
       state: this.state,
       consecutiveFailures: this.consecutiveFailures,
+      windowMs: this.windowMs,
+      windowFailureCount: this.windowMs !== null ? this.failureTimestamps.length : this.consecutiveFailures,
       halfOpenSuccesses: this.halfOpenSuccesses,
       totalRequests: this.totalRequests,
       totalFailures: this.totalFailures,
@@ -173,6 +218,7 @@ export class CircuitBreakerRegistry {
     this.defaults = {
       failureThreshold: defaults.failureThreshold ?? 5,
       cooldownMs: defaults.cooldownMs ?? 30_000,
+      windowMs: defaults.windowMs,
       halfOpenSuccessThreshold: defaults.halfOpenSuccessThreshold ?? 2,
       clock: defaults.clock,
     };
@@ -185,6 +231,7 @@ export class CircuitBreakerRegistry {
       name,
       failureThreshold: override?.failureThreshold ?? this.defaults.failureThreshold,
       cooldownMs: override?.cooldownMs ?? this.defaults.cooldownMs,
+      windowMs: override?.windowMs ?? this.defaults.windowMs,
       halfOpenSuccessThreshold:
         override?.halfOpenSuccessThreshold ?? this.defaults.halfOpenSuccessThreshold,
       clock: override?.clock ?? this.defaults.clock,

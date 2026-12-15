@@ -21,6 +21,8 @@ export interface CircuitBreakerOptions {
   windowMs?: number;
   /** Time before allowing a probe request after OPEN (default 30_000) */
   resetTimeoutMs?: number;
+  /** Optional injected monotonic/deterministic clock for testing */
+  clock?: () => number;
 }
 
 export class CircuitBreaker {
@@ -33,13 +35,24 @@ export class CircuitBreaker {
     this.inner = new SharedE09CircuitBreaker({
       name,
       failureThreshold: options.failureThreshold ?? 5,
+      windowMs: options.windowMs ?? 60_000,
       cooldownMs: options.resetTimeoutMs ?? 30_000,
       halfOpenSuccessThreshold: 1,
+      clock: options.clock,
     });
   }
 
   getState(): CircuitState {
     return this.inner.getState();
+  }
+
+  snapshot() {
+    return this.inner.snapshot();
+  }
+
+  reset(): void {
+    this.halfOpenPending = false;
+    this.inner.reset();
   }
 
   async execute<T>(fn: () => Promise<T>): Promise<T> {

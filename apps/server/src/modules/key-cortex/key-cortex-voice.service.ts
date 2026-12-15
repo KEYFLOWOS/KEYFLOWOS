@@ -8,6 +8,14 @@ import { AiUsageService, directOpenAiKey, directOpenAiNotConfigured } from '../a
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
 import { keyDisabled } from '../../core/config/env';
 import {
+  authorizeModelInvocation,
+  bindTrustedOperation,
+  computeInputDigest,
+  recordModelProviderAttempt,
+  recordModelProviderSuccess,
+  verifyAuthorizationGrant,
+} from '../../core/ai/model-authorization-policy';
+import {
   CortexVoiceRequest,
   CortexVoiceResponse,
   CortexSTTRequest,
@@ -284,7 +292,25 @@ export class KeyCortexVoiceService {
     // Validate speed range
     const clampedSpeed = Math.max(0.5, Math.min(2.0, speed));
 
+    const ttsPayload = { voice, format, speed: clampedSpeed, text, instructions };
+    const ttsGrant = authorizeModelInvocation({
+      operationId: 'cortex_voice_tts',
+      trustedBinding: bindTrustedOperation('cortex_voice_tts'),
+      entryPoint: 'cortex.voiceTts',
+      expectedModality: 'speech_tts',
+      businessId,
+      actorAuthority: 'tenant_member',
+      inputPayload: ttsPayload,
+    });
+
     try {
+      verifyAuthorizationGrant(ttsGrant, {
+        operationId: 'cortex_voice_tts',
+        businessId: ttsGrant.businessId,
+        inputDigest: computeInputDigest(ttsPayload),
+        modality: 'speech_tts',
+      });
+      recordModelProviderAttempt(ttsGrant, 'openai-tts');
       const response = await openai.audio.speech.create({
         model: 'tts-1',
         voice: voice as string,
@@ -293,6 +319,7 @@ export class KeyCortexVoiceService {
         speed: clampedSpeed,
         ...(instructions ? { instructions } : {}),
       });
+      recordModelProviderSuccess(ttsGrant, 'openai-tts');
 
       const audioBuffer = Buffer.from(await response.arrayBuffer());
 
@@ -317,6 +344,7 @@ export class KeyCortexVoiceService {
 
       return audioBuffer;
     } catch (error: unknown) {
+      if (error instanceof ServiceUnavailableException) throw error;
       const message = error instanceof Error ? error.message : 'Unknown TTS error';
       this.logger.error(`TTS synthesis failed: ${message}`);
       throw new ServiceUnavailableException(
@@ -380,6 +408,17 @@ export class KeyCortexVoiceService {
       `Transcribing audio: ${audioBuffer.length} bytes, mimeType="${mimeType}"`,
     );
 
+    const sttPayload = { audioBuffer, mimeType, language, prompt };
+    const sttGrant = authorizeModelInvocation({
+      operationId: 'cortex_voice_stt',
+      trustedBinding: bindTrustedOperation('cortex_voice_stt'),
+      entryPoint: 'cortex.voiceStt',
+      expectedModality: 'speech_stt',
+      businessId,
+      actorAuthority: 'tenant_member',
+      inputPayload: sttPayload,
+    });
+
     try {
       // Map MIME types to Whisper-compatible file extensions
       const extension = this.mimeTypeToExtension(mimeType);
@@ -389,12 +428,20 @@ export class KeyCortexVoiceService {
         type: mimeType,
       });
 
+      verifyAuthorizationGrant(sttGrant, {
+        operationId: 'cortex_voice_stt',
+        businessId: sttGrant.businessId,
+        inputDigest: computeInputDigest(sttPayload),
+        modality: 'speech_stt',
+      });
+      recordModelProviderAttempt(sttGrant, 'openai-stt');
       const transcription = await openai.audio.transcriptions.create({
         file,
         model: 'whisper-1',
         ...(language ? { language } : {}),
         ...(prompt ? { prompt } : {}),
       });
+      recordModelProviderSuccess(sttGrant, 'openai-stt');
 
       const text = transcription.text;
 

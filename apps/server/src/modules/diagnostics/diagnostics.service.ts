@@ -4,7 +4,15 @@ import { EventEmitter2 } from '@nestjs/event-emitter';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { QueueService } from '../ai/queue.service';
 import { BusinessEventQueueService } from '../business-events/business-event.queue';
-import { keyDisabled } from '../../core/config/env';
+import { allModelEgressDisabled, keyDisabled } from '../../core/config/env';
+import {
+  authorizeModelInvocation,
+  bindTrustedOperation,
+  computeInputDigest,
+  recordModelProviderAttempt,
+  recordModelProviderSuccess,
+  verifyAuthorizationGrant,
+} from '../../core/ai/model-authorization-policy';
 
 export type CheckStatus = 'pass' | 'warn' | 'fail';
 
@@ -555,6 +563,16 @@ export class DiagnosticsService {
         message: 'KEY is switched off on this server (KEY_DISABLED): OpenAI not checked',
       };
     }
+    // U05-R1 Step 10: ALL_MODEL_EGRESS_DISABLED blocks diagnostics probes too.
+    if (allModelEgressDisabled()) {
+      return {
+        name: 'OpenAI API',
+        status: 'warn',
+        latencyMs: Date.now() - start,
+        checkedAt: new Date().toISOString(),
+        message: 'All model egress is disabled (ALL_MODEL_EGRESS_DISABLED): OpenAI not checked',
+      };
+    }
     const apiKey = process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
 
     if (!apiKey) {
@@ -567,13 +585,31 @@ export class DiagnosticsService {
       };
     }
 
+    const probeInput = { endpoint: '/v1/models' };
+    const grant = authorizeModelInvocation({
+      operationId: 'diagnostics_openai_probe',
+      trustedBinding: bindTrustedOperation('diagnostics_openai_probe'),
+      entryPoint: 'diagnostics.openaiProbe',
+      expectedModality: 'diagnostics_probe',
+      actorAuthority: 'platform_operator',
+      inputPayload: probeInput,
+    });
+
     const baseUrl = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL || 'https://api.openai.com';
     try {
+      verifyAuthorizationGrant(grant, {
+        operationId: 'diagnostics_openai_probe',
+        businessId: null,
+        inputDigest: computeInputDigest(probeInput),
+        modality: 'diagnostics_probe',
+      });
+      recordModelProviderAttempt(grant, 'openai-diagnostics');
       const res = await fetch(`${baseUrl}/v1/models`, {
         headers: { Authorization: `Bearer ${apiKey}` },
         signal: AbortSignal.timeout(8000),
       });
       if (res.ok) {
+        recordModelProviderSuccess(grant, 'openai-diagnostics');
         return {
           name: 'OpenAI API',
           status: 'pass',
