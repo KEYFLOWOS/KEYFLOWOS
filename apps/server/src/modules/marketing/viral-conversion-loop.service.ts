@@ -283,9 +283,11 @@ export class ViralConversionLoopService {
     }
 
     // Deterministic varied reply selection (prevents robotic repetitive comments)
+    const eventIdText = typeof event.externalEventId === 'string' ? event.externalEventId : '';
+    const maxHashLen = Math.min(eventIdText.length, 256);
     let hashSum = 0;
-    for (let i = 0; i < event.externalEventId.length; i++) {
-      hashSum = (hashSum + event.externalEventId.charCodeAt(i)) % 997;
+    for (let i = 0; i < maxHashLen; i++) {
+      hashSum = (hashSum + eventIdText.charCodeAt(i)) % 997;
     }
     const publicReplyText =
       matchedRule.publicReplies[hashSum % matchedRule.publicReplies.length];
