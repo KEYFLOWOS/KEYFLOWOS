@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1221.00-L224r2.json",
+  "sha256": "86c478998df001d41e4b4ef4c466c657b2e63948550aec357dc5b4158e0fb28b"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "6f849d40a02679f7d820da691c6d51c3ebca264fefe5b642ef82a50afc0ff411"
+ },
+ "result": "PASS",
+ "checked": "Every r1 hold and trigger minor rechecked in the r2 payload: lean_check LEAN_OK; payload and followups-r2 sha256 matched the coordinator's; revision.changes read against the payload and against my r1 review (attribution correct: holds and minors are tagged review hold or review minor, the pin and exhaustive siblingCheck rebuild tagged coordinator instruction; the only looseness is the free-text reason 'as listed by the coordinator', which was my review, not blocking); no bare team/page.tsx or page.tsx:N cite remains in a cite position (the only hits are inside revision.changes prose); Delta recheck at the r2 pin 23851495b (git diff aa5436312b..23851495b: 13 files, only nav-config.ts among cited paths). Note: my r1 remark that the nav-config.ts:279-282 cite would shift was wrong; lines 247, 250 and 279-282 read the same at both pins, only Approvals moves 338 to 339 (read, and the dossier says so). Rows 14631, 14637, 14627, 14628 and 14625 now name the sibling rows I listed (statuses match the ledgers). Row 14632 stays partial and I judged the reasoning honest: the rating rests on the written half (generator drafts SOP, Quality Control Checklist and Performance Review Template at operations write, a member can mark Approved with approvedBy recorded, PR #648), matches L202r2 1298 (partial) and L217r2 15870, and the evaluating half is stated as missing; the distinction from L203r2 15695 (define metrics) and L205r2 14684 (system standards, design work), both confirmed missing in the ledgers, is arguable rather than airtight but stated openly with both rows named and the siblings in siblingCheck, so a reader can overrule it. Row 14624 now says a contact task needs a contact and a calendar event stands alone without priority, staff or assignee: correct. records[2].basis carries the full path.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "Row 14632 is the one borderline rating: L203r2 15695 'define performance metrics' is close to 'develop performance standards' and was rated missing; the dossier's distinction (writing a standard down versus defining measures) is honest but a later certifier could rate it missing.",
+   "fix": "none required; keep the named reasons."
+  }
+ ]
+}

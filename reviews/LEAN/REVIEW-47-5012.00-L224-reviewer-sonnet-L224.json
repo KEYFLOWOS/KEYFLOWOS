@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-5012.00-L224.json",
+  "sha256": "7a3ad19934bbe12b352d14052f7d8d0e3ef1fa90eedf35b9ef5fa6928b465647"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "000630f816ad9fad665c3ca767e1c8c63df9bf7689069c4b0620c3d45c269068"
+ },
+ "result": "HOLD",
+ "checked": "O*NET: 21 tasks (task_statements.csv:14568-14588; 18 Core, 3 Supplemental), 189 rating rows, importances, ranks and order, 12 software rows (29263-29274) and the 6 tool rows, 9 elements, Hot 6 and In Demand 0, occupation_data:763, emerging_tasks:279 re-derived by script; lean_check LEAN_OK; relevance.csv:763 and lane allocation line 209. Product at aa5436312b (git archive; origin/main moved to 23851495b, diff read, only nav-config.ts among cited paths changed): 135 cites of this dossier resolved in range and the lines read for the booking notes, invoice, expense, stock adjustment, Asset Registry, document generator, approvals, discount-tier, plans, team preset, v1-modules and flow-bridge claims; term searches derrick, borehole, oil.?and.?gas, oil.?field, drilling.?mud, well.?site, strata, footage, drill reproduced; 20 absolute sentences; ownedEvents; follow-up amendment compared with L114, L132 and L158 WORK-ORDER and all EQUIPMENT-REGISTER amendments; WORK-LEDGER 361 follow_ups term counts; sibling statuses for 21 rows against 442 certified payloads in the CL-LEAN ledgers (A001 to A236), unnamed partial siblings searched by script.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Unnamed departures from certified siblings rated partial (LEAN_BRIEF reviewer rule: a certified sibling partial must be named with a reason). The rows give 'rated before the rating rule' reasons for some partial siblings but miss these, all read from the CL-LEAN ledgers and their sha256-matched payloads (grep of the dossier for each row id returns 0): (a) row 8302 'Maintain and adjust machinery to ensure proper performance': L098r2 row 4192 (29-2056.00, A113, 'Maintain instruments, equipment, or machinery to ensure proper working condition', partial, near-identical wording), L083r2 row 11612 (47-4071.00, A098, 'Service, adjust, and make minor repairs to equipment, machines, and attachments', partial) and L102r2 row 4137 (29-2031.00, A117); the row names only L059r2 20673, L056 21278, L097r2 15823, L003 4575 and L162r2 11734. (b) row 8309 'Clean and oil pulleys, blocks, and cables': L080r2 row 11640 (49-2011.00, A095, 'Clean, oil, or adjust mechanical parts to maintain machines' operating efficiency', partial), L087r2 row 3065 (49-9062.00, A102, 'cleaning, lubricating, or adjusting equipment', partial) and L095r2 row 17800 (47-4099.03, A110); the row names only L092 row 3005. (c) row 8308 'Repair or replace defective parts of machinery': L092 row 3001 (49-3042.00, A107, 'Repair and replace damaged or worn parts', partial; the dossier names only L092 3005, under row 8309), L080r2 row 11637 (49-2011.00, A095) and L088r2 row 8393 (49-9011.00, A103). (d) row 8306 'Direct rig crews': the row and siblingCheck name no partial sibling at all, yet L061r3 row 20340 (11-9021.00, A076, 'Direct and supervise construction or related workers') and L069r2 row 11217 (37-1012.00, A084, 'Direct or assist workers engaged in the maintenance or repair of equipment') are partial. (e) rows 8303 and 8297: L101r2 row 4296 (31-9093.00, A116, 'Start equipment and observe gauges and equipment operation to detect malfunctions', partial).",
+   "fix": "On rows 8302, 8309, 8308, 8306, 8303 and 8297 add one sentence per row naming the sibling rows above (batch, row, ledger) and why this row differs (the older partials were rated before the rating rule and rest on an Asset Registry entry or booking around the act, as the L211r2 11820 and L218r2 10770 missing rows now rate it), and add them to siblingCheck. Statuses need not change."
+  },
+  {
+   "severity": "hold",
+   "text": "followups.json (FU-ATLAS-WORK-ORDER amendment): not every point is new against the existing WORK-ORDER amendments, which the author states as additive. Point (2) 'the strata penetrated, each interval with its depth from and to and the nature of the rock' repeats L158 point (2) (per hole as drilled: 'the measured depth and the ground met (rock type, a change of strata with its depth, voids, water, broken ground), kept with the site', lean-L158/followups-r2.json); only the core samples taken with their intervals are new. Point (5) 'the tour's time by activity ..., the services rendered and the crew on tour' repeats L132 point (1) (crew on location by name and their time split into travel, rig-up, operating, standby and rig-down, with the tools run, lean-L132/followups-r2.json); only the activity values (tripping, circulating, repairs) differ. Points (1) footage per tour with depth from and to and running total, (3) bit run with depth in and out and hours, and (4) mud weight and additives drawn from stock adjustments are new (checked against all 33 WORK-ORDER and EQUIPMENT-REGISTER amendments in lean-L*/followups*.json, including L223, and WORK-LEDGER 361 follow_ups at aa5436312b, where 'drill', 'well log' and 'scientist' match 0 rows).",
+   "fix": "Reduce point (2) to the core samples and say the strata intervals are L158 point (2) applied to a well, and reduce point (5) to the added activity values of the L132 point (1) time split, naming both points; keep (1), (3) and (4) as written. Follow-up verdict: HOLD until reworded."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "Trigger minor, ambiguous short-form cites: roleAccessNote cites 'team/page.tsx:113-114, 126', 'team/page.tsx:582-589' and 'team/page.tsx:615' after the full path apps/web/src/app/app/settings/team/page.tsx:113, 123; two files end in team/page.tsx (settings/team and sales-team), so a bare short form can be read as either (3 of the author's 9 flagged short cites). Short forms schema.prisma, documents.controller.ts, asset-registry-panel.tsx, module-vocabulary.ts and event-emitter-flow-bridge.service.ts each match one file only.",
+   "fix": "Write the full path on each."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 8305 'Weigh clay, and mix with water and chemicals' and row 8296 name no partial sibling for the weigh-and-mix and train rows although L089r2 row 2172 (35-2014.00, 'Weigh, measure, and mix ingredients', partial), L023 row 1113 (11-9081.00, 'Train staff members', partial) and L038 row 2390 (39-9032.00) are partial; the 8296 siblingCheck lists nine and gives a blanket reason, so this is not held.",
+   "fix": "Add L089r2 2172 to row 8305 and L023 1113 and L038 2390 to the 8296 siblingCheck."
+  },
+  {
+   "severity": "minor",
+   "text": "Pin note: origin/main moved to 23851495b after the author's pin aa5436312b (PRs #651/#652, 13 files); the only cited path that changed is apps/web/src/lib/nav-config.ts (a My Workspace item added under Settings shifts the cited lines 279-282 by one on the new head); every cite is correct at aa5436312b, which is what the dossier states. A later re-pin must re-read the nav-config.ts cites.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 21 tasks, importances, Core/Supplemental types, rating rows, ranks 'above N', order, 12 software rows with 6 chosen tool rows, 9 elements, Hot 6 and In Demand 0, occupation_data:763 and emerging_tasks:279 against the pinned O*NET 31.0 CSVs by script; lean_check LEAN_OK; relevance.csv:763 and lane allocation line 209 (tier B). Counts 0 covered, 1 partial (8301), 20 missing reproduce; 8301 partial is right (booking notes at bookings.controller.ts:170-179, drawer notes box, contact note, calendar description, invoice lines, expenses naming vendor and client, stock adjustment with a reason code and a Manual note, nine custom-field types) and v1-reachable; no row counts a hidden module or the LC-D57 engines (PRs #615/#616). Term searches reproduce exactly over 3,280 files: derrick, borehole, oil.?and.?gas, oil.?field, drilling.?mud, well.?site, strata, footage 0; drill 25 lines in 7 files, none about drilling a well. 321 path:line cites (135 here) resolve in range at aa5436312b and the content of the 78 unique cites matches the claims. 20 absolute-word sentences sampled by script and each checked (connect none for every role; Staff preset; none of nine approval types; DocumentInstance has no contact link; one staff member per booking; term counts; only-when-regulatedIndustry checklist line; free text only; no row covered; Max Amount stored not enforced). Approvals: discount above 20% refused to a non-owner below Max Approval Tier 2 (commerce-policy-authority.ts:249, 276-285), refund above 500 Tier 3 (policy pack ESCALATE-HIGH-REFUND), filing levels and decide-at-operations-write match approval-request.service.ts:15-25 and approval.controller.ts:134-135; no role uses the document generator without operations write. ownedEvents booking. and expense. both have v1 emitters and flow-bridge patterns. No law, body, regulator or real person is named; T&T note UNVERIFIED. All 21 statuses and every named sibling status (siblingCheck and inline L-rows) match the ledgers.",
+   "fix": "none"
+  }
+ ]
+}

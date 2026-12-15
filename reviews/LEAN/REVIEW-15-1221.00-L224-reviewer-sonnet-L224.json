@@ -1,0 +1,48 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1221.00-L224.json",
+  "sha256": "f203d8541f3fd9db6874b00995a86e76419fcd0053a2765ed533eac38c2ce71b"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "000630f816ad9fad665c3ca767e1c8c63df9bf7689069c4b0620c3d45c269068"
+ },
+ "result": "HOLD",
+ "checked": "O*NET: 15 tasks (task_statements.csv:2253-2267; 11 Core, 4 Supplemental), 135 rating rows (19028-19162), importances, ranks and order, 164 software rows (6660-6823) and the 6 tool rows, 37 elements, Hot 76 and In Demand 34, occupation_data:114, no emerging task, re-derived by script; lean_check LEAN_OK; relevance.csv:114 and lane allocation line 210. Product at aa5436312b (git archive; origin/main moved to 23851495b, only nav-config.ts among cited paths changed): 182 cites of this dossier resolved in range; lines read for contact tasks and Tasks tab, calendar dialog and Mark done, document taxonomy types, generator, status select and approval record (PR #648), Budget and Reports doors, v1-modules deferrals (projects, goals, budgets, performance), dormant-flag nav rule, approvals and discount-tier code; term searches scientist, network.?monitor, grant.?proposal, r&d, research and the import check of research-surveillance-mission.ts reproduced; 22 absolute sentences; ownedEvents and /^calendar\\./ note; row 14632 tested against 24 certified standards and policy rows; sibling statuses for 15 rows against 442 certified payloads in the CL-LEAN ledgers (A001 to A236), unnamed partial siblings searched by script, including L058r2, L182, L196r2, L202r2, L205r2, L211r2, L216r2 and L057r2.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Unnamed departures from certified siblings rated partial (LEAN_BRIEF reviewer rule). Grep of the dossier for each row id below returns 0: (a) row 14631 'Participate in staffing decisions and direct training of subordinates': L023r2 row 20785 (43-3061.00, A038, 'Train and supervise subordinates and other staff', partial), L083r2 row 36 (11-3051.00, A098, 'Hire, train, evaluate, or discharge staff or resolve personnel grievances', partial) and L019 row 20434 (43-4111.00, A034); the row names only L057r2 977. (b) row 14637 'Direct daily operations of departments': L058r2 row 16163 (15-1299.09, A073, 'Direct or coordinate activities of project personnel', partial, the same IT field) and L052r2 row 20706 (11-1021.00, A067, 'Plan or direct activities ... that require coordination with other department managers', partial). (c) row 14627 'Consult with users, management, vendors, and technicians to determine computing needs': L058r2 row 16155 (15-1299.09, A073, 'Assess current or future customer needs and priorities by communicating directly with customers', partial), L071 row 11768 (49-2098.00, A086, 'Consult with clients to assess risks and to determine security requirements', partial) and L112 row 131 (17-1011.00, A127, 'Consult with clients to determine functional or spatial requirements', partial); the row names only L026 9679. (d) row 14628 'Meet with managers, vendors, and others': L058r2 row 16154 (A073) and L066r2 row 21464 (13-1082.00, A081) 'Confer with project personnel to identify and resolve problems', and L024 row 2930 (49-1011.00, A039, 'Meet with vendors or suppliers to discuss products used in repair work'), all partial. (e) row 14632 'Develop performance standards': rated partial, but the row does not name the certified rows that rate the same kind of duty missing, L203r2 row 15695 (11-3071.04, A218, 'Define performance metrics for measurement, comparison, or evaluation', missing) and L205r2 row 14684 (15-1299.08, A220, 'Establish functional or system standards ...', missing), nor the near-identical partial L202r2 row 1298 (15-1242.00, A217, 'Develop standards and guidelines for the use and acquisition of software', partial) that supports it.",
+   "fix": "Add one sentence per row naming these siblings (batch, row, ledger) and the reason this row differs: the older partials were rated before the rating rule; on 14632 say the partial rests on the written half (the generator's Standard Operating Procedure, Quality Control Checklist and Performance Review Template types at operations write, whose drafts the member can mark Approved) and that L203r2 15695 and L205r2 14684 are missing because they name metrics or system specifications, not written standards; add all to siblingCheck. Statuses need not change."
+  },
+  {
+   "severity": "minor",
+   "trigger": true,
+   "text": "Trigger minors, ambiguous short-form cites: productGaps 14630, 14632 and 14636 cite 'page.tsx:632' after apps/web/src/app/app/documents/[instanceId]/page.tsx:909-912 (252 files end in page.tsx), and roleAccessNote cites 'team/page.tsx:113-114, 126', ':582-589' and ':615' (two files end in team/page.tsx); 6 of the author's 9 flagged short cites. records[2].basis also cites 'document-taxonomy.ts:201' with no full path in the same field (one file matches, so not ambiguous).",
+   "fix": "Write the full path on each."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 14624 lists 'a task that belongs to no contact' as not held. A calendar event made in the v1 dialog (create-event-dialog.tsx:165-174, type choices include CONTACT_TASK and FOLLOW_UP) carries no contact and has Mark done (event-drawer.tsx:305), so a standalone dated item with a status exists; what is not held is a contact task without a contact (ContactTask.contactId is required, schema.prisma:3299).",
+   "fix": "Reword to 'a contact task with no contact; a calendar event stands alone but has no priority or assignee'."
+  },
+  {
+   "severity": "minor",
+   "text": "Row 14625 does not name L196r2 row 1292 (15-1232.00, A211, 'Prepare evaluations of software or hardware, and recommend improvements or upgrades', partial) or L058r2 row 16159 (A073, 'Initiate, review, or approve modifications to project plans', partial); the row already names four partial siblings with reasons, so not held.",
+   "fix": "Add both to the 14625 siblingCheck."
+  },
+  {
+   "severity": "minor",
+   "text": "Pin note: origin/main moved to 23851495b after the author's pin aa5436312b (PRs #651/#652, 13 files); the only cited path that changed is apps/web/src/lib/nav-config.ts (a My Workspace item added under Settings shifts the cited lines 279-282 by one on the new head); every cite is correct at aa5436312b, which is what the dossier states. A later re-pin must re-read the nav-config.ts cites.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Checked and correct: all 15 tasks, importances, types, rating rows 19028-19162, ranks, order, 164 software rows (6 tool rows, 37 elements, Hot 76, In Demand 34), occupation_data:114 and the absence of emerging tasks against the pinned O*NET 31.0 CSVs by script; lean_check LEAN_OK; relevance.csv:114 and lane allocation line 210 (tier B). Counts 0 covered, 4 partial (14624, 14630, 14632, 14636), 11 missing reproduce. Partial 14632 tested hard: the generator at operations write (documents.controller.ts:21) drafts Standard Operating Procedure, Quality Control Checklist and Performance Review Template, a member can mark them Draft, In Review, Approved or Archived, and approval needs a signed-in identity and records approvedBy and approvedAt (documents.service.ts:493-522; schema.prisma:7065, PR #648), so the written half is a reachable page doing part of the duty and the rating matches 14630 and L217r2 15870; the evaluating half is correctly missing. 14624 reminder, priority and due date are set on the contact Tasks tab; assignee is API-only (no v1 page sets ContactTask.assigneeId). Projects, Goals, Expense budgets and Team performance are v1-deferred (v1-modules.ts:512-517, 624-628, 279-284, 532-536) and the dossier does not count them or call them unreachable (More shows them only with the dormant flag on or prior use, use-app-layout.ts:218-226); LC-D57 engines not counted. Term searches reproduce exactly over 3,280 files: scientist 0, network.?monitor 0, grant.?proposal 0, r&d 1 line, research 15 lines in 7 files; research-surveillance-mission.ts is imported only by its spec. 182 cites (93 unique) resolve in range; 20 absolute-word sentences sampled and checked. Approvals: discount above 20% / refund above 500 tiers, nine request types, filing levels, document approver, hire via team write. ownedEvents booking. and expense. have v1 emitters; calendar_event.* correctly not listed. No law, body or real person named; T&T note UNVERIFIED. Every named sibling status in siblingCheck and inline rows matches the ledgers; followups.json adds no row for this occupation and its draft-id references (L012, L013, L004, L026, L011, L003, L178, L216, L097, L218, L064) all exist.",
+   "fix": "none"
+  }
+ ]
+}

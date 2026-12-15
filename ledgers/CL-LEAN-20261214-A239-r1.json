@@ -1,0 +1,185 @@
+{
+  "schema": "peopleworks.atlas.lean-certification-ledger.v1",
+  "admissionId": "CL-LEAN-20261214-A239-r1",
+  "ledgerSequence": "A239",
+  "program": "LC-D52a",
+  "workerName": "Claude",
+  "recorderSession": "session_017o9EBhgSujo8htk3tDp9Gr/recorder-L224",
+  "timestampUtc": "2026-12-15T22:46:24Z",
+  "authority": "LC-D52a (decisions/CL-OWNER-DECISION-20261212-D52-r1.json); LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json); authoring/LEAN_BRIEF.md recorder section: LEAN_OK + one independent PASS review",
+  "stage": "LEAN_CERTIFIED_LEDGER_OF_RECORD",
+  "batch": "L224",
+  "exactIdCount": 2,
+  "exactIdList": [
+    "15-1221.00",
+    "47-5012.00"
+  ],
+  "admitted": [],
+  "reversals": [],
+  "leanCertified": [
+    {
+      "id": "15-1221.00",
+      "title": "Computer and Information Research Scientists",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L224",
+      "authorBatch": "L224",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-15-1221.00-L224r2.json",
+        "sha256": "86c478998df001d41e4b4ef4c466c657b2e63948550aec357dc5b4158e0fb28b",
+        "bytes": 159284,
+        "driveFileId": "1RYWZuQ_lW_7xgza3KVbhvxNSMURT0hNY",
+        "receiptFile": "LEAN-15-1221.00-L224r2-receipt.json",
+        "receiptSha256": "54d06bf89b7c62e1f81ba98abac8a7516a0150223d9a64ccb4ae26ba7228e791",
+        "receiptDriveFileId": "1TByjY3xKrVloVHjEGqtgg-hzHGHcNnnU"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-15-1221.00-L224r2-reviewer-sonnet-L224.json",
+        "sha256": "987133ad3bd6d8cc9d33596f2c920ca45a5181f4d78bfe6a7b8cf1d463033f5b",
+        "branchPath": "reviews/LEAN/REVIEW-15-1221.00-L224r2-reviewer-sonnet-L224.json",
+        "driveFileId": "1zpUziYVW4uLpRYMQVUm8Bg5Q1pK7PG6i",
+        "receiptSha256": "224a0e53ec7316a1453a77e53a6ee307b77886d1e54cd9e0c6d3192cfbd1d6e2",
+        "receiptDriveFileId": "1ZpUusN7_np_3XA24DSs34ahOxvKiabXg",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.7, research/RP-DOSSIER-PURPOSE/relevance.csv:114), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-15-1221.00-L224.json, sha256 f203d8541f3fd9db6874b00995a86e76419fcd0053a2765ed533eac38c2ce71b, by author-L224, not certified and not uploaded) was held by reviewer-sonnet-L224. Why HOLD: unnamed departures from certified siblings rated partial on rows 14631, 14637, 14627 and 14628, and row 14632 (partial on the written half of developing performance standards) not naming the certified missing siblings L203r2 row 15695 and L205r2 row 14684. Minors: row 14625's unnamed partial siblings; row 14624's 'a task that belongs to no contact'; ambiguous short-form cites; the pin. The r2 change (revision of L224, r 2), as its revision.changes lists it: row 14631 names L023r2 20785, L083r2 36 and L019 20434; row 14637 L058r2 16163 and L052r2 20706; row 14627 L058r2 16155, L071 11768 and L112 131; row 14628 L058r2 16154, L066r2 21464 and L024 2930; row 14625 L196r2 1292 and L058r2 16159, each partial and with why; row 14632 stays partial, naming L202r2 row 1298 (partial, alike) and L203r2 15695 and L205r2 14684 (missing) with the reason it differs; row 14624 says a contact task needs a contact and a calendar event can stand alone, though its v1 dialog sends no priority, staff member or assignee; records[2] cites document-taxonomy.ts with its full path; both dossiers are re-pinned from the r1 pin aa5436312b to 23851495b, naming the one cited file that moved (apps/web/src/lib/nav-config.ts, the Approvals entry :338 now :339); every short-form cite (team/page.tsx, page.tsx, schema.prisma and the like) carries its full path; siblingCheck is rebuilt from an exhaustive search of every certified payload, by task id and by a pattern per row; term searches rerun at 23851495b (3,284 files, same counts); follow-up references point to followups-r2.json. Pin KEYFLOWOS 23851495b (PR #651 merge; newer than d14275281). No status changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 15 tasks, 11 Core and 4 Supplemental (task_statements.csv:2253-2267). Gaps (from the r2 dossier): 0 covered; 4 partial (14624, 14630, 14632, 14636); 11 missing (14623, 14626, 14628, 14633, 14629, 14625, 14635, 14627, 14634, 14637, 14631). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L224 and batch 'L224r2' (the r1 payload declares author-L224 and batch 'L224'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 15-1221.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 hold (unnamed partial siblings; row 14632 not naming its missing siblings) and minors (row 14625; row 14624; short-form cites; the pin) were repaired in r2 and stay in the r1 HOLD review as backlog.",
+          "Non-blocking minor from the r2 recheck: row 14632 is the one borderline rating; L203r2 row 15695 ('define performance metrics', missing) is close to 'develop performance standards', and the dossier's distinction (writing a standard down against defining measures) is honest, though a later certifier could rate it missing.",
+          "Non-trigger minor from the r2 recheck: the revision reason says 'as listed by the coordinator' where the reviewer listed the findings; not blocking."
+        ],
+        "holdReview": {
+          "file": "REVIEW-15-1221.00-L224-reviewer-sonnet-L224.json",
+          "result": "HOLD",
+          "sha256": "4c93849fce308c69712787c7435077226575b3cf5f284051b58f74302e7a37ef",
+          "payloadSha256": "f203d8541f3fd9db6874b00995a86e76419fcd0053a2765ed533eac38c2ce71b",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+          "branchPath": "reviews/LEAN/REVIEW-15-1221.00-L224-reviewer-sonnet-L224.json",
+          "driveFileId": "1zPDjkaN5S21hAVrXjrGvyjSyiuas7rhc",
+          "receiptSha256": "3a50104aa894cf6a3f3e4aaa6efecb4fa6339452642e04ec6f28687317797d97",
+          "receiptDriveFileId": "1ybRr7ZcrvaROoVkOiv8PTw8eIWaQ_RQS"
+        },
+        "fixReview": {
+          "file": "REVIEW-15-1221.00-L224r2-reviewer-sonnet-L224.json",
+          "result": "PASS",
+          "sha256": "987133ad3bd6d8cc9d33596f2c920ca45a5181f4d78bfe6a7b8cf1d463033f5b",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+          "payloadSha256": "86c478998df001d41e4b4ef4c466c657b2e63948550aec357dc5b4158e0fb28b"
+        }
+      }
+    },
+    {
+      "id": "47-5012.00",
+      "title": "Rotary Drill Operators, Oil and Gas",
+      "program": "LC-D52a",
+      "authorSession": "session_017o9EBhgSujo8htk3tDp9Gr/author-L224",
+      "authorBatch": "L224",
+      "relevanceTier": "B",
+      "payload": {
+        "file": "LEAN-47-5012.00-L224r2.json",
+        "sha256": "6f695438e43b69b9f83633038b53a1d34486f2b9568d0f45f1a3e449068f5932",
+        "bytes": 144077,
+        "driveFileId": "1q1mezrPO2v1hbwUqLSRd3ilFAU_IJ3_N",
+        "receiptFile": "LEAN-47-5012.00-L224r2-receipt.json",
+        "receiptSha256": "97f0c9531a308e6d7eb33d1fc3401ab46b27104890127904b7f252205e1fde29",
+        "receiptDriveFileId": "1uHKc_wEvOvE0dYxmup_Cua5Ib8ij0Rtx"
+      },
+      "leanCheck": "LEAN_OK",
+      "review": {
+        "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+        "model": "claude-sonnet-5-5",
+        "result": "PASS",
+        "file": "REVIEW-47-5012.00-L224r2-reviewer-sonnet-L224.json",
+        "sha256": "399a01a7ebf89794735c759aa7b0c4697e6e888e9d7eb678bab4d19f192cb3a4",
+        "branchPath": "reviews/LEAN/REVIEW-47-5012.00-L224r2-reviewer-sonnet-L224.json",
+        "driveFileId": "1_FN5PXahyuhFQN6A1hjOfYKtWNm2GIfw",
+        "receiptSha256": "2f992c83f912ce224806349d765f0dae55d05dbe2abb8563fe398d02eef20188",
+        "receiptDriveFileId": "16EJHnO7tEq8baVPxWaxJJGYz_C7cd6sq",
+        "findingsBacklog": "minor findings stay in the review file as backlog; payload not edited"
+      },
+      "notes": {
+        "summary": "Certified from the r2 payload. Tier B (relevance.tier B, score 41.8, research/RP-DOSSIER-PURPOSE/relevance.csv:763), in Claude's tier B list under LC-D60 (decisions/CL-OWNER-DECISION-20261214-D60-r1.json; scope/CL-LANE-ALLOCATION-20261214-r1.json); lane_check prints LANE_OK; tools/lean_check.py and tools/atlas_state.py accept tier B. The r1 payload (LEAN-47-5012.00-L224.json, sha256 7a3ad19934bbe12b352d14052f7d8d0e3ef1fa90eedf35b9ef5fa6928b465647, by author-L224, not certified and not uploaded) was held by reviewer-sonnet-L224 on two holds: certified sibling partials not named on rows 8302, 8309, 8308, 8306, 8303 and 8297; and the follow-up file, whose FU-ATLAS-WORK-ORDER amendment points (2) and (5) repeated L158 point (2) and L132 point (1). Minors: short-form cites; rows 8305 and 8296 naming no partial sibling; the pin. The r2 change (revision of L224, r 2), as its revision.changes lists it: rows 8302, 8309 and 8308 name the certified partial siblings the review listed (L098r2 4192, L083r2 11612, L102r2 4137; L080r2 11640, L087r2 3065, L095r2 17800; L092 3001, L080r2 11637, L088r2 8393) and why each row differs; row 8306 names L061r3 20340, L069r2 11217 and L194r3 5603 and why it follows L132r2 7081; rows 8303 and 8297 name L101r2 4296; row 8305 names L089r2 2172 and row 8296 L023 1113 and L038 2390; both dossiers are re-pinned from the r1 pin aa5436312b to 23851495b, naming the one cited file that moved (apps/web/src/lib/nav-config.ts, the Approvals entry :338 now :339); every short-form cite (team/page.tsx, page.tsx, schema.prisma and the like) carries its full path; siblingCheck is rebuilt from an exhaustive search of every certified payload, by task id and by a pattern per row; term searches rerun at 23851495b (3,284 files, same counts); follow-up references point to followups-r2.json. The follow-up hold is fixed in followups-r2.json. Pin KEYFLOWOS 23851495b (PR #651 merge; newer than d14275281). No status changed. The same reviewer rechecked r2 as a delta (scripted diff, every changed path maps to a revision.changes entry; counts reproduce; lean_check LEAN_OK, lane_check LANE_OK) and passed it. Rated set: 21 tasks, 18 Core and 3 Supplemental (task_statements.csv:14568-14588). Gaps (from the r2 dossier): 0 covered; 1 partial (8301); 20 missing (8296, 8297, 8299, 8300, 8298, 8302, 8306, 8305, 8303, 8309, 8307, 8308, 8304, 8313, 8312, 8311, 8310, 8315, 8314, 8316). PRs #615/#616 (LC-D57) are merged on main and in the pin's history; no row counts them and no owner ruling lets them count. The r2 payload declares authorSession session_017o9EBhgSujo8htk3tDp9Gr/author-L224 and batch 'L224r2' (the r1 payload declares author-L224 and batch 'L224'), recorded as found. The r1 HOLD review is kept as holdReview. Not a supersession: 47-5012.00 was never lean-certified before.",
+        "minorFindings": [
+          "The r1 holds (unnamed partial siblings; the WORK-ORDER amendment's points (2) and (5)) and minors (short-form cites; rows 8305 and 8296; the pin) were repaired in r2 and followups-r2.json and stay in the r1 HOLD review as backlog.",
+          "Non-trigger minor from the r2 recheck: the revision reason says 'as listed by the coordinator' where the reviewer listed the findings; not blocking.",
+          "Reviewer on r2: all r1 holds fixed, including the follow-up hold; no new defect in the changed rows."
+        ],
+        "holdReview": {
+          "file": "REVIEW-47-5012.00-L224-reviewer-sonnet-L224.json",
+          "result": "HOLD",
+          "sha256": "8043c0f9de338627b7a0776fb37119ffcfdb12d49c837613174fd5a8b2368049",
+          "payloadSha256": "7a3ad19934bbe12b352d14052f7d8d0e3ef1fa90eedf35b9ef5fa6928b465647",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+          "branchPath": "reviews/LEAN/REVIEW-47-5012.00-L224-reviewer-sonnet-L224.json",
+          "driveFileId": "1VetA0mvtbzlTELgzRjF51c4uW9Z1QE4a",
+          "receiptSha256": "f75839e67e08c6fe1584c083309b6e0edfde070501af2fdf4e862556572708cb",
+          "receiptDriveFileId": "1K7UC7uA4g4ot93eTRwIvjxs0nXdvzhse"
+        },
+        "fixReview": {
+          "file": "REVIEW-47-5012.00-L224r2-reviewer-sonnet-L224.json",
+          "result": "PASS",
+          "sha256": "399a01a7ebf89794735c759aa7b0c4697e6e888e9d7eb678bab4d19f192cb3a4",
+          "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L224",
+          "payloadSha256": "6f695438e43b69b9f83633038b53a1d34486f2b9568d0f45f1a3e449068f5932"
+        }
+      }
+    }
+  ],
+  "followups": {
+    "file": "LEAN-L224-followups.json",
+    "sourceFile": "followups-r2.json (batch folder L224; supersedes followups.json)",
+    "sha256": "6f849d40a02679f7d820da691c6d51c3ebca264fefe5b642ef82a50afc0ff411",
+    "driveFileId": "1AVvkhndRglaqSbLN8vz6IafuyW1fKlQX",
+    "receiptSha256": "8b75d54a2b431da4bf8c31fe6cb7c2664b168616ed9449de5b5bd9c9318781f6",
+    "receiptDriveFileId": "1B1Af2xDT3i6HvBVcPXPG5DEQ8W__iIEn",
+    "status": "draft FU rows, not filed on main (filed only through the v1 docs-wave process)",
+    "notes": [
+      "NO new row. ONE amendment (draft only, not filed): the research draft FU-ATLAS-WORK-ORDER (a drilling log per well and tour: footage, strata, bits, mud and time). Nothing is filed on KEYFLOWOS main.",
+      "The r1 followups.json (sha256 000630f816ad9fad665c3ca767e1c8c63df9bf7689069c4b0620c3d45c269068, author-L224, not uploaded) was held: the hold is a finding of the 47-5012.00 r1 review (points (2) and (5) of the amendment repeated L158 point (2) and L132 point (1)); each r1 review's followupsPayload names followups.json by file and sha256. followups-r2.json (authorSession author-L224, batch L224r2) reduces point (2) to the core samples and refers the strata to L158 point (2), refers point (5)'s time split to L132 point (1) and adds only the drilling activity values, keeps points (1), (3) and (4) as new, and re-pins to 23851495b (its revisionNote). Both r2 reviews name followups-r2.json in followupsPayload and passed it. It is recorded as LEAN-L224-followups.json. The r1 dossiers and r1 followups.json were neither uploaded nor certified. Cites pinned to KEYFLOWOS 23851495b (PR #651 merge; newer than d14275281)."
+    ]
+  },
+  "batchNotes": [
+    "Both dossiers are relevance tier B (relevance.csv:114, score 41.7, and :763, score 41.8); relevanceTier \"B\" on each entry; tier B counts as tier A does in v1_leanCertified. tools/lane_check.py prints LANE_OK and tools/lean_check.py --onet prints LEAN_OK on both certified payloads. All four reviews passed tools/check_review.py (REVIEW_CHECK_OK, run by the coordinator).",
+    "15-1221.00 and 47-5012.00 are each certified from r2 (PASS on a delta recheck by the same reviewer) after an r1 HOLD on unnamed certified sibling partials, kept as notes.holdReview; the 47-5012.00 r1 review also held the follow-up file, fixed in followups-r2.json. All four reviews are kept in reviews/LEAN.",
+    "Authors: the r1 and r2 payloads, followups.json and followups-r2.json all declare author-L224 (batch 'L224' at r1, 'L224r2' at r2), recorded as found; reviewer reviewer-sonnet-L224 (r1 and r2, claude-sonnet-5-5); recorder recorder-L224 (this session). No session is two of these.",
+    "15-1221.00: 15 tasks (11 Core, 4 Supplemental); 0 covered, 4 partial, 11 missing. 47-5012.00: 21 tasks (18 Core, 3 Supplemental); 0 covered, 1 partial (8301), 20 missing. No status changed at r2. Both r2 dossiers carry a rebuilt top-level siblingCheck and state the batch status at atlas-coordination d19a95096.",
+    "Where the brief differed from the files, the files were followed: the r1 dossiers were pinned to aa5436312b and both are re-pinned to 23851495b (nav-config.ts the only cited file that moved); the follow-up hold is a finding of the 47-5012.00 r1 review, the followupsPayload fields holding only file and sha256.",
+    "This batch's pin is KEYFLOWOS 23851495b (PR #651 merge; newer than d14275281): every product cite is path:line on that commit.",
+    "NO new draft follow-up row; ONE amendment (FU-ATLAS-WORK-ORDER), draft only. followups-r2.json supersedes followups.json. Nothing is filed on KEYFLOWOS main.",
+    "r1 payload sha256: 15-1221.00 f203d8541f3fd9db6874b00995a86e76419fcd0053a2765ed533eac38c2ce71b, 47-5012.00 7a3ad19934bbe12b352d14052f7d8d0e3ef1fa90eedf35b9ef5fa6928b465647; r1 followups.json 000630f816ad9fad665c3ca767e1c8c63df9bf7689069c4b0620c3d45c269068. Cites pinned to KEYFLOWOS 23851495b (PR #651 merge; newer than d14275281). PRs #615/#616 (LC-D57) are merged; no row counts them and no owner ruling lets them count."
+  ],
+  "counts": {
+    "admitted": 0,
+    "leanCertified": 2,
+    "leanCertifiedNetNew": 2,
+    "reversed": 0,
+    "netChange": 0
+  },
+  "baseline": {
+    "before": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 447,
+      "source": "state/ATLAS-STATE.json after CL-LEAN-20261214-A238-r1"
+    },
+    "after": {
+      "combined": 705,
+      "depthCertified": 21,
+      "leanCertified": 449
+    },
+    "denominator": 2211
+  },
+  "truthBoundaries": {
+    "selfAdmission": false,
+    "selfReview": false,
+    "employerValidated": false,
+    "implementationClaimed": false,
+    "peerFilesModified": false,
+    "payloadsEdited": false
+  }
+}
