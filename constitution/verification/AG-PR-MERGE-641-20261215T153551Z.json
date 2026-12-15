@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T15:35:51Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 641,
+  "prTitle": "docs(rd-atlas): Computational Intelligence R&D Master Spec v2.0 & Independent Engineering Assessment",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/641",
+  "baseRefName": "main",
+  "headRefName": "rd-atlas/master-spec-v2",
+  "headRefOid": "42e2b2e260edf3d242783a2df5cde80e89f6dad9",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
