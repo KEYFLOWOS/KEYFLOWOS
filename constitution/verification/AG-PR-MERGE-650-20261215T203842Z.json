@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T20:38:42Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 650,
+  "prTitle": "feat(b03): deterministic EveningSweepService, bottleneck diagnostics & Gmail PULL_SYNC",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/650",
+  "baseRefName": "main",
+  "headRefName": "b03/daily-autonomy-evening-sweep-and-brief",
+  "headRefOid": "435e6ac20844ac107f819ab6f23333d4f261c14f",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 39,
+    "passed": 31,
+    "skipped": 8,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
