@@ -352,6 +352,7 @@ export const buildSections: NavSection[] = [
     items: [
       // /app/marketing forwards to the campaigns; all three wear the contentScheduler dormant gate.
       { label: "Campaigns", href: "/app/communicate/campaigns", icon: Mail, dormantFlag: "contentScheduler", hiddenModule: "marketing" },
+      { label: "Viral Studio", href: "/app/marketing/studio", icon: Megaphone, dormantFlag: "contentScheduler", hiddenModule: "marketing", module: "content" },
       { label: "Mailing lists", href: "/app/marketing/lists", icon: Users, dormantFlag: "contentScheduler", hiddenModule: "marketing", module: "content" },
       // Its read (unscoped) answers 60-day paid order revenue, so it needs revenue.
       { label: "Case studies", href: "/app/marketing/case-studies", icon: FileText, dormantFlag: "contentScheduler", hiddenModule: "marketing", module: "revenue" },

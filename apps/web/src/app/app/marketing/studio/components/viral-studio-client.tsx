@@ -671,7 +671,7 @@ export function ViralStudioClient() {
       </main>
 
       {/* Thumb-Reach Sticky Mobile Approval Bar */}
-      <footer className="fixed inset-x-0 bottom-0 z-30 border-t border-border/40 bg-background/95 backdrop-blur px-4 py-3">
+      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-border/40 bg-background/95 backdrop-blur px-4 py-3">
         <div className="mx-auto max-w-5xl flex items-center justify-between gap-2">
           <button
             type="button"
