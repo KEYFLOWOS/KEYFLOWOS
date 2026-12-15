@@ -1,0 +1,176 @@
+{
+  "schema": "keyflowos.benchmark-001.v1",
+  "benchmarkId": "BENCHMARK-001",
+  "title": "KEYFLOW OS — Real-World Business Autonomy Benchmark 001",
+  "provingGround": "Caribbean Hearing Solutions (audiology_practice_non_phi)",
+  "updatedUtc": "2026-12-15T20:00:00Z",
+  "maturityScale": {
+    "L0": "Requirement documented",
+    "L1": "Architecture and workflow specified",
+    "L2": "Software implemented",
+    "L3": "External integrations functioning",
+    "L4": "Complete end-to-end execution demonstrated",
+    "L5": "Autonomous execution demonstrated",
+    "L6": "Failure recovery, security and governance verified",
+    "L7": "Sustained real-world business performance demonstrated"
+  },
+  "workflows": [
+    {
+      "id": "BM001-01",
+      "name": "Morning brief",
+      "currentMaturity": "L4",
+      "targetMaturity": "L7",
+      "primaryModules": [
+        "apps/server/src/modules/ai/morning-briefing.service.ts",
+        "apps/server/src/modules/ai/evening-sweep.service.ts"
+      ],
+      "executableProof": "apps/server/src/modules/ai/b03-daily-autonomy-loops.spec.ts",
+      "remainingForL7": "Live 14-day tenant execution with real Gmail/WhatsApp traffic."
+    },
+    {
+      "id": "BM001-02",
+      "name": "Evening sweep",
+      "currentMaturity": "L4",
+      "targetMaturity": "L7",
+      "primaryModules": [
+        "apps/server/src/modules/ai/evening-sweep.service.ts"
+      ],
+      "executableProof": "apps/server/src/modules/ai/b03-daily-autonomy-loops.spec.ts",
+      "remainingForL7": "Scheduled end-of-day tenant cron activation & 14-day accountability measurement."
+    },
+    {
+      "id": "BM001-03",
+      "name": "Chat digest",
+      "currentMaturity": "L2",
+      "targetMaturity": "L6",
+      "primaryModules": [
+        "apps/server/src/modules/ai/semantic-memory.service.ts",
+        "apps/server/src/modules/key-inbox/key-inbox-intelligence.service.ts"
+      ],
+      "executableProof": "apps/server/src/modules/ai/semantic-memory-temporal-dedup.spec.ts",
+      "remainingForL7": "Packet B07: structured decision extraction -> approval-gated business rule proposal."
+    },
+    {
+      "id": "BM001-04",
+      "name": "Claude Duet / Multi-agent coordination",
+      "currentMaturity": "L4",
+      "targetMaturity": "L6",
+      "primaryModules": [
+        "apps/server/src/modules/ai/model-gateway.service.ts",
+        "apps/server/src/modules/ai/llm-mechanism-registry.ts"
+      ],
+      "executableProof": "apps/server/src/modules/ai/u05-llm-escalation-and-de-llm.spec.ts",
+      "remainingForL7": "In-app tenant multi-agent mission delegation & reconciliation."
+    },
+    {
+      "id": "BM001-05",
+      "name": "Supplier orders (incl. ITE order form gate)",
+      "currentMaturity": "L4",
+      "targetMaturity": "L7",
+      "primaryModules": [
+        "apps/server/src/modules/procurement/procurement.service.ts",
+        "apps/server/src/modules/capabilities/ite-order-validator.ts",
+        "apps/server/src/modules/capabilities/workspace-capability-store.service.ts"
+      ],
+      "executableProof": "apps/server/src/modules/capabilities/b06-chs-14-step-benchmark.spec.ts",
+      "remainingForL7": "Live supplier email/portal transmission & real PO fulfillment tracking."
+    },
+    {
+      "id": "BM001-06",
+      "name": "Outreach (DNC & Consent enforced)",
+      "currentMaturity": "L4",
+      "targetMaturity": "L7",
+      "primaryModules": [
+        "apps/server/src/modules/communications/outbound-dnc-guard.ts",
+        "apps/server/src/modules/ai/ai-message-sender.service.ts",
+        "apps/server/src/modules/key-inbox/key-inbox-reply-sender.service.ts"
+      ],
+      "executableProof": "apps/server/src/modules/communications/b02-universal-dnc-guard.spec.ts",
+      "remainingForL7": "Live tenant Gmail + Meta WhatsApp Business production credentials."
+    },
+    {
+      "id": "BM001-07",
+      "name": "Documents (server-authoritative approver identity)",
+      "currentMaturity": "L4",
+      "targetMaturity": "L7",
+      "primaryModules": [
+        "apps/server/src/modules/documents/documents.controller.ts",
+        "apps/server/src/modules/documents/documents.service.ts"
+      ],
+      "executableProof": "apps/server/src/modules/documents/b01-document-approver-identity.spec.ts",
+      "remainingForL7": "Live Drive sync & customer sign-off delivery measurement."
+    },
+    {
+      "id": "BM001-08",
+      "name": "Contract review",
+      "currentMaturity": "L2",
+      "targetMaturity": "L6",
+      "primaryModules": [
+        "apps/server/src/modules/contracts/contract-clause.service.ts",
+        "apps/server/src/modules/contracts/contracts.service.ts"
+      ],
+      "executableProof": "apps/server/src/modules/contracts/contracts.service.spec.ts",
+      "remainingForL7": "Packet B07: deterministic risk-flag classifier -> mandatory legal escalation approval."
+    },
+    {
+      "id": "BM001-09",
+      "name": "Short videos",
+      "currentMaturity": "L2",
+      "targetMaturity": "L5",
+      "primaryModules": [
+        "apps/server/src/modules/marketing/viral-media-pipeline.service.ts"
+      ],
+      "executableProof": "apps/server/src/modules/marketing/viral-media-pipeline.service.ts",
+      "remainingForL7": "Packet B08: bounded off-critical-path FFmpeg media render worker."
+    },
+    {
+      "id": "BM001-10",
+      "name": "Website",
+      "currentMaturity": "L3",
+      "targetMaturity": "L6",
+      "primaryModules": [
+        "apps/server/src/modules/site/site.service.ts",
+        "apps/web/src/app/site/[slug]/page.tsx"
+      ],
+      "executableProof": "apps/server/src/modules/site/store-order.service.spec.ts",
+      "remainingForL7": "Optional Cloudflare DNS/edge management connector."
+    },
+    {
+      "id": "BM001-11",
+      "name": "Google Business Profile",
+      "currentMaturity": "L2",
+      "targetMaturity": "L6",
+      "primaryModules": [
+        "apps/server/src/core/connectors/implementations/google-business-profile.connector.ts"
+      ],
+      "executableProof": "apps/server/src/core/connectors/connector-sync-modes.spec.ts",
+      "remainingForL7": "Packet B08: upgrade GBP connector from STATUS_ONLY to reviews/posts/Q&A pull & approval-gated replies."
+    },
+    {
+      "id": "BM001-12",
+      "name": "Finance",
+      "currentMaturity": "L4",
+      "targetMaturity": "L7",
+      "primaryModules": [
+        "apps/server/src/modules/commerce/commerce-policy-authority.ts",
+        "apps/server/src/modules/commerce/commerce-ai.service.ts",
+        "apps/server/src/modules/commerce/invoice-workflow.service.ts",
+        "packages/shared/src/capabilities/split-payer-dues.ts"
+      ],
+      "executableProof": "apps/server/src/modules/commerce/commerce-policy-authority.spec.ts",
+      "remainingForL7": "Live bank feed integration & 30-day real ledger reconciliation."
+    },
+    {
+      "id": "BM001-13",
+      "name": "Research",
+      "currentMaturity": "L2",
+      "targetMaturity": "L6",
+      "primaryModules": [
+        "architecture/rd-atlas/MASTER-SPECIFICATION-v2.0.md",
+        "scripts/rd/archive/e04-map-elites-lab.mjs"
+      ],
+      "executableProof": "apps/server/src/core/deterministic/u07-rd-lab-e04-pilot.spec.ts",
+      "remainingForL7": "Packet B08: scheduled tenant competitor/market surveillance mission runner."
+    }
+  ]
+}
