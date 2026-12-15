@@ -4,11 +4,11 @@
   "constitutionalAuthority": "LC-D40a",
   "closureStatus": "OPEN_PENDING_INDEPENDENT_REVIEW",
   "selfCertificationProhibited": true,
-  "generatedAt": "2026-12-15T22:30:27.523Z",
+  "generatedAt": "2026-12-15T22:56:50.473Z",
   "commits": {
     "auditedMergePr644Sha": "fe0e6a6091f3078f68183678168d5bb61c56dd56",
     "rebasedBaseOriginMainSha": "23851495b23ee9383d894429c059ec68ceda42b8",
-    "candidateCodeCommitSha": "be87f0c51d9768b80c457bdfadb102f3dd302920",
+    "candidateCodeCommitSha": "9bb787c0d9cbbbfb7d7003d8e19250f575a90087",
     "branch": "u05-r1/deterministic-first-model-auth"
   },
   "artifact_1_operationRegistryAndProviderEgressCensus": {
@@ -4972,7 +4972,7 @@
   ],
   "artifact_4_adversarialAcceptanceResults": {
     "suiteFile": "apps/server/src/modules/ai/u05-r1-adversarial-acceptance.spec.ts",
-    "candidateCodeCommitSha": "be87f0c51d9768b80c457bdfadb102f3dd302920",
+    "candidateCodeCommitSha": "9bb787c0d9cbbbfb7d7003d8e19250f575a90087",
     "totalTests": 37,
     "passed": 37,
     "failed": 0,
@@ -5176,13 +5176,15 @@
         "src/modules/subscriptions/plan-limit-enforcement.spec.ts (4)",
         "src/modules/subscriptions/plan-limits.spec.ts (10)",
         "src/modules/livekit/livekit.service.spec.ts (8)"
-      ]
+      ],
+      "testFixturesAlignedForMandatoryOperationId": 14,
+      "serverTestLintRatchet": "13272 <= 13279 (0 errors)"
     }
   },
   "artifact_5_mutationNegativeControlResults": {
     "suiteFile": "scripts/ci/u05-r1-model-auth-ast.spec.mjs",
     "ciWorkflowStep": ".github/workflows/ci-cd.yml (Enforce U05-R1 model authorization AST & mutation-negative controls (LC-D40a))",
-    "candidateCodeCommitSha": "be87f0c51d9768b80c457bdfadb102f3dd302920",
+    "candidateCodeCommitSha": "9bb787c0d9cbbbfb7d7003d8e19250f575a90087",
     "totalTests": 9,
     "passed": 9,
     "failed": 0,
