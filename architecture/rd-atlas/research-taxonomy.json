@@ -1,0 +1,452 @@
+[
+  {
+    "id": "R-01",
+    "division": "Logic and Boolean algebra",
+    "mechanisms": "Predicate calculus, SAT",
+    "proposedUse": "Policy normalization; finite Boolean rules",
+    "engineBinding": "E03/E10",
+    "acceptance": "Prove deny precedence; exhaustive small domains.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-02",
+    "division": "Set theory and discrete mathematics",
+    "mechanisms": "Sets, relations, equivalence",
+    "proposedUse": "Deduplication, identity and role coverage",
+    "engineBinding": "E07",
+    "acceptance": "Set conservation; canonical IDs; collisions.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-03",
+    "division": "Computability",
+    "mechanisms": "Turing machines; decidability",
+    "proposedUse": "Bounded DSL and termination budgets",
+    "engineBinding": "E10",
+    "acceptance": "Reject unbounded loops; timeout counterexamples.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-04",
+    "division": "Information theory",
+    "mechanisms": "Entropy, coding, compression",
+    "proposedUse": "Telemetry compression; information-aware retrieval",
+    "engineBinding": "E07/E09",
+    "acceptance": "Lossless round trip; cost and retained fields.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-05",
+    "division": "Computational complexity",
+    "mechanisms": "Asymptotic analysis, NP-hardness",
+    "proposedUse": "Select feasible exact versus heuristic algorithms",
+    "engineBinding": "E04/E10",
+    "acceptance": "Scaling curves, worst-case inputs, time bounds.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-06",
+    "division": "Numerical analysis",
+    "mechanisms": "Conditioning, stable arithmetic",
+    "proposedUse": "Financial/simulation numerical kernels",
+    "engineBinding": "E03/E06",
+    "acceptance": "Exact money; error bounds; NaN handling.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-07",
+    "division": "Linear algebra",
+    "mechanisms": "Matrices, factorization",
+    "proposedUse": "Regression and structured ranking",
+    "engineBinding": "E05/E07",
+    "acceptance": "Compare residuals against trusted library.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-08",
+    "division": "Probability theory",
+    "mechanisms": "Distributions, expectation, Bayes",
+    "proposedUse": "Uncertainty and risk estimates",
+    "engineBinding": "E05/E06",
+    "acceptance": "Calibration, interval coverage, drift.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-09",
+    "division": "Graph theory",
+    "mechanisms": "Connectivity, paths, cuts",
+    "proposedUse": "Dependency, impact and routing graph",
+    "engineBinding": "E07/E04",
+    "acceptance": "Cycle, unreachable, multi-tenant tests.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-10",
+    "division": "Automata theory",
+    "mechanisms": "Finite automata, formal languages",
+    "proposedUse": "Stateful business and parsing contracts",
+    "engineBinding": "E01/E08",
+    "acceptance": "Forbidden transitions, malformed tokens.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-11",
+    "division": "Data structures and algorithms",
+    "mechanisms": "Hash maps, heaps, trees",
+    "proposedUse": "Indexed tasks, caching and dispatch",
+    "engineBinding": "E07/E09",
+    "acceptance": "Order, collision and memory benchmarks.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-12",
+    "division": "Dynamic programming",
+    "mechanisms": "Optimal substructure, memoization",
+    "proposedUse": "Allocation and bounded planning",
+    "engineBinding": "E04",
+    "acceptance": "Brute-force oracle on small instances.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-13",
+    "division": "Combinatorial optimization",
+    "mechanisms": "Branch and bound, search",
+    "proposedUse": "Assignment and bundle construction",
+    "engineBinding": "E04",
+    "acceptance": "Feasibility; gap and runtime reported.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-14",
+    "division": "Linear and nonlinear optimization",
+    "mechanisms": "LP, MILP, convex methods",
+    "proposedUse": "Capacity and procurement planning",
+    "engineBinding": "E04",
+    "acceptance": "Constraint residuals, objective, infeasible cases.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-15",
+    "division": "Constraint satisfaction",
+    "mechanisms": "SAT, SMT, CP-SAT",
+    "proposedUse": "Rosters, calendars, policy consistency",
+    "engineBinding": "E04/E10",
+    "acceptance": "Unsat cases; independent solution checker.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-16",
+    "division": "Heuristic search",
+    "mechanisms": "A*, beam, local search",
+    "proposedUse": "Route and workflow planning",
+    "engineBinding": "E04/E07",
+    "acceptance": "Admissibility assumptions; exact comparator.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-17",
+    "division": "Game and decision theory",
+    "mechanisms": "Utility, minimax, regret",
+    "proposedUse": "Scenario and decision support",
+    "engineBinding": "E04/E06",
+    "acceptance": "Sensitivity; explicit preferences; no forced decision.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-18",
+    "division": "Queueing theory",
+    "mechanisms": "Little\u2019s law, queue models",
+    "proposedUse": "Clinic and service capacity",
+    "engineBinding": "E06/E09",
+    "acceptance": "Compare observed queues; stability assumptions.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-19",
+    "division": "Scheduling",
+    "mechanisms": "Priority queues, EDF, assignment",
+    "proposedUse": "Worker shifts and background jobs",
+    "engineBinding": "E04/E09",
+    "acceptance": "Deadlines, starvation and conflicts.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-20",
+    "division": "Routing and networks",
+    "mechanisms": "Shortest path, flow, VRP",
+    "proposedUse": "Field dispatch, logistics and cost",
+    "engineBinding": "E04/E08",
+    "acceptance": "Capacity, windows, actual road data.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-21",
+    "division": "Cybernetics",
+    "mechanisms": "Feedback, regulation",
+    "proposedUse": "Measure\u2013decide\u2013act control",
+    "engineBinding": "E09",
+    "acceptance": "Step disturbances; bounded response.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-22",
+    "division": "Control theory",
+    "mechanisms": "PID, state-space, stability",
+    "proposedUse": "Backpressure and workload control",
+    "engineBinding": "E09",
+    "acceptance": "Oscillation, saturation, recovery.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-23",
+    "division": "Expert systems",
+    "mechanisms": "Rules, forward chaining",
+    "proposedUse": "Structured business advice",
+    "engineBinding": "E03/E07",
+    "acceptance": "Conflict resolution; rule provenance.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-24",
+    "division": "Symbolic AI",
+    "mechanisms": "Logic programming, planning",
+    "proposedUse": "Explainable plans and constraints",
+    "engineBinding": "E03/E04",
+    "acceptance": "Soundness on bounded domain; unknowns.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-25",
+    "division": "Probabilistic inference",
+    "mechanisms": "Bayes nets, filters",
+    "proposedUse": "Risk and demand uncertainty",
+    "engineBinding": "E05",
+    "acceptance": "Calibration; distribution shift.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-26",
+    "division": "Classical ML",
+    "mechanisms": "Trees, regression, clustering",
+    "proposedUse": "Forecast and customer segmentation",
+    "engineBinding": "E05",
+    "acceptance": "Held-out validation; fairness where relevant.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-27",
+    "division": "Reinforcement learning",
+    "mechanisms": "MDPs, bandits",
+    "proposedUse": "Offline experiment allocation",
+    "engineBinding": "E06/E10",
+    "acceptance": "Off-policy evaluation; safe fixed constraints.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-28",
+    "division": "Evolutionary computation",
+    "mechanisms": "Mutation, crossover, selection",
+    "proposedUse": "Algorithm and configuration discovery",
+    "engineBinding": "E10",
+    "acceptance": "Frozen evaluator; equal budgets; holdout.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-29",
+    "division": "Swarm intelligence",
+    "mechanisms": "ACO, PSO",
+    "proposedUse": "Candidate routing/parameter heuristics",
+    "engineBinding": "E04/E10",
+    "acceptance": "Compare exact and simple baselines.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-30",
+    "division": "Autonomic computing",
+    "mechanisms": "MAPE-K loop",
+    "proposedUse": "Self-monitoring and bounded recovery",
+    "engineBinding": "E09",
+    "acceptance": "Failure injection; no uncontrolled changes.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-31",
+    "division": "Distributed computing",
+    "mechanisms": "Logical clocks, consensus",
+    "proposedUse": "Multi-agent handoffs and event ordering",
+    "engineBinding": "E02/E07",
+    "acceptance": "Partitions; duplicates; no false acceptance.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-32",
+    "division": "Concurrency and parallelism",
+    "mechanisms": "Locks, CAS, work stealing",
+    "proposedUse": "Stock reservations and job throughput",
+    "engineBinding": "E02/E09",
+    "acceptance": "Race, deadlock and starvation tests.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-33",
+    "division": "Database engineering",
+    "mechanisms": "Relational algebra, ACID, RLS",
+    "proposedUse": "Tenant data and evidence store",
+    "engineBinding": "E03/E07",
+    "acceptance": "Direct SQL, isolation, cross-tenant rejection.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-34",
+    "division": "Operating systems",
+    "mechanisms": "Scheduling, isolation, quotas",
+    "proposedUse": "Worker sandbox and compute budgets",
+    "engineBinding": "E09/E10",
+    "acceptance": "CPU/RAM limits; malicious candidate isolation.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-35",
+    "division": "Compilers and languages",
+    "mechanisms": "AST, types, IR",
+    "proposedUse": "Source census and typed commands",
+    "engineBinding": "E10",
+    "acceptance": "Dynamic calls and unresolved edges tracked.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-36",
+    "division": "Metaprogramming",
+    "mechanisms": "Templates, macros, code generation",
+    "proposedUse": "Spec-to-module generation",
+    "engineBinding": "E10",
+    "acceptance": "Generated code reproducible; no hand-edited drift.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-37",
+    "division": "Event-driven architecture",
+    "mechanisms": "Outbox, event log, replay",
+    "proposedUse": "Durable notifications and integrations",
+    "engineBinding": "E02",
+    "acceptance": "Commit/crash/duplicate/ordering cases.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-38",
+    "division": "Workflow engineering",
+    "mechanisms": "Statecharts, Petri nets, BPMN",
+    "proposedUse": "Business lifecycle composition",
+    "engineBinding": "E01/E02",
+    "acceptance": "Deadlocks, compensation, terminal states.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-39",
+    "division": "Simulation and digital twins",
+    "mechanisms": "Monte Carlo, DES",
+    "proposedUse": "Capacity and finance scenarios",
+    "engineBinding": "E06",
+    "acceptance": "Conservation; seeds; out-of-sample calibration.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-40",
+    "division": "Security and access control",
+    "mechanisms": "RBAC, ABAC, least privilege",
+    "proposedUse": "Tenant, approval and side-effect authority",
+    "engineBinding": "E03",
+    "acceptance": "Direct bypass, stale role, fail-closed tests.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-41",
+    "division": "Formal verification",
+    "mechanisms": "SMT, model checking, contracts",
+    "proposedUse": "Safety invariant proof obligations",
+    "engineBinding": "E10",
+    "acceptance": "Model refinement; mutation counterexamples.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-42",
+    "division": "Automated testing",
+    "mechanisms": "Property, differential, metamorphic",
+    "proposedUse": "Independent evidence and regression",
+    "engineBinding": "E10",
+    "acceptance": "Fault injection detects removed guard.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-43",
+    "division": "Program synthesis",
+    "mechanisms": "Grammar, sketches, CEGIS",
+    "proposedUse": "Generate constrained pure functions",
+    "engineBinding": "E10",
+    "acceptance": "Counterexample loop; bounded search.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-44",
+    "division": "Automated program repair",
+    "mechanisms": "Fault localization, patch search",
+    "proposedUse": "Repair narrow reproducible defects",
+    "engineBinding": "E10",
+    "acceptance": "Holdout tests; no test/evaluator edits.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-45",
+    "division": "Evolutionary discovery",
+    "mechanisms": "MAP-Elites, FunSearch, AlphaEvolve",
+    "proposedUse": "Algorithm portfolio and hard-case search",
+    "engineBinding": "E10",
+    "acceptance": "Coverage versus generalization separated.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-46",
+    "division": "Knowledge representation",
+    "mechanisms": "Ontologies, rules, triples",
+    "proposedUse": "Research-to-workforce traceability",
+    "engineBinding": "E07",
+    "acceptance": "Provenance and contradictory claims.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-47",
+    "division": "Information retrieval",
+    "mechanisms": "BM25, RRF, inverted indexes",
+    "proposedUse": "Search across approved documents",
+    "engineBinding": "E07",
+    "acceptance": "Recall@k, nDCG, tenant isolation.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-48",
+    "division": "Multi-agent coordination",
+    "mechanisms": "Queues, leases, dependency DAGs",
+    "proposedUse": "Independent authors/reviewers",
+    "engineBinding": "E02/E07/E09",
+    "acceptance": "Lease fencing; replay; independent admission.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-49",
+    "division": "LLM-assisted scientific discovery",
+    "mechanisms": "Candidate generation and trace reflection",
+    "proposedUse": "Novel algorithms in research sandbox",
+    "engineBinding": "E10/KEY",
+    "acceptance": "Compare no-LLM search; budget and holdout.",
+    "status": "RESEARCH_QUEUE"
+  },
+  {
+    "id": "R-50",
+    "division": "Neuro-symbolic systems",
+    "mechanisms": "Typed extraction plus symbolic constraints",
+    "proposedUse": "Language interface to deterministic services",
+    "engineBinding": "KEY/E03/E04",
+    "acceptance": "Malformed input, ambiguity, no direct mutation.",
+    "status": "RESEARCH_QUEUE"
+  }
+]

@@ -1,0 +1,19 @@
+# KEYFLOW OS Computational Intelligence R&D Atlas (`architecture/rd-atlas/`)
+
+Canonical repository home for the **Computational Intelligence R&D Master Specification v2.0**, structured research registries, and the **Independent Software Engineering & R&D Technical Assessment** anchored to `origin/main@a5c478be0dcac2f6bc471b84ceadc53c8abaa349`.
+
+## Contents
+
+| File | Role |
+|---|---|
+| `MASTER-SPECIFICATION-v2.0.md` | Computational Intelligence R&D Master Specification v2.0 (Research-to-Execution Closure Law, E01–E10 engineering dossiers, delivery programme). |
+| `INDEPENDENT-ENGINEERING-ASSESSMENT-v2.0.md` | Independent 12-deliverable source-anchored audit against `origin/main@a5c478be0`, including the `U02` native `InvoiceWorkflowService` equivalence record, exact 14-module production caller census, 3 verified live defects (D-01, D-02, D-03), and re-prioritized `U00–U07` remediation plan. |
+| `source-register.json` | 15 seed research records (`RD-001`–`RD-015`) with explicit `reviewDepth`, `admissionStatus`, `replicationStatus`, and `productionStatus`. |
+| `data-catalog.json` | 30 data acquisition categories (`D01`–`D30`) with provenance, licensing discipline, and explicit acquisition status. |
+| `research-taxonomy.json` | 50-division R&D screening universe (`R-01`–`R-50`) mapped to `E01–E10` bindings and acceptance challenges. |
+
+## Governance & Evidence Discipline
+
+- Extending `architecture/cca/` (`E01–E10`) — **never** creating a second execution plane.
+- Records in these registries represent research seeds and engineering specifications, **not** operational certification.
+- Every production remediation packet (`U03 → U01 → U05 → U04 → U06 → U07`) requires exact-head implementation, negative/bypass controls, and `LC-D42` CI + Merge Queue admission.
