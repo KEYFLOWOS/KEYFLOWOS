@@ -1,0 +1,28 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L195",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.08-L195r2.json",
+  "sha256": "f79a200914758a3f86ee80a56c63e433384b7e5513e964eaaf57e51fef53e7f8"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "d22d966d009fb833c65c1a37fc322c011d800915ff01ccc253cebbd1848b89d5"
+ },
+ "result": "PASS",
+ "checked": "13-1041.08 r2 delta recheck. sha256 of payload and followups-r2.json matched the brief; r1Payload sha256 matches the r1 file. Script diff of r2 against r1: only productGaps product text, productGapsNote, scopeStatement, derivedFrom, records field lists, batch, revision, notes and timing.r2Utc changed; every change maps to a revision.changes line; no status and no followUp changed; counts 2 partial, 21 missing by script. lean_check LEAN_OK and lane_check LANE_OK. All path:line cites resolve (bad 0). Rows 15945 15932 15937: invoice-payment evidence stated truly (Payment.evidenceUrl schema.prisma:3703, shown at invoices-panel.tsx:1496-1500), no 'no v1 upload ... invoice' sentence remains, and missing holds under the rating rule since a payment's proof is not a shipping or customs paper. Departures name batch, row and ledger (A124, A207, A056, A044 exist) with a reason I read against the L191r2 15890 payload (own-stock trace on the Inventory page versus a client's shipment) and judge defensible. Field lists say 'including'. Amendment (a) cross-references L025 and L042 in followups-r2.json; the new row is unchanged apart from the including and cite fixes.",
+ "notes": {
+  "holdReview": {
+   "file": "review/REVIEW-13-1041.08-L195-reviewer-sonnet-L195.json",
+   "sha256": "4cedfa57f504d30e8a521c10e9826b40b42083b17bc3bad1a9358e1abb12877f"
+  }
+ },
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording 'the one upload a v1 page files against an invoice' is an absolute but holds on the pin (standalone-payment-recorder files evidence for a standalone payment, not an invoice).",
+   "fix": "None needed."
+  }
+ ]
+}
