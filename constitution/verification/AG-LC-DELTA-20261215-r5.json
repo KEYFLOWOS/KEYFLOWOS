@@ -1,0 +1,59 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-15T14:13:00Z",
+ "repoMainCommit": "a5c478be0dcac2f6bc471b84ceadc53c8abaa349",
+ "notes": "Absorbed newly dropped Chatgpt/KEYFLOWOS_Computational_RnD_Master_v2.0.md (DELTA-00026, ABSORBED) and companion Word copy Chatgpt/KEYFLOWOS_Computational_RnD_Master_v2.0.docx (DELTA-00027, LINEAGE) plus companion bundle Chatgpt/KEYFLOWOS_RnD_Developer_Review_v2.0.zip (8a02dad27ae8f0eb9ba5643de8bbbadddb595d6db16622cd10afd48f4ab41419) into C08.17 / C08-r7 with explicit C01.6 truth classes ([TARGET]/[PROVEN]/[EXTERNAL]/[OPEN]), independent verification of origin/main@a5c478be0 evidence registry (529 entries) and 10/10 execution_gate.py synthetic unit tests, and privacy verification.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00026",
+   "path": "Chatgpt/KEYFLOWOS_Computational_RnD_Master_v2.0.md",
+   "driveId": "18sAgfphqjGtoAYnMvF-bcE65upmsLsxo",
+   "format": "md",
+   "sha256": "1c0d68f7e586ab5dd9fd14a4b45a84536ff6e1a8f516d5e6b07f74d0e06ae1f5",
+   "bytes": 89346,
+   "sections": [
+    "C08.17"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r7",
+   "chapterCited": true,
+   "privacyClean": true,
+   "companionArchive": {
+    "file": "Chatgpt/KEYFLOWOS_RnD_Developer_Review_v2.0.zip",
+    "driveId": "1tnBuyaegIzpeCTUGTwG5HtuhkmxBWx1r",
+    "bytes": 123465,
+    "sha256": "8a02dad27ae8f0eb9ba5643de8bbbadddb595d6db16622cd10afd48f4ab41419",
+    "unittestPassed": "10/10",
+    "members": {
+     "README.md": "b6916a611f429d4e05148ddc8c3375d01277bde3beff9cad32648c6fb669aefd",
+     "data-catalog.json": "dad89ddcc2b511a071bb43c17a4c00065d8ff64ddeac9c7f0c7cb668355f3efc",
+     "source-register.json": "26bd1d7616b069b65ae908062fa7ec0662e875fedc9a7b91ec53bda7b1c4608c",
+     "research-taxonomy.json": "d9e6fe79b9641d7688c8421906286147e19d2c5c3c24e136f18a5db6dde31fb6",
+     "execution_gate.py": "227e4e203dc46b11b44f3d177dfdcf18f182629e484126ad1bedba0061881983",
+     "test_execution_gate.py": "758a80eec45fc8c6056f37fd57152c1c22047de5770634a2f10c5498266ae2d8",
+     "test-results.txt": "8012d187524bcbebe22a9f0e4ffcb585a4cc0567a7be6b3961a77997bb2db732"
+    }
+   }
+  },
+  {
+   "deltaId": "DELTA-00027",
+   "path": "Chatgpt/KEYFLOWOS_Computational_RnD_Master_v2.0.docx",
+   "driveId": "1yEAX-lFnFWd1Mp0SiGrIrwk3Zntqftg8",
+   "format": "docx",
+   "sha256": "8e9cd0139fcd18b67be0ab12a60c48ed342b175c18e0a01300fae752ff6cf93d",
+   "bytes": 82601,
+   "companionOf": "DELTA-00026",
+   "dispositionNote": "Word distribution copy of canonical Markdown DELTA-00026",
+   "sections": [
+    "C08.17"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r7",
+   "chapterCited": true,
+   "privacyClean": true
+  }
+ ]
+}
