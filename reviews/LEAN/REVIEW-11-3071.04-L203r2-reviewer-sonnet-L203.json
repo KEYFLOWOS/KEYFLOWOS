@@ -1,0 +1,24 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L203",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-3071.04-L203r2.json",
+  "sha256": "ed8095680b05e3f3549e614fbf5ab8fbf5f8d1fb27ec1b2f1a3fdcf18fdc32f2"
+ },
+ "followupsPayload": {
+  "file": "followups-r2.json",
+  "sha256": "4e8b90379b52dc39dd2f8c78951f01633bb55b0bff4039e4fcc4b099fc582eaa"
+ },
+ "result": "PASS",
+ "checked": "r2 delta recheck at origin/main a5c478be0d. SHA256 of both r2 dossiers and followups-r2.json match the coordinator's values; lean_check LEAN_OK and lane_check LANE_OK. By script, each r2 differs from r1 only in the paths named in revision.changes plus metadata (batch, timing.r2Utc, notes); revision.r1Payload sha256 matches the r1 file. 11-3071.04: 5 partial and 25 missing by script. Row 19542 now reads a Software entry with an expiry date ('Expires at', asset-registry-panel.tsx:40, 317) and no Subscription or renewal-date claim remains (remaining 'subscriptions' hits are plan-file paths). Import columns include Currency (inventory-command-center.tsx:272 EXPECTED_COLUMNS, marketplace.controller.ts:555-564). Row 15680 duplicate clause removed. Approval wording: operations write files any type (approval-request.service.ts:12-13, 105-109), the map names the narrower write. Every 'More' sentence now says the nav entry shows only when its dormant flag is on or the business already used the module (use-app-layout.ts:218-226, read at the pin). FU-ATLAS-DEMAND-SUPPLY-PLAN: only rows[0].note changed; MD-PROC-SUPPLIER-QUOTES-SERVER is now described as quotes plus a supplier score (PROGRAMME-PLAN-001.json:17728 title confirms), not a stored lead time; the draft remains new and unchanged otherwise.",
+ "findings": [],
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-11-3071.04-L203-reviewer-sonnet-L203.json",
+   "sha256": "abd5374c7438124ff58b0559cb71fed8c7c39acc99438ce12a26d5d6c44dba64",
+   "result": "HOLD",
+   "resolved": "row 19542 hold and the four minor findings (Currency columns, row 15680 duplicate, approval-filing wording, follow-up lead-time note) are all fixed in r2"
+  }
+ }
+}

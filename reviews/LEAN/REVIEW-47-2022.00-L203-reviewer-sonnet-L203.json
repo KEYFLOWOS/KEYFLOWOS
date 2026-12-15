@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L203",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-47-2022.00-L203.json",
+  "sha256": "77708f2fc2d14bb1aaeac3876f41c44751e65764561cd5e91d15594937557302"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "5f7c2043b78caff9dc49237bc55339b3af5cdca044ab1187d93b6ac9948b296e"
+ },
+ "checked": "Stonemasons (47-2022.00, tier B). Hashes of both payloads and followups.json matched; lean_check LEAN_OK and lane_check LANE_OK. O*NET by script against the pinned CSVs: all 16 tasks (text, Core/Supplemental 15/1, task_statements.csv:13692-13707), the 16 IM importances and both row numbers per task, the importance order and every 'above N' rank, 13 software rows (28686-28698), 6 Hot Technology and 0 In Demand, 11 elements, occupation_data.csv:715, the 9 reported titles (5753-5761), no emerging task. git fetch origin main: origin/main is still a5c478be0d, so every cite was read in a git archive of that commit; all 92 distinct path:line cites resolve, and I read the product behind the Booking, Quote, Expense, InventoryStock, StockMovement, Asset Registry (fields, 10 types, 30-day expiry reminder), document generator (operations write, documents.controller.ts:21), calendar dialog (no attendee), booking drawer (Maps link, notes, sign-off writes a dated notes line), approvals (filing levels, decided at operations write), Staff preset, 'Only their book', plan limits (Free 0, Flow 3, KEY Assistant -1), reason codes (six, MANUAL needs a note), product image https-only, quote_accepted 409, and booking completion invoice (bookings.service.ts:727, 983-1012, 1012, 2555) claims. Rating: all 16 rows missing; the 16 task texts name no record, estimate, quote or purchase, so there is no reverse error; every certified sibling row named (L172r2 4769-4780, L176r2 7056-7072, L149r2 8258, L138r2 14910, L161r2 23467, L198r2 11524) was read from the ledger-certified payload and is missing, and the partial rows of certified trade siblings (47-2141 11515 and 11522, 47-2152.04, 47-4071, 47-4099.03, L110 47-1011) are estimate, purchase, record or schedule tasks that this occupation does not have; a token-similarity search of all 402 certified payloads for each of the 16 tasks found no row with a different status. Reproduced by script: the term search (3,274 files; 15 patterns, e.g. 'stone' 3 lines in 1 file, 'plumb' 6 lines in 5 files, 'headstone|tombstone|gravestone' 9 lines in 4 files, the rest 0), the 'hot.?work', 'permit.?to.?work', 'work.?permit' and 'lift.?plan' zeros, the Booking-model search (0 lines) and the template-matcher replay (13 phrases, 2 to Home Trades, 11 to Consulting). 61 absolute-word sentences scanned; 22 checked against code (only/no/never/cannot/none claims on quotes, expenses, stock write-off, approvals, uploads, hot work, attendee, T&T checklist, role defaults). roleAccess, approvals and licensing: the document generator is used only by the owner role, who holds operations write and settings read; no licence, law, code or regulator is named; T&T and licensing are UNVERIFIED. ownedEvents lists only 'booking.', emitted at bookings.service.ts:713 and 1939 and bridged (event-emitter-flow-bridge.service.ts:32). No row counts PRs #615/#616 or a hidden module as coverage; no certified batch is called 'in review'; no real person or company example. followups.json: no row is drafted for this occupation; the notDrafted entries and the referenced drafts (L001, L003 with L072, L011, L061 with L111, L064 amendment of FU-ATLAS-WORK-ORDER, L097 with L111 and L131, L110, L031, research FU-ATLAS-MAINTENANCE-PLAN) all exist by id in the named files.",
+ "result": "PASS",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "No wrong O*NET fact, wrong gap status, missed core-duty gap, invented legal claim or false product claim found. All 16 rows missing is right under the rating rule and agrees with the certified L172r2 and L176r2 masonry and concrete rows; the stonemason's quote, stock, expense and booking context is correctly kept as context, not credit.",
+   "fix": "none"
+  },
+  {
+   "severity": "minor",
+   "text": "productGapsNote cites Procurement at v1-modules.ts:657-662 and Suppliers at :675-680; the hidden-module entries start at :658 and :676 (the range still contains them). Cosmetic.",
+   "fix": "none needed"
+  }
+ ]
+}
