@@ -1,0 +1,22 @@
+{
+  "schema": "peopleworks.lc.delegated-pr-merge-receipt.v1",
+  "ownerDecision": "LC-D42",
+  "executedAtUtc": "2026-12-15T03:08:20Z",
+  "repo": "KEYFLOWOS/KEYFLOWOS",
+  "prNumber": 631,
+  "prTitle": "Constitution Wave 5b: Close Final 27 Partial Clauses \u2014 100% Active V1 Code Enforcement (PARTIALLY_ENFORCED = 0)",
+  "prUrl": "https://github.com/KEYFLOWOS/KEYFLOWOS/pull/631",
+  "baseRefName": "main",
+  "headRefName": "lc-d41/const-wave5b-close-27-partial",
+  "headRefOid": "c04cff7eababb049ac2a9f5f01968d4a2a22494f",
+  "mergeMethod": "squash",
+  "ownerAuthRef": "LC-D42",
+  "ownerCommandQuote": "Yes do 1 and 2.",
+  "checksSummary": {
+    "total": 42,
+    "passed": 36,
+    "skipped": 6,
+    "failedCount": 0,
+    "pendingCount": 0
+  }
+}
