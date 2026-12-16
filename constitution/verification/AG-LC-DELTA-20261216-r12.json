@@ -1,0 +1,94 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T11:08:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D08-20261216T1012Z-twin-parity.md (DELTA-00075) and 07 Acceptance and Runtime Evidence/D08-20261216T1012Z-twin-parity.json (DELTA-00076), with companion isolated Python script 06 Experiments and Benchmarks/D08-20261216T1012Z-twin-parity.py (1kDIt8xgl4lNxtFEeKDNZM2bA0C-maeiy, sha256 ce6fd92fc91e7ad8fd434d345a2b42a9ceed725b71833cad0c6a83a715321735), into C08.32 / C08-r22. Independently executed D08-20261216T1012Z-twin-parity.py on Python 3.12.16 (diff -u exact zero against DELTA-00076: 18 paired cases = 6 twin pairs x 3 levels, 36 local predicate evaluations, 12 mismatches at off/read, 6 matches at full, 6 disabled removal controls, 18/18 proposed alias-projection controls passed, 0 application tests, 0 runtime probes, 0 closed findings), verified all 7 prior cited open PRs (#655, #659, #661, #668, #669, #670, #672) unmerged at unchanged heads on GitHub, verified SOURCE-REGISTRY-v0.2-20261215.json unchanged, and source-verified all 16 cited primary source/test blobs and line ranges on origin/main@c172b9687 across apps/server/src/modules/key-cortex/, apps/server/src/modules/ai/, packages/shared/src/v1-modules.ts, apps/server/src/modules/key-inbox/, and apps/server/src/modules/portal/.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00075",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D08-20261216T1012Z-twin-parity.md",
+   "driveId": "1E11ofbd3UihV1oVCOVfztPnMRwI6KKXJ",
+   "format": "md",
+   "sha256": "e8c0076c4b00b88a00ee946ad6f6fb718c8a9bac76a3100368fedd5451969a24",
+   "bytes": 11192,
+   "sections": [
+    "C08.32"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r22",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "openPrHeadsVerifiedUnmerged": {
+     "655": "15e74a9f312c6a70f17420dcd4d0e173fdc2b911",
+     "659": "965254eb329165726ac6f5d53d82ce205e10e185",
+     "661": "1aa90665b545145c7f5cbea53fc9ec21e6142184",
+     "668": "104cbaef188b64a9309b9dfd8160f1e9d530cb58",
+     "669": "0ba001773160e1f00deb16231cd1ac963d936f17",
+     "670": "633be99f99f72e8ec0425284283f4d6c6fb91937",
+     "672": "edca3041392ed689a70b7546bebcdaa96223311d"
+    },
+    "verifiedSourceBlobsAndLines": [
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-organ-tool-authority.ts (blob d77454f3a7cb0d7a19fd68b3350dcb97c60f5cdc) #L55-L143",
+     "c172b9687:apps/server/src/modules/ai/graph-actions.controller.ts (blob 6388914278b94f34240b7e67cfdec0ec269025ed) #L156-L165,#L318-L324,#L360-L364,#L406-L416,#L522-L525",
+     "c172b9687:packages/shared/src/v1-modules.ts (blob 38863321a30d8984e765fde8fb7ce44dfabf533d) #L696-L703,#L805-L813",
+     "c172b9687:apps/server/src/modules/ai/flow-tool-registry.ts (blob b05a2f6ab8479800964f298eff84e84ba615ec23) #L4116-L4123,#L5904-L5911,#L6928-L6935,#L6957-L6964,#L6979-L6986,#L6997-L7004,#L7906-L7911",
+     "c172b9687:apps/server/src/modules/ai/v1-tool-allowlist.ts (blob 5eea52ad927b182caebef307c34621d4f85afa6b) #L169-L185,#L198-L213,#L227-L231,#L307-L322",
+     "c172b9687:apps/server/src/modules/ai/key-tool-sight.ts (blob 85c68160e2a1b87405eb348cdcbac9632a79ca80) #L266-L290",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-tool-registry.service.ts (blob ecc20207bc51c873bbf529bc34480a114fbfc23b) #L479-L519,#L531-L548,#L585-L635,#L658-L666,#L778-L790",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-query-pipeline.service.ts (blob efeb26872ec2a7c9f9f762c5ae569a34d67d5408) #L684-L686,#L1422-L1424,#L2085,#L2127-L2152",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-action-executor.plugin.ts (blob bc461bb795cceaabcb00301f98a190ccbb09f3a5) #L98,#L176-L190,#L229-L272",
+     "c172b9687:apps/server/src/modules/key-cortex/organs/key-inbox-adapter.service.ts (blob 779251627d5144a8df86704fa2b66fb2d44da296) #L57-L145",
+     "c172b9687:apps/server/src/modules/key-inbox/key-inbox.service.ts (blob 8fbf85a75119fbd177265f4c6358dfad0b25413e) #L327-L378,#L385-L400",
+     "c172b9687:apps/server/src/modules/key-inbox/key-inbox-reply-sender.service.ts (blob ea82b9c3585b4f3b0f86c9b0909abbc20a330ae5) #L29-L76,#L119-L143",
+     "c172b9687:apps/server/src/modules/key-cortex/organs/storelink-adapter.service.ts (blob 2fc954d4a4592003ddb09c17004ea79a419ae080) #L161-L181",
+     "c172b9687:apps/server/src/modules/portal/portal.service.ts (blob aafe2a79531574ec12d15d3fa1a65785f9010335) #L18-L65",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-organ-registrar.service.ts (blob dee5558385c57f938a10f746eaa6592228b0df4d) #L42-L74",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-organ-tool-authority.spec.ts (blob 0a8d8a4dab86167bb36f983cfe68887b77936fe1) #L140-L154,#L165-L216,#L270-L295,#L620-L634"
+    ],
+    "findingsConfirmed": [
+     "D08-AUD-02"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00076",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/07 Acceptance and Runtime Evidence/D08-20261216T1012Z-twin-parity.json",
+   "driveId": "1Iw9xeXIjYLsBXDBhqtuS5kM4_-9wbMSl",
+   "format": "json",
+   "sha256": "17196b8fc99236402392c81605a5cd490f3adaf705e88d37b7048ac0d6b31511",
+   "bytes": 5988,
+   "sections": [
+    "C08.32"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r22",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D08-20261216T1012Z-twin-parity.py",
+    "companionScriptDriveId": "1kDIt8xgl4lNxtFEeKDNZM2bA0C-maeiy",
+    "companionScriptBytes": 2727,
+    "companionScriptSha256": "ce6fd92fc91e7ad8fd434d345a2b42a9ceed725b71833cad0c6a83a715321735",
+    "pythonVersionExecuted": "3.12.16",
+    "exactJsonDiffBytes": 0,
+    "pairedCases": 18,
+    "localPredicateEvaluations": 36,
+    "mismatches": 12,
+    "matching": 6,
+    "disabledControlsCount": 6,
+    "proposedProjectionControlsPassed": 18,
+    "applicationTests": 0,
+    "runtimeProbes": 0,
+    "closedFindings": 0,
+    "confirmed": true
+   }
+  }
+ ]
+}
