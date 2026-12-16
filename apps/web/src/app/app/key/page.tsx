@@ -7,8 +7,6 @@ import {
   Brain,
   Send,
   Zap,
-  HardDrive,
-  Share2,
   ShieldCheck,
   MessageSquare,
   ClipboardList,
@@ -26,6 +24,11 @@ import {
   Clock,
   Headphones,
   Volume2,
+  DollarSign,
+  Calendar,
+  Sparkles,
+  Rocket,
+  FileText,
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { getStoredBusinessId } from "@/lib/workspace";
@@ -48,9 +51,36 @@ interface KeyCommand {
 interface ApprovalItem {
   id: string;
   title: string;
-  description: string | null;
-  riskTier: number;
+  description?: string | null;
+  summary?: string | null;
+  riskTier?: number;
+  riskLevel?: string;
   status: string;
+  sourceType?: string;
+}
+
+interface MorningBriefingPulse {
+  today?: string;
+  schedule?: unknown[];
+  revenueToday?: number;
+  openInvoices?: number;
+  activeLeads?: number;
+}
+
+function normalizeApprovalsResponse(raw: { items?: ApprovalItem[] } | ApprovalItem[] | null | undefined): ApprovalItem[] {
+  if (Array.isArray(raw)) return raw;
+  if (raw && Array.isArray(raw.items)) return raw.items;
+  return [];
+}
+
+function isPendingApproval(item: ApprovalItem): boolean {
+  return String(item.status ?? "").toUpperCase() === "PENDING";
+}
+
+function isLowRiskApproval(item: ApprovalItem): boolean {
+  if (typeof item.riskTier === "number") return item.riskTier <= 1;
+  const lvl = String(item.riskLevel ?? "").toUpperCase();
+  return lvl === "LOW" || lvl === "TIER_1" || lvl === "";
 }
 
 const MODES = [
@@ -66,19 +96,24 @@ const LOG_CATEGORY_OPTIONS = ["ALL", "MONEY", "TIME", "PEOPLE", "WORK", "SALES",
 
 const JarvisVoice = dynamic(() => import("../keyflow-command/components/jarvis-voice"), { ssr: false });
 
-function KeyWorkerPageContent() {
+export function KeyWorkerPageContent() {
   const router = useRouter();
   const businessId = getStoredBusinessId() ?? "";
   const [showVoice, setShowVoice] = useState(false);
   const [loading, setLoading] = useState(true);
   const [commands, setCommands] = useState<KeyCommand[]>([]);
   const [approvals, setApprovals] = useState<ApprovalItem[]>([]);
+  const [pulse, setPulse] = useState<MorningBriefingPulse | null>(null);
   const [governance, setGovernance] = useState<{ mode?: string; maxAutoTier?: number; blockedTools?: string[] } | null>(null);
   const [executionLogs, setExecutionLogs] = useState<AiExecutionLogEntry[]>([]);
   const [agentConfig, setAgentConfig] = useState<KeyAgentConfig | null>(null);
   const [input, setInput] = useState("");
   const [selectedMode, setSelectedMode] = useState("do");
   const [submitting, setSubmitting] = useState(false);
+  const [batchApproving, setBatchApproving] = useState(false);
+  const [quickStartText, setQuickStartText] = useState("");
+  const [quickStartSubmitting, setQuickStartSubmitting] = useState(false);
+  const [showQuickStart, setShowQuickStart] = useState(false);
 
   // Execution log filters
   const [logStatus, setLogStatus] = useState("ALL");
@@ -92,20 +127,22 @@ function KeyWorkerPageContent() {
     if (!businessId) return;
     setLoading(true);
     try {
-      const [cmdRes, appRes, govRes, logRes, cfgRes] = await Promise.all([
+      const [cmdRes, appRes, govRes, logRes, cfgRes, pulseRes] = await Promise.all([
         apiGet<KeyCommand[]>(`/ai/businesses/${businessId}/key/commands`),
-        apiGet<{ items: ApprovalItem[] }>(`/ai/businesses/${businessId}/ai/approvals`),
+        apiGet<{ items?: ApprovalItem[] } | ApprovalItem[]>(`/ai/businesses/${businessId}/ai/approvals`),
         apiGet<{ mode?: string; maxAutoTier?: number; blockedTools?: string[] }>(`/ai/businesses/${businessId}/ai/governance`),
         fetchAiExecutionLogs(businessId, { limit: logLimit }),
         fetchAgentConfig(businessId),
+        apiGet<MorningBriefingPulse>(`/ai/businesses/${businessId}/briefing/morning`),
       ]);
       if (cmdRes.data) setCommands(cmdRes.data.slice(0, 20));
-      if (appRes.data) setApprovals(appRes.data.items ?? []);
+      setApprovals(normalizeApprovalsResponse(appRes.data));
       if (govRes.data) setGovernance(govRes.data);
       if (logRes.data) setExecutionLogs(logRes.data ?? []);
       if (cfgRes.data) setAgentConfig(cfgRes.data);
+      if (pulseRes.data) setPulse(pulseRes.data);
     } catch {
-      // silently fail
+      // fail gracefully without fabricating metrics
     } finally {
       setLoading(false);
     }
@@ -116,21 +153,23 @@ function KeyWorkerPageContent() {
     let cancelled = false;
     (async () => {
       try {
-        const [cmdRes, appRes, govRes, logRes, cfgRes] = await Promise.all([
+        const [cmdRes, appRes, govRes, logRes, cfgRes, pulseRes] = await Promise.all([
           apiGet<KeyCommand[]>(`/ai/businesses/${businessId}/key/commands`),
-          apiGet<{ items: ApprovalItem[] }>(`/ai/businesses/${businessId}/ai/approvals`),
+          apiGet<{ items?: ApprovalItem[] } | ApprovalItem[]>(`/ai/businesses/${businessId}/ai/approvals`),
           apiGet<{ mode?: string; maxAutoTier?: number; blockedTools?: string[] }>(`/ai/businesses/${businessId}/ai/governance`),
           fetchAiExecutionLogs(businessId, { limit: logLimit }),
           fetchAgentConfig(businessId),
+          apiGet<MorningBriefingPulse>(`/ai/businesses/${businessId}/briefing/morning`),
         ]);
         if (cancelled) return;
         if (cmdRes.data) setCommands(cmdRes.data.slice(0, 20));
-        if (appRes.data) setApprovals(appRes.data.items ?? []);
+        setApprovals(normalizeApprovalsResponse(appRes.data));
         if (govRes.data) setGovernance(govRes.data);
         if (logRes.data) setExecutionLogs(logRes.data ?? []);
         if (cfgRes.data) setAgentConfig(cfgRes.data);
+        if (pulseRes.data) setPulse(pulseRes.data);
       } catch {
-        // silently fail
+        // fail gracefully without fabricating metrics
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -183,7 +222,45 @@ function KeyWorkerPageContent() {
     await load();
   };
 
-  const pendingApprovals = approvals.filter((a) => a.status === "pending");
+  const pendingApprovals = approvals.filter(isPendingApproval);
+  const lowRiskPending = pendingApprovals.filter(isLowRiskApproval);
+
+  const handleApproveAllLowRisk = async () => {
+    if (!businessId || lowRiskPending.length === 0) return;
+    setBatchApproving(true);
+    try {
+      for (const item of lowRiskPending) {
+        await apiPost({
+          path: `/ai/businesses/${businessId}/ai/approvals/${item.id}/resolve`,
+          body: { resolution: "approved" },
+        });
+      }
+      await load();
+    } finally {
+      setBatchApproving(false);
+    }
+  };
+
+  const handleQuickStart = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!quickStartText.trim() || !businessId) return;
+    setQuickStartSubmitting(true);
+    try {
+      await apiPost({
+        path: `/ai/businesses/${businessId}/key/command`,
+        body: {
+          rawInput: `30-second quick-start: extract my core service, pricing, and working hours from this description, update my Business Genome silently in the background, and draft my first ready-to-send quote template: "${quickStartText.trim()}"`,
+          mode: "draft",
+          inputMode: "TEXT",
+        },
+      });
+      setQuickStartText("");
+      setShowQuickStart(false);
+      await load();
+    } finally {
+      setQuickStartSubmitting(false);
+    }
+  };
 
   const filteredLogs = executionLogs.filter((log) => {
     if (logStatus === "SUCCESS" && !log.success) return false;
@@ -220,6 +297,14 @@ function KeyWorkerPageContent() {
       headerActions={
         <div className="flex items-center gap-2">
           <button
+            type="button"
+            onClick={() => setShowQuickStart((v) => !v)}
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-[hsl(var(--kf-accent1))]/10 text-[hsl(var(--kf-accent1))] hover:bg-[hsl(var(--kf-accent1))]/20 transition-colors"
+          >
+            <Rocket className="w-3.5 h-3.5" />
+            30s Start
+          </button>
+          <button
             onClick={() => router.push("/app/key/voice-sessions")}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-muted hover:bg-muted/80 transition-colors"
           >
@@ -236,6 +321,76 @@ function KeyWorkerPageContent() {
         </div>
       }
     >
+      {/* UK-04: Live Mobile Business Pulse Strip (real morning briefing data, zero fabricated numbers) */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5" data-testid="key-pocket-pulse">
+        <div className="rounded-xl border p-3 bg-card" style={{ borderColor: "hsl(var(--kf-border))" }}>
+          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+            <DollarSign className="w-3.5 h-3.5 text-emerald-500" />
+            <span>Paid 24h</span>
+          </div>
+          <p className="text-base font-semibold mt-1" data-testid="pulse-revenue">
+            {pulse ? `$${Number(pulse.revenueToday ?? 0).toLocaleString()}` : "—"}
+          </p>
+        </div>
+        <div className="rounded-xl border p-3 bg-card" style={{ borderColor: "hsl(var(--kf-border))" }}>
+          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+            <FileText className="w-3.5 h-3.5 text-amber-500" />
+            <span>Open Invoices</span>
+          </div>
+          <p className="text-base font-semibold mt-1" data-testid="pulse-open-invoices">
+            {pulse ? Number(pulse.openInvoices ?? 0) : "—"}
+          </p>
+        </div>
+        <div className="rounded-xl border p-3 bg-card" style={{ borderColor: "hsl(var(--kf-border))" }}>
+          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+            <Calendar className="w-3.5 h-3.5 text-sky-500" />
+            <span>Scheduled</span>
+          </div>
+          <p className="text-base font-semibold mt-1" data-testid="pulse-schedule">
+            {pulse ? (Array.isArray(pulse.schedule) ? pulse.schedule.length : 0) : "—"}
+          </p>
+        </div>
+        <div className="rounded-xl border p-3 bg-card" style={{ borderColor: "hsl(var(--kf-border))" }}>
+          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+            <ShieldCheck className="w-3.5 h-3.5 text-violet-500" />
+            <span>Approvals</span>
+          </div>
+          <p className="text-base font-semibold mt-1" data-testid="pulse-approvals">
+            {pendingApprovals.length}
+          </p>
+        </div>
+      </div>
+
+      {/* UK-04: 30-Second Zero-Friction Quick-Start (shown on toggle or when workbench is brand new) */}
+      {(showQuickStart || (!loading && commands.length === 0)) && (
+        <SectionCard
+          icon={Rocket}
+          title="30-Second Quick-Start"
+          subtitle="Describe your business in one sentence — KEY sets up your first quote & updates your Genome silently"
+        >
+          <form onSubmit={handleQuickStart} className="space-y-2.5">
+            <textarea
+              value={quickStartText}
+              onChange={(e) => setQuickStartText(e.target.value)}
+              rows={2}
+              placeholder='e.g. "Mobile auto detailing in Port of Spain, TTD 350 wash & wax, open Mon-Sat 8am-5pm"'
+              className="w-full rounded-xl border p-3 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-[hsl(var(--kf-accent1))]/20 resize-none"
+              style={{ borderColor: "hsl(var(--kf-border))" }}
+            />
+            <div className="flex justify-end">
+              <button
+                type="submit"
+                disabled={!quickStartText.trim() || quickStartSubmitting}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-medium bg-[hsl(var(--kf-accent1))] text-white hover:opacity-90 disabled:opacity-50"
+              >
+                {quickStartSubmitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                Generate First Quote & Workspace
+              </button>
+            </div>
+          </form>
+        </SectionCard>
+      )}
+
       {/* Command Input */}
       <SectionCard icon={Brain} title="Command KEY" noPadding>
         <div className="p-4 space-y-3">
@@ -296,21 +451,21 @@ function KeyWorkerPageContent() {
             </div>
           )}
 
-          {/* Quick prompts */}
+          {/* Core-25 Daily Pocket Actions */}
           <div className="mt-3 flex flex-wrap gap-2">
             {[
-              { label: "Scan Drive", icon: HardDrive, text: "Scan Drive" },
-              { label: "What did KEY find?", icon: Search, text: "What did KEY find?" },
-              { label: "Check messages", icon: MessageSquare, text: "Check messages" },
-              { label: "Recent social", icon: Share2, text: "Show recent social engagement" },
+              { label: "Chase overdue invoices", icon: DollarSign, text: "List overdue invoices and draft friendly payment reminders" },
+              { label: "Today's schedule", icon: Calendar, text: "Show today's bookings and flag any schedule conflicts" },
+              { label: "WhatsApp follow-ups", icon: MessageSquare, text: "Check open WhatsApp threads and draft replies for waiting clients" },
+              { label: "Cashflow runway", icon: Activity, text: "Summarize revenue this month and check cashflow runway" },
             ].map((prompt) => (
               <button
                 key={prompt.label}
                 type="button"
                 onClick={() => { setInput(prompt.text); handleTyping(); }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[10px] font-medium bg-muted hover:bg-muted/80 transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-muted hover:bg-muted/80 transition-colors"
               >
-                <prompt.icon className="w-3 h-3" />
+                <prompt.icon className="w-3.5 h-3.5" />
                 {prompt.label}
               </button>
             ))}
@@ -332,7 +487,7 @@ function KeyWorkerPageContent() {
                 <Inbox className="w-10 h-10 text-muted-foreground mb-3" />
                 <p className="text-sm font-medium">Your workbench is empty</p>
                 <p className="text-xs text-muted-foreground mt-1 max-w-xs">
-                  Ask KEY above to create your first command. Try &quot;What should I focus on today?&quot;
+                  Ask KEY above or tap a daily action chip to run your first workflow.
                 </p>
               </div>
             ) : (
@@ -368,36 +523,63 @@ function KeyWorkerPageContent() {
             {pendingApprovals.length === 0 ? (
               <p className="kf-text-caption py-2">No pending approvals. KEY can act freely within governance rules.</p>
             ) : (
-              <div className="space-y-2">
-                {pendingApprovals.map((app) => (
-                  <div key={app.id} className="flex items-center justify-between p-3 rounded-lg border" style={{ borderColor: "hsl(var(--kf-border))" }}>
-                    <div>
-                      <p className="text-sm font-medium">{app.title}</p>
-                      {app.description && <p className="text-xs text-muted-foreground">{app.description}</p>}
-                      {app.riskTier >= 3 && (
-                        <span className="text-[10px] text-destructive font-medium">High risk</span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-1 flex-shrink-0">
-                      <button
-                        onClick={() => handleApproval(app.id, "approved")}
-                        className="p-1.5 rounded-md text-emerald-600 hover:bg-emerald-500/10 transition-colors"
-                        aria-label="Approve"
-                        title="Approve"
-                      >
-                        <CheckCircle2 className="w-4 h-4" />
-                      </button>
-                      <button
-                        onClick={() => handleApproval(app.id, "rejected")}
-                        className="p-1.5 rounded-md text-destructive hover:bg-destructive/10 transition-colors"
-                        aria-label="Reject"
-                        title="Reject"
-                      >
-                        <XCircle className="w-4 h-4" />
-                      </button>
-                    </div>
+              <div className="space-y-2.5">
+                {lowRiskPending.length > 0 && (
+                  <div className="flex items-center justify-between rounded-lg bg-emerald-500/10 px-3 py-2">
+                    <span className="text-xs font-medium text-emerald-700">
+                      {lowRiskPending.length} low-risk draft{lowRiskPending.length === 1 ? "" : "s"} ready
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleApproveAllLowRisk}
+                      disabled={batchApproving}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+                    >
+                      {batchApproving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5" />}
+                      Approve All Low-Risk ({lowRiskPending.length})
+                    </button>
                   </div>
-                ))}
+                )}
+                {pendingApprovals.map((app) => {
+                  const highRisk = (typeof app.riskTier === "number" && app.riskTier >= 3) || String(app.riskLevel ?? "").toUpperCase() === "HIGH";
+                  const detail = app.description || app.summary;
+                  return (
+                    <div key={app.id} className="flex items-center justify-between p-3 rounded-lg border" style={{ borderColor: "hsl(var(--kf-border))" }}>
+                      <div className="min-w-0 pr-2">
+                        <div className="flex items-center gap-2">
+                          <p className="text-sm font-medium">{app.title}</p>
+                          {app.sourceType === "VOICE_CALL" && (
+                            <span className="text-[10px] uppercase font-semibold px-1.5 py-0.5 rounded bg-sky-500/10 text-sky-600">
+                              Voice
+                            </span>
+                          )}
+                        </div>
+                        {detail && <p className="text-xs text-muted-foreground">{detail}</p>}
+                        {highRisk && (
+                          <span className="text-[10px] text-destructive font-medium">High risk — manual approval required</span>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-1 flex-shrink-0">
+                        <button
+                          onClick={() => handleApproval(app.id, "approved")}
+                          className="p-2 rounded-md text-emerald-600 hover:bg-emerald-500/10 transition-colors"
+                          aria-label={`Approve ${app.title}`}
+                          title="Approve"
+                        >
+                          <CheckCircle2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => handleApproval(app.id, "rejected")}
+                          className="p-2 rounded-md text-destructive hover:bg-destructive/10 transition-colors"
+                          aria-label={`Reject ${app.title}`}
+                          title="Reject"
+                        >
+                          <XCircle className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             )}
           </SectionCard>
