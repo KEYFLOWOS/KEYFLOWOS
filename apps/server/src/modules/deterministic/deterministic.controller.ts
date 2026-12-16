@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Inject, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Optional, Param, Post, ServiceUnavailableException, UseGuards } from '@nestjs/common';
 import { AuthGuard } from '../../core/auth/auth.guard';
 import { BusinessGuard } from '../../core/auth/business.guard';
 import { ModuleScopeGuard, RequireModuleScope } from '../../core/auth/module-scope.guard';
@@ -29,10 +29,12 @@ export class DeterministicController {
   constructor(
     @Inject(DeterministicRuntimeService)
     private readonly runtime: DeterministicRuntimeService,
+    @Optional()
     @Inject(GenesisCognitiveRouterService)
-    private readonly cognitiveRouter: GenesisCognitiveRouterService,
+    private readonly cognitiveRouter?: GenesisCognitiveRouterService,
+    @Optional()
     @Inject(GenesisMissionOrchestratorService)
-    private readonly missionOrchestrator: GenesisMissionOrchestratorService,
+    private readonly missionOrchestrator?: GenesisMissionOrchestratorService,
   ) {}
 
   @Post('businesses/:businessId/simulate/cashflow-runway')
@@ -197,6 +199,9 @@ export class DeterministicController {
     @Param('businessId') businessId: string,
     @Param('missionId') missionId: string,
   ) {
+    if (!this.missionOrchestrator) {
+      throw new ServiceUnavailableException('Genesis mission orchestrator is not available');
+    }
     const mission = await this.missionOrchestrator.getMission(businessId, missionId);
     return {
       businessId,
@@ -212,6 +217,9 @@ export class DeterministicController {
     @Param('businessId') businessId: string,
     @Body() dto: EvaluateMechanismDto,
   ) {
+    if (!this.cognitiveRouter) {
+      throw new ServiceUnavailableException('Genesis cognitive router is not available');
+    }
     const execution = await this.cognitiveRouter.execute({
       operationId: dto.operationId,
       deterministicSolve: async () => ({
