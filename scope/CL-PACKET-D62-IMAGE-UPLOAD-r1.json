@@ -13,24 +13,29 @@
   "does not change atlas coverage until the product ships it"
  ],
  "packet": {
-  "file": "Claude-RSCH-20261215-P001-r1.json",
-  "sha256": "2fdb9f5f48fd2bebce4944a2c5894f7325aa2af6ec6ed6385d5ce8c790c5340c",
-  "driveFileId": "1jv2bEJsFrDUzskhGYgFKvwyPPYNUZ9v1",
-  "receiptDriveFileId": "1nwYrK_uk8Q4ZS7c1TM4gZZtI18FbaZeJ",
-  "pin": "KEYFLOWOS 23851495b23ee9383d894429c059ec68ceda42b8"
+  "file": "Claude-RSCH-20261215-P001-r4.json",
+  "sha256": "49806ce2403fcabc2ed869d37d2d2993c42214b3edfe56bd862616e6521147b9",
+  "driveFileId": "1-oJUKSjwUqnHGndQ_rX6oMUY0sYIHyYS",
+  "receiptDriveFileId": "19pKMdCZNXgO6RS8hWk22HaGvftAT-y9c",
+  "pin": "KEYFLOWOS 23851495b23ee9383d894429c059ec68ceda42b8",
+  "supersedes": "r1 (2fdb9f5f), r2 (26432f50, review HOLD: no permanent product delete), r3 (cc07bb38)"
  },
  "review": {
-  "file": "REVIEW-Claude-RSCH-20261215-P001-r1-reviewer-sonnet.json",
-  "sha256": "4e92f28eaa2ddad6e3f7b898be8028f31e55bee5927b4e5da92c6ed10b734868",
-  "driveFileId": "19LtEskE4eJm7R29Mvlo2oUW6C4ngFqVR",
-  "receiptDriveFileId": "1xz66zMz51PaIwItnB5TveRHHrl_HdtM2",
+  "file": "REVIEW-Claude-RSCH-20261215-P001-r4-reviewer-sonnet.json",
+  "sha256": "9b893fc8a0d2dee2eb587ba6222d7dbc20e97accf339158e7c570a3d6a275fa4",
+  "driveFileId": "1TYx3wYPp5S0BHCwrkdryMbd6PBn88-18",
+  "receiptDriveFileId": "1GUPEV1SJlYqMmW8aiUBCfWdSHc_BsF-O",
   "session": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-P001",
   "verdict": "PASS",
   "holds": 0,
-  "minors": 5,
-  "notableMinor": "No server route serves /objects/* (web rewrite /__api/:path* to Nest, Caddy proxies straight through, Nest has no route): uploaded logos and avatars probably render broken today; the public-store hero logo is drawn raw."
+  "minors": 2,
+  "r1Review": {
+   "sha256": "4e92f28eaa2ddad6e3f7b898be8028f31e55bee5927b4e5da92c6ed10b734868",
+   "driveFileId": "19LtEskE4eJm7R29Mvlo2oUW6C4ngFqVR",
+   "verdict": "PASS"
+  }
  },
- "implementation": "not authorised: needs the owner's impl authorisation (PROTOCOL section 7)",
+ "implementation": "not authorised: needs the owner's impl authorisation (PROTOCOL section 7); PRE-1 (serve /objects/* so logos and avatars render) first",
  "ownerAnswers": {
   "time": "2026-12-15 America/Port_of_Spain (live)",
   "photos": "One photo",
@@ -39,6 +44,5 @@
   "oldImages": "Yes, delete the old file when a photo is replaced or the product deleted",
   "deleteWhen": "Only on replace (or when the user removes the photo): a trashed or archived product keeps its photo so it can be restored. Corrects the earlier 'on permanent delete' answer, which had no trigger (products cannot be permanently deleted: trash.controller.ts:114-117, :854-856 at 23851495b).",
   "pre1": "Yes: fixing file serving for /objects/* (logos and avatars) is a prerequisite step before image upload is built"
- },
- "next": "packet r4 folds in the corrected deleteWhen and the r2 review minor, then a delta review"
+ }
 }
