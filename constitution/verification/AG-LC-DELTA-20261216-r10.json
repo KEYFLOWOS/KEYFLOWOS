@@ -1,0 +1,118 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T09:08:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D06-20261216T0804Z-PR670-independent-audit.md (DELTA-00070), 08 Agent Handoffs/D06-20261216-0810-audit.md (DELTA-00071), and 07 Acceptance and Runtime Evidence/D06-20261216-0810-results.json (DELTA-00072), with companion isolated script 06 Experiments and Benchmarks/D06-20261216-0810-model.py (1_uFdPmUy7lxM7QeszAuZshXeqJE6ZuO6, sha256 fdbdfc9b1867f54e8e46a87d346b55d5c7955822a90ec82752a5fbbbfc16b54d), into C08.30 / C08-r20. Independently executed D06-20261216-0810-model.py on Python 3.12.16 (diff -u exact zero against DELTA-00072: 8 SQLite/state cases, 2 positive controls, 6 counterexamples), verified PR #670 metadata, 6 changed files, and 7 workflow runs at exact head 633be99f99f72e8ec0425284283f4d6c6fb91937, verified SOURCE-REGISTRY-v0.2-20261215.json unchanged, and source-verified all cited blobs and line ranges across apps/server/src/core/deterministic/, apps/server/src/modules/webhooks/, apps/server/src/modules/commerce/, packages/shared/src/deterministic/, and packages/db/prisma/schema.prisma.",
+ "verifiedCount": 3,
+ "entries": [
+  {
+   "deltaId": "DELTA-00070",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D06-20261216T0804Z-PR670-independent-audit.md",
+   "driveId": "1OADsUf4e3yrCHa7uUVXenzk9sN3lIlof",
+   "format": "md",
+   "sha256": "9b00070f5148d5a4e8c832dc7b80053d92bf63cbbe5d60462042a6c159126af8",
+   "bytes": 12275,
+   "sections": [
+    "C08.30"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r20",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "pr670Head": "633be99f99f72e8ec0425284283f4d6c6fb91937",
+    "pr670Base": "23851495b23ee9383d894429c059ec68ceda42b8",
+    "pr670ChangedFilesCount": 6,
+    "pr670MergeStateStatus": "BLOCKED",
+    "pr670AutoMerge": true,
+    "pr670WorkflowRunsVerified": [
+     "49690124868",
+     "49690124855",
+     "49690122702",
+     "49690124893",
+     "49690124889",
+     "49690124875",
+     "49690117616"
+    ],
+    "verifiedSourceBlobsAndLines": [
+     "633be99f9:apps/server/src/modules/commerce/commerce.service.ts (blob c2b47bed9c20438b45bece585d49d1bf51383379) #L3887,#L4200-L4205",
+     "633be99f9:apps/server/src/modules/commerce/invoice-workflow.service.ts (blob 0acec21a0a6eb866cc986065af60bf44e8f1555c) #L575-L592,#L666-L672",
+     "633be99f9:apps/server/src/modules/webhooks/webhook-dispatcher.service.ts (blob 9996b796f19463e226f623883318117e3b153558) #L72-L97,#L122-L170,#L180-L331,#L344-L403,#L419-L523",
+     "633be99f9:apps/server/src/core/deterministic/deterministic.module.ts (blob 1fb906d25fb16ac1f735e87d4644fd373c0fd148) #L8-L23",
+     "633be99f9:apps/server/src/core/deterministic/durable-outbox.service.ts (blob b9ddd6712e2c86048b74dcdc6b9fd993fd2d5e84) #L50-L57,#L60-L74,#L99-L137",
+     "633be99f9:apps/server/src/core/deterministic/prisma-outbox-store.ts (blob a1c3a4c4d174ae92857fafe0b336eed5c2b7f0a7) #L84-L185",
+     "633be99f9:packages/shared/src/deterministic/saga-outbox.ts (blob 1131265523528700c5971556a82ec9fdb9d40c24) #L329-L335,#L392-L432",
+     "633be99f9:packages/db/prisma/schema.prisma (blob c639aa3a59f8d362a7bb811c9a050e4cd08b94ce) #L7674-L7693",
+     "633be99f9:apps/server/src/core/deterministic/wave3b-durable-outbox.spec.ts (blob ddfa3629812f03f2a6e9409b2ac37820f50a4c83)"
+    ],
+    "findingsConfirmed": [
+     "D06-AUD-01",
+     "D06-AUD-02",
+     "D06-AUD-03",
+     "D06-AUD-04",
+     "D06-AUD-05"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00071",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D06-20261216-0810-audit.md",
+   "driveId": "1WBtLhvZ_AD1A9jAcjNhNrGzt5j9lvRo9",
+   "format": "md",
+   "sha256": "c76bb4927ede1f2565b83a6c9b093a0a10c9fbdc0d82437eaddc59e1462f23a5",
+   "bytes": 10397,
+   "sections": [
+    "C08.30"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r20",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "pr670Head": "633be99f99f72e8ec0425284283f4d6c6fb91937",
+    "findingsConfirmed": [
+     "D06-AUD-01",
+     "D06-AUD-02",
+     "D06-AUD-03",
+     "D06-AUD-04"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00072",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/07 Acceptance and Runtime Evidence/D06-20261216-0810-results.json",
+   "driveId": "1QexFVzE1NU5g1o_QkG8DflVbcB8QIqkC",
+   "format": "json",
+   "sha256": "768d99527ef195e3ffd8bcf54dd33ebfc3b27b731d717eca4f1f05d641d85df3",
+   "bytes": 2026,
+   "sections": [
+    "C08.30"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r20",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D06-20261216-0810-model.py",
+    "companionScriptDriveId": "1_uFdPmUy7lxM7QeszAuZshXeqJE6ZuO6",
+    "companionScriptBytes": 3051,
+    "companionScriptSha256": "fdbdfc9b1867f54e8e46a87d346b55d5c7955822a90ec82752a5fbbbfc16b54d",
+    "pythonVersionExecuted": "Python 3.12.16",
+    "exactJsonDiffBytes": 0,
+    "caseCount": 8,
+    "positiveControlsCount": 2,
+    "counterexamplesCount": 6,
+    "newSourceFindings": 4,
+    "closed": 0,
+    "confirmed": true
+   }
+  }
+ ]
+}
