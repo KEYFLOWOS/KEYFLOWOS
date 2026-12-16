@@ -1,0 +1,32 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C009",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-35-2021.00-L199c1.json",
+  "sha256": "fd8b8b7d409c6bfc3332be6c8f0a8fb80fa94f1eb15fefbb8d484191a6c1bbdb"
+ },
+ "originalPayload": {
+  "file": "LEAN-35-2021.00-L199r2.json",
+  "sha256": "e827c3f797c8930cb5e1f44dec9f8e4e7a2ebc5600b83df4f4abf1c40a791df5"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-35-2021.00-L199r2.json) and the c1 (LEAN-35-2021.00-L199c1.json) match the manifest; the original's sha256 equals the payload named by CL-LEAN-20261214-A214-r1.json, the latest-timestamp ledger entry naming this id (own walk of ledgers/*.json leanCertified). Own script (corr-C009/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 3 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (3: 3 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag; flag :221-222, hiddenModule/legacy :223-225), or says 'no More entry there'. Modules stated under the condition, each checked with git show 23851495b2:apps/web/src/lib/nav-config.ts for dormantFlag (and hiddenModule) and at the dossier pin: Evidence (:373); Flows and automations (:393-394); Fixed assets (Assets & depreciation :260); Procurement (Purchasing :245); none names Companies, Referrals or the Website pages builder. Modules stated as having no More entry, verified by git grep at 23851495b2 over nav-config.ts, components/layout and hooks: procurement Suppliers module. No self-contradiction: where a module is excepted the sentence says so after the condition, and the pin-based cites are unchanged. Searched by regex every string of the c1 outside revision (More, NAV-B-HIDE, reachable, dormant, sidebar, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, product photo): no product-image upload claim remains (field mentions such as 'Product holds name, price, category, SKU and image', Product.imageUrl, receipt photo and the generic uploads controller are not a product-image upload; no product-detail-panel image cite) and no unconditional More claim outside the corrected fragments. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK (tools from /home/claude/repo/atlas/tools at 27065de9d).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The moreNav 'Supplier' entry (flag supplier, nav-config.ts:410, /app/marketplace?tab=suppliers) belongs to the marketplace Suppliers tab, a different module from the v1-gate 'suppliers' module (route /app/procurement/suppliers, v1-modules.ts:676-686); the corrected sentence names only the procurement Suppliers module as having no More entry, which is true (the page is reached by a button on /app/procurement, procurement/page.tsx:82).",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "Cites nav-config.ts:83 next to the as-of wording; that is the NAV-B-HIDE comment line at this dossier's pin a5c478be0d (and at 23851495b2), as the :82 cite is at the other pins; only use-app-layout.ts:218-226 is cited 'at 23851495b2' and it is right.",
+   "fix": "none"
+  }
+ ]
+}

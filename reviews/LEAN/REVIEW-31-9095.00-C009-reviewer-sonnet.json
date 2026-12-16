@@ -1,0 +1,37 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C009",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-31-9095.00-L079c1.json",
+  "sha256": "e8f01da467a23f688ff36d1829b22642bf194cc0d7a021bb3e9abf1d0608c275"
+ },
+ "originalPayload": {
+  "file": "LEAN-31-9095.00-L079r2.json",
+  "sha256": "dc546771d5c0a82223e0f5c322ae3e38d640f36142f6798829c8837a9dce3d63"
+ },
+ "result": "PASS",
+ "checked": "sha256 of the original (LEAN-31-9095.00-L079r2.json) and the c1 (LEAN-31-9095.00-L079c1.json) match the manifest; the original's sha256 equals the payload named by CL-LEAN-20261212-A094-r1.json, the latest-timestamp ledger entry naming this id (own walk of ledgers/*.json leanCertified). Own script (corr-C009/rvs/rv.py): leaf-by-leaf walk apart from the revision field; same keys in order, shape and every non-string leaf (value and type) identical, only 3 string leaf/leaves differ; revision.of/ofSha256/r=c1 right, prior revision kept as revision.prior; revision.changes (4: 4 LC-D62c, 0 LC-D61) replayed fragment by fragment over the original leaf gives exactly the new leaf, no extra or missing path; reason 'LC-D62c wording correction (owner 2026-12-15)' names exactly the rules used. LC-D62c: every corrected fragment says 'as of KEYFLOWOS 23851495b2' and 'under More only when its dormant flag is on or the business already used the module' citing use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag; flag :221-222, hiddenModule/legacy :223-225), or says 'no More entry there'. Modules stated under the condition, each checked with git show 23851495b2:apps/web/src/lib/nav-config.ts for dormantFlag (and hiddenModule) and at the dossier pin: Flows and automations (:393-394); Evidence (:373); Procurement (Purchasing :245); none names Companies, Referrals or the Website pages builder. Modules stated as having no More entry, verified by git grep at 23851495b2 over nav-config.ts, components/layout and hooks: procurement Suppliers module; KEY voice (key_voice, v1-modules.ts:861-871: routes /app/key/voice-sessions and /app/key/voice-settings; no nav-config.ts entry). No self-contradiction: where a module is excepted the sentence says so after the condition, and the pin-based cites are unchanged. Searched by regex every string of the c1 outside revision (More, NAV-B-HIDE, reachable, dormant, sidebar, upload, image/photo/picture, product-detail-panel, use-products, imageUrl, product photo): no product-image upload claim remains (field mentions such as 'Product holds name, price, category, SKU and image', Product.imageUrl, receipt photo and the generic uploads controller are not a product-image upload; no product-detail-panel image cite) and no unconditional More claim outside the corrected fragments. lean_check --onet /tmp/claude-0/onet31/db_31_0_csv: LEAN_OK; lane_check: LANE_OK (tools from /home/claude/repo/atlas/tools at 27065de9d).",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "At the dossier's own pin the nav entries named under the condition carry no dormantFlag (the NAV-B-HIDE comment, 'until then they stay reachable under More', is at nav-config.ts:82), so the pin-time unconditional statement was true there; the corrected sentence states the condition only 'as of KEYFLOWOS 23851495b2' and says so, which is true at that commit and does not contradict the pin cites kept.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "KEY voice pages are reached by two buttons on /app/key (key/page.tsx:223, 230), a page that is itself a flagged entry (Worker :325, automationPack); that is not a More entry, and the c1 claims only 'no More entry'.",
+   "fix": "none"
+  },
+  {
+   "severity": "note",
+   "text": "The moreNav 'Supplier' entry (flag supplier, nav-config.ts:410, /app/marketplace?tab=suppliers) belongs to the marketplace Suppliers tab, a different module from the v1-gate 'suppliers' module (route /app/procurement/suppliers, v1-modules.ts:676-686); the corrected sentence names only the procurement Suppliers module as having no More entry, which is true (the page is reached by a button on /app/procurement, procurement/page.tsx:82).",
+   "fix": "none"
+  }
+ ]
+}
