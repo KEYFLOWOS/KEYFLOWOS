@@ -15,6 +15,7 @@ import {
   X,
   Bot,
   Users,
+  ShieldCheck,
 } from "lucide-react";
 import { WorkspaceShell } from "@/components/ui/workspace-shell";
 import {
@@ -26,6 +27,7 @@ import {
 } from "@/lib/client";
 import { getStoredBusinessId } from "@/lib/workspace";
 import { AiApprovalsPanel } from "./components/ai-approvals-panel";
+import { GovernanceScreeningPanel } from "./components/governance-screening-panel";
 
 const STATUS_LABELS: Record<string, string> = {
   pending: "Pending",
@@ -47,7 +49,7 @@ const STATUS_COLORS: Record<string, string> = {
 
 export default function ApprovalsPage() {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<"manual" | "key">("manual");
+  const [activeTab, setActiveTab] = useState<"manual" | "key" | "governance">("manual");
   const [requests, setRequests] = useState<ApprovalRequest[]>([]);
   const [pendingForMe, setPendingForMe] = useState<ApprovalRequest[]>([]);
   const [loadedKey, setLoadedKey] = useState<string | null>(null);
@@ -212,11 +214,25 @@ export default function ApprovalsPage() {
               <Bot className="w-4 h-4" />
               KEY Actions
             </button>
+            <button
+              data-testid="tab-governance-screening"
+              onClick={() => setActiveTab("governance")}
+              className={`flex items-center gap-2 pb-2 text-sm font-medium border-b-2 transition-colors ${
+                activeTab === "governance"
+                  ? "border-primary text-primary"
+                  : "border-transparent text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              <ShieldCheck className="w-4 h-4" />
+              Governance &amp; Screening
+            </button>
           </div>
         </div>
 
         {activeTab === "key" ? (
           <AiApprovalsPanel />
+        ) : activeTab === "governance" ? (
+          <GovernanceScreeningPanel onApprovalCreated={() => void load()} />
         ) : (
           <>
             {/* Pending for me */}
