@@ -1,4 +1,5 @@
 import {
+  ConflictException,
   Injectable,
   type NestInterceptor,
   type ExecutionContext,
@@ -6,6 +7,7 @@ import {
   Inject,
   Logger,
 } from '@nestjs/common';
+import { createHash } from 'node:crypto';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import type { Request, Response } from 'express';
@@ -21,20 +23,47 @@ const LOCK_POLL_MS = 100;
 interface CachedResponse {
   statusCode: number;
   body: unknown;
+  requestHash: string;
   createdAt: string;
 }
 
+function canonicalPayloadHash(body: unknown): string {
+  const stable = (v: unknown): unknown => {
+    if (v === null || v === undefined || typeof v !== 'object') return v;
+    if (Array.isArray(v)) return v.map(stable);
+    const out: Record<string, unknown> = {};
+    for (const k of Object.keys(v as Record<string, unknown>).sort()) {
+      out[k] = stable((v as Record<string, unknown>)[k]);
+    }
+    return out;
+  };
+  return createHash('sha256').update(JSON.stringify(stable(body ?? null)) ?? 'null').digest('hex');
+}
+
+function extractScopeParts(req: Request): { tenantScope: string; actorScope: string } {
+  const r = req as Request & {
+    user?: { id?: string; sub?: string };
+    businessId?: string;
+  };
+  const paramBiz = typeof req.params?.businessId === 'string' ? req.params.businessId.trim() : '';
+  const queryBiz = typeof req.query?.businessId === 'string' ? req.query.businessId.trim() : '';
+  const bodyBiz =
+    req.body && typeof req.body === 'object' && typeof (req.body as Record<string, unknown>).businessId === 'string'
+      ? String((req.body as Record<string, unknown>).businessId).trim()
+      : '';
+  const tenantScope = r.businessId?.trim() || paramBiz || queryBiz || bodyBiz || 'global';
+  const actorScope = r.user?.id?.trim() || r.user?.sub?.trim() || 'anon';
+  return { tenantScope, actorScope };
+}
+
 /**
- * Idempotency interceptor that deduplicates mutation requests.
+ * Idempotency interceptor that deduplicates mutation requests (KF-DIS-IDEM-001 hardened).
  *
  * When a client sends an `Idempotency-Key` header, the interceptor:
- *   1. Checks Redis for a cached response for that key.
- *   2. If cached, returns the cached response immediately.
- *   3. Acquires a short-lived Redis lock to prevent concurrent dupes.
- *   4. Executes the handler, caches the response, and returns it.
- *
- * The key is scoped to the request path + method so a key reused across
- * different endpoints is treated independently.
+ *   1. Scopes the Redis key by tenant + actor + method + route + Idempotency-Key.
+ *   2. Verifies SHA-256 request payload hash before replaying cached responses (409 on conflict).
+ *   3. Acquires an atomic Redis NX lock (`SET key 1 EX ttl NX`) to prevent concurrent dupes.
+ *   4. Fails closed (409 Conflict) if lock wait times out instead of double-executing.
  */
 @Injectable()
 export class IdempotencyInterceptor implements NestInterceptor {
@@ -57,7 +86,9 @@ export class IdempotencyInterceptor implements NestInterceptor {
       return next.handle();
     }
 
-    const key = `idempotency:${req.method}:${req.route?.path ?? req.path}:${rawKey.trim()}`;
+    const { tenantScope, actorScope } = extractScopeParts(req);
+    const requestHash = canonicalPayloadHash(req.body);
+    const key = `idempotency:${tenantScope}:${actorScope}:${req.method}:${req.route?.path ?? req.path}:${rawKey.trim()}`;
     const lockKey = `${key}:lock`;
 
     // 1. Check cache
@@ -65,40 +96,54 @@ export class IdempotencyInterceptor implements NestInterceptor {
     if (cached) {
       try {
         const parsed: CachedResponse = JSON.parse(cached);
+        if (parsed.requestHash && parsed.requestHash !== requestHash) {
+          throw new ConflictException({
+            code: 'IDEMPOTENCY_PAYLOAD_CONFLICT',
+            message: 'Idempotency-Key was already used with a different request payload.',
+          });
+        }
         res.status(parsed.statusCode);
         res.json(parsed.body);
-        // Return empty observable so Nest does not continue to the handler
         return new Observable((subscriber) => {
           subscriber.complete();
         });
-      } catch {
-        // corrupted cache entry, fall through to re-execute
+      } catch (err) {
+        if (err instanceof ConflictException) throw err;
         this.logger.debug(`Idempotency cache corrupted for key ${key}`);
       }
     }
 
-    // 2. Acquire lock (NX = only if not exists)
-    const lockAcquired = await this.redis.set(lockKey, '1', 'EX', LOCK_TTL_SECONDS);
+    // 2. Acquire atomic lock (NX = only if not exists)
+    const lockAcquired = await this.redis.set(lockKey, '1', 'EX', LOCK_TTL_SECONDS, 'NX');
     if (lockAcquired !== 'OK') {
-      // Another request is processing this key; wait for it to finish
       const waited = await this.waitForLockRelease(key, lockKey);
       if (waited) {
         const cachedAfterWait = await this.redis.get(key);
         if (cachedAfterWait) {
           try {
             const parsed: CachedResponse = JSON.parse(cachedAfterWait);
+            if (parsed.requestHash && parsed.requestHash !== requestHash) {
+              throw new ConflictException({
+                code: 'IDEMPOTENCY_PAYLOAD_CONFLICT',
+                message: 'Idempotency-Key was already used with a different request payload.',
+              });
+            }
             res.status(parsed.statusCode);
             res.json(parsed.body);
             return new Observable((subscriber) => {
               subscriber.complete();
             });
-          } catch (err: any) {
-            this.logger.warn(`Fall through: ${err instanceof Error ? err.message : err}`);
+          } catch (err) {
+            if (err instanceof ConflictException) throw err;
+            this.logger.warn(`Idempotency replay parse failed: ${err instanceof Error ? err.message : err}`);
           }
         }
       }
-      // Lock still held or no cached result — proceed with execution
-      // (rare race; we will overwrite cache on completion)
+      // Fail closed: never double-execute when another request still holds or lost the lock
+      throw new ConflictException({
+        code: 'IDEMPOTENCY_IN_FLIGHT',
+        message: 'A request with this Idempotency-Key is already in flight; retry shortly.',
+      });
     }
 
     // 3. Execute and cache result
@@ -109,6 +154,7 @@ export class IdempotencyInterceptor implements NestInterceptor {
             const payload: CachedResponse = {
               statusCode: res.statusCode || 200,
               body,
+              requestHash,
               createdAt: new Date().toISOString(),
             };
             await this.redis.set(key, JSON.stringify(payload), 'EX', IDEMPOTENCY_TTL_SECONDS);
@@ -119,7 +165,6 @@ export class IdempotencyInterceptor implements NestInterceptor {
           }
         },
         error: async () => {
-          // Do not cache errors so the client can retry
           await this.redis.del(lockKey);
         },
       }),
