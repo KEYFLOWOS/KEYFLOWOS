@@ -430,3 +430,136 @@ export function listAvailableArchetypeSummaries(): Array<{
     defaultNeedCount: (PACK_DEFAULT_NEEDS[p.packId] ?? []).length,
   }));
 }
+
+// ============================================================================
+// D01 — Global Shell & Sidebar Self-Adaptation Resolver (Zero Label Allowlists)
+// ============================================================================
+
+export type AdaptiveShellHubId =
+  | 'today'
+  | 'customers'
+  | 'sales'
+  | 'schedule'
+  | 'money'
+  | 'yourpage'
+  | 'settings';
+
+export const NEED_ROUTE_PREFIXES: Readonly<Record<OperationalNeedId, readonly string[]>> = Object.freeze({
+  client_inbox_outreach: ['/app/inbox', '/app/communicate', '/app/key-inbox', '/app/marketing', '/app/social'],
+  digital_storefront: ['/app/presence', '/app/store', '/app/storefront'],
+  appointments_recalls: ['/app/bookings', '/app/schedule', '/app/calendar'],
+  quotes_invoices: ['/app/commerce', '/app/invoices', '/app/quotes', '/app/payments', '/app/pos'],
+  split_payer_billing: ['/app/settings/compliance'],
+  supplier_orders: ['/app/procurement', '/app/suppliers', '/app/purchasing'],
+  fefo_lot_inventory: ['/app/inventory', '/app/warehouses', '/app/stock'],
+  field_dispatch_credentials: ['/app/assets', '/app/dispatch', '/app/field-service'],
+  staff_commissions: ['/app/payroll', '/app/commissions'],
+  association_dues: ['/app/events', '/app/membership', '/app/members'],
+  double_entry_accounting: ['/app/finance', '/app/money', '/app/expenses', '/app/accounting', '/app/reports'],
+  daily_brief_sweep: ['/app/briefing', '/app/automations', '/app/workflows'],
+});
+
+export const NEED_TO_HUB_IDS: Readonly<Record<OperationalNeedId, readonly AdaptiveShellHubId[]>> = Object.freeze({
+  client_inbox_outreach: ['customers'],
+  digital_storefront: ['yourpage'],
+  appointments_recalls: ['schedule'],
+  quotes_invoices: ['sales'],
+  split_payer_billing: ['money'],
+  supplier_orders: ['sales'],
+  fefo_lot_inventory: ['sales'],
+  field_dispatch_credentials: ['schedule'],
+  staff_commissions: ['money'],
+  association_dues: ['customers'],
+  double_entry_accounting: ['money'],
+  daily_brief_sweep: ['today'],
+});
+
+const ALWAYS_VISIBLE_HUBS: readonly AdaptiveShellHubId[] = Object.freeze(['today', 'settings']);
+const ALL_SHELL_HUBS: readonly AdaptiveShellHubId[] = Object.freeze([
+  'today',
+  'customers',
+  'sales',
+  'schedule',
+  'money',
+  'yourpage',
+  'settings',
+]);
+const ALWAYS_OPEN_ROUTES: readonly string[] = Object.freeze([
+  '/app/command-center',
+  '/app/workspace',
+  '/app/approvals',
+  '/app/profile',
+]);
+
+export interface AdaptiveShellNavigation {
+  readonly activeHubIds: readonly AdaptiveShellHubId[];
+  readonly dormantHubIds: readonly AdaptiveShellHubId[];
+  readonly activeRoutePrefixes: readonly string[];
+  readonly dormantRoutePrefixes: readonly string[];
+  readonly llmCalls: 0;
+}
+
+function normalizePath(href: string): string {
+  const base = (href || '').split('?')[0].split('#')[0].trim();
+  return base.length > 1 && base.endsWith('/') ? base.slice(0, -1) : base;
+}
+
+function matchesPrefix(pathname: string, prefix: string): boolean {
+  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+/**
+ * Derives the global sidebar, More drawer, and mobile bottom-bar focus from an
+ * AdaptiveWorkspacePlan using need-ID route mappings (never label allowlists).
+ * Always keeps `today` and `settings` hubs reachable so a user can never lock themselves out.
+ */
+export function resolveAdaptiveShellNavigation(plan: AdaptiveWorkspacePlan): AdaptiveShellNavigation {
+  const activeHubSet = new Set<AdaptiveShellHubId>(ALWAYS_VISIBLE_HUBS);
+  const activePrefixSet = new Set<string>();
+
+  for (const step of plan.activeSteps) {
+    for (const hub of NEED_TO_HUB_IDS[step.id] ?? []) {
+      activeHubSet.add(hub);
+    }
+    for (const prefix of NEED_ROUTE_PREFIXES[step.id] ?? []) {
+      activePrefixSet.add(prefix);
+    }
+  }
+
+  const dormantPrefixSet = new Set<string>();
+  for (const need of plan.dormantNeeds) {
+    for (const prefix of NEED_ROUTE_PREFIXES[need.id] ?? []) {
+      if (!activePrefixSet.has(prefix)) {
+        dormantPrefixSet.add(prefix);
+      }
+    }
+  }
+
+  const activeHubIds = ALL_SHELL_HUBS.filter((h) => activeHubSet.has(h));
+  const dormantHubIds = ALL_SHELL_HUBS.filter((h) => !activeHubSet.has(h));
+
+  return {
+    activeHubIds,
+    dormantHubIds,
+    activeRoutePrefixes: [...activePrefixSet],
+    dormantRoutePrefixes: [...dormantPrefixSet],
+    llmCalls: 0,
+  };
+}
+
+/**
+ * Returns true ONLY when `href` belongs to a known dormant operational need and
+ * is NOT covered by any active operational need or always-open core route.
+ */
+export function isHrefDormantForAdaptivePlan(href: string, plan: AdaptiveWorkspacePlan): boolean {
+  const clean = normalizePath(href);
+  if (!clean) return false;
+  if (ALWAYS_OPEN_ROUTES.some((open) => matchesPrefix(clean, open))) {
+    return false;
+  }
+  const shell = resolveAdaptiveShellNavigation(plan);
+  if (shell.activeRoutePrefixes.some((p) => matchesPrefix(clean, p))) {
+    return false;
+  }
+  return shell.dormantRoutePrefixes.some((p) => matchesPrefix(clean, p));
+}

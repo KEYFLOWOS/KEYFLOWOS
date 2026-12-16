@@ -15,12 +15,19 @@ import {
   ChevronDown,
   LayoutGrid,
   User,
+  Layers,
 } from "lucide-react";
 import { hubNav, isHubPage } from "@/lib/nav-config";
 import { NAV_ROUTE_LABELS } from "@/lib/semantic-routes";
 import type { HubNavItem, NavItem, NavSection, DrawerSurface } from "@/lib/nav-config";
 import { navItemsForOperationsAccess, sectionsForOperationsAccess, useOperationsAccess } from "./operations-nav";
 import { sectionsForDesktopMore } from "./key-nav";
+import {
+  partitionHubsForAdaptiveShell,
+  partitionNavItemsForAdaptiveShell,
+  partitionSectionsForAdaptiveShell,
+  useAdaptiveWorkspaceShell,
+} from "@/lib/adaptive-workspace-store";
 
 interface DesktopSidebarProps {
   drawerSurface: DrawerSurface;
@@ -257,7 +264,7 @@ export function DesktopSidebar({
   drawerSurface,
   setDrawerSurface,
   isPrimaryActive,
-  visibleHubs = hubNav,
+  visibleHubs: visibleHubsIn = hubNav,
   visibleOperateSections: operateSectionsIn,
   visibleBuildSections: buildSectionsIn,
   visibleMoreNav: moreNavIn,
@@ -268,13 +275,35 @@ export function DesktopSidebar({
   isAdminUser,
 }: DesktopSidebarProps) {
   const [moreExpanded, setMoreExpanded] = useState(false);
+  const [dormantExpanded, setDormantExpanded] = useState(false);
   const pathname = usePathname() ?? "";
   // W7-WEB-OPS-SCOPE (D-40): no Purchasing entry for a member the server refuses operations; the cockpit stays (D-96).
   const operationsAccess = useOperationsAccess();
-  const visibleOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
+  const baseOperateSections = sectionsForOperationsAccess(operateSectionsIn, operationsAccess);
   // KEY-JOURNEY-K (D-402 (7)): no KEY section in the desktop More menu, KEY on or off (off was D-368's rule).
-  const visibleBuildSections = sectionsForDesktopMore(sectionsForOperationsAccess(buildSectionsIn, operationsAccess));
-  const visibleMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
+  const baseBuildSections = sectionsForDesktopMore(sectionsForOperationsAccess(buildSectionsIn, operationsAccess));
+  const baseMoreNav = navItemsForOperationsAccess(moreNavIn, operationsAccess);
+
+  // D01: Self-adapting global shell focus — keeps dormant platform capacity tucked away until turned on.
+  const { plan: adaptivePlan, shellFocusActive } = useAdaptiveWorkspaceShell();
+  const { activeHubs: visibleHubs, dormantHubs } = partitionHubsForAdaptiveShell(
+    visibleHubsIn,
+    adaptivePlan,
+    shellFocusActive,
+    isPrimaryActive,
+  );
+  const { activeSections: visibleOperateSections, dormantItems: dormantOperateItems } =
+    partitionSectionsForAdaptiveShell(baseOperateSections, adaptivePlan, shellFocusActive);
+  const { activeSections: visibleBuildSections, dormantItems: dormantBuildItems } =
+    partitionSectionsForAdaptiveShell(baseBuildSections, adaptivePlan, shellFocusActive);
+  const { activeItems: visibleMoreNav, dormantItems: dormantMoreItems } =
+    partitionNavItemsForAdaptiveShell(baseMoreNav, adaptivePlan, shellFocusActive);
+  const dormantShellItems: NavItem[] = [
+    ...dormantHubs.map((h) => ({ label: h.label, href: h.href, icon: h.icon })),
+    ...dormantOperateItems,
+    ...dormantBuildItems,
+    ...dormantMoreItems,
+  ];
 
   return (
     <aside
@@ -489,6 +518,52 @@ export function DesktopSidebar({
                           </motion.div>
                         )}
                       </AnimatePresence>
+                    </div>
+                  )}
+
+                  {/* D01 — Dormant platform capacity (tucked cleanly until user expands or customizes) */}
+                  {shellFocusActive && dormantShellItems.length > 0 && (
+                    <div className="mt-2 pt-2 border-t border-dashed border-border/60" data-testid="sidebar-dormant-section">
+                      <button
+                        type="button"
+                        data-testid="sidebar-dormant-toggle"
+                        onClick={() => setDormantExpanded((v) => !v)}
+                        className="w-full flex items-center justify-between gap-1.5 px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80 hover:text-foreground transition-colors"
+                      >
+                        <span className="inline-flex items-center gap-1.5">
+                          <Layers className="w-3 h-3" />
+                          Dormant capacity ({dormantShellItems.length})
+                        </span>
+                        <ChevronDown
+                          className={cn(
+                            "w-3 h-3 transition-transform",
+                            dormantExpanded && "rotate-180"
+                          )}
+                        />
+                      </button>
+                      {dormantExpanded && (
+                        <div className="flex flex-col gap-px mt-1" data-testid="sidebar-dormant-list">
+                          {dormantShellItems.map((item) => {
+                            const Icon = item.icon;
+                            return (
+                              <Link
+                                key={`dormant-${item.href}-${item.label}`}
+                                href={item.href}
+                                className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-[12px] text-muted-foreground/75 hover:text-foreground hover:bg-muted/40 transition-colors"
+                              >
+                                <Icon className="w-3.5 h-3.5 flex-shrink-0" />
+                                <span>{item.label}</span>
+                              </Link>
+                            );
+                          })}
+                          <Link
+                            href="/app/workspace"
+                            className="mt-1 px-2.5 py-1.5 text-[11px] font-medium text-primary hover:underline"
+                          >
+                            Customize active workspace →
+                          </Link>
+                        </div>
+                      )}
                     </div>
                   )}
                 </>
