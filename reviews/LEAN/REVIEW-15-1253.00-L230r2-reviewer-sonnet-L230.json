@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L230",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4aa74a1c56ade874f4d4b2903ffaf808c824a2da5714869eab2160c0006e8df8"
+ },
+ "result": "HOLD",
+ "payload": {
+  "file": "LEAN-15-1253.00-L230r2.json",
+  "sha256": "5432fe81f905efbc9bf0867c80821c072c3c255717dc3c93ee151361d71dc803"
+ },
+ "checked": "Delta recheck of the r2 payload against my r1 HOLD. Hashes match. lean_check LEAN_OK, lane_check LANE_OK. All 4 r1-named siblings are now named in siblingCheck with reasons: L202r2 row 1302 on 14639, 14645 and 14652, L196c1 row 1292 on 14663, L196c1 row 1291 on 14651, L004c1 row 2166 (now partial, A246) on 14645. Re-pulled origin/atlas-coordination (e0670eb0ce, A243, A246-A249) and rebuilt the certified corpus. Statuses unchanged (0 covered, 7 partial, 23 missing). Changed sentence: journey step 3 now has the test lead, who holds revenue write, send the Gmail report (roleAccess Owner or test lead revenue write cites commerce.controller.ts:1588-1590); the tester role has no revenue write and sends nothing. Document generator is still used only by roles with operations write. Precedent labels: 170 differ by label only, none by status; 37 still name a ledger that A249 now supersedes (statuses unchanged, minor). Then searched the corpus for certified partials unnamed anywhere in the dossier on software, hardware, test, defect, review, evaluate, install, document, report and recommend.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "One certified partial sibling is still unnamed. Row 14663 (evaluate or recommend software for testing or bug tracking) names only L196c1 row 1292, but L218 row 16175 (13-1161.01, partial, CL-LEAN-20261214-A233-r1.json) 'Identify, evaluate, or procure hardware or software for implementing online marketing campaigns' is rated partial and appears nowhere in the dossier. Its row is rated on the procuring half (a purchase a reachable page records and pays), while this task names evaluating or recommending only, with no purchase, so a reason exists but is not written.",
+   "fix": "Add L218 row 16175 to differingSiblings of 14663 with that reason (rated partial on procuring, a purchase recorded; this task names evaluating or recommending software only, a judgement missing under the rating rule). No other unnamed comparable partial found."
+  },
+  {
+   "severity": "minor",
+   "text": "37 precedent labels name a ledger that A249 (new since the r2 sibling run) supersedes, for example L101r2 row 9211 (A116), L145r2 rows 1689, 18513 and 18518 (A160), L202r2 rows 237 and 246 (A217), L169r2 rows 1654 and 1656 (A184). Statuses are unchanged in every case.",
+   "fix": "Relabel to CL-LEAN-20261216-A249-r1.json in the same pass."
+  }
+ ]
+}

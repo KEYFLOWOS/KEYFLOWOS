@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L230",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4aa74a1c56ade874f4d4b2903ffaf808c824a2da5714869eab2160c0006e8df8"
+ },
+ "result": "PASS",
+ "payload": {
+  "file": "LEAN-53-3052.00-L230r3.json",
+  "sha256": "7b03f745858723d91dd292c732f620d5bbaf6f56434084c00e92e51f00abc5d1"
+ },
+ "checked": "Delta recheck of r3 against my r2 HOLD. Hash matches; revision.of L230r2 with the r2 sha256 (bf2741ab) correct. lean_check LEAN_OK, lane_check LANE_OK. The five siblings I named are now in siblingCheck with true reasons: row 18798 L072r2 9647, L020r2 5097 and 5102; row 3148 L024 2922 and L205r3 444 (read each against its cited task text and ledger). Statuses identical to r2 (0 covered, 1 partial, 13 missing); every other section byte-identical except productGaps closing lists, siblingCheck, batch, derivedFrom, timing and revision. Re-fetched origin/atlas-coordination (06fe9f949e, A250 not on it), rebuilt the certified corpus of 7459 rows: all 464 distinct precedent cites resolve at the same status, none cites a superseded ledger (stale 0, status diff 0). Reran my wide term scan (ticket, fare, boarding, accident, emergency, disability, dispatch, fuel) and found no certified partial unnamed. Size 254 KB to 354 KB: siblingCheck now 534 entries with 54 distinct reasons, an acceptable rise.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "siblingCheck widened from 154 KB to 237 KB; some entries only share a loose keyword with the duty (for example 'Clean, oil, or adjust mechanical parts' against 3144). The reasons stay true, so no HOLD.",
+   "fix": "Optional: drop entries whose task shares no verb or object with the duty."
+  }
+ ]
+}

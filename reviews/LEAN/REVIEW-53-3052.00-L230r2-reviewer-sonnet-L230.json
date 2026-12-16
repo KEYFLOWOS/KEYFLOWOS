@@ -1,0 +1,27 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L230",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4aa74a1c56ade874f4d4b2903ffaf808c824a2da5714869eab2160c0006e8df8"
+ },
+ "result": "HOLD",
+ "payload": {
+  "file": "LEAN-53-3052.00-L230r2.json",
+  "sha256": "bf2741ab6b980aa1f39d14b49bb1119c9f26208b9ec18e7107403861fbdd60c8"
+ },
+ "checked": "Delta recheck of the r2 payload against my r1 HOLD. Hashes match. lean_check LEAN_OK, lane_check LANE_OK. All 10 r1-named siblings (L042 2318 and 2315, L072 9643, 9640 and 23942, L002 13163, L017 5128, L197 13174, 13178 and 13183) are now in siblingCheck with a reason on the rows I named (18795, 18796, 18798, 3149, 3146), and the 3146 'no differing row' sentence is replaced. Re-pulled origin/atlas-coordination (e0670eb0ce, 235 ledgers incl. A243, A246-A249) and rebuilt the certified corpus (7459 rows). Statuses unchanged (0 covered, 1 partial, 13 missing). Changed sentence 'the driver sees the business's runs, each showing the staff member named on it' matches bookings.controller.ts:138-146 (all runs, no per-driver view). Precedent labels: 22 differ only by label, none by status; 2 still name a ledger A249 now supersedes (L101r2 row 9209, L169r2 row 1653), statuses unchanged, minor. Then searched the corpus widely (ticket, fare, boarding, passenger, accident, emergency, disability, dispatch, fuel) for certified partials not named anywhere in the dossier.",
+ "findings": [
+  {
+   "severity": "hold",
+   "text": "Certified partial siblings of missing rows are still unnamed. Row 18798 (collect tickets or cash fares from passengers): L072 row 9647 (53-2031.00, partial, CL-LEAN-20261212-A087-r1.json) 'Inspect passenger tickets to verify information and to obtain destination information' (rated partial on checking the booking at the door and marking it by status); L020 row 5097 (39-3031.00, partial, CL-LEAN-20261212-A035-r1.json) 'Examine tickets or passes to verify authenticity'; L020 row 5102 (39-3031.00, partial, A035) 'Refuse admittance to undesirable persons or persons without tickets or passes'. These are the same ticket-at-the-door family as L017 row 5128, which r2 now names, and none appears anywhere in the dossier. Row 3148 (report delays or accidents): L024 row 2922 (49-1011.00, partial, CL-LEAN-20261212-A039-r1.json) 'Investigate accidents or injuries and prepare reports of findings' (rated partial on the accident written up as a calendar event or note) and L205 row 444 (29-2032.00, partial, CL-LEAN-20261214-A220-r1.json) 'preparing safety or accident reports' are unnamed. L072 row 9656 (53-2031.00, partial, A087) 'Prepare reports showing places of departure and destination, passenger ticket numbers...' is a lesser case for 18797/18798 and should be named or dismissed with a reason.",
+   "fix": "Add L072 row 9647, L020 rows 5097 and 5102 to differingSiblings of 18798, L024 row 2922 and L205 row 444 to 3148 (and L072 row 9656 to 18798 or 18797), each with its reason (the sibling is rated partial on a booking status, flag or written record a page keeps; this task is spoken or physical), or re-rate if the duty is not physical. Update the two A249-superseded labels (L101r2 row 9209, L169r2 row 1653) in the same pass."
+  },
+  {
+   "severity": "minor",
+   "text": "A249 (new on atlas-coordination since the r2 sibling run) supersedes the payloads for L101r2 row 9209 and L169r2 row 1653, which r2 still labels with A116 and A184. Statuses are unchanged.",
+   "fix": "Relabel to CL-LEAN-20261216-A249-r1.json when the siblings above are added."
+  }
+ ]
+}

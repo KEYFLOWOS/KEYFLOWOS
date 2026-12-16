@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L230",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-15-1253.00-L230r4.json",
+  "sha256": "099c3869835c90e4b9b4bfcdae31ec9c07cf37f364990fd8897c0427d3312e57"
+ },
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4aa74a1c56ade874f4d4b2903ffaf808c824a2da5714869eab2160c0006e8df8"
+ },
+ "result": "PASS",
+ "checked": "Delta recheck of the pruned r4 against r3. Hash matches (099c3869); size 560 KB; revision.of L230r3 carries the r3 sha256 (6e07d1cf). lean_check LEAN_OK, lane_check LANE_OK. By script: only batch, derivedFrom, timing, productGaps (22 rows, only the closing 'differing certified rows' list), siblingCheck and revision differ; productGaps statuses, duties, cites, roleAccess, journey and follow-ups are identical (0 covered, 7 partial, 23 missing). siblingCheck 3,045 to 1,086 entries; no kept entry is new, and the kept entries' reasons equal r3's (0 mismatches, 53 reasonGroups each covering the entries it names, none left without a reason). Every sibling named in my r1, r2 and r3 reviews is still present: L202r2 1302 (10 mentions), L196c1 1292 and 1291, L004c1 2166, L218r2 16175 on 14663, L057r2 973. The 14 precedent rows named in row texts but not in siblingCheck are the missing-status rows and past-rating cites already in the text, not partial siblings. Spot-checked 45 random drops across rows, then scanned all 153 dropped entries mentioning software, test, defect, requirements, release or beta: none is a comparable duty (medical or cable test results, solar-site requirements, invoicing software, hiring requirements).",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "One dropped entry is borderline: 14663 (evaluate or recommend software for testing) no longer lists L202r2 row 1298 (15-1242.00, partial) 'Develop standards and guidelines for the use and acquisition of software'. It is still named on 14652 and was never listed on 14663 in r2.",
+   "fix": "Optional: restore it on 14663 with the reason that it sets standards rather than evaluating a tool."
+  }
+ ]
+}

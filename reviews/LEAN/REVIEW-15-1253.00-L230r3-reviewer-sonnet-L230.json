@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L230",
+ "reviewerModel": "claude-sonnet-5-5",
+ "followupsPayload": {
+  "file": "followups.json",
+  "sha256": "4aa74a1c56ade874f4d4b2903ffaf808c824a2da5714869eab2160c0006e8df8"
+ },
+ "result": "PASS",
+ "payload": {
+  "file": "LEAN-15-1253.00-L230r3.json",
+  "sha256": "6e07d1cf341013f0b2cd6d2d25cb2aa36e12761ee8b3259c02a0ad88d37a6052"
+ },
+ "checked": "Delta recheck of r3 against my r2 HOLD. Hash matches; revision.of L230r2 with the r2 sha256 (5432fe81) correct. lean_check LEAN_OK, lane_check LANE_OK. L218r2 row 16175 is named on 14663 with a true reason (rated on procuring; this task evaluates or recommends only). Statuses identical to r2 (0 covered, 7 partial, 23 missing); all other sections unchanged except productGaps closing lists, siblingCheck, batch, derivedFrom, timing and revision. Re-fetched origin/atlas-coordination (06fe9f949e), rebuilt the 7459-row certified corpus: all 1,862 distinct precedent cites resolve at the same status and none cites a superseded ledger (stale 0, status diff 0). Reran my wide scan on software, hardware, test, defect, review, evaluate, install, document and recommend: no unnamed certified partial. Size check: file grew 589 KB to 1.66 MB, all in siblingCheck (415 KB to 1.28 MB, 3,045 entries, 61 distinct reason sentences, 918 of them one boilerplate) and the productGaps closing lists (104 KB to 253 KB). Of 3,045 entries, 1,192 (39 percent) share no 4-letter word with their duty. Every sampled reason is a true statement, so this is not a false fact.",
+ "findings": [
+  {
+   "severity": "minor",
+   "text": "The dossier is no longer lean. The extra 1.07 MB is mostly padding: the new keyword-anywhere pattern lists certified rows unrelated to the duty, e.g. row 14659 (build testing tools) lists L028 row 2400 'Receive payment by cash, check, credit cards'; 21680 (modify software) lists L095 row 17787 'Inspect buildings to identify required weatherization measures'; 21681 lists L151r2 row 17515 on standards of care; 14645 lists L046r2 row 18870 'Schedule or conduct new employee orientations'. Row 14645 alone has 355 entries and 21681 has 372. The same boilerplate reason is repeated 918 times. It adds no evidence and buries the real siblings (L202r2 1302, L196c1 1291 and 1292, L004c1 2166, L218r2 16175).",
+   "fix": "Before the next revision, keep only certified rows whose task shares the duty's verb and object (or a cited synonym), cap each row's list, and regenerate the productGaps closing lists. Target about 600 KB."
+  }
+ ]
+}
