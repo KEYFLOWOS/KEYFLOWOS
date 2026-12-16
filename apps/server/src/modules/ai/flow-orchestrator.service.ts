@@ -26,6 +26,18 @@ import { AiUsageService } from './ai-usage.service';
 import { AiExecutionLogService } from './ai-execution-log.service';
 import { AiOversightService, type GovernanceDecision } from './ai-oversight.service';
 import { ConversationGenomeExtractorService } from './conversation-genome-extractor.service';
+import { describeFlowToolCall, formatFlowToolSuccess } from './flow-tool-presentation.helpers';
+import {
+  parseAccountingBasis,
+  parsePortalSettingsArgs,
+  parseReportDateRange,
+  redactPortalAccessRow,
+  requireEnumArg,
+  requireIsoDateArg,
+  requireStringArrayArg,
+  validateFlowToolInput,
+  validateFlowToolObjectSchema,
+} from './flow-tool-validation.helpers';
 import { FinanceAccountsService } from '../finance/finance-accounts.service';
 import { SafeToSpendService } from '../finance/safe-to-spend.service';
 import { CashflowForecastService } from '../finance/cashflow-forecast.service';
@@ -1266,75 +1278,19 @@ export class FlowOrchestratorService implements OnModuleInit {
    * `signingKey` would survive a blocklist and would not survive this.
    */
   private redactPortalAccess(row: Record<string, unknown>) {
-    const expiresAt = row.expiresAt instanceof Date ? row.expiresAt : new Date(String(row.expiresAt));
-    const live = row.enabled === true && expiresAt.getTime() > Date.now();
-    return {
-      id: row.id,
-      contactId: row.contactId,
-      enabled: row.enabled,
-      settings: row.settings,
-      expiresAt: row.expiresAt,
-      lastAccessedAt: row.lastAccessedAt ?? null,
-      accessCount: row.accessCount ?? 0,
-      hasLiveLink: live,
-      createdAt: row.createdAt,
-    };
+    return redactPortalAccessRow(row);
   }
 
-  /**
-   * The four portal permissions, taken by name and required to be booleans.
-   *
-   * Anything else is dropped rather than stored. A model writing `docs: true`
-   * or `invoices: 'yes'` would otherwise persist a key the portal never reads —
-   * KEY reports "documents access enabled", the settings row grows a field
-   * nothing checks, and the customer still sees nothing.
-   */
   private portalSettingsFrom(args: Record<string, unknown>): Record<string, boolean> {
-    const settings: Record<string, boolean> = {};
-    for (const key of ['invoices', 'projects', 'bookings', 'documents']) {
-      const value = args[key];
-      if (value === undefined) continue;
-      if (typeof value !== 'boolean') {
-        throw new Error(`${key} must be true or false — got ${JSON.stringify(value)}`);
-      }
-      settings[key] = value;
-    }
-    return settings;
+    return parsePortalSettingsArgs(args);
   }
 
-  /**
-   * Parse one date, or refuse by name.
-   *
-   * Same family as parseReportRange, on a write instead of a read. A model
-   * writing `startDate: 'next month'` produces Invalid Date, and Prisma stores
-   * that as NULL or throws depending on the column — either way an agreement or
-   * billing period with no date, which nothing downstream can total or sort.
-   */
   private requireDate(raw: unknown, field: string): Date {
-    const date = new Date(String(raw));
-    if (Number.isNaN(date.getTime())) {
-      throw new Error(
-        `${field} is not a date I can read: ${JSON.stringify(raw)}. Use an ISO date like 2026-01-01.`,
-      );
-    }
-    return date;
+    return requireIsoDateArg(raw, field);
   }
 
-  /**
-   * Reject a value outside a fixed set, by name, before it reaches the column.
-   *
-   * The DTO's `@IsIn` does not protect this path — class-validator runs from
-   * Nest's ValidationPipe on the HTTP route, and a tool handler calls the
-   * service directly. Without this, an invented enum is written successfully
-   * and only shows up as a row the UI cannot sort and a bucket nobody reads.
-   */
   private requireOneOf(value: unknown, allowed: readonly string[], field: string): string {
-    if (typeof value !== 'string' || !allowed.includes(value)) {
-      throw new Error(
-        `${field} must be one of ${allowed.join(', ')} — got ${JSON.stringify(value)}`,
-      );
-    }
-    return value;
+    return requireEnumArg(value, allowed, field);
   }
 
   /**
@@ -1360,63 +1316,17 @@ export class FlowOrchestratorService implements OnModuleInit {
     return asset;
   }
 
-  /**
-   * Tags arrive from a model, so `tags` can be a string, null, or an array with
-   * numbers in it. `['a', 1]` reaching Prisma's String[] throws a validation
-   * error the owner reads as "something went wrong"; a bare string silently
-   * spreads into characters on some paths.
-   */
   private requireStringArray(raw: unknown, field: string): string[] {
-    if (!Array.isArray(raw) || raw.some((t) => typeof t !== 'string')) {
-      throw new Error(
-        `${field} must be an array of strings — got ${JSON.stringify(raw)}`,
-      );
-    }
-    return raw as string[];
+    return requireStringArrayArg(raw, field);
   }
 
-  /**
-   * Parse and VALIDATE a report period.
-   *
-   * The failure this exists to prevent is silent, not loud. `new Date('last
-   * quarter')` is Invalid Date; passed into a Prisma range filter it matches no
-   * rows and the report comes back all zeros. A P&L of zero does not read as an
-   * error — it reads as a business that earned nothing, and KEY would say so
-   * with a straight face.
-   *
-   * So: reject anything unparseable by name, and reject a backwards range,
-   * which returns the same convincing zeros.
-   */
   private parseReportRange(rawFrom: unknown, rawTo: unknown): { from: Date; to: Date } {
-    const from = new Date(String(rawFrom));
-    const to = new Date(String(rawTo));
-
-    if (Number.isNaN(from.getTime())) {
-      throw new Error(
-        `'from' is not a date I can read: ${JSON.stringify(rawFrom)}. Use an ISO date like 2026-01-01.`,
-      );
-    }
-    if (Number.isNaN(to.getTime())) {
-      throw new Error(
-        `'to' is not a date I can read: ${JSON.stringify(rawTo)}. Use an ISO date like 2026-03-31.`,
-      );
-    }
-    if (from > to) {
-      throw new Error(
-        `The period runs backwards: 'from' (${from.toISOString()}) is after 'to' (${to.toISOString()}). ` +
-          'That would report zero for everything.',
-      );
-    }
-    return { from, to };
+    return parseReportDateRange(rawFrom, rawTo);
   }
 
   /** Accounting basis, defaulting to accrual as LedgerReportingService does. */
   private parseBasis(raw: unknown): 'accrual' | 'cash' {
-    const basis = String(raw ?? 'accrual').toLowerCase();
-    if (basis !== 'accrual' && basis !== 'cash') {
-      throw new Error(`basis must be 'accrual' or 'cash' — got ${JSON.stringify(raw)}`);
-    }
-    return basis;
+    return parseAccountingBasis(raw);
   }
   private getBankMatching() {
     return this.moduleRef.get(BankMatchingService, { strict: false });
@@ -4533,126 +4443,7 @@ ${triage.standingContext}`;
     pathPrefix: string,
     allowedExtras: Set<string> | null,
   ): void {
-    if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
-      throw new BadRequestException(
-        pathPrefix
-          ? `Field "${pathPrefix}" for ${toolName} must be an object`
-          : `Arguments for ${toolName} must be an object`,
-      );
-    }
-
-    const record = obj as Record<string, any>;
-    const declaredProps = schema.properties;
-    const hasDeclaredProps =
-      !!declaredProps && typeof declaredProps === 'object' && !Array.isArray(declaredProps);
-    if (!hasDeclaredProps) {
-      return;
-    }
-
-    const requiredList = Array.isArray(schema.required) ? schema.required : [];
-    const requiredSet = new Set(requiredList);
-    const formatField = (key: string) => (pathPrefix ? `${pathPrefix}.${key}` : key);
-
-    // Pass 1 (read-only): reject every undeclared key BEFORE mutating `record`
-    // so a rejected call never partially strips fields.
-    for (const key of Object.keys(record)) {
-      if (!Object.prototype.hasOwnProperty.call(declaredProps, key)) {
-        if (allowedExtras?.has(key)) continue;
-        throw new BadRequestException(`Field "${formatField(key)}" is not a parameter of ${toolName}`);
-      }
-    }
-
-    // Pass 2: strip shrink-only exempt extra keys (so handlers never see them)
-    // and strict-mode nulls on optional declared parameters.
-    for (const key of Object.keys(record)) {
-      if (!Object.prototype.hasOwnProperty.call(declaredProps, key)) {
-        if (allowedExtras?.has(key)) {
-          delete record[key];
-        }
-        continue;
-      }
-      if (record[key] === null && !requiredSet.has(key)) {
-        delete record[key];
-      }
-    }
-
-    const missing = requiredList.filter(
-      (field) => record[field] === undefined || record[field] === null || record[field] === '',
-    );
-    if (missing.length > 0) {
-      const formattedMissing = missing.map((field) => formatField(field));
-      throw new BadRequestException(`Missing required fields for ${toolName}: ${formattedMissing.join(', ')}`);
-    }
-
-    for (const [key, value] of Object.entries(record)) {
-      if (!Object.prototype.hasOwnProperty.call(declaredProps, key)) continue;
-      const propSchema = declaredProps[key];
-      if (!propSchema || value === undefined) continue;
-      const fieldPath = formatField(key);
-
-      if (propSchema.type === 'string' && typeof value !== 'string') {
-        throw new BadRequestException(`Field "${fieldPath}" for ${toolName} must be a string`);
-      }
-      if (propSchema.type === 'number') {
-        const num = typeof value === 'number' ? value : Number(value);
-        if (
-          typeof value === 'boolean' ||
-          (typeof value === 'string' && value.trim() === '') ||
-          !Number.isFinite(num)
-        ) {
-          throw new BadRequestException(`Field "${fieldPath}" for ${toolName} must be a number`);
-        }
-        record[key] = num;
-      }
-      // W11-KEY-TRANSFER-INTEGER: 'integer' reads a number or a numeric string as the 'number'
-      // branch does, then requires a whole number, so the schema and the route refuse the same thing.
-      if (propSchema.type === 'integer') {
-        const num = typeof value === 'number' ? value : Number(value);
-        if (typeof value === 'boolean' || (typeof value === 'string' && value.trim() === '') || !Number.isInteger(num)) {
-          throw new BadRequestException(`Field "${fieldPath}" for ${toolName} must be a whole number`);
-        }
-        record[key] = num;
-      }
-      if (propSchema.type === 'boolean' && typeof value !== 'boolean') {
-        if (value === 'true') record[key] = true;
-        else if (value === 'false') record[key] = false;
-        else throw new BadRequestException(`Field "${fieldPath}" for ${toolName} must be a boolean`);
-      }
-      if (propSchema.type === 'object') {
-        this.validateToolObjectSchema(toolName, value, propSchema, fieldPath, null);
-      }
-      if (propSchema.type === 'array') {
-        if (!Array.isArray(value)) {
-          throw new BadRequestException(`Field "${fieldPath}" for ${toolName} must be an array`);
-        }
-        const itemSchema = propSchema.items;
-        const itemType = itemSchema?.type;
-        if (itemType === 'string' || itemType === 'number' || itemType === 'integer' || itemType === 'boolean') {
-          for (let i = 0; i < value.length; i++) {
-            const item = value[i];
-            if (itemType === 'string' && typeof item !== 'string') {
-              throw new BadRequestException(`Field "${fieldPath}[${i}]" for ${toolName} must be a string`);
-            }
-            if (itemType === 'number' && (typeof item !== 'number' || !Number.isFinite(item))) {
-              throw new BadRequestException(`Field "${fieldPath}[${i}]" for ${toolName} must be a number`);
-            }
-            if (itemType === 'integer' && (typeof item !== 'number' || !Number.isInteger(item))) {
-              throw new BadRequestException(`Field "${fieldPath}[${i}]" for ${toolName} must be a whole number`);
-            }
-            if (itemType === 'boolean' && typeof item !== 'boolean') {
-              throw new BadRequestException(`Field "${fieldPath}[${i}]" for ${toolName} must be a boolean`);
-            }
-          }
-        } else if (itemType === 'object') {
-          for (let i = 0; i < value.length; i++) {
-            this.validateToolObjectSchema(toolName, value[i], itemSchema, `${fieldPath}[${i}]`, null);
-          }
-        }
-      }
-      if (propSchema.enum && typeof value === 'string' && !propSchema.enum.includes(value)) {
-        throw new BadRequestException(`Field "${fieldPath}" for ${toolName} must be one of: ${propSchema.enum.join(', ')}`);
-      }
-    }
+    validateFlowToolObjectSchema(toolName, obj, schema, pathPrefix, allowedExtras);
   }
 
   private validateToolInput(
@@ -4660,11 +4451,7 @@ ${triage.standingContext}`;
     args: Record<string, any>,
     options?: { allowExtraKeys?: readonly string[] },
   ): void {
-    const tool = getToolByName(toolName);
-    if (!tool) return;
-
-    const allowedExtras = options?.allowExtraKeys ? new Set(options.allowExtraKeys) : null;
-    this.validateToolObjectSchema(toolName, args, tool.parameters, '', allowedExtras);
+    validateFlowToolInput(toolName, args, options);
   }
 
   /**
@@ -9414,221 +9201,11 @@ ${triage.standingContext}`;
   }
 
   private describeToolCall(toolName: string, args: Record<string, any>): string {
-    switch (toolName) {
-      case 'crm_delete_contact':
-        return `Delete contact (ID: ${args.contactId})`;
-      case 'commerce_delete_invoice':
-        return `Delete invoice (ID: ${args.invoiceId})`;
-      case 'bookings_cancel_booking':
-        return `Cancel booking (ID: ${args.bookingId})`;
-      case 'bookings_add_to_waitlist':
-        return `Add contact ${args.contactId} to waitlist for service ${args.serviceId}`;
-      case 'bookings_offer_waitlist_slot':
-        return `Offer waitlist entry ${args.entryId} the slot ${args.startTime}`;
-      case 'bookings_cancel_waitlist_entry':
-        return `Cancel waitlist entry ${args.entryId}`;
-      case 'marketing_send_campaign':
-        return `Send email campaign (ID: ${args.campaignId}) to all eligible contacts`;
-      case 'social_publish_post':
-        return `Publish social media post (ID: ${args.postId}) to connected channels`;
-      case 'queue_campaign':
-        return `Queue campaign (ID: ${args.campaignId}) for sending at ${args.scheduledAt}`;
-      case 'send_message_with_approval':
-        return `Send ${args.channel} message to contact (ID: ${args.contactId})`;
-      case 'apply_storefront_recommendation':
-        return `Update storefront product (ID: ${args.productId})`;
-      case 'enable_flow_with_approval':
-        return `Enable automation playbook (ID: ${args.playbookId})`;
-      case 'update_status_with_confirmation':
-        return `Bulk-update ${args.ids?.length ?? 0} ${args.entityType}(s) to status "${args.newStatus}"`;
-      case 'create_followup_queue':
-        return `Create follow-up tasks for stale contacts (${args.staleDays ?? 14}+ days inactive)`;
-      case 'content_create_request':
-        return `Create content request: ${args.businessGoal}`;
-      case 'content_assign_request':
-        return `Assign content request ${args.requestId} to ${args.teamMemberIds?.length ?? 0} member(s)`;
-      case 'content_transition_status':
-        return `Transition content request ${args.requestId} to "${args.newStatus}"`;
-      case 'content_submit_for_review':
-        return `Submit content request ${args.requestId} for review`;
-      case 'content_upload_deliverables':
-        return `Upload ${args.fileIds?.length ?? 0} deliverable(s) to content request ${args.requestId}`;
-      case 'content_deliver_request':
-        return `Deliver content request ${args.requestId}`;
-      case 'call_create_task':
-        return `Schedule call to contact ${args.contactId}`;
-      case 'call_log_outcome':
-        return `Log call outcome: ${args.outcome}`;
-      case 'call_generate_script':
-        return `Generate call script for call ${args.callLogId}`;
-      case 'call_schedule_followup':
-        return `Schedule follow-up task from call ${args.callLogId}`;
-      case 'evidence_submit':
-        return `Submit ${args.evidenceType} evidence for ${args.linkedType} ${args.linkedId}`;
-      case 'evidence_verify':
-        return `Verify evidence ${args.evidenceId}`;
-      case 'approval_create_request':
-        return `Create ${args.requestType} approval request: ${args.title}`;
-      case 'approval_decide_step':
-        return `${args.decision === 'approve' ? 'Approve' : 'Reject'} approval request ${args.approvalRequestId}`;
-      case 'drive_create_folder':
-        return `Create Drive folder: ${args.name}`;
-      case 'drive_create_document':
-        return `Create Drive document: ${args.title}`;
-      case 'calendar_create_event':
-        return `Create calendar event: ${args.title}`;
-      case 'calendar_check_conflicts':
-        return `Check calendar conflicts for ${args.startAt} - ${args.endAt}`;
-      case 'time_start_timer':
-        return `Start timer: ${args.description}`;
-      case 'time_stop_timer':
-        return `Stop timer (ID: ${args.timeEntryId})`;
-      case 'time_log_entry':
-        return `Log time entry: ${args.description}`;
-      case 'helpdesk_create_ticket':
-        return `Create support ticket: ${args.title}`;
-      case 'helpdesk_update_ticket':
-        return `Update ticket ${args.ticketId} (${args.status ? `status → ${args.status}` : ''}${args.priority ? `priority → ${args.priority}` : ''})`;
-      case 'finance_view_receivables':
-        return 'View accounts receivable aging report';
-      case 'finance_customer_balance':
-        return `View customer balance (ID: ${args.contactId})`;
-      case 'finance_list_action_items':
-        return 'List finance action items';
-      case 'projects_update_task':
-        return args.assigneeId !== undefined
-          ? `Reassign project task ${args.taskId} to ${args.assigneeId || 'unassigned'}`
-          : `Update project task ${args.taskId}`;
-      case 'projects_delete_task':
-        return `Delete project task ${args.taskId}`;
-      case 'commerce_update_invoice':
-        return `Update invoice ${args.invoiceId}`;
-      case 'commerce_update_product':
-        return `Update product ${args.productId}`;
-      case 'commerce_send_invoice':
-        return `Send invoice ${args.invoiceId} to customer`;
-      case 'marketing_update_campaign':
-        return `Update campaign ${args.campaignId}`;
-      case 'social_update_post':
-        return `Update social post ${args.postId}`;
-      case 'structure_create_delegation_rule':
-        return `Create delegation rule: let position ${args.delegateId} act for ${args.delegatorId} on "${args.scope}" up to tier ${args.maxTier}`;
-      case 'structure_update_delegation_rule':
-        return `Update delegation rule ${args.ruleId}`;
-      default:
-        return `Execute ${toolName.replace(/_/g, ' ')}`;
-    }
+    return describeFlowToolCall(toolName, args);
   }
 
   private formatToolSuccess(toolName: string, result: any): string {
-    switch (toolName) {
-      case 'crm_create_contact':
-        return `Contact created: ${result?.contact?.firstName ?? ''} ${result?.contact?.lastName ?? ''}.`;
-      case 'commerce_create_invoice':
-        return `Invoice ${result?.invoiceNumber ?? ''} created.`;
-      case 'bookings_create_booking':
-        return `Booking confirmed for ${result?.contactName ?? 'contact'} (ID: ${result?.id ?? ''}).`;
-      case 'marketing_send_campaign':
-        return `Campaign sent successfully.`;
-      case 'social_publish_post':
-        return `Post published.`;
-      case 'bookings_cancel_booking':
-        return `Booking cancelled.`;
-      case 'bookings_add_to_waitlist':
-        return `Added ${result?.contactName ?? 'contact'} to the waitlist (entry ${result?.id ?? ''}).`;
-      case 'bookings_offer_waitlist_slot':
-        return `Offered slot to waitlist entry ${result?.entryId ?? ''} (booking ${result?.bookingId ?? ''}).`;
-      case 'bookings_cancel_waitlist_entry':
-        return `Waitlist entry ${result?.entryId ?? ''} cancelled.`;
-      case 'crm_delete_contact':
-        return `Contact deleted.`;
-      case 'create_task':
-        return `Task created: "${result?.title ?? ''}".`;
-      case 'create_followup_queue':
-        return `Created ${result?.created ?? 0} follow-up tasks.`;
-      case 'tag_contact':
-        return `Tags updated for contact.`;
-      case 'segment_contacts':
-        return `Segment "${result?.segmentName ?? ''}" matched ${result?.matchedCount ?? 0} contacts.`;
-      case 'queue_campaign':
-        return `Campaign queued for sending.`;
-      case 'send_message_with_approval':
-        return `Message queued for ${result?.contactName ?? 'contact'} via ${result?.channel ?? 'email'}.`;
-      case 'apply_storefront_recommendation':
-        return `Product updated: ${result?.fieldsUpdated?.join(', ') ?? 'fields'} changed.`;
-      case 'enable_flow_with_approval':
-        return `Playbook "${result?.name ?? ''}" enabled.`;
-      case 'update_status_with_confirmation':
-        return `Updated ${result?.updatedCount ?? 0} ${result?.entityType ?? 'entity'}(s) to "${result?.newStatus ?? ''}".`;
-      case 'content_create_request':
-        return `Content request created (ID: ${result?.id ?? ''}, status: ${result?.status ?? 'DRAFT'}).`;
-      case 'content_assign_request':
-        return `Content request assigned to ${result?.assignedTo?.length ?? 0} member(s).`;
-      case 'content_transition_status':
-        return `Content request status updated to "${result?.newStatus ?? ''}".`;
-      case 'content_submit_for_review':
-        return `Content request submitted for review.`;
-      case 'content_upload_deliverables':
-        return `${result?.uploaded ?? 0} deliverable(s) uploaded.`;
-      case 'content_deliver_request':
-        return `Content request delivered.`;
-      case 'call_create_task':
-        return `Call scheduled (ID: ${result?.id ?? ''}).`;
-      case 'call_log_outcome':
-        return `Call outcome logged: ${result?.outcome ?? ''}.`;
-      case 'call_generate_script':
-        return `Call script generated for call ${result?.callLogId ?? ''}.`;
-      case 'call_schedule_followup':
-        return `Follow-up task created: "${result?.title ?? ''}".`;
-      case 'evidence_submit':
-        return `Evidence submitted (ID: ${result?.id ?? ''}).`;
-      case 'evidence_verify':
-        return `Evidence verified.`;
-      case 'approval_create_request':
-        return `Approval request created (ID: ${result?.id ?? ''}, status: ${result?.status ?? ''}).`;
-      case 'approval_decide_step':
-        return `Approval ${result?.decision ?? ''}d. Request status: ${result?.newStatus ?? ''}.`;
-      case 'drive_create_folder':
-        return `Drive folder created: ${result?.name ?? ''}.`;
-      case 'drive_create_document':
-        return `Drive document created: ${result?.title ?? ''}.`;
-      case 'calendar_create_event':
-        return `Calendar event created: ${result?.title ?? ''}.`;
-      case 'calendar_check_conflicts':
-        return result?.hasConflict ? `Found ${result?.conflicts?.length ?? 0} conflict(s).` : 'No conflicts found.';
-      case 'time_start_timer':
-        return `Timer started (ID: ${result?.id ?? ''}).`;
-      case 'time_stop_timer':
-        return `Timer stopped. Duration: ${result?.durationMinutes ?? 0} minutes.`;
-      case 'time_log_entry':
-        return `Time entry logged: ${result?.durationMinutes ?? 0} minutes.`;
-      case 'helpdesk_create_ticket':
-        return `Support ticket created: ${result?.title ?? ''} (${result?.status ?? ''}).`;
-      case 'helpdesk_update_ticket':
-        return `Ticket updated. Status: ${result?.status ?? ''}.`;
-      case 'finance_view_receivables':
-        return `AR Report: $${result?.totalOutstanding ?? 0} outstanding. Current: $${result?.current ?? 0}, 1-30d: $${result?.overdue1_30 ?? 0}, 31-60d: $${result?.overdue31_60 ?? 0}, 61-90d: $${result?.overdue61_90 ?? 0}, 90d+: $${result?.overdue90plus ?? 0}.`;
-      case 'finance_customer_balance':
-        return `Customer balance: $${result?.outstanding ?? 0} outstanding ($${result?.totalInvoiced ?? 0} invoiced, $${result?.totalPaid ?? 0} paid).`;
-      case 'finance_list_action_items':
-        return `Found ${result?.total ?? 0} finance action item(s).`;
-      case 'projects_update_task':
-        return `Project task updated: ${result?.title ?? ''}.`;
-      case 'projects_delete_task':
-        return `Project task deleted.`;
-      case 'commerce_update_invoice':
-        return `Invoice updated. Status: ${result?.status ?? ''}.`;
-      case 'commerce_update_product':
-        return `Product updated: ${result?.fieldsUpdated?.join(', ') ?? 'fields'} changed.`;
-      case 'commerce_send_invoice':
-        return `Invoice sent. Status: ${result?.status ?? ''}.`;
-      case 'marketing_update_campaign':
-        return `Campaign updated: ${result?.name ?? ''}.`;
-      case 'social_update_post':
-        return `Social post updated. Status: ${result?.status ?? ''}.`;
-      default:
-        return 'Action completed.';
-    }
+    return formatFlowToolSuccess(toolName, result);
   }
 
   /**
