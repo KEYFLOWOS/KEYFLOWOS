@@ -791,6 +791,22 @@
    "payloadSha256": "08d83fc39fef690843e77db06e0d68a2c0af9c93db7cd52d87b9e838ce75e3d7",
    "certifiedBy": "CL-LEAN-20261214-A190-r1.json",
    "claim": "no v1 upload is filed against a contact, booking or document (v1 uploads include an expense receipt, a payment's evidence, a product image, the business logo, a"
+  },
+  {
+   "id": "13-1111.00",
+   "payload": "LEAN-13-1111.00-L048r2.json",
+   "payloadSha256": "50872087a3a06b2997517e4a5d9be06c5c628688498650b3366f69d8abd0729b",
+   "certifiedBy": "CL-LEAN-20261212-A063-r1.json",
+   "claim": "v1 uploads include ... a product image (product-detail-panel.tsx:457) ...: found by the coordinator sweep, not by the original detector",
+   "addedBy": "coordinator 2026-12-16 from sweep /home/claude/out/corr-C005/review/SWEEP-image-claims.json (reviewer-sonnet-C005); the original detector regex missed this phrasing"
+  },
+  {
+   "id": "31-9094.00",
+   "payload": "LEAN-31-9094.00-L048r2.json",
+   "payloadSha256": "ed451ed68cd40da98d9c5d9e09ecb68e2470d0d120e543237a58a52708ec0584",
+   "certifiedBy": "CL-LEAN-20261212-A063-r1.json",
+   "claim": "v1 uploads include ... a product image (product-detail-panel.tsx:457) ...: found by the coordinator sweep, not by the original detector",
+   "addedBy": "coordinator 2026-12-16 from sweep /home/claude/out/corr-C005/review/SWEEP-image-claims.json (reviewer-sonnet-C005); the original detector regex missed this phrasing"
   }
  ],
  "toCheck": [
@@ -851,5 +867,15 @@
  ],
  "droppedAsNegated": [
   "47-4091.00"
+ ],
+ "additions": [
+  {
+   "timestampUtc": "2026-12-16T13:05:00Z",
+   "ids": [
+    "13-1111.00",
+    "31-9094.00"
+   ],
+   "reason": "missed by detector; same LC-D61 error (product image listed among v1 uploads)"
+  }
  ]
 }
