@@ -1,0 +1,32 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L239",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-33-3011.00-L239r2-reviewer-sonnet-L239.json",
+    "sha256": "ad0f797566be518d054e21c37813a6c6f53314020c4eadcd9fe4e6ba55f7af8e",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-33-3011.00-L239r3.json",
+    "sha256": "6cacb6ffc3ad2276299676f861a2b3b666576d06462d5cd09685af9e5eedeea8"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "bb38254d5295110ae3ce457412d1e72ba27ccf08a584f2c213302102941a97a7"
+  },
+  "result": "PASS",
+  "checked": "33-3011.00 r3 delta recheck of the three r2 holds. payload sha256 matches the coordinator's. lean_check LEAN_OK and lane_check LANE_OK; cite resolver 0 bad; productGaps statuses and coreDuties identical to r2 (no rating change). Held siblings now named on the rows they match: L028r2 2234 and 2226 and L054 7222 on 2091 and 2094 (2234 and 7222), L042 2315 on 21198, L087r2 21305 and L035r2 4474 on 2095. The 19 new notComparable entries were each checked by script against the certified payloads (status and O*NET duty text match) and each reason read against the sibling's own certified text: all 19 are true (words-only matches such as records of orders, auditors, prescriptions, shipments, housekeeping, exhibit structures, law-office direction, judges' schedules, and court-proceedings rows that are attending or reporting, not a docket). My own search by duty meaning (/home/user/work/lean-L239/review/sibsearch.py at 0.22 and 0.15 over the 473 certified payloads rebuilt from the 251 ledgers, plus regexes for order, removal, patrol, tickets, directions, emergencies, escort, arrest, evidence) finds no comparable certified partial unnamed.",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "firstCertified 2026-12-12 on L167c1 18616 and L160c1 19053 where my read of the first ledger timestamp is 2026-12-13; accepted practice on L236r2 and L238r2.",
+      "fix": "Optional."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: ACCEPT, unchanged from r1 (followups.json sha bb38254d, unchanged by the author): no new row; the STUDENT-RECORD and PUBLIC-BODY-SCOPE amendments are not already drafted (no syllab or weighted-assessment hit in 1,039 FU entries; 0 WORK-LEDGER hits on origin/main d51698b7e0); every FU id named exists.",
+      "fix": "None."
+    }
+  ]
+}

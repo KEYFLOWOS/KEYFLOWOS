@@ -1,0 +1,67 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L240",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-13-2022.00-L240.json",
+    "sha256": "8f14856c8f911e4c304f780174314e6ac009bd1aaa88e12d1f0d6929f52ea781"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "e0ce40318d3720efa4e3055a75b008e17d7bc8fa2a608330f2aa38b9d0223e8b"
+  },
+  "result": "HOLD",
+  "checked": "13-2022.00 Appraisers of Personal and Business Property. lean_check LEAN_OK against O*NET 31.0. O*NET by script, zero mismatches: 14 tasks (13 Core, 1 Supplemental) at task_statements.csv:1906-1919, ratings rows 16526-16651, 19 software rows 5096-5114 (hot 8, in-demand 0), occupation_data.csv:95, no emerging_tasks row; all 14 'above N' ranks, texts, types, importances. 103 unique cites resolved at d51698b7e0 and the key ones read (documents.controller.ts:21 operations-write gate; quote.created/sent/accepted emitters commerce.service.ts:3462/1475/2490; flow bridge /^quote\\./ pattern; Staff preset team/page.tsx:113-126; upload allow-list and 10 MB cap; calendar dialog fields; document email to member; Gmail sendEmail; policy limits). Term-search counts re-run on 3,289 files: apprais 20 lines/4 files, valuations? 12/4, comparables? 7/4, other terms 0, all reproduced; onboarding matcher replay holds. All 86 siblingRegistry labels resolve to the certified map with matching status, ledger and duty. Reverse and forward sibling sweep over 7,803 certified rows (the author's 7,695 plus 108 from A261) for partial/covered rows of a comparable duty under each missing row. roleAccess: document-generator roles hold operations write; ownedEvents 'quote.' has real emitters; approval levels right. Licensing and ttNote name no body or law and say unchecked. No real-person example, no 'regulated' claim. Absolute-word sentences (116 unique, all sampled well over 15) read against the pin.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "siblingCheck for row 21540 (Inspect personal or business property, missing) omits comparable certified partial rows about inspecting equipment, facilities, stock or buildings (about 32 to 41 by my sweep; the author's pattern covered only property and merchandise words). Closest unnamed: L054 7221 (11-9141.00) 'Inspect grounds, facilities, and equipment routinely to determine necessity of repairs'; L044 21405 (11-9072.00) 'Inspect equipment ... to detect wear and damage'; L029 23704 (53-1044.00) and C015 8599 (53-1043.00) 'Inspect materials, stock, vehicles, equipment, or facilities'; C001 21379 (11-9013.00); C013 17787 (47-4099.03); C010 9519 (37-1011.00); L017 5125 (39-3091.00).",
+      "fix": "Add the exact count by script and name the closest with a true reason (those partials rest on a maintenance or inspection log kept as the duty or on a booking; this row is a physical act of examining client property), or re-pattern the sweep to include equipment/facilities/stock and name the omitted ones."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21539 (Forecast the value of property, missing) does not name comparable certified partials: L026 9700 (41-9031.00) 'Maintain sales forecasting reports'; L046 11375 (43-5061.00); C010 9523 (37-1011.00) 'Forecast necessary levels of staffing and stock'; C001 8856 (11-3031.01) financial position forecasts.",
+      "fix": "Name them with a reason (those partials rest on a report or record the product keeps; this task is a judgement of future value) or give count and closest."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21546 (Verify matches legal descriptions or certifications, missing) leaves unnamed certified verification partials: L017 5128 (39-3091.00) verify tickets; L020 5108 (39-3031.00) verify credentials of patrons; L022 2552 (43-3071.00); L028 2224 (35-3011.00) and C009 2275 (35-3031.00) check identification. The row names L020r2 17614 and 5097 of the same kind, so the omission is inconsistent.",
+      "fix": "Name these with the same reason given for 17614 and 5097."
+    },
+    {
+      "severity": "hold",
+      "text": "scopeStatement says 'apprais' appears '16 lines in apps/server/src/modules/key-cortex/key-cortex-salience.service.ts'. Run by the stated method (case-insensitive, no letter or digit before it) the file has 17 matching lines (18 without the boundary). The stated total of 20 is right (1+17+1+1) but the parts as written sum to 19, so the sub-count is not reproducible by script.",
+      "fix": "Change 16 to 17."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 21542 (Recommend loan amounts based on collateral value, missing): L180 1251 (13-2041.00) 'Prepare reports that include the degree of risk involved in extending credit or lending money' is a partial and is unnamed (L180r2 1254 is named). Marginal comparability.",
+      "fix": "Name it or state why it is not comparable."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 21548, 21538, 21541 and 21547 say a case-insensitive search of document-taxonomy.ts for 'apprais' or 'valuation' finds no line. Literal substring search finds lines 242 and 277 ('evaluation' in Performance Review and Vendor Evaluation). The claim holds only under the scopeStatement's no-letter-before boundary, which these rows do not repeat.",
+      "fix": "Add 'with no letter or digit before it' to the row wording."
+    },
+    {
+      "severity": "minor",
+      "text": "Rating consistency: the nearest real-estate sibling LEAN-13-2023.00-L085c1 rates 'Inspect properties' (21556) and 'Testify ... real estate' (21574, similarity 0.54 to 21544) partial on a booking or calendar event plus contact plus invoice. This dossier rates the equivalent acts (21540, 21544) missing under the rating rule and names those siblings with the generic rule reason. The rating rule supports missing and most testify rows in the corpus are missing, so no hold, but the generic reason does not say why L085c1 differs.",
+      "fix": "Give 21540 and 21544 a specific sentence on the L085c1 rows."
+    },
+    {
+      "severity": "minor",
+      "text": "batchStatus names ledgers up to A260; A261 now exists (4 occupations: 29-1129.02, 47-2044.00, 11-9161.00, 33-1021.00). Acceptable as pinned to ab0b7406c3; L235 2854 (47-2044.00) is the only A261 row near this dossier and is marginal.",
+      "fix": "None required."
+    },
+    {
+      "severity": "info",
+      "text": "Partials 21548, 21538, 21541, 21547, 21536, 21545 rest on record-keeping halves and match L085c1 21550 (partial) for the report row. Not inflated. Rows 21535, 21537, 21543, 21544 had no unnamed comparable partial by my sweep.",
+      "fix": "None."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-ups ACCEPT: no new FU rows; two amendments. Checked all 14 distinct FU ids named exist with the cited amendment batches (COLLECTION-REGISTER, DELIVERABLE-REVISION, DONATIONS, EQUIPMENT-REGISTER, INDUSTRY-MATCH-SUBSTRING, INTERACTION-LOG, ITEM-VALUATION, MAINTENANCE-PLAN, METER-READINGS, PROOF-APPROVAL, PROPERTY-LISTING, RECORD-FILING, SOFTWARE-DEFECT-LOG, WORK-ASSIGNMENT); task ids and importances in the amendment text match O*NET. FU-ATLAS-ITEM-VALUATION (L057) amendment: its four points are new against L057 rows[0], L085 (real property) and L094 (jewellery certificate field); 'liquidation|forced sale|fair market|replacement value' has 0 hits across 1,048 FU objects and the WORK-LEDGER at d51698b7e0 (106 in flight, 361 follow-ups, 171 owner queue) has no apprais/valuation duplicate. VERDICT: ACCEPT.",
+      "fix": "None."
+    }
+  ]
+}

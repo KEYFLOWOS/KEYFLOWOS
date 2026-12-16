@@ -1,0 +1,37 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L240",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-13-2022.00-L240-reviewer-sonnet-L240.json",
+    "sha256": "c1dafae7117190472d03b5a78081401d6934c76c22586b7a4b65e92692b0028d",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-13-2022.00-L240r2.json",
+    "sha256": "7de7856172a6fad27930dfc0a3715b8996dafb9621d17f8f4c37b74b77c46ff5"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "e0ce40318d3720efa4e3055a75b008e17d7bc8fa2a608330f2aa38b9d0223e8b"
+  },
+  "result": "PASS",
+  "checked": "Delta recheck of 13-2022.00 r2 against my r1 HOLD. lean_check printed LEAN_OK and lane_check printed LANE_OK on r2 (lane_check was not run by me at r1). Every r1 hold resolved and verified by id in the r2 siblingCheck of the named row: 21540 (48 siblings now named, widened to equipment, facilities, stock, vehicles), 21539 (18), 21546 (15), 21542 (L180 1251 named), the 'apprais' count corrected to 17, and the document-taxonomy rows now say 'with no letter or digit before it' and name lines 242 and 277. Re-ran my sweeps on r2: sibsearch.py at 0.15 over my 7,803-row snapshot reports TOTAL unnamed candidates 0; sibcheck.py floor reports 0 unnamed comparable partial/covered rows; regchk over every siblingRegistry label (r2 has 158 labels, all used, none unresolved, status/ledger/duty/basis match the certified map). No statuses changed (r2 changes list says so; counts 0 covered, 6 partial 8 missing). O*NET unchanged and lean_check re-passes. salience count: 17 lines by my re-run (18 without the boundary), total 20; scopeStatement now reads 17. Followups unchanged, hash e0ce4031... same as r1; ACCEPT stands.",
+  "findings": [
+    {
+      "severity": "info",
+      "text": "All r1 hold findings resolved; the r1 minors (row 21691 list form, 21540/21544 specific L085c1 reasons, document-taxonomy boundary wording, A261 pin) are also addressed in the r2 changes list.",
+      "fix": "None."
+    },
+    {
+      "severity": "note",
+      "text": "Broader keyword sweeps I ran at r1 (calculate, inspect, identify/diagnose) still show loosely related partials on rows such as 21535/21543 and the designer problem-solving rows; these are different duties and the similarity search at 0.15 finds none unnamed, so no finding.",
+      "fix": "None."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-ups ACCEPT: FU-ATLAS-ITEM-VALUATION and FU-ATLAS-MAINTENANCE-PLAN amendments unchanged and additive; all 14 FU ids exist.",
+      "fix": "None."
+    }
+  ]
+}

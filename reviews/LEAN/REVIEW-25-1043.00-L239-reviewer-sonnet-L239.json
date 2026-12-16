@@ -1,0 +1,67 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L239",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-25-1043.00-L239.json",
+    "sha256": "31ac4c35bf070b100ad3912c1b691204be94a0cef909716dd725294baa30ea8a"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "bb38254d5295110ae3ce457412d1e72ba27ccf08a584f2c213302102941a97a7"
+  },
+  "result": "HOLD",
+  "checked": "25-1043.00 Forestry and Conservation Science Teachers, Postsecondary. sha256 of all three payloads matches the brief. lean_check (pinned O*NET 31.0) LEAN_OK and lane_check LANE_OK. O*NET re-verified by my own script against the pinned CSVs: 25 tasks (21 Core, 4 Supplemental) at task_statements.csv:6035-6059 with text, type, importance and row refs exact; 225 rating rows 52571-52795; 35 software rows 19084-19118 (hot 18, in-demand 0); occupation_data.csv:307; every 'above N' rank recomputed and exact. Status counts: 0 covered, 8 partial (5829, 5830, 5826, 5836, 5837, 20067, 5842, 5834), 17 missing, matching the author. All 255 path:line cite occurrences resolve at KEYFLOWOS d51698b7e0 (= origin/main). Product claims spot-checked true at the pin: documents.controller.ts:21 HiddenModuleWrites legal and operations, Outputs tab at profile/page.tsx:74 and documents-tab.tsx:287-296 under settings read (nav-config.ts:279), document status select and txt download, approval and email to one member only (documents.service.ts:491-524, 779-834), taxonomy has Proposal Template and Incident Report Template and no syllabus, course, handout, grant, exam, curriculum, lesson, training or bibliography term, reminder email 23-25h needing Gmail and bookingReminderMins above 0, booking availability and overlap logic, booking form requires staff, no recurrence in bookings or CalendarEvent, Staff preset (bookings write; settings, team, ai none; connect none), plan limits, custom-field types and unique (contactId, definitionId), BookingStatus six values, Asset Registry (EQUIPMENT, 30-day reminder, content write), nine approval types. roleAccess gives the generator user operations write and settings read; ownedEvents [] is right (no training./course. emitter; flow-router.service.ts:35-36 only reads those prefixes); no upload-list claim; no in-progress/in-review claim about a certified batch; no named law, regulator or licence (T&T lines are UNVERIFIED and name none); no absolute word I could not confirm at the pin. Sibling check: ran /home/claude/shared/sibcheck.py (0 flagged at 0.30) and my own per-row regex search of the 473 certified occupations (7,803 rows) in the ledgers on origin/atlas-coordination 219c5e7256; the regex search finds the unnamed comparable partials listed in the findings. No LANE_PROBLEMS.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 5839 (committee service, missing) says no certified row of a comparable duty is rated differently. That is false: L068 row 5238 'Participate in faculty and college committee activities' (11-9033.00) is certified partial and is not named.",
+      "fix": "Name L068 5238 with its true reason (read from its certified text) and correct the 'no certified row ... rated differently' sentence; then re-run the sibling check for committee and board duties."
+    },
+    {
+      "severity": "hold",
+      "text": "Teaching rows 5824, 5832 and 20067 (classes, workshops, field instruction) name only L091c1 21140 and L068 5239. Certified partial rows of the same duty are unnamed: L098 18955 'Teach courses or seminars', L056 21273 'Conduct classes to teach procedures', L051c2 1732 'Conduct classes or demonstrations', L073 18587 (plan and lead professional development), 27-2042.00 22586 (teach music), 27-1013.00 20995 (teach artistic techniques), L075r2 20120, L100 17436, L115r2 18352. For 5832 the facilitate-meetings partials L058 16156 and L066r2 21480 are also unnamed.",
+      "fix": "Name each omitted partial with a true reason (why a class taught here is missing while theirs is partial, or re-rate), reading the reason from the sibling's own payload text. Same standard on which L237 was held for teaching rows."
+    },
+    {
+      "severity": "hold",
+      "text": "Rows 5833 and 5827 (supervise or train students or interns, missing) omit certified partials L102r2 4138 'Supervise or train other cardiology technologists or students' and L116r2 18485 'Supervise other counselors ... or graduate students'. The author's search limited the gap between the verb and 'students' to 40 characters and missed both.",
+      "fix": "Name L102r2 4138 and L116r2 18485 with their reasons, or re-rate."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 5828 (develop curricula and course schedules, missing) omits certified partials L045 18759 (create lesson plans), L073 5234 (course schedules and descriptions), L068 5245 (course schedules), L078r2 18464, L115r2 18352 and L042 20137. Row 5825 (observe students and record data to assess progress) omits L220r2 22468 'Observe students' performance, and record relevant data to assess progress' (25-9042.00, partial).",
+      "fix": "Name each with a true reason or re-rate; for 5825 the L220r2 row is nearly the same sentence and needs an explicit, correct reason."
+    },
+    {
+      "severity": "hold",
+      "text": "Rows 5841, 5831 and 5838 each have unnamed comparable certified partials: 5841 L068 5243, L068 5242, 18594 and L073 5221; 5831 L179r2 23991 and 5631 and L073 5212; 5838 L036 20174 and L057r2 977 (marginal). The siblingCheck for these rows is therefore incomplete.",
+      "fix": "Name them with true reasons, or write the reason the comparable row differs where the author judges them not comparable; re-run the script check."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 5837 sends equipment to the Asset Registry, which needs content write (HiddenModuleWrites('assets','content')); the Lecturer roleAccess has no content write, so that role cannot use the path the row cites.",
+      "fix": "Say the path needs content write, or give the role content write."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 5842 (bibliographies, partial) while L220r2 row 22473 (lesson materials and teaching aids, missing, closest teaching dossier, states the rating rule) names bibliographies and is missing. Disclosed but with a thin reason. Partial on written material the generator drafts is consistent with L189 20475, L174 322, L122 22897, L169 1654, L212 6943.",
+      "fix": "Add one sentence on why syllabi, handouts and bibliographies are partial here and L220r2's materials missing."
+    },
+    {
+      "severity": "minor",
+      "text": "The generic reason 'firstCertified 2026-12-12 ... rated before the rating rule' is attached to 15 siblings whose current payload states the rule, and several firstCertified dates are wrong (L116c1, L167c1, L168c1, L169c1, L163c1, L160c1 first certified 2026-12-13). Accepted on L236r2 and L238r2, so not a hold.",
+      "fix": "Optional: use the sibling's own date and reason."
+    },
+    {
+      "severity": "minor",
+      "text": "batchStatus names ledgers to A260; A261 now exists on origin/atlas-coordination.",
+      "fix": "Optional: say 'as pinned to ab0b7406c3'."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: ACCEPT. followups.json declares no new row and two amendments. (1) FU-ATLAS-STUDENT-RECORD: syllabus, reading list and assignment/exam due dates against a course, and weighted assessment components with a mark per student and component and a computed course grade. A script scan of every FU entry in lean-L*/followups*.json (1,039 entries, 216 ids) finds no 'syllab' hit and no weighted-assessment hit; the L068 part (4) holds only a mark or grade per student and course, L220 holds assistant-entered results, so the amendment is new. (2) FU-ATLAS-PUBLIC-BODY-SCOPE: (a) a court's own security, order and juries is not in the L139 bench amendment (judges, sentences, warrants) or the L105/L134/L222 amendments; (b) public universities' teaching sits beside L179 (guidance of public colleges and universities) and L167 (research), a different activity. WORK-LEDGER.json on origin/main d51698b7e0: 0 hits for bailiff, courthouse, jury, docket, lecturer, syllab, universit, student, grade book, office hours, grant proposal, reading list, court. Every FU- id named in the two dossiers and followups.json exists in the draft index. Minor: (b) leans on the same owner question L179 already asks for public colleges and universities; fine as an amendment.",
+      "fix": "None."
+    }
+  ]
+}

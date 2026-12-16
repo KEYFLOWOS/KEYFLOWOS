@@ -1,0 +1,42 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L239",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-25-1043.00-L239-reviewer-sonnet-L239.json",
+    "sha256": "dc36fc3bf8ccc36c0b9219a8a7bf92a122a11685e84fd7f04a3b5d5fe966634c",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-25-1043.00-L239r2.json",
+    "sha256": "3dc8a6a255041fd0de108cdf466d49614ca9d9870f52e48e7907c8a0d39c0d82"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "bb38254d5295110ae3ce457412d1e72ba27ccf08a584f2c213302102941a97a7"
+  },
+  "result": "PASS",
+  "checked": "25-1043.00 r2 delta recheck of the five r1 holds. payload sha256 matches the coordinator's. lean_check (pinned O*NET 31.0) LEAN_OK and lane_check LANE_OK on the r2 file. Cite resolver at KEYFLOWOS d51698b7e0: all cites resolve (284 occurrences, 0 bad). productGaps statuses and coreDuties identical to r1 (no rating change). Double-comma typo count 0. batchStatus now says r1 batches as pinned to ab0b7406c3 and the search rerun through A261. All r1 omissions are now named with reasons: row 5839 names L068 5238 and the false 'no comparable row rated differently' sentence is gone; 5824 names L079 22586, L093 20995, L091 21140, L051c2 1732, L098 18955, L056 21273, L073 18587, L075 20120, L100 17436, L115 18352; 5832 names L058 16156 and L066 21480; 5833 and 5827 name L102 4138 and L116 18485 (L098r2 18549 also named); 5828 names L045 18759, L073 5234, L068 5245, L078 18464, L042r2 20137, L115 18352; 5825 names L220r2 22468; 5841 names L068 5243, 5242, 18594 and L073 5221; 5831 names L179 23991, 5631, L073 5212 and L068/L189 rows; 5838 names L036 20174 and L057r2 977. Tool: /home/user/work/lean-L239/review/sibsearch.py (IDF similarity at 0.22 and 0.15, plus same Task ID) over the 473 current certified payloads (7,803 rows) rebuilt by me from the 251 CL-LEAN and AG-LEAN ledgers on origin/atlas-coordination (head 7ff431f48a); plus my own regex search by duty meaning over every row. Re-ran on all 25 rows at unnamed-candidate level: 0 at 0.22, and every row of the 0.15 output and my duty-meaning regexes for each of the 25 duties (research, literature, grading, supervision, curricula, advising, committees, administration, consulting, events, review) found no comparable certified partial left unnamed. Reasons: I checked all 566 named or not-comparable sibling entries against the certified payloads by script (status, O*NET duty text and the quoted basis all match; 2 only differ in batch label, L103c1 row 2374 is now carried by AG-SWEEP-01) and read 30 randomly drawn reasons against the sibling's own certified text (seed 7): each basis is the opening clause of the sibling's text and supports the stated difference. Minor fixes checked: 5837 now says the Asset Registry needs content write which the Lecturer role lacks; 5842 now has the sentence on L220r2 rows 22473 and 22474; double commas gone (0).",
+  "findings": [
+    {
+      "severity": "minor",
+      "text": "Row 20067 (partial, compound: workshops plus educational materials) names 10 missing siblings but not the certified missing rows L226 209 (19-1032.00 'Conduct public educational programs on forest care and conservation'), L170 23011 (33-2021.00 'Teach public education programs on fire safety'), L142 9217 (21-1091.00 'Develop and present health education and promotion programs ... workshops') and L128r2 20867 (19-1031.03 'Develop environmental educational programs and curricula for schools'). The brief's hold is on unnamed partials; these are missing, so this is a note, but L226 209 is the closest forestry sibling and already states why it differs from a partial sibling.",
+      "fix": "Name L226 209, L142 9217, L170 23011 and L128r2 20867 with the same reason as the ten already named (the row is partial on the materials half only)."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 5836 (office hours, partial) says no comparable sibling differs; L192 20110 (27-2022.00 'Teach instructional courses and advise students', missing) is the nearest and is not named.",
+      "fix": "Name it with a reason (it teaches courses and has no schedule duty) or leave as is."
+    },
+    {
+      "severity": "minor",
+      "text": "firstCertified on 13 siblings is 2026-12-12 where the first ledger timestamp I read is 2026-12-13 (L103c1 2374, L171c1 17206, L168c1 18519, L169c1 1654 and 18642, L163c1 7946 and 7856, L154c1 17496, L167c1 1498 and 18323). It may be the ledger filename date; not a hold, as accepted on L236r2 and L238r2.",
+      "fix": "Optional: state which date firstCertified uses."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: ACCEPT, unchanged from r1 (followups.json sha bb38254d, unchanged by the author): no new row; the STUDENT-RECORD and PUBLIC-BODY-SCOPE amendments are not already drafted (no syllab or weighted-assessment hit in 1,039 FU entries; 0 WORK-LEDGER hits on origin/main d51698b7e0); every FU id named exists.",
+      "fix": "None."
+    }
+  ]
+}

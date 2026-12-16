@@ -1,0 +1,62 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L239",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-33-3011.00-L239.json",
+    "sha256": "aaae1abedb7cb40b4c9b5b992d0586290a9098aa5a1682eac7aeb955c1622b2b"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "bb38254d5295110ae3ce457412d1e72ba27ccf08a584f2c213302102941a97a7"
+  },
+  "result": "HOLD",
+  "checked": "33-3011.00 Bailiffs. sha256 of all three payloads matches the brief. lean_check (pinned O*NET 31.0) LEAN_OK and lane_check LANE_OK. O*NET re-verified by my own script: 15 tasks (13 Core, 2 Supplemental) at task_statements.csv rows 10553-10567, text, type, importance and refs exact; 135 rating rows 92000-92134; 17 software rows 24815-24831 (hot 8, in-demand 1); occupation_data.csv:537; ranks exact. Status counts: 0 covered, 1 partial (20128 docket on calendar events), 14 missing, matching the author. All 114 cite occurrences resolve at KEYFLOWOS d51698b7e0 (= origin/main). Product claims spot-checked true at the pin: Staff preset and role levels, calendar create dialog fields and 'Mark done' (event-drawer.tsx:302-306), calendar_event.actions_suggested emitter, Bookings Schedule staff filter (bookings/page.tsx:196-221), booking status and Complete button, no recurrence, onboarding matcher fallback for 'court' and 'bailiff', Asset Registry. ownedEvents [] is right (no emitter under the prefixes); no upload-list claim; no in-progress/in-review claim about a certified batch; no named law, regulator or licence ('sheriff's office' is O*NET task 2095 text, not a claimed body; T&T lines UNVERIFIED and name none); every absolute word checked at the pin. Sibling check: sibcheck.py (0 flagged at 0.30) and my own per-row regex search of the 473 certified occupations on origin/atlas-coordination 219c5e7256; it finds the unnamed partials in the findings. No LANE_PROBLEMS.",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Security and order rows 20124, 2091, 2092 and 2094 (missing) have unnamed comparable certified partials: L042 6976 'Make regular rounds to ensure that residents and areas are safe and secure', L042 2319 'Act as part of the security team', L056 21276 'Monitor the facility to ensure it remains safe, secure', L005 699 'Watch for ... security risks', L017 5118 'Monitor activities ... arrange for the removal of unruly patrons' (named on none of 2091 and 20124), L017 23142 (named on 2094 but not 2091), L035 4472, L087r2 21302, L019 7186 (remove suspected cheaters), L059r2 15790 and 15805.",
+      "fix": "Name each omitted partial on the row it matches with a true reason read from the sibling's certified text, or re-rate; then re-run the script check."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 2098 (stop people entering) names only L020r2 5102 but omits certified partials L014 2775 'Greet visitors ... determine whether they should be given access', L017 5128 'verify tickets before admitting patrons' and L020r2 5097 'examine tickets or passes'. Row 20123 (screening entrants) omits the ticket-check partials L020r2 5097 and L017 5128.",
+      "fix": "Name them with true reasons, or re-rate; correct any 'no comparable row differs' wording on these rows."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21198 (give directions or information to the public, missing) omits L013 2791 'Greet visitors or callers and handle their inquiries or direct them to the appropriate persons' (43-6014.00, partial), and L033 23285, L055 11315, L028 21072 and L042 2318.",
+      "fix": "Name L013 2791 at least, with a true reason, and check the others."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 20125 names a long sibling list and the claim 'all but four first certified 12-12' is roughly right, but for L133c1 19230, L112c1 4238 and L107c1 11168 the payload now states the rating rule yet the row is partial, so the generic 'before the rule' reason does not hold for them.",
+      "fix": "Give those three their own reason."
+    },
+    {
+      "severity": "minor",
+      "text": "Typo 'a physical act,, missing' (double comma) in rows 20123, 20127, 2091, 20124, 2092, 20125, 2098, 20126, 2093.",
+      "fix": "Remove the extra comma."
+    },
+    {
+      "severity": "minor",
+      "text": "Generic 'firstCertified 2026-12-12 ... before the rating rule' reason used on 9 siblings whose current payload states the rule; accepted practice on L236r2 and L238r2.",
+      "fix": "Optional: use the sibling's own reason."
+    },
+    {
+      "severity": "minor",
+      "text": "batchStatus names ledgers to A260; A261 now exists on origin/atlas-coordination.",
+      "fix": "Optional: say 'as pinned to ab0b7406c3'."
+    },
+    {
+      "severity": "note",
+      "text": "Rows 20127, 2093, 21197 and 20126 (escort, custody, arrest, evidence): I found no unnamed comparable certified partial; they stand.",
+      "fix": "None."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: ACCEPT. followups.json declares no new row and two amendments. (1) FU-ATLAS-STUDENT-RECORD: syllabus, reading list and assignment/exam due dates against a course, and weighted assessment components with a mark per student and component and a computed course grade. A script scan of every FU entry in lean-L*/followups*.json (1,039 entries, 216 ids) finds no 'syllab' hit and no weighted-assessment hit; the L068 part (4) holds only a mark or grade per student and course, L220 holds assistant-entered results, so the amendment is new. (2) FU-ATLAS-PUBLIC-BODY-SCOPE: (a) a court's own security, order and juries is not in the L139 bench amendment (judges, sentences, warrants) or the L105/L134/L222 amendments; (b) public universities' teaching sits beside L179 (guidance of public colleges and universities) and L167 (research), a different activity. WORK-LEDGER.json on origin/main d51698b7e0: 0 hits for bailiff, courthouse, jury, docket, lecturer, syllab, universit, student, grade book, office hours, grant proposal, reading list, court. Every FU- id named in the two dossiers and followups.json exists in the draft index. Minor: (b) leans on the same owner question L179 already asks for public colleges and universities; fine as an amendment.",
+      "fix": "None."
+    }
+  ]
+}

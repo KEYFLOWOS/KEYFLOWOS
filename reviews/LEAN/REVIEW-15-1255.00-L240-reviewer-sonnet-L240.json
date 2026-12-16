@@ -1,0 +1,72 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L240",
+  "reviewerModel": "claude-sonnet-5-5",
+  "payload": {
+    "file": "LEAN-15-1255.00-L240.json",
+    "sha256": "7df2d22550f5628acbf5d71a280918addb36d592fa0eea529fc2c731a234c8c0"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "e0ce40318d3720efa4e3055a75b008e17d7bc8fa2a608330f2aa38b9d0223e8b"
+  },
+  "result": "HOLD",
+  "checked": "15-1255.00 Web and Digital Interface Designers. lean_check LEAN_OK against O*NET 31.0. O*NET by script, zero mismatches: 30 tasks (22 Core, 8 Supplemental) at task_statements.csv:2543-2572, ratings rows 21593-21862, 236 software rows 9988-10223 (hot 115, in-demand 12), occupation_data.csv:127, emerging_tasks.csv:42 holds the one New task; all 30 'above N' ranks. 138 unique cites resolved at d51698b7e0; read key ones: Presence 'Edit pages' link to the Website pages builder with the builder in V1_HIDDEN_MODULES (v1-modules.ts:374-402), correctly treated as hidden and not counted in row 21692; the 'under More only when its dormant flag is on or the business already used the module (use-app-layout.ts:218-226)' conditional is present on every deferred-module mention (Projects, Content operations, Flows, Helpdesk, SEO), no unconditional 'reachable under More'; sitemap.ts; document-taxonomy slugs 219, 224, 228, 287; documents.controller.ts:21; Gmail sendEmail. Term-search counts (wireframes, mock-ups, storyboards, broken links all 0; mood boards 2 lines/2 files; site maps 6/2; accessibility 5/3) reproduced. All 260 siblingRegistry labels resolve to the certified map with matching status. Sibling sweep over 7,803 certified rows for differing comparable duties per missing row; reverse check of partials 21711 (22 of 28 comparable rows partial), 21693, 21713, 21698, 21710, 21707, 21700 against L230r5 14648/14649/14642/14638/14640/14652 and L234r2 21669. Row 21691 'none found' claim holds in substance (no comparable certified prototype/model partial). roleAccess: document-generator roles hold operations write. Licensing and ttNote name no law, standard or body. Absolute-word sentences read (116 unique across dossiers).",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Row 21705 (Perform or direct Web site updates, missing) names only two non-comparable rows (L066c2 21323, L056 13257) and omits the closest certified partial: L088c1 23951 (27-3031.00) 'Post and update content on the company's Web site and social media outlets' (named only on 21692). Also unnamed: L049 18908 (13-1131.00) 'Design or produce materials such as ... Web sites'.",
+      "fix": "Name 23951 and 18908 on 21705 with a true reason (those partials rest on a content post or record kept; this task is updating the client's site code or content, outside KEYFLOW)."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21686 (Collaborate with web development professionals, missing) omits L218r2 16193 (13-1161.01) 'Collaborate with Web, multimedia, or art design staffs to create multimedia Web sites', a certified partial, absent from its label list.",
+      "fix": "Name it with a reason."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21712 (Select programming languages, design tools, or applications, missing) omits L218r2 16175 (13-1161.01) 'Identify, evaluate, or procure hardware or software' (named only on 21685) and L196c1 1292 (15-1232.00) 'Prepare evaluations of software or hardware, and recommend improvements or upgrades', both partial.",
+      "fix": "Name both with a reason."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21692 (Design, build or maintain Web sites, missing) omits comparable partials: L185c1 15977 (13-1199.05) 'Create marketing or outreach media, such as brochures or Web sites'; L187c1 20317 (11-9179.01) 'Use computer skills and software to manage Web sites or databases'; C004 20990 (27-1013.00) 'Market artwork through ... Web sites'; L021 15703 (13-1199.06).",
+      "fix": "Name them, or give the exact count by script and name the closest."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21695 (Develop or implement procedures for ongoing Web site revision, missing) names 5 siblings but about 44 certified 'develop/implement procedures' partials exist; notably L024 2927 (49-1011.00) 'Develop, implement, or evaluate maintenance policies and procedures' is unnamed and L182r2 3477 (15-1211.00) is named only on another row.",
+      "fix": "Give the exact count by script and name the closest (2927, 3477) with a reason."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21702 (Identify problems, correct or refer, missing) omits L058c1 16154 (15-1299.09) and L066c1 21464 (13-1082.00), partials 'Confer with project personnel to identify and resolve problems'; L029 23699, C015 8586 and L005 2580 are moderately comparable.",
+      "fix": "Name 16154 and 21464 with a reason; give a count for the rest."
+    },
+    {
+      "severity": "minor",
+      "text": "Row 21691: differingSiblings is a string ('none found by the search') where other rows hold a list, and the rule text says 'statuses differ' while the count is 0. The claim itself holds.",
+      "fix": "Use an empty list and a rule text that says no comparable sibling was found."
+    },
+    {
+      "severity": "minor",
+      "text": "Rows 21714, 21706, 21688, 21689, 21697, 21703, 21694, 21685 and 21690 had a few low-similarity unnamed hits that I did not examine row by row. Rows 21701, 21699, 21687, 21709 and 21708 were clean.",
+      "fix": "When fixing the holds, re-run the author's sibling script with the wider pattern set over every missing row."
+    },
+    {
+      "severity": "minor",
+      "text": "batchStatus names ledgers up to A260; A261 exists but adds no row comparable to a designer duty by my sweep. Acceptable as pinned to ab0b7406c3.",
+      "fix": "None required."
+    },
+    {
+      "severity": "info",
+      "text": "Row 21692 handling of the Presence 'Edit pages' link and the Website pages builder is correct: hidden, not counted, no coverage claimed. Partials 21711, 21693, 21713, 21698, 21710, 21707, 21700 are consistent with the corpus.",
+      "fix": "None."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-ups ACCEPT: no new FU rows; two amendments. Checked all 14 distinct FU ids named exist with the cited amendment batches (COLLECTION-REGISTER, DELIVERABLE-REVISION, DONATIONS, EQUIPMENT-REGISTER, INDUSTRY-MATCH-SUBSTRING, INTERACTION-LOG, ITEM-VALUATION, MAINTENANCE-PLAN, METER-READINGS, PROOF-APPROVAL, PROPERTY-LISTING, RECORD-FILING, SOFTWARE-DEFECT-LOG, WORK-ASSIGNMENT); task ids and importances in the amendment text match O*NET. FU-ATLAS-MAINTENANCE-PLAN (research draft RP-DOSSIER-PURPOSE) amendment: the L240 points (client website domain, hosting and certificate dates, scheduled link checks, search-engine registration and sitemap, update log reusing L202(1)) are additive to the L018, L071, L087, L092, L131, L202, L211 and L216 amendments and not already drafted; WORK-LEDGER has no web design, care plan, search engine, sitemap or domain/ssl hit beyond JOURNEYS-GREEN. VERDICT: ACCEPT.",
+      "fix": "None."
+    }
+  ]
+}

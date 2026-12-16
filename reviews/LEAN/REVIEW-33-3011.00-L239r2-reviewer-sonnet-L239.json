@@ -1,0 +1,52 @@
+{
+  "schema": "peopleworks.atlas.lean-review.v1",
+  "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-L239",
+  "reviewerModel": "claude-sonnet-5-5",
+  "priorReview": {
+    "file": "REVIEW-33-3011.00-L239-reviewer-sonnet-L239.json",
+    "sha256": "abce71c8e0455a11e448829a7e9053d47d176af5ba49a5e0806c22f2ac79702b",
+    "result": "HOLD"
+  },
+  "payload": {
+    "file": "LEAN-33-3011.00-L239r2.json",
+    "sha256": "ce11ce21b529d6d577a31ccbcc4c839a0b5e72ab8850b024e9e380b2fa65550f"
+  },
+  "followupsPayload": {
+    "file": "followups.json",
+    "sha256": "bb38254d5295110ae3ce457412d1e72ba27ccf08a584f2c213302102941a97a7"
+  },
+  "result": "HOLD",
+  "checked": "33-3011.00 r2 delta recheck of the three r1 holds. payload sha256 matches the coordinator's. lean_check (pinned O*NET 31.0) LEAN_OK and lane_check LANE_OK on the r2 file. Cite resolver at KEYFLOWOS d51698b7e0: all cites resolve (122 occurrences, 0 bad). productGaps statuses and coreDuties identical to r1 (no rating change). Double-comma typo count 0. batchStatus now says r1 batches as pinned to ab0b7406c3 and the search rerun through A261. The r1 omissions are now named: 20124/2091/2092/2094 name L042 6976 and 2319, L056 21276, L005 699, L017 5118, 23142, 23129, 23147, L035 4472, L087r2 21302 and 21287, L019 7186, L059 15790 and 15805 and 28 comparable rows in all (2094 refers to the 2091 list); 2098 and 20123 name L014 2775, L017 5128 and L020r2 5097; 21198 names L013 2791, L033 23285, L055 11315, L028 21072, L042 2318 and 53 rows in all. Tool: /home/user/work/lean-L239/review/sibsearch.py (IDF similarity at 0.22 and 0.15, plus same Task ID) over the 473 current certified payloads (7,803 rows) rebuilt by me from the 251 CL-LEAN and AG-LEAN ledgers on origin/atlas-coordination (head 7ff431f48a); plus my own regex search by duty meaning over every row. Reasons: all named and not-comparable entries checked by script against the certified payloads (status, duty text, quoted basis match) and 30 randomly drawn reasons read against the siblings' own text; they are true. But my search by duty meaning finds certified partials still unnamed on the rows they match (see findings).",
+  "findings": [
+    {
+      "severity": "hold",
+      "text": "Rows 2091 and 2094 (maintain courtroom order, enforce courtroom rules and warn persons, missing) omit certified partial L028r2 2234 (35-3011.00 'Ask customers who become loud and obnoxious to leave, or physically remove them') and L028r2 2226 (limit problems related to customers' excessive drinking), and L054 7222 (11-9141.00 'Investigate complaints, disturbances, and violations and resolve problems, following management rules'). They are not named in any sibling list or notComparable on any row (2234 says an asking-to-leave can be recorded as a note or event). The 28-row list on 2091 names L017 5118 and 23142, which are the same kind of act, so the omission is inconsistent.",
+      "fix": "Name L028r2 2234 and 2226 and L054 7222 on 2091, 2094 and 20124 with a true reason read from each sibling's certified text, or put them in notComparable with an honest reason; re-run sibsearch.py."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 21198 (directions and information to the public, missing) omits certified partial L042 2315 (39-6011.00 'Supply guests or travelers with directions, travel information, and other information'), whose product text rests on the public booking page, FAQ and policy pages. It is the nearest sibling in meaning to 'directions to court offices'; only L042 2318 (assist guests with disabilities) is named.",
+      "fix": "Name L042 2315 with a true reason (its basis: services, FAQ and policy pages on the public booking page) and say why a bailiff's directions are missing, or re-rate."
+    },
+    {
+      "severity": "hold",
+      "text": "Row 2095 (report need for police or medical assistance, missing) omits certified partial L087r2 21305 (11-3013.01 'Respond to medical emergencies, bomb threats, fire alarms, or intrusion alarms, following emergency procedures'), while L087r2 21302 is named on the security rows; also L035 4474 'Activate emergency action plans and administer first aid' is unnamed.",
+      "fix": "Name L087r2 21305 (and consider L035 4474) on 2095 with true reasons."
+    },
+    {
+      "severity": "minor",
+      "text": "firstCertified 2026-12-12 on L167c1 18616 and L160c1 19053 where the first ledger timestamp I read is 2026-12-13; accepted practice on L236r2 and L238r2.",
+      "fix": "Optional."
+    },
+    {
+      "severity": "note",
+      "text": "Rows 20127, 2093, 21197, 20126, 2097, 2092 and 20125 searched by duty meaning again: no unnamed comparable partial; they stand. Double comma typo is fixed; the L133c1/L112c1/L107c1 reason on row 20125 now reads true against the siblings' text.",
+      "fix": "None."
+    },
+    {
+      "severity": "info",
+      "text": "Follow-up verdict: ACCEPT, unchanged from r1 (followups.json sha bb38254d, unchanged by the author): no new row; the STUDENT-RECORD and PUBLIC-BODY-SCOPE amendments are not already drafted (no syllab or weighted-assessment hit in 1,039 FU entries; 0 WORK-LEDGER hits on origin/main d51698b7e0); every FU id named exists.",
+      "fix": "None."
+    }
+  ]
+}
