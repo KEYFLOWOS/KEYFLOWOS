@@ -77,7 +77,7 @@ function createFakePostgresOutboxClient() {
 describe('Wave 3B (D06) — Durable Transactional Outbox & Crash-Consistent Side Effects', () => {
   it('1. Survives process crash/restart: enqueued side effect is claimed and delivered by a brand-new worker instance inside runForTenant', async () => {
     const db = createFakePostgresOutboxClient();
-    let now = 1_700_000_000_000;
+    const now = 1_700_000_000_000;
 
     // Worker 1 enqueues and crashes before relay
     const worker1 = new DurableOutboxService({ client: db.client } as never, { clock: () => now });
