@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C004",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-21-1021.00-L202c1.json",
+  "sha256": "65fe9200de8fe2951f29a86d5953d15712cc4043c14406d89a051124ed4d5a4c"
+ },
+ "originalPayload": {
+  "file": "LEAN-21-1021.00-L202r2.json",
+  "sha256": "963c767ca920c5534957cccaaeded77645bef9ccbd2d9b4a7de8d69e764093d1"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original (LEAN-21-1021.00-L202r2.json) and c1 (LEAN-21-1021.00-L202c1.json) match the manifest. Own script (rvs/rv.py): leaf-by-leaf walk apart from the revision field; shape and every non-string leaf identical, only string leaves differ (1 string leaves); revision.of/ofSha256/r=c1 correct; revision.changes paths and old/new texts equal the actual diff (no extra, none missing), prior revision kept as prior; 1 LC-D62c and 0 LC-D61 change(s) matching the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)' names LC-D62c only, exactly the rules used. Character diff of every change: LC-D61 changes only delete 'a product image, ' from a 'v1 uploads include ...' list (nothing else dropped, no earlier-batch attribution in any list); LC-D62c changes only replace 'reachable today under More until NAV-B-HIDE lands' with the as-of-KEYFLOWOS-23851495b2 condition (and add a no-More-entry clause where needed), so every changed sentence concerns product-image upload or More only. More facts at 23851495b2 (git show in /home/user/KEYFLOWOS, read only): use-app-layout.ts:218-226 isItemHiddenByDormantFlag hides an entry with a dormant flag unless the flag is on or the hiddenModule is in the business's legacy modules (advanced_crm on also shows it), so 'under More only when its dormant flag is on or the business already used the module' is true; modules named under the condition: Events (growthPack, :363); every one carries a dormantFlag in nav-config.ts at 23851495b2. Each corrected sentence names KEYFLOWOS 23851495b2 and states only that condition, no pin-state claim, so it is true at the dossier pin as well. Regex plus read of the whole dossier: no product-image upload claim and no unconditional More claim remains; no self-contradiction in a changed field. lean_check --onet LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C004",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-27-1022.00-L128c1.json",
+  "sha256": "4f88965c954c719134afc7ae3857bf9dbd7afc17eb71f29110cca47d8f3216d3"
+ },
+ "originalPayload": {
+  "file": "LEAN-27-1022.00-L128.json",
+  "sha256": "a5fc61fa21fe7b3fee1b43583d94ee10b1cc8bd878fd560b92373083e33550b2"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original (LEAN-27-1022.00-L128.json) and c1 (LEAN-27-1022.00-L128c1.json) match the manifest. Own script (rvs/rv.py): leaf-by-leaf walk apart from the revision field; shape and every non-string leaf identical, only string leaves differ (1 string leaves); revision.of/ofSha256/r=c1 correct; revision.changes paths and old/new texts equal the actual diff (no extra, none missing), 1 LC-D62c and 0 LC-D61 change(s) matching the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)' names LC-D62c only, exactly the rules used. Character diff of every change: LC-D61 changes only delete 'a product image, ' from a 'v1 uploads include ...' list (nothing else dropped, no earlier-batch attribution in any list); LC-D62c changes only replace 'reachable today under More until NAV-B-HIDE lands' with the as-of-KEYFLOWOS-23851495b2 condition (and add a no-More-entry clause where needed), so every changed sentence concerns product-image upload or More only. More facts at 23851495b2 (git show in /home/user/KEYFLOWOS, read only): use-app-layout.ts:218-226 isItemHiddenByDormantFlag hides an entry with a dormant flag unless the flag is on or the hiddenModule is in the business's legacy modules (advanced_crm on also shows it), so 'under More only when its dormant flag is on or the business already used the module' is true; modules named under the condition: productGapsNote only: deferred modules under the condition, with Suppliers and the store checkout named as having no More entry (D-263; v1-modules.ts key store routes [], Quick sale sits in the New menu, new-entity-menu.tsx:77, not More); every one carries a dormantFlag in nav-config.ts at 23851495b2. Each corrected sentence names KEYFLOWOS 23851495b2 and states only that condition, no pin-state claim, so it is true at the dossier pin as well. Store checkout: git grep of nav-config.ts, components/layout and hooks at 23851495b2 finds no store-checkout entry (Quick sale is in new-entity-menu.tsx:77, the New menu, not More); the 'Your page' hub (/app/store) is a hub heading, not the checkout. Suppliers: same reading as 21-2021.00, note only. productGaps[0] 'a file chosen as a product image is refused on save' (use-products.ts:384-386, same lines at pin c29862dc1a and at 23851495b2) is already true and negated; approvalsNote 'Approvals page is in the Work section of More' is not a deferred-module claim (Approvals has no dormant flag, nav-config.ts:339 at 23851495b2, :335 at the pin). Regex plus read of the whole dossier: no product-image upload claim and no unconditional More claim remains; no self-contradiction in a changed field. lean_check --onet LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed. Suppliers wording is true for the procurement Suppliers module the dossier cites; the separate 'Supplier' moreNav entry (nav-config.ts:410) opens the marketplace suppliers tab, a different module.",
+   "fix": "none"
+  }
+ ]
+}
