@@ -249,6 +249,8 @@ export class KeyCortexLearningService {
               ...(existing.metadata as Record<string, unknown>),
               ...(input.metadata ?? {}),
               feedbackAt: new Date().toISOString(),
+              groundTruthTracked: input.userResponse !== 'no_action',
+              groundTruthKind: 'explicit_feedback',
             },
           },
         });

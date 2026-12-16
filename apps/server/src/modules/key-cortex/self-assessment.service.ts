@@ -1,6 +1,7 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable, Optional } from '@nestjs/common';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { ValueLearningService } from './value-learning.service';
+import { GroundTruthTelemetryService } from './ground-truth-telemetry.service';
 
 export type SelfAssessmentMetricStatus = 'MEASURED' | 'INSUFFICIENT_DATA' | 'UNINSTRUMENTED';
 
@@ -50,6 +51,7 @@ export class SelfAssessmentService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly valueLearning: ValueLearningService,
+    @Optional() @Inject(GroundTruthTelemetryService) private readonly groundTruth?: GroundTruthTelemetryService,
   ) {}
 
   async generate(businessId: string): Promise<SelfAssessmentReport> {
@@ -81,9 +83,10 @@ export class SelfAssessmentService {
             note: 'No autonomy verdicts recorded for this tenant.',
           };
 
-    // Decision accuracy / consistency cannot be inferred from block counts alone without ground-truth outcome labels.
-    const autonomyConsistencyScore: number | null = null;
-    const autonomyConsistencyMetric: GroundedMetric = {
+    // Wave 3C (G8): Consume live human-override ground-truth telemetry when wired and sufficiently sampled;
+    // otherwise abstain honestly (never fabricate 100% or equate safety blocks with inaccuracy).
+    let autonomyConsistencyScore: number | null = null;
+    let autonomyConsistencyMetric: GroundedMetric = {
       value: null,
       status: verdictCount === 0 ? 'INSUFFICIENT_DATA' : 'UNINSTRUMENTED',
       sampleSize: verdictCount,
@@ -93,9 +96,29 @@ export class SelfAssessmentService {
           : 'Ground-truth human outcome labels are not yet linked to AutonomyVerdict rows; abstaining rather than equating approvals with accuracy.',
     };
 
-    // Row counts do not measure retrieval precision (TP / (TP + FP)).
-    const memoryRetrievalPrecisionScore: number | null = null;
-    const memoryRetrievalMetric: GroundedMetric = {
+    if (this.groundTruth) {
+      const grounded = await this.groundTruth.measureAutonomyConsistency(businessId);
+      if (grounded.status === 'MEASURED' && grounded.score !== null) {
+        autonomyConsistencyScore = grounded.score;
+        autonomyConsistencyMetric = {
+          value: grounded.score,
+          status: 'MEASURED',
+          sampleSize: grounded.sampleSize,
+          note: `Grounded human agreement=${Math.round(grounded.score * 100)}% (overrideRate=${Math.round((grounded.overrideRate ?? 0) * 100)}%, wilson95LB=${Math.round((grounded.wilsonLowerBound95 ?? 0) * 100)}%, n=${grounded.sampleSize}).`,
+        };
+      } else {
+        autonomyConsistencyMetric = {
+          value: null,
+          status: grounded.sampleSize === 0 && verdictCount === 0 ? 'INSUFFICIENT_DATA' : 'UNINSTRUMENTED',
+          sampleSize: grounded.sampleSize,
+          note: `Only ${grounded.sampleSize}/${grounded.minSampleSize} explicit human decisions recorded; abstaining instead of fabricating accuracy.`,
+        };
+      }
+    }
+
+    // Row counts do not measure retrieval precision (TP / (TP + FP)); use labeled MEMORY_TASK_SUITE when wired & tenant has memory.
+    let memoryRetrievalPrecisionScore: number | null = null;
+    let memoryRetrievalMetric: GroundedMetric = {
       value: null,
       status: memoryCount === 0 ? 'INSUFFICIENT_DATA' : 'UNINSTRUMENTED',
       sampleSize: memoryCount,
@@ -104,6 +127,17 @@ export class SelfAssessmentService {
           ? 'No AiMemory records exist for this tenant.'
           : `${memoryCount} AiMemory records present; labeled retrieval precision evaluation is not yet attached.`,
     };
+
+    if (this.groundTruth && memoryCount > 0) {
+      const memEval = await this.groundTruth.measureMemoryRetrievalPrecision();
+      memoryRetrievalPrecisionScore = memEval.score;
+      memoryRetrievalMetric = {
+        value: memEval.score,
+        status: 'MEASURED',
+        sampleSize: memEval.totalQuestions,
+        note: `Labeled ${memEval.suiteName}@${memEval.suiteVersion}: ${memEval.correctCount}/${memEval.totalQuestions} correct, leakCount=${memEval.leakCount}, securityGate=${memEval.securityGatePassed ? 'PASS' : 'FAIL'} (inventory=${memoryCount}).`,
+      };
+    }
 
     const valueDriftScore =
       drift.status === 'MEASURED' && drift.driftScore !== null
@@ -125,9 +159,9 @@ export class SelfAssessmentService {
           };
 
     const summaryParts = [
-      `Autonomy consistency: ${autonomyConsistencyMetric.status} (n=${verdictCount})`,
+      `Autonomy consistency: ${autonomyConsistencyScore !== null ? `${Math.round(autonomyConsistencyScore * 100)}% (n=${autonomyConsistencyMetric.sampleSize})` : `${autonomyConsistencyMetric.status} (n=${verdictCount})`}`,
       `policy block rate: ${policyBlockRate !== null ? `${Math.round(policyBlockRate * 100)}%` : 'INSUFFICIENT_DATA'}`,
-      `memory retrieval precision: ${memoryRetrievalMetric.status} (inventory=${memoryCount})`,
+      `memory retrieval precision: ${memoryRetrievalPrecisionScore !== null ? `${Math.round(memoryRetrievalPrecisionScore * 100)}% (suite=${memoryRetrievalMetric.sampleSize}, inventory=${memoryCount})` : `${memoryRetrievalMetric.status} (inventory=${memoryCount})`}`,
       `value alignment: ${valueDriftScore !== null ? `${Math.round(valueDriftScore * 100)}% (n=${drift.sampleSize})` : 'INSUFFICIENT_DATA (n=0)'}`,
     ];
 
