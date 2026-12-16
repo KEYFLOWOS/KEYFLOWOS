@@ -4,6 +4,7 @@ import { skipTenantIsolation } from '@keyflow/db';
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { AccountingPeriodService } from './accounting-period.service';
 import { invalidateBusinessFinancialSnapshotCache } from './finance-accounting.util';
+import { verifyDoubleEntryBalance } from './money-ledger.util';
 
 export interface PostingEntryInput {
   /** ChartOfAccount.id this entry posts against. */
@@ -75,7 +76,7 @@ export function sumEntries(entries: PostingEntryInput[]): { debit: Prisma.Decima
  * Rules enforced:
  *   - Must have at least 2 entries.
  *   - Every entry must have exactly one non-zero side (debit XOR credit).
- *   - Sum(debit) must equal sum(credit) within TOLERANCE.
+ *   - Sum(debit) must equal sum(credit) within TOLERANCE and exact 4dp BigInt balance (EG-018).
  *   - All amounts must be non-negative.
  */
 export function validatePosting(input: PostingInput): void {
@@ -101,6 +102,21 @@ export function validatePosting(input: PostingInput): void {
   if (debit.sub(credit).abs().gt(TOLERANCE)) {
     throw new BadRequestException(
       `Unbalanced posting: debits (${debit.toString()}) != credits (${credit.toString()})`,
+    );
+  }
+  // EG-018: Exact fixed-scale BigInt double-entry verification (scale 10^4) matching Prisma Decimal(18, 4).
+  // Any posting rounded to 4dp storage precision must balance to the exact 0.0001 unit (imbalance <= 1 scaled unit for TOLERANCE).
+  const scaledCheck = verifyDoubleEntryBalance(
+    input.entries.map((e) => ({
+      accountId: e.accountId,
+      debit: e.debit != null ? new D(String(e.debit)).toFixed(4) : null,
+      credit: e.credit != null ? new D(String(e.credit)).toFixed(4) : null,
+    })),
+  );
+  const absScaledDiff = scaledCheck.imbalanceScaled < 0n ? -scaledCheck.imbalanceScaled : scaledCheck.imbalanceScaled;
+  if (!scaledCheck.balanced && absScaledDiff > 1n) {
+    throw new BadRequestException(
+      `Unbalanced posting (exact BigInt verification): ${scaledCheck.errors.join('; ')}`,
     );
   }
 }

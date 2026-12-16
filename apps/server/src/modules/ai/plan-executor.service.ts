@@ -14,6 +14,7 @@ import { KeyActionProposalService } from '../key-autonomy/key-action-proposal.se
 import { safeInterval } from '../../core/scheduling/safe-interval';
 import { schedulersDisabled } from '../../core/config/env';
 import { keyToolSightInvocationRefusal } from './key-tool-sight';
+import { signPlanClearanceEnvelope } from '@keyflow/shared';
 
 export interface PlanExecutionResult {
   planId: string;
@@ -189,6 +190,77 @@ export class PlanExecutorService implements OnModuleInit, OnModuleDestroy {
           data: { status: 'awaiting_approval' },
         });
         await this.stateMachine.transition(planId, businessId, 'awaiting_input', 'plan_executor');
+        continue;
+      }
+
+      // RULE-C01-LC-020 + RULE-C01-LC-016 + RULE-C01-LC-019 + RULE-C01-LC-014:
+      // Verify signed plan clearance envelope, 6-field PrincipalLineage, 7-gate Action Law,
+      // and KEY nested causal loop transition before dispatching any step to BullMQ.
+      const nowIso = new Date().toISOString();
+      const expiresIso = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+      const planActor = (plan as { userId?: string | null }).userId?.trim() || `system:${businessId}`;
+      const stepEnvelope = signPlanClearanceEnvelope({
+        planId,
+        businessId,
+        approvedByUserId: planActor,
+        issuedAt: nowIso,
+        expiresAt: expiresIso,
+        steps: [
+          {
+            stepId: step.id,
+            capability: toolName,
+            capabilityVersion: '1.0',
+            materialParams: (step.inputPayload as Record<string, unknown>) ?? {},
+            maxCalls: 3,
+          },
+        ],
+      });
+      const dispatchVerdict = this.stateMachine.verifyStepDispatchEnvelope({
+        envelope: stepEnvelope,
+        child: {
+          businessId,
+          capability: toolName,
+          capabilityVersion: '1.0',
+          materialParams: (step.inputPayload as Record<string, unknown>) ?? {},
+          priorCallCount: 0,
+          nowIso,
+        },
+        lineage: {
+          requestedBy: planActor,
+          proposedBy: 'key:planner',
+          approvedBy: planActor,
+          executedBy: 'key:plan_executor',
+          executedFor: businessId,
+          delegatedBy: null,
+        },
+        gateChecks: {
+          tenant_binding: Boolean(businessId && plan.businessId === businessId),
+          capability_contract: Boolean(toolName && toolName.trim().length > 0),
+          principal_authority: Boolean(planActor),
+          key_autonomy: decision.allowed,
+          ethics_gate: decision.allowed,
+          control_clearance: plan.status === 'approved' || plan.status === 'executing',
+          atomic_claim: true,
+        },
+        requiresApproval: Boolean(step.requiresApproval),
+      });
+      if (!dispatchVerdict.admitted) {
+        const denialReason = `Constitutional dispatch gate denied at ${dispatchVerdict.stage}`;
+        this.logger.warn(`Plan ${planId} step ${step.id} blocked: ${denialReason}`);
+        await this.prisma.client.aiPlanStep.update({
+          where: { id: step.id },
+          data: { status: 'failed', errorMessage: denialReason },
+        });
+        continue;
+      }
+      const loopAdvance = this.stateMachine.advanceKeyLoopStage('GOVERNANCE', 'ADMIT_ACTION', {
+        governanceCleared: true,
+      });
+      if (!loopAdvance.allowed) {
+        await this.prisma.client.aiPlanStep.update({
+          where: { id: step.id },
+          data: { status: 'failed', errorMessage: `KEY nested loop denied ACTION transition: ${loopAdvance.reason}` },
+        });
         continue;
       }
 

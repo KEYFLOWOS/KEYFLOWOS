@@ -1,5 +1,10 @@
-import { Injectable, Logger, Optional } from '@nestjs/common';
+import { Inject, Injectable, Logger, Optional } from '@nestjs/common';
 import { assertHealthcareConsentForMemoryWrite } from '@keyflow/shared';
+import {
+  DeterministicRuntimeService,
+  type PrismaSagaAndIdempotencyClient,
+} from '../../core/deterministic/phase-b-runtime.service';
+import { PrismaService } from '../../core/prisma/prisma.service';
 import { AiMemoryService, MemoryEntry, MemorySource } from '../ai/ai-memory.service';
 import { SemanticMemoryService } from '../ai/semantic-memory.service';
 import {
@@ -49,6 +54,8 @@ export class UnifiedMemoryWriterService {
   constructor(
     private readonly aiMemory: AiMemoryService,
     @Optional() private readonly semanticMemory?: SemanticMemoryService,
+    @Optional() @Inject(DeterministicRuntimeService) private readonly deterministicRuntime?: DeterministicRuntimeService,
+    @Optional() @Inject(PrismaService) private readonly prisma?: PrismaService,
   ) {}
 
   async store(
@@ -130,6 +137,31 @@ export class UnifiedMemoryWriterService {
     value: string,
     opts?: MemoryWriteOptions,
   ): Promise<CortexMemory> {
+    // RULE-C01-LC-025: Record authoritative business facts in the durable ConflictLedger so
+    // contradictory writes from competing sources survive restarts and are never silently overwritten.
+    if (this.deterministicRuntime && this.prisma?.client?.idempotencyKey) {
+      try {
+        const outcome = await this.deterministicRuntime.recordDurableFactOrConflict(
+          this.prisma.client as unknown as Pick<PrismaSagaAndIdempotencyClient, 'idempotencyKey'>,
+          {
+            businessId,
+            subjectKey: `business_fact:${key}`,
+            value,
+            sourceId: opts?.source ?? 'genome',
+          },
+        );
+        if (outcome.status === 'CONFLICT_RECORDED') {
+          this.logger.warn(
+            `RULE-C01-LC-025 durable conflict recorded for business=${businessId} subject=business_fact:${key} (conflictId=${outcome.conflict.conflictId})`,
+          );
+        }
+      } catch (err: unknown) {
+        this.logger.warn(
+          `Durable conflict ledger check failed for ${businessId}:${key}: ${err instanceof Error ? err.message : String(err)}`,
+        );
+      }
+    }
+
     return this.store(businessId, 'business_fact', key, value, {
       confidence: 0.9,
       source: 'genome',
