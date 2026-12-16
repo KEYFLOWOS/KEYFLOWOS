@@ -1,0 +1,88 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T11:18:00Z",
+ "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D08-20261216T1107Z-dispatch-contract.md (DELTA-00077) and 07 Acceptance and Runtime Evidence/D08-20261216T1107Z-contract-results.json (DELTA-00078), with companion isolated Python script 06 Experiments and Benchmarks/D08-20261216T1107Z-contract-model.py (1BhI0HTNJFKVgAVnjHvjb0-U7GDCuV-LS, sha256 765496445e6988eadbd7ce3decfeb5b28614ad444ad4c7c07b23f1f2c07ba4bc, 2376 B), into C08.33 / C08-r23. Independently executed D08-20261216T1107Z-contract-model.py on Python 3.12.16 (diff -u exact zero against DELTA-00078: 15 cases = 7 counterexample observations + 4 positive controls + 4 proposed projection controls; 0 application tests, 0 runtime probes, 0 closed findings), verified origin/main@c172b9687 and 27 open PRs (21 non-Dependabot) unchanged on GitHub, verified SOURCE-REGISTRY-v0.2-20261215.json unchanged, and source-verified all 10 cited primary source/test blobs and line ranges on origin/main@c172b9687 under apps/server/src/modules/key-cortex/.",
+ "verifiedCount": 2,
+ "entries": [
+  {
+   "deltaId": "DELTA-00077",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/D08-20261216T1107Z-dispatch-contract.md",
+   "driveId": "1N8mltBXvU8XYrJYkvDy-V-ygjjggPXco",
+   "format": "md",
+   "sha256": "598a649f8bdd5b73208c4f818530872ae1820678f7e7a5c645cf96d4e665e815",
+   "bytes": 10201,
+   "sections": [
+    "C08.33"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r23",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "c172b9687d77cfc7d72e6264dfa052f335657fed",
+    "openPrHeadsVerifiedUnmerged": {
+     "655": "15e74a9f312c6a70f17420dcd4d0e173fdc2b911",
+     "659": "965254eb329165726ac6f5d53d82ce205e10e185",
+     "661": "1aa90665b545145c7f5cbea53fc9ec21e6142184",
+     "667": "bf90ae5d23cf453bb0731a30bb567e4c6eeefb94",
+     "668": "104cbaef188b64a9309b9dfd8160f1e9d530cb58",
+     "669": "0ba001773160e1f00deb16231cd1ac963d936f17",
+     "670": "633be99f99f72e8ec0425284283f4d6c6fb91937",
+     "672": "edca3041392ed689a70b7546bebcdaa96223311d"
+    },
+    "verifiedSourceBlobsAndLines": [
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-actions.service.ts (blob a591295887b98222af79adbd37a9ca5c37a1d292) #L151-L172,#L175-L195,#L834-L858,#L876-L889",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-safe-database.service.ts (blob 33807990109e1cd6711dbc8a075db9a5a3888630) #L145-L203,#L236-L256",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-organ-registrar.service.ts (blob dee5558385c57f938a10f746eaa6592228b0df4d) #L42-L74",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-tool-registry.service.ts (blob ecc20207bc51c873bbf529bc34480a114fbfc23b) #L352-L390,#L479-L519,#L585-L635,#L658-L666,#L677-L732",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-organ-tool-authority.spec.ts (blob 0a8d8a4dab86167bb36f983cfe68887b77936fe1) #L140-L156",
+     "c172b9687:apps/server/src/modules/key-cortex/organs/key-connector-adapter.service.ts (blob 839a23e39b8e548fbe400e01f2a90405634170dd) #L40-L75,#L173-L197,#L213-L220",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-connector.service.ts (blob 449080151bcafe62342abd862dde04a1af5edee4) #L129-L142,#L180-L199",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-connector.types.ts (blob ea25bcba0262ed3d6e0b3c1d8925a9ac25f912b9) #L124-L168",
+     "c172b9687:apps/server/src/modules/key-cortex/organs/organ-tool-output-redaction.spec.ts (blob 945a9488505feded482d5f79eaf53dd64f38f46c) #L135,#L257-L270,#L341-L434",
+     "c172b9687:apps/server/src/modules/key-cortex/key-cortex-query-pipeline.service.ts (blob efeb26872ec2a7c9f9f762c5ae569a34d67d5408) #L2085-L2160"
+    ],
+    "findingsConfirmed": [
+     "D08-AUD-03",
+     "D08-AUD-04"
+    ],
+    "findingsIndependentlyClosed": 0,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00078",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/07 Acceptance and Runtime Evidence/D08-20261216T1107Z-contract-results.json",
+   "driveId": "1t370WsZJjymbm4TVaTXoImu4Pl1_9BI2",
+   "format": "json",
+   "sha256": "0d015a71009793c7d72e6264dfa052f335657fed",
+   "bytes": 3380,
+   "sections": [
+    "C08.33"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r23",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "companionScriptPath": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/D08-20261216T1107Z-contract-model.py",
+    "companionScriptDriveId": "1BhI0HTNJFKVgAVnjHvjb0-U7GDCuV-LS",
+    "companionScriptBytes": 2376,
+    "companionScriptSha256": "765496445e6988eadbd7ce3decfeb5b28614ad444ad4c7c07b23f1f2c07ba4bc",
+    "pythonVersionExecuted": "3.12.16",
+    "exactJsonDiffBytes": 0,
+    "totalCases": 15,
+    "counterexampleCount": 7,
+    "positiveControlCount": 4,
+    "proposedControlCount": 4,
+    "applicationTests": 0,
+    "runtimeProbes": 0,
+    "closedFindings": 0,
+    "confirmed": true
+   }
+  }
+ ]
+}
