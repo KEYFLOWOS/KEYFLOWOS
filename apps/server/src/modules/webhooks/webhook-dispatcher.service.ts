@@ -1,9 +1,10 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, OnModuleInit, Optional } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
 import { sanitizeWebhookDeliveryLog, type SanitizedWebhookDeliveryLog } from '@keyflow/shared';
 import { PrismaService } from '../../core/prisma/prisma.service';
+import { DurableOutboxService } from '../../core/deterministic/durable-outbox.service';
 import { runForTenant } from '../../core/tenant/tenant-context';
-import { createHmac } from 'crypto';
+import { createHmac, randomUUID } from 'crypto';
 import { CheckedAddress, PinnedDispatcher } from '../../core/security/outbound-address';
 import { checkWebhookUrl, WebhookUrlRefusedError } from './webhook-url';
 import { projectWebhookPayload } from './webhook-payload';
@@ -33,6 +34,13 @@ interface WebhookRecord {
   isActive: boolean;
 }
 
+export interface WebhookOutboxPayload {
+  readonly webhookId: string;
+  readonly event: string;
+  readonly timestamp: string;
+  readonly body: string;
+}
+
 export interface WebhookDeliveryLog {
   id: string;
   webhookId: string;
@@ -50,12 +58,44 @@ export interface WebhookDeliveryLog {
 }
 
 @Injectable()
-export class WebhookDispatcherService {
+export class WebhookDispatcherService implements OnModuleInit {
   private readonly logger = new Logger(WebhookDispatcherService.name);
   private readonly deliveryLogs: WebhookDeliveryLog[] = [];
   private static readonly MAX_LOG_SIZE = 200;
+  private static readonly OUTBOX_AGGREGATE_TYPE = 'webhook_delivery';
 
-  constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
+  constructor(
+    @Inject(PrismaService) private readonly prisma: PrismaService,
+    @Optional() @Inject(DurableOutboxService) private readonly outbox?: DurableOutboxService,
+  ) {}
+
+  onModuleInit(): void {
+    this.outbox?.registerHandler(WebhookDispatcherService.OUTBOX_AGGREGATE_TYPE, async (envelope) => {
+      const data = envelope.payload as WebhookOutboxPayload;
+      if (!data?.webhookId || !data?.body || !data?.event) {
+        return;
+      }
+      const webhook = await this.prisma.client.webhook.findFirst({
+        where: { id: data.webhookId, businessId: envelope.businessId, isActive: true },
+      });
+      if (!webhook) {
+        this.logger.warn(`Outbox webhook ${data.webhookId} inactive or deleted for business ${envelope.businessId}; skipping`);
+        return;
+      }
+      const record: WebhookRecord = {
+        id: webhook.id,
+        name: webhook.name,
+        url: webhook.url,
+        secret: webhook.secret,
+        events: webhook.events,
+        isActive: webhook.isActive,
+      };
+      const result = await this.deliverSingleAttempt(record, data.event, data.timestamp, data.body, envelope.businessId);
+      if (result.status === 'failed' && result.retryable) {
+        throw new Error(result.error ?? `Webhook ${webhook.id} delivery failed`);
+      }
+    });
+  }
 
   getDeliveryLogs(businessId: string, webhookId?: string, limit = 50): WebhookDeliveryLog[] {
     let logs = this.deliveryLogs.filter((l) => l.businessId === businessId);
@@ -329,9 +369,33 @@ export class WebhookDispatcherService {
 
       const body = JSON.stringify(payload);
 
-      await Promise.allSettled(
-        webhooks.map((wh: WebhookRecord) => this.sendWithLogging(wh, event, payload.timestamp, body, businessId)),
-      );
+      if (this.outbox && this.prisma.client?.idempotencyKey) {
+        await Promise.allSettled(
+          webhooks.map((wh: WebhookRecord) =>
+            this.outbox!.enqueueSideEffect({
+              id: `wh-${wh.id}-${randomUUID()}`,
+              businessId,
+              aggregateType: WebhookDispatcherService.OUTBOX_AGGREGATE_TYPE,
+              aggregateId: wh.id,
+              eventType: event,
+              maxAttempts: WebhookDispatcherService.MAX_RETRIES,
+              payload: {
+                webhookId: wh.id,
+                event,
+                timestamp: payload.timestamp,
+                body,
+              } satisfies WebhookOutboxPayload,
+            }),
+          ),
+        );
+        await this.outbox.relayDue(webhooks.length).catch((err: unknown) => {
+          this.logger.warn(`Immediate outbox relay deferred for ${event}: ${err instanceof Error ? err.message : String(err)}`);
+        });
+      } else {
+        await Promise.allSettled(
+          webhooks.map((wh: WebhookRecord) => this.sendWithLogging(wh, event, payload.timestamp, body, businessId)),
+        );
+      }
     } catch (err: any) {
       this.logger.error(`Webhook dispatch error for ${event}: ${(err as Error).message}`);
     }
@@ -346,6 +410,115 @@ export class WebhookDispatcherService {
     if (this.deliveryLogs.length > WebhookDispatcherService.MAX_LOG_SIZE) {
       this.deliveryLogs.splice(0, this.deliveryLogs.length - WebhookDispatcherService.MAX_LOG_SIZE);
     }
+  }
+
+  /**
+   * Executes one SSRF-guarded, DNS-pinned, HMAC-signed webhook HTTP attempt for the durable outbox.
+   * Refused URLs (SSRF / non-public host) return `retryable: false` so they are never retried.
+   */
+  private async deliverSingleAttempt(
+    webhook: WebhookRecord,
+    event: string,
+    timestamp: string,
+    body: string,
+    businessId: string,
+  ): Promise<WebhookDeliveryLog & { retryable: boolean }> {
+    const startTime = Date.now();
+    let target: CheckedAddress;
+    try {
+      target = (await checkWebhookUrl(webhook.url)).target;
+    } catch (err) {
+      const reason = err instanceof WebhookUrlRefusedError ? err.message : `Webhook URL check failed: ${(err as Error).message}`;
+      this.logger.warn(`Webhook ${webhook.id} not delivered for ${event}: ${reason}`);
+      const refused: WebhookDeliveryLog = {
+        id: `del-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        webhookId: webhook.id,
+        businessId,
+        event,
+        url: webhook.url,
+        status: 'failed',
+        statusCode: null,
+        attempts: 0,
+        duration: Date.now() - startTime,
+        error: reason,
+        timestamp: new Date().toISOString(),
+      };
+      this.addLog(refused);
+      return { ...refused, retryable: false };
+    }
+
+    const signature = createHmac('sha256', webhook.secret).update(body).digest('hex');
+    const pinned = new PinnedDispatcher(target);
+    let statusCode: number | null = null;
+    let errorMsg: string | null;
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      const response = await fetch(webhook.url, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-KeyFlow-Event': event,
+          'X-KeyFlow-Signature': signature,
+          'X-KeyFlow-Timestamp': timestamp,
+          'User-Agent': 'KeyFlowOS-Webhooks/1.0',
+        },
+        body,
+        signal: controller.signal,
+        redirect: 'manual',
+        dispatcher: pinned,
+      } as RequestInit);
+      clearTimeout(timeout);
+      statusCode = response.status;
+      await response.body?.cancel().catch(() => undefined);
+
+      if (response.ok) {
+        const okLog: WebhookDeliveryLog = {
+          id: `del-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          webhookId: webhook.id,
+          businessId,
+          event,
+          url: webhook.url,
+          status: 'success',
+          statusCode,
+          attempts: 1,
+          duration: Date.now() - startTime,
+          error: null,
+          timestamp: new Date().toISOString(),
+        };
+        this.addLog(okLog);
+        return { ...okLog, retryable: false };
+      }
+      errorMsg = `HTTP ${response.status}`;
+    } catch (err: unknown) {
+      errorMsg = err instanceof Error ? err.message : String(err);
+    } finally {
+      pinned.close().catch(() => undefined);
+    }
+
+    const sanitizedFailure = sanitizeWebhookDeliveryLog({
+      webhookId: webhook.id,
+      rawUrl: webhook.url,
+      statusCode,
+      attempt: 1,
+      ok: false,
+    });
+    const failedLog: WebhookDeliveryLog = {
+      id: `del-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      webhookId: webhook.id,
+      businessId,
+      event,
+      url: webhook.url,
+      host: sanitizedFailure.host,
+      status: 'failed',
+      statusCode,
+      attempts: 1,
+      duration: Date.now() - startTime,
+      error: errorMsg,
+      timestamp: sanitizedFailure.recordedAt,
+    };
+    this.addLog(failedLog);
+    return { ...failedLog, retryable: true };
   }
 
   /**
