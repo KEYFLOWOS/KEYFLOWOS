@@ -1,0 +1,154 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T01:12:00Z",
+ "repoMainCommit": "23851495b23ee9383d894429c059ec68ceda42b8",
+ "notes": "Absorbed newly dropped KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/ (1vNAcxs-6mz60qM39F1yoqpTHO8S_SBpB) artifacts DELTA-00049..DELTA-00056 into C08.22 / C08-r12 with explicit C01.6 truth classes ([PROVEN]/[TARGET]/[EXTERNAL]/[OPEN]), independent origin/main@23851495b registry/schema/line verification (529 clauses, 25 empty productionFiles, 14 non-code productionFiles, 9 zero-caller EG-027 wrappers, D05-D07/FIN-001/NonPhi/Web-call lines, 5 unindexed businessId Prisma models), SOURCE-REGISTRY-v0.2 SHA-256 cross-checks, and live GitHub PR checks across PRs #655-#668 (flagging PR #666 CLOSED as duplicate of open PR #665, PR #655 head advancement to 98e0e668c, and Type Check failures on #659/#661/#662/#668).",
+ "verifiedCount": 8,
+ "entries": [
+  {
+   "deltaId": "DELTA-00049",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/02 Research Dossiers/KEYFLOWOS-RD-Dossiers-R01-R09-Primary-Evidence-20261215.md",
+   "driveId": "1Sb3DaN5-Dt_ex06A3UPM9YmizByD_eIb",
+   "format": "md",
+   "sha256": "fedda13b157e01e90747afa06bc11e67c28a0abea97f16f1ee3524cb607249c6",
+   "bytes": 7868,
+   "sections": ["C08.22"],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r12",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "sourceRegistryMatch": "SOURCE-REGISTRY-v0.2-20261215.json",
+    "arxivSha256PrefixesMatched": 9,
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00050",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/03 Mechanism Atlas/KEYFLOWOS-Mechanism-Atlas-v0.2-20261215.md",
+   "driveId": "177r3UqrVXWQEX0doTs8JWLlVD4LOYJP9",
+   "format": "md",
+   "sha256": "c6820194fb5924af0d26d5815b4ab6dcf167591b33fe86d2dc33e2da322678e4",
+   "bytes": 4271,
+   "supersedes": "DELTA-00034",
+   "sections": ["C08.22"],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r12",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "23851495b23ee9383d894429c059ec68ceda42b8",
+    "verifiedFiles": [
+     "apps/server/src/modules/key-cortex/unified-memory-retrieval.service.ts#L209-L214",
+     "apps/server/src/core/interceptors/idempotency.interceptor.ts#L60-L102",
+     "packages/shared/src/deterministic/saga-outbox.ts#L118-L146",
+     "apps/server/src/modules/finance/ledger-balance.service.ts#L194-L204",
+     "apps/server/src/core/capabilities/non-phi-boundary.service.ts#L70-L103"
+    ],
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00051",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/04 Application Crosswalk/KEYFLOWOS-G3-Constitution-Application-Crosswalk-20261215.md",
+   "driveId": "1x0qeyzGo7b_bxB9TxccXVxFAsjVHZE7G",
+   "format": "md",
+   "sha256": "1c15d6c4386a465467ab9f2e33bd1c60f968bd401688e848215ff1ef719e7cbf",
+   "bytes": 6041,
+   "sections": ["C08.22"],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r12",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "23851495b23ee9383d894429c059ec68ceda42b8",
+    "registryTotal": 529,
+    "enforcedInCode": 344,
+    "emptyProductionFiles": 25,
+    "nonCodeProductionFiles": 14,
+    "unindexedBusinessIdModels": ["Course", "Cohort", "CommunityComment", "AiPlanResult", "KeyInteractionFeedback"],
+    "unmatchedWebApiCallsVerified": 7,
+    "zeroCallerWrappersVerified": ["withTenantRls", "withCurrentTenantRls", "verifyDoubleEntryBalance", "allocateProportionally", "getSanitizedDeliveryLogs", "completeMetered", "verifyStepDispatchEnvelope", "signPlanClearance"],
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00052",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/05 Code and Constitution Traceability/KEYFLOWOS-G4-G5-Dissection-Findings-Register-20261215.md",
+   "driveId": "13XZRbSkiBiqZwIOhApp0v8zVkXFbRDt5",
+   "format": "md",
+   "sha256": "99cd48d5a4d82af1a62d120838381e4a6fb3750b13deb654c9c4f1bd7697be7f",
+   "bytes": 6695,
+   "sections": ["C08.22"],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r12",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00053",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/06 Experiments and Benchmarks/KEYFLOWOS-G6-G7-Adversarial-Benchmark-Results-20261215.md",
+   "driveId": "1P7hntzcEUdSRI-uB1K3dSzrsFi8VJL7T",
+   "format": "md",
+   "sha256": "43a2f6953e86f49af17026afb9dfafd9d8f65fabf2c2791d099344b4518f353b",
+   "bytes": 3004,
+   "sections": ["C08.22"],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r12",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "githubSplitConfirmed": ["PR #661 (1aa90665b)", "PR #662 (5349115f1, +60839/-35007)"],
+    "confirmed": true
+   }
+  },
+  {
+   "deltaId": "DELTA-00054",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/07 Acceptance and Runtime Evidence/G7-CORTEX-AUDIT-REAL-PG16-20261215.log",
+   "driveId": "1AEPI4ptbftFGkrTwFEKOo2Wvun7nSYpA",
+   "format": "log",
+   "sha256": "93e12ea224a22d43c7d84e390556b7f3d06f8d9a4bc73bf48e66f153f1411a7d",
+   "bytes": 3945,
+   "sections": ["C08.22"],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r12",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00055",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/10 Releases and Archive/KEYFLOWOS-G0-G9-EVIDENCE-INDEX-20261215.json",
+   "driveId": "1gYG5rXR02Jp_yU-vq8KeeG5VYwaaW_8Z",
+   "format": "json",
+   "sha256": "32cfc8c7f5d04348f76c59868951a5fac8f1ec4ceb5ea0c680b84a20317583a9",
+   "bytes": 5637,
+   "sections": ["C08.22"],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r12",
+   "chapterCited": true,
+   "privacyClean": true
+  },
+  {
+   "deltaId": "DELTA-00056",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/08 Agent Handoffs/KEYFLOWOS-Critical-Rerating-and-Analysis-20261216.md",
+   "driveId": "1Uy1APkEMhNBKkH_DHyrDZ-a52WqeYnH9",
+   "format": "md",
+   "sha256": "afc8363a6bb276c4a7d5ce2e425e658768071e0ac3f840791ee8b24463",
+   "bytes": 14001,
+   "sections": ["C08.22"],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r12",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "githubPrAuditUtc": "2026-12-16T01:10:00Z",
+    "pr666ClosedAsDupOfPr665": true,
+    "pr655LatestHead": "98e0e668c",
+    "typeCheckFailingPrsPending665": [659, 661, 662, 668],
+    "confirmed": true
+   }
+  }
+ ]
+}

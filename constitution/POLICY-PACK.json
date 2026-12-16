@@ -1,21 +1,21 @@
 {
  "schema": "peopleworks.lc.policy-pack.v1",
  "ownerDecision": "LC-D40 / LC-D41",
- "ontologySha256": "9fb8e2388b441084af9ab6ad6dd100d46eaedbd8c270d260b0d86bc2582bb9a4",
+ "ontologySha256": "6a073c95e0697ddc0e7a3b9f29217d94bbcecc8f367dab7aa00a112c26dd5d46",
  "rulesLedgerSummary": {
   "totalExtractedClauses": 547,
   "zeroAiDeterministicCount": 496,
   "zeroAiDeterministicPercent": 90.7,
   "byMechanism": {
    "MECH:M01": 173,
-   "MECH:M02": 48,
+   "MECH:M02": 49,
    "MECH:M03": 25,
    "MECH:M04": 35,
    "MECH:M05": 23,
    "MECH:M06": 7,
    "MECH:M07": 9,
    "MECH:M08": 7,
-   "MECH:M09": 163,
+   "MECH:M09": 162,
    "MECH:M10": 6,
    "MECH:M11": 29,
    "MECH:M12": 22
