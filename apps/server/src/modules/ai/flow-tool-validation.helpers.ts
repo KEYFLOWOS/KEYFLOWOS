@@ -141,7 +141,7 @@ export function validateFlowToolObjectSchema(
     }
   }
 
-  // Pass 2: strip shrink-only exempt extra keys and strict-mode nulls on optional declared parameters
+  // Pass 2: strip caller-exempted extra keys and strict-mode nulls on optional declared parameters
   for (const key of Object.keys(record)) {
     if (!Object.prototype.hasOwnProperty.call(declaredProps, key)) {
       if (allowedExtras?.has(key)) {

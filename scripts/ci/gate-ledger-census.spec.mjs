@@ -47,8 +47,6 @@ export const EXEMPT = Object.freeze({
     'Gate spec enforcing architecture/os/state/ROUTE_PARITY.md (already measured by routes.parity_absent in ledger-sizes.mjs).',
   'apps/server/src/modules/ai/direct-provider-census.spec.ts':
     'Architectural self-exclusion sets (GATEWAY_EXEMPT_FILES, PROSE_HOST_ONLY_EXEMPT_FILES) for gateway implementation files; debt is measured by ai.direct_provider_census.',
-  'apps/server/src/modules/ai/flow-orchestrator.service.ts':
-    'Runtime comment referencing PRO_AUTO_MONITOR_EXEMPT_READ_TOOLS (measured from flow-tool-registry.ts).',
   'apps/server/src/modules/ai/memberless-key-allowlist.spec.ts':
     'Product design allowlist of read-only/memberless tools, not a shrink-only debt ledger.',
   'apps/server/src/modules/ai/strict-tool-caller-census.spec.ts':
