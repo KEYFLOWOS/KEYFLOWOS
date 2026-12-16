@@ -1,0 +1,63 @@
+{
+ "schema": "peopleworks.lc.delta-verification-receipt.v1",
+ "ownerDecision": "LC-D33",
+ "verifiedBy": "Antigravity-verifier",
+ "timestampUtc": "2026-12-16T17:08:30Z",
+ "repoMainCommit": "929675bbb2cfdc6efac8ba37d619992e63425278",
+ "notes": "Absorbed KEYFLOWOS-G0-G9-EVIDENCE-INDEX-20261216.json (DELTA-00084, supersedes DELTA-00055) into C08.37/C08-r26, verifying PR #679 (99d013087) subsequently MERGED onto origin/main at 2026-12-16T16:32:50Z (929675bbb), inspecting all 3 merged PR #679 files on origin/main@929675bbb, reconciling PR #662 (aeec3e329) & PR #681 (20ee5f384) against stale docs/system-map/data/*.csv on origin/main@929675bbb, preserving LIM-02/G9/G2/U05/D01-AUD-05..06/D02/D05/D06/D07 as [OPEN], and refreshing C06.29 (C06-r38) with CL-LEAN-20261216-A262-r1..A263-r1 (lean 481/2211, ledgersReplayed 290, D55 drift 96/42 [OPEN]).",
+ "verifiedCount": 1,
+ "entries": [
+  {
+   "deltaId": "DELTA-00084",
+   "supersedes": "DELTA-00055",
+   "path": "KEYFLOWOS Atlas sources/KEYFLOWOS R&D Vault/10 Releases and Archive/KEYFLOWOS-G0-G9-EVIDENCE-INDEX-20261216.json",
+   "driveId": "1vCsKkv4wx8RRqm8PhtD_yisi1ybUukaS",
+   "format": "json",
+   "sha256": "6b49beeda6d6683c78e202e544fdbd34d6ebbd17fda1a67629e96584a368d926",
+   "bytes": 4981,
+   "schemaVersion": "1.1.0",
+   "generatedAtUtc": "2026-12-16T16:07:00Z",
+   "sections": [
+    "C08.37"
+   ],
+   "chapterFile": "constitution/chapters/C08-research-and-intelligence.md",
+   "chapterRevision": "C08-r26",
+   "chapterCited": true,
+   "privacyClean": true,
+   "independentVerification": {
+    "repoMainCommit": "929675bbb2cfdc6efac8ba37d619992e63425278",
+    "verifiedMergedPrsSince23851495b": [
+     665,
+     659,
+     667,
+     668,
+     669,
+     655,
+     661,
+     672,
+     670,
+     677,
+     679
+    ],
+    "pr679MergeVerified": {
+     "pr": 679,
+     "headRefOid": "99d013087bf541fcd4c13b180e7d669e0067370a",
+     "mergeCommit": "929675bbb2cfdc6efac8ba37d619992e63425278",
+     "mergedAtUtc": "2026-12-16T16:32:50Z",
+     "files": [
+      "apps/server/src/core/deterministic/wave4b-d12-chaos-and-d09-fault.spec.ts",
+      "apps/server/src/modules/key-cortex/live-model-benchmark-runner.ts",
+      "scripts/benchmarks/d12-load-chaos-benchmark.mjs"
+     ]
+    },
+    "reconciledDiscrepancies": [
+     "PR #679 moved from MERGE_QUEUE_POS_1 (at 16:07Z) to MERGED onto origin/main at 16:32:50Z (929675bbb)",
+     "PR #681 (20ee5f384, autoMerge: true) currently BLOCKED with 1 failing check (Run Server Tests shard 2/4)",
+     "PR #662 (aeec3e329, 16:07:45Z, autoMerge: true) regenerated 7 CSVs matching liveSystemMapMetricsMainD51698b7e while its PR body still quotes 23851495b numbers and origin/main@929675bbb:docs/system-map/data/*.csv remains stale",
+     "honestRating (6.0->8.9->9.3) and gateReadiness percentages recorded as [INFERENCE]/[TARGET]; LIM-02 live 18-journey Playwright, G9, G2 (8 DOI + 6 monographs), 50 unreferenced Prisma models/176 unlistened events, first live-model runner benchmark, U05/U05-R1/D-03, D01-AUD-05..06, and D02/D05/D06/D07 re-audits remain [OPEN]"
+    ],
+    "confirmed": true
+   }
+  }
+ ]
+}
