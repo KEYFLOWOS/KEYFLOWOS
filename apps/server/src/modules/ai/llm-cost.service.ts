@@ -72,6 +72,7 @@ export const TOKEN_COST_PER_1K: Record<string, { input: number; output: number }
   // token-equivalent rates the gateway records against so the model appears in
   // cost reporting at all. Approximate on purpose, and better than zero.
   'gpt-4o-mini-tts': { input: 0.0006, output: 0.012 },
+  'gpt-realtime': { input: 0.005, output: 0.020 },
   'tts-1': { input: 0.015, output: 0 },
   'whisper-1': { input: 0.006, output: 0 },
 };
