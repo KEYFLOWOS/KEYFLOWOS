@@ -9026,7 +9026,7 @@ export interface SimulationResult {
   simulation: string;
 }
 export async function runSimulation(businessId: string, scenario: string, variables?: Record<string, unknown>): Promise<ApiResult<SimulationResult>> {
-  return apiPost<SimulationResult>({ path: `/businesses/${encodeURIComponent(businessId)}/ai/simulate`, body: { scenario, variables } });
+  return apiPost<SimulationResult>({ path: `/ai/businesses/${encodeURIComponent(businessId)}/ai/simulate`, body: { scenario, variables } });
 }
 
 // ---
@@ -9039,7 +9039,7 @@ export interface SeoScore {
   suggestions: string[];
 }
 export async function scoreSEO(businessId: string, data: { title?: string; description?: string; content?: string; url?: string }): Promise<ApiResult<SeoScore>> {
-  return apiPost<SeoScore>({ path: `/businesses/${encodeURIComponent(businessId)}/ai/seo-score`, body: data });
+  return apiPost<SeoScore>({ path: `/ai/businesses/${encodeURIComponent(businessId)}/ai/seo-score`, body: data });
 }
 
 // ---

@@ -190,9 +190,10 @@ export function endOfZonedDay(day: string, timeZone: string | null | undefined):
 export class LedgerBalanceService {
   constructor(@Inject(PrismaService) private readonly prisma: PrismaService) {}
 
-  /** Net balance of one ChartOfAccount, optionally as-of a date. */
-  async getAccountBalance(accountId: string, asOf?: Date): Promise<Prisma.Decimal> {
+  /** Net balance of one ChartOfAccount, optionally as-of a date, with tenant defense-in-depth. */
+  async getAccountBalance(accountId: string, asOf?: Date, businessId?: string): Promise<Prisma.Decimal> {
     const where: Prisma.LedgerEntryWhereInput = { accountId };
+    if (businessId) where.businessId = businessId;
     if (asOf) where.date = { lte: asOf };
     const agg = await this.prisma.client.ledgerEntry.aggregate({
       where,

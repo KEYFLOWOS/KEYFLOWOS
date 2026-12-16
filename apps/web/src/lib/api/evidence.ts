@@ -77,7 +77,7 @@ export async function checkTaskEvidence(
   taskId: string
 ) {
   return apiGetSimple<{ hasEvidence: boolean; evidence: Evidence[] }>(
-    `/evidence/businesses/${encodeURIComponent(businessId)}/tasks/${encodeURIComponent(taskType)}/${encodeURIComponent(taskId)}/evidence-check`
+    `/businesses/${encodeURIComponent(businessId)}/tasks/${encodeURIComponent(taskType)}/${encodeURIComponent(taskId)}/evidence-check`
   );
 }
 

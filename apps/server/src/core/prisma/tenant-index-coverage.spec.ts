@@ -31,18 +31,7 @@ const SCHEMA_PATH = path.join(ROOT, 'packages', 'db', 'prisma', 'schema.prisma')
  * ships only inside an owner-approved migration set (D-167). Remove an entry as
  * soon as its migration lands (stale entries fail CI).
  */
-const ACKNOWLEDGED_UNINDEXED: Record<string, string> = {
-  AiPlanResult:
-    'Only declares @@index([planId]); missing businessId-led index (deferred to owner-approved migration, D-167).',
-  Cohort:
-    'Declares no secondary index on businessId; missing businessId-led index (deferred to owner-approved migration, D-167).',
-  CommunityComment:
-    'Only declares @@index([postId]) despite trash queries filtering by (businessId, deletedAt) (deferred to owner-approved migration, D-167).',
-  Course:
-    'Only declares @@index([category]) after joining BUSINESS_ID_MODELS; missing businessId-led index (deferred to owner-approved migration, D-167).',
-  KeyInteractionFeedback:
-    'Only declares @@index([sessionId, createdAt]); missing businessId-led index (deferred to owner-approved migration, D-167).',
-};
+const ACKNOWLEDGED_UNINDEXED: Record<string, string> = {};
 
 /** Strips block (`/* ... *\/`) and line (`// ...`) comments while preserving double-quoted string literals. */
 function stripComments(src: string): string {

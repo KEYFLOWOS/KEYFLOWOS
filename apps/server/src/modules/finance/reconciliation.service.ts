@@ -52,7 +52,7 @@ export class ReconciliationService {
       select: { chartOfAccountId: true, openingBalance: true },
     });
     if (!acc) throw new NotFoundException('Bank account not found');
-    const ledgerNet = await this.ledgerBalance.getAccountBalance(acc.chartOfAccountId, asOf);
+    const ledgerNet = await this.ledgerBalance.getAccountBalance(acc.chartOfAccountId, asOf, businessId);
     // Opening balance is the as-of-creation seed; the ledger may or may
     // not have a corresponding OPENING_BALANCE posting. We trust whatever
     // is on the ledger and treat openingBalance as a fallback only when
@@ -230,8 +230,8 @@ export class ReconciliationService {
         },
         orderBy: [{ date: 'asc' }, { createdAt: 'asc' }],
       }),
-      this.ledgerBalance.getAccountBalance(account.chartOfAccountId, new Date(recon.periodStart.getTime() - 1)),
-      this.ledgerBalance.getAccountBalance(account.chartOfAccountId, recon.periodEnd),
+      this.ledgerBalance.getAccountBalance(account.chartOfAccountId, new Date(recon.periodStart.getTime() - 1), businessId),
+      this.ledgerBalance.getAccountBalance(account.chartOfAccountId, recon.periodEnd, businessId),
     ]);
 
     const ledgerIds = bankRows
@@ -239,7 +239,7 @@ export class ReconciliationService {
       .filter((x): x is string => !!x);
     const ledger = ledgerIds.length
       ? await this.prisma.client.financialTransaction.findMany({
-          where: { id: { in: ledgerIds } },
+          where: { businessId, id: { in: ledgerIds } },
           select: { id: true, date: true, amount: true, description: true, reference: true },
         })
       : [];

@@ -364,7 +364,7 @@ export class FinanceController {
       select: { id: true },
     });
     if (!account) throw new NotFoundException('Account not found');
-    const balance = await this.ledgerBalance.getAccountBalance(accountId, asOf ? new Date(asOf) : undefined);
+    const balance = await this.ledgerBalance.getAccountBalance(accountId, asOf ? new Date(asOf) : undefined, businessId);
     return { accountId, balance: balance.toString() };
   }
 
