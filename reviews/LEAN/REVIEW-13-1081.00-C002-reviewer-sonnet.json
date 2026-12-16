@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C002",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1081.00-L074c1.json",
+  "sha256": "6ce241a56e3f8f88e1c24f9f505d5a474df6696e7db6ad30d77b447c451cdb71"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1081.00-L074r2.json",
+  "sha256": "eb2fc7c8a6d19ea37263c4106814cbf61373cd93380dac2b44a0544188807c75"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original and c1 match the manifest. Own script (rv/rv.py): leaf-by-leaf walk apart from the revision field; shape and every non-string leaf (statuses, duty ids, counts, ratings, follow-ups) identical; only string leaves differ; revision of/ofSha256/r=c1 correct and the original's own revision kept as 'prior'; revision.changes applied to the original string reproduces the c1 string exactly (so equals the actual diff, no extra change). lean_check --onet LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools. Every changed sentence concerns product-image upload (LC-D61) or More (LC-D62c). Regex plus read of the whole dossier: no product-image upload claim and no unconditional More claim remain. 6 LC-D62c and 0 LC-D61 sentence(s) changed (6), matching the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)'. More substance read against KEYFLOWOS: use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag) hides an entry only when it has a dormantFlag that is off and the business has not used its hiddenModule, so 'under More only when its dormant flag is on or the business already used the module' is true for each flagged entry; every changed sentence says 'as of KEYFLOWOS 23851495b2' and cites that function. Contact network (Relationship map, salesPack), Contracts (compliancePack), Retainers (salesPack), Projects and Time tracking (agencyPack), Payroll (financePack) and Procurement all carry a dormantFlag at 23851495b2; Suppliers row 2 now says 'with no More entry as of KEYFLOWOS 23851495b2, checked in nav-config.ts there' (true). Rows 2 and 4 still say Continental operations is 'linked from Money > Overview ... and reachable today until NAV-B-HIDE lands': that is a claim about a page link at the pin (the Money > Overview links to /app/continental-ops/* exist in financial-flow/page.tsx at 23851495b2 as well), not an under-More claim, so it is outside LC-D62c and I let it stand. Pin 2476b5bfb1 predates the flags for Contracts, Procurement, Projects, Retainers; the sentences name KEYFLOWOS 23851495b2 explicitly, so they are true as worded and do not claim the pin's nav state.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "correctorTools": "Corrector tools checked against C001's: locate.py unchanged (sha identical). fix.py changes only the revision.reason string. diffcheck.py: the as-of-23851495b2 requirement now applies from c1 (stricter than C001, which applied it from c2), supersedes is required only from c2 on (no c2 exists), and words inserted into an LC-D62c sentence may also come from the same field's original text (a bounded relaxation so a module named earlier in the field can be named as having no More entry); STRUCTURE, CLAIM_ONLY and GAPS checks are untouched, and my own diff shows every inserted phrase is the canonical condition or a no-More-entry clause, so no check C001's tools made is weakened in effect."
+ }
+}

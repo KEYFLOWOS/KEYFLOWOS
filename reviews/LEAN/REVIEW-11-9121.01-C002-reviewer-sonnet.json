@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C002",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-11-9121.01-L068c1.json",
+  "sha256": "5ba4804b54f108faa21f8e87f2d42e8fc7ab9a3eb13b6f7d588d4af6fa0d28bb"
+ },
+ "originalPayload": {
+  "file": "LEAN-11-9121.01-L068r3.json",
+  "sha256": "b278030d2b3bbe57efe5d38e36b2a098c5b275615215498859b0bc9ac430f615"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original and c1 match the manifest. Own script (rv/rv.py): leaf-by-leaf walk apart from the revision field; shape and every non-string leaf (statuses, duty ids, counts, ratings, follow-ups) identical; only string leaves differ; revision of/ofSha256/r=c1 correct and the original's own revision kept as 'prior'; revision.changes applied to the original string reproduces the c1 string exactly (so equals the actual diff, no extra change). lean_check --onet LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools. Every changed sentence concerns product-image upload (LC-D61) or More (LC-D62c). Regex plus read of the whole dossier: no product-image upload claim and no unconditional More claim remain. 5 LC-D62c and 0 LC-D61 sentence(s) changed (5), matching the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)'. More substance read against KEYFLOWOS: use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag) hides an entry only when it has a dormantFlag that is off and the business has not used its hiddenModule, so 'under More only when its dormant flag is on or the business already used the module' is true for each flagged entry; every changed sentence says 'as of KEYFLOWOS 23851495b2' and cites that function. Social and Capture (device) named as the two deferred modules with upload paths: both carry flags at 23851495b2 (contentScheduler line 361, agencyPack line 329). Evidence compliancePack, Campaigns contentScheduler, Projects agencyPack. Pin 9f09892fa7 predates the flags for Capture, Evidence, Projects, Social; the sentences name KEYFLOWOS 23851495b2 explicitly, so they are true as worded and do not claim the pin's nav state.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "correctorTools": "Corrector tools checked against C001's: locate.py unchanged (sha identical). fix.py changes only the revision.reason string. diffcheck.py: the as-of-23851495b2 requirement now applies from c1 (stricter than C001, which applied it from c2), supersedes is required only from c2 on (no c2 exists), and words inserted into an LC-D62c sentence may also come from the same field's original text (a bounded relaxation so a module named earlier in the field can be named as having no More entry); STRUCTURE, CLAIM_ONLY and GAPS checks are untouched, and my own diff shows every inserted phrase is the canonical condition or a no-More-entry clause, so no check C001's tools made is weakened in effect."
+ }
+}

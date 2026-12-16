@@ -1,0 +1,29 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C002",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1031.00-L055c2.json",
+  "sha256": "72b035f6283de143bf0a569b2c09cff039a4d2fdcff9ff99b7acb68427395f8b"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1031.00-L055.json",
+  "sha256": "2e32767aa626d7629e7962e7aaf8c2491aa45340afc53266aa1915d809031493"
+ },
+ "supersedes": "LEAN-13-1031.00-L055c1.json",
+ "result": "PASS",
+ "checked": "Delta check of the c2 against the certified original (not against c1). Manifest sha 1457e7c6... verified; hashes of original and c2 match. Own script: shape and every non-string leaf identical to the original; only string leaves differ; revision r=c2, of/ofSha256 correct, revision.changes applied to the original reproduces the c2 strings exactly (equals the full diff); supersedes names LEAN-13-1031.00-L055c1.json with its sha256 9bb801e87a80.... Against c1, c2 differs only in the held sentences (productGaps rows 0, 5, 6, 11, 15 (5 sentences)); each now says the list is its source's 'less its product image, which is not an upload in v1 as of KEYFLOWOS 23851495b2', so the attribution and omission are plain and the reason given. Cite use-products.ts:28-43 resolves to apps/web/src/app/app/commerce/hooks/use-products.ts at 23851495b2: a product's image is an https link only (isHttpsImageLink, IMAGE_LINK_RULE) and a browser-held photo is refused, which supports the wording. lean_check LEAN_OK, lane_check LANE_OK. No product-image upload claim and no unconditional More claim remain. Corrector's further extension to diffcheck.py (an LC-D61 sentence may keep a product image only with lane_check's negation, the as-of words and insertions limited to a fixed attribution word list plus cites) is narrow and weakens no earlier check; fix.py change is only the optional --why text.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "HOLD cleared: attribution now states the omitted product image and why.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "holdReview": {
+   "file": "REVIEW-13-1031.00-C002-reviewer-sonnet.json",
+   "result": "HOLD (c1)"
+  }
+ }
+}

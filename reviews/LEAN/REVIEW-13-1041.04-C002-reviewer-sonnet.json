@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C002",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.04-L172c1.json",
+  "sha256": "58a66028879f41887d742a24ea5ce240ba735efb00595ff90531f8af5a4458c3"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1041.04-L172.json",
+  "sha256": "c2a14bc5bad8ffc944863d7427a17b7f963b60c9f445e60a21aab08f9038f599"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original and c1 match the manifest. Own script (rv/rv.py): leaf-by-leaf walk apart from the revision field; shape and every non-string leaf (statuses, duty ids, counts, ratings, follow-ups) identical; only string leaves differ; revision of/ofSha256/r=c1 correct and the original's own revision kept as 'prior'; revision.changes applied to the original string reproduces the c1 string exactly (so equals the actual diff, no extra change). lean_check --onet LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools. Every changed sentence concerns product-image upload (LC-D61) or More (LC-D62c). Regex plus read of the whole dossier: no product-image upload claim and no unconditional More claim remain. 2 LC-D62c and 2 LC-D61 sentence(s) changed (4), matching the manifest; reason 'LC-D62c wording correction (owner 2026-12-15) and LC-D61'. More substance read against KEYFLOWOS: use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag) hides an entry only when it has a dormantFlag that is off and the business has not used its hiddenModule, so 'under More only when its dormant flag is on or the business already used the module' is true for each flagged entry; every changed sentence says 'as of KEYFLOWOS 23851495b2' and cites that function. LC-D62c: row 5 (Evidence page) and the productGapsNote (Evidence, Fixed assets, Assets library, KEY inbox, Projects, Contracts, Procurement flagged; Governance and risks and Suppliers named as having no More entry). LC-D61: ', a product image' removed from the v1-uploads lists in rows 1 and 5, which say 'include ... not a complete list' with no attribution. Pin faff7f1a18 predates the flags for Assets library, Contracts, Evidence, Fixed assets, KEY inbox, Procurement, Projects; the sentences name KEYFLOWOS 23851495b2 explicitly, so they are true as worded and do not claim the pin's nav state.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "correctorTools": "Corrector tools checked against C001's: locate.py unchanged (sha identical). fix.py changes only the revision.reason string. diffcheck.py: the as-of-23851495b2 requirement now applies from c1 (stricter than C001, which applied it from c2), supersedes is required only from c2 on (no c2 exists), and words inserted into an LC-D62c sentence may also come from the same field's original text (a bounded relaxation so a module named earlier in the field can be named as having no More entry); STRUCTURE, CLAIM_ONLY and GAPS checks are untouched, and my own diff shows every inserted phrase is the canonical condition or a no-More-entry clause, so no check C001's tools made is weakened in effect."
+ }
+}

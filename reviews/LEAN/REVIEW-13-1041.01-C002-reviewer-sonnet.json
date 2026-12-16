@@ -1,0 +1,25 @@
+{
+ "schema": "peopleworks.atlas.lean-review.v1",
+ "reviewerSession": "session_017o9EBhgSujo8htk3tDp9Gr/reviewer-sonnet-C002",
+ "reviewerModel": "claude-sonnet-5-5",
+ "payload": {
+  "file": "LEAN-13-1041.01-L186c1.json",
+  "sha256": "d2f5b1e40fef4451edfd23d6713da70f48842d19ba4cf319a9325d0b8fb3788d"
+ },
+ "originalPayload": {
+  "file": "LEAN-13-1041.01-L186r2.json",
+  "sha256": "38d77bc62c1b3ad73593c668ee021d3fe4ed4f9dbd6e654e431c232f21261f86"
+ },
+ "result": "PASS",
+ "checked": "sha256 of original and c1 match the manifest. Own script (rv/rv.py): leaf-by-leaf walk apart from the revision field; shape and every non-string leaf (statuses, duty ids, counts, ratings, follow-ups) identical; only string leaves differ; revision of/ofSha256/r=c1 correct and the original's own revision kept as 'prior'; revision.changes applied to the original string reproduces the c1 string exactly (so equals the actual diff, no extra change). lean_check --onet LEAN_OK and lane_check LANE_OK from /home/claude/repo/atlas/tools. Every changed sentence concerns product-image upload (LC-D61) or More (LC-D62c). Regex plus read of the whole dossier: no product-image upload claim and no unconditional More claim remain. 1 LC-D62c and 0 LC-D61 sentence(s) changed (1), matching the manifest; reason 'LC-D62c wording correction (owner 2026-12-15)'. More substance read against KEYFLOWOS: use-app-layout.ts:218-226 at 23851495b2 (isItemHiddenByDormantFlag) hides an entry only when it has a dormantFlag that is off and the business has not used its hiddenModule, so 'under More only when its dormant flag is on or the business already used the module' is true for each flagged entry; every changed sentence says 'as of KEYFLOWOS 23851495b2' and cites that function. One sentence (productGapsNote): Evidence (compliancePack), KEY inbox (inboxPack), Projects, Procurement, Assets library (agencyPack, label Asset library) flagged at 23851495b2 and at the pin c126546f81; Governance and risks and Suppliers named as having no More entry, which is true. Pin c126546f81 carries the flags on the named modules too.",
+ "findings": [
+  {
+   "severity": "note",
+   "text": "Wording-only correction verified; no status, duty id, count, rating, cite target or follow-up changed.",
+   "fix": "none"
+  }
+ ],
+ "notes": {
+  "correctorTools": "Corrector tools checked against C001's: locate.py unchanged (sha identical). fix.py changes only the revision.reason string. diffcheck.py: the as-of-23851495b2 requirement now applies from c1 (stricter than C001, which applied it from c2), supersedes is required only from c2 on (no c2 exists), and words inserted into an LC-D62c sentence may also come from the same field's original text (a bounded relaxation so a module named earlier in the field can be named as having no More entry); STRUCTURE, CLAIM_ONLY and GAPS checks are untouched, and my own diff shows every inserted phrase is the canonical condition or a no-More-entry clause, so no check C001's tools made is weakened in effect."
+ }
+}
