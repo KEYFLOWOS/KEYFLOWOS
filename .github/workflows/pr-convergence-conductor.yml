@@ -58,7 +58,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version-file: '.nvmrc'
 
       - name: Run Multi-Chat PR Convergence Conductor
         env:
@@ -66,6 +66,10 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           MAX_UPDATES_PER_RUN: "3"
         run: |
+          if [ ! -f scripts/ci/pr-convergence-conductor.mjs ]; then
+            echo "Conductor script not yet on default branch; skipping until merged."
+            exit 0
+          fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             node scripts/ci/pr-convergence-conductor.mjs --dry-run
           else
