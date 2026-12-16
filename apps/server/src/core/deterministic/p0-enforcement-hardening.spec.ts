@@ -69,6 +69,7 @@ describe('P0 Real Enforcement Hardening — Live RLS, LC-D40a & Metered AI Gatew
 
       const baseReq: GatewayRequest = {
         businessId: 'biz_1',
+        operationId: 'chat',
         taskCategory: 'summarization',
         messages: [{ role: 'user', content: 'Summarize this forecast' }],
       };
@@ -85,6 +86,7 @@ describe('P0 Real Enforcement Hardening — Live RLS, LC-D40a & Metered AI Gatew
         gateway.completeMetered(
           {
             businessId: 'biz_1',
+            operationId: 'chat',
             purpose: 'cashflow_summary',
             llmJustification: 'too short',
             request: baseReq,
@@ -100,6 +102,7 @@ describe('P0 Real Enforcement Hardening — Live RLS, LC-D40a & Metered AI Gatew
         gateway.completeMetered(
           {
             businessId: 'biz_1',
+            operationId: 'chat',
             purpose: 'cashflow_summary',
             llmJustification: 'Free-form narrative synthesis of deterministic E06a Monte Carlo quantiles',
             request: baseReq,
@@ -121,6 +124,7 @@ describe('P0 Real Enforcement Hardening — Live RLS, LC-D40a & Metered AI Gatew
       const ok = await gateway.completeMetered(
         {
           businessId: 'biz_1',
+          operationId: 'chat',
           purpose: 'cashflow_summary',
           llmJustification: 'Free-form narrative synthesis of deterministic E06a Monte Carlo quantiles',
           request: baseReq,

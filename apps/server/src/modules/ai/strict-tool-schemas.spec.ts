@@ -29,6 +29,7 @@ import {
   toProviderToolSchema,
 } from './flow-tool-registry';
 import { FlowOrchestratorService } from './flow-orchestrator.service';
+import { createTrustedEscalationEvidence } from './llm-mechanism-registry';
 import { ModelGatewayService, type GatewayToolDefinition } from './model-gateway.service';
 import { LLMCostService } from './llm-cost.service';
 import { LangfuseService } from './langfuse.service';
@@ -432,7 +433,9 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
           taskCategory: 'general',
           providerOverride: 'openai',
           modelOverride: 'gpt-4o-mini',
+          operationId: 'chat',
           messages: [{ role: 'user', content: 'hi' }],
+          escalationEvidence: createTrustedEscalationEvidence('chat', [{ role: 'user', content: 'hi' }]),
           tools: [crmCreateOpenAi, nonStrictOpenAi],
           toolChoice: 'auto',
         });
@@ -442,7 +445,9 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
           taskCategory: 'general',
           providerOverride: 'openai',
           modelOverride: 'gpt-4o-mini',
+          operationId: 'chat',
           messages: [{ role: 'user', content: 'hi' }],
+          escalationEvidence: createTrustedEscalationEvidence('chat', [{ role: 'user', content: 'hi' }]),
           tools: [crmCreateOpenAi, nonStrictOpenAi],
           toolChoice: 'auto',
         })) {
@@ -484,7 +489,9 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
             taskCategory: 'general',
             providerOverride: provider,
             modelOverride: model,
-            messages: [{ role: 'user', content: 'hi' }],
+            operationId: 'chat',
+          messages: [{ role: 'user', content: 'hi' }],
+          escalationEvidence: createTrustedEscalationEvidence('chat', [{ role: 'user', content: 'hi' }]),
             tools: [crmCreateOpenAi],
             toolChoice: 'auto',
           });
@@ -494,7 +501,9 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
             taskCategory: 'general',
             providerOverride: provider,
             modelOverride: model,
-            messages: [{ role: 'user', content: 'hi' }],
+            operationId: 'chat',
+          messages: [{ role: 'user', content: 'hi' }],
+          escalationEvidence: createTrustedEscalationEvidence('chat', [{ role: 'user', content: 'hi' }]),
             tools: [crmCreateOpenAi],
             toolChoice: 'auto',
           })) {
@@ -585,7 +594,9 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
         taskCategory: 'general',
         providerOverride: 'anthropic',
         modelOverride: 'claude-3-5-sonnet-20241022',
-        messages: [{ role: 'user', content: 'hi' }],
+        operationId: 'chat',
+          messages: [{ role: 'user', content: 'hi' }],
+          escalationEvidence: createTrustedEscalationEvidence('chat', [{ role: 'user', content: 'hi' }]),
         tools: [crmCreateOpenAi, adHocTool],
         toolChoice: 'auto',
       });
@@ -595,7 +606,9 @@ describe('RR-STRICT-TOOL-SCHEMAS — closed schemas, strict compilation, and und
         taskCategory: 'general',
         providerOverride: 'anthropic',
         modelOverride: 'claude-3-5-sonnet-20241022',
-        messages: [{ role: 'user', content: 'hi' }],
+        operationId: 'chat',
+          messages: [{ role: 'user', content: 'hi' }],
+          escalationEvidence: createTrustedEscalationEvidence('chat', [{ role: 'user', content: 'hi' }]),
         tools: [crmCreateOpenAi, adHocTool],
         toolChoice: 'auto',
       })) {

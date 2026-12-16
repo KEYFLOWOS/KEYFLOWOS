@@ -3,6 +3,9 @@ import { ForbiddenException, ServiceUnavailableException } from '@nestjs/common'
 import {
   DETERMINISTIC_ONLY_OPERATIONS,
   assertOperationLlmEligible,
+  getModelEgressSnapshot,
+  resetModelEgressSnapshot,
+  createTrustedEscalationEvidence,
 } from './llm-mechanism-registry';
 import { ModelGatewayService } from './model-gateway.service';
 import { BookingsAiService } from '../bookings/bookings-ai.service';
@@ -15,6 +18,7 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
   afterEach(() => {
     if (prevLlmDisabled === undefined) delete process.env.LLM_DISABLED;
     else process.env.LLM_DISABLED = prevLlmDisabled;
+    resetModelEgressSnapshot();
   });
 
   describe('Typed Operation Mechanism Registry (LC-D40a)', () => {
@@ -57,21 +61,28 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
       const costStub = {} as unknown as ConstructorParameters<typeof ModelGatewayService>[1];
       const langfuseStub = {} as unknown as ConstructorParameters<typeof ModelGatewayService>[2];
       const gateway = new ModelGatewayService(prismaStub, costStub, langfuseStub);
+      const messages = [{ role: 'user' as const, content: 'write reminder' }];
 
       await expect(
         gateway.complete({
           businessId: 'biz_1',
           operationId: 'commerce_invoice_reminder',
           taskCategory: 'general',
-          messages: [{ role: 'user', content: 'write reminder' }],
+          messages,
+          escalationEvidence: createTrustedEscalationEvidence(
+            'commerce_invoice_reminder',
+            messages,
+            'Empathetic overdue reminder wording after E01/E06 ledger calculations are already finalized',
+          ),
         }),
       ).rejects.toThrow(ServiceUnavailableException);
     });
   });
 
-  describe('De-LLM Wave 1: BookingsAiService & CommerceAiService run with LLM_DISABLED=1 and 0 LLM calls', () => {
+  describe('De-LLM Wave 1: BookingsAiService & CommerceAiService run with LLM_DISABLED=1 and 0 provider egress', () => {
     it('BookingsAiService (scheduleOptimizer, noShowPredictor, revenueInsights) makes 0 LLM calls', async () => {
       process.env.LLM_DISABLED = '1';
+      resetModelEgressSnapshot();
       const now = new Date();
       const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
       const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000);
@@ -114,6 +125,14 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
       let callCount = 0;
       const prismaStub = {
         client: {
+          business: {
+            findUnique: vi.fn().mockResolvedValue({ timezone: 'America/Port_of_Spain' }),
+          },
+          availability: {
+            findMany: vi.fn().mockResolvedValue([
+              { staffId: 'st_1', dayOfWeek: 1, startTime: '09:00', endTime: '17:00' },
+            ]),
+          },
           booking: {
             findMany: vi.fn().mockImplementation(() => {
               callCount++;
@@ -131,24 +150,24 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
       );
 
       const sched = await svc.scheduleOptimizer('biz_1');
-      expect(sched.llmCalls).toBe(0);
       expect(sched.peakHours.length).toBeGreaterThan(0);
 
       const noShow = await svc.noShowPredictor('biz_1');
-      expect(noShow.llmCalls).toBe(0);
       expect(noShow.atRiskBookings.length).toBe(1);
       expect(noShow.atRiskBookings[0].riskScore).toBeGreaterThan(0);
 
       const rev = await svc.revenueInsights('biz_1');
-      expect(rev.llmCalls).toBe(0);
       expect(rev.totalRevenue).toBe(450);
       expect(rev.topServices[0].name).toBe('AC Tune-up');
 
       expect(aiUsageSpy.callAi).toHaveBeenCalledTimes(0);
+      expect(getModelEgressSnapshot().totalAttempts).toBe(0);
+      expect(getModelEgressSnapshot().totalSuccesses).toBe(0);
     });
 
     it('CommerceAiService (analyzeRevenue, suggestPricing, cashFlowForecast) runs deterministic E05/E06 with 0 LLM calls', async () => {
       process.env.LLM_DISABLED = '1';
+      resetModelEgressSnapshot();
       const prismaStub = {
         client: {
           product: {
@@ -173,12 +192,28 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
           },
           recurringInvoice: {
             findMany: vi.fn().mockResolvedValue([
-              { name: 'Monthly PM Contract', frequency: 'MONTHLY', nextRunDate: new Date() },
+              { name: 'Monthly PM Contract', frequency: 'MONTHLY', total: 1200, nextRunDate: new Date() },
+            ]),
+          },
+          expense: {
+            findMany: vi.fn().mockResolvedValue([
+              { amount: 2400, date: new Date() },
+            ]),
+          },
+          recurringExpense: {
+            findMany: vi.fn().mockResolvedValue([
+              { amount: 1500, frequency: 'MONTHLY' },
             ]),
           },
           invoice: {
             findMany: vi.fn().mockResolvedValue([
-              { id: 'inv_1', invoiceNumber: 'INV-1001', total: 800, dueDate: new Date() },
+              {
+                id: 'inv_1',
+                invoiceNumber: 'INV-1001',
+                total: 800,
+                dueDate: new Date(),
+                contact: { firstName: 'Asha', lastName: 'R', companyName: 'Island Corp' },
+              },
             ]),
           },
         },
@@ -211,23 +246,22 @@ describe('U05: Mandatory LLM Escalation Registry, Zero-LLM De-LLM Wave 1 & E09 C
       );
 
       const analysis = await svc.analyzeRevenue('biz_1');
-      expect(analysis.llmCalls).toBe(0);
       expect(analysis.totalRevenue).toBe(24000);
       expect(analysis.healthScore).toBeGreaterThan(0);
 
       const pricing = await svc.suggestPricing('biz_1', 'prod_1');
-      expect(pricing.llmCalls).toBe(0);
       expect(pricing.suggestedPrice).toBeGreaterThanOrEqual(108);
       expect(pricing.suggestedPrice).toBeLessThanOrEqual(138);
 
       const cf = await svc.cashFlowForecast('biz_1');
-      expect(cf.llmCalls).toBe(0);
       expect(cf.engine).toBe('E06');
       expect(cf.forecast.p10).toBeLessThanOrEqual(cf.forecast.p50);
       expect(cf.forecast.p50).toBeLessThanOrEqual(cf.forecast.p90);
       expect(cf.collectionPriority.length).toBe(1);
 
       expect(aiUsageSpy.callAi).toHaveBeenCalledTimes(0);
+      expect(getModelEgressSnapshot().totalAttempts).toBe(0);
+      expect(getModelEgressSnapshot().totalSuccesses).toBe(0);
     });
   });
 

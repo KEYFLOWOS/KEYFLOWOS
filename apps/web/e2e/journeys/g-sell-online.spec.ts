@@ -178,8 +178,18 @@ interface StockedProduct {
 
 const warehouses = new Map<string, string[]>();
 
+const flowTrialStarted = new Set<string>();
+
 /** The business's warehouses (made once per tenant, as Inventory > Warehouses makes them). */
 async function warehousesOf(request: APIRequestContext, owner: Tenant, count: number): Promise<string[]> {
+  if (count > 1 && !flowTrialStarted.has(owner.businessId)) {
+    // FREE includes 1 primary stock location; multi-warehouse (2+) requires FLOW.
+    await api(request, owner, "POST", `/subscriptions/businesses/${owner.businessId}/trial`, {
+      plan: "FLOW",
+      currency: "TTD",
+    });
+    flowTrialStarted.add(owner.businessId);
+  }
   const have = warehouses.get(owner.businessId) ?? [];
   while (have.length < count) {
     const w = await api<{ id: string }>(request, owner, "POST", `/marketplace/businesses/${owner.businessId}/warehouses`, { name: `Shop ${have.length + 1} ${stamp()}` });

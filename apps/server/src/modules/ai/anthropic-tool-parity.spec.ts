@@ -151,11 +151,16 @@ async function dispatchAndCapture(
   path: DispatchPath,
   requestOverrides: Partial<GatewayRequest>,
 ): Promise<CapturedAnthropicBody> {
+  const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
   const { svc, fetchStub, capturedBodies } = createGateway(path);
+  const operationId = requestOverrides.operationId ?? 'chat';
+  const messages = requestOverrides.messages ?? [{ role: 'user', content: 'Hello' }];
   const request: GatewayRequest = {
     businessId: 'biz-anthropic-tool-parity',
+    operationId,
     taskCategory: 'tool-calling',
-    messages: [{ role: 'user', content: 'Hello' }],
+    messages,
+    escalationEvidence: requestOverrides.escalationEvidence ?? createTrustedEscalationEvidence(operationId, messages),
     ...requestOverrides,
   };
 

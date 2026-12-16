@@ -384,6 +384,9 @@ function PipelineTabContentInner({ state, nextActions, autopilotActions, autopil
             // business its submit writes to (handleSubmitContact), not whatever
             // kf_business_id says after a switch in another tab.
             businessId={businessId}
+            // Quick-Add already owns the compact mobile dialog in PipelineToolbar;
+            // opening ContactForm via "Open full form" must always reveal full fields (incl. lastName).
+            defaultQuickMode={false}
           />
         )}
       </AnimatePresence>

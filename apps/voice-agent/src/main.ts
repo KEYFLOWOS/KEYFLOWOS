@@ -32,7 +32,7 @@ const { db } = require('@keyflow/db');
 import { cli, defineAgent, JobContext, llm, voice, WorkerOptions } from '@livekit/agents';
 import * as openai from '@livekit/agents-plugin-openai';
 import { z } from 'zod';
-import { keyDisabled, KEY_DISABLED_JOB_NOTICE, screenJobRequest } from './key-switch';
+import { keyDisabled, KEY_DISABLED_JOB_NOTICE, screenJobRequest, voiceAgentEgressDisabled } from './key-switch';
 
 const AGENT_NAME = 'key-voice-agent';
 
@@ -80,13 +80,18 @@ How to behave on voice:
 
 export default defineAgent({
   entry: async (ctx: JobContext) => {
-    // V1-24b review (SEC-V124b-2): KEY switched off (KEY_DISABLED). The job
-    // filter below already rejects dispatched jobs; a job that reaches here
-    // anyway ends before the room is joined, a blueprint is read or an OpenAI
-    // Realtime session is opened.
+    // V1-24b review (SEC-V124b-2) + U05-R1: KEY_DISABLED / ALL_MODEL_EGRESS_DISABLED /
+    // LLM_DISABLED / SPEECH_MODELS_DISABLED stop the job before joining the room or
+    // opening an OpenAI Realtime session.
     if (keyDisabled()) {
       console.warn(`[voice-agent] ${KEY_DISABLED_JOB_NOTICE}: job ended`);
       ctx.shutdown('key_disabled');
+      return;
+    }
+    const egressBlockedReason = voiceAgentEgressDisabled();
+    if (egressBlockedReason) {
+      console.warn(`[voice-agent] ${egressBlockedReason}: job ended`);
+      ctx.shutdown(egressBlockedReason);
       return;
     }
     await ctx.connect();

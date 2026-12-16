@@ -1,24 +1,28 @@
 /**
- * V1-24b review (SEC-V124b-2): the server-side KEY off switch, KEY_DISABLED
- * (D-17), as this worker reads it.
+ * V1-24b review (SEC-V124b-2) + U05-R1 Steps 9-10:
+ * Model egress kill-switch evaluation for the KEY voice-agent worker process
+ * (`KEY_DISABLED`, `ALL_MODEL_EGRESS_DISABLED`, `LLM_DISABLED`, `SPEECH_MODELS_DISABLED`).
  *
- * With KEY_DISABLED set the server dispatches no KEY voice room
- * (LivekitService.createVoiceSession answers the KEY-disabled 503 before any
- * room, dispatch or token). This worker is a separate process with its own
- * environment (the repo-root .env it loads at start), so it reads the switch
- * too: while it is on, every dispatched job is rejected and the entry returns
- * before it joins a room, reads a business blueprint or opens an OpenAI
- * Realtime session.
- *
- * Parsed exactly as apps/server/src/core/config/env.ts keyDisabled() parses it:
- * '1' or 'true', any case, surrounding space ignored. The server's
- * livekit.service.spec.ts pins the two together value by value.
+ * Parsed identically to `apps/server/src/core/config/env.ts`: '1' or 'true',
+ * case-insensitive, surrounding whitespace ignored.
  */
-export function keyDisabled(env: NodeJS.ProcessEnv = process.env): boolean {
-  const value = env.KEY_DISABLED;
+function flagOn(value: string | undefined): boolean {
   if (value === undefined) return false;
   const v = value.trim().toLowerCase();
   return v === '1' || v === 'true';
+}
+
+export function keyDisabled(env: NodeJS.ProcessEnv = process.env): boolean {
+  return flagOn(env.KEY_DISABLED);
+}
+
+/** U05-R1: Any switch that prohibits realtime voice LLM sessions in the worker. */
+export function voiceAgentEgressDisabled(env: NodeJS.ProcessEnv = process.env): string | null {
+  if (keyDisabled(env)) return 'key_disabled';
+  if (flagOn(env.ALL_MODEL_EGRESS_DISABLED)) return 'all_model_egress_disabled';
+  if (flagOn(env.LLM_DISABLED)) return 'llm_disabled';
+  if (flagOn(env.SPEECH_MODELS_DISABLED)) return 'speech_models_disabled';
+  return null;
 }
 
 export const KEY_DISABLED_JOB_NOTICE = 'KEY_DISABLED is set: KEY is switched off, so the KEY voice agent takes no job';
@@ -31,12 +35,16 @@ export interface JobRequestLike {
 
 /**
  * The worker's job filter (WorkerOptions.requestFunc): rejects every dispatched
- * job while KEY is switched off, and otherwise accepts it, which is the agents
- * framework's own default.
+ * job while KEY_DISABLED, ALL_MODEL_EGRESS_DISABLED, LLM_DISABLED, or
+ * SPEECH_MODELS_DISABLED is set; otherwise accepts it.
  */
 export async function screenJobRequest(req: JobRequestLike, env: NodeJS.ProcessEnv = process.env): Promise<void> {
-  if (keyDisabled(env)) {
-    console.warn(`[voice-agent] ${KEY_DISABLED_JOB_NOTICE}: job rejected`);
+  const reason = voiceAgentEgressDisabled(env);
+  if (reason) {
+    const notice = reason === 'key_disabled'
+      ? KEY_DISABLED_JOB_NOTICE
+      : `Model egress disabled (${reason}): the KEY voice agent takes no job`;
+    console.warn(`[voice-agent] ${notice}: job rejected`);
     await req.reject();
     return;
   }

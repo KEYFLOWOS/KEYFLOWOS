@@ -354,7 +354,9 @@ export const PLANS: Record<string, PlanDefinition> = {
       socialPosts: 0,
       onlineStore: true,
       marketplaceListings: 0,
-      warehouses: 0,
+      // 1 primary stock location so FREE onlineStore & quick-sale stock tracking works;
+      // multi-location warehousing (2-3+) remains gated to FLOW / KEYFLOW.
+      warehouses: 1,
       emailCampaigns: 0,
       leadForms: 1,
       expenses: -1,

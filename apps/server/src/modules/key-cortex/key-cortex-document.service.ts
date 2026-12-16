@@ -9,6 +9,14 @@ import { RedisService } from '../../core/redis/redis.service';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
 import { AiUsageService, directOpenAiKey, directOpenAiNotConfigured } from '../ai/ai-usage.service';
 import { keyDisabled } from '../../core/config/env';
+import {
+  authorizeModelInvocation,
+  bindTrustedOperation,
+  computeInputDigest,
+  recordModelProviderAttempt,
+  recordModelProviderSuccess,
+  verifyAuthorizationGrant,
+} from '../../core/ai/model-authorization-policy';
 import { UnifiedMemoryWriterService } from './unified-memory-writer.service';
 import OpenAI from 'openai';
 
@@ -969,17 +977,37 @@ Respond in this exact shape:
   // ========================================================================
 
   /**
-   * Generate an embedding vector for a text string using OpenAI.
+   * Generate an embedding vector for a text string using OpenAI under the
+   * unified U05-R1 `embeddings` modality policy.
    */
-  private async generateEmbedding(text: string): Promise<number[]> {
+  private async generateEmbedding(text: string, businessId = 'system:cortex_document'): Promise<number[]> {
     // Truncate to model's token limit (~8191 tokens ~> 32000 chars)
     const truncated = text.substring(0, 32000);
+    const inputPayload = { model: this.EMBEDDING_MODEL, dimensions: this.EMBEDDING_DIMENSION, text: truncated };
+    const grant = authorizeModelInvocation({
+      operationId: 'cortex_document_embedding',
+      trustedBinding: bindTrustedOperation('cortex_document_embedding'),
+      entryPoint: 'cortex.documentEmbedding',
+      expectedModality: 'embeddings',
+      businessId,
+      actorAuthority: 'tenant_member',
+      inputPayload,
+    });
 
-    const response = await this.client().embeddings.create({
+    const client = this.client();
+    verifyAuthorizationGrant(grant, {
+      operationId: 'cortex_document_embedding',
+      businessId: grant.businessId,
+      inputDigest: computeInputDigest(inputPayload),
+      modality: 'embeddings',
+    });
+    recordModelProviderAttempt(grant, 'openai-embeddings');
+    const response = await client.embeddings.create({
       model: this.EMBEDDING_MODEL,
       input: truncated,
       dimensions: this.EMBEDDING_DIMENSION,
     });
+    recordModelProviderSuccess(grant, 'openai-embeddings');
 
     return response.data[0].embedding;
   }

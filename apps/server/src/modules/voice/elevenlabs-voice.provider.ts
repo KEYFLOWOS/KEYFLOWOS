@@ -2,6 +2,14 @@ import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { VoiceProvider, VoiceInfo } from './voice-provider.interface';
 import { keyDisabled } from '../../core/config/env';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
+import {
+  authorizeModelInvocation,
+  bindTrustedOperation,
+  computeInputDigest,
+  recordModelProviderAttempt,
+  recordModelProviderSuccess,
+  verifyAuthorizationGrant,
+} from '../../core/ai/model-authorization-policy';
 
 const VOICES: VoiceInfo[] = [
   { key: '21m00Tcm4TlvDq8ikWAM', name: 'Rachel', language: 'en' },
@@ -21,9 +29,23 @@ export class ElevenLabsVoiceProvider implements VoiceProvider {
   readonly defaultVoice = '21m00Tcm4TlvDq8ikWAM';
   readonly voices = VOICES;
 
-  async synthesize(_businessId: string, text: string, voice?: string): Promise<Buffer> {
+  async synthesize(businessId: string, text: string, voice?: string): Promise<Buffer> {
     // V1-24b (SEC-V124-1): the gateway's KEY-disabled 503, before the key is read or a request is made.
     if (keyDisabled()) throw keyDisabledRefusal();
+
+    // U05-R1 Steps 9-10: Govern ElevenLabs TTS under unified speech_tts modality policy.
+    const inputPayload = { text, voice: voice ?? this.defaultVoice };
+    const grant = authorizeModelInvocation({
+      operationId: 'elevenlabs_voice_tts',
+      trustedBinding: bindTrustedOperation('elevenlabs_voice_tts'),
+      entryPoint: 'voice.elevenlabs',
+      expectedModality: 'speech_tts',
+      businessId,
+      actorAuthority: 'tenant_member',
+      inputPayload,
+    });
+    const inputDigest = computeInputDigest(inputPayload);
+
     const apiKey = process.env.ELEVENLABS_API_KEY;
     if (!apiKey) {
       throw new ServiceUnavailableException('ELEVENLABS_API_KEY is not configured.');
@@ -33,6 +55,14 @@ export class ElevenLabsVoiceProvider implements VoiceProvider {
     if (!safe) {
       throw new ServiceUnavailableException('No text supplied for synthesis.');
     }
+
+    verifyAuthorizationGrant(grant, {
+      operationId: 'elevenlabs_voice_tts',
+      businessId: grant.businessId,
+      inputDigest,
+      modality: 'speech_tts',
+    });
+    recordModelProviderAttempt(grant, 'elevenlabs');
 
     const res = await fetch(
       `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/stream`,
@@ -54,6 +84,7 @@ export class ElevenLabsVoiceProvider implements VoiceProvider {
       throw new ServiceUnavailableException(`ElevenLabs TTS failed: ${res.status} ${body}`);
     }
 
+    recordModelProviderSuccess(grant, 'elevenlabs');
     const arrayBuffer = await res.arrayBuffer();
     return Buffer.from(arrayBuffer);
   }

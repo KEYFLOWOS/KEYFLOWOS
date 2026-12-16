@@ -4,6 +4,15 @@ import { AccessToken, AgentDispatchClient, RoomServiceClient, WebhookReceiver } 
 import { PrismaService } from '../../core/prisma/prisma.service';
 import { keyDisabled } from '../../core/config/env';
 import { keyDisabledRefusal } from '../ai/model-gateway.service';
+import {
+  authorizeModelInvocation,
+  bindTrustedOperation,
+  computeInputDigest,
+  createTrustedEscalationEvidence,
+  recordModelProviderAttempt,
+  recordModelProviderSuccess,
+  verifyAuthorizationGrant,
+} from '../../core/ai/model-authorization-policy';
 
 export const KEY_VOICE_AGENT_NAME = 'key-voice-agent';
 
@@ -80,11 +89,34 @@ export class LivekitService {
     // (KEY_DISABLED) it is refused, read per call, before any room, agent
     // dispatch, join token or VoiceSession row: the gateway's KEY-disabled 503.
     if (keyDisabled()) throw keyDisabledRefusal();
+
+    // U05-R1 Steps 9-10: Enforce realtime_voice policy (LLM_DISABLED,
+    // ALL_MODEL_EGRESS_DISABLED, SPEECH_MODELS_DISABLED, tenant/actor binding).
+    const dispatchPayload = { businessId, userId: userId ?? null, agentName: KEY_VOICE_AGENT_NAME };
+    const grant = authorizeModelInvocation({
+      operationId: 'livekit_voice_agent_dispatch',
+      trustedBinding: bindTrustedOperation('livekit_voice_agent_dispatch'),
+      entryPoint: 'voice.livekitDispatch',
+      expectedModality: 'realtime_voice',
+      businessId,
+      actorId: userId,
+      actorAuthority: 'tenant_member',
+      inputPayload: dispatchPayload,
+      escalationEvidence: createTrustedEscalationEvidence('livekit_voice_agent_dispatch', dispatchPayload),
+    });
+
     this.assertConfigured();
     if (!userId) throw new UnauthorizedException('A signed-in member is required to start a voice session');
     const roomName = `key-voice-${randomUUID()}`;
     const identity = `user-${userId}`;
     const metadata = JSON.stringify({ businessId, userId });
+
+    verifyAuthorizationGrant(grant, {
+      operationId: 'livekit_voice_agent_dispatch',
+      businessId,
+      inputDigest: computeInputDigest(dispatchPayload),
+      modality: 'realtime_voice',
+    });
 
     await this.roomClient().createRoom({
       name: roomName,
@@ -97,8 +129,10 @@ export class LivekitService {
     // room still works for human-to-human voice; the user is told the agent
     // is offline by the client when no agent track arrives.
     try {
+      recordModelProviderAttempt(grant, 'livekit-openai-realtime');
       const dispatcher = new AgentDispatchClient(this.httpUrl, this.apiKey!, this.apiSecret!);
       await dispatcher.createDispatch(roomName, KEY_VOICE_AGENT_NAME, { metadata });
+      recordModelProviderSuccess(grant, 'livekit-openai-realtime');
     } catch (err) {
       this.logger.warn(`Agent dispatch failed for ${roomName} (agent worker offline?): ${(err as Error).message}`);
     }
@@ -139,6 +173,16 @@ export class LivekitService {
    */
   async listRooms(businessId: string) {
     if (keyDisabled()) throw keyDisabledRefusal();
+    authorizeModelInvocation({
+      operationId: 'livekit_voice_agent_dispatch',
+      trustedBinding: bindTrustedOperation('livekit_voice_agent_dispatch'),
+      entryPoint: 'voice.livekitDispatch',
+      expectedModality: 'realtime_voice',
+      businessId,
+      actorAuthority: 'tenant_member',
+      inputPayload: { probe: 'listRooms', businessId },
+      escalationEvidence: createTrustedEscalationEvidence('livekit_voice_agent_dispatch', { probe: 'listRooms', businessId }),
+    });
     const rooms = await this.roomClient().listRooms();
     return rooms
       .filter((r) => {

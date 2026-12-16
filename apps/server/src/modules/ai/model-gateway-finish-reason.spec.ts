@@ -307,11 +307,17 @@ function buildGateway(
   };
 }
 
+import { createTrustedEscalationEvidence, type CanonicalOperationId } from './llm-mechanism-registry';
+
 function makeRequest(overrides: Partial<GatewayRequest> = {}): GatewayRequest {
+  const operationId = overrides.operationId ?? 'chat';
+  const messages = overrides.messages ?? [{ role: 'user', content: 'Create an invoice for $10' }];
   return {
     businessId: 'biz-fr-test-1',
+    operationId,
     taskCategory: 'tool-calling',
-    messages: [{ role: 'user', content: 'Create an invoice for $10' }],
+    messages,
+    escalationEvidence: overrides.escalationEvidence ?? createTrustedEscalationEvidence(operationId, messages),
     ...overrides,
   };
 }
@@ -330,9 +336,16 @@ function makeOrchestratorOverGateway(gateway: ModelGatewayService) {
   const governance = {
     evaluate: vi.fn(async () => ({ allowed: false, reason: 'pinned: stopped at governance seam' })),
   };
-  const trackAndStream = vi.fn((businessId: string, _userId: unknown, _feature: unknown, req: any) =>
-    gateway.streamComplete({ ...req, businessId, taskCategory: 'tool-calling' }),
-  );
+  const trackAndStream = vi.fn((businessId: string, _userId: unknown, feature: unknown, req: Omit<GatewayRequest, 'businessId' | 'taskCategory' | 'operationId'>) => {
+    const opId = (typeof feature === 'string' ? feature : 'flow_chat_stream') as CanonicalOperationId;
+    return gateway.streamComplete({
+      ...req,
+      businessId,
+      operationId: opId,
+      escalationEvidence: createTrustedEscalationEvidence(opId, req.messages),
+      taskCategory: 'tool-calling',
+    });
+  });
   const finalizeStreamSession = vi.fn(async function* () {
     yield { type: 'done' };
   });

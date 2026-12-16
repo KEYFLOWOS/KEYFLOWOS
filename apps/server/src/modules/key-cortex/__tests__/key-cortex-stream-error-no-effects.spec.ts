@@ -279,7 +279,15 @@ describe('streamQuery: a stream that ended in an error has no effects (RR-STREAM
       ['a tool_use block then a clean close without message_stop', [...ANTHROPIC_TOOL_BLOCK]],
     ])('%s: the complete tool call is not run and nothing is saved', async (_title, events) => {
       const real = realGatewayOverAnthropic(events);
-      gateway.streamComplete.mockImplementation((req: any) => real.streamComplete(req));
+      const { createTrustedEscalationEvidence } = await import('../../ai/llm-mechanism-registry');
+      gateway.streamComplete.mockImplementation((req: Parameters<ModelGatewayService['streamComplete']>[0]) => {
+        const opId = req.operationId ?? 'chat';
+        return real.streamComplete({
+          ...req,
+          operationId: opId,
+          escalationEvidence: req.escalationEvidence ?? createTrustedEscalationEvidence(opId, req.messages),
+        });
+      });
 
       const chunks = await run();
 

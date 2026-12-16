@@ -308,12 +308,39 @@ export function keyDisabled(): boolean {
 }
 
 /**
- * U05 — Deterministic-Only / Zero-LLM Egress Switch: LLM_DISABLED.
- * Distinct from KEY_DISABLED so deterministic operations and non-LLM workflows
- * can be independently verified with outbound LLM model dispatch disabled.
+ * U05 / U05-R1 — Language-Model Egress Switch: LLM_DISABLED.
+ * Refuses ALL language-model dispatch paths (complete, streamComplete,
+ * completeMetered, callAi, trackAndComplete, trackAndStream, native/local/
+ * opensource LLMs, and realtime LLM voice bridges) while leaving deterministic
+ * engines (E01-E10) and separately governed non-LLM modalities unaffected
+ * unless ALL_MODEL_EGRESS_DISABLED or KEY_DISABLED is also active.
  */
 export function llmDisabled(): boolean {
   return envFlagOn(process.env.LLM_DISABLED);
+}
+
+/**
+ * U05-R1 — All-Model-Egress Isolation Switch: ALL_MODEL_EGRESS_DISABLED.
+ * Designed for deterministic acceptance runs and hard isolation: refuses EVERY
+ * outbound model provider invocation across ALL modalities (LLM, vision,
+ * embeddings, speech TTS/STT, ElevenLabs, OpenAI Realtime, LiveKit voice-agent
+ * dispatch, local/Ollama/Native model endpoints, and diagnostics provider probes).
+ */
+export function allModelEgressDisabled(): boolean {
+  return envFlagOn(process.env.ALL_MODEL_EGRESS_DISABLED);
+}
+
+/** U05-R1 — Distinct modality policy switches (Step 9). */
+export function visionModelsDisabled(): boolean {
+  return envFlagOn(process.env.VISION_MODELS_DISABLED);
+}
+
+export function embeddingsModelsDisabled(): boolean {
+  return envFlagOn(process.env.EMBEDDINGS_DISABLED);
+}
+
+export function speechModelsDisabled(): boolean {
+  return envFlagOn(process.env.SPEECH_MODELS_DISABLED);
 }
 
 /**

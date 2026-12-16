@@ -61,11 +61,17 @@ function createService(): ModelGatewayService {
   return svc;
 }
 
+import { createTrustedEscalationEvidence } from './llm-mechanism-registry';
+
 function baseRequest(overrides: Partial<GatewayRequest> = {}): GatewayRequest {
+  const operationId = overrides.operationId ?? 'chat';
+  const messages = overrides.messages ?? [{ role: 'user', content: 'Hello', tool_calls: undefined, tool_call_id: undefined }];
   return {
     businessId: 'biz-typed',
+    operationId,
     taskCategory: 'general',
-    messages: [{ role: 'user', content: 'Hello', tool_calls: undefined, tool_call_id: undefined }],
+    messages,
+    escalationEvidence: overrides.escalationEvidence ?? createTrustedEscalationEvidence(operationId, messages),
     ...overrides,
   };
 }

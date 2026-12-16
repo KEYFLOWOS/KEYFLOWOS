@@ -442,11 +442,24 @@ describe('AiUsageService', () => {
       expect(data.creditsUsed).toBe(2);
     });
 
-    it('defaults to 1 credit for unknown features', async () => {
+    it('denies unregistered features fail-closed (U05-R1 / LC-D40a) with zero gateway or usage calls', async () => {
+      await expect(
+        service.callAi({
+          businessId: 'biz-1',
+          feature: 'unknown_feature' as never,
+          messages: [{ role: 'user', content: 'Hello' }],
+        }),
+      ).rejects.toThrow(/unregistered|not registered/i);
+
+      expect(mockGateway.complete).not.toHaveBeenCalled();
+      expect(mockPrismaClient.aiUsageLog.create).not.toHaveBeenCalled();
+    });
+
+    it('defaults to 1 credit for registered canonical operations without an explicit AI_CREDIT_COSTS override', async () => {
       await service.callAi({
         businessId: 'biz-1',
-        feature: 'unknown_feature',
-        messages: [{ role: 'user', content: 'Hello' }],
+        feature: 'commerce_invoice_reminder',
+        messages: [{ role: 'user', content: 'Draft polite reminder for INV-101' }],
       });
 
       const data = mockPrismaClient.aiUsageLog.create.mock.calls[0][0].data;
@@ -563,10 +576,15 @@ describe('AiUsageService', () => {
     });
 
     it('skips quality directives for structured_json mode', async () => {
+      const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
+      const messages = [{ role: 'system' as const, content: 'Return JSON' }, { role: 'user' as const, content: '{}' }];
       await service.callAi({
         businessId: 'biz-1',
         feature: 'intent_parse',
-        messages: [{ role: 'system', content: 'Return JSON' }, { role: 'user', content: '{}' }],
+        messages,
+        escalationEvidence: createTrustedEscalationEvidence('intent_parse', messages, {
+          deterministicAttempt: { engine: 'E03', outcome: 'ambiguous', executedAtMs: Date.now() },
+        }),
         responseMode: 'structured_json',
       });
 
@@ -574,10 +592,15 @@ describe('AiUsageService', () => {
     });
 
     it('skips quality directives for legacy skipQualityDirectives flag', async () => {
+      const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
+      const messages = [{ role: 'system' as const, content: 'Return JSON' }, { role: 'user' as const, content: '{}' }];
       await service.callAi({
         businessId: 'biz-1',
         feature: 'intent_parse',
-        messages: [{ role: 'system', content: 'Return JSON' }, { role: 'user', content: '{}' }],
+        messages,
+        escalationEvidence: createTrustedEscalationEvidence('intent_parse', messages, {
+          deterministicAttempt: { engine: 'E03', outcome: 'ambiguous', executedAtMs: Date.now() },
+        }),
         skipQualityDirectives: true,
       });
 
@@ -680,6 +703,8 @@ describe('AiUsageService', () => {
     });
 
     it('does not retry for structured_json mode', async () => {
+      const { createTrustedEscalationEvidence } = await import('./llm-mechanism-registry');
+      const messages = [{ role: 'user' as const, content: 'parse this' }];
       mockGateway.complete.mockResolvedValue({
         content: '{"tiny": true}',
         provider: 'openai',
@@ -692,7 +717,10 @@ describe('AiUsageService', () => {
       await service.callAi({
         businessId: 'biz-1',
         feature: 'intent_parse',
-        messages: [{ role: 'user', content: 'parse this' }],
+        messages,
+        escalationEvidence: createTrustedEscalationEvidence('intent_parse', messages, {
+          deterministicAttempt: { engine: 'E03', outcome: 'ambiguous', executedAtMs: Date.now() },
+        }),
         responseMode: 'structured_json',
       });
 

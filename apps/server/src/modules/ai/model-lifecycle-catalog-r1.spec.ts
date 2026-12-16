@@ -98,11 +98,17 @@ function stubProviders(svc: ModelGatewayService) {
   return spies;
 }
 
+import { createTrustedEscalationEvidence } from './llm-mechanism-registry';
+
 function baseRequest(overrides: Partial<GatewayRequest> = {}): GatewayRequest {
+  const operationId = overrides.operationId ?? 'chat';
+  const messages = overrides.messages ?? [{ role: 'user', content: 'Hello' }];
   return {
     businessId: 'biz-r1',
+    operationId,
     taskCategory: 'general',
-    messages: [{ role: 'user', content: 'Hello' }],
+    messages,
+    escalationEvidence: overrides.escalationEvidence ?? createTrustedEscalationEvidence(operationId, messages),
     ...overrides,
   };
 }
@@ -250,32 +256,46 @@ describe('RR-MODEL-LIFECYCLE-GUARD R1 security & defense-in-depth regressions', 
   });
 
   it('[R1-SEC-02] direct callProvider and callProviderStream fail closed on retired models', async () => {
+    const { authorizeModelInvocation } = await import('./llm-mechanism-registry');
     const catalog = [entry('openai', 'gpt-4o', 'retired')];
     const svc = createService(catalog);
     const { callOpenAi, streamOpenAi } = stubProviders(svc);
 
-    const directErr = await (svc as any)
-      .callProvider(baseRequest(), 'openai', ' GPT-4O ', { aiMode: 'balanced' })
+    const req = baseRequest();
+    const grant = authorizeModelInvocation({
+      operationId: req.operationId,
+      entryPoint: 'gateway.complete',
+      expectedModality: 'llm',
+      businessId: req.businessId,
+      inputPayload: req.messages,
+      escalationEvidence: req.escalationEvidence,
+    });
+    const authorizedReq = { ...req, authorizationGrant: grant };
+
+    const directErr = await (svc as unknown as { callProvider: (...args: unknown[]) => Promise<unknown> })
+      .callProvider(authorizedReq, 'openai', ' GPT-4O ', { aiMode: 'balanced' }, grant, grant.inputDigest)
       .catch((e: unknown) => e);
-    expect(directErr.getStatus()).toBe(503);
-    expect(directErr.getResponse()).toMatchObject({ code: 'provider_unavailable', service: 'ai' });
+    expect((directErr as { getStatus: () => number }).getStatus()).toBe(503);
+    expect((directErr as { getResponse: () => unknown }).getResponse()).toMatchObject({ code: 'provider_unavailable', service: 'ai' });
     expect(callOpenAi).not.toHaveBeenCalled();
 
-    let streamErr: any;
+    let streamErr: unknown;
     try {
-      for await (const _chunk of (svc as any).callProviderStream(
-        baseRequest(),
+      for await (const chunk of (svc as unknown as { callProviderStream: (...args: unknown[]) => AsyncIterable<unknown> }).callProviderStream(
+        authorizedReq,
         'openai',
         ' gpt-4o ',
         { aiMode: 'balanced' },
+        grant,
+        grant.inputDigest,
       )) {
-        // should never yield
+        void chunk;
       }
     } catch (e) {
       streamErr = e;
     }
-    expect(streamErr.getStatus()).toBe(503);
-    expect(streamErr.getResponse()).toMatchObject({ code: 'provider_unavailable', service: 'ai' });
+    expect((streamErr as { getStatus: () => number }).getStatus()).toBe(503);
+    expect((streamErr as { getResponse: () => unknown }).getResponse()).toMatchObject({ code: 'provider_unavailable', service: 'ai' });
     expect(streamOpenAi).not.toHaveBeenCalled();
   });
 });
